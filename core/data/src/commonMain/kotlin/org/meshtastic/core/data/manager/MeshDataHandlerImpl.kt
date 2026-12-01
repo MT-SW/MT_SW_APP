@@ -47,7 +47,6 @@ import org.meshtastic.core.model.util.isAlreadyJoined
 import org.meshtastic.core.model.util.isValidCodePoint
 import org.meshtastic.core.model.util.relayIsRfHop
 import org.meshtastic.core.model.util.snrOrNull
-import org.meshtastic.core.model.util.toOneLiner
 import org.meshtastic.core.repository.ActiveConversationTracker
 import org.meshtastic.core.repository.AdminPacketHandler
 import org.meshtastic.core.repository.DataPair
