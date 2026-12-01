@@ -36,6 +36,7 @@ import org.meshtastic.core.domain.usecase.session.ObserveRemoteAdminSessionStatu
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.LocationService
 import org.meshtastic.core.repository.PacketRepository
+import org.meshtastic.core.repository.QueryController
 import org.meshtastic.core.testing.FakeRadioConfigRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.ui.util.SnackbarManager
@@ -202,7 +203,6 @@ class HandleNodeActionTest {
         object : LocationService {
             override suspend fun getCurrentLocation() = null
         },
-        nakWatcher = testNakWatcher(),
         remoteAdminKnown = testRemoteAdminKnownPrefs(),
     )
 }

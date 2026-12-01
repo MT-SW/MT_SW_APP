@@ -136,7 +136,6 @@ class ProfileRoundTripTest {
                 adminController = adminController,
                 adminActionsUseCase = adminActionsUseCase,
                 snifferControlUseCase = mock(MockMode.autofill),
-                processRadioResponseUseCase = processRadioResponseUseCase,
                 locationService = locationService,
                 fileService = fileService,
                 mqttManager = mqttManager,

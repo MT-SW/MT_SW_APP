@@ -252,7 +252,6 @@ open class RadioConfigViewModel(
     private val adminController: AdminController,
     private val adminActionsUseCase: AdminActionsUseCase,
     private val snifferControlUseCase: SnifferControlUseCase,
-    private val processRadioResponseUseCase: ProcessRadioResponseUseCase,
     private val locationService: LocationService,
     private val fileService: FileService,
     private val mqttManager: MqttManager,

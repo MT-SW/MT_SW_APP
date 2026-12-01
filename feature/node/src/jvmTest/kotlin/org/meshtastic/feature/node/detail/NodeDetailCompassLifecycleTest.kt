@@ -59,6 +59,7 @@ import org.meshtastic.core.repository.MagneticFieldProvider
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.PhoneLocationProvider
 import org.meshtastic.core.repository.PhoneLocationState
+import org.meshtastic.core.repository.QueryController
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.compass_title
@@ -219,7 +220,6 @@ class NodeDetailCompassLifecycleTest {
             object : LocationService {
                 override suspend fun getCurrentLocation() = null
             },
-            nakWatcher = testNakWatcher(),
             remoteAdminKnown = testRemoteAdminKnownPrefs(),
         )
     }

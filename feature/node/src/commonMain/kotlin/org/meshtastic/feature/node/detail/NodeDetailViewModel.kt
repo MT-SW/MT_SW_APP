@@ -59,6 +59,7 @@ import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.core.repository.LocalNodeUnavailableException
 import org.meshtastic.core.repository.LocationService
 import org.meshtastic.core.repository.PacketRepository
+import org.meshtastic.core.repository.QueryController
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioRequestRejectedException
@@ -152,7 +153,6 @@ class NodeDetailViewModel(
     private val snackbarManager: SnackbarManager,
     private val radioConfigRepository: RadioConfigRepository,
     private val locationService: LocationService,
-    private val nakWatcher: RequestNakWatcher,
     private val remoteAdminKnown: RemoteAdminKnownPrefs,
     private val resolveUiText: suspend (UiText) -> String = { it.resolve() },
 ) : ViewModel() {
@@ -305,7 +305,7 @@ class NodeDetailViewModel(
         try {
             showRemoteCommandResult(queryController.writeGpio(destNum, gpioMask, gpioValue))
         } catch (e: RadioRequestRejectedException) {
-            showNodeRequestFailure(e, QUEUE_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
+            showNodeRequestFailure(e, RADIO_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
         } catch (e: LocalNodeUnavailableException) {
             showNodeRequestFailure(e, LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE, snackbarManager, resolveUiText)
         }
@@ -328,7 +328,7 @@ class NodeDetailViewModel(
                 if (pins.isEmpty()) snackbarManager.showSnackbar(getStringSuspend(Res.string.gpio_pins_none))
             }
         } catch (e: RadioRequestRejectedException) {
-            showNodeRequestFailure(e, QUEUE_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
+            showNodeRequestFailure(e, RADIO_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
         } catch (e: LocalNodeUnavailableException) {
             showNodeRequestFailure(e, LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE, snackbarManager, resolveUiText)
         }
@@ -359,7 +359,7 @@ class NodeDetailViewModel(
             radioController.sendMessage(DataPacket(to = node.user.id, channel = channel, text = text))
             snackbarManager.showSnackbar(getStringSuspend(Res.string.quick_command_sent))
         } catch (e: RadioRequestRejectedException) {
-            showNodeRequestFailure(e, QUEUE_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
+            showNodeRequestFailure(e, RADIO_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
         } catch (e: LocalNodeUnavailableException) {
             showNodeRequestFailure(e, LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE, snackbarManager, resolveUiText)
         }

@@ -114,18 +114,18 @@ internal class BackgroundDeviceStore(
                 val dao = db.nodeInfoDao()
                 val existing = dao.getMyNodeEntity()
                 when {
-                    existing == null -> dao.installConfig(mine.toEntity(metadata, 0L), entityNodes)
+                    existing == null -> dao.installConfig(mine.toEntity(metadata), entityNodes)
 
                     // Another node number than the one kept (renumbered or re-keyed device): the same identity
                     // migration
                     // the app does when the device is shown, so the own node and its short name follow the new number.
                     existing.myNodeNum != mine.my_node_num -> {
                         Logger.i { "Background device: the own node number changed, migrating the identity" }
-                        dao.installConfig(mine.toEntity(metadata, existing.currentPacketId), entityNodes)
+                        dao.installConfig(mine.toEntity(metadata), entityNodes)
                     }
 
                     else -> {
-                        dao.setMyNodeInfo(mine.toEntity(metadata, existing.currentPacketId))
+                        dao.setMyNodeInfo(mine.toEntity(metadata))
                         val known = dao.getNodeEntitiesByNums(nodes.keys.toList()).associateBy { it.num }
                         dao.putAll(
                             nodes.values.map { info -> known[info.num]?.also { info.mergeInto(it) } ?: info.toNew() },
@@ -138,7 +138,7 @@ internal class BackgroundDeviceStore(
         }
     }
 
-    private fun MyNodeInfo.toEntity(metadata: DeviceMetadata?, packetId: Long) = MyNodeEntity(
+    private fun MyNodeInfo.toEntity(metadata: DeviceMetadata?) = MyNodeEntity(
         myNodeNum = my_node_num,
         model =
         when (val hw = metadata?.hw_model) {
@@ -149,12 +149,7 @@ internal class BackgroundDeviceStore(
             else -> hw.name.replace('_', '-').replace('p', '.').lowercase()
         },
         firmwareVersion = metadata?.firmware_version?.takeIf { it.isNotBlank() },
-        couldUpdate = false,
-        shouldUpdate = false,
-        currentPacketId = packetId,
-        messageTimeoutMsec = MESSAGE_TIMEOUT_MS,
         minAppVersion = min_app_version,
-        maxChannels = MAX_CHANNELS,
         hasWifi = metadata?.hasWifi == true,
         deviceId = device_id.hex().ifEmpty { null },
         pioEnv = pio_env.ifEmpty { null },
@@ -195,7 +190,5 @@ internal class BackgroundDeviceStore(
 
     private companion object {
         const val COORDINATE_SCALE = 1e-7
-        const val MESSAGE_TIMEOUT_MS = 300_000
-        const val MAX_CHANNELS = 8
     }
 }
