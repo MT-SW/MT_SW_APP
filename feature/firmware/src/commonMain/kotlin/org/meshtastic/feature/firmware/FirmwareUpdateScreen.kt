@@ -227,6 +227,7 @@ fun FirmwareUpdateScreen(onNavigateUp: () -> Unit, viewModel: FirmwareUpdateView
     val bootloaderFault by viewModel.bootloaderFault.collectAsStateWithLifecycle()
     val selectedRelease by viewModel.selectedRelease.collectAsStateWithLifecycle()
     val pendingLocalFirmwareFile by viewModel.pendingLocalFirmwareFile.collectAsStateWithLifecycle()
+    val nightlyUnlocked by viewModel.nightlyUnlocked.collectAsStateWithLifecycle()
 
     var showExitConfirmation by remember { mutableStateOf(false) }
     var showChirpyHop by rememberSaveable { mutableStateOf(false) }
@@ -325,6 +326,7 @@ fun FirmwareUpdateScreen(onNavigateUp: () -> Unit, viewModel: FirmwareUpdateView
         onNavigateUp = onNavigateUp,
         state = state,
         selectedReleaseType = selectedReleaseType,
+        showNightly = nightlyUnlocked,
         actions = actions,
         deviceHardware = deviceHardware,
         currentVersion = currentVersion,
@@ -386,6 +388,7 @@ private fun FirmwareUpdateScaffold(
     onNavigateUp: () -> Unit,
     state: FirmwareUpdateState,
     selectedReleaseType: FirmwareReleaseType,
+    showNightly: Boolean,
     actions: FirmwareUpdateActions,
     deviceHardware: DeviceHardware?,
     currentVersion: String?,
@@ -430,7 +433,7 @@ private fun FirmwareUpdateScaffold(
                         (state as? FirmwareUpdateState.Ready)?.isRecovery != true
                 AnimatedVisibility(visible = showReleaseSelector) {
                     Column {
-                        ReleaseTypeSelector(selectedReleaseType, actions.onReleaseTypeSelect)
+                        ReleaseTypeSelector(selectedReleaseType, showNightly, actions.onReleaseTypeSelect)
                         Spacer(Modifier.height(16.dp))
                     }
                 }
@@ -1340,15 +1343,15 @@ private fun BootloaderWarningCard(deviceHardware: DeviceHardware, onDismissForDe
 @Composable
 private fun ReleaseTypeSelector(
     selectedReleaseType: FirmwareReleaseType,
+    showNightly: Boolean,
     onReleaseTypeSelect: (FirmwareReleaseType) -> Unit,
 ) {
-    val types =
-        listOf(
-            FirmwareReleaseType.STABLE to Res.string.firmware_update_stable,
-            FirmwareReleaseType.ALPHA to Res.string.firmware_update_alpha,
-            FirmwareReleaseType.NIGHTLY to Res.string.firmware_update_nightly,
-            FirmwareReleaseType.LOCAL to Res.string.firmware_update_local_file,
-        )
+    val types = buildList {
+        add(FirmwareReleaseType.STABLE to Res.string.firmware_update_stable)
+        add(FirmwareReleaseType.ALPHA to Res.string.firmware_update_alpha)
+        if (showNightly) add(FirmwareReleaseType.NIGHTLY to Res.string.firmware_update_nightly)
+        add(FirmwareReleaseType.LOCAL to Res.string.firmware_update_local_file)
+    }
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
         types.forEachIndexed { index, (type, label) ->
             SegmentedButton(

@@ -42,6 +42,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
+import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.common.state.OperationLease
 import org.meshtastic.core.common.state.RadioOperation
 import org.meshtastic.core.common.state.RadioOperationLock
@@ -136,6 +137,7 @@ class FirmwareUpdateViewModel(
     private val firmwareRetriever: FirmwareRetriever,
     private val radioOperationLock: RadioOperationLock,
     private val applicationScope: ApplicationCoroutineScope,
+    private val hiddenFeaturesUnlock: HiddenFeaturesUnlock,
     private val analytics: PlatformAnalytics,
     private val nodeRestartTracker: NodeRestartTracker,
     private val bluetoothRepository: BluetoothRepository,
@@ -150,6 +152,8 @@ class FirmwareUpdateViewModel(
         field: MutableStateFlow<FirmwareUpdateState> = MutableStateFlow(FirmwareUpdateState.Idle)
 
     val connectionState = radioController.connectionState
+
+    val nightlyUnlocked: StateFlow<Boolean> = hiddenFeaturesUnlock.unlocked
 
     val chirpyHopBestScore: StateFlow<Int> = uiPrefs.chirpyHopBestScore
 
@@ -332,21 +336,11 @@ class FirmwareUpdateViewModel(
                     enterRecoveryModeOrError()
                     return@launch
                 }
-<<<<<<< ours
                 val deviceHardware = getDeviceHardware(ourNode)
-                _deviceHardware.value = deviceHardware
-                // A device the catalogue does not know has no online releases: it can only take the user's own file.
-                if (deviceHardware.isUnidentified) _selectedReleaseType.value = FirmwareReleaseType.LOCAL
-                _currentFirmwareVersion.value = ourNode.firmwareVersion
-||||||| base
-                val deviceHardware = getDeviceHardware(ourNode) ?: return@launch
-                _deviceHardware.value = deviceHardware
-                _currentFirmwareVersion.value = ourNode.firmwareVersion
-=======
-                val deviceHardware = getDeviceHardware(ourNode) ?: return@launch
                 this@FirmwareUpdateViewModel.deviceHardware.value = deviceHardware
+                // A device the catalogue does not know has no online releases: it can only take the user's own file.
+                if (deviceHardware.isUnidentified) selectedReleaseType.value = FirmwareReleaseType.LOCAL
                 currentFirmwareVersion.value = ourNode.firmwareVersion
->>>>>>> up
                 // Best-effort, once per check — not per release-flow emission below. A failed fetch, or one
                 // carrying no images at all, leaves the cache/seed untouched, so this never regresses the
                 // maintenance gate.
@@ -459,7 +453,6 @@ class FirmwareUpdateViewModel(
         // A model the catalogue lacks (self-built firmware on an unlisted board) is not a dead end: the placeholder
         // still lets the user re-flash the stranded device with their own file.
         val hardware =
-<<<<<<< ours
             safeCatching {
                 deviceHardwareRepository.getDeviceHardwareByModel(recovery.hwModel, recovery.pioEnv).getOrNull()
             }
@@ -469,25 +462,6 @@ class FirmwareUpdateViewModel(
                     hwModel = recovery.hwModel,
                     platformioTarget = recovery.pioEnv,
                 )
-||||||| base
-            deviceHardwareRepository.getDeviceHardwareByModel(recovery.hwModel, recovery.pioEnv).getOrElse {
-                clearDeviceMetadata()
-                _state.value =
-                    FirmwareUpdateState.Error(
-                        UiText.Resource(Res.string.firmware_update_unknown_hardware, recovery.hwModel),
-                    )
-                null
-            } ?: return
-=======
-            deviceHardwareRepository.getDeviceHardwareByModel(recovery.hwModel, recovery.pioEnv).getOrElse {
-                clearDeviceMetadata()
-                state.value =
-                    FirmwareUpdateState.Error(
-                        UiText.Resource(Res.string.firmware_update_unknown_hardware, recovery.hwModel),
-                    )
-                null
-            } ?: return
->>>>>>> up
 
         deviceHardware.value = hardware
         currentFirmwareVersion.value = null
@@ -495,6 +469,9 @@ class FirmwareUpdateViewModel(
             FirmwareReleaseType.valueOf(recovery.releaseType)
         }
             .getOrDefault(FirmwareReleaseType.STABLE)
+        if (type == FirmwareReleaseType.NIGHTLY) {
+            hiddenFeaturesUnlock.unlock()
+        }
         selectedReleaseType.value = type
 
         firmwareReleaseRepository.getReleaseFlow(type).collectLatest { release ->
@@ -699,22 +676,8 @@ class FirmwareUpdateViewModel(
      * @return True when a record was persisted.
      */
     private suspend fun maybeRecordRecovery(state: FirmwareUpdateState.Ready): Boolean {
-<<<<<<< ours
-        val type = _selectedReleaseType.value
-        val recoverable = state.updateMethod is FirmwareUpdateMethod.Ble && !state.deviceHardware.isEsp32Arc
-||||||| base
-        val type = _selectedReleaseType.value
-        val recoverable =
-            state.updateMethod is FirmwareUpdateMethod.Ble &&
-                !state.deviceHardware.isEsp32Arc &&
-                type != FirmwareReleaseType.LOCAL
-=======
         val type = selectedReleaseType.value
-        val recoverable =
-            state.updateMethod is FirmwareUpdateMethod.Ble &&
-                !state.deviceHardware.isEsp32Arc &&
-                type != FirmwareReleaseType.LOCAL
->>>>>>> up
+        val recoverable = state.updateMethod is FirmwareUpdateMethod.Ble && !state.deviceHardware.isEsp32Arc
         val fullAddress = radioPrefs.devAddr.value
         if (!recoverable || fullAddress == null) return false
         // An unlisted device may report no environment name; recovery then runs on the model number alone.
@@ -1300,20 +1263,12 @@ class FirmwareUpdateViewModel(
             }
     }
 
-<<<<<<< ours
     private fun startUpdateFromFile(
         uri: CommonUri,
         pendingArtifact: FirmwareArtifact? = null,
         fileName: String? = null,
     ) {
-        val currentState = _state.value as? FirmwareUpdateState.Ready ?: return
-||||||| base
-    private fun startUpdateFromFile(uri: CommonUri, pendingArtifact: FirmwareArtifact? = null) {
-        val currentState = _state.value as? FirmwareUpdateState.Ready ?: return
-=======
-    private fun startUpdateFromFile(uri: CommonUri, pendingArtifact: FirmwareArtifact? = null) {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
->>>>>>> up
         // Local-file installs never wipe; drop any opt-in left over from an earlier, failed attempt.
         pendingFactoryResetAfterUpdate = false
         bootloaderFault.value = null
@@ -1340,14 +1295,13 @@ class FirmwareUpdateViewModel(
                 // Owned before the handler runs, so a throw still cleans it up.
                 tempFirmwareFile = pendingArtifact
                 val updateArtifact =
-<<<<<<< ours
                     if (currentState.isRecovery) {
                         // Disconnected: there is no live connection to route by, so go straight to BLE DFU.
                         firmwareUpdateManager.recoverDfuDevice(
                             release = localRelease,
                             hardware = hardware,
                             address = currentState.address,
-                            updateState = { _state.value = it },
+                            updateState = { state.value = it },
                             firmwareUri = uri,
                         )
                     } else {
@@ -1355,27 +1309,10 @@ class FirmwareUpdateViewModel(
                             release = localRelease,
                             hardware = hardware,
                             address = currentState.address,
-                            updateState = { _state.value = it },
+                            updateState = { state.value = it },
                             firmwareUri = uri,
                         )
                     }
-||||||| base
-                    firmwareUpdateManager.startUpdate(
-                        release = FirmwareRelease(id = LOCAL_RELEASE_ID, zipUrl = "", releaseNotes = ""),
-                        hardware = currentState.deviceHardware,
-                        address = currentState.address,
-                        updateState = { _state.value = it },
-                        firmwareUri = uri,
-                    )
-=======
-                    firmwareUpdateManager.startUpdate(
-                        release = FirmwareRelease(id = LOCAL_RELEASE_ID, zipUrl = "", releaseNotes = ""),
-                        hardware = currentState.deviceHardware,
-                        address = currentState.address,
-                        updateState = { state.value = it },
-                        firmwareUri = uri,
-                    )
->>>>>>> up
                 val kept = updateArtifact?.takeIf { it.isTemporary } ?: pendingArtifact
                 // The handler made its own temp copy (e.g. ESP32 importFromUri), so the extracted bundle goes.
                 if (pendingArtifact != null && pendingArtifact != kept) {
@@ -1576,34 +1513,8 @@ class FirmwareUpdateViewModel(
         val hwModelInt = nodeInfo?.user?.hw_model?.value
         val target = ourNode.pioEnv
 
-<<<<<<< ours
         val known = hwModelInt?.let {
             safeCatching { deviceHardwareRepository.getDeviceHardwareByModel(it, target).getOrNull() }.getOrNull()
-||||||| base
-        return if (hwModelInt != null) {
-            deviceHardwareRepository.getDeviceHardwareByModel(hwModelInt, target).getOrElse {
-                clearDeviceMetadata()
-                _state.value =
-                    FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_unknown_hardware, hwModelInt))
-                null
-            }
-        } else {
-            clearDeviceMetadata()
-            _state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_node_info_missing))
-            null
-=======
-        return if (hwModelInt != null) {
-            deviceHardwareRepository.getDeviceHardwareByModel(hwModelInt, target).getOrElse {
-                clearDeviceMetadata()
-                state.value =
-                    FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_unknown_hardware, hwModelInt))
-                null
-            }
-        } else {
-            clearDeviceMetadata()
-            state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_node_info_missing))
-            null
->>>>>>> up
         }
         return known
             ?: DeviceHardware(
@@ -1618,8 +1529,8 @@ class FirmwareUpdateViewModel(
 
     /** Lets a self-built file be flashed under any name; unlisted devices are always in this mode. */
     fun setCustomFileMode(enabled: Boolean) {
-        val current = _state.value as? FirmwareUpdateState.Ready ?: return
-        _state.value = current.copy(customFile = enabled)
+        val current = state.value as? FirmwareUpdateState.Ready ?: return
+        state.value = current.copy(customFile = enabled)
     }
 
     private fun clearDeviceMetadata() {
