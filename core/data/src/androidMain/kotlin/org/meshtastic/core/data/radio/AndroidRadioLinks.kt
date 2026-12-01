@@ -31,13 +31,17 @@ import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.model.DeviceType
+import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.network.repository.NetworkRepository
 import org.meshtastic.core.network.repository.UsbRepository
 import org.meshtastic.core.network.transport.parseTcpRadioAddress
 import org.meshtastic.core.repository.RadioLink
 import org.meshtastic.core.repository.RadioLinks
+import org.meshtastic.core.repository.RadioTransportSource
+import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.core.repository.TransportDisconnectReason
 import org.meshtastic.sdk.MeshtasticException
+import org.meshtastic.sdk.RadioTransport
 import org.meshtastic.sdk.TransportIdentity
 import org.meshtastic.sdk.TransportSpec
 import org.meshtastic.sdk.transport.ble.BleResilience
@@ -46,7 +50,7 @@ import org.meshtastic.sdk.transport.serial.AndroidUsbSerialPorts
 import org.meshtastic.sdk.transport.tcp.TcpTransport
 
 /** Android's radio links: Bluetooth, TCP, WebSocket, USB serial and the demo radios. */
-@Single(binds = [RadioLinks::class])
+@Single(binds = [RadioLinks::class, RadioTransportSource::class])
 @Suppress("LongParameterList")
 class AndroidRadioLinks(
     private val application: Application,
@@ -56,7 +60,8 @@ class AndroidRadioLinks(
     hiddenFeaturesUnlock: HiddenFeaturesUnlock,
     bluetoothRepository: BluetoothRepository,
     pipeline: RadioSessionPipeline,
-) : BaseRadioLinks(bluetoothRepository, pipeline) {
+    shared: Lazy<SharedRadioTransports>,
+) : BaseRadioLinks(bluetoothRepository, pipeline, shared) {
 
     override val supportedDeviceTypes: List<DeviceType> = listOf(DeviceType.BLE, DeviceType.TCP, DeviceType.USB)
 
@@ -81,54 +86,59 @@ class AndroidRadioLinks(
 
     override val isSerialSupported: Boolean = usbRepository.isSupported
 
-    override fun openBle(address: String, scope: CoroutineScope): RadioLink {
-        val transport =
-            BleTransport(
-                address = address.uppercase(),
-                resilience =
-                BleResilience(
-                    bondFirst = true,
-                    autoConnectFallback = true,
-                    refreshStaleGattCache = true,
-                    refreshGattCacheAfterFailures = GATT_REFRESH_AFTER_FAILURES,
-                ),
-            )
-        return pipeline.link(
-            identity = transport.identity,
+    private var gattRefresh: (() -> Unit)? = null
+
+    override fun createTransport(address: String): RadioTransport? {
+        val rest = address.drop(1)
+        return when {
+            address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") ->
+                BleTransport(
+                    address = rest.uppercase(),
+                    resilience =
+                    BleResilience(
+                        bondFirst = true,
+                        autoConnectFallback = true,
+                        refreshStaleGattCache = true,
+                        refreshGattCacheAfterFailures = GATT_REFRESH_AFTER_FAILURES,
+                    ),
+                )
+
+            address.startsWith(InterfaceId.TCP.id) -> {
+                val (host, port) = parseTcpRadioAddress(rest)
+                TcpTransport(host, port)
+            }
+
+            address.startsWith(InterfaceId.SERIAL.id) ->
+                DeferredRadioTransport(TransportIdentity.of(TransportSpec.SerialAndroid(rest))) {
+                    AndroidUsbSerialPorts.open(application, awaitUsbDevice(rest))
+                }
+
+            else -> super.createTransport(address)
+        }
+    }
+
+    override fun openBle(address: String, scope: CoroutineScope): RadioLink? {
+        gattRefresh = (transportFor(address) as? BleTransport)?.let { it::refreshGattCacheOnNextConnect }
+        return sharedLink(
+            address,
+            scope,
             ble = true,
-            scope = scope,
-            provider = { _, _ ->
-                awaitBluetooth()
-                transport
-            },
-            gattCache = transport::refreshGattCacheOnNextConnect,
-            close = transport::shutdown,
+            prepare = { awaitBluetooth() },
+            gattCache = { gattRefresh?.invoke() },
         )
     }
 
-    override fun openTcp(rest: String, scope: CoroutineScope): RadioLink {
-        val (host, port) = parseTcpRadioAddress(rest)
-        val transport = TcpTransport(host, port)
-        return pipeline.link(
-            identity = transport.identity,
-            ble = false,
-            scope = scope,
-            provider = { attempt, _ ->
-                // A retry waits for a network, which the network observer then hurries along.
-                if (attempt > 0) networkRepository.networkAvailable.first { it }
-                transport
-            },
-        )
-    }
+    override fun openTcp(address: String, scope: CoroutineScope): RadioLink? = sharedLink(
+        address,
+        scope,
+        ble = false,
+        // A retry waits for a network, which the network observer then hurries along.
+        prepare = { attempt -> if (attempt > 0) networkRepository.networkAvailable.first { it } },
+    )
 
     /** A USB radio re-enumerates when it reboots, so every attempt opens the port afresh. */
-    override fun openSerial(rest: String, scope: CoroutineScope): RadioLink = pipeline.link(
-        identity = TransportIdentity.of(TransportSpec.SerialAndroid(rest)),
-        ble = false,
-        scope = scope,
-        provider = { _, _ -> AndroidUsbSerialPorts.open(application, awaitUsbDevice(rest)) },
-        failureReason = ::usbFailureReason,
-    )
+    override fun openSerial(address: String, scope: CoroutineScope): RadioLink? =
+        sharedLink(address, scope, ble = false, failureReason = ::usbFailureReason)
 
     private val usbPermission = UsbPermissionWait()
 

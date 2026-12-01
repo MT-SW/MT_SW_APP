@@ -77,6 +77,9 @@ interface RadioLink {
     /** What [cause] means for this kind of link in terms the user can act on, or null when it has no such reading. */
     fun failureReason(cause: MeshtasticException): TransportDisconnectReason? = null
 
+    /** Call before [disconnect] when another device takes over: this one stays connected for the background. */
+    fun handOverOnDisconnect() = Unit
+
     /** Releases what the link's transports hold, after the client has disconnected. */
     fun close() = Unit
 }

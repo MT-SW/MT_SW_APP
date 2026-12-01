@@ -30,8 +30,6 @@ import okio.FileSystem
 import okio.Path.Companion.toPath
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
-import org.meshtastic.core.ble.BleConnectionFactory
-import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.data.datasource.BundledAssetReader
 import org.meshtastic.core.di.CoroutineDispatchers
@@ -48,7 +46,10 @@ import org.meshtastic.core.repository.NotificationManager
 import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.RadioController
-import org.meshtastic.core.repository.RadioTransportFactory
+import org.meshtastic.core.data.radio.RadioSessionPipeline
+import org.meshtastic.core.repository.RadioLinks
+import org.meshtastic.core.repository.RadioTransportSource
+import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.ServiceStateWriter
 import org.meshtastic.core.repository.TracerouteResponseProvider
@@ -56,7 +57,7 @@ import org.meshtastic.core.service.ServiceRepositoryImpl
 import org.meshtastic.ios.notification.IosMeshNotificationManager
 import org.meshtastic.ios.notification.IosNotificationManager
 import org.meshtastic.ios.radio.IosMessageQueue
-import org.meshtastic.ios.radio.IosRadioTransportFactory
+import org.meshtastic.ios.radio.IosRadioLinks
 import platform.Foundation.NSBundle
 
 /** Radio, network, notifications and message queue for iPhone. */
@@ -74,18 +75,12 @@ class IosRuntimeModule {
     )
     fun serviceRepository(): ServiceRepository = ServiceRepositoryImpl()
 
-    @Single
-    fun radioTransportFactory(
-        dispatchers: CoroutineDispatchers,
-        scanner: BleScanner,
+    @Single(binds = [RadioLinks::class, RadioTransportSource::class])
+    fun radioLinks(
         bluetoothRepository: BluetoothRepository,
-        connectionFactory: BleConnectionFactory,
-    ): RadioTransportFactory = IosRadioTransportFactory(
-        dispatchers = dispatchers,
-        scanner = scanner,
-        bluetoothRepository = bluetoothRepository,
-        connectionFactory = connectionFactory,
-    )
+        pipeline: RadioSessionPipeline,
+        shared: Lazy<SharedRadioTransports>,
+    ): IosRadioLinks = IosRadioLinks(bluetoothRepository, pipeline, shared)
 
     @Single
     fun notificationManager(prefs: NotificationPrefs, tracker: ActiveConversationTracker): NotificationManager =

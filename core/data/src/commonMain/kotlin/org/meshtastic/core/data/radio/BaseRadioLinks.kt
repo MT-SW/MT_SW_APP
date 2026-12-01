@@ -27,6 +27,11 @@ import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.util.normalizeWebSocketUrl
 import org.meshtastic.core.repository.RadioLink
 import org.meshtastic.core.repository.RadioLinks
+import org.meshtastic.core.repository.RadioTransportSource
+import org.meshtastic.core.repository.SharedRadioTransports
+import org.meshtastic.core.repository.TransportDisconnectReason
+import org.meshtastic.sdk.MeshtasticException
+import org.meshtastic.sdk.RadioTransport
 import org.meshtastic.sdk.TransportIdentity
 import org.meshtastic.sdk.transport.websocket.WebSocketTransport
 
@@ -34,7 +39,54 @@ import org.meshtastic.sdk.transport.websocket.WebSocketTransport
 abstract class BaseRadioLinks(
     private val bluetoothRepository: BluetoothRepository,
     protected val pipeline: RadioSessionPipeline,
-) : RadioLinks {
+    /** Lazy: the pool of connections itself asks this class for the transports. */
+    private val shared: Lazy<SharedRadioTransports>,
+) : RadioLinks,
+    RadioTransportSource {
+
+    /** One transport per saved address, kept so its Bluetooth recovery state survives reconnects. */
+    private val transports = mutableMapOf<String, RadioTransport>()
+
+    /** Builds a new platform transport for [address], or null when this platform cannot open it. */
+    protected open fun createTransport(address: String): RadioTransport? {
+        val rest = address.drop(1)
+        return if (address.startsWith(InterfaceId.WEBSOCKET.id)) {
+            WebSocketTransport(normalizeWebSocketUrl(rest) ?: rest)
+        } else {
+            null
+        }
+    }
+
+    override fun transportFor(address: String): RadioTransport? {
+        if (!isAddressValid(address)) return null
+        return transports[address] ?: createTransport(address)?.also { transports[address] = it }
+    }
+
+    /** A link over the one shared connection of [address]. [prepare] waits for what the connection needs. */
+    protected fun sharedLink(
+        address: String,
+        scope: CoroutineScope,
+        ble: Boolean,
+        prepare: suspend (attempt: Int) -> Unit = {},
+        gattCache: GattCacheRefresh? = null,
+        failureReason: (MeshtasticException) -> TransportDisconnectReason? = { null },
+    ): RadioLink? {
+        val raw = transportFor(address) ?: return null
+        val foreground = shared.value.foreground(address, raw.identity)
+        return pipeline.link(
+            identity = raw.identity,
+            ble = ble,
+            scope = scope,
+            provider = { attempt, _ ->
+                prepare(attempt)
+                foreground
+            },
+            gattCache = gattCache,
+            failureReason = failureReason,
+            handOver = foreground::handOverOnDisconnect,
+        )
+    }
+
 
     init {
         if (!bluetoothRepository.isSupported) Logger.w { "No Bluetooth LE on this hardware; BLE addresses are refused" }
@@ -79,43 +131,43 @@ abstract class BaseRadioLinks(
     override fun open(address: String, scope: CoroutineScope): RadioLink? {
         val rest = address.drop(1)
         return when {
-            address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") -> openBle(rest, scope)
+            address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") -> openBle(address, scope)
 
-            // Normalizing here also gives a saved or linked bare `ws://host` firmware's path.
-            address.startsWith(InterfaceId.WEBSOCKET.id) -> openWebSocket(normalizeWebSocketUrl(rest) ?: rest, scope)
+            address.startsWith(InterfaceId.WEBSOCKET.id) -> openWebSocket(address, scope)
 
             else ->
                 when (address.firstOrNull()?.let(InterfaceId::forIdChar)) {
                     InterfaceId.MOCK -> openMock(rest, scope)
                     InterfaceId.REPLAY -> openReplay(rest, scope)
-                    InterfaceId.TCP -> openTcp(rest, scope)
-                    InterfaceId.SERIAL -> openSerial(rest, scope)
+                    InterfaceId.TCP -> openTcp(address, scope)
+                    InterfaceId.SERIAL -> openSerial(address, scope)
                     else -> null
                 }
         }
     }
 
-    /** Opens a Bluetooth link for a saved address with its interface prefix removed. */
-    protected abstract fun openBle(address: String, scope: CoroutineScope): RadioLink?
+    /** Opens a Bluetooth link for a saved address. */
+    protected open fun openBle(address: String, scope: CoroutineScope): RadioLink? =
+        sharedLink(address, scope, ble = true, prepare = { awaitBluetooth() })
 
     /** The page a browser build runs in, which shapes WebSocket failure messages; null off the web. */
     internal open val browserPage: BrowserPage? = null
 
-    /** Opens a WebSocket link for a normalized radio URL; one transport keeps the SDK's state across attempts. */
-    protected open fun openWebSocket(url: String, scope: CoroutineScope): RadioLink? {
-        val transport = WebSocketTransport(url)
-        return pipeline.link(
-            identity = transport.identity,
+    private fun openWebSocket(address: String, scope: CoroutineScope): RadioLink? {
+        val rest = address.drop(1)
+        // Normalizing here also gives a saved or linked bare `ws://host` firmware's path.
+        val url = normalizeWebSocketUrl(rest) ?: rest
+        return sharedLink(
+            address,
+            scope,
             ble = false,
-            scope = scope,
-            provider = { _, _ -> transport },
             failureReason = { webSocketFailureReason(it, url, browserPage) },
         )
     }
 
-    protected open fun openTcp(rest: String, scope: CoroutineScope): RadioLink? = null
+    protected open fun openTcp(address: String, scope: CoroutineScope): RadioLink? = null
 
-    protected open fun openSerial(rest: String, scope: CoroutineScope): RadioLink? = null
+    protected open fun openSerial(address: String, scope: CoroutineScope): RadioLink? = null
 
     /** A virtual radio, fresh for every attempt. */
     protected fun openMock(rest: String, scope: CoroutineScope): RadioLink = pipeline.link(

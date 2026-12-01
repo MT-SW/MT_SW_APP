@@ -29,18 +29,21 @@ import org.meshtastic.core.network.serial.WebSerialPortRegistry
 import org.meshtastic.core.network.serial.WebSerialTransport
 import org.meshtastic.core.repository.RadioLink
 import org.meshtastic.core.repository.RadioLinks
+import org.meshtastic.core.repository.RadioTransportSource
+import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.sdk.TransportIdentity
 import org.meshtastic.sdk.TransportSpec
 import org.meshtastic.sdk.transport.ble.BleTransport
 
 /** The browser's radio links: Web Bluetooth and Web Serial devices the user granted, and the WebSocket link. */
-@Single(binds = [RadioLinks::class])
+@Single(binds = [RadioLinks::class, RadioTransportSource::class])
 class WebRadioLinks(
     private val scanner: WebBleScanner,
     private val serialPorts: WebSerialPortRegistry,
     bluetoothRepository: BluetoothRepository,
     pipeline: RadioSessionPipeline,
-) : BaseRadioLinks(bluetoothRepository, pipeline) {
+    shared: Lazy<SharedRadioTransports>,
+) : BaseRadioLinks(bluetoothRepository, pipeline, shared) {
 
     // Network is the WebSocket phone link alone: raw TCP never reaches a browser.
     override val supportedDeviceTypes: List<DeviceType> = listOf(DeviceType.BLE, DeviceType.TCP, DeviceType.USB)
@@ -58,30 +61,35 @@ class WebRadioLinks(
     override val isReplayTransportAvailable: Boolean = false
 
     /** The granted device is resolved on the first attempt and reused after it. */
+    /** The browser keeps one tab's connection, so Bluetooth and serial are not shared with a background collector. */
     override fun openBle(address: String, scope: CoroutineScope): RadioLink {
+        val device = address.drop(1)
         val transport = atomic<BleTransport?>(null)
         return pipeline.link(
-            identity = TransportIdentity.of(TransportSpec.Ble(address)),
+            identity = TransportIdentity.of(TransportSpec.Ble(device)),
             ble = true,
             scope = scope,
             provider = { _, _ ->
                 transport.value
                     ?: run {
                         val peripheral =
-                            checkNotNull(scanner.grantedPeripheral(address)) {
+                            checkNotNull(scanner.grantedPeripheral(device)) {
                                 "Web Bluetooth device is no longer granted"
                             }
-                        BleTransport(peripheral, address, scope.coroutineContext).also { transport.value = it }
+                        BleTransport(peripheral, device, scope.coroutineContext).also { transport.value = it }
                     }
             },
             close = { transport.value?.shutdown() },
         )
     }
 
-    override fun openSerial(rest: String, scope: CoroutineScope): RadioLink = pipeline.link(
-        identity = TransportIdentity("serial-web:$rest"),
-        ble = false,
-        scope = scope,
-        provider = { _, _ -> WebSerialTransport(rest, serialPorts) },
-    )
+    override fun openSerial(address: String, scope: CoroutineScope): RadioLink {
+        val port = address.drop(1)
+        return pipeline.link(
+            identity = TransportIdentity("serial-web:$port"),
+            ble = false,
+            scope = scope,
+            provider = { _, _ -> WebSerialTransport(port, serialPorts) },
+        )
+    }
 }

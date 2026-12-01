@@ -17,6 +17,7 @@
 package org.meshtastic.core.repository
 
 import org.meshtastic.sdk.RadioTransport
+import org.meshtastic.sdk.TransportIdentity
 
 /**
  * Builds the bare SDK transport of a saved device address. The connection pool owns what this returns, so one device
@@ -25,4 +26,15 @@ import org.meshtastic.sdk.RadioTransport
 fun interface RadioTransportSource {
     /** A new, not yet connected transport for [address], or null when this platform cannot open it. */
     fun transportFor(address: String): RadioTransport?
+}
+
+/** The one connection per device: what the app view uses instead of a transport of its own. */
+interface SharedRadioTransports {
+    fun foreground(address: String, identity: TransportIdentity): SharedForegroundTransport
+}
+
+/** The app view's side of a shared connection. */
+interface SharedForegroundTransport : RadioTransport {
+    /** Call before disconnecting for a switch of device: the connection then stays open for the background. */
+    fun handOverOnDisconnect()
 }

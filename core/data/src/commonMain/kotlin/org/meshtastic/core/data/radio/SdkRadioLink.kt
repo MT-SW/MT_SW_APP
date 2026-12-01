@@ -82,6 +82,7 @@ class RadioSessionPipeline(
         gattCache: GattCacheRefresh? = null,
         failureReason: (MeshtasticException) -> TransportDisconnectReason? = { null },
         close: () -> Unit = {},
+        handOver: () -> Unit = {},
     ): RadioLink {
         val client =
             RadioClient.Builder()
@@ -93,7 +94,7 @@ class RadioSessionPipeline(
                 .sendAckTimeout(PacketHandlerImpl.SEND_ACK_TIMEOUT)
                 .autoReconnect(radioReconnectConfig(ble))
                 .build()
-        return SdkRadioLink(client, this, gattCache, failureReason, close)
+        return SdkRadioLink(client, this, gattCache, failureReason, close, handOver)
     }
 
     internal val sessionProjection: RadioSessionProjection
@@ -118,7 +119,10 @@ internal class SdkRadioLink(
     private val gattCache: GattCacheRefresh?,
     private val reasonOf: (MeshtasticException) -> TransportDisconnectReason?,
     private val onClose: () -> Unit,
+    private val handOver: () -> Unit = {},
 ) : RadioLink {
+
+    override fun handOverOnDisconnect() = handOver()
 
     private data class Slot(val sdkId: Long, val context: RadioSessionContext)
 

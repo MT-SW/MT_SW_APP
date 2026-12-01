@@ -40,6 +40,8 @@ import okio.ByteString.Companion.toByteString
 import org.koin.core.annotation.Single
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.RadioTransportSource
+import org.meshtastic.core.repository.SharedForegroundTransport
+import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.proto.ToRadio
 import org.meshtastic.sdk.Frame
 import org.meshtastic.sdk.RadioTransport
@@ -68,11 +70,11 @@ interface PooledRadioListener {
  * reconnects by itself: a lost connection is reported, and whoever wants the device attaches again.
  */
 @Suppress("TooManyFunctions")
-@Single
+@Single(binds = [RadioTransportPool::class, SharedRadioTransports::class])
 class RadioTransportPool(
     private val source: RadioTransportSource,
     private val dispatchers: CoroutineDispatchers,
-) {
+) : SharedRadioTransports {
     /** How long a just-closed device waits before it is opened again; tests set it to 0 (their clock is virtual). */
     internal var reopenGapMs: Long = REOPEN_GAP_MS
 
@@ -281,9 +283,10 @@ class RadioTransportPool(
     }
 
     /** What the app view hands to the SDK client instead of the raw transport of [address]. */
-    fun foreground(address: String, identity: TransportIdentity): Foreground = Foreground(address, identity)
+    override fun foreground(address: String, identity: TransportIdentity): Foreground = Foreground(address, identity)
 
-    inner class Foreground(private val address: String, override val identity: TransportIdentity) : RadioTransport {
+    inner class Foreground(private val address: String, override val identity: TransportIdentity) :
+        SharedForegroundTransport {
         internal var frames = Channel<Frame>(Channel.UNLIMITED)
         private val status = MutableStateFlow<TransportState>(TransportState.Disconnected)
         override val state: StateFlow<TransportState> = status
@@ -293,7 +296,7 @@ class RadioTransportPool(
          * Call before disconnecting for a switch of device: the next [disconnect] then leaves the connection open for
          * the background collector, and the goodbye the client sends is not passed to the radio.
          */
-        fun handOverOnDisconnect() {
+        override fun handOverOnDisconnect() {
             keepForBackground = true
         }
 
