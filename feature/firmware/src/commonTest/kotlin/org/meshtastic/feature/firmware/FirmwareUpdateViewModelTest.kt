@@ -43,10 +43,8 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
-import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.common.state.RadioOperationLock
 import org.meshtastic.core.datastore.model.PendingFirmwareRecovery
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
@@ -75,6 +73,7 @@ import org.meshtastic.core.testing.TestDataFactory
 import org.meshtastic.feature.firmware.ota.dfu.DfuException
 import org.meshtastic.feature.firmware.ota.dfu.toErrorState
 import org.meshtastic.proto.DeviceMetadata
+import org.meshtastic.sdk.ConnectionState
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -157,8 +156,6 @@ class FirmwareUpdateViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private val hiddenFeaturesUnlock = HiddenFeaturesUnlock()
-
     private fun createViewModel() = FirmwareUpdateViewModel(
         firmwareReleaseRepository,
         deviceHardwareRepository,
@@ -174,7 +171,6 @@ class FirmwareUpdateViewModelTest {
         firmwareRetriever,
         RadioOperationLock(),
         TestApplicationCoroutineScope(testDispatcher),
-        hiddenFeaturesUnlock,
         analytics,
         NodeRestartTracker(TestApplicationCoroutineScope(testDispatcher)),
         bluetoothRepository,
@@ -1140,9 +1136,7 @@ class FirmwareUpdateViewModelTest {
     }
 
     @Test
-    fun `nightly recovery record re-asserts the hidden-features unlock`() = runTest {
-        // A NIGHTLY record can only have been written while unlocked; recovery after a process restart
-        // (unlock re-locked) must restore the unlock so the nightly channel is visible and re-fetchable.
+    fun `nightly recovery record resumes on the nightly channel`() = runTest {
         every { radioPrefs.devAddr } returns MutableStateFlow(null)
         every { firmwareReleaseRepository.nightlyRelease } returns
             flowOf(FirmwareRelease(id = "v2.8.0.f52e2ea", title = "2.8.0 nightly", zipUrl = ""))
@@ -1157,7 +1151,6 @@ class FirmwareUpdateViewModelTest {
                 ),
             )
 
-        assertEquals(false, hiddenFeaturesUnlock.unlocked.value)
         viewModel = createViewModel()
         advanceUntilIdle()
 
@@ -1165,7 +1158,6 @@ class FirmwareUpdateViewModelTest {
         assertIs<FirmwareUpdateState.Ready>(state)
         assertTrue(state.isRecovery, "Expected recovery Ready but was $state")
         assertEquals(FirmwareReleaseType.NIGHTLY, viewModel.selectedReleaseType.value)
-        assertTrue(hiddenFeaturesUnlock.unlocked.value, "Nightly recovery must re-assert the unlock")
     }
 
     @Test

@@ -29,8 +29,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 /** Use case for cleaning up nodes from the database. */
 @Single
-open class CleanNodeDatabaseUseCase
-constructor(
+open class CleanNodeDatabaseUseCase(
     private val nodeRepository: NodeRepository,
     private val radioController: RadioController,
 ) {
@@ -88,6 +87,7 @@ constructor(
         if (nodeNums.isEmpty()) return
 
         nodeRepository.deleteNodes(nodeNums)
+<<<<<<< ours
         // The radio has to be told too, otherwise every node comes back from its own database on the next connect.
         // Run to the end even if the screen is closed meanwhile, and pace the commands: a Bluetooth link only accepts
         // a few queued writes at a time, so a burst of hundreds of removals would otherwise be mostly dropped.
@@ -99,6 +99,14 @@ constructor(
                 delay(REMOVE_PACING)
             }
         }
+||||||| base
+        for (nodeNum in nodeNums) {
+            val packetId = radioController.generatePacketId()
+            radioController.removeByNodenum(packetId, nodeNum)
+        }
+=======
+        for (nodeNum in nodeNums) radioController.removeByNodenum(nodeNum)
+>>>>>>> up
     }
 
     private companion object {

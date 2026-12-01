@@ -250,6 +250,7 @@
     <string name="connected_sleeping">Mit Funkgerät verbunden, aber es ist im Schlafmodus</string>
     <string name="connecting">Wird verbunden</string>
     <!-- CONNECTION -->
+    <string name="connection_failed">Verbindung fehlgeschlagen</string>
     <string name="connection_status">Aktuelle Verbindungen:</string>
     <string name="connections">Verbindung</string>
     <string name="contrast">Kontrast</string>
@@ -466,6 +467,8 @@
     <string name="download">Herunterladen</string>
     <string name="duplicated_public_key_title">Doppelter öffentlicher Schlüssel erkannt</string>
     <!-- DURATION -->
+    <string name="duration_value_label_milliseconds">Millisekunden</string>
+    <string name="duration_value_label_seconds">Sekunden</string>
     <string name="dynamic">Dynamisch</string>
     <string name="easily_set_up_private_mesh_networks">Leicht einzurichtende, private Netznetze für sichere und zuverlässige Kommunikation in entlegenen Gebieten.</string>
     <string name="edit">Bearbeiten</string>

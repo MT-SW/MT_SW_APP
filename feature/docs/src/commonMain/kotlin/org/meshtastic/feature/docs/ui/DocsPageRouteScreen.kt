@@ -113,6 +113,8 @@ fun DocsPageRouteScreen(
     pageId: String,
     content: DocPageContent?,
     isLoading: Boolean,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
     translationSource: TranslationSource = TranslationSource.UNTRANSLATED,
     isNonEnglish: Boolean = false,
     isAiSupported: Boolean = false,
@@ -124,9 +126,7 @@ fun DocsPageRouteScreen(
     onChirpyDraftChange: (String) -> Unit = {},
     onChirpySubmit: () -> Unit = {},
     onChirpyNavigateToPage: (String) -> Unit = {},
-    onBack: () -> Unit,
     onNavigateToPage: (String) -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
     FloatingBarUnderlap()
     Scaffold(

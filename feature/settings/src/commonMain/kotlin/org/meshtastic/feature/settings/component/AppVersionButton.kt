@@ -94,7 +94,13 @@ internal fun AppVersionButton(
     }
 }
 
+<<<<<<< ours
 /** The version row, followed by Chirpy Hop, which is visible to everyone. */
+||||||| base
+/** The version row, followed by Chirpy Hop once the version row's taps have unlocked hidden features. */
+=======
+/** The version row, followed by Chirpy Hop wherever the firmware feature ships. */
+>>>>>>> up
 @Composable
 internal fun AppVersionRows(
     hiddenFeaturesUnlocked: Boolean,

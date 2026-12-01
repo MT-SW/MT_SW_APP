@@ -30,7 +30,6 @@ kotlin {
             implementation(projects.core.repository)
             implementation(projects.core.model)
             implementation(projects.core.common)
-            implementation(projects.core.resources)
 
             implementation(libs.kermit)
             implementation(libs.okio)

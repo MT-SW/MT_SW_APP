@@ -22,9 +22,6 @@ import kotlinx.serialization.json.Json
 import okio.source
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
-import org.meshtastic.core.ble.BleConnectionFactory
-import org.meshtastic.core.ble.BleScanner
-import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.data.datasource.BundledAssetReader
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.network.installApiDefaults
@@ -39,7 +36,6 @@ import org.meshtastic.core.repository.NotificationManager
 import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.RadioController
-import org.meshtastic.core.repository.RadioTransportFactory
 import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.ServiceStateWriter
 import org.meshtastic.core.repository.TracerouteResponseProvider
@@ -53,7 +49,6 @@ import org.meshtastic.desktop.notification.LinuxNotificationSender
 import org.meshtastic.desktop.notification.MacOSNotificationSender
 import org.meshtastic.desktop.notification.NativeNotificationSender
 import org.meshtastic.desktop.notification.WindowsNotificationSender
-import org.meshtastic.desktop.radio.DesktopRadioTransportFactory
 
 /**
  * Desktop runtime wiring: the radio stack, notifications and networking the JVM host owns.
@@ -74,19 +69,6 @@ class DesktopRuntimeModule {
         ],
     )
     fun serviceRepository(): ServiceRepository = ServiceRepositoryImpl()
-
-    @Single
-    fun radioTransportFactory(
-        dispatchers: CoroutineDispatchers,
-        scanner: BleScanner,
-        bluetoothRepository: BluetoothRepository,
-        connectionFactory: BleConnectionFactory,
-    ): RadioTransportFactory = DesktopRadioTransportFactory(
-        dispatchers = dispatchers,
-        scanner = scanner,
-        bluetoothRepository = bluetoothRepository,
-        connectionFactory = connectionFactory,
-    )
 
     /**
      * Only the Linux sender holds a native handle; the others are stateless. `Main.kt` closes it explicitly during

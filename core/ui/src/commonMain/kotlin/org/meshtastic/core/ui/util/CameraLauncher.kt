@@ -18,11 +18,23 @@
 
 package org.meshtastic.core.ui.util
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 
+<<<<<<< ours
 /**
  * MT_SW: takes a picture with the camera and hands its bytes over, like [rememberImagePickerLauncher] does for a
  * picture from the gallery. Returns null where the platform has no camera to take a picture with (desktop), so the
  * button is not shown there.
  */
 @Composable expect fun rememberCameraLauncher(onPhotoTaken: (bytes: ByteArray, mimeType: String) -> Unit): (() -> Unit)?
+||||||| base
+/** Draggable vertical scrollbar pinned to the end edge of the enclosing [BoxScope]; drawn on desktop and web. */
+@Composable expect fun BoxScope.ListScrollbar(state: LazyListState, modifier: Modifier = Modifier)
+=======
+/** Draggable vertical scrollbar pinned to the end edge of the enclosing [BoxScope]; drawn on desktop and web. */
+@Composable expect fun BoxScope.ListScrollbar(state: LazyListState, modifier: Modifier = Modifier)
+
+/** [ListScrollbar] for a `verticalScroll` column. */
+@Composable expect fun BoxScope.ListScrollbar(state: ScrollState, modifier: Modifier = Modifier)
+>>>>>>> up

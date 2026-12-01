@@ -73,17 +73,18 @@ import org.meshtastic.feature.settings.radio.RadioConfigViewModel
 import org.meshtastic.feature.settings.radio.RebootBehavior
 import org.meshtastic.feature.settings.search.SettingsSearchCatalog
 import org.meshtastic.feature.settings.settingsPlatform
-import org.meshtastic.feature.settings.util.FixedUpdateIntervals
 import org.meshtastic.feature.settings.util.IntervalConfiguration
 import org.meshtastic.feature.settings.util.MIN_BROADCAST_INTERVAL_SECS
 import org.meshtastic.feature.settings.util.fieldTitle
 import org.meshtastic.feature.settings.util.intervals
 import org.meshtastic.feature.settings.util.offeredOn
-import org.meshtastic.feature.settings.util.toDisplayString
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.FieldMetadata
 import org.meshtastic.proto.broadcast_smart_minimum_distance
+import org.meshtastic.proto.broadcast_smart_minimum_interval_secs
 import org.meshtastic.proto.gps_en_gpio
+import org.meshtastic.proto.gps_update_interval
+import org.meshtastic.proto.position_broadcast_secs
 import org.meshtastic.proto.rx_gpio
 import org.meshtastic.proto.tx_gpio
 
@@ -128,37 +129,7 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
             time = 1, // ignore time for fixed_position
         )
     val positionConfig = state.radioConfig.position ?: Config.PositionConfig.Builder().build()
-    val sanitizedPositionConfig =
-        remember(positionConfig) {
-            val positionItems = IntervalConfiguration.POSITION.allowedIntervals
-            val smartBroadcastItems = IntervalConfiguration.SMART_BROADCAST_MINIMUM.allowedIntervals
-            var updated = positionConfig
-            if (FixedUpdateIntervals.fromValue(updated.position_broadcast_secs.toLong()) == null) {
-                updated =
-                    updated
-                        .newBuilder()
-                        .also { wb -> wb.position_broadcast_secs = positionItems.first().value.toInt() }
-                        .build()
-            }
-            if (FixedUpdateIntervals.fromValue(updated.broadcast_smart_minimum_interval_secs.toLong()) == null) {
-                updated =
-                    updated
-                        .newBuilder()
-                        .also { wb ->
-                            wb.broadcast_smart_minimum_interval_secs = smartBroadcastItems.first().value.toInt()
-                        }
-                        .build()
-            }
-            if (FixedUpdateIntervals.fromValue(updated.gps_update_interval.toLong()) == null) {
-                updated =
-                    updated
-                        .newBuilder()
-                        .also { wb -> wb.gps_update_interval = positionItems.first().value.toInt() }
-                        .build()
-            }
-            updated
-        }
-    val formState = rememberConfigState(initialValue = sanitizedPositionConfig)
+    val formState = rememberConfigState(initialValue = positionConfig)
     // Position is not Bundle-storable, so persist it through a custom Saver of its primitive fields.
     var locationInput by
         rememberSaveable(currentPosition, stateSaver = PositionStateSaver) { mutableStateOf(currentPosition) }
@@ -202,6 +173,7 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
             )
         fieldItem(cards.removeFirst()) {
             TitledCard(title = stringResource(Res.string.position_packet)) {
+<<<<<<< ours
                 val unlocked by koinInject<HiddenFeaturesUnlock>().unlocked.collectAsStateWithLifecycle()
                 val items =
                     IntervalConfiguration.POSITION_BROADCAST.intervals(
@@ -210,20 +182,22 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                         formState.value.position_broadcast_secs.toLong(),
                     )
                 DropDownPreference(
+||||||| base
+                val items = remember { IntervalConfiguration.POSITION_BROADCAST.allowedIntervals }
+                DropDownPreference(
+=======
+                IntervalPreference(
+>>>>>>> up
                     title = stringResource(Res.string.schema_position_position_broadcast_secs),
                     modifier = Modifier.settingsField(Res.string.schema_position_position_broadcast_secs),
                     summary = stringResource(Res.string.schema_position_position_broadcast_secs_description),
                     enabled = state.connected,
-                    items = items.map { it to it.toDisplayString() },
-                    selectedItem =
-                    FixedUpdateIntervals.fromValue(formState.value.position_broadcast_secs.toLong())
-                        ?: items.first(),
-                    onItemSelected = {
+                    configuration = IntervalConfiguration.POSITION_BROADCAST,
+                    metadata = Config.PositionConfig.position_broadcast_secs,
+                    selectedValue = formState.value.position_broadcast_secs,
+                    onValueSelect = {
                         formState.value =
-                            formState.value
-                                .newBuilder()
-                                .also { wb -> wb.position_broadcast_secs = it.value.toInt() }
-                                .build()
+                            formState.value.newBuilder().also { wb -> wb.position_broadcast_secs = it }.build()
                     },
                 )
                 HorizontalDivider()
@@ -240,8 +214,7 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                 )
                 if (formState.value.position_broadcast_smart_enabled) {
                     HorizontalDivider()
-                    val smartItems = remember { IntervalConfiguration.SMART_BROADCAST_MINIMUM.allowedIntervals }
-                    DropDownPreference(
+                    IntervalPreference(
                         title = stringResource(Res.string.schema_position_broadcast_smart_minimum_interval_secs),
                         modifier =
                         Modifier.settingsField(Res.string.schema_position_broadcast_smart_minimum_interval_secs),
@@ -250,16 +223,14 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                             Res.string.schema_position_broadcast_smart_minimum_interval_secs_description,
                         ),
                         enabled = state.connected,
-                        items = smartItems.map { it to it.toDisplayString() },
-                        selectedItem =
-                        FixedUpdateIntervals.fromValue(
-                            formState.value.broadcast_smart_minimum_interval_secs.toLong(),
-                        ) ?: smartItems.first(),
-                        onItemSelected = {
+                        configuration = IntervalConfiguration.SMART_BROADCAST_MINIMUM,
+                        metadata = Config.PositionConfig.broadcast_smart_minimum_interval_secs,
+                        selectedValue = formState.value.broadcast_smart_minimum_interval_secs,
+                        onValueSelect = {
                             formState.value =
                                 formState.value
                                     .newBuilder()
-                                    .also { wb -> wb.broadcast_smart_minimum_interval_secs = it.value.toInt() }
+                                    .also { wb -> wb.broadcast_smart_minimum_interval_secs = it }
                                     .build()
                         },
                     )
@@ -353,22 +324,17 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                         },
                     )
                     HorizontalDivider()
-                    val items = remember { IntervalConfiguration.GPS_UPDATE.allowedIntervals }
-                    DropDownPreference(
+                    IntervalPreference(
                         title = stringResource(Res.string.schema_position_gps_update_interval),
                         modifier = Modifier.settingsField(Res.string.schema_position_gps_update_interval),
                         summary = stringResource(Res.string.schema_position_gps_update_interval_description),
                         enabled = state.connected,
-                        items = items.map { it to it.toDisplayString() },
-                        selectedItem =
-                        FixedUpdateIntervals.fromValue(formState.value.gps_update_interval.toLong())
-                            ?: items.first(),
-                        onItemSelected = {
+                        configuration = IntervalConfiguration.GPS_UPDATE,
+                        metadata = Config.PositionConfig.gps_update_interval,
+                        selectedValue = formState.value.gps_update_interval,
+                        onValueSelect = {
                             formState.value =
-                                formState.value
-                                    .newBuilder()
-                                    .also { wb -> wb.gps_update_interval = it.value.toInt() }
-                                    .build()
+                                formState.value.newBuilder().also { wb -> wb.gps_update_interval = it }.build()
                         },
                     )
                 }

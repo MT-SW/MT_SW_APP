@@ -161,10 +161,21 @@ import org.meshtastic.core.database.entity.TracerouteNodePositionEntity
         // 63 -> 64 is the manual MIGRATION_63_64 (log index added in place), applied via configureCommon().
         AutoMigration(from = 64, to = 65),
         AutoMigration(from = 65, to = 66),
+<<<<<<< ours
         // 66 -> 67, 67 -> 68 and 68 -> 69 are the manual MIGRATION_66_67, MIGRATION_67_68 and MIGRATION_68_69 (the
         // fork's own, guarded), applied via configureCommon().
         // 69 -> 70 adds the signal-survey tables that upstream added in its own 69 (the fork already used 69).
         AutoMigration(from = 69, to = 70),
+||||||| base
+        AutoMigration(from = 66, to = 67),
+        // 67 -> 68 is the manual MIGRATION_67_68 (log indexes added in place), applied via configureCommon().
+        AutoMigration(from = 68, to = 69),
+=======
+        AutoMigration(from = 66, to = 67),
+        // 67 -> 68 is the manual MIGRATION_67_68 (log indexes added in place), applied via configureCommon().
+        AutoMigration(from = 68, to = 69),
+        AutoMigration(from = 69, to = 70, spec = AutoMigration69to70::class),
+>>>>>>> up
     ],
     version = 70,
     exportSchema = true,
@@ -399,3 +410,14 @@ object AutoMigration34to35 : AutoMigrationSpec
 /** Device links moved from the bundled `urls.json` to the resolved API; `original_url` is no longer stored. */
 @DeleteColumn(tableName = "device_link", columnName = "original_url")
 object AutoMigration42to43 : AutoMigrationSpec
+
+/**
+ * `my_node` keeps only what the app reads; the update flags, packet counter, message timeout and channel count had
+ * none.
+ */
+@DeleteColumn(tableName = "my_node", columnName = "couldUpdate")
+@DeleteColumn(tableName = "my_node", columnName = "shouldUpdate")
+@DeleteColumn(tableName = "my_node", columnName = "currentPacketId")
+@DeleteColumn(tableName = "my_node", columnName = "messageTimeoutMsec")
+@DeleteColumn(tableName = "my_node", columnName = "maxChannels")
+object AutoMigration69to70 : AutoMigrationSpec

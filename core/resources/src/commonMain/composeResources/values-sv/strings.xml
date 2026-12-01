@@ -190,6 +190,7 @@
     <string name="connected_sleeping">Ansluten till radioenhet, men den är i sovläge</string>
     <string name="connecting">Ansluter</string>
     <!-- CONNECTION -->
+    <string name="connection_failed">Anslutningen misslyckades</string>
     <string name="connection_status">Aktuella anslutningar:</string>
     <string name="connections">Anslutning</string>
     <string name="contrast">Kontrast</string>
@@ -358,6 +359,8 @@
     <string name="download">Ladda ner</string>
     <string name="duplicated_public_key_title">Dubblett publik nyckel upptäckt</string>
     <!-- DURATION -->
+    <string name="duration_value_label_milliseconds">millisekunder</string>
+    <string name="duration_value_label_seconds">sekunder</string>
     <string name="dynamic">Dynamisk</string>
     <string name="easily_set_up_private_mesh_networks">Konfigurera enkelt privata nätverk för säker och tillförlitlig kommunikation i avlägsna områden.</string>
     <string name="edit">Ändra</string>

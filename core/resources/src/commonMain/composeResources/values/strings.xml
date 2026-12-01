@@ -995,9 +995,14 @@
     <string name="connected_sleeping">Connected to radio, but it is sleeping</string>
     <string name="connecting">Connecting</string>
     <!-- CONNECTION -->
+<<<<<<< ours
     <string name="connection_center_intro">Everything about several devices in one place: the device list in the top bar, background collection from the other devices, the TCP bridge for sharing a device with other programs and the console with commands.</string>
     <string name="connection_center_summary">Several devices, the top bar chooser, the TCP bridge and the console</string>
     <string name="connection_center_title">Connection center</string>
+||||||| base
+=======
+    <string name="connection_failed">Connection failed</string>
+>>>>>>> up
     <string name="connection_failure_bluetooth_or_location_unavailable">Bluetooth or location services are off.</string>
     <string name="connection_failure_bluetooth_unavailable">Bluetooth is off.</string>
     <string name="connection_failure_connect_failed">Could not connect. The radio may be in use by another app or device, too far away, or holding an old pairing.</string>
@@ -1008,10 +1013,9 @@
     <string name="connection_failure_pairing_required">The radio needs pairing. When the system asks for a PIN, enter the one on the radio's screen, or its fixed PIN if one is set.</string>
     <string name="connection_failure_unknown">Connection failed.</string>
     <string name="connection_phase_connecting">Connecting to the radio</string>
-    <string name="connection_phase_discovering_services">Checking the radio</string>
-    <string name="connection_phase_finding_device">Looking for the radio</string>
     <string name="connection_phase_handshake_config">Loading radio config</string>
     <string name="connection_phase_handshake_nodes">Loading node list</string>
+<<<<<<< ours
     <string name="connection_phase_pairing">Pairing</string>
     <string name="connection_phase_subscribing">Setting up the connection</string>
     <string name="connection_progress_channels">Channels (%1$d)</string>
@@ -1021,12 +1025,18 @@
     <string name="connection_progress_module_config">Module configuration received</string>
     <string name="connection_progress_nodes">Nodes (%1$d)</string>
     <string name="connection_progress_requesting_config">Requesting configuration…</string>
+||||||| base
+    <string name="connection_phase_pairing">Pairing</string>
+    <string name="connection_phase_subscribing">Setting up the connection</string>
+=======
+>>>>>>> up
     <plurals name="connection_retry_in">
         <item quantity="one">Retrying in %1$d second (attempt %2$d)</item>
         <item quantity="other">Retrying in %1$d seconds (attempt %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Retrying now (attempt %1$d)</string>
     <string name="connection_status">Current connections:</string>
+    <string name="connection_stopped_retrying">Stopped retrying. Tap Connect to try again.</string>
     <string name="connections">Connection</string>
     <!-- CONSOLE -->
     <string name="console_arg_channel">channel</string>
@@ -1451,6 +1461,7 @@
     <string name="discard_changes">Discard</string>
     <string name="disconnect">Disconnect</string>
     <string name="disconnected">Disconnected</string>
+    <string name="disconnecting">Disconnecting…</string>
     <string name="discovered_network_devices">Discovered Network Devices</string>
     <!-- DISCOVERY -->
     <string name="discovery_analysing_results">Analyzing results</string>
@@ -1628,10 +1639,19 @@
     <string name="duplicated_public_key_title">Duplicate Public Key Detected</string>
     <!-- DURATION -->
     <string name="duration_ago">%1$s ago</string>
+    <string name="duration_custom_option">Custom…</string>
     <string name="duration_days_short">%1$dd</string>
+    <string name="duration_error_invalid_number">Enter a whole number between 0 and %1$d</string>
+    <string name="duration_hint_max">Maximum: %1$s</string>
+    <string name="duration_hint_min">Minimum: %1$s</string>
+    <string name="duration_hint_min_or_unset">Minimum: %1$s (or 0 for Unset)</string>
+    <string name="duration_hint_range">Allowed range: %1$s – %2$s</string>
+    <string name="duration_hint_range_or_unset">Allowed range: %1$s – %2$s (or 0 for Unset)</string>
     <string name="duration_hours_short">%1$dh</string>
     <string name="duration_minutes_short">%1$dm</string>
     <string name="duration_seconds_short">%1$ds</string>
+    <string name="duration_value_label_milliseconds">Milliseconds</string>
+    <string name="duration_value_label_seconds">Seconds</string>
     <string name="dynamic">Dynamic</string>
     <string name="easily_set_up_private_mesh_networks">Easily set up private mesh networks for secure and reliable communication in remote areas.</string>
     <string name="edit">Edit</string>
@@ -3939,6 +3959,7 @@
     <!-- SERIAL -->
     <string name="serial">Serial</string>
     <string name="serial_config">Serial Config</string>
+    <string name="serial_permission_denied">Permission denied for the serial port. Add your account to the group that owns it, usually dialout (uucp on Arch), then log out and back in.</string>
     <string name="serial_port_chip">%1$s USB serial</string>
     <string name="serial_port_unknown">Serial device</string>
     <string name="serial_port_usb_ids">USB serial device %1$s</string>
@@ -4750,11 +4771,17 @@
     <string name="web_transports_unsupported">This browser has no Bluetooth or USB serial access, so it reaches a radio only over the network. Bluetooth and USB work in Chrome, Edge and Opera on a computer, and Bluetooth also in Chrome on Android.</string>
     <string name="website">Website</string>
     <!-- WEBSOCKET -->
+    <string name="websocket_browser_insecure_blocked">Couldn't reach the radio's WebSocket. Allow local network access if the browser asks. Some browsers block ws:// on an https page, so use wss:// on the radio's secure port instead.</string>
+    <string name="websocket_browser_tls_failed">Couldn't reach the radio's secure WebSocket. Check the address and port: meshtasticd serves wss:// on 9443. If the radio uses its own certificate, open %1$s in a new tab, accept the warning, then connect again. Allow local network access if the browser asks.</string>
     <string name="websocket_connect_failed">Couldn't reach the radio's WebSocket. Check the address and that the radio is on this network.</string>
     <string name="websocket_handshake_rejected">The radio refused a WebSocket at this address. Check that the path is /api/v1/ws and that its firmware has the WebSocket API.</string>
     <string name="websocket_message_too_big">The radio closed the WebSocket because a message was too large.</string>
+    <string name="websocket_needs_tls_browser">This is the radio's secure port. Use wss:// instead of ws://.</string>
+    <string name="websocket_needs_tls_native">This is the radio's TLS port, and this app doesn't trust a radio's own certificate. Use ws:// on its plain HTTP port.</string>
     <string name="websocket_not_supported">This radio's firmware doesn't support WebSocket connections yet. Update the firmware or connect over TCP.</string>
     <string name="websocket_port_in_url">Not used for a ws:// or wss:// address. Put the port in the URL.</string>
+    <string name="websocket_raw_tcp_port_browser">Port 4403 is the radio's TCP API, not its WebSocket. Use wss:// on port 9443 for meshtasticd, or 443 for other radios.</string>
+    <string name="websocket_raw_tcp_port_native">Port 4403 is the radio's TCP API, not its WebSocket. Enter the host without ws:// to connect over TCP.</string>
     <string name="websocket_replaced_by_another_client">Another app took this radio's WebSocket connection. Connect again to take it back.</string>
     <string name="websocket_slot_contested">The radio keeps dropping this WebSocket connection. Another app may be using it. Connect again to retry.</string>
     <string name="websocket_tls_failed">Couldn't open a secure connection to the radio. Radios use a self-signed certificate this app doesn't trust, so connect with ws:// instead of wss://.</string>

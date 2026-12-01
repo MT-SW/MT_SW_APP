@@ -74,6 +74,7 @@ import org.meshtastic.core.resources.zh_CN
 import org.meshtastic.core.resources.zh_TW
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ListItem
+import org.meshtastic.core.ui.component.ListScrollbar
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SwitchListItem
@@ -257,6 +258,7 @@ fun DesktopSettingsScreen(
             )
         },
     ) { paddingValues ->
+<<<<<<< ours
         val scrollState = rememberScrollState()
         // The page runs under the floating bar (shows through its glass) and ends above it.
         FloatingBarUnderlap()
@@ -312,7 +314,34 @@ fun DesktopSettingsScreen(
                         },
                         onSetSnifferEnabled = { radioConfigViewModel.setSnifferEnabled(it) },
                     )
+||||||| base
+        Column(
+            modifier = Modifier.padding(paddingValues).verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            SettingsSearchBar(
+                viewModel = koinViewModel<SettingsSearchViewModel>(),
+                onNavigate = onNavigate,
+                // This phone's own settings are hidden below while administering another node; search hides them too.
+                includeAppLocal = state.isLocal,
+            )
+=======
+        val scrollState = rememberScrollState()
+        Box(modifier = Modifier.padding(paddingValues)) {
+            Column(
+                modifier = Modifier.verticalScroll(scrollState).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                SettingsSearchBar(
+                    viewModel = koinViewModel<SettingsSearchViewModel>(),
+                    onNavigate = onNavigate,
+                    // This phone's own settings are hidden below while administering another node; search hides them
+                    // too.
+                    includeAppLocal = state.isLocal,
+                )
+>>>>>>> up
 
+<<<<<<< ours
                     // App-local settings are only relevant when configuring the local node
                     if (state.isLocal) {
                         ExpressiveSection(title = stringResource(Res.string.app_settings)) {
@@ -378,8 +407,53 @@ fun DesktopSettingsScreen(
                                 retentionDays = retentionDays,
                                 onSetRetentionDays = { settingsViewModel.setMeshLogRetentionDays(it) },
                             )
+||||||| base
+            RadioConfigItemList(
+                state = state,
+                isManaged = localConfig.security?.is_managed ?: false,
+                isOtaCapable = isOtaCapable,
+                onRouteClick = { route ->
+                    val navRoute =
+                        when (route) {
+                            is ConfigRoute -> route.route
+                            is ModuleRoute -> route.route
+                            else -> null
+=======
+                RadioConfigItemList(
+                    state = state,
+                    isManaged = localConfig.security?.is_managed ?: false,
+                    isOtaCapable = isOtaCapable,
+                    onRouteClick = { route ->
+                        val navRoute =
+                            when (route) {
+                                is ConfigRoute -> route.route
+                                is ModuleRoute -> route.route
+                                else -> null
+                            }
+                        navRoute?.let { onNavigate(it) }
+                    },
+                    databaseBackupAvailable = databaseBackup.available,
+                    onBackupDatabase = databaseBackup.onBackup,
+                    onRestoreDatabase = databaseBackup.onRestore,
+                    destNum = destNode?.num,
+                    onNavigate = onNavigate,
+                    onImport = profileTransfer.onImport,
+                    onExport = profileTransfer.onExport,
+                )
+
+                // App-local settings are only relevant when configuring the local node
+                if (state.isLocal) {
+                    ExpressiveSection(title = stringResource(Res.string.app_settings)) {
+                        ListItem(
+                            text = stringResource(Res.string.theme),
+                            leadingIcon = MeshtasticIcons.FormatPaint,
+                            trailingIcon = null,
+                        ) {
+                            showThemePickerDialog = true
+>>>>>>> up
                         }
 
+<<<<<<< ours
                         ExpressiveSection(title = stringResource(Res.string.discovery_local_mesh)) {
                             ListItem(
                                 text = stringResource(Res.string.discovery_local_mesh),
@@ -388,7 +462,28 @@ fun DesktopSettingsScreen(
                                 onNavigate(DiscoveryRoute.DiscoveryGraph)
                             }
                         }
+||||||| base
+            // App-local settings are only relevant when configuring the local node
+            if (state.isLocal) {
+                ExpressiveSection(title = stringResource(Res.string.app_settings)) {
+                    ListItem(
+                        text = stringResource(Res.string.theme),
+                        leadingIcon = MeshtasticIcons.FormatPaint,
+                        trailingIcon = null,
+                    ) {
+                        showThemePickerDialog = true
+                    }
+=======
+                        ListItem(
+                            text = stringResource(Res.string.preferences_language),
+                            leadingIcon = MeshtasticIcons.Language,
+                            trailingIcon = null,
+                        ) {
+                            showLanguagePickerDialog = true
+                        }
+>>>>>>> up
 
+<<<<<<< ours
                         ExpressiveSection(title = stringResource(Res.string.device_links)) {
                             ListItem(
                                 text = stringResource(Res.string.device_links),
@@ -397,7 +492,27 @@ fun DesktopSettingsScreen(
                                 onNavigate(SettingsRoute.DeviceLinks)
                             }
                         }
+||||||| base
+                    ListItem(
+                        text = stringResource(Res.string.preferences_language),
+                        leadingIcon = MeshtasticIcons.Language,
+                        trailingIcon = null,
+                    ) {
+                        showLanguagePickerDialog = true
+                    }
+=======
+                        ListItem(
+                            text = stringResource(Res.string.units),
+                            supportingText =
+                            stringResource(UnitsOption.entries.first { it.override == unitsOverride }.label),
+                            leadingIcon = MeshtasticIcons.Distance,
+                            trailingIcon = null,
+                        ) {
+                            showUnitsPickerDialog = true
+                        }
+>>>>>>> up
 
+<<<<<<< ours
                         ExpressiveSection(title = stringResource(Res.string.wifi_devices)) {
                             ListItem(
                                 text = stringResource(Res.string.wifi_devices),
@@ -470,10 +585,200 @@ fun DesktopSettingsScreen(
                             onShowAppIntro = { settingsViewModel.showAppIntro() },
                             onNavigateToAbout = { onNavigate(SettingsRoute.About) },
                             onPlayChirpyHop = { onNavigate(FirmwareRoute.ChirpyHop) },
+||||||| base
+                    ListItem(
+                        text = stringResource(Res.string.units),
+                        supportingText =
+                        stringResource(UnitsOption.entries.first { it.override == unitsOverride }.label),
+                        leadingIcon = MeshtasticIcons.Distance,
+                        trailingIcon = null,
+                    ) {
+                        showUnitsPickerDialog = true
+                    }
+
+                    FullMessageTimestampsSetting(
+                        checked = showFullMessageTimestamps,
+                        onCheckedChange = settingsViewModel::setShowFullMessageTimestamps,
+                    )
+
+                    HomoglyphSetting(
+                        homoglyphEncodingEnabled = homoglyphEnabled,
+                        onToggle = { radioConfigViewModel.toggleHomoglyphCharactersEncodingEnabled() },
+                    )
+
+                    if (settingsPlatform.databasePerDevice) {
+                        CacheLimitPreference(
+                            cacheLimit = cacheLimit,
+                            onCheckEvictionCount = { settingsViewModel.cachedDeviceCountExceeding(it) },
+                            onSetCacheLimit = { settingsViewModel.setDbCacheLimit(it) },
+=======
+                        FullMessageTimestampsSetting(
+                            checked = showFullMessageTimestamps,
+                            onCheckedChange = settingsViewModel::setShowFullMessageTimestamps,
+>>>>>>> up
                         )
+<<<<<<< ours
                     }
                 }
+||||||| base
+                    }
+                }
+
+                ExpressiveSection(title = stringResource(Res.string.node_layout_section_title)) {
+                    ListItem(
+                        text = stringResource(Res.string.node_layout_section_title),
+                        leadingIcon = MeshtasticIcons.List,
+                    ) {
+                        onNavigate(SettingsRoute.NodeList)
+                    }
+                }
+
+                if (settingsPlatform.localMeshDiscovery) {
+                    ExpressiveSection(title = stringResource(Res.string.discovery_local_mesh)) {
+                        ListItem(
+                            text = stringResource(Res.string.discovery_local_mesh),
+                            leadingIcon = MeshtasticIcons.PermScanWifi,
+                        ) {
+                            onNavigate(DiscoveryRoute.DiscoveryGraph)
+                        }
+                    }
+                }
+
+                ExpressiveSection(title = stringResource(Res.string.device_links)) {
+                    ListItem(text = stringResource(Res.string.device_links), leadingIcon = MeshtasticIcons.Device) {
+                        onNavigate(SettingsRoute.DeviceLinks)
+                    }
+                }
+
+                if (settingsPlatform.wifiProvisioning) {
+                    ExpressiveSection(title = stringResource(Res.string.wifi_devices)) {
+                        ListItem(text = stringResource(Res.string.wifi_devices), leadingIcon = MeshtasticIcons.Wifi) {
+                            onNavigate(WifiProvisionRoute.WifiProvision())
+                        }
+                    }
+                }
+
+                NotificationSection(
+                    messagesEnabled = settingsViewModel.messagesEnabled.collectAsStateWithLifecycle().value,
+                    onToggleMessages = { settingsViewModel.setMessagesEnabled(it) },
+                    nodeEventsEnabled = settingsViewModel.nodeEventsEnabled.collectAsStateWithLifecycle().value,
+                    onToggleNodeEvents = { settingsViewModel.setNodeEventsEnabled(it) },
+                    lowBatteryEnabled = settingsViewModel.lowBatteryEnabled.collectAsStateWithLifecycle().value,
+                    onToggleLowBattery = { settingsViewModel.setLowBatteryEnabled(it) },
+                    reactionsEnabled = settingsViewModel.reactionsEnabled.collectAsStateWithLifecycle().value,
+                    onToggleReactions = { settingsViewModel.setReactionsEnabled(it) },
+                    newWaypointsEnabled = settingsViewModel.newWaypointsEnabled.collectAsStateWithLifecycle().value,
+                    onToggleNewWaypoints = { settingsViewModel.setNewWaypointsEnabled(it) },
+                    permission = rememberNotificationPermissionState(),
+                )
+
+                if (settingsPlatform.helpDocs) {
+                    ExpressiveSection(title = stringResource(Res.string.help_and_documentation)) {
+                        ListItem(
+                            text = stringResource(Res.string.help_and_documentation),
+                            leadingIcon = MeshtasticIcons.HelpOutline,
+                        ) {
+                            onNavigate(SettingsRoute.HelpDocs)
+                        }
+                    }
+                }
+
+                DesktopAppInfoSection(
+                    appVersionName = settingsViewModel.appVersionName,
+                    hiddenFeaturesUnlocked = hiddenFeaturesUnlocked,
+                    onUnlockHiddenFeatures = { settingsViewModel.unlockHiddenFeatures() },
+                    onNavigateToAbout = { onNavigate(SettingsRoute.About) },
+                    onPlayChirpyHop = { onNavigate(FirmwareRoute.ChirpyHop) },
+                )
+=======
+
+                        HomoglyphSetting(
+                            homoglyphEncodingEnabled = homoglyphEnabled,
+                            onToggle = { radioConfigViewModel.toggleHomoglyphCharactersEncodingEnabled() },
+                        )
+
+                        if (settingsPlatform.databasePerDevice) {
+                            CacheLimitPreference(
+                                cacheLimit = cacheLimit,
+                                onCheckEvictionCount = { settingsViewModel.cachedDeviceCountExceeding(it) },
+                                onSetCacheLimit = { settingsViewModel.setDbCacheLimit(it) },
+                            )
+                        }
+                    }
+
+                    ExpressiveSection(title = stringResource(Res.string.node_layout_section_title)) {
+                        ListItem(
+                            text = stringResource(Res.string.node_layout_section_title),
+                            leadingIcon = MeshtasticIcons.List,
+                        ) {
+                            onNavigate(SettingsRoute.NodeList)
+                        }
+                    }
+
+                    if (settingsPlatform.localMeshDiscovery) {
+                        ExpressiveSection(title = stringResource(Res.string.discovery_local_mesh)) {
+                            ListItem(
+                                text = stringResource(Res.string.discovery_local_mesh),
+                                leadingIcon = MeshtasticIcons.PermScanWifi,
+                            ) {
+                                onNavigate(DiscoveryRoute.DiscoveryGraph)
+                            }
+                        }
+                    }
+
+                    ExpressiveSection(title = stringResource(Res.string.device_links)) {
+                        ListItem(text = stringResource(Res.string.device_links), leadingIcon = MeshtasticIcons.Device) {
+                            onNavigate(SettingsRoute.DeviceLinks)
+                        }
+                    }
+
+                    if (settingsPlatform.wifiProvisioning) {
+                        ExpressiveSection(title = stringResource(Res.string.wifi_devices)) {
+                            ListItem(
+                                text = stringResource(Res.string.wifi_devices),
+                                leadingIcon = MeshtasticIcons.Wifi,
+                            ) {
+                                onNavigate(WifiProvisionRoute.WifiProvision())
+                            }
+                        }
+                    }
+
+                    NotificationSection(
+                        messagesEnabled = settingsViewModel.messagesEnabled.collectAsStateWithLifecycle().value,
+                        onToggleMessages = { settingsViewModel.setMessagesEnabled(it) },
+                        nodeEventsEnabled = settingsViewModel.nodeEventsEnabled.collectAsStateWithLifecycle().value,
+                        onToggleNodeEvents = { settingsViewModel.setNodeEventsEnabled(it) },
+                        lowBatteryEnabled = settingsViewModel.lowBatteryEnabled.collectAsStateWithLifecycle().value,
+                        onToggleLowBattery = { settingsViewModel.setLowBatteryEnabled(it) },
+                        reactionsEnabled = settingsViewModel.reactionsEnabled.collectAsStateWithLifecycle().value,
+                        onToggleReactions = { settingsViewModel.setReactionsEnabled(it) },
+                        newWaypointsEnabled = settingsViewModel.newWaypointsEnabled.collectAsStateWithLifecycle().value,
+                        onToggleNewWaypoints = { settingsViewModel.setNewWaypointsEnabled(it) },
+                        permission = rememberNotificationPermissionState(),
+                    )
+
+                    if (settingsPlatform.helpDocs) {
+                        ExpressiveSection(title = stringResource(Res.string.help_and_documentation)) {
+                            ListItem(
+                                text = stringResource(Res.string.help_and_documentation),
+                                leadingIcon = MeshtasticIcons.HelpOutline,
+                            ) {
+                                onNavigate(SettingsRoute.HelpDocs)
+                            }
+                        }
+                    }
+
+                    DesktopAppInfoSection(
+                        appVersionName = settingsViewModel.appVersionName,
+                        hiddenFeaturesUnlocked = hiddenFeaturesUnlocked,
+                        onUnlockHiddenFeatures = { settingsViewModel.unlockHiddenFeatures() },
+                        onNavigateToAbout = { onNavigate(SettingsRoute.About) },
+                        onPlayChirpyHop = { onNavigate(FirmwareRoute.ChirpyHop) },
+                    )
+                }
+>>>>>>> up
             }
+            ListScrollbar(scrollState)
         }
     }
 }

@@ -27,7 +27,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -47,7 +46,6 @@ import org.meshtastic.core.data.datasource.SurveySessionHandle
 import org.meshtastic.core.database.entity.SignalSurveySessionEntity
 import org.meshtastic.core.database.entity.asEntity
 import org.meshtastic.core.database.entity.asExternalModel
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.SignalSample
 import org.meshtastic.core.model.SignalSurveySession
 import org.meshtastic.core.model.util.isDirectReception
@@ -60,7 +58,9 @@ import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.SignalSurveyBlocker
 import org.meshtastic.core.repository.SignalSurveyRepository
 import org.meshtastic.proto.MeshPacket
+import org.meshtastic.sdk.ConnectionState
 import kotlin.time.Clock
+import kotlin.time.Duration.Companion.seconds
 
 @Single(binds = [SignalSurveyRepository::class])
 class SignalSurveyRepositoryImpl(
@@ -77,11 +77,11 @@ class SignalSurveyRepositoryImpl(
     private val request = MutableStateFlow(Request(on = false, id = 0))
     override val recording: StateFlow<Boolean> = request.map { it.on }.stateIn(scope, SharingStarted.Eagerly, false)
 
-    private val _blocker = MutableStateFlow<SignalSurveyBlocker?>(null)
-    override val blocker: StateFlow<SignalSurveyBlocker?> = _blocker.asStateFlow()
+    override val blocker: StateFlow<SignalSurveyBlocker?>
+        field: MutableStateFlow<SignalSurveyBlocker?> = MutableStateFlow(null)
 
-    private val _activeSessionId = MutableStateFlow<Long?>(null)
-    override val activeSessionId: StateFlow<Long?> = _activeSessionId.asStateFlow()
+    override val activeSessionId: StateFlow<Long?>
+        field: MutableStateFlow<Long?> = MutableStateFlow(null)
 
     override val sessions: Flow<List<SignalSurveySession>> =
         local.sessions().map { rows -> rows.map { it.asExternalModel() } }
@@ -133,14 +133,14 @@ class SignalSurveyRepositoryImpl(
             end(started)
             return
         }
-        _activeSessionId.value = handle.id
+        activeSessionId.value = handle.id
         try {
             // A failure ends the survey at once, before the session is closed, so the switch never reads on with
             // nothing recording behind it and a start during the close is a new request.
             safeCatching { log(handle, started) }.onFailure { end(started) }
         } finally {
-            _blocker.value = null
-            _activeSessionId.value = null
+            blocker.value = null
+            activeSessionId.value = null
             withContext(NonCancellable) { safeCatching { local.closeSession(handle, endedAt = now()) } }
         }
     }
@@ -152,7 +152,7 @@ class SignalSurveyRepositoryImpl(
         val connectedAt = MutableStateFlow<Long?>(null)
         launch {
             combine(location.filterNotNull(), serviceRepository.connectionState, radioFix, ::blockerFor).collect {
-                _blocker.value = it
+                blocker.value = it
             }
         }
         launch {
@@ -181,7 +181,7 @@ class SignalSurveyRepositoryImpl(
     private fun locationStates(): Flow<PhoneLocationState> = flow {
         while (true) {
             emitAll(phoneLocationProvider.locationUpdates())
-            delay(LOCATION_RETRY_MS)
+            delay(LOCATION_RETRY)
         }
     }
 
@@ -210,7 +210,7 @@ class SignalSurveyRepositoryImpl(
 
     private companion object {
         const val PACKET_BUFFER = 256
-        const val LOCATION_RETRY_MS = 2_000L
+        val LOCATION_RETRY = 2.seconds
 
         // Firmware hands over what it queued while disconnected right after the handshake. A radio with no clock
         // leaves those packets unstamped, so their age cannot rule them out.

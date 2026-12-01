@@ -35,6 +35,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.meshtastic.protobufs)
+            api(libs.meshtastic.sdk.core)
             // ondemand.proto is compiled locally by the Wire plugin below (see the wire {} block) --
             // it is the OnDemand/Sniffer port-354 protocol, kept out of the official protobufs artifact.
             api(libs.wire.runtime)

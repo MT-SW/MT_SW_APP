@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.connected
@@ -59,6 +58,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusConnecting
 import org.meshtastic.core.ui.theme.StatusColors.StatusDisconnected
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
+import org.meshtastic.sdk.ConnectionState
 
 @Composable
 fun ConnectionsNavIcon(
@@ -93,24 +93,75 @@ fun ConnectionsNavIcon(
 }
 
 @Composable
+<<<<<<< ours
 fun getTint(connectionState: ConnectionState): Color = when (connectionState) {
     ConnectionState.Connecting -> colorScheme.StatusConnecting
     ConnectionState.Disconnected -> colorScheme.StatusDisconnected
     ConnectionState.DeviceSleep -> colorScheme.StatusPurple
     else -> colorScheme.StatusOnline
+||||||| base
+@ReadOnlyComposable
+private fun getTint(connectionState: ConnectionState): Color = when (connectionState) {
+    ConnectionState.Connecting -> colorScheme.StatusOrange
+    ConnectionState.Disconnected -> colorScheme.StatusRed
+    ConnectionState.DeviceSleep -> colorScheme.StatusYellow
+    else -> colorScheme.StatusGreen
+=======
+@ReadOnlyComposable
+private fun getTint(connectionState: ConnectionState): Color = when (connectionState) {
+    ConnectionState.Connected -> colorScheme.StatusGreen
+
+    is ConnectionState.Connecting,
+    is ConnectionState.Configuring,
+    is ConnectionState.Reconnecting,
+    ConnectionState.Disconnecting,
+    -> colorScheme.StatusOrange
+
+    is ConnectionState.DeviceSleeping -> colorScheme.StatusYellow
+
+    is ConnectionState.Failed,
+    ConnectionState.Disconnected,
+    -> colorScheme.StatusRed
+>>>>>>> up
 }
 
 @Composable
 fun getIconPair(connectionState: ConnectionState, deviceType: DeviceType? = null): Pair<ImageVector, ImageVector?> =
     when (connectionState) {
-        ConnectionState.Disconnected -> MeshtasticIcons.NoDevice to null
+        is ConnectionState.Failed,
+        ConnectionState.Disconnected,
+        -> MeshtasticIcons.NoDevice to null
 
+<<<<<<< ours
         ConnectionState.DeviceSleep -> MeshtasticIcons.MeshRadio to MeshtasticIcons.DeviceSleep
+||||||| base
+        ConnectionState.DeviceSleep -> MeshtasticIcons.Device to MeshtasticIcons.DeviceSleep
+=======
+        is ConnectionState.DeviceSleeping -> MeshtasticIcons.Device to MeshtasticIcons.DeviceSleep
+>>>>>>> up
 
+<<<<<<< ours
         ConnectionState.Connecting -> MeshtasticIcons.MeshRadio to MeshtasticIcons.Reconnecting
+||||||| base
+        ConnectionState.Connecting -> MeshtasticIcons.Device to MeshtasticIcons.Reconnecting
+=======
+        is ConnectionState.Connecting,
+        is ConnectionState.Configuring,
+        is ConnectionState.Reconnecting,
+        ConnectionState.Disconnecting,
+        -> MeshtasticIcons.Device to MeshtasticIcons.Reconnecting
+>>>>>>> up
 
+<<<<<<< ours
         else ->
             MeshtasticIcons.MeshRadio to
+||||||| base
+        else ->
+            MeshtasticIcons.Device to
+=======
+        ConnectionState.Connected ->
+            MeshtasticIcons.Device to
+>>>>>>> up
                 when (deviceType) {
                     DeviceType.BLE -> MeshtasticIcons.Bluetooth
                     DeviceType.TCP -> MeshtasticIcons.Wifi

@@ -26,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -51,16 +50,23 @@ import org.meshtastic.core.resources.schema_mapreportsettings_should_report_loca
 import org.meshtastic.core.resources.schema_mqtt_map_reporting_enabled
 import org.meshtastic.core.resources.schema_mqtt_map_reporting_enabled_description
 import org.meshtastic.core.ui.component.Card
-import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.SwitchPreference
-import org.meshtastic.feature.settings.util.FixedUpdateIntervals
 import org.meshtastic.feature.settings.util.IntervalConfiguration
-import org.meshtastic.feature.settings.util.toDisplayString
+import org.meshtastic.feature.settings.util.minIntValue
+import org.meshtastic.proto.ModuleConfig
+import org.meshtastic.proto.publish_interval_secs
 import kotlin.math.roundToInt
 
 private const val POSITION_PRECISION_MIN = 12
+<<<<<<< ours
 private const val POSITION_PRECISION_MAX = 32
+||||||| base
+private const val POSITION_PRECISION_MAX = 15
+=======
+private const val POSITION_PRECISION_MAX = 15
+private const val PUBLISH_INTERVAL_DEFAULT_SECS = 3600
+>>>>>>> up
 
 @Suppress("LongMethod")
 @Composable
@@ -71,7 +77,13 @@ fun MapReportingPreference(
     onShouldReportLocationChanged: (Boolean) -> Unit = {},
     positionPrecision: Int = 14,
     onPositionPrecisionChanged: (Int) -> Unit = {},
+<<<<<<< ours
     publishIntervalSecs: Int = 300,
+||||||| base
+    publishIntervalSecs: Int = 3600,
+=======
+    publishIntervalSecs: Int = PUBLISH_INTERVAL_DEFAULT_SECS,
+>>>>>>> up
     onPublishIntervalSecsChanged: (Int) -> Unit = {},
     enabled: Boolean,
 ) {
@@ -141,18 +153,22 @@ fun MapReportingPreference(
                         overflow = TextOverflow.Companion.Ellipsis,
                         maxLines = 1,
                     )
-                    val publishItems = remember { IntervalConfiguration.BROADCAST_MEDIUM.allowedIntervals }
-                    DropDownPreference(
+                    // Firmware treats 0 (or anything under 3600s) as the 3600s default
+                    val minPublishIntervalSecs =
+                        ModuleConfig.MapReportSettings.publish_interval_secs.minIntValue
+                            ?: PUBLISH_INTERVAL_DEFAULT_SECS
+                    val effectivePublishIntervalSecs = publishIntervalSecs.coerceAtLeast(minPublishIntervalSecs)
+                    IntervalPreference(
                         modifier =
                         Modifier.settingsField(Res.string.schema_mapreportsettings_publish_interval_secs)
                             .padding(bottom = 16.dp),
                         title = stringResource(Res.string.schema_mapreportsettings_publish_interval_secs),
                         summary = stringResource(Res.string.schema_mapreportsettings_publish_interval_secs_description),
-                        items = publishItems.map { it to it.toDisplayString() },
-                        selectedItem =
-                        FixedUpdateIntervals.fromValue(publishIntervalSecs.toLong()) ?: publishItems.first(),
+                        configuration = IntervalConfiguration.BROADCAST_MEDIUM,
+                        metadata = ModuleConfig.MapReportSettings.publish_interval_secs,
+                        selectedValue = effectivePublishIntervalSecs,
                         enabled = enabled,
-                        onItemSelected = { onPublishIntervalSecsChanged(it.value.toInt()) },
+                        onValueSelect = onPublishIntervalSecsChanged,
                     )
                 }
             }

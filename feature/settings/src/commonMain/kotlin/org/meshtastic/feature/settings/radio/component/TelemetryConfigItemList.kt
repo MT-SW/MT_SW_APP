@@ -57,7 +57,6 @@ import org.meshtastic.core.resources.schema_telemetry_power_update_interval
 import org.meshtastic.core.resources.schema_telemetry_power_update_interval_description
 import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.telemetry_config
-import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.feature.settings.navigation.ModuleRoute
@@ -68,11 +67,14 @@ import org.meshtastic.feature.settings.util.IntervalConfiguration
 import org.meshtastic.feature.settings.util.MIN_BROADCAST_INTERVAL_SECS
 import org.meshtastic.feature.settings.util.MIN_DEVICE_METRICS_INTERVAL_SECS
 import org.meshtastic.feature.settings.util.intervals
-import org.meshtastic.feature.settings.util.toDisplayString
 import org.meshtastic.proto.LocalStatsBroadcastConfig
 import org.meshtastic.proto.ModuleConfig
+import org.meshtastic.proto.air_quality_interval
 import org.meshtastic.proto.air_quality_screen_enabled
 import org.meshtastic.proto.device_telemetry_enabled
+import org.meshtastic.proto.device_update_interval
+import org.meshtastic.proto.environment_update_interval
+import org.meshtastic.proto.power_update_interval
 
 @Composable
 fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
@@ -133,6 +135,7 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     )
                     HorizontalDivider()
                 }
+<<<<<<< ours
                 val items =
                     IntervalConfiguration.BROADCAST_SHORT.intervals(
                         unlocked,
@@ -140,15 +143,22 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value.device_update_interval.toLong(),
                     )
                 DropDownPreference(
+||||||| base
+                val items = remember { IntervalConfiguration.BROADCAST_SHORT.allowedIntervals }
+                DropDownPreference(
+=======
+                IntervalPreference(
+>>>>>>> up
                     title = stringResource(Res.string.schema_telemetry_device_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_device_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_device_update_interval_description),
-                    selectedItem = formState.value.device_update_interval.toLong(),
+                    selectedValue = formState.value.device_update_interval,
+                    configuration = IntervalConfiguration.BROADCAST_SHORT,
+                    metadata = ModuleConfig.TelemetryConfig.device_update_interval,
                     enabled = state.connected,
-                    items = items.map { it.value to it.toDisplayString() },
-                    onItemSelected = {
+                    onValueSelect = {
                         formState.value =
-                            formState.value.newBuilder().also { wb -> wb.device_update_interval = it.toInt() }.build()
+                            formState.value.newBuilder().also { wb -> wb.device_update_interval = it }.build()
                     },
                 )
                 HorizontalDivider()
@@ -165,6 +175,7 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
+<<<<<<< ours
                 val envItems =
                     IntervalConfiguration.BROADCAST_SHORT.intervals(
                         unlocked,
@@ -172,18 +183,22 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value.environment_update_interval.toLong(),
                     )
                 DropDownPreference(
+||||||| base
+                val envItems = remember { IntervalConfiguration.BROADCAST_SHORT.allowedIntervals }
+                DropDownPreference(
+=======
+                IntervalPreference(
+>>>>>>> up
                     title = stringResource(Res.string.schema_telemetry_environment_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_environment_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_environment_update_interval_description),
-                    selectedItem = formState.value.environment_update_interval.toLong(),
+                    selectedValue = formState.value.environment_update_interval,
+                    configuration = IntervalConfiguration.BROADCAST_SHORT,
+                    metadata = ModuleConfig.TelemetryConfig.environment_update_interval,
                     enabled = state.connected,
-                    items = envItems.map { it.value to it.toDisplayString() },
-                    onItemSelected = {
+                    onValueSelect = {
                         formState.value =
-                            formState.value
-                                .newBuilder()
-                                .also { wb -> wb.environment_update_interval = it.toInt() }
-                                .build()
+                            formState.value.newBuilder().also { wb -> wb.environment_update_interval = it }.build()
                     },
                 )
                 HorizontalDivider()
@@ -226,6 +241,7 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
+<<<<<<< ours
                 val airItems =
                     IntervalConfiguration.BROADCAST_SHORT.intervals(
                         unlocked,
@@ -233,15 +249,22 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value.air_quality_interval.toLong(),
                     )
                 DropDownPreference(
+||||||| base
+                val airItems = remember { IntervalConfiguration.BROADCAST_SHORT.allowedIntervals }
+                DropDownPreference(
+=======
+                IntervalPreference(
+>>>>>>> up
                     title = stringResource(Res.string.schema_telemetry_air_quality_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_air_quality_interval),
                     summary = stringResource(Res.string.schema_telemetry_air_quality_interval_description),
-                    selectedItem = formState.value.air_quality_interval.toLong(),
+                    selectedValue = formState.value.air_quality_interval,
+                    configuration = IntervalConfiguration.BROADCAST_SHORT,
+                    metadata = ModuleConfig.TelemetryConfig.air_quality_interval,
                     enabled = state.connected,
-                    items = airItems.map { it.value to it.toDisplayString() },
-                    onItemSelected = {
+                    onValueSelect = {
                         formState.value =
-                            formState.value.newBuilder().also { wb -> wb.air_quality_interval = it.toInt() }.build()
+                            formState.value.newBuilder().also { wb -> wb.air_quality_interval = it }.build()
                     },
                 )
                 HorizontalDivider()
@@ -273,6 +296,7 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
+<<<<<<< ours
                 val powerItems =
                     IntervalConfiguration.BROADCAST_SHORT.intervals(
                         unlocked,
@@ -280,15 +304,22 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value.power_update_interval.toLong(),
                     )
                 DropDownPreference(
+||||||| base
+                val powerItems = remember { IntervalConfiguration.BROADCAST_SHORT.allowedIntervals }
+                DropDownPreference(
+=======
+                IntervalPreference(
+>>>>>>> up
                     title = stringResource(Res.string.schema_telemetry_power_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_power_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_power_update_interval_description),
-                    selectedItem = formState.value.power_update_interval.toLong(),
+                    selectedValue = formState.value.power_update_interval,
+                    configuration = IntervalConfiguration.BROADCAST_SHORT,
+                    metadata = ModuleConfig.TelemetryConfig.power_update_interval,
                     enabled = state.connected,
-                    items = powerItems.map { it.value to it.toDisplayString() },
-                    onItemSelected = {
+                    onValueSelect = {
                         formState.value =
-                            formState.value.newBuilder().also { wb -> wb.power_update_interval = it.toInt() }.build()
+                            formState.value.newBuilder().also { wb -> wb.power_update_interval = it }.build()
                     },
                 )
                 HorizontalDivider()

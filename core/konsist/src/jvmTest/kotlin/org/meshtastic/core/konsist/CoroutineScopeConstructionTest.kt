@@ -33,16 +33,12 @@ class CoroutineScopeConstructionTest {
     private val allowed =
         listOf(
             "androidApp/main/MeshUtilApplication.kt",
-            "core/data/commonMain/FromRadioPacketHandlerImpl.kt",
+            "core/data/commonMain/MockRadioTransport.kt",
+            "core/data/commonMain/ReplayRadioTransport.kt",
             "core/data/commonMain/SingleFlightRefresher.kt",
             "core/database/nonWebMain/DatabaseManager.kt",
             "core/datastore/commonMain/CoreDatastoreModule.kt",
-            "core/network/androidMain/SerialRadioTransport.kt",
-            "core/network/commonMain/BleRadioTransport.kt",
-            "core/network/commonMain/BleRadioTransport.kt",
             "core/network/commonMain/MQTTRepositoryImpl.kt",
-            "core/network/commonMain/MockRadioTransport.kt",
-            "core/network/commonMain/ReplayRadioTransport.kt",
             "core/prefs/androidMain/CorePrefsAndroidModule.kt",
             "core/prefs/commonMain/AnalyticsPrefsImpl.kt",
             "core/prefs/commonMain/AppFunctionsPrefsImpl.kt",
@@ -80,16 +76,21 @@ class CoroutineScopeConstructionTest {
             "core/service/commonMain/RadioTransportPool.kt",
             "core/service/commonMain/RadioTransportPool.kt",
             "core/service/commonMain/SharedRadioInterfaceService.kt",
-            "core/service/commonMain/SharedRadioInterfaceService.kt",
             "core/takserver/jvmAndroidMain/TAKClientConnection.kt",
             "desktopApp/main/DesktopLogging.kt",
             "desktopApp/main/DesktopPreferencesDataSource.kt",
+<<<<<<< ours
             "desktopApp/main/NoopStubs.kt",
+||||||| base
+            "desktopApp/main/NoopStubs.kt",
+            "feature/coverage/commonMain/MapterhornElevation.kt",
+=======
+            "feature/coverage/commonMain/MapterhornElevation.kt",
+>>>>>>> up
             "feature/discovery/commonMain/DiscoveryScanEngine.kt",
             "feature/docs/commonMain/ChirpySessionHolder.kt",
             "feature/firmware/commonMain/BleOtaTransport.kt",
-            "feature/firmware/commonMain/LegacyDfuTransport.kt",
-            "feature/firmware/commonMain/SecureDfuTransport.kt",
+            "feature/firmware/commonMain/DfuControlPointSession.kt",
             "feature/map-maplibre/commonMain/OfflineTerrainRepository.kt",
             "feature/map/commonMain/CustomTileProviderRepository.kt",
             "feature/map/commonMain/LayerOpacityStore.kt",

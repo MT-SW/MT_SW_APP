@@ -84,15 +84,21 @@ class NodeListViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val nodeRepository: NodeRepository,
     private val radioConfigRepository: RadioConfigRepository,
-    private val connectionStateProvider: ConnectionStateProvider,
+    connectionStateProvider: ConnectionStateProvider,
     private val adminController: AdminController,
+<<<<<<< ours
     private val messagingController: MessagingController,
     private val radioInterfaceService: RadioInterfaceService,
+||||||| base
+    private val radioInterfaceService: RadioInterfaceService,
+=======
+    radioInterfaceService: RadioInterfaceService,
+>>>>>>> up
     private val deviceHardwareRepository: DeviceHardwareRepository,
     private val meshLogRepository: MeshLogRepository,
     val nodeManagementActions: NodeManagementActions,
     private val nodeRequestActions: NodeRequestActions,
-    private val getFilteredNodesUseCase: GetFilteredNodesUseCase,
+    getFilteredNodesUseCase: GetFilteredNodesUseCase,
     val nodeFilterPreferences: NodeFilterPreferences,
     private val nodeManager: NodeManager,
     private val nodePresenceUseCase: NodePresenceUseCase,

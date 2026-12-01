@@ -48,8 +48,6 @@ import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.RegionInfo
-import org.meshtastic.core.model.RoutingNak
-import org.meshtastic.core.model.SessionStatus
 import org.meshtastic.core.model.effectiveBandwidthKHz
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.geofence.SwietokrzyskieRegion
@@ -60,11 +58,10 @@ import org.meshtastic.core.navigation.Route
 import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.core.repository.LocalNodeUnavailableException
 import org.meshtastic.core.repository.LocationService
-import org.meshtastic.core.repository.PacketQueueRejectedException
 import org.meshtastic.core.repository.PacketRepository
-import org.meshtastic.core.repository.QueryController
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.RadioController
+import org.meshtastic.core.repository.RadioRequestRejectedException
 import org.meshtastic.core.repository.RemoteAdminKnownPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
@@ -78,7 +75,6 @@ import org.meshtastic.core.resources.gpio_read_result
 import org.meshtastic.core.resources.quick_command_sent
 import org.meshtastic.core.resources.remote_admin_unreachable
 import org.meshtastic.core.resources.remote_command_no_response
-import org.meshtastic.core.resources.request_metadata
 import org.meshtastic.core.ui.util.SnackbarManager
 import org.meshtastic.core.ui.viewmodel.safeLaunch
 import org.meshtastic.core.ui.viewmodel.stateInWhileSubscribed
@@ -91,21 +87,18 @@ import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.OnDemandType
 import org.meshtastic.proto.RemoteHardwarePin
 import org.meshtastic.proto.Routing
+import org.meshtastic.sdk.AdminSessionStatus
 
-private const val QUEUE_REJECTION_LOG_MESSAGE = "Node-detail request rejected by outbound packet queue"
+private const val RADIO_REJECTION_LOG_MESSAGE = "Node-detail request rejected by the radio session"
 private const val LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE =
     "Node-detail request deferred until local node identity is available"
 
-// Raised by our own node when it cannot encrypt to the target, so they say more than "unreachable".
-private val LOCAL_KEY_ERRORS = setOf(Routing.Error.PKI_FAILED.value, Routing.Error.PKI_SEND_FAIL_PUBLIC_KEY.value)
-
-/** A NAK from the target says why it refused; one from anywhere else means the target was never reached. */
-internal fun remoteAdminRefusalText(nak: RoutingNak, destNum: Int): StringResource = when {
-    nak.from == destNum || nak.routingError in LOCAL_KEY_ERRORS ->
-        getMessageRoutingErrorDetailResFrom(nak.routingError) ?: getStringResFrom(nak.routingError)
-
-    else -> Res.string.remote_admin_unreachable
-}
+internal fun remoteAdminRefusalText(error: Int): StringResource =
+    if (error == Routing.Error.MAX_RETRANSMIT.value || error == Routing.Error.NO_ROUTE.value) {
+        Res.string.remote_admin_unreachable
+    } else {
+        getMessageRoutingErrorDetailResFrom(error) ?: getStringResFrom(error)
+    }
 
 /** UI state for the Node Details screen. */
 @androidx.compose.runtime.Stable
@@ -118,8 +111,14 @@ data class NodeDetailUiState(
     val availableLogs: Set<LogsType> = emptySet(),
     val lastTracerouteTime: Long? = null,
     val lastRequestNeighborsTime: Long? = null,
+<<<<<<< ours
     val relayNodeName: String? = null,
     val sessionStatus: SessionStatus = SessionStatus.NoSession,
+||||||| base
+    val sessionStatus: SessionStatus = SessionStatus.NoSession,
+=======
+    val sessionStatus: AdminSessionStatus = AdminSessionStatus.NoSession,
+>>>>>>> up
     val isEnsuringSession: Boolean = false,
     /** The device was once confirmed as the user's own through remote management (kept for good). */
     val remoteAdminKnown: Boolean = false,
@@ -147,20 +146,32 @@ data class NodeDetailUiState(
 @KoinViewModel
 @Suppress("LongParameterList")
 class NodeDetailViewModel(
-    private val savedStateHandle: SavedStateHandle,
+    savedStateHandle: SavedStateHandle,
     private val nodeManagementActions: NodeManagementActions,
     private val nodeRequestActions: NodeRequestActions,
+<<<<<<< ours
     private val queryController: QueryController,
     private val radioController: RadioController,
     private val getNodeDetailsUseCase: GetNodeDetailsUseCase,
+||||||| base
+    private val queryController: QueryController,
+    private val getNodeDetailsUseCase: GetNodeDetailsUseCase,
+=======
+    getNodeDetailsUseCase: GetNodeDetailsUseCase,
+>>>>>>> up
     private val packetRepository: PacketRepository,
     private val ensureRemoteAdminSession: EnsureRemoteAdminSessionUseCase,
-    private val observeRemoteAdminSessionStatus: ObserveRemoteAdminSessionStatusUseCase,
+    observeRemoteAdminSessionStatus: ObserveRemoteAdminSessionStatusUseCase,
     private val snackbarManager: SnackbarManager,
+<<<<<<< ours
     private val radioConfigRepository: RadioConfigRepository,
     private val locationService: LocationService,
     private val nakWatcher: RequestNakWatcher,
     private val remoteAdminKnown: RemoteAdminKnownPrefs,
+||||||| base
+    private val nakWatcher: RequestNakWatcher,
+=======
+>>>>>>> up
     private val resolveUiText: suspend (UiText) -> String = { it.resolve() },
 ) : ViewModel() {
 
@@ -188,7 +199,7 @@ class NodeDetailViewModel(
     private val narrowBandWarningFlow = MutableStateFlow(false)
 
     private val sessionStatusFlow = activeNodeId.flatMapLatest { nodeId ->
-        if (nodeId == null) flowOf(SessionStatus.NoSession) else observeRemoteAdminSessionStatus(nodeId)
+        if (nodeId == null) flowOf(AdminSessionStatus.NoSession) else observeRemoteAdminSessionStatus(nodeId)
     }
 
     /** One-shot navigation events from session-bearing actions (e.g. successful remote-admin opens). */
@@ -427,15 +438,7 @@ class NodeDetailViewModel(
      * Re-fetch device metadata (firmware/edition/role) for [destNum]. Refreshes the session passkey as a side effect.
      */
     fun refreshMetadata(destNum: Int, longName: String) = safeLaunch(tag = "refreshMetadata") {
-        try {
-            nakWatcher.watch(Res.string.request_metadata, longName) { id ->
-                queryController.refreshMetadata(destNum, id)
-            }
-        } catch (e: PacketQueueRejectedException) {
-            showNodeRequestFailure(e, QUEUE_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
-        } catch (e: LocalNodeUnavailableException) {
-            showNodeRequestFailure(e, LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE, snackbarManager, resolveUiText)
-        }
+        nodeRequestActions.refreshMetadata(destNum, longName)
     }
 
     /**
@@ -490,11 +493,11 @@ class NodeDetailViewModel(
 
                     is EnsureSessionResult.Rejected ->
                         snackbarManager.showSnackbar(
-                            resolveUiText(UiText.Resource(remoteAdminRefusalText(result.nak, destNum))),
+                            resolveUiText(UiText.Resource(remoteAdminRefusalText(result.routingError))),
                         )
                 }
-            } catch (e: PacketQueueRejectedException) {
-                showNodeRequestFailure(e, QUEUE_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
+            } catch (e: RadioRequestRejectedException) {
+                showNodeRequestFailure(e, RADIO_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
             } catch (e: LocalNodeUnavailableException) {
                 showNodeRequestFailure(e, LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE, snackbarManager, resolveUiText)
             } finally {

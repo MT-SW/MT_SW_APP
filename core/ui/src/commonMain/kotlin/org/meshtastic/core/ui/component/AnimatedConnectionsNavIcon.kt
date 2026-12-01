@@ -49,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.conflate
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.model.MeshActivity
 import org.meshtastic.core.resources.Res
@@ -58,6 +57,7 @@ import org.meshtastic.core.resources.node_list_help_activity_receive
 import org.meshtastic.core.resources.node_list_help_activity_transmit
 import org.meshtastic.core.ui.theme.StatusColors.StatusReceive
 import org.meshtastic.core.ui.theme.StatusColors.StatusTransmit
+import org.meshtastic.sdk.ConnectionState
 
 /**
  * A wrapper around [ConnectionsNavIcon] that adds a blinking glow effect when there is mesh activity (Send/Receive).

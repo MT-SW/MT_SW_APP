@@ -40,8 +40,15 @@ interface NodeRequestActions {
     suspend fun requestTelemetry(destNum: Int, longName: String, type: TelemetryType)
 
     suspend fun requestTraceroute(destNum: Int, longName: String)
+<<<<<<< ours
 
     suspend fun requestOnDemand(destNum: Int, longName: String, requestType: OnDemandType)
+||||||| base
+=======
+
+    /** Re-fetches [destNum]'s device metadata, which also refreshes its admin session passkey. */
+    suspend fun refreshMetadata(destNum: Int, longName: String)
+>>>>>>> up
 }
 
 private val NO_NAKS: StateFlow<Map<Int, Int>> = MutableStateFlow(emptyMap())

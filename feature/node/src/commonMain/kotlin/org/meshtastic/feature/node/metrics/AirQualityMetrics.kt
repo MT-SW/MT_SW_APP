@@ -221,7 +221,12 @@ fun AirQualityMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Uni
     var selectedMetrics by rememberSaveable { mutableStateOf(setOf(AirQuality.PM2_5, AirQuality.CO2)) }
 
     BaseMetricScreen(
+<<<<<<< ours
         isLoading = isLoading,
+||||||| base
+=======
+        modifier = modifier,
+>>>>>>> up
         onNavigateUp = onNavigateUp,
         telemetryType = TelemetryType.AIR_QUALITY,
         titleRes = Res.string.air_quality_metrics_log,

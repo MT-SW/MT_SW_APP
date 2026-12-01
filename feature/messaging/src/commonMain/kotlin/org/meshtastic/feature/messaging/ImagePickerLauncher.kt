@@ -18,7 +18,20 @@
 
 package org.meshtastic.feature.messaging
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 
 @Composable
+<<<<<<< ours
 expect fun rememberImagePickerLauncher(onImagePicked: (bytes: ByteArray, mimeType: String) -> Unit): () -> Unit
+||||||| base
+@Suppress("UNUSED_PARAMETER")
+actual fun BoxScope.ListScrollbar(state: LazyListState, modifier: Modifier) = Unit
+=======
+@Suppress("UNUSED_PARAMETER")
+actual fun BoxScope.ListScrollbar(state: LazyListState, modifier: Modifier) = Unit
+
+@Composable
+@Suppress("UNUSED_PARAMETER")
+actual fun BoxScope.ListScrollbar(state: ScrollState, modifier: Modifier) = Unit
+>>>>>>> up

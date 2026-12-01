@@ -27,11 +27,12 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.core.model)
+            api(libs.meshtastic.protobufs)
+            api(libs.meshtastic.sdk.core)
             implementation(projects.core.common)
             implementation(projects.core.database)
 
             implementation(libs.kotlinx.coroutines.core)
-            implementation(libs.kotlinx.atomicfu)
             implementation(libs.kermit)
             implementation(libs.androidx.paging.common)
         }

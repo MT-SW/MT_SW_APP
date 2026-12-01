@@ -74,7 +74,7 @@ open class BaseMapViewModel(
     protected val nodeRepository: NodeRepository,
     private val packetRepository: PacketRepository,
     private val radioController: RadioController,
-    private val radioConfigRepository: RadioConfigRepository,
+    radioConfigRepository: RadioConfigRepository,
     private val notificationPrefs: NotificationPrefs,
     localeUnitsProvider: LocaleUnitsProvider,
     networkRepository: NetworkRepository,
@@ -112,7 +112,7 @@ open class BaseMapViewModel(
 
     val isConnected =
         radioController.connectionState
-            .map { it is org.meshtastic.core.model.ConnectionState.Connected }
+            .map { it is org.meshtastic.sdk.ConnectionState.Connected }
             .stateInWhileSubscribed(initialValue = false)
 
     val nodes: StateFlow<List<Node>> =

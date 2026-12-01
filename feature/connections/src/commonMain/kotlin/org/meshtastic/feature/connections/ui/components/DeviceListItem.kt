@@ -46,7 +46,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.rememberResourceEnvironment
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.repository.badgeFor
@@ -73,9 +72,12 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Wifi
 import org.meshtastic.feature.connections.model.DeviceListEntry
+import kotlin.time.Duration.Companion.seconds
 import org.meshtastic.proto.User
+import org.meshtastic.sdk.ConnectionState
+import org.meshtastic.sdk.isInProgress
 
-private const val RSSI_UPDATE_RATE_MS = 2000L
+private val RSSI_UPDATE_RATE = 2.seconds
 
 @OptIn(ExperimentalFoundationApi::class)
 @Suppress("LongMethod", "CyclomaticComplexMethod")
@@ -95,7 +97,7 @@ fun DeviceListItem(
     val currentRssi by rememberUpdatedState(rssi)
     LaunchedEffect(device.address) {
         while (true) {
-            delay(RSSI_UPDATE_RATE_MS)
+            delay(RSSI_UPDATE_RATE)
             displayedRssi = currentRssi
         }
     }
@@ -105,7 +107,7 @@ fun DeviceListItem(
             is DeviceListEntry.Ble ->
                 if (connectionState is ConnectionState.Connected) {
                     MeshtasticIcons.BluetoothConnected
-                } else if (connectionState is ConnectionState.Connecting) {
+                } else if (connectionState.isInProgress) {
                     MeshtasticIcons.BluetoothSearching
                 } else {
                     MeshtasticIcons.Bluetooth
@@ -186,8 +188,16 @@ fun DeviceListItem(
                     Rssi(rssi = displayedRssi, label = rssiLabel.orEmpty())
                 }
 
+<<<<<<< ours
                 if (connectionState is ConnectionState.Connecting) {
                     ProgressSpinner(size = 32.dp)
+||||||| base
+                if (connectionState is ConnectionState.Connecting) {
+                    CircularWavyProgressIndicator(modifier = Modifier.size(32.dp))
+=======
+                if (connectionState.isInProgress) {
+                    CircularWavyProgressIndicator(modifier = Modifier.size(32.dp))
+>>>>>>> up
                 } else {
                     RadioButton(selected = connectionState is ConnectionState.Connected, onClick = null)
                 }

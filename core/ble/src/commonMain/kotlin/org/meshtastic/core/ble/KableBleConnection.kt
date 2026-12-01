@@ -35,7 +35,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -132,8 +131,8 @@ private fun platformPeripheral(device: MeshtasticBleDevice, builder: PeripheralB
  *
  * Connection attempts follow Kable's recommended pattern from the SensorTag sample: use a direct connect when a fresh
  * advertisement is available, then fall back to `autoConnect = true` on failure. Advertisement-less devices start on
- * the `autoConnect` path. At most two attempts are made per [connect] call — the caller ([BleRadioTransport]) owns the
- * macro-level retry/backoff loop.
+ * the `autoConnect` path. At most two attempts are made per [connect] call — the caller owns the macro-level
+ * retry/backoff loop.
  */
 class KableBleConnection
 internal constructor(
@@ -174,15 +173,13 @@ internal constructor(
         private val AUTOCONNECT_FALLBACK_DELAY = 1.seconds
     }
 
-    private val _deviceFlow = MutableStateFlow<BleDevice?>(null)
-    override val deviceFlow: StateFlow<BleDevice?> = _deviceFlow.asStateFlow()
+    @Volatile
+    override var device: BleDevice? = null
+        private set
 
-    override val device: BleDevice?
-        get() = _deviceFlow.value
-
-    private val _connectionState =
-        MutableStateFlow<BleConnectionState>(BleConnectionState.Disconnected(DisconnectReason.Unknown))
-    override val connectionState: StateFlow<BleConnectionState> = _connectionState.asStateFlow()
+    override val connectionState: StateFlow<BleConnectionState>
+        field: MutableStateFlow<BleConnectionState> =
+        MutableStateFlow(BleConnectionState.Disconnected(DisconnectReason.Unknown))
 
     @Suppress("CyclomaticComplexMethod", "LongMethod", "ThrowsCount")
     override suspend fun connect(device: BleDevice) {
@@ -215,8 +212,6 @@ internal constructor(
         // peripheral construction and field assignment would strand `p` (Kable allocates
         // a per-peripheral scope + Bluetooth-state observer eagerly), so the cleanup,
         // assignment, and ActiveBleConnection update must complete as a single unit.
-        // _deviceFlow.emit() is intentionally outside this block — making it
-        // non-cancellable could hang teardown on a slow collector.
         withContext(NonCancellable) {
             cleanUpPeripheral()
             peripheral = p
@@ -224,7 +219,7 @@ internal constructor(
             if (tracksActiveConnection) ActiveBleConnection.active = ActiveConnection(p, device.address)
         }
 
-        _deviceFlow.emit(device)
+        this.device = device
 
         stateJob?.cancel()
         var hasStartedConnecting = false
@@ -240,12 +235,13 @@ internal constructor(
 
                     meshtasticDevice.updateState(mappedState)
 
-                    _connectionState.emit(mappedState)
+                    connectionState.emit(mappedState)
                 }
                 .launchIn(scope)
 
         // Bounded to at most two attempts: direct connect, then autoConnect fallback when a fresh
         // advertisement was available. Advertisement-less devices start on the autoConnect path.
+<<<<<<< ours
         // The outer reconnect loop (BleRadioTransport) owns the macro retry budget — see class kdoc.
         try {
             repeat(2) {
@@ -257,10 +253,62 @@ internal constructor(
                                 "[${device.address.anonymize()}] Cancelling previous connectionScope before reconnect"
                             }
                             oldScope.coroutineContext.job.cancel()
+||||||| base
+        // The outer reconnect loop (BleRadioTransport) owns the macro retry budget — see class kdoc.
+        repeat(2) {
+            if (p.state.value is State.Connected) return@repeat
+            autoConnect =
+                try {
+                    connectionScope?.let { oldScope ->
+                        Logger.d {
+                            "[${device.address.anonymize()}] Cancelling previous connectionScope before reconnect"
+=======
+        repeat(2) {
+            if (p.state.value is State.Connected) return@repeat
+            autoConnect =
+                try {
+                    connectionScope?.let { oldScope ->
+                        Logger.d {
+                            "[${device.address.anonymize()}] Cancelling previous connectionScope before reconnect"
+>>>>>>> up
                         }
+<<<<<<< ours
                         connectionScope = asException { p.connect() }
                         false
                     } catch (e: CancellationException) {
+||||||| base
+                        oldScope.coroutineContext.job.cancel()
+                    }
+                    connectionScope = asException { p.connect() }
+                    false
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (@Suppress("TooGenericExceptionCaught", "SwallowedException") e: Exception) {
+                    connectFailure = e
+                    if (autoConnect) {
+                        // Already on the autoConnect path and still failing: surface a clear Disconnected
+                        // and let the outer reconnect loop (BleRadioTransport) own the macro retry budget.
+                        Logger.w {
+                            "[${device.address.anonymize()}] autoConnect also failed; deferring to outer reconnect loop"
+                        }
+                        _connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
+=======
+                        oldScope.coroutineContext.job.cancel()
+                    }
+                    connectionScope = asException { p.connect() }
+                    false
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (@Suppress("TooGenericExceptionCaught", "SwallowedException") e: Exception) {
+                    connectFailure = e
+                    if (autoConnect) {
+                        // Already on the autoConnect path and still failing: surface a clear Disconnected
+                        // and let the caller own the macro retry budget.
+                        Logger.w {
+                            "[${device.address.anonymize()}] autoConnect also failed; deferring to outer reconnect loop"
+                        }
+                        connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
+>>>>>>> up
                         throw e
                     } catch (@Suppress("TooGenericExceptionCaught", "SwallowedException") e: Exception) {
                         connectFailure = e
@@ -280,6 +328,7 @@ internal constructor(
                         delay(AUTOCONNECT_FALLBACK_DELAY)
                         true
                     }
+<<<<<<< ours
             }
             // Bounded loop may exit without reaching Connected if both connect() calls
             // returned without throwing but state hasn't settled. The original while loop
@@ -296,6 +345,37 @@ internal constructor(
                 skipMtuOnce = true
                 Logger.w { "[${device.address.anonymize()}] Connect failed before an MTU was negotiated" }
             }
+||||||| base
+                    Logger.d { "[${device.address.anonymize()}] Direct connect failed, falling back to autoConnect" }
+                    delay(AUTOCONNECT_FALLBACK_DELAY)
+                    true
+                }
+        }
+        // Bounded loop may exit without reaching Connected if both connect() calls
+        // returned without throwing but state hasn't settled. The original while loop
+        // would have kept iterating; the bounded loop defers to the outer reconnect policy.
+        // Guard against false-positive Connected by verifying state here.
+        if (p.state.value !is State.Connected) {
+            _connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
+            throw NotConnectedException(
+                "Failed to establish connection after bounded attempts (state=${p.state.value})",
+            )
+=======
+                    Logger.d { "[${device.address.anonymize()}] Direct connect failed, falling back to autoConnect" }
+                    delay(AUTOCONNECT_FALLBACK_DELAY)
+                    true
+                }
+        }
+        // Bounded loop may exit without reaching Connected if both connect() calls
+        // returned without throwing but state hasn't settled. The original while loop
+        // would have kept iterating; the bounded loop defers to the outer reconnect policy.
+        // Guard against false-positive Connected by verifying state here.
+        if (p.state.value !is State.Connected) {
+            connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
+            throw NotConnectedException(
+                "Failed to establish connection after bounded attempts (state=${p.state.value})",
+            )
+>>>>>>> up
         }
         writeLengthAtConnect = p.queryMaxWriteLength()?.coerceAtMost(MAX_ATTRIBUTE_LENGTH)
     }
@@ -320,8 +400,8 @@ internal constructor(
     override suspend fun disconnect() = withContext(NonCancellable) {
         // Emit Disconnected before cancelling stateJob so downstream collectors see the
         // state transition. If we cancel stateJob first, the peripheral's state flow
-        // emission of Disconnected is never forwarded to _connectionState.
-        _connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.LocalDisconnect))
+        // emission of Disconnected is never forwarded to connectionState.
+        connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.LocalDisconnect))
 
         stateJob?.cancel()
         stateJob = null
@@ -340,7 +420,7 @@ internal constructor(
             ActiveBleConnection.active = null
         }
 
-        _deviceFlow.emit(null)
+        device = null
     }
 
     // The caller's own cancellation is rethrown by ensureActive(); only a dead connection scope becomes
@@ -403,8 +483,6 @@ internal constructor(
         peripheral?.negotiatedMaxWriteLength(writeLengthAtConnect)
 
     override fun requestHighConnectionPriority(): Boolean = peripheral?.requestHighConnectionPriority() == true
-
-    override fun requestBalancedConnectionPriority(): Boolean = peripheral?.requestBalancedConnectionPriority() == true
 
     override fun invalidateServiceCache(): Boolean = peripheral?.refreshGattCache() == true
 

@@ -28,8 +28,6 @@ internal actual fun PeripheralBuilder.platformConfig(
 
 internal actual fun Peripheral.requestHighConnectionPriority(): Boolean = false
 
-internal actual fun Peripheral.requestBalancedConnectionPriority(): Boolean = false
-
 internal actual fun Peripheral.refreshGattCache(): Boolean = false
 
 // Desktop, iOS and the web negotiate the MTU by themselves.

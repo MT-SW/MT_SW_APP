@@ -285,6 +285,7 @@
     <string name="connected_sleeping">Yhdistetty radioon, mutta se on lepotilassa</string>
     <string name="connecting">Yhdistetään</string>
     <!-- CONNECTION -->
+    <string name="connection_failed">Yhdistäminen epäonnistui</string>
     <string name="connection_status">Aktiiviset yhteydet:</string>
     <string name="connections">Yhteys</string>
     <string name="contact_draft_prefix">Luonnos: %1$s</string>
@@ -539,6 +540,8 @@
     <string name="download_this_area">Lataa tämä alue</string>
     <string name="duplicated_public_key_title">Päällekkäinen julkinen avain havaittu</string>
     <!-- DURATION -->
+    <string name="duration_value_label_milliseconds">Millisekuntia</string>
+    <string name="duration_value_label_seconds">Sekuntia</string>
     <string name="dynamic">Dynaaminen</string>
     <string name="easily_set_up_private_mesh_networks">Luo vaivattomasti yksityisiä meshtastic verkkoja turvalliseen ja luotettavaan viestintään kaukana asutuista paikoista.</string>
     <string name="edit">Muokkaa</string>

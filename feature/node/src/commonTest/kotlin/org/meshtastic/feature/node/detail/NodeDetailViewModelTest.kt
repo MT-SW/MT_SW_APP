@@ -41,20 +41,18 @@ import org.meshtastic.core.domain.usecase.session.EnsureRemoteAdminSessionUseCas
 import org.meshtastic.core.domain.usecase.session.EnsureSessionResult
 import org.meshtastic.core.domain.usecase.session.ObserveRemoteAdminSessionStatusUseCase
 import org.meshtastic.core.model.Node
-import org.meshtastic.core.model.RoutingNak
-import org.meshtastic.core.model.SessionStatus
 import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.core.repository.LocalNodeUnavailableException
 import org.meshtastic.core.repository.LocationService
-import org.meshtastic.core.repository.PacketQueueRejectedException
 import org.meshtastic.core.repository.PacketRepository
-import org.meshtastic.core.repository.QueryController
+import org.meshtastic.core.repository.RadioRequestRejectedException
 import org.meshtastic.core.testing.FakeRadioConfigRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.feature.node.component.NodeMenuAction
 import org.meshtastic.feature.node.domain.usecase.GetNodeDetailsUseCase
 import org.meshtastic.proto.Routing
 import org.meshtastic.proto.User
+import org.meshtastic.sdk.AdminSessionStatus
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -68,7 +66,6 @@ class NodeDetailViewModelTest {
     private lateinit var viewModel: NodeDetailViewModel
     private val nodeManagementActions: NodeManagementActions = mock()
     private val nodeRequestActions: NodeRequestActions = mock()
-    private val queryController: QueryController = mock()
     private val getNodeDetailsUseCase: GetNodeDetailsUseCase = mock()
     private val packetRepository: PacketRepository = mock()
     private val ensureRemoteAdminSession: EnsureRemoteAdminSessionUseCase = mock()
@@ -82,7 +79,7 @@ class NodeDetailViewModelTest {
         every { getNodeDetailsUseCase.summary(any()) } returns emptyFlow()
         every { queryController.gpioAdminSupportedFlow(any()) } returns flowOf(false)
         every { packetRepository.getContacts() } returns flowOf(emptyMap())
-        every { observeRemoteAdminSessionStatus(any()) } returns flowOf(SessionStatus.NoSession)
+        every { observeRemoteAdminSessionStatus(any()) } returns flowOf(AdminSessionStatus.NoSession)
         snackbarManager.messages.clear()
         viewModel = createViewModel(1234)
     }
@@ -91,13 +88,19 @@ class NodeDetailViewModelTest {
         savedStateHandle = SavedStateHandle(if (nodeId != null) mapOf("destNum" to nodeId) else emptyMap()),
         nodeManagementActions = nodeManagementActions,
         nodeRequestActions = nodeRequestActions,
+<<<<<<< ours
         queryController = queryController,
         radioController = FakeRadioController(),
+||||||| base
+        queryController = queryController,
+=======
+>>>>>>> up
         getNodeDetailsUseCase = getNodeDetailsUseCase,
         packetRepository = packetRepository,
         ensureRemoteAdminSession = ensureRemoteAdminSession,
         observeRemoteAdminSessionStatus = observeRemoteAdminSessionStatus,
         snackbarManager = snackbarManager,
+<<<<<<< ours
         radioConfigRepository = FakeRadioConfigRepository(),
         locationService =
         object : LocationService {
@@ -105,6 +108,10 @@ class NodeDetailViewModelTest {
         },
         nakWatcher = testNakWatcher(),
         remoteAdminKnown = testRemoteAdminKnownPrefs(),
+||||||| base
+        nakWatcher = testNakWatcher(),
+=======
+>>>>>>> up
         resolveUiText = resolveNodeDetailUiTextForTest,
     )
 
@@ -205,7 +212,7 @@ class NodeDetailViewModelTest {
     @Test
     fun `openRemoteAdmin shows the refusal when the node rejects our admin key`() = runTest(testDispatcher) {
         everySuspend { ensureRemoteAdminSession(1234) } returns
-            EnsureSessionResult.Rejected(RoutingNak(7, 1234, Routing.Error.ADMIN_PUBLIC_KEY_UNAUTHORIZED.value))
+            EnsureSessionResult.Rejected(Routing.Error.ADMIN_PUBLIC_KEY_UNAUTHORIZED.value)
 
         viewModel.openRemoteAdmin(1234)
         runCurrent()
@@ -216,7 +223,7 @@ class NodeDetailViewModelTest {
     @Test
     fun `openRemoteAdmin treats a nak from another node as unreachable`() = runTest(testDispatcher) {
         everySuspend { ensureRemoteAdminSession(1234) } returns
-            EnsureSessionResult.Rejected(RoutingNak(7, 99, Routing.Error.MAX_RETRANSMIT.value))
+            EnsureSessionResult.Rejected(Routing.Error.MAX_RETRANSMIT.value)
 
         viewModel.openRemoteAdmin(1234)
         runCurrent()
@@ -225,20 +232,8 @@ class NodeDetailViewModelTest {
     }
 
     @Test
-    fun `refreshMetadata surfaces queue rejection without throwing from view model scope`() = runTest(testDispatcher) {
-        everySuspend { queryController.refreshMetadata(1234) } throws
-            PacketQueueRejectedException("Metadata request")
-
-        viewModel.refreshMetadata(1234, "Test Node")
-        runCurrent()
-
-        assertEquals(listOf(NODE_REQUEST_SEND_FAILED_TEXT), snackbarManager.messages)
-        verifySuspend { queryController.refreshMetadata(1234) }
-    }
-
-    @Test
-    fun `openRemoteAdmin surfaces queue rejection and releases the in-flight guard`() = runTest(testDispatcher) {
-        everySuspend { ensureRemoteAdminSession(1234) } throws PacketQueueRejectedException("Metadata request")
+    fun `openRemoteAdmin surfaces rejection and releases the in-flight guard`() = runTest(testDispatcher) {
+        everySuspend { ensureRemoteAdminSession(1234) } throws RadioRequestRejectedException("Metadata request")
 
         viewModel.openRemoteAdmin(1234)
         runCurrent()
