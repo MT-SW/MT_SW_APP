@@ -192,8 +192,9 @@ class TcpTransport(
             val hadData =
                 try {
                     connectAndRead(address)
-                } catch (ex: TimeoutCancellationException) {
-                    Logger.w(ex) { "$logTag: [${address.anonymizePublicHost()}] TCP connect timed out" }
+                } catch (_: TimeoutCancellationException) {
+                    // Expected while the device is out of reach: the line is enough, a stack trace each time is not.
+                    Logger.w { "$logTag: [${address.anonymizePublicHost()}] TCP connect timed out" }
                     disconnectSocket()
                     false
                 } catch (ex: IOException) {
