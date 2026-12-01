@@ -21,6 +21,8 @@ package org.meshtastic.core.model
 import org.meshtastic.proto.Config.LoRaConfig
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.Config.LoRaConfig.RegionCode
+import org.meshtastic.sdk.LoRaFrequency
+import org.meshtastic.sdk.modemParams
 
 /**
  * The SNR (in dB) at or above which a packet sent with this modem preset can still be demodulated — i.e. the
@@ -34,24 +36,13 @@ import org.meshtastic.proto.Config.LoRaConfig.RegionCode
 val ModemPreset?.snrLimit: Float
     get() = (ChannelOption.from(this) ?: ChannelOption.DEFAULT).snrLimit
 
-/**
- * Firmware `frequencySlotCount`: a custom bandwidth of 0 runs at 250 kHz, and one wider than the region runs at the
- * region default preset's bandwidth.
- */
-private fun LoRaConfig.bandwidth(regionInfo: RegionInfo?): Float {
-    val wideLora = regionInfo?.wideLora == true
-    if (use_preset) return modem_preset.bandwidth(wideLora)
-    val custom = loraBandwidthMegahertz(bandwidth).takeIf { it > 0f } ?: DEFAULT_BANDWIDTH_MHZ
-    val exceedsRegion =
-        regionInfo != null &&
-            regionInfo.freqEnd - regionInfo.freqStart < regionInfo.spacing + regionInfo.padding * 2 + custom
-    return if (exceedsRegion) regionInfo.defaultPreset.bandwidth(wideLora) else custom
-}
-
-private const val DEFAULT_BANDWIDTH_MHZ = 0.25f
-
 /** The chip's true bandwidth for the Tiny presets (see [ChannelOption.preciseBandwidthKHz]). */
 private const val TINY_CHIP_BANDWIDTH_KHZ = 15.625
+
+/** VERY_LONG_SLOW is gone from current firmware and the SDK table, so its old bandwidth is kept here. */
+private const val VERY_LONG_SLOW_BANDWIDTH_KHZ = 62.5
+
+private const val KHZ_PER_MHZ = 1000f
 
 /**
  * Effective RF channel bandwidth in kHz for this LoRa configuration, honoring [LoRaConfig.use_preset] vs a custom
@@ -61,54 +52,9 @@ private const val TINY_CHIP_BANDWIDTH_KHZ = 15.625
  * preset (62.5 kHz) would be more resilient to interference and reflections, and allows 4 independent networks on the
  * band instead of 1.
  */
-fun LoRaConfig.effectiveBandwidthKHz(regionInfo: RegionInfo?): Float = bandwidth(regionInfo) * 1000f
-
-/**
- * Width of one frequency slot: modem bandwidth plus the region's per-side padding and inter-slot spacing (firmware
- * `RadioInterface::applyModemConfig`).
- */
-private fun LoRaConfig.freqSlotWidth(regionInfo: RegionInfo): Float =
-    regionInfo.spacing + regionInfo.padding * 2 + bandwidth(regionInfo)
-
-val LoRaConfig.numChannels: Int
-    get() {
-        val regionInfo = RegionInfo.fromRegionCode(region)
-        if (regionInfo == null) return 0
-
-        val bw = bandwidth(regionInfo)
-        if (bw <= 0f) return 1 // Return 1 if bandwidth is zero or negative
-
-        val num = round((regionInfo.freqEnd - regionInfo.freqStart + regionInfo.spacing) / freqSlotWidth(regionInfo))
-        // If the regional frequency range is smaller than the slot width, the firmware would
-        // fall back to a default preset. In the app, we return 1 to avoid a crash.
-        return if (num > 0) num.toInt() else 1
-    }
-
-/**
- * Firmware `RadioInterface::resolveFrequencySlot`: `channel_num` and then the region's override slot win only while
- * they fit the region's slot count; firmware never tunes a slot past it.
- */
-internal fun LoRaConfig.channelNum(primaryName: String): Int {
-    val slots = numChannels
-    val overrideSlot = RegionInfo.fromRegionCode(region)?.overrideSlot ?: 0
-    return when {
-        channel_num in 1..slots -> channel_num
-        slots == 0 -> 0
-        overrideSlot in 1..slots -> overrideSlot
-        else -> (hash(primaryName) % slots.toUInt()).toInt() + 1
-    }
-}
-
-internal fun LoRaConfig.radioFreq(channelNum: Int): Float {
-    if (override_frequency != 0f) return override_frequency + frequency_offset
-    val regionInfo = RegionInfo.fromRegionCode(region)
-    return if (regionInfo != null) {
-        (regionInfo.freqStart + bandwidth(regionInfo) / 2 + regionInfo.padding) +
-            (channelNum - 1) * freqSlotWidth(regionInfo) +
-            frequency_offset
-    } else {
-        0f
-    }
+fun LoRaConfig.effectiveBandwidthKHz(regionInfo: RegionInfo?): Float {
+    val config = newBuilder().also { wb -> wb.region = regionInfo?.regionCode ?: region }.build()
+    return LoRaFrequency.plan(config, "").bandwidthKHz
 }
 
 /**
@@ -453,22 +399,22 @@ enum class ChannelOption(
         spreadingFactor = 12,
         codingRate = 8,
         removedInFirmware = FIRMWARE_2_6_5,
+        preciseBandwidthKHzOverride = VERY_LONG_SLOW_BANDWIDTH_KHZ,
     ),
-    LONG_TURBO(ModemPreset.LONG_TURBO, 0.500f, spreadingFactor = 11, codingRate = 8, minFirmware = FIRMWARE_2_7_17),
-    LONG_FAST(ModemPreset.LONG_FAST, 0.250f, spreadingFactor = 11, codingRate = 5),
-    LONG_MODERATE(ModemPreset.LONG_MODERATE, 0.125f, spreadingFactor = 11, codingRate = 8),
-    LONG_SLOW(ModemPreset.LONG_SLOW, 0.125f, spreadingFactor = 12, codingRate = 8),
-    MEDIUM_FAST(ModemPreset.MEDIUM_FAST, 0.250f, spreadingFactor = 9, codingRate = 5),
-    MEDIUM_SLOW(ModemPreset.MEDIUM_SLOW, 0.250f, spreadingFactor = 10, codingRate = 5),
-    MEDIUM_TURBO(ModemPreset.MEDIUM_TURBO, 0.500f, spreadingFactor = 9, codingRate = 5, minFirmware = FIRMWARE_2_8),
-    SHORT_FAST(ModemPreset.SHORT_FAST, 0.250f, spreadingFactor = 7, codingRate = 5),
-    SHORT_SLOW(ModemPreset.SHORT_SLOW, 0.250f, spreadingFactor = 8, codingRate = 5),
-    SHORT_TURBO(ModemPreset.SHORT_TURBO, 0.500f, spreadingFactor = 7, codingRate = 5),
+    LONG_TURBO(ModemPreset.LONG_TURBO, spreadingFactor = 11, codingRate = 8, minFirmware = FIRMWARE_2_7_17),
+    LONG_FAST(ModemPreset.LONG_FAST, spreadingFactor = 11, codingRate = 5),
+    LONG_MODERATE(ModemPreset.LONG_MODERATE, spreadingFactor = 11, codingRate = 8),
+    LONG_SLOW(ModemPreset.LONG_SLOW, spreadingFactor = 12, codingRate = 8),
+    MEDIUM_FAST(ModemPreset.MEDIUM_FAST, spreadingFactor = 9, codingRate = 5),
+    MEDIUM_SLOW(ModemPreset.MEDIUM_SLOW, spreadingFactor = 10, codingRate = 5),
+    MEDIUM_TURBO(ModemPreset.MEDIUM_TURBO, spreadingFactor = 9, codingRate = 5, minFirmware = FIRMWARE_2_8),
+    SHORT_FAST(ModemPreset.SHORT_FAST, spreadingFactor = 7, codingRate = 5),
+    SHORT_SLOW(ModemPreset.SHORT_SLOW, spreadingFactor = 8, codingRate = 5),
+    SHORT_TURBO(ModemPreset.SHORT_TURBO, spreadingFactor = 7, codingRate = 5),
 
     // LITE, NARROW and TINY have no wide variant in firmware.
     LITE_FAST(
         ModemPreset.LITE_FAST,
-        0.125f,
         spreadingFactor = 9,
         codingRate = 5,
         minFirmware = FIRMWARE_2_8,
@@ -476,7 +422,6 @@ enum class ChannelOption(
     ),
     LITE_SLOW(
         ModemPreset.LITE_SLOW,
-        0.125f,
         spreadingFactor = 10,
         codingRate = 5,
         minFirmware = FIRMWARE_2_8,
@@ -484,7 +429,6 @@ enum class ChannelOption(
     ),
     NARROW_FAST(
         ModemPreset.NARROW_FAST,
-        0.0625f,
         spreadingFactor = 7,
         codingRate = 6,
         minFirmware = FIRMWARE_2_8,
@@ -492,7 +436,6 @@ enum class ChannelOption(
     ),
     NARROW_SLOW(
         ModemPreset.NARROW_SLOW,
-        0.0625f,
         spreadingFactor = 8,
         codingRate = 6,
         minFirmware = FIRMWARE_2_8,
@@ -502,7 +445,6 @@ enum class ChannelOption(
     // Firmware computes slots with 15.6 kHz, not the chip's exact 15.625; the proto's "20kHz" is the padded slot width.
     TINY_FAST(
         ModemPreset.TINY_FAST,
-        0.0156f,
         spreadingFactor = 7,
         codingRate = 5,
         minFirmware = FIRMWARE_2_8,
@@ -511,7 +453,6 @@ enum class ChannelOption(
     ),
     TINY_SLOW(
         ModemPreset.TINY_SLOW,
-        0.0156f,
         spreadingFactor = 8,
         codingRate = 6,
         minFirmware = FIRMWARE_2_8,
@@ -523,12 +464,16 @@ enum class ChannelOption(
     // Semtech demodulation floor: -7.5 dB at SF7, improving 2.5 dB per SF step.
     // Bandwidth changes sensitivity in dBm, not this SNR threshold.
 
+    /** Firmware's slot-timing bandwidth of this preset in MHz, on a region without wide LoRa. */
+    val bandwidth: Float
+        get() = (preciseBandwidthKHzOverride?.toFloat() ?: modemPreset.modemParams().bandwidthKHz) / KHZ_PER_MHZ
+
     /**
      * The channel's true (chip) bandwidth in kHz. Link-budget and time-on-air math (the Planner, the assistant) should
      * use this instead of [bandwidth] * 1000, which is firmware's own (sometimes rounded) slot-timing value.
      */
     val preciseBandwidthKHz: Double
-        get() = preciseBandwidthKHzOverride ?: (bandwidth.toDouble() * 1000.0)
+        get() = preciseBandwidthKHzOverride ?: modemPreset.modemParams().bandwidthKHz.toDouble()
 
     val snrLimit: Float
         get() = SNR_FLOOR_SF7_DB - SNR_FLOOR_PER_SF_DB * (spreadingFactor - MIN_SPREADING_FACTOR)

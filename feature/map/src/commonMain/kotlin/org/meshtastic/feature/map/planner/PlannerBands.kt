@@ -21,6 +21,7 @@ package org.meshtastic.feature.map.planner
 import org.meshtastic.core.model.ChannelOption
 import org.meshtastic.core.model.RegionInfo
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
+import org.meshtastic.sdk.LoRaRegionInfo
 
 /**
  * A selectable frequency band of the planner. [id] is a stable identifier (also usable as a storage key); the UI shows
@@ -68,7 +69,8 @@ object PlannerBands {
         val region = regionFor(band.id, bandwidthKhz) ?: return band.centerMHz
         // First slot of the region, exactly as the radio computes it: band start + padding + half the bandwidth.
         // Float -> text -> Double avoids float noise such as 869.4000244 for 869.4f.
-        return region.freqStart.toString().toDouble() + region.padding.toString().toDouble() + bandwidthKhz / 2000.0
+        val plan = LoRaRegionInfo.forRegion(region.regionCode)
+        return plan.freqStartMHz.toString().toDouble() + plan.paddingMHz.toString().toDouble() + bandwidthKhz / 2000.0
     }
 
     /**
@@ -88,7 +90,7 @@ object PlannerBands {
      * Bandwidth multiplier of a band: 2.4 GHz LoRa is "wide LoRa" and the firmware scales the preset bandwidth by 3.25
      * there (250 kHz becomes 812.5 kHz); the spreading factor stays the same.
      */
-    fun bandwidthScale(bandId: String): Double = if (regionFor(bandId, 0.0)?.wideLora == true) 3.25 else 1.0
+    fun bandwidthScale(bandId: String): Double = if (regionFor(bandId, 0.0)?.let { LoRaRegionInfo.forRegion(it.regionCode).wideLora } == true) 3.25 else 1.0
 
     /** MT_SW default frequency for the Narrow presets in the 868 MHz band. */
     const val NARROW_868_MHZ = 869.44165
