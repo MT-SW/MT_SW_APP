@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.mapNotNull
 import org.koin.core.annotation.Single
 import org.meshtastic.core.ble.BluetoothRepository
-import org.meshtastic.core.ble.suggestsStaleGattHandle
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.model.DeviceType
@@ -87,20 +86,19 @@ class AndroidRadioLinks(
 
     override val isSerialSupported: Boolean = usbRepository.isSupported
 
-    private var gattRefresh: (() -> Unit)? = null
-
     override fun createTransport(address: String): RadioTransport? {
         val rest = address.drop(1)
         return when {
             address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") ->
-                BleTransport(
-                    address = rest.uppercase(),
-                    resilience =
-                    BleResilience(
-                        bondFirst = true,
-                        autoConnectFallback = true,
-                        refreshStaleGattCache = true,
-                        refreshGattCacheAfterFailures = GATT_REFRESH_AFTER_FAILURES,
+                FreshGattBleTransport(
+                    BleTransport(
+                        address = rest.uppercase(),
+                        resilience =
+                        BleResilience(
+                            bondFirst = true,
+                            autoConnectFallback = true,
+                            refreshStaleGattCache = true,
+                        ),
                     ),
                 )
 
@@ -118,24 +116,14 @@ class AndroidRadioLinks(
         }
     }
 
-    override fun openBle(address: String, scope: CoroutineScope): RadioLink? {
-        gattRefresh = (transportFor(address) as? BleTransport)?.let { it::refreshGattCacheOnNextConnect }
-        return sharedLink(
-            address,
-            scope,
-            ble = true,
-            prepare = { awaitBluetooth() },
-            gattCache = { gattRefresh?.invoke() },
-            // MT_SW: Android's status 133 against a bonded radio means a stale service table; refresh it at once.
-            failureReason = { failure ->
-                if (failure.suggestsStaleGattHandle()) {
-                    Logger.i { "GATT 133 signature: refreshing the service table on the next attempt" }
-                    gattRefresh?.invoke()
-                }
-                null
-            },
-        )
-    }
+    override fun openBle(address: String, scope: CoroutineScope): RadioLink? = sharedLink(
+        address,
+        scope,
+        ble = true,
+        prepare = { awaitBluetooth() },
+        // Nothing to schedule after a firmware update: every connect already refreshes the service table.
+        gattCache = { Logger.i { "Bluetooth service table will be refreshed on the next connect, as on every one" } },
+    )
 
     override fun openTcp(address: String, scope: CoroutineScope): RadioLink? = sharedLink(
         address,
@@ -198,11 +186,20 @@ class AndroidRadioLinks(
     private companion object {
         const val REPLAY_ASSET_NAME = "burningmesh.fromradio"
 
-        /** A stale cache after a long absence fails every reconnect until the user unpairs. */
-        const val GATT_REFRESH_AFTER_FAILURES = 6
-
         fun isFirebaseTestLab(context: Context): Boolean =
             Settings.System.getString(context.contentResolver, "firebase.test.lab") == "true"
+    }
+}
+
+/**
+ * MT_SW: refreshes Android's cached Bluetooth service table on every connect, in the app view and in the background
+ * alike, so a radio whose table changed (firmware update, long absence) connects without unpairing.
+ */
+private class FreshGattBleTransport(private val ble: BleTransport) : RadioTransport by ble {
+    override suspend fun connect() {
+        Logger.i { "Bluetooth connect: asking for a fresh service table" }
+        ble.refreshGattCacheOnNextConnect()
+        ble.connect()
     }
 }
 
