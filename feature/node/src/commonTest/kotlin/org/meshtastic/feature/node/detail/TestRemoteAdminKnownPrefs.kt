@@ -29,21 +29,3 @@ internal fun testRemoteAdminKnownPrefs(): RemoteAdminKnownPrefs = object : Remot
         state.value = state.value + nodeNum
     }
 }
-
-internal fun routingNakPacket(requestId: Int, from: Int, error: Routing.Error): MeshPacket {
-    val routing = Routing.Builder().also { wb -> wb.error_reason = error }.build()
-    val data =
-        Data.Builder()
-            .also { wb ->
-                wb.portnum = PortNum.ROUTING_APP
-                wb.request_id = requestId
-                wb.payload = routing.encode().toByteString()
-            }
-            .build()
-    return MeshPacket.Builder()
-        .also { wb ->
-            wb.from = from
-            wb.decoded = data
-        }
-        .build()
-}

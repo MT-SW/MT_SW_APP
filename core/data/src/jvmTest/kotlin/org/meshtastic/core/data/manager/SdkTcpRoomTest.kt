@@ -94,6 +94,7 @@ import org.meshtastic.core.service.LinkEnvironmentObserver
 import org.meshtastic.core.service.ServiceRepositoryImpl
 import org.meshtastic.core.service.SharedRadioInterfaceService
 import org.meshtastic.core.testing.FakeBluetoothRepository
+import org.meshtastic.core.testing.FakeLocalStatsExtendedDataSource
 import org.meshtastic.core.testing.FakeNotificationPrefs
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.proto.Data
@@ -351,6 +352,7 @@ class SdkTcpRoomTest {
                 mock<LocalStatsDataSource>(MockMode.autofill).also { source ->
                     every { source.localStatsFlow } returns MutableStateFlow(LocalStats.Builder().build())
                 },
+                FakeLocalStatsExtendedDataSource(),
             )
         private val nodeManager = NodeManagerImpl(nodeRepository, notifications, radio, serviceScope)
         private val config =

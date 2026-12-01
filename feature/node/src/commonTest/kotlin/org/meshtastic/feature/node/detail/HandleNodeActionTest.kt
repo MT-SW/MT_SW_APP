@@ -36,6 +36,7 @@ import org.meshtastic.core.domain.usecase.session.ObserveRemoteAdminSessionStatu
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.LocationService
 import org.meshtastic.core.repository.PacketRepository
+import org.meshtastic.core.repository.QueryController
 import org.meshtastic.core.testing.FakeRadioConfigRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.ui.util.SnackbarManager
@@ -58,6 +59,7 @@ class HandleNodeActionTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val nodeManagementActions: NodeManagementActions = mock()
     private val nodeRequestActions: NodeRequestActions = mock()
+    private val queryController: QueryController = mock()
     private val getNodeDetailsUseCase: GetNodeDetailsUseCase = mock()
     private val packetRepository: PacketRepository = mock()
     private val ensureRemoteAdminSession: EnsureRemoteAdminSessionUseCase = mock()
@@ -68,6 +70,7 @@ class HandleNodeActionTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         every { getNodeDetailsUseCase.summary(any()) } returns emptyFlow()
+        every { queryController.gpioAdminSupportedFlow(any()) } returns flowOf(false)
         every { packetRepository.getContacts() } returns flowOf(emptyMap())
         every { observeRemoteAdminSessionStatus(any()) } returns flowOf(AdminSessionStatus.NoSession)
     }
