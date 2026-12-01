@@ -20,163 +20,87 @@ import co.touchlab.kermit.Logger
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okio.ByteString.Companion.toByteString
 import org.koin.core.annotation.Single
 import org.meshtastic.core.di.CoroutineDispatchers
-import org.meshtastic.core.model.ConnectionState
-import org.meshtastic.core.model.DeviceType
-import org.meshtastic.core.model.InterfaceId
-import org.meshtastic.core.model.MeshActivity
-import org.meshtastic.core.model.TransportStatus
-import org.meshtastic.core.repository.RadioInterfaceService
-import org.meshtastic.core.repository.RadioSessionContext
-import org.meshtastic.core.repository.RadioSessionLease
-import org.meshtastic.core.repository.RadioTransport
-import org.meshtastic.core.repository.RadioTransportFactory
-import org.meshtastic.core.repository.ReceivedRadioFrame
-import org.meshtastic.core.repository.TransportDisconnectReason
+import org.meshtastic.core.repository.RadioTransportSource
 import org.meshtastic.proto.ToRadio
+import org.meshtastic.sdk.Frame
+import org.meshtastic.sdk.RadioTransport
+import org.meshtastic.sdk.TransportIdentity
+import org.meshtastic.sdk.TransportState
+import org.meshtastic.sdk.WireFraming
 import kotlin.time.TimeSource
+
+/** What the background collector hears from a pooled connection. Frames are the bare protobuf, without the header. */
+interface PooledRadioListener {
+    fun onConnect()
+
+    fun onDisconnect(errorMessage: String?)
+
+    fun handleFromRadio(bytes: ByteArray)
+}
 
 /**
  * The pool of connections (MT_SW): exactly one transport per device address. The app view (the foreground, one device
- * at a time) and the quiet background collector (every saved device) are only two consumers that listen to the same
- * transport. Switching the device in use passes the already open transport from one consumer to the other, so a device
- * is never disconnected and connected again just because the app starts to show it, and two transports to the same
- * device never exist (BLE and TCP devices drop such a second connection).
+ * at a time, driven by the SDK client) and the quiet background collector (every saved device) are only two consumers
+ * of the same transport. Switching the device in use passes the already open transport from one consumer to the other,
+ * so a device is never disconnected and connected again just because the app starts to show it, and two transports to
+ * the same device never exist (BLE and TCP devices drop such a second connection).
  *
- * Packets go to the foreground consumer when there is one, otherwise to the background consumer.
+ * Frames go to the foreground consumer when there is one, otherwise to the background consumer. The pool never
+ * reconnects by itself: a lost connection is reported, and whoever wants the device attaches again.
  */
 @Suppress("TooManyFunctions")
 @Single
 class RadioTransportPool(
-    private val transportFactory: RadioTransportFactory,
+    private val source: RadioTransportSource,
     private val dispatchers: CoroutineDispatchers,
 ) {
     /** How long a just-closed device waits before it is opened again; tests set it to 0 (their clock is virtual). */
     internal var reopenGapMs: Long = REOPEN_GAP_MS
 
     private val lock = SynchronizedObject()
-    private val orphanScope = CoroutineScope(SupervisorJob() + dispatchers.io)
+    private val poolScope = CoroutineScope(SupervisorJob() + dispatchers.io)
     private val entries = mutableMapOf<String, Entry>()
     private val live = MutableStateFlow<Set<String>>(emptySet())
 
-    /**
-     * When (monotonic, ms) the transport of an address was closed last; a reopen waits for [REOPEN_GAP_MS] after it.
-     */
+    /** When (monotonic, ms) the transport of an address was closed last. */
     private val closedAt = mutableMapOf<String, Long>()
 
     /** Addresses of devices whose transport is connected right now (shown or in the background). */
     val connectedAddresses: StateFlow<Set<String>> = live
 
-    private inner class Entry(val address: String) {
+    private inner class Entry(val address: String, val transport: RadioTransport) {
         val scope = CoroutineScope(SupervisorJob() + dispatchers.io)
-        var foreground: RadioInterfaceService? = null
-        var background: RadioInterfaceService? = null
-        var connected = false
         val mirror = RadioStateMirror()
-        lateinit var transport: RadioTransport
-        val link = Link(this)
-    }
-
-    /** What the transport talks to: it forwards every event to the consumer that is attached at that moment. */
-    @Suppress("TooManyFunctions")
-    private inner class Link(private val entry: Entry) : RadioInterfaceService {
-        private fun target(): RadioInterfaceService? = synchronized(lock) { entry.foreground ?: entry.background }
-
-        override val serviceScope: CoroutineScope
-            get() = entry.scope
-
-        override fun onConnect() {
-            synchronized(lock) { entry.connected = true }
-            publish()
-            target()?.onConnect()
-        }
-
-        override fun onDisconnect(isPermanent: Boolean, errorMessage: String?, reason: TransportDisconnectReason?) {
-            synchronized(lock) { entry.connected = false }
-            entry.mirror.reset()
-            publish()
-            target()?.onDisconnect(isPermanent, errorMessage, reason)
-        }
-
-        // MT_SW: the progress of the connection (waiting to retry, pairing needed, ...) goes on to whoever holds the
-        // link.
-        override fun onStatus(status: TransportStatus) {
-            target()?.onStatus(status)
-        }
-
-        override fun handleFromRadio(bytes: ByteArray) {
-            entry.mirror.onFromRadio(bytes)
-            target()?.handleFromRadio(bytes)
-        }
-
-        override val supportedDeviceTypes: List<DeviceType> = transportFactory.supportedDeviceTypes
-        override val connectionState: StateFlow<ConnectionState> = MutableStateFlow(ConnectionState.Disconnected)
-        override val currentDeviceAddressFlow: StateFlow<String?> = MutableStateFlow(entry.address)
-        override val sessionGeneration: StateFlow<Long> = MutableStateFlow(0L)
-        override val mockTransportEnabled: StateFlow<Boolean> = MutableStateFlow(false)
-        override val isReplayTransportAvailable: Boolean = false
-        override val receivedData: Flow<ReceivedRadioFrame> = emptyFlow()
-        override val meshActivity: Flow<MeshActivity> = emptyFlow()
-        override val connectionError: Flow<String> = emptyFlow()
-
-        // MT_SW: nobody follows the status of a quiet link, so it stays empty.
-        override val transportStatus: StateFlow<TransportStatus?> = MutableStateFlow(null)
-        override val activeSession: StateFlow<RadioSessionContext?> = MutableStateFlow(null)
-
-        override fun trySendToRadio(bytes: ByteArray): Boolean = entry.transport.handleSendToRadio(bytes)
-
-        override fun isSessionActive(session: RadioSessionContext): Boolean = false
-
-        override fun runIfSessionActive(session: RadioSessionContext, block: () -> Unit): Boolean = false
-
-        override suspend fun runWithSessionLease(
-            session: RadioSessionContext,
-            block: suspend (RadioSessionLease) -> Unit,
-        ): Boolean = false
-
-        override fun resetReceivedBuffer() = Unit
-
-        override fun connect() = Unit
-
-        override suspend fun disconnect() = Unit
-
-        override suspend fun restartTransport() = Unit
-
-        override fun requestGattCacheInvalidationOnNextConnect() = Unit
-
-        // Only the device in use can ask for a fresh Bluetooth service table (after a firmware update).
-        override fun consumeGattCacheInvalidationRequest(): Boolean =
-            synchronized(lock) { entry.foreground }?.consumeGattCacheInvalidationRequest() ?: false
-
-        override fun getDeviceAddress(): String? = entry.address
-
-        override fun setDeviceAddress(deviceAddr: String?): Boolean = false
-
-        override fun toInterfaceAddress(interfaceId: InterfaceId, rest: String): String = "${interfaceId.id}$rest"
+        var foreground: Foreground? = null
+        var background: PooledRadioListener? = null
+        var connected = false
+        var opening: CompletableDeferred<Unit>? = null
     }
 
     private fun publish() {
         live.value = synchronized(lock) { entries.values.filter { it.connected }.map { it.address }.toSet() }
     }
 
-    /**
-     * Gives the radio a moment after its connection was closed before the same device is opened again. A radio serves
-     * one client at a time: closing and reopening right away (restart of a broken connection, quick switching back and
-     * forth) can leave it still holding the old socket, so it stops answering. Nothing waits when the device was not
-     * closed recently or when its transport is still open (it is then reused as it is).
-     */
+    /** Gives the radio a moment after its connection was closed before the same device is opened again. */
     suspend fun awaitReopenGap(address: String) {
         val wait =
             synchronized(lock) {
@@ -190,165 +114,287 @@ class RadioTransportPool(
         }
     }
 
-    /** Opens the transport of [address] or takes the one that is already open. Never opens a second one. */
-    private fun entryFor(address: String): Entry = synchronized(lock) {
-        entries[address]
-            ?: Entry(address).also { created ->
-                // Created under the lock on purpose: two callers must never both open a transport to one device.
-                created.transport = transportFactory.createTransport(address, created.link)
-                entries[address] = created
-            }
+    /** The entry of [address], made when there is none. Created under the lock so a device never has two. */
+    private fun entryFor(address: String): Entry? = synchronized(lock) {
+        entries[address] ?: source.transportFor(address)?.let { Entry(address, it).also { e -> entries[address] = e } }
     }
 
-    /**
-     * The device in use takes the transport of [address]. [consumer] then receives every event. If the transport is
-     * already connected, nothing is opened again; the owner calls [PooledRadioTransport.announceIfConnected] once it
-     * has stored the returned handle, so that [consumer] hears about the open connection.
-     */
-    fun attachForeground(address: String, consumer: RadioInterfaceService): PooledRadioTransport {
-        val entry = entryFor(address)
-        synchronized(lock) { entry.foreground = consumer }
-        return PooledRadioTransport(entry.address, consumer)
-    }
-
-    /** The background collector listens to [address] while the device is not in use. */
-    fun attachBackground(address: String, consumer: RadioInterfaceService): Boolean {
-        val entry = entryFor(address)
-        val connected =
+    /** Connects the transport of [entry] once; later callers wait for the same attempt. */
+    private suspend fun open(entry: Entry) {
+        var mine = false
+        val attempt =
             synchronized(lock) {
-                entry.background = consumer
-                entry.connected && entry.foreground == null
+                if (entry.connected) return
+                entry.opening ?: CompletableDeferred<Unit>().also {
+                    entry.opening = it
+                    mine = true
+                }
             }
-        if (connected) consumer.onConnect()
-        return true
-    }
-
-    /** True when a background consumer waits for [address], so a transport released by the app view is taken over. */
-    fun hasBackground(address: String): Boolean = synchronized(lock) { entries[address]?.background != null }
-
-    /**
-     * The quiet background collector sends through here. Its request for the configuration is not passed to a radio
-     * that is already configured: the radio keeps sending what it hears on its own, and asking again is only a
-     * disturbance (a Wi-Fi radio does not answer a second request on the same connection).
-     */
-    fun sendFromBackground(address: String, bytes: ByteArray): Boolean {
-        val entry = synchronized(lock) { entries[address] } ?: return false
-        val answeredByTheCopy = entry.mirror.isComplete && wantedConfiguration(bytes) != 0
-        return answeredByTheCopy || entry.transport.handleSendToRadio(bytes)
-    }
-
-    /** Sends [bytes] through the transport of [address]. */
-    fun send(address: String, bytes: ByteArray): Boolean =
-        synchronized(lock) { entries[address] }?.transport?.handleSendToRadio(bytes) ?: false
-
-    /** The background collector no longer wants [address]. The transport is closed unless the app view uses it. */
-    suspend fun detachBackground(address: String, consumer: RadioInterfaceService) {
-        val toClose =
-            synchronized(lock) {
-                val entry = entries[address] ?: return
-                if (entry.background === consumer) entry.background = null
-                closeIfUnusedLocked(entry)
+        if (mine) {
+            entry.scope.launch {
+                try {
+                    entry.transport.connect()
+                    synchronized(lock) { entry.connected = true }
+                    publish()
+                    Logger.i { "Pooled connection open" }
+                    listen(entry)
+                    attempt.complete(Unit)
+                    val listener = synchronized(lock) { entry.background.takeIf { entry.foreground == null } }
+                    listener?.onConnect()
+                } catch (e: CancellationException) {
+                    attempt.cancel(e)
+                    throw e
+                } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                    Logger.w(e) { "Pooled connection failed to open" }
+                    attempt.completeExceptionally(e)
+                    drop(entry, e)
+                }
             }
-        toClose?.let { closeEntry(it) }
+        }
+        attempt.await()
     }
 
-    /** A transport handed over with nobody listening is closed after a while, so it never stays open for nothing. */
-    private fun scheduleOrphanCheck(entry: Entry) {
-        orphanScope.launch {
-            delay(ORPHAN_GRACE_MS)
-            val toClose =
-                synchronized(lock) { if (entries[entry.address] === entry) closeIfUnusedLocked(entry) else null }
-            toClose?.let { closeEntry(it) }
+    private fun listen(entry: Entry) {
+        entry.scope.launch {
+            try {
+                entry.transport.frames().collect { frame -> deliver(entry, frame) }
+                drop(entry, null)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                drop(entry, e)
+            }
+        }
+        entry.scope.launch {
+            val ended =
+                entry.transport.state.first { it is TransportState.Error || it is TransportState.Disconnected }
+            drop(entry, (ended as? TransportState.Error)?.cause)
         }
     }
 
-    private fun closeIfUnusedLocked(entry: Entry): Entry? {
-        if (entry.foreground != null || entry.background != null) return null
-        entries.remove(entry.address)
-        return entry
+    private fun deliver(entry: Entry, frame: Frame) {
+        val payload = frame.bytes.substring(WireFraming.HEADER_SIZE).toByteArray()
+        entry.mirror.onFromRadio(payload)
+        val (front, back) = synchronized(lock) { entry.foreground to entry.background }
+        if (front != null) front.frames.trySend(frame) else back?.handleFromRadio(payload)
     }
 
-    private suspend fun closeEntry(entry: Entry) {
+    /** The connection of [entry] is gone: both consumers hear about it and the transport is closed. */
+    private fun drop(entry: Entry, cause: Throwable?) {
+        val front: Foreground?
+        val back: PooledRadioListener?
+        synchronized(lock) {
+            if (entries[entry.address] !== entry) return
+            entries.remove(entry.address)
+            closedAt[entry.address] = monotonicMillis()
+            entry.connected = false
+            front = entry.foreground
+            back = entry.background
+            entry.foreground = null
+            entry.background = null
+        }
+        Logger.i { "Pooled connection ended (error=${cause != null})" }
+        entry.mirror.reset()
+        publish()
+        front?.lost(cause)
+        back?.onDisconnect(cause?.message)
+        poolScope.launch { shutDown(entry) }
+    }
+
+    private suspend fun shutDown(entry: Entry) {
         withContext(NonCancellable) {
             try {
-                entry.transport.close()
+                entry.transport.disconnect()
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                 Logger.w(e) { "Closing a transport failed" }
             }
             entry.scope.cancel()
-            synchronized(lock) { closedAt[entry.address] = monotonicMillis() }
-            publish()
         }
     }
 
-    /** What the app view holds instead of the raw transport. Releasing it hands the transport over when possible. */
-    inner class PooledRadioTransport(private val address: String, private val consumer: RadioInterfaceService) :
-        RadioTransport {
-        private fun current(): Entry? = synchronized(lock) { entries[address] }
-
-        override fun handleSendToRadio(p: ByteArray): Boolean {
-            val entry = current() ?: return false
-            // A radio that is already open and known is not asked for its configuration again: the request is answered
-            // from the live copy, so switching between devices never negotiates with the radio.
-            val nonce = wantedConfiguration(p)
-            val frames = if (nonce != 0) entry.mirror.replay(nonce) else null
-            if (frames != null) {
-                entry.scope.launch {
-                    // The radio itself answers after a moment; the asker has already noted what it waits for.
-                    delay(REPLAY_DELAY_MS)
-                    frames.forEach { consumer.handleFromRadio(it) }
-                }
+    /** The background collector listens to [address] while the device is not in use. */
+    fun attachBackground(address: String, listener: PooledRadioListener): Boolean {
+        val entry = entryFor(address) ?: return false
+        val alreadyOpen =
+            synchronized(lock) {
+                entry.background = listener
+                entry.connected && entry.foreground == null
             }
-            return frames != null || entry.transport.handleSendToRadio(p)
+        if (alreadyOpen) {
+            listener.onConnect()
+        } else {
+            poolScope.launch {
+                // A failed attempt has already been reported to the listener by drop().
+                runCatching { open(entry) }
+            }
         }
+        return true
+    }
 
-        override fun keepAlive() {
-            current()?.transport?.keepAlive()
+    /**
+     * The background collector sends through here. Its request for the configuration is not passed to a radio that is
+     * already configured: a Wi-Fi radio does not answer a second request on the same connection.
+     */
+    fun sendFromBackground(address: String, bytes: ByteArray): Boolean {
+        val entry = synchronized(lock) { entries[address] } ?: return false
+        val answeredByTheCopy = entry.mirror.isComplete && wantedConfiguration(bytes) != 0
+        return answeredByTheCopy || send(address, bytes)
+    }
+
+    /** Queues the bare protobuf [bytes] on the connection of [address]; false when it is not connected. */
+    fun send(address: String, bytes: ByteArray): Boolean {
+        val entry = synchronized(lock) { entries[address]?.takeIf { it.connected } } ?: return false
+        if (bytes.size > WireFraming.MAX_PAYLOAD_SIZE) return false
+        entry.scope.launch {
+            try {
+                entry.transport.send(frameOf(bytes))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                Logger.w(e) { "Sending through a pooled connection failed" }
+            }
         }
+        return true
+    }
 
-        /** Tells the consumer that the transport it took over is already connected (no new connection is made). */
-        fun announceIfConnected() {
-            val connected = synchronized(lock) { entries[address]?.connected == true }
-            if (connected) consumer.onConnect()
+    /** The background collector no longer wants [address]. The transport is closed unless the app view uses it. */
+    suspend fun detachBackground(address: String, listener: PooledRadioListener) {
+        val toClose =
+            synchronized(lock) {
+                val entry = entries[address] ?: return
+                if (entry.background === listener) entry.background = null
+                removeIfUnusedLocked(entry)
+            }
+        toClose?.let {
+            publish()
+            shutDown(it)
         }
+    }
 
-        /** Closes the transport for good, whoever else listens (restart of a broken connection). */
-        override suspend fun close() = release(handOver = false)
+    private fun removeIfUnusedLocked(entry: Entry): Entry? {
+        if (entry.foreground != null || entry.background != null) return null
+        entries.remove(entry.address)
+        closedAt[entry.address] = monotonicMillis()
+        return entry
+    }
+
+    /** What the app view hands to the SDK client instead of the raw transport of [address]. */
+    fun foreground(address: String, identity: TransportIdentity): Foreground = Foreground(address, identity)
+
+    inner class Foreground(private val address: String, override val identity: TransportIdentity) : RadioTransport {
+        internal var frames = Channel<Frame>(Channel.UNLIMITED)
+        private val status = MutableStateFlow<TransportState>(TransportState.Disconnected)
+        override val state: StateFlow<TransportState> = status
+        private var keepForBackground = false
 
         /**
-         * Gives the transport up. With [handOver] the background consumer (if any) keeps the open transport; without it
-         * the transport is closed and the background consumer is told that the device went away.
+         * Call before disconnecting for a switch of device: the next [disconnect] then leaves the connection open for
+         * the background collector, and the goodbye the client sends is not passed to the radio.
          */
-        suspend fun release(handOver: Boolean) {
-            var background: RadioInterfaceService? = null
-            val toClose =
-                synchronized(lock) {
-                    val entry = entries[address] ?: return
-                    if (entry.foreground === consumer) entry.foreground = null
-                    if (handOver) {
-                        // Kept open even when the background collector does not listen yet (it starts a moment after
-                        // a switch); if nobody takes it over in time, it is closed.
-                        if (entry.background == null) scheduleOrphanCheck(entry)
-                        null
-                    } else {
-                        background = entry.background
-                        entry.background = null
-                        entries.remove(address)
-                        entry
-                    }
+        fun handOverOnDisconnect() {
+            keepForBackground = true
+        }
+
+        override suspend fun connect() {
+            status.value = TransportState.Connecting
+            keepForBackground = false
+            frames = Channel(Channel.UNLIMITED)
+            awaitReopenGap(address)
+            val entry = entryFor(address) ?: error("This device cannot be opened here")
+            synchronized(lock) { entry.foreground = this }
+            open(entry)
+            status.value = TransportState.Connected
+        }
+
+        override fun frames(): Flow<Frame> = flow { emitAll(frames.receiveAsFlow()) }
+
+        override suspend fun send(frame: Frame) {
+            val entry = synchronized(lock) { entries[address] } ?: error("Not connected")
+            val bytes = frame.bytes.substring(WireFraming.HEADER_SIZE).toByteArray()
+            val message = runCatching { ToRadio.ADAPTER.decode(bytes) }.getOrNull()
+            if (keepForBackground && message?.disconnect == true) return
+            // A radio that is already open and known is not asked for its configuration again: the request is answered
+            // from the live copy, so switching between devices never negotiates with the radio.
+            val nonce = message?.want_config_id ?: 0
+            val copy = if (nonce != 0) entry.mirror.replay(nonce) else null
+            if (copy == null) {
+                entry.transport.send(frame)
+            } else {
+                entry.scope.launch {
+                    delay(REPLAY_DELAY_MS)
+                    copy.forEach { frames.trySend(frameOf(it)) }
                 }
-            if (toClose == null) {
-                // The background consumer takes over; it learns the current state of the already open transport.
-                val bg = synchronized(lock) { entries[address]?.takeIf { it.connected }?.background }
-                bg?.onConnect()
-                return
             }
-            closeEntry(toClose)
-            background?.onDisconnect(isPermanent = false, errorMessage = null, reason = null)
+        }
+
+        override suspend fun disconnect() {
+            val toClose: Entry?
+            var background: PooledRadioListener? = null
+            var takeOver: PooledRadioListener? = null
+            synchronized(lock) {
+                val entry = entries[address]?.takeIf { it.foreground === this }
+                entry?.foreground = null
+                toClose =
+                    when {
+                        entry == null -> null
+
+                        keepForBackground -> {
+                            // Kept open even when the collector does not listen yet; closed if nobody takes it over.
+                            takeOver = entry.background?.takeIf { entry.connected }
+                            if (entry.background == null) scheduleOrphanCheck(entry)
+                            null
+                        }
+
+                        else -> {
+                            background = entry.background
+                            entry.background = null
+                            removeIfUnusedLocked(entry)
+                        }
+                    }
+            }
+            frames.close()
+            status.value = TransportState.Disconnected
+            takeOver?.onConnect()
+            if (toClose != null) {
+                publish()
+                shutDown(toClose)
+                background?.onDisconnect(null)
+            }
+        }
+
+        internal fun lost(cause: Throwable?) {
+            val error = cause ?: IllegalStateException("Connection closed")
+            status.value = TransportState.Error(error, recoverable = true)
+            frames.close(error)
         }
     }
+
+    /** A transport handed over with nobody listening is closed after a while, so it never stays open for nothing. */
+    private fun scheduleOrphanCheck(entry: Entry) {
+        poolScope.launch {
+            delay(ORPHAN_GRACE_MS)
+            val toClose =
+                synchronized(lock) { if (entries[entry.address] === entry) removeIfUnusedLocked(entry) else null }
+            toClose?.let {
+                publish()
+                shutDown(it)
+            }
+        }
+    }
+}
+
+/** [payload] with the stream header the SDK transports expect. */
+private fun frameOf(payload: ByteArray): Frame {
+    val header =
+        byteArrayOf(
+            WireFraming.MAGIC_0,
+            WireFraming.MAGIC_1,
+            (payload.size shr Byte.SIZE_BITS).toByte(),
+            payload.size.toByte(),
+        )
+    return Frame((header + payload).toByteString())
 }
 
 /** The number in a request for the configuration (`want_config_id`), 0 for any other message to the radio. */

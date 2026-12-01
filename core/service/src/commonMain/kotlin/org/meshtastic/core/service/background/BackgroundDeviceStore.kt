@@ -23,7 +23,6 @@ import org.meshtastic.core.database.DatabaseManager
 import org.meshtastic.core.database.entity.ChannelSetEntity
 import org.meshtastic.core.database.entity.MyNodeEntity
 import org.meshtastic.core.database.entity.NodeEntity
-import org.meshtastic.core.model.TransportPhase
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.DeviceMetadata
@@ -32,6 +31,8 @@ import org.meshtastic.proto.HardwareModel
 import org.meshtastic.proto.MyNodeInfo
 import org.meshtastic.proto.NodeInfo
 import org.meshtastic.proto.Telemetry
+import org.meshtastic.sdk.ConfigPhase
+import org.meshtastic.sdk.ConnectionState
 
 /**
  * Keeps what a background radio tells about itself (MT_SW): its own info and its list of nodes go to that radio's own
@@ -43,7 +44,7 @@ internal class BackgroundDeviceStore(
     private val address: String,
     private val databaseManager: DatabaseManager,
     private val onProgress: (String?) -> Unit = {},
-    private val onPhase: (TransportPhase) -> Unit = {},
+    private val onPhase: (ConnectionState) -> Unit = {},
 ) {
     private var channelCount = 0
     private var myInfo: MyNodeInfo? = null
@@ -54,7 +55,7 @@ internal class BackgroundDeviceStore(
     /** Reads the frames of the radio until the channel is closed; writes after every complete list. */
     suspend fun run(frames: ReceiveChannel<FromRadio>) {
         // The same steps the main connection card lists: the configuration, then the nodes, then done.
-        onPhase(TransportPhase.HandshakeConfig)
+        onPhase(ConnectionState.Configuring(ConfigPhase.Stage1, 0f))
         for (frame in frames) {
             val info = frame.my_info
             val node = frame.node_info
@@ -79,14 +80,14 @@ internal class BackgroundDeviceStore(
                 frame.channel != null -> onProgress("Channels (${++channelCount})")
 
                 node != null -> {
-                    if (nodes.isEmpty()) onPhase(TransportPhase.HandshakeNodes)
+                    if (nodes.isEmpty()) onPhase(ConnectionState.Configuring(ConfigPhase.Stage2, 0f))
                     nodes[node.num] = node
                     onProgress("Nodes (${nodes.size})")
                 }
 
                 (frame.config_complete_id ?: 0) != 0 -> {
                     if (nodes.isNotEmpty()) write()
-                    onPhase(TransportPhase.Connected)
+                    onPhase(ConnectionState.Connected)
                     onProgress(null)
                 }
             }

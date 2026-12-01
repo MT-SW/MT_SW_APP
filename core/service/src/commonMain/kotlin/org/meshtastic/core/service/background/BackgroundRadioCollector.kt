@@ -23,7 +23,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,8 +43,8 @@ import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.database.DatabaseManager
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.di.CoroutineDispatchers
-import org.meshtastic.core.model.TransportStatus
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.repository.RadioLinks
 import org.meshtastic.core.repository.DeviceBadge
 import org.meshtastic.core.repository.DeviceHistoryRecorder
 import org.meshtastic.core.repository.DeviceSnapshot
@@ -54,7 +53,6 @@ import org.meshtastic.core.repository.MessageFilter
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioBridgeMonitor
 import org.meshtastic.core.repository.RadioSlotsPrefs
-import org.meshtastic.core.repository.RadioTransportFactory
 import org.meshtastic.core.repository.SenderMutePrefs
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.repository.badgeFor
@@ -74,7 +72,7 @@ import org.meshtastic.proto.ToRadio
 class BackgroundRadioCollector(
     private val slotsPrefs: RadioSlotsPrefs,
     private val uiPrefs: UiPrefs,
-    private val transportFactory: RadioTransportFactory,
+    private val radioLinks: RadioLinks,
     private val pool: RadioTransportPool,
     private val databaseManager: DatabaseManager,
     private val notifier: MeshNotificationManager,
@@ -98,9 +96,9 @@ class BackgroundRadioCollector(
 
     override val progressByAddress: StateFlow<Map<String, String>> = progress
 
-    private val statuses = MutableStateFlow<Map<String, org.meshtastic.core.model.TransportStatus>>(emptyMap())
+    private val statuses = MutableStateFlow<Map<String, org.meshtastic.sdk.ConnectionState>>(emptyMap())
 
-    override val statusByAddress: StateFlow<Map<String, org.meshtastic.core.model.TransportStatus>> = statuses
+    override val statusByAddress: StateFlow<Map<String, org.meshtastic.sdk.ConnectionState>> = statuses
 
     override fun clearUnread(address: String) {
         unread.update { it - address }
@@ -155,7 +153,7 @@ class BackgroundRadioCollector(
                 slots
                     .filter { it.id !in off }
                     .map { it.address }
-                    .filter { isValidDeviceAddress(it) && transportFactory.isAddressValid(it) }
+                    .filter { isValidDeviceAddress(it) && radioLinks.isAddressValid(it) }
                     .toSet()
             }
                 .distinctUntilChanged()
@@ -269,11 +267,7 @@ class BackgroundRadioCollector(
 
     /** One connection: until the device goes away or this is cancelled. */
     private suspend fun collectOnce(address: String) {
-        val linkScope = CoroutineScope(SupervisorJob() + dispatchers.io)
-        val link =
-            BackgroundRadioLink(address, linkScope, transportFactory.supportedDeviceTypes) { bytes ->
-                bridge.onDeviceFrame(address, bytes.toByteString())
-            }
+        val link = BackgroundRadioLink(address) { bytes -> bridge.onDeviceFrame(address, bytes.toByteString()) }
         link.attach { bytes -> pool.sendFromBackground(address, bytes) }
         pool.awaitReopenGap(address)
         pool.attachBackground(address, link)
@@ -294,7 +288,7 @@ class BackgroundRadioCollector(
                             progress.update { if (text == null) it - address else it + (address to text) }
                             if (text == null) statuses.update { it - address }
                         },
-                        onPhase = { phase -> link.lastStatus.value = TransportStatus(phase) },
+                        onPhase = { state -> link.lastStatus.value = state },
                     )
                         .run(link.setup)
                     readBadge(address)
@@ -320,7 +314,6 @@ class BackgroundRadioCollector(
                 progress.update { it - address }
                 statuses.update { it - address }
                 pool.detachBackground(address, link)
-                linkScope.cancel()
             }
         }
     }

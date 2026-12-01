@@ -20,27 +20,14 @@ import co.touchlab.kermit.Logger
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.emptyFlow
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.database.entity.MeshLog
-import org.meshtastic.core.model.ConnectionState
-import org.meshtastic.core.model.DeviceType
-import org.meshtastic.core.model.InterfaceId
-import org.meshtastic.core.model.MeshActivity
-import org.meshtastic.core.model.TransportStatus
 import org.meshtastic.core.model.util.effectivePortNum
-import org.meshtastic.core.repository.RadioInterfaceService
-import org.meshtastic.core.repository.RadioSessionContext
-import org.meshtastic.core.repository.RadioSessionLease
-import org.meshtastic.core.repository.ReceivedRadioFrame
-import org.meshtastic.core.repository.TransportDisconnectReason
 import org.meshtastic.proto.FromRadio
 import org.meshtastic.proto.ToRadio
+import org.meshtastic.sdk.ConnectionState
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -56,11 +43,9 @@ class BackgroundPacket(val myNodeNum: Int, val packet: org.meshtastic.proto.Mesh
 @OptIn(ExperimentalUuidApi::class)
 class BackgroundRadioLink(
     private val address: String,
-    override val serviceScope: CoroutineScope,
-    override val supportedDeviceTypes: List<DeviceType>,
+    /** Gets every frame first (the bridge of this device). */
     private val onFrame: (ByteArray) -> Unit = {},
-) : RadioInterfaceService {
-    /** Log entries waiting to be written; a full queue drops the newest ones. */
+) : PooledRadioListener {
     val logs = Channel<MeshLog>(LOG_QUEUE)
 
     /** Packets that need more than a log entry (messages, node names, positions, telemetry), for the processor. */
@@ -105,29 +90,9 @@ class BackgroundRadioLink(
 
     private var myNodeNum = 0
 
-    private val state = MutableStateFlow<ConnectionState>(ConnectionState.Connecting)
-    override val connectionState: StateFlow<ConnectionState> = state
-    override val currentDeviceAddressFlow: StateFlow<String?> = MutableStateFlow(address)
-    override val sessionGeneration: StateFlow<Long> = MutableStateFlow(0L)
-    override val mockTransportEnabled: StateFlow<Boolean> = MutableStateFlow(false)
-    override val isReplayTransportAvailable: Boolean = false
-    override val receivedData: Flow<ReceivedRadioFrame> = emptyFlow()
-    override val meshActivity: Flow<MeshActivity> = emptyFlow()
-    override val connectionError: Flow<String> = emptyFlow()
-
-    // MT_SW: nobody follows the status of a quiet link, so it stays empty.
-    override val transportStatus: StateFlow<TransportStatus?> = MutableStateFlow(null)
-    override val activeSession: StateFlow<RadioSessionContext?> = MutableStateFlow(null)
-
-    /** What the transport reports while it connects (steps, retry countdown, last failure); shown on the card. */
-    val lastStatus = MutableStateFlow<TransportStatus?>(null)
-
-    override fun onStatus(status: TransportStatus) {
-        lastStatus.value = status
-    }
+    val lastStatus = MutableStateFlow<ConnectionState?>(ConnectionState.Connecting(attempt = 1))
 
     override fun onConnect() {
-        state.value = ConnectionState.Connected
         Logger.i { "Background radio link connected" }
         synchronized(lock) {
             connected = true
@@ -137,9 +102,8 @@ class BackgroundRadioLink(
         askForConfig()
     }
 
-    override fun onDisconnect(isPermanent: Boolean, errorMessage: String?, reason: TransportDisconnectReason?) {
-        state.value = ConnectionState.Disconnected
-        Logger.i { "Background radio link ended (permanent=$isPermanent): ${errorMessage ?: "-"}" }
+    override fun onDisconnect(errorMessage: String?) {
+        Logger.i { "Background radio link ended: ${errorMessage ?: "-"}" }
         ended.complete(Unit)
     }
 
@@ -172,36 +136,6 @@ class BackgroundRadioLink(
         if (!logs.trySend(log).isSuccess) Logger.w { "Background radio link: log queue is full, a packet was dropped" }
         if (decoded != null) packets.trySend(BackgroundPacket(myNodeNum, packet))
     }
-
-    // Everything below belongs to the app's own connection and is not used by a quiet link.
-    override fun trySendToRadio(bytes: ByteArray): Boolean = send(bytes)
-
-    override fun isSessionActive(session: RadioSessionContext): Boolean = false
-
-    override fun runIfSessionActive(session: RadioSessionContext, block: () -> Unit): Boolean = false
-
-    override suspend fun runWithSessionLease(
-        session: RadioSessionContext,
-        block: suspend (RadioSessionLease) -> Unit,
-    ): Boolean = false
-
-    override fun resetReceivedBuffer() = Unit
-
-    override fun connect() = Unit
-
-    override suspend fun disconnect() = Unit
-
-    override suspend fun restartTransport() = Unit
-
-    override fun requestGattCacheInvalidationOnNextConnect() = Unit
-
-    override fun consumeGattCacheInvalidationRequest(): Boolean = false
-
-    override fun getDeviceAddress(): String? = address
-
-    override fun setDeviceAddress(deviceAddr: String?): Boolean = false
-
-    override fun toInterfaceAddress(interfaceId: InterfaceId, rest: String): String = "${interfaceId.id}$rest"
 
     private companion object {
         const val LOG_QUEUE = 2_000
