@@ -32,6 +32,7 @@ kotlin {
             implementation(projects.core.common)
             implementation(projects.core.database)
 
+            implementation(libs.kotlinx.atomicfu)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kermit)
             implementation(libs.androidx.paging.common)

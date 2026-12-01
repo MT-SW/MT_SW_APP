@@ -92,7 +92,7 @@ class NodeListViewModel(
     private val meshLogRepository: MeshLogRepository,
     val nodeManagementActions: NodeManagementActions,
     private val nodeRequestActions: NodeRequestActions,
-    getFilteredNodesUseCase: GetFilteredNodesUseCase,
+    private val getFilteredNodesUseCase: GetFilteredNodesUseCase,
     val nodeFilterPreferences: NodeFilterPreferences,
     private val nodeManager: NodeManager,
     private val nodePresenceUseCase: NodePresenceUseCase,

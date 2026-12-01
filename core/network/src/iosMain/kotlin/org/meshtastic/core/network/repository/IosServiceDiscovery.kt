@@ -65,7 +65,7 @@ class IosServiceDiscovery : ServiceDiscovery {
                             NSNetService.dictionaryFromTXTRecordData(data)
                                 .entries
                                 .mapNotNull { (k, v) ->
-                                    (k as? String)?.let { key -> (v as? NSData)?.let { key to it.toBytes() } }
+                                    (k as? String)?.let { key -> (v as? NSData)?.let { key to it.toBytes().decodeToString() } }
                                 }
                                 .toMap()
                         } ?: emptyMap()

@@ -80,7 +80,7 @@ import kotlin.uuid.Uuid
 // splitting connection-lifecycle helpers into another class would hurt readability more than it would help.
 @Suppress("TooManyFunctions")
 class MQTTRepositoryImpl(
-    radioConfigRepository: RadioConfigRepository,
+    private val radioConfigRepository: RadioConfigRepository,
     private val nodeRepository: NodeRepository,
     private val buildConfigProvider: org.meshtastic.core.common.BuildConfigProvider,
     dispatchers: CoroutineDispatchers,
