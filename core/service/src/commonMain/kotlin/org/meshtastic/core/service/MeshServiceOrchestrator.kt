@@ -22,8 +22,11 @@ import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -34,6 +37,7 @@ import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.di.CoroutineDispatchers
+import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.repository.MeshConnectionManager
 import org.meshtastic.core.repository.MeshMessageProcessor
@@ -223,6 +227,16 @@ class MeshServiceOrchestrator(
                     .onFailure { Logger.w(it) { "Radio bridge could not take a frame" } }
                 safeCatching { messageProcessor.handleFromRadio(frame, nodeManager.myNodeNum.value) }
                     .onFailure { Logger.e(it) { "Dropped inbound frame after a receive-loop error" } }
+            }
+            .launchIn(newScope)
+
+        // Statistics are synchronized when the device in use connects or disconnects, not on a timer.
+        radioInterfaceService.connectionState
+            .map { it == ConnectionState.Connected }
+            .distinctUntilChanged()
+            .drop(1)
+            .onEach { connected ->
+                databaseManager.requestStatsSync(if (connected) "device connected" else "device disconnected")
             }
             .launchIn(newScope)
 

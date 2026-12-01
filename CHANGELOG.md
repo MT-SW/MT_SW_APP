@@ -30,6 +30,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Synchronizacja statystyk tylko przy łączeniu i rozłączaniu (wszystkie wersje).** Zamiast co 15 minut działa, gdy urządzenie się łączy lub rozłącza, oraz po zmianie pokazywanego. Mniej pracy w tle.
 * **iPhone/iPad: systemowy aparat w rozmowach i na wędrówkach.** Zamiast naszych trzech przycisków otwiera się pełny aparat telefonu (m.in. zoom, lampa błyskowa, zmiana kamery).
 * **Bluetooth: nowsza biblioteka Kable 0.46.0 (wszystkie wersje).** Gdy łączenie na Androidzie nie uda się na ustalaniu rozmiaru pakietu, następna próba idzie bez tej prośby. Komputer odczytuje rozmiar pakietu z urządzenia. Do sprawdzenia na urządzeniach.
 * **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b12774 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
@@ -194,6 +195,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
 * **Statystyki obcych węzłów nie wracają już do starych wartości (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła co 15 minut nadpisać świeższe dane (bateria, napięcie, czas pracy i inne) starszymi z bazy drugiego urządzenia. Teraz każdy odczyt ma swój czas i starszy nie zastępuje nowszego.
+* **Synchronizacja statystyk tylko przy łączeniu i rozłączaniu (wszystkie wersje).** Zamiast co 15 minut działa, gdy urządzenie się łączy lub rozłącza, oraz po zmianie pokazywanego. Mniej pracy w tle.
 * **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
 * **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 * **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
@@ -1025,6 +1027,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Statistics sync only on connect and disconnect (all versions).** Instead of every 15 minutes it runs when a device connects or disconnects, and after switching the shown one. Less background work.
 * **iPhone/iPad: the system camera in conversations and on hikes.** Instead of our three buttons the phone's full camera opens (zoom, flash, camera switch and more).
 * **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
 * **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
@@ -1189,6 +1192,7 @@ Every new change goes under the heading of the current version.
 ### v6 (2.8.6) — test versions from 28 November 2026
 
 * **Statistics of other nodes no longer fall back to old values (all versions).** The statistics sync between device databases could, every 15 minutes, overwrite fresher data (battery, voltage, uptime and more) with older data from the other device's database. Every reading now carries its time and an older one never replaces a newer one.
+* **Statistics sync only on connect and disconnect (all versions).** Instead of every 15 minutes it runs when a device connects or disconnects, and after switching the shown one. Less background work.
 * **Labels on a Niimbot D110 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
 * **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 * **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.

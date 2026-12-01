@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
@@ -106,6 +107,12 @@ class BackgroundRadioCollector(
     }
 
     override fun start(scope: CoroutineScope) {
+        // Statistics are synchronized when a device kept in the background connects or disconnects.
+        scope.launch {
+            pool.connectedAddresses.drop(1).collect {
+                databaseManager.requestStatsSync("background device connected or disconnected")
+            }
+        }
         // The plates are read from the database of each saved device; the device in use is left as it was (the app
         // writes to that database itself and draws its own plate).
         scope.launch {

@@ -66,6 +66,9 @@ interface DatabaseManager {
 
     fun setStatsSyncEnabled(enabled: Boolean) {}
 
+    /** Asks for an automatic statistics sync soon (a device connected or disconnected). [reason] goes to the log. */
+    fun requestStatsSync(reason: String) {}
+
     /**
      * Synchronizes the statistics of the nodes that two or more device databases both know (nodes known to one database
      * only are not copied). Returns how many entries were written.

@@ -110,11 +110,8 @@ internal const val FLOW_FIRST_EMISSION_TIMEOUT_MS = 45_000L
  */
 internal const val MAX_WEDGE_POOL_RECOVERIES_PER_WINDOW = 3
 
-/** Pause after a database switch before the optional statistics sync, so the connection settles first. */
+/** Quiet time before the optional statistics sync, so a connection settles and several events make one sync. */
 private const val STATS_SYNC_DELAY_MS = 30_000L
-
-/** How often the statistics of shared nodes are synchronized between all device databases. */
-private const val STATS_SYNC_PERIOD_MS = 15 * 60 * 1_000L
 
 /** Returns database names that form either side of an unfinished, crash-recoverable association route. */
 internal fun pendingRouteDbNames(preferences: Preferences): Set<String> = preferences
@@ -980,7 +977,18 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
      * In-memory test fixtures override it to no-op because they do not have a filesystem-backed database directory and
      * must not access platform context singletons (e.g. `ContextServices.app`).
      */
-    @Volatile private var statsSyncLoopStarted = false
+    private var statsSyncWaiting: Job? = null
+
+    override fun requestStatsSync(reason: String) {
+        // Only the wait is cancelled by a newer request; a sync already running is its own job and finishes.
+        statsSyncWaiting?.cancel()
+        statsSyncWaiting =
+            launchManagerWork(dispatchers.io) {
+                delay(STATS_SYNC_DELAY_MS)
+                Logger.i { "Statistics sync: $reason" }
+                launchManagerWork(dispatchers.io) { runStatsSyncOnce() }
+            }
+    }
 
     private suspend fun runStatsSyncOnce() {
         if (!statsSyncEnabled.value) return
@@ -995,21 +1003,8 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     }
 
     protected open fun schedulePostSwitchMaintenance(dbName: String, db: MeshtasticDatabase) {
-        // Bring the statistics of nodes shared with ALL the other device databases up to date (newer data wins, both
-        // ways): once after a switch, and then again every STATS_SYNC_PERIOD_MS while the app runs.
-        launchManagerWork(dispatchers.io) {
-            delay(STATS_SYNC_DELAY_MS)
-            runStatsSyncOnce()
-        }
-        if (!statsSyncLoopStarted) {
-            statsSyncLoopStarted = true
-            launchManagerWork(dispatchers.io) {
-                while (true) {
-                    delay(STATS_SYNC_PERIOD_MS)
-                    runStatsSyncOnce()
-                }
-            }
-        }
+        // Bring the statistics of nodes shared with the other device databases up to date for the one now shown.
+        requestStatsSync("device switched")
         // Defer LRU eviction so switch is not blocked by filesystem work
         launchManagerWork(dispatchers.io) { enforceCacheLimit() }
 
