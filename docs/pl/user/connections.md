@@ -65,23 +65,7 @@ Kod połączenia dla urządzenia, z którym jesteś połączony, możesz wydruko
 
 Urządzenie w trybie przezroczystym jest radiem dla innego programu, np. meshtasticd. Przekazuje mu surowe ramki LoRa i nie robi nic więcej, więc wiadomości, pozycje, aktualizacje węzłów i zdalne zarządzanie z aplikacji nie działają.
 
-<<<<<<< ours
 Po połączeniu z takim urządzeniem aplikacja pokazuje komunikat z dwoma przyciskami:
-||||||| base
-| Icon | State              | Opis                                                                                                                    |
-| ---- | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Połączony          | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB |
-| 🟠   | Łączenie           | Handshake in progress                                                                                                   |
-| 🔴   | Rozłączono         | No active connection. The app retries automatically, with a growing delay between attempts              |
-| 🟡   | Urządzenie uśpione | The node is in light sleep. The app is waiting for it to wake and reconnect, not failing                |
-=======
-| Icon | State              | Opis                                                                                                                                  |
-| ---- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Połączony          | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Łączenie           | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Rozłączono         | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Urządzenie uśpione | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
->>>>>>> up
 
 - **Wyłącz** wyłącza tryb przezroczysty i nie zmienia innych ustawień LoRa. Program, który używał urządzenia jako radia, przestanie działać.
 - **Zostaw włączony** zamyka komunikat. Na karcie **Połącz** zostaje informacja **Tryb przezroczysty jest włączony**; dotknij jej, aby otworzyć komunikat ponownie.
@@ -90,20 +74,14 @@ Przy włączonym trybie nie można wysyłać wiadomości ani reakcji. Ustawienie
 
 ### Stan połączenia
 
-<<<<<<< ours
 Ikona zakładki **Połącz** na pasku nawigacji pokazuje stan połączenia kolorem:
-||||||| base
-Over Bluetooth, the status line names the step in progress: looking for the radio, pairing, connecting to the radio, checking the radio, setting up the connection, then loading its config and node list. A step that finishes in under half a second is skipped rather than flashed. When an attempt fails, a line under it says why, and the status line counts down to the next attempt:
-=======
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
->>>>>>> up
 
 | Ikona | Stan | Opis |
 |------|-------|-------------|
 | 🟢 | Połączony | Aktywne łącze z radiem. Znaczek pokazuje używany transport: Bluetooth, Wi-Fi lub USB |
-| 🟠 | Łączenie | Trwa uzgadnianie połączenia |
-| 🔴 | Rozłączono | Brak aktywnego połączenia. Aplikacja ponawia próby automatycznie, z rosnącym odstępem między próbami |
-| 🟡 | Urządzenie śpi | Radio jest w lekkim uśpieniu — aplikacja czeka, aż się obudzi i połączy ponownie, a nie zawodzi |
+| 🟠 | Łączenie | Łączenie, wczytywanie ustawień i listy węzłów albo ponawianie po utracie połączenia z odliczaniem do następnej próby |
+| 🔴 | Rozłączono | Brak aktywnego połączenia albo aplikacja przestała próbować po błędzie. Naciśnij **Połącz**, aby spróbować ponownie |
+| 🟡 | Urządzenie śpi | Węzeł oszczędzający energię zerwał Bluetooth na czas snu. Aplikacja czeka, aż się obudzi, i łączy się ponownie |
 
 To cztery stany, które modeluje aplikacja. „Urządzenie śpi” jest normalne w konfiguracjach oszczędzających energię i nie wymaga żadnego działania.
 
@@ -111,7 +89,7 @@ Podczas łączenia wskaźnik stanu pokazuje bieżący stan połączenia — dotk
 
 ![Stan łączenia](../../assets/screenshots/connections_connecting.png)
 
-Przez Bluetooth wiersz stanu podaje, co aplikacja robi w danej chwili: szuka radia, paruje, łączy się z radiem, sprawdza radio, przygotowuje połączenie, a potem wczytuje ustawienia i listę węzłów. Krok, który trwa krócej niż pół sekundy, jest pomijany, żeby napis nie migał. Gdy próba się nie uda, linijka pod spodem mówi dlaczego, a wiersz stanu odlicza czas do następnej próby:
+Wiersz stanu podaje, co aplikacja robi w danej chwili: łączy się z urządzeniem, potem wczytuje jego ustawienia i listę węzłów. Krok, który trwa krócej niż pół sekundy, jest pomijany. Po utracie połączenia odlicza czas do następnej próby. Gdy próba się nie uda, linijka pod spodem mówi dlaczego:
 
 | Komunikat | Co zrobić |
 |---|---|
@@ -178,13 +156,7 @@ Niektóre radia MT_SW obsługują łączność Wi-Fi/Ethernet, co pozwala na po�
 
 Radio, którego oprogramowanie udostępnia interfejs telefonu przez WebSocket, odpowiada pod adresem `/api/v1/ws`. Wydane oprogramowanie jeszcze go nie udostępnia. Wpisz adres jako link, na przykład `ws://192.168.1.50` albo `wss://meshtastic.local:9443`. Ścieżka domyślnie to `/api/v1/ws`, a port wpisuje się w linku, więc pole portu nie jest używane. Radia używają własnego certyfikatu, któremu aplikacja nie ufa, dlatego na Androidzie i komputerze łącz się przez `ws://`.
 
-<<<<<<< ours
-Jeśli węzeł nie ma nic pod `/api/v1/ws`, aplikacja podpowiada, że jego oprogramowanie nie obsługuje jeszcze połączeń WebSocket, i radzi je zaktualizować albo połączyć się przez TCP. Jeśli połączenie zostanie odrzucone z innego powodu albo adres ma inną ścieżkę, aplikacja podpowiada, żeby sprawdzić, czy ścieżka to `/api/v1/ws` i czy oprogramowanie węzła ma interfejs WebSocket. Adresy różniące się tylko wielkością liter w schemacie lub nazwie hosta albo domyślnym portem (`80` dla `ws://`, `443` dla `wss://`) to to samo urządzenie.
-||||||| base
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
-=======
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
->>>>>>> up
+Jeśli węzeł nie ma nic pod `/api/v1/ws`, aplikacja podpowiada, że jego oprogramowanie nie obsługuje jeszcze połączeń WebSocket, i radzi je zaktualizować albo połączyć się przez TCP. Jeśli połączenie zostanie odrzucone z innego powodu albo adres ma inną ścieżkę, aplikacja podpowiada, żeby sprawdzić, czy ścieżka to `/api/v1/ws` i czy oprogramowanie węzła ma interfejs WebSocket. Aplikacja nie przyjmuje adresu WebSocket z portem `4403` (to port TCP węzła) ani ze schematem, który nie pasuje do portu: `ws://` na `443` lub `9443`, gdzie oprogramowanie działa przez TLS. Adresy różniące się tylko wielkością liter w schemacie lub nazwie hosta albo domyślnym portem (`80` dla `ws://`, `443` dla `wss://`) to to samo urządzenie.
 
 Radio obsługuje jedno połączenie WebSocket naraz. Gdy zajmie je inna aplikacja albo radio zamknie je z powodu zbyt dużej wiadomości, aplikacja nie łączy się sama ponownie, nawet gdy wróci sieć. Połącz się znowu w zakładce **Połącz**, żeby odzyskać połączenie.
 
@@ -271,85 +243,9 @@ Szczegóły dla poszczególnych platform i skróty klawiszowe znajdziesz w [Apli
 
 ## Powiązane tematy
 
-<<<<<<< ours
 - [Pierwsze kroki](onboarding) — konfiguracja przy pierwszym uruchomieniu i uprawnienia
 - [Ustawienia — Radio i użytkownik](settings-radio-user) — konfiguracja Bluetooth, regionu i sieci
 - [Wiadomości i kanały](messages-and-channels) — wyślij swoją pierwszą wiadomość, gdy radio jest połączone
 - [Węzły](nodes) — zobacz, kto jeszcze jest w Twojej sieci mesh
 - [Aplikacja na komputer](desktop) — szczegóły połączeń specyficzne dla komputera
 - [Obsługiwane urządzenia](https://meshtastic.org/docs/hardware/devices) — pełna lista zgodnych radiów na meshtastic.org
-||||||| base
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
-
-## Desktop Connections
-
-On Desktop (Linux/macOS/Windows), the app supports:
-
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
-
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
-
-## Web Connections
-
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
-
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Sieć       | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
-
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
-
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards Meshtastic nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. When the web app itself was opened over `https://`, the browser blocks a `ws://` address, so use `wss://`. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address in a tab and accept the warning.
-
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
-=======
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
-
-## Desktop Connections
-
-On Desktop (Linux/macOS/Windows), the app supports:
-
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
-
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
-
-## Web Connections
-
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
-
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Sieć       | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
-
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
-
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards Meshtastic nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
-
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
->>>>>>> up

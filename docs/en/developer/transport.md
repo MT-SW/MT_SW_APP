@@ -93,18 +93,8 @@ interface RadioLinks {
 }
 ```
 
-<<<<<<< ours
 `mockTransportEnabled` is a flow, not a one-shot check: Demo Mode on Android can be switched on
 mid-session, and the device list has to notice. Every consumer must read that one flow — the visibility path and the `isAddressValid`
-||||||| base
-`mockTransportEnabled` is a flow, not a one-shot check: the Android Demo Mode gesture (five taps
-on the Settings app-version row) unlocks the demo transports mid-session, and the device list has
-to notice. Every consumer must read that one flow — the visibility path and the `isAddressValid`
-=======
-`mockTransportEnabled` is a flow, not a one-shot check: the Android Demo Mode gesture (five taps
-on the Settings app-version row) unlocks the demo radios mid-session, and the device list has
-to notice. Every consumer must read that one flow — the visibility path and the `isAddressValid`
->>>>>>> up
 admission path have to agree, or the demo entry appears and then refuses to connect.
 
 `BaseRadioLinks` (`core:data`, `commonMain`) admits each address type and dispatches on the prefix.
@@ -114,26 +104,12 @@ free its GATT session), backoff capped at 30 s, a link counted stable after 30 s
 handshake restarts in a row before the client stops. The provider the SDK calls before each attempt
 decides what that attempt opens:
 
-<<<<<<< ours
-Platform-specific implementations:
-- **Android:** `AndroidRadioTransportFactory` (`core:network`, `androidMain`) supports BLE + USB + TCP; Demo Mode is on in debug builds and Firebase Test Lab
-- **Desktop:** `DesktopRadioTransportFactory` (`desktopApp`) supports BLE (Kable) + USB + TCP; Demo Mode is a debug-build feature, and an `r` address opens the plain mock, and an `n` or unknown prefix opens the no-op transport like every other platform
-- **Web:** `WasmJsRadioTransportFactory` (`core:network`, `wasmJsMain`) supports BLE (Kable over Web Bluetooth) + USB (Web Serial) + WebSocket. It refuses raw TCP addresses (`isRawTcpSupported = false`), since a browser opens no sockets, so its Network pane takes WebSocket addresses only
-- **iOS:** Code compiles for BLE and TCP, but no `RadioTransportFactory` implementation exists and no iOS app ships
-||||||| base
-Platform-specific implementations:
-- **Android:** `AndroidRadioTransportFactory` (`core:network`, `androidMain`) supports BLE + USB + TCP; Demo Mode is on in debug builds and Firebase Test Lab, and in release builds once hidden features are unlocked
-- **Desktop:** `DesktopRadioTransportFactory` (`desktopApp`) supports BLE (Kable) + USB + TCP; Demo Mode is a debug-build feature, and an `r` address opens the plain mock, and an `n` or unknown prefix opens the no-op transport like every other platform
-- **Web:** `WasmJsRadioTransportFactory` (`core:network`, `wasmJsMain`) supports BLE (Kable over Web Bluetooth) + USB (Web Serial) + WebSocket. It refuses raw TCP addresses (`isRawTcpSupported = false`), since a browser opens no sockets, so its Network pane takes WebSocket addresses only
-- **iOS:** Code compiles for BLE and TCP, but no `RadioTransportFactory` implementation exists and no iOS app ships
-=======
 - BLE returns one `BleTransport`, built with `BleResilience` (bond first, auto-connect fallback, stale-cache refresh and a refresh after six failures in a row), and waits for Bluetooth to be on
 - TCP and WebSocket return one transport; a TCP retry waits for a network
 - Android USB serial opens the port afresh each attempt, since a rebooting radio re-enumerates, and waits for the device and for Android's permission, asking for it once
 - Desktop serial waits for the port to exist, then opens it afresh
 - Web Bluetooth and Web Serial open the device the user already granted
 - Mock and replay build a fresh virtual radio each attempt
->>>>>>> up
 
 An `n` or unknown prefix opens nothing. On hardware without Bluetooth LE BLE addresses are refused, and
 Android refuses serial addresses on hardware with no USB host, so a saved address restored onto such a
