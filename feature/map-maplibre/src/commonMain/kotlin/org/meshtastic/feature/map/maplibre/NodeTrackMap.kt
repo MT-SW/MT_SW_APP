@@ -309,7 +309,7 @@ internal fun trackSignalStops(points: List<GeoPosition>, snr: List<Float?>): Lis
     val along = DoubleArray(points.size)
     for (i in 1 until points.size) {
         val (a, b) = points[i - 1] to points[i]
-        along[i] = along[i - 1] + latLongToMeter(a.latitude, a.longitude, b.latitude, b.longitude)
+        along[i] = along[i - 1] + PositionUtils.distance(a.latitude, a.longitude, b.latitude, b.longitude)
     }
     val total = along.lastOrNull() ?: 0.0
     val stops = mutableListOf<Pair<Double, Int>>()

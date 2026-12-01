@@ -16,8 +16,8 @@
  */
 package org.meshtastic.ios.radio
 
-import com.juul.kable.Peripheral
 import co.touchlab.kermit.Logger
+import com.juul.kable.Peripheral
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -16,10 +16,10 @@
  */
 package org.meshtastic.feature.node.metrics
 
-import org.meshtastic.core.common.util.latLongToMeter
 import org.meshtastic.core.model.fixOrNull
 import org.meshtastic.core.model.util.GeoConstants
 import org.meshtastic.proto.Position
+import org.meshtastic.sdk.PositionUtils
 
 /** Length of the track in metres: the legs between its fixes, oldest to newest. Positions with no fix are skipped. */
 internal fun trackLengthMeters(positions: List<Position>): Double {
@@ -28,7 +28,7 @@ internal fun trackLengthMeters(positions: List<Position>): Double {
     for (i in 1 until fixes.size) {
         val (a, b) = fixes[i - 1] to fixes[i]
         total +=
-            latLongToMeter(
+            PositionUtils.distance(
                 a.first * GeoConstants.DEG_D,
                 a.second * GeoConstants.DEG_D,
                 b.first * GeoConstants.DEG_D,

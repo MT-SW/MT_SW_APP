@@ -83,9 +83,9 @@ import org.meshtastic.core.repository.MapConsentPrefs
 import org.meshtastic.core.repository.MqttManager
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.NodeRestartTracker
-import org.meshtastic.core.repository.PacketQueueRejectedException
 import org.meshtastic.core.repository.PlatformAnalytics
 import org.meshtastic.core.repository.RadioConfigRepository
+import org.meshtastic.core.repository.RadioRequestRejectedException
 import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.SecurityKeyBackupStore
 import org.meshtastic.core.repository.ServiceRepository
@@ -524,7 +524,7 @@ open class RadioConfigViewModel(
         // persisted DB row that keeps the same myNodeNum across an ordinary reconnect to the *same* device, so
         // keying only on that number missed every reconnect after the first -- and firing the very first request
         // from that combine alone raced the actual transport handshake, landing before the outbound queue would
-        // accept anything and dying as a silently-swallowed PacketQueueRejectedException with nothing left to
+        // accept anything and dying as a silently-swallowed RadioRequestRejectedException with nothing left to
         // re-ask afterwards. That combination is why a device reset could leave the panel showing whatever
         // Sniffer state this app last knew about instead of what the radio actually came back up with. Anchoring
         // on Connected fixes the timing, and requestWithQueueRetry below covers the rare case a request still
@@ -909,7 +909,7 @@ open class RadioConfigViewModel(
             try {
                 send()
                 return
-            } catch (e: PacketQueueRejectedException) {
+            } catch (e: RadioRequestRejectedException) {
                 attempt++
                 if (attempt >= SNIFFER_REQUEST_MAX_ATTEMPTS) {
                     Logger.w(e) { "[$label] abandoned after $attempt packet-queue rejections" }

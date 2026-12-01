@@ -59,6 +59,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusDisconnected
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
 import org.meshtastic.sdk.ConnectionState
+import kotlin.time.Instant
 
 @Composable
 fun ConnectionsNavIcon(
@@ -135,8 +136,9 @@ fun getIconPair(connectionState: ConnectionState, deviceType: DeviceType? = null
 private val CONNECTION_STATUS_ORDER =
     listOf(
         ConnectionState.Connected to Res.string.connected,
-        ConnectionState.Connecting to Res.string.connecting,
-        ConnectionState.DeviceSleep to Res.string.connected_sleeping,
+        ConnectionState.Connecting(attempt = 1) to Res.string.connecting,
+        ConnectionState.DeviceSleeping(Instant.fromEpochMilliseconds(0), expectedWakeSeconds = 0) to
+            Res.string.connected_sleeping,
         ConnectionState.Disconnected to Res.string.disconnected,
     )
 
