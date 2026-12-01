@@ -544,7 +544,7 @@ internal fun createRoomReplayProjection(
         MeshDataHandlerImpl(
             gpioReplies = GpioReplies(),
             sosAlarm = mock(MockMode.autofill),
-            senderMutePrefs = mock(MockMode.autofill),
+            senderMutePrefs = FakeSenderMutePrefs(),
             nodeManager = nodeManager,
             serviceStateWriter = mock(MockMode.autofill),
             packetRepository = lazy { packetRepository },

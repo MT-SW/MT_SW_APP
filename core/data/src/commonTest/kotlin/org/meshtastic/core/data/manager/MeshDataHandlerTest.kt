@@ -2229,7 +2229,7 @@ class MeshDataHandlerTest {
     }
 }
 
-private class FakeSenderMutePrefs : org.meshtastic.core.repository.SenderMutePrefs {
+internal class FakeSenderMutePrefs : org.meshtastic.core.repository.SenderMutePrefs {
     override val mutes: kotlinx.coroutines.flow.StateFlow<Map<String, Long>> =
         kotlinx.coroutines.flow.MutableStateFlow(emptyMap())
 

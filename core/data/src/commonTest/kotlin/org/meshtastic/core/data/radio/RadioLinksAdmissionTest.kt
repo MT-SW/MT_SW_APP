@@ -63,7 +63,7 @@ class RadioLinksAdmissionTest {
         val opened = mutableListOf<String>()
 
         override fun openBle(address: String, scope: CoroutineScope): RadioLink? =
-            null.also { opened += "ble:$address" }
+            null.also { opened += "ble:${address.drop(1)}" }
 
         override fun openTcp(address: String, scope: CoroutineScope): RadioLink? =
             null.also { opened += "tcp:${address.drop(1)}" }
@@ -131,7 +131,7 @@ class RadioLinksAdmissionTest {
         links.open("!11:22:33:44:55:66", scope)
         links.open("t10.0.0.2:4403", scope)
         links.open("s/dev/ttyACM0", scope)
-        // A saved bare WebSocket address gets firmware's path.
+        // The WebSocket link itself adds firmware's path to a bare address.
         links.open("wws://127.0.0.1:4404", scope)
 
         assertEquals(
@@ -140,7 +140,7 @@ class RadioLinksAdmissionTest {
                 "ble:11:22:33:44:55:66",
                 "tcp:10.0.0.2:4403",
                 "serial:/dev/ttyACM0",
-                "ws:ws://127.0.0.1:4404/api/v1/ws",
+                "ws:ws://127.0.0.1:4404",
             ),
             links.opened,
         )

@@ -128,6 +128,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     }
 
     /** Connects the transport of [entry] once; later callers wait for the same attempt. */
+    @Suppress("SuspendFunSwallowedCancellation") // The launched connect passes the cancellation on and rethrows it.
     private suspend fun open(entry: Entry) {
         var mine = false
         val attempt =

@@ -140,7 +140,7 @@ class TelemetryPacketHandlerImplTest {
     // ---------- Device metrics from remote node ----------
 
     @Test
-    fun `remote device metrics leave the node row to the SDK node update`() = testScope.runTest {
+    fun `remote device metrics are stamped on the node with the time of reading`() = testScope.runTest {
         val telemetry =
             Telemetry.Builder()
                 .also { wb ->
@@ -160,7 +160,7 @@ class TelemetryPacketHandlerImplTest {
         handler.handleTelemetry(packet, dataPacket, myNodeNum, radioSession)
         advanceUntilIdle()
 
-        verify(VerifyMode.not) { nodeManager.updateNodeForSession(any(), any(), any(), any()) }
+        verify { nodeManager.updateNodeForSession(remoteNodeNum, any(), any(), any()) }
         verify(VerifyMode.not) { connectionManager.updateTelemetry(any()) }
     }
 
