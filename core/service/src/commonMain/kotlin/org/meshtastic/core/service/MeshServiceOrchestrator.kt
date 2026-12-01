@@ -37,7 +37,6 @@ import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.di.CoroutineDispatchers
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.repository.MeshConnectionManager
 import org.meshtastic.core.repository.MeshNotificationManager
@@ -52,6 +51,8 @@ import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.ServiceStateWriter
 import org.meshtastic.core.repository.TakPrefs
 import org.meshtastic.core.repository.TakServerIntegration
+import org.meshtastic.core.repository.ConnectionStateProvider
+import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.local_network_permission_denied_hint
@@ -90,6 +91,7 @@ class MeshServiceOrchestrator(
     private val messageArchiveMonitor: MessageArchiveMonitor,
     private val radioBridge: RadioBridgeMonitor,
     private val radioBackground: RadioBackgroundMonitor,
+    private val connectionStates: ConnectionStateProvider,
 ) {
     // Per-start coroutine scope. A fresh scope is created on each start() and cancelled on stop(), so all collectors
     // launched from start() are torn down cleanly and do not accumulate across start/stop/start cycles.
@@ -207,25 +209,8 @@ class MeshServiceOrchestrator(
             }
             .launchIn(newScope)
 
-<<<<<<< ours
-        radioInterfaceService.receivedData
-            // This loop is the single lifeline for every inbound packet. handleFromRadio is already total, but guard
-            // here too so nothing — now or later — can cancel the collection and leave the radio permanently deaf.
-            .onEach { frame ->
-                val session = frame.session
-                if (!radioInterfaceService.isSessionActive(session)) {
-                    Logger.d { "Dropping queued frame from stale transport session gen=${session.generation}" }
-                    return@onEach
-                }
-                safeCatching { radioBridge.onFromRadio(frame.payload) }
-                    .onFailure { Logger.w(it) { "Radio bridge could not take a frame" } }
-                safeCatching { messageProcessor.handleFromRadio(frame, nodeManager.myNodeNum.value) }
-                    .onFailure { Logger.e(it) { "Dropped inbound frame after a receive-loop error" } }
-            }
-            .launchIn(newScope)
-
         // Statistics are synchronized when the device in use connects or disconnects, not on a timer.
-        radioInterfaceService.connectionState
+        connectionStates.connectionState
             .map { it == ConnectionState.Connected }
             .distinctUntilChanged()
             .drop(1)
@@ -234,23 +219,6 @@ class MeshServiceOrchestrator(
             }
             .launchIn(newScope)
 
-||||||| base
-        radioInterfaceService.receivedData
-            // This loop is the single lifeline for every inbound packet. handleFromRadio is already total, but guard
-            // here too so nothing — now or later — can cancel the collection and leave the radio permanently deaf.
-            .onEach { frame ->
-                val session = frame.session
-                if (!radioInterfaceService.isSessionActive(session)) {
-                    Logger.d { "Dropping queued frame from stale transport session gen=${session.generation}" }
-                    return@onEach
-                }
-                safeCatching { messageProcessor.handleFromRadio(frame, nodeManager.myNodeNum.value) }
-                    .onFailure { Logger.e(it) { "Dropped inbound frame after a receive-loop error" } }
-            }
-            .launchIn(newScope)
-
-=======
->>>>>>> up
         radioInterfaceService.connectionError
             .onEach { errorMessage -> serviceStateWriter.setErrorMessage(errorMessage, Severity.Warn) }
             .launchIn(newScope)

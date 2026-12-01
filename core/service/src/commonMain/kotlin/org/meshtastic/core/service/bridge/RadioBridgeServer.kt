@@ -35,13 +35,13 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import okio.ByteString
+import okio.ByteString.Companion.toByteString
 import org.koin.core.annotation.Single
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.network.transport.StreamFrameCodec
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.repository.RadioBridgeMonitor
 import org.meshtastic.core.repository.RadioBridgePrefs
-import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.RadioSlot
 import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.service.background.RadioTransportPool
@@ -53,8 +53,8 @@ import kotlin.concurrent.Volatile
  * the computer or phone that speaks the same stream protocol as the device's own TCP port, so other programs can
  * connect to that device through the app while the app keeps its single connection. Several devices can be shared at
  * the same time, each on its own port. What clients may see and send is decided by one [BridgeRouter] per device. The
- * frames of the device shown in the app come from the app's own session ([onFromRadio]); the frames of a device kept in
- * the background come from its quiet link ([onDeviceFrame]). Errors only go to the log. A server moves when its port,
+ * frames of the device shown in the app come from the pool's tap; the frames of a device kept in the background come
+ * from its quiet link. Both arrive in [onDeviceFrame]. Errors only go to the log. A server moves when its port,
  * the local-network access or its device changes, stops when its bridge is switched off, and takes the restrictions and
  * the number of clients live, without dropping anyone.
  *
@@ -64,7 +64,6 @@ import kotlin.concurrent.Volatile
 @Suppress("TooManyFunctions")
 @Single
 class RadioBridgeServer(
-    private val radioInterfaceService: RadioInterfaceService,
     private val pool: RadioTransportPool,
     private val slotsPrefs: RadioSlotsPrefs,
     private val bridgePrefs: RadioBridgePrefs,
@@ -101,6 +100,7 @@ class RadioBridgeServer(
     }
 
     override fun start(scope: CoroutineScope) {
+        pool.foregroundTap = { address, payload -> onDeviceFrame(address, payload.toByteString()) }
         scope.launch {
             combine(slotsPrefs.slots, bridgePrefs.configs) { slots, all ->
                 slots.associateWith { slot -> all[slot.id] ?: RadioBridgeConfig() }
@@ -148,11 +148,6 @@ class RadioBridgeServer(
         }
     }
 
-    override fun onFromRadio(payload: ByteString) {
-        val address = radioInterfaceService.getDeviceAddress() ?: return
-        onDeviceFrame(address, payload)
-    }
-
     override fun onDeviceFrame(address: String, payload: ByteString) {
         val bytes = payload.toByteArray()
         val instance = synchronized(lock) { instances.values.firstOrNull { it.slot.address == address } }
@@ -180,11 +175,9 @@ class RadioBridgeServer(
         }
     }
 
-    /** Sends a frame of a client to the device of [instance], through the app's session or the quiet link. */
+    /** Sends a frame of a client to the device of [instance], over the one connection the app has to it. */
     private fun toDevice(instance: Instance, bytes: ByteArray) {
-        if (instance.slot.address == radioInterfaceService.getDeviceAddress()) {
-            radioInterfaceService.sendToRadio(bytes)
-        } else if (!pool.send(instance.slot.address, bytes)) {
+        if (!pool.send(instance.slot.address, bytes)) {
             Logger.d { "Radio bridge: the device is not connected, a frame of a client was not sent" }
         }
     }
@@ -196,9 +189,7 @@ class RadioBridgeServer(
      */
     private fun askConfiguration(address: String) {
         val request = ToRadio.Builder().also { it.want_config_id = (1..Int.MAX_VALUE).random() }.build().encode()
-        if (address == radioInterfaceService.getDeviceAddress()) {
-            radioInterfaceService.sendToRadio(request)
-        } else if (!pool.send(address, request)) {
+        if (!pool.send(address, request)) {
             Logger.d { "Radio bridge: the device is not connected, its configuration was not asked for" }
         }
     }

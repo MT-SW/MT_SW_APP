@@ -33,7 +33,6 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
-import okio.ByteString
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.di.CoroutineDispatchers
@@ -127,7 +126,6 @@ class MeshServiceOrchestratorTest {
             object : RadioBridgeMonitor {
                 override fun start(scope: CoroutineScope) = Unit
 
-                override fun onFromRadio(payload: ByteString) = Unit
             },
             radioBackground = NoRadioBackground,
         )

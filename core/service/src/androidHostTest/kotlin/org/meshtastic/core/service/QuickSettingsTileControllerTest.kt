@@ -27,7 +27,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
-import okio.ByteString
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
@@ -91,7 +90,6 @@ class QuickSettingsTileControllerTest {
             object : RadioBridgeMonitor {
                 override fun start(scope: CoroutineScope) = Unit
 
-                override fun onFromRadio(payload: ByteString) = Unit
             },
             radioBackground = NoRadioBackground,
         )

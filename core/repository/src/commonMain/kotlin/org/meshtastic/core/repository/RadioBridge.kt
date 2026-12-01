@@ -71,15 +71,9 @@ interface RadioBridgePrefs {
     fun setConfig(slotId: Int, config: RadioBridgeConfig)
 }
 
-/**
- * Runs the bridge of the selected radio while the mesh service runs, and gets every frame the radio sends (after the
- * session check) so it can hand it on to the connected clients.
- */
+/** Runs the bridge while the mesh service runs; it hands the frames of the radios on to the connected clients. */
 interface RadioBridgeMonitor {
     fun start(scope: CoroutineScope)
-
-    /** One frame (a FromRadio message) the device shown in the app sent to the app. */
-    fun onFromRadio(payload: ByteString)
 
     /** One frame (a FromRadio message) sent by a device kept in the background, identified by its [address]. */
     fun onDeviceFrame(address: String, payload: ByteString) = Unit
