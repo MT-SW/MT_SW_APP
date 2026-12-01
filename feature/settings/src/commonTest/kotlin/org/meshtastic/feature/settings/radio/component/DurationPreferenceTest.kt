@@ -29,6 +29,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.jetbrains.compose.resources.pluralStringResource
@@ -185,7 +186,7 @@ class DurationPreferenceTest {
         }
 
         onNodeWithText(oneHour).performClick()
-        onNodeWithTag(CUSTOM_DURATION_OPTION_TEST_TAG).performClick()
+        onNodeWithTag(CUSTOM_DURATION_OPTION_TEST_TAG).performScrollTo().performClick()
 
         onNodeWithTag(CUSTOM_DURATION_INPUT_TEST_TAG).performTextReplacement("0")
         onNodeWithText(expectedBoundsText).assertIsDisplayed()
