@@ -89,6 +89,7 @@ W **Ustawienia → LoRa**. Te ustawienia określają, gdzie i jak węzeł nadaje
 | Wzmocniony zysk RX | Dodatkowe wzmocnienie odbioru w radiach SX126x; zużywa nieco więcej prądu | Włączone |
 | Współczynnik rozproszenia | Tylko tryb ręczny: od 5 do 12. Wyższy daje większy zasięg, ale wolniej. W radiach SX127x (RF95) firmware nie przyjmuje 5 ani 6 i używa 11 | Z presetu |
 | Nadawanie włączone (Transmit Enabled) | Wyłączenie sprawia, że węzeł tylko odbiera | Włączone |
+| Tryb przezroczysty | Urządzenie staje się surowym modemem LoRa dla innego programu, np. meshtasticd. Aplikacja prosi o potwierdzenie, bo wiadomości i zdalne zarządzanie przestają wtedy działać. Zmienisz to tylko na połączonym urządzeniu. Zobacz [Tryb przezroczysty](connections#tryb-przezroczysty) | Wyłączony |
 | Moc nadawania | W dBm. 0 używa największej mocy dozwolonej w regionie, co pasuje do większości węzłów | 0 (maks. regionu) |
 | Użyj presetu | Wyłącz, aby ustawić **Współczynnik rozproszenia**, **Szybkość kodowania** i **Pasmo** ręcznie, zamiast brać je z presetu modemu | Włączone |
 

@@ -188,6 +188,10 @@ Udostępnienie w ten sposób własnego kontaktu oznacza go jako zweryfikowany os
 
 Aby dodać cudzy kontakt, użyj przycisku importu na liście węzłów i wybierz **Skanuj kod QR udostępnionego kontaktu**, **Skanuj udostępniony kontakt (NFC)** albo **Wpisz URL udostępnionego kontaktu**. Aplikacja prosi o potwierdzenie przez **Zaimportować udostępniony kontakt?** i ostrzega, gdy kontakt jest już Twoim kontaktem.
 
+### Drukowanie plakietki z nazwą
+
+W tym samym oknie **Drukuj etykietę** drukuje kontakt jako plakietkę na drukarce Niimbot D110 z etykietami 12 mm (Android, komputer, iPhone/iPad). Na plakietce są kod QR, krótka i długa nazwa oraz identyfikator węzła. Przed drukiem widać podgląd; wybierz długość etykiety 30 mm albo 40 mm, włącz drukarkę, zamknij aplikację Niimbot i wybierz drukarkę z listy. Zbyt długa nazwa jest przycinana.
+
 ## Filtrowanie i sortowanie
 
 ### Wyszukiwanie tekstowe

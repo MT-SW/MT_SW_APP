@@ -57,6 +57,21 @@ Ekran nazywa wszystko, co po stronie aplikacji blokuje skanowanie, i podaje spos
 
 Wyjaśnienie znajduje się na tej karcie, a nie w kontrolce skanowania: dotknięcie **Skanuj w poszukiwaniu urządzeń Bluetooth** po jednokrotnym odmówieniu ponownie pyta Androida bezpośrednio.
 
+Kod połączenia dla urządzenia, z którym jesteś połączony, możesz wydrukować: na karcie połączenia dotknij **Drukuj etykietę**. Drukarka etykiet Niimbot D110 wydrukuje nazwy i identyfikator urządzenia obok kodu. Działa na Androidzie, komputerze i iPhonie/iPadzie dla urządzenia połączonego przez Bluetooth lub sieć; połączenie USB nie ma kodu do udostępnienia.
+
+> 🔒 **Bezpieczeństwo:** jeśli urządzenie jest połączone przez Bluetooth i paruje się stałym PIN-em od 100000 do 999999, kod zawiera ten PIN i każdy, kto zeskanuje etykietę, może się sparować. Wyłącz **Dołącz PIN parowania**, aby wydrukować sam adres. PIN nigdy nie jest drukowany jako tekst, a aplikacja go nie ustawia ani nie zmienia.
+
+### Tryb przezroczysty
+
+Urządzenie w trybie przezroczystym jest radiem dla innego programu, np. meshtasticd. Przekazuje mu surowe ramki LoRa i nie robi nic więcej, więc wiadomości, pozycje, aktualizacje węzłów i zdalne zarządzanie z aplikacji nie działają.
+
+Po połączeniu z takim urządzeniem aplikacja pokazuje komunikat z dwoma przyciskami:
+
+- **Wyłącz** wyłącza tryb przezroczysty i nie zmienia innych ustawień LoRa. Program, który używał urządzenia jako radia, przestanie działać.
+- **Zostaw włączony** zamyka komunikat. Na karcie **Połącz** zostaje informacja **Tryb przezroczysty jest włączony**; dotknij jej, aby otworzyć komunikat ponownie.
+
+Przy włączonym trybie nie można wysyłać wiadomości ani reakcji. Ustawienie można też zmienić w **Ustawienia → LoRa**, na karcie ustawień zaawansowanych.
+
 ### Stan połączenia
 
 Ikona zakładki **Połącz** na pasku nawigacji pokazuje stan połączenia kolorem:
