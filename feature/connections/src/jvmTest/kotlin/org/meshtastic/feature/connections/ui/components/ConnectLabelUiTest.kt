@@ -102,6 +102,7 @@ class ConnectLabelUiTest {
                     bluetooth = null,
                     nodeIsThisSession = true,
                     configIsThisSession = true,
+                    supported = false,
                 )
         }
         waitForIdle()

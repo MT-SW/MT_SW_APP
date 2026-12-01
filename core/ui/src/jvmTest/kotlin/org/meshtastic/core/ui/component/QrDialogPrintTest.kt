@@ -29,8 +29,8 @@ import org.meshtastic.core.ui.theme.AppTheme
 import kotlin.test.Test
 
 /**
- * design#185 offers Print only where the app can reach the printer. The desktop app has no printer support, so a share
- * dialog given a label still shows no Print there; where the platform can print, the dialog is told so.
+ * design#185 offers Print only where the app can reach the printer. Where the platform cannot print, a share
+ * dialog given a label shows no Print; where the platform can print, the dialog is told so.
  */
 @OptIn(ExperimentalTestApi::class)
 class QrDialogPrintTest {
@@ -44,7 +44,9 @@ class QrDialogPrintTest {
     @Test
     fun `a share dialog given a label offers no Print where the platform cannot print`() = runComposeUiTest {
         setContent {
-            AppTheme { QrDialog(title = "Hiking", uriString = label.url, onDismiss = {}, label = label) }
+            AppTheme {
+                QrDialog(title = "Hiking", uriString = label.url, onDismiss = {}, label = label, printSupported = false)
+            }
         }
 
         onNodeWithText(getString(Res.string.share_action)).assertExists()

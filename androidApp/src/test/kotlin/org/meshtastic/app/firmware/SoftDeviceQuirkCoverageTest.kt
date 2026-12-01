@@ -47,6 +47,9 @@ class SoftDeviceQuirkCoverageTest {
      */
     private val knownUnmapped = emptySet<Int>()
 
+    /** Targets the scheduled hardware catalog update no longer lists; their rows stay for devices already in use. */
+    private val droppedFromCatalog = setOf("t-impulse-plus")
+
     private val json = Json { ignoreUnknownKeys = true }
 
     @Test
@@ -102,7 +105,7 @@ class SoftDeviceQuirkCoverageTest {
         quirks().softDeviceVariants.forEach { entry ->
             entry.platformioTargets.forEach { target ->
                 assertTrue(
-                    target in catalogTargets,
+                    target in catalogTargets || target in droppedFromCatalog,
                     "hwModel ${entry.hwModel} lists platformioTarget '$target', which is not in the hardware " +
                         "catalog — erase would be refused for any device reporting it",
                 )

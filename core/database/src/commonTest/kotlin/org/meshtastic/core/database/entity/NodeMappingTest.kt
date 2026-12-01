@@ -96,6 +96,11 @@ internal fun fullyPopulatedNode(): Node {
         lastTransport = 1,
         keyMatch = false,
         newPublicKey = refusedKey,
+        deviceMetricsTime = 1_700_000_001,
+        environmentMetricsTime = 1_700_000_002,
+        powerMetricsTime = 1_700_000_003,
+        airQualityMetricsTime = 1_700_000_004,
+        soilWaterMetricsTime = 1_700_000_005,
     )
 }
 
