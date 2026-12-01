@@ -20,7 +20,7 @@ import org.meshtastic.proto.AdminMessage
 
 /**
  * Puts [AdminMessage] into the framework header. The SDK's admin calls, reachable from the public radio links, name
- * only its nested types, and Swift cannot place `AdminMessage.ConfigType` and the like without the outer class
- * (the "could not be mapped" warnings of the Xcode build). Nothing calls this.
+ * only its nested types, and Swift cannot place `AdminMessage.ConfigType` and the like without the outer class (the
+ * "could not be mapped" warnings of the Xcode build). Nothing calls this.
  */
 fun frameworkHeaderAdminMessage(message: AdminMessage): AdminMessage = message
