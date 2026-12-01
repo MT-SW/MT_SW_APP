@@ -96,8 +96,6 @@ class ConsoleViewModel(
         }
     }
 
-    private fun packetId() = radioController.generatePacketId()
-
     override fun ownNode(): Node? = nodeRepository.ourNodeInfo.value
 
     override suspend fun send(text: String, channel: Int, destination: Node?): Boolean {
@@ -111,30 +109,30 @@ class ConsoleViewModel(
         return connected && queued
     }
 
-    override suspend fun reboot() = onDevice { radioController.reboot(it, packetId()) }
+    override suspend fun reboot() = onDevice { radioController.reboot(it) }
 
-    override suspend fun shutdown() = onDevice { radioController.shutdown(it, packetId()) }
+    override suspend fun shutdown() = onDevice { radioController.shutdown(it) }
 
-    override suspend fun factoryReset() = onDevice { radioController.factoryReset(it, packetId()) }
+    override suspend fun factoryReset() = onDevice { radioController.factoryReset(it) }
 
     override suspend fun resetNodes(keepFavorites: Boolean) = onDevice {
-        radioController.nodedbReset(it, packetId(), keepFavorites)
+        radioController.nodedbReset(it, keepFavorites)
     }
 
-    override suspend fun removeNode(node: Node) = onDevice { radioController.removeByNodenum(packetId(), node.num) }
+    override suspend fun removeNode(node: Node) = onDevice { radioController.removeByNodenum(node.num) }
 
     override suspend fun setFavorite(node: Node, on: Boolean) = onDevice { radioController.setFavorite(node.num, on) }
 
     override suspend fun setIgnored(node: Node, on: Boolean) = onDevice { radioController.setIgnored(node.num, on) }
 
-    override suspend fun traceroute(node: Node) = onDevice { radioController.requestTraceroute(packetId(), node.num) }
+    override suspend fun traceroute(node: Node) = onDevice { radioController.requestTraceroute(node.num) }
 
     override suspend fun requestPosition(node: Node) = onDevice {
-        radioController.requestPosition(node.num, Position(0.0, 0.0, 0), packetId())
+        radioController.requestPosition(node.num, Position(0.0, 0.0, 0))
     }
 
     override suspend fun telemetry(node: Node, type: TelemetryType) = onDevice {
-        radioController.requestTelemetry(packetId(), node.num, type.ordinal)
+        radioController.requestTelemetry(node.num, type)
     }
 
     override suspend fun setOwner(longName: String, shortName: String?): Boolean {
@@ -147,10 +145,10 @@ class ConsoleViewModel(
                     b.short_name = shortName ?: own.user.short_name
                 }
                 .build()
-        return onDevice { radioController.setOwner(it, user, packetId()) }
+        return onDevice { radioController.setOwner(it, user) }
     }
 
-    override suspend fun setTime() = onDevice { radioController.setTime(it, packetId()) }
+    override suspend fun setTime() = onDevice { radioController.setTime(it) }
 
     override suspend fun ringtone(rtttl: String?) = onDevice {
         if (rtttl == null) radioController.playRingtone(it) else radioController.setRingtone(it, rtttl)
@@ -211,7 +209,7 @@ class ConsoleViewModel(
                     b.long_name = longName ?: HamName.split(own.user.long_name).second
                 }
                 .build()
-        return onDevice { radioController.setHamMode(it, params, packetId()) }
+        return onDevice { radioController.setHamMode(it, params) }
     }
 
     override suspend fun recentMessages(contactKey: String, limit: Int): List<Message> = packetRepository

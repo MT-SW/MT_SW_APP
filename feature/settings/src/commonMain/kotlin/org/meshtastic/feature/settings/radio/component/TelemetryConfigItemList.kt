@@ -146,13 +146,12 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     title = stringResource(Res.string.schema_telemetry_device_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_device_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_device_update_interval_description),
-                    selectedValue = formState.value.device_update_interval,
-                    configuration = IntervalConfiguration.BROADCAST_SHORT,
-                    metadata = ModuleConfig.TelemetryConfig.device_update_interval,
+                    selectedItem = formState.value.device_update_interval.toLong(),
                     enabled = state.connected,
-                    onValueSelect = {
+                    items = items.map { it.value to it.toDisplayString() },
+                    onItemSelected = {
                         formState.value =
-                            formState.value.newBuilder().also { wb -> wb.device_update_interval = it }.build()
+                            formState.value.newBuilder().also { wb -> wb.device_update_interval = it.toInt() }.build()
                     },
                 )
                 HorizontalDivider()
@@ -179,13 +178,15 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     title = stringResource(Res.string.schema_telemetry_environment_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_environment_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_environment_update_interval_description),
-                    selectedValue = formState.value.environment_update_interval,
-                    configuration = IntervalConfiguration.BROADCAST_SHORT,
-                    metadata = ModuleConfig.TelemetryConfig.environment_update_interval,
+                    selectedItem = formState.value.environment_update_interval.toLong(),
                     enabled = state.connected,
-                    onValueSelect = {
+                    items = envItems.map { it.value to it.toDisplayString() },
+                    onItemSelected = {
                         formState.value =
-                            formState.value.newBuilder().also { wb -> wb.environment_update_interval = it }.build()
+                            formState.value
+                                .newBuilder()
+                                .also { wb -> wb.environment_update_interval = it.toInt() }
+                                .build()
                     },
                 )
                 HorizontalDivider()
@@ -238,13 +239,12 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     title = stringResource(Res.string.schema_telemetry_air_quality_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_air_quality_interval),
                     summary = stringResource(Res.string.schema_telemetry_air_quality_interval_description),
-                    selectedValue = formState.value.air_quality_interval,
-                    configuration = IntervalConfiguration.BROADCAST_SHORT,
-                    metadata = ModuleConfig.TelemetryConfig.air_quality_interval,
+                    selectedItem = formState.value.air_quality_interval.toLong(),
                     enabled = state.connected,
-                    onValueSelect = {
+                    items = airItems.map { it.value to it.toDisplayString() },
+                    onItemSelected = {
                         formState.value =
-                            formState.value.newBuilder().also { wb -> wb.air_quality_interval = it }.build()
+                            formState.value.newBuilder().also { wb -> wb.air_quality_interval = it.toInt() }.build()
                     },
                 )
                 HorizontalDivider()
@@ -286,13 +286,12 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     title = stringResource(Res.string.schema_telemetry_power_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_power_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_power_update_interval_description),
-                    selectedValue = formState.value.power_update_interval,
-                    configuration = IntervalConfiguration.BROADCAST_SHORT,
-                    metadata = ModuleConfig.TelemetryConfig.power_update_interval,
+                    selectedItem = formState.value.power_update_interval.toLong(),
                     enabled = state.connected,
-                    onValueSelect = {
+                    items = powerItems.map { it.value to it.toDisplayString() },
+                    onItemSelected = {
                         formState.value =
-                            formState.value.newBuilder().also { wb -> wb.power_update_interval = it }.build()
+                            formState.value.newBuilder().also { wb -> wb.power_update_interval = it.toInt() }.build()
                     },
                 )
                 HorizontalDivider()

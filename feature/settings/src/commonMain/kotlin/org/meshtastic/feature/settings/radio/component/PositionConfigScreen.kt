@@ -185,12 +185,16 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                     modifier = Modifier.settingsField(Res.string.schema_position_position_broadcast_secs),
                     summary = stringResource(Res.string.schema_position_position_broadcast_secs_description),
                     enabled = state.connected,
-                    configuration = IntervalConfiguration.POSITION_BROADCAST,
-                    metadata = Config.PositionConfig.position_broadcast_secs,
-                    selectedValue = formState.value.position_broadcast_secs,
-                    onValueSelect = {
+                    items = items.map { it to it.toDisplayString() },
+                    selectedItem =
+                    FixedUpdateIntervals.fromValue(formState.value.position_broadcast_secs.toLong())
+                        ?: items.first(),
+                    onItemSelected = {
                         formState.value =
-                            formState.value.newBuilder().also { wb -> wb.position_broadcast_secs = it }.build()
+                            formState.value
+                                .newBuilder()
+                                .also { wb -> wb.position_broadcast_secs = it.value.toInt() }
+                                .build()
                     },
                 )
                 HorizontalDivider()
