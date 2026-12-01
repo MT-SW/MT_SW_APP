@@ -29,8 +29,8 @@ import org.meshtastic.core.ui.theme.AppTheme
 import kotlin.test.Test
 
 /**
- * design#185 offers Print only where the app can reach the printer. Where the platform cannot print, a share
- * dialog given a label shows no Print; where the platform can print, the dialog is told so.
+ * design#185 offers Print only where the app can reach the printer. Where the platform cannot print, a share dialog
+ * given a label shows no Print; where the platform can print, the dialog is told so.
  */
 @OptIn(ExperimentalTestApi::class)
 class QrDialogPrintTest {
