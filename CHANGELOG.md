@@ -30,6 +30,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Nowa warstwa połączeń z oryginału (wszystkie wersje).** Łączenie z urządzeniem działa na bibliotece Meshtastic SDK, a karta łączenia pokazuje nowe, krótsze etapy. Do sprawdzenia na urządzeniach.
+
 * **Synchronizacja statystyk tylko przy łączeniu i rozłączaniu (wszystkie wersje).** Zamiast co 15 minut działa, gdy urządzenie się łączy lub rozłącza, oraz po zmianie pokazywanego. Mniej pracy w tle.
 * **iPhone/iPad: systemowy aparat w rozmowach i na wędrówkach.** Zamiast naszych trzech przycisków otwiera się pełny aparat telefonu (m.in. zoom, lampa błyskowa, zmiana kamery).
 * **Bluetooth: nowsza biblioteka Kable 0.46.0 (wszystkie wersje).** Gdy łączenie na Androidzie nie uda się na ustalaniu rozmiaru pakietu, następna próba idzie bez tej prośby. Komputer odczytuje rozmiar pakietu z urządzenia. Do sprawdzenia na urządzeniach.
@@ -52,6 +54,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Wybór folderu na logi nie blokuje aplikacji (wszystkie wersje).** Przy starcie i w „Dane i logi” jest „Zapisuj w folderze aplikacji”. Na iPhonie/iPadzie wybrany folder jest zapamiętywany prościej, a nieudany wybór trafia do logu. Folder na logi jest teraz w sekcji „Foldery”, obok folderu zdjęć i ma własną ikonę. Usunięto „Nie zapisuj logów w folderze”. Pozycje w części o logach mają równy układ i osobne ikony.
 
 ##### Zmiany względem oryginału
+
+* **Połączenia w tle i nasze dodatki przeniesione na nową bibliotekę.** Każde urządzenie dalej ma własne, stale otwarte połączenie.
 
 * Zaktualizowano do oryginału w wersji 2.8.6.
 
@@ -1029,6 +1033,8 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **New connection layer from the original (all versions).** The connection to the device runs on the Meshtastic SDK library, and the connection card shows its new, shorter stages. Still to be checked on devices.
+
 * **Statistics sync only on connect and disconnect (all versions).** Instead of every 15 minutes it runs when a device connects or disconnects, and after switching the shown one. Less background work.
 * **iPhone/iPad: the system camera in conversations and on hikes.** Instead of our three buttons the phone's full camera opens (zoom, flash, camera switch and more).
 * **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
@@ -1051,6 +1057,8 @@ The main things of every version, split by kind of change (the "What's new in th
 * **The log folder choice no longer blocks the app (all versions).** “Save in the app folder” is offered at start and in “Data and logs”. On iPhone/iPad a picked folder is kept in a simpler way and a failed choice is logged. The log folder now sits in the “Folders” section, next to the photo folder, with its own icon. “Stop saving logs to the folder” was removed. The rows of the log section line up and each has its own icon.
 
 ##### Changes against the original
+
+* **Background connections and our additions moved to the new library.** Every device still has its own, always open connection.
 
 * Updated to the original app, version 2.8.6.
 

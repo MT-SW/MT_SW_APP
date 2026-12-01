@@ -255,6 +255,7 @@ Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Android
 
 ## Licencje i podziękowania
 
+- Połączenie z urządzeniem: biblioteka Meshtastic SDK (org.meshtastic sdk), licencja GPL-3.0.
 - **Mesh Link Planer – źródła i licencje:**
   - MeshMap Planner (ModerateWinGuy) – inspiracja podejściem i wartościami domyślnymi; licencja GPL v3; github.com/ModerateWinGuy/MeshMap-Planner
   - Meshtastic Site Planner – inspiracja podejściem i wartościami domyślnymi; licencja GPL-3.0; site.meshtastic.org
@@ -551,6 +552,7 @@ The native **Mesh Link Planner** (radio coverage simulation, available on Androi
 
 ## Licences and credits
 
+- Connection to the device: the Meshtastic SDK library (org.meshtastic sdk), GPL-3.0 licence.
 - **Mesh Link Planner – sources and licences:**
   - MeshMap Planner (ModerateWinGuy) – inspiration for the approach and defaults; GPL v3 licence; github.com/ModerateWinGuy/MeshMap-Planner
   - Meshtastic Site Planner – inspiration for the approach and defaults; GPL-3.0 licence; site.meshtastic.org
