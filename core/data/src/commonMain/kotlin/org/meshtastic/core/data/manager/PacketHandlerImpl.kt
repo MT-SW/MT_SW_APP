@@ -854,8 +854,8 @@ class PacketHandlerImpl(
     private fun insertMeshLog(packetToSave: MeshLog) {
         scope.handledLaunch {
             Logger.d {
-                "insert: ${packetToSave.message_type} = " +
-                    "${packetToSave.raw_message.toOneLineString()} from=${packetToSave.fromNum}"
+                // Never the packet itself: it carries message texts and positions.
+                "insert: ${packetToSave.message_type} port=${packetToSave.portNum} from=${packetToSave.fromNum}"
             }
             meshLogRepository.value.insert(packetToSave)
         }

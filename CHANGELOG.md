@@ -37,6 +37,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Logi bez treści wiadomości i pozycji (wszystkie wersje).** Do logu trafiały teksty wiadomości, dokładne pozycje węzłów i miejsce dotknięcia mapy. Teraz zapisywany jest tylko rodzaj zdarzenia.
 * **Statystyki obcych węzłów nie wracają już do starych wartości (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła co 15 minut nadpisać świeższe dane (bateria, napięcie, czas pracy i inne) starszymi z bazy drugiego urządzenia. Teraz każdy odczyt ma swój czas i starszy nie zastępuje nowszego.
 * **Okna sąsiadów i trasy: jedna szerokość i szklany wygląd (wszystkie wersje).** Są lekko przezroczyste, a „Pokaż na mapie” jest po prawej. Zwykły, pełny wygląd wraca po wybraniu „płaskiego” wyglądu okien w ustawieniach wyglądu.
 * **Komunikaty w naszych oknach (wszystkie wersje).** Komunikaty informacyjne wyglądają jak pozostałe okna, z przyciskiem „Zamknij” po prawej.
@@ -195,6 +196,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
 * **Statystyki obcych węzłów nie wracają już do starych wartości (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła co 15 minut nadpisać świeższe dane (bateria, napięcie, czas pracy i inne) starszymi z bazy drugiego urządzenia. Teraz każdy odczyt ma swój czas i starszy nie zastępuje nowszego.
+* **Logi bez treści wiadomości i pozycji (wszystkie wersje).** Do logu trafiały teksty wiadomości, dokładne pozycje węzłów i miejsce dotknięcia mapy. Teraz zapisywany jest tylko rodzaj zdarzenia.
 * **Synchronizacja statystyk tylko przy łączeniu i rozłączaniu (wszystkie wersje).** Zamiast co 15 minut działa, gdy urządzenie się łączy lub rozłącza, oraz po zmianie pokazywanego. Mniej pracy w tle.
 * **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
 * **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
@@ -1034,6 +1036,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.
 * **Statistics of other nodes no longer fall back to old values (all versions).** The statistics sync between device databases could, every 15 minutes, overwrite fresher data (battery, voltage, uptime and more) with older data from the other device's database. Every reading now carries its time and an older one never replaces a newer one.
 * **Neighbour and traceroute windows: one width and a glass look (all versions).** They are slightly see-through and "Show on map" is on the right. The plain, solid look comes back by choosing the "flat" look of windows in the look settings.
 * **Notices in our windows (all versions).** The information notices look like the other windows, with "Close" on the right.
@@ -1192,6 +1195,7 @@ Every new change goes under the heading of the current version.
 ### v6 (2.8.6) — test versions from 28 November 2026
 
 * **Statistics of other nodes no longer fall back to old values (all versions).** The statistics sync between device databases could, every 15 minutes, overwrite fresher data (battery, voltage, uptime and more) with older data from the other device's database. Every reading now carries its time and an older one never replaces a newer one.
+* **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.
 * **Statistics sync only on connect and disconnect (all versions).** Instead of every 15 minutes it runs when a device connects or disconnects, and after switching the shown one. Less background work.
 * **Labels on a Niimbot D110 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
 * **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.

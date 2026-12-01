@@ -324,7 +324,11 @@ class MeshDataHandlerImpl(
     ) {
         val payload = packet.decoded?.payload ?: return
         val p = Position.ADAPTER.decodeOrNull(payload, Logger) ?: return
-        Logger.d { "Position from ${packet.from}: ${Position.ADAPTER.toOneLiner(p)}" }
+        // Without the coordinates: the log never holds where anyone is.
+        Logger.d {
+            "Position from ${packet.from}: time=${p.time} source=${p.location_source} " +
+                "precision_bits=${p.precision_bits} sats=${p.sats_in_view} has_coordinates=${p.latitude_i != null}"
+        }
         nodeManager.handleReceivedPosition(packet.from, myNodeNum, p, dataPacket.time, session)
         geofenceMonitor.onPositionReceived(packet.from, myNodeNum, p, session)
     }

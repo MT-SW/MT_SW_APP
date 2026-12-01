@@ -344,7 +344,8 @@ private fun ReportMapDrawn(mapState: MapState) {
 /** One line in the log for every tap on the map: where the finger was, where it landed after the correction. */
 private fun logTap(event: ClickEvent, tap: Position?, shown: DpSize, mapState: MapState, scale: Float) {
     Logger.i {
-        "Mapa: dotknięcie ekranu w ${event.position}, po korekcie $tap, " +
+        // Screen points only; the place on the map is not written down.
+        "Mapa: dotknięcie ekranu w ${event.position}, trafiło w mapę ${tap != null}, " +
             "widok ${shown.text()}, mapa ${mapState.viewport?.size?.text()}, skala wyświetlania $scale"
     }
 }

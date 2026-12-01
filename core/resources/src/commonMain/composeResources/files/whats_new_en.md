@@ -9,6 +9,7 @@
 - **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
 ## fix | Fixed bugs
+- **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.
 - **Statistics of other nodes.** They no longer fall back to old values after the sync between device databases. An older reading never replaces a newer one.
 - **Neighbour and traceroute windows: one width and a glass look (all versions).** They are slightly see-through and "Show on map" is on the right. The plain, solid look comes back by choosing the "flat" look of windows in the look settings.
 - **Notices in our windows (all versions).** The information notices look like the other windows, with "Close" on the right.
