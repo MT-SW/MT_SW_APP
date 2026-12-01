@@ -104,75 +104,11 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
         }
 
     // Scrolls so a short window (landscape, large font) can still reach the actions.
-<<<<<<< ours
     val barScroll = rememberScrollState()
     Box {
         Column(
             modifier = Modifier.verticalScrollWithBar(barScroll, sideMargin = 16.dp).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
-||||||| base
-    Column(
-        modifier = Modifier.verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        OutlinedTextField(
-            state = addressState,
-            labelPosition = TextFieldLabelPosition.Above(),
-            lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.address)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        OutlinedTextField(
-            state = portState,
-            labelPosition = TextFieldLabelPosition.Above(),
-            placeholder = { Text(defaultPort) },
-            lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.ip_port)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
-            enabled = !webSocket,
-            supportingText = portHint,
-            isError = portOutOfRange,
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-=======
-    Column(
-        modifier = Modifier.verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        OutlinedTextField(
-            state = addressState,
-            labelPosition = TextFieldLabelPosition.Above(),
-            lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.address)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
-            supportingText = portProblemText.takeIf { webSocket },
-            isError = webSocket && portProblem != null,
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        OutlinedTextField(
-            state = portState,
-            labelPosition = TextFieldLabelPosition.Above(),
-            placeholder = { Text(defaultPort) },
-            lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.ip_port)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
-            enabled = !webSocket,
-            supportingText = portHint,
-            isError = portOutOfRange || (!webSocket && portProblem != null),
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
->>>>>>> up
         ) {
             OutlinedTextField(
                 state = addressState,
@@ -180,6 +116,8 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
                 lineLimits = TextFieldLineLimits.SingleLine,
                 label = { Text(stringResource(Res.string.address)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
+                supportingText = portProblemText.takeIf { webSocket },
+                isError = webSocket && portProblem != null,
                 modifier = Modifier.fillMaxWidth(),
             )
 
@@ -192,7 +130,7 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
                 enabled = !webSocket,
                 supportingText = portHint,
-                isError = portOutOfRange,
+                isError = portOutOfRange || (!webSocket && portProblem != null),
                 modifier = Modifier.fillMaxWidth(),
             )
 

@@ -241,8 +241,7 @@ internal constructor(
 
         // Bounded to at most two attempts: direct connect, then autoConnect fallback when a fresh
         // advertisement was available. Advertisement-less devices start on the autoConnect path.
-<<<<<<< ours
-        // The outer reconnect loop (BleRadioTransport) owns the macro retry budget — see class kdoc.
+        // The caller owns the macro retry budget.
         try {
             repeat(2) {
                 if (p.state.value is State.Connected) return@repeat
@@ -253,62 +252,10 @@ internal constructor(
                                 "[${device.address.anonymize()}] Cancelling previous connectionScope before reconnect"
                             }
                             oldScope.coroutineContext.job.cancel()
-||||||| base
-        // The outer reconnect loop (BleRadioTransport) owns the macro retry budget — see class kdoc.
-        repeat(2) {
-            if (p.state.value is State.Connected) return@repeat
-            autoConnect =
-                try {
-                    connectionScope?.let { oldScope ->
-                        Logger.d {
-                            "[${device.address.anonymize()}] Cancelling previous connectionScope before reconnect"
-=======
-        repeat(2) {
-            if (p.state.value is State.Connected) return@repeat
-            autoConnect =
-                try {
-                    connectionScope?.let { oldScope ->
-                        Logger.d {
-                            "[${device.address.anonymize()}] Cancelling previous connectionScope before reconnect"
->>>>>>> up
                         }
-<<<<<<< ours
                         connectionScope = asException { p.connect() }
                         false
                     } catch (e: CancellationException) {
-||||||| base
-                        oldScope.coroutineContext.job.cancel()
-                    }
-                    connectionScope = asException { p.connect() }
-                    false
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (@Suppress("TooGenericExceptionCaught", "SwallowedException") e: Exception) {
-                    connectFailure = e
-                    if (autoConnect) {
-                        // Already on the autoConnect path and still failing: surface a clear Disconnected
-                        // and let the outer reconnect loop (BleRadioTransport) own the macro retry budget.
-                        Logger.w {
-                            "[${device.address.anonymize()}] autoConnect also failed; deferring to outer reconnect loop"
-                        }
-                        _connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
-=======
-                        oldScope.coroutineContext.job.cancel()
-                    }
-                    connectionScope = asException { p.connect() }
-                    false
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (@Suppress("TooGenericExceptionCaught", "SwallowedException") e: Exception) {
-                    connectFailure = e
-                    if (autoConnect) {
-                        // Already on the autoConnect path and still failing: surface a clear Disconnected
-                        // and let the caller own the macro retry budget.
-                        Logger.w {
-                            "[${device.address.anonymize()}] autoConnect also failed; deferring to outer reconnect loop"
-                        }
-                        connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
->>>>>>> up
                         throw e
                     } catch (@Suppress("TooGenericExceptionCaught", "SwallowedException") e: Exception) {
                         connectFailure = e
@@ -319,7 +266,7 @@ internal constructor(
                                 "[${device.address.anonymize()}] autoConnect also failed; " +
                                     "deferring to outer reconnect loop"
                             }
-                            _connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
+                            connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
                             throw e
                         }
                         Logger.d {
@@ -328,14 +275,13 @@ internal constructor(
                         delay(AUTOCONNECT_FALLBACK_DELAY)
                         true
                     }
-<<<<<<< ours
             }
             // Bounded loop may exit without reaching Connected if both connect() calls
             // returned without throwing but state hasn't settled. The original while loop
             // would have kept iterating; the bounded loop defers to the outer reconnect policy.
             // Guard against false-positive Connected by verifying state here.
             if (p.state.value !is State.Connected) {
-                _connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
+                connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
                 throw NotConnectedException(
                     "Failed to establish connection after bounded attempts (state=${p.state.value})",
                 )
@@ -345,37 +291,6 @@ internal constructor(
                 skipMtuOnce = true
                 Logger.w { "[${device.address.anonymize()}] Connect failed before an MTU was negotiated" }
             }
-||||||| base
-                    Logger.d { "[${device.address.anonymize()}] Direct connect failed, falling back to autoConnect" }
-                    delay(AUTOCONNECT_FALLBACK_DELAY)
-                    true
-                }
-        }
-        // Bounded loop may exit without reaching Connected if both connect() calls
-        // returned without throwing but state hasn't settled. The original while loop
-        // would have kept iterating; the bounded loop defers to the outer reconnect policy.
-        // Guard against false-positive Connected by verifying state here.
-        if (p.state.value !is State.Connected) {
-            _connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
-            throw NotConnectedException(
-                "Failed to establish connection after bounded attempts (state=${p.state.value})",
-            )
-=======
-                    Logger.d { "[${device.address.anonymize()}] Direct connect failed, falling back to autoConnect" }
-                    delay(AUTOCONNECT_FALLBACK_DELAY)
-                    true
-                }
-        }
-        // Bounded loop may exit without reaching Connected if both connect() calls
-        // returned without throwing but state hasn't settled. The original while loop
-        // would have kept iterating; the bounded loop defers to the outer reconnect policy.
-        // Guard against false-positive Connected by verifying state here.
-        if (p.state.value !is State.Connected) {
-            connectionState.emit(BleConnectionState.Disconnected(DisconnectReason.ConnectionFailed))
-            throw NotConnectedException(
-                "Failed to establish connection after bounded attempts (state=${p.state.value})",
-            )
->>>>>>> up
         }
         writeLengthAtConnect = p.queryMaxWriteLength()?.coerceAtMost(MAX_ATTRIBUTE_LENGTH)
     }

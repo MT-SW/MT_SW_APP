@@ -117,38 +117,6 @@ open class KableBleScanner(private val loggingConfig: BleLoggingConfig) : BleSca
         return channelFlow {
             withTimeoutOrNull(timeout) {
                 try {
-<<<<<<< ours
-                    // Re-check the address even when the native filter already covers it: callers such as
-                    // NymeaWifiService take the first emission without their own address check, so an unsupported
-                    // native address filter must never widen the scan to other devices.
-                    advertisements(nativeFilter)
-                        .filter { address == null || bleAddressesMatch(it.identifier, address) }
-                        .filter { it.matchesServiceUuid(serviceUuid, supportsNativeServiceScanFilter) }
-                        .collect { advertisement ->
-                            send(
-                                MeshtasticBleDevice(
-                                    address = advertisement.identifier,
-                                    name = advertisement.name,
-                                    advertisement = advertisement.advertisement,
-                                ),
-                            )
-                        }
-||||||| base
-                    // Re-check the address even when the native filter already covers it: callers such as
-                    // NymeaWifiService take the first emission without their own address check, so an unsupported
-                    // native address filter must never widen the scan to other devices.
-                    advertisements(nativeFilter)
-                        .filter { address == null || bleAddressesMatch(it.identifier, address) }
-                        .collect { advertisement ->
-                            send(
-                                MeshtasticBleDevice(
-                                    address = advertisement.identifier,
-                                    name = advertisement.name,
-                                    advertisement = advertisement.advertisement,
-                                ),
-                            )
-                        }
-=======
                     // Kable's failures reach the quota unmapped: it reads their causes to skip recording a scan that
                     // never reached the platform scanner.
                     withScanQuota {
@@ -157,6 +125,7 @@ open class KableBleScanner(private val loggingConfig: BleLoggingConfig) : BleSca
                         // unsupported native address filter must never widen the scan to other devices.
                         advertisements(nativeFilter)
                             .filter { address == null || bleAddressesMatch(it.identifier, address) }
+                            .filter { it.matchesServiceUuid(serviceUuid, supportsNativeServiceScanFilter) }
                             .collect { advertisement ->
                                 send(
                                     MeshtasticBleDevice(
@@ -167,7 +136,6 @@ open class KableBleScanner(private val loggingConfig: BleLoggingConfig) : BleSca
                                 )
                             }
                     }
->>>>>>> up
                 } catch (ex: CancellationException) {
                     throw ex
                 } catch (ex: BleScanQuotaExceededException) {

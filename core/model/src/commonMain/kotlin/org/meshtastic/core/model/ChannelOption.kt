@@ -35,7 +35,6 @@ val ModemPreset?.snrLimit: Float
     get() = (ChannelOption.from(this) ?: ChannelOption.DEFAULT).snrLimit
 
 /**
-<<<<<<< ours
  * Firmware `frequencySlotCount`: a custom bandwidth of 0 runs at 250 kHz, and one wider than the region runs at the
  * region default preset's bandwidth.
  */
@@ -113,73 +112,6 @@ internal fun LoRaConfig.radioFreq(channelNum: Int): Float {
 }
 
 /**
-||||||| base
- * Firmware `frequencySlotCount`: a custom bandwidth of 0 runs at 250 kHz, and one wider than the region runs at the
- * region default preset's bandwidth.
- */
-private fun LoRaConfig.bandwidth(regionInfo: RegionInfo?): Float {
-    val wideLora = regionInfo?.wideLora == true
-    if (use_preset) return modem_preset.bandwidth(wideLora)
-    val custom = loraBandwidthMegahertz(bandwidth).takeIf { it > 0f } ?: DEFAULT_BANDWIDTH_MHZ
-    val exceedsRegion =
-        regionInfo != null &&
-            regionInfo.freqEnd - regionInfo.freqStart < regionInfo.spacing + regionInfo.padding * 2 + custom
-    return if (exceedsRegion) regionInfo.defaultPreset.bandwidth(wideLora) else custom
-}
-
-private const val DEFAULT_BANDWIDTH_MHZ = 0.25f
-
-/**
- * Width of one frequency slot: modem bandwidth plus the region's per-side padding and inter-slot spacing (firmware
- * `RadioInterface::applyModemConfig`).
- */
-private fun LoRaConfig.freqSlotWidth(regionInfo: RegionInfo): Float =
-    regionInfo.spacing + regionInfo.padding * 2 + bandwidth(regionInfo)
-
-val LoRaConfig.numChannels: Int
-    get() {
-        val regionInfo = RegionInfo.fromRegionCode(region)
-        if (regionInfo == null) return 0
-
-        val bw = bandwidth(regionInfo)
-        if (bw <= 0f) return 1 // Return 1 if bandwidth is zero or negative
-
-        val num = round((regionInfo.freqEnd - regionInfo.freqStart + regionInfo.spacing) / freqSlotWidth(regionInfo))
-        // If the regional frequency range is smaller than the slot width, the firmware would
-        // fall back to a default preset. In the app, we return 1 to avoid a crash.
-        return if (num > 0) num.toInt() else 1
-    }
-
-/**
- * Firmware `RadioInterface::resolveFrequencySlot`: `channel_num` and then the region's override slot win only while
- * they fit the region's slot count; firmware never tunes a slot past it.
- */
-internal fun LoRaConfig.channelNum(primaryName: String): Int {
-    val slots = numChannels
-    val overrideSlot = RegionInfo.fromRegionCode(region)?.overrideSlot ?: 0
-    return when {
-        channel_num in 1..slots -> channel_num
-        slots == 0 -> 0
-        overrideSlot in 1..slots -> overrideSlot
-        else -> (hash(primaryName) % slots.toUInt()).toInt() + 1
-    }
-}
-
-internal fun LoRaConfig.radioFreq(channelNum: Int): Float {
-    if (override_frequency != 0f) return override_frequency + frequency_offset
-    val regionInfo = RegionInfo.fromRegionCode(region)
-    return if (regionInfo != null) {
-        (regionInfo.freqStart + bandwidth(regionInfo) / 2 + regionInfo.padding) +
-            (channelNum - 1) * freqSlotWidth(regionInfo) +
-            frequency_offset
-    } else {
-        0f
-    }
-}
-
-/**
-=======
->>>>>>> up
  * With `use_preset` on, keeps `coding_rate` only while it raises the preset's own coding rate, and stores 0 ("use the
  * preset's") otherwise, so a value firmware ignores never sits in the config looking like it applies. A manual config,
  * or a preset with no [ChannelOption], comes back unchanged.
@@ -501,7 +433,6 @@ enum class ChannelOption(
     val codingRate: Int,
     val minFirmware: DeviceVersion? = null,
     val removedInFirmware: DeviceVersion? = null,
-<<<<<<< ours
     /** Whether a wide-LoRa (2.4 GHz) region scales [bandwidth] by 3.25, as firmware does for the original presets. */
     val widensOnWideLora: Boolean = true,
     /**
@@ -509,11 +440,6 @@ enum class ChannelOption(
      * slot-timing math rounds Tiny's 15.625 kHz down to 15.6, but the chip still runs the channel at 15.625.
      */
     private val preciseBandwidthKHzOverride: Double? = null,
-||||||| base
-    /** Whether a wide-LoRa (2.4 GHz) region scales [bandwidth] by 3.25, as firmware does for the original presets. */
-    val widensOnWideLora: Boolean = true,
-=======
->>>>>>> up
 ) {
     // Grouped by range and speed for better readability.
     // Spreading factor and coding rate mirror firmware's modemPresetToParams (src/mesh/MeshRadio.h).
@@ -528,7 +454,6 @@ enum class ChannelOption(
         codingRate = 8,
         removedInFirmware = FIRMWARE_2_6_5,
     ),
-<<<<<<< ours
     LONG_TURBO(ModemPreset.LONG_TURBO, 0.500f, spreadingFactor = 11, codingRate = 8, minFirmware = FIRMWARE_2_7_17),
     LONG_FAST(ModemPreset.LONG_FAST, 0.250f, spreadingFactor = 11, codingRate = 5),
     LONG_MODERATE(ModemPreset.LONG_MODERATE, 0.125f, spreadingFactor = 11, codingRate = 8),
@@ -593,87 +518,6 @@ enum class ChannelOption(
         widensOnWideLora = false,
         preciseBandwidthKHzOverride = TINY_CHIP_BANDWIDTH_KHZ,
     ),
-||||||| base
-    LONG_TURBO(ModemPreset.LONG_TURBO, 0.500f, spreadingFactor = 11, codingRate = 8, minFirmware = FIRMWARE_2_7_17),
-    LONG_FAST(ModemPreset.LONG_FAST, 0.250f, spreadingFactor = 11, codingRate = 5),
-    LONG_MODERATE(ModemPreset.LONG_MODERATE, 0.125f, spreadingFactor = 11, codingRate = 8),
-    LONG_SLOW(ModemPreset.LONG_SLOW, 0.125f, spreadingFactor = 12, codingRate = 8),
-    MEDIUM_FAST(ModemPreset.MEDIUM_FAST, 0.250f, spreadingFactor = 9, codingRate = 5),
-    MEDIUM_SLOW(ModemPreset.MEDIUM_SLOW, 0.250f, spreadingFactor = 10, codingRate = 5),
-    MEDIUM_TURBO(ModemPreset.MEDIUM_TURBO, 0.500f, spreadingFactor = 9, codingRate = 5, minFirmware = FIRMWARE_2_8),
-    SHORT_FAST(ModemPreset.SHORT_FAST, 0.250f, spreadingFactor = 7, codingRate = 5),
-    SHORT_SLOW(ModemPreset.SHORT_SLOW, 0.250f, spreadingFactor = 8, codingRate = 5),
-    SHORT_TURBO(ModemPreset.SHORT_TURBO, 0.500f, spreadingFactor = 7, codingRate = 5),
-
-    // LITE, NARROW and TINY have no wide variant in firmware.
-    LITE_FAST(
-        ModemPreset.LITE_FAST,
-        0.125f,
-        spreadingFactor = 9,
-        codingRate = 5,
-        minFirmware = FIRMWARE_2_8,
-        widensOnWideLora = false,
-    ),
-    LITE_SLOW(
-        ModemPreset.LITE_SLOW,
-        0.125f,
-        spreadingFactor = 10,
-        codingRate = 5,
-        minFirmware = FIRMWARE_2_8,
-        widensOnWideLora = false,
-    ),
-    NARROW_FAST(
-        ModemPreset.NARROW_FAST,
-        0.0625f,
-        spreadingFactor = 7,
-        codingRate = 6,
-        minFirmware = FIRMWARE_2_8,
-        widensOnWideLora = false,
-    ),
-    NARROW_SLOW(
-        ModemPreset.NARROW_SLOW,
-        0.0625f,
-        spreadingFactor = 8,
-        codingRate = 6,
-        minFirmware = FIRMWARE_2_8,
-        widensOnWideLora = false,
-    ),
-
-    // Firmware computes slots with 15.6 kHz, not the chip's exact 15.625; the proto's "20kHz" is the padded slot width.
-    TINY_FAST(
-        ModemPreset.TINY_FAST,
-        0.0156f,
-        spreadingFactor = 7,
-        codingRate = 5,
-        minFirmware = FIRMWARE_2_8,
-        widensOnWideLora = false,
-    ),
-    TINY_SLOW(
-        ModemPreset.TINY_SLOW,
-        0.0156f,
-        spreadingFactor = 8,
-        codingRate = 6,
-        minFirmware = FIRMWARE_2_8,
-        widensOnWideLora = false,
-    ),
-=======
-    LONG_TURBO(ModemPreset.LONG_TURBO, spreadingFactor = 11, codingRate = 8, minFirmware = FIRMWARE_2_7_17),
-    LONG_FAST(ModemPreset.LONG_FAST, spreadingFactor = 11, codingRate = 5),
-    LONG_MODERATE(ModemPreset.LONG_MODERATE, spreadingFactor = 11, codingRate = 8),
-    LONG_SLOW(ModemPreset.LONG_SLOW, spreadingFactor = 12, codingRate = 8),
-    MEDIUM_FAST(ModemPreset.MEDIUM_FAST, spreadingFactor = 9, codingRate = 5),
-    MEDIUM_SLOW(ModemPreset.MEDIUM_SLOW, spreadingFactor = 10, codingRate = 5),
-    MEDIUM_TURBO(ModemPreset.MEDIUM_TURBO, spreadingFactor = 9, codingRate = 5, minFirmware = FIRMWARE_2_8),
-    SHORT_FAST(ModemPreset.SHORT_FAST, spreadingFactor = 7, codingRate = 5),
-    SHORT_SLOW(ModemPreset.SHORT_SLOW, spreadingFactor = 8, codingRate = 5),
-    SHORT_TURBO(ModemPreset.SHORT_TURBO, spreadingFactor = 7, codingRate = 5),
-    LITE_FAST(ModemPreset.LITE_FAST, spreadingFactor = 9, codingRate = 5, minFirmware = FIRMWARE_2_8),
-    LITE_SLOW(ModemPreset.LITE_SLOW, spreadingFactor = 10, codingRate = 5, minFirmware = FIRMWARE_2_8),
-    NARROW_FAST(ModemPreset.NARROW_FAST, spreadingFactor = 7, codingRate = 6, minFirmware = FIRMWARE_2_8),
-    NARROW_SLOW(ModemPreset.NARROW_SLOW, spreadingFactor = 8, codingRate = 6, minFirmware = FIRMWARE_2_8),
-    TINY_FAST(ModemPreset.TINY_FAST, spreadingFactor = 7, codingRate = 5, minFirmware = FIRMWARE_2_8),
-    TINY_SLOW(ModemPreset.TINY_SLOW, spreadingFactor = 8, codingRate = 6, minFirmware = FIRMWARE_2_8),
->>>>>>> up
     ;
 
     // Semtech demodulation floor: -7.5 dB at SF7, improving 2.5 dB per SF step.

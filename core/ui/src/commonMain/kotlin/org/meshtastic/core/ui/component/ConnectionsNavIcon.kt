@@ -93,36 +93,17 @@ fun ConnectionsNavIcon(
 }
 
 @Composable
-<<<<<<< ours
 fun getTint(connectionState: ConnectionState): Color = when (connectionState) {
-    ConnectionState.Connecting -> colorScheme.StatusConnecting
-    ConnectionState.Disconnected -> colorScheme.StatusDisconnected
-    ConnectionState.DeviceSleep -> colorScheme.StatusPurple
-    else -> colorScheme.StatusOnline
-||||||| base
-@ReadOnlyComposable
-private fun getTint(connectionState: ConnectionState): Color = when (connectionState) {
-    ConnectionState.Connecting -> colorScheme.StatusOrange
-    ConnectionState.Disconnected -> colorScheme.StatusRed
-    ConnectionState.DeviceSleep -> colorScheme.StatusYellow
-    else -> colorScheme.StatusGreen
-=======
-@ReadOnlyComposable
-private fun getTint(connectionState: ConnectionState): Color = when (connectionState) {
-    ConnectionState.Connected -> colorScheme.StatusGreen
-
     is ConnectionState.Connecting,
     is ConnectionState.Configuring,
     is ConnectionState.Reconnecting,
     ConnectionState.Disconnecting,
-    -> colorScheme.StatusOrange
-
-    is ConnectionState.DeviceSleeping -> colorScheme.StatusYellow
-
+    -> colorScheme.StatusConnecting
     is ConnectionState.Failed,
     ConnectionState.Disconnected,
-    -> colorScheme.StatusRed
->>>>>>> up
+    -> colorScheme.StatusDisconnected
+    is ConnectionState.DeviceSleeping -> colorScheme.StatusPurple
+    ConnectionState.Connected -> colorScheme.StatusOnline
 }
 
 @Composable
@@ -132,36 +113,16 @@ fun getIconPair(connectionState: ConnectionState, deviceType: DeviceType? = null
         ConnectionState.Disconnected,
         -> MeshtasticIcons.NoDevice to null
 
-<<<<<<< ours
-        ConnectionState.DeviceSleep -> MeshtasticIcons.MeshRadio to MeshtasticIcons.DeviceSleep
-||||||| base
-        ConnectionState.DeviceSleep -> MeshtasticIcons.Device to MeshtasticIcons.DeviceSleep
-=======
-        is ConnectionState.DeviceSleeping -> MeshtasticIcons.Device to MeshtasticIcons.DeviceSleep
->>>>>>> up
+        is ConnectionState.DeviceSleeping -> MeshtasticIcons.MeshRadio to MeshtasticIcons.DeviceSleep
 
-<<<<<<< ours
-        ConnectionState.Connecting -> MeshtasticIcons.MeshRadio to MeshtasticIcons.Reconnecting
-||||||| base
-        ConnectionState.Connecting -> MeshtasticIcons.Device to MeshtasticIcons.Reconnecting
-=======
         is ConnectionState.Connecting,
         is ConnectionState.Configuring,
         is ConnectionState.Reconnecting,
         ConnectionState.Disconnecting,
-        -> MeshtasticIcons.Device to MeshtasticIcons.Reconnecting
->>>>>>> up
+        -> MeshtasticIcons.MeshRadio to MeshtasticIcons.Reconnecting
 
-<<<<<<< ours
-        else ->
-            MeshtasticIcons.MeshRadio to
-||||||| base
-        else ->
-            MeshtasticIcons.Device to
-=======
         ConnectionState.Connected ->
-            MeshtasticIcons.Device to
->>>>>>> up
+            MeshtasticIcons.MeshRadio to
                 when (deviceType) {
                     DeviceType.BLE -> MeshtasticIcons.Bluetooth
                     DeviceType.TCP -> MeshtasticIcons.Wifi

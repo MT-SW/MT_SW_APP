@@ -59,41 +59,16 @@ class AppVersionRowsTest {
     }
 
     @Test
-<<<<<<< ours
     fun `Chirpy Hop is visible to everyone without any taps`() = runComposeUiTest {
-||||||| base
-    fun `five taps on the version row reveal Chirpy Hop below it`() = runComposeUiTest {
-        var unlocked by mutableStateOf(false)
-=======
-    fun `Chirpy Hop plays from below the version row without unlocking hidden features`() = runComposeUiTest {
->>>>>>> up
         var played = false
         setContent {
             AppTheme {
-<<<<<<< ours
                 AppVersionRows(
                     hiddenFeaturesUnlocked = false,
                     appVersionName = "2.8.0",
                     onUnlockHiddenFeatures = {},
                     onPlayChirpyHop = { played = true },
                 )
-||||||| base
-                AppVersionRows(
-                    hiddenFeaturesUnlocked = unlocked,
-                    appVersionName = "2.8.0",
-                    onUnlockHiddenFeatures = { unlocked = true },
-                    onPlayChirpyHop = { played = true },
-                )
-=======
-                Column {
-                    AppVersionRows(
-                        hiddenFeaturesUnlocked = false,
-                        appVersionName = "2.8.0",
-                        onUnlockHiddenFeatures = {},
-                        onPlayChirpyHop = { played = true },
-                    )
-                }
->>>>>>> up
             }
         }
 
@@ -102,17 +77,10 @@ class AppVersionRowsTest {
     }
 
     @Test
-<<<<<<< ours
     fun `five taps on the version row still unlock the hidden features`() = runComposeUiTest {
-||||||| base
-    fun `four taps leave Chirpy Hop hidden`() = runComposeUiTest {
-=======
-    fun `the fifth quick tap on the version row unlocks hidden features`() = runComposeUiTest {
->>>>>>> up
         var unlocked by mutableStateOf(false)
         setContent {
             AppTheme {
-<<<<<<< ours
                 Column {
                     AppVersionRows(
                         hiddenFeaturesUnlocked = unlocked,
@@ -122,44 +90,12 @@ class AppVersionRowsTest {
                     )
                     if (unlocked) Text("odblokowane")
                 }
-||||||| base
-                AppVersionRows(
-                    hiddenFeaturesUnlocked = unlocked,
-                    appVersionName = "2.8.0",
-                    onUnlockHiddenFeatures = { unlocked = true },
-                    onPlayChirpyHop = {},
-                )
-=======
-                // The rows overlap without a column, and Chirpy Hop would take the version row's taps.
-                Column {
-                    AppVersionRows(
-                        hiddenFeaturesUnlocked = unlocked,
-                        appVersionName = "2.8.0",
-                        onUnlockHiddenFeatures = { unlocked = true },
-                        onPlayChirpyHop = {},
-                    )
-                }
->>>>>>> up
             }
         }
         onNodeWithText("odblokowane").assertDoesNotExist()
 
-<<<<<<< ours
         repeat(5) { onNodeWithText("2.8.0").performClick() }
-||||||| base
-        repeat(4) { onNodeWithText("2.8.0").performClick() }
-=======
-        repeat(4) { onNodeWithText("2.8.0").performClick() }
-        assertFalse(unlocked)
->>>>>>> up
 
-<<<<<<< ours
         onNodeWithText("odblokowane").assertExists()
-||||||| base
-        onNodeWithText("Chirpy Hop").assertDoesNotExist()
-=======
-        onNodeWithText("2.8.0").performClick()
-        assertTrue(unlocked)
->>>>>>> up
     }
 }

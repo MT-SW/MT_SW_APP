@@ -130,7 +130,6 @@ private val WEB_BLUETOOTH_MESSAGES =
 /** The kind Chrome's Web Bluetooth [message] names, or null when it is not one of [WEB_BLUETOOTH_MESSAGES]. */
 internal fun webBluetoothMessageFailureKind(message: String): TransportFailureKind? =
     WEB_BLUETOOTH_MESSAGES.firstOrNull { (fragment, _) -> fragment in message }?.second
-<<<<<<< ours
 
 /**
  * Returns `true` if this throwable indicates the BLE session is irrecoverably broken and should be torn down
@@ -177,28 +176,3 @@ private fun Throwable.suggestsStaleGattHandleInternal(maxDepth: Int): Boolean {
         else -> cause?.suggestsStaleGattHandleInternal(maxDepth - 1) ?: false
     }
 }
-||||||| base
-
-/**
- * Returns `true` if this throwable indicates the BLE session is irrecoverably broken and should be torn down
- * (triggering reconnection), as opposed to a transient condition that can be retried.
- *
- * Also checks the cause chain — if a session-fatal exception is wrapped inside another exception (e.g., by coroutine
- * machinery or retry logic), it is still detected. Depth-limited to prevent stack overflow on malformed cause chains.
- */
-fun Throwable.isSessionFatalBleException(): Boolean = isSessionFatalBleExceptionInternal(maxDepth = 10)
-
-private fun Throwable.isSessionFatalBleExceptionInternal(maxDepth: Int): Boolean {
-    if (maxDepth <= 0) return false
-    return when (this) {
-        is NotConnectedException -> true
-
-        is GattStatusException ->
-            GATT_STATUSES[status]?.sessionFatal == true ||
-                cause?.isSessionFatalBleExceptionInternal(maxDepth - 1) ?: false
-
-        else -> cause?.isSessionFatalBleExceptionInternal(maxDepth - 1) ?: false
-    }
-}
-=======
->>>>>>> up

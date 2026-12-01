@@ -59,9 +59,8 @@ interface QueryController {
     /** Requests one kind of telemetry from a node. */
     suspend fun requestTelemetry(destNum: Int, type: TelemetryType): NodeRequest
 
-<<<<<<< ours
-    /** Requests neighbor information (detected nodes) from a remote node. */
-    suspend fun requestNeighborInfo(requestId: Int, destNum: Int)
+    /** Requests neighbor information (detected nodes) from a node. */
+    suspend fun requestNeighborInfo(destNum: Int): NodeRequest
 
     /**
      * Sets the GPIO pins selected in [gpioMask] on [destNum] to the corresponding bits in [gpioValue], via the Remote
@@ -88,11 +87,4 @@ interface QueryController {
 
     /** Finds out the firmware version of [destNum] when it is not known yet (at most once a week). */
     suspend fun checkGpioVersion(destNum: Int)
-||||||| base
-    /** Requests neighbor information (detected nodes) from a remote node. */
-    suspend fun requestNeighborInfo(requestId: Int, destNum: Int)
-=======
-    /** Requests neighbor information (detected nodes) from a node. */
-    suspend fun requestNeighborInfo(destNum: Int): NodeRequest
->>>>>>> up
 }

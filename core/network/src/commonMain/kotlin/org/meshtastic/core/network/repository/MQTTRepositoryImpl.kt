@@ -191,127 +191,7 @@ class MQTTRepositoryImpl(
 
         // Retry the initial connect with exponential backoff. Once established,
         // autoReconnect handles subsequent drops and re-subscribes internally.
-<<<<<<< ours
         val connectJob = launchConnectRetryLoop(session, newClient, endpoint, channelIds, rootTopic, mqttConfig)
-||||||| base
-        val connectJob =
-            launch(start = CoroutineStart.LAZY) {
-                var reconnectDelay = INITIAL_RECONNECT_DELAY_MS
-                while (isActiveSession(session)) {
-                    val result = safeCatching {
-                        if (!isActiveSession(session)) return@launch
-                        Logger.i {
-                            if (buildConfigProvider.isDebug) "MQTT Connecting to $endpoint" else "MQTT Connecting..."
-                        }
-                        newClient.connect(endpoint)
-                        if (!isActiveSession(session)) return@launch
-                        // Built here, not before connect: the option set depends on the version the broker accepted.
-                        val subscriptions =
-                            buildSubscriptions(
-                                globalIds = channelSet.subscribeList,
-                                rootTopic = rootTopic,
-                                jsonEnabled = mqttConfig?.json_enabled == true,
-                                version = newClient.negotiatedProtocolVersion,
-                            )
-                        if (subscriptions.isNotEmpty()) {
-                            Logger.d { "MQTT subscribing to ${subscriptions.size} topics" }
-                            subscribe(session, subscriptions)
-                        }
-                        Logger.i { "MQTT connected and subscribed" }
-                    }
-                    val failure = result.exceptionOrNull()
-                    when {
-                        result.isSuccess -> return@launch
-
-                        failure is MqttException.ConnectionRejected && failure.isCredentialRejection() -> {
-                            Logger.e(failure) { "MQTT connection rejected (unrecoverable), stopping" }
-                            close(failure)
-                            return@launch
-                        }
-
-                        else -> {
-                            if (!isActiveSession(session)) return@launch
-                            // Broker- and network-side failures are what this retry loop exists to absorb — an
-                            // unreachable host, a TLS problem, a dropped connection, or a broker that violates the
-                            // MQTT 5 spec (e.g. the topic-alias limit). None are defects in this app, and reporting
-                            // every retry as a non-fatal drowned real regressions.
-                            //
-                            // Anything else landing here is unexpected — a fault in our own connect/subscribe setup
-                            // rather than the peer's — so it keeps reporting.
-                            if (failure.isExpectedMqttRetryFailure()) {
-                                Logger.w(failure) { "MQTT connect failed, retrying in ${reconnectDelay}ms" }
-                            } else {
-                                Logger.e(failure) {
-                                    "MQTT connect failed unexpectedly, retrying in ${reconnectDelay}ms"
-                                }
-                            }
-                            delay(reconnectDelay)
-                            reconnectDelay =
-                                (reconnectDelay * RECONNECT_BACKOFF_MULTIPLIER).coerceAtMost(MAX_RECONNECT_DELAY_MS)
-                        }
-                    }
-                }
-            }
-=======
-        val connectJob =
-            launch(start = CoroutineStart.LAZY) {
-                var reconnectDelay = INITIAL_RECONNECT_DELAY
-                while (isActiveSession(session)) {
-                    val result = safeCatching {
-                        if (!isActiveSession(session)) return@launch
-                        Logger.i {
-                            if (buildConfigProvider.isDebug) "MQTT Connecting to $endpoint" else "MQTT Connecting..."
-                        }
-                        newClient.connect(endpoint)
-                        if (!isActiveSession(session)) return@launch
-                        // Built here, not before connect: the option set depends on the version the broker accepted.
-                        val subscriptions =
-                            buildSubscriptions(
-                                globalIds = channelSet.subscribeList,
-                                rootTopic = rootTopic,
-                                jsonEnabled = mqttConfig?.json_enabled == true,
-                                version = newClient.negotiatedProtocolVersion,
-                            )
-                        if (subscriptions.isNotEmpty()) {
-                            Logger.d { "MQTT subscribing to ${subscriptions.size} topics" }
-                            subscribe(session, subscriptions)
-                        }
-                        Logger.i { "MQTT connected and subscribed" }
-                    }
-                    val failure = result.exceptionOrNull()
-                    when {
-                        result.isSuccess -> return@launch
-
-                        failure is MqttException.ConnectionRejected && failure.isCredentialRejection() -> {
-                            Logger.e(failure) { "MQTT connection rejected (unrecoverable), stopping" }
-                            close(failure)
-                            return@launch
-                        }
-
-                        else -> {
-                            if (!isActiveSession(session)) return@launch
-                            // Broker- and network-side failures are what this retry loop exists to absorb — an
-                            // unreachable host, a TLS problem, a dropped connection, or a broker that violates the
-                            // MQTT 5 spec (e.g. the topic-alias limit). None are defects in this app, and reporting
-                            // every retry as a non-fatal drowned real regressions.
-                            //
-                            // Anything else landing here is unexpected — a fault in our own connect/subscribe setup
-                            // rather than the peer's — so it keeps reporting.
-                            if (failure.isExpectedMqttRetryFailure()) {
-                                Logger.w(failure) { "MQTT connect failed, retrying in $reconnectDelay" }
-                            } else {
-                                Logger.e(failure) {
-                                    "MQTT connect failed unexpectedly, retrying in $reconnectDelay"
-                                }
-                            }
-                            delay(reconnectDelay)
-                            reconnectDelay =
-                                (reconnectDelay * RECONNECT_BACKOFF_MULTIPLIER).coerceAtMost(MAX_RECONNECT_DELAY)
-                        }
-                    }
-                }
-            }
->>>>>>> up
         session.connectJob.value = connectJob
         if (isActiveSession(session)) {
             connectJob.start()
@@ -341,7 +221,7 @@ class MQTTRepositoryImpl(
         mqttConfig: ModuleConfig.MQTTConfig?,
     ): Job =
         launch(start = CoroutineStart.LAZY) {
-            var reconnectDelay = INITIAL_RECONNECT_DELAY_MS
+            var reconnectDelay = INITIAL_RECONNECT_DELAY
             while (isActiveSession(session)) {
                 val result = safeCatching {
                     if (!isActiveSession(session)) return@launch
@@ -395,13 +275,13 @@ class MQTTRepositoryImpl(
                         // Anything else landing here is unexpected — a fault in our own connect/subscribe setup
                         // rather than the peer's — so it keeps reporting.
                         if (failure.isExpectedMqttRetryFailure()) {
-                            Logger.w(failure) { "MQTT connect failed, retrying in ${reconnectDelay}ms" }
+                            Logger.w(failure) { "MQTT connect failed, retrying in $reconnectDelay" }
                         } else {
-                            Logger.e(failure) { "MQTT connect failed unexpectedly, retrying in ${reconnectDelay}ms" }
+                            Logger.e(failure) { "MQTT connect failed unexpectedly, retrying in $reconnectDelay" }
                         }
                         delay(reconnectDelay)
                         reconnectDelay =
-                            (reconnectDelay * RECONNECT_BACKOFF_MULTIPLIER).coerceAtMost(MAX_RECONNECT_DELAY_MS)
+                            (reconnectDelay * RECONNECT_BACKOFF_MULTIPLIER).coerceAtMost(MAX_RECONNECT_DELAY)
                     }
                 }
             }
