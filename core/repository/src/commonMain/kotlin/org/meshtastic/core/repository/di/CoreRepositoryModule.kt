@@ -21,6 +21,7 @@ import org.koin.core.annotation.Provided
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
+import org.meshtastic.core.repository.GpioReplies
 import org.meshtastic.core.repository.HomoglyphPrefs
 import org.meshtastic.core.repository.MeshBeaconPrefs
 import org.meshtastic.core.repository.MeshBeaconRepository
@@ -39,6 +40,8 @@ import org.meshtastic.core.repository.usecase.SendMessageUseCaseImpl
 
 @Module
 class CoreRepositoryModule {
+    @Single fun provideGpioReplies(): GpioReplies = GpioReplies()
+
     @Single
     fun provideMeshBeaconRepository(
         @Provided meshBeaconPrefs: MeshBeaconPrefs,
