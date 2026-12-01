@@ -82,8 +82,7 @@ fun AdministrationScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
             Box(modifier = Modifier.padding(paddingValues).fillMaxSize()) {
                 Column(
                     modifier =
-                    Modifier
-                        .verticalScrollWithBar(scrollState, sideMargin = 16.dp)
+                    Modifier.verticalScrollWithBar(scrollState, sideMargin = 16.dp)
                         .fillMaxSize()
                         .padding(16.dp)
                         .floatingBarEndPadding(),

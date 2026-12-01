@@ -90,7 +90,8 @@ object PlannerBands {
      * Bandwidth multiplier of a band: 2.4 GHz LoRa is "wide LoRa" and the firmware scales the preset bandwidth by 3.25
      * there (250 kHz becomes 812.5 kHz); the spreading factor stays the same.
      */
-    fun bandwidthScale(bandId: String): Double = if (regionFor(bandId, 0.0)?.let { LoRaRegionInfo.forRegion(it.regionCode).wideLora } == true) 3.25 else 1.0
+    fun bandwidthScale(bandId: String): Double =
+        if (regionFor(bandId, 0.0)?.let { LoRaRegionInfo.forRegion(it.regionCode).wideLora } == true) 3.25 else 1.0
 
     /** MT_SW default frequency for the Narrow presets in the 868 MHz band. */
     const val NARROW_868_MHZ = 869.44165

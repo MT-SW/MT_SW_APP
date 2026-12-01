@@ -111,8 +111,7 @@ internal fun PermissionScreenLayout(
     ) { innerPadding ->
         Column(
             modifier =
-            Modifier
-                .fillMaxSize()
+            Modifier.fillMaxSize()
                 .padding(innerPadding)
                 .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
                 .padding(16.dp),

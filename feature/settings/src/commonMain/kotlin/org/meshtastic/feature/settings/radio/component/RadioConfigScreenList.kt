@@ -186,9 +186,7 @@ fun <T : Message<T, *>> RadioConfigScreenList(
 
                 CompositionLocalProvider(LocalFieldHighlight provides highlight) {
                     ScrollbarLazyColumn(
-                        modifier =
-                        Modifier.fillMaxSize()
-                            .onGloballyPositioned { highlight.listCoordinates = it },
+                        modifier = Modifier.fillMaxSize().onGloballyPositioned { highlight.listCoordinates = it },
                         state = listState,
                         contentPadding =
                         PaddingValues(

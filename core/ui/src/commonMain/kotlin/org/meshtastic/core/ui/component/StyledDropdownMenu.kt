@@ -66,7 +66,8 @@ fun DropdownMenu(
                 Box(
                     modifier =
                     modifier
-                        // The fill goes first so the look's own gradient and sheen are drawn over it, not hidden under
+                        // The fill goes first so the look's own gradient and sheen are drawn over it, not hidden
+                        // under
                         // it.
                         .background(MaterialTheme.colorScheme.surface, shape)
                         .elementLook(UiOptions.GROUP_DIALOGS, shape)

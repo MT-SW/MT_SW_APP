@@ -44,11 +44,9 @@ import org.meshtastic.core.testing.FakeUiPrefs
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.PortNum
-import org.meshtastic.proto.Position as ProtoPosition
 import org.meshtastic.proto.Routing
 import org.meshtastic.proto.Telemetry
 import org.meshtastic.proto.User
-import org.meshtastic.sdk.ConnectionState as SdkConnectionState
 import org.meshtastic.sdk.InMemoryStorageProvider
 import org.meshtastic.sdk.RadioClient
 import org.meshtastic.sdk.TransportIdentity
@@ -59,6 +57,8 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.meshtastic.proto.Position as ProtoPosition
+import org.meshtastic.sdk.ConnectionState as SdkConnectionState
 
 class QueryControllerImplTest {
     /** Records the request timers started, as (request ID, destination). */
@@ -152,8 +152,7 @@ class QueryControllerImplTest {
         val timers = RecordingRequestTimers()
         val service = FakeServiceRepository()
         if (connect && handshake) service.setConnectionState(SdkConnectionState.Connected)
-        val mtsw =
-            MtswCommands(radio, nodeManager, mock(MockMode.autofill), mock(MockMode.autofill), GpioReplies())
+        val mtsw = MtswCommands(radio, nodeManager, mock(MockMode.autofill), mock(MockMode.autofill), GpioReplies())
         val controller =
             QueryControllerImpl(radio, service, timers, timers, nodeManager, uiPrefs, backgroundScope, mtsw)
         return Fixture(transport, client, radio, service, uiPrefs, timers, controller)

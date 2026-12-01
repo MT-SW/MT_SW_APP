@@ -34,7 +34,6 @@ import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.clampTimestampToNow
 import org.meshtastic.core.common.util.crc32
 import org.meshtastic.core.common.util.handledLaunch
-import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.Capabilities
 import org.meshtastic.core.model.MyNodeInfo
 import org.meshtastic.core.model.Node

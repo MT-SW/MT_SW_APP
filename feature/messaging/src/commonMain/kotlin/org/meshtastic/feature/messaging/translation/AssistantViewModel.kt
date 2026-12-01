@@ -255,8 +255,11 @@ class AssistantViewModel(
                         "Próba na karcie graficznej miała błędy; wiarygodny jest wynik z NPU.",
                         "The graphics card run had errors; the NPU result is the reliable one.",
                     )
+
                 gpu.seconds < npu.seconds -> t("Karta graficzna była szybsza.", "The graphics card was faster.")
+
                 gpu.seconds > npu.seconds -> t("NPU było szybsze.", "The NPU was faster.")
+
                 else -> t("Oba były tak samo szybkie.", "Both were equally fast.")
             },
         )

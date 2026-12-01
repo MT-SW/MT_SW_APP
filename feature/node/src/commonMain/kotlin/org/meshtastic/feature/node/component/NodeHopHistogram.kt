@@ -59,8 +59,8 @@ import org.meshtastic.core.resources.twenty_four_hours
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.ProgressLine
-import kotlin.time.Duration.Companion.hours
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import kotlin.time.Duration.Companion.hours
 
 /**
  * Counts nodes at each hop distance, as a list indexed by hop (element 0 = direct nodes). The list is contiguous from

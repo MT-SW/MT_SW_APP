@@ -62,13 +62,12 @@ class IosRadioLinks(
         val rest = address.drop(1)
         return when {
             // The saved iPhone address is the CoreBluetooth identifier of the radio.
-            address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") ->
-                runCatching {
-                    val peripheral = Peripheral(Uuid.parse(rest))
-                    peripherals[address] = peripheral
-                    BleTransport(peripheral, rest)
-                }
-                    .getOrNull()
+            address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") -> runCatching {
+                val peripheral = Peripheral(Uuid.parse(rest))
+                peripherals[address] = peripheral
+                BleTransport(peripheral, rest)
+            }
+                .getOrNull()
 
             address.startsWith(InterfaceId.TCP.id) -> {
                 val (host, port) = parseTcpRadioAddress(rest)
@@ -91,8 +90,8 @@ class IosRadioLinks(
 
     /**
      * MT_SW: the system keeps a connection request pending and finishes it by itself, also while the app is in the
-     * background. The library gives up after a few seconds, so the request waits here first; the library then finds
-     * the radio already connected.
+     * background. The library gives up after a few seconds, so the request waits here first; the library then finds the
+     * radio already connected.
      */
     private suspend fun awaitInRange(address: String) {
         val peripheral = peripherals[address] ?: return
@@ -112,6 +111,5 @@ class IosRadioLinks(
         Logger.i { "Pending Bluetooth connection request ended: connected=$connected" }
     }
 
-    override fun openTcp(address: String, scope: CoroutineScope): RadioLink? =
-        sharedLink(address, scope, ble = false)
+    override fun openTcp(address: String, scope: CoroutineScope): RadioLink? = sharedLink(address, scope, ble = false)
 }

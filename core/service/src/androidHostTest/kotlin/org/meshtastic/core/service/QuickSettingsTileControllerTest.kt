@@ -90,7 +90,6 @@ class QuickSettingsTileControllerTest {
             radioBridge =
             object : RadioBridgeMonitor {
                 override fun start(scope: CoroutineScope) = Unit
-
             },
             radioBackground = NoRadioBackground,
         )

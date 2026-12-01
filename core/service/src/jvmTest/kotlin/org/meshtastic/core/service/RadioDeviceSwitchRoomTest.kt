@@ -200,7 +200,7 @@ class RadioDeviceSwitchRoomTest {
         every { nodeManager.connectionIdentity } returns MutableStateFlow(null)
         return RadioControllerImpl(
             mtswCommands =
-                MtswCommands(radio, nodeManager, mock(MockMode.autofill), mock(MockMode.autofill), GpioReplies()),
+            MtswCommands(radio, nodeManager, mock(MockMode.autofill), mock(MockMode.autofill), GpioReplies()),
             serviceRepository = ServiceRepositoryImpl(),
             nodeRepository = mock(MockMode.autofill),
             tracerouteHandler = mock(MockMode.autofill),

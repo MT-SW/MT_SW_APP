@@ -328,10 +328,10 @@ private fun Modifier.windowSwipeDownToClose(onClose: () -> Unit): Modifier {
 }
 
 /**
- * Closing by scrolling with a wheel or trackpad, on every system. Scrolling from the bottom only reaches the top, however
- * fast. The window closes when a new push up starts (the events stopped for [WHEEL_GAP_MS]) at least [WHEEL_PAUSE_MS]
- * after the content last moved. A trackpad keeps sending a fading tail after the fingers are lifted, so the rest is
- * counted from the last move of the content and not from the last event.
+ * Closing by scrolling with a wheel or trackpad, on every system. Scrolling from the bottom only reaches the top,
+ * however fast. The window closes when a new push up starts (the events stopped for [WHEEL_GAP_MS]) at least
+ * [WHEEL_PAUSE_MS] after the content last moved. A trackpad keeps sending a fading tail after the fingers are lifted,
+ * so the rest is counted from the last move of the content and not from the last event.
  */
 private class WheelClose {
     private var lastEvent: Long? = null

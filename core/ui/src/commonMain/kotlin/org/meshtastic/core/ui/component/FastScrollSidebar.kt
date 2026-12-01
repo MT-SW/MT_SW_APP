@@ -347,31 +347,30 @@ private const val BAR_WIDTH_DP = 14
  * pointer before the content does, but only inside the narrow strip of the bar and only when there is something to
  * scroll.
  */
-internal fun Modifier.scrollStateBar(state: ScrollState, text: Color): Modifier =
-    pointerInput(state) {
-        awaitEachGesture {
-            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-            val max = state.maxValue
-            if (max <= 0 || !inBarStrip(down, size.width, BAR_WIDTH_DP.dp.toPx())) return@awaitEachGesture
-            down.consume()
-            val ratio = (max + state.viewportSize).toFloat() / size.height.coerceAtLeast(1)
-            // A press outside the thumb jumps there; dragging then moves on from that place.
-            val thumbTop = state.value / ratio
-            if (down.position.y !in thumbTop..(thumbTop + state.viewportSize / ratio)) {
-                state.dispatchRawDelta(down.position.y * ratio - state.viewportSize / 2f - state.value)
-            }
-            dragBar(down) { delta -> state.dispatchRawDelta(delta * ratio) }
+internal fun Modifier.scrollStateBar(state: ScrollState, text: Color): Modifier = pointerInput(state) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        val max = state.maxValue
+        if (max <= 0 || !inBarStrip(down, size.width, BAR_WIDTH_DP.dp.toPx())) return@awaitEachGesture
+        down.consume()
+        val ratio = (max + state.viewportSize).toFloat() / size.height.coerceAtLeast(1)
+        // A press outside the thumb jumps there; dragging then moves on from that place.
+        val thumbTop = state.value / ratio
+        if (down.position.y !in thumbTop..(thumbTop + state.viewportSize / ratio)) {
+            state.dispatchRawDelta(down.position.y * ratio - state.viewportSize / 2f - state.value)
         }
+        dragBar(down) { delta -> state.dispatchRawDelta(delta * ratio) }
     }
-        .drawWithContent {
-            drawContent()
-            val max = state.maxValue
-            if (max <= 0 || max == Int.MAX_VALUE || size.height <= 0f) return@drawWithContent
-            val thumbFraction =
-                (state.viewportSize.toFloat() / (max + state.viewportSize)).coerceIn(MIN_THUMB_HEIGHT_FRACTION, 1f)
-            val fraction = (state.value.toFloat() / max).coerceIn(0f, 1f)
-            drawBar(scrollbarColor(text), fraction, thumbFraction)
-        }
+}
+    .drawWithContent {
+        drawContent()
+        val max = state.maxValue
+        if (max <= 0 || max == Int.MAX_VALUE || size.height <= 0f) return@drawWithContent
+        val thumbFraction =
+            (state.viewportSize.toFloat() / (max + state.viewportSize)).coerceIn(MIN_THUMB_HEIGHT_FRACTION, 1f)
+        val fraction = (state.value.toFloat() / max).coerceIn(0f, 1f)
+        drawBar(scrollbarColor(text), fraction, thumbFraction)
+    }
 
 /** MT_SW: [scrollStateBar] for a lazy list. */
 internal fun Modifier.lazyListBar(
@@ -379,61 +378,59 @@ internal fun Modifier.lazyListBar(
     text: Color,
     reverseLayout: Boolean,
     cache: LazyItemSizeCache,
-): Modifier =
-    pointerInput(state, reverseLayout) {
-        awaitEachGesture {
-            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-            if (!state.canScrollForward && !state.canScrollBackward) return@awaitEachGesture
-            if (!inBarStrip(down, size.width, BAR_WIDTH_DP.dp.toPx())) return@awaitEachGesture
-            val total = state.layoutInfo.totalItemsCount
-            val metrics = lazyScrollMetrics(state, total, reverseLayout, cache) ?: return@awaitEachGesture
-            down.consume()
-            val trackPx = size.height.coerceAtLeast(1).toFloat()
-            val thumbPx = trackPx * metrics.thumbFraction
-            val movable = (trackPx - thumbPx).coerceAtLeast(1f)
-            val thumbTop = movable * metrics.scrollFraction
-            val direction = if (reverseLayout) -1f else 1f
-            if (down.position.y !in thumbTop..(thumbTop + thumbPx)) {
-                val jump = (down.position.y - thumbPx / 2f - thumbTop) * metrics.maxScrollPx / movable
-                state.dispatchRawDelta(direction * jump)
-            }
-            dragBar(down) { delta -> state.dispatchRawDelta(direction * delta * metrics.maxScrollPx / movable) }
+): Modifier = pointerInput(state, reverseLayout) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        if (!state.canScrollForward && !state.canScrollBackward) return@awaitEachGesture
+        if (!inBarStrip(down, size.width, BAR_WIDTH_DP.dp.toPx())) return@awaitEachGesture
+        val total = state.layoutInfo.totalItemsCount
+        val metrics = lazyScrollMetrics(state, total, reverseLayout, cache) ?: return@awaitEachGesture
+        down.consume()
+        val trackPx = size.height.coerceAtLeast(1).toFloat()
+        val thumbPx = trackPx * metrics.thumbFraction
+        val movable = (trackPx - thumbPx).coerceAtLeast(1f)
+        val thumbTop = movable * metrics.scrollFraction
+        val direction = if (reverseLayout) -1f else 1f
+        if (down.position.y !in thumbTop..(thumbTop + thumbPx)) {
+            val jump = (down.position.y - thumbPx / 2f - thumbTop) * metrics.maxScrollPx / movable
+            state.dispatchRawDelta(direction * jump)
         }
+        dragBar(down) { delta -> state.dispatchRawDelta(direction * delta * metrics.maxScrollPx / movable) }
     }
-        .drawWithContent {
-            drawContent()
-            if (!state.canScrollForward && !state.canScrollBackward) return@drawWithContent
-            val total = state.layoutInfo.totalItemsCount
-            val metrics = lazyScrollMetrics(state, total, reverseLayout, cache) ?: return@drawWithContent
-            drawBar(scrollbarColor(text), metrics.scrollFraction, metrics.thumbFraction)
-        }
+}
+    .drawWithContent {
+        drawContent()
+        if (!state.canScrollForward && !state.canScrollBackward) return@drawWithContent
+        val total = state.layoutInfo.totalItemsCount
+        val metrics = lazyScrollMetrics(state, total, reverseLayout, cache) ?: return@drawWithContent
+        drawBar(scrollbarColor(text), metrics.scrollFraction, metrics.thumbFraction)
+    }
 
 /**
- * MT_SW: [scrollStateBar] for a lazy grid. The content height is estimated from the visible cells: cells per row and the
- * height of the first visible one.
+ * MT_SW: [scrollStateBar] for a lazy grid. The content height is estimated from the visible cells: cells per row and
+ * the height of the first visible one.
  */
-internal fun Modifier.lazyGridBar(state: LazyGridState, text: Color): Modifier =
-    pointerInput(state) {
-        awaitEachGesture {
-            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-            if (!inBarStrip(down, size.width, BAR_WIDTH_DP.dp.toPx())) return@awaitEachGesture
-            val metrics = gridScrollMetrics(state) ?: return@awaitEachGesture
-            down.consume()
-            val trackPx = size.height.coerceAtLeast(1).toFloat()
-            val movable = (trackPx * (1f - metrics.thumbFraction)).coerceAtLeast(1f)
-            val ratio = metrics.maxScrollPx / movable
-            val thumbTop = movable * metrics.scrollFraction
-            if (down.position.y !in thumbTop..(thumbTop + trackPx * metrics.thumbFraction)) {
-                state.dispatchRawDelta((down.position.y - trackPx * metrics.thumbFraction / 2f - thumbTop) * ratio)
-            }
-            dragBar(down) { delta -> state.dispatchRawDelta(delta * ratio) }
+internal fun Modifier.lazyGridBar(state: LazyGridState, text: Color): Modifier = pointerInput(state) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        if (!inBarStrip(down, size.width, BAR_WIDTH_DP.dp.toPx())) return@awaitEachGesture
+        val metrics = gridScrollMetrics(state) ?: return@awaitEachGesture
+        down.consume()
+        val trackPx = size.height.coerceAtLeast(1).toFloat()
+        val movable = (trackPx * (1f - metrics.thumbFraction)).coerceAtLeast(1f)
+        val ratio = metrics.maxScrollPx / movable
+        val thumbTop = movable * metrics.scrollFraction
+        if (down.position.y !in thumbTop..(thumbTop + trackPx * metrics.thumbFraction)) {
+            state.dispatchRawDelta((down.position.y - trackPx * metrics.thumbFraction / 2f - thumbTop) * ratio)
         }
+        dragBar(down) { delta -> state.dispatchRawDelta(delta * ratio) }
     }
-        .drawWithContent {
-            drawContent()
-            val metrics = gridScrollMetrics(state) ?: return@drawWithContent
-            drawBar(scrollbarColor(text), metrics.scrollFraction, metrics.thumbFraction)
-        }
+}
+    .drawWithContent {
+        drawContent()
+        val metrics = gridScrollMetrics(state) ?: return@drawWithContent
+        drawBar(scrollbarColor(text), metrics.scrollFraction, metrics.thumbFraction)
+    }
 
 /** Null when the grid fits (nothing to scroll) or has not been laid out yet. */
 private fun gridScrollMetrics(state: LazyGridState): LazyScrollMetrics? {
@@ -454,13 +451,9 @@ private fun gridScrollMetrics(state: LazyGridState): LazyScrollMetrics? {
     )
 }
 
-private fun inBarStrip(down: PointerInputChange, width: Int, strip: Float): Boolean =
-    down.position.x >= width - strip
+private fun inBarStrip(down: PointerInputChange, width: Int, strip: Float): Boolean = down.position.x >= width - strip
 
-private suspend fun AwaitPointerEventScope.dragBar(
-    down: PointerInputChange,
-    onDelta: (Float) -> Unit,
-) {
+private suspend fun AwaitPointerEventScope.dragBar(down: PointerInputChange, onDelta: (Float) -> Unit) {
     while (true) {
         val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: return
         if (!change.pressed) return

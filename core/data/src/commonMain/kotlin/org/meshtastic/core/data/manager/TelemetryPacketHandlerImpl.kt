@@ -17,7 +17,6 @@
 package org.meshtastic.core.data.manager
 
 import co.touchlab.kermit.Logger
-import kotlin.time.Duration.Companion.milliseconds
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.clampTimestampToNow
@@ -34,6 +33,7 @@ import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.TelemetryPacketHandler
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.Telemetry
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Implementation of [TelemetryPacketHandler] that processes telemetry packets and raises or clears low-battery
@@ -79,7 +79,9 @@ class TelemetryPacketHandlerImpl(
             val newLastHeard = clampTimestampToNow(maxOf(nextNode.lastHeard, telemetryTime))
             nextNode.copy(lastHeard = newLastHeard)
         }
-        if (telemetry.hasNodeMetrics() || telemetry.device_metrics != null) nodeManager.updateNodeForSession(fromNum, session, transform = transform)
+        if (telemetry.hasNodeMetrics() || telemetry.device_metrics != null) {
+            nodeManager.updateNodeForSession(fromNum, session, transform = transform)
+        }
 
         // Network Health's history charts now read directly from MeshLog (already logs every telemetry packet,
         // unthrottled, matching what the standard per-node metrics screens show) instead of a separate insert

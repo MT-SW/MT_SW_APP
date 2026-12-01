@@ -16,13 +16,10 @@
  */
 package org.meshtastic.core.data.manager
 
-import org.meshtastic.core.repository.HeardSignals
-import org.meshtastic.core.repository.HeardSignal
-import org.meshtastic.core.model.util.effectivePortNum
-import okio.ByteString.Companion.toByteString
 import co.touchlab.kermit.Logger
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.Job
+import okio.ByteString.Companion.toByteString
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.nowMillis
@@ -31,6 +28,7 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.util.decodeOrNull
+import org.meshtastic.core.model.util.effectivePortNum
 import org.meshtastic.core.model.util.isLora
 import org.meshtastic.core.model.util.isNodeDbReplay
 import org.meshtastic.core.model.util.rxTimeOrNull
@@ -38,6 +36,8 @@ import org.meshtastic.core.model.util.snrOrNull
 import org.meshtastic.core.model.util.toOneLineString
 import org.meshtastic.core.model.util.toPIIString
 import org.meshtastic.core.repository.DisplayMirrorManager
+import org.meshtastic.core.repository.HeardSignal
+import org.meshtastic.core.repository.HeardSignals
 import org.meshtastic.core.repository.MeshDataHandler
 import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.NodeManager

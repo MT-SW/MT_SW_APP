@@ -88,7 +88,6 @@ abstract class BaseRadioLinks(
         )
     }
 
-
     init {
         if (!bluetoothRepository.isSupported) Logger.w { "No Bluetooth LE on this hardware; BLE addresses are refused" }
     }

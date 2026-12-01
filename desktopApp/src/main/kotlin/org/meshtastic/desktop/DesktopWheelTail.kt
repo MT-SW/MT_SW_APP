@@ -59,8 +59,10 @@ internal class DesktopWheelTail : EventQueue() {
 
     private fun isNewAction(event: MouseEvent): Boolean = when (event.id) {
         MouseEvent.MOUSE_PRESSED -> true
+
         MouseEvent.MOUSE_MOVED ->
             pointerAtStart?.let { it.distance(event.locationOnScreen) >= POINTER_MOVE_PX } == true
+
         else -> false
     }
 

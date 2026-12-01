@@ -16,8 +16,8 @@
  */
 package org.meshtastic.core.service.bridge
 
-import org.meshtastic.core.service.background.HandshakeConstants
 import org.meshtastic.core.repository.RadioBridgeConfig
+import org.meshtastic.core.service.background.HandshakeConstants
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.FromRadio
 import org.meshtastic.proto.MeshPacket

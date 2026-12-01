@@ -71,10 +71,8 @@ interface PooledRadioListener {
  */
 @Suppress("TooManyFunctions")
 @Single(binds = [RadioTransportPool::class, SharedRadioTransports::class])
-class RadioTransportPool(
-    private val source: RadioTransportSource,
-    private val dispatchers: CoroutineDispatchers,
-) : SharedRadioTransports {
+class RadioTransportPool(private val source: RadioTransportSource, private val dispatchers: CoroutineDispatchers) :
+    SharedRadioTransports {
     /** How long a just-closed device waits before it is opened again; tests set it to 0 (their clock is virtual). */
     internal var reopenGapMs: Long = REOPEN_GAP_MS
 
@@ -124,7 +122,8 @@ class RadioTransportPool(
 
     /** The entry of [address], made when there is none. Created under the lock so a device never has two. */
     private fun entryFor(address: String): Entry? = synchronized(lock) {
-        entries[address] ?: source.transportFor(address)?.let { Entry(address, it).also { e -> entries[address] = e } }
+        entries[address]
+            ?: source.transportFor(address)?.let { Entry(address, it).also { e -> entries[address] = e } }
     }
 
     /** Connects the transport of [entry] once; later callers wait for the same attempt. */
@@ -133,10 +132,11 @@ class RadioTransportPool(
         val attempt =
             synchronized(lock) {
                 if (entry.connected) return
-                entry.opening ?: CompletableDeferred<Unit>().also {
-                    entry.opening = it
-                    mine = true
-                }
+                entry.opening
+                    ?: CompletableDeferred<Unit>().also {
+                        entry.opening = it
+                        mine = true
+                    }
             }
         if (mine) {
             entry.scope.launch {
@@ -174,8 +174,7 @@ class RadioTransportPool(
             }
         }
         entry.scope.launch {
-            val ended =
-                entry.transport.state.first { it is TransportState.Error || it is TransportState.Disconnected }
+            val ended = entry.transport.state.first { it is TransportState.Error || it is TransportState.Disconnected }
             drop(entry, (ended as? TransportState.Error)?.cause)
         }
     }
@@ -188,10 +187,11 @@ class RadioTransportPool(
             back?.handleFromRadio(payload)
         } else {
             front.frames.trySend(frame)
-            synchronized(lock) { frameTaps.values.toList() }.forEach { tap ->
-                runCatching { tap(entry.address, payload) }
-                    .onFailure { Logger.w(it) { "A frame tap could not take a frame" } }
-            }
+            synchronized(lock) { frameTaps.values.toList() }
+                .forEach { tap ->
+                    runCatching { tap(entry.address, payload) }
+                        .onFailure { Logger.w(it) { "A frame tap could not take a frame" } }
+                }
         }
     }
 

@@ -106,11 +106,7 @@ fun AiHomeScreen(
             ),
             onDismiss = { showInfo = false },
         ) {
-            Text(
-                stringResource(
-                    if (showAssistant) Res.string.assistant_info_body else Res.string.translator_info_body,
-                ),
-            )
+            Text(stringResource(if (showAssistant) Res.string.assistant_info_body else Res.string.translator_info_body))
             val autoScroll by uiPrefs.assistantAutoScroll.collectAsStateWithLifecycle()
             if (showAssistant) {
                 Row(

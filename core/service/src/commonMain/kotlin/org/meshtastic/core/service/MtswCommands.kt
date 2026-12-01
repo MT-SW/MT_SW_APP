@@ -260,8 +260,8 @@ class MtswCommands(
 
     private fun adminChannelIndex(toNum: Int): Int {
         val myNum = nodeManager.myNodeNum.value ?: return 0
-        val both = nodeManager.nodeDBbyNodeNum[myNum]?.hasPKC == true &&
-            nodeManager.nodeDBbyNodeNum[toNum]?.hasPKC == true
+        val both =
+            nodeManager.nodeDBbyNodeNum[myNum]?.hasPKC == true && nodeManager.nodeDBbyNodeNum[toNum]?.hasPKC == true
         return if (myNum != toNum && both) NodeAddress.PKC_CHANNEL_INDEX else 0
     }
 

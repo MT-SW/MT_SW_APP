@@ -38,6 +38,7 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.DeviceAddress
+import org.meshtastic.core.repository.ConnectionStateProvider
 import org.meshtastic.core.repository.MeshConnectionManager
 import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.MessageArchiveMonitor
@@ -51,11 +52,10 @@ import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.ServiceStateWriter
 import org.meshtastic.core.repository.TakPrefs
 import org.meshtastic.core.repository.TakServerIntegration
-import org.meshtastic.core.repository.ConnectionStateProvider
-import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.local_network_permission_denied_hint
+import org.meshtastic.sdk.ConnectionState
 
 // English fallback for local_network_permission_denied_hint when resource lookup is unavailable. Kept above the
 // class KDoc so that KDoc still binds to the class. Internal so tests can assert the exact surfaced text.

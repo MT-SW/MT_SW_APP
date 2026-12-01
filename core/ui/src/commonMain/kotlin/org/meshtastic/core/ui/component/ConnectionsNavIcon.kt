@@ -100,10 +100,13 @@ fun getTint(connectionState: ConnectionState): Color = when (connectionState) {
     is ConnectionState.Reconnecting,
     ConnectionState.Disconnecting,
     -> colorScheme.StatusConnecting
+
     is ConnectionState.Failed,
     ConnectionState.Disconnected,
     -> colorScheme.StatusDisconnected
+
     is ConnectionState.DeviceSleeping -> colorScheme.StatusPurple
+
     ConnectionState.Connected -> colorScheme.StatusOnline
 }
 

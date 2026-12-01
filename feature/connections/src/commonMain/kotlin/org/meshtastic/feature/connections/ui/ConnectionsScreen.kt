@@ -715,8 +715,7 @@ fun ConnectionsScreen(
                                     recentTcpDevices = recentTcpDevices,
                                     usbDevices = usbDevices,
                                     virtualDevices = virtualDevices,
-                                    connectionState =
-                                    radio.connectionState ?: ConnectionState.Connecting(attempt = 1),
+                                    connectionState = radio.connectionState ?: ConnectionState.Connecting(attempt = 1),
                                     restartExpected = false,
                                     progress = radio.progress,
                                     onClickDisconnect = { radios.onDisconnect(slotId) },

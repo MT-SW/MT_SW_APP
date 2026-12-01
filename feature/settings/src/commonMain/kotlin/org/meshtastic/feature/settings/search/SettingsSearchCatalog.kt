@@ -32,7 +32,6 @@ import org.meshtastic.core.resources.antenna_calc_title
 import org.meshtastic.core.resources.app_data_title
 import org.meshtastic.core.resources.app_icon_title
 import org.meshtastic.core.resources.app_log_choose_folder
-import org.meshtastic.core.resources.log_folder_app_button
 import org.meshtastic.core.resources.app_log_level
 import org.meshtastic.core.resources.app_log_recent
 import org.meshtastic.core.resources.app_settings
@@ -89,6 +88,7 @@ import org.meshtastic.core.resources.input_hold_buzz
 import org.meshtastic.core.resources.intro_mtsw_planner_title
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.local_stats_title
+import org.meshtastic.core.resources.log_folder_app_button
 import org.meshtastic.core.resources.log_retention_days
 import org.meshtastic.core.resources.look_backup_title
 import org.meshtastic.core.resources.look_presets_title
@@ -118,7 +118,6 @@ import org.meshtastic.core.resources.presence_icon_title
 import org.meshtastic.core.resources.presence_more_title
 import org.meshtastic.core.resources.presence_show
 import org.meshtastic.core.resources.presence_title
-import org.meshtastic.core.resources.remote_read_view_title
 import org.meshtastic.core.resources.press_spring
 import org.meshtastic.core.resources.radio_alert
 import org.meshtastic.core.resources.radio_alert_color
@@ -136,6 +135,7 @@ import org.meshtastic.core.resources.radio_bridge_refresh_now
 import org.meshtastic.core.resources.radio_bridge_title
 import org.meshtastic.core.resources.radio_chooser_settings
 import org.meshtastic.core.resources.radio_count
+import org.meshtastic.core.resources.remote_read_view_title
 import org.meshtastic.core.resources.report_issues_title
 import org.meshtastic.core.resources.restore_app_settings
 import org.meshtastic.core.resources.restore_look

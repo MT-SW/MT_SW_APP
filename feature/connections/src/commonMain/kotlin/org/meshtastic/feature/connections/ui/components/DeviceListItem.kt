@@ -72,10 +72,10 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Wifi
 import org.meshtastic.feature.connections.model.DeviceListEntry
-import kotlin.time.Duration.Companion.seconds
 import org.meshtastic.proto.User
 import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.sdk.isInProgress
+import kotlin.time.Duration.Companion.seconds
 
 private val RSSI_UPDATE_RATE = 2.seconds
 

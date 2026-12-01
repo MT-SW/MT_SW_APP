@@ -92,7 +92,6 @@ internal class QueryControllerImpl(
 
     override suspend fun checkGpioVersion(destNum: Int) = mtsw.checkGpioVersion(destNum)
 
-
     private fun isLocal(destNum: Int): Boolean = destNum == nodeManager.myNodeNum.value
 
     /** The session's client once the app has installed its snapshot, so a request can read the local node. */

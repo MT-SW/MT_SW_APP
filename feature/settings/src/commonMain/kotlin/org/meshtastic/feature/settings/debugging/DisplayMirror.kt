@@ -145,11 +145,11 @@ fun DisplayMirrorContent(modifier: Modifier = Modifier, viewModel: DisplayMirror
 
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .imePadding()
-                .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
-                .padding(16.dp),
+        modifier
+            .fillMaxSize()
+            .imePadding()
+            .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
+            .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

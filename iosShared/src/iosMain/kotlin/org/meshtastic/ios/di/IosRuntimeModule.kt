@@ -32,6 +32,7 @@ import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.data.datasource.BundledAssetReader
+import org.meshtastic.core.data.radio.RadioSessionPipeline
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.network.HttpClientDefaults
 import org.meshtastic.core.network.configureDefaultRetry
@@ -46,12 +47,11 @@ import org.meshtastic.core.repository.NotificationManager
 import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.RadioController
-import org.meshtastic.core.data.radio.RadioSessionPipeline
 import org.meshtastic.core.repository.RadioLinks
 import org.meshtastic.core.repository.RadioTransportSource
-import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.ServiceStateWriter
+import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.core.repository.TracerouteResponseProvider
 import org.meshtastic.core.service.ServiceRepositoryImpl
 import org.meshtastic.ios.notification.IosMeshNotificationManager

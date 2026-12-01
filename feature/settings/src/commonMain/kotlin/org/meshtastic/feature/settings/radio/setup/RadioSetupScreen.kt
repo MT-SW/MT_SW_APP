@@ -205,8 +205,7 @@ fun RadioSetupScreen(
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             Column(
                 modifier =
-                Modifier
-                    .fillMaxSize()
+                Modifier.fillMaxSize()
                     .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
                     .padding(16.dp)
                     .floatingBarEndPadding(),

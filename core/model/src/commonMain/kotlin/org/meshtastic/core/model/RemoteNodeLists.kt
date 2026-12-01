@@ -22,14 +22,16 @@ import org.meshtastic.proto.OnDemandType
 
 /** MT_SW: one complete reading of the favorite and ignored nodes of a remote device. */
 data class RemoteNodeLists(val entries: List<FavoriteIgnoredEntry>, val receivedAtMillis: Long) {
-    val favorites: List<Int> get() = entries.filter { it.favorite }.map { it.node_id }
+    val favorites: List<Int>
+        get() = entries.filter { it.favorite }.map { it.node_id }
 
-    val ignored: List<Int> get() = entries.filter { it.ignored }.map { it.node_id }
+    val ignored: List<Int>
+        get() = entries.filter { it.ignored }.map { it.node_id }
 }
 
 /**
- * The newest complete reading and, while a newer answer is still arriving, how many of its parts are here
- * ([parts] of [total]).
+ * The newest complete reading and, while a newer answer is still arriving, how many of its parts are here ([parts] of
+ * [total]).
  */
 data class RemoteNodeListsState(val lists: RemoteNodeLists? = null, val parts: Int = 0, val total: Int = 0)
 
@@ -41,24 +43,26 @@ fun remoteNodeListsFrom(logs: List<MeshLog>): RemoteNodeListsState {
     var complete: RemoteNodeLists? = null
     val parts = mutableMapOf<Int, List<FavoriteIgnoredEntry>>()
     var total = 0
-    logs.sortedBy { it.received_date }.forEach { log ->
-        val payload = log.fromRadio.packet?.decoded?.payload ?: return@forEach
-        val message = runCatching { OnDemand.ADAPTER.decode(payload) }.getOrNull() ?: return@forEach
-        val response = message.response ?: return@forEach
-        if (response.response_type != OnDemandType.RESPONSE_FAVORITE_IGNORED_NODES) return@forEach
-        val index = message.packet_index ?: 1
-        val count = message.packet_total ?: 1
-        if (count != total || index == 1) {
-            parts.clear()
-            total = count
+    logs
+        .sortedBy { it.received_date }
+        .forEach { log ->
+            val payload = log.fromRadio.packet?.decoded?.payload ?: return@forEach
+            val message = runCatching { OnDemand.ADAPTER.decode(payload) }.getOrNull() ?: return@forEach
+            val response = message.response ?: return@forEach
+            if (response.response_type != OnDemandType.RESPONSE_FAVORITE_IGNORED_NODES) return@forEach
+            val index = message.packet_index ?: 1
+            val count = message.packet_total ?: 1
+            if (count != total || index == 1) {
+                parts.clear()
+                total = count
+            }
+            parts[index] = response.favorite_ignored_list?.nodes.orEmpty()
+            if (parts.size >= total) {
+                val entries = parts.keys.sorted().flatMap { parts.getValue(it) }.distinctBy { it.node_id }
+                complete = RemoteNodeLists(entries, log.received_date)
+                parts.clear()
+                total = 0
+            }
         }
-        parts[index] = response.favorite_ignored_list?.nodes.orEmpty()
-        if (parts.size >= total) {
-            val entries = parts.keys.sorted().flatMap { parts.getValue(it) }.distinctBy { it.node_id }
-            complete = RemoteNodeLists(entries, log.received_date)
-            parts.clear()
-            total = 0
-        }
-    }
     return RemoteNodeListsState(complete, parts.size, total)
 }

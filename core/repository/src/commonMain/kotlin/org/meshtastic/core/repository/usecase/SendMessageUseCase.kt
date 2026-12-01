@@ -36,7 +36,6 @@ import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.PlatformAnalytics
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.TransparentModeController
-import org.meshtastic.proto.Config
 import kotlin.random.Random
 
 /**

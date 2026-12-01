@@ -54,7 +54,8 @@ fun NarrowBandWarningDialog(onClose: () -> Unit) {
 
     // Not closable until the countdown ends: the cross is hidden and a swipe or back does nothing.
     InfoWindow(
-        title = if (isEnglish) {
+        title =
+        if (isEnglish) {
             "Narrow channel: what it is and what it gives you"
         } else {
             "Wąski kanał: co to jest i co daje"

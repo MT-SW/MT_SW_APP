@@ -54,9 +54,9 @@ import kotlin.concurrent.Volatile
  * connect to that device through the app while the app keeps its single connection. Several devices can be shared at
  * the same time, each on its own port. What clients may see and send is decided by one [BridgeRouter] per device. The
  * frames of the device shown in the app come from the pool's tap; the frames of a device kept in the background come
- * from its quiet link. Both arrive in [onDeviceFrame]. Errors only go to the log. A server moves when its port,
- * the local-network access or its device changes, stops when its bridge is switched off, and takes the restrictions and
- * the number of clients live, without dropping anyone.
+ * from its quiet link. Both arrive in [onDeviceFrame]. Errors only go to the log. A server moves when its port, the
+ * local-network access or its device changes, stops when its bridge is switched off, and takes the restrictions and the
+ * number of clients live, without dropping anyone.
  *
  * The routers and the client lists are shared by the receive loops and the sockets, so every access goes through [lock]
  * (never held while suspending).

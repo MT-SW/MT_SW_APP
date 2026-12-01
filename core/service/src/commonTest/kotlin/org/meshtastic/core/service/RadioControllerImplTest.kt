@@ -166,7 +166,13 @@ class RadioControllerImplTest {
         every { radioInterfaceService.getDeviceAddress() } returns deviceAddress.value
         return RadioControllerImpl(
             mtswCommands =
-                MtswCommands(radioInterfaceService, nodeManager, radioConfigRepository, mock(MockMode.autofill), GpioReplies()),
+            MtswCommands(
+                radioInterfaceService,
+                nodeManager,
+                radioConfigRepository,
+                mock(MockMode.autofill),
+                GpioReplies(),
+            ),
             serviceRepository = serviceRepository,
             nodeRepository = nodeRepository,
             tracerouteHandler = mock(MockMode.autofill),

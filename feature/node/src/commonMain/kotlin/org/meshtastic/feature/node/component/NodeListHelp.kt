@@ -104,8 +104,7 @@ fun NodeListHelp(onDismiss: () -> Unit) {
         Box {
             Column(
                 modifier =
-                Modifier
-                    .fillMaxWidth()
+                Modifier.fillMaxWidth()
                     .verticalScrollWithBar(barScroll, sideMargin = 16.dp)
                     .padding(horizontal = 24.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),

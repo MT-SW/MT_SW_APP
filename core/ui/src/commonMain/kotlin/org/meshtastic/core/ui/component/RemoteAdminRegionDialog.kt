@@ -53,7 +53,8 @@ fun RemoteAdminRegionDialog(onClose: () -> Unit) {
 
     // Not closable until the countdown ends: the cross is hidden and a swipe or back does nothing.
     InfoWindow(
-        title = if (isEnglish) {
+        title =
+        if (isEnglish) {
             "You are changing settings in the Świętokrzyskie region"
         } else {
             "Zmieniasz ustawienia na terenie woj. świętokrzyskiego"

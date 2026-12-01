@@ -122,7 +122,9 @@ class AndroidRadioLinks(
         ble = true,
         prepare = { awaitBluetooth() },
         // Nothing to schedule after a firmware update: every connect already refreshes the service table.
-        gattCache = { Logger.i { "Bluetooth service table will be refreshed on the next connect, as on every one" } },
+        gattCache = {
+            Logger.i { "Bluetooth service table will be refreshed on the next connect, as on every one" }
+        },
     )
 
     override fun openTcp(address: String, scope: CoroutineScope): RadioLink? = sharedLink(

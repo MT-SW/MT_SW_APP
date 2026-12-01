@@ -813,8 +813,7 @@ internal fun ConnectedContent(
 
     Column(
         modifier =
-        Modifier
-            .fillMaxSize()
+        Modifier.fillMaxSize()
             .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -976,8 +975,7 @@ private fun ProvisionSuccessContent(ipAddress: String?, onDone: () -> Unit) {
 
     Column(
         modifier =
-        Modifier
-            .fillMaxSize()
+        Modifier.fillMaxSize()
             .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -1156,8 +1154,7 @@ internal fun MpwrdDisclaimerBanner() {
 private fun CenteredStatusContent(content: @Composable () -> Unit) {
     Column(
         modifier =
-        Modifier
-            .fillMaxSize()
+        Modifier.fillMaxSize()
             .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
             .padding(horizontal = 24.dp, vertical = 32.dp),
         verticalArrangement = Arrangement.Top,

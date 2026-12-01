@@ -44,7 +44,6 @@ import org.meshtastic.core.database.DatabaseManager
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.repository.RadioLinks
 import org.meshtastic.core.repository.DeviceBadge
 import org.meshtastic.core.repository.DeviceHistoryRecorder
 import org.meshtastic.core.repository.DeviceSnapshot
@@ -52,6 +51,7 @@ import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.MessageFilter
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioBridgeMonitor
+import org.meshtastic.core.repository.RadioLinks
 import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.repository.SenderMutePrefs
 import org.meshtastic.core.repository.UiPrefs

@@ -22,9 +22,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.seconds
 
-/**
- * Remote Hardware answers carry no request number, so a read waits by the node it asked: one waiting read per node.
- */
+/** Remote Hardware answers carry no request number, so a read waits by the node it asked: one waiting read per node. */
 class GpioReplies {
     private val lock = SynchronizedObject()
     private val waiting = mutableMapOf<Int, CompletableDeferred<Long>>()

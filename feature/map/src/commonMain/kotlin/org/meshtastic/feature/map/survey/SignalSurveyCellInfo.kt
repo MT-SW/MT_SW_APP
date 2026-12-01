@@ -157,8 +157,7 @@ internal fun SignalSurveyCellCard(
                 )
                 // A square heard by many nodes would otherwise push names past the map's edge.
                 val scroll = rememberScrollState()
-                val bounded =
-                    Modifier.heightIn(max = LINKS_MAX_HEIGHT_DP.dp).verticalScrollWithBar(scroll)
+                val bounded = Modifier.heightIn(max = LINKS_MAX_HEIGHT_DP.dp).verticalScrollWithBar(scroll)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = bounded) {
                     links.links.forEach { link ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -202,10 +201,7 @@ private fun ReadingsToggle(count: Int, open: Boolean, onToggle: () -> Unit) {
 private fun ReadingsList(readings: List<SurveyReading>, names: Map<Int, String>) {
     val scroll = rememberScrollState()
     Column(
-        modifier =
-            Modifier
-                .heightIn(max = READINGS_MAX_HEIGHT_DP.dp)
-                .verticalScrollWithBar(scroll),
+        modifier = Modifier.heightIn(max = READINGS_MAX_HEIGHT_DP.dp).verticalScrollWithBar(scroll),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         readings.forEachIndexed { index, item ->

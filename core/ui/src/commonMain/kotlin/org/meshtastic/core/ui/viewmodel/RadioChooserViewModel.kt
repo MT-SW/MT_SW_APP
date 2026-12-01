@@ -429,10 +429,12 @@ class RadioChooserViewModel(
 
     private fun ConnectionState.toStatus(): RadioStatus = when (this) {
         is ConnectionState.Connected -> RadioStatus.Connected
+
         is ConnectionState.Connecting,
         is ConnectionState.Configuring,
         is ConnectionState.Reconnecting,
         -> RadioStatus.Connecting
+
         else -> RadioStatus.Disconnected
     }
 

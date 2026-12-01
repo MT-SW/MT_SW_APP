@@ -199,9 +199,7 @@ fun LegendInfoDialog(
     extraContent: (@Composable () -> Unit)? = null,
 ) {
     InfoWindow(title = stringResource(Res.string.info), onDismiss = onDismiss) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             for (item in infoData) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {

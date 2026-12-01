@@ -819,4 +819,3 @@ private fun RemoteListsViewSetting(options: UiOptions, onChange: (String, Int) -
         )
     }
 }
-

@@ -205,11 +205,14 @@ internal fun RemoteListsReadSection(
             hint =
             when {
                 waiting && state.total > 0 -> stringResource(Res.string.remote_read_part, state.parts, state.total)
+
                 waiting -> stringResource(Res.string.remote_read_waiting)
+
                 lists != null -> {
                     val ago = formatAgo((lists.receivedAtMillis / MILLIS_PER_SECOND).toInt())
                     stringResource(Res.string.remote_read_at, ago)
                 }
+
                 else -> stringResource(Res.string.remote_read_never)
             },
             accent = MaterialTheme.colorScheme.StatusYellow,
@@ -221,8 +224,7 @@ internal fun RemoteListsReadSection(
         ) {
             Icon(MeshtasticIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(
-                text =
-                stringResource(if (lists == null) Res.string.remote_read_get else Res.string.remote_read_update),
+                text = stringResource(if (lists == null) Res.string.remote_read_get else Res.string.remote_read_update),
                 modifier = Modifier.padding(start = 8.dp),
             )
         }

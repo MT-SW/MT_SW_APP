@@ -26,8 +26,6 @@ import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.meshtastic.feature.node.model.GlbBounds
-import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
 import org.meshtastic.sdk.DisplayImage
 import platform.CoreGraphics.CGRectMake
 import platform.Foundation.NSBundle
@@ -41,6 +39,8 @@ import platform.Foundation.writeToFile
 import platform.UIKit.UIColor
 import platform.WebKit.WKWebView
 import platform.WebKit.WKWebViewConfiguration
+import kotlin.io.encoding.Base64
+import kotlin.io.encoding.ExperimentalEncodingApi
 
 private class ViewerPage(val dir: String, val html: String)
 

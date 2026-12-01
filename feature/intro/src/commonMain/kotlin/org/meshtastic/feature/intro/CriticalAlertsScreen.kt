@@ -64,8 +64,7 @@ internal fun CriticalAlertsScreen(onSkip: () -> Unit, onConfigure: () -> Unit) {
     ) { innerPadding ->
         Column(
             modifier =
-            Modifier
-                .fillMaxSize()
+            Modifier.fillMaxSize()
                 .padding(innerPadding)
                 .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
                 .padding(16.dp),

@@ -228,6 +228,7 @@ fun buildConsoleRegistry(env: ConsoleEnvironment, labels: ConsoleLabels): Consol
     suspend fun connectionText(state: ConnectionState): String = getStringSuspend(
         when (state) {
             is ConnectionState.Connected -> Res.string.console_out_state_connected
+
             is ConnectionState.Connecting,
             is ConnectionState.Configuring,
             is ConnectionState.Reconnecting,

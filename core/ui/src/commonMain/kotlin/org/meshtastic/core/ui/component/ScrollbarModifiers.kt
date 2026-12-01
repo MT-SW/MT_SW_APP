@@ -78,22 +78,17 @@ fun ScrollbarLazyColumn(
 }
 
 @Composable
-private fun Modifier.desktopScrollbar(state: ScrollState, sideMargin: Dp): Modifier =
-    if (isDesktopPlatform) {
-        // `maxValue` is MAX_VALUE until the first layout, which is not "something to scroll".
-        val color = MaterialTheme.colorScheme.onSurface
-        barPlace(state, sideMargin, { state.maxValue in 1 until Int.MAX_VALUE }) { scrollStateBar(state, color) }
-    } else {
-        this
-    }
+private fun Modifier.desktopScrollbar(state: ScrollState, sideMargin: Dp): Modifier = if (isDesktopPlatform) {
+    // `maxValue` is MAX_VALUE until the first layout, which is not "something to scroll".
+    val color = MaterialTheme.colorScheme.onSurface
+    barPlace(state, sideMargin, { state.maxValue in 1 until Int.MAX_VALUE }) { scrollStateBar(state, color) }
+} else {
+    this
+}
 
 /** MT_SW: our scroll bar for a lazy list or grid built by hand. Does nothing outside the computer. */
 @Composable
-fun Modifier.desktopScrollbar(
-    state: LazyListState,
-    reverseLayout: Boolean = false,
-    sideMargin: Dp = 0.dp,
-): Modifier =
+fun Modifier.desktopScrollbar(state: LazyListState, reverseLayout: Boolean = false, sideMargin: Dp = 0.dp): Modifier =
     if (isDesktopPlatform) {
         val sizes = remember(state) { LazyItemSizeCache() }
         val color = MaterialTheme.colorScheme.onSurface
@@ -106,13 +101,12 @@ fun Modifier.desktopScrollbar(
 
 /** MT_SW: our scroll bar for a lazy grid. Does nothing outside the computer. */
 @Composable
-fun Modifier.desktopScrollbar(state: LazyGridState): Modifier =
-    if (isDesktopPlatform) {
-        val color = MaterialTheme.colorScheme.onSurface
-        barPlace(state, 0.dp, { state.canScrollForward || state.canScrollBackward }) { lazyGridBar(state, color) }
-    } else {
-        this
-    }
+fun Modifier.desktopScrollbar(state: LazyGridState): Modifier = if (isDesktopPlatform) {
+    val color = MaterialTheme.colorScheme.onSurface
+    barPlace(state, 0.dp, { state.canScrollForward || state.canScrollBackward }) { lazyGridBar(state, color) }
+} else {
+    this
+}
 
 /**
  * MT_SW: how far past the right edge of the content the bar may sit. A window with its own side margin sets this, so
@@ -155,8 +149,8 @@ private fun Modifier.pullBack(by: Dp): Modifier = layout { measurable, constrain
 /**
  * MT_SW: room of its own for the scroll bar, so it never covers text or switches. Once there is something to scroll,
  * the content is measured narrower and the same width is added back: a window that wraps its content gets wider, and
- * one already as wide as it may be gets narrower content. The room is kept for as long as the window lives, so
- * content whose height follows its width (a picture) cannot make the layout jump back and forth.
+ * one already as wide as it may be gets narrower content. The room is kept for as long as the window lives, so content
+ * whose height follows its width (a picture) cannot make the layout jump back and forth.
  */
 @Composable
 private fun Modifier.barGutter(key: Any, width: Dp, canScroll: () -> Boolean): Modifier {
