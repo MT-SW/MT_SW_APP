@@ -68,6 +68,7 @@ import org.meshtastic.feature.settings.util.IntervalConfiguration
 import org.meshtastic.feature.settings.util.MIN_BROADCAST_INTERVAL_SECS
 import org.meshtastic.feature.settings.util.MIN_DEVICE_METRICS_INTERVAL_SECS
 import org.meshtastic.feature.settings.util.intervals
+import org.meshtastic.feature.settings.util.toDisplayString
 import org.meshtastic.proto.LocalStatsBroadcastConfig
 import org.meshtastic.proto.ModuleConfig
 import org.meshtastic.proto.air_quality_interval

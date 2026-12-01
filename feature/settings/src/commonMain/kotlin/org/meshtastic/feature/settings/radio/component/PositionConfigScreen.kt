@@ -73,11 +73,13 @@ import org.meshtastic.feature.settings.radio.RadioConfigViewModel
 import org.meshtastic.feature.settings.radio.RebootBehavior
 import org.meshtastic.feature.settings.search.SettingsSearchCatalog
 import org.meshtastic.feature.settings.settingsPlatform
+import org.meshtastic.feature.settings.util.FixedUpdateIntervals
 import org.meshtastic.feature.settings.util.IntervalConfiguration
 import org.meshtastic.feature.settings.util.MIN_BROADCAST_INTERVAL_SECS
 import org.meshtastic.feature.settings.util.fieldTitle
 import org.meshtastic.feature.settings.util.intervals
 import org.meshtastic.feature.settings.util.offeredOn
+import org.meshtastic.feature.settings.util.toDisplayString
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.FieldMetadata
 import org.meshtastic.proto.broadcast_smart_minimum_distance
