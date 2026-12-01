@@ -20,10 +20,12 @@ package org.meshtastic.feature.settings.mtsw
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -32,9 +34,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.background.AppBackgroundControls
@@ -137,6 +141,10 @@ import org.meshtastic.core.resources.presence_device_switch
 import org.meshtastic.core.resources.presence_more_summary
 import org.meshtastic.core.resources.presence_more_title
 import org.meshtastic.core.resources.presence_summary
+import org.meshtastic.core.resources.remote_read_view_compact
+import org.meshtastic.core.resources.remote_read_view_off
+import org.meshtastic.core.resources.remote_read_view_tiles
+import org.meshtastic.core.resources.remote_read_view_title
 import org.meshtastic.core.resources.single_instance_title
 import org.meshtastic.core.resources.skip_bad_time_chart_points
 import org.meshtastic.core.resources.smart_features_description
@@ -153,6 +161,7 @@ import org.meshtastic.core.resources.ui_scale
 import org.meshtastic.core.resources.whats_new_open_desc
 import org.meshtastic.core.resources.whats_new_title
 import org.meshtastic.core.ui.assistant.SettingHighlight
+import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MainAppBar
@@ -179,6 +188,7 @@ import org.meshtastic.core.ui.icon.LinkIcon
 import org.meshtastic.core.ui.icon.List
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.RemoteContacts
 import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.icon.Serial
 import org.meshtastic.core.ui.icon.Tune
@@ -350,6 +360,7 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                 }
                 PresenceSettings(options = options, onChange = onChange)
                 PresenceManualAsk()
+                RemoteListsViewSetting(options = options, onChange = onChange)
                 ListItem(
                     text = stringResource(Res.string.presence_device_switch),
                     supportingText = stringResource(Res.string.presence_summary),
@@ -784,3 +795,28 @@ fun DataAndLogsScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit, 
         }
     }
 }
+
+/** MT_SW: how the lists read from a remote device look in the "Remote contacts and lists" window. */
+@Composable
+private fun RemoteListsViewSetting(options: UiOptions, onChange: (String, Int) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 16.dp)) {
+        Icon(MeshtasticIcons.RemoteContacts, contentDescription = null)
+        DropDownPreference(
+            title = stringResource(Res.string.remote_read_view_title),
+            enabled = true,
+            items =
+            listOf(
+                UiOptions.REMOTE_LISTS_VIEW_TILES to stringResource(Res.string.remote_read_view_tiles),
+                UiOptions.REMOTE_LISTS_VIEW_COMPACT to stringResource(Res.string.remote_read_view_compact),
+                UiOptions.REMOTE_LISTS_VIEW_OFF to stringResource(Res.string.remote_read_view_off),
+            ),
+            selectedItem = options[UiOptions.REMOTE_LISTS_VIEW],
+            onItemSelected = {
+                Logger.i { "Zdalne listy: wygląd odczytu ustawiony na $it" }
+                onChange(UiOptions.REMOTE_LISTS_VIEW, it)
+            },
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+

@@ -280,6 +280,8 @@ class FakeRadioController :
 
     override suspend fun requestOnDemand(destNum: Int, requestType: OnDemandType) {}
 
+    override suspend fun requestRemoteNodeLists(destNum: Int) {}
+
     override suspend fun setLocalStatsBroadcastConfig(destNum: Int, config: LocalStatsBroadcastConfig) {}
 
     override suspend fun setPresenceConfig(destNum: Int, config: PresenceConfig) {}

@@ -1,5 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
+- **Odczyt zdalnych ulubionych i ignorowanych.** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.
 - **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.

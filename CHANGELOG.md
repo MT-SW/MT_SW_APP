@@ -24,6 +24,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Nowe funkcje
 
+* **Odczyt zdalnych ulubionych i ignorowanych (wszystkie wersje).** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.
 * **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
 * **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 * **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
@@ -75,7 +76,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Przeciąganie okien w dół na iPhonie.** Okno zamyka się przeciągnięciem w dół z dowolnego miejsca, gdy lista jest przewinięta na samą górę.
 * Karta GPIO (wszystkie wersje): szeroki przycisk „Pobierz listę pinów” pyta zdalnego admina o listę pinów węzła (tylko ta jedna sekcja ustawień) i pokazuje piny do wybrania; aktywny tylko, gdy węzeł jest wykryty jako MT_SW_FIRMWARE v3, w przeciwnym razie wyszarzony.
 * **Przycisk widoku 3D na mapie (wszystkie wersje).** Nad przyciskami powiększania i pomniejszania jest przycisk, który pochyla mapę do widoku 3D, a ponowne dotknięcie prostuje ją z powrotem; pochylać można też gestem dwóch palców (na komputerze przeciąganiem z prawym przyciskiem myszy). Mapa zapisuje w logu kąt pochylenia, żeby dało się sprawdzić, czy gest dociera do mapy.
-* **Zdalne zarządzanie listami: wybór z własnej listy węzłów (wszystkie wersje).** W szczegółach węzła, w zdalnej administracji, można wybrać z własnej listy węzłów (z wyszukiwaniem i wielokrotnym zaznaczaniem) węzły, które mają zostać dodane lub usunięte z ulubionych i ignorowanych zdalnego urządzenia, albo dodane jako kontakt (z nazwami z naszej listy). Doszło też zdalne usuwanie węzła z listy węzłów zdalnego urządzenia (z potwierdzeniem). Podgląd, kto już jest na zdalnych listach, wymaga zmiany w MT_SW_FIRMWARE i na razie go nie ma.
+* **Zdalne zarządzanie listami: wybór z własnej listy węzłów (wszystkie wersje).** W szczegółach węzła, w zdalnej administracji, można wybrać z własnej listy węzłów (z wyszukiwaniem i wielokrotnym zaznaczaniem) węzły, które mają zostać dodane lub usunięte z ulubionych i ignorowanych zdalnego urządzenia, albo dodane jako kontakt (z nazwami z naszej listy). Doszło też zdalne usuwanie węzła z listy węzłów zdalnego urządzenia (z potwierdzeniem). Wtedy podglądu, kto już jest na zdalnych listach, nie było (doszedł w v6).
 * **Mostek: czas trzymania kopii konfiguracji i „Odśwież teraz” (wszystkie wersje).** Mostek trzyma kopię konfiguracji cały czas i nie pyta radia ani nie rozłącza aplikacji; czas ważności kopii wybierzesz w „Centrum połączeń”, a przycisk odnawia ją od razu.
 * **Plakietka z liczbą nieprzeczytanych na ikonie aplikacji (iPhone/iPad i komputer).** Liczba nieprzeczytanych wiadomości pokazuje się na ikonie aplikacji (ekran główny iPhone’a, Dock lub pasek zadań komputera, jeśli system to obsługuje); na Androidzie plakietkę rysuje sam launcher z powiadomień.
 * **Jaskrawość kolorów (wszystkie wersje).** W „Wygląd” → „Ustawienia zaawansowane” ogólna jaskrawość kolorów motywu (pięć poziomów) i osobna jaskrawość przycisków („Jak ogólna” albo własny poziom). Głównych motywów nie zmienia.
@@ -198,6 +199,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
+
+* **Odczyt zdalnych ulubionych i ignorowanych (wszystkie wersje).** W oknie „Zdalne kontakty i listy” jest nowa sekcja „Teraz na urządzeniu” z przyciskiem „Pobierz listy” (potem „Aktualizuj”). Dwa półprzezroczyste kafle z liczbami (ulubione na żółto, ignorowane na fioletowo) przełączają listę; węzły mają plakietki, nieznane samo ID, węzeł z obu list ma oba znaki. Zaznaczone można usunąć z listy, a po zmianie listy są czytane ponownie. Ostatni odczyt zostaje widoczny. Wygląd w Funkcjach MT_SW: kafle (domyślny), zwarta lista albo jak dotąd. Wymaga MT_SW_FIRMWARE v3 i Twojego klucza administratora na urządzeniu.
 
 * **Statystyki obcych węzłów nie wracają już do starych wartości (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła co 15 minut nadpisać świeższe dane (bateria, napięcie, czas pracy i inne) starszymi z bazy drugiego urządzenia. Teraz każdy odczyt ma swój czas i starszy nie zastępuje nowszego.
 * **Logi bez treści wiadomości i pozycji (wszystkie wersje).** Do logu trafiały teksty wiadomości, dokładne pozycje węzłów i miejsce dotknięcia mapy. Teraz zapisywany jest tylko rodzaj zdarzenia.
@@ -1027,6 +1030,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### New features
 
+* **Reading remote favorites and ignored (all versions).** The "Remote contacts and lists" window shows who is on the lists of a device with MT_SW_FIRMWARE v3, and marked nodes can be removed right there.
 * **Labels on a Niimbot D110 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
 * **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 * **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
@@ -1078,7 +1082,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Dragging windows down on iPhone.** A window closes by dragging down from anywhere when its list is scrolled to the top.
 * GPIO card (all versions): a wide "Get the list of pins" button asks the remote admin for the node's pin list (only that one settings section) and shows the pins to choose from; active only when the node is detected as MT_SW_FIRMWARE v3, greyed out otherwise.
 * **A 3D view button on the map (all versions).** Above the zoom in and zoom out buttons there is a button that tilts the map into a 3D view; touching it again levels the map. The map can also be tilted with a two-finger gesture (on the computer, by dragging with the right mouse button). The map writes its tilt angle to the log, so it can be checked whether the gesture reaches the map.
-* **Remote list management: pick from your own node list (all versions).** In the node details, in remote administration, you can pick from your own node list (with a search and multiple selection) the nodes to add to or remove from the favorites and ignored lists of the remote device, or to add as a contact (with the names from our list). A remote removal of a node from the remote device's node list was added too (with a confirmation). Viewing who is already on the remote lists needs a change in MT_SW_FIRMWARE and is not available yet.
+* **Remote list management: pick from your own node list (all versions).** In the node details, in remote administration, you can pick from your own node list (with a search and multiple selection) the nodes to add to or remove from the favorites and ignored lists of the remote device, or to add as a contact (with the names from our list). A remote removal of a node from the remote device's node list was added too (with a confirmation). At that time there was no view of who is already on the remote lists (added in v6).
 * **Bridge: how long the copy of the configuration is kept and "Renew the copy now" (all versions).** The bridge keeps the copy of the configuration all the time and neither asks the radio nor disconnects the app; the time the copy stays valid is chosen in "Connection center", and the button renews it at once.
 * **Unread badge on the app icon (iPhone/iPad and computer).** The number of unread messages is shown on the icon of the app (the iPhone home screen, the dock or taskbar of the computer where the system supports it); on Android the launcher draws the badge from the notifications itself.
 * **Colour brightness (all versions).** In "Look" → "Advanced settings" a general brightness of the theme colours (five levels) and a separate brightness of the buttons ("As the general setting" or an own level). It does not change the main themes.
@@ -1201,6 +1205,8 @@ The main things of every version, split by kind of change (the "What's new in th
 Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
+
+* **Reading remote favorites and ignored (all versions).** The "Remote contacts and lists" window has a new "On the device now" section with a "Get the lists" button (later "Update"). Two see-through tiles with counts (favorites in yellow, ignored in purple) switch the list; nodes have chips, unknown ones show only their ID, a node on both lists has both marks. Marked nodes can be removed from a list, and after a change the lists are read again. The last reading stays visible. Look in MT_SW features: tiles (default), compact list or as before. Needs MT_SW_FIRMWARE v3 and your admin key on the device.
 
 * **Statistics of other nodes no longer fall back to old values (all versions).** The statistics sync between device databases could, every 15 minutes, overwrite fresher data (battery, voltage, uptime and more) with older data from the other device's database. Every reading now carries its time and an older one never replaces a newer one.
 * **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.

@@ -304,6 +304,12 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
          * Ask a node for its status by itself when its conversation is opened (1) or only listen to its broadcasts and
          * ask by hand in the on-demand diagnostics (0, the default), even when this app is MT_SW_FIRMWARE v3 itself.
          */
+        /** How the lists read from a remote device look in the remote lists window. */
+        const val REMOTE_LISTS_VIEW = "remoteLists.view"
+        const val REMOTE_LISTS_VIEW_TILES = 0
+        const val REMOTE_LISTS_VIEW_COMPACT = 1
+        const val REMOTE_LISTS_VIEW_OFF = 2
+
         const val PRESENCE_ASK = "presence.ask"
 
         /** The send button buzzes while it is held. */
@@ -333,6 +339,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(PRESENCE_EXPIRY, 1)
             put(PRESENCE_COLOR, 0)
             put(PRESENCE_ASK, 0)
+            put(REMOTE_LISTS_VIEW, REMOTE_LISTS_VIEW_TILES)
             put(HOLD_BUZZ, 1)
             // The app starts with the glass look and the thin line icons like on the iPhone; the person can go back to
             // the classic look in "Look" (every choice they make is saved and stays).

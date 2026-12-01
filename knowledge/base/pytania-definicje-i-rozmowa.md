@@ -210,7 +210,7 @@ Słowa: zgoda, warunki korzystania, regulamin, dane publiczne, odmowa zgody, wyc
 Źródło: Funkcje MT_SW (opracowanie własne, 2026-11)
 
 ### Jak zdalnie dodać węzły do ulubionych, ignorowanych albo do listy węzłów innego urządzenia?
-W szczegółach węzła, w zdalnej administracji (po nawiązaniu sesji), jest panel „Listy i kontakty na zdalnym urządzeniu”. Węzły wybierasz z własnej listy (przycisk „Wybierz z listy węzłów”, z wyszukiwaniem, wiele naraz) albo wpisujesz ID, na przykład !a1b2c3d4. Potem możesz dodać je do ulubionych lub ignorowanych zdalnego urządzenia, usunąć z tych list, zapisać jako kontakt (z nazwami z naszej listy) albo usunąć z listy węzłów zdalnego urządzenia. Aplikacja czeka na potwierdzenie z sieci. Podglądu, kto już jest na zdalnych listach, na razie nie ma, bo wymaga zmiany w MT_SW_FIRMWARE.
+W szczegółach węzła, w zdalnej administracji (po nawiązaniu sesji), jest panel „Listy i kontakty na zdalnym urządzeniu”. Węzły wybierasz z własnej listy (przycisk „Wybierz z listy węzłów”, z wyszukiwaniem, wiele naraz) albo wpisujesz ID, na przykład !a1b2c3d4. Potem możesz dodać je do ulubionych lub ignorowanych zdalnego urządzenia, usunąć z tych list, zapisać jako kontakt (z nazwami z naszej listy) albo usunąć z listy węzłów zdalnego urządzenia. Aplikacja czeka na potwierdzenie z sieci. Kto już jest na zdalnych listach ulubionych i ignorowanych, widać w sekcji „Teraz na urządzeniu” (przycisk „Pobierz listy”), jeśli urządzenie ma MT_SW_FIRMWARE v3 i Twój klucz administratora.
 Słowa: zdalne ulubione, zdalne ignorowane, zdalny kontakt, zdalna lista węzłów, usuń węzeł zdalnie, wybór z listy węzłów, zdalna administracja
 Źródło: Dokumentacja aplikacji: Funkcje MT_SW (sprawdzono 2026-11)
 

@@ -70,6 +70,15 @@ class MtswCommands(
         sendOnDemand(destNum, OnDemand(request = OnDemandRequest(request_type = requestType)))
     }
 
+    /**
+     * Asks [destNum] for its favorite and ignored nodes. The firmware answers only a node holding one of its admin
+     * keys, so the request goes the encrypted way of remote admin messages, not on the node's channel.
+     */
+    suspend fun requestRemoteNodeLists(destNum: Int) {
+        val request = OnDemandRequest(request_type = OnDemandType.REQUEST_FAVORITE_IGNORED_NODES)
+        sendOnDemand(destNum, OnDemand(request = request), adminChannelIndex(destNum))
+    }
+
     suspend fun setLocalStatsBroadcastConfig(destNum: Int, config: LocalStatsBroadcastConfig) {
         sendOnDemand(
             destNum,
@@ -96,9 +105,9 @@ class MtswCommands(
         )
     }
 
-    private suspend fun sendOnDemand(destNum: Int, onDemand: OnDemand) {
+    private suspend fun sendOnDemand(destNum: Int, onDemand: OnDemand, onChannel: Int? = null) {
         val client = client("OnDemand request")
-        Logger.i { "OnDemand: ${onDemand.request?.request_type} -> ${destNum.toUInt()}" }
+        Logger.i { "OnDemand: ${onDemand.request?.request_type} -> ${destNum.toUInt()}, channel $onChannel" }
         val data =
             Data.Builder()
                 .also { wb ->
@@ -108,7 +117,7 @@ class MtswCommands(
                     wb.addUnknownFields(privatePortNumUnknownFields(ON_DEMAND_PORT_NUM))
                 }
                 .build()
-        val channel = nodeManager.nodeDBbyNodeNum[destNum]?.channel ?: 0
+        val channel = onChannel ?: nodeManager.nodeDBbyNodeNum[destNum]?.channel ?: 0
         client.send(packet(destNum, channel, wantAck = false, data))
     }
 

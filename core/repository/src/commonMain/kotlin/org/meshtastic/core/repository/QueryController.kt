@@ -47,6 +47,9 @@ interface QueryController {
     /** Sends an OnDemand diagnostics query (e.g. node stats) to a remote node. */
     suspend fun requestOnDemand(destNum: Int, requestType: OnDemandType)
 
+    /** MT_SW: asks [destNum] for its favorite and ignored nodes (admin keys needed; the answer is logged). */
+    suspend fun requestRemoteNodeLists(destNum: Int)
+
     /** Sets both local stats broadcast options (basic and extended, with intervals) on [destNum] at once. */
     suspend fun setLocalStatsBroadcastConfig(destNum: Int, config: LocalStatsBroadcastConfig)
 

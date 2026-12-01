@@ -2684,7 +2684,7 @@
     <string name="mt_sw_other_gpio_title">Zdalne GPIO</string>
     <string name="mt_sw_other_gpio_body">W szczegółach węzła (Remote Hardware) wpisujesz numer pinu i włączasz go, wyłączasz albo odczytujesz na zdalnym węźle przez sieć mesh.</string>
     <string name="mt_sw_other_remote_lists_title">Zdalne ulubione i ignorowane</string>
-    <string name="mt_sw_other_remote_lists_body">W szczegółach węzła (Administracja → Listy i kontakty na zdalnym urządzeniu) wpisujesz identyfikator węzła i dodajesz go do ulubionych albo do ignorowanych na zdalnym urządzeniu, przez sieć mesh. Aplikacja czeka na potwierdzenie z sieci, więc wiesz, że zmiana dotarła.</string>
+    <string name="mt_sw_other_remote_lists_body">W szczegółach węzła (Administracja → Listy i kontakty na zdalnym urządzeniu) wpisujesz identyfikator węzła i dodajesz go do ulubionych albo do ignorowanych na zdalnym urządzeniu, przez sieć mesh. Aplikacja czeka na potwierdzenie z sieci, więc wiesz, że zmiana dotarła. Z MT_SW_FIRMWARE v3 okno pokazuje też, kto już jest na obu listach.</string>
     <string name="mt_sw_other_calls_title">Diagnostyka na żądanie</string>
     <string name="mt_sw_other_calls_body">W szczegółach węzła (Administracja → Diagnostyka na żądanie) możesz zapytać dowolny węzeł w zasięgu o jego bieżące statystyki, zamiast czekać na okresowe rozgłoszenia.</string>
     <string name="mt_sw_other_full_doc">Pełny opis funkcji MT_SW</string>
@@ -4843,7 +4843,7 @@
     <string name="remote_lists_info_2">Ulubione: urządzenie uzna wybrane węzły za ulubione. Ignorowane: urządzenie będzie pomijać wybrane węzły i wymaże ich dane, dlatego przed dodaniem pojawia się pytanie.</string>
     <string name="remote_lists_info_3">„Dodaj do listy” wpisuje wybrane węzły na wybraną listę, a „Usuń z listy” je z niej zdejmuje. „Usuń węzeł z urządzenia” kasuje je z bazy węzłów tego urządzenia.</string>
     <string name="remote_lists_info_4">Kontakt: dodaje węzeł do kontaktów urządzenia. Wystarczy sam numer ID, nazwy są nieobowiązkowe. Węzeł z naszej bazy idzie razem z kluczem publicznym, a wpisany ręcznie bez klucza.</string>
-    <string name="remote_lists_info_5">Aplikacja nie odczyta, co jest teraz na listach urządzenia, tylko wysyła polecenia dodania i usunięcia. Wpis jest widoczny, gdy urządzenie zostało raz potwierdzone jako Twoje przez zdalne zarządzanie.</string>
+    <string name="remote_lists_info_5">Wpis jest widoczny, gdy urządzenie zostało raz potwierdzone jako Twoje przez zdalne zarządzanie.</string>
     <string name="trips_info_title">Wędrówki</string>
     <string name="trips_info_1">Nagrywasz trasę, robisz zdjęcia (aparatem albo z galerii) i oglądasz zapisane wędrówki. Zdjęcia przypisują się do punktów trasy po czasie i pozycji, a ręcznie możesz zmienić czas, punkt i miejsce.</string>
     <string name="trips_info_2">W szczegółach wędrówki są kilometry, czas, przewyższenia, wykresy i dane ze Zdrowia (jeśli telefon na to pozwala). Zasięg usłyszanych węzłów zapisuje się na trasie i można go wyeksportować (CSV, GeoJSON).</string>
@@ -4953,4 +4953,22 @@
     <string name="websocket_needs_tls_native">To port TLS urządzenia, a aplikacja nie ufa własnemu certyfikatowi urządzenia. Użyj ws:// na zwykłym porcie HTTP.</string>
     <string name="websocket_raw_tcp_port_browser">Port 4403 to API TCP urządzenia, a nie WebSocket. Użyj wss:// na porcie 9443 (meshtasticd) albo 443 (inne urządzenia).</string>
     <string name="websocket_raw_tcp_port_native">Port 4403 to API TCP urządzenia, a nie WebSocket. Wpisz sam adres bez ws://, aby połączyć się przez TCP.</string>
+    <string name="remote_read_title">Teraz na urządzeniu</string>
+    <string name="remote_read_never">Jeszcze nie odczytano</string>
+    <string name="remote_read_at">Odczytano: %1$s</string>
+    <string name="remote_read_get">Pobierz listy</string>
+    <string name="remote_read_update">Aktualizuj</string>
+    <string name="remote_read_waiting">Pobieram…</string>
+    <string name="remote_read_part">Pobieram, część %1$d z %2$d</string>
+    <string name="remote_read_need_v3">Wymaga MT_SW_FIRMWARE v3</string>
+    <string name="remote_read_no_favorites">Brak ulubionych</string>
+    <string name="remote_read_no_ignored">Brak ignorowanych</string>
+    <string name="remote_read_unknown">nie ma w naszej bazie</string>
+    <string name="remote_read_remove_favorites">Usuń zaznaczone z ulubionych (%1$d)</string>
+    <string name="remote_read_remove_ignored">Usuń zaznaczone z ignorowanych (%1$d)</string>
+    <string name="remote_read_view_title">Wygląd odczytu zdalnych list</string>
+    <string name="remote_read_view_tiles">Kafle</string>
+    <string name="remote_read_view_compact">Zwarta lista</string>
+    <string name="remote_read_view_off">Jak dotąd (bez odczytu)</string>
+    <string name="remote_lists_info_6">„Teraz na urządzeniu” odczytuje listy ulubionych i ignorowanych z urządzenia z MT_SW_FIRMWARE v3, na którym jest Twój klucz administratora. Ostatni odczyt zostaje widoczny, a po zmianie listy są czytane ponownie. Wygląd wybierasz w Funkcjach MT_SW.</string>
 </resources>

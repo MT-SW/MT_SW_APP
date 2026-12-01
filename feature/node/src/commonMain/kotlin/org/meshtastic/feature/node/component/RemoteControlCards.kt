@@ -122,6 +122,7 @@ import org.meshtastic.core.resources.remote_lists_info_2
 import org.meshtastic.core.resources.remote_lists_info_3
 import org.meshtastic.core.resources.remote_lists_info_4
 import org.meshtastic.core.resources.remote_lists_info_5
+import org.meshtastic.core.resources.remote_lists_info_6
 import org.meshtastic.core.resources.remote_lists_info_title
 import org.meshtastic.core.resources.remote_lists_open
 import org.meshtastic.core.resources.remote_manage_hint
@@ -175,7 +176,7 @@ private const val ICON_BOX_DP = 40
 
 /** A coloured round icon with a title and a short explanation; used to head every panel on this screen. */
 @Composable
-private fun PanelHeader(icon: ImageVector, title: String, hint: String, accent: Color) {
+internal fun PanelHeader(icon: ImageVector, title: String, hint: String, accent: Color) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
         Box(
             modifier = Modifier.size(ICON_BOX_DP.dp).clip(CircleShape).background(accent.copy(alpha = TINT_ALPHA)),
@@ -584,7 +585,11 @@ internal fun RemoteNodeManagementPanel(
     val listKind = if (listType == RemoteListType.FAVORITE) RemotePickKind.FAVORITE else RemotePickKind.IGNORE
     val listColor = if (listType == RemoteListType.FAVORITE) gold else purple
 
+    // MT_SW: counts the changes sent, so the lists read from the device are read again after them.
+    var changes by remember { mutableStateOf(0) }
+
     fun send(add: Boolean) {
+        changes++
         lastPicks.remember(listKind, targets)
         targets.forEach { id ->
             when (listType) {
@@ -615,9 +620,24 @@ internal fun RemoteNodeManagementPanel(
                 Res.string.remote_lists_info_3,
                 Res.string.remote_lists_info_4,
                 Res.string.remote_lists_info_5,
+                Res.string.remote_lists_info_6,
                 tint = MaterialTheme.colorScheme.StatusYellow,
             )
         }
+        RemoteListsReadSection(
+            destNum = destNum,
+            nodeDb = nodeDb,
+            changes = changes,
+            enabled = !isEnsuringSession,
+            onRemove = { num, fromFavorites ->
+                if (fromFavorites) {
+                    onAction(NodeDetailAction.SetRemoteFavorite(destNum, num, false))
+                } else {
+                    onAction(NodeDetailAction.SetRemoteIgnored(destNum, num, false))
+                }
+            },
+        )
+        SectionDivider()
         PanelHeader(
             icon = MeshtasticIcons.RemoteContacts,
             title = stringResource(Res.string.remote_manage_title),

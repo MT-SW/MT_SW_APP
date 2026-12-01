@@ -76,6 +76,8 @@ internal class QueryControllerImpl(
     override suspend fun setLocalStatsBroadcastConfig(destNum: Int, config: LocalStatsBroadcastConfig) =
         mtsw.setLocalStatsBroadcastConfig(destNum, config)
 
+    override suspend fun requestRemoteNodeLists(destNum: Int) = mtsw.requestRemoteNodeLists(destNum)
+
     override suspend fun setPresenceConfig(destNum: Int, config: PresenceConfig) =
         mtsw.setPresenceConfig(destNum, config)
 

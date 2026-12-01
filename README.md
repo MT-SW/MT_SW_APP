@@ -83,7 +83,7 @@ W szczegółach zdalnego węzła mamy własny panel zdalnych list (w tej postaci
 - **Przejęte z oryginału:** (1) pytanie o potwierdzenie przed „Ignoruj” (dodaliśmy je też przed dodaniem do ulubionych), (2) w urządzeniu z rolą Client Base ulubione ustawiane jest dopiero po potwierdzeniu kontaktu, (3) poprawka eksportu kontaktu (np. do kodu QR), tak aby niósł poprawny klucz.
 - **Przejęte w zmienionej postaci:** oryginał nie wysyła kontaktu bez klucza publicznego, bo mógłby on nadpisać klucz zapisany w zdalnym urządzeniu. U nas węzeł z naszej bazy idzie z kluczem, a węzeł wpisany ręcznie po ID idzie bez klucza, żeby ręczne dodawanie nadal działało.
 - **Nieprzejęte:** osobny ekran w Ustawieniach zdalnego węzła i lista wyników pod każdym węzłem.
-- **Wspólne ograniczenie:** żadna z wersji nie odczyta, co zdalne urządzenie ma już na swoich listach, bo protokół nie ma takiego zapytania; potwierdzenie dotyczy dostarczenia polecenia.
+- **Odczyt list (tylko u nas):** z MT_SW_FIRMWARE v3 i kluczem administratora panel pokazuje, kto jest na zdalnych listach ulubionych i ignorowanych.
 
 ## Mapa
 
@@ -387,7 +387,7 @@ The node details of a remote node hold our own panel of remote lists (in this fo
 - **Taken from the original:** (1) the confirmation before "Ignore" (we also added it before adding to favorites), (2) on a device with the Client Base role the favorite is set only after the contact is confirmed, (3) a fix of the contact export (for example to a QR code) so that it carries a correct key.
 - **Taken in a changed form:** the original does not send a contact without a public key, because it could overwrite the key stored in the remote device. Ours sends a node from our database with its key, and a node typed in by its ID without a key, so that manual adding keeps working.
 - **Not taken:** the separate screen in the settings of the remote node and the result list under each node.
-- **Shared limitation:** neither version can read what the remote device already holds on its lists, because the protocol has no such request; the confirmation concerns delivery of the command.
+- **Reading the lists (only ours):** with MT_SW_FIRMWARE v3 and an admin key the panel shows who is on the remote favorites and ignored lists.
 
 ## Map
 
