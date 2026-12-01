@@ -188,15 +188,13 @@ internal class MessagingControllerImpl(
                 }
                 .build()
         return if (target == myNum) {
-            commandSender.sendAdmin(myNum) { AdminMessage.Builder().also { wb -> wb.add_contact = contact }.build() }
+            sessionAdmin.launch("Add contact") { addContact(contact) }
             nodeManager.handleReceivedUser(nodeNum, user, manuallyVerified = false)
             true
         } else {
             // MT_SW: with the key when our database holds one, without it for a node typed in by its ID.
             val remoteContact = buildRemoteContact(nodeManager.nodeDBbyNodeNum[nodeNum], nodeNum, longName, shortName)
-            commandSender.sendAdminAndAwaitDelivery(target) {
-                AdminMessage.Builder().also { wb -> wb.add_contact = remoteContact }.build()
-            }
+            sessionAdmin.run { forNode(NodeId(target)).addContact(remoteContact) } is AdminResult.Success
         }
     }
 

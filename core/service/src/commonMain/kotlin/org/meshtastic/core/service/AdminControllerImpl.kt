@@ -273,81 +273,8 @@ internal class AdminControllerImpl(
         return onNode(destNum) { setTime() }
     }
 
-<<<<<<< ours
-    override suspend fun getCannedMessages(destNum: Int, packetId: Int) {
-        commandSender.sendAdmin(destNum, packetId, wantResponse = true) {
-            AdminMessage.Builder().also { wb -> wb.get_canned_message_module_messages_request = true }.build()
-        }
-    }
-||||||| base
-    // ── Remote node DB ─────────────────────────────────────────────────────
-
-    override suspend fun addRemoteContact(destNum: Int, contact: SharedContact): Boolean {
-        // An empty or all-zero key overwrites the one the remote node holds and breaks its DMs with that node.
-        val key = contact.user?.public_key
-        if (contact.node_num == 0 || key == null || key.size == 0 || key == Node.ERROR_BYTE_STRING) return false
-        return safeCatching {
-            commandSender.sendAdminAwait(destNum) {
-                AdminMessage.Builder().also { wb -> wb.add_contact = contact }.build()
-            }
-        }
-            .getOrDefault(false)
-    }
-
-    override suspend fun setRemoteFavorite(destNum: Int, nodeNum: Int, favorite: Boolean): Boolean = safeCatching {
-        commandSender.sendAdminAwait(destNum) {
-            AdminMessage.Builder()
-                .also { wb ->
-                    if (favorite) wb.set_favorite_node = nodeNum else wb.remove_favorite_node = nodeNum
-                }
-                .build()
-        }
-    }
-        .getOrDefault(false)
-
-    override suspend fun setRemoteIgnored(destNum: Int, nodeNum: Int, ignored: Boolean): Boolean = safeCatching {
-        commandSender.sendAdminAwait(destNum) {
-            AdminMessage.Builder()
-                .also { wb -> if (ignored) wb.set_ignored_node = nodeNum else wb.remove_ignored_node = nodeNum }
-                .build()
-        }
-    }
-        .getOrDefault(false)
-
-    override suspend fun removeRemoteNode(destNum: Int, nodeNum: Int): Boolean = safeCatching {
-        commandSender.sendAdminAwait(destNum) {
-            AdminMessage.Builder().also { wb -> wb.remove_by_nodenum = nodeNum }.build()
-        }
-    }
-        .getOrDefault(false)
-
-    override suspend fun getCannedMessages(destNum: Int, packetId: Int) {
-        commandSender.sendAdmin(destNum, packetId, wantResponse = true) {
-            AdminMessage.Builder().also { wb -> wb.get_canned_message_module_messages_request = true }.build()
-        }
-    }
-=======
-    // ── Remote node DB ─────────────────────────────────────────────────────
-
-    override suspend fun addRemoteContact(destNum: Int, contact: SharedContact): Boolean {
-        // An empty or all-zero key overwrites the one the remote node holds and breaks its DMs with that node.
-        val key = contact.user?.public_key
-        if (contact.node_num == 0 || key == null || key.size == 0 || key == Node.ERROR_BYTE_STRING) return false
-        return onNode(destNum) { addContact(contact) } is AdminResult.Success
-    }
-
-    override suspend fun setRemoteFavorite(destNum: Int, nodeNum: Int, favorite: Boolean): Boolean =
-        onNode(destNum) { setFavorite(NodeId(nodeNum), favorite) } is AdminResult.Success
-
-    override suspend fun setRemoteIgnored(destNum: Int, nodeNum: Int, ignored: Boolean): Boolean =
-        onNode(destNum) { setIgnored(NodeId(nodeNum), ignored) } is AdminResult.Success
-
-    override suspend fun removeRemoteNode(destNum: Int, nodeNum: Int): Boolean =
-        onNode(destNum) { removeNode(NodeId(nodeNum)) } is AdminResult.Success
-
     override suspend fun getCannedMessages(destNum: Int): AdminResult<String> =
         onNode(destNum, read = true) { getCannedMessages() }
->>>>>>> up
 
     // ── Position ────────────────────────────────────────────────────────────
 

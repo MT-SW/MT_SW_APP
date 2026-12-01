@@ -55,7 +55,8 @@ fun radioReconnectConfig(ble: Boolean): AutoReconnectConfig = AutoReconnectConfi
     initialBackoff = if (ble) 3.seconds else 1.seconds,
     maxBackoff = 30.seconds,
     stableAfter = if (ble) 5.seconds else 30.seconds,
-    maxHandshakeRecoveries = 3,
+    // MT_SW: the app never gives up with an error that needs a manual retry.
+    maxHandshakeRecoveries = null,
     jitter = 0.0,
 )
 
