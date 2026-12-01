@@ -67,6 +67,7 @@ import org.meshtastic.feature.firmware.ota.DfuSessionTimings
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateException
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateTimings
 import org.meshtastic.feature.firmware.ota.ThroughputTracker
+import org.meshtastic.feature.firmware.ota.calculateMacPlusOne
 import org.meshtastic.feature.firmware.ota.downloadWithProgress
 import org.meshtastic.feature.firmware.ota.formatTransferProgress
 import org.meshtastic.feature.firmware.ota.isUpdateTarget

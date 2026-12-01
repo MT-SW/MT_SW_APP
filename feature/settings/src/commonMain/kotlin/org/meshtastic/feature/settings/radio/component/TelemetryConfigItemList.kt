@@ -57,6 +57,7 @@ import org.meshtastic.core.resources.schema_telemetry_power_update_interval
 import org.meshtastic.core.resources.schema_telemetry_power_update_interval_description
 import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.telemetry_config
+import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.feature.settings.navigation.ModuleRoute

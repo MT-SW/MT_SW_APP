@@ -197,8 +197,8 @@ class RadioTransportPool(
 
     /** The connection of [entry] is gone: both consumers hear about it and the transport is closed. */
     private fun drop(entry: Entry, cause: Throwable?) {
-        val front: Foreground?
-        val back: PooledRadioListener?
+        var front: Foreground? = null
+        var back: PooledRadioListener? = null
         synchronized(lock) {
             if (entries[entry.address] !== entry) return
             entries.remove(entry.address)
@@ -347,7 +347,7 @@ class RadioTransportPool(
         }
 
         override suspend fun disconnect() {
-            val toClose: Entry?
+            var toClose: Entry? = null
             var background: PooledRadioListener? = null
             var takeOver: PooledRadioListener? = null
             synchronized(lock) {

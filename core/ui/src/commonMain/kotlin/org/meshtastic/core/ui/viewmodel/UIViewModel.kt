@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
@@ -325,7 +326,7 @@ class UIViewModel(
     fun emitScrollToTopEventDelayed(event: ScrollToTopEvent) {
         viewModelScope.launch {
             delay(TAB_OPENED_EVENT_DELAY_MS)
-            _scrollToTopEventFlow.tryEmit(event)
+            scrollToTopEventFlow.tryEmit(event)
         }
     }
 

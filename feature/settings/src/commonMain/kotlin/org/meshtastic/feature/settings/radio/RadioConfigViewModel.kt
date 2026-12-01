@@ -545,7 +545,7 @@ open class RadioConfigViewModel(
         localNumIfConnected
             .flatMapLatest { localNum ->
                 if (localNum == null) {
-                    _radioConfigState.update { it.copy(snifferEnabled = null, snifferLoading = false) }
+                    radioConfigState.update { it.copy(snifferEnabled = null, snifferLoading = false) }
                     flowOf(null)
                 } else {
                     val since = nowMillis
@@ -555,7 +555,7 @@ open class RadioConfigViewModel(
             }
             .onEach { enabled ->
                 // An empty answer must not cancel the spinner of a request that is still being asked.
-                _radioConfigState.update {
+                radioConfigState.update {
                     it.copy(
                         snifferEnabled = enabled,
                         snifferLoading = if (enabled != null) false else it.snifferLoading,
@@ -581,7 +581,7 @@ open class RadioConfigViewModel(
         targetNumIfConnected
             .flatMapLatest { targetNum ->
                 if (targetNum == null) {
-                    _radioConfigState.update {
+                    radioConfigState.update {
                         it.copy(localStatsConfig = null, localStatsLoading = false, fwPlusVersion = null)
                     }
                     flowOf(null)
@@ -593,7 +593,7 @@ open class RadioConfigViewModel(
                 }
             }
             .onEach { config ->
-                _radioConfigState.update {
+                radioConfigState.update {
                     it.copy(
                         localStatsConfig = config,
                         localStatsLoading = if (config != null) false else it.localStatsLoading,
@@ -606,7 +606,7 @@ open class RadioConfigViewModel(
         targetNumIfConnected
             .flatMapLatest { targetNum ->
                 if (targetNum == null) {
-                    _radioConfigState.update { it.copy(presenceConfig = null, presenceLoading = false) }
+                    radioConfigState.update { it.copy(presenceConfig = null, presenceLoading = false) }
                     flowOf(null)
                 } else {
                     val since = nowMillis
@@ -615,7 +615,7 @@ open class RadioConfigViewModel(
                 }
             }
             .onEach { config ->
-                _radioConfigState.update {
+                radioConfigState.update {
                     it.copy(
                         presenceConfig = config,
                         presenceLoading = if (config != null) false else it.presenceLoading,
@@ -627,7 +627,7 @@ open class RadioConfigViewModel(
         combine(nodeRepository.myNodeInfo, activeDestNum) { ni, dest -> dest ?: ni?.myNodeNum }
             .distinctUntilChanged()
             .flatMapLatest { targetNum -> targetNum?.let(snifferControlUseCase::fwPlusVersionFlow) ?: flowOf(null) }
-            .onEach { version -> _radioConfigState.update { it.copy(fwPlusVersion = version) } }
+            .onEach { version -> radioConfigState.update { it.copy(fwPlusVersion = version) } }
             .launchIn(viewModelScope)
 
         radioConfigRepository.deviceUIConfigFlow
@@ -926,16 +926,16 @@ open class RadioConfigViewModel(
      */
     private fun requestSnifferState(localNum: Int) {
         safeLaunch(tag = "requestSnifferState") {
-            _radioConfigState.update { it.copy(snifferLoading = true) }
+            radioConfigState.update { it.copy(snifferLoading = true) }
             // Asks again a few times: the very first request after a (re)connect can be accepted by the queue and
             // still never be answered (radio not ready yet), which used to leave the state unknown until the next
             // reconnect.
             repeat(SNIFFER_STATE_ASK_ATTEMPTS) {
-                if (myNodeNum != localNum || _radioConfigState.value.snifferEnabled != null) return@repeat
+                if (myNodeNum != localNum || radioConfigState.value.snifferEnabled != null) return@repeat
                 requestWithQueueRetry("requestSnifferState", localNum) { snifferControlUseCase.requestState(localNum) }
                 delay(SNIFFER_STATE_ASK_INTERVAL)
             }
-            _radioConfigState.update { if (it.snifferEnabled == null) it.copy(snifferLoading = false) else it }
+            radioConfigState.update { if (it.snifferEnabled == null) it.copy(snifferLoading = false) else it }
         }
     }
 
@@ -965,10 +965,10 @@ open class RadioConfigViewModel(
                     }
                 }
             if (supported == null) return@safeLaunch
-            _radioConfigState.update { it.copy(localStatsLoading = true) }
+            radioConfigState.update { it.copy(localStatsLoading = true) }
             repeat(SNIFFER_STATE_ASK_ATTEMPTS) {
                 // Stop when the user moved to another node or the answer is already here.
-                if ((destNum ?: myNodeNum) != targetNum || _radioConfigState.value.localStatsConfig != null) {
+                if ((destNum ?: myNodeNum) != targetNum || radioConfigState.value.localStatsConfig != null) {
                     return@repeat
                 }
                 requestWithQueueRetry("requestLocalStatsConfig", targetNum) {
@@ -977,7 +977,7 @@ open class RadioConfigViewModel(
                 // A node far away answers over several hops, so give it longer than the connected one.
                 delay(if (targetNum == myNodeNum) SNIFFER_STATE_ASK_INTERVAL else REMOTE_STATS_ASK_INTERVAL)
             }
-            _radioConfigState.update { if (it.localStatsConfig == null) it.copy(localStatsLoading = false) else it }
+            radioConfigState.update { if (it.localStatsConfig == null) it.copy(localStatsLoading = false) else it }
         }
     }
 
@@ -994,10 +994,10 @@ open class RadioConfigViewModel(
                     }
                 }
             if (supported == null) return@safeLaunch
-            _radioConfigState.update { it.copy(presenceLoading = true) }
+            radioConfigState.update { it.copy(presenceLoading = true) }
             repeat(SNIFFER_STATE_ASK_ATTEMPTS) {
                 // Stop when the user moved to another node or the answer is already here.
-                if ((destNum ?: myNodeNum) != targetNum || _radioConfigState.value.presenceConfig != null) {
+                if ((destNum ?: myNodeNum) != targetNum || radioConfigState.value.presenceConfig != null) {
                     return@repeat
                 }
                 requestWithQueueRetry("requestPresenceConfig", targetNum) {
@@ -1005,7 +1005,7 @@ open class RadioConfigViewModel(
                 }
                 delay(if (targetNum == myNodeNum) SNIFFER_STATE_ASK_INTERVAL else REMOTE_STATS_ASK_INTERVAL)
             }
-            _radioConfigState.update { if (it.presenceConfig == null) it.copy(presenceLoading = false) else it }
+            radioConfigState.update { if (it.presenceConfig == null) it.copy(presenceLoading = false) else it }
         }
     }
 
@@ -1016,12 +1016,12 @@ open class RadioConfigViewModel(
     fun setPresenceConfig(config: PresenceConfig) {
         val destNum = destNum ?: destNode.value?.num ?: return
         safeLaunch(tag = "setPresenceConfig") {
-            val before = _radioConfigState.value.presenceConfig
-            _radioConfigState.update { it.copy(presenceLoading = true) }
+            val before = radioConfigState.value.presenceConfig
+            radioConfigState.update { it.copy(presenceLoading = true) }
             snifferControlUseCase.setPresenceConfig(destNum, config)
             delay(LOCAL_STATS_SAVE_TIMEOUT)
-            val stillWaiting = _radioConfigState.value.presenceConfig == before
-            _radioConfigState.update { it.copy(presenceLoading = false) }
+            val stillWaiting = radioConfigState.value.presenceConfig == before
+            radioConfigState.update { it.copy(presenceLoading = false) }
             if (stillWaiting) sendError(Res.string.presence_save_failed)
         }
     }
@@ -1034,12 +1034,12 @@ open class RadioConfigViewModel(
     fun setLocalStatsConfig(config: LocalStatsBroadcastConfig) {
         val destNum = destNum ?: destNode.value?.num ?: return
         safeLaunch(tag = "setLocalStatsConfig") {
-            val before = _radioConfigState.value.localStatsConfig
-            _radioConfigState.update { it.copy(localStatsLoading = true) }
+            val before = radioConfigState.value.localStatsConfig
+            radioConfigState.update { it.copy(localStatsLoading = true) }
             snifferControlUseCase.setLocalStatsConfig(destNum, config)
             delay(LOCAL_STATS_SAVE_TIMEOUT)
-            val stillWaiting = _radioConfigState.value.localStatsConfig == before
-            _radioConfigState.update { it.copy(localStatsLoading = false) }
+            val stillWaiting = radioConfigState.value.localStatsConfig == before
+            radioConfigState.update { it.copy(localStatsLoading = false) }
             if (stillWaiting) sendError(Res.string.local_stats_save_failed)
         }
     }
@@ -1052,11 +1052,11 @@ open class RadioConfigViewModel(
     fun setSnifferEnabled(enabled: Boolean) {
         val destNum = destNum ?: destNode.value?.num ?: return
         safeLaunch(tag = "setSnifferEnabled") {
-            _radioConfigState.update { it.copy(snifferLoading = true) }
+            radioConfigState.update { it.copy(snifferLoading = true) }
             snifferControlUseCase.setEnabled(destNum, enabled)
             delay(SNIFFER_STATE_TIMEOUT)
-            val timedOut = _radioConfigState.value.snifferEnabled == null
-            _radioConfigState.update { if (timedOut) it.copy(snifferLoading = false) else it }
+            val timedOut = radioConfigState.value.snifferEnabled == null
+            radioConfigState.update { if (timedOut) it.copy(snifferLoading = false) else it }
             if (enabled && timedOut) _snifferEnableFailed.emit(Unit)
         }
     }

@@ -20,6 +20,7 @@ import co.touchlab.kermit.Logger
 import kotlin.time.Duration.Companion.milliseconds
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
+import org.meshtastic.core.common.util.clampTimestampToNow
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.Node
