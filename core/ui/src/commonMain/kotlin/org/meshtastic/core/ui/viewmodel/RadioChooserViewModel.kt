@@ -34,7 +34,6 @@ import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.DeviceBadge
@@ -46,6 +45,7 @@ import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.repository.badgeFor
+import org.meshtastic.sdk.ConnectionState
 
 /** What a saved radio is doing in the chooser of the top bar. */
 enum class RadioStatus {
@@ -74,7 +74,7 @@ data class RadioChoice(
     /** What the device is doing while it connects in the background (config, channels, node list); null when done. */
     val progress: String? = null,
     /** The steps and retry countdown while it connects in the background (the same the main card shows). */
-    val transportStatus: org.meshtastic.core.model.TransportStatus? = null,
+    val connectionState: ConnectionState? = null,
 )
 
 /**
@@ -191,7 +191,7 @@ class RadioChooserViewModel(
                     nodeNum = plate?.nodeNum,
                     unread = if (active) 0 else unread[slot.address] ?: 0,
                     progress = if (active) null else steps[slot.address],
-                    transportStatus = if (active) null else statuses[slot.address],
+                    connectionState = if (active) null else statuses[slot.address],
                 )
             }
             RadioChooserState(
@@ -307,7 +307,11 @@ class RadioChooserViewModel(
                         dropped.value = false
                     }
 
-                    is ConnectionState.Disconnected -> {
+                    // A lost link reads as reconnecting, one given up on as failed.
+                    is ConnectionState.Reconnecting,
+                    is ConnectionState.Failed,
+                    is ConnectionState.Disconnected,
+                    -> {
                         // A switch to another device (also from a notification) is not a drop.
                         val switched = radioPrefs.devAddr.value != connectedAddress
                         if (wasConnected && !expectedChange && !switched) dropped.value = true
@@ -425,7 +429,10 @@ class RadioChooserViewModel(
 
     private fun ConnectionState.toStatus(): RadioStatus = when (this) {
         is ConnectionState.Connected -> RadioStatus.Connected
-        is ConnectionState.Connecting -> RadioStatus.Connecting
+        is ConnectionState.Connecting,
+        is ConnectionState.Configuring,
+        is ConnectionState.Reconnecting,
+        -> RadioStatus.Connecting
         else -> RadioStatus.Disconnected
     }
 

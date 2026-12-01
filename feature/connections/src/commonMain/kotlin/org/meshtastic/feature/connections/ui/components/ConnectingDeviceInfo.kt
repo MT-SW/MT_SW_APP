@@ -37,12 +37,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.connect
+import org.meshtastic.core.resources.connection_phase_connecting
+import org.meshtastic.core.resources.connection_phase_handshake_config
+import org.meshtastic.core.resources.connection_phase_handshake_nodes
 import org.meshtastic.core.resources.connection_progress_channels
 import org.meshtastic.core.resources.connection_progress_channels_of
 import org.meshtastic.core.resources.connection_progress_device_config
@@ -54,15 +60,14 @@ import org.meshtastic.core.resources.connection_retry_in
 import org.meshtastic.core.resources.connection_retry_now
 import org.meshtastic.core.resources.connection_stopped_retrying
 import org.meshtastic.core.resources.disconnect
+import org.meshtastic.core.resources.reconnecting
 import org.meshtastic.core.resources.stop_connecting
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.util.bleScanRequiresLocationServices
+import org.meshtastic.sdk.ConfigPhase
 import org.meshtastic.sdk.ConnectionState
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Displays the currently connecting (or connected) device with its name, address and connection status. The status line
@@ -80,6 +85,7 @@ fun ConnectingDeviceInfo(
     restartExpected: Boolean = false,
     isBluetooth: Boolean = false,
     onClickConnect: () -> Unit = {},
+    progress: String? = null,
 ) {
     val waitingToRetry = (connectionState as? ConnectionState.Reconnecting)?.retryAt != null
     val now by
@@ -89,46 +95,12 @@ fun ConnectingDeviceInfo(
                 delay(1.seconds)
             }
         }
-<<<<<<< ours
-    val detail = transportStatus.toConnectionStatusDetail(now, bleScanRequiresLocationServices)
-    // The handshake texts are written in English by the service; the card shows them in the app's language.
-    val progress = localizedProgress(connectionProgress)
-||||||| base
-    val detail = transportStatus.toConnectionStatusDetail(now, bleScanRequiresLocationServices)
-=======
     val detail =
         connectionState.toConnectionStatusDetail(now, restartExpected, isBluetooth, bleScanRequiresLocationServices)
->>>>>>> up
+    // MT_SW: the handshake texts of a background device are written in English; the card shows them in Polish.
+    val localized = localizedProgress(progress)
 
-<<<<<<< ours
-    val statusLabel =
-        when (connectionStatus) {
-            ConnectionStatus.CONNECTED -> stringResource(Res.string.connected)
-            ConnectionStatus.CONNECTING -> progress ?: stringResource(Res.string.connecting)
-            ConnectionStatus.RECONNECTING -> stringResource(Res.string.reconnecting)
-            ConnectionStatus.RESTARTING -> stringResource(Res.string.node_restarting)
-            ConnectionStatus.CONNECTED_SLEEPING -> stringResource(Res.string.connected_sleeping)
-            ConnectionStatus.NOT_CONNECTED -> stringResource(Res.string.not_connected)
-        }
-
-    // This card can also render while the transport is already CONNECTED but node info has not arrived yet, so only
-    // the not-yet-established lifecycle states get "Stop Connecting".
-||||||| base
-    val statusLabel =
-        when (connectionStatus) {
-            ConnectionStatus.CONNECTED -> stringResource(Res.string.connected)
-            ConnectionStatus.CONNECTING -> connectionProgress ?: stringResource(Res.string.connecting)
-            ConnectionStatus.RECONNECTING -> stringResource(Res.string.reconnecting)
-            ConnectionStatus.RESTARTING -> stringResource(Res.string.node_restarting)
-            ConnectionStatus.CONNECTED_SLEEPING -> stringResource(Res.string.connected_sleeping)
-            ConnectionStatus.NOT_CONNECTED -> stringResource(Res.string.not_connected)
-        }
-
-    // This card can also render while the transport is already CONNECTED but node info has not arrived yet, so only
-    // the not-yet-established lifecycle states get "Stop Connecting".
-=======
     // Only a session that is up, or asleep by design, is disconnected; anything still trying is stopped.
->>>>>>> up
     val disconnectLabel =
         when (connectionState) {
             ConnectionState.Connected,
@@ -144,13 +116,7 @@ fun ConnectingDeviceInfo(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-<<<<<<< ours
-            ProgressSpinner(size = 40.dp)
-||||||| base
-            CircularWavyProgressIndicator(modifier = Modifier.size(40.dp))
-=======
-            if (!detail.canConnect) CircularWavyProgressIndicator(modifier = Modifier.size(40.dp))
->>>>>>> up
+            if (!detail.canConnect) ProgressSpinner(size = 40.dp)
 
             Column {
                 Text(text = deviceName, style = MaterialTheme.typography.headlineSmall)
@@ -176,21 +142,8 @@ fun ConnectingDeviceInfo(
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
-<<<<<<< ours
-                // The handshake's own counters ("Channels (3 / 8)") say more than its phase name does.
-                progress
-                    ?.takeIf { phaseLabel != null && it.isNotBlank() && it != phaseLabel }
-                    ?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
-                detail?.failure?.let { failure ->
-||||||| base
-                // The handshake's own counters ("Channels (3 / 8)") say more than its phase name does.
-                connectionProgress
-                    ?.takeIf { phaseLabel != null && it.isNotBlank() && it != phaseLabel }
-                    ?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
-                detail?.failure?.let { failure ->
-=======
+                localized?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
                 detail.failure?.let { failure ->
->>>>>>> up
                     Text(
                         text = stringResource(failure),
                         style = MaterialTheme.typography.bodyMedium,
@@ -206,18 +159,14 @@ fun ConnectingDeviceInfo(
             }
         }
 
-<<<<<<< ours
         // MT_SW: the steps of this attempt as a short list, finished ones ticked.
-        ConnectionSteps(transportStatus)
+        ConnectionSteps(connectionState)
 
-||||||| base
-=======
         if (detail.canConnect) {
             Button(onClick = onClickConnect, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.connect))
             }
         }
->>>>>>> up
         DisconnectButton(onClick = onClickDisconnect, label = disconnectLabel)
     }
 }
@@ -276,28 +225,26 @@ private fun rememberSettledPhase(phase: StringResource?): StringResource? {
 
 /**
  * The steps the connection attempt has gone through so far, in the order they happened: finished ones carry a tick, the
- * one in progress a small spinner. Only steps the transport really reports are listed, so a network connection shows
- * its own, shorter list. The list starts again with each new attempt.
+ * one in progress a small spinner. The list starts again with each new attempt.
  */
 @Composable
-private fun ConnectionSteps(transportStatus: TransportStatus?) {
-    val phase = transportStatus?.phase
-    var steps by remember { mutableStateOf(emptyList<TransportPhase>()) }
+private fun ConnectionSteps(state: ConnectionState) {
+    val phase = state.stepLabel()
+    var steps by remember { mutableStateOf(emptyList<StringResource>()) }
     // The body does not suspend, so it is a plain side effect (it gives the same list again when nothing changed).
     SideEffect {
         steps =
             when {
-                phase == null || phase == TransportPhase.WaitingToRetry -> emptyList()
-                phase == TransportPhase.Connected -> steps
+                state is ConnectionState.Connected -> steps
+                phase == null -> emptyList()
                 phase in steps -> steps
                 else -> steps + phase
             }
     }
     if (steps.isEmpty()) return
-    val inProgress = steps.last().takeIf { phase != TransportPhase.Connected }
+    val inProgress = steps.last().takeIf { state !is ConnectionState.Connected }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         steps.forEach { step ->
-            val label = step.label() ?: return@forEach
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (step == inProgress) {
                     ProgressSpinner(size = 16.dp)
@@ -309,8 +256,21 @@ private fun ConnectionSteps(transportStatus: TransportStatus?) {
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
-                Text(text = stringResource(label), style = MaterialTheme.typography.bodyMedium)
+                Text(text = stringResource(step), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
+}
+
+private fun ConnectionState.stepLabel(): StringResource? = when (this) {
+    is ConnectionState.Connecting -> Res.string.connection_phase_connecting
+
+    is ConnectionState.Configuring ->
+        if (phase == ConfigPhase.Stage2) {
+            Res.string.connection_phase_handshake_nodes
+        } else {
+            Res.string.connection_phase_handshake_config
+        }
+
+    else -> null
 }

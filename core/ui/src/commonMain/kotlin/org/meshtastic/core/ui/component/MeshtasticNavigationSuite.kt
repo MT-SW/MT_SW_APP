@@ -144,7 +144,6 @@ fun MeshtasticNavigationSuite(
         CompositionLocalProvider(LocalCardGroup provides cardGroup) { content() }
     }
 
-<<<<<<< ours
     val layoutType = navigationSuiteLayoutType(adaptiveInfo)
     val showLabels = layoutType == NavigationSuiteType.NavigationRail
 
@@ -169,7 +168,6 @@ fun MeshtasticNavigationSuite(
                         isSelected = isSelected,
                         connectionState = connectionState,
                         nodeRestartExpected = nodeRestartExpected,
-                        watchdogReconnectInFlight = watchdogReconnectInFlight,
                         unreadMessageCount = unreadMessageCount,
                         selectedDevice = selectedDevice,
                         meshActivityFlow = uiViewModel.meshActivity,
@@ -228,64 +226,6 @@ fun MeshtasticNavigationSuite(
                 layoutType = layoutType,
             ) {
                 Row { tabContent() }
-||||||| base
-    NavigationSuiteScaffold(
-        modifier = modifier,
-        layoutType = layoutType,
-        navigationSuiteItems = {
-            visibleDestinations.forEach { destination ->
-                val isSelected = destination == topLevelDestination
-                item(
-                    selected = isSelected,
-                    onClick = { handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel) },
-                    icon = {
-                        NavigationIconContent(
-                            destination = destination,
-                            isSelected = isSelected,
-                            connectionState = connectionState,
-                            nodeRestartExpected = nodeRestartExpected,
-                            watchdogReconnectInFlight = watchdogReconnectInFlight,
-                            unreadMessageCount = unreadMessageCount,
-                            selectedDevice = selectedDevice,
-                            meshActivityFlow = uiViewModel.meshActivity,
-                        )
-                    },
-                    label =
-                    if (showLabels) {
-                        { Text(stringResource(destination.label)) }
-                    } else {
-                        null
-                    },
-                )
-=======
-    NavigationSuiteScaffold(
-        modifier = modifier,
-        layoutType = layoutType,
-        navigationSuiteItems = {
-            visibleDestinations.forEach { destination ->
-                val isSelected = destination == topLevelDestination
-                item(
-                    selected = isSelected,
-                    onClick = { handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel) },
-                    icon = {
-                        NavigationIconContent(
-                            destination = destination,
-                            isSelected = isSelected,
-                            connectionState = connectionState,
-                            nodeRestartExpected = nodeRestartExpected,
-                            unreadMessageCount = unreadMessageCount,
-                            selectedDevice = selectedDevice,
-                            meshActivityFlow = uiViewModel.meshActivity,
-                        )
-                    },
-                    label =
-                    if (showLabels) {
-                        { Text(stringResource(destination.label)) }
-                    } else {
-                        null
-                    },
-                )
->>>>>>> up
             }
         }
     } else if (layoutType == NavigationSuiteType.NavigationRail) {
@@ -392,13 +332,7 @@ private fun NavigationIconContent(
     selectedDevice: String?,
     meshActivityFlow: Flow<MeshActivity>,
     nodeRestartExpected: Boolean = false,
-<<<<<<< ours
-    watchdogReconnectInFlight: Boolean = false,
     useAiIcon: Boolean = false,
-||||||| base
-    watchdogReconnectInFlight: Boolean = false,
-=======
->>>>>>> up
 ) {
     val isConnectionsRoute = destination == TopLevelDestination.Connect
     // An expected node restart (reboot-applying config save) presents as an in-progress state, not a scary

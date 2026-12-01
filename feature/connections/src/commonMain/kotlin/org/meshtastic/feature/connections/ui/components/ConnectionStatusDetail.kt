@@ -132,47 +132,6 @@ fun ConnectionState.toConnectionStatusDetail(
         )
 }
 
-<<<<<<< ours
-internal fun TransportPhase.label(): StringResource? = when (this) {
-    TransportPhase.FindingDevice -> Res.string.connection_phase_finding_device
-
-    TransportPhase.Pairing -> Res.string.connection_phase_pairing
-
-    TransportPhase.Connecting -> Res.string.connection_phase_connecting
-
-    TransportPhase.DiscoveringServices -> Res.string.connection_phase_discovering_services
-
-    TransportPhase.Subscribing -> Res.string.connection_phase_subscribing
-
-    TransportPhase.HandshakeConfig -> Res.string.connection_phase_handshake_config
-
-    TransportPhase.HandshakeNodes -> Res.string.connection_phase_handshake_nodes
-
-    TransportPhase.Connected,
-    TransportPhase.WaitingToRetry,
-    -> null
-}
-||||||| base
-private fun TransportPhase.label(): StringResource? = when (this) {
-    TransportPhase.FindingDevice -> Res.string.connection_phase_finding_device
-
-    TransportPhase.Pairing -> Res.string.connection_phase_pairing
-
-    TransportPhase.Connecting -> Res.string.connection_phase_connecting
-
-    TransportPhase.DiscoveringServices -> Res.string.connection_phase_discovering_services
-
-    TransportPhase.Subscribing -> Res.string.connection_phase_subscribing
-
-    TransportPhase.HandshakeConfig -> Res.string.connection_phase_handshake_config
-
-    TransportPhase.HandshakeNodes -> Res.string.connection_phase_handshake_nodes
-
-    TransportPhase.Connected,
-    TransportPhase.WaitingToRetry,
-    -> null
-}
-=======
 /** A Bluetooth failure names its cause; other links say only that the connect failed. */
 private fun MeshtasticException.failureLabel(isBluetooth: Boolean, bluetoothNeedsLocation: Boolean): StringResource =
     when {
@@ -180,7 +139,6 @@ private fun MeshtasticException.failureLabel(isBluetooth: Boolean, bluetoothNeed
         isBluetooth -> classifyBleFailure().kind.label(bluetoothNeedsLocation)
         else -> Res.string.connection_failure_connect_failed
     }
->>>>>>> up
 
 private fun TransportFailureKind.label(bluetoothNeedsLocation: Boolean): StringResource = when (this) {
     TransportFailureKind.OutOfRange -> Res.string.connection_failure_out_of_range

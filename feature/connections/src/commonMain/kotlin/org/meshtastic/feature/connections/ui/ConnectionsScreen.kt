@@ -662,10 +662,10 @@ fun ConnectionsScreen(
                                         recentTcpDevices = recentTcpDevices,
                                         usbDevices = usbDevices,
                                         virtualDevices = virtualDevices,
-                                        connectionStatus = connectionStatus,
-                                        connectionProgress = connectionProgress,
-                                        transportStatus = transportStatus,
+                                        connectionState = connectionState,
+                                        restartExpected = restartExpected,
                                         onClickDisconnect = disconnectActive,
+                                        onClickConnect = { scanModel.connect() },
                                     )
 
                                 else -> NoDeviceContent()
@@ -715,22 +715,12 @@ fun ConnectionsScreen(
                                     recentTcpDevices = recentTcpDevices,
                                     usbDevices = usbDevices,
                                     virtualDevices = virtualDevices,
-<<<<<<< ours
-                                    connectionStatus = ConnectionStatus.CONNECTING,
-                                    connectionProgress = radio.progress,
-                                    transportStatus = radio.transportStatus,
+                                    connectionState =
+                                    radio.connectionState ?: ConnectionState.Connecting(attempt = 1),
+                                    restartExpected = false,
+                                    progress = radio.progress,
                                     onClickDisconnect = { radios.onDisconnect(slotId) },
-||||||| base
-                                    connectionStatus = connectionStatus,
-                                    connectionProgress = connectionProgress,
-                                    transportStatus = transportStatus,
-                                    onClickDisconnect = { scanModel.disconnect() },
-=======
-                                    connectionState = connectionState,
-                                    restartExpected = restartExpected,
-                                    onClickDisconnect = { scanModel.disconnect() },
-                                    onClickConnect = { scanModel.connect() },
->>>>>>> up
+                                    onClickConnect = { radios.onConnect(slotId) },
                                 )
                             }
                         } else {
@@ -1225,6 +1215,7 @@ private fun ConnectingDeviceContent(
     restartExpected: Boolean,
     onClickDisconnect: () -> Unit,
     onClickConnect: () -> Unit,
+    progress: String? = null,
 ) {
     val selectedEntry =
         bleDevices.find { it.fullAddress == selectedDevice }
@@ -1246,6 +1237,7 @@ private fun ConnectingDeviceContent(
         isBluetooth = DeviceType.fromAddress(selectedDevice) == DeviceType.BLE,
         onClickDisconnect = onClickDisconnect,
         onClickConnect = onClickConnect,
+        progress = progress,
     )
 }
 
