@@ -42,7 +42,6 @@ class BackgroundPacket(val myNodeNum: Int, val packet: org.meshtastic.proto.Mesh
 @Suppress("TooManyFunctions")
 @OptIn(ExperimentalUuidApi::class)
 class BackgroundRadioLink(
-    private val address: String,
     /** Gets every frame first (the bridge of this device). */
     private val onFrame: (ByteArray) -> Unit = {},
 ) : PooledRadioListener {

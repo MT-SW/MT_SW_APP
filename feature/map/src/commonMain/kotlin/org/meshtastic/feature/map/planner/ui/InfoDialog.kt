@@ -193,6 +193,7 @@ fun PlannerInfoButton(topic: PlannerInfoTopic, modifier: Modifier = Modifier) {
 
 /** Scrollable dialog with the long explanation of [topic]. */
 @Composable
+@Suppress("ModifierMissing")
 fun PlannerInfoDialog(topic: PlannerInfoTopic, onDismiss: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     InfoWindow(title = stringResource(topic.titleRes()), onDismiss = onDismiss) {

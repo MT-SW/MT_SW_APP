@@ -36,6 +36,7 @@ import org.meshtastic.sdk.TransportIdentity
 import org.meshtastic.sdk.transport.websocket.WebSocketTransport
 
 /** Address admission and prefix dispatch for every platform's [RadioLinks]. */
+@Suppress("TooManyFunctions")
 abstract class BaseRadioLinks(
     private val bluetoothRepository: BluetoothRepository,
     protected val pipeline: RadioSessionPipeline,

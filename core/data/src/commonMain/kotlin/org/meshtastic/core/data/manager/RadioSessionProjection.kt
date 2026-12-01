@@ -194,6 +194,7 @@ class RadioSessionProjection(
      * and packets on ports it does not know, which includes the private ports of MT_SW_FIRMWARE (OnDemand, Sniffer):
      * those are logged from here. The signal of every packet heard over the air is taken here too.
      */
+    @Suppress("ReturnCount")
     fun onRawFrame(address: String, payload: ByteArray) {
         val session = radioInterfaceService.activeSession.value ?: return
         if (session.address != address) return

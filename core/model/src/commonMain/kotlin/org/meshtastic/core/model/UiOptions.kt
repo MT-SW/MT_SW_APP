@@ -300,16 +300,16 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** Colour of the active icon: green (0) or the colour of the theme / grey (1). */
         const val PRESENCE_COLOR = "presence.color"
 
-        /**
-         * Ask a node for its status by itself when its conversation is opened (1) or only listen to its broadcasts and
-         * ask by hand in the on-demand diagnostics (0, the default), even when this app is MT_SW_FIRMWARE v3 itself.
-         */
         /** How the lists read from a remote device look in the remote lists window. */
         const val REMOTE_LISTS_VIEW = "remoteLists.view"
         const val REMOTE_LISTS_VIEW_TILES = 0
         const val REMOTE_LISTS_VIEW_COMPACT = 1
         const val REMOTE_LISTS_VIEW_OFF = 2
 
+        /**
+         * Ask a node for its status by itself when its conversation is opened (1) or only listen to its broadcasts and
+         * ask by hand in the on-demand diagnostics (0, the default), even when this app is MT_SW_FIRMWARE v3 itself.
+         */
         const val PRESENCE_ASK = "presence.ask"
 
         /** The send button buzzes while it is held. */

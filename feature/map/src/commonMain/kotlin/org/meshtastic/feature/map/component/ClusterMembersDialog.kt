@@ -48,6 +48,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
  * Renders nothing when [members] is empty, so callers can hand it state directly without a guard.
  */
 @Composable
+@Suppress("ModifierMissing")
 fun ClusterMembersDialog(
     members: List<ClusterMemberEntry>,
     onMemberClick: (Int) -> Unit,

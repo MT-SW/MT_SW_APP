@@ -112,6 +112,7 @@ fun Modifier.desktopScrollbar(state: LazyGridState): Modifier = if (isDesktopPla
  * MT_SW: how far past the right edge of the content the bar may sit. A window with its own side margin sets this, so
  * the bar goes into that margin, close to the edge of the window and clear of the content.
  */
+@Suppress("CompositionLocalAllowlist")
 internal val LocalScrollbarOutset = compositionLocalOf { 0.dp }
 
 /**
@@ -153,6 +154,7 @@ private fun Modifier.pullBack(by: Dp): Modifier = layout { measurable, constrain
  * whose height follows its width (a picture) cannot make the layout jump back and forth.
  */
 @Composable
+@Suppress("UnnecessaryLaunchedEffect")
 private fun Modifier.barGutter(key: Any, width: Dp, canScroll: () -> Boolean): Modifier {
     var needed by remember(key) { mutableStateOf(false) }
     val scrollable by remember(key) { derivedStateOf(canScroll) }

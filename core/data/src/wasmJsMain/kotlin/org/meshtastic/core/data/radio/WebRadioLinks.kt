@@ -60,7 +60,6 @@ class WebRadioLinks(
     // No bundled capture asset ships on web.
     override val isReplayTransportAvailable: Boolean = false
 
-    /** The granted device is resolved on the first attempt and reused after it. */
     /** The browser keeps one tab's connection, so Bluetooth and serial are not shared with a background collector. */
     override fun openBle(address: String, scope: CoroutineScope): RadioLink {
         val device = address.drop(1)

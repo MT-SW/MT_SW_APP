@@ -115,6 +115,7 @@ fun interface GattCacheRefresh {
 }
 
 /** One selected radio's SDK client, which owns reconnecting, and the app sessions it feeds through a host. */
+@Suppress("TooManyFunctions")
 internal class SdkRadioLink(
     override val client: RadioClient,
     private val pipeline: RadioSessionPipeline,

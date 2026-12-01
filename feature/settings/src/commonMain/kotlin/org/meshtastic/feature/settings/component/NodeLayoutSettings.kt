@@ -97,7 +97,7 @@ import org.meshtastic.sdk.ConnectionState
 
 /** Node layout density picker and compact field toggles for the Settings screen. */
 @Composable
-@Suppress("LongParameterList", "LongMethod")
+@Suppress("LongParameterList", "LongMethod", "ComposableParamOrder")
 fun NodeLayoutSettings(
     state: NodeListSettingsState,
     onDensityChange: (NodeListDensity) -> Unit,

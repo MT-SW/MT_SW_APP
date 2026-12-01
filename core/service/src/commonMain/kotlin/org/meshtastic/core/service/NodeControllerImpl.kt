@@ -45,6 +45,7 @@ internal class NodeControllerImpl(
     private val scope: CoroutineScope,
 ) : NodeController {
 
+    @Suppress("ReturnCount")
     override suspend fun setFavorite(nodeNum: Int, favorite: Boolean, destNum: Int?): Boolean {
         val myNum = nodeManager.myNodeNum.value ?: return false
         val target = destNum ?: myNum
@@ -82,6 +83,7 @@ internal class NodeControllerImpl(
         return delivered
     }
 
+    @Suppress("ReturnCount")
     override suspend fun setIgnored(nodeNum: Int, ignored: Boolean, destNum: Int?): Boolean {
         val myNum = nodeManager.myNodeNum.value ?: return false
         val target = destNum ?: myNum

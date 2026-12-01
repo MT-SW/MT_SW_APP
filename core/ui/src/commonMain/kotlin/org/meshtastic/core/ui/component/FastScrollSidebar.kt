@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("TooManyFunctions")
+
 package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.ScrollState
@@ -433,6 +435,7 @@ internal fun Modifier.lazyGridBar(state: LazyGridState, text: Color): Modifier =
     }
 
 /** Null when the grid fits (nothing to scroll) or has not been laid out yet. */
+@Suppress("ReturnCount", "MagicNumber")
 private fun gridScrollMetrics(state: LazyGridState): LazyScrollMetrics? {
     if (!state.canScrollForward && !state.canScrollBackward) return null
     val info = state.layoutInfo
@@ -463,6 +466,7 @@ private suspend fun AwaitPointerEventScope.dragBar(down: PointerInputChange, onD
 }
 
 /** MT_SW: the groove and the thumb in the strip on the right, kept off the top and bottom like the stand-alone bar. */
+@Suppress("MagicNumber")
 private fun DrawScope.drawBar(color: Color, scrollFraction: Float, thumbFraction: Float) {
     val width = BAR_WIDTH_DP.dp.toPx()
     // A low window cannot give up the full margin at both ends.

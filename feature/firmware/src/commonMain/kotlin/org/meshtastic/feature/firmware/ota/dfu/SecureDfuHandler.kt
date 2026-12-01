@@ -67,7 +67,6 @@ import org.meshtastic.feature.firmware.ota.DfuSessionTimings
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateException
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateTimings
 import org.meshtastic.feature.firmware.ota.ThroughputTracker
-import org.meshtastic.feature.firmware.ota.calculateMacPlusOne
 import org.meshtastic.feature.firmware.ota.downloadWithProgress
 import org.meshtastic.feature.firmware.ota.formatTransferProgress
 import org.meshtastic.feature.firmware.ota.isUpdateTarget
@@ -810,7 +809,6 @@ class SecureDfuHandler(
      * SoftDevice and bootloader. It copies both images into place before it advertises again, which takes minutes.
      */
     private suspend fun awaitBootloaderAfterSwap(target: String): Boolean {
-        val targetAddresses = setOf(target, calculateMacPlusOne(target))
         val deadline = TimeSource.Monotonic.markNow() + sessionTimings.bootloaderSwapTimeout
         delay(sessionTimings.bootloaderSwapFirstScanDelay)
         while (deadline.hasNotPassedNow()) {

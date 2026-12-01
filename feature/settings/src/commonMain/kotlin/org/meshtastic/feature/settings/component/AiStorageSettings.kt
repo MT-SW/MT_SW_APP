@@ -283,6 +283,7 @@ internal fun AiStorageRow() {
  * later in the MT_SW features. Everything is moved at the next start (nothing is copied while the app runs).
  */
 @Composable
+@Suppress("ModifierMissing")
 fun StorageFolderFirstRunDialog() {
     val store = koinInject<AiModelStore>()
     val scope = rememberCoroutineScope()

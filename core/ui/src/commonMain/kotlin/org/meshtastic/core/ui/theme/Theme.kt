@@ -356,9 +356,7 @@ fun AppTheme(
     monochrome: Boolean = false,
     /** Strength of the app's own palette in percent (not the wallpaper colours); 100 changes nothing. */
     saturation: Int = 100,
-    content:
-    @Composable()
-    () -> Unit,
+    content: @Composable () -> Unit,
 ) {
     val dynamicScheme = if (!monochrome && dynamicColor) dynamicColorScheme(darkTheme) else null
     val baseScheme =

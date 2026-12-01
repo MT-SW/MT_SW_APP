@@ -46,6 +46,7 @@ import org.meshtastic.feature.messaging.translation.StoredChat
 
 /** The list of saved assistant conversations: tap one to continue it, or delete it. */
 @Composable
+@Suppress("ModifierMissing")
 fun AssistantHistoryDialog(
     chats: List<StoredChat>,
     onOpen: (StoredChat) -> Unit,

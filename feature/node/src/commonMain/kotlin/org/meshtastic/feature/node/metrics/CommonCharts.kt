@@ -193,6 +193,7 @@ fun Legend(
 
 /** Displays a dialog with information about the legend items. */
 @Composable
+@Suppress("ModifierMissing")
 fun LegendInfoDialog(
     infoData: List<InfoDialogData>,
     onDismiss: () -> Unit,

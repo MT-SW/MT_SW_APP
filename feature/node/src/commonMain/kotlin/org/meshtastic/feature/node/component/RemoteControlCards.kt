@@ -54,6 +54,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -586,7 +587,7 @@ internal fun RemoteNodeManagementPanel(
     val listColor = if (listType == RemoteListType.FAVORITE) gold else purple
 
     // MT_SW: counts the changes sent, so the lists read from the device are read again after them.
-    var changes by remember { mutableStateOf(0) }
+    var changes by remember { mutableIntStateOf(0) }
 
     fun send(add: Boolean) {
         changes++

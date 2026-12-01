@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -132,6 +133,7 @@ private val ReadList.icon: ImageVector
  * one list on the remote device.
  */
 @Composable
+@Suppress("UnnecessaryLaunchedEffect")
 internal fun RemoteListsReadSection(
     destNum: Int,
     nodeDb: Map<Int, Node>,
@@ -151,7 +153,7 @@ internal fun RemoteListsReadSection(
             .collectAsState(RemoteNodeListsState())
     val supported by remember(destNum) { radio.gpioAdminSupportedFlow(destNum) }.collectAsState(false)
     var requestedAt by remember(destNum) { mutableStateOf<Long?>(null) }
-    var ownChanges by remember(destNum) { mutableStateOf(0) }
+    var ownChanges by remember(destNum) { mutableIntStateOf(0) }
     var shownList by remember { mutableStateOf(ReadList.FAVORITES) }
     val marked = remember(destNum) { mutableStateListOf<Pair<ReadList, Int>>() }
 
@@ -304,6 +306,7 @@ internal fun RemoteListsReadSection(
 
 /** A see-through tile in the colour of its list, with the number of nodes on it. */
 @Composable
+@Suppress("ModifierWithoutDefault")
 private fun CountTile(list: ReadList, count: Int, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val color = list.color()
     Surface(

@@ -208,6 +208,7 @@ fun ModalBottomSheet(
  * content, or a tap on a button, never closes the window.
  */
 @Composable
+@Suppress("LongMethod")
 private fun Modifier.windowSwipeDownToClose(onClose: () -> Unit): Modifier {
     val threshold = with(LocalDensity.current) { SWIPE_CLOSE_DP.dp.toPx() }
     val close = rememberUpdatedState(onClose)

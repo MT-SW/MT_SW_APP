@@ -23,7 +23,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -42,7 +41,6 @@ import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.database.DatabaseManager
 import org.meshtastic.core.database.entity.MeshLog
-import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.DeviceBadge
 import org.meshtastic.core.repository.DeviceHistoryRecorder
@@ -79,7 +77,6 @@ class BackgroundRadioCollector(
     private val bridge: RadioBridgeMonitor,
     private val senderMutePrefs: SenderMutePrefs,
     private val messageFilter: MessageFilter,
-    private val dispatchers: CoroutineDispatchers,
     private val historyRecorder: DeviceHistoryRecorder,
 ) : RadioBackgroundMonitor {
     override val connectedAddresses: StateFlow<Set<String>> = pool.connectedAddresses
@@ -267,7 +264,7 @@ class BackgroundRadioCollector(
 
     /** One connection: until the device goes away or this is cancelled. */
     private suspend fun collectOnce(address: String) {
-        val link = BackgroundRadioLink(address) { bytes -> bridge.onDeviceFrame(address, bytes.toByteString()) }
+        val link = BackgroundRadioLink { bytes -> bridge.onDeviceFrame(address, bytes.toByteString()) }
         link.attach { bytes -> pool.sendFromBackground(address, bytes) }
         pool.awaitReopenGap(address)
         pool.attachBackground(address, link)

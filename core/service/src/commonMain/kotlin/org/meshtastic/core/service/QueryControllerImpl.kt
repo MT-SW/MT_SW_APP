@@ -58,7 +58,7 @@ import org.meshtastic.proto.Position as ProtoPosition
  * the client draws with `nextPacketId()`, and settle on the reply or routing error. The session's outbound packet log
  * records every request as written.
  */
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions")
 internal class QueryControllerImpl(
     private val radio: RadioInterfaceService,
     private val connectionStateProvider: ConnectionStateProvider,

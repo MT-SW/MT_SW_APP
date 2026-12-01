@@ -86,7 +86,6 @@ import org.meshtastic.proto.broadcast_smart_minimum_distance
 import org.meshtastic.proto.broadcast_smart_minimum_interval_secs
 import org.meshtastic.proto.gps_en_gpio
 import org.meshtastic.proto.gps_update_interval
-import org.meshtastic.proto.position_broadcast_secs
 import org.meshtastic.proto.rx_gpio
 import org.meshtastic.proto.tx_gpio
 

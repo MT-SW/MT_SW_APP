@@ -38,6 +38,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okio.ByteString.Companion.toByteString
 import org.koin.core.annotation.Single
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.RadioTransportSource
 import org.meshtastic.core.repository.SharedForegroundTransport
@@ -189,7 +190,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
             front.frames.trySend(frame)
             synchronized(lock) { frameTaps.values.toList() }
                 .forEach { tap ->
-                    runCatching { tap(entry.address, payload) }
+                    safeCatching { tap(entry.address, payload) }
                         .onFailure { Logger.w(it) { "A frame tap could not take a frame" } }
                 }
         }
@@ -243,7 +244,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         } else {
             poolScope.launch {
                 // A failed attempt has already been reported to the listener by drop().
-                runCatching { open(entry) }
+                safeCatching { open(entry) }
             }
         }
         return true
@@ -260,6 +261,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     }
 
     /** Queues the bare protobuf [bytes] on the connection of [address]; false when it is not connected. */
+    @Suppress("ReturnCount")
     fun send(address: String, bytes: ByteArray): Boolean {
         val entry = synchronized(lock) { entries[address]?.takeIf { it.connected } } ?: return false
         if (bytes.size > WireFraming.MAX_PAYLOAD_SIZE) return false
