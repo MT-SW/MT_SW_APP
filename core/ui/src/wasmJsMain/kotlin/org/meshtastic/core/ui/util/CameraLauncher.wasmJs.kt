@@ -18,20 +18,7 @@
 
 package org.meshtastic.core.ui.util
 
-import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 
 @Composable
-<<<<<<< ours
 actual fun rememberCameraLauncher(onPhotoTaken: (bytes: ByteArray, mimeType: String) -> Unit): (() -> Unit)? = null
-||||||| base
-@Suppress("UNUSED_PARAMETER")
-actual fun BoxScope.ListScrollbar(state: LazyListState, modifier: Modifier) = Unit
-=======
-@Suppress("UNUSED_PARAMETER")
-actual fun BoxScope.ListScrollbar(state: LazyListState, modifier: Modifier) = Unit
-
-@Composable
-@Suppress("UNUSED_PARAMETER")
-actual fun BoxScope.ListScrollbar(state: ScrollState, modifier: Modifier) = Unit
->>>>>>> up

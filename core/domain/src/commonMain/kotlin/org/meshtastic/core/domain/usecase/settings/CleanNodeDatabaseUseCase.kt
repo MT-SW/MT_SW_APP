@@ -87,26 +87,16 @@ open class CleanNodeDatabaseUseCase(
         if (nodeNums.isEmpty()) return
 
         nodeRepository.deleteNodes(nodeNums)
-<<<<<<< ours
         // The radio has to be told too, otherwise every node comes back from its own database on the next connect.
         // Run to the end even if the screen is closed meanwhile, and pace the commands: a Bluetooth link only accepts
         // a few queued writes at a time, so a burst of hundreds of removals would otherwise be mostly dropped.
         if (radioController.connectionState.value != ConnectionState.Connected) return
         withContext(NonCancellable) {
             for (nodeNum in nodeNums) {
-                val packetId = radioController.generatePacketId()
-                radioController.removeByNodenum(packetId, nodeNum)
+                radioController.removeByNodenum(nodeNum)
                 delay(REMOVE_PACING)
             }
         }
-||||||| base
-        for (nodeNum in nodeNums) {
-            val packetId = radioController.generatePacketId()
-            radioController.removeByNodenum(packetId, nodeNum)
-        }
-=======
-        for (nodeNum in nodeNums) radioController.removeByNodenum(nodeNum)
->>>>>>> up
     }
 
     private companion object {

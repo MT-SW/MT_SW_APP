@@ -809,18 +809,9 @@ class SecureDfuHandler(
      * SoftDevice and bootloader. It copies both images into place before it advertises again, which takes minutes.
      */
     private suspend fun awaitBootloaderAfterSwap(target: String): Boolean {
-<<<<<<< ours
-        val deadline = TimeSource.Monotonic.markNow() + BOOTLOADER_SWAP_TIMEOUT
-        delay(BOOTLOADER_SWAP_FIRST_SCAN_DELAY)
-||||||| base
-        val targetAddresses = setOf(target, calculateMacPlusOne(target))
-        val deadline = TimeSource.Monotonic.markNow() + BOOTLOADER_SWAP_TIMEOUT
-        delay(BOOTLOADER_SWAP_FIRST_SCAN_DELAY)
-=======
         val targetAddresses = setOf(target, calculateMacPlusOne(target))
         val deadline = TimeSource.Monotonic.markNow() + sessionTimings.bootloaderSwapTimeout
         delay(sessionTimings.bootloaderSwapFirstScanDelay)
->>>>>>> up
         while (deadline.hasNotPassedNow()) {
             val hit =
                 scanForBleDeviceTolerant(

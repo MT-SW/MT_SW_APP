@@ -88,19 +88,13 @@ class NodeDetailViewModelTest {
         savedStateHandle = SavedStateHandle(if (nodeId != null) mapOf("destNum" to nodeId) else emptyMap()),
         nodeManagementActions = nodeManagementActions,
         nodeRequestActions = nodeRequestActions,
-<<<<<<< ours
         queryController = queryController,
         radioController = FakeRadioController(),
-||||||| base
-        queryController = queryController,
-=======
->>>>>>> up
         getNodeDetailsUseCase = getNodeDetailsUseCase,
         packetRepository = packetRepository,
         ensureRemoteAdminSession = ensureRemoteAdminSession,
         observeRemoteAdminSessionStatus = observeRemoteAdminSessionStatus,
         snackbarManager = snackbarManager,
-<<<<<<< ours
         radioConfigRepository = FakeRadioConfigRepository(),
         locationService =
         object : LocationService {
@@ -108,10 +102,6 @@ class NodeDetailViewModelTest {
         },
         nakWatcher = testNakWatcher(),
         remoteAdminKnown = testRemoteAdminKnownPrefs(),
-||||||| base
-        nakWatcher = testNakWatcher(),
-=======
->>>>>>> up
         resolveUiText = resolveNodeDetailUiTextForTest,
     )
 

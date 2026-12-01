@@ -956,14 +956,10 @@ connected_device
 connected_sleeping
 connecting
 ### CONNECTION ###
-<<<<<<< ours
 connection_center_intro
 connection_center_summary
 connection_center_title
-||||||| base
-=======
 connection_failed
->>>>>>> up
 connection_failure_bluetooth_or_location_unavailable
 connection_failure_bluetooth_unavailable
 connection_failure_connect_failed
@@ -976,7 +972,6 @@ connection_failure_unknown
 connection_phase_connecting
 connection_phase_handshake_config
 connection_phase_handshake_nodes
-<<<<<<< ours
 connection_phase_pairing
 connection_phase_subscribing
 connection_progress_channels
@@ -986,11 +981,6 @@ connection_progress_loading_nodes
 connection_progress_module_config
 connection_progress_nodes
 connection_progress_requesting_config
-||||||| base
-connection_phase_pairing
-connection_phase_subscribing
-=======
->>>>>>> up
 connection_retry_in
 connection_retry_now
 connection_status

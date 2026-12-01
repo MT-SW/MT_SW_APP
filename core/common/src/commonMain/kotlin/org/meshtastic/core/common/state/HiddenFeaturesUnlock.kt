@@ -34,19 +34,9 @@ interface HiddenFeaturesStore {
 }
 
 /**
-<<<<<<< ours
  * Process-scoped easter-egg unlock (tapping the app version row in Settings five times). A normal unlock re-locks on
  * the next launch, like the web flasher's konami code. Gates the firmware-excluded module configuration screens and the
  * nightly firmware preview channel.
-||||||| base
- * Process-scoped easter-egg unlock (tapping the app version row in Settings five times). Deliberately not persisted —
- * like the web flasher's konami code, it re-locks on the next launch. Gates the firmware-excluded module configuration
- * screens and the nightly firmware preview channel.
-=======
- * Process-scoped easter-egg unlock (tapping the app version row in Settings five times). Deliberately not persisted —
- * like the web flasher's konami code, it re-locks on the next launch. Gates the firmware-excluded module configuration
- * screens, custom numeric duration entry in radio/module settings, and Demo Mode in Android release builds.
->>>>>>> up
  */
 @Single
 class HiddenFeaturesUnlock(private val store: HiddenFeaturesStore? = null, scope: ServiceScope? = null) {

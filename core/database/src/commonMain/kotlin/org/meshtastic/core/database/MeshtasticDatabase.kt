@@ -161,23 +161,14 @@ import org.meshtastic.core.database.entity.TracerouteNodePositionEntity
         // 63 -> 64 is the manual MIGRATION_63_64 (log index added in place), applied via configureCommon().
         AutoMigration(from = 64, to = 65),
         AutoMigration(from = 65, to = 66),
-<<<<<<< ours
         // 66 -> 67, 67 -> 68 and 68 -> 69 are the manual MIGRATION_66_67, MIGRATION_67_68 and MIGRATION_68_69 (the
         // fork's own, guarded), applied via configureCommon().
         // 69 -> 70 adds the signal-survey tables that upstream added in its own 69 (the fork already used 69).
         AutoMigration(from = 69, to = 70),
-||||||| base
-        AutoMigration(from = 66, to = 67),
-        // 67 -> 68 is the manual MIGRATION_67_68 (log indexes added in place), applied via configureCommon().
-        AutoMigration(from = 68, to = 69),
-=======
-        AutoMigration(from = 66, to = 67),
-        // 67 -> 68 is the manual MIGRATION_67_68 (log indexes added in place), applied via configureCommon().
-        AutoMigration(from = 68, to = 69),
-        AutoMigration(from = 69, to = 70, spec = AutoMigration69to70::class),
->>>>>>> up
+        // 70 -> 71 drops the my_node columns nothing reads (upstream did it as its own 70).
+        AutoMigration(from = 70, to = 71, spec = AutoMigration70to71::class),
     ],
-    version = 70,
+    version = 71,
     exportSchema = true,
 )
 @androidx.room3.ConstructedBy(MeshtasticDatabaseConstructor::class)
@@ -420,4 +411,4 @@ object AutoMigration42to43 : AutoMigrationSpec
 @DeleteColumn(tableName = "my_node", columnName = "currentPacketId")
 @DeleteColumn(tableName = "my_node", columnName = "messageTimeoutMsec")
 @DeleteColumn(tableName = "my_node", columnName = "maxChannels")
-object AutoMigration69to70 : AutoMigrationSpec
+object AutoMigration70to71 : AutoMigrationSpec

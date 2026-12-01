@@ -72,32 +72,13 @@ class TelemetryPacketHandlerImpl(
 
         // Device metrics and lastHeard arrive with the SDK's node update that follows this packet.
         val transform: (Node) -> Node = { node ->
-<<<<<<< ours
             // Stamped with our clock: a node whose clock runs behind must not look older than its previous report.
             val nextNode = node.withTelemetry(telemetry, nowSeconds.toInt())
             val telemetryTime = if (telemetry.time != 0) telemetry.time else nextNode.lastHeard
             val newLastHeard = clampTimestampToNow(maxOf(nextNode.lastHeard, telemetryTime))
             nextNode.copy(lastHeard = newLastHeard)
-||||||| base
-            var nextNode = node
-            telemetry.device_metrics?.let { nextNode = nextNode.copy(deviceMetrics = it) }
-            telemetry.environment_metrics?.let { nextNode = nextNode.copy(environmentMetrics = it) }
-            telemetry.power_metrics?.let { nextNode = nextNode.copy(powerMetrics = it) }
-            telemetry.air_quality_metrics?.let { nextNode = nextNode.copy(airQualityMetrics = it) }
-            telemetry.soil_water_metrics?.let { nextNode = nextNode.copy(soilWaterMetrics = it) }
-            val telemetryTime = if (telemetry.time != 0) telemetry.time else nextNode.lastHeard
-            val newLastHeard = clampTimestampToNow(maxOf(nextNode.lastHeard, telemetryTime))
-            nextNode.copy(lastHeard = newLastHeard)
-=======
-            var nextNode = node
-            telemetry.environment_metrics?.let { nextNode = nextNode.copy(environmentMetrics = it) }
-            telemetry.power_metrics?.let { nextNode = nextNode.copy(powerMetrics = it) }
-            telemetry.air_quality_metrics?.let { nextNode = nextNode.copy(airQualityMetrics = it) }
-            telemetry.soil_water_metrics?.let { nextNode = nextNode.copy(soilWaterMetrics = it) }
-            nextNode
->>>>>>> up
         }
-        if (telemetry.hasNodeMetrics()) nodeManager.updateNodeForSession(fromNum, session, transform = transform)
+        if (telemetry.hasNodeMetrics() || telemetry.device_metrics != null) nodeManager.updateNodeForSession(fromNum, session, transform = transform)
 
         // Network Health's history charts now read directly from MeshLog (already logs every telemetry packet,
         // unthrottled, matching what the standard per-node metrics screens show) instead of a separate insert

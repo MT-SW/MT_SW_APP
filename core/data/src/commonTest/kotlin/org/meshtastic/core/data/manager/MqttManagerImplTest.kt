@@ -166,13 +166,8 @@ class MqttManagerImplTest {
     private class FakeMqttRepository(override val proxyMessageFlow: Flow<MqttClientProxyMessage>) : MQTTRepository {
         override val connectionState = MutableStateFlow<ConnectionState>(ConnectionState.Disconnected.Idle)
         override val subscriptionRefusal = MutableStateFlow<MqttException.SubscriptionRefused?>(null)
-<<<<<<< ours
 
         override fun proxyMessageFlow(subscribeAllChannels: Boolean): Flow<MqttClientProxyMessage> = emptyFlow()
-||||||| base
-        override val proxyMessageFlow: Flow<MqttClientProxyMessage> = emptyFlow()
-=======
->>>>>>> up
 
         override fun disconnect() {}
 

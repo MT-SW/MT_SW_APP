@@ -79,14 +79,7 @@ class CoroutineScopeConstructionTest {
             "core/takserver/jvmAndroidMain/TAKClientConnection.kt",
             "desktopApp/main/DesktopLogging.kt",
             "desktopApp/main/DesktopPreferencesDataSource.kt",
-<<<<<<< ours
             "desktopApp/main/NoopStubs.kt",
-||||||| base
-            "desktopApp/main/NoopStubs.kt",
-            "feature/coverage/commonMain/MapterhornElevation.kt",
-=======
-            "feature/coverage/commonMain/MapterhornElevation.kt",
->>>>>>> up
             "feature/discovery/commonMain/DiscoveryScanEngine.kt",
             "feature/docs/commonMain/ChirpySessionHolder.kt",
             "feature/firmware/commonMain/BleOtaTransport.kt",

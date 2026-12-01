@@ -86,14 +86,8 @@ class NodeListViewModel(
     private val radioConfigRepository: RadioConfigRepository,
     connectionStateProvider: ConnectionStateProvider,
     private val adminController: AdminController,
-<<<<<<< ours
     private val messagingController: MessagingController,
     private val radioInterfaceService: RadioInterfaceService,
-||||||| base
-    private val radioInterfaceService: RadioInterfaceService,
-=======
-    radioInterfaceService: RadioInterfaceService,
->>>>>>> up
     private val deviceHardwareRepository: DeviceHardwareRepository,
     private val meshLogRepository: MeshLogRepository,
     val nodeManagementActions: NodeManagementActions,

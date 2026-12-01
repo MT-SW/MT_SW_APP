@@ -168,7 +168,6 @@ class CommonNodeRequestActions(
         analytics.trackAction("traceroute_request")
         showFeedback(UiText.Resource(Res.string.requesting_from, Res.string.traceroute, longName))
     }
-<<<<<<< ours
 
     override suspend fun requestOnDemand(destNum: Int, longName: String, requestType: OnDemandType) = runRequest {
         Logger.i { "Requesting OnDemand ($requestType) for '$destNum'" }
@@ -176,11 +175,8 @@ class CommonNodeRequestActions(
         analytics.trackAction("on_demand_request", mapOf("request_type" to requestType.name))
         showFeedback(UiText.Resource(Res.string.requesting_from, Res.string.on_demand_node_stats, longName))
     }
-||||||| base
-=======
 
     override suspend fun refreshMetadata(destNum: Int, longName: String) = runRequest {
         watch(radioController.refreshMetadata(destNum), Res.string.request_metadata, longName)
     }
->>>>>>> up
 }

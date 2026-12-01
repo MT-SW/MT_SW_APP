@@ -188,16 +188,8 @@ fun DeviceListItem(
                     Rssi(rssi = displayedRssi, label = rssiLabel.orEmpty())
                 }
 
-<<<<<<< ours
-                if (connectionState is ConnectionState.Connecting) {
-                    ProgressSpinner(size = 32.dp)
-||||||| base
-                if (connectionState is ConnectionState.Connecting) {
-                    CircularWavyProgressIndicator(modifier = Modifier.size(32.dp))
-=======
                 if (connectionState.isInProgress) {
-                    CircularWavyProgressIndicator(modifier = Modifier.size(32.dp))
->>>>>>> up
+                    ProgressSpinner(size = 32.dp)
                 } else {
                     RadioButton(selected = connectionState is ConnectionState.Connected, onClick = null)
                 }

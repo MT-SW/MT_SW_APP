@@ -111,14 +111,8 @@ data class NodeDetailUiState(
     val availableLogs: Set<LogsType> = emptySet(),
     val lastTracerouteTime: Long? = null,
     val lastRequestNeighborsTime: Long? = null,
-<<<<<<< ours
     val relayNodeName: String? = null,
-    val sessionStatus: SessionStatus = SessionStatus.NoSession,
-||||||| base
-    val sessionStatus: SessionStatus = SessionStatus.NoSession,
-=======
     val sessionStatus: AdminSessionStatus = AdminSessionStatus.NoSession,
->>>>>>> up
     val isEnsuringSession: Boolean = false,
     /** The device was once confirmed as the user's own through remote management (kept for good). */
     val remoteAdminKnown: Boolean = false,
@@ -149,29 +143,17 @@ class NodeDetailViewModel(
     savedStateHandle: SavedStateHandle,
     private val nodeManagementActions: NodeManagementActions,
     private val nodeRequestActions: NodeRequestActions,
-<<<<<<< ours
     private val queryController: QueryController,
     private val radioController: RadioController,
     private val getNodeDetailsUseCase: GetNodeDetailsUseCase,
-||||||| base
-    private val queryController: QueryController,
-    private val getNodeDetailsUseCase: GetNodeDetailsUseCase,
-=======
-    getNodeDetailsUseCase: GetNodeDetailsUseCase,
->>>>>>> up
     private val packetRepository: PacketRepository,
     private val ensureRemoteAdminSession: EnsureRemoteAdminSessionUseCase,
     observeRemoteAdminSessionStatus: ObserveRemoteAdminSessionStatusUseCase,
     private val snackbarManager: SnackbarManager,
-<<<<<<< ours
     private val radioConfigRepository: RadioConfigRepository,
     private val locationService: LocationService,
     private val nakWatcher: RequestNakWatcher,
     private val remoteAdminKnown: RemoteAdminKnownPrefs,
-||||||| base
-    private val nakWatcher: RequestNakWatcher,
-=======
->>>>>>> up
     private val resolveUiText: suspend (UiText) -> String = { it.resolve() },
 ) : ViewModel() {
 
@@ -250,7 +232,7 @@ class NodeDetailViewModel(
                         remoteAdminKnown.known.map { nodeId in it },
                     ) { state, pins, gpioSupported, known ->
                         // An active session is itself the confirmation, so it counts at once.
-                        val confirmed = known || state.sessionStatus is SessionStatus.Active
+                        val confirmed = known || state.sessionStatus is AdminSessionStatus.Active
                         state.copy(gpioPins = pins, gpioAdminSupported = gpioSupported, remoteAdminKnown = confirmed)
                     }
                 }

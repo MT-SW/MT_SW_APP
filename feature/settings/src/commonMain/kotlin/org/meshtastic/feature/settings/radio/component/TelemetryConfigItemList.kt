@@ -135,7 +135,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     )
                     HorizontalDivider()
                 }
-<<<<<<< ours
                 val items =
                     IntervalConfiguration.BROADCAST_SHORT.intervals(
                         unlocked,
@@ -143,12 +142,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value.device_update_interval.toLong(),
                     )
                 DropDownPreference(
-||||||| base
-                val items = remember { IntervalConfiguration.BROADCAST_SHORT.allowedIntervals }
-                DropDownPreference(
-=======
-                IntervalPreference(
->>>>>>> up
                     title = stringResource(Res.string.schema_telemetry_device_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_device_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_device_update_interval_description),
@@ -175,7 +168,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
-<<<<<<< ours
                 val envItems =
                     IntervalConfiguration.BROADCAST_SHORT.intervals(
                         unlocked,
@@ -183,12 +175,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value.environment_update_interval.toLong(),
                     )
                 DropDownPreference(
-||||||| base
-                val envItems = remember { IntervalConfiguration.BROADCAST_SHORT.allowedIntervals }
-                DropDownPreference(
-=======
-                IntervalPreference(
->>>>>>> up
                     title = stringResource(Res.string.schema_telemetry_environment_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_environment_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_environment_update_interval_description),
@@ -241,7 +227,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
-<<<<<<< ours
                 val airItems =
                     IntervalConfiguration.BROADCAST_SHORT.intervals(
                         unlocked,
@@ -249,12 +234,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value.air_quality_interval.toLong(),
                     )
                 DropDownPreference(
-||||||| base
-                val airItems = remember { IntervalConfiguration.BROADCAST_SHORT.allowedIntervals }
-                DropDownPreference(
-=======
-                IntervalPreference(
->>>>>>> up
                     title = stringResource(Res.string.schema_telemetry_air_quality_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_air_quality_interval),
                     summary = stringResource(Res.string.schema_telemetry_air_quality_interval_description),
@@ -296,7 +275,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                     containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
-<<<<<<< ours
                 val powerItems =
                     IntervalConfiguration.BROADCAST_SHORT.intervals(
                         unlocked,
@@ -304,12 +282,6 @@ fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                         formState.value.power_update_interval.toLong(),
                     )
                 DropDownPreference(
-||||||| base
-                val powerItems = remember { IntervalConfiguration.BROADCAST_SHORT.allowedIntervals }
-                DropDownPreference(
-=======
-                IntervalPreference(
->>>>>>> up
                     title = stringResource(Res.string.schema_telemetry_power_update_interval),
                     modifier = Modifier.settingsField(Res.string.schema_telemetry_power_update_interval),
                     summary = stringResource(Res.string.schema_telemetry_power_update_interval_description),

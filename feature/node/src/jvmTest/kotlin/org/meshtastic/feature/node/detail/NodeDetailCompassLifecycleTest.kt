@@ -198,34 +198,22 @@ class NodeDetailCompassLifecycleTest {
                     metricsState = MetricsState(),
                 ),
             )
-<<<<<<< ours
-        every { observeSessionStatus(any()) } returns flowOf(SessionStatus.NoSession)
+        every { observeSessionStatus(any()) } returns flowOf(AdminSessionStatus.NoSession)
         val queryController: QueryController = mock()
         every { queryController.gpioAdminSupportedFlow(any()) } returns flowOf(false)
         everySuspend { queryController.checkGpioVersion(any()) } returns Unit
-||||||| base
-        every { observeSessionStatus(any()) } returns flowOf(SessionStatus.NoSession)
-=======
-        every { observeSessionStatus(any()) } returns flowOf(AdminSessionStatus.NoSession)
->>>>>>> up
 
         return NodeDetailViewModel(
             savedStateHandle = SavedStateHandle(),
             nodeManagementActions = mock<NodeManagementActions>(),
             nodeRequestActions = mock<NodeRequestActions>(),
-<<<<<<< ours
             queryController = queryController,
             radioController = FakeRadioController(),
-||||||| base
-            queryController = mock<QueryController>(),
-=======
->>>>>>> up
             getNodeDetailsUseCase = getNodeDetailsUseCase,
             packetRepository = packetRepository,
             ensureRemoteAdminSession = mock<EnsureRemoteAdminSessionUseCase>(),
             observeRemoteAdminSessionStatus = observeSessionStatus,
             snackbarManager = SnackbarManager(),
-<<<<<<< ours
             radioConfigRepository = FakeRadioConfigRepository(),
             locationService =
             object : LocationService {
@@ -233,10 +221,6 @@ class NodeDetailCompassLifecycleTest {
             },
             nakWatcher = testNakWatcher(),
             remoteAdminKnown = testRemoteAdminKnownPrefs(),
-||||||| base
-            nakWatcher = testNakWatcher(),
-=======
->>>>>>> up
         )
     }
 

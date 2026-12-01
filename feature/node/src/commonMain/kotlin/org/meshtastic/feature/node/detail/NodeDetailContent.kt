@@ -39,7 +39,6 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.loading
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
-import org.meshtastic.core.ui.component.ListScrollbar
 import org.meshtastic.core.ui.component.LocalCardGroup
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ProgressSpinner
@@ -76,7 +75,6 @@ fun NodeDetailContent(
 ) {
     Crossfade(targetState = uiState.node != null, label = "NodeDetailContent", modifier = modifier) { isNodePresent ->
         if (isNodePresent && uiState.node != null) {
-<<<<<<< ours
             // The cards of the node's details follow their own look (see the look of the elements).
             CompositionLocalProvider(LocalCardGroup provides UiOptions.GROUP_DETAILS) {
                 NodeDetailList(
@@ -91,34 +89,6 @@ fun NodeDetailContent(
                     trackedInLiveUpdate = trackedInLiveUpdate,
                 )
             }
-||||||| base
-            NodeDetailList(
-                node = uiState.node,
-                ourNode = uiState.ourNode,
-                uiState = uiState,
-                listState = listState,
-                onAction = onAction,
-                onFirmwareSelect = onFirmwareSelect,
-                onSaveNotes = onSaveNotes,
-                onSaveDisplayName = onSaveDisplayName,
-                trackedInLiveUpdate = trackedInLiveUpdate,
-            )
-=======
-            Box(modifier = Modifier.fillMaxSize()) {
-                NodeDetailList(
-                    node = uiState.node,
-                    ourNode = uiState.ourNode,
-                    uiState = uiState,
-                    listState = listState,
-                    onAction = onAction,
-                    onFirmwareSelect = onFirmwareSelect,
-                    onSaveNotes = onSaveNotes,
-                    onSaveDisplayName = onSaveDisplayName,
-                    trackedInLiveUpdate = trackedInLiveUpdate,
-                )
-                ListScrollbar(listState)
-            }
->>>>>>> up
         } else {
             val loadingDescription = stringResource(Res.string.loading)
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

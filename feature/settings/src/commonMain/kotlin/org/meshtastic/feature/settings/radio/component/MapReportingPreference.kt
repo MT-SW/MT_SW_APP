@@ -59,14 +59,8 @@ import org.meshtastic.proto.publish_interval_secs
 import kotlin.math.roundToInt
 
 private const val POSITION_PRECISION_MIN = 12
-<<<<<<< ours
 private const val POSITION_PRECISION_MAX = 32
-||||||| base
-private const val POSITION_PRECISION_MAX = 15
-=======
-private const val POSITION_PRECISION_MAX = 15
-private const val PUBLISH_INTERVAL_DEFAULT_SECS = 3600
->>>>>>> up
+private const val PUBLISH_INTERVAL_DEFAULT_SECS = 300
 
 @Suppress("LongMethod")
 @Composable
@@ -77,13 +71,7 @@ fun MapReportingPreference(
     onShouldReportLocationChanged: (Boolean) -> Unit = {},
     positionPrecision: Int = 14,
     onPositionPrecisionChanged: (Int) -> Unit = {},
-<<<<<<< ours
-    publishIntervalSecs: Int = 300,
-||||||| base
-    publishIntervalSecs: Int = 3600,
-=======
     publishIntervalSecs: Int = PUBLISH_INTERVAL_DEFAULT_SECS,
->>>>>>> up
     onPublishIntervalSecsChanged: (Int) -> Unit = {},
     enabled: Boolean,
 ) {

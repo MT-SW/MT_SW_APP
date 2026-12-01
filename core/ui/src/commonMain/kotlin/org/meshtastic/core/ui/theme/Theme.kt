@@ -353,20 +353,12 @@ val unspecified_scheme = ColorFamily(Color.Unspecified, Color.Unspecified, Color
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
-<<<<<<< ours
     monochrome: Boolean = false,
     /** Strength of the app's own palette in percent (not the wallpaper colours); 100 changes nothing. */
     saturation: Int = 100,
     content:
     @Composable()
     () -> Unit,
-||||||| base
-    content:
-    @Composable()
-    () -> Unit,
-=======
-    content: @Composable () -> Unit,
->>>>>>> up
 ) {
     val dynamicScheme = if (!monochrome && dynamicColor) dynamicColorScheme(darkTheme) else null
     val baseScheme =

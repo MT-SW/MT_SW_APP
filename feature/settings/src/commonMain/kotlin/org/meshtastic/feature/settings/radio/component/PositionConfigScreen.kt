@@ -173,7 +173,6 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
             )
         fieldItem(cards.removeFirst()) {
             TitledCard(title = stringResource(Res.string.position_packet)) {
-<<<<<<< ours
                 val unlocked by koinInject<HiddenFeaturesUnlock>().unlocked.collectAsStateWithLifecycle()
                 val items =
                     IntervalConfiguration.POSITION_BROADCAST.intervals(
@@ -182,12 +181,6 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                         formState.value.position_broadcast_secs.toLong(),
                     )
                 DropDownPreference(
-||||||| base
-                val items = remember { IntervalConfiguration.POSITION_BROADCAST.allowedIntervals }
-                DropDownPreference(
-=======
-                IntervalPreference(
->>>>>>> up
                     title = stringResource(Res.string.schema_position_position_broadcast_secs),
                     modifier = Modifier.settingsField(Res.string.schema_position_position_broadcast_secs),
                     summary = stringResource(Res.string.schema_position_position_broadcast_secs_description),

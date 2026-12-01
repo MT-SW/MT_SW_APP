@@ -995,14 +995,10 @@
     <string name="connected_sleeping">Connected to radio, but it is sleeping</string>
     <string name="connecting">Connecting</string>
     <!-- CONNECTION -->
-<<<<<<< ours
     <string name="connection_center_intro">Everything about several devices in one place: the device list in the top bar, background collection from the other devices, the TCP bridge for sharing a device with other programs and the console with commands.</string>
     <string name="connection_center_summary">Several devices, the top bar chooser, the TCP bridge and the console</string>
     <string name="connection_center_title">Connection center</string>
-||||||| base
-=======
     <string name="connection_failed">Connection failed</string>
->>>>>>> up
     <string name="connection_failure_bluetooth_or_location_unavailable">Bluetooth or location services are off.</string>
     <string name="connection_failure_bluetooth_unavailable">Bluetooth is off.</string>
     <string name="connection_failure_connect_failed">Could not connect. The radio may be in use by another app or device, too far away, or holding an old pairing.</string>
@@ -1015,7 +1011,6 @@
     <string name="connection_phase_connecting">Connecting to the radio</string>
     <string name="connection_phase_handshake_config">Loading radio config</string>
     <string name="connection_phase_handshake_nodes">Loading node list</string>
-<<<<<<< ours
     <string name="connection_phase_pairing">Pairing</string>
     <string name="connection_phase_subscribing">Setting up the connection</string>
     <string name="connection_progress_channels">Channels (%1$d)</string>
@@ -1025,11 +1020,6 @@
     <string name="connection_progress_module_config">Module configuration received</string>
     <string name="connection_progress_nodes">Nodes (%1$d)</string>
     <string name="connection_progress_requesting_config">Requesting configuration…</string>
-||||||| base
-    <string name="connection_phase_pairing">Pairing</string>
-    <string name="connection_phase_subscribing">Setting up the connection</string>
-=======
->>>>>>> up
     <plurals name="connection_retry_in">
         <item quantity="one">Retrying in %1$d second (attempt %2$d)</item>
         <item quantity="other">Retrying in %1$d seconds (attempt %2$d)</item>

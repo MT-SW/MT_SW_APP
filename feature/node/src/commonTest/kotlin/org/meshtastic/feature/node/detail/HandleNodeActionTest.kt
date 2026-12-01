@@ -190,19 +190,13 @@ class HandleNodeActionTest {
         savedStateHandle = SavedStateHandle(mapOf("destNum" to 1234)),
         nodeManagementActions = nodeManagementActions,
         nodeRequestActions = nodeRequestActions,
-<<<<<<< ours
         queryController = queryController,
         radioController = FakeRadioController(),
-||||||| base
-        queryController = queryController,
-=======
->>>>>>> up
         getNodeDetailsUseCase = getNodeDetailsUseCase,
         packetRepository = packetRepository,
         ensureRemoteAdminSession = ensureRemoteAdminSession,
         observeRemoteAdminSessionStatus = observeRemoteAdminSessionStatus,
         snackbarManager = snackbarManager,
-<<<<<<< ours
         radioConfigRepository = FakeRadioConfigRepository(),
         locationService =
         object : LocationService {
@@ -210,9 +204,5 @@ class HandleNodeActionTest {
         },
         nakWatcher = testNakWatcher(),
         remoteAdminKnown = testRemoteAdminKnownPrefs(),
-||||||| base
-        nakWatcher = testNakWatcher(),
-=======
->>>>>>> up
     )
 }

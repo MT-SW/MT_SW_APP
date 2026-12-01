@@ -82,21 +82,13 @@ class BleOtaTransport(
     private suspend fun scanForOtaDevice(): BleDevice? {
         Logger.i { "BLE OTA: Will match target OTA device addresses" }
 
-<<<<<<< ours
-        return scanForBleDevice(scanner = scanner, tag = "BLE OTA", serviceUuid = OTA_SERVICE_UUID) {
-            it.isUpdateTarget(address)
-||||||| base
-        return scanForBleDevice(scanner = scanner, tag = "BLE OTA", serviceUuid = OTA_SERVICE_UUID) {
-            it.address in targetAddresses
-=======
         return scanForBleDevice(
             scanner = scanner,
             tag = "BLE OTA",
             serviceUuid = OTA_SERVICE_UUID,
             timings = timings.scan,
         ) {
-            it.address in targetAddresses
->>>>>>> up
+            it.isUpdateTarget(address)
         }
     }
 

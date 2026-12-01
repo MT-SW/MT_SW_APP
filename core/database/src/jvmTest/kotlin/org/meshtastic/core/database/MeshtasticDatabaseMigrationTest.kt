@@ -904,7 +904,6 @@ class MeshtasticDatabaseMigrationTest {
         const val REACTION_AUTH_TO_VERSION = 63
         const val SCHEMA_64_FROM_VERSION = 63
         const val SCHEMA_64_TO_VERSION = 64
-<<<<<<< ours
         const val SCHEMA_66_FROM_VERSION = 66
         const val SCHEMA_66_TO_VERSION = 67
         const val REACTION_TRANSPORT_FROM_VERSION = 67
@@ -913,23 +912,8 @@ class MeshtasticDatabaseMigrationTest {
         const val LOG_TYPE_INDEX_TO_VERSION = 69
         const val SIGNAL_SAMPLE_FROM_VERSION = 69
         const val SIGNAL_SAMPLE_TO_VERSION = 70
-||||||| base
-        const val REACTION_TRANSPORT_FROM_VERSION = 66
-        const val REACTION_TRANSPORT_TO_VERSION = 67
-        const val LOG_INDEXES_FROM_VERSION = 67
-        const val LOG_INDEXES_TO_VERSION = 68
-        const val SIGNAL_SAMPLE_FROM_VERSION = 68
-        const val SIGNAL_SAMPLE_TO_VERSION = 69
-=======
-        const val REACTION_TRANSPORT_FROM_VERSION = 66
-        const val REACTION_TRANSPORT_TO_VERSION = 67
-        const val LOG_INDEXES_FROM_VERSION = 67
-        const val LOG_INDEXES_TO_VERSION = 68
-        const val SIGNAL_SAMPLE_FROM_VERSION = 68
-        const val SIGNAL_SAMPLE_TO_VERSION = 69
-        const val MY_NODE_COLUMNS_FROM_VERSION = 69
-        const val MY_NODE_COLUMNS_TO_VERSION = 70
->>>>>>> up
+        const val MY_NODE_COLUMNS_FROM_VERSION = 70
+        const val MY_NODE_COLUMNS_TO_VERSION = 71
         const val QUERY_PLAN_DETAIL_COLUMN = 3
 
         /** Every hand-written migration, which a walk across 52→53, 63→64, 66→67, 67→68 or 68→69 must be given. */

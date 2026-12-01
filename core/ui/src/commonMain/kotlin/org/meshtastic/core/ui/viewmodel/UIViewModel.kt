@@ -106,14 +106,10 @@ import org.meshtastic.proto.ChannelSet
 import org.meshtastic.proto.ClientNotification
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.SharedContact
-<<<<<<< ours
+import org.meshtastic.sdk.ConnectionState
 import kotlin.random.Random
 
 private const val TAB_OPENED_EVENT_DELAY_MS = 150L
-||||||| base
-=======
-import org.meshtastic.sdk.ConnectionState
->>>>>>> up
 
 /**
  * Shared base for the application-level ViewModel.
