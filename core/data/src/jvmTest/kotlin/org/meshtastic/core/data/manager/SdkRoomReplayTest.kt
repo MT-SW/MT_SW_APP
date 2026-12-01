@@ -55,6 +55,7 @@ import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.util.MeshDataMapper
 import org.meshtastic.core.repository.ActiveConversationTracker
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
+import org.meshtastic.core.repository.GpioReplies
 import org.meshtastic.core.repository.MeshBeaconPrefs
 import org.meshtastic.core.repository.MeshBeaconRepository
 import org.meshtastic.core.repository.MeshDataHandler
@@ -66,6 +67,7 @@ import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeNotificationPrefs
+import org.meshtastic.proto.Channel as ProtoChannel
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.Data
@@ -93,7 +95,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import org.meshtastic.proto.Channel as ProtoChannel
 
 /** Local consumer proof using the real session projection, repositories, and Room. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -541,6 +542,7 @@ internal fun createRoomReplayProjection(
     val serviceScope = scope.asServiceScope()
     val data =
         MeshDataHandlerImpl(
+            gpioReplies = GpioReplies(),
             nodeManager = nodeManager,
             serviceStateWriter = mock(MockMode.autofill),
             packetRepository = lazy { packetRepository },

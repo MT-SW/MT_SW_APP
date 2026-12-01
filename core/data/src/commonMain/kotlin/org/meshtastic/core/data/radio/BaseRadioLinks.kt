@@ -154,7 +154,7 @@ abstract class BaseRadioLinks(
     /** The page a browser build runs in, which shapes WebSocket failure messages; null off the web. */
     internal open val browserPage: BrowserPage? = null
 
-    private fun openWebSocket(address: String, scope: CoroutineScope): RadioLink? {
+    protected open fun openWebSocket(address: String, scope: CoroutineScope): RadioLink? {
         val rest = address.drop(1)
         // Normalizing here also gives a saved or linked bare `ws://host` firmware's path.
         val url = normalizeWebSocketUrl(rest) ?: rest

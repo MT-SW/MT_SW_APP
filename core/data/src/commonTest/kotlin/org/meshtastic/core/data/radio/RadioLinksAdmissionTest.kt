@@ -45,6 +45,7 @@ class RadioLinksAdmissionTest {
     ) : BaseRadioLinks(
         bluetoothRepository,
         RadioSessionPipeline(unused(), unused(), unused()),
+        unused(),
     ) {
         override val supportedDeviceTypes: List<DeviceType> = types.toList()
 
@@ -64,12 +65,14 @@ class RadioLinksAdmissionTest {
         override fun openBle(address: String, scope: CoroutineScope): RadioLink? =
             null.also { opened += "ble:$address" }
 
-        override fun openTcp(rest: String, scope: CoroutineScope): RadioLink? = null.also { opened += "tcp:$rest" }
+        override fun openTcp(address: String, scope: CoroutineScope): RadioLink? =
+            null.also { opened += "tcp:${address.drop(1)}" }
 
-        override fun openWebSocket(url: String, scope: CoroutineScope): RadioLink? = null.also { opened += "ws:$url" }
+        override fun openWebSocket(address: String, scope: CoroutineScope): RadioLink? =
+            null.also { opened += "ws:${address.drop(1)}" }
 
-        override fun openSerial(rest: String, scope: CoroutineScope): RadioLink? =
-            null.also { opened += "serial:$rest" }
+        override fun openSerial(address: String, scope: CoroutineScope): RadioLink? =
+            null.also { opened += "serial:${address.drop(1)}" }
     }
 
     @Test

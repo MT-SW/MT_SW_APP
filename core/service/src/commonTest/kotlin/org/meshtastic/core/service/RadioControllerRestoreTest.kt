@@ -37,6 +37,7 @@ import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.common.state.RadioOperationLock
 import org.meshtastic.core.repository.AdminEditScope
+import org.meshtastic.core.repository.GpioReplies
 import org.meshtastic.core.repository.MeshDataHandler
 import org.meshtastic.core.repository.MeshLocationManager
 import org.meshtastic.core.repository.MeshNotificationManager
@@ -89,6 +90,8 @@ class RadioControllerRestoreTest {
             every { meshPrefs.deviceAddress } returns deviceAddress
             every { radioInterfaceService.getDeviceAddress() } calls { deviceAddress.value }
             return RadioControllerImpl(
+                mtswCommands =
+                    MtswCommands(radioInterfaceService, nodeManager, radioConfigRepository, mock(MockMode.autofill), GpioReplies()),
                 serviceRepository = serviceRepository,
                 nodeRepository = nodeRepository,
                 tracerouteHandler = mock(MockMode.autofill),

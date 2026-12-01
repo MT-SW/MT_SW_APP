@@ -72,6 +72,7 @@ class QuickSettingsTileControllerTest {
         val dispatchers = CoroutineDispatchers(io = dispatcher, main = dispatcher, default = dispatcher)
         return MeshServiceOrchestrator(
             radioInterfaceService = radioInterfaceService,
+            connectionStates = mock(MockMode.autofill),
             serviceStateWriter = mock(MockMode.autofill),
             nodeManager = mock(MockMode.autofill),
             serviceNotifications = mock(MockMode.autofill),

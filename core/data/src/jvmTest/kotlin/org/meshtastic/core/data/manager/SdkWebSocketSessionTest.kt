@@ -63,6 +63,7 @@ class SdkWebSocketSessionTest {
                 BaseRadioLinks(
                     FakeBluetoothRepository(),
                     RadioSessionPipeline(unused(), unused(), unused()),
+                    unused(),
                 ) {
                 override val supportedDeviceTypes = listOf(DeviceType.TCP)
                 override val mockTransportEnabled = MutableStateFlow(false)

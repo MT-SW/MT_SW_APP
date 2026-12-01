@@ -58,6 +58,7 @@ import org.meshtastic.core.model.Position
 import org.meshtastic.core.model.Reaction
 import org.meshtastic.core.repository.ConnectionIdentity
 import org.meshtastic.core.repository.EditSettingsTransactionException
+import org.meshtastic.core.repository.GpioReplies
 import org.meshtastic.core.repository.LocalNodeUnavailableException
 import org.meshtastic.core.repository.MeshDataHandler
 import org.meshtastic.core.repository.MeshLocationManager
@@ -164,6 +165,8 @@ class RadioControllerImplTest {
         every { meshPrefs.deviceAddress } returns deviceAddress
         every { radioInterfaceService.getDeviceAddress() } returns deviceAddress.value
         return RadioControllerImpl(
+            mtswCommands =
+                MtswCommands(radioInterfaceService, nodeManager, radioConfigRepository, mock(MockMode.autofill), GpioReplies()),
             serviceRepository = serviceRepository,
             nodeRepository = nodeRepository,
             tracerouteHandler = mock(MockMode.autofill),

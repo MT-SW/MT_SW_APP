@@ -47,6 +47,7 @@ import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.Reaction
 import org.meshtastic.core.model.util.MeshDataMapper
 import org.meshtastic.core.repository.ActiveConversationTracker
+import org.meshtastic.core.repository.GpioReplies
 import org.meshtastic.core.repository.MeshBeaconPrefs
 import org.meshtastic.core.repository.MeshBeaconRepository
 import org.meshtastic.core.repository.MeshNotificationManager
@@ -144,6 +145,7 @@ class MeshDataHandlerTest {
     fun setUp() {
         handler =
             MeshDataHandlerImpl(
+                gpioReplies = GpioReplies(),
                 nodeManager = nodeManager,
                 serviceStateWriter = serviceRepository,
                 packetRepository = lazy { packetRepository },

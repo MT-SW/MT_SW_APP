@@ -55,6 +55,7 @@ import org.meshtastic.core.database.getInMemoryDatabaseBuilder
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.network.repository.NetworkRepository
 import org.meshtastic.core.network.repository.SerialDevicePresence
+import org.meshtastic.core.repository.GpioReplies
 import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.runInSession
 import org.meshtastic.core.testing.FakeBluetoothRepository
@@ -198,6 +199,8 @@ class RadioDeviceSwitchRoomTest {
         val nodeManager = mock<NodeManager>(MockMode.autofill)
         every { nodeManager.connectionIdentity } returns MutableStateFlow(null)
         return RadioControllerImpl(
+            mtswCommands =
+                MtswCommands(radio, nodeManager, mock(MockMode.autofill), mock(MockMode.autofill), GpioReplies()),
             serviceRepository = ServiceRepositoryImpl(),
             nodeRepository = mock(MockMode.autofill),
             tracerouteHandler = mock(MockMode.autofill),

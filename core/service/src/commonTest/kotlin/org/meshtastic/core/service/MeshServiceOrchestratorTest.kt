@@ -108,6 +108,7 @@ class MeshServiceOrchestratorTest {
 
         return MeshServiceOrchestrator(
             radioInterfaceService = radioInterfaceService,
+            connectionStates = serviceRepository,
             serviceStateWriter = serviceRepository,
             nodeManager = nodeManager,
             serviceNotifications = serviceNotifications,
