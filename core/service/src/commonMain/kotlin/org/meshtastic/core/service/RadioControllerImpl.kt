@@ -129,6 +129,7 @@ internal class RadioControllerImpl(
     radioConfigRepository: RadioConfigRepository,
     scope: ServiceScope,
     private val deviceAddressChangeHook: DeviceAddressChangeHook,
+    mtswCommands: MtswCommands,
 ) : RadioController,
     AdminController by AdminControllerImpl(
         nodeManager = nodeManager,
@@ -168,6 +169,7 @@ internal class RadioControllerImpl(
         nodeManager,
         uiPrefs,
         scope,
+        mtswCommands,
     ) {
 
     private val deviceSwitchMutex = Mutex()

@@ -19,6 +19,7 @@ package org.meshtastic.core.service
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.Flow
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.Position
 import org.meshtastic.core.model.TelemetryType
@@ -38,8 +39,8 @@ import org.meshtastic.core.repository.routingErrorOrNull
 import org.meshtastic.core.repository.toNodeRequest
 import org.meshtastic.proto.LocalStatsBroadcastConfig
 import org.meshtastic.proto.OnDemandType
-import org.meshtastic.proto.Position as ProtoPosition
 import org.meshtastic.proto.PresenceConfig
+import org.meshtastic.proto.RemoteHardwarePin
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.sdk.MeshtasticException
@@ -49,6 +50,7 @@ import org.meshtastic.sdk.RadioClient
 import org.meshtastic.sdk.RoutingApi
 import org.meshtastic.sdk.TelemetryApi
 import org.meshtastic.sdk.requestPaxcount
+import org.meshtastic.proto.Position as ProtoPosition
 
 /**
  * [QueryController] implementation over the active session's SDK client: `TelemetryApi`, `RoutingApi`, the request
@@ -56,12 +58,7 @@ import org.meshtastic.sdk.requestPaxcount
  * the client draws with `nextPacketId()`, and settle on the reply or routing error. The session's outbound packet log
  * records every request as written.
  */
-<<<<<<< ours
-@Suppress("TooManyFunctions")
-||||||| base
-=======
 @Suppress("LongParameterList")
->>>>>>> up
 internal class QueryControllerImpl(
     private val radio: RadioInterfaceService,
     private val connectionStateProvider: ConnectionStateProvider,
@@ -70,7 +67,29 @@ internal class QueryControllerImpl(
     private val nodeManager: NodeManager,
     private val uiPrefs: UiPrefs,
     private val scope: CoroutineScope,
+    private val mtsw: MtswCommands,
 ) : QueryController {
+
+    override suspend fun requestOnDemand(destNum: Int, requestType: OnDemandType) =
+        mtsw.requestOnDemand(destNum, requestType)
+
+    override suspend fun setLocalStatsBroadcastConfig(destNum: Int, config: LocalStatsBroadcastConfig) =
+        mtsw.setLocalStatsBroadcastConfig(destNum, config)
+
+    override suspend fun setPresenceConfig(destNum: Int, config: PresenceConfig) =
+        mtsw.setPresenceConfig(destNum, config)
+
+    override suspend fun writeGpio(destNum: Int, gpioMask: Long, gpioValue: Long): Boolean =
+        mtsw.writeGpio(destNum, gpioMask, gpioValue)
+
+    override suspend fun readGpio(destNum: Int, gpioMask: Long): Long? = mtsw.readGpio(destNum, gpioMask)
+
+    override suspend fun requestGpioPins(destNum: Int): List<RemoteHardwarePin>? = mtsw.requestGpioPins(destNum)
+
+    override fun gpioAdminSupportedFlow(destNum: Int): Flow<Boolean> = mtsw.gpioAdminSupportedFlow(destNum)
+
+    override suspend fun checkGpioVersion(destNum: Int) = mtsw.checkGpioVersion(destNum)
+
 
     private fun isLocal(destNum: Int): Boolean = destNum == nodeManager.myNodeNum.value
 
@@ -166,25 +185,6 @@ internal class QueryControllerImpl(
         }
     }
 
-<<<<<<< ours
-    override suspend fun requestOnDemand(destNum: Int, requestType: OnDemandType) {
-        commandSender.requestOnDemand(destNum, requestType)
-    }
-
-    override suspend fun setLocalStatsBroadcastConfig(destNum: Int, config: LocalStatsBroadcastConfig) {
-        commandSender.setLocalStatsBroadcastConfig(destNum, config)
-    }
-
-    override suspend fun setPresenceConfig(destNum: Int, config: PresenceConfig) {
-        commandSender.setPresenceConfig(destNum, config)
-    }
-
-    override suspend fun requestTraceroute(requestId: Int, destNum: Int) {
-        commandSender.requestTraceroute(requestId, destNum)
-||||||| base
-    override suspend fun requestTraceroute(requestId: Int, destNum: Int) {
-        commandSender.requestTraceroute(requestId, destNum)
-=======
     override suspend fun requestTelemetry(destNum: Int, type: TelemetryType): NodeRequest {
         val node = NodeId(destNum)
         if (type == TelemetryType.PAX) {
@@ -203,35 +203,8 @@ internal class QueryControllerImpl(
                 TelemetryType.PAX -> error("Paxcount is not a telemetry variant")
             }
         }
->>>>>>> up
     }
 
-<<<<<<< ours
-    override suspend fun writeGpio(destNum: Int, gpioMask: Long, gpioValue: Long): Boolean =
-        commandSender.writeGpio(destNum, gpioMask, gpioValue)
-
-    override suspend fun readGpio(destNum: Int, gpioMask: Long): Long? = commandSender.readGpio(destNum, gpioMask)
-
-    override suspend fun requestGpioPins(destNum: Int) = commandSender.requestGpioPins(destNum)
-
-    override fun gpioAdminSupportedFlow(destNum: Int) = commandSender.gpioAdminSupportedFlow(destNum)
-
-    override suspend fun checkGpioVersion(destNum: Int) = commandSender.checkGpioVersion(destNum)
-
-    override suspend fun requestTelemetry(requestId: Int, destNum: Int, typeValue: Int) {
-        commandSender.requestTelemetry(requestId, destNum, typeValue)
-    }
-
-    override suspend fun requestNeighborInfo(requestId: Int, destNum: Int) {
-        commandSender.requestNeighborInfo(requestId, destNum)
-||||||| base
-    override suspend fun requestTelemetry(requestId: Int, destNum: Int, typeValue: Int) {
-        commandSender.requestTelemetry(requestId, destNum, typeValue)
-    }
-
-    override suspend fun requestNeighborInfo(requestId: Int, destNum: Int) {
-        commandSender.requestNeighborInfo(requestId, destNum)
-=======
     override suspend fun requestNeighborInfo(destNum: Int): NodeRequest {
         val client = requireClient("Neighbor-info request")
         val requestId = client.nextPacketId().raw
@@ -239,7 +212,6 @@ internal class QueryControllerImpl(
         return rpc(client, requestId) {
             routingFor(isLocal(destNum)).requestNeighborInfo(NodeId(destNum), requestId = requestId)
         }
->>>>>>> up
     }
 }
 

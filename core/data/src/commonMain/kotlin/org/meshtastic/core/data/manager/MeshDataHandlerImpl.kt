@@ -45,6 +45,7 @@ import org.meshtastic.core.model.util.decodeOrNull
 import org.meshtastic.core.model.util.isAlreadyJoined
 import org.meshtastic.core.model.util.isValidCodePoint
 import org.meshtastic.core.model.util.snrOrNull
+import org.meshtastic.core.repository.GpioReplies
 import org.meshtastic.core.repository.ActiveConversationTracker
 import org.meshtastic.core.repository.DataPair
 import org.meshtastic.core.repository.DiscoveryPacketCollectorRegistry
@@ -103,6 +104,7 @@ import kotlin.time.Instant
 @Suppress("LongParameterList", "TooManyFunctions", "CyclomaticComplexMethod")
 @Single
 class MeshDataHandlerImpl(
+    private val gpioReplies: GpioReplies,
     private val nodeManager: NodeManager,
     private val serviceStateWriter: ServiceStateWriter,
     private val packetRepository: Lazy<PacketRepository>,
@@ -200,22 +202,11 @@ class MeshDataHandlerImpl(
                 storeForwardHandler.handleStoreForwardPlusPlus(packet, session)
             }
 
-<<<<<<< ours
-            PortNum.ADMIN_APP -> {
-                adminPacketHandler.handleAdminMessage(packet, myNodeNum, session)
-                handleRemoteGpioPins(packet, myNodeNum, session)
-            }
+            PortNum.ADMIN_APP -> Unit
 
             PortNum.REMOTE_HARDWARE_APP -> {
-                handleRemoteHardware(packet, session)
+                handleRemoteHardware(packet)
             }
-||||||| base
-            PortNum.ADMIN_APP -> {
-                adminPacketHandler.handleAdminMessage(packet, myNodeNum, session)
-            }
-=======
-            PortNum.ADMIN_APP -> Unit
->>>>>>> up
 
             PortNum.REMOTE_SHELL_APP -> {
                 remoteShellHandler.handleRemoteShell(packet)
@@ -284,30 +275,14 @@ class MeshDataHandlerImpl(
     }
 
     /** The answer to a Remote Hardware READ_GPIOS wakes up the read that waits for it. */
-    private fun handleRemoteHardware(packet: MeshPacket, session: RadioSessionContext) {
+    private fun handleRemoteHardware(packet: MeshPacket) {
         val hw =
             packet.decoded
                 ?.payload
                 ?.let { HardwareMessage.ADAPTER.decodeOrNull(it, Logger) }
                 ?.takeIf { it.type == HardwareMessage.Type.READ_GPIOS_REPLY } ?: return
         Logger.i { "GPIO: odpowiedź z węzła ${packet.from.toUInt()}, stan pinów ${hw.gpio_value}" }
-        radioInterfaceService.launchSessionWork(scope, session) {
-            packetHandler.completeGpioReply(packet.from, hw.gpio_value)
-        }
-    }
-
-    /** The Remote Hardware settings of another node (asked for by the GPIO card) hand over the list of its pins. */
-    private fun handleRemoteGpioPins(packet: MeshPacket, myNodeNum: Int, session: RadioSessionContext) {
-        val pins =
-            packet.decoded
-                ?.payload
-                ?.takeIf { packet.from != myNodeNum }
-                ?.let { AdminMessage.ADAPTER.decodeOrNull(it, Logger) }
-                ?.get_module_config_response
-                ?.remote_hardware
-                ?.available_pins ?: return
-        Logger.i { "GPIO: lista pinów z węzła ${packet.from.toUInt()}, pinów ${pins.size}" }
-        radioInterfaceService.launchSessionWork(scope, session) { packetHandler.completeGpioPins(packet.from, pins) }
+        gpioReplies.complete(packet.from, hw.gpio_value)
     }
 
     private fun handlePaxCounter(packet: MeshPacket, session: RadioSessionContext) {
@@ -319,19 +294,12 @@ class MeshDataHandlerImpl(
     private fun handlePosition(packet: MeshPacket, myNodeNum: Int, session: RadioSessionContext) {
         val payload = packet.decoded?.payload ?: return
         val p = Position.ADAPTER.decodeOrNull(payload, Logger) ?: return
-<<<<<<< ours
         // Without the coordinates: the log never holds where anyone is.
         Logger.d {
             "Position from ${packet.from}: time=${p.time} source=${p.location_source} " +
                 "precision_bits=${p.precision_bits} sats=${p.sats_in_view} has_coordinates=${p.latitude_i != null}"
         }
         nodeManager.handleReceivedPosition(packet.from, myNodeNum, p, dataPacket.time, session)
-||||||| base
-        Logger.d { "Position from ${packet.from}: ${Position.ADAPTER.toOneLiner(p)}" }
-        nodeManager.handleReceivedPosition(packet.from, myNodeNum, p, dataPacket.time, session)
-=======
-        Logger.d { "Position from ${packet.from}: ${Position.ADAPTER.toOneLiner(p)}" }
->>>>>>> up
         geofenceMonitor.onPositionReceived(packet.from, myNodeNum, p, session)
     }
 
@@ -425,16 +393,7 @@ class MeshDataHandlerImpl(
         val ackProofStatus = report.ackProof.value
         val fromId = nodeManager.toNodeID(report.from.raw)
         radioInterfaceService.launchSessionWork(scope, session) {
-<<<<<<< ours
-            val isAck = routingError == Routing.Error.NONE.value
-            // Wake up any generic sendAdminAndAwaitDelivery() waiter for this requestId (e.g. remote favorite/ignore
-            // commands), independent of whether this ACK/NAK also corresponds to a stored message/reaction below.
-            packetHandler.completeRoutingAck(requestId, isAck)
-||||||| base
-            val isAck = routingError == Routing.Error.NONE.value
-=======
             val isAck = report.isAck
->>>>>>> up
             val absentAckProof = MeshPacket.AckProofStatus.ACK_PROOF_ABSENT.value
             val provenAckProof = MeshPacket.AckProofStatus.ACK_PROOF_VALID.value
             val allPackets = packetRepository.value.findPacketsWithId(requestId)
