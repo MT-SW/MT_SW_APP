@@ -89,6 +89,7 @@ class MtswCommands(
                     local_stats_broadcast_config = config,
                 ),
             ),
+            setChannel(destNum),
         )
     }
 
@@ -102,8 +103,16 @@ class MtswCommands(
                     presence_config = config,
                 ),
             ),
+            setChannel(destNum),
         )
     }
+
+    /**
+     * The firmware takes a settings change only from the attached phone or from a node holding one of its admin keys,
+     * so a change for a remote node goes the encrypted way of remote admin messages. Our own node is left as it was.
+     */
+    private fun setChannel(destNum: Int): Int? =
+        if (destNum == nodeManager.myNodeNum.value) null else adminChannelIndex(destNum)
 
     private suspend fun sendOnDemand(destNum: Int, onDemand: OnDemand, onChannel: Int? = null) {
         val client = client("OnDemand request")

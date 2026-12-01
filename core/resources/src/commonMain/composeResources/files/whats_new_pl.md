@@ -10,6 +10,7 @@
 - **Bluetooth: nowsza biblioteka Kable 0.46.0 (wszystkie wersje).** Gdy łączenie na Androidzie nie uda się na ustalaniu rozmiaru pakietu, następna próba idzie bez tej prośby. Komputer odczytuje rozmiar pakietu z urządzenia. Do sprawdzenia na urządzeniach.
 - **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b12774 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
 ## fix | Naprawione błędy
+- **Zdalny zapis ustawień statystyk i statusu aktywności (wszystkie wersje).** Zmiana wysyłana do zdalnego urządzenia idzie teraz zaszyfrowana jak zdalne zarządzanie, bo inną drogą urządzenie mogło ją odrzucać.
 - **Logi bez treści wiadomości i pozycji (wszystkie wersje).** Do logu trafiały teksty wiadomości, dokładne pozycje węzłów i miejsce dotknięcia mapy. Teraz zapisywany jest tylko rodzaj zdarzenia.
 - **Statystyki obcych węzłów.** Nie wracają już do starych wartości po synchronizacji między bazami urządzeń. Starszy odczyt nie zastępuje nowszego.
 - **Okna sąsiadów i trasy: jedna szerokość i szklany wygląd (wszystkie wersje).** Są lekko przezroczyste, a „Pokaż na mapie” jest po prawej. Zwykły, pełny wygląd wraca po wybraniu „płaskiego” wyglądu okien w ustawieniach wyglądu.

@@ -40,6 +40,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Zdalny zapis ustawień statystyk i statusu aktywności (wszystkie wersje).** Zmiana wysyłana do zdalnego urządzenia idzie teraz zaszyfrowana jak zdalne zarządzanie, bo inną drogą urządzenie mogło ją odrzucać.
 * **Logi bez treści wiadomości i pozycji (wszystkie wersje).** Do logu trafiały teksty wiadomości, dokładne pozycje węzłów i miejsce dotknięcia mapy. Teraz zapisywany jest tylko rodzaj zdarzenia.
 * **Statystyki obcych węzłów nie wracają już do starych wartości (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła co 15 minut nadpisać świeższe dane (bateria, napięcie, czas pracy i inne) starszymi z bazy drugiego urządzenia. Teraz każdy odczyt ma swój czas i starszy nie zastępuje nowszego.
 * **Okna sąsiadów i trasy: jedna szerokość i szklany wygląd (wszystkie wersje).** Są lekko przezroczyste, a „Pokaż na mapie” jest po prawej. Zwykły, pełny wygląd wraca po wybraniu „płaskiego” wyglądu okien w ustawieniach wyglądu.
@@ -199,6 +200,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
+
+* **Zdalny zapis ustawień statystyk i statusu aktywności (wszystkie wersje).** Zmiana wysyłana do zdalnego urządzenia idzie teraz zaszyfrowana jak zdalne zarządzanie, bo inną drogą urządzenie mogło ją odrzucać.
 
 * **Odczyt zdalnych ulubionych i ignorowanych (wszystkie wersje).** W oknie „Zdalne kontakty i listy” jest nowa sekcja „Teraz na urządzeniu” z przyciskiem „Pobierz listy” (potem „Aktualizuj”). Dwa półprzezroczyste kafle z liczbami (ulubione na żółto, ignorowane na fioletowo) przełączają listę; węzły mają plakietki, nieznane samo ID, węzeł z obu list ma oba znaki. Zaznaczone można usunąć z listy, a po zmianie listy są czytane ponownie. Ostatni odczyt zostaje widoczny. Wygląd w Funkcjach MT_SW: kafle (domyślny), zwarta lista albo jak dotąd. Wymaga MT_SW_FIRMWARE v3 i Twojego klucza administratora na urządzeniu.
 
@@ -1046,6 +1049,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Remote saving of statistics and activity status settings (all versions).** A change sent to a remote device now goes encrypted like remote administration, as the device could reject it otherwise.
 * **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.
 * **Statistics of other nodes no longer fall back to old values (all versions).** The statistics sync between device databases could, every 15 minutes, overwrite fresher data (battery, voltage, uptime and more) with older data from the other device's database. Every reading now carries its time and an older one never replaces a newer one.
 * **Neighbour and traceroute windows: one width and a glass look (all versions).** They are slightly see-through and "Show on map" is on the right. The plain, solid look comes back by choosing the "flat" look of windows in the look settings.
@@ -1205,6 +1209,8 @@ The main things of every version, split by kind of change (the "What's new in th
 Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
+
+* **Remote saving of statistics and activity status settings (all versions).** A change sent to a remote device now goes encrypted like remote administration, as the device could reject it otherwise.
 
 * **Reading remote favorites and ignored (all versions).** The "Remote contacts and lists" window has a new "On the device now" section with a "Get the lists" button (later "Update"). Two see-through tiles with counts (favorites in yellow, ignored in purple) switch the list; nodes have chips, unknown ones show only their ID, a node on both lists has both marks. Marked nodes can be removed from a list, and after a change the lists are read again. The last reading stays visible. Look in MT_SW features: tiles (default), compact list or as before. Needs MT_SW_FIRMWARE v3 and your admin key on the device.
 
