@@ -29,9 +29,14 @@ import org.meshtastic.core.data.radio.BaseRadioLinks
 import org.meshtastic.core.data.radio.RadioSessionPipeline
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.repository.RadioLink
+import org.meshtastic.core.repository.RadioTransportSource
+import org.meshtastic.core.repository.SharedForegroundTransport
+import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.core.repository.TransportDisconnectReason
 import org.meshtastic.core.testing.FakeBluetoothRepository
 import org.meshtastic.sdk.ConnectionState
+import org.meshtastic.sdk.RadioTransport
+import org.meshtastic.sdk.TransportIdentity
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Duration.Companion.seconds
@@ -58,12 +63,13 @@ class SdkWebSocketSessionTest {
         end: (ConnectionState) -> Boolean,
     ): Pair<ConnectionState, TransportDisconnectReason?> = ScriptedWebSocketPeer(script).use { peer ->
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-        val links =
+        lateinit var links: BaseRadioLinks
+        links =
             object :
                 BaseRadioLinks(
                     FakeBluetoothRepository(),
                     RadioSessionPipeline(unused(), unused(), unused()),
-                    unused(),
+                    lazy { PassThroughTransports(links) },
                 ) {
                 override val supportedDeviceTypes = listOf(DeviceType.TCP)
                 override val mockTransportEnabled = MutableStateFlow(false)
@@ -91,3 +97,15 @@ class SdkWebSocketSessionTest {
 
 /** A pipeline dependency these tests never reach: no link they open runs its sessions. */
 private fun <T> unused(): Lazy<T> = lazy { error("not used by this test") }
+
+/** Hands the app view the raw transport itself: these tests run one link, with no pool of connections behind it. */
+private class PassThroughTransports(private val source: RadioTransportSource) : SharedRadioTransports {
+    override fun foreground(address: String, identity: TransportIdentity): SharedForegroundTransport {
+        val raw = checkNotNull(source.transportFor(address))
+        return object : SharedForegroundTransport, RadioTransport by raw {
+            override fun handOverOnDisconnect() = Unit
+        }
+    }
+
+    override fun setFrameTap(key: String, tap: (address: String, payload: ByteArray) -> Unit) = Unit
+}
