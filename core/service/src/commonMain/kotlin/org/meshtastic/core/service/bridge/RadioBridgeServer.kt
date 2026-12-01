@@ -100,7 +100,7 @@ class RadioBridgeServer(
     }
 
     override fun start(scope: CoroutineScope) {
-        pool.foregroundTap = { address, payload -> onDeviceFrame(address, payload.toByteString()) }
+        pool.setFrameTap("bridge") { address, payload -> onDeviceFrame(address, payload.toByteString()) }
         scope.launch {
             combine(slotsPrefs.slots, bridgePrefs.configs) { slots, all ->
                 slots.associateWith { slot -> all[slot.id] ?: RadioBridgeConfig() }

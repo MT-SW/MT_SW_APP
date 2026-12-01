@@ -16,6 +16,10 @@
  */
 package org.meshtastic.core.data.manager
 
+import org.meshtastic.core.repository.HeardSignals
+import org.meshtastic.core.repository.HeardSignal
+import org.meshtastic.core.model.util.effectivePortNum
+import okio.ByteString.Companion.toByteString
 import co.touchlab.kermit.Logger
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.Job
@@ -178,10 +182,64 @@ class RadioSessionProjection(
                 received_date = nowMillis,
                 raw_message = loggedPacket.toString(),
                 fromNum = MeshLog.NODE_NUM_LOCAL,
-                portNum = decoded.portnum.value,
+                portNum = decoded.effectivePortNum(),
                 fromRadio = FromRadio.Builder().also { wb -> wb.packet = loggedPacket }.build(),
             ),
             session,
+        )
+    }
+
+    /**
+     * Every frame of the shown device before the SDK sees it. The SDK drops packets it cannot read (encrypted for us)
+     * and packets on ports it does not know, which includes the private ports of MT_SW_FIRMWARE (OnDemand, Sniffer):
+     * those are logged from here. The signal of every packet heard over the air is taken here too.
+     */
+    fun onRawFrame(address: String, payload: ByteArray) {
+        val session = radioInterfaceService.activeSession.value ?: return
+        if (session.address != address) return
+        val myNodeNum = nodeManager.myNodeNum.value ?: return
+        val received = FromRadio.ADAPTER.decodeOrNull(payload.toByteString(), Logger)?.packet ?: return
+        recordHeard(received, myNodeNum)
+        val decoded = received.decoded
+        if (decoded != null && decoded.portnum != PortNum.UNKNOWN_APP) return
+        val packet =
+            received.newBuilder().also { wb -> wb.rx_time = received.rxTimeOrNull() ?: nowSeconds.toInt() }.build()
+        val loggedPacket = packet.redacted()
+        insertMeshLog(
+            MeshLog(
+                uuid = Uuid.random().toString(),
+                message_type = TYPE_PACKET,
+                received_date = nowMillis,
+                raw_message = loggedPacket.toString(),
+                fromNum = if (packet.from == myNodeNum) MeshLog.NODE_NUM_LOCAL else packet.from,
+                portNum = decoded?.effectivePortNum() ?: 0,
+                fromRadio = FromRadio.Builder().also { wb -> wb.packet = loggedPacket }.build(),
+            ),
+            session,
+        )
+        if (decoded == null) return
+        radioInterfaceService.launchSessionWork(scope, session) { serviceStateWriter.emitMeshPacket(packet) }
+        if (packet.from != 0 && packet.from != myNodeNum) {
+            nodeManager.updateNodeForSession(packet.from, session, channel = packet.channel) { node ->
+                applyPacketLinkMetrics(node, packet, decoded)
+            }
+        }
+    }
+
+    /** Which relays are alive, and the signal of every packet heard over the air (the range recording of a hike). */
+    private fun recordHeard(packet: MeshPacket, myNodeNum: Int) {
+        val rssi = packet.rx_rssi ?: return
+        if (packet.via_mqtt || packet.from == myNodeNum) return
+        if (packet.relay_node != 0) RelayActivityTracker.record(packet.relay_node, nowSeconds.toInt())
+        HeardSignals.emit(
+            HeardSignal(
+                from = packet.from,
+                relayByte = packet.relay_node,
+                direct = packet.hop_start != 0 && packet.hop_limit == packet.hop_start,
+                rssi = rssi,
+                snr = packet.rx_snr,
+                timeMillis = nowMillis,
+            ),
         )
     }
 
@@ -231,7 +289,7 @@ class RadioSessionProjection(
                 received_date = nowMillis,
                 raw_message = loggedPacket.toString(),
                 fromNum = if (packet.from == myNodeNum) MeshLog.NODE_NUM_LOCAL else packet.from,
-                portNum = decoded.portnum.value,
+                portNum = decoded.effectivePortNum(),
                 fromRadio = FromRadio.Builder().also { wb -> wb.packet = loggedPacket }.build(),
             )
         val logJob = insertMeshLog(log, session)

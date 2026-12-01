@@ -73,6 +73,7 @@ abstract class BaseRadioLinks(
     ): RadioLink? {
         val raw = transportFor(address) ?: return null
         val foreground = shared.value.foreground(address, raw.identity)
+        shared.value.setFrameTap("packets") { from, payload -> pipeline.sessionProjection.onRawFrame(from, payload) }
         return pipeline.link(
             identity = raw.identity,
             ble = ble,

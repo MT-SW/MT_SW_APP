@@ -86,8 +86,11 @@ class RadioTransportPool(
     /** When (monotonic, ms) the transport of an address was closed last. */
     private val closedAt = mutableMapOf<String, Long>()
 
-    /** Gets every frame of the shown device as it comes from the radio (the bridge keeps its copy from these). */
-    var foregroundTap: ((address: String, payload: ByteArray) -> Unit)? = null
+    private val frameTaps = mutableMapOf<String, (String, ByteArray) -> Unit>()
+
+    override fun setFrameTap(key: String, tap: (address: String, payload: ByteArray) -> Unit) {
+        synchronized(lock) { frameTaps[key] = tap }
+    }
 
     /** Addresses of devices whose transport is connected right now (shown or in the background). */
     val connectedAddresses: StateFlow<Set<String>> = live
@@ -185,8 +188,10 @@ class RadioTransportPool(
             back?.handleFromRadio(payload)
         } else {
             front.frames.trySend(frame)
-            runCatching { foregroundTap?.invoke(entry.address, payload) }
-                .onFailure { Logger.w(it) { "Radio bridge could not take a frame" } }
+            synchronized(lock) { frameTaps.values.toList() }.forEach { tap ->
+                runCatching { tap(entry.address, payload) }
+                    .onFailure { Logger.w(it) { "A frame tap could not take a frame" } }
+            }
         }
     }
 

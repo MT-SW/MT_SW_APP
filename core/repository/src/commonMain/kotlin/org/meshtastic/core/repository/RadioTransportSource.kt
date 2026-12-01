@@ -31,6 +31,12 @@ fun interface RadioTransportSource {
 /** The one connection per device: what the app view uses instead of a transport of its own. */
 interface SharedRadioTransports {
     fun foreground(address: String, identity: TransportIdentity): SharedForegroundTransport
+
+    /**
+     * Hears every frame of the shown device exactly as the radio sent it (bare protobuf), including the packets the SDK
+     * does not pass on. One tap per [key]; setting it again replaces it.
+     */
+    fun setFrameTap(key: String, tap: (address: String, payload: ByteArray) -> Unit)
 }
 
 /** The app view's side of a shared connection. */
