@@ -27,6 +27,7 @@ import dev.mokkery.mock
 import dev.mokkery.verify
 import dev.mokkery.verify.VerifyMode.Companion.exactly
 import dev.mokkery.verifySuspend
+import org.meshtastic.sdk.ConnectionState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -95,6 +96,7 @@ class MeshServiceOrchestratorTest {
         // anyway, but the cold-start ordering test deliberately uses a TCP address.
         localNetworkAccess: LocalNetworkAccess = LocalNetworkAccess { true },
     ): MeshServiceOrchestrator {
+        every { serviceRepository.connectionState } returns MutableStateFlow(ConnectionState.Disconnected)
         every { radioInterfaceService.connectionError } returns connectionError
         every { radioInterfaceService.currentDeviceAddressFlow } returns currentDeviceAddressFlow
         every { radioInterfaceService.sessionGeneration } returns sessionGeneration
