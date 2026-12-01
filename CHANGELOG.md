@@ -40,7 +40,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
-* **Ikona połączenia.** Znaczek Bluetooth, Wi-Fi lub USB nie nachodzi już na antenę z falami, a „rozłączone” pokazuje to samo urządzenie, przekreślone.
+* **Ikona połączenia.** Na ikonie nie ma już żadnych znaczków: jest tylko nasze urządzenie, stan pokazuje kolor, a „rozłączone” to to samo urządzenie przekreślone.
 * **Zdalny zapis ustawień statystyk i statusu aktywności (wszystkie wersje).** Zmiana wysyłana do zdalnego urządzenia idzie teraz zaszyfrowana jak zdalne zarządzanie, bo inną drogą urządzenie mogło ją odrzucać.
 * **Logi bez treści wiadomości i pozycji (wszystkie wersje).** Do logu trafiały teksty wiadomości, dokładne pozycje węzłów i miejsce dotknięcia mapy. Teraz zapisywany jest tylko rodzaj zdarzenia.
 * **Statystyki obcych węzłów nie wracają już do starych wartości (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła co 15 minut nadpisać świeższe dane (bateria, napięcie, czas pracy i inne) starszymi z bazy drugiego urządzenia. Teraz każdy odczyt ma swój czas i starszy nie zastępuje nowszego.
@@ -1050,7 +1050,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
-* **Connection icon.** The Bluetooth, Wi-Fi or USB badge no longer covers the antenna waves, and "disconnected" shows the same radio, crossed out.
+* **Connection icon.** The icon carries no badges any more: just our radio, the colour shows the state, and "disconnected" is the same radio crossed out.
 * **Remote saving of statistics and activity status settings (all versions).** A change sent to a remote device now goes encrypted like remote administration, as the device could reject it otherwise.
 * **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.
 * **Statistics of other nodes no longer fall back to old values (all versions).** The statistics sync between device databases could, every 15 minutes, overwrite fresher data (battery, voltage, uptime and more) with older data from the other device's database. Every reading now carries its time and an older one never replaces a newer one.

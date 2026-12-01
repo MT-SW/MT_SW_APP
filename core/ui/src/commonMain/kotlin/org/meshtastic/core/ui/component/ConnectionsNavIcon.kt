@@ -31,11 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
@@ -45,16 +41,10 @@ import org.meshtastic.core.resources.connected
 import org.meshtastic.core.resources.connected_sleeping
 import org.meshtastic.core.resources.connecting
 import org.meshtastic.core.resources.disconnected
-import org.meshtastic.core.ui.icon.Bluetooth
-import org.meshtastic.core.ui.icon.DeviceSleep
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.NoDevice
-import org.meshtastic.core.ui.icon.Reconnecting
-import org.meshtastic.core.ui.icon.Usb
-import org.meshtastic.core.ui.icon.Wifi
-import org.meshtastic.core.ui.icon.rememberStyledPainter
 import org.meshtastic.core.ui.theme.StatusColors.StatusConnecting
 import org.meshtastic.core.ui.theme.StatusColors.StatusDisconnected
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
@@ -66,34 +56,14 @@ import kotlin.time.Instant
 fun ConnectionsNavIcon(
     modifier: Modifier = Modifier,
     connectionState: ConnectionState,
-    deviceType: DeviceType?,
+    @Suppress("UNUSED_PARAMETER", "UnusedParameter") deviceType: DeviceType?,
     contentDescription: String? = null,
     tintOverride: Color? = null,
 ) {
     val tint = tintOverride ?: getTint(connectionState)
 
-    val (backgroundIcon, connectionTypeIcon) = getIconPair(deviceType = deviceType, connectionState = connectionState)
-
-    val foregroundPainter = connectionTypeIcon?.let { rememberStyledPainter(it) }
-
-    Crossfade(targetState = backgroundIcon, label = "ConnectionIcon") {
-        Icon(
-            imageVector = it,
-            contentDescription = contentDescription,
-            tint = tint,
-            modifier =
-            modifier.drawWithContent {
-                drawContent()
-                foregroundPainter?.let {
-                    @Suppress("MagicNumber")
-                    val badgeSize = size.width * .42f
-                    // Top right: the top left of the radio is taken by the antenna and its waves.
-                    translate(left = size.width - badgeSize) {
-                        with(it) { draw(Size(badgeSize, badgeSize), colorFilter = ColorFilter.tint(tint)) }
-                    }
-                }
-            },
-        )
+    Crossfade(targetState = connectionIcon(connectionState), label = "ConnectionIcon") {
+        Icon(imageVector = it, contentDescription = contentDescription, tint = tint, modifier = modifier)
     }
 }
 
@@ -114,30 +84,15 @@ fun getTint(connectionState: ConnectionState): Color = when (connectionState) {
     ConnectionState.Connected -> colorScheme.StatusOnline
 }
 
+/** Our radio, with no badges on it: the tint tells the state apart, and a missing connection crosses it out. */
 @Composable
-fun getIconPair(connectionState: ConnectionState, deviceType: DeviceType? = null): Pair<ImageVector, ImageVector?> =
-    when (connectionState) {
-        is ConnectionState.Failed,
-        ConnectionState.Disconnected,
-        -> MeshtasticIcons.NoDevice to null
+private fun connectionIcon(connectionState: ConnectionState): ImageVector = when (connectionState) {
+    is ConnectionState.Failed,
+    ConnectionState.Disconnected,
+    -> MeshtasticIcons.NoDevice
 
-        is ConnectionState.DeviceSleeping -> MeshtasticIcons.MeshRadio to MeshtasticIcons.DeviceSleep
-
-        is ConnectionState.Connecting,
-        is ConnectionState.Configuring,
-        is ConnectionState.Reconnecting,
-        ConnectionState.Disconnecting,
-        -> MeshtasticIcons.MeshRadio to MeshtasticIcons.Reconnecting
-
-        ConnectionState.Connected ->
-            MeshtasticIcons.MeshRadio to
-                when (deviceType) {
-                    DeviceType.BLE -> MeshtasticIcons.Bluetooth
-                    DeviceType.TCP -> MeshtasticIcons.Wifi
-                    DeviceType.USB -> MeshtasticIcons.Usb
-                    else -> null
-                }
-    }
+    else -> MeshtasticIcons.MeshRadio
+}
 
 /** The connection states the icon can show, compact and description-free like [SecurityLegendItems]. */
 private val CONNECTION_STATUS_ORDER =
