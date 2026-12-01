@@ -304,7 +304,7 @@ class NodeDetailViewModel(
     fun writeGpio(destNum: Int, gpioMask: Long, gpioValue: Long) = safeLaunch(tag = "writeGpio") {
         try {
             showRemoteCommandResult(queryController.writeGpio(destNum, gpioMask, gpioValue))
-        } catch (e: PacketQueueRejectedException) {
+        } catch (e: RadioRequestRejectedException) {
             showNodeRequestFailure(e, QUEUE_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
         } catch (e: LocalNodeUnavailableException) {
             showNodeRequestFailure(e, LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE, snackbarManager, resolveUiText)
@@ -327,7 +327,7 @@ class NodeDetailViewModel(
                 gpioPinsByNode.value = gpioPinsByNode.value + (destNum to pins)
                 if (pins.isEmpty()) snackbarManager.showSnackbar(getStringSuspend(Res.string.gpio_pins_none))
             }
-        } catch (e: PacketQueueRejectedException) {
+        } catch (e: RadioRequestRejectedException) {
             showNodeRequestFailure(e, QUEUE_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
         } catch (e: LocalNodeUnavailableException) {
             showNodeRequestFailure(e, LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE, snackbarManager, resolveUiText)
@@ -358,7 +358,7 @@ class NodeDetailViewModel(
         try {
             radioController.sendMessage(DataPacket(to = node.user.id, channel = channel, text = text))
             snackbarManager.showSnackbar(getStringSuspend(Res.string.quick_command_sent))
-        } catch (e: PacketQueueRejectedException) {
+        } catch (e: RadioRequestRejectedException) {
             showNodeRequestFailure(e, QUEUE_REJECTION_LOG_MESSAGE, snackbarManager, resolveUiText)
         } catch (e: LocalNodeUnavailableException) {
             showNodeRequestFailure(e, LOCAL_NODE_UNAVAILABLE_LOG_MESSAGE, snackbarManager, resolveUiText)
