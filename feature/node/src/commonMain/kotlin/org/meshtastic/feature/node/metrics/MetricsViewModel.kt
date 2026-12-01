@@ -20,16 +20,19 @@ package org.meshtastic.feature.node.metrics
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import co.touchlab.kermit.Logger
+import kotlin.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -97,7 +100,6 @@ import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.RouteDiscovery
 import org.meshtastic.proto.Telemetry
 import org.meshtastic.proto.Paxcount as ProtoPaxcount
-import kotlin.time.Instant
 
 /**
  * ViewModel responsible for managing and graphing metrics (telemetry, signal strength, paxcount) for a specific node.
@@ -365,11 +367,12 @@ open class MetricsViewModel(
         alertManager.showAlert(
             titleRes = titleRes,
             composableMessage = {
-                Column(modifier = Modifier.verticalScrollWithBar(rememberScrollState())) {
+                Column(modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState())) {
                     SelectionContainer { Text(text = annotatedMessage) }
                     if (onShowOnMap != null) {
                         Spacer(modifier = Modifier.height(16.dp))
                         Button(
+                            modifier = Modifier.align(Alignment.End),
                             onClick = {
                                 alertManager.dismissAlert()
                                 onShowOnMap()
@@ -412,7 +415,7 @@ open class MetricsViewModel(
             alertManager.showAlert(
                 titleRes = Res.string.traceroute,
                 composableMessage = {
-                    Column(modifier = Modifier.verticalScrollWithBar(rememberScrollState())) {
+                    Column(modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState())) {
                         SelectionContainer { Text(text = annotatedMessage) }
                         if (errorRes != null) {
                             Spacer(modifier = Modifier.height(12.dp))
@@ -420,6 +423,7 @@ open class MetricsViewModel(
                         } else {
                             Spacer(modifier = Modifier.height(16.dp))
                             Button(
+                                modifier = Modifier.align(Alignment.End),
                                 onClick = {
                                     alertManager.dismissAlert()
                                     onViewOnMap(requestId, responseLogUuid)

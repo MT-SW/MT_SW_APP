@@ -769,7 +769,9 @@ private fun NeighborReportDialog(
                     color = MaterialTheme.colorScheme.error,
                 )
             }
-            Button(onClick = onShowOnMap) { Text(stringResource(Res.string.neighbors_show_on_map)) }
+            Button(onClick = onShowOnMap, modifier = Modifier.align(Alignment.End)) {
+                Text(stringResource(Res.string.neighbors_show_on_map))
+            }
         }
     }
 }

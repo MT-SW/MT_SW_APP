@@ -9,6 +9,8 @@
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
 ## fix | Fixed bugs
 - **Statistics of other nodes.** They no longer fall back to old values after the sync between device databases. An older reading never replaces a newer one.
+- **Neighbour and traceroute windows: one width and a glass look (all versions).** They are slightly see-through and "Show on map" is on the right. The plain, solid look comes back by choosing the "flat" look of windows in the look settings.
+- **Notices in our windows (all versions).** The information notices look like the other windows, with "Close" on the right.
 - **The neighbour and traceroute windows have the standard size again (all versions).** The cross or a swipe down closes them. "Show on map" has room above it. The neighbour window says how many neighbours are missing from the map because their position is unknown.
 - **iPhone/iPad: the question about sending after taking a picture.** The picture is handed to the conversation only after the camera has closed.
 - **iPhone/iPad: the app no longer closes after taking a picture or when opening “Data and logs”.** The permission to read the photo album was missing. The system asks for access to Photos at first use.

@@ -43,6 +43,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -60,14 +61,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val SHEET_CORNER_DP = 28
 private const val WINDOW_MAX_WIDTH_DP = 560
+private const val STANDARD_WIDTH_DP = 340
+private const val GLASS_WINDOW_ALPHA = 0.82f
+private const val GLASS_SHEEN_TOP = 0.12f
 private const val WINDOW_MARGIN_DP = 16
 private const val WINDOW_MAX_HEIGHT_PERCENT = 0.85f
 
@@ -116,7 +122,7 @@ fun ModalBottomSheet(
     modifier: Modifier = Modifier,
     sheetState: SheetState? = null,
     closeCross: Boolean = true,
-    /** The size of a standard dialog, as wide as its content, instead of nearly the whole screen. */
+    /** A narrow, see-through glass window (the same width for all of them) instead of nearly the whole screen. */
     standardWidth: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -128,6 +134,10 @@ fun ModalBottomSheet(
     val windowShape = RoundedCornerShape(SHEET_CORNER_DP.dp)
     val windowSurface = LocalWindowSurface.current ?: MaterialTheme.colorScheme.surface
     val overWindow = LocalWindowSurface.current != null
+    // The "plain" look of windows (Look settings) brings back the solid window.
+    val glass = standardWidth && rememberUiOptions().element(UiOptions.GROUP_DIALOGS).look != ElementLook.FLAT
+    val glassSheen =
+        Brush.verticalGradient(listOf(Color.White.copy(alpha = GLASS_SHEEN_TOP), Color.White.copy(alpha = 0f)))
     LaunchedEffect(Unit) { Logger.i { "Okno: otwarte, tło ${if (overWindow) "z okna pod spodem" else "z motywu"}" } }
     val dialogProperties = DialogProperties(usePlatformDefaultWidth = standardWidth)
     Dialog(onDismissRequest = onDismissRequest, properties = dialogProperties) {
@@ -135,10 +145,11 @@ fun ModalBottomSheet(
             modifier =
             modifier
                 .then(if (standardWidth) Modifier else Modifier.padding(WINDOW_MARGIN_DP.dp))
-                .widthIn(max = WINDOW_MAX_WIDTH_DP.dp)
-                .then(if (standardWidth) Modifier else Modifier.fillMaxWidth())
+                .widthIn(max = (if (standardWidth) STANDARD_WIDTH_DP else WINDOW_MAX_WIDTH_DP).dp)
+                .fillMaxWidth()
                 .heightIn(max = (containerSize.height / density * WINDOW_MAX_HEIGHT_PERCENT).dp)
-                .background(windowSurface, windowShape)
+                .background(windowSurface.copy(alpha = if (glass) GLASS_WINDOW_ALPHA else 1f), windowShape)
+                .then(if (glass) Modifier.background(glassSheen, windowShape) else Modifier)
                 .elementLook(UiOptions.GROUP_DIALOGS, windowShape)
                 .popupRim(windowShape)
                 // A swipe down anywhere on the window closes it.

@@ -9,6 +9,8 @@
 - **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b12774 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
 ## fix | Naprawione błędy
 - **Statystyki obcych węzłów.** Nie wracają już do starych wartości po synchronizacji między bazami urządzeń. Starszy odczyt nie zastępuje nowszego.
+- **Okna sąsiadów i trasy: jedna szerokość i szklany wygląd (wszystkie wersje).** Są lekko przezroczyste, a „Pokaż na mapie” jest po prawej. Zwykły, pełny wygląd wraca po wybraniu „płaskiego” wyglądu okien w ustawieniach wyglądu.
+- **Komunikaty w naszych oknach (wszystkie wersje).** Komunikaty informacyjne wyglądają jak pozostałe okna, z przyciskiem „Zamknij” po prawej.
 - **Okna sąsiadów i trasy mają znów zwykły rozmiar (wszystkie wersje).** Zamykają się krzyżykiem i przeciągnięciem w dół. „Pokaż na mapie” ma odstęp od treści. Okno sąsiadów informuje, ilu z nich nie ma na mapie, bo nie znamy ich pozycji.
 - **iPhone/iPad: pytanie o wysłanie po zrobieniu zdjęcia.** Zdjęcie jest przekazywane do rozmowy dopiero po zamknięciu aparatu.
 - **iPhone/iPad: aplikacja nie zamyka się po zrobieniu zdjęcia i przy wejściu w „Dane i logi”.** Brakowało zgody na odczyt albumu ze zdjęciami. Przy pierwszym użyciu system zapyta o dostęp do Zdjęć.

@@ -37,6 +37,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Poprawione błędy
 
 * **Statystyki obcych węzłów nie wracają już do starych wartości (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła co 15 minut nadpisać świeższe dane (bateria, napięcie, czas pracy i inne) starszymi z bazy drugiego urządzenia. Teraz każdy odczyt ma swój czas i starszy nie zastępuje nowszego.
+* **Okna sąsiadów i trasy: jedna szerokość i szklany wygląd (wszystkie wersje).** Są lekko przezroczyste, a „Pokaż na mapie” jest po prawej. Zwykły, pełny wygląd wraca po wybraniu „płaskiego” wyglądu okien w ustawieniach wyglądu.
+* **Komunikaty w naszych oknach (wszystkie wersje).** Komunikaty informacyjne wyglądają jak pozostałe okna, z przyciskiem „Zamknij” po prawej.
 * **Okna sąsiadów i trasy mają znów zwykły rozmiar (wszystkie wersje).** Zamykają się krzyżykiem i przeciągnięciem w dół. „Pokaż na mapie” ma odstęp od treści. Okno sąsiadów informuje, ilu z nich nie ma na mapie, bo nie znamy ich pozycji.
 * **iPhone/iPad: pytanie o wysłanie po zrobieniu zdjęcia.** Zdjęcie jest przekazywane do rozmowy dopiero po zamknięciu aparatu.
 * **Paski przewijania na komputerze we wszystkich oknach.** Brakowało ich m.in. w oknach informacji „i” (także asystenta), w części ustawień, list i wykresów. Pasek pojawia się tylko wtedy, gdy jest co przewinąć. Pasek ma własne miejsce obok treści, więc nie zasłania tekstu ani przełączników. Okna „i” (też asystenta i tłumacza) wyglądają jak pozostałe okna: krzyżyk u góry zamiast przycisku na dole, zamykanie przeciągnięciem w dół.
@@ -1030,6 +1032,8 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### Fixed bugs
 
 * **Statistics of other nodes no longer fall back to old values (all versions).** The statistics sync between device databases could, every 15 minutes, overwrite fresher data (battery, voltage, uptime and more) with older data from the other device's database. Every reading now carries its time and an older one never replaces a newer one.
+* **Neighbour and traceroute windows: one width and a glass look (all versions).** They are slightly see-through and "Show on map" is on the right. The plain, solid look comes back by choosing the "flat" look of windows in the look settings.
+* **Notices in our windows (all versions).** The information notices look like the other windows, with "Close" on the right.
 * **The neighbour and traceroute windows have the standard size again (all versions).** The cross or a swipe down closes them. "Show on map" has room above it. The neighbour window says how many neighbours are missing from the map because their position is unknown.
 * **iPhone/iPad: the question about sending after taking a picture.** The picture is handed to the conversation only after the camera has closed.
 * **Scroll bars in every window on desktop.** They were missing, among others, in the “i” information windows (the assistant's too) and in some settings, lists and charts. The bar appears only when there is something to scroll. It has room of its own beside the content, so it does not cover text or switches. The “i” windows (assistant and translator too) look like the other windows: a cross at the top instead of a button at the bottom, closing by a swipe down.
