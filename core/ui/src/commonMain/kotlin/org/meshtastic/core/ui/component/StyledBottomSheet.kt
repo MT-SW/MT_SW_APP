@@ -71,7 +71,10 @@ import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val SHEET_CORNER_DP = 28
 private const val WINDOW_MAX_WIDTH_DP = 560
-private const val STANDARD_WIDTH_DP = 340
+private const val STANDARD_WIDTH_DP = 420
+
+/** The gap left between a narrow window and each edge of a phone screen. */
+private const val STANDARD_MARGIN_DP = 20
 private const val GLASS_WINDOW_ALPHA = 0.82f
 private const val GLASS_SHEEN_TOP = 0.12f
 private const val WINDOW_MARGIN_DP = 16
@@ -139,12 +142,12 @@ fun ModalBottomSheet(
     val glassSheen =
         Brush.verticalGradient(listOf(Color.White.copy(alpha = GLASS_SHEEN_TOP), Color.White.copy(alpha = 0f)))
     LaunchedEffect(Unit) { Logger.i { "Okno: otwarte, tło ${if (overWindow) "z okna pod spodem" else "z motywu"}" } }
-    val dialogProperties = DialogProperties(usePlatformDefaultWidth = standardWidth)
+    val dialogProperties = DialogProperties(usePlatformDefaultWidth = false)
     Dialog(onDismissRequest = onDismissRequest, properties = dialogProperties) {
         Surface(
             modifier =
             modifier
-                .then(if (standardWidth) Modifier else Modifier.padding(WINDOW_MARGIN_DP.dp))
+                .padding((if (standardWidth) STANDARD_MARGIN_DP else WINDOW_MARGIN_DP).dp)
                 .widthIn(max = (if (standardWidth) STANDARD_WIDTH_DP else WINDOW_MAX_WIDTH_DP).dp)
                 .fillMaxWidth()
                 .heightIn(max = (containerSize.height / density * WINDOW_MAX_HEIGHT_PERCENT).dp)
