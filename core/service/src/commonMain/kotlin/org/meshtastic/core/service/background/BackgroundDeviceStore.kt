@@ -180,7 +180,10 @@ internal class BackgroundDeviceStore(
         }
         node.lastHeard = last_heard.coerceAtMost(nowSeconds.toInt())
         if (snr != 0f) node.snr = snr
-        device_metrics?.let { node.deviceTelemetry = Telemetry.Builder().also { t -> t.device_metrics = it }.build() }
+        // Same values keep the time they were received with; the radio does not say when it took changed ones.
+        device_metrics
+            ?.takeIf { it != node.deviceTelemetry.device_metrics }
+            ?.let { node.deviceTelemetry = Telemetry.Builder().also { t -> t.device_metrics = it }.build() }
         node.channel = channel
         node.viaMqtt = via_mqtt
         node.hopsAway = hops_away ?: -1

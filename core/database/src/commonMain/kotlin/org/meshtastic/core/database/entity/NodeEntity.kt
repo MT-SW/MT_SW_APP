@@ -45,6 +45,13 @@ data class NodeWithRelations(
     fun toModel() = node.toModel(metadata?.proto)
 }
 
+private fun timedTelemetry(time: Int, fill: (Telemetry.Builder) -> Unit): Telemetry = Telemetry.Builder()
+    .also {
+        it.time = time
+        fill(it)
+    }
+    .build()
+
 /** The one [Node] to [NodeEntity] mapping. [Node.metadata] lives in [MetadataEntity], so it is not carried here. */
 fun Node.toEntity() = NodeEntity(
     num = num,
@@ -55,17 +62,17 @@ fun Node.toEntity() = NodeEntity(
     snr = snr,
     rssi = rssi,
     lastHeard = lastHeard,
-    deviceTelemetry = Telemetry.Builder().also { wb -> wb.device_metrics = deviceMetrics }.build(),
+    deviceTelemetry = timedTelemetry(deviceMetricsTime) { it.device_metrics = deviceMetrics },
     channel = channel,
     viaMqtt = viaMqtt,
     hopsAway = hopsAway,
     isFavorite = isFavorite,
     isIgnored = isIgnored,
     isMuted = isMuted,
-    environmentTelemetry = Telemetry.Builder().also { wb -> wb.environment_metrics = environmentMetrics }.build(),
-    powerTelemetry = Telemetry.Builder().also { wb -> wb.power_metrics = powerMetrics }.build(),
-    airQualityTelemetry = Telemetry.Builder().also { wb -> wb.air_quality_metrics = airQualityMetrics }.build(),
-    soilWaterTelemetry = Telemetry.Builder().also { wb -> wb.soil_water_metrics = soilWaterMetrics }.build(),
+    environmentTelemetry = timedTelemetry(environmentMetricsTime) { it.environment_metrics = environmentMetrics },
+    powerTelemetry = timedTelemetry(powerMetricsTime) { it.power_metrics = powerMetrics },
+    airQualityTelemetry = timedTelemetry(airQualityMetricsTime) { it.air_quality_metrics = airQualityMetrics },
+    soilWaterTelemetry = timedTelemetry(soilWaterMetricsTime) { it.soil_water_metrics = soilWaterMetrics },
     paxcounter = paxcounter,
     publicKey = publicKey,
     notes = notes,
@@ -252,5 +259,10 @@ data class NodeEntity(
         heardOnCurrentLora = heardOnCurrentLora,
         keyMatch = keyMatch,
         newPublicKey = newPublicKey,
+        deviceMetricsTime = deviceTelemetry.time,
+        environmentMetricsTime = environmentTelemetry.time,
+        powerMetricsTime = powerTelemetry.time,
+        airQualityMetricsTime = airQualityTelemetry.time,
+        soilWaterMetricsTime = soilWaterTelemetry.time,
     )
 }

@@ -17,9 +17,11 @@
 package org.meshtastic.core.data.manager
 
 import co.touchlab.kermit.Logger
+import kotlin.time.Duration.Companion.milliseconds
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.clampTimestampToNow
+import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.util.decodeOrNull
@@ -32,7 +34,6 @@ import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.TelemetryPacketHandler
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.Telemetry
-import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Implementation of [TelemetryPacketHandler] that processes telemetry packets and raises or clears low-battery
@@ -71,12 +72,8 @@ class TelemetryPacketHandlerImpl(
         if (!isRemote) connectionManager.value.updateTelemetry(telemetry)
 
         val transform: (Node) -> Node = { node ->
-            var nextNode = node
-            telemetry.device_metrics?.let { nextNode = nextNode.copy(deviceMetrics = it) }
-            telemetry.environment_metrics?.let { nextNode = nextNode.copy(environmentMetrics = it) }
-            telemetry.power_metrics?.let { nextNode = nextNode.copy(powerMetrics = it) }
-            telemetry.air_quality_metrics?.let { nextNode = nextNode.copy(airQualityMetrics = it) }
-            telemetry.soil_water_metrics?.let { nextNode = nextNode.copy(soilWaterMetrics = it) }
+            // Stamped with our clock: a node whose clock runs behind must not look older than its previous report.
+            val nextNode = node.withTelemetry(telemetry, nowSeconds.toInt())
             val telemetryTime = if (telemetry.time != 0) telemetry.time else nextNode.lastHeard
             val newLastHeard = clampTimestampToNow(maxOf(nextNode.lastHeard, telemetryTime))
             nextNode.copy(lastHeard = newLastHeard)

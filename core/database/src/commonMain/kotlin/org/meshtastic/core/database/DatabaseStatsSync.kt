@@ -19,7 +19,7 @@ package org.meshtastic.core.database
 import co.touchlab.kermit.Logger
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.database.entity.NodeEntity
-import org.meshtastic.proto.Telemetry
+import org.meshtastic.core.database.entity.newerTelemetry
 
 /**
  * Keeps the statistics of the nodes that two device databases both know equal. Each radio has its own database, so the
@@ -71,6 +71,10 @@ object DatabaseStatsSync {
         if (toA.isNotEmpty()) a.nodeInfoDao().putAll(toA)
         if (toB.isNotEmpty()) b.nodeInfoDao().putAll(toB)
         written += toA.size + toB.size
+        if (toA.isNotEmpty() || toB.isNotEmpty()) {
+            val readings = readingsTaken(nodesA, toA) + readingsTaken(nodesB, toB)
+            Logger.i { "Statistics sync: ${toA.size + toB.size} node rows changed, $readings newer reading(s) taken" }
+        }
         for (part in common.chunked(CHUNK)) {
             val logsA = a.meshLogDao().getLogsFromNodesOnPorts(part, PORTS)
             val logsB = b.meshLogDao().getLogsFromNodesOnPorts(part, PORTS)
@@ -83,6 +87,18 @@ object DatabaseStatsSync {
             written += missingInA.size + missingInB.size
         }
         return written
+    }
+
+    private fun readingsTaken(before: Map<Int, NodeEntity>, after: List<NodeEntity>): Int = after.sumOf { node ->
+        val old = before.getValue(node.num)
+        listOf(
+            node.deviceTelemetry != old.deviceTelemetry,
+            node.environmentTelemetry != old.environmentTelemetry,
+            node.powerTelemetry != old.powerTelemetry,
+            node.airQualityTelemetry != old.airQualityTelemetry,
+            node.soilWaterTelemetry != old.soilWaterTelemetry,
+        )
+            .count { it }
     }
 
     private suspend fun sameRadioSettings(a: MeshtasticDatabase, b: MeshtasticDatabase): Boolean {
@@ -143,13 +159,11 @@ object DatabaseStatsSync {
             position = if (newerPosition) other.position else own.position,
             latitude = if (newerPosition) other.latitude else own.latitude,
             longitude = if (newerPosition) other.longitude else own.longitude,
-            deviceTelemetry = newer(own.deviceTelemetry, other.deviceTelemetry),
-            environmentTelemetry = newer(own.environmentTelemetry, other.environmentTelemetry),
-            powerTelemetry = newer(own.powerTelemetry, other.powerTelemetry),
-            airQualityTelemetry = newer(own.airQualityTelemetry, other.airQualityTelemetry),
-            soilWaterTelemetry = newer(own.soilWaterTelemetry, other.soilWaterTelemetry),
+            deviceTelemetry = newerTelemetry(own.deviceTelemetry, other.deviceTelemetry),
+            environmentTelemetry = newerTelemetry(own.environmentTelemetry, other.environmentTelemetry),
+            powerTelemetry = newerTelemetry(own.powerTelemetry, other.powerTelemetry),
+            airQualityTelemetry = newerTelemetry(own.airQualityTelemetry, other.airQualityTelemetry),
+            soilWaterTelemetry = newerTelemetry(own.soilWaterTelemetry, other.soilWaterTelemetry),
         )
     }
-
-    private fun newer(own: Telemetry, other: Telemetry): Telemetry = if (other.time > own.time) other else own
 }

@@ -27,6 +27,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.database.entity.NodeEntity
+import org.meshtastic.proto.DeviceMetrics
 import org.meshtastic.proto.FromRadio
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.Telemetry
@@ -124,5 +125,21 @@ class DatabaseStatsSyncTest {
         assertEquals(3, a.meshLogDao().getLogsFromNodesOnPorts(listOf(1), listOf(67)).size)
         assertEquals(3, b.meshLogDao().getLogsFromNodesOnPorts(listOf(1), listOf(67)).size)
         assertEquals(0, written)
+    }
+
+    @Test
+    fun `a reading with values and unknown time is not replaced by an older stored one`() = runTest {
+        fun reading(time: Int, battery: Int) = Telemetry.Builder()
+            .also {
+                it.time = time
+                it.device_metrics = DeviceMetrics.Builder().also { m -> m.battery_level = battery }.build()
+            }
+            .build()
+        a.nodeInfoDao().putAll(listOf(NodeEntity(num = 7, deviceTelemetry = reading(time = 0, battery = 90))))
+        b.nodeInfoDao().putAll(listOf(NodeEntity(num = 7, deviceTelemetry = reading(time = 50, battery = 10))))
+
+        DatabaseStatsSync.sync(a, b)
+
+        assertEquals(90, a.nodeInfoDao().getAllNodesSnapshot().single().deviceTelemetry.device_metrics?.battery_level)
     }
 }

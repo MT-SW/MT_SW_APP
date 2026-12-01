@@ -18,6 +18,7 @@ package org.meshtastic.core.service.background
 
 import co.touchlab.kermit.Logger
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.database.DatabaseManager
 import org.meshtastic.core.database.entity.NodeEntity
 import org.meshtastic.core.database.entity.Packet
@@ -185,7 +186,9 @@ class BackgroundPacketProcessor(
 
     private suspend fun telemetry(packet: MeshPacket) {
         val payload = packet.decoded?.payload ?: return
-        val telemetry = Telemetry.ADAPTER.decode(payload)
+        val received = Telemetry.ADAPTER.decode(payload)
+        // Stamped with our clock, like the readings of the device shown in the app.
+        val telemetry = received.newBuilder().also { it.time = nowSeconds.toInt() }.build()
         updateNode(packet, create = false) { node ->
             when {
                 telemetry.device_metrics != null -> node.deviceTelemetry = telemetry

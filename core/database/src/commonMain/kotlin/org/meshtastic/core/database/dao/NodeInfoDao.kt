@@ -21,6 +21,7 @@ import androidx.room3.MapColumn
 import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.Upsert
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.flow.Flow
 import okio.ByteString
 import org.meshtastic.core.common.util.crc32
@@ -28,6 +29,7 @@ import org.meshtastic.core.database.entity.MetadataEntity
 import org.meshtastic.core.database.entity.MyNodeEntity
 import org.meshtastic.core.database.entity.NodeEntity
 import org.meshtastic.core.database.entity.NodeWithRelations
+import org.meshtastic.core.database.entity.keepNewerTelemetry
 import org.meshtastic.core.database.validDeviceIdOrNull
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.mergePowerChannelLabel
@@ -455,6 +457,11 @@ interface NodeInfoDao {
     @Transaction
     suspend fun upsert(node: NodeEntity) {
         val verifiedNode = getVerifiedNodeForUpsert(node)
+        // A write from an older in-memory copy must not undo newer readings (e.g. brought by the statistics sync).
+        getNodeByNum(verifiedNode.num)?.node?.let { stored ->
+            val kept = verifiedNode.keepNewerTelemetry(stored)
+            if (kept > 0) Logger.d { "Node write: kept $kept newer stored reading(s)" }
+        }
         doUpsert(verifiedNode)
     }
 

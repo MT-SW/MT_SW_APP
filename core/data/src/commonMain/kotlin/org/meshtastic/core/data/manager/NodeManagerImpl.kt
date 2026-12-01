@@ -33,6 +33,7 @@ import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.clampTimestampToNow
 import org.meshtastic.core.common.util.crc32
 import org.meshtastic.core.common.util.handledLaunch
+import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.Capabilities
 import org.meshtastic.core.model.MyNodeInfo
 import org.meshtastic.core.model.Node
@@ -781,12 +782,8 @@ class NodeManagerImpl(
 
     override fun handleReceivedTelemetry(fromNum: Int, telemetry: Telemetry) {
         updateNode(fromNum) { node ->
-            var nextNode = node
-            telemetry.device_metrics?.let { nextNode = nextNode.copy(deviceMetrics = it) }
-            telemetry.environment_metrics?.let { nextNode = nextNode.copy(environmentMetrics = it) }
-            telemetry.power_metrics?.let { nextNode = nextNode.copy(powerMetrics = it) }
-            telemetry.air_quality_metrics?.let { nextNode = nextNode.copy(airQualityMetrics = it) }
-            telemetry.soil_water_metrics?.let { nextNode = nextNode.copy(soilWaterMetrics = it) }
+            // Stamped with our clock: a node whose clock runs behind must not look older than its previous report.
+            val nextNode = node.withTelemetry(telemetry, nowSeconds.toInt())
             val telemetryTime = if (telemetry.time != 0) telemetry.time else node.lastHeard
             val newLastHeard = clampTimestampToNow(maxOf(node.lastHeard, telemetryTime))
             nextNode.copy(lastHeard = newLastHeard)
@@ -863,6 +860,13 @@ class NodeManagerImpl(
         return next.copy(
             lastHeard = clampTimestampToNow(info.last_heard),
             deviceMetrics = info.device_metrics ?: next.deviceMetrics,
+            // The radio does not say when it took these; changed values get an unknown time.
+            deviceMetricsTime =
+            if (info.device_metrics == null || info.device_metrics == next.deviceMetrics) {
+                next.deviceMetricsTime
+            } else {
+                0
+            },
             channel = info.channel,
             viaMqtt = info.via_mqtt,
             hopsAway = info.hops_away ?: -1,

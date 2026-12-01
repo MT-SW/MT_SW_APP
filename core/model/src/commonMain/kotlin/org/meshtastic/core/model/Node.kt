@@ -36,6 +36,7 @@ import org.meshtastic.proto.Paxcount
 import org.meshtastic.proto.Position
 import org.meshtastic.proto.PowerMetrics
 import org.meshtastic.proto.SoilWaterMetrics
+import org.meshtastic.proto.Telemetry
 import org.meshtastic.proto.User
 
 /**
@@ -89,7 +90,24 @@ data class Node(
     val keyMatch: Boolean = true,
     /** The key a mismatch refused, kept so the warning can name it. Null whenever [keyMatch] is true. */
     val newPublicKey: ByteString? = null,
+    /** When each reading above was taken (seconds since 1970); 0 means unknown. Decides which stored copy is newer. */
+    val deviceMetricsTime: Int = 0,
+    val environmentMetricsTime: Int = 0,
+    val powerMetricsTime: Int = 0,
+    val airQualityMetricsTime: Int = 0,
+    val soilWaterMetricsTime: Int = 0,
 ) {
+    /** This node with the readings carried by [telemetry], each stamped with [time]. */
+    fun withTelemetry(telemetry: Telemetry, time: Int): Node {
+        var next = this
+        telemetry.device_metrics?.let { next = next.copy(deviceMetrics = it, deviceMetricsTime = time) }
+        telemetry.environment_metrics?.let { next = next.copy(environmentMetrics = it, environmentMetricsTime = time) }
+        telemetry.power_metrics?.let { next = next.copy(powerMetrics = it, powerMetricsTime = time) }
+        telemetry.air_quality_metrics?.let { next = next.copy(airQualityMetrics = it, airQualityMetricsTime = time) }
+        telemetry.soil_water_metrics?.let { next = next.copy(soilWaterMetrics = it, soilWaterMetricsTime = time) }
+        return next
+    }
+
     val capabilities: Capabilities by lazy { Capabilities(metadata?.firmware_version) }
 
     /**
