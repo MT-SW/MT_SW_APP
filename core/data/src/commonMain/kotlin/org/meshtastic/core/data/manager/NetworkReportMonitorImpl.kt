@@ -26,7 +26,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowSeconds
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.ConnectionStateProvider
 import org.meshtastic.core.repository.MeshNotificationManager
@@ -37,6 +36,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.network_report_message
 import org.meshtastic.core.resources.network_report_title
+import org.meshtastic.sdk.ConnectionState
 
 /**
  * MT_SW: the weekly report of the network. When switched on, the day it was switched on is remembered and a week later

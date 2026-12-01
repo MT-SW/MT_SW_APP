@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.mapNotNull
 import org.koin.core.annotation.Single
 import org.meshtastic.core.ble.BluetoothRepository
+import org.meshtastic.core.ble.suggestsStaleGattHandle
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.model.DeviceType
@@ -125,6 +126,14 @@ class AndroidRadioLinks(
             ble = true,
             prepare = { awaitBluetooth() },
             gattCache = { gattRefresh?.invoke() },
+            // MT_SW: Android's status 133 against a bonded radio means a stale service table; refresh it at once.
+            failureReason = { failure ->
+                if (failure.suggestsStaleGattHandle()) {
+                    Logger.i { "GATT 133 signature: refreshing the service table on the next attempt" }
+                    gattRefresh?.invoke()
+                }
+                null
+            },
         )
     }
 

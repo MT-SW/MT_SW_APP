@@ -53,7 +53,8 @@ import kotlin.time.Duration.Companion.seconds
 /** The reconnect schedule: a BLE retry first waits for firmware to free its GATT session, and settles sooner. */
 fun radioReconnectConfig(ble: Boolean): AutoReconnectConfig = AutoReconnectConfig(
     initialBackoff = if (ble) 3.seconds else 1.seconds,
-    maxBackoff = 30.seconds,
+    // MT_SW: a device must come back quickly once it is reachable again.
+    maxBackoff = 15.seconds,
     stableAfter = if (ble) 5.seconds else 30.seconds,
     // MT_SW: the app never gives up with an error that needs a manual retry.
     maxHandshakeRecoveries = null,

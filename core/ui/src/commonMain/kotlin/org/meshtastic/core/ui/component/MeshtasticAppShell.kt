@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.map
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.noiseFloorOrNull
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.navigation.FirmwareRoute
@@ -56,6 +55,7 @@ import org.meshtastic.core.ui.util.LocalNoiseFloor
 import org.meshtastic.core.ui.viewmodel.RadioChooserViewModel
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.proto.Config
+import org.meshtastic.sdk.ConnectionState
 
 /**
  * The preset to rate signal quality against. With a manual (non-preset) configuration `modem_preset` is only a leftover

@@ -1935,10 +1935,19 @@ class AssistantDataProvider(
         val sb = StringBuilder(aiString(Res.string.ai_status_title)).append('\n')
         val conn =
             when (connection?.connectionState?.value) {
-                org.meshtastic.core.model.ConnectionState.Connected -> Res.string.ai_conn_connected
-                org.meshtastic.core.model.ConnectionState.Disconnected -> Res.string.ai_conn_disconnected
-                org.meshtastic.core.model.ConnectionState.Connecting -> Res.string.ai_conn_connecting
-                org.meshtastic.core.model.ConnectionState.DeviceSleep -> Res.string.ai_conn_sleep
+                is org.meshtastic.sdk.ConnectionState.Connected -> Res.string.ai_conn_connected
+
+                is org.meshtastic.sdk.ConnectionState.Disconnected,
+                is org.meshtastic.sdk.ConnectionState.Failed,
+                -> Res.string.ai_conn_disconnected
+
+                is org.meshtastic.sdk.ConnectionState.Connecting,
+                is org.meshtastic.sdk.ConnectionState.Configuring,
+                is org.meshtastic.sdk.ConnectionState.Reconnecting,
+                -> Res.string.ai_conn_connecting
+
+                is org.meshtastic.sdk.ConnectionState.DeviceSleeping -> Res.string.ai_conn_sleep
+
                 else -> Res.string.ai_conn_unknown
             }
         sb.append(aiString(Res.string.ai_status_conn, aiString(conn))).append('\n')

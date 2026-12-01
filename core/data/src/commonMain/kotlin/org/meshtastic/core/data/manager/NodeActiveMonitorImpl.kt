@@ -36,7 +36,6 @@ import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.StringResource
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodePresence
 import org.meshtastic.core.model.NodePresenceState
@@ -55,6 +54,7 @@ import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.node_active_alert_notification
 import org.meshtastic.core.resources.node_away_alert_notification
 import org.meshtastic.core.resources.unknown_username
+import org.meshtastic.sdk.ConnectionState
 import kotlin.time.Clock
 
 /**

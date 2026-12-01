@@ -29,7 +29,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.KoinViewModel
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.HamName
 import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.Node
@@ -50,6 +49,7 @@ import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.HamParameters
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.LocalModuleConfig
+import org.meshtastic.sdk.ConnectionState
 
 /** What the console screen shows and remembers: the printed lines, the typed line and the earlier lines. */
 @Suppress("LongParameterList", "TooManyFunctions")

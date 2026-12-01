@@ -43,6 +43,7 @@ import org.meshtastic.core.domain.usecase.settings.ExportProfileUseCase
 import org.meshtastic.core.domain.usecase.settings.ImportProfileUseCase
 import org.meshtastic.core.domain.usecase.settings.ImportSecurityConfigUseCase
 import org.meshtastic.core.domain.usecase.settings.InstallProfileUseCase
+import org.meshtastic.core.domain.usecase.settings.SnifferControlUseCase
 import org.meshtastic.core.model.MyNodeInfo
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.AdminController
@@ -95,6 +96,7 @@ abstract class RadioConfigViewModelTestBase {
     private val exportProfileUseCase: ExportProfileUseCase = mock(MockMode.autofill)
     protected val importSecurityConfigUseCase: ImportSecurityConfigUseCase = mock(MockMode.autofill)
     protected val installProfileUseCase: InstallProfileUseCase = mock(MockMode.autofill)
+    private val snifferControlUseCase: SnifferControlUseCase = mock(MockMode.autofill)
     protected val adminController: AdminController = mock(MockMode.autofill)
     protected val adminActionsUseCase: AdminActionsUseCase = mock(MockMode.autofill)
     protected val deviceHardwareRepository: DeviceHardwareRepository = mock(MockMode.autofill)
@@ -130,6 +132,9 @@ abstract class RadioConfigViewModelTestBase {
             MutableStateFlow(org.meshtastic.core.model.MqttConnectionState.Inactive)
         every { mqttManager.proxyActive } returns MutableStateFlow(false)
 
+        every { snifferControlUseCase.snifferEnabledFlow(any(), any()) } returns MutableStateFlow(null)
+        every { snifferControlUseCase.localStatsConfigFlow(any(), any()) } returns MutableStateFlow(null)
+        every { snifferControlUseCase.presenceConfigFlow(any(), any()) } returns MutableStateFlow(null)
         every { uiPrefs.showQuickChat } returns MutableStateFlow(false)
         every { deviceHardwareRepository.observeDeviceHardware(any(), any()) } returns flowOf(null)
 
@@ -228,6 +233,7 @@ abstract class RadioConfigViewModelTestBase {
         installProfileUseCase = installProfileUseCase,
         adminController = adminController,
         adminActionsUseCase = adminActionsUseCase,
+        snifferControlUseCase = snifferControlUseCase,
         locationService = locationService,
         fileService = fileService,
         mqttManager = mqttManager,

@@ -16,7 +16,6 @@
  */
 package org.meshtastic.ios.notification
 
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.FirmwareUpdateNotice
 import org.meshtastic.core.model.MeshBeaconOffer
 import org.meshtastic.core.model.Node
@@ -42,6 +41,7 @@ import org.meshtastic.core.resources.mesh_beacon_notification_title
 import org.meshtastic.core.resources.sos_alarm_notification_title
 import org.meshtastic.proto.ClientNotification
 import org.meshtastic.proto.Telemetry
+import org.meshtastic.sdk.ConnectionState
 
 private const val APP_UPDATE_NOTIFICATION_ID = 0x4D5453
 private const val NETWORK_REPORT_NOTIFICATION_ID = 0x4D5454

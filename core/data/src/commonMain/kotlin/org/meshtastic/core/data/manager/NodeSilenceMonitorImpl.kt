@@ -26,7 +26,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowSeconds
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.repository.ConnectionStateProvider
@@ -41,6 +40,7 @@ import org.meshtastic.core.resources.node_silence_alert_group
 import org.meshtastic.core.resources.node_silence_alert_notification
 import org.meshtastic.core.resources.node_silence_test_notification
 import org.meshtastic.core.resources.unknown_username
+import org.meshtastic.sdk.ConnectionState
 import kotlin.time.Clock
 import kotlin.time.DurationUnit
 

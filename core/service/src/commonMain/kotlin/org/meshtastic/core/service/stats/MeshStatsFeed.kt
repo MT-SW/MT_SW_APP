@@ -29,7 +29,6 @@ import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodePresence
 import org.meshtastic.core.model.NodePresenceState
@@ -62,6 +61,7 @@ import org.meshtastic.core.resources.widget_card_heard
 import org.meshtastic.core.resources.widget_card_hops
 import org.meshtastic.core.resources.widget_card_model
 import org.meshtastic.proto.LocalStats
+import org.meshtastic.sdk.ConnectionState
 import kotlin.time.Clock
 
 /** What a widget shows: a title, a short chip (nodes online/all), whether the radio is connected, and the lines. */

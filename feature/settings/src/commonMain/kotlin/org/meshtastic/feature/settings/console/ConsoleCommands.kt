@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.model.ConnectionState
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.repository.RadioBridgeConfig
@@ -95,6 +94,7 @@ import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.ui.viewmodel.RadioChoice
 import org.meshtastic.core.ui.viewmodel.RadioStatus
 import org.meshtastic.feature.settings.mtsw.RadioBridgeState
+import org.meshtastic.sdk.ConnectionState
 import kotlin.math.roundToInt
 
 /** What the console can look at and do; the screen fills it with the live state and the actions of the app. */
@@ -228,8 +228,13 @@ fun buildConsoleRegistry(env: ConsoleEnvironment, labels: ConsoleLabels): Consol
     suspend fun connectionText(state: ConnectionState): String = getStringSuspend(
         when (state) {
             is ConnectionState.Connected -> Res.string.console_out_state_connected
-            is ConnectionState.Connecting -> Res.string.console_out_state_connecting
-            is ConnectionState.DeviceSleep -> Res.string.console_out_state_sleep
+            is ConnectionState.Connecting,
+            is ConnectionState.Configuring,
+            is ConnectionState.Reconnecting,
+            -> Res.string.console_out_state_connecting
+
+            is ConnectionState.DeviceSleeping -> Res.string.console_out_state_sleep
+
             else -> Res.string.console_out_state_disconnected
         },
     )
