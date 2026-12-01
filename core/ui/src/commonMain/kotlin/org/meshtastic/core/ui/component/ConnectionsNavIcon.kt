@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
@@ -85,8 +86,11 @@ fun ConnectionsNavIcon(
                 drawContent()
                 foregroundPainter?.let {
                     @Suppress("MagicNumber")
-                    val badgeSize = size.width * .45f
-                    with(it) { draw(Size(badgeSize, badgeSize), colorFilter = ColorFilter.tint(tint)) }
+                    val badgeSize = size.width * .42f
+                    // Top right: the top left of the radio is taken by the antenna and its waves.
+                    translate(left = size.width - badgeSize) {
+                        with(it) { draw(Size(badgeSize, badgeSize), colorFilter = ColorFilter.tint(tint)) }
+                    }
                 }
             },
         )
