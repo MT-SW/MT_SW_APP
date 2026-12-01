@@ -18,7 +18,6 @@ package org.meshtastic.core.service.background
 
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
-import org.meshtastic.core.repository.HandshakeConstants
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.FromRadio
 import org.meshtastic.proto.ModuleConfig

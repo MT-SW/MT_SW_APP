@@ -70,7 +70,6 @@ import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.RadioSessionHost
 import org.meshtastic.core.repository.ServiceStateWriter
 import org.meshtastic.core.repository.TransportDisconnectReason
-import org.meshtastic.core.service.background.RadioTransportPool
 import org.meshtastic.proto.LockdownAuth
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.MqttClientProxyMessage
@@ -106,14 +105,7 @@ class SharedRadioInterfaceService(
     private val environment: LinkEnvironmentObserver,
     @Named(PROCESS_LIFECYCLE) private val processLifecycle: Lifecycle,
     private val radioPrefs: RadioPrefs,
-<<<<<<< ours
-    private val transportFactory: RadioTransportFactory,
-    private val pool: RadioTransportPool,
-||||||| base
-    private val transportFactory: RadioTransportFactory,
-=======
     private val links: RadioLinks,
->>>>>>> up
     private val analytics: PlatformAnalytics,
     private val radioOperationLock: RadioOperationLock,
     private val serviceStateWriter: ServiceStateWriter,
@@ -152,207 +144,8 @@ class SharedRadioInterfaceService(
     private val installedGeneration = MutableStateFlow<Long?>(null)
 
     /**
-<<<<<<< ours
-     * Closes admission for [session], waits for its existing suspend operations, then publishes lifecycle completion.
-     * The closed gate rejects queued callbacks and new operations immediately; the retained session token prevents a
-     * replacement generation from overlapping an admitted database commit.
-     */
-    private suspend fun revokeTransportSession(session: RadioTransportSession?) {
-        if (session == null) return
-        withContext(NonCancellable) {
-            val drainWaiter =
-                synchronized(sessionCallbackLock) {
-                    if (activeTransportSession !== session) return@synchronized null
-                    sessionAdmissionOpen = false
-                    val state = sessionOperationStates[session.generation]
-                    if (state == null) {
-                        Logger.e { "Session generation ${session.generation} has no operation state at revocation" }
-                        null
-                    } else if (state.admittedOperations == 0) {
-                        null
-                    } else {
-                        state.drainWaiter ?: CompletableDeferred<Unit>().also { state.drainWaiter = it }
-                    }
-                }
-            if (drainWaiter != null) {
-                // The drain must complete before a replacement generation is admitted (DB-atomicity contract), so we
-                // keep waiting — but never silently. A lease stuck past the handler timeout means a handler ignored
-                // cancellation; these error-level reports are the observability surface for that wedge (this wait
-                // previously blocked disconnect()/restart forever with no telemetry at all).
-                var waitedMillis = 0L
-                while (withTimeoutOrNull(DRAIN_WAIT_LOG_INTERVAL_MILLIS) { drainWaiter.await() } == null) {
-                    waitedMillis += DRAIN_WAIT_LOG_INTERVAL_MILLIS
-                    val outstanding =
-                        synchronized(sessionCallbackLock) {
-                            sessionOperationStates[session.generation]?.admittedOperations ?: 0
-                        }
-                    Logger.e {
-                        "Transport teardown blocked ${waitedMillis}ms waiting for $outstanding admitted session " +
-                            "operation(s) to release (generation=${session.generation})"
-                    }
-                }
-            }
-            val retainedDrainWaiter =
-                synchronized(sessionCallbackLock) {
-                    if (activeTransportSession === session) {
-                        val waiter = removeDrainedSessionStateLocked(session)
-                        activeTransportSession = null
-                        _activeSession.value = null
-                        waiter
-                    } else {
-                        null
-                    }
-                }
-            retainedDrainWaiter?.complete(Unit)
-        }
-    }
-
-    // A Channel preserves strict FIFO delivery of incoming radio bytes, which the firmware
-    // handshake depends on (initial config packet ordering). A SharedFlow with `launch { emit() }`
-    // per packet reorders under concurrent dispatch and breaks config load. trySend never
-    // suspends, so handleFromRadio can remain a non-suspend synchronous callback.
-    //
-    // Bounded rather than UNLIMITED: inbound frames arrive faster than they can be processed under
-    // sustained traffic, and an unbounded queue grows with no drop policy at all. At the cap
-    // trySend fails and the newest frame is dropped, which keeps the already-queued (earlier)
-    // frames and so preserves the ordering the handshake relies on.
-    private val _receivedData = Channel<ReceivedRadioFrame>(RECEIVE_QUEUE_CAPACITY)
-    override val receivedData: Flow<ReceivedRadioFrame> = _receivedData.receiveAsFlow()
-
-    /** Running count of frames dropped because the queue was full. Diagnostic only; see [enqueueReceivedData]. */
-    private var droppedFrameCount = 0L
-
-    private val _meshActivity =
-        MutableSharedFlow<MeshActivity>(extraBufferCapacity = 64, onBufferOverflow = BufferOverflow.DROP_OLDEST)
-    override val meshActivity: Flow<MeshActivity> = _meshActivity.asFlow()
-
-    private val _connectionError = MutableSharedFlow<String>(extraBufferCapacity = 64)
-    override val connectionError: Flow<String> = _connectionError.asFlow()
-
-    private val _transportStatus = MutableStateFlow<TransportStatus?>(null)
-    override val transportStatus: StateFlow<TransportStatus?> = _transportStatus.asStateFlow()
-
-    override val serviceScope: CoroutineScope
-        get() = _serviceScope
-
-    private var _serviceScope = CoroutineScope(dispatchers.io + SupervisorJob())
-
-    @Volatile private var radioTransport: RadioTransport? = null
-
-    /** Set while the device in use is being switched: the open transport is passed on to the background, not closed. */
-    @Volatile private var handOverOnNextStop = false
-    private var runningTransportId: InterfaceId? = null
-    private var isStarted = false
-
-    /**
-     * True while an explicit connection lifecycle is active (set by [connect]/[setDeviceAddress], cleared by
-     * [disconnect]). The hardware ([bluetoothRepository.state]) and network ([networkRepository.networkAvailable])
-     * listeners and the [checkLiveness] zombie-recovery path consult this to avoid starting a transport the user has
-     * torn down — without it, BT/network recovery emissions can wake a transport after explicit disconnect, leaving the
-     * app "connected" with no orchestrator collector and an unloaded NodeDB/channels.
-     *
-     * Guarded by [transportMutex]; every read/write site holds the lock. The @Volatile keeps diagnostic reads honest.
-||||||| base
-     * Closes admission for [session], waits for its existing suspend operations, then publishes lifecycle completion.
-     * The closed gate rejects queued callbacks and new operations immediately; the retained session token prevents a
-     * replacement generation from overlapping an admitted database commit.
-     */
-    private suspend fun revokeTransportSession(session: RadioTransportSession?) {
-        if (session == null) return
-        withContext(NonCancellable) {
-            val drainWaiter =
-                synchronized(sessionCallbackLock) {
-                    if (activeTransportSession !== session) return@synchronized null
-                    sessionAdmissionOpen = false
-                    val state = sessionOperationStates[session.generation]
-                    if (state == null) {
-                        Logger.e { "Session generation ${session.generation} has no operation state at revocation" }
-                        null
-                    } else if (state.admittedOperations == 0) {
-                        null
-                    } else {
-                        state.drainWaiter ?: CompletableDeferred<Unit>().also { state.drainWaiter = it }
-                    }
-                }
-            if (drainWaiter != null) {
-                // The drain must complete before a replacement generation is admitted (DB-atomicity contract), so we
-                // keep waiting — but never silently. A lease stuck past the handler timeout means a handler ignored
-                // cancellation; these error-level reports are the observability surface for that wedge (this wait
-                // previously blocked disconnect()/restart forever with no telemetry at all).
-                var waitedMillis = 0L
-                while (withTimeoutOrNull(DRAIN_WAIT_LOG_INTERVAL_MILLIS) { drainWaiter.await() } == null) {
-                    waitedMillis += DRAIN_WAIT_LOG_INTERVAL_MILLIS
-                    val outstanding =
-                        synchronized(sessionCallbackLock) {
-                            sessionOperationStates[session.generation]?.admittedOperations ?: 0
-                        }
-                    Logger.e {
-                        "Transport teardown blocked ${waitedMillis}ms waiting for $outstanding admitted session " +
-                            "operation(s) to release (generation=${session.generation})"
-                    }
-                }
-            }
-            val retainedDrainWaiter =
-                synchronized(sessionCallbackLock) {
-                    if (activeTransportSession === session) {
-                        val waiter = removeDrainedSessionStateLocked(session)
-                        activeTransportSession = null
-                        _activeSession.value = null
-                        waiter
-                    } else {
-                        null
-                    }
-                }
-            retainedDrainWaiter?.complete(Unit)
-        }
-    }
-
-    // A Channel preserves strict FIFO delivery of incoming radio bytes, which the firmware
-    // handshake depends on (initial config packet ordering). A SharedFlow with `launch { emit() }`
-    // per packet reorders under concurrent dispatch and breaks config load. trySend never
-    // suspends, so handleFromRadio can remain a non-suspend synchronous callback.
-    //
-    // Bounded rather than UNLIMITED: inbound frames arrive faster than they can be processed under
-    // sustained traffic, and an unbounded queue grows with no drop policy at all. At the cap
-    // trySend fails and the newest frame is dropped, which keeps the already-queued (earlier)
-    // frames and so preserves the ordering the handshake relies on.
-    private val _receivedData = Channel<ReceivedRadioFrame>(RECEIVE_QUEUE_CAPACITY)
-    override val receivedData: Flow<ReceivedRadioFrame> = _receivedData.receiveAsFlow()
-
-    /** Running count of frames dropped because the queue was full. Diagnostic only; see [enqueueReceivedData]. */
-    private var droppedFrameCount = 0L
-
-    private val _meshActivity =
-        MutableSharedFlow<MeshActivity>(extraBufferCapacity = 64, onBufferOverflow = BufferOverflow.DROP_OLDEST)
-    override val meshActivity: Flow<MeshActivity> = _meshActivity.asFlow()
-
-    private val _connectionError = MutableSharedFlow<String>(extraBufferCapacity = 64)
-    override val connectionError: Flow<String> = _connectionError.asFlow()
-
-    private val _transportStatus = MutableStateFlow<TransportStatus?>(null)
-    override val transportStatus: StateFlow<TransportStatus?> = _transportStatus.asStateFlow()
-
-    override val serviceScope: CoroutineScope
-        get() = _serviceScope
-
-    private var _serviceScope = CoroutineScope(dispatchers.io + SupervisorJob())
-
-    @Volatile private var radioTransport: RadioTransport? = null
-    private var runningTransportId: InterfaceId? = null
-    private var isStarted = false
-
-    /**
-     * True while an explicit connection lifecycle is active (set by [connect]/[setDeviceAddress], cleared by
-     * [disconnect]). The hardware ([bluetoothRepository.state]) and network ([networkRepository.networkAvailable])
-     * listeners and the [checkLiveness] zombie-recovery path consult this to avoid starting a transport the user has
-     * torn down — without it, BT/network recovery emissions can wake a transport after explicit disconnect, leaving the
-     * app "connected" with no orchestrator collector and an unloaded NodeDB/channels.
-     *
-     * Guarded by [transportMutex]; every read/write site holds the lock. The @Volatile keeps diagnostic reads honest.
-=======
      * True while the user wants the selected radio connected: set by [connect] and by selecting a radio, cleared by
      * [disconnect] and by deselecting. Guarded by [linkMutex].
->>>>>>> up
      */
     @Volatile private var connectionRequested = false
 
@@ -626,190 +419,25 @@ class SharedRadioInterfaceService(
     override suspend fun disconnect() {
         linkMutex.withLock {
             connectionRequested = false
-<<<<<<< ours
-            gattCacheInvalidationRequested.value = false
-            ignoreExceptionSuspend { stopTransportLocked() }
-        }
-    }
-
-    override suspend fun disconnectForSwitch() {
-        transportMutex.withLock {
-            connectionRequested = false
-            gattCacheInvalidationRequested.value = false
-            handOverOnNextStop = true
-            try {
-                ignoreExceptionSuspend { stopTransportLocked() }
-            } finally {
-                handOverOnNextStop = false
-            }
-        }
-    }
-
-    override suspend fun restartTransport() {
-        // CAS BEFORE the mutex, mirroring checkLiveness()'s coordination structure: both
-        // restart paths CAS synchronously, one wins, one loses immediately. Performing the
-        // CAS inside transportMutex.withLock races checkLiveness's outer
-        // `finally { isRestarting = false }` (which runs AFTER mutex release): a queued
-        // restartTransport that resumes from mutex.wait can observe isRestarting == false,
-        // win the CAS, and produce an extra transport cycle (3 instead of 2) under the JVM's
-        // real dispatcher. The loser here observes isRestarting == true and defers to the
-        // in-flight cycle. startTransportLocked() is idempotent w.r.t. an existing transport,
-        // but the CAS also prevents a double stop/stop race on the teardown side.
-        if (!isRestarting.compareAndSet(expect = false, update = true)) {
-            Logger.d { "restartTransport: skipped, concurrent restart in progress" }
-            return
-        }
-        try {
-            transportMutex.withLock {
-                // Silent recovery for app-level handshake stalls. The transport may still be physically
-                // up (TCP socket alive, firmware unresponsive to want_config_id), so cycling it in place
-                // WITHOUT clearing connectionRequested avoids the split-brain where setDeviceAddress's
-                // fast-path would otherwise block same-node reconnect. The caller (MeshConnectionManager)
-                // is responsible for the app-level Disconnected flip; this method only cycles the
-                // transport and emits the transport-level DeviceSleep -> Connected transitions via
-                // callbacks (no Connecting — that is an app-level state, not a transport emission).
-                if (!connectionRequested) {
-                    Logger.d { "restartTransport: skipped-not-requested" }
-                    return@withLock
-                }
-                if (getBondedDeviceAddress() == null) {
-                    Logger.d { "restartTransport: skipped-no-address" }
-                    return@withLock
-                }
-                // Honor the documented "safe no-op when no transport running" contract: environmental
-                // stops (network unavailable, BLE disabled) intentionally preserve
-                // connectionRequested=true so the recovery listeners above can re-bring-up the
-                // transport later. A stale restart job running after such a stop must NOT bypass that
-                // recovery path by creating a transport directly via startTransportLocked().
-                if (radioTransport == null) {
-                    Logger.d { "restartTransport: skipped-no-transport" }
-                    return@withLock
-                }
-                Logger.w { "restartTransport: restarting transport for ${getDeviceAddress()?.anonymize}" }
-                // Mirror checkLiveness()'s coordination contract: emit a transport-level
-                // Connected -> DeviceSleep transition before the stop/start cycle so
-                // transport-level observers see a full DeviceSleep -> Connected cycle when
-                // the fresh transport's onConnect() fires and can re-trigger their onConnected
-                // logic. The caller (runSiblingHandshakeRecovery) flips the app-level state to
-                // Disconnected before invoking restartTransport(), so this emission exists for
-                // transport-level coordination, not for app-level StateFlow dedupe. Silent:
-                // transient DeviceSleep, not a permanent Disconnected.
-                onDisconnect(isPermanent = false)
-                // notifyPermanent=false below (no user-facing Disconnected modal — the app-level
-                // state machine drives that separately) and sendPoliteDisconnect=false (firmware
-                // is unresponsive, writing a goodbye frame into a dead link only delays teardown).
-                ignoreExceptionSuspend { stopTransportLocked(notifyPermanent = false, sendPoliteDisconnect = false) }
-                // Defense-in-depth mirroring the liveness recovery gate; today all
-                // connectionRequested mutators (connect/disconnect/setDeviceAddress) hold
-                // transportMutex so this re-check is unreachable, but it guards against future
-                // refactors that mutate the gate without serialization.
-                if (!connectionRequested) {
-                    Logger.d { "restartTransport: aborted, disconnect requested during stop" }
-                    return@withLock
-                }
-                // Drop whatever the dead session left queued before admitting the replacement. The consumer discards
-                // stale-generation frames on dequeue, but they still occupy slots until then — and now that the queue
-                // is bounded, a backlog carried across the cycle can make the fresh session's handshake frames fail
-                // trySend. `MeshServiceOrchestrator.start()` drains for its own stop/start path, but a transport-level
-                // restart does not go through it, so the drain has to happen here too.
-                resetReceivedBuffer()
-                // startTransportLocked() re-validates the selected address (no-op if null) and emits
-                // Connected through the transport callbacks (via the new transport's onConnect) once
-                // the fresh transport comes up — there is no Connecting emission at the transport
-                // layer (that is an app-level state owned by MeshConnectionManager).
-                startTransportLocked()
-                Logger.i { "restartTransport: completed" }
-            }
-        } finally {
-            isRestarting.value = false
-||||||| base
-            gattCacheInvalidationRequested.value = false
-            ignoreExceptionSuspend { stopTransportLocked() }
-        }
-    }
-
-    override suspend fun restartTransport() {
-        // CAS BEFORE the mutex, mirroring checkLiveness()'s coordination structure: both
-        // restart paths CAS synchronously, one wins, one loses immediately. Performing the
-        // CAS inside transportMutex.withLock races checkLiveness's outer
-        // `finally { isRestarting = false }` (which runs AFTER mutex release): a queued
-        // restartTransport that resumes from mutex.wait can observe isRestarting == false,
-        // win the CAS, and produce an extra transport cycle (3 instead of 2) under the JVM's
-        // real dispatcher. The loser here observes isRestarting == true and defers to the
-        // in-flight cycle. startTransportLocked() is idempotent w.r.t. an existing transport,
-        // but the CAS also prevents a double stop/stop race on the teardown side.
-        if (!isRestarting.compareAndSet(expect = false, update = true)) {
-            Logger.d { "restartTransport: skipped, concurrent restart in progress" }
-            return
-        }
-        try {
-            transportMutex.withLock {
-                // Silent recovery for app-level handshake stalls. The transport may still be physically
-                // up (TCP socket alive, firmware unresponsive to want_config_id), so cycling it in place
-                // WITHOUT clearing connectionRequested avoids the split-brain where setDeviceAddress's
-                // fast-path would otherwise block same-node reconnect. The caller (MeshConnectionManager)
-                // is responsible for the app-level Disconnected flip; this method only cycles the
-                // transport and emits the transport-level DeviceSleep -> Connected transitions via
-                // callbacks (no Connecting — that is an app-level state, not a transport emission).
-                if (!connectionRequested) {
-                    Logger.d { "restartTransport: skipped-not-requested" }
-                    return@withLock
-                }
-                if (getBondedDeviceAddress() == null) {
-                    Logger.d { "restartTransport: skipped-no-address" }
-                    return@withLock
-                }
-                // Honor the documented "safe no-op when no transport running" contract: environmental
-                // stops (network unavailable, BLE disabled) intentionally preserve
-                // connectionRequested=true so the recovery listeners above can re-bring-up the
-                // transport later. A stale restart job running after such a stop must NOT bypass that
-                // recovery path by creating a transport directly via startTransportLocked().
-                if (radioTransport == null) {
-                    Logger.d { "restartTransport: skipped-no-transport" }
-                    return@withLock
-                }
-                Logger.w { "restartTransport: restarting transport for ${getDeviceAddress()?.anonymize}" }
-                // Mirror checkLiveness()'s coordination contract: emit a transport-level
-                // Connected -> DeviceSleep transition before the stop/start cycle so
-                // transport-level observers see a full DeviceSleep -> Connected cycle when
-                // the fresh transport's onConnect() fires and can re-trigger their onConnected
-                // logic. The caller (runSiblingHandshakeRecovery) flips the app-level state to
-                // Disconnected before invoking restartTransport(), so this emission exists for
-                // transport-level coordination, not for app-level StateFlow dedupe. Silent:
-                // transient DeviceSleep, not a permanent Disconnected.
-                onDisconnect(isPermanent = false)
-                // notifyPermanent=false below (no user-facing Disconnected modal — the app-level
-                // state machine drives that separately) and sendPoliteDisconnect=false (firmware
-                // is unresponsive, writing a goodbye frame into a dead link only delays teardown).
-                ignoreExceptionSuspend { stopTransportLocked(notifyPermanent = false, sendPoliteDisconnect = false) }
-                // Defense-in-depth mirroring the liveness recovery gate; today all
-                // connectionRequested mutators (connect/disconnect/setDeviceAddress) hold
-                // transportMutex so this re-check is unreachable, but it guards against future
-                // refactors that mutate the gate without serialization.
-                if (!connectionRequested) {
-                    Logger.d { "restartTransport: aborted, disconnect requested during stop" }
-                    return@withLock
-                }
-                // Drop whatever the dead session left queued before admitting the replacement. The consumer discards
-                // stale-generation frames on dequeue, but they still occupy slots until then — and now that the queue
-                // is bounded, a backlog carried across the cycle can make the fresh session's handshake frames fail
-                // trySend. `MeshServiceOrchestrator.start()` drains for its own stop/start path, but a transport-level
-                // restart does not go through it, so the drain has to happen here too.
-                resetReceivedBuffer()
-                // startTransportLocked() re-validates the selected address (no-op if null) and emits
-                // Connected through the transport callbacks (via the new transport's onConnect) once
-                // the fresh transport comes up — there is no Connecting emission at the transport
-                // layer (that is an app-level state owned by MeshConnectionManager).
-                startTransportLocked()
-                Logger.i { "restartTransport: completed" }
-            }
-        } finally {
-            isRestarting.value = false
-=======
             gattRefreshPending.value = false
             ignoreExceptionSuspend { closeLinkLocked() }
->>>>>>> up
         }
+    }
+
+    /** Closes the link for a switch of device; the connection itself stays open for the background collector. */
+    override suspend fun disconnectForSwitch() {
+        linkMutex.withLock {
+            connectionRequested = false
+            gattRefreshPending.value = false
+            handOverLocked()
+            ignoreExceptionSuspend { closeLinkLocked() }
+        }
+    }
+
+    private fun handOverLocked() {
+        val active = activeLink.value ?: return
+        Logger.i { "Switching device: the connection stays open and goes to the background" }
+        active.link.handOverOnDisconnect()
     }
 
     override fun requestGattCacheInvalidationOnNextConnect() {
@@ -857,31 +485,10 @@ class SharedRadioInterfaceService(
                 // state; a deselect clears it, so nothing can bring back a radio the user put away.
                 connectionRequested = sanitized != null
                 if (sanitized != null && previousAddress != null && sanitized != previousAddress) {
-<<<<<<< ours
-                    gattCacheInvalidationRequested.value = false
-                }
-                // Switching to another device hands the open connection to the background; a plain deselect closes it.
-                handOverOnNextStop = sanitized != null && previousAddress != sanitized
-                ignoreExceptionSuspend { stopTransportLocked() }
-                handOverOnNextStop = false
-                if (sanitized != null) {
-                    // setDeviceAddress() is fire-and-forget. startTransportLocked() has already rolled back any
-                    // partially admitted session, so contain a recoverable factory failure instead of crashing the
-                    // process-lifecycle scope. Explicit suspend restart callers still receive their failures.
-                    ignoreExceptionSuspend { startTransportLocked() }
-||||||| base
-                    gattCacheInvalidationRequested.value = false
-                }
-                ignoreExceptionSuspend { stopTransportLocked() }
-                if (sanitized != null) {
-                    // setDeviceAddress() is fire-and-forget. startTransportLocked() has already rolled back any
-                    // partially admitted session, so contain a recoverable factory failure instead of crashing the
-                    // process-lifecycle scope. Explicit suspend restart callers still receive their failures.
-                    ignoreExceptionSuspend { startTransportLocked() }
-=======
                     gattRefreshPending.value = false
->>>>>>> up
                 }
+                // Another device takes over: the one in use stays connected for the background collector.
+                if (sanitized != null && previousAddress != sanitized) handOverLocked()
                 ignoreExceptionSuspend { closeLinkLocked() }
                 if (sanitized != null) openLinkLocked()
             }
@@ -890,303 +497,25 @@ class SharedRadioInterfaceService(
         return true
     }
 
-<<<<<<< ours
-    /**
-     * Waits out the pause before the same device is opened again and attaches the app view to its transport. A failed
-     * factory call consumed a generation that may already have reached observers. Keep the generation monotonic, but
-     * revoke the admitted session and every transport-lifecycle field before rethrowing the original failure. A later
-     * retry will receive a strictly newer generation.
-     */
-    @Suppress("TooGenericExceptionCaught", "SuspendFunSwallowedCancellation")
-    private suspend fun attachOrRevoke(
-        address: String,
-        session: RadioTransportSession,
-        service: RadioInterfaceService,
-        stateBeforeStart: ConnectionState,
-    ): RadioTransportPool.PooledRadioTransport {
-        suspend fun abandonAdmission() {
-            revokeTransportSession(session)
-            radioTransport = null
-            runningTransportId = null
-            isStarted = false
-            _connectionState.value = stateBeforeStart
-        }
-        try {
-            pool.awaitReopenGap(address)
-            return pool.attachForeground(address, service)
-        } catch (failure: Throwable) {
-            // Every failure, a cancellation included, is rethrown as it is after the admission is given back.
-            abandonAdmission()
-            throw failure
-        }
-    }
-
-    /** Must be called under [transportMutex]. */
-    @Suppress("TooGenericExceptionCaught")
-    private suspend fun startTransportLocked() {
-        if (radioTransport != null) return
-||||||| base
-    /** Must be called under [transportMutex]. */
-    @Suppress("TooGenericExceptionCaught")
-    private suspend fun startTransportLocked() {
-        if (radioTransport != null) return
-=======
     // ── Session-bound client access ─────────────────────────────────────────
->>>>>>> up
 
     override fun clientForSession(session: RadioSessionContext): RadioClient? =
         if (isSessionActive(session)) activeLink.value?.link?.client else null
 
-<<<<<<< ours
-        if (address == null) {
-            Logger.d { "No valid address to connect to" }
-            return
-        }
-
-        // Build a fresh per-instance session and admit it BEFORE constructing the transport so the wrapper captures
-        // the new session. Bumping the public generation also signals downstream consumers (e.g.
-        // RadioControllerImpl)
-        // to invalidate session-scoped state from any previous transport instance.
-        val generation = sessionGenerationCounter.incrementAndGet()
-        val session = RadioTransportSession(generation = generation, address = address)
-        synchronized(sessionCallbackLock) {
-            check(activeTransportSession == null && sessionOperationStates.isEmpty()) {
-                "Cannot admit a transport while the previous session is still draining"
-            }
-            sessionOperationStates[generation] = SessionOperationState()
-            activeTransportSession = session
-            sessionAdmissionOpen = true
-            _activeSession.value = session.context
-            _sessionGeneration.value = generation
-        }
-        val sessionBoundService = SessionBoundRadioInterfaceService(session)
-        val connectionStateBeforeStart = _connectionState.value
-
-        Logger.i { "Starting radio transport for ${address.anonymize} (generation=$generation)" }
-        val newTransport = attachOrRevoke(address, session, sessionBoundService, connectionStateBeforeStart)
-        val published =
-            synchronized(sessionCallbackLock) {
-                if (activeTransportSession !== session || !sessionAdmissionOpen) {
-                    // A replaced or cleared token has no revoker left to reclaim this generation's operation state.
-                    // A closed gate with a matching token means revokeTransportSession is mid-flight; it owns removal
-                    // inside its NonCancellable block, so do not remove the entry here.
-                    if (activeTransportSession !== session) sessionOperationStates.remove(generation)
-                    false
-                } else {
-                    radioTransport = newTransport
-                    true
-                }
-            }
-        if (!published) {
-            // Revocation already closed this session's admission and owns the canonical lifecycle rollback. Do not
-            // restore connectionStateBeforeStart here; that would overwrite the newer teardown state.
-            val publicationFailure =
-                IllegalStateException("Transport session was revoked before its transport could be published")
-            try {
-                withContext(NonCancellable) { newTransport.close() }
-            } catch (closeFailure: Exception) {
-                if (closeFailure is CancellationException) currentCoroutineContext().ensureActive()
-                publicationFailure.addSuppressed(closeFailure)
-            }
-            throw publicationFailure
-        }
-        runningTransportId = DeviceAddress.parse(address)?.interfaceId
-        isStarted = true
-        startHeartbeat()
-        // A transport taken over from the background is already connected: the app is told now that it holds it.
-        newTransport.announceIfConnected()
-||||||| base
-        if (address == null) {
-            Logger.d { "No valid address to connect to" }
-            return
-        }
-
-        // Build a fresh per-instance session and admit it BEFORE constructing the transport so the wrapper captures
-        // the new session. Bumping the public generation also signals downstream consumers (e.g.
-        // RadioControllerImpl)
-        // to invalidate session-scoped state from any previous transport instance.
-        val generation = sessionGenerationCounter.incrementAndGet()
-        val session = RadioTransportSession(generation = generation, address = address)
-        synchronized(sessionCallbackLock) {
-            check(activeTransportSession == null && sessionOperationStates.isEmpty()) {
-                "Cannot admit a transport while the previous session is still draining"
-            }
-            sessionOperationStates[generation] = SessionOperationState()
-            activeTransportSession = session
-            sessionAdmissionOpen = true
-            _activeSession.value = session.context
-            _sessionGeneration.value = generation
-        }
-        val sessionBoundService = SessionBoundRadioInterfaceService(session)
-        val connectionStateBeforeStart = _connectionState.value
-
-        Logger.i { "Starting radio transport for ${address.anonymize} (generation=$generation)" }
-        val newTransport =
-            try {
-                transportFactory.createTransport(address, sessionBoundService)
-            } catch (failure: Throwable) {
-                // A failed factory call consumed a generation that may already have reached observers. Keep the
-                // generation monotonic, but revoke the admitted session and every transport-lifecycle field before
-                // rethrowing the original failure. A later retry will receive a strictly newer generation.
-                revokeTransportSession(session)
-                radioTransport = null
-                runningTransportId = null
-                isStarted = false
-                _connectionState.value = connectionStateBeforeStart
-                throw failure
-            }
-        val published =
-            synchronized(sessionCallbackLock) {
-                if (activeTransportSession !== session || !sessionAdmissionOpen) {
-                    // A replaced or cleared token has no revoker left to reclaim this generation's operation state.
-                    // A closed gate with a matching token means revokeTransportSession is mid-flight; it owns removal
-                    // inside its NonCancellable block, so do not remove the entry here.
-                    if (activeTransportSession !== session) sessionOperationStates.remove(generation)
-                    false
-                } else {
-                    radioTransport = newTransport
-                    true
-                }
-            }
-        if (!published) {
-            // Revocation already closed this session's admission and owns the canonical lifecycle rollback. Do not
-            // restore connectionStateBeforeStart here; that would overwrite the newer teardown state.
-            val publicationFailure =
-                IllegalStateException("Transport session was revoked before its transport could be published")
-            try {
-                withContext(NonCancellable) { newTransport.close() }
-            } catch (closeFailure: Exception) {
-                if (closeFailure is CancellationException) currentCoroutineContext().ensureActive()
-                publicationFailure.addSuppressed(closeFailure)
-            }
-            throw publicationFailure
-        }
-        runningTransportId = DeviceAddress.parse(address)?.interfaceId
-        isStarted = true
-        startHeartbeat()
-=======
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun adminSessionStatus(node: NodeId): Flow<AdminSessionStatus> = activeLink.flatMapLatest {
         it?.link?.client?.adminSessionStatus(node) ?: flowOf(AdminSessionStatus.NoSession)
->>>>>>> up
     }
 
     override fun requestNodeDbRefresh(session: RadioSessionContext): Boolean =
         clientForSession(session)?.requestNodeDbRefresh() == true
 
-<<<<<<< ours
-    /** Completes teardown after admission closes, even if its requester is cancelled while leases drain. */
-    private suspend fun finishTransportTeardown(notifyPermanent: Boolean, sendPoliteDisconnect: Boolean) {
-        val currentTransport = radioTransport
-        val currentSession = synchronized(sessionCallbackLock) { activeTransportSession }
-        // Reject queued callbacks and new suspend work immediately, then drain existing leases before admitting a
-        // replacement generation or closing the old transport.
-        revokeTransportSession(currentSession)
-        heartbeatJob?.cancel()
-        heartbeatJob = null
-        Logger.i { "Stopping transport $currentTransport" }
-        // Best-effort polite goodbye: tell the firmware we're disconnecting on purpose so it can
-        // tear down its side of the link cleanly instead of relying on timeouts / hardware events.
-        // Session admission is already revoked, so normal packets cannot race behind this direct transport write.
-        // Skip only when already Disconnected; firmware can still consume the goodbye while handshaking or sleeping,
-        // so it's worth sending in every other state. The send is fire-and-forget through the
-        // transport's own scope; the drain delay gives async transports a window to flush before
-        // close() cancels their write scope. BLE's retry path backs off 500ms, so this window
-        // also covers one retry on flaky GATT links.
-        val pooled = currentTransport as? RadioTransportPool.PooledRadioTransport
-        // Switching to another device keeps this one connected: the background collector takes the open transport over
-        // (it may only start listening a moment later, the pool keeps the connection open for that).
-        val handOverTo = pooled.takeIf { handOverOnNextStop }
-        val handOver = handOverTo != null
-        if (handOver) Logger.i { "Switching device: the connection stays open and goes to the background" }
-        try {
-            if (
-                sendPoliteDisconnect &&
-                !handOver &&
-                currentTransport != null &&
-                _connectionState.value != ConnectionState.Disconnected
-            ) {
-                ignoreExceptionSuspend {
-                    currentTransport.handleSendToRadio(
-                        ToRadio.Builder().also { wb -> wb.disconnect = true }.build().encode(),
-                    )
-                    delay(POLITE_DISCONNECT_DRAIN_MS)
-                }
-            }
-        } finally {
-            isStarted = false
-            radioTransport = null
-            runningTransportId = null
-            // Admission is already revoked, so no late status from the stopped transport can land after this.
-            _transportStatus.value = null
-            try {
-                if (handOverTo != null) handOverTo.release(handOver = true) else currentTransport?.close()
-            } finally {
-                _serviceScope.cancel("stopping transport")
-                _serviceScope = CoroutineScope(dispatchers.io + SupervisorJob())
-
-                if (notifyPermanent && currentTransport != null) {
-                    onDisconnect(isPermanent = true)
-                }
-            }
-        }
-||||||| base
-    /** Completes teardown after admission closes, even if its requester is cancelled while leases drain. */
-    private suspend fun finishTransportTeardown(notifyPermanent: Boolean, sendPoliteDisconnect: Boolean) {
-        val currentTransport = radioTransport
-        val currentSession = synchronized(sessionCallbackLock) { activeTransportSession }
-        // Reject queued callbacks and new suspend work immediately, then drain existing leases before admitting a
-        // replacement generation or closing the old transport.
-        revokeTransportSession(currentSession)
-        heartbeatJob?.cancel()
-        heartbeatJob = null
-        Logger.i { "Stopping transport $currentTransport" }
-        // Best-effort polite goodbye: tell the firmware we're disconnecting on purpose so it can
-        // tear down its side of the link cleanly instead of relying on timeouts / hardware events.
-        // Session admission is already revoked, so normal packets cannot race behind this direct transport write.
-        // Skip only when already Disconnected; firmware can still consume the goodbye while handshaking or sleeping,
-        // so it's worth sending in every other state. The send is fire-and-forget through the
-        // transport's own scope; the drain delay gives async transports a window to flush before
-        // close() cancels their write scope. BLE's retry path backs off 500ms, so this window
-        // also covers one retry on flaky GATT links.
-        try {
-            if (
-                sendPoliteDisconnect &&
-                currentTransport != null &&
-                _connectionState.value != ConnectionState.Disconnected
-            ) {
-                ignoreExceptionSuspend {
-                    currentTransport.handleSendToRadio(
-                        ToRadio.Builder().also { wb -> wb.disconnect = true }.build().encode(),
-                    )
-                    delay(POLITE_DISCONNECT_DRAIN_MS)
-                }
-            }
-        } finally {
-            isStarted = false
-            radioTransport = null
-            runningTransportId = null
-            // Admission is already revoked, so no late status from the stopped transport can land after this.
-            _transportStatus.value = null
-            try {
-                currentTransport?.close()
-            } finally {
-                _serviceScope.cancel("stopping transport")
-                _serviceScope = CoroutineScope(dispatchers.io + SupervisorJob())
-
-                if (notifyPermanent && currentTransport != null) {
-                    onDisconnect(isPermanent = true)
-                }
-            }
-        }
-=======
     /** Runs [send] on [session]'s client while that session owns admission; teardown does not wait for the handoff. */
     private inline fun <T> withAdmittedClient(session: RadioSessionContext?, send: (ActiveLink) -> T?): T? {
         val open = activeRadioSession?.takeIf { it.scope.isActive && (session == null || it.active.context == session) }
         val link = activeLink.value
         if (open == null || link == null) return null
         return safeCatching { send(link) }.onFailure { Logger.w(it) { "Active session handoff failed" } }.getOrNull()
->>>>>>> up
     }
 
     override fun sendPaced(session: RadioSessionContext, packet: MeshPacket): PacedMessageHandle? =

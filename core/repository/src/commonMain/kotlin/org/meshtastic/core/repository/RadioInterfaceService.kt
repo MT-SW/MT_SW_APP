@@ -163,87 +163,15 @@ interface RadioInterfaceService : RadioSessionAuthority {
     suspend fun disconnect()
 
     /**
-<<<<<<< ours
-     * Like [disconnect], for switching to another device: the open connection is not closed and no goodbye is sent, it
-     * is passed on to the background collection of that device. Implementations without that keep [disconnect].
+     * Like [disconnect], for switching to another device: the connection is not closed and no goodbye is sent, it is
+     * passed on to the background collection of that device. Implementations without that keep [disconnect].
      */
     suspend fun disconnectForSwitch() = disconnect()
 
     /**
-     * Silent in-place transport restart for handshake stalls: tears down the active transport and re-establishes it in
-     * place, without touching the connection-request gate or the selected device address.
-     *
-     * Both transport families use this recovery path but with different trigger timings: TCP/USB reach it through the
-     * fast-path watchdog (~12s after the last meaningful handshake packet), while BLE reaches it after the
-     * retry-exhausted path (~30s/60s watchdog plus a ~15s retry window). In both cases the symptom is identical: the
-     * transport itself may still be physically [ConnectionState.Connected] (e.g. a TCP socket whose radio firmware has
-     * stopped responding to `want_config_id`, or a BLE link whose GATT peer has stalled), so flipping app-level state
-     * to [ConnectionState.Disconnected] alone leaves a split-brain: transport Connected + `connectionRequested=true` +
-     * a live `RadioTransport` handle, which then blocks same-node reconnect via [setDeviceAddress]'s fast-path. This
-     * method breaks that deadlock by cycling the transport in place.
-     *
-     * Contract:
-     * - Preserves the selected device address (does not modify [currentDeviceAddressFlow]).
-     * - Preserves the `connectionRequested` gate; **MUST NOT** clear it. Safe to call concurrently with an explicit
-     *   [disconnect] — the internal gate check makes it a no-op in that case.
-     * - Safe to call when no transport is running — implementations must no-op.
-     * - Does **NOT** bypass selected-device validation; the replacement transport is built from the same bonded address
-     *   via the normal start path.
-     * - Emits ordinary transport-level transitions through the existing [RadioTransportCallback] surface, so observers
-     *   see the transient [ConnectionState.DeviceSleep] state followed by [ConnectionState.Connected] when the
-     *   replacement transport connects. (No [ConnectionState.Connecting] is emitted at the transport layer — that is an
-     *   app-level state set by [MeshConnectionManager], not a transport callback.)
-     *
-     * Suspends until the teardown/restart cycle completes.
-     */
-    suspend fun restartTransport()
-
-    /**
-     * Requests that the next BLE transport connection invalidates Android's GATT service cache before service
-     * discovery. Used after OTA firmware updates where the device reboots with a potentially different BLE service
-     * table on the same MAC address.
-     *
-     * The flag is one-shot: consumed on the first connect after being set.
-||||||| base
-     * Silent in-place transport restart for handshake stalls: tears down the active transport and re-establishes it in
-     * place, without touching the connection-request gate or the selected device address.
-     *
-     * Both transport families use this recovery path but with different trigger timings: TCP/USB reach it through the
-     * fast-path watchdog (~12s after the last meaningful handshake packet), while BLE reaches it after the
-     * retry-exhausted path (~30s/60s watchdog plus a ~15s retry window). In both cases the symptom is identical: the
-     * transport itself may still be physically [ConnectionState.Connected] (e.g. a TCP socket whose radio firmware has
-     * stopped responding to `want_config_id`, or a BLE link whose GATT peer has stalled), so flipping app-level state
-     * to [ConnectionState.Disconnected] alone leaves a split-brain: transport Connected + `connectionRequested=true` +
-     * a live `RadioTransport` handle, which then blocks same-node reconnect via [setDeviceAddress]'s fast-path. This
-     * method breaks that deadlock by cycling the transport in place.
-     *
-     * Contract:
-     * - Preserves the selected device address (does not modify [currentDeviceAddressFlow]).
-     * - Preserves the `connectionRequested` gate; **MUST NOT** clear it. Safe to call concurrently with an explicit
-     *   [disconnect] — the internal gate check makes it a no-op in that case.
-     * - Safe to call when no transport is running — implementations must no-op.
-     * - Does **NOT** bypass selected-device validation; the replacement transport is built from the same bonded address
-     *   via the normal start path.
-     * - Emits ordinary transport-level transitions through the existing [RadioTransportCallback] surface, so observers
-     *   see the transient [ConnectionState.DeviceSleep] state followed by [ConnectionState.Connected] when the
-     *   replacement transport connects. (No [ConnectionState.Connecting] is emitted at the transport layer — that is an
-     *   app-level state set by [MeshConnectionManager], not a transport callback.)
-     *
-     * Suspends until the teardown/restart cycle completes.
-     */
-    suspend fun restartTransport()
-
-    /**
-     * Requests that the next BLE transport connection invalidates Android's GATT service cache before service
-     * discovery. Used after OTA firmware updates where the device reboots with a potentially different BLE service
-     * table on the same MAC address.
-     *
-     * The flag is one-shot: consumed on the first connect after being set.
-=======
      * Requests that the next Bluetooth connection refreshes Android's GATT service cache before service discovery,
      * after a firmware update that may have changed the radio's service table on the same address. Cleared by
      * [disconnect] and by selecting a different radio.
->>>>>>> up
      */
     fun requestGattCacheInvalidationOnNextConnect()
 
