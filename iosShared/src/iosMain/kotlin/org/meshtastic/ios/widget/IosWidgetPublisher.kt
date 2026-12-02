@@ -71,6 +71,7 @@ class IosWidgetPublisher(
     private val sosPrefs: SosPrefs,
 ) {
     private var lastReload = Clock.System.now() - MIN_RELOAD_INTERVAL
+    private var folderMissingLogged = false
 
     /** Runs for as long as the caller lives: writes a new file whenever the statistics change (at most every 30 s). */
     suspend fun run() {
@@ -138,7 +139,11 @@ class IosWidgetPublisher(
     private fun write(json: String) {
         val folder = NSFileManager.defaultManager.containerURLForSecurityApplicationGroupIdentifier(WIDGET_APP_GROUP)
         if (folder == null) {
-            Logger.w { "The widget folder (App Group) is not available" }
+            // Logged once: the folder does not appear while the app runs, so every 30 s would only fill the log.
+            if (!folderMissingLogged) {
+                folderMissingLogged = true
+                Logger.w { "The widget folder (App Group) is not available (logged once)" }
+            }
             return
         }
         val url: NSURL = folder.URLByAppendingPathComponent(WIDGET_FILE) ?: return
