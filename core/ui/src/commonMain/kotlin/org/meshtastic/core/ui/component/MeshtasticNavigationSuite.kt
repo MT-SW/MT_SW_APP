@@ -324,6 +324,7 @@ private fun handleNavigation(
 @Composable
 private fun NavigationIconContent(
     destination: TopLevelDestination,
+    isSelected: Boolean,
     connectionState: ConnectionState,
     unreadMessageCount: Int,
     selectedDevice: String?,

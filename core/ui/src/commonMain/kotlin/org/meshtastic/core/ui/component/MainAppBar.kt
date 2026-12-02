@@ -74,10 +74,12 @@ private const val BAR_SHADOW_DP = 8
 /** Height of the event brand rule under the app bar. A hairline: brand presence without stealing vertical space. */
 private val EVENT_BRAND_RULE_HEIGHT = 3.dp
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun MainAppBar(
+    modifier: Modifier = Modifier,
     title: String,
+    subtitle: String? = null,
     ourNode: Node?,
     showNodeChip: Boolean,
     canNavigateUp: Boolean,

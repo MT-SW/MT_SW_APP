@@ -74,24 +74,19 @@ fun RegularPreference(
     trailingIcon: ImageVector? = null,
     dropdownMenu: @Composable () -> Unit = {},
 ) {
-    ListItem(
-        onClick = onClick,
-        modifier = modifier.assistantHighlight(title),
-        enabled = enabled,
-        shapes = ListItemDefaults.shapes(shape = RectangleShape),
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        trailingContent = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(text = subtitle, style = MaterialTheme.typography.bodyLarge)
-                if (trailingIcon != null) {
-                    Box {
-                        Icon(
-                            imageVector = trailingIcon,
-                            contentDescription = null,
-                            modifier = Modifier.padding(start = 8.dp).wrapContentWidth(Alignment.End),
-                        )
-                        dropdownMenu()
-                    }
+    // The assistant can point at this row by its title.
+    val rowModifier = modifier.assistantHighlight(title)
+    val trailingContent: @Composable () -> Unit = {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text = subtitle, style = MaterialTheme.typography.bodyLarge)
+            if (trailingIcon != null) {
+                Box {
+                    Icon(
+                        imageVector = trailingIcon,
+                        contentDescription = null,
+                        modifier = Modifier.padding(start = 8.dp).wrapContentWidth(Alignment.End),
+                    )
+                    dropdownMenu()
                 }
             }
         }
@@ -103,7 +98,7 @@ fun RegularPreference(
     if (onClick != null) {
         ListItem(
             onClick = onClick,
-            modifier = modifier,
+            modifier = rowModifier,
             enabled = enabled,
             shapes = ListItemDefaults.shapes(shape = RectangleShape),
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -116,7 +111,7 @@ fun RegularPreference(
         val disabledColor = MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
         ListItem(
             headlineContent = headlineContent,
-            modifier = modifier,
+            modifier = rowModifier,
             colors =
             if (enabled) {
                 ListItemDefaults.colors(containerColor = Color.Transparent)
