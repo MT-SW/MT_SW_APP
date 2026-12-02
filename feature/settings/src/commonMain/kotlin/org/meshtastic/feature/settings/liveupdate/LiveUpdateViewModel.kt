@@ -30,7 +30,8 @@ import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.ui.viewmodel.stateInWhileSubscribed
 
 /** Starts, switches and stops the adaptive notifications from Settings. */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class LiveUpdateViewModel(private val prefs: LiveUpdatePrefs, nodeRepository: NodeRepository) : ViewModel() {
     val mode: StateFlow<LiveUpdateMode> = prefs.mode
 

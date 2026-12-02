@@ -26,37 +26,34 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
-import org.meshtastic.core.common.state.HiddenFeaturesUnlock
-import org.meshtastic.core.ui.theme.AppTheme
-import org.meshtastic.core.ui.util.SnackbarManager
+import dev.mokkery.MockMode
+import dev.mokkery.answering.returns
+import dev.mokkery.every
+import dev.mokkery.mock
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.meshtastic.core.common.di.AppGraphHolder
+import org.meshtastic.core.common.state.HiddenFeaturesUnlock
+import org.meshtastic.core.ui.theme.AppTheme
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 @OptIn(ExperimentalTestApi::class)
 class AboutScreenTest {
 
     @BeforeTest
     fun startKoinForToasts() {
-        // On desktop the toast helper looks up the snackbar manager from Koin.
-        startKoin {
-            modules(
-                module {
-                    single { SnackbarManager() }
-                    single { HiddenFeaturesUnlock() }
-                },
-            )
-        }
+        // Ekran bierze przełącznik ukrytych funkcji z grafu; w teście wystarczy zwykły obiekt.
+        val accessors = mock<FeatureSettingsCommonMainMtswAccessors>(MockMode.autofill)
+        every { accessors.hiddenFeaturesUnlock } returns HiddenFeaturesUnlock()
+        AppGraphHolder.setTestOverride(FeatureSettingsCommonMainMtswAccessors::class, accessors)
     }
 
     @AfterTest
     fun stopKoinForToasts() {
-        stopKoin()
+        AppGraphHolder.clearTestOverrides()
     }
 
     @Test

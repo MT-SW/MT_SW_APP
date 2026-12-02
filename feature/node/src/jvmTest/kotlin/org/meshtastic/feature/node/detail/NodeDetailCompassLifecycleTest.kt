@@ -32,6 +32,7 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import dev.mokkery.MockMode
 import dev.mokkery.answering.returns
 import dev.mokkery.every
 import dev.mokkery.everySuspend
@@ -47,9 +48,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
+import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.domain.usecase.session.EnsureRemoteAdminSessionUseCase
 import org.meshtastic.core.domain.usecase.session.ObserveRemoteAdminSessionStatusUseCase
@@ -72,6 +71,7 @@ import org.meshtastic.core.ui.util.SnackbarManager
 import org.meshtastic.feature.node.compass.CompassHeadingProvider
 import org.meshtastic.feature.node.compass.CompassViewModel
 import org.meshtastic.feature.node.compass.HeadingState
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.feature.node.domain.usecase.GetNodeDetailsUseCase
 import org.meshtastic.feature.node.model.MetricsState
 import org.meshtastic.proto.Position
@@ -90,26 +90,21 @@ class NodeDetailCompassLifecycleTest {
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        // MT_SW: the position section looks up the hike importer from Koin.
-        startKoin {
-            modules(
-                module {
-                    single<HikeImporter> {
-                        object : HikeImporter {
-                            override suspend fun import(url: String, senderNum: Int, onStep: (Int, Int) -> Unit) = ""
+        // MT_SW: the position section takes the hike importer from the graph.
+        val accessors = mock<FeatureNodeCommonMainMtswAccessors>(MockMode.autofill)
+        every { accessors.hikeImporter } returns
+            object : HikeImporter {
+                override suspend fun import(url: String, senderNum: Int, onStep: (Int, Int) -> Unit) = ""
 
-                            override val receivedFrom = MutableStateFlow<Map<Int, String>>(emptyMap())
-                        }
-                    }
-                },
-            )
-        }
+                override val receivedFrom = MutableStateFlow<Map<Int, String>>(emptyMap())
+            }
+        AppGraphHolder.setTestOverride(FeatureNodeCommonMainMtswAccessors::class, accessors)
     }
 
     @AfterTest
     fun tearDown() {
         Dispatchers.resetMain()
-        stopKoin()
+        AppGraphHolder.clearTestOverrides()
     }
 
     @Test

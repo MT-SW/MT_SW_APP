@@ -22,6 +22,9 @@ import dev.zacsweers.metro.createGraphFactory
 import org.junit.runner.RunWith
 import org.meshtastic.feature.docs.di.FeatureDocsCommonAccessors
 import org.meshtastic.feature.docs.translation.NoOpDocTranslator
+import org.meshtastic.feature.messaging.translation.NoOpMessageTranslator
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import kotlin.test.Test
 import kotlin.test.assertIs
 
@@ -35,16 +38,10 @@ import kotlin.test.assertIs
 class FdroidBindingWinnerTest {
 
     @Test
-    fun `flavor bindings win over the shared graph`() {
-        // The flavor modules are @Configuration, which loads them before the ones listed in @KoinApplication, and
-        // Koin is last-wins. KoinVerificationTest only checks definitions exist, never which one survives, so a
-        // core-level default added later would silently take these over. Only the Fdroid no-ops are asserted.
-        val app = koinApplication<AndroidKoinApp>()
-        try {
-            val koin = app.koin
-            assertIs<NoOpDocTranslator>(koin.get<DocTranslationService>())
-        } finally {
-            app.close()
-        }
+    fun `flavor bindings are the fdroid no-ops`() {
+        val graph = createGraphFactory<AndroidAppGraph.Factory>().create(ApplicationProvider.getApplicationContext())
+
+        assertIs<NoOpMessageTranslator>((graph as AndroidAppFdroidAccessors).messageTranslationService)
+        assertIs<NoOpDocTranslator>((graph as FeatureDocsCommonAccessors).docTranslationService)
     }
 }

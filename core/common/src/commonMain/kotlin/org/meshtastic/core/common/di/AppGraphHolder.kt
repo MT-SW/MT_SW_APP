@@ -24,6 +24,20 @@ import kotlin.concurrent.Volatile
  */
 object AppGraphHolder {
     @Volatile var graph: Any? = null
+
+    /**
+     * Tylko dla testów: gotowe (sztuczne) wejścia do grafu, sprawdzane przed prawdziwym grafem. Dzięki temu test
+     * ekranu nie potrzebuje całej aplikacji. Czyść w `@AfterTest`.
+     */
+    @PublishedApi internal val testOverrides: MutableMap<kotlin.reflect.KClass<*>, Any> = mutableMapOf()
+
+    fun setTestOverride(type: kotlin.reflect.KClass<*>, value: Any) {
+        testOverrides[type] = value
+    }
+
+    fun clearTestOverrides() {
+        testOverrides.clear()
+    }
 }
 
 /**
@@ -32,6 +46,7 @@ object AppGraphHolder {
  * @throws IllegalStateException if the graph is not set yet or does not implement [T].
  */
 inline fun <reified T : Any> graphAccessor(): T {
+    AppGraphHolder.testOverrides[T::class]?.let { return it as T }
     val graph = checkNotNull(AppGraphHolder.graph) { "AppGraphHolder.graph is not set; create the graph at startup" }
     return graph as? T ?: error("${graph::class.simpleName} does not implement ${T::class.simpleName}")
 }

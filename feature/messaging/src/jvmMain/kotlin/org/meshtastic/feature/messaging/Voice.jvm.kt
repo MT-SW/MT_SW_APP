@@ -29,7 +29,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import co.touchlab.kermit.Logger
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.feature.messaging.di.FeatureMessagingJvmMainMtswAccessors
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 
 /**
  * Reads with the speech of the operating system: `say` on macOS, the .NET speech synthesizer through PowerShell on
@@ -172,7 +172,7 @@ private class DesktopMic(private val useHeadset: () -> Boolean) {
 
 @Composable
 actual fun rememberMicRecorder(): MicRecorder {
-    val prefs = remember { graphAccessor<FeatureMessagingJvmMainMtswAccessors>().uiPrefs }
+    val prefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
     val mic = remember { DesktopMic(useHeadset = { prefs.dictationExternalMic.value }) }
     return remember(mic) { MicRecorder(permission = { true }, start = mic::start, stop = mic::stop) }
 }
