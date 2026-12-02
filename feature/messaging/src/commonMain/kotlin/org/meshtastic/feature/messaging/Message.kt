@@ -37,7 +37,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -142,6 +141,7 @@ import org.meshtastic.core.resources.type_a_message
 import org.meshtastic.core.resources.unknown_channel
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.InlineStyle
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ShareContactDialog
@@ -182,7 +182,6 @@ import org.meshtastic.sdk.ConnectionState
 internal const val RETIRED_CHANNEL_NOTICE_TAG = "retired_channel_notice"
 internal const val TRANSPARENT_MODE_SEND_NOTICE_TAG = "transparent_mode_send_notice"
 
-private const val ROUNDED_CORNER_PERCENT = 100
 private const val MAX_LINES = 3
 
 /** Room left under the message field, so it does not sit on the bottom edge. */
@@ -1195,7 +1194,7 @@ internal fun MessageInput(
             modifier =
             Modifier.fillMaxWidth()
                 .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = INPUT_BOTTOM_GAP)
-                .elementLook(UiOptions.GROUP_INPUT, RoundedCornerShape(ROUNDED_CORNER_PERCENT.toFloat()))
+                .elementLook(UiOptions.GROUP_INPUT, InputFieldShape)
                 .onFocusChanged { isFocused = it.isFocused }
                 // Tunnel phase, not bubble: a multi-line field consumes Enter to insert its newline, so an
                 // Enter-to-send shortcut has to claim the event before the field ever sees it.
@@ -1215,7 +1214,7 @@ internal fun MessageInput(
             outputTransformation = mentionOutput,
             lineLimits = TextFieldLineLimits.MultiLine(1, MAX_LINES),
             enabled = isEnabled,
-            shape = RoundedCornerShape(ROUNDED_CORNER_PERCENT.toFloat()),
+            shape = InputFieldShape,
             isError = isOverLimit,
             placeholder = { Text(stringResource(Res.string.type_a_message)) },
             // A multi-line field must keep its Enter key: Compose only sets IME_FLAG_NO_ENTER_ACTION for

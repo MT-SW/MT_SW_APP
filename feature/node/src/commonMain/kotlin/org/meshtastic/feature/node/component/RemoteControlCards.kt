@@ -37,7 +37,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -142,6 +141,7 @@ import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
@@ -176,9 +176,6 @@ import org.meshtastic.feature.node.model.NodeDetailAction
 import org.meshtastic.proto.RemoteHardwarePin
 
 private const val MAX_GPIO_PIN = 62
-
-/** The same lightly rounded corners as the input of the assistant (50 px, not 50 percent, which would be a pill). */
-private val RemoteFieldShape = RoundedCornerShape(50f)
 private const val TINT_ALPHA = 0.14f
 private const val DISABLED_ALPHA = 0.45f
 private const val ICON_BOX_DP = 40
@@ -667,9 +664,9 @@ internal fun RemoteNodeManagementPanel(
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             enabled = !isEnsuringSession,
-            shape = RemoteFieldShape,
+            shape = InputFieldShape,
             colors = inputFieldColors(),
-            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, RemoteFieldShape),
+            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
         )
         OutlinedButton(
             modifier = Modifier.fillMaxWidth(),
@@ -765,18 +762,18 @@ internal fun RemoteNodeManagementPanel(
             lineLimits = TextFieldLineLimits.SingleLine,
             placeholder = { Text(stringResource(Res.string.long_name)) },
             enabled = !isEnsuringSession,
-            shape = RemoteFieldShape,
+            shape = InputFieldShape,
             colors = inputFieldColors(),
-            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, RemoteFieldShape),
+            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
         )
         OutlinedTextField(
             state = shortNameState,
             lineLimits = TextFieldLineLimits.SingleLine,
             placeholder = { Text(stringResource(Res.string.short_name)) },
             enabled = !isEnsuringSession,
-            shape = RemoteFieldShape,
+            shape = InputFieldShape,
             colors = inputFieldColors(),
-            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, RemoteFieldShape),
+            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
         )
         Button(
             enabled = !isEnsuringSession && (selected.isNotEmpty() || targetNodeNum != null),

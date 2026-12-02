@@ -601,6 +601,12 @@ internal fun Modifier.glassEdge(
 }
 
 /**
+ * The one shape of every text input of the app (message field, assistants, remote fields, search): a rounded
+ * rectangle, never a pill. In dp, so it looks the same on every screen density.
+ */
+val InputFieldShape = RoundedCornerShape(20.dp)
+
+/**
  * The colours of a text field in the look of the message field of the chats: the background follows the look chosen for
  * the input group (plain, see-through or glass), so every input field of the app matches.
  */
