@@ -71,6 +71,7 @@ internal object IosFileLog : LogWriter() {
     private const val FULL_WINDOW_MS = 7L * 24 * 60 * 60 * 1000
     private const val RECENT_MAX_BYTES = 100L * 1024 * 1024
     private const val MAX_CRASH_FILES = 20
+    private const val FLUSH_DELAY_MS = 500L
     private const val PART_NUMBER_WIDTH = 3
     private const val MILLIS = 1000.0
     private const val MILLIS_PER_SECOND = 1000L
@@ -84,6 +85,7 @@ internal object IosFileLog : LogWriter() {
     private val lock = NSLock()
     private var part = 0
     private var partBytes = 0L
+    private var lastFlushAt = 0L
     private var open = false
     private var currentName = ""
     private var session = ""
@@ -227,8 +229,12 @@ internal object IosFileLog : LogWriter() {
                     }
                 val out = sink ?: FileSystem.SYSTEM.appendingSink(dir / currentName).buffer().also { sink = it }
                 out.writeUtf8(head + line)
-                // Every line goes to the file at once, so nothing is lost when the app is killed.
-                out.flush()
+                // Warnings and errors go to the file at once; the other lines are written together, at most every half second.
+                // A write to the file for every line kept the processor busy (the device got warm) with the detailed log.
+                if (severity >= Severity.Warn || nowMillis() - lastFlushAt >= FLUSH_DELAY_MS) {
+                    out.flush()
+                    lastFlushAt = nowMillis()
+                }
                 partBytes += head.length + line.length
                 if (head.isNotEmpty()) pruneOld()
                 if (partBytes >= PART_BYTES) closeSink()
