@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -79,6 +80,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RemoteLastPicks
 import org.meshtastic.core.repository.RemotePickKind
@@ -143,6 +145,8 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
+import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.pressSpring
 import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.DoDisturb
@@ -171,6 +175,8 @@ import org.meshtastic.feature.node.model.NodeDetailAction
 import org.meshtastic.proto.RemoteHardwarePin
 
 private const val MAX_GPIO_PIN = 62
+/** The same fully rounded ends as the input of the assistant. */
+private val RemoteFieldShape = RoundedCornerShape(50)
 private const val TINT_ALPHA = 0.14f
 private const val DISABLED_ALPHA = 0.45f
 private const val ICON_BOX_DP = 40
@@ -661,7 +667,9 @@ internal fun RemoteNodeManagementPanel(
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             enabled = !isEnsuringSession,
-            modifier = Modifier.fillMaxWidth(),
+            shape = RemoteFieldShape,
+            colors = inputFieldColors(),
+            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, RemoteFieldShape),
         )
         OutlinedButton(
             modifier = Modifier.fillMaxWidth(),
@@ -758,7 +766,9 @@ internal fun RemoteNodeManagementPanel(
             lineLimits = TextFieldLineLimits.SingleLine,
             label = { Text(stringResource(Res.string.long_name)) },
             enabled = !isEnsuringSession,
-            modifier = Modifier.fillMaxWidth(),
+            shape = RemoteFieldShape,
+            colors = inputFieldColors(),
+            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, RemoteFieldShape),
         )
         OutlinedTextField(
             state = shortNameState,
@@ -766,7 +776,9 @@ internal fun RemoteNodeManagementPanel(
             lineLimits = TextFieldLineLimits.SingleLine,
             label = { Text(stringResource(Res.string.short_name)) },
             enabled = !isEnsuringSession,
-            modifier = Modifier.fillMaxWidth(),
+            shape = RemoteFieldShape,
+            colors = inputFieldColors(),
+            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, RemoteFieldShape),
         )
         Button(
             enabled = !isEnsuringSession && (selected.isNotEmpty() || targetNodeNum != null),

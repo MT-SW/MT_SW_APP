@@ -27,6 +27,7 @@ import org.meshtastic.core.resources.ic_close
 import org.meshtastic.core.resources.ic_content_copy
 import org.meshtastic.core.resources.ic_delete_fill1
 import org.meshtastic.core.resources.ic_download
+import org.meshtastic.core.resources.ic_list_download
 import org.meshtastic.core.resources.ic_drag_handle
 import org.meshtastic.core.resources.ic_edit
 import org.meshtastic.core.resources.ic_file_download
@@ -152,3 +153,7 @@ val MeshtasticIcons.List: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_list)
 val MeshtasticIcons.Translate: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_translate)
+
+/** MT_SW: a page with three lines and a download arrow: read a list from a device. */
+val MeshtasticIcons.ListDownload: ImageVector
+    @Composable get() = styledVectorResource(Res.drawable.ic_list_download)

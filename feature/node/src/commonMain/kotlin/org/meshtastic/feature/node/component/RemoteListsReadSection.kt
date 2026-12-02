@@ -22,16 +22,15 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -85,19 +85,23 @@ import org.meshtastic.core.resources.remote_read_title
 import org.meshtastic.core.resources.remote_read_unknown
 import org.meshtastic.core.resources.remote_read_update
 import org.meshtastic.core.resources.remote_read_waiting
+import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.styledControl
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.icon.DoDisturb
 import org.meshtastic.core.ui.icon.Favorite
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.icon.Refresh
+import org.meshtastic.core.ui.icon.ListDownload
 import org.meshtastic.core.ui.icon.RemoteContacts
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.core.ui.util.formatAgo
 
-private const val TILE_ALPHA = 0.12f
-private const val TILE_SELECTED_ALPHA = 0.26f
-private const val ROW_ALPHA = 0.08f
+private const val ROW_ALPHA = 0.30f
+private const val ROW_SELECTED_ALPHA = 0.55f
+private const val ROW_CORNER_DP = 16
 private const val BORDER_ALPHA = 0.45f
 private const val ANSWER_TIMEOUT_MS = 90_000L
 private const val REREAD_DELAY_MS = 15_000L
@@ -224,7 +228,7 @@ internal fun RemoteListsReadSection(
             enabled = enabled && supported && !waiting,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Icon(MeshtasticIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(MeshtasticIcons.ListDownload, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(
                 text = stringResource(if (lists == null) Res.string.remote_read_get else Res.string.remote_read_update),
                 modifier = Modifier.padding(start = 8.dp),
@@ -304,25 +308,37 @@ internal fun RemoteListsReadSection(
     }
 }
 
-/** A see-through tile in the colour of its list, with the number of nodes on it. */
+/**
+ * A button of the app (so it follows the chosen look: gradient, glass...) in the colour of its list, with the number of
+ * nodes on it. The shown list is a filled button, the other one an outlined one.
+ */
 @Composable
-@Suppress("ModifierWithoutDefault")
 private fun CountTile(list: ReadList, count: Int, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val color = list.color()
-    Surface(
-        onClick = onClick,
-        modifier = modifier,
-        shape = MaterialTheme.shapes.large,
-        color = color.copy(alpha = if (selected) TILE_SELECTED_ALPHA else TILE_ALPHA),
-        border = BorderStroke(if (selected) 2.dp else 1.dp, color.copy(alpha = if (selected) 1f else BORDER_ALPHA)),
-    ) {
-        Column(modifier = Modifier.padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(list.icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
-                Text(stringResource(list.label), style = MaterialTheme.typography.labelLarge)
-            }
-            Text(text = "$count", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        }
+    val content: @Composable RowScope.() -> Unit = {
+        Icon(list.icon, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text(
+            text = "${stringResource(list.label)}  $count",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 6.dp),
+        )
+    }
+    if (selected) {
+        Button(
+            onClick = onClick,
+            modifier = modifier,
+            colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.Black),
+            content = content,
+        )
+    } else {
+        OutlinedButton(
+            onClick = onClick,
+            modifier = modifier,
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = color),
+            border = BorderStroke(1.dp, color),
+            content = content,
+        )
     }
 }
 
@@ -338,11 +354,13 @@ private fun ReadRow(
     onToggle: () -> Unit,
 ) {
     val color = list.color()
+    val base = MaterialTheme.colorScheme.surfaceContainerHigh
+    val shape = RoundedCornerShape(ROW_CORNER_DP.dp)
     Surface(
         onClick = onToggle,
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = color.copy(alpha = if (checked) TILE_SELECTED_ALPHA else ROW_ALPHA),
+        modifier = Modifier.fillMaxWidth().styledControl(shape),
+        shape = shape,
+        color = color.copy(alpha = if (checked) ROW_SELECTED_ALPHA else ROW_ALPHA).compositeOver(base),
         border = BorderStroke(1.dp, color.copy(alpha = BORDER_ALPHA)),
     ) {
         Row(
