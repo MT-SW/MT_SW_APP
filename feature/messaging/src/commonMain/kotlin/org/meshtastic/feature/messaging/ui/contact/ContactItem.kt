@@ -145,11 +145,12 @@ fun ContactItem(
             null
         }
 
-    val shape = CardDefaults.shape
     Card(
         modifier =
         modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).pressSpring().semantics {
             contentDescription = shortName
+            // Only in selection mode: outside it a tap opens the conversation, so "not selected" would be noise.
+            if (inSelectionMode) this.selected = selected
         },
         shape = RoundedCornerShape(12.dp),
         colors = cardColors,

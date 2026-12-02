@@ -184,6 +184,7 @@ fun TracerouteLogScreen(
     BaseMetricScreen(
         isLoading = isLoading,
         onNavigateUp = onNavigateUp,
+        modifier = modifier,
         telemetryType = null,
         titleRes = Res.string.traceroute_log,
         nodeName = state.node?.effectiveLongName.orEmpty(),

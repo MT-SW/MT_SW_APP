@@ -39,6 +39,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.meshtastic.core.ui.assistant.assistantHighlight
@@ -69,7 +72,13 @@ fun SwitchPreference(
     ListItem(
         checked = checked,
         onCheckedChange = onCheckedChange,
-        modifier = tinted.then(padding?.let { Modifier.padding(it) } ?: modifier).assistantHighlight(title),
+        // The semantics are outermost, so they replace the Checkbox role that the checked ListItem sets.
+        modifier =
+        modifier
+            .semantics { role = Role.Switch }
+            .then(tinted)
+            .then(padding?.let { Modifier.padding(it) } ?: Modifier)
+            .assistantHighlight(title),
         enabled = enabled,
         shapes = ListItemDefaults.shapes(shape = RectangleShape),
         colors = currentColors,

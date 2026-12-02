@@ -33,8 +33,9 @@ class SettingsBackupActions(
 )
 
 @Composable
-fun rememberSettingsBackupActions(): SettingsBackupActions {
-    val viewModel = metroViewModel<SettingsBackupViewModel>()
+fun rememberSettingsBackupActions(
+    viewModel: SettingsBackupViewModel = metroViewModel(),
+): SettingsBackupActions {
     val saveAll = rememberSaveFileLauncher { uri -> viewModel.backup(SettingsBackupScope.All, uri) }
     val saveLook = rememberSaveFileLauncher { uri -> viewModel.backup(SettingsBackupScope.Look, uri) }
     val openAll = rememberOpenFileLauncher { uri -> if (uri != null) viewModel.restore(SettingsBackupScope.All, uri) }

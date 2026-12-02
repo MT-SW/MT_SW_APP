@@ -316,7 +316,7 @@ internal fun RemoteListsReadSection(
  * nodes on it. The shown list is a filled button, the other one an outlined one.
  */
 @Composable
-private fun CountTile(list: ReadList, count: Int, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+private fun CountTile(list: ReadList, count: Int, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val color = list.color()
     val content: @Composable RowScope.() -> Unit = {
         Icon(list.icon, contentDescription = null, modifier = Modifier.size(18.dp))

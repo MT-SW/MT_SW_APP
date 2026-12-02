@@ -142,6 +142,7 @@ fun DesktopSettingsScreen(
      * notification settings of Android, so a single row opens them instead of the in-app switches.
      */
     onOpenSystemNotificationSettings: (() -> Unit)? = null,
+    searchViewModel: SettingsSearchViewModel = metroViewModel(),
 ) {
     val provideLocation by settingsViewModel.provideLocation.collectAsStateWithLifecycle()
     val state by radioConfigViewModel.radioConfigState.collectAsStateWithLifecycle()
@@ -269,7 +270,6 @@ fun DesktopSettingsScreen(
                     .floatingBarEndPadding(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                val searchViewModel = metroViewModel<SettingsSearchViewModel>()
                 SettingsSearchBar(
                     viewModel = searchViewModel,
                     // This phone's own settings are hidden below while administering another node; search hides them

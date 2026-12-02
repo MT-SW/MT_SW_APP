@@ -85,7 +85,7 @@ import org.meshtastic.proto.Telemetry
  */
 @Suppress("LongMethod")
 @Composable
-fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
+fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, modifier: Modifier = Modifier) {
     // Only the kinds of data this screen shows are read in full (the rest as the newest entries).
     remember(viewModel) { viewModel.useSources(setOf(NodeLogSource.TELEMETRY)) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -100,6 +100,7 @@ fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) 
     BaseMetricScreen(
         isLoading = isLoading,
         onNavigateUp = onNavigateUp,
+        modifier = modifier,
         telemetryType = TelemetryType.HOST,
         titleRes = Res.string.host_metrics_log,
         nodeName = state.node?.effectiveLongName.orEmpty(),

@@ -33,7 +33,7 @@ import org.meshtastic.feature.map.SharedMapViewModel
 import org.meshtastic.feature.map.node.NodeMapViewModel
 import org.meshtastic.feature.messaging.MessageViewModel
 import org.meshtastic.feature.messaging.QuickChatViewModel
-import org.meshtastic.feature.messaging.translation.NoOpMessageTranslator
+import org.meshtastic.feature.messaging.translation.AiTranslationRouter
 import org.meshtastic.feature.messaging.ui.contact.ContactsViewModel
 import org.meshtastic.feature.node.detail.NodeDetailViewModel
 import org.meshtastic.feature.node.list.NodeListViewModel
@@ -111,7 +111,7 @@ class DesktopAppGraphTest {
     @Test
     fun `desktop bindings win over shared defaults`() {
         val accessors = graph as DesktopAppAccessors
-        assertIs<NoOpMessageTranslator>(accessors.messageTranslationService)
+        assertIs<AiTranslationRouter>(accessors.messageTranslationService)
         assertIs<NoOpDocTranslator>(accessors.docTranslationService)
     }
 

@@ -154,8 +154,13 @@ fun PlannerMapPickBanner(bridge: PlannerMapBridge, modifier: Modifier = Modifier
  * the connected station on first use (when it has a position).
  */
 @Composable
-fun PlannerSheet(visible: Boolean, nodeNum: Int?, bridge: PlannerMapBridge, onDismiss: () -> Unit) {
-    val vm: PlannerViewModel = metroViewModel()
+fun PlannerSheet(
+    visible: Boolean,
+    nodeNum: Int?,
+    bridge: PlannerMapBridge,
+    onDismiss: () -> Unit,
+    vm: PlannerViewModel = metroViewModel(),
+) {
     val state by vm.uiState.collectAsState()
     val nodes by vm.nodesWithPosition.collectAsState()
 

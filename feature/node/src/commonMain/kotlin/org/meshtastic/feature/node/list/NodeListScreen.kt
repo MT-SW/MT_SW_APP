@@ -527,7 +527,7 @@ fun NodeListScreen(
                                             thatNode = node,
                                             distanceUnits = state.distanceUnits,
                                             tempInFahrenheit = state.tempInFahrenheit,
-                                            onClick = { navigateToNodeDetails(node.num) },
+                                            onClick = { leaveList { navigateToNodeDetails(node.num) } },
                                             onLongClick = longClick,
                                             connectionState = connectionState,
                                             deviceType = deviceType,
@@ -544,7 +544,7 @@ fun NodeListScreen(
                                             thisNode = ourNode,
                                             thatNode = node,
                                             distanceUnits = state.distanceUnits,
-                                            onClick = { navigateToNodeDetails(node.num) },
+                                            onClick = { leaveList { navigateToNodeDetails(node.num) } },
                                             onLongClick = longClick,
                                             isActive = isActive,
                                             showPower = showPower,
@@ -566,7 +566,7 @@ fun NodeListScreen(
                             if (canEditStatus) {
                                 LocalNodeContextMenu(
                                     expanded = expanded,
-                                    onUpdateStatus = onEditStatusMessage,
+                                    onUpdateStatus = { leaveList(onEditStatusMessage) },
                                     onDismiss = { expanded = false },
                                 )
                             } else if (!isThisNode) {
@@ -578,15 +578,15 @@ fun NodeListScreen(
                                     onMute = { viewModel.muteNode(node) },
                                     onMessage = {
                                         val route = viewModel.getDirectMessageRoute(node)
-                                        navigateToMessages(route)
+                                        leaveList { navigateToMessages(route) }
                                     },
                                     lastTracerouteTime = lastTracerouteTime,
                                     onTraceRoute = { viewModel.traceRoute(node) },
                                     onIgnore = { viewModel.ignoreNode(node) },
                                     onRemove = { viewModel.removeNodes(listOf(node)) },
                                     onDismiss = { expanded = false },
-                                    onOpenMeshView = { navigateToMeshView(node.num) },
-                                    onOpenCompass = { navigateToCompass(node.num) },
+                                    onOpenMeshView = { leaveList { navigateToMeshView(node.num) } },
+                                    onOpenCompass = { leaveList { navigateToCompass(node.num) } },
                                     onSetDisplayName = { showDisplayNameDialog = true },
                                     onAskPresence = { viewModel.askPresence(node) },
                                 )

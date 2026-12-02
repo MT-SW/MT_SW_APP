@@ -89,10 +89,9 @@ import org.meshtastic.core.ui.util.rememberLiveUpdateSupport
 
 /** The adaptive notifications row and its chooser (Settings), on platforms that have Live Updates. */
 @Composable
-fun LiveUpdateSection(modifier: Modifier = Modifier) {
+fun LiveUpdateSection(modifier: Modifier = Modifier, viewModel: LiveUpdateViewModel = metroViewModel()) {
     val support = rememberLiveUpdateSupport()
     if (!support.available) return
-    val viewModel: LiveUpdateViewModel = metroViewModel()
     val mode by viewModel.mode.collectAsStateWithLifecycle()
     val trackedNode by viewModel.trackedNode.collectAsStateWithLifecycle()
     val candidates by viewModel.candidates.collectAsStateWithLifecycle()

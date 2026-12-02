@@ -44,6 +44,7 @@ import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.testing.FakeDeviceHardwareRepository
 import org.meshtastic.core.testing.FakeLocaleUnitsProvider
+import org.meshtastic.core.testing.FakeMeshLogRepository
 import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeRadioInterfaceService
@@ -108,13 +109,16 @@ class NodeListSearchTest {
                 radioConfigRepository = radioConfigRepository,
                 connectionStateProvider = connectionStateProvider,
                 adminController = FakeRadioController(),
+                messagingController = FakeRadioController(),
                 radioInterfaceService = FakeRadioInterfaceService(),
                 deviceHardwareRepository = FakeDeviceHardwareRepository(),
+                meshLogRepository = FakeMeshLogRepository(),
                 nodeManagementActions = mock<NodeManagementActions>(MockMode.autofill),
                 nodeRequestActions = nodeRequestActions,
                 getFilteredNodesUseCase = getFilteredNodes,
                 nodeFilterPreferences = NodeFilterPreferences(FakeUiPrefs()),
                 nodeManager = nodeManager,
+                nodePresenceUseCase = mock(MockMode.autofill),
                 localeUnitsProvider = FakeLocaleUnitsProvider(),
             )
     }

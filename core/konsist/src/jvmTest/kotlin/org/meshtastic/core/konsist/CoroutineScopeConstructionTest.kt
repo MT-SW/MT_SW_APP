@@ -67,7 +67,7 @@ class CoroutineScopeConstructionTest {
             "core/service/androidMain/BootCompleteReceiver.kt",
             "core/service/androidMain/ConversationActionService.kt",
             "core/service/androidMain/MeshService.kt",
-            "core/service/commonMain/CoreServiceModule.kt",
+            "core/service/commonMain/CoreServiceBindings.kt",
             "core/service/commonMain/DeviceSwitcherImpl.kt",
             "core/service/commonMain/InProcessMessageQueue.kt",
             "core/service/commonMain/MeshServiceOrchestrator.kt",

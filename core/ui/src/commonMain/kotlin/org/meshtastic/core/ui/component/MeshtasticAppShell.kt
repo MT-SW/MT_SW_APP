@@ -80,6 +80,7 @@ fun MeshtasticAppShell(
     multiBackstack: MultiBackstack,
     uiViewModel: UIViewModel,
     hostModifier: Modifier = Modifier,
+    radioChooser: RadioChooserViewModel = metroViewModel(),
     content: @Composable () -> Unit,
 ) {
     // Buttons under the assistant's answers ask for a screen through [AssistantLinks]; it is opened like any link.
@@ -147,7 +148,6 @@ fun MeshtasticAppShell(
         }
     val connectionState by uiViewModel.connectionState.collectAsStateWithLifecycle()
     // The saved radios (up to three) and what the chooser of the top bar can do with them.
-    val radioChooser = metroViewModel<RadioChooserViewModel>()
     val radioChooserState by radioChooser.state.collectAsStateWithLifecycle()
     val radioActions =
         remember(radioChooserState, radioChooser, uiViewModel) {

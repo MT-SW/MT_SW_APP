@@ -298,11 +298,11 @@ private fun rememberMapScreenMapState(
     navigateToNodeDetails: (Int) -> Unit,
     viewModel: SharedMapViewModel = metroViewModel(),
     survey: SignalSurveyViewModel = metroViewModel(),
+    linksViewModel: MapLinksViewModel = metroViewModel(),
 ): MapState {
     val layerOpacityStore: LayerOpacityStore = remember {
         graphAccessor<FeatureMapMaplibreCommonAccessors>().layerOpacityStore
     }
-    val linksViewModel: MapLinksViewModel = metroViewModel()
     val links by linksViewModel.links.collectAsStateWithLifecycle()
     val surveyCells by survey.cells.collectAsStateWithLifecycle()
     val surveyHeatPoints by survey.heatPoints.collectAsStateWithLifecycle()

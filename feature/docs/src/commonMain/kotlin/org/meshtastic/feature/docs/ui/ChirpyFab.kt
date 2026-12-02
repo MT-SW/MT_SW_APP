@@ -41,9 +41,6 @@ import org.meshtastic.core.resources.Res as CoreRes
 
 private const val FAB_ICON_SIZE = 32
 private const val FAB_PROGRESS_SIZE = 56
-private const val PULSE_SCALE_MIN = 0.96f
-private const val PULSE_SCALE_MAX = 1.04f
-private const val PULSE_DURATION_MS = 1800
 private const val PERCENT_MULTIPLIER = 100
 
 /**

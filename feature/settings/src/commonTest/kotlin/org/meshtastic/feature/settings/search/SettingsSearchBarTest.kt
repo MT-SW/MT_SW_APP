@@ -20,7 +20,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -38,7 +37,6 @@ import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.about
 import org.meshtastic.core.resources.getString
-import org.meshtastic.core.ui.component.SEARCH_BAR_EXPANDED_TAG_SUFFIX
 import org.meshtastic.core.ui.theme.AppTheme
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -63,23 +61,24 @@ class SettingsSearchBarTest {
     }
 
     @Test
-    fun choosingAResultClosesTheOverlayAndNavigates() = runComposeUiTest {
+    fun choosingAResultNavigatesToItsScreen() = runComposeUiTest {
+        // MT_SW: the matches are drawn inline in place of the settings list (no overlay to close).
         val about = getString(Res.string.about)
-        val expandedTag = SETTINGS_SEARCH_BAR_INPUT_FIELD_TAG + SEARCH_BAR_EXPANDED_TAG_SUFFIX
         var navigated: Route? = null
-        setContent { AppTheme { SettingsSearchBar(viewModel = viewModel, onNavigate = { navigated = it }) } }
+        setContent {
+            AppTheme {
+                SettingsSearchBar(viewModel = viewModel)
+                SettingsSearchResultsInline(viewModel = viewModel, onNavigate = { navigated = it })
+            }
+        }
 
         val result = hasText(about) and hasClickAction() and !hasSetTextAction()
         onNodeWithTag(SETTINGS_SEARCH_BAR_INPUT_FIELD_TAG).performTextInput(about)
-        waitUntil(timeoutMillis = 5_000) {
-            onAllNodesWithTag(expandedTag).fetchSemanticsNodes().isNotEmpty() &&
-                onAllNodes(result).fetchSemanticsNodes().isNotEmpty()
-        }
+        waitUntil(timeoutMillis = 5_000) { onAllNodes(result).fetchSemanticsNodes().isNotEmpty() }
 
         onAllNodes(result).onFirst().performClick()
         waitForIdle()
 
         assertEquals(SettingsRoute.About, navigated)
-        onNodeWithTag(expandedTag).assertDoesNotExist()
     }
 }

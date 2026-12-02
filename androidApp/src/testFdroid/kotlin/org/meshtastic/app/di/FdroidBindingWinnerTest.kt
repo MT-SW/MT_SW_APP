@@ -22,7 +22,7 @@ import dev.zacsweers.metro.createGraphFactory
 import org.junit.runner.RunWith
 import org.meshtastic.feature.docs.di.FeatureDocsCommonAccessors
 import org.meshtastic.feature.docs.translation.NoOpDocTranslator
-import org.meshtastic.feature.messaging.translation.NoOpMessageTranslator
+import org.meshtastic.feature.messaging.translation.AiTranslationRouter
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.Test
@@ -30,7 +30,7 @@ import kotlin.test.assertIs
 
 /**
  * Metro rejects a duplicate binding at compile time, so a core-level default can no longer silently take over a flavor
- * binding. This pins which implementation the fdroid flavor contributes. Only the Fdroid no-ops are asserted: the
+ * binding. This pins which implementation the fdroid flavor contributes (our AiTranslationRouter and the document no-op): the
  * Google flavor's MlKitMessageTranslator builds a RemoteModelManager in a field initializer.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -41,7 +41,7 @@ class FdroidBindingWinnerTest {
     fun `flavor bindings are the fdroid no-ops`() {
         val graph = createGraphFactory<AndroidAppGraph.Factory>().create(ApplicationProvider.getApplicationContext())
 
-        assertIs<NoOpMessageTranslator>((graph as AndroidAppFdroidAccessors).messageTranslationService)
+        assertIs<AiTranslationRouter>((graph as AndroidAppFdroidAccessors).messageTranslationService)
         assertIs<NoOpDocTranslator>((graph as FeatureDocsCommonAccessors).docTranslationService)
     }
 }

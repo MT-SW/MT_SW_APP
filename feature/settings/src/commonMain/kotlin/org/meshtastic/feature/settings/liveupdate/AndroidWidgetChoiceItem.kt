@@ -47,9 +47,8 @@ import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
  * notification, so the widget has its own settings.
  */
 @Composable
-fun AndroidWidgetChoiceItem(modifier: Modifier = Modifier) {
+fun AndroidWidgetChoiceItem(modifier: Modifier = Modifier, viewModel: LiveUpdateViewModel = metroViewModel()) {
     val uiPrefs: UiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
-    val viewModel: LiveUpdateViewModel = metroViewModel()
     val nodeNum by uiPrefs.androidWidgetNode.collectAsStateWithLifecycle()
     val candidates by viewModel.candidates.collectAsStateWithLifecycle()
     var showChooser by rememberSaveable { mutableStateOf(false) }

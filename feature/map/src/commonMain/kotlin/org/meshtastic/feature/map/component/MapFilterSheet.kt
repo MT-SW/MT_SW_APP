@@ -18,6 +18,7 @@
 
 package org.meshtastic.feature.map.component
 
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -330,6 +331,7 @@ private fun FilterToggle(
     ListItem(
         headlineContent = { Text(label) },
         supportingContent = supporting?.let { { Text(it) } },
+        modifier = Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() }),
         leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
         trailingContent = {
             Checkbox(

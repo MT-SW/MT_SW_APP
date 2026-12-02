@@ -113,6 +113,7 @@ fun SettingsScreen(
     onClickNodeChip: (Int) -> Unit = {},
     onNavigate: (Route) -> Unit = {},
     onBack: (() -> Unit)? = null,
+    searchViewModel: SettingsSearchViewModel = metroViewModel(),
 ) {
     val appFunctionsAvailable: Boolean = remember {
         graphAccessor<FeatureSettingsAndroidAccessors>().booleanGoogleServicesAvailable
@@ -254,7 +255,6 @@ fun SettingsScreen(
                 .floatingBarEndPadding(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            val searchViewModel = metroViewModel<SettingsSearchViewModel>()
             SettingsSearchBar(
                 viewModel = searchViewModel,
                 // This phone's own settings are hidden below while administering another node; search hides them too.

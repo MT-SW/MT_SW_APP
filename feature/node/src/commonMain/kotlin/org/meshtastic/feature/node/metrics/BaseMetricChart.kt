@@ -255,7 +255,7 @@ fun AdaptiveMetricLayout(
             if (isChartExpanded) {
                 Modifier.fillMaxWidth().weight(1f)
             } else {
-                Modifier.fillMaxWidth().fillMaxHeight(fraction = 0.45f)
+                Modifier.fillMaxWidth().fillMaxHeight(fraction = STACKED_CHART_FRACTION)
             },
         )
         AnimatedVisibility(
