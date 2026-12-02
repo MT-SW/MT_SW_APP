@@ -34,6 +34,7 @@ import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.DeviceBadge
@@ -121,6 +122,7 @@ class RadioChooserViewModel(
 
     // The slot that the next device picked from the list is saved in (null: a free one). Used once.
     private var targetSlot: Int? = null
+    private var targetSlotAt = 0L
 
     // The node of each device as the connection card finds it: the node number recorded for the address, looked up in
     // the node list in use. The plate takes it first, so the top bar, the list and the menus show the same name.
@@ -325,21 +327,31 @@ class RadioChooserViewModel(
     }
 
     private suspend fun remember(address: String, name: String?) {
-        val known = slotsPrefs.slots.value.firstOrNull { it.address == address }
-        val target = targetSlot
+        val key = normalizeAddress(address)
+        val known = slotsPrefs.slots.value.firstOrNull { normalizeAddress(it.address) == key }
+        // The place picked on the connection card counts only for the pick that was just made.
+        val target = targetSlot?.takeIf { nowMillis - targetSlotAt <= TARGET_SLOT_MAX_MS }
         targetSlot = null
         val id =
             when {
-                // The same radio is never saved twice, whatever place it was picked for.
-                // A saved device keeps its name: when the app only switches to it, the stored name is still the one of
-                // the device that was shown before.
+                // A device picked for a place is saved in exactly that place, over what was there; when it was saved
+                // in another place, it moves (it is never saved twice). A saved device keeps its name.
+                target != null -> {
+                    Logger.i { "Urządzenia: nowe urządzenie zapisane w miejscu $target wybranym na karcie" }
+                    slotsPrefs.put(address, known?.name?.takeIf { it.isNotBlank() } ?: name, target)
+                }
+
+                // The same radio is never saved twice. A saved device keeps its name: when the app only switches to
+                // it, the stored name is still the one of the device that was shown before.
                 known != null -> slotsPrefs.put(address, known.name?.takeIf { it.isNotBlank() } ?: name, known.id)
 
-                target != null -> slotsPrefs.put(address, name, target)
-
-                else ->
-                    slotsPrefs.put(address, name)
-                        ?: slotsPrefs.selectedId.value?.let { slotsPrefs.put(address, name, it) }
+                // A new device without a pick takes the place that is selected now (it replaces what was there); only
+                // when nothing is selected it takes a free place.
+                else -> {
+                    val selected = slotsPrefs.selectedId.value
+                    Logger.i { "Urządzenia: nowe urządzenie bez wyboru miejsca, miejsce ${selected ?: "wolne"}" }
+                    if (selected != null) slotsPrefs.put(address, name, selected) else slotsPrefs.put(address, name)
+                }
             }
         id?.let {
             slotsPrefs.setOff(it, false)
@@ -348,13 +360,14 @@ class RadioChooserViewModel(
     }
 
     /**
-     * Says which place the next radio picked from the list goes to: [id] when that place is free or all places are
-     * taken, otherwise a free place. Called by the connection card just before a device is picked.
+     * Says which place the next radio picked from the list goes to: always [id], the place shown on the connection
+     * card, whether it is free or taken (the new radio replaces what was there). Called by the connection card just
+     * before a device is picked; valid for that pick only.
      */
     fun targetForNextPick(id: Int) {
-        val slots = slotsPrefs.slots.value
-        val taken = slots.any { it.id == id }
-        targetSlot = if (!taken || slots.size >= RadioSlotsPrefs.MAX_SLOTS) id else null
+        targetSlot = id
+        targetSlotAt = nowMillis
+        Logger.d { "Urządzenia: na karcie wybrano miejsce $id dla następnego urządzenia" }
     }
 
     /** Reads the plate of the device at [address] from its own database, for a device that is not saved. */
@@ -442,6 +455,7 @@ class RadioChooserViewModel(
         const val NO_DEVICE = "n"
         const val NETWORK_PREFIX = "t"
         val IP_NAME = Regex("""\d{1,3}(\.\d{1,3}){3}(:\d+)?""")
+        const val TARGET_SLOT_MAX_MS = 60_000L
         const val STOP_TIMEOUT_MS = 5_000L
         const val SWITCH_MIN_MS = 700L
         const val BADGE_READ_DELAY_MS = 800L

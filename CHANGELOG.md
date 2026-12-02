@@ -50,6 +50,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **iPhone/iPad: pytanie o wysłanie po zrobieniu zdjęcia.** Zdjęcie jest przekazywane do rozmowy dopiero po zamknięciu aparatu.
 * **Paski przewijania na komputerze we wszystkich oknach.** Brakowało ich m.in. w oknach informacji „i” (także asystenta), w części ustawień, list i wykresów. Pasek pojawia się tylko wtedy, gdy jest co przewinąć. Pasek ma własne miejsce obok treści, więc nie zasłania tekstu ani przełączników. Okna „i” (też asystenta i tłumacza) wyglądają jak pozostałe okna: krzyżyk u góry zamiast przycisku na dole, zamykanie przeciągnięciem w dół.
 * **Okna informacyjne i listy wyboru wyglądają jednakowo.** Także w wiadomościach, węzłach, mapie i ustawieniach: krzyżyk u góry i zamykanie przeciągnięciem w dół, bez przycisków „OK”, „Zamknij” i „Anuluj”. Potrzebny przycisk (np. „Wyślij ponownie”, „Pokaż na mapie”) jest pod treścią i przewija się razem z nią. Pytania z wyborem (np. usuwanie) mają przyciski jak dotąd.
+* **Miejsca urządzeń zostają tam, gdzie je wybrano (wszystkie wersje).** Nowe urządzenie wybrane na karcie „Połącz” zawsze zapisuje się w miejscu pokazanym na karcie (1–3) i zastępuje to, co tam było. To samo urządzenie nie zajmuje dwóch miejsc, a inny zapis tego samego adresu nie robi już nowego wpisu. Zmiany miejsc są w logu.
 * **Dobra nazwa przy łączeniu.** Urządzenie łączone w tle mogło dostać nazwę innego (np. Bluetooth pokazywał adres sieciowy). Teraz każde zachowuje swoją.
 * **Mysz i płytka dotykowa: okna nie zamykają się przypadkiem przy przewijaniu.** Szybkie przewinięcie kółkiem lub płytką dotykową zatrzymuje się na górze. Okno zamyka dopiero drugie przewinięcie do góry po krótkiej przerwie. Na komputerze reszta tego ruchu nie przybliża już mapy pod oknem.
 * **Test asystenta i /sprzet po polsku (wszystkie wersje).** W polskiej aplikacji pytanie testowe i raport o sprzęcie były po angielsku. Teraz mają język aplikacji, a miejsce działania dyktowania jest opisane po polsku. Po polsku jest też porównanie NPU i karty graficznej. Na iPhonie/iPadzie test dyktowania pokazuje, gdzie ono działa (wcześniej „?”).
@@ -1050,6 +1051,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Device places stay where they were chosen (all versions).** A new device picked on the Connect card is always saved in the place shown on the card (1–3) and replaces what was there. The same device never takes two places, and another way of writing the same address no longer makes a new entry. Place changes are in the log.
 * **Connection icon.** The icon carries no badges any more: just our radio, the colour shows the state, and "disconnected" is the same radio crossed out.
 * **Remote saving of statistics and activity status settings (all versions).** A change sent to a remote device now goes encrypted like remote administration, as the device could reject it otherwise.
 * **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.

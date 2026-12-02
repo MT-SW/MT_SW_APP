@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.prefs.radio
 
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.koin.core.annotation.Single
+import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.RadioDataStore
 import org.meshtastic.core.prefs.store.PrefsSnapshot
@@ -68,11 +70,29 @@ class RadioSlotsPrefsImpl(private val dataStore: RadioDataStore, dispatchers: Co
         var used: Int? = null
         dataStore.edit { prefs ->
             val current = current(prefs)
-            val target = id ?: current.firstOrNull { it.address == address }?.id ?: freeId(current)
+            val key = normalizeAddress(address)
+            // The same device is found by its normalized address, so another way of writing it is still the same one.
+            val target = id ?: current.firstOrNull { normalizeAddress(it.address) == key }?.id ?: freeId(current)
             if (target == null || target !in 1..RadioSlotsPrefs.MAX_SLOTS) return@edit
-            val next = (current.filterNot { it.id == target } + RadioSlot(target, address, name)).sortedBy { it.id }
+            // The device is saved once: when it sat in another place, it moves to [target] and that place is freed.
+            val moved = current.filter { it.id != target && normalizeAddress(it.address) == key }.map { it.id }
+            val replaced = current.firstOrNull { it.id == target }
+            val next =
+                (current.filterNot { it.id == target || it.id in moved } + RadioSlot(target, address, name))
+                    .sortedBy { it.id }
             prefs[KEY_SLOTS] = RadioSlotsCodec.encode(next)
+            if (moved.isNotEmpty()) {
+                val off = decodeIds(prefs[KEY_OFF]) - moved.toSet()
+                if (off.isEmpty()) prefs.remove(KEY_OFF) else prefs[KEY_OFF] = off.sorted().joinToString(",")
+            }
             if (prefs[KEY_SELECTED] == null || current.isEmpty()) prefs[KEY_SELECTED] = target
+            Logger.i {
+                when {
+                    replaced == null -> "Miejsca urządzeń: urządzenie zapisane w wolnym miejscu $target"
+                    normalizeAddress(replaced.address) == key -> "Miejsca urządzeń: miejsce $target odświeżone"
+                    else -> "Miejsca urządzeń: miejsce $target nadpisane nowym urządzeniem"
+                } + if (moved.isNotEmpty()) ", urządzenie przeniesione z miejsca ${moved.joinToString()}" else ""
+            }
             used = target
         }
         return used
@@ -81,6 +101,7 @@ class RadioSlotsPrefsImpl(private val dataStore: RadioDataStore, dispatchers: Co
     override suspend fun remove(id: Int) {
         dataStore.edit { prefs ->
             val current = current(prefs)
+            Logger.i { "Miejsca urządzeń: miejsce $id usunięte" }
             val next = current.filterNot { it.id == id }
             // Written even when empty, so an emptied list is not read as "never written" and migrated back.
             prefs[KEY_SLOTS] = RadioSlotsCodec.encode(next)

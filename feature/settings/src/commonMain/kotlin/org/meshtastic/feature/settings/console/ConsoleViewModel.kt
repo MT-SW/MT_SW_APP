@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.KoinViewModel
+import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.model.HamName
 import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.Node
@@ -234,7 +235,9 @@ class ConsoleViewModel(
             }
         val shown = radioPrefs.devAddr.value
         val id =
-            slotsPrefs.slots.value.firstOrNull { it.address == full }?.id ?: slotsPrefs.put(full, null) ?: return false
+            slotsPrefs.slots.value.firstOrNull { normalizeAddress(it.address) == normalizeAddress(full) }?.id
+                ?: slotsPrefs.put(full, null)
+                ?: return false
         slotsPrefs.setOff(id, false)
         if (shown.isNullOrBlank() || shown == NO_DEVICE) {
             slotsPrefs.select(id)
