@@ -51,6 +51,7 @@ import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.feature.map.maplibre.style.MapOverlay
 import org.meshtastic.feature.map.maplibre.style.MapOverlays
 import org.meshtastic.feature.map.tiles.MapTileCatalogue
+import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
 
 /**
  * The layers control: a button that opens a sheet, matching the Google flavor, which opens a modal sheet rather than a

@@ -40,6 +40,7 @@ import org.meshtastic.core.resources.position_enabled
 import org.meshtastic.core.resources.precise_location
 import org.meshtastic.core.ui.theme.AppTheme
 import kotlin.math.roundToInt
+import org.meshtastic.core.ui.di.CoreUiCommonAccessors
 
 private const val POSITION_ENABLED = 32
 private const val POSITION_DISABLED = 0

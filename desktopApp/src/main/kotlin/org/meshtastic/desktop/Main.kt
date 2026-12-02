@@ -71,8 +71,15 @@ import coil3.request.crossfade
 import coil3.svg.SvgDecoder
 import coil3.util.DebugLogger
 import coil3.util.Logger as CoilLogger
+import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import io.ktor.client.HttpClient
+import java.awt.Desktop
+import java.io.File
+import java.util.Locale
+import kotlin.system.exitProcess
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
@@ -87,6 +94,8 @@ import org.meshtastic.appshell.MeshServiceLifecycle
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.background.AutostartControls
 import org.meshtastic.core.common.background.SingleInstanceControls
+import org.meshtastic.core.common.di.AppGraphHolder
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.log.RoomPoolTimeoutLog
 import org.meshtastic.core.common.state.LaunchOptions
@@ -166,12 +175,6 @@ import org.meshtastic.feature.map.maplibre.MapLibreNeighborMap
 import org.meshtastic.feature.map.maplibre.MapLibreNodeTrackMap
 import org.meshtastic.feature.map.maplibre.MapLibreTracerouteMapSlot
 import org.meshtastic.feature.settings.component.StorageFolderFirstRunDialog
-import java.awt.Desktop
-import java.io.File
-import java.util.Locale
-import kotlin.system.exitProcess
-import kotlin.time.Duration.Companion.hours
-import kotlin.time.Duration.Companion.minutes
 
 /** Meshtastic Desktop — the first non-Android target for the shared KMP module graph. */
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L // 64 MiB

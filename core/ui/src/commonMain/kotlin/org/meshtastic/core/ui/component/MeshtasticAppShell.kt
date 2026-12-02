@@ -57,6 +57,7 @@ import org.meshtastic.core.ui.viewmodel.RadioChooserViewModel
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.ConnectionState
+import org.meshtastic.core.ui.di.CoreUiCommonAccessors
 
 /**
  * The preset to rate signal quality against. With a manual (non-preset) configuration `modem_preset` is only a leftover

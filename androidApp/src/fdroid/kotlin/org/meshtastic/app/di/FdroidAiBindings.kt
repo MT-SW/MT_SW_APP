@@ -19,14 +19,16 @@
 package org.meshtastic.app.di
 
 import android.content.Context
+import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
+import java.io.File
 import org.meshtastic.core.repository.AiEngine
-import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
+import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiPlatform
 import org.meshtastic.core.repository.AssistantKnowledge
 import org.meshtastic.core.repository.AssistantMemory
@@ -61,7 +63,6 @@ import org.meshtastic.feature.messaging.translation.ModelDictationService
 import org.meshtastic.feature.messaging.translation.ModelServerInstaller
 import org.meshtastic.feature.messaging.translation.UpdatableKnowledge
 import org.meshtastic.feature.messaging.translation.WhisperCppEngine
-import java.io.File
 
 /** Provides keyword-only fallback AI assistant for the F-Droid flavor (no on-device model). */
 @ContributesTo(AppScope::class)
