@@ -18,8 +18,7 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,7 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.meshtastic.core.model.UiOptions
@@ -36,8 +37,9 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusDisconnected
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val UNREAD_BADGE_MAX = 99
-private const val UNREAD_BADGE_MIN_SIZE_DP = 14
-private const val UNREAD_BADGE_TEXT_SP = 8
+private const val UNREAD_BADGE_SIZE_DP = 16
+private const val UNREAD_BADGE_TEXT_SP = 9
+private const val UNREAD_BADGE_LONG_TEXT_SP = 7
 private const val UNREAD_BADGE_OUTLINE_DP = 1f
 private const val UNREAD_BADGE_GLOW = 0.5f
 private const val UNREAD_BADGE_TEXT_MIX = 0.25f
@@ -82,20 +84,21 @@ fun UnreadBadge(count: Int, modifier: Modifier = Modifier, max: Int = UNREAD_BAD
         } else {
             Color.White
         }
-    Box(
-        modifier =
-        modifier
-            .then(look)
-            .defaultMinSize(minWidth = UNREAD_BADGE_MIN_SIZE_DP.dp, minHeight = UNREAD_BADGE_MIN_SIZE_DP.dp),
-        contentAlignment = Alignment.Center,
-    ) {
+    // A fixed square, so it is always a circle; the text has no line padding, so it cannot make it taller.
+    val fontSize = if (text.length > 2) UNREAD_BADGE_LONG_TEXT_SP else UNREAD_BADGE_TEXT_SP
+    Box(modifier = modifier.size(UNREAD_BADGE_SIZE_DP.dp).then(look), contentAlignment = Alignment.Center) {
         Text(
             text = text,
-            fontSize = UNREAD_BADGE_TEXT_SP.sp,
-            fontWeight = FontWeight.Bold,
-            color = textColor,
+            style =
+            TextStyle(
+                fontSize = fontSize.sp,
+                lineHeight = fontSize.sp,
+                fontWeight = FontWeight.Bold,
+                color = textColor,
+                lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both),
+            ),
             maxLines = 1,
-            modifier = Modifier.padding(horizontal = 3.dp),
+            softWrap = false,
         )
     }
 }
