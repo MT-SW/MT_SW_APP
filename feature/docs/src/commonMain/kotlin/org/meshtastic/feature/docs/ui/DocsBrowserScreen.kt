@@ -60,6 +60,7 @@ import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarAction
+import org.meshtastic.core.ui.component.collapseThen
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon

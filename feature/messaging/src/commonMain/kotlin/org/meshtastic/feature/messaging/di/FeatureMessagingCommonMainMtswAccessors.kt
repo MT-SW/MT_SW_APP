@@ -25,7 +25,6 @@ import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.ui.util.HikeImporter
 import org.meshtastic.feature.messaging.translation.DictationService
 import org.meshtastic.feature.messaging.translation.MessageTranslationService
-import org.meshtastic.feature.messaging.ui.contact.org.meshtastic.core.repository.UiPrefs
 
 /** Wejścia do grafu dla naszych kompozycji w tym module (zastępują dawne koinInject). */
 @ContributesTo(AppScope::class)
@@ -37,5 +36,4 @@ interface FeatureMessagingCommonMainMtswAccessors {
     val uiPrefs: UiPrefs
     val senderMutePrefs: SenderMutePrefs
     val translatorModelManager: TranslatorModelManager
-    val uiPrefs: UiPrefs
 }

@@ -19,7 +19,6 @@ package org.meshtastic.feature.connections.di
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import org.meshtastic.core.repository.UiPrefs
-import org.meshtastic.feature.connections.ui.org.meshtastic.core.repository.UiPrefs
 
 /** Wejścia do grafu dla naszych kompozycji w tym module (zastępują dawne koinInject). */
 @ContributesTo(AppScope::class)

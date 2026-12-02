@@ -53,6 +53,7 @@ import org.meshtastic.core.resources.offline_terrain_cache_detail
 import org.meshtastic.core.resources.offline_terrain_empty
 import org.meshtastic.core.resources.offline_terrain_manager
 import org.meshtastic.core.resources.offline_terrain_regional_detail
+import org.meshtastic.core.resources.view_on_map
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.icon.Delete

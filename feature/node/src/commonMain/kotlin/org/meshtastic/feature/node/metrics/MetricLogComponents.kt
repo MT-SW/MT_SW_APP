@@ -54,12 +54,36 @@ import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.rememberUiOptions
+import androidx.compose.foundation.combinedClickable
 
 /** Shared metric log/list UI components used by TracerouteLog, NeighborInfoLog, HostMetricsLog, and PositionLog. */
 @Composable
-fun MetricLogItem(icon: ImageVector, text: String, contentDescription: String, modifier: Modifier = Modifier) {
+fun MetricLogItem(
+    icon: ImageVector,
+    text: String,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
+) {
+    // The whole row is one accessible target (as in the original app) when it reacts to a tap.
+    val clickModifier =
+        if (onClick != null) {
+            Modifier.clip(CardDefaults.shape)
+                .combinedClickable(onClick = onClick, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel)
+                .semantics { this.selected = selected }
+        } else {
+            Modifier
+        }
     StyledCard(
-        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp).padding(vertical = 4.dp, horizontal = 8.dp),
+        modifier =
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .padding(vertical = 4.dp, horizontal = 8.dp)
+            .then(clickModifier),
         baseColor = MaterialTheme.colorScheme.surfaceVariant,
         group = UiOptions.GROUP_DETAILS,
     ) {

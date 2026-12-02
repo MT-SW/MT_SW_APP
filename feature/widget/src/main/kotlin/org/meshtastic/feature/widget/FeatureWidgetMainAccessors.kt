@@ -31,7 +31,4 @@ interface FeatureWidgetMainAccessors {
     val uiPrefs: UiPrefs
     val queryController: QueryController
     val nodeManager: NodeManager
-    val localStatsWidgetStateProvider: LocalStatsWidgetStateProvider
-    val nodeTrackerWidgetDataSource: NodeTrackerWidgetDataSource
-    val telemetryWidgetDataSource: TelemetryWidgetDataSource
 }

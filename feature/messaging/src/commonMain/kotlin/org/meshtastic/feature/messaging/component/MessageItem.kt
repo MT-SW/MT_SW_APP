@@ -875,6 +875,8 @@ private val REPLY_SWIPE_THRESHOLD = 64.dp
 /** How far past the threshold the bubble may still be dragged, so the gesture has some give. */
 private const val REPLY_SWIPE_OVERDRAG = 1.5f
 
+private val QUICK_REACTION_BAR_CORNER = 20.dp
+
 /** Reply arrow revealed behind a bubble as it is dragged; [progress] runs 0..1 up to the commit threshold. */
 @Composable
 private fun ReplySwipeAffordance(progress: Float, modifier: Modifier = Modifier) {

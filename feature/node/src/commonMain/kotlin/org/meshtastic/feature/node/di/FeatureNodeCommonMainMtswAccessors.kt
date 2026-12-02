@@ -27,7 +27,6 @@ import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RemoteLastPicks
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.ui.util.HikeImporter
-import org.meshtastic.feature.node.list.org.meshtastic.core.repository.UiPrefs
 
 /** Wejścia do grafu dla naszych kompozycji w tym module (zastępują dawne koinInject). */
 @ContributesTo(AppScope::class)
@@ -41,5 +40,4 @@ interface FeatureNodeCommonMainMtswAccessors {
     val uiPrefs: UiPrefs
     val radioController: RadioController
     val remoteLastPicks: RemoteLastPicks
-    val uiPrefs: UiPrefs
 }

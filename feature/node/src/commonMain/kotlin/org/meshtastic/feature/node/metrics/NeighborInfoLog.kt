@@ -137,7 +137,7 @@ fun NeighborInfoLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit,
                 modifier = chartModifier,
             )
         },
-        listPart = { listModifier, _, lazyListState, onCardClick ->
+        listPart = { listModifier, selectedX, lazyListState, onCardClick ->
             ScrollbarLazyColumn(modifier = listModifier.fillMaxSize(), state = lazyListState) {
                 items(entries, key = { it.listKey }) { entry ->
                     val report = entry.report

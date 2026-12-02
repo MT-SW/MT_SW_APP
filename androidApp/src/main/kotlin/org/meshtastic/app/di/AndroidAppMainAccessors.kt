@@ -29,7 +29,6 @@ import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.ui.theme.EventFontResolver
 import org.meshtastic.feature.discovery.DiscoveryScanEngine
 import org.meshtastic.feature.map.layers.MapLayersManager
-import org.meshtastic.feature.widget.LocalStatsWidgetStateProvider
 
 /** Bindings read by the Application and Activities, which the graph does not construct. */
 @ContributesTo(AppScope::class)
@@ -40,7 +39,6 @@ interface AndroidAppMainAccessors {
     val platformAnalytics: PlatformAnalytics
     val serviceRepository: ServiceRepository
     val discoveryScanEngine: DiscoveryScanEngine
-    val localStatsWidgetStateProvider: LocalStatsWidgetStateProvider
     val usbRepository: UsbRepository
     val mapLayersManager: MapLayersManager
     val launchOptions: LaunchOptions

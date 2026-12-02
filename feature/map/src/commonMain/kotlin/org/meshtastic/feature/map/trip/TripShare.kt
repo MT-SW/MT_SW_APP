@@ -56,7 +56,6 @@ data class SharedStop(
  * a link back into a hike of the own device.
  */
 @SingleIn(AppScope::class)
-@ContributesBinding(AppScope::class, binding = binding<TripShare>())
 @ContributesBinding(AppScope::class, binding = binding<HikeImporter>())
 class TripShare(private val store: TripStore, private val transport: HikeTransport) : HikeImporter {
     private val json = Json { ignoreUnknownKeys = true }
