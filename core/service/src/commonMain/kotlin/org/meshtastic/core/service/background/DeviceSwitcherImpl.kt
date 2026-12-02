@@ -16,17 +16,20 @@
  */
 package org.meshtastic.core.service.background
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.Single
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.DeviceSwitcher
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.RadioSlotsPrefs
 
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class DeviceSwitcherImpl(
     private val slotsPrefs: RadioSlotsPrefs,
     private val radioPrefs: RadioPrefs,

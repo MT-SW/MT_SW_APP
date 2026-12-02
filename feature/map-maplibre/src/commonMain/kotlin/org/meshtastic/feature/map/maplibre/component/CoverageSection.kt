@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.coverage_all_nodes
 import org.meshtastic.core.resources.coverage_info_body
@@ -72,6 +72,7 @@ import org.meshtastic.feature.map.coverage.COVERAGE_LEVELS_DB
 import org.meshtastic.feature.map.coverage.COVERAGE_RANGES_KM
 import org.meshtastic.feature.map.coverage.CoverageController
 import org.meshtastic.feature.map.coverage.coverageRgb
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.layers.COVERAGE_DEFAULT_OPACITY
 import org.meshtastic.feature.map.maplibre.layers.COVERAGE_LAYER_ID
 
@@ -84,7 +85,7 @@ import org.meshtastic.feature.map.maplibre.layers.COVERAGE_LAYER_ID
 @Composable
 @Suppress("LongMethod")
 internal fun CoverageSection(opacity: Map<String, Float>, onOpacityChange: (String, Float) -> Unit) {
-    val controller: CoverageController = koinInject()
+    val controller: CoverageController = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().coverageController }
     val state by controller.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 

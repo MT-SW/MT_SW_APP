@@ -45,6 +45,7 @@ import org.meshtastic.core.ui.icon.Layers
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.map.component.MapButton
 import org.meshtastic.feature.map.component.RasterOverlayToggles
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.layers.LayerOpacityStore
 import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.feature.map.maplibre.style.MapOverlay
@@ -78,7 +79,7 @@ internal fun MapLayersButton(
     }
     val opacity by opacityStore.opacity.collectAsStateWithLifecycle()
 
-    val layersManager: MapLayersManager = koinInject()
+    val layersManager: MapLayersManager = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager }
     val mapLayers by layersManager.mapLayers.collectAsStateWithLifecycle()
     val layerCount = mapLayers.size
 

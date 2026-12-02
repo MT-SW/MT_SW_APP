@@ -32,8 +32,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
-import org.koin.core.annotation.InjectedParam
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.domain.usecase.settings.SnifferControlUseCase
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.util.ON_DEMAND_PORT_NUM

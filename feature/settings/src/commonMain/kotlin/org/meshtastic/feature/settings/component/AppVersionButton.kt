@@ -26,7 +26,7 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.app_version
@@ -38,6 +38,7 @@ import org.meshtastic.core.ui.icon.Memory
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PlayArrow
 import org.meshtastic.core.ui.util.rememberShowToastResource
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 import org.meshtastic.feature.settings.settingsPlatform
 import kotlin.time.Duration.Companion.seconds
 
@@ -56,7 +57,7 @@ internal fun AppVersionButton(
 ) {
     val scope = rememberCoroutineScope()
     val showToast = rememberShowToastResource()
-    val hiddenFeatures = koinInject<HiddenFeaturesUnlock>()
+    val hiddenFeatures = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock }
     var clickCount by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(clickCount) {

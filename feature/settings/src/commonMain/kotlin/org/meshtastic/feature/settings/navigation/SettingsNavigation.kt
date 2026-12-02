@@ -459,9 +459,9 @@ fun EntryProviderScope<NavKey>.settingsGraph(
     }
 
     entry<SettingsRoute.Sniffer> {
-        val radioLogViewModel: SnifferLogViewModel = koinViewModel()
-        val mqttViewModel: MqttSnifferLogViewModel = koinViewModel()
-        val panelViewModel: SnifferPanelViewModel = koinViewModel()
+        val radioLogViewModel: SnifferLogViewModel = metroViewModel()
+        val mqttViewModel: MqttSnifferLogViewModel = metroViewModel()
+        val panelViewModel: SnifferPanelViewModel = metroViewModel()
         SnifferSettingsScreen(
             radioConfigViewModel = radioConfigViewModelProvider(null),
             radioLogViewModel = radioLogViewModel,
@@ -472,7 +472,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
     }
 
     entry<SettingsRoute.About> {
-        val settingsViewModel: SettingsViewModel = koinViewModel()
+        val settingsViewModel: SettingsViewModel = metroViewModel()
         val hiddenFeaturesUnlocked by settingsViewModel.hiddenFeaturesUnlocked.collectAsStateWithLifecycle()
         val dataNoticeAcceptedAt by settingsViewModel.dataNoticeAcceptedAt.collectAsStateWithLifecycle()
         AboutScreen(
@@ -516,7 +516,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
         AppFunctionsSettingsScreen(viewModel = viewModel, onBack = dropUnlessResumed { backStack.removeLastOrNull() })
     }
     entry<SettingsRoute.MtSwFeatures> {
-        val settingsViewModel: SettingsViewModel = koinViewModel()
+        val settingsViewModel: SettingsViewModel = metroViewModel()
         MtSwFeaturesScreen(
             settingsViewModel = settingsViewModel,
             onBack = dropUnlessResumed { backStack.removeLastOrNull() },
@@ -530,7 +530,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
         )
     }
     entry<SettingsRoute.DataAndLogs> {
-        val settingsViewModel: SettingsViewModel = koinViewModel()
+        val settingsViewModel: SettingsViewModel = metroViewModel()
         DataAndLogsScreen(
             settingsViewModel = settingsViewModel,
             onBack = dropUnlessResumed { backStack.removeLastOrNull() },
@@ -538,7 +538,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
         )
     }
     entry<SettingsRoute.ElementLook> {
-        val settingsViewModel: SettingsViewModel = koinViewModel()
+        val settingsViewModel: SettingsViewModel = metroViewModel()
         ElementLookScreen(
             settingsViewModel = settingsViewModel,
             onBack = dropUnlessResumed { backStack.removeLastOrNull() },
@@ -546,7 +546,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
         )
     }
     entry<SettingsRoute.ConnectionCenter> {
-        val settingsViewModel: SettingsViewModel = koinViewModel()
+        val settingsViewModel: SettingsViewModel = metroViewModel()
         ConnectionCenterScreen(
             settingsViewModel = settingsViewModel,
             onBack = dropUnlessResumed { backStack.removeLastOrNull() },

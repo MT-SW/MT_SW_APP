@@ -47,10 +47,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.model.NodeAddress
@@ -75,6 +75,7 @@ import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.ExpandLess
 import org.meshtastic.core.ui.icon.ExpandMore
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.feature.map.di.FeatureMapCommonMainMtswAccessors
 
 internal const val SIGNAL_SURVEY_CELL_INFO_TAG = "signal_survey_cell_info"
 private const val CARD_MAX_WIDTH_DP = 480
@@ -89,7 +90,7 @@ private const val LINKS_MAX_HEIGHT_DP = 120
 fun SignalSurveyCellInfo(modifier: Modifier = Modifier, viewModel: SignalSurveyViewModel = metroViewModel()) {
     val selected by viewModel.selectedCell.collectAsStateWithLifecycle()
     val links by viewModel.selectedLinks.collectAsStateWithLifecycle()
-    val nodes by koinInject<NodeRepository>().nodeDBbyNum.collectAsStateWithLifecycle()
+    val nodes by remember { graphAccessor<FeatureMapCommonMainMtswAccessors>().nodeRepository }.nodeDBbyNum.collectAsStateWithLifecycle()
     val names =
         remember(nodes) { nodes.mapValues { (_, node) -> node.user.short_name.ifBlank { node.user.long_name } } }
     selected?.let {

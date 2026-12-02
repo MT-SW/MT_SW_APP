@@ -54,7 +54,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
-import org.koin.compose.koinInject
 import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
@@ -63,6 +62,7 @@ import org.maplibre.compose.interaction.ClickEvent
 import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.interaction.MapInteractions
 import org.maplibre.compose.layers.CircleLayer
+import org.maplibre.compose.layers.LocationIndicatorDefaults as CoreLocationIndicatorDefaults
 import org.maplibre.compose.location.BearingUpdate
 import org.maplibre.compose.location.LocationState
 import org.maplibre.compose.location.LocationTrackingEffect
@@ -83,6 +83,7 @@ import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.geojson.Position
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.MeshLogRepository
@@ -99,6 +100,7 @@ import org.meshtastic.feature.map.MapNodePolicy
 import org.meshtastic.feature.map.component.MapEngineUnavailable
 import org.meshtastic.feature.map.component.MeshMapFitPadding
 import org.meshtastic.feature.map.coverage.CoverageController
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.component.HikeHealthAuto
 import org.meshtastic.feature.map.maplibre.component.PropagationOverlay
 import org.meshtastic.feature.map.maplibre.component.RoutePlaybackControls
@@ -143,7 +145,6 @@ import org.meshtastic.feature.map.survey.SurveyLink
 import kotlin.math.floor
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
-import org.maplibre.compose.layers.LocationIndicatorDefaults as CoreLocationIndicatorDefaults
 
 /**
  * Everything the mesh map draws, as one [MapState].
@@ -213,9 +214,9 @@ fun rememberMeshMapState(
     val ourNode by viewModel.ourNodeInfo.collectAsStateWithLifecycle()
     val displayUnits by viewModel.displayUnits.collectAsStateWithLifecycle()
 
-    val propagationController: PropagationController = koinInject()
+    val propagationController: PropagationController = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().propagationController }
     val propagation by propagationController.state.collectAsStateWithLifecycle()
-    val coverageController: CoverageController = koinInject()
+    val coverageController: CoverageController = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().coverageController }
     val coverage by coverageController.state.collectAsStateWithLifecycle()
 
     val scope = rememberCoroutineScope()
@@ -223,8 +224,8 @@ fun rememberMeshMapState(
     // The mesh-wide filter is computed once per data change, not per camera frame.
     // `nowSeconds` is deliberately not a key: a packet arriving already changes the node list.
     // MT_SW: which nodes report someone is at them, read only while the "Active only" filter is on.
-    val meshLogRepository: MeshLogRepository = koinInject()
-    val uiPrefs: UiPrefs = koinInject()
+    val meshLogRepository: MeshLogRepository = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().meshLogRepository }
+    val uiPrefs: UiPrefs = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().uiPrefs }
     val activeNodes by
         remember(filterState.onlyActive) {
             if (filterState.onlyActive) {

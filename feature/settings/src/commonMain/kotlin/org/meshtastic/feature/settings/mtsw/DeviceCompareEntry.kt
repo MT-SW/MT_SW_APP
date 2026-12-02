@@ -35,8 +35,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.viewmodel.koinViewModel
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.device_compare_battery
 import org.meshtastic.core.resources.device_compare_connected
@@ -66,7 +66,7 @@ private const val PERCENT_ROUND = 10f
 /** MT_SW: an entry that opens a window comparing every saved device side by side (battery, load, uptime, mesh). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DeviceCompareEntry(viewModel: DeviceCompareViewModel = koinViewModel()) {
+fun DeviceCompareEntry(viewModel: DeviceCompareViewModel = metroViewModel()) {
     var open by remember { mutableStateOf(false) }
     ListItem(text = stringResource(Res.string.device_compare_title), leadingIcon = MeshtasticIcons.MeshHub) {
         Logger.i { "Porównanie urządzeń: okno otwarte" }

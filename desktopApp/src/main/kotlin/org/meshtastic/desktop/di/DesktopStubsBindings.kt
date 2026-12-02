@@ -16,8 +16,6 @@
  */
 package org.meshtastic.desktop.di
 
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Single
 import org.meshtastic.core.domain.usecase.settings.CleanNodeDatabaseUseCase
 import org.meshtastic.core.repository.AppWidgetUpdater
 import org.meshtastic.core.repository.LocationRepository

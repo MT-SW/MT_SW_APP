@@ -107,7 +107,7 @@ import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.HomoglyphCharacterStringTransformer
 import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.ElementLook
@@ -175,6 +175,7 @@ import org.meshtastic.feature.messaging.component.QuickChatRow
 import org.meshtastic.feature.messaging.component.ReplySnippet
 import org.meshtastic.feature.messaging.component.ScrollToBottomFab
 import org.meshtastic.feature.messaging.component.TranslationModelDownloadDialog
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.sdk.ConnectionState
 
 internal const val RETIRED_CHANNEL_NOTICE_TAG = "retired_channel_notice"
@@ -262,7 +263,7 @@ fun MessageScreen(
     val channels by viewModel.channels.collectAsStateWithLifecycle()
     val quickChatActions by viewModel.quickChatActions.collectAsStateWithLifecycle(initialValue = emptyList())
     val pagedMessages = viewModel.getMessagesFromPaged(contactKey).collectAsLazyPagingItems()
-    val senderMutePrefs = koinInject<SenderMutePrefs>()
+    val senderMutePrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().senderMutePrefs }
     val senderMutes by senderMutePrefs.mutes.collectAsStateWithLifecycle()
     val contactSettings by viewModel.contactSettings.collectAsStateWithLifecycle(initialValue = emptyMap())
     val homoglyphEncodingEnabled by viewModel.homoglyphEncodingEnabled.collectAsStateWithLifecycle(initialValue = false)

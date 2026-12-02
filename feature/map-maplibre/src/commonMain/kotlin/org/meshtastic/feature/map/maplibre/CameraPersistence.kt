@@ -32,6 +32,7 @@ import org.maplibre.spatialk.geojson.Position
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.MapCameraPosition
 import org.meshtastic.core.repository.MapPrefs
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
 
 /*
@@ -57,7 +58,7 @@ private const val RESTORE_CAMERA_ENABLED = false
 internal fun rememberRestoredCamera(): RestoredCamera? {
     if (!RESTORE_CAMERA_ENABLED) return RestoredCamera(null)
 
-    val mapPrefs: MapPrefs = koinInject()
+    val mapPrefs: MapPrefs = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapPrefs }
     var restored by remember { mutableStateOf<RestoredCamera?>(null) }
 
     LaunchedEffect(mapPrefs) {

@@ -20,6 +20,10 @@ package org.meshtastic.feature.settings.sniffer
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -35,7 +39,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.datastore.SnifferBufferOverflowPolicy
 import org.meshtastic.core.datastore.SnifferLogFormat
@@ -83,7 +86,8 @@ data class SnifferDisplayState(
  * [activeSource] so the MQTT connection is only ever open while MQTT is the selected source -- selecting Radio or Off
  * stops it, same as before this screen merged the two sniffers together.
  */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class SnifferPanelViewModel(
     private val mqttSnifferManager: MqttSnifferManager,
     private val prefs: SnifferLogPrefs,

@@ -71,6 +71,7 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.ResourceEnvironment
 import org.jetbrains.compose.resources.rememberResourceEnvironment
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.model.FirmwareUpdateDestination
 import org.meshtastic.core.model.FirmwareUpdateNotice
@@ -172,6 +173,7 @@ import org.meshtastic.core.ui.viewmodel.RadioStatus
 import org.meshtastic.core.ui.viewmodel.TransparentModeViewModel
 import org.meshtastic.feature.connections.NO_DEVICE_SELECTED
 import org.meshtastic.feature.connections.ScannerViewModel
+import org.meshtastic.feature.connections.di.FeatureConnectionsCommonMainMtswAccessors
 import org.meshtastic.feature.connections.model.DeviceListEntry
 import org.meshtastic.feature.connections.ui.components.ConnectingDeviceInfo
 import org.meshtastic.feature.connections.ui.components.CurrentlyConnectedInfo
@@ -514,8 +516,7 @@ fun ConnectionsScreen(
         }
     // MT_SW option: the connect-code / import menu in the top bar instead of the floating button.
     val importInTopBar by
-        org.koin.compose
-            .koinInject<org.meshtastic.core.repository.UiPrefs>()
+        remember { graphAccessor<FeatureConnectionsCommonMainMtswAccessors>().uiPrefs }
             .importMenuInTopBar
             .collectAsStateWithLifecycle()
     val currentlyConnectedText =

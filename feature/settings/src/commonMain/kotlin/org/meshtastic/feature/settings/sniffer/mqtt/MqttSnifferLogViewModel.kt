@@ -19,6 +19,12 @@
 package org.meshtastic.feature.settings.sniffer.mqtt
 
 import androidx.lifecycle.ViewModel
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -30,8 +36,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import okio.ByteString
-import org.koin.core.annotation.KoinViewModel
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.datastore.SnifferBufferOverflowPolicy
@@ -207,7 +211,8 @@ fun List<MqttSniffedPacket>.groupedByGateway(): List<GroupedMqttSniffedPacket> {
  * Nothing here is persisted -- packets live only in [packets] for as long as the app process does, same rationale as
  * the Radio Sniffer having no separate persistence beyond the shared [org.meshtastic.core.model.MeshLog] table.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class MqttSnifferManager(
     private val mqttRepository: MQTTRepository,
     private val nodeRepository: NodeRepository,
@@ -386,7 +391,8 @@ class MqttSnifferManager(
 }
 
 /** Thin per-screen façade over the shared [MqttSnifferManager] -- see its doc for why this isn't stateful itself. */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class MqttSnifferLogViewModel(private val manager: MqttSnifferManager) : ViewModel() {
     val active: StateFlow<Boolean> = manager.active
     val packets: StateFlow<List<MqttSniffedPacket>> = manager.packets

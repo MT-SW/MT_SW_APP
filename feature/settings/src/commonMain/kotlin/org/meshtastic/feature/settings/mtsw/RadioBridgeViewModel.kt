@@ -18,11 +18,14 @@ package org.meshtastic.feature.settings.mtsw
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.repository.RadioBridgeMonitor
@@ -45,7 +48,8 @@ data class RadioBridgeState(
 data class RadioBridgeDevice(val slotId: Int, val name: String?, val nodeNum: Int?, val config: RadioBridgeConfig)
 
 /** The settings of the TCP bridges (see [RadioBridgeConfig]): one set per saved device, and the chosen device. */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class RadioBridgeViewModel(
     slotsPrefs: RadioSlotsPrefs,
     private val bridgePrefs: RadioBridgePrefs,

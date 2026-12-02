@@ -20,6 +20,10 @@ package org.meshtastic.feature.map
 
 import androidx.lifecycle.ViewModel
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -27,7 +31,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.MeshLog
@@ -60,7 +63,8 @@ data class MapLink(val nodeA: Int, val nodeB: Int, val kind: MapLinkKind, val sn
  * results and the connected radio's own direct receptions. Read off the main thread, and re-read only after a burst of
  * new packets has died down.
  */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class MapLinksViewModel(nodeRepository: NodeRepository, meshLogRepository: MeshLogRepository) : ViewModel() {
 
     val links: StateFlow<List<MapLink>> =

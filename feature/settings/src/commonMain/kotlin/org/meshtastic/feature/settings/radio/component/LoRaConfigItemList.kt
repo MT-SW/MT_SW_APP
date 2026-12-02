@@ -34,10 +34,10 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.model.Capabilities
 import org.meshtastic.core.model.Channel
@@ -107,6 +107,7 @@ import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.core.ui.util.formatFrequencyMhz
 import org.meshtastic.core.ui.viewmodel.TransparentModeViewModel
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 import org.meshtastic.feature.settings.navigation.ConfigRoute
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
 import org.meshtastic.feature.settings.search.SettingsSearchCatalog
@@ -535,8 +536,8 @@ fun LoRaConfigScreen(
                     },
                 )
                 // LNA gain correction is an app-side display offset for this phone's own device, not device config.
-                val uiPrefs = koinInject<UiPrefs>()
-                val nodeRepository = koinInject<NodeRepository>()
+                val uiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
+                val nodeRepository = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().nodeRepository }
                 val myNodeNum by
                     remember(nodeRepository) { nodeRepository.myNodeInfo.map { it?.myNodeNum } }
                         .collectAsStateWithLifecycle(initialValue = null)

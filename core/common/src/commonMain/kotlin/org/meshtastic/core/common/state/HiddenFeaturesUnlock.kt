@@ -16,12 +16,14 @@
  */
 package org.meshtastic.core.common.state
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
 
 /** Storage of the state between launches. */
@@ -38,7 +40,8 @@ interface HiddenFeaturesStore {
  * the next launch, like the web flasher's konami code. Gates the firmware-excluded module configuration screens and the
  * nightly firmware preview channel.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class HiddenFeaturesUnlock(private val store: HiddenFeaturesStore? = null, scope: ServiceScope? = null) {
     private val _unlocked = MutableStateFlow(false)
     val unlocked: StateFlow<Boolean> = _unlocked.asStateFlow()

@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.NodeSilenceMonitor
 import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.core.repository.QuietHours
@@ -79,6 +79,7 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Remove
 import org.meshtastic.core.ui.icon.Save
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import kotlin.time.DurationUnit
 
 /** Ready choices, in minutes: from an hour up to a month. Any other time can be typed in hours. */
@@ -95,8 +96,8 @@ private const val MAX_CUSTOM_HOURS = 24 * 90
 @Suppress("LongMethod", "MagicNumber")
 @Composable
 fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
-    val prefs = koinInject<NotificationPrefs>()
-    val monitor = koinInject<NodeSilenceMonitor>()
+    val prefs = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().notificationPrefs }
+    val monitor = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().nodeSilenceMonitor }
     val scope = rememberCoroutineScope()
     val alerts by prefs.nodeSilenceAlerts.collectAsStateWithLifecycle()
     val current = alerts[nodeNum]

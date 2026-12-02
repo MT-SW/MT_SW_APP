@@ -17,6 +17,9 @@
 package org.meshtastic.core.service
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
@@ -24,7 +27,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.MeshLog
@@ -55,7 +57,8 @@ import org.meshtastic.sdk.SendOutcome
 
 /** The MT_SW commands the SDK has no API for: OnDemand queries and Remote Hardware (GPIO) control. */
 @Suppress("TooManyFunctions")
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class MtswCommands(
     private val radio: RadioInterfaceService,
     private val nodeManager: NodeManager,

@@ -92,8 +92,8 @@ fun EntryProviderScope<NavKey>.contactsGraph(
 
     entry<ContactsRoute.Translator> {
         AiHomeScreen(
-            translatorViewModel = koinViewModel(),
-            assistantViewModel = koinViewModel(),
+            translatorViewModel = metroViewModel(),
+            assistantViewModel = metroViewModel(),
             onBack = dropUnlessResumed { backStack.removeLastOrNull() },
             // As the root of its own bottom-bar tab there is nothing to go back to.
             canNavigateUp = backStack.size > 1,
@@ -102,7 +102,7 @@ fun EntryProviderScope<NavKey>.contactsGraph(
     }
 
     entry<ContactsRoute.QuickChat>(metadata = { MeshtasticPanes.extra() }) {
-        val viewModel = koinViewModel<QuickChatViewModel>()
+        val viewModel = metroViewModel<QuickChatViewModel>()
         QuickChatScreen(viewModel = viewModel, onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() })
     }
 }

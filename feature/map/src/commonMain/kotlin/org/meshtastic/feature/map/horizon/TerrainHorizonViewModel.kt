@@ -28,6 +28,10 @@ package org.meshtastic.feature.map.horizon
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
@@ -41,7 +45,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
@@ -209,7 +212,8 @@ private data class Spot(val at: GeoPoint, val name: String, val altitudeM: Doubl
  * The terrain panorama: the skyline all round as seen from a chosen place (the connected radio by default, with its
  * height), with the nodes that have a position placed against it. The terrain comes from the link planner's source.
  */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class TerrainHorizonViewModel(
     private val elevation: PlannerElevationSource,
     private val nodeRepository: NodeRepository,

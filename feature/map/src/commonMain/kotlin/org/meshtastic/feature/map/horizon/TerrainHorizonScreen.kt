@@ -69,6 +69,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageShader
@@ -93,11 +94,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.emptyFlow
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
@@ -196,6 +197,7 @@ import org.meshtastic.core.ui.icon.PhotoCamera
 import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.util.HorizonMapNode
 import org.meshtastic.core.ui.util.LocalHorizonPickMapProvider
+import org.meshtastic.feature.map.di.FeatureMapCommonMainMtswAccessors
 import org.meshtastic.feature.map.planner.Geodesy
 import kotlin.math.PI
 import kotlin.math.abs
@@ -206,7 +208,6 @@ import kotlin.math.roundToInt
 import kotlin.math.tan
 import kotlin.time.Clock
 import kotlin.time.TimeSource
-import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 
 private val Visible = Color(0xFF66BB6A)
 private val Hidden = Color(0xFFEF5350)
@@ -325,11 +326,11 @@ fun TerrainHorizonScreen(
     onOpenCamera: () -> Unit,
     onOpenNode: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: TerrainHorizonViewModel = koinViewModel(),
+    viewModel: TerrainHorizonViewModel = metroViewModel(),
 ) {
     LaunchedEffect(focusNodeNum) { viewModel.open(focusNodeNum) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val uiPrefs: UiPrefs = koinInject()
+    val uiPrefs: UiPrefs = remember { graphAccessor<FeatureMapCommonMainMtswAccessors>().uiPrefs }
     val quality by uiPrefs.panoramaQuality.collectAsStateWithLifecycle()
     val textureOn by uiPrefs.panoramaTexture.collectAsStateWithLifecycle()
     var fieldOfView by rememberSaveable { mutableStateOf(DEFAULT_FIELD_OF_VIEW) }
@@ -762,7 +763,7 @@ private fun Panorama(
     val sky = MaterialTheme.colorScheme.background
     val primary = MaterialTheme.colorScheme.primary
     val bands = remember(sky, primary) { BandShares.map { lerp(sky, primary, it) } }
-    val uiPrefs: UiPrefs = koinInject()
+    val uiPrefs: UiPrefs = remember { graphAccessor<FeatureMapCommonMainMtswAccessors>().uiPrefs }
     val quality by uiPrefs.panoramaQuality.collectAsStateWithLifecycle()
     val texture by uiPrefs.panoramaTexture.collectAsStateWithLifecycle()
     // Automatic starts at the best level and only steps down, when the picture stutters while it is being turned.

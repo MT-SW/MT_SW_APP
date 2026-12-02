@@ -47,8 +47,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 import org.maplibre.spatialk.geojson.BoundingBox
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.propagation_add_region
@@ -84,6 +84,7 @@ import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.map.component.LayerOpacitySlider
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.layers.PROPAGATION_DEFAULT_OPACITY
 import org.meshtastic.feature.map.maplibre.layers.PROPAGATION_LAYER_ID
 import org.meshtastic.feature.map.propagation.GeoBounds
@@ -102,7 +103,7 @@ internal fun PropagationSection(
     opacity: Map<String, Float>,
     onOpacityChange: (String, Float) -> Unit,
 ) {
-    val controller: PropagationController = koinInject()
+    val controller: PropagationController = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().propagationController }
     val state by controller.state.collectAsStateWithLifecycle()
     var detail by remember { mutableStateOf(PropagationDetail.NORMAL) }
     var name by remember { mutableStateOf("") }

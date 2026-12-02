@@ -98,7 +98,7 @@ import coil3.request.ImageRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.ElementLook
@@ -178,6 +178,7 @@ import org.meshtastic.core.ui.util.HikeImporter
 import org.meshtastic.core.ui.util.HikeLinks
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.createClipEntry
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.downloadImageBytes
 import org.meshtastic.feature.messaging.isOwnImageHost
 import org.meshtastic.feature.messaging.receivedRelayNode
@@ -696,7 +697,7 @@ fun MessageItem(
                     }
 
                     val linkUrl = remember(message.text) { firstUrl(message.text) }
-                    val autoLoadChatImages by koinInject<UiPrefs>().autoLoadChatImages.collectAsStateWithLifecycle()
+                    val autoLoadChatImages by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.autoLoadChatImages.collectAsStateWithLifecycle()
                     var linkImageFailed by remember(linkUrl) { mutableStateOf(false) }
                     var linkImageLoading by remember(linkUrl) { mutableStateOf(true) }
                     var linkImageAttempt by remember(linkUrl) { mutableStateOf(0) }
@@ -1107,7 +1108,7 @@ private const val BUBBLE_MIN_ALPHA = 0.12f
 /** MT_SW: under a message that carries a shared hike: reads it into the own hikes, where the map replays it. */
 @Composable
 private fun HikeLinkButton(url: String, senderNum: Int) {
-    val importer: HikeImporter = koinInject()
+    val importer: HikeImporter = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().hikeImporter }
     val scope = rememberCoroutineScope()
     // -1: not started, 0..: files done, DONE: saved.
     var done by remember(url) { mutableStateOf(NOT_STARTED) }

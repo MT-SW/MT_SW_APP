@@ -39,7 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.UiPrefs
@@ -70,6 +70,7 @@ import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Notifications
 import org.meshtastic.core.ui.util.rememberWidgetSizes
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /**
  * MT_SW: what the Android widget shows in its sizes, like the iPhone widget: the smallest one (our node, favorites or
@@ -78,7 +79,7 @@ import org.meshtastic.core.ui.util.rememberWidgetSizes
 @Suppress("MultipleEmitters")
 @Composable
 fun AndroidWidgetContentItems(modifier: Modifier = Modifier) {
-    val uiPrefs: UiPrefs = koinInject()
+    val uiPrefs: UiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
     val small by uiPrefs.androidWidgetSmall.collectAsStateWithLifecycle()
     val second by uiPrefs.androidWidgetSecond.collectAsStateWithLifecycle()
     var chooser by rememberSaveable { mutableIntStateOf(0) }
@@ -148,7 +149,7 @@ private val OTHERS_LIMITS = listOf(10, 20, 50, 100)
 /** MT_SW: how many other nodes the widget rotates through: all, the latest N, or nodes picked by hand. */
 @Composable
 private fun WidgetOthersItem() {
-    val uiPrefs: UiPrefs = koinInject()
+    val uiPrefs: UiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
     val limit by uiPrefs.widgetOthersLimit.collectAsStateWithLifecycle()
     val picked by uiPrefs.widgetOthersPicked.collectAsStateWithLifecycle()
     var dialog by rememberSaveable { mutableIntStateOf(0) }
@@ -190,8 +191,8 @@ private fun WidgetOthersItem() {
 
 @Composable
 private fun WidgetOthersPicker(picked: Set<Int>, onDone: () -> Unit) {
-    val uiPrefs: UiPrefs = koinInject()
-    val nodes: NodeRepository = koinInject()
+    val uiPrefs: UiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
+    val nodes: NodeRepository = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().nodeRepository }
     val all by nodes.nodeDBbyNum.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     val list =

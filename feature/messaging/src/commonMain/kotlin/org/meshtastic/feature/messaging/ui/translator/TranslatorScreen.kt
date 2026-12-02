@@ -44,7 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.UiOptions
@@ -93,6 +93,7 @@ import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.messaging.DictationPhase
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.rememberDictation
 import org.meshtastic.feature.messaging.rememberSpeaker
 import org.meshtastic.feature.messaging.translation.TranslatorError
@@ -299,7 +300,7 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
 @Composable
 private fun TranslatorSaveButton(history: List<TranslatorHistoryEntry>) {
     val scope = rememberCoroutineScope()
-    val fileService = koinInject<FileService>()
+    val fileService = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().fileService }
     val sourceLabel = stringResource(Res.string.translator_source_label)
     val resultLabel = stringResource(Res.string.translator_result)
     val title = stringResource(Res.string.translator_export_title)

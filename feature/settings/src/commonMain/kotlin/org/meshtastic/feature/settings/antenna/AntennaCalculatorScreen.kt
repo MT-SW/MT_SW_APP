@@ -79,7 +79,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.antenna.AntennaDesign
@@ -96,6 +96,7 @@ import org.meshtastic.core.model.antenna.Dim
 import org.meshtastic.core.model.antenna.DimKind
 import org.meshtastic.core.model.antenna.FeederBuilder
 import org.meshtastic.core.model.antenna.FeederConfig
+import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 import org.meshtastic.core.model.antenna.Insulation
 import org.meshtastic.core.model.antenna.Note
 import org.meshtastic.core.model.antenna.PatternKind
@@ -279,6 +280,7 @@ import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.settings.component.ExpressiveSection
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -287,7 +289,6 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToLong
 import kotlin.math.sin
-import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 
 private val FREQ_CHIPS = listOf(AntennaMath.OUR_MHZ, 868.0, 433.0, 915.0, 2440.0)
 
@@ -313,7 +314,7 @@ fun AntennaCalculatorScreen(onBack: () -> Unit) {
     var substrateText by remember { mutableStateOf("1.6") }
     var foldedText by remember { mutableStateOf("0") }
 
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
     val setupsText by uiPrefs.antennaSetups.collectAsStateWithLifecycle()
     val setups = remember(setupsText) { AntennaSetups.decode(setupsText) }
     var loaded by remember { mutableStateOf<AntennaSetup?>(null) }
@@ -745,7 +746,7 @@ private fun UseInPlannerButton(enabled: Boolean, onUse: (toB: Boolean) -> Unit) 
 @Composable
 private fun SaveBar(makeReport: (stamp: String) -> AntennaReport) {
     val scope = rememberCoroutineScope()
-    val fileService = koinInject<FileService>()
+    val fileService = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().fileService }
     val savedText = stringResource(Res.string.assistant_save_done)
     val failedText = stringResource(Res.string.assistant_save_failed)
     var menu by remember { mutableStateOf(false) }
@@ -808,7 +809,7 @@ private fun FeedSection(
     setups: List<AntennaSetup>,
     onData: (AntennaFeedData) -> Unit,
 ) {
-    val radioConfig: RadioConfigRepository = koinInject()
+    val radioConfig: RadioConfigRepository = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().radioConfigRepository }
     val lora = radioConfig.localConfigFlow.collectAsState(null).value?.lora
     // Radio output power; 0 means "the region's maximum", which is known here only for the EU 868 regions.
     val radioDbm: Double? =

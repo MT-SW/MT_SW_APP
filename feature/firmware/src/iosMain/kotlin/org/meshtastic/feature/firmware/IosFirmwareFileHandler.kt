@@ -19,6 +19,9 @@
 package org.meshtastic.feature.firmware
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.head
@@ -40,7 +43,6 @@ import okio.Path
 import okio.Path.Companion.toPath
 import okio.buffer
 import okio.openZip
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import platform.Foundation.NSData
@@ -62,7 +64,8 @@ private const val CHUNK_BYTES = 128 * 1024
  * taken from a file the user chose. Flashing itself is done by the shared update code.
  */
 @Suppress("TooManyFunctions")
-@Single(binds = [FirmwareFileHandler::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandler {
     private val fs = FileSystem.SYSTEM
     private val tempDir: Path = (NSTemporaryDirectory().trimEnd('/') + "/firmware").toPath()

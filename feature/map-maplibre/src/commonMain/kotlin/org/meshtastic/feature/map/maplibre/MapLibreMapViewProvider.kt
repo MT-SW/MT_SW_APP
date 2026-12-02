@@ -50,6 +50,7 @@ import org.maplibre.compose.location.rememberLocationState
 import org.maplibre.compose.location.rememberSystemSettingsLauncher
 import org.maplibre.compose.map.MapState
 import org.maplibre.spatialk.geojson.Position
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.antenna.PlannerHandoff
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.Quality
@@ -65,6 +66,7 @@ import org.meshtastic.feature.map.component.MapEngineUnavailable
 import org.meshtastic.feature.map.component.MapFilterSheet
 import org.meshtastic.feature.map.component.OfflineStatusBanner
 import org.meshtastic.feature.map.component.mapFilterActions
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.layers.LayerOpacityStore
 import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.feature.map.maplibre.component.BasemapButton
@@ -297,10 +299,10 @@ private fun rememberMapScreenMapState(
     viewModel: SharedMapViewModel = metroViewModel(),
     survey: SignalSurveyViewModel = metroViewModel(),
 ): MapState {
-    val viewModel: SharedMapViewModel = koinViewModel()
-    val linksViewModel: MapLinksViewModel = koinViewModel()
+    val viewModel: SharedMapViewModel = metroViewModel()
+    val linksViewModel: MapLinksViewModel = metroViewModel()
     val links by linksViewModel.links.collectAsStateWithLifecycle()
-    val survey: SignalSurveyViewModel = koinViewModel()
+    val survey: SignalSurveyViewModel = metroViewModel()
     val surveyCells by survey.cells.collectAsStateWithLifecycle()
     val surveyHeatPoints by survey.heatPoints.collectAsStateWithLifecycle()
     val surveyLinks by survey.selectedLinks.collectAsStateWithLifecycle()
@@ -439,7 +441,7 @@ private fun ClusterMembersSlot(
 @Composable
 private fun rememberPlannerBridge(mapState: MapState): PlannerMapBridge {
     val scope = rememberCoroutineScope()
-    val layersManager: MapLayersManager = koinInject()
+    val layersManager: MapLayersManager = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager }
     return remember(mapState, layersManager) {
         PlannerMapBridge(
             mapCenter = { mapState.cameraPosition.center.let { it.latitude to it.longitude } },

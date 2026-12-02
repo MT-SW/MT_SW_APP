@@ -25,12 +25,13 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.ui.util.HealthSync
 import org.meshtastic.core.ui.util.rememberHealthSync
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.track.TrackRecorder
 import org.meshtastic.feature.map.trip.TripStore
 import org.meshtastic.feature.map.trip.toTripHealth
@@ -48,9 +49,9 @@ private const val RECENT_MS = 30 * 60_000L
  */
 @Composable
 internal fun HikeHealthAuto() {
-    val recorder: TrackRecorder = koinInject()
-    val store: TripStore = koinInject()
-    val prefs: UiPrefs = koinInject()
+    val recorder: TrackRecorder = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().trackRecorder }
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
+    val prefs: UiPrefs = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().uiPrefs }
     val options by prefs.uiOptions.collectAsStateWithLifecycle()
     val auto = UiOptions(options)[UiOptions.HIKE_HEALTH_AUTO] == 1
     val health = rememberHealthSync()

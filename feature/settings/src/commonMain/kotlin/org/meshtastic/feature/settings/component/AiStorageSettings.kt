@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiStorageMove
 import org.meshtastic.core.resources.Res
@@ -90,6 +90,7 @@ import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Storage
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /** On a computer, a model download that would leave less than this much free space (50 GB) asks first. */
 private const val LOW_SPACE_MB = 50L * 1024L
@@ -136,7 +137,7 @@ private fun reasonText(reason: String): String = when {
  */
 @Composable
 internal fun AiStorageRow() {
-    val store = koinInject<AiModelStore>()
+    val store = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().aiModelStore }
     val scope = rememberCoroutineScope()
     val info by store.storage.collectAsStateWithLifecycle()
     val move by store.storageMove.collectAsStateWithLifecycle()
@@ -285,7 +286,7 @@ internal fun AiStorageRow() {
 @Composable
 @Suppress("ModifierMissing")
 fun StorageFolderFirstRunDialog() {
-    val store = koinInject<AiModelStore>()
+    val store = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().aiModelStore }
     val scope = rememberCoroutineScope()
     val ask by store.askStorageFolder.collectAsStateWithLifecycle()
     val info by store.storage.collectAsStateWithLifecycle()
@@ -333,7 +334,7 @@ fun StorageFolderFirstRunDialog() {
  */
 @Composable
 internal fun rememberDownloadGuard(startDownload: (String) -> Unit): (String) -> Unit {
-    val store = koinInject<AiModelStore>()
+    val store = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().aiModelStore }
     val info by store.storage.collectAsStateWithLifecycle()
     var asking by remember { mutableStateOf<Pair<String, Long>?>(null) }
     var restartFirst by remember { mutableStateOf(false) }

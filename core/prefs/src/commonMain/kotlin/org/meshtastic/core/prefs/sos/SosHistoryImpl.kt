@@ -16,6 +16,9 @@
  */
 package org.meshtastic.core.prefs.sos
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
@@ -23,7 +26,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.UiDataStore
@@ -38,7 +40,8 @@ import org.meshtastic.core.repository.SosHistoryEntry
  * The history of received SOS, kept in the same store as the other SOS settings. With [keepDays] set, entries older
  * than that are left out when read and removed from the store when something is written (and once at start).
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class SosHistoryImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDispatchers) : SosHistory {
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
 

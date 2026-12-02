@@ -24,12 +24,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.repository.MeshNotificationManager
@@ -47,6 +48,7 @@ import org.meshtastic.core.resources.notification_test_radio_text
 import org.meshtastic.core.resources.notification_test_sender
 import org.meshtastic.core.resources.notification_test_title
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 import org.meshtastic.proto.ClientNotification
 
 /** The first channel, where the tap on a test alarm leads (the alarm itself is not sent to anyone). */
@@ -61,8 +63,8 @@ private const val TEST_CONTACT_KEY = "0^all"
 @Suppress("ModifierMissing")
 @Composable
 fun NotificationTestSection() {
-    val manager = koinInject<MeshNotificationManager>()
-    val nodeRepository = koinInject<NodeRepository>()
+    val manager = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().meshNotificationManager }
+    val nodeRepository = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().nodeRepository }
     val scope = rememberCoroutineScope()
     val sender = stringResource(Res.string.notification_test_sender)
     val alertText = stringResource(Res.string.notification_test_alert_text)

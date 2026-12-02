@@ -18,6 +18,9 @@
 
 package org.meshtastic.feature.map.propagation
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -26,7 +29,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.MapPrefs
@@ -60,7 +62,8 @@ data class PropagationState(
  * one by one by the user and all downloaded again together: by hand, or, while the layer is on and automatic refresh is
  * allowed, once the oldest is older than [REFRESH_AFTER_MS].
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class PropagationController(
     httpClient: HttpClient,
     private val mapPrefs: MapPrefs,

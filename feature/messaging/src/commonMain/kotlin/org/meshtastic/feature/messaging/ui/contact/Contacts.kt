@@ -79,7 +79,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.common.util.nowMillis
@@ -162,6 +162,7 @@ import org.meshtastic.core.ui.icon.VolumeMute
 import org.meshtastic.core.ui.icon.VolumeUp
 import org.meshtastic.core.ui.util.parseDeepLinkOrInvalid
 import org.meshtastic.core.ui.util.rememberShowToastResource
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.sdk.ConnectionState
 
@@ -277,8 +278,7 @@ fun ContactsScreen(
 
     // MT_SW option: the import / share menu in the top bar instead of the floating button.
     val importInTopBar by
-        org.koin.compose
-            .koinInject<org.meshtastic.core.repository.UiPrefs>()
+        remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
             .importMenuInTopBar
             .collectAsStateWithLifecycle()
     val importMenu: @Composable (Boolean) -> Unit = { inBar ->
@@ -635,7 +635,7 @@ private fun ContactListView(
         }
     val channelsTitle = stringResource(Res.string.channels)
     val dmTitle = stringResource(Res.string.direct_messages)
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
     val channelDescriptions by uiPrefs.channelDescriptions.collectAsStateWithLifecycle()
 
     // A channel's description is shown in the list exactly when it was set in the channel's settings.

@@ -31,7 +31,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.model.Position
 import org.meshtastic.core.model.schemaLabelRes
@@ -68,6 +68,7 @@ import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.EditTextPreference
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 import org.meshtastic.feature.settings.navigation.ConfigRoute
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
 import org.meshtastic.feature.settings.radio.RebootBehavior
@@ -174,7 +175,7 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
             )
         fieldItem(cards.removeFirst()) {
             TitledCard(title = stringResource(Res.string.position_packet)) {
-                val unlocked by koinInject<HiddenFeaturesUnlock>().unlocked.collectAsStateWithLifecycle()
+                val unlocked by remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock }.unlocked.collectAsStateWithLifecycle()
                 val items =
                     IntervalConfiguration.POSITION_BROADCAST.intervals(
                         unlocked,

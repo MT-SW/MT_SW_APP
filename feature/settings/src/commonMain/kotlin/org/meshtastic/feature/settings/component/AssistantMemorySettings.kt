@@ -36,7 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.AssistantMemory
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
@@ -54,12 +54,13 @@ import org.meshtastic.core.resources.ai_memory_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /** The switch of the assistant's memory and the dialog with the user's instructions and the assistant's notes. */
 @Composable
 internal fun AssistantMemorySettings() {
-    val uiPrefs = koinInject<UiPrefs>()
-    val memory = koinInject<AssistantMemory>()
+    val uiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
+    val memory = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().assistantMemory }
     val on by uiPrefs.assistantMemoryEnabled.collectAsStateWithLifecycle()
     var open by remember { mutableStateOf(false) }
 

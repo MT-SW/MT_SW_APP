@@ -52,8 +52,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.viewmodel.koinViewModel
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.console_info_body
@@ -85,9 +85,9 @@ private const val MAX_SUGGESTIONS = 8
 @Composable
 fun ConsoleScreen(
     onBack: () -> Unit,
-    viewModel: ConsoleViewModel = koinViewModel(),
-    chooser: RadioChooserViewModel = koinViewModel(),
-    bridge: RadioBridgeViewModel = koinViewModel(),
+    viewModel: ConsoleViewModel = metroViewModel(),
+    chooser: RadioChooserViewModel = metroViewModel(),
+    bridge: RadioBridgeViewModel = metroViewModel(),
 ) {
     val lines by viewModel.lines.collectAsStateWithLifecycle()
     val input by viewModel.input.collectAsStateWithLifecycle()

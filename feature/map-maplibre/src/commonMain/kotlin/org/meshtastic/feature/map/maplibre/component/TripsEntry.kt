@@ -45,7 +45,7 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
@@ -64,6 +64,7 @@ import org.meshtastic.core.resources.trips_item
 import org.meshtastic.core.resources.trips_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.ListItem as StyledListItem
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.ScrollWithBar
@@ -76,12 +77,12 @@ import org.meshtastic.core.ui.icon.VisibilityOff
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.core.ui.util.TripsWindowRequest
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.playback.RoutePlayback
 import org.meshtastic.feature.map.trip.TripArchive
 import org.meshtastic.feature.map.trip.TripShare
 import org.meshtastic.feature.map.trip.TripStore
 import org.meshtastic.feature.map.trip.stats
-import org.meshtastic.core.ui.component.ListItem as StyledListItem
 
 /**
  * MT_SW: the "Hikes" entry of the map layers menu. It opens a window with everything about hikes: recording the own
@@ -105,14 +106,14 @@ internal fun TripsHost() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TripsWindow(onDismiss: () -> Unit) {
-    val store: TripStore = koinInject()
-    val playback: RoutePlayback = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
+    val playback: RoutePlayback = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().routePlayback }
     val trips by store.trips.collectAsStateWithLifecycle()
     val visible by store.visibleIds.collectAsStateWithLifecycle()
     var deleteId by remember { mutableStateOf<String?>(null) }
     var openId by remember { mutableStateOf<String?>(null) }
-    val tripShare: TripShare = koinInject()
-    val fileService: FileService = koinInject()
+    val tripShare: TripShare = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripShare }
+    val fileService: FileService = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().fileService }
     val scope = rememberCoroutineScope()
     val pickFile = rememberOpenFileLauncher { uri ->
         if (uri == null) {

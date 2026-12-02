@@ -19,13 +19,16 @@
 package org.meshtastic.feature.messaging
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
-import org.koin.core.annotation.Single
 import org.meshtastic.core.ui.util.HikeTransport
 
 /** MT_SW: the hosts of the chat pictures, used for hikes: each is tried in turn (see [ChatImageUploader]). */
-@Single(binds = [HikeTransport::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class HikeTransportImpl : HikeTransport {
     override suspend fun upload(
         bytes: ByteArray,

@@ -17,11 +17,13 @@
 package org.meshtastic.core.domain.usecase.settings
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.UiPrefs
@@ -34,7 +36,8 @@ import kotlin.time.Duration.Companion.seconds
  * REQUEST_PRESENCE. Like all on-demand answers it is logged and read back from the log ([NodePresenceLogs]); this use
  * case only asks a node for its status.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 open class NodePresenceUseCase(
     private val snifferControlUseCase: SnifferControlUseCase,
     private val uiPrefs: UiPrefs,

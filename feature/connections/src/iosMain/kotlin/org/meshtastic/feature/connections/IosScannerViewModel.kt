@@ -16,7 +16,11 @@
  */
 package org.meshtastic.feature.connections
 
-import org.koin.core.annotation.KoinViewModel
+import androidx.lifecycle.ViewModel
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import org.meshtastic.core.network.repository.NetworkRepository
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioInterfaceService
@@ -33,7 +37,8 @@ import org.meshtastic.feature.connections.model.GetDiscoveredDevicesUseCase
  * On Desktop, the base [ScannerViewModel] is used directly. The default [requestBonding] connects without explicit
  * bonding since the OS Bluetooth stack handles pairing during the GATT connection.
  */
-@KoinViewModel(binds = [ScannerViewModel::class])
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 @Suppress("LongParameterList")
 class IosScannerViewModel(
     serviceRepository: ServiceRepository,

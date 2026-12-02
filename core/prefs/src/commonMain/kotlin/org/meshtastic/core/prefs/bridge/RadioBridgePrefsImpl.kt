@@ -16,6 +16,9 @@
  */
 package org.meshtastic.core.prefs.bridge
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
@@ -30,7 +33,6 @@ import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.koin.core.annotation.Single
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.UiDataStore
 import org.meshtastic.core.prefs.store.stringPrefsKey
@@ -42,7 +44,8 @@ import org.meshtastic.core.repository.RadioSlotsPrefs
  * The bridge settings, one entry per saved radio, in the settings store of the app (so they are part of the settings
  * backup and work the same on every platform).
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class RadioBridgePrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDispatchers) : RadioBridgePrefs {
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
 

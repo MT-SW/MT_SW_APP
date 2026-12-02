@@ -16,11 +16,13 @@
  */
 package org.meshtastic.feature.docs.ai
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import meshtasticandroid.feature.docs.generated.resources.Res
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.currentLocaleTag
 import org.meshtastic.core.repository.AssistantKnowledge
 import org.meshtastic.core.repository.KnowledgeIndex
@@ -31,7 +33,8 @@ import org.meshtastic.feature.docs.model.DocSection
  * Knowledge base of the offline assistant, built from the user guide and the change list that are packaged into the app
  * at build time (nothing is downloaded). The search itself is [KnowledgeIndex].
  */
-@Single(binds = [AssistantKnowledge::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class DocsAssistantKnowledge(private val loader: DefaultDocBundleLoader) : AssistantKnowledge {
 
     private val mutex = Mutex()

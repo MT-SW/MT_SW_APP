@@ -17,6 +17,9 @@
 package org.meshtastic.core.data.manager
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -27,7 +30,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.MessageStatus
@@ -56,7 +58,8 @@ import kotlin.math.roundToLong
  * alarm must not be held back by a setting. With repeating on it sends again at the chosen interval. It runs in the
  * service scope, so closing the SOS screen does not stop it; only [cancel] does.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class SosControllerImpl(
     private val sendMessage: SendMessageUseCase,
     private val packets: PacketRepository,

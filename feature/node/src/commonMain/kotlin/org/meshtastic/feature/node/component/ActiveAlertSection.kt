@@ -26,13 +26,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.node_active_alert
@@ -40,6 +41,7 @@ import org.meshtastic.core.resources.node_active_alert_hint
 import org.meshtastic.core.resources.node_away_alert
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 
 /**
  * MT_SW: the "active" alert of one node: a notification when the activity status the node shares changes to active. Off
@@ -47,7 +49,7 @@ import org.meshtastic.core.ui.component.Switch
  */
 @Composable
 fun ActiveAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
-    val prefs = koinInject<NotificationPrefs>()
+    val prefs = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().notificationPrefs }
     val alerts by prefs.nodeActiveAlerts.collectAsStateWithLifecycle()
     val away by prefs.nodeAwayAlerts.collectAsStateWithLifecycle()
     StyledCard(

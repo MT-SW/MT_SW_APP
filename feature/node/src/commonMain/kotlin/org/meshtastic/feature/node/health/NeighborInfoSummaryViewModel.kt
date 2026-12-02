@@ -20,13 +20,16 @@ package org.meshtastic.feature.node.health
 
 import androidx.lifecycle.ViewModel
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.ui.viewmodel.stateInWhileSubscribed
@@ -38,7 +41,8 @@ data class NeighborSummaryRow(val num: Int, val name: String, val neighborCount:
 
 data class NeighborInfoSummaryUiState(val rows: List<NeighborSummaryRow> = emptyList(), val reportingNodeCount: Int = 0)
 
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class NeighborInfoSummaryViewModel(
     private val meshLogRepository: MeshLogRepository,
     private val nodeRepository: NodeRepository,

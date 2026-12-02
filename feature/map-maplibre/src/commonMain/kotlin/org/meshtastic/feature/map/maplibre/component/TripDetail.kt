@@ -78,7 +78,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.common.util.nowMillis
@@ -150,6 +150,7 @@ import org.meshtastic.core.ui.util.rememberCameraLauncher
 import org.meshtastic.core.ui.util.rememberFileExporter
 import org.meshtastic.core.ui.util.rememberHealthSync
 import org.meshtastic.core.ui.util.rememberMultiImagePicker
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.playback.RoutePlayback
 import org.meshtastic.feature.map.trip.Trip
 import org.meshtastic.feature.map.trip.TripHealth
@@ -166,8 +167,8 @@ import kotlin.math.abs
 /** Shows the details of a hike while a stop is asked for from the map (a tap on a drop). */
 @Composable
 internal fun TripViewHost() {
-    val store: TripStore = koinInject()
-    val playback: RoutePlayback = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
+    val playback: RoutePlayback = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().routePlayback }
     val received by HikeImportRequest.pendingReplay.collectAsStateWithLifecycle()
     // A hike received from a message is replayed as soon as the map is shown.
     LaunchedEffect(received) {
@@ -191,7 +192,7 @@ internal fun TripViewHost() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TripDetailWindow(tripId: String, focusStopId: String? = null, onDismiss: () -> Unit) {
-    val store: TripStore = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
     val trips by store.trips.collectAsStateWithLifecycle()
     val trip = trips.firstOrNull { it.id == tripId }
     val scope = rememberCoroutineScope()
@@ -267,7 +268,7 @@ internal fun TripDetailWindow(tripId: String, focusStopId: String? = null, onDis
                 style = MaterialTheme.typography.bodySmall,
             )
             TripCharts(trip)
-            val tripShare: TripShare = koinInject()
+            val tripShare: TripShare = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripShare }
             val exportJson = rememberFileExporter(content = { tripShare.exportJson(tripId)?.encodeToByteArray() })
             TextButton(
                 onClick = {
@@ -360,7 +361,7 @@ private fun NameField(trip: Trip, store: TripStore) {
 
 @Composable
 private fun StopCard(trip: Trip, stop: TripStop, number: Int, focused: Boolean, onOpenPhoto: (String) -> Unit) {
-    val store: TripStore = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
     val scope = rememberCoroutineScope()
     val camera = rememberCameraLauncher { bytes, _ ->
         store.archive(bytes)
@@ -450,7 +451,7 @@ private fun nowTaken(): Long = org.meshtastic.core.common.util.nowMillis
 
 @Composable
 private fun PhotoDialog(trip: Trip, stopId: String, file: String, onDismiss: () -> Unit) {
-    val store: TripStore = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
     val stop = trip.stops.firstOrNull { it.id == stopId }
     val photo = stop?.photos?.firstOrNull { it.file == file }
     if (stop == null || photo == null) {
@@ -558,7 +559,7 @@ private fun PhotoDialog(trip: Trip, stopId: String, file: String, onDismiss: () 
 /** The small copy of a picture of a hike, round-cornered; the one chosen to be sent has a frame. */
 @Composable
 internal fun TripThumb(tripId: String, file: String, size: Dp, chosen: Boolean, onClick: () -> Unit) {
-    val store: TripStore = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
     val bitmap by
         produceState<ImageBitmap?>(null, tripId, file) {
             value =
@@ -588,7 +589,7 @@ private const val THUMB_CORNER_DP = 8
 /** A picture of a hike shown large (a slide of the replay). */
 @Composable
 internal fun TripSlideImage(tripId: String, file: String, modifier: Modifier = Modifier) {
-    val store: TripStore = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
     val bitmap by
         produceState<ImageBitmap?>(null, tripId, file) {
             value =
@@ -611,7 +612,7 @@ private const val SLIDE_MAX_HEIGHT_DP = 220
 /** The sharing of a hike: the part of the route to send, the warning, and the link at the end. */
 @Composable
 private fun ShareSection(trip: Trip, onClose: () -> Unit) {
-    val share: TripShare = koinInject()
+    val share: TripShare = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripShare }
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboard.current
     var cutStart by remember(trip.id) { mutableFloatStateOf(0f) }

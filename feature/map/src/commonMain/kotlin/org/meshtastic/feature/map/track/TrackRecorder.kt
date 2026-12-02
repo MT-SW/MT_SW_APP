@@ -19,6 +19,9 @@
 package org.meshtastic.feature.map.track
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,7 +32,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.common.util.CommonUri
@@ -67,7 +69,8 @@ import kotlin.time.Instant
  * when it is [MIN_STEP_METERS] away from the last one, so standing still does not fill the track. The finished route is
  * saved as a GPX file, the same format as the exported node tracks. It is kept while the app runs.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class TrackRecorder(
     private val locationRepository: LocationRepository,
     private val nodeRepository: NodeRepository,

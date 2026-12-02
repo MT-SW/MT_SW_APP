@@ -26,6 +26,10 @@ package org.meshtastic.feature.node.health
 
 import androidx.lifecycle.ViewModel
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +39,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.retryWhen
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.swapBatteryPolarity
 import org.meshtastic.core.model.util.decodeLocalStatsExtended
@@ -174,7 +177,8 @@ data class NetworkHealthUiState(
     val isLoaded: Boolean = false,
 )
 
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class NetworkHealthViewModel(
     private val nodeRepository: NodeRepository,
     private val meshLogRepository: MeshLogRepository,

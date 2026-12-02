@@ -16,7 +16,9 @@
  */
 package org.meshtastic.feature.connections.domain.usecase
 
-import org.koin.core.annotation.Single
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.repository.NodeManager
@@ -35,7 +37,8 @@ import org.meshtastic.feature.connections.model.GetDiscoveredDevicesUseCase
  * interfaces — the [GetDiscoveredDevicesUseCase] interface is implemented on the parent
  * [CommonGetDiscoveredDevicesUseCase], which the annotation processor does not walk.
  */
-@Single(binds = [GetDiscoveredDevicesUseCase::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosGetDiscoveredDevicesUseCase(
     recentAddressesDataSource: RecentAddressesSource,
     nodeRepository: NodeRepository,

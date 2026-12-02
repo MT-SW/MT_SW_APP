@@ -43,7 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.TranslatorModelManager
 import org.meshtastic.core.repository.TranslatorModelState
 import org.meshtastic.core.repository.UiPrefs
@@ -65,6 +65,7 @@ import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.translation.MessageTranslationService
 import org.meshtastic.feature.messaging.translation.TranslationResult
 import org.meshtastic.feature.messaging.translation.TranslatorLanguages
@@ -84,9 +85,9 @@ internal fun OutgoingTranslateAction(
     onSendMessage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val uiPrefs = koinInject<UiPrefs>()
-    val manager = koinInject<TranslatorModelManager>()
-    val service = koinInject<MessageTranslationService>()
+    val uiPrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
+    val manager = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().translatorModelManager }
+    val service = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().messageTranslationService }
     val translatorOn by uiPrefs.translatorEnabled.collectAsStateWithLifecycle()
     val modelState by manager.state.collectAsStateWithLifecycle()
     if (!translatorOn || modelState != TranslatorModelState.Ready) return

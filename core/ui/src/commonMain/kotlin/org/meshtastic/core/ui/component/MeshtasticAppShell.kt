@@ -29,10 +29,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.noiseFloorOrNull
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
@@ -46,6 +46,7 @@ import org.meshtastic.core.repository.SosController
 import org.meshtastic.core.repository.SosPrefs
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.ui.assistant.AssistantLinks
+import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.util.LnaCorrection
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.LocalMeshActivity
@@ -114,7 +115,7 @@ fun MeshtasticAppShell(
             .collectAsStateWithLifecycle(initialValue = null)
 
     // LNA gain correction: display-only offsets for noise floor / RSSI, remembered per node (see [LnaCorrection]).
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().uiPrefs }
     val myNodeNum by
         remember(nodeRepository) { nodeRepository.myNodeInfo.map { it?.myNodeNum }.distinctUntilChanged() }
             .collectAsStateWithLifecycle(initialValue = null)
@@ -128,12 +129,12 @@ fun MeshtasticAppShell(
 
     // What every top bar shows: the plate of our node, and the red SOS button (on the cards chosen in the settings; all
     // by default). Provided once here so that no card has to be wired by hand.
-    val sosPrefs = koinInject<SosPrefs>()
+    val sosPrefs = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().sosPrefs }
     // The holder is passed on, never read here, so a change of a status redraws only the badges (LocalNodePresence).
     val nodePresence = uiViewModel.nodePresence.collectAsStateWithLifecycle()
     val sosScreens by sosPrefs.barScreens.collectAsStateWithLifecycle()
     val sosConfig by sosPrefs.config.collectAsStateWithLifecycle()
-    val sosController = koinInject<SosController>()
+    val sosController = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().sosController }
     val ourNodeLive by nodeRepository.ourNodeInfo.collectAsStateWithLifecycle()
     // The top bars only draw the number, the short name, the colour and the "ignored" mark of our node. Our node is
     // updated with every packet it sends or hears (last heard, signal, telemetry), so the bars would be given a new
@@ -150,7 +151,7 @@ fun MeshtasticAppShell(
         }
     val connectionState by uiViewModel.connectionState.collectAsStateWithLifecycle()
     // The saved radios (up to three) and what the chooser of the top bar can do with them.
-    val radioChooser = koinViewModel<RadioChooserViewModel>()
+    val radioChooser = metroViewModel<RadioChooserViewModel>()
     val radioChooserState by radioChooser.state.collectAsStateWithLifecycle()
     val radioActions =
         remember(radioChooserState, radioChooser, uiViewModel) {

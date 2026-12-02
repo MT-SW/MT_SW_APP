@@ -19,12 +19,14 @@
 package org.meshtastic.core.data.manager
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.ConnectionStateProvider
@@ -43,7 +45,8 @@ import org.meshtastic.sdk.ConnectionState
  * (and then every week) a notification tells how many nodes were heard in the last 7 days and how many are active now.
  * It is posted only while the radio is connected and its node list is ready, so the numbers are never half read.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class NetworkReportMonitorImpl(
     private val nodeManager: NodeManager,
     private val notifications: MeshNotificationManager,

@@ -40,6 +40,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -51,7 +52,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.repository.SosAlarmCenter
@@ -65,6 +66,7 @@ import org.meshtastic.core.resources.sos_alarm_test_note
 import org.meshtastic.core.resources.sos_button
 import org.meshtastic.core.resources.sos_reply_button_calling_help
 import org.meshtastic.core.resources.sos_reply_button_coming
+import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 
 /** A ready answer of the alarm window: white outline on the red, sent to the sender as a direct message. */
@@ -93,7 +95,7 @@ private const val PULSE_MIN = 0.7f
 @Suppress("LongMethod", "ModifierMissing", "UnnecessaryLaunchedEffect")
 @Composable
 fun SosAlarmOverlay(uiViewModel: UIViewModel) {
-    val center = koinInject<SosAlarmCenter>()
+    val center = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().sosAlarmCenter }
     val alert by center.alert.collectAsStateWithLifecycle()
     val current = alert ?: return
     val openConversation = {

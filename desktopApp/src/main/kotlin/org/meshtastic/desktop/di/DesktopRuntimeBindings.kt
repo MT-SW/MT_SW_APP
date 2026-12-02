@@ -26,8 +26,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.java.Java
 import kotlinx.serialization.json.Json
 import okio.source
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Single
 import org.meshtastic.core.data.datasource.BundledAssetReader
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.network.installApiDefaults

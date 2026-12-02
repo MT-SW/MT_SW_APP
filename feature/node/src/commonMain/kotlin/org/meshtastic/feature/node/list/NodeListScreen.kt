@@ -70,6 +70,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeExtraMode
 import org.meshtastic.core.model.NodeListDensity
@@ -148,6 +149,7 @@ import org.meshtastic.feature.node.component.NodeFilterSearchBar
 import org.meshtastic.feature.node.component.NodeFilterToggles
 import org.meshtastic.feature.node.component.NodeHopHistogramSheet
 import org.meshtastic.feature.node.component.NodeListHelp
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.proto.ExcludedModules
 import org.meshtastic.sdk.ConnectionState
 
@@ -337,8 +339,7 @@ fun NodeListScreen(
 
     // MT_SW option: the add / share menu in the top bar instead of the floating button.
     val importInTopBar by
-        org.koin.compose
-            .koinInject<org.meshtastic.core.repository.UiPrefs>()
+        remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().uiPrefs }
             .importMenuInTopBar
             .collectAsStateWithLifecycle()
     val importMenu: @Composable (Boolean, Modifier) -> Unit = { inBar, menuModifier ->

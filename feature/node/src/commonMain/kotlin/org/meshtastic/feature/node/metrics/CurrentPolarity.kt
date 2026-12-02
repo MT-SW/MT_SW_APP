@@ -18,10 +18,11 @@ package org.meshtastic.feature.node.metrics
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.NodeMetricsHistoryEntry
 import org.meshtastic.core.model.swapBatteryPolarity
 import org.meshtastic.core.repository.UiPrefs
@@ -31,6 +32,7 @@ import org.meshtastic.core.resources.battery_invert_description
 import org.meshtastic.core.resources.current_invert
 import org.meshtastic.core.resources.current_invert_description
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.proto.Telemetry
 
 private fun Float?.flipped(): Float? = this?.let { if (it == 0f) it else -it }
@@ -80,7 +82,7 @@ internal fun NodeMetricsHistoryEntry.withCurrentSign(invert: Boolean): NodeMetri
 /** Per-node switch that flips the sign of the displayed current (sensor wired backwards). Display only. */
 @Composable
 internal fun CurrentPolaritySwitch(nodeNum: Int, modifier: Modifier = Modifier) {
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().uiPrefs }
     val inverted by uiPrefs.currentInverted.collectAsStateWithLifecycle()
     SwitchPreference(
         modifier = modifier,
@@ -117,7 +119,7 @@ internal fun List<Telemetry>.withBatterySwap(swap: Boolean): List<Telemetry> =
 /** Per-node switch that swaps "powered" and "battery percent" (power monitor wired backwards). Display only. */
 @Composable
 internal fun BatteryPolaritySwitch(nodeNum: Int, modifier: Modifier = Modifier) {
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().uiPrefs }
     val inverted by uiPrefs.batteryInverted.collectAsStateWithLifecycle()
     SwitchPreference(
         modifier = modifier,

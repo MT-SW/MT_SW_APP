@@ -16,6 +16,9 @@
  */
 package org.meshtastic.core.service
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelChildren
@@ -24,7 +27,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.Single
 import org.meshtastic.core.repository.Location
 import org.meshtastic.core.repository.MeshLocationManager
 import org.meshtastic.core.repository.PhoneLocationProvider
@@ -36,7 +38,8 @@ import org.meshtastic.proto.Position as ProtoPosition
  * stays in the radio's stillness cell the phone's GPS rests (saving battery) and wakes when the accelerometer shows
  * movement or the cell changes; firmware keeps broadcasting the last position it was given.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosMeshLocationManager(
     private val provider: PhoneLocationProvider,
     private val radioConfigRepository: RadioConfigRepository,

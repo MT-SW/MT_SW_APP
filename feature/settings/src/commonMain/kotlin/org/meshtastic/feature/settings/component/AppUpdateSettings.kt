@@ -18,9 +18,10 @@ package org.meshtastic.feature.settings.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.app_update_check_summary
@@ -28,11 +29,12 @@ import org.meshtastic.core.resources.app_update_check_title
 import org.meshtastic.core.resources.app_update_tests_summary
 import org.meshtastic.core.resources.app_update_tests_title
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /** The two switches of the MT_SW_APP update notifications: the check itself, and whether test versions count too. */
 @Composable
 internal fun AppUpdateSettings() {
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
     val checkEnabled by uiPrefs.appUpdateCheckEnabled.collectAsStateWithLifecycle()
     val notifyTests by uiPrefs.appUpdateNotifyTests.collectAsStateWithLifecycle()
 

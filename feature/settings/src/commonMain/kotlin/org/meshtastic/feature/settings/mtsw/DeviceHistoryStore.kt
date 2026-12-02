@@ -19,11 +19,14 @@
 package org.meshtastic.feature.settings.mtsw
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import okio.Path
-import org.koin.core.annotation.Single
 import org.meshtastic.core.repository.DeviceHistoryRecorder
 import org.meshtastic.core.repository.DeviceSnapshot
 import org.meshtastic.feature.map.layers.mapLayerFileSystem
@@ -44,7 +47,9 @@ data class DeviceHistoryEntry(
  * MT_SW: the history of the device comparison. Each reading is kept (at most one every [MIN_GAP_MS] and [MAX_ENTRIES]
  * in all) in a small file for each device, on this device only.
  */
-@Single(binds = [DeviceHistoryStore::class, DeviceHistoryRecorder::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<DeviceHistoryStore>())
+@ContributesBinding(AppScope::class, binding = binding<DeviceHistoryRecorder>())
 class DeviceHistoryStore : DeviceHistoryRecorder {
     private val fs = mapLayerFileSystem()
     private val root: Path = (mapLayersDirectory().parent ?: mapLayersDirectory()) / "device_history"

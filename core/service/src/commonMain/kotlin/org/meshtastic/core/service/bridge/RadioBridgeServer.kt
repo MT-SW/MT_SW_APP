@@ -17,6 +17,9 @@
 package org.meshtastic.core.service.bridge
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import io.ktor.network.selector.SelectorManager
 import io.ktor.network.sockets.InetSocketAddress
 import io.ktor.network.sockets.Socket
@@ -36,7 +39,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
-import org.koin.core.annotation.Single
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.network.transport.StreamFrameCodec
 import org.meshtastic.core.repository.RadioBridgeConfig
@@ -62,7 +64,8 @@ import kotlin.concurrent.Volatile
  * (never held while suspending).
  */
 @Suppress("TooManyFunctions")
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class RadioBridgeServer(
     private val pool: RadioTransportPool,
     private val slotsPrefs: RadioSlotsPrefs,

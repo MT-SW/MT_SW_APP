@@ -19,13 +19,14 @@ package org.meshtastic.feature.settings.liveupdate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.repository.LiveUpdateMode
@@ -39,6 +40,7 @@ import org.meshtastic.core.ui.component.icon
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Notifications
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /**
  * MT_SW: what the Android widget shows (the whole mesh or one node), chosen here and apart from the adaptive
@@ -46,8 +48,8 @@ import org.meshtastic.core.ui.icon.Notifications
  */
 @Composable
 fun AndroidWidgetChoiceItem(modifier: Modifier = Modifier) {
-    val uiPrefs: UiPrefs = koinInject()
-    val viewModel: LiveUpdateViewModel = koinViewModel()
+    val uiPrefs: UiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
+    val viewModel: LiveUpdateViewModel = metroViewModel()
     val nodeNum by uiPrefs.androidWidgetNode.collectAsStateWithLifecycle()
     val candidates by viewModel.candidates.collectAsStateWithLifecycle()
     var showChooser by rememberSaveable { mutableStateOf(false) }

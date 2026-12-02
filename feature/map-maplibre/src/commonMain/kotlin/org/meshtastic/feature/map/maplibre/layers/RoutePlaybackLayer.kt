@@ -18,11 +18,11 @@ package org.meshtastic.feature.map.maplibre.layers
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.serialization.json.JsonObject
-import org.koin.compose.koinInject
 import org.maplibre.compose.expressions.dsl.const
 import org.maplibre.compose.expressions.value.LineCap
 import org.maplibre.compose.expressions.value.LineJoin
@@ -33,13 +33,15 @@ import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
 import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.geojson.Position
+import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.feature.map.playback.RoutePlayback
 
 /** MT_SW: the part of the replayed route already walked, and a dot where the walk is now. */
 @Composable
 internal fun RoutePlaybackLayer() {
-    val playback: RoutePlayback = koinInject()
+    val playback: RoutePlayback = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().routePlayback }
     val state by playback.state.collectAsStateWithLifecycle()
     val now = state.current ?: return
     val walked = state.steps.subList(0, state.index + 1)

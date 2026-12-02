@@ -18,15 +18,18 @@
 
 package org.meshtastic.core.ble
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import org.koin.core.annotation.Single
 
 /**
  * iPhone Bluetooth state. The system asks the user for Bluetooth permission by itself at the first scan or connection
  * and pairs (with the PIN prompt) during the connection, so the app only reports "ready" here.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosBluetoothRepository : BluetoothRepository {
     private val _state = MutableStateFlow(BluetoothState(hasPermissions = true, enabled = true))
     override val state: StateFlow<BluetoothState> = _state

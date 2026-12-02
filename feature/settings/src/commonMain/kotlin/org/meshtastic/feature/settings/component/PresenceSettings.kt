@@ -33,7 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.domain.usecase.settings.NodePresenceUseCase
 import org.meshtastic.core.model.NodePresence
@@ -72,6 +72,7 @@ import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.icon.DisplaySettings
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 private const val MINUTES_PER_HOUR = 60
 
@@ -161,8 +162,8 @@ private const val RECENT_SECONDS = 3600
  */
 @Composable
 fun PresenceManualAsk() {
-    val nodeRepository = koinInject<NodeRepository>()
-    val useCase = koinInject<NodePresenceUseCase>()
+    val nodeRepository = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().nodeRepository }
+    val useCase = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().nodePresenceUseCase }
     val scope = rememberCoroutineScope()
     val nodes by nodeRepository.nodeDBbyNum.collectAsStateWithLifecycle()
     val me by nodeRepository.ourNodeInfo.collectAsStateWithLifecycle()

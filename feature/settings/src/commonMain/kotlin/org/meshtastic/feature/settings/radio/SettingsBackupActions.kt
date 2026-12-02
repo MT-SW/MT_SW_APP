@@ -18,7 +18,7 @@ package org.meshtastic.feature.settings.radio
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import org.koin.compose.viewmodel.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.core.repository.AppSettingsBackupOperations
 import org.meshtastic.core.repository.SettingsBackupScope
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
@@ -34,7 +34,7 @@ class SettingsBackupActions(
 
 @Composable
 fun rememberSettingsBackupActions(): SettingsBackupActions {
-    val viewModel = koinViewModel<SettingsBackupViewModel>()
+    val viewModel = metroViewModel<SettingsBackupViewModel>()
     val saveAll = rememberSaveFileLauncher { uri -> viewModel.backup(SettingsBackupScope.All, uri) }
     val saveLook = rememberSaveFileLauncher { uri -> viewModel.backup(SettingsBackupScope.Look, uri) }
     val openAll = rememberOpenFileLauncher { uri -> if (uri != null) viewModel.restore(SettingsBackupScope.All, uri) }

@@ -26,8 +26,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.viewmodel.koinViewModel
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.resources.Res
@@ -67,7 +67,7 @@ import org.meshtastic.proto.User
  * The name of a device that is not connected is not shown.
  */
 @Composable
-fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = koinViewModel()) {
+fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
     val devices by viewModel.devices.collectAsStateWithLifecycle()
     if (devices.isEmpty()) {
         Text(stringResource(Res.string.radio_bridge_no_radio))

@@ -19,13 +19,15 @@
 package org.meshtastic.feature.map.playback
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.SignalSurveyRepository
@@ -36,7 +38,8 @@ import kotlin.math.abs
  * MT_SW: the virtual walk. A recorded signal survey is replayed on the map: a dot moves along the route in the order
  * the readings were taken, and the panel shows which node was heard there and how strongly.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class RoutePlayback(
     private val repository: SignalSurveyRepository,
     private val nodeRepository: NodeRepository,

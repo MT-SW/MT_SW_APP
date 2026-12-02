@@ -55,7 +55,7 @@ import com.patrykandpatrick.vico.compose.cartesian.data.CartesianLayerRangeProvi
 import com.patrykandpatrick.vico.compose.cartesian.data.lineModel
 import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.model.TelemetryType
@@ -123,6 +123,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.feature.node.domain.usecase.NodeLogSource
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.Telemetry
@@ -417,7 +418,7 @@ private fun LocalStatsActionButtons(
 /** Per-node LNA gain (dB); display-only, stored on this phone (see LnaCorrection). */
 @Composable
 internal fun LnaGainField(nodeNum: Int, isLocal: Boolean = false) {
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().uiPrefs }
     val gains by uiPrefs.lnaGains.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
     SignedIntegerEditTextPreference(

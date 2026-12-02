@@ -19,7 +19,6 @@ package org.meshtastic.core.service.worker
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import org.koin.android.annotation.KoinWorker
 import org.meshtastic.core.network.update.AppUpdateService
 
 /** Background check for a newer MT_SW_APP release, scheduled twice a day (see `AndroidMeshWorkerManager`). */

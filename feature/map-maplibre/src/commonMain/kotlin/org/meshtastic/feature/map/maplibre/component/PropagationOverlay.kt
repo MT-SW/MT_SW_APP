@@ -27,17 +27,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.propagation_hour_ahead
 import org.meshtastic.core.resources.propagation_hour_now
 import org.meshtastic.core.ui.component.Slider
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.propagation.PropagationController
 
 private const val OVERLAY_BACKGROUND_ALPHA = 0.55f
@@ -50,7 +52,7 @@ private const val SLIDER_HEIGHT_DP = 32
  */
 @Composable
 internal fun PropagationOverlay(modifier: Modifier = Modifier) {
-    val controller: PropagationController = koinInject()
+    val controller: PropagationController = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().propagationController }
     val state by controller.state.collectAsStateWithLifecycle()
     val grid = state.grid
     if (!state.enabled || grid == null) return

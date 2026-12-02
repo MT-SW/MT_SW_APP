@@ -90,6 +90,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
 import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.feature.node.di.FeatureNodeCommonAccessors
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.feature.node.model.MetricsState
 import org.meshtastic.feature.node.model.NodeDetailAction
 import org.meshtastic.proto.FirmwareEdition
@@ -359,7 +360,7 @@ private fun FirmwareSection(
     SectionCard(title = Res.string.firmware) {
         Column {
             if (showEdition) {
-                val eventFirmwareRepository = koinInject<EventFirmwareRepository>()
+                val eventFirmwareRepository = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().eventFirmwareRepository }
                 val icon =
                     when {
                         isMtSwBuild -> MeshtasticIcons.ForkLeft

@@ -26,6 +26,9 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -46,7 +49,6 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import okio.BufferedSink
 import okio.BufferedSource
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.datastore.di.CorePreferencesDataStore
 import org.meshtastic.core.prefs.di.AppDataStore
@@ -74,7 +76,8 @@ import org.meshtastic.core.repository.SettingsBackupScope
  * installation that wrote them.
  */
 @Suppress("LongParameterList")
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class AppSettingsBackupImpl(
     ui: UiDataStore,
     app: AppDataStore,

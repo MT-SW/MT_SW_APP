@@ -18,12 +18,14 @@
 
 package org.meshtastic.core.domain.usecase.settings
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.util.ON_DEMAND_PORT_NUM
@@ -47,7 +49,8 @@ import kotlin.time.Duration.Companion.seconds
  * so the app does not persist it either: [snifferEnabledFlow] always reflects the most recently logged response for
  * that node, the same way OnDemand diagnostics already work (see OnDemandLogViewModel).
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 open class SnifferControlUseCase(
     private val radioController: RadioController,
     private val meshLogRepository: MeshLogRepository,

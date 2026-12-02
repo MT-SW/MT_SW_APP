@@ -34,6 +34,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CompletableDeferred
+import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.feature.messaging.di.FeatureMessagingAndroidMainMtswAccessors
 import java.util.Locale
 
 /**
@@ -275,7 +277,7 @@ private class AndroidMic(
 @Composable
 actual fun rememberMicRecorder(): MicRecorder {
     val context = LocalContext.current.applicationContext
-    val prefs = org.koin.compose.koinInject<org.meshtastic.core.repository.UiPrefs>()
+    val prefs = remember { graphAccessor<FeatureMessagingAndroidMainMtswAccessors>().uiPrefs }
     val waiting = remember { arrayOfNulls<CompletableDeferred<Boolean>>(1) }
     val launcher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->

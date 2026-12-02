@@ -17,6 +17,9 @@
 package org.meshtastic.core.network.update
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -37,7 +40,6 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.di.CoroutineDispatchers
@@ -56,7 +58,8 @@ data class PendingAppUpdate(val tag: String, val isTest: Boolean, val url: Strin
  * user (see [AppUpdatePolicy] for the rules). Runs from a twice-a-day background job on Android and from a timer on
  * desktop; the notification itself is limited by [AppUpdatePolicy.REMINDER_INTERVAL_MILLIS].
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class AppUpdateService(
     private val httpClient: HttpClient,
     private val uiPrefs: UiPrefs,

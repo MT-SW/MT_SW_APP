@@ -16,12 +16,15 @@
  */
 package org.meshtastic.core.network.repository
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
-import org.koin.core.annotation.Single
 
 /** iPhone: the network is treated as available (a failed connection reports its own error). */
-@Single(binds = [NetworkMonitor::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosNetworkMonitor : NetworkMonitor {
     override val networkAvailable: Flow<Boolean> = flowOf(true)
 }

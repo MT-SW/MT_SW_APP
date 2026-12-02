@@ -27,6 +27,10 @@ package org.meshtastic.feature.map.planner.state
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -39,7 +43,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.model.antenna.AntennaPatterns
 import org.meshtastic.core.model.antenna.AntennaSetup
 import org.meshtastic.core.model.antenna.FeederBuilder
@@ -75,7 +78,8 @@ import kotlin.math.roundToInt
  * debounced recalculation ([DEBOUNCE_MS]). Coverage is computed on demand with [computeCoverage]. Exports are available
  * through [buildReport] and the `export*` functions.
  */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 @Suppress("TooManyFunctions")
 class PlannerViewModel(
     elevation: PlannerElevationSource,

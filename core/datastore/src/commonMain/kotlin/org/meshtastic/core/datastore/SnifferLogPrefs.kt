@@ -20,9 +20,11 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import org.koin.core.annotation.Single
 import org.meshtastic.core.datastore.di.CorePreferencesDataStore
 
 /**
@@ -58,7 +60,8 @@ enum class SnifferBufferOverflowPolicy {
  * reached from one entry point; these preferences apply to whichever source [activeSource] currently selects, so
  * switching sources keeps the same grouping/auto-scroll/decrypt/export choices rather than resetting them.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 open class SnifferLogPrefs(private val dataStore: CorePreferencesDataStore) {
     private object PreferencesKeys {
         val ACTIVE_SOURCE = stringPreferencesKey("sniffer-active-source")

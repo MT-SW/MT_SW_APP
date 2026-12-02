@@ -253,7 +253,7 @@ fun SettingsScreen(
                 .floatingBarEndPadding(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            val searchViewModel = koinViewModel<SettingsSearchViewModel>()
+            val searchViewModel = metroViewModel<SettingsSearchViewModel>()
             SettingsSearchBar(
                 viewModel = searchViewModel,
                 // This phone's own settings are hidden below while administering another node; search hides them too.

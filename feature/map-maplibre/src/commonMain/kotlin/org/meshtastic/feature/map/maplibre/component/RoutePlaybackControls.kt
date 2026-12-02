@@ -30,13 +30,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.route_playback_pause
 import org.meshtastic.core.resources.route_playback_play
@@ -44,6 +45,7 @@ import org.meshtastic.core.resources.route_playback_reading
 import org.meshtastic.core.resources.route_playback_relay
 import org.meshtastic.core.resources.route_playback_stop
 import org.meshtastic.core.ui.component.Slider
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.playback.RoutePlayback
 
 private const val PANEL_ALPHA = 0.85f
@@ -51,7 +53,7 @@ private const val PANEL_ALPHA = 0.85f
 /** MT_SW: the panel of the virtual walk: which node was heard at this point and how strongly, play, speed, position. */
 @Composable
 internal fun RoutePlaybackControls(modifier: Modifier = Modifier) {
-    val playback: RoutePlayback = koinInject()
+    val playback: RoutePlayback = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().routePlayback }
     val state by playback.state.collectAsStateWithLifecycle()
     val now = state.current
     if (!state.active || now == null) return

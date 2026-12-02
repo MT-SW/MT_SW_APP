@@ -17,6 +17,10 @@
 package org.meshtastic.core.data.manager
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -34,7 +38,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
 import okio.ByteString.Companion.toByteString
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.crypto.ArchiveCrypto
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.ContactKey
@@ -68,7 +71,9 @@ import kotlin.time.TimeSource
  * missed when the app was closed for a while, and a file is written only when its content changed. It does not need the
  * radio: it reads the message history stored on the device.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<MessageArchiver>())
+@ContributesBinding(AppScope::class, binding = binding<MessageArchiveMonitor>())
 @Suppress("TooManyFunctions")
 class MessageArchiverImpl(
     private val packets: PacketRepository,

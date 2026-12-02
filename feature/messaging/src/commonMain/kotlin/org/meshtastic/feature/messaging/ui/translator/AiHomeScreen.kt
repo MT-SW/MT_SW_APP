@@ -42,7 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.ai_tab_ai
@@ -70,6 +70,7 @@ import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.translation.AssistantViewModel
 import org.meshtastic.feature.messaging.translation.TranslatorViewModel
 
@@ -82,7 +83,7 @@ fun AiHomeScreen(
     canNavigateUp: Boolean,
     onClickNodeChip: (Int) -> Unit = {},
 ) {
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
     val translatorOn by uiPrefs.translatorEnabled.collectAsStateWithLifecycle()
     val assistantOn by uiPrefs.assistantEnabled.collectAsStateWithLifecycle()
     var selected by rememberSaveable { mutableIntStateOf(0) }

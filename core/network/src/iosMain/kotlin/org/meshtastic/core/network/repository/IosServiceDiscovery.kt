@@ -16,6 +16,9 @@
  */
 package org.meshtastic.core.network.repository
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.ObjCSignatureOverride
 import kotlinx.cinterop.addressOf
@@ -25,7 +28,6 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.flowOn
-import org.koin.core.annotation.Single
 import platform.Foundation.NSData
 import platform.Foundation.NSNetService
 import platform.Foundation.NSNetServiceBrowser
@@ -46,7 +48,8 @@ private fun NSData.toBytes(): ByteArray {
 
 /** iPhone: finds radios on the Wi-Fi (Bonjour / mDNS). */
 @OptIn(ExperimentalForeignApi::class)
-@Single(binds = [ServiceDiscovery::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosServiceDiscovery : ServiceDiscovery {
     override val resolvedServices: Flow<List<DiscoveredService>> = callbackFlow {
         val found = LinkedHashMap<String, NSNetService>()

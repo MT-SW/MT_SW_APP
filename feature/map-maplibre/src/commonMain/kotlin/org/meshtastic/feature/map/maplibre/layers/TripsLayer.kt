@@ -36,7 +36,6 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import org.jetbrains.compose.resources.decodeToImageBitmap
-import org.koin.compose.koinInject
 import org.maplibre.compose.expressions.dsl.asString
 import org.maplibre.compose.expressions.dsl.case
 import org.maplibre.compose.expressions.dsl.const
@@ -54,6 +53,8 @@ import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
 import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.geojson.Position
+import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.feature.map.trip.TripStore
 import org.meshtastic.feature.map.trip.TripViewRequest
@@ -66,7 +67,7 @@ private const val NEAR_DEGREES = 0.002
 /** MT_SW: the saved hikes switched on in the Hikes window: their routes, and a drop with the picture at each stop. */
 @Composable
 internal fun TripsLayer() {
-    val store: TripStore = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
     val trips by store.trips.collectAsStateWithLifecycle()
     val visible by store.visibleIds.collectAsStateWithLifecycle()
     val shown = trips.filter { it.id in visible && it.points.size >= 2 }
@@ -104,7 +105,7 @@ internal fun TripsLayer() {
  */
 @Composable
 internal fun TripStopsOnTrack(track: List<Pair<Position, Int>>) {
-    val store: TripStore = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
     val trips by store.trips.collectAsStateWithLifecycle()
     if (track.isEmpty() || trips.isEmpty()) return
     val from = track.minOf { it.second }
@@ -169,7 +170,7 @@ private fun TripDrops(layerId: String, stops: List<Pair<String, org.meshtastic.f
 /** The painter of each drop. A picture arrives a moment after the drop does, and then the painter is replaced. */
 @Composable
 private fun rememberDrops(stops: List<Pair<String, org.meshtastic.feature.map.trip.TripStop>>): Map<String, Painter> {
-    val store: TripStore = koinInject()
+    val store: TripStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripStore }
     val pictures = remember { mutableStateMapOf<String, ImageBitmap>() }
     stops.forEach { (tripId, stop) ->
         val photo = stop.photos.getOrNull(stop.shareIndex) ?: stop.photos.first()

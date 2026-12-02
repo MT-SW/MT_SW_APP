@@ -77,7 +77,7 @@ import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.UiOptions
@@ -169,6 +169,7 @@ import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.WavingHand
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.feature.node.health.HealthLevel
 import org.meshtastic.feature.node.health.color
 import org.meshtastic.feature.node.model.NodeDetailAction
@@ -580,14 +581,14 @@ internal fun RemoteNodeManagementPanel(
     val targetNodeNum = NodeAddress.idToNum(idText)
     val idInvalid = idText.isNotBlank() && targetNodeNum == null
     // MT_SW: nodes ticked from our own node list; they are managed together with the typed ID.
-    val nodeDb by koinInject<NodeRepository>().nodeDBbyNum.collectAsState()
+    val nodeDb by remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().nodeRepository }.nodeDBbyNum.collectAsState()
     val selected = remember { mutableStateListOf<Int>() }
     var pickerOpen by remember { mutableStateOf(false) }
     var confirmRemove by remember { mutableStateOf(false) }
     var confirmAdd by remember { mutableStateOf(false) }
     val targets = (selected.toList() + listOfNotNull(targetNodeNum)).distinct()
     var listType by remember { mutableStateOf(RemoteListType.FAVORITE) }
-    val lastPicks = koinInject<RemoteLastPicks>()
+    val lastPicks = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().remoteLastPicks }
     val remembered by lastPicks.picks.collectAsState()
     val listKind = if (listType == RemoteListType.FAVORITE) RemotePickKind.FAVORITE else RemotePickKind.IGNORE
     val listColor = if (listType == RemoteListType.FAVORITE) gold else purple

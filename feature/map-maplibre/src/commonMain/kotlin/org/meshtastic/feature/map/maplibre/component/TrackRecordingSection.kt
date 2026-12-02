@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
@@ -94,6 +94,7 @@ import org.meshtastic.core.ui.icon.PhotoCamera
 import org.meshtastic.core.ui.util.rememberCameraLauncher
 import org.meshtastic.core.ui.util.rememberHealthSync
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.track.TrackRecorder
 
 /**
@@ -102,7 +103,7 @@ import org.meshtastic.feature.map.track.TrackRecorder
  */
 @Composable
 internal fun TrackRecordingSection() {
-    val recorder: TrackRecorder = koinInject()
+    val recorder: TrackRecorder = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().trackRecorder }
     val state by recorder.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val saveFile = rememberSaveFileLauncher { uri -> scope.launch { recorder.save(uri) } }
@@ -129,7 +130,7 @@ internal fun TrackRecordingSection() {
                 )
             }
         }
-        val prefs: UiPrefs = koinInject()
+        val prefs: UiPrefs = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().uiPrefs }
         val options by prefs.uiOptions.collectAsStateWithLifecycle()
         val positionSource = UiOptions(options)[UiOptions.HIKE_POSITION_SOURCE]
         Text(text = stringResource(Res.string.trips_position_title), style = MaterialTheme.typography.titleSmall)
@@ -195,7 +196,7 @@ internal fun TrackRecordingSection() {
                 style = MaterialTheme.typography.bodySmall,
             )
         }
-        val hiddenOpen by koinInject<HiddenFeaturesUnlock>().unlocked.collectAsStateWithLifecycle()
+        val hiddenOpen by remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().hiddenFeaturesUnlock }.unlocked.collectAsStateWithLifecycle()
         if (hiddenOpen) {
             val testOn = UiOptions(options)[UiOptions.HIKE_RANGE_TEST] == 1
             Row(
@@ -229,7 +230,7 @@ internal fun TrackRecordingSection() {
         val quiet by QuietMode.mode.collectAsStateWithLifecycle()
         val exceptFavorites by QuietMode.exceptFavorites.collectAsStateWithLifecycle()
         val exceptNodes by QuietMode.exceptNodes.collectAsStateWithLifecycle()
-        val nodeRepository: NodeRepository = koinInject()
+        val nodeRepository: NodeRepository = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().nodeRepository }
         val nodeDb by nodeRepository.nodeDBbyNum.collectAsStateWithLifecycle()
         val myInfo by nodeRepository.myNodeInfo.collectAsStateWithLifecycle()
         var pickingQuietNodes by remember { mutableStateOf(false) }

@@ -16,6 +16,9 @@
  */
 package org.meshtastic.feature.widget
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -24,14 +27,14 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.stateIn
-import org.koin.core.annotation.Single
 import org.meshtastic.core.service.stats.MeshStatsFeed
 import org.meshtastic.core.service.stats.MeshStatsSnapshot
 
 private const val MESH_STATUS_SAMPLE_MS = 30_000L
 
 /** The lines of the "Statystyki MT_SW" widget: the same as the permanent notification, refreshed every 30 s. */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class MeshStatusWidgetStateProvider(feed: MeshStatsFeed) {
     @Suppress("InjectDispatcher") // feature:widget does not depend on core:di, where CoroutineDispatchers lives
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())

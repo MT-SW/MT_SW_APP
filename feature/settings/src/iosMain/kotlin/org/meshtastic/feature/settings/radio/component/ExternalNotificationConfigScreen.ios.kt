@@ -19,6 +19,7 @@ package org.meshtastic.feature.settings.radio.component
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import co.touchlab.kermit.Logger
 import kotlinx.cinterop.BetaInteropApi
@@ -28,7 +29,7 @@ import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.launch
 import okio.Buffer
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getStringSuspend
@@ -43,6 +44,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PlayArrow
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 import org.meshtastic.core.ui.util.rememberShowToast
+import org.meshtastic.feature.settings.di.FeatureSettingsIosMainMtswAccessors
 import platform.AVFAudio.AVAudioPlayer
 import platform.Foundation.NSData
 import platform.Foundation.create
@@ -64,7 +66,7 @@ private fun playWav(wav: ByteArray) {
 @Suppress("TooGenericExceptionCaught", "ModifierMissing")
 @Composable
 actual fun RingtoneTrailingIcon(ringtoneInput: String, onRingtoneImported: (String) -> Unit, enabled: Boolean) {
-    val fileService = koinInject<FileService>()
+    val fileService = remember { graphAccessor<FeatureSettingsIosMainMtswAccessors>().fileService }
     val showToast = rememberShowToast()
     val scope = rememberCoroutineScope()
 

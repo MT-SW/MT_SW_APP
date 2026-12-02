@@ -57,7 +57,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.Node
@@ -87,18 +87,19 @@ import org.meshtastic.core.resources.remote_read_update
 import org.meshtastic.core.resources.remote_read_waiting
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.styledControl
-import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.icon.DoDisturb
 import org.meshtastic.core.ui.icon.Favorite
-import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.ListDownload
 import org.meshtastic.core.ui.icon.ListUpdate
+import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.RemoteContacts
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 import org.meshtastic.core.ui.util.formatAgo
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 
 private const val ROW_ALPHA = 0.30f
 private const val ROW_SELECTED_ALPHA = 0.55f
@@ -146,12 +147,12 @@ internal fun RemoteListsReadSection(
     enabled: Boolean,
     onRemove: (nodeNum: Int, fromFavorites: Boolean) -> Unit,
 ) {
-    val options by koinInject<UiPrefs>().uiOptions.collectAsState()
+    val options by remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().uiPrefs }.uiOptions.collectAsState()
     val view = UiOptions(options)[UiOptions.REMOTE_LISTS_VIEW]
     if (view == UiOptions.REMOTE_LISTS_VIEW_OFF) return
 
-    val logs = koinInject<MeshLogRepository>()
-    val radio = koinInject<RadioController>()
+    val logs = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().meshLogRepository }
+    val radio = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().radioController }
     val scope = rememberCoroutineScope()
     val state by
         remember(destNum) { logs.getLogsFrom(destNum, ON_DEMAND_PORT_NUM).map(::remoteNodeListsFrom) }

@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.discovery.export
 
-import org.koin.core.annotation.Single
 
 /** The report as a PDF, like on Android. */
 @Single class IosPdfDiscoveryExporter : DiscoveryExporter by SimplePdfDiscoveryExporter()

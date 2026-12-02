@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format
@@ -268,7 +269,7 @@ fun DesktopSettingsScreen(
                     .floatingBarEndPadding(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                val searchViewModel = koinViewModel<SettingsSearchViewModel>()
+                val searchViewModel = metroViewModel<SettingsSearchViewModel>()
                 SettingsSearchBar(
                     viewModel = searchViewModel,
                     // This phone's own settings are hidden below while administering another node; search hides them

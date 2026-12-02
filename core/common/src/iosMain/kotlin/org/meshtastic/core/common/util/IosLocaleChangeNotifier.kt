@@ -16,16 +16,19 @@
  */
 package org.meshtastic.core.common.util
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import org.koin.core.annotation.Single
 import platform.Foundation.NSCurrentLocaleDidChangeNotification
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 
 /** Reports every change of the system locale (language or region), so formatted values can be redrawn. */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosLocaleChangeNotifier : LocaleChangeNotifier {
     override val localeChanges: Flow<Unit> = callbackFlow {
         val center = NSNotificationCenter.defaultCenter

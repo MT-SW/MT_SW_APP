@@ -54,7 +54,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.model.MtswRelease
 import org.meshtastic.core.model.WhatsNew
@@ -72,6 +72,7 @@ import org.meshtastic.core.resources.whats_new_intro_update
 import org.meshtastic.core.resources.whats_new_language
 import org.meshtastic.core.resources.whats_new_since_stable
 import org.meshtastic.core.resources.whats_new_title
+import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.proto.Config
 
@@ -111,8 +112,8 @@ private fun releaseLabel(): String =
  */
 @Composable
 fun WhatsNewHost(uiViewModel: UIViewModel) {
-    if (koinInject<LaunchOptions>().skipOnboarding) return
-    val radioConfig = koinInject<RadioConfigRepository>()
+    if (remember { graphAccessor<CoreUiCommonMainMtswAccessors>().launchOptions }.skipOnboarding) return
+    val radioConfig = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().radioConfigRepository }
     val configured by
         remember(radioConfig) {
             radioConfig.localConfigFlow

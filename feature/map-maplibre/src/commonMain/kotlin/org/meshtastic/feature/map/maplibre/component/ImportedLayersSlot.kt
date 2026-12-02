@@ -21,11 +21,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.feature.map.component.CustomMapLayersSheet
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.layers.LayerOpacityStore
 import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.feature.map.layers.rememberMapLayerPicker
@@ -39,8 +41,8 @@ import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
  */
 @Composable
 fun ImportedLayersSlot(modifier: Modifier = Modifier) {
-    val manager: MapLayersManager = koinInject()
-    val opacityStore: LayerOpacityStore = koinInject()
+    val manager: MapLayersManager = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager }
+    val opacityStore: LayerOpacityStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().layerOpacityStore }
     val layers by manager.mapLayers.collectAsStateWithLifecycle()
     val opacity by opacityStore.opacity.collectAsStateWithLifecycle()
     val picker = rememberMapLayerPicker(onPick = manager::addMapLayer)

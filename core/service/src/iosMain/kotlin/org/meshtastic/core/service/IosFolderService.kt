@@ -17,6 +17,9 @@
 package org.meshtastic.core.service
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.BooleanVar
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -32,7 +35,6 @@ import okio.ByteString.Companion.decodeHex
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import okio.buffer
-import org.koin.core.annotation.Single
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.FolderService
 import platform.Foundation.NSData
@@ -44,7 +46,8 @@ import kotlin.time.TimeSource
  * The chosen folder is kept as a bookmark (`bookmark:` and its bytes as hex), because iOS lets an app reach a folder
  * the user picked only through it. The bookmark is opened for the time of the write.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosFolderService(private val dispatchers: CoroutineDispatchers) : FolderService {
     @OptIn(ExperimentalForeignApi::class)
     override suspend fun writeFile(folder: String, name: String, block: suspend (BufferedSink) -> Unit): Boolean =

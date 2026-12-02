@@ -19,11 +19,14 @@ package org.meshtastic.feature.settings.mtsw
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.repository.DeviceSnapshot
 import org.meshtastic.core.repository.RadioBackgroundMonitor
@@ -41,7 +44,8 @@ data class DeviceCompareRow(
 )
 
 /** Reads the last reported state of every saved device, to show them side by side. */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class DeviceCompareViewModel(
     private val slotsPrefs: RadioSlotsPrefs,
     private val background: RadioBackgroundMonitor,

@@ -16,13 +16,16 @@
  */
 package org.meshtastic.core.prefs.ui
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.state.HiddenFeaturesStore
 import org.meshtastic.core.repository.UiPrefs
 
-@Single(binds = [HiddenFeaturesStore::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class HiddenFeaturesStoreImpl(private val uiPrefs: UiPrefs) : HiddenFeaturesStore {
     override val kept: Flow<Boolean> = uiPrefs.uiOptions.map { it[KEY] == 1 }
 

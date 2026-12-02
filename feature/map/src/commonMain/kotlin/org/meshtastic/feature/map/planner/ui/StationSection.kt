@@ -39,7 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.antenna.AntennaPrefill
 import org.meshtastic.core.model.antenna.AntennaSetups
 import org.meshtastic.core.repository.UiPrefs
@@ -59,6 +59,7 @@ import org.meshtastic.core.resources.planner_unit_dbi
 import org.meshtastic.core.ui.assistant.AssistantLinks
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SegmentedButton
+import org.meshtastic.feature.map.di.FeatureMapCommonMainMtswAccessors
 import org.meshtastic.feature.map.planner.state.PlannerEnd
 import org.meshtastic.feature.map.planner.state.PlannerSide
 import org.meshtastic.feature.map.planner.state.PlannerUiState
@@ -114,7 +115,7 @@ internal fun StationSection(state: PlannerUiState, vm: PlannerViewModel) {
 /** Takes the antenna, the feed line and the power from an antenna saved in the calculator, or opens the calculator. */
 @Composable
 private fun AntennaFromCalculator(state: PlannerUiState, side: PlannerSide, end: PlannerEnd, vm: PlannerViewModel) {
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<FeatureMapCommonMainMtswAccessors>().uiPrefs }
     val text by uiPrefs.antennaSetups.collectAsState()
     val setups = remember(text) { AntennaSetups.decode(text) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -18,8 +18,6 @@
 
 package org.meshtastic.desktop.di
 
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.repository.AiEngine
 import org.meshtastic.core.repository.AiModelStore

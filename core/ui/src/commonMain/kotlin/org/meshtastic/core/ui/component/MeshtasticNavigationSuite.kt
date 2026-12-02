@@ -63,10 +63,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.window.core.layout.WindowSizeClass
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.Flow
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
-import org.koin.compose.viewmodel.koinViewModel
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.model.MeshActivity
 import org.meshtastic.core.model.UiOptions
@@ -114,7 +114,7 @@ fun MeshtasticNavigationSuite(
     val nodeRestartExpected by uiViewModel.nodeRestartExpected.collectAsStateWithLifecycle()
     val unreadMessageCount by uiViewModel.unreadMessageCount.collectAsStateWithLifecycle()
     // All unread messages: of the device shown and of the devices kept in the background.
-    val chooserState by koinViewModel<RadioChooserViewModel>().state.collectAsStateWithLifecycle()
+    val chooserState by metroViewModel<RadioChooserViewModel>().state.collectAsStateWithLifecycle()
     AppIconBadge(unreadMessageCount + chooserState.unreadTotal)
     val selectedDevice by uiViewModel.currentDeviceAddressFlow.collectAsStateWithLifecycle()
 

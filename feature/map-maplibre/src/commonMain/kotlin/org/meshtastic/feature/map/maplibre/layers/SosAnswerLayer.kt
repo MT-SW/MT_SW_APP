@@ -22,14 +22,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.koin.compose.koinInject
 import org.maplibre.compose.expressions.dsl.const
 import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.layers.CircleLayer
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.SosAck
 import org.meshtastic.core.repository.SosAcks
 import org.meshtastic.core.repository.latestByNode
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.geojson.NodeFeatureKeys
 import org.meshtastic.feature.map.maplibre.geojson.lenientInt
 import org.meshtastic.feature.map.maplibre.geojson.nodesToFeatureCollection
@@ -45,7 +46,7 @@ import org.meshtastic.feature.map.maplibre.style.MapColors
  */
 @Composable
 internal fun SosAnswerLayer(unclustered: List<Node>, onNodeClick: (Int) -> Unit) {
-    val answers by koinInject<SosAcks>().entries.collectAsStateWithLifecycle()
+    val answers by remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().sosAcks }.entries.collectAsStateWithLifecycle()
     val latest = remember(answers) { answers.latestByNode() }
     for (ack in SosAck.entries) {
         val nodes = remember(unclustered, latest) { unclustered.filter { latest[it.num] == ack } }

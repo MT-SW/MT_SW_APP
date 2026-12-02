@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.ContactKey
@@ -202,6 +202,7 @@ import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.rememberFileExporter
 import org.meshtastic.feature.settings.component.ExpressiveSection
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 private val REPEAT_MINUTES = listOf(0, 1, 2, 5, 10, 15, 30)
 private val REPEAT_COUNTS = listOf(2, 3, 5, 10, 20, 50)
@@ -220,16 +221,16 @@ private const val MINUTES_PER_HOUR = 60
  */
 @Composable
 fun SosScreen(onBack: () -> Unit) {
-    val prefs = koinInject<SosPrefs>()
-    val controller = koinInject<SosController>()
-    val radioConfig = koinInject<RadioConfigRepository>()
+    val prefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().sosPrefs }
+    val controller = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().sosController }
+    val radioConfig = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().radioConfigRepository }
     val config by prefs.config.collectAsStateWithLifecycle()
     val state by controller.state.collectAsStateWithLifecycle()
     val channelSet by radioConfig.channelSetFlow.collectAsStateWithLifecycle(null)
     val channelNames = channelSet?.settings?.map { it.name }.orEmpty()
     // Nothing chosen at all: there is nowhere to send. Channels alone, or only nodes (private persons), are fine.
     val noTargets = config.channels.isEmpty() && config.nodes.isEmpty()
-    val nodeRepository = koinInject<NodeRepository>()
+    val nodeRepository = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().nodeRepository }
     val nodeDb by nodeRepository.nodeDBbyNum.collectAsStateWithLifecycle()
     val myInfo by nodeRepository.myNodeInfo.collectAsStateWithLifecycle()
     var pickingNodes by remember { mutableStateOf(false) }
@@ -326,7 +327,7 @@ fun SosScreen(onBack: () -> Unit) {
                     )
                 }
             }
-            val sosAcks = koinInject<SosAcks>()
+            val sosAcks = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().sosAcks }
             val ackEntries by sosAcks.entries.collectAsStateWithLifecycle()
             SosStatus(
                 state = state,
@@ -534,7 +535,7 @@ fun SosScreen(onBack: () -> Unit) {
             }
 
             val receiveAlarm by prefs.receiveAlarm.collectAsStateWithLifecycle()
-            val alarmCenter = koinInject<SosAlarmCenter>()
+            val alarmCenter = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().sosAlarmCenter }
             val testSender = stringResource(Res.string.sos_alarm_test_sender)
             val testText = stringResource(Res.string.sos_alarm_test_text)
             ExpressiveSection(title = stringResource(Res.string.sos_section_receive)) {
@@ -702,7 +703,7 @@ fun SosScreen(onBack: () -> Unit) {
                 }
             }
 
-            val sosHistory = koinInject<SosHistory>()
+            val sosHistory = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().sosHistory }
             val historyEntries by sosHistory.entries.collectAsStateWithLifecycle()
             ExpressiveSection(title = stringResource(Res.string.sos_section_history)) {
                 val exportHistory =

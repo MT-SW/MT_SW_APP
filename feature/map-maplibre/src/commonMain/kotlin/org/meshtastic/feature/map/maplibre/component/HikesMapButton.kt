@@ -20,16 +20,18 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.trips_title
 import org.meshtastic.core.ui.icon.Hiking
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.util.TripsWindowRequest
 import org.meshtastic.feature.map.component.MapButton
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.track.TrackRecorder
 
 /**
@@ -38,7 +40,7 @@ import org.meshtastic.feature.map.track.TrackRecorder
  */
 @Composable
 internal fun HikesMapButton() {
-    val recorder: TrackRecorder = koinInject()
+    val recorder: TrackRecorder = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().trackRecorder }
     val state by recorder.state.collectAsStateWithLifecycle()
     BadgedBox(badge = { if (state.recording) Badge() }) {
         MapButton(

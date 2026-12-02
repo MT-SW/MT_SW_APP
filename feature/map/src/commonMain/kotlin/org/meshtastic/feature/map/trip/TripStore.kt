@@ -19,13 +19,15 @@
 package org.meshtastic.feature.map.trip
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
 import okio.FileSystem
 import okio.Path
-import org.koin.core.annotation.Single
 import org.meshtastic.core.ui.util.ExifInfo
 import org.meshtastic.core.ui.util.saveAppPhoto
 import org.meshtastic.core.ui.util.scaleJpeg
@@ -42,7 +44,8 @@ import kotlin.uuid.Uuid
  * MT_SW: where the hikes are kept: one folder for each, with `trip.json` (route and stops) and the pictures (a picture
  * of at most 1600 px and a small copy of 256 px). Everything stays on the device.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class TripStore {
     private val fs: FileSystem = mapLayerFileSystem()
     private val root: Path = (mapLayersDirectory().parent ?: mapLayersDirectory()) / "trips"

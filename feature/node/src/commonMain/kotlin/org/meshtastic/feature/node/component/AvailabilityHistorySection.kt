@@ -44,7 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.MeshLogRepository
@@ -62,6 +62,7 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.drawChartBar
 import org.meshtastic.core.ui.component.rememberChartStyle
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import kotlin.time.DurationUnit
 
 /**
@@ -72,7 +73,7 @@ import kotlin.time.DurationUnit
 @Suppress("LongMethod", "MagicNumber")
 @Composable
 fun AvailabilityHistorySection(nodeNum: Int, modifier: Modifier = Modifier) {
-    val repository = koinInject<MeshLogRepository>()
+    val repository = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().meshLogRepository }
     var rangeIndex by remember { mutableIntStateOf(0) }
     val range = AVAILABILITY_RANGES[rangeIndex]
     // The window is fixed when the range is picked, so the chart does not jump on every recomposition.

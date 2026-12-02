@@ -17,13 +17,15 @@
 package org.meshtastic.feature.map.coverage
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.formatString
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
@@ -106,7 +108,8 @@ data class CoverageState(
  * slope next to it.
  */
 @Suppress("TooManyFunctions")
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class CoverageController(
     private val nodeRepository: NodeRepository,
     private val elevation: PlannerElevationSource,

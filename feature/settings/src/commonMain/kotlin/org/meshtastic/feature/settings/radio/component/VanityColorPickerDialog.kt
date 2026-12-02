@@ -61,7 +61,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import okio.ByteString
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.domain.usecase.settings.GenerateVanityKeyUseCase
 import org.meshtastic.core.domain.usecase.settings.VanityKeyResult
 import org.meshtastic.core.model.UiOptions
@@ -84,6 +84,7 @@ import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.theme.SATURATION_VERY_VIVID
 import org.meshtastic.core.ui.theme.SATURATION_VIVID
 import org.meshtastic.core.ui.theme.saturated
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -259,7 +260,7 @@ private fun ColorPreview(label: String, color: Color) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit, onDismiss: () -> Unit) {
-    val grinder: GenerateVanityKeyUseCase = koinInject()
+    val grinder: GenerateVanityKeyUseCase = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().generateVanityKeyUseCase }
     val scope = rememberCoroutineScope()
 
     var selectedColor by remember { mutableStateOf(VANITY_COLOR_PALETTE.first().rgb) }

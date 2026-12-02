@@ -33,7 +33,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.translation.DictationService
 
 /** What the dictation is doing right now. */
@@ -59,7 +60,7 @@ class MicRecorder(val permission: suspend () -> Boolean, val start: () -> Unit, 
 /** [onText] receives the recognized text once the user has finished speaking. */
 @Composable
 fun rememberDictation(translator: Boolean = false, onText: (String) -> Unit): Dictation {
-    val service = koinInject<DictationService>()
+    val service = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().dictationService }
     val available by (if (translator) service.translatorAvailable else service.available).collectAsState()
     val mic = rememberMicRecorder()
     val scope = rememberCoroutineScope()

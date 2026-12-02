@@ -51,10 +51,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.viewmodel.koinViewModel
 import org.meshtastic.core.model.antenna.PlannerHandoff
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.planner_cancel
@@ -155,7 +155,7 @@ fun PlannerMapPickBanner(bridge: PlannerMapBridge, modifier: Modifier = Modifier
  */
 @Composable
 fun PlannerSheet(visible: Boolean, nodeNum: Int?, bridge: PlannerMapBridge, onDismiss: () -> Unit) {
-    val vm: PlannerViewModel = koinViewModel()
+    val vm: PlannerViewModel = metroViewModel()
     val state by vm.uiState.collectAsState()
     val nodes by vm.nodesWithPosition.collectAsState()
 

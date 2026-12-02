@@ -18,10 +18,12 @@
 
 package org.meshtastic.core.service
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
-import org.koin.core.annotation.Single
 import org.meshtastic.core.database.iosDataDir
 import org.meshtastic.core.repository.LockdownPassphraseStore
 import org.meshtastic.core.repository.SecurityKeyBackupStore
@@ -39,7 +41,8 @@ private fun readText(path: Path): String? =
 private fun writeText(path: Path, text: String) = FileSystem.SYSTEM.write(path) { writeUtf8(text) }
 
 /** Stored in the app's private folder, which iOS keeps encrypted while the phone is locked. */
-@Single(binds = [LockdownPassphraseStore::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosLockdownPassphraseStore : LockdownPassphraseStore {
     private val dir by lazy { secretDir("lockdown") }
 
@@ -70,7 +73,8 @@ class IosLockdownPassphraseStore : LockdownPassphraseStore {
     }
 }
 
-@Single(binds = [SecurityKeyBackupStore::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosSecurityKeyBackupStore : SecurityKeyBackupStore {
     private val dir by lazy { secretDir("security_keys") }
 
@@ -111,7 +115,8 @@ class IosSecurityKeyBackupStore : SecurityKeyBackupStore {
     }
 }
 
-@Single(binds = [TakCertificateStore::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosTakCertificateStore : TakCertificateStore {
     private val dir by lazy { secretDir("tak") }
 

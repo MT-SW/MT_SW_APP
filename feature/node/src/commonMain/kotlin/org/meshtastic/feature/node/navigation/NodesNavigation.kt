@@ -103,7 +103,7 @@ fun EntryProviderScope<NavKey>.nodesGraph(
 
 fun EntryProviderScope<NavKey>.networkHealthGraph(backStack: NavBackStack<NavKey>) {
     entry<NetworkHealthRoute.NetworkHealth> {
-        val viewModel: org.meshtastic.feature.node.health.NetworkHealthViewModel = koinViewModel()
+        val viewModel: org.meshtastic.feature.node.health.NetworkHealthViewModel = metroViewModel()
         org.meshtastic.feature.node.health.NetworkHealthScreen(
             viewModel = viewModel,
             onNodeClick = { num, metric ->
@@ -128,7 +128,7 @@ fun EntryProviderScope<NavKey>.networkHealthGraph(backStack: NavBackStack<NavKey
     }
 
     entry<NetworkHealthRoute.Summary> {
-        val viewModel: org.meshtastic.feature.node.health.NetworkSummaryViewModel = koinViewModel()
+        val viewModel: org.meshtastic.feature.node.health.NetworkSummaryViewModel = metroViewModel()
         org.meshtastic.feature.node.health.NetworkSummaryScreen(
             viewModel = viewModel,
             onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
@@ -140,8 +140,8 @@ fun EntryProviderScope<NavKey>.networkHealthGraph(backStack: NavBackStack<NavKey
 @Suppress("LongMethod")
 fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) {
     entry<NodesRoute.NodeDetail>(metadata = { MeshtasticPanes.detail() }) { args ->
-        val nodeDetailViewModel: NodeDetailViewModel = koinViewModel()
-        val compassViewModel: CompassViewModel = koinViewModel()
+        val nodeDetailViewModel: NodeDetailViewModel = metroViewModel()
+        val compassViewModel: CompassViewModel = metroViewModel()
         val destNum = args.destNum ?: 0
         NodeDetailScreen(
             nodeId = destNum,

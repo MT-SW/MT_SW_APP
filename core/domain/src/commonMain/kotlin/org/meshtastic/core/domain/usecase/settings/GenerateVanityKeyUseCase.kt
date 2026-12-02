@@ -18,6 +18,9 @@
 
 package org.meshtastic.core.domain.usecase.settings
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -26,7 +29,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
-import org.koin.core.annotation.Single
 import org.meshtastic.core.model.nodeColorsFromNum
 import org.meshtastic.core.model.util.crc32
 import org.meshtastic.core.model.util.platformRandomBytes
@@ -48,7 +50,8 @@ data class VanityKeyResult(val privateKey: ByteString, val nodeColor: Int)
  * point-addition grinder — so a tight tolerance (or an exact match) can take a while; a tolerance of a few units per
  * channel keeps it fast, the same trade `--tol` makes in mvgrind itself.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 open class GenerateVanityKeyUseCase {
 
     open suspend operator fun invoke(

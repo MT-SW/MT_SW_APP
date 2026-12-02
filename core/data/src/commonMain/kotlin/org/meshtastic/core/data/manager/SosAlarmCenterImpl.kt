@@ -17,13 +17,15 @@
 package org.meshtastic.core.data.manager
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.toLocalDateTime
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.nowInstant
 import org.meshtastic.core.common.util.nowMillis
@@ -62,7 +64,8 @@ import org.meshtastic.core.resources.sos_reply_seen
  * person confirms it. A newer SOS replaces the one on screen without stopping the sound. Confirming (or one of the
  * ready answers) sends the sender a direct message, so they know the SOS was seen.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class SosAlarmCenterImpl(
     private val prefs: SosPrefs,
     private val history: SosHistory,

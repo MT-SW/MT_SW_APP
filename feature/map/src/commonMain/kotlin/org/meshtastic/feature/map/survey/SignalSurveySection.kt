@@ -41,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -51,11 +52,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.SignalSurveyBlocker
@@ -96,6 +97,7 @@ import org.meshtastic.core.ui.util.rememberFileExporter
 import org.meshtastic.core.ui.util.rememberLocationPermissionState
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 import org.meshtastic.core.ui.util.rememberOpenLocationSettings
+import org.meshtastic.feature.map.di.FeatureMapCommonMainMtswAccessors
 import org.meshtastic.feature.map.playback.RoutePlayback
 
 internal const val SIGNAL_SURVEY_SWITCH_TAG = "signal_survey_switch"
@@ -109,7 +111,7 @@ private const val CSV_MIME_TYPE = "text/csv"
 @Composable
 fun SignalSurveySection(modifier: Modifier = Modifier, viewModel: SignalSurveyViewModel = metroViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val playback: RoutePlayback = koinInject()
+    val playback: RoutePlayback = remember { graphAccessor<FeatureMapCommonMainMtswAccessors>().routePlayback }
     var exportSessionId by rememberSaveable { mutableStateOf<Long?>(null) }
     var exportStartedAt by rememberSaveable { mutableStateOf<Long?>(null) }
     val export =
@@ -120,7 +122,7 @@ fun SignalSurveySection(modifier: Modifier = Modifier, viewModel: SignalSurveyVi
                 if (id != null && startedAt != null) viewModel.csv(id, startedAt) else null
             },
         )
-    val fileService: FileService = koinInject()
+    val fileService: FileService = remember { graphAccessor<FeatureMapCommonMainMtswAccessors>().fileService }
     val importScope = rememberCoroutineScope()
     val openFile = rememberOpenFileLauncher { uri ->
         if (uri != null) {

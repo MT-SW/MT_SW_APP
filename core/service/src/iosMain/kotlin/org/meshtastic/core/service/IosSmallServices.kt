@@ -16,11 +16,13 @@
  */
 package org.meshtastic.core.service
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
-import org.koin.core.annotation.Single
 import org.meshtastic.core.repository.GeocodedPlace
 import org.meshtastic.core.repository.Location
 import org.meshtastic.core.repository.LocationService
@@ -32,19 +34,22 @@ import platform.CoreLocation.CLPlacemark
 import kotlin.coroutines.resume
 
 /** iPhone: the system asks about the local network by itself, so the app treats it as allowed. */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosLocalNetworkAccess : LocalNetworkAccess {
     override fun isGranted(): Boolean = true
 }
 
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosDeviceAddressChangeHook : DeviceAddressChangeHook {
     override fun onDeviceAddressChanged() = Unit
 }
 
 /** Place names for coordinates, from the system geocoder. */
 @OptIn(ExperimentalForeignApi::class)
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosReverseGeocoder : ReverseGeocoder {
     override suspend fun place(latitude: Double, longitude: Double): GeocodedPlace? =
         withTimeoutOrNull(GEOCODE_TIMEOUT_MS) {
@@ -65,7 +70,8 @@ class IosReverseGeocoder : ReverseGeocoder {
 }
 
 /** The phone's own location, taken from the system's first fix (waits a few seconds at most). */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosLocationService(private val provider: PhoneLocationProvider) : LocationService {
     override suspend fun getCurrentLocation(): Location? =
         withTimeoutOrNull(FIX_TIMEOUT_MS) { provider.locationUpdates().first { it.location != null }.location }

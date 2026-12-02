@@ -18,9 +18,12 @@ package org.meshtastic.feature.settings.radio
 
 import androidx.lifecycle.ViewModel
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.nowInstant
 import org.meshtastic.core.repository.AppSettingsBackupOperations
@@ -42,7 +45,8 @@ import org.meshtastic.core.ui.util.AlertManager
 import org.meshtastic.core.ui.viewmodel.safeLaunch
 
 /** Saves the app settings, or only the look of the app, to a file and restores them from one. Same on all platforms. */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class SettingsBackupViewModel(
     private val backupService: AppSettingsBackupOperations,
     private val fileService: FileService,

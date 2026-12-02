@@ -44,7 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.common.util.isDesktopPlatform
 import org.meshtastic.core.model.Node
@@ -71,6 +71,7 @@ import org.meshtastic.core.ui.util.LocalInlineMapProvider
 import org.meshtastic.core.ui.util.LocalPlannerAvailable
 import org.meshtastic.core.ui.util.TripsWindowRequest
 import org.meshtastic.core.ui.util.rememberMeshHudSupported
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.feature.node.model.NodeDetailAction
 
 private const val MAP_HEIGHT_DP = 200
@@ -163,7 +164,7 @@ internal fun PositionInlineContent(
     }
     // MT_SW: a hike that this node sent to us. The button is grey until the node has sent one.
     if (ourNode == null || ourNode.num != node.num) {
-        val importer: HikeImporter = koinInject()
+        val importer: HikeImporter = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().hikeImporter }
         val received by importer.receivedFrom.collectAsStateWithLifecycle()
         val hikeId = received[node.num]
         Spacer(Modifier.height(8.dp))

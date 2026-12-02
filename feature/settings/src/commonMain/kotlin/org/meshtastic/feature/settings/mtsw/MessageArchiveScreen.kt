@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.repository.MessageArchiveConfig
 import org.meshtastic.core.repository.MessageArchivePrefs
@@ -101,6 +101,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.util.rememberOpenDocumentTreeLauncher
 import org.meshtastic.feature.settings.component.ExpressiveSection
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 private val INTERVALS = listOf(5, 15, 30, 60, 180)
 private const val MAX_PASSWORD_LENGTH = 128
@@ -108,8 +109,8 @@ private const val MAX_PASSWORD_LENGTH = 128
 /** The automatic message archive: where to, in which format, how often, plus a button to write it right now. */
 @Composable
 fun MessageArchiveScreen(onBack: () -> Unit) {
-    val prefs = koinInject<MessageArchivePrefs>()
-    val archiver = koinInject<MessageArchiver>()
+    val prefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().messageArchivePrefs }
+    val archiver = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().messageArchiver }
     val config by prefs.config.collectAsStateWithLifecycle()
     val state by archiver.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()

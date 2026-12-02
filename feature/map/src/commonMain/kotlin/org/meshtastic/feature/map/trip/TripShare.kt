@@ -19,10 +19,13 @@
 package org.meshtastic.feature.map.trip
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import org.koin.core.annotation.Single
 import org.meshtastic.core.ui.util.HikeImporter
 import org.meshtastic.core.ui.util.HikeLinks
 import org.meshtastic.core.ui.util.HikeTransport
@@ -52,7 +55,9 @@ data class SharedStop(
  * first) go to a public host as files; the link to the route file is what goes over the mesh. The same class reads such
  * a link back into a hike of the own device.
  */
-@Single(binds = [TripShare::class, HikeImporter::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<TripShare>())
+@ContributesBinding(AppScope::class, binding = binding<HikeImporter>())
 class TripShare(private val store: TripStore, private val transport: HikeTransport) : HikeImporter {
     private val json = Json { ignoreUnknownKeys = true }
 

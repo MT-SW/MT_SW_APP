@@ -19,6 +19,9 @@
 package org.meshtastic.core.service.background
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -35,7 +38,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
 import okio.ByteString.Companion.toByteString
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
@@ -66,7 +68,8 @@ import org.meshtastic.proto.ToRadio
  * again after a pause. Errors only go to the log.
  */
 @Suppress("LongParameterList")
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class BackgroundRadioCollector(
     private val slotsPrefs: RadioSlotsPrefs,
     private val uiPrefs: UiPrefs,

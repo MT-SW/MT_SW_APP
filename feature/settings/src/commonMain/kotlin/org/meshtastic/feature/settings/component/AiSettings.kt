@@ -45,8 +45,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.repository.AiModelInfo
 import org.meshtastic.core.repository.AiModelStore
@@ -124,6 +124,7 @@ import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ReportIssuesDialog
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /**
  * The offline translator and assistant: two independent switches, and below them the models, one tab per function
@@ -132,10 +133,10 @@ import org.meshtastic.core.ui.component.SwitchPreference
  */
 @Composable
 internal fun AiSettings() {
-    val uiPrefs = koinInject<UiPrefs>()
-    val store = koinInject<AiModelStore>()
-    val appScope = koinInject<ApplicationCoroutineScope>()
-    val hiddenUnlock = koinInject<HiddenFeaturesUnlock>()
+    val uiPrefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().uiPrefs }
+    val store = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().aiModelStore }
+    val appScope = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().applicationCoroutineScope }
+    val hiddenUnlock = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock }
     val hiddenOn by hiddenUnlock.unlocked.collectAsStateWithLifecycle()
     val dictationOn by uiPrefs.dictationEnabled.collectAsStateWithLifecycle()
     val skipNpu by uiPrefs.aiSkipNpu.collectAsStateWithLifecycle()

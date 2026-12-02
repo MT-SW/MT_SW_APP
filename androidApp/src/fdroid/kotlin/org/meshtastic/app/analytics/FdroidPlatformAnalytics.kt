@@ -17,7 +17,6 @@
 package org.meshtastic.app.analytics
 
 import co.touchlab.kermit.Logger
-import org.koin.core.annotation.Single
 import org.meshtastic.app.BuildConfig
 import org.meshtastic.core.repository.DataPair
 import org.meshtastic.core.repository.PlatformAnalytics

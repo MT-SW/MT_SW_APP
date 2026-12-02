@@ -18,13 +18,15 @@
 
 package org.meshtastic.core.service.stats
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.sample
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.NumberFormatter
@@ -98,7 +100,8 @@ data class MeshStatsNodeCard(
  * The statistics of the permanent notification on Android (mesh status, or one tracked node when chosen in the adaptive
  * notifications) as a flow, for the widgets of every system, so they all show exactly the same lines.
  */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class MeshStatsFeed(
     private val nodes: NodeRepository,
     private val packets: PacketRepository,

@@ -16,12 +16,15 @@
  */
 package org.meshtastic.feature.firmware
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
-import org.koin.core.annotation.Single
 
 /** iPhone has no USB access to the radio, so the USB firmware steps are reported as unsupported. */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class IosFirmwareUsbManager : FirmwareUsbManager {
     override val supportsUf2Maintenance: Boolean = false
 

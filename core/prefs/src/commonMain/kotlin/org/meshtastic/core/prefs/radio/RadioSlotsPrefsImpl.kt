@@ -17,13 +17,15 @@
 package org.meshtastic.core.prefs.radio
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.RadioDataStore
@@ -38,7 +40,8 @@ import org.meshtastic.core.repository.RadioSlotsPrefs
  * that reached the radio (a Bluetooth address on one phone means nothing on another), so a restored list would point
  * nowhere. The radio saved before this existed is read as radio 1 until the list is first written.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class RadioSlotsPrefsImpl(private val dataStore: RadioDataStore, dispatchers: CoroutineDispatchers) : RadioSlotsPrefs {
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
 

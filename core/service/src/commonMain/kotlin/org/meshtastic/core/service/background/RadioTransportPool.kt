@@ -17,6 +17,10 @@
 package org.meshtastic.core.service.background
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.CancellationException
@@ -38,7 +42,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString.Companion.toByteString
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.RadioTransportSource
@@ -72,7 +75,9 @@ interface PooledRadioListener {
  * reconnects by itself: a lost connection is reported, and whoever wants the device attaches again.
  */
 @Suppress("TooManyFunctions")
-@Single(binds = [RadioTransportPool::class, SharedRadioTransports::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<RadioTransportPool>())
+@ContributesBinding(AppScope::class, binding = binding<SharedRadioTransports>())
 class RadioTransportPool(private val source: RadioTransportSource, private val dispatchers: CoroutineDispatchers) :
     SharedRadioTransports {
     /** How long a just-closed device waits before it is opened again; tests set it to 0 (their clock is virtual). */

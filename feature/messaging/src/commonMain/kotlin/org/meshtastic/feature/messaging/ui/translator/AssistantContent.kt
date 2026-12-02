@@ -80,7 +80,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.UiOptions
@@ -135,6 +135,7 @@ import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.isDesktopPlatform
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.messaging.DictationPhase
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.rememberDictation
 import org.meshtastic.feature.messaging.rememberSpeaker
 import org.meshtastic.feature.messaging.translation.AssistantActions
@@ -173,12 +174,12 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
         }
 
         val listState = rememberLazyListState()
-        val internetOn by koinInject<UiPrefs>().assistantInternetEnabled.collectAsStateWithLifecycle()
+        val internetOn by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.assistantInternetEnabled.collectAsStateWithLifecycle()
         val lastLength = state.lines.lastOrNull()?.text?.length ?: 0
         // Follows the end of the answer while it is written (a long answer is taller than the screen).
         // With the switch in the info window off, only the user's own message scrolls the chat (so it stays in sight);
         // the answer comes in below and the user keeps reading where they are.
-        val autoScroll by koinInject<UiPrefs>().assistantAutoScroll.collectAsStateWithLifecycle()
+        val autoScroll by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.assistantAutoScroll.collectAsStateWithLifecycle()
         LaunchedEffect(state.lines.size, lastLength, autoScroll) {
             if (state.lines.isNotEmpty() && (autoScroll || state.lines.last().fromUser)) {
                 listState.scrollToItem(state.lines.lastIndex, FOLLOW_END_OFFSET)
@@ -190,7 +191,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
         // on the opposite swipe, so that on a strongly enlarged screen it does not take the whole chat. The switch is
         // in the
         // info window; only a swipe of the user counts, not the chat following a new answer by itself.
-        val collapsible by koinInject<UiPrefs>().assistantHeaderCollapse.collectAsStateWithLifecycle()
+        val collapsible by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.assistantHeaderCollapse.collectAsStateWithLifecycle()
         var headerFolded by rememberSaveable { mutableStateOf(false) }
         val collapsibleNow by rememberUpdatedState(collapsible)
         val headerShown = !(collapsible && headerFolded)
@@ -222,7 +223,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                     if (internetOn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
                 )
-                val memoryOn by koinInject<UiPrefs>().assistantMemoryEnabled.collectAsStateWithLifecycle()
+                val memoryOn by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.assistantMemoryEnabled.collectAsStateWithLifecycle()
                 if (memoryOn) {
                     Text(
                         text = stringResource(Res.string.assistant_memory_notice),
@@ -238,7 +239,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
             Column {
                 val clipboard = LocalClipboard.current
                 val exportScope = rememberCoroutineScope()
-                val fileService = koinInject<FileService>()
+                val fileService = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().fileService }
                 val you = stringResource(Res.string.assistant_copy_you)
                 val assistant = stringResource(Res.string.assistant_copy_assistant)
                 val title = stringResource(Res.string.assistant_export_title)
