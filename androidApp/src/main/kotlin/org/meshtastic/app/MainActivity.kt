@@ -68,7 +68,6 @@ import org.meshtastic.app.ui.MainScreen
 import org.meshtastic.app.xr.AppSpatialShell
 import org.meshtastic.core.barcode.rememberBarcodeScanner
 import org.meshtastic.core.common.log.AppLogControls
-import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.model.util.toChannelSet
@@ -203,9 +202,13 @@ class MainActivity : AppCompatActivity() {
                         else -> isVividDark(theme) || (!isVividLight(theme) && isSystemInDarkTheme())
                     }
 
-                    AppCompositionLocals {
-                        AppTheme(dynamicColor = dynamic, darkTheme = dark) {
-                            val appIntroCompleted by model.appIntroCompleted.collectAsStateWithLifecycle()
+                // Update system bar style when theme changes
+                androidx.compose.runtime.SideEffect {
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = !dark
+                        isAppearanceLightNavigationBars = !dark
+                    }
+                }
 
                 AppCompositionLocals {
                     AppTheme(
@@ -247,314 +250,313 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
+        }
 
-            // Listen for new intents (e.g. deep links, NFC) without overriding onNewIntent
-            addOnNewIntentListener { intent ->
-                // The switch covers the launch it came with; a link that arrives later still asks.
-                launchOptions.skipDeepLinkConfirmation = false
-                handleIntent(intent)
+        // Listen for new intents (e.g. deep links, NFC) without overriding onNewIntent
+        addOnNewIntentListener { intent ->
+            // The switch covers the launch it came with; a link that arrives later still asks.
+            launchOptions.skipDeepLinkConfirmation = false
+            handleIntent(intent)
+        }
+
+        // A recreated activity gets its launch intent back; acting on it again would re-import or re-open it.
+        if (savedInstanceState == null) handleIntent(intent)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (!isSupportedDevice) return
+        MeshService.startService(this, ServiceStartTrigger.UserInterface)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!isSupportedDevice) return
+        // Belt-and-suspenders for the Android 12+ attach-intent quirk: if the activity is
+        // resumed while a USB device is already attached (e.g. process restart, returning
+        // from another app), the manifest-declared attach intent may have already fired
+        // before UsbRepository was constructed. Re-poll deviceList here so the UI reflects
+        // reality without requiring the user to physically replug.
+        usbRepository.refreshState()
+        // Foreground-only, throttled check for a wide (>200 kHz) LoRa channel — see UIViewModel.
+        model.checkNarrowBandWarningThrottled()
+        // Foreground-only check for entering the Świętokrzyskie region on a wide LoRa channel — see UIViewModel.
+        model.checkRegionWarningThrottled()
+        // Keeps re-checking the region every few minutes while in the foreground, in case the app is left open
+        // across an actual border crossing without ever triggering another onResume.
+        model.startPeriodicRegionCheck()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        model.stopPeriodicRegionCheck()
+    }
+
+    @Suppress("LongMethod")
+    @Composable
+    private fun AppCompositionLocals(content: @Composable () -> Unit) {
+        val eventEdition by model.eventEdition.collectAsStateWithLifecycle()
+        val eventThemeEnabled by model.eventThemeEnabled.collectAsStateWithLifecycle()
+        val eventFontResolver = remember { accessors.eventFontResolver }
+        // Resolve the ambient event theme once per edition: an accent wash and brand palette (any flavor) and/or
+        // downloadable fonts (Google flavor only). Applied app-wide only while on event firmware and not opted out.
+        val eventAccent = eventEdition?.accentColorOrNull()
+        val eventHighlight = eventEdition?.brandHighlightOrNull()
+        val eventPalette = remember(eventEdition) { eventEdition?.brandPalette().orEmpty() }
+        val resolvedEventFonts =
+            remember(eventEdition, eventFontResolver) { eventFontResolver.resolve(eventEdition?.theme?.fonts) }
+        val uiScale by model.uiScale.collectAsStateWithLifecycle()
+        // The phone's own default density (before "display size" was enlarged), so 100% looks the same everywhere.
+        val stableDensity =
+            android.util.DisplayMetrics.DENSITY_DEVICE_STABLE.toFloat() / android.util.DisplayMetrics.DENSITY_DEFAULT
+        val scaledDensity = rememberScaledDensity(percent = uiScale, baseDensity = stableDensity)
+        CompositionLocalProvider(
+            LocalDensity provides scaledDensity,
+            LocalEventBranding provides eventEdition,
+            LocalEventTheme provides
+                if (eventThemeEnabled && eventEdition != null) {
+                    EventTheme(
+                        accent = eventAccent,
+                        highlight = eventHighlight,
+                        palette = eventPalette,
+                        fonts = resolvedEventFonts,
+                    )
+                } else {
+                    null
+                },
+            LocalEventThemeToggle provides
+                EventThemeToggle(enabled = eventThemeEnabled, onChange = model::setEventThemeEnabled),
+            LocalBarcodeScannerProvider provides { onResult -> rememberBarcodeScanner(onResult) },
+            LocalNfcScannerProvider provides { onResult, onDisabled -> NfcScannerEffect(onResult, onDisabled) },
+            LocalNfcWriterProvider provides { url, onResult, onDisabled -> NfcWriterEffect(url, onResult, onDisabled) },
+            LocalBarcodeScannerSupported provides true,
+            LocalTerminateApplication provides ::terminateApplication,
+            LocalWipeApplicationData provides ::wipeApplicationData,
+            // Was a constant true, so the NFC affordance appeared on phones with no NFC radio and
+            // failed when used. uses-feature declares nfc as not required, so such devices do install.
+            LocalNfcScannerSupported provides packageManager.hasSystemFeature(PackageManager.FEATURE_NFC),
+            // Arm card emulation only while the app is actually in the foreground. A share dialog left open behind a
+            // home-press stays composed, and a channel URL carries the channel PSK. This reads the activity's own
+            // lifecycle, not LocalLifecycleOwner: the effect is composed inside a Dialog, whose own lifecycle stays
+            // RESUMED when the activity is backgrounded.
+            LocalNfcEmulatorProvider provides
+                { url ->
+                    val lifecycleState by lifecycle.currentStateAsState()
+                    if (lifecycleState.isAtLeast(Lifecycle.State.RESUMED)) NfcEmulatorEffect(url)
+                },
+            LocalNfcEmulationSupported provides
+                packageManager.hasSystemFeature(PackageManager.FEATURE_NFC_HOST_CARD_EMULATION),
+            LocalAnalyticsIntroProvider provides { AnalyticsIntro() },
+            LocalMapViewProvider provides getMapViewProvider(),
+            LocalHorizonPickMapProvider provides getHorizonPickMap(),
+            LocalPlannerAvailable provides true,
+            LocalDeviceModelArViewer provides deviceModelArViewer,
+            LocalInlineMapProvider provides { node, modifier -> InlineMap(node, modifier) },
+            LocalNodeTrackMapProvider provides
+                { destNum, positions, modifier, selectedPositionTime, onPositionSelected, showAttribution ->
+                    org.meshtastic.app.map.node.NodeTrackMap(
+                        destNum,
+                        positions,
+                        modifier,
+                        selectedPositionTime,
+                        onPositionSelected,
+                        showAttribution,
+                    )
+                },
+            LocalNeighborMapProvider provides
+                { centerNum, neighbors, nodeLookup, modifier ->
+                    org.meshtastic.app.map.node.NeighborMap(centerNum, neighbors, nodeLookup, modifier)
+                },
+            LocalTracerouteMapOverlayInsetsProvider provides getTracerouteMapOverlayInsets(),
+            LocalTracerouteMapProvider provides
+                { overlay, nodePositions, onMappableCountChanged, modifier ->
+                    org.meshtastic.app.map.traceroute.TracerouteMap(
+                        tracerouteOverlay = overlay,
+                        tracerouteNodePositions = nodePositions,
+                        onMappableCountChange = onMappableCountChanged,
+                        modifier = modifier,
+                    )
+                },
+            LocalDiscoveryMapProvider provides
+                { userLat, userLon, nodes, modifier ->
+                    org.meshtastic.app.map.discovery.DiscoveryMap(userLat, userLon, nodes, modifier)
+                },
+            LocalMapMainScreenProvider provides
+                { onClickNodeChip, navigateToNodeDetails, waypointId, plannerNodeNum, focusNodeNum, onOpenMeshHud ->
+                    MapScreen(
+                        onClickNodeChip = onClickNodeChip,
+                        navigateToNodeDetails = navigateToNodeDetails,
+                        waypointId = waypointId,
+                        plannerNodeNum = plannerNodeNum,
+                        focusNodeNum = focusNodeNum,
+                        onOpenMeshHud = onOpenMeshHud.takeIf { rememberMeshHudSupported() },
+                    )
+                },
+            content = content,
+        )
+    }
+
+    /**
+     * "Force stop" from inside the app: stops the mesh service (which disconnects the radio and drops its notification)
+     * and then kills the whole process, so nothing keeps reconnecting to a device that is switched off. The kill is
+     * posted a moment later to give the service time to be stopped first.
+     */
+    @Suppress("NestedBlockDepth")
+    private fun terminateApplication() {
+        stopService(MeshService.createIntent(this))
+        finishAndRemoveTask()
+        Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, TERMINATE_DELAY_MS)
+    }
+
+    /** Erases all app data (the system also ends the process); falls back to a plain close if the system refuses. */
+    private fun wipeApplicationData() {
+        stopService(MeshService.createIntent(this))
+        val cleared = (getSystemService(ACTIVITY_SERVICE) as ActivityManager).clearApplicationUserData()
+        if (!cleared) terminateApplication()
+    }
+
+    private fun handleIntent(intent: Intent) {
+        val appLinkAction = intent.action
+        val appLinkData: Uri? = intent.data
+
+        when (appLinkAction) {
+            Intent.ACTION_VIEW -> handleViewIntent(appLinkData)
+
+            NfcAdapter.ACTION_NDEF_DISCOVERED -> {
+                val rawMessages =
+                    IntentCompat.getParcelableArrayExtra(
+                        intent,
+                        NfcAdapter.EXTRA_NDEF_MESSAGES,
+                        NdefMessage::class.java,
+                    )
+                // Android matched the intent filter on the first record only, so a later record on the same tag must
+                // not be routed too.
+                val firstUri = rawMessages?.firstOrNull()?.let { it as NdefMessage }?.records?.firstOrNull()?.toUri()
+                (appLinkData ?: firstUri)?.let { handleMeshtasticUri(it) }
             }
 
-            // A recreated activity gets its launch intent back; acting on it again would re-import or re-open it.
-            if (savedInstanceState == null) handleIntent(intent)
-        }
+            UsbManager.ACTION_USB_DEVICE_ATTACHED -> {
+                Logger.d { "USB device attached" }
+                // Android 12+ delivers ACTION_USB_DEVICE_ATTACHED only to manifest-declared
+                // receivers, so the runtime-registered UsbBroadcastReceiver inside UsbRepository
+                // never sees this event. Forward it explicitly so the serialDevices StateFlow
+                // refreshes and the device shows up in the Connect → Serial tab.
+                usbRepository.refreshState()
+                showConnectionsPageIfNoDeviceSelected()
+            }
 
-        override fun onStart() {
-            super.onStart()
-            if (!isSupportedDevice) return
-            MeshService.startService(this, ServiceStartTrigger.UserInterface)
-        }
+            Intent.ACTION_MAIN -> {}
 
-        override fun onResume() {
-            super.onResume()
-            if (!isSupportedDevice) return
-            // Belt-and-suspenders for the Android 12+ attach-intent quirk: if the activity is
-            // resumed while a USB device is already attached (e.g. process restart, returning
-            // from another app), the manifest-declared attach intent may have already fired
-            // before UsbRepository was constructed. Re-poll deviceList here so the UI reflects
-            // reality without requiring the user to physically replug.
-            usbRepository.refreshState()
-            // Foreground-only, throttled check for a wide (>200 kHz) LoRa channel — see UIViewModel.
-            model.checkNarrowBandWarningThrottled()
-            // Foreground-only check for entering the Świętokrzyskie region on a wide LoRa channel — see UIViewModel.
-            model.checkRegionWarningThrottled()
-            // Keeps re-checking the region every few minutes while in the foreground, in case the app is left open
-            // across an actual border crossing without ever triggering another onResume.
-            model.startPeriodicRegionCheck()
-        }
+            Intent.ACTION_SEND -> handleSendIntent(intent)
 
-        override fun onPause() {
-            super.onPause()
-            model.stopPeriodicRegionCheck()
-        }
-
-        @Suppress("LongMethod")
-        @Composable
-        private fun AppCompositionLocals(content: @Composable () -> Unit) {
-            val eventEdition by model.eventEdition.collectAsStateWithLifecycle()
-            val eventThemeEnabled by model.eventThemeEnabled.collectAsStateWithLifecycle()
-            val eventFontResolver = remember { accessors.eventFontResolver }
-            // Resolve the ambient event theme once per edition: an accent wash and brand palette (any flavor) and/or
-            // downloadable fonts (Google flavor only). Applied app-wide only while on event firmware and not opted out.
-            val eventAccent = eventEdition?.accentColorOrNull()
-            val eventHighlight = eventEdition?.brandHighlightOrNull()
-            val eventPalette = remember(eventEdition) { eventEdition?.brandPalette().orEmpty() }
-            val resolvedEventFonts =
-                remember(eventEdition, eventFontResolver) { eventFontResolver.resolve(eventEdition?.theme?.fonts) }
-            val uiScale by model.uiScale.collectAsStateWithLifecycle()
-            // The phone's own default density (before "display size" was enlarged), so 100% looks the same everywhere.
-            val stableDensity =
-                android.util.DisplayMetrics.DENSITY_DEVICE_STABLE.toFloat() / android.util.DisplayMetrics.DENSITY_DEFAULT
-            val scaledDensity = rememberScaledDensity(percent = uiScale, baseDensity = stableDensity)
-            CompositionLocalProvider(
-                LocalDensity provides scaledDensity,
-                LocalEventBranding provides eventEdition,
-                LocalEventTheme provides
-                    if (eventThemeEnabled && eventEdition != null) {
-                        EventTheme(
-                            accent = eventAccent,
-                            highlight = eventHighlight,
-                            palette = eventPalette,
-                            fonts = resolvedEventFonts,
-                        )
-                    } else {
-                        null
-                    },
-                LocalEventThemeToggle provides
-                    EventThemeToggle(enabled = eventThemeEnabled, onChange = model::setEventThemeEnabled),
-                LocalBarcodeScannerProvider provides { onResult -> rememberBarcodeScanner(onResult) },
-                LocalNfcScannerProvider provides { onResult, onDisabled -> NfcScannerEffect(onResult, onDisabled) },
-                LocalNfcWriterProvider provides { url, onResult, onDisabled -> NfcWriterEffect(url, onResult, onDisabled) },
-                LocalBarcodeScannerSupported provides true,
-                LocalTerminateApplication provides ::terminateApplication,
-                LocalWipeApplicationData provides ::wipeApplicationData,
-                // Was a constant true, so the NFC affordance appeared on phones with no NFC radio and
-                // failed when used. uses-feature declares nfc as not required, so such devices do install.
-                LocalNfcScannerSupported provides packageManager.hasSystemFeature(PackageManager.FEATURE_NFC),
-                // Arm card emulation only while the app is actually in the foreground. A share dialog left open behind a
-                // home-press stays composed, and a channel URL carries the channel PSK. This reads the activity's own
-                // lifecycle, not LocalLifecycleOwner: the effect is composed inside a Dialog, whose own lifecycle stays
-                // RESUMED when the activity is backgrounded.
-                LocalNfcEmulatorProvider provides
-                    { url ->
-                        val lifecycleState by lifecycle.currentStateAsState()
-                        if (lifecycleState.isAtLeast(Lifecycle.State.RESUMED)) NfcEmulatorEffect(url)
-                    },
-                LocalNfcEmulationSupported provides
-                    packageManager.hasSystemFeature(PackageManager.FEATURE_NFC_HOST_CARD_EMULATION),
-                LocalAnalyticsIntroProvider provides { AnalyticsIntro() },
-                LocalMapViewProvider provides getMapViewProvider(),
-                LocalHorizonPickMapProvider provides getHorizonPickMap(),
-                LocalPlannerAvailable provides true,
-                LocalDeviceModelArViewer provides deviceModelArViewer,
-                LocalInlineMapProvider provides { node, modifier -> InlineMap(node, modifier) },
-                LocalNodeTrackMapProvider provides
-                    { destNum, positions, modifier, selectedPositionTime, onPositionSelected, showAttribution ->
-                        org.meshtastic.app.map.node.NodeTrackMap(
-                            destNum,
-                            positions,
-                            modifier,
-                            selectedPositionTime,
-                            onPositionSelected,
-                            showAttribution,
-                        )
-                    },
-                LocalNeighborMapProvider provides
-                    { centerNum, neighbors, nodeLookup, modifier ->
-                        org.meshtastic.app.map.node.NeighborMap(centerNum, neighbors, nodeLookup, modifier)
-                    },
-                LocalTracerouteMapOverlayInsetsProvider provides getTracerouteMapOverlayInsets(),
-                LocalTracerouteMapProvider provides
-                    { overlay, nodePositions, onMappableCountChanged, modifier ->
-                        org.meshtastic.app.map.traceroute.TracerouteMap(
-                            tracerouteOverlay = overlay,
-                            tracerouteNodePositions = nodePositions,
-                            onMappableCountChange = onMappableCountChanged,
-                            modifier = modifier,
-                        )
-                    },
-                LocalDiscoveryMapProvider provides
-                    { userLat, userLon, nodes, modifier ->
-                        org.meshtastic.app.map.discovery.DiscoveryMap(userLat, userLon, nodes, modifier)
-                    },
-                LocalMapMainScreenProvider provides
-                    { onClickNodeChip, navigateToNodeDetails, waypointId, plannerNodeNum, focusNodeNum, onOpenMeshHud ->
-                        val viewModel = metroViewModel<SharedMapViewModel>()
-                        MapScreen(
-                            onClickNodeChip = onClickNodeChip,
-                            navigateToNodeDetails = navigateToNodeDetails,
-                            waypointId = waypointId,
-                            plannerNodeNum = plannerNodeNum,
-                            focusNodeNum = focusNodeNum,
-                            onOpenMeshHud = onOpenMeshHud.takeIf { rememberMeshHudSupported() },
-                        )
-                    },
-                content = content,
-            )
-        }
-
-        /**
-         * "Force stop" from inside the app: stops the mesh service (which disconnects the radio and drops its notification)
-         * and then kills the whole process, so nothing keeps reconnecting to a device that is switched off. The kill is
-         * posted a moment later to give the service time to be stopped first.
-         */
-        @Suppress("NestedBlockDepth")
-        private fun terminateApplication() {
-            stopService(MeshService.createIntent(this))
-            finishAndRemoveTask()
-            Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, TERMINATE_DELAY_MS)
-        }
-
-        /** Erases all app data (the system also ends the process); falls back to a plain close if the system refuses. */
-        private fun wipeApplicationData() {
-            stopService(MeshService.createIntent(this))
-            val cleared = (getSystemService(ACTIVITY_SERVICE) as ActivityManager).clearApplicationUserData()
-            if (!cleared) terminateApplication()
-        }
-
-        private fun handleIntent(intent: Intent) {
-            val appLinkAction = intent.action
-            val appLinkData: Uri? = intent.data
-
-            when (appLinkAction) {
-                Intent.ACTION_VIEW -> handleViewIntent(appLinkData)
-
-                NfcAdapter.ACTION_NDEF_DISCOVERED -> {
-                    val rawMessages =
-                        IntentCompat.getParcelableArrayExtra(
-                            intent,
-                            NfcAdapter.EXTRA_NDEF_MESSAGES,
-                            NdefMessage::class.java,
-                        )
-                    // Android matched the intent filter on the first record only, so a later record on the same tag must
-                    // not be routed too.
-                    val firstUri = rawMessages?.firstOrNull()?.let { it as NdefMessage }?.records?.firstOrNull()?.toUri()
-                    (appLinkData ?: firstUri)?.let { handleMeshtasticUri(it) }
-                }
-
-                UsbManager.ACTION_USB_DEVICE_ATTACHED -> {
-                    Logger.d { "USB device attached" }
-                    // Android 12+ delivers ACTION_USB_DEVICE_ATTACHED only to manifest-declared
-                    // receivers, so the runtime-registered UsbBroadcastReceiver inside UsbRepository
-                    // never sees this event. Forward it explicitly so the serialDevices StateFlow
-                    // refreshes and the device shows up in the Connect → Serial tab.
-                    usbRepository.refreshState()
-                    showConnectionsPageIfNoDeviceSelected()
-                }
-
-                Intent.ACTION_MAIN -> {}
-
-                Intent.ACTION_SEND -> handleSendIntent(intent)
-
-                else -> {
-                    Logger.w { "Unexpected action $appLinkAction" }
-                }
+            else -> {
+                Logger.w { "Unexpected action $appLinkAction" }
             }
         }
+    }
 
-        private fun handleViewIntent(uri: Uri?) {
-            when {
-                uri == null -> {}
+    private fun handleViewIntent(uri: Uri?) {
+        when {
+            uri == null -> {}
 
-                // A file handed to us via "Open in Meshtastic" (Files, Share Sheet, drag-and-drop) rather than a
-                // meshtastic:// / https deep link — import it as a map overlay.
-                uri.scheme == "content" || uri.scheme == "file" -> importMapFile(uri)
+            // A file handed to us via "Open in Meshtastic" (Files, Share Sheet, drag-and-drop) rather than a
+            // meshtastic:// / https deep link — import it as a map overlay.
+            uri.scheme == "content" || uri.scheme == "file" -> importMapFile(uri)
 
-                else -> handleMeshtasticUri(uri)
-            }
+            else -> handleMeshtasticUri(uri)
         }
+    }
 
-        private fun handleSendIntent(intent: Intent) {
-            val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
-            val text = intent.getStringExtra(Intent.EXTRA_TEXT)
-            when {
-                stream != null -> importMapFile(stream)
+    private fun handleSendIntent(intent: Intent) {
+        val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+        val text = intent.getStringExtra(Intent.EXTRA_TEXT)
+        when {
+            stream != null -> importMapFile(stream)
 
-                // shared .geojson/.kml file (e.g. from an external planner)
-                text != null -> sharedChannelUrl(text)?.let(::handleMeshtasticUri) ?: createShareIntent(text).send()
-            }
+            // shared .geojson/.kml file (e.g. from an external planner)
+            text != null -> sharedChannelUrl(text)?.let(::handleMeshtasticUri) ?: createShareIntent(text).send()
         }
+    }
 
-        private fun handleMeshtasticUri(uri: Uri) {
-            Logger.d { "Handling Meshtastic URI: $uri" }
+    private fun handleMeshtasticUri(uri: Uri) {
+        Logger.d { "Handling Meshtastic URI: $uri" }
 
-            model.handleDeepLink(uri.toKmpUri()) { lifecycleScope.launch { showToast(Res.string.channel_invalid) } }
-        }
+        model.handleDeepLink(uri.toKmpUri()) { lifecycleScope.launch { showToast(Res.string.channel_invalid) } }
+    }
 
-        /**
-         * Import a map file received via an OS "Open in / Send to Meshtastic" intent — an external planner's "Send to App"
-         * share among them — then bring the Map tab forward so the overlay is visible.
-         *
-         * Handed to the layer store directly rather than through a one-slot bus for the map to drain. The store is common
-         * code now, so both flavours import a shared file; the bus only ever reached the Google map, which meant the same
-         * share silently did nothing on F-Droid. The file is read here, in this activity's scope, because the read grant on
-         * [uri] lives only as long as the activity; the Map tab opens once the read succeeds.
-         */
-        private fun importMapFile(uri: Uri) {
-            Logger.d { "Importing shared map file: $uri" }
-            lifecycleScope.launch {
-                when (val load = withContext(dispatchers.io) { contentResolver.loadSharedMapFile(uri) }) {
-                    is SharedMapFileLoad.Refused -> {
-                        Logger.w { "Refusing shared map file: ${load.reason}" }
-                        when (load.reason) {
-                            SharedMapFileRejection.UNSUPPORTED_TYPE -> showToast(Res.string.map_layer_formats)
+    /**
+     * Import a map file received via an OS "Open in / Send to Meshtastic" intent — an external planner's "Send to App"
+     * share among them — then bring the Map tab forward so the overlay is visible.
+     *
+     * Handed to the layer store directly rather than through a one-slot bus for the map to drain. The store is common
+     * code now, so both flavours import a shared file; the bus only ever reached the Google map, which meant the same
+     * share silently did nothing on F-Droid. The file is read here, in this activity's scope, because the read grant on
+     * [uri] lives only as long as the activity; the Map tab opens once the read succeeds.
+     */
+    private fun importMapFile(uri: Uri) {
+        Logger.d { "Importing shared map file: $uri" }
+        lifecycleScope.launch {
+            when (val load = withContext(dispatchers.io) { contentResolver.loadSharedMapFile(uri) }) {
+                is SharedMapFileLoad.Refused -> {
+                    Logger.w { "Refusing shared map file: ${load.reason}" }
+                    when (load.reason) {
+                        SharedMapFileRejection.UNSUPPORTED_TYPE -> showToast(Res.string.map_layer_formats)
 
-                            SharedMapFileRejection.TOO_LARGE ->
-                                showToast(Res.string.map_layer_too_large, MAX_SHARED_MAP_FILE_MB)
+                        SharedMapFileRejection.TOO_LARGE ->
+                            showToast(Res.string.map_layer_too_large, MAX_SHARED_MAP_FILE_MB)
 
-                            SharedMapFileRejection.NOT_CONTENT_URI,
-                            SharedMapFileRejection.UNREADABLE,
-                            -> showToast(Res.string.map_layer_open_failed)
-                        }
-                    }
-
-                    is SharedMapFileLoad.Loaded -> {
-                        mapLayersManager.addMapLayer(
-                            PickedMapFile(
-                                displayName = load.file.displayName,
-                                extensionOrMime = load.file.extensionOrMime,
-                                read = { load.bytes },
-                            ),
-                        )
-                        handleMeshtasticUri("$DEEP_LINK_BASE_URI/map".toUri())
+                        SharedMapFileRejection.NOT_CONTENT_URI,
+                        SharedMapFileRejection.UNREADABLE,
+                        -> showToast(Res.string.map_layer_open_failed)
                     }
                 }
+
+                is SharedMapFileLoad.Loaded -> {
+                    mapLayersManager.addMapLayer(
+                        PickedMapFile(
+                            displayName = load.file.displayName,
+                            extensionOrMime = load.file.extensionOrMime,
+                            read = { load.bytes },
+                        ),
+                    )
+                    handleMeshtasticUri("$DEEP_LINK_BASE_URI/map".toUri())
+                }
             }
         }
+    }
 
-        private fun createShareIntent(message: String): PendingIntent {
-            val startActivityIntent =
-                Intent(Intent.ACTION_VIEW, createShareMessageDeepLink(message), this, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
-                }
-
-            val resultPendingIntent: PendingIntent? =
-                TaskStackBuilder.create(this).run {
-                    addNextIntentWithParentStack(startActivityIntent)
-                    getPendingIntent(0, PendingIntent.FLAG_IMMUTABLE)
-                }
-            // Null only under FLAG_NO_CREATE, which is not passed.
-            return checkNotNull(resultPendingIntent) { "TaskStackBuilder returned no PendingIntent" }
-        }
-
-        private fun showConnectionsPageIfNoDeviceSelected() {
-            if (DeviceAddress.parse(model.currentDeviceAddressFlow.value) != null) return
-
-            handleMeshtasticUri("$DEEP_LINK_BASE_URI/connections".toUri())
-        }
-
-        private companion object {
-            const val EXTRA_SKIP_ONBOARDING = "skip_onboarding"
-            const val EXTRA_SKIP_CONNECT_CONFIRM = "skip_connect_confirm"
-
-            /** Time given to the stopped service before the process is killed. */
-            const val TERMINATE_DELAY_MS = 400L
-
-            /** The DUMP-guarded alias in the debug manifest. */
-            const val AUTOMATION_LAUNCHER = "org.meshtastic.app.AutomationLauncher"
-        }
+    private fun createShareIntent(message: String): PendingIntent {
+        val startActivityIntent =
+            Intent(Intent.ACTION_VIEW, createShareMessageDeepLink(message), this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
             }
-        }
+
+        val resultPendingIntent: PendingIntent? =
+            TaskStackBuilder.create(this).run {
+                addNextIntentWithParentStack(startActivityIntent)
+                getPendingIntent(0, PendingIntent.FLAG_IMMUTABLE)
+            }
+        // Null only under FLAG_NO_CREATE, which is not passed.
+        return checkNotNull(resultPendingIntent) { "TaskStackBuilder returned no PendingIntent" }
+    }
+
+    private fun showConnectionsPageIfNoDeviceSelected() {
+        if (DeviceAddress.parse(model.currentDeviceAddressFlow.value) != null) return
+
+        handleMeshtasticUri("$DEEP_LINK_BASE_URI/connections".toUri())
+    }
+
+    private companion object {
+        const val EXTRA_SKIP_ONBOARDING = "skip_onboarding"
+        const val EXTRA_SKIP_CONNECT_CONFIRM = "skip_connect_confirm"
+
+        /** Time given to the stopped service before the process is killed. */
+        const val TERMINATE_DELAY_MS = 400L
+
+        /** The DUMP-guarded alias in the debug manifest. */
+        const val AUTOMATION_LAUNCHER = "org.meshtastic.app.AutomationLauncher"
+    }
+}
 
 /**
  * Shared text that is a channel link, and nothing else, goes to the channel import like a tapped link; any other text,
