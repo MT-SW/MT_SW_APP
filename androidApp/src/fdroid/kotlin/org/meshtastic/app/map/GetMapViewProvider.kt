@@ -34,7 +34,9 @@ import org.meshtastic.feature.map.survey.SignalSurveySection
 
 fun getMapViewProvider(): MapViewProvider = MapLibreMapViewProvider(
     customLayers = {
-        val layersManager: MapLayersManager = koinInject()
+        val layersManager: MapLayersManager = remember {
+            graphAccessor<AndroidAppFdroidAccessors>().mapLayersManager
+        }
         val layers by layersManager.mapLayers.collectAsStateWithLifecycle()
         // KML and KMZ are converted to GeoJSON on the way through; everything else MapLibre fetches directly.
         rememberRenderableLayers(layersManager, layers.filter { it.isVisible })

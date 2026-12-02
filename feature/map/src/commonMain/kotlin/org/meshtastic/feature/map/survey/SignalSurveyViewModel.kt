@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.model.SignalSurveySession
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.SignalSurveyBlocker
@@ -49,7 +48,8 @@ data class SignalSurveyUiState(
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class SignalSurveyViewModel(
     private val repository: SignalSurveyRepository,
     private val visibility: SignalSurveyVisibility,

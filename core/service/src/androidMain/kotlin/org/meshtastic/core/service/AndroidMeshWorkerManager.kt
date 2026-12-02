@@ -24,7 +24,9 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
-import org.koin.core.annotation.Single
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.repository.MeshWorkerManager
 import org.meshtastic.core.repository.PersistedPacketId
 import org.meshtastic.core.service.worker.AppUpdateWorker
@@ -34,7 +36,8 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.toJavaDuration
 
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class AndroidMeshWorkerManager(private val workManager: WorkManager) : MeshWorkerManager {
     override fun enqueueSendMessage(persistedId: PersistedPacketId) {
         val workRequest =

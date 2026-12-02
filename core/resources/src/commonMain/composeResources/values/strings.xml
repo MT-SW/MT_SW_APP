@@ -1329,7 +1329,6 @@
     <string name="debug_filter_add">Add filter</string>
     <string name="debug_filter_add_custom">Add custom filter</string>
     <string name="debug_filter_clear">Clear all filters</string>
-    <string name="debug_filter_included">Filter included</string>
     <string name="debug_filter_preset_title">Preset Filters</string>
     <string name="debug_filters">Filters</string>
     <string name="debug_info_body">Packets\nEvery packet the radio passed to the app. Use the gear to filter and the bin to delete the list.\n\nApp logs\nMessages written by this app itself. Useful when something in the app does not work.\n\nDevice logs\nThe text the radio prints on its serial port. Turn on "Debug Logs" in the device security settings first. Over Bluetooth this works with any firmware; over Wi-Fi and USB only with MT_SW firmware.</string>
@@ -1494,7 +1493,6 @@
     <string name="discovery_session_detail">Session Detail</string>
     <string name="discovery_shifting_to">Shifting to %1$s</string>
     <string name="discovery_start_scan">Start Scan</string>
-    <string name="discovery_start_scan_disabled">Start scan button disabled. %1$s</string>
     <string name="discovery_start_scan_reason_24ghz_unsupported">radio hardware does not support 2.4 GHz</string>
     <string name="discovery_start_scan_reason_no_presets">no presets selected</string>
     <string name="discovery_start_scan_reason_not_connected">device not connected</string>
@@ -1517,7 +1515,6 @@
     <string name="discovery_stat_preset_results">Preset Results</string>
     <string name="discovery_stat_presets_scanned">Presets scanned</string>
     <string name="discovery_stat_rf_health">RF Health</string>
-    <string name="discovery_stat_selected">Selected</string>
     <string name="discovery_stat_sensor_pkts">Sensor pkts</string>
     <string name="discovery_stat_session_overview">Session Overview</string>
     <string name="discovery_stat_status">Status</string>
@@ -1526,7 +1523,6 @@
     <string name="discovery_stat_total_messages">Total messages</string>
     <string name="discovery_stat_total_unique_nodes">Total unique nodes</string>
     <string name="discovery_stat_unique_nodes">Unique nodes</string>
-    <string name="discovery_stat_unselected">Not selected</string>
     <string name="discovery_stop_scan">Stop Scan</string>
     <string name="discovery_summary_not_available">AI analysis not available</string>
     <string name="discovery_time_remaining">%1$s remaining</string>
@@ -3969,7 +3965,6 @@
     <string name="select">Select</string>
     <string name="select_all">Select all</string>
     <string name="selected">Selected</string>
-    <string name="selected_map_type">Selected Map Type</string>
     <string name="send">Send</string>
     <!-- SERIAL -->
     <string name="serial">Serial</string>

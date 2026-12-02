@@ -38,7 +38,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.data.datasource.SignalSurveyLocalDataSource
@@ -62,7 +61,8 @@ import org.meshtastic.sdk.ConnectionState
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 
-@Single(binds = [SignalSurveyRepository::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class SignalSurveyRepositoryImpl(
     private val serviceRepository: ServiceRepository,
     private val phoneLocationProvider: PhoneLocationProvider,

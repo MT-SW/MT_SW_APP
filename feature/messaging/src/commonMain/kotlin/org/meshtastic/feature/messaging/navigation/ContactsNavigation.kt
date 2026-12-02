@@ -23,9 +23,10 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import org.koin.compose.viewmodel.koinViewModel
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.navigation.ContactsRoute
 import org.meshtastic.core.navigation.NodesRoute
@@ -46,7 +47,7 @@ fun EntryProviderScope<NavKey>.contactsGraph(
     backStack: NavBackStack<NavKey>,
     scrollToTopEvents: Flow<ScrollToTopEvent> = MutableSharedFlow(),
     // Routed through the app-shell UIViewModel so pending imports land on the same instance
-    // observed by SharedDialogs. The entry must NOT resolve its own UIViewModel via koinViewModel()
+    // observed by SharedDialogs. The entry must NOT resolve its own UIViewModel via metroViewModel()
     // because rememberViewModelStoreNavEntryDecorator gives each NavKey its own ViewModelStore,
     // which would split the producer and consumer of requestChannelSet / sharedContactRequested.
     // Mandatory: a no-op default can silently recreate the ownership regression by hiding a
@@ -64,7 +65,7 @@ fun EntryProviderScope<NavKey>.contactsGraph(
     entry<ContactsRoute.Messages>(metadata = { MeshtasticPanes.detail() }) { args ->
         val contactKey = args.contactKey
         val messageViewModel: org.meshtastic.feature.messaging.MessageViewModel =
-            koinViewModel(key = "messages-$contactKey")
+            assistedMetroViewModel(key = "messages-$contactKey")
         messageViewModel.setContactKey(contactKey)
 
         org.meshtastic.feature.messaging.MessageScreen(
@@ -81,7 +82,7 @@ fun EntryProviderScope<NavKey>.contactsGraph(
 
     entry<ContactsRoute.Share>(metadata = { MeshtasticPanes.extra() }) { args ->
         val message = args.message
-        val viewModel = koinViewModel<ContactsViewModel>()
+        val viewModel = assistedMetroViewModel<ContactsViewModel>()
         ShareScreen(
             viewModel = viewModel,
             onConfirm = { contactKey -> backStack.replaceLast(ContactsRoute.Messages(contactKey, message)) },

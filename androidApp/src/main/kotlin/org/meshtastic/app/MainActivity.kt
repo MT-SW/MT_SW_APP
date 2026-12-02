@@ -33,6 +33,7 @@ import android.os.Looper
 import android.os.Process
 import androidx.activity.compose.ReportDrawnWhen
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -46,17 +47,17 @@ import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.lifecycleScope
 import co.touchlab.kermit.Logger
 import com.eygraber.uri.toKmpUri
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.viewModel
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
+import org.meshtastic.app.di.AndroidAppGraph
+import org.meshtastic.app.di.AndroidAppMainAccessors
 import org.meshtastic.app.intro.AnalyticsIntro
 import org.meshtastic.app.map.getHorizonPickMap
 import org.meshtastic.app.map.getMapViewProvider
@@ -69,11 +70,9 @@ import org.meshtastic.core.barcode.rememberBarcodeScanner
 import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.model.util.toChannelSet
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
-import org.meshtastic.core.network.repository.UsbRepository
 import org.meshtastic.core.nfc.NfcEmulatorEffect
 import org.meshtastic.core.nfc.NfcScannerEffect
 import org.meshtastic.core.nfc.NfcWriterEffect
@@ -91,7 +90,6 @@ import org.meshtastic.core.ui.component.NarrowBandWarningDialog
 import org.meshtastic.core.ui.component.RegionWarningDialog
 import org.meshtastic.core.ui.component.logFolderMissing
 import org.meshtastic.core.ui.theme.AppTheme
-import org.meshtastic.core.ui.theme.EventFontResolver
 import org.meshtastic.core.ui.theme.EventTheme
 import org.meshtastic.core.ui.theme.EventThemeToggle
 import org.meshtastic.core.ui.theme.LocalEventTheme
@@ -135,19 +133,31 @@ import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.feature.intro.AppIntroductionScreen
 import org.meshtastic.feature.intro.IntroViewModel
 import org.meshtastic.feature.map.MapScreen
-import org.meshtastic.feature.map.SharedMapViewModel
-import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.feature.map.layers.PickedMapFile
 
 class MainActivity : AppCompatActivity() {
-    private val model: UIViewModel by viewModel()
+    override val defaultViewModelProviderFactory: ViewModelProvider.Factory
+        get() =
+            if (isSupportedDevice) {
+                graph.metroViewModelFactory
+            } else {
+                super.defaultViewModelProviderFactory
+            }
 
-    private val usbRepository: UsbRepository by inject()
-    private val mapLayersManager: MapLayersManager by inject()
-    private val launchOptions: LaunchOptions by inject()
-    private val dispatchers: CoroutineDispatchers by inject()
+    private val model: UIViewModel by viewModels()
 
-    /** Koin never started when this is false, so nothing that injects may run. */
+    private val graph: AndroidAppGraph
+        get() = checkNotNull((application as MeshUtilApplication).graph) { "The app graph is not created" }
+
+    private val accessors: AndroidAppMainAccessors
+        get() = graph
+
+    private val usbRepository by lazy { accessors.usbRepository }
+    private val mapLayersManager by lazy { accessors.mapLayersManager }
+    private val launchOptions by lazy { accessors.launchOptions }
+    private val dispatchers by lazy { accessors.coroutineDispatchers }
+
+    /** The graph is never created when this is false, so nothing that reads it may run. */
     private val isSupportedDevice: Boolean
         get() = (application as? MeshUtilApplication)?.isSupportedDevice != false
 
@@ -191,13 +201,9 @@ class MainActivity : AppCompatActivity() {
                     else -> isVividDark(theme) || (!isVividLight(theme) && isSystemInDarkTheme())
                 }
 
-            // Update system bar style when theme changes
-            androidx.compose.runtime.SideEffect {
-                WindowCompat.getInsetsController(window, window.decorView).apply {
-                    isAppearanceLightStatusBars = !dark
-                    isAppearanceLightNavigationBars = !dark
-                }
-            }
+                AppCompositionLocals {
+                    AppTheme(dynamicColor = dynamic, darkTheme = dark) {
+                        val appIntroCompleted by model.appIntroCompleted.collectAsStateWithLifecycle()
 
             AppCompositionLocals {
                 AppTheme(
@@ -285,7 +291,7 @@ class MainActivity : AppCompatActivity() {
     private fun AppCompositionLocals(content: @Composable () -> Unit) {
         val eventEdition by model.eventEdition.collectAsStateWithLifecycle()
         val eventThemeEnabled by model.eventThemeEnabled.collectAsStateWithLifecycle()
-        val eventFontResolver = koinInject<EventFontResolver>()
+        val eventFontResolver = remember { accessors.eventFontResolver }
         // Resolve the ambient event theme once per edition: an accent wash and brand palette (any flavor) and/or
         // downloadable fonts (Google flavor only). Applied app-wide only while on event firmware and not opted out.
         val eventAccent = eventEdition?.accentColorOrNull()
@@ -373,7 +379,6 @@ class MainActivity : AppCompatActivity() {
                 { onClickNodeChip, navigateToNodeDetails, waypointId, plannerNodeNum, focusNodeNum, onOpenMeshHud ->
                     val viewModel = koinViewModel<SharedMapViewModel>()
                     MapScreen(
-                        viewModel = viewModel,
                         onClickNodeChip = onClickNodeChip,
                         navigateToNodeDetails = navigateToNodeDetails,
                         waypointId = waypointId,

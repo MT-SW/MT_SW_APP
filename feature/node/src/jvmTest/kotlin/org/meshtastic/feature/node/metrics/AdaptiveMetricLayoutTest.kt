@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -123,6 +124,8 @@ class AdaptiveMetricLayoutTest {
 }
 
 private const val COLLAPSE_SAMPLE_MS = 100L
+private const val STACKED_SAMPLE_STEP_MS = 50L
+private const val STACKED_SAMPLES = 12
 
 private class ResizableWindowInfo(initial: IntSize) : WindowInfo {
     private val sizePx = mutableStateOf(initial)

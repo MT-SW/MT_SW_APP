@@ -86,7 +86,7 @@ private const val LINKS_MAX_HEIGHT_DP = 120
  * there are drawn on the map behind it, and a scrim would hide them.
  */
 @Composable
-fun SignalSurveyCellInfo(modifier: Modifier = Modifier, viewModel: SignalSurveyViewModel = koinViewModel()) {
+fun SignalSurveyCellInfo(modifier: Modifier = Modifier, viewModel: SignalSurveyViewModel = metroViewModel()) {
     val selected by viewModel.selectedCell.collectAsStateWithLifecycle()
     val links by viewModel.selectedLinks.collectAsStateWithLifecycle()
     val nodes by koinInject<NodeRepository>().nodeDBbyNum.collectAsStateWithLifecycle()

@@ -17,6 +17,9 @@
 package org.meshtastic.core.data.manager
 
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.Job
 import okio.ByteString.Companion.toByteString
@@ -67,7 +70,8 @@ import kotlin.uuid.Uuid
  * metrics the SDK does not track, notifications and the MeshLog audit rows.
  */
 @Suppress("LongParameterList", "TooManyFunctions")
-@Single
+@SingleIn(AppScope::class)
+@Inject
 class RadioSessionProjection(
     private val nodeManager: NodeManager,
     private val nodeRepository: NodeRepository,

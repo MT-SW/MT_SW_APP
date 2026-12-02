@@ -16,13 +16,7 @@
  */
 package org.meshtastic.feature.docs.ui
 
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -56,7 +50,7 @@ private const val PERCENT_MULTIPLIER = 100
 
 /**
  * Expressive Chirpy FAB that communicates model state through motion.
- * - **Available**: Gentle breathing pulse — alive and ready.
+ * - **Available**: A still FAB; nothing moves without an operation in progress.
  * - **Checking**: Spinning indeterminate ring with reduced opacity icon.
  * - **Downloading**: Determinate circular progress arc wrapping the FAB.
  * - **Unavailable**: Not rendered (caller should hide).
@@ -77,23 +71,7 @@ fun ChirpyFab(modelReadiness: ModelReadiness, onClick: () -> Unit, modifier: Mod
 
 @Composable
 private fun AvailableFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val infiniteTransition = rememberInfiniteTransition(label = "chirpyPulse")
-    val scale by
-        infiniteTransition.animateFloat(
-            initialValue = PULSE_SCALE_MIN,
-            targetValue = PULSE_SCALE_MAX,
-            animationSpec =
-            infiniteRepeatable(
-                animation = tween(durationMillis = PULSE_DURATION_MS, easing = EaseInOutCubic),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "pulseScale",
-        )
-
-    FloatingActionButton(
-        onClick = onClick,
-        modifier = modifier.scale(scale),
-    ) {
+    FloatingActionButton(onClick = onClick, modifier = modifier) {
         Image(
             painter = painterResource(CoreRes.drawable.img_chirpy),
             contentDescription = stringResource(CoreRes.string.chirpy_ready),

@@ -20,6 +20,7 @@ package org.meshtastic.feature.node.detail
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,7 +40,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.domain.usecase.session.EnsureRemoteAdminSessionUseCase
 import org.meshtastic.core.domain.usecase.session.EnsureSessionResult
 import org.meshtastic.core.domain.usecase.session.ObserveRemoteAdminSessionStatusUseCase
@@ -138,10 +138,10 @@ data class NodeDetailUiState(
  * ViewModel for the Node Details screen, coordinating data from the node database, mesh logs, and radio configuration.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-@KoinViewModel
+@AssistedInject
 @Suppress("LongParameterList")
 class NodeDetailViewModel(
-    savedStateHandle: SavedStateHandle,
+    @Assisted savedStateHandle: SavedStateHandle,
     private val nodeManagementActions: NodeManagementActions,
     private val nodeRequestActions: NodeRequestActions,
     private val queryController: QueryController,
@@ -156,6 +156,14 @@ class NodeDetailViewModel(
     private val remoteAdminKnown: RemoteAdminKnownPrefs,
     private val resolveUiText: suspend (UiText) -> String = { it.resolve() },
 ) : ViewModel() {
+    @AssistedFactory
+    @ViewModelAssistedFactoryKey(NodeDetailViewModel::class)
+    @ContributesIntoMap(AppScope::class)
+    fun interface Factory : ViewModelAssistedFactory {
+        override fun create(extras: CreationExtras): NodeDetailViewModel = create(extras.createSavedStateHandle())
+
+        fun create(savedStateHandle: SavedStateHandle): NodeDetailViewModel
+    }
 
     private val nodeIdFromRoute: Int? = savedStateHandle.get<Int>("destNum")
 

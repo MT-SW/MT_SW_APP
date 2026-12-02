@@ -28,7 +28,8 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.milliseconds
 
 /** Use case for cleaning up nodes from the database. */
-@Single
+@SingleIn(AppScope::class)
+@Inject
 open class CleanNodeDatabaseUseCase(
     private val nodeRepository: NodeRepository,
     private val radioController: RadioController,

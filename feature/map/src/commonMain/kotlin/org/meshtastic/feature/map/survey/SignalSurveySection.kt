@@ -107,7 +107,7 @@ private const val CSV_MIME_TYPE = "text/csv"
 
 /** The signal survey controls and session history, for a map's layers sheet. */
 @Composable
-fun SignalSurveySection(modifier: Modifier = Modifier, viewModel: SignalSurveyViewModel = koinViewModel()) {
+fun SignalSurveySection(modifier: Modifier = Modifier, viewModel: SignalSurveyViewModel = metroViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val playback: RoutePlayback = koinInject()
     var exportSessionId by rememberSaveable { mutableStateOf<Long?>(null) }

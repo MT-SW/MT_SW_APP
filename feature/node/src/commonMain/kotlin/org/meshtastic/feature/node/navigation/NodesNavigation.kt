@@ -22,12 +22,12 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
-import org.koin.compose.viewmodel.koinViewModel
-import org.koin.core.parameter.parametersOf
 import org.meshtastic.core.navigation.ContactsRoute
 import org.meshtastic.core.navigation.MapRoute
 import org.meshtastic.core.navigation.NetworkHealthRoute
@@ -148,7 +148,7 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
             viewModel = nodeDetailViewModel,
             compassViewModel = compassViewModel,
             openCompass = args.openCompass,
-            liveUpdateViewModel = koinViewModel(),
+            liveUpdateViewModel = metroViewModel(),
             navigateToMessages = { key -> backStack.add(ContactsRoute.Messages(key)) },
             onNavigate = { route -> backStack.navigateFromNodeDetail(route) },
             // The back arrow of the details closes all the statistics opened beside them at once (they show again
@@ -218,7 +218,8 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     // RemoteShell uses its own ViewModel and is wired up separately from the MetricsViewModel-based screens. No pane
     // metadata: a terminal wants the whole window, so it takes the single-pane fallback instead of the extra pane.
     entry<NodeDetailRoute.RemoteShell> { args ->
-        val remoteShellViewModel = koinViewModel<RemoteShellViewModel> { parametersOf(args.destNum) }
+        val remoteShellViewModel =
+            assistedMetroViewModel<RemoteShellViewModel, RemoteShellViewModel.Factory> { create(args.destNum) }
         RemoteShellScreen(
             viewModel = remoteShellViewModel,
             onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
@@ -309,7 +310,7 @@ private inline fun <reified R : Route> EntryProviderScope<NavKey>.addNodeDetailS
 ) {
     entry<R>(metadata = { MeshtasticPanes.extra() }) { args ->
         val destNum = getDestNum(args)
-        val metricsViewModel = koinViewModel<MetricsViewModel> { parametersOf(destNum) }
+        val metricsViewModel = assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(destNum) }
         metricsViewModel.setNodeId(destNum)
 
         routeInfo.screenComposable(metricsViewModel, dropUnlessResumed { backStack.removeLastOrNull() })

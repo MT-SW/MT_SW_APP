@@ -20,6 +20,7 @@ package org.meshtastic.feature.node.list
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -33,7 +34,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.common.util.TemperatureUnit
@@ -79,9 +79,9 @@ import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.Telemetry
 
 @Suppress("LongParameterList", "TooManyFunctions")
-@KoinViewModel
+@AssistedInject
 class NodeListViewModel(
-    private val savedStateHandle: SavedStateHandle,
+    @Assisted private val savedStateHandle: SavedStateHandle,
     private val nodeRepository: NodeRepository,
     private val radioConfigRepository: RadioConfigRepository,
     connectionStateProvider: ConnectionStateProvider,
@@ -98,6 +98,14 @@ class NodeListViewModel(
     private val nodePresenceUseCase: NodePresenceUseCase,
     localeUnitsProvider: LocaleUnitsProvider,
 ) : ViewModel() {
+    @AssistedFactory
+    @ViewModelAssistedFactoryKey(NodeListViewModel::class)
+    @ContributesIntoMap(AppScope::class)
+    fun interface Factory : ViewModelAssistedFactory {
+        override fun create(extras: CreationExtras): NodeListViewModel = create(extras.createSavedStateHandle())
+
+        fun create(savedStateHandle: SavedStateHandle): NodeListViewModel
+    }
 
     val ourNodeInfo: StateFlow<Node?> = nodeRepository.ourNodeInfo
 

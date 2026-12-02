@@ -26,7 +26,8 @@ import org.meshtastic.core.repository.PlatformAnalytics
  * F-Droid specific implementation of [PlatformAnalytics]. This provides no-op implementations for analytics and other
  * platform services.
  */
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class FdroidPlatformAnalytics : PlatformAnalytics {
     init {
         // For F-Droid builds we don't initialize external analytics services.

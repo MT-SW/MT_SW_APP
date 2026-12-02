@@ -16,12 +16,22 @@
  */
 package org.meshtastic.app.di
 
-import org.koin.plugin.module.dsl.koinApplication
-import org.meshtastic.feature.docs.translation.DocTranslationService
+import android.app.Application
+import androidx.test.core.app.ApplicationProvider
+import dev.zacsweers.metro.createGraphFactory
+import org.junit.runner.RunWith
+import org.meshtastic.feature.docs.di.FeatureDocsCommonAccessors
 import org.meshtastic.feature.docs.translation.NoOpDocTranslator
 import kotlin.test.Test
 import kotlin.test.assertIs
 
+/**
+ * Metro rejects a duplicate binding at compile time, so a core-level default can no longer silently take over a flavor
+ * binding. This pins which implementation the fdroid flavor contributes. Only the Fdroid no-ops are asserted: the
+ * Google flavor's MlKitMessageTranslator builds a RemoteModelManager in a field initializer.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class, sdk = [34])
 class FdroidBindingWinnerTest {
 
     @Test

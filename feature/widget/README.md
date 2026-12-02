@@ -34,8 +34,11 @@ The mesh service holds a reference to `AppWidgetUpdater` (defined in `:core:repo
 
 ```kotlin
 // Simplified — the real update wraps each call in a try/catch
-@Single
-class AndroidAppWidgetUpdater(
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
+class AndroidAppWidgetUpdater
+@Inject
+constructor(
     private val context: Context,
     meshStatusProvider: MeshStatusWidgetStateProvider,
 ) : AppWidgetUpdater {

@@ -100,6 +100,7 @@ import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.feature.settings.component.ExpressiveSection
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonAccessors
 import org.meshtastic.feature.settings.navigation.ConfigRoute
 import org.meshtastic.feature.settings.settingsPlatform
 
@@ -212,7 +213,7 @@ private fun ColumnScope.RadioConfigContent(enabled: Boolean, onRouteClick: (Enum
 private fun ColumnScope.SetUpRadioContent(
     enabled: Boolean,
     onNavigate: (Route) -> Unit,
-    nodeManager: NodeManager = koinInject(),
+    nodeManager: NodeManager = remember { graphAccessor<FeatureSettingsCommonAccessors>().nodeManager },
 ) {
     val identity by nodeManager.connectionIdentity.collectAsStateWithLifecycle()
     ListItem(

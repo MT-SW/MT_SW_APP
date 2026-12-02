@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.koin.core.annotation.KoinViewModel
 import org.meshtastic.core.ble.BleConnectionState
 import org.meshtastic.core.ble.BleDevice
 import org.meshtastic.core.ble.BleScanStartException
@@ -77,7 +76,8 @@ data class LabelPrintState(
  * Finds a Niimbot printer, reconnects to the one used last as soon as it is seen, and prints. The printer has its own
  * Bluetooth connection, so the radio's is not involved.
  */
-@KoinViewModel
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class LabelPrintViewModel(printerFactory: NiimbotPrinterFactory, private val prefs: LabelPrintPrefs) : ViewModel() {
     private val printer = printerFactory.create(viewModelScope)
     private val _state = MutableStateFlow(LabelPrintState())

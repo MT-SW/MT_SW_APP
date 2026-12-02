@@ -193,7 +193,7 @@ internal fun regionLabels(): Map<RegionCode, String> =
 fun LoRaConfigScreen(
     viewModel: RadioConfigViewModel,
     onBack: () -> Unit,
-    transparentModeViewModel: TransparentModeViewModel = koinViewModel(),
+    transparentModeViewModel: TransparentModeViewModel = metroViewModel(),
 ) {
     val state by viewModel.radioConfigState.collectAsStateWithLifecycle()
     val loraConfig = state.radioConfig.lora ?: Config.LoRaConfig.Builder().build()

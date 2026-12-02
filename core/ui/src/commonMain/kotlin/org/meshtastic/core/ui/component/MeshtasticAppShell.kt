@@ -98,7 +98,7 @@ fun MeshtasticAppShell(
 
     // Connected device's modem preset, provided once here so signal-quality rating is preset-relative across all
     // screens without per-screen plumbing. Distinct so the value only changes when the preset itself does.
-    val radioConfigRepository = koinInject<RadioConfigRepository>()
+    val radioConfigRepository = remember { graphAccessor<CoreUiCommonAccessors>().radioConfigRepository }
     val modemPreset by
         remember(radioConfigRepository) {
             radioConfigRepository.localConfigFlow.map { it.lora?.effectiveModemPreset() }.distinctUntilChanged()
@@ -108,7 +108,7 @@ fun MeshtasticAppShell(
     // Connected device's own noise floor (dBm, from its LocalStats telemetry), provided once here so signal-quality
     // rating can blend it in (design#15) without per-screen plumbing. See [noiseFloorOrNull] for the "no reading yet"
     // sentinel normalization.
-    val nodeRepository = koinInject<NodeRepository>()
+    val nodeRepository = remember { graphAccessor<CoreUiCommonAccessors>().nodeRepository }
     val noiseFloor by
         remember(nodeRepository) { nodeRepository.localStats.map { it.noiseFloorOrNull }.distinctUntilChanged() }
             .collectAsStateWithLifecycle(initialValue = null)
