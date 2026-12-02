@@ -19,6 +19,7 @@
 package org.meshtastic.desktop.di
 
 import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
@@ -218,4 +219,11 @@ object DesktopAiBindings {
     @Provides
     @SingleIn(AppScope::class)
     fun translatorModelManager(router: AiTranslationRouter): TranslatorModelManager = router
+}
+
+/** Asystent dokumentacji bez modelu: wyszukiwanie po słowach kluczowych (wiązanie, które zginęło przy scalaniu). */
+@ContributesTo(AppScope::class)
+@BindingContainer
+interface DesktopAiBinds {
+    @Binds val KeywordFallbackAssistant.bindAiDocAssistant: AIDocAssistant
 }

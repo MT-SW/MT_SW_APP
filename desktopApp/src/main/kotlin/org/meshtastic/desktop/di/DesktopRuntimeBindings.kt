@@ -19,6 +19,7 @@ package org.meshtastic.desktop.di
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import io.ktor.client.HttpClient
@@ -124,4 +125,22 @@ object DesktopRuntimeBindings {
     fun bundledAssetReader(): BundledAssetReader = BundledAssetReader { name ->
         Thread.currentThread().contextClassLoader?.getResourceAsStream(name)?.source()
     }
+}
+
+@ContributesTo(AppScope::class)
+@BindingContainer
+interface DesktopRuntimeBinds {
+    @Binds val ServiceRepositoryImpl.bindServiceRepository: ServiceRepository
+
+    @Binds val ServiceRepositoryImpl.bindConnectionStateProvider: ConnectionStateProvider
+
+    @Binds val ServiceRepositoryImpl.bindTracerouteResponseProvider: TracerouteResponseProvider
+
+    @Binds val ServiceRepositoryImpl.bindNeighborInfoResponseProvider: NeighborInfoResponseProvider
+
+    @Binds val ServiceRepositoryImpl.bindServiceStateWriter: ServiceStateWriter
+
+    @Binds val InProcessMessageQueue.bindMessageQueue: MessageQueue
+
+    @Binds val InProcessMessageQueue.bindMeshWorkerManager: MeshWorkerManager
 }

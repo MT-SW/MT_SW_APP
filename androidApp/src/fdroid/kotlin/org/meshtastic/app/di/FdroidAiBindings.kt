@@ -20,6 +20,7 @@ package org.meshtastic.app.di
 
 import android.content.Context
 import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
@@ -211,4 +212,11 @@ object FdroidAiBindings {
     @Provides
     @SingleIn(AppScope::class)
     fun translatorModelManager(router: AiTranslationRouter): TranslatorModelManager = router
+}
+
+/** Asystent dokumentacji bez modelu: wyszukiwanie po słowach kluczowych (wiązanie, które zginęło przy scalaniu). */
+@ContributesTo(AppScope::class)
+@BindingContainer
+interface FdroidAiBinds {
+    @Binds val KeywordFallbackAssistant.bindAiDocAssistant: AIDocAssistant
 }
