@@ -40,11 +40,15 @@ import org.meshtastic.core.repository.TransparentModeController
 import org.meshtastic.core.repository.usecase.SendMessageUseCase
 import org.meshtastic.core.repository.usecase.SendMessageUseCaseImpl
 
-@Module
-class CoreRepositoryModule {
-    @Single fun provideGpioReplies(): GpioReplies = GpioReplies()
+@ContributesTo(AppScope::class)
+@BindingContainer
+object CoreRepositoryBindings {
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideGpioReplies(): GpioReplies = GpioReplies()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun provideMeshBeaconRepository(
         meshBeaconPrefs: MeshBeaconPrefs,
         applicationScope: ApplicationCoroutineScope,

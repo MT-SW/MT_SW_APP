@@ -16,6 +16,9 @@
  */
 package org.meshtastic.feature.connections.domain.usecase
 
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.repository.NodeManager

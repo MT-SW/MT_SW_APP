@@ -16,6 +16,10 @@
  */
 package org.meshtastic.desktop.di
 
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.domain.usecase.settings.CleanNodeDatabaseUseCase
 import org.meshtastic.core.repository.AppWidgetUpdater
 import org.meshtastic.core.repository.LocationRepository
@@ -61,14 +65,17 @@ object DesktopStubsBindings {
     @SingleIn(AppScope::class)
     fun provideAppWidgetUpdater(): AppWidgetUpdater = NoopAppWidgetUpdater()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun desktopNodeCleanupScheduler(
         uiPrefs: UiPrefs,
         cleanNodeDatabaseUseCase: CleanNodeDatabaseUseCase,
     ): DesktopNodeCleanupScheduler =
         DesktopNodeCleanupScheduler(uiPrefs = uiPrefs, cleanNodeDatabaseUseCase = cleanNodeDatabaseUseCase)
 
-    @Single fun meshLocationManager(): MeshLocationManager = NoopMeshLocationManager()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun meshLocationManager(): MeshLocationManager = NoopMeshLocationManager()
 
     @Provides
     @SingleIn(AppScope::class)

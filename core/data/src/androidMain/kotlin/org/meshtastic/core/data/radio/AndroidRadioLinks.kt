@@ -53,7 +53,9 @@ import org.meshtastic.sdk.transport.serial.AndroidUsbSerialPorts
 import org.meshtastic.sdk.transport.tcp.TcpTransport
 
 /** Android's radio links: Bluetooth, TCP, WebSocket, USB serial and the demo radios. */
-@Single(binds = [RadioLinks::class, RadioTransportSource::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<RadioLinks>())
+@ContributesBinding(AppScope::class, binding = binding<RadioTransportSource>())
 @Suppress("LongParameterList")
 class AndroidRadioLinks(
     private val application: Application,

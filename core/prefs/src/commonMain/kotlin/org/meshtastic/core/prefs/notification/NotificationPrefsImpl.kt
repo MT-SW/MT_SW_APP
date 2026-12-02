@@ -34,7 +34,8 @@ import org.meshtastic.core.prefs.store.stringPrefsKey
 import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.core.repository.QuietHours
 
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 @Suppress("TooManyFunctions")
 class NotificationPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDispatchers) : NotificationPrefs {
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)

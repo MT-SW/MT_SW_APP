@@ -16,11 +16,5 @@
  */
 package org.meshtastic.feature.discovery.export
 
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.ContributesBinding
-import dev.zacsweers.metro.SingleIn
-import dev.zacsweers.metro.binding
-
-@SingleIn(AppScope::class)
-@ContributesBinding(AppScope::class, binding = binding<DiscoveryExporter>())
+/** Tekstowy raport na komputerze. Bez wiązania: raport PDF ([DesktopPdfDiscoveryExporter]) jest tym używanym. */
 class DesktopDiscoveryExporter : TextDiscoveryExporter()

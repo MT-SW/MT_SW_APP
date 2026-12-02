@@ -18,7 +18,6 @@ package org.meshtastic.desktop.di
 
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
-import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
@@ -120,7 +119,8 @@ object DesktopRuntimeBindings {
     /**
      * The bundled JSON assets are packed into the app from the folder the Android app reads (see `build.gradle.kts`).
      */
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun bundledAssetReader(): BundledAssetReader = BundledAssetReader { name ->
         Thread.currentThread().contextClassLoader?.getResourceAsStream(name)?.source()
     }

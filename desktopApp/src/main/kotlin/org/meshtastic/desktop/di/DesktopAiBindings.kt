@@ -18,6 +18,10 @@
 
 package org.meshtastic.desktop.di
 
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.repository.AiEngine
 import org.meshtastic.core.repository.AiModelStore
@@ -68,15 +72,20 @@ object DesktopAiBindings {
     @SingleIn(AppScope::class)
     fun provideDocTranslationService(): DocTranslationService = NoOpDocTranslator()
 
-    @Single fun discoverySummaryAiProvider(fallback: AlgorithmicSummaryProvider): DiscoverySummaryAiProvider = fallback
+    @Provides
+    @SingleIn(AppScope::class)
+    fun discoverySummaryAiProvider(fallback: AlgorithmicSummaryProvider): DiscoverySummaryAiProvider = fallback
 
-    @Single fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
 
     /**
      * The whole data folder (database, settings, logs, maps, models, engine programs) is the one a person chose
      * (default: ~/.meshtastic); a change is made at the next start by [AppDataRoot].
      */
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiStorageLocation(): AiStorageLocation = AiStorageLocation(
         settingsDir = AppDataRoot.defaultDir,
         defaultBase = AppDataRoot.dir,
@@ -117,11 +126,13 @@ object DesktopAiBindings {
         },
     )
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun modelServerInstaller(location: AiStorageLocation): ModelServerInstaller =
         ModelServerInstaller(location.enginesDir)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiModelStoreImpl(location: AiStorageLocation, installer: ModelServerInstaller): AiModelStoreImpl {
         AiModels.platform = AiPlatform.DESKTOP
         AiModels.unavailableEngines = buildSet {
@@ -131,23 +142,29 @@ object DesktopAiBindings {
         return AiModelStoreImpl(location.modelsDir, installer, location)
     }
 
-    @Single fun aiModelStore(impl: AiModelStoreImpl): AiModelStore = impl
+    @Provides
+    @SingleIn(AppScope::class)
+    fun aiModelStore(impl: AiModelStoreImpl): AiModelStore = impl
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiTextEngine(store: AiModelStoreImpl, installer: ModelServerInstaller, uiPrefs: UiPrefs): AiTextEngine {
         val logs = File(AppDataRoot.dir, "engine-logs")
         val whisper = if (installer.whisperSupported) WhisperCppEngine(store, installer, logs) else null
         return AiEngineRouter(store, LlamaCppEngine(store, installer, logs), whisper, uiPrefs)
     }
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiTranslationRouter(engine: AiTextEngine, store: AiModelStoreImpl, uiPrefs: UiPrefs): AiTranslationRouter =
         AiTranslationRouter(GemmaTranslator(engine), store, uiPrefs)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantHistoryStore(): AssistantHistoryStore = FileAssistantHistoryStore(File(AppDataRoot.dir, "assistant"))
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantDataProvider(
         nodeRepository: NodeRepository,
         radioConfigRepository: RadioConfigRepository,
@@ -166,9 +183,12 @@ object DesktopAiBindings {
         uiPrefs.currentInverted.value
     }
 
-    @Single fun assistantMemory(): AssistantMemory = FileAssistantMemory(File(AppDataRoot.dir, "assistant-memory"))
+    @Provides
+    @SingleIn(AppScope::class)
+    fun assistantMemory(): AssistantMemory = FileAssistantMemory(File(AppDataRoot.dir, "assistant-memory"))
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantService(
         engine: AiTextEngine,
         store: AiModelStoreImpl,
@@ -186,11 +206,16 @@ object DesktopAiBindings {
         knowledge = UpdatableKnowledge(knowledge, File(AppDataRoot.dir, "knowledge").absolutePath, uiPrefs),
     )
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun dictationService(engine: AiTextEngine, store: AiModelStoreImpl, uiPrefs: UiPrefs): DictationService =
         ModelDictationService(engine, store, uiPrefs)
 
-    @Single fun messageTranslationService(router: AiTranslationRouter): MessageTranslationService = router
+    @Provides
+    @SingleIn(AppScope::class)
+    fun messageTranslationService(router: AiTranslationRouter): MessageTranslationService = router
 
-    @Single fun translatorModelManager(router: AiTranslationRouter): TranslatorModelManager = router
+    @Provides
+    @SingleIn(AppScope::class)
+    fun translatorModelManager(router: AiTranslationRouter): TranslatorModelManager = router
 }

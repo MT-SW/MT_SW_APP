@@ -52,24 +52,31 @@ object FeatureMapBindings {
     ): MapLayersManager = MapLayersManager(dispatchers, httpClient, mapPrefs)
 
     /** Terrain for the native planner: one instance so the decoded-tile LRU is shared across planner sessions. */
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun provideTerrainStore(mapPrefs: MapPrefs): TerrainStore =
         TerrainStore(ageDays = { mapPrefs.awaitHorizonPrefs().terrainMaxAgeDays })
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun provideBuildingStore(mapPrefs: MapPrefs): BuildingStore =
         BuildingStore(ageDays = { mapPrefs.awaitHorizonPrefs().buildingsMaxAgeDays })
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun providePlannerElevationSource(store: TerrainStore): PlannerElevationSource = PlannerElevation(store = store)
 
-    @Single fun providePlannerWeatherSource(httpClient: HttpClient): PlannerWeatherSource = PlannerWeather(httpClient)
+    @Provides
+    @SingleIn(AppScope::class)
+    fun providePlannerWeatherSource(httpClient: HttpClient): PlannerWeatherSource = PlannerWeather(httpClient)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun providePlannerClutterSource(httpClient: HttpClient, buildings: BuildingStore): PlannerClutterSource =
         PlannerOverpass(httpClient, pieces = buildings)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun providePlannerNodeSource(nodeRepository: NodeRepository, uiPrefs: UiPrefs): PlannerNodeSource =
         RepositoryPlannerNodeSource(nodeRepository, uiPrefs)
 }

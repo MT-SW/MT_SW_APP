@@ -19,6 +19,10 @@
 package org.meshtastic.app.di
 
 import android.content.Context
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.repository.AiEngine
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
@@ -66,15 +70,20 @@ object FdroidAiBindings {
     @SingleIn(AppScope::class)
     fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
 
-    @Single fun discoverySummaryAiProvider(fallback: AlgorithmicSummaryProvider): DiscoverySummaryAiProvider = fallback
+    @Provides
+    @SingleIn(AppScope::class)
+    fun discoverySummaryAiProvider(fallback: AlgorithmicSummaryProvider): DiscoverySummaryAiProvider = fallback
 
-    @Single fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
 
     /**
      * Where the models are kept: the phone's memory, or an SD card when a person chooses it. The engine programs always
      * stay in the app's own memory (the system runs programs only from there).
      */
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiStorageLocation(context: Context): AiStorageLocation = AiStorageLocation(
         settingsDir = context.filesDir,
         defaultBase = context.filesDir,
@@ -97,11 +106,13 @@ object FdroidAiBindings {
         },
     )
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun modelServerInstaller(context: Context): ModelServerInstaller =
         ModelServerInstaller(File(context.filesDir, "engines"))
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiModelStoreImpl(location: AiStorageLocation, installer: ModelServerInstaller): AiModelStoreImpl {
         // The language model and speech programs exist only for 64-bit phones.
         AiModels.platform = AiPlatform.ANDROID
@@ -112,9 +123,12 @@ object FdroidAiBindings {
         return AiModelStoreImpl(location.modelsDir, installer, location)
     }
 
-    @Single fun aiModelStore(impl: AiModelStoreImpl): AiModelStore = impl
+    @Provides
+    @SingleIn(AppScope::class)
+    fun aiModelStore(impl: AiModelStoreImpl): AiModelStore = impl
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiTextEngine(
         context: Context,
         store: AiModelStoreImpl,
@@ -129,15 +143,18 @@ object FdroidAiBindings {
         )
     }
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiTranslationRouter(engine: AiTextEngine, store: AiModelStoreImpl, uiPrefs: UiPrefs): AiTranslationRouter =
         AiTranslationRouter(GemmaTranslator(engine), store, uiPrefs)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantHistoryStore(context: Context): AssistantHistoryStore =
         FileAssistantHistoryStore(File(context.filesDir, "assistant"))
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantDataProvider(
         nodeRepository: NodeRepository,
         radioConfigRepository: RadioConfigRepository,
@@ -157,11 +174,13 @@ object FdroidAiBindings {
         uiPrefs.currentInverted.value
     }
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantMemory(context: Context): AssistantMemory =
         FileAssistantMemory(File(context.filesDir, "assistant-memory"))
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantService(
         context: Context,
         engine: AiTextEngine,
@@ -180,11 +199,16 @@ object FdroidAiBindings {
         knowledge = UpdatableKnowledge(knowledge, File(context.filesDir, "knowledge").absolutePath, uiPrefs),
     )
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun dictationService(engine: AiTextEngine, store: AiModelStoreImpl, uiPrefs: UiPrefs): DictationService =
         ModelDictationService(engine, store, uiPrefs)
 
-    @Single fun messageTranslationService(router: AiTranslationRouter): MessageTranslationService = router
+    @Provides
+    @SingleIn(AppScope::class)
+    fun messageTranslationService(router: AiTranslationRouter): MessageTranslationService = router
 
-    @Single fun translatorModelManager(router: AiTranslationRouter): TranslatorModelManager = router
+    @Provides
+    @SingleIn(AppScope::class)
+    fun translatorModelManager(router: AiTranslationRouter): TranslatorModelManager = router
 }

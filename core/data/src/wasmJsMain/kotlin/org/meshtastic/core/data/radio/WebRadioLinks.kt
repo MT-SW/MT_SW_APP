@@ -39,7 +39,9 @@ import org.meshtastic.sdk.TransportSpec
 import org.meshtastic.sdk.transport.ble.BleTransport
 
 /** The browser's radio links: Web Bluetooth and Web Serial devices the user granted, and the WebSocket link. */
-@Single(binds = [RadioLinks::class, RadioTransportSource::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<RadioLinks>())
+@ContributesBinding(AppScope::class, binding = binding<RadioTransportSource>())
 class WebRadioLinks(
     private val scanner: WebBleScanner,
     private val serialPorts: WebSerialPortRegistry,

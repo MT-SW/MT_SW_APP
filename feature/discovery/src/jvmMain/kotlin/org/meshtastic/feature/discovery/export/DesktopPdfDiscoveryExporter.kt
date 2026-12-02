@@ -16,6 +16,12 @@
  */
 package org.meshtastic.feature.discovery.export
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 
 /** The report as a PDF, like on Android. */
-@Single class DesktopPdfDiscoveryExporter : DiscoveryExporter by SimplePdfDiscoveryExporter()
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<DiscoveryExporter>())
+class DesktopPdfDiscoveryExporter : DiscoveryExporter by SimplePdfDiscoveryExporter()

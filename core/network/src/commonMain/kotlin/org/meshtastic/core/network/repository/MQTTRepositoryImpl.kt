@@ -19,7 +19,6 @@ package org.meshtastic.core.network.repository
 import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
-import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CoroutineScope
@@ -78,7 +77,8 @@ import org.meshtastic.sdk.WireFraming
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
-@Single(binds = [MQTTRepository::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 // The SUBACK-refusal handling (subscribe()) added one more small, cohesive helper than detekt allows per class;
 // splitting connection-lifecycle helpers into another class would hurt readability more than it would help.
 @Suppress("TooManyFunctions")

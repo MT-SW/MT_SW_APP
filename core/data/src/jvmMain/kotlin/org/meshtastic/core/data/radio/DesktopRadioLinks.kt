@@ -47,7 +47,9 @@ import java.io.File
 import kotlin.time.Duration.Companion.seconds
 
 /** Desktop's radio links: Bluetooth, TCP, WebSocket, serial ports and, in debug builds, the demo radio. */
-@Single(binds = [RadioLinks::class, RadioTransportSource::class])
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<RadioLinks>())
+@ContributesBinding(AppScope::class, binding = binding<RadioTransportSource>())
 class DesktopRadioLinks(
     buildConfigProvider: BuildConfigProvider,
     private val networkRepository: NetworkRepository,
