@@ -18,6 +18,7 @@ package org.meshtastic.core.ui.icon
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.ic_add
 import org.meshtastic.core.resources.ic_add_reaction
@@ -28,6 +29,7 @@ import org.meshtastic.core.resources.ic_content_copy
 import org.meshtastic.core.resources.ic_delete_fill1
 import org.meshtastic.core.resources.ic_download
 import org.meshtastic.core.resources.ic_list_download
+import org.meshtastic.core.resources.ic_list_download_outline
 import org.meshtastic.core.resources.ic_drag_handle
 import org.meshtastic.core.resources.ic_edit
 import org.meshtastic.core.resources.ic_file_download
@@ -63,6 +65,7 @@ import org.meshtastic.core.resources.ic_system_update
 import org.meshtastic.core.resources.ic_thumb_up
 import org.meshtastic.core.resources.ic_translate
 import org.meshtastic.core.resources.ic_upload
+import org.meshtastic.core.ui.theme.rememberUiOptions
 
 val MeshtasticIcons.Add: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_add)
@@ -156,4 +159,12 @@ val MeshtasticIcons.Translate: ImageVector
 
 /** MT_SW: a page with three lines and a download arrow: read a list from a device. */
 val MeshtasticIcons.ListDownload: ImageVector
-    @Composable get() = styledVectorResource(Res.drawable.ic_list_download)
+    @Composable
+    get() {
+        // The outline style has its own drawing made of thin lines only (an outline of the filled shapes would blur the
+        // thin bars into thick ones).
+        val outline = rememberUiOptions()[UiOptions.ICON_STYLE] == UiOptions.ICON_STYLE_OUTLINE
+        return styledVectorResource(
+            if (outline) Res.drawable.ic_list_download_outline else Res.drawable.ic_list_download,
+        )
+    }
