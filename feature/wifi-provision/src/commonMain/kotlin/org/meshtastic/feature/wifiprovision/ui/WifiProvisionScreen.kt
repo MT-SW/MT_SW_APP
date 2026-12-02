@@ -27,7 +27,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,13 +44,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
@@ -64,6 +64,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -77,11 +78,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -197,11 +201,11 @@ import org.meshtastic.feature.wifiprovision.model.WifiNetwork
 
 private const val NETWORK_LIST_MAX_HEIGHT_DP = 240
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Suppress("LongMethod")
 @Composable
 fun WifiProvisionScreen(
     onNavigateUp: () -> Unit,
+    modifier: Modifier = Modifier,
     address: String? = null,
     viewModel: WifiProvisionViewModel = koinViewModel(),
 ) {
@@ -216,6 +220,7 @@ fun WifiProvisionScreen(
     LaunchedEffect(viewModel, address) { viewModel.open(address) }
 
     WifiProvisionScreenContent(
+        modifier = modifier,
         uiState = uiState,
         picksDevice = viewModel.picksDevice,
         snackbarHostState = snackbarHostState,
@@ -288,15 +293,16 @@ internal class WifiProvisionActions(
 /** One width for every state: wider windows get a column, not lines of more than 70 characters. */
 private val ContentMaxWidth = 560.dp
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WifiProvisionScreenContent(
     uiState: WifiProvisionUiState,
     picksDevice: Boolean,
     snackbarHostState: SnackbarHostState,
     actions: WifiProvisionActions,
+    modifier: Modifier = Modifier,
 ) {
     Scaffold(
+        modifier = modifier,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(Res.string.wifi_provisioning)) },
@@ -395,7 +401,6 @@ private fun ProgressSlot(visible: Boolean) {
 private fun LinkAddressNotice() {
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
     ) {
         Text(
@@ -590,8 +595,14 @@ private fun RescanButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
  */
 @Composable
 internal fun DeviceRow(device: DiscoveredDevice, showAddress: Boolean, onClick: () -> Unit) {
+    val selectLabel = stringResource(Res.string.action_select_device)
     ListItem(
-        headlineContent = { Text(device.name ?: stringResource(Res.string.unknown_device)) },
+        onClick = onClick,
+        modifier =
+        Modifier.semantics {
+            role = Role.Button
+            this.onClick(label = selectLabel, action = null)
+        },
         // The address and the signal share one wrapping line, so a large font moves the signal below the address
         // instead of squeezing the address into a break inside its own characters.
         supportingContent =
@@ -616,20 +627,13 @@ internal fun DeviceRow(device: DiscoveredDevice, showAddress: Boolean, onClick: 
             null
         },
         leadingContent = {
-            Icon(
-                MeshtasticIcons.Bluetooth,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
         },
+        shapes = ListItemDefaults.shapes(shape = RectangleShape),
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier =
-        Modifier.clickable(
-            onClickLabel = stringResource(Res.string.action_select_device),
-            role = Role.Button,
-            onClick = onClick,
-        ),
-    )
+    ) {
+        Text(device.name ?: stringResource(Res.string.unknown_device))
+    }
 }
 
 /**
@@ -833,9 +837,9 @@ internal fun ConnectedContent(
             if (isScanning) {
                 ProgressSpinner(size = 18.dp)
             } else {
-                Icon(MeshtasticIcons.Wifi, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(MeshtasticIcons.Wifi, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             }
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(
                 if (isScanning) {
                     stringResource(Res.string.wifi_provision_scanning_wifi)
@@ -923,12 +927,22 @@ internal fun ConnectedContent(
 
         // Hidden network toggle
         Row(
-            modifier = Modifier.fillMaxWidth().clickable(role = Role.Switch) { hiddenNetwork = !hiddenNetwork },
+            modifier =
+            Modifier.fillMaxWidth()
+                .toggleable(
+                    value = hiddenNetwork,
+                    role = Role.Switch,
+                    onValueChange = { hiddenNetwork = it },
+                ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(stringResource(Res.string.wifi_provision_hidden_network), style = MaterialTheme.typography.bodyMedium)
-            Switch(checked = hiddenNetwork, onCheckedChange = { hiddenNetwork = it })
+            Switch(
+                checked = hiddenNetwork,
+                onCheckedChange = null,
+                modifier = Modifier.minimumInteractiveComponentSize(),
+            )
         }
 
         // Inline provision status (matches web flasher's status chip) — animated entrance
@@ -953,8 +967,12 @@ internal fun ConnectedContent(
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.wifi_provision_sending_credentials))
                 } else {
-                    Icon(MeshtasticIcons.Wifi, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
+                    Icon(
+                        MeshtasticIcons.Wifi,
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.IconSize),
+                    )
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     Text(stringResource(Res.string.apply))
                 }
             }
@@ -1045,9 +1063,9 @@ private fun ProvisionSuccessContent(ipAddress: String?, onDone: () -> Unit) {
                     Icon(
                         imageVector = MeshtasticIcons.Serial,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(ButtonDefaults.IconSize),
                     )
-                    Spacer(Modifier.width(8.dp))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     Text(stringResource(Res.string.wifi_provision_success_open_ssh))
                 }
                 Text(
@@ -1081,35 +1099,31 @@ private fun ProvisionInfoItem(label: String, value: String, copyEnabled: Boolean
 
 @Composable
 internal fun NetworkRow(network: WifiNetwork, isSelected: Boolean, onClick: () -> Unit) {
-    val containerColor =
-        if (isSelected) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.surfaceContainerHigh
-        }
+    val selectLabel = stringResource(Res.string.action_select_network)
     ListItem(
-        headlineContent = { Text(network.ssid) },
+        selected = isSelected,
+        onClick = onClick,
+        modifier = Modifier.semantics { this.onClick(label = selectLabel, action = null) },
         supportingContent = { Text(stringResource(Res.string.wifi_provision_signal_strength, network.signalStrength)) },
         leadingContent = {
-            Icon(MeshtasticIcons.Wifi, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(MeshtasticIcons.Wifi, contentDescription = null)
         },
         trailingContent = {
             if (network.isProtected) {
-                Icon(
-                    MeshtasticIcons.Lock,
-                    contentDescription = stringResource(Res.string.password),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Icon(MeshtasticIcons.Lock, contentDescription = stringResource(Res.string.password))
             }
         },
-        colors = ListItemDefaults.colors(containerColor = containerColor),
-        modifier =
-        Modifier.clickable(
-            onClickLabel = stringResource(Res.string.action_select_network),
-            role = Role.Button,
-            onClick = onClick,
+        shapes = ListItemDefaults.shapes(shape = RectangleShape, selectedShape = RectangleShape),
+        colors =
+        ListItemDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            selectedContentColor = MaterialTheme.colorScheme.onSurface,
+            selectedSupportingContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
-    )
+    ) {
+        Text(network.ssid)
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -1123,7 +1137,6 @@ private const val MPWRD_LOGO_SIZE_DP = 40
 internal fun MpwrdDisclaimerBanner() {
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
     ) {
         Row(

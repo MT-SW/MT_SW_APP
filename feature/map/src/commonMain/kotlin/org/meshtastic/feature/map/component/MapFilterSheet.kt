@@ -31,10 +31,12 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.MAP_FILTER_NO_HOP_LIMIT
@@ -329,6 +331,12 @@ private fun FilterToggle(
         headlineContent = { Text(label) },
         supportingContent = supporting?.let { { Text(it) } },
         leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
-        trailingContent = { Checkbox(checked = checked, onCheckedChange = { onToggle() }) },
+        trailingContent = {
+            Checkbox(
+                checked = checked,
+                onCheckedChange = null,
+                modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+        },
     )
 }

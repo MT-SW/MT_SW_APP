@@ -74,6 +74,7 @@ fun ClusterMembersDialog(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ClusterMemberRow(member: ClusterMemberEntry, onClick: () -> Unit) {
     Column {

@@ -30,6 +30,7 @@ action_send_reply
 action_show_message_status
 action_toggle_translation
 action_translate_message
+action_view_original_message
 actions
 adc_multiplier_override
 adc_voltage
@@ -1288,6 +1289,7 @@ debug_filter_preset_title
 debug_filters
 debug_info_body
 debug_info_title
+debug_log_settings
 debug_logcat_empty
 debug_logcat_refresh
 debug_logs_export
@@ -2667,6 +2669,7 @@ mirror_hint_tap_touch
 mirror_key_down
 mirror_key_left
 mirror_key_ok
+mirror_key_ok_long_press
 mirror_key_right
 mirror_key_up
 mirror_keyboard
@@ -3686,6 +3689,7 @@ remote_shell_reconnect
 remote_shell_send
 remote_shell_session_closed
 remote_shell_session_closed_reason
+remote_shell_show_keyboard
 remote_shell_status_closed
 remote_shell_status_closing
 remote_shell_status_failed
@@ -3732,9 +3736,12 @@ request_failed_from
 request_host_metrics
 request_local_stats
 request_metadata
+request_neighbor_info
 request_pax_metrics
+request_position
 request_power_metrics
 request_telemetry
+request_traceroute
 request_user_info
 requesting_from
 requesting_neighbor_info_from

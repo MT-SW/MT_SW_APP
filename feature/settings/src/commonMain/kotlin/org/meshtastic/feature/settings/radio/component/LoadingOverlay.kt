@@ -29,12 +29,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.meshtastic.core.common.util.MetricFormatter
@@ -64,14 +64,18 @@ fun LoadingOverlay(state: ResponseState<*>, modifier: Modifier = Modifier) {
                 if (loading != null) {
                     val clampedProgress =
                         (loading.completed.toFloat() / loading.total.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
-                    val progress by animateFloatAsState(targetValue = clampedProgress, label = "loadingProgress")
+                    val progress by
+                        animateFloatAsState(
+                            targetValue = clampedProgress,
+                            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+                            label = "loadingProgress",
+                        )
 
                     Box(contentAlignment = Alignment.Center) {
                         ProgressRing(progress = progress, size = 80.dp)
                         Text(
                             text = MetricFormatter.percent(progress * PERCENTAGE_FACTOR, decimalPlaces = 0),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleMediumEmphasized,
                         )
                     }
 

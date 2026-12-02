@@ -19,7 +19,6 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -98,7 +97,6 @@ import org.meshtastic.sdk.isInProgress
  * This implementation uses the [MultiBackstack] state holder to manage independent histories for each tab, aligning
  * with Navigation 3 best practices for state preservation during tab switching.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MeshtasticNavigationSuite(
     multiBackstack: MultiBackstack,
@@ -321,11 +319,9 @@ private fun handleNavigation(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun NavigationIconContent(
     destination: TopLevelDestination,
-    isSelected: Boolean,
     connectionState: ConnectionState,
     unreadMessageCount: Int,
     selectedDevice: String?,
@@ -371,8 +367,12 @@ private fun NavigationIconContent(
                         }
                         AnimatedVisibility(
                             visible = unreadMessageCount > 0,
-                            enter = scaleIn() + fadeIn(),
-                            exit = scaleOut() + fadeOut(),
+                            enter =
+                            scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
+                                fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
+                            exit =
+                            scaleOut(MaterialTheme.motionScheme.fastSpatialSpec()) +
+                                fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
                         ) {
                             UnreadBadge(count = lastNonZeroCount)
                         }

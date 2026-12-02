@@ -42,7 +42,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -83,10 +82,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -114,7 +113,10 @@ import org.meshtastic.core.repository.MuteDurations
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.a11y_message_from
+import org.meshtastic.core.resources.action_react_with_emoji
+import org.meshtastic.core.resources.action_select_message
 import org.meshtastic.core.resources.action_show_message_status
+import org.meshtastic.core.resources.action_view_original_message
 import org.meshtastic.core.resources.filter_message_label
 import org.meshtastic.core.resources.image_preview_failed
 import org.meshtastic.core.resources.image_preview_loading
@@ -473,6 +475,8 @@ fun MessageItem(
     }
     val senderName = if (message.fromLocal) ourNode.effectiveLongName else node.effectiveLongName
     val messageA11yText = stringResource(Res.string.a11y_message_from, senderName, bodyText)
+    val selectLabel = stringResource(Res.string.action_select_message)
+    val reactLabel = stringResource(Res.string.action_react_with_emoji)
     // Timestamp lives in the group header (Google Chat pattern) rather than inside every bubble; grouping is
     // time-windowed upstream, so the header time is always close to every message in the run.
     if (showUserName) {
@@ -501,7 +505,7 @@ fun MessageItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                NodeChip(node = node, onClick = onClickChip, modifier = Modifier.heightIn(min = 28.dp))
+                NodeChip(node = node, onClick = onClickChip)
                 Text(
                     text = node.effectiveLongName,
                     modifier = Modifier.weight(1f, fill = false),
@@ -568,6 +572,7 @@ fun MessageItem(
     // Drag toward the reading direction, so the gesture reads the same way under RTL.
     val swipeSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     val swipeOffset = remember(message.uuid) { Animatable(0f) }
+    val settleSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     var swipeArmed by remember(message.uuid) { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxWidth()) {
@@ -593,11 +598,11 @@ fun MessageItem(
                             // would
                             // cancel the settle coroutine and take the reply with it.
                             if (reached) onReply()
-                            coroutineScope.launch { swipeOffset.animateTo(0f) }
+                            coroutineScope.launch { swipeOffset.animateTo(0f, settleSpec) }
                         },
                         onDragCancel = {
                             swipeArmed = false
-                            coroutineScope.launch { swipeOffset.animateTo(0f) }
+                            coroutineScope.launch { swipeOffset.animateTo(0f, settleSpec) }
                         },
                     ) { change, dragAmount ->
                         // detectHorizontalDragGestures already applies horizontal touch slop, so this tests
@@ -634,7 +639,9 @@ fun MessageItem(
                     }
                 }
                 .combinedClickable(
+                    onClickLabel = if (inSelectionMode) selectLabel else null,
                     onClick = { if (quickReactionsOpen) onQuickReactionsOpenChange(false) else onClick() },
+                    onLongClickLabel = if (inSelectionMode) selectLabel else reactLabel,
                     onLongClick = {
                         onLongClick()
                         if (!inSelectionMode) {
@@ -864,8 +871,6 @@ private val REPLY_SWIPE_THRESHOLD = 64.dp
 
 /** How far past the threshold the bubble may still be dragged, so the gesture has some give. */
 private const val REPLY_SWIPE_OVERDRAG = 1.5f
-
-private val QUICK_REACTION_BAR_CORNER = 20.dp
 
 /** Reply arrow revealed behind a bubble as it is dragged; [progress] runs 0..1 up to the commit threshold. */
 @Composable

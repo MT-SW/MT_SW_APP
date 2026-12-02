@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -195,21 +194,12 @@ fun <T> DropDownPreference(
                 value = currentItem?.label ?: "",
                 onValueChange = {},
                 leadingIcon =
-                currentItem?.icon?.let {
-                    {
-                        Icon(
-                            imageVector = it,
-                            contentDescription = currentItem.label,
-                            modifier = Modifier.size(24.dp),
-                        )
-                    }
-                }
+                currentItem?.icon?.let { { Icon(imageVector = it, contentDescription = null) } }
                     ?: currentItem?.color?.let {
                         {
                             Icon(
                                 painter = ColorPainter(it),
-                                contentDescription = currentItem.label,
-                                modifier = Modifier.size(24.dp),
+                                contentDescription = null,
                                 tint = Color.Unspecified,
                             )
                         }

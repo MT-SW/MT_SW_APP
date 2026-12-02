@@ -47,7 +47,6 @@ import org.meshtastic.feature.discovery.DiscoveryMapViewModel
  * Full-screen map showing all discovered nodes from a scan session. Delegates to the flavor-specific map implementation
  * via [LocalDiscoveryMapProvider].
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DiscoveryMapScreen(viewModel: DiscoveryMapViewModel, onNavigateUp: () -> Unit, modifier: Modifier = Modifier) {
     val session by viewModel.session.collectAsStateWithLifecycle()

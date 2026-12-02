@@ -225,7 +225,6 @@ private fun NodeDetailScaffold(
         ?.let { DeviceModelDialog(it, onDismiss = { deviceModelOpen = false }, mirrorScreen = isLocalNode) }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun NodeDetailOverlays(
     overlay: NodeDetailOverlay?,

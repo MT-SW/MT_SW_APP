@@ -19,7 +19,6 @@
 package org.meshtastic.feature.node.metrics
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,11 +44,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
@@ -67,6 +68,7 @@ import org.meshtastic.core.model.getTracerouteResponse
 import org.meshtastic.core.model.tracerouteHopName
 import org.meshtastic.core.model.util.TimeConstants.MS_PER_SEC
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.delete
 import org.meshtastic.core.resources.traceroute
 import org.meshtastic.core.resources.traceroute_diff
 import org.meshtastic.core.resources.traceroute_direct
@@ -97,7 +99,6 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.MessageEnroute
 import org.meshtastic.core.ui.icon.PersonOff
 import org.meshtastic.core.ui.icon.PersonSearch
-import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Route
 import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Visibility
@@ -117,13 +118,12 @@ import org.meshtastic.proto.RouteDiscovery
  * round-trip duration over time. Supports time-frame filtering, chart expand/collapse, and card-to-chart
  * synchronisation.
  */
-@OptIn(ExperimentalFoundationApi::class)
-@Suppress("LongMethod", "CyclomaticComplexMethod", "UnusedParameter")
+@Suppress("LongMethod", "CyclomaticComplexMethod")
 @Composable
 fun TracerouteLogScreen(
-    modifier: Modifier = Modifier,
     viewModel: MetricsViewModel,
     onNavigateUp: () -> Unit,
+    modifier: Modifier = Modifier,
     onViewOnMap: (requestId: Int, responseLogUuid: String) -> Unit = { _, _ -> },
 ) {
     // Only the kinds of data this screen shows are read in full (the rest as the newest entries).
@@ -193,12 +193,10 @@ fun TracerouteLogScreen(
         infoData = TRACEROUTE_INFO_DATA,
         extraActions = {
             if (!state.isLocal) {
-                CooldownIconButton(
+                RequestTracerouteButton(
                     onClick = { viewModel.requestTraceroute() },
                     cooldownTimestamp = lastTracerouteTime,
-                ) {
-                    Icon(imageVector = MeshtasticIcons.Refresh, contentDescription = null)
-                }
+                )
             }
         },
         controlPart = {
@@ -279,7 +277,6 @@ fun TracerouteLogScreen(
 
 /** A selectable card summarising a single traceroute request/response pair. */
 @Composable
-@OptIn(ExperimentalFoundationApi::class)
 private fun TracerouteCard(
     point: TraceroutePoint,
     requestState: TracerouteRequestState?,
@@ -321,13 +318,16 @@ private fun TracerouteCard(
             modifier =
             Modifier.fillMaxWidth()
                 .padding(horizontal = 8.dp, vertical = 4.dp)
+                .clip(CardDefaults.shape)
                 .combinedClickable(
                     onLongClick = { expanded = true },
+                    onLongClickLabel = stringResource(Res.string.delete),
                     onClick = {
                         onClick()
                         onShowDetail()
                     },
-                ),
+                )
+                .semantics { selected = isSelected },
             border = if (isSelected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
             colors =
             CardDefaults.cardColors(
@@ -365,7 +365,7 @@ private fun TracerouteCardContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = time, style = MaterialTheme.typography.titleMediumEmphasized, fontWeight = FontWeight.Bold)
+            Text(text = time, style = MaterialTheme.typography.titleMediumEmphasized)
             Icon(imageVector = icon, contentDescription = label, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         label?.let {

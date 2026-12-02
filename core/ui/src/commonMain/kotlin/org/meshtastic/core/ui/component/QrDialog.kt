@@ -87,7 +87,6 @@ import org.meshtastic.core.ui.util.rememberShareText
 
 private const val QR_DISPLAY_SIZE = 320
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QrDialog(
     title: String,

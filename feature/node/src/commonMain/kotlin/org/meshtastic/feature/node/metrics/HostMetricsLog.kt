@@ -19,7 +19,6 @@
 package org.meshtastic.feature.node.metrics
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,7 +42,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
@@ -57,6 +58,7 @@ import org.meshtastic.core.model.util.LocalStatsExtended
 import org.meshtastic.core.model.util.TimeConstants.MS_PER_SEC
 import org.meshtastic.core.model.util.decodeLocalStatsExtended
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.delete
 import org.meshtastic.core.resources.disk_free_indexed
 import org.meshtastic.core.resources.formatDuration
 import org.meshtastic.core.resources.free_memory
@@ -81,7 +83,6 @@ import org.meshtastic.proto.Telemetry
  * Full-screen host metrics log with chart and card list, built on [BaseMetricScreen]. Shows load averages and free
  * memory over time with time-frame filtering, chart expand/collapse, and card-to-chart synchronisation.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Suppress("LongMethod")
 @Composable
 fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) {
@@ -145,7 +146,6 @@ fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit) 
 }
 
 /** A selectable card summarising a single host metrics telemetry snapshot. */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HostMetricsCard(telemetryGroup: List<Telemetry>, isSelected: Boolean, onClick: () -> Unit) {
     val hostMetrics = telemetryGroup.firstNotNullOfOrNull { it.host_metrics }
@@ -161,7 +161,13 @@ private fun HostMetricsCard(telemetryGroup: List<Telemetry>, isSelected: Boolean
             modifier =
             Modifier.fillMaxWidth()
                 .padding(horizontal = 8.dp, vertical = 4.dp)
-                .combinedClickable(onClick = onClick, onLongClick = { expanded = true }),
+                .clip(CardDefaults.shape)
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = { expanded = true },
+                    onLongClickLabel = stringResource(Res.string.delete),
+                )
+                .semantics { selected = isSelected },
             border = if (isSelected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
             colors =
             CardDefaults.cardColors(
@@ -195,7 +201,7 @@ internal fun HostMetricsCardContent(
     heapTotalBytes: Int? = null,
 ) {
     Column(modifier = Modifier.padding(12.dp)) {
-        Text(text = time, style = MaterialTheme.typography.titleMediumEmphasized, fontWeight = FontWeight.Bold)
+        Text(text = time, style = MaterialTheme.typography.titleMediumEmphasized)
         Spacer(modifier = Modifier.height(8.dp))
 
         hostMetrics?.uptime_seconds?.let {

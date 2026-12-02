@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -48,8 +47,8 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -110,6 +109,7 @@ fun ContactItem(
     onLongClick: () -> Unit = {},
     onNodeChipClick: () -> Unit = {},
     channels: ChannelSet? = null,
+    inSelectionMode: Boolean = false,
 ) = with(contact) {
     val isOutlined = !selected && !isActive
 
@@ -144,6 +144,7 @@ fun ContactItem(
             null
         }
 
+    val shape = CardDefaults.shape
     Card(
         modifier =
         modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).pressSpring().semantics {
@@ -271,7 +272,6 @@ private fun ContactHeader(
         Text(
             modifier = Modifier.padding(start = 8.dp).weight(1f),
             style = MaterialTheme.typography.bodyLargeEmphasized,
-            fontWeight = FontWeight.Medium,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
             color = nameColor,

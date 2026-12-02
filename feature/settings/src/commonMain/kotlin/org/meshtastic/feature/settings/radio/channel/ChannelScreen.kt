@@ -16,8 +16,7 @@
  */
 package org.meshtastic.feature.settings.radio.channel
 
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -48,9 +47,11 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.launch
@@ -400,23 +401,28 @@ private fun ChannelListView(
 
 @Composable
 private fun ModemPresetInfo(modemPresetName: String, onClick: () -> Unit) {
-    Row(
+    val navigateLabel = stringResource(Res.string.navigate_into_label)
+    OutlinedCard(
+        onClick = onClick,
         modifier =
-        Modifier.padding(top = 12.dp)
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .border(1.dp, MaterialTheme.colorScheme.onBackground, RoundedCornerShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically,
+        Modifier.padding(top = 12.dp).fillMaxWidth().semantics {
+            this.onClick(label = navigateLabel, action = null)
+        },
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.outlinedCardColors(containerColor = Color.Transparent),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
     ) {
-        Column(modifier = Modifier.weight(1f).padding(16.dp)) {
-            Text(text = stringResource(Res.string.modem_preset), fontSize = 16.sp)
-            Text(text = modemPresetName, fontSize = 14.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f).padding(16.dp)) {
+                Text(text = stringResource(Res.string.modem_preset), style = MaterialTheme.typography.bodyLarge)
+                Text(text = modemPresetName, style = MaterialTheme.typography.bodyMedium)
+            }
+            Spacer(modifier = Modifier.width(16.dp))
+            Icon(
+                imageVector = MeshtasticIcons.ChevronRight,
+                contentDescription = null,
+                modifier = Modifier.padding(end = 16.dp),
+            )
         }
-        Spacer(modifier = Modifier.width(16.dp))
-        Icon(
-            imageVector = MeshtasticIcons.ChevronRight,
-            contentDescription = stringResource(Res.string.navigate_into_label),
-            modifier = Modifier.padding(end = 16.dp),
-        )
     }
 }

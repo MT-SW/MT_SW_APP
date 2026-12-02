@@ -222,7 +222,6 @@ internal fun handleTakPermissionResult(granted: Boolean, isTakServerEnabled: Boo
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TakServerScreen(onBack: () -> Unit) {
     val takPrefs: TakPrefs = koinInject()

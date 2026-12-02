@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.discovery.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -78,7 +77,6 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.feature.discovery.DiscoveryHistoryViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DiscoveryHistoryScreen(
     viewModel: DiscoveryHistoryViewModel,
@@ -161,10 +159,8 @@ private fun SessionListItem(session: DiscoverySessionEntity, onClick: () -> Unit
         listOf(formatTimestamp(session.timestamp), session.presetsScanned, uniqueNodes, status).joinToString(", ")
 
     Card(
-        modifier =
-        Modifier.fillMaxWidth().clickable(onClick = onClick).semantics(mergeDescendants = true) {
-            contentDescription = sessionDescription
-        },
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = sessionDescription },
     ) {
         Row(modifier = Modifier.padding(16.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             CompletionStatusIcon(session.completionStatus)
@@ -231,8 +227,11 @@ private fun DeleteConfirmationDialog(onConfirm: () -> Unit, onDismiss: () -> Uni
         title = { Text(stringResource(Res.string.discovery_delete_session)) },
         text = { Text(stringResource(Res.string.discovery_delete_session_confirm)) },
         confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(stringResource(Res.string.delete), color = MaterialTheme.colorScheme.error)
+            TextButton(
+                onClick = onConfirm,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) {
+                Text(stringResource(Res.string.delete))
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },

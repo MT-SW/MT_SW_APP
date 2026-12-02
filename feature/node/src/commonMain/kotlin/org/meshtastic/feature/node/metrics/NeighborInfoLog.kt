@@ -16,8 +16,6 @@
  */
 package org.meshtastic.feature.node.metrics
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -37,6 +35,7 @@ import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.getNeighborInfoResponse
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.delete
 import org.meshtastic.core.resources.neighbor_info
 import org.meshtastic.core.resources.neighbor_info_received
 import org.meshtastic.core.resources.neighbor_info_requested
@@ -65,7 +64,6 @@ import org.meshtastic.feature.node.model.neighborInfoEntries
  * Neighbor-info log with chart and list, built on [BaseMetricScreen]: our requests with their replies, and neighbor
  * info the node sent on its own, newest first.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Suppress("LongMethod")
 @Composable
 fun NeighborInfoLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, modifier: Modifier = Modifier) {
@@ -116,12 +114,10 @@ fun NeighborInfoLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit,
         infoData = NEIGHBOR_INFO_INFO_DATA,
         extraActions = {
             if (!state.isLocal && state.canRequestNeighborInfo) {
-                CooldownIconButton(
+                RequestNeighborInfoButton(
                     onClick = { viewModel.requestNeighborInfo() },
                     cooldownTimestamp = lastRequestNeighborsTime,
-                ) {
-                    Icon(imageVector = MeshtasticIcons.Refresh, contentDescription = null)
-                }
+                )
             }
         },
         controlPart = {
@@ -163,8 +159,10 @@ fun NeighborInfoLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit,
                             icon = if (report != null) MeshtasticIcons.Groups else MeshtasticIcons.PersonOff,
                             text = "$time - $text",
                             contentDescription = header,
-                            modifier =
-                            Modifier.combinedClickable(onLongClick = { expanded = true }) {
+                            selected = entry.timeSeconds == selectedX,
+                            onLongClick = { expanded = true },
+                            onLongClickLabel = stringResource(Res.string.delete),
+                            onClick = {
                                 onCardClick(entry.timeSeconds)
                                 report
                                     ?.fromRadio

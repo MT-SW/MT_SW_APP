@@ -63,7 +63,6 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.OfflineShare
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenuFAB(
     expanded: Boolean,

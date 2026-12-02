@@ -4971,4 +4971,6 @@
     <string name="remote_read_view_compact">Zwarta lista</string>
     <string name="remote_read_view_off">Jak dotąd (bez odczytu)</string>
     <string name="remote_lists_info_6">„Teraz na urządzeniu” odczytuje listy ulubionych i ignorowanych z urządzenia z MT_SW_FIRMWARE v3, na którym jest Twój klucz administratora. Ostatni odczyt zostaje widoczny, a po zmianie listy są czytane ponownie. Wygląd wybierasz w Funkcjach MT_SW.</string>
+    <string name="debug_log_settings">Ustawienia logów</string>
+    <string name="request_position">Poproś o lokalizację</string>
 </resources>

@@ -32,6 +32,11 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -135,6 +140,7 @@ fun BasicListItem(
     trailingContent: @Composable (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
 ) {
     // The assistant can point at a setting by its title: the row then blinks (see [assistantHighlight]).
     val marked = modifier.assistantHighlight(text)
@@ -144,6 +150,7 @@ fun BasicListItem(
             modifier = marked,
             enabled = enabled,
             onLongClick = onLongClick,
+            onLongClickLabel = onLongClickLabel,
             shapes = ListItemDefaults.shapes(shape = RectangleShape),
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             leadingContent = leadingIcon.icon(leadingIconTint),

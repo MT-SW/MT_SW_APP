@@ -85,6 +85,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontFamily
@@ -232,7 +233,6 @@ private fun rememberAddIcon(): ImageVector = remember {
 }
 
 @Suppress("LongMethod", "CyclomaticComplexMethod")
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MessageScreen(
     contactKey: String,
@@ -242,6 +242,7 @@ fun MessageScreen(
     navigateToQuickChatOptions: () -> Unit,
     navigateToFilterSettings: () -> Unit,
     onNavigateBack: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val clipboardManager = LocalClipboard.current
@@ -525,7 +526,7 @@ fun MessageScreen(
         }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         topBar = {
             if (inSelectionMode) {
                 ActionModeTopBar(
@@ -718,7 +719,12 @@ fun MessageScreen(
             )
             // Show FAB if we can scroll towards the newest messages (index 0).
             if (listState.canScrollBackward) {
-                ScrollToBottomFab(coroutineScope, listState, unreadCount, newestUnreadSender)
+                ScrollToBottomFab(
+                    coroutineScope = coroutineScope,
+                    listState = listState,
+                    unreadCount = unreadCount,
+                    newestUnreadSender = newestUnreadSender,
+                )
             }
         }
     }
@@ -907,7 +913,6 @@ private fun remapBoundary(
  * it the latest node names. A fresh instance while the field is focused restarts the IME session, which on Android
  * hides and re-shows the keyboard.
  */
-@OptIn(ExperimentalFoundationApi::class)
 private fun mentionOutputTransformation(candidatesById: () -> Map<String, MentionCandidate>) = OutputTransformation {
     val source = toString()
     // Fast path: plain text with no mention tokens or markdown delimiters — skip all scanning.
@@ -1320,22 +1325,22 @@ private fun MentionSuggestions(suggestions: List<MentionCandidate>, onPick: (Men
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
         tonalElevation = 3.dp,
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
     ) {
         Column {
             suggestions.forEach { candidate ->
                 Row(
                     modifier =
                     Modifier.fillMaxWidth()
-                        .clickable { onPick(candidate) }
+                        .clickable(role = Role.Button) { onPick(candidate) }
+                        .minimumInteractiveComponentSize()
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
                         text = candidate.shortName,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                     Text(
                         text = candidate.longName,

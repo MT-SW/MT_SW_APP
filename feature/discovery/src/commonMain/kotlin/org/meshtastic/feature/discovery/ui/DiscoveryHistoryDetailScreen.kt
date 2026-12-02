@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -66,7 +65,6 @@ import org.meshtastic.feature.discovery.DiscoveryHistoryDetailViewModel
 import org.meshtastic.feature.discovery.ui.component.PresetResultCard
 import kotlin.time.DurationUnit
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DiscoveryHistoryDetailScreen(
     viewModel: DiscoveryHistoryDetailViewModel,

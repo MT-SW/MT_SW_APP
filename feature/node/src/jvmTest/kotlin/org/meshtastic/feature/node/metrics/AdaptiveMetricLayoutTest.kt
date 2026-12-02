@@ -122,6 +122,8 @@ class AdaptiveMetricLayoutTest {
         }
 }
 
+private const val COLLAPSE_SAMPLE_MS = 100L
+
 private class ResizableWindowInfo(initial: IntSize) : WindowInfo {
     private val sizePx = mutableStateOf(initial)
 

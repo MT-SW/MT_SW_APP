@@ -19,8 +19,10 @@ package org.meshtastic.feature.map.component
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.feature.map.layers.opacityOf
@@ -50,7 +52,19 @@ fun RasterOverlayToggles(
             val enabled = overlay.id in enabledIds
             ListItem(
                 headlineContent = { Text(text = stringResource(overlay.label)) },
-                trailingContent = { Checkbox(checked = enabled, onCheckedChange = { onToggle(overlay.id) }) },
+                modifier =
+                Modifier.toggleable(
+                    value = enabled,
+                    role = Role.Checkbox,
+                    onValueChange = { onToggle(overlay.id) },
+                ),
+                trailingContent = {
+                    Checkbox(
+                        checked = enabled,
+                        onCheckedChange = null,
+                        modifier = Modifier.minimumInteractiveComponentSize(),
+                    )
+                },
             )
             // Only for an overlay that is actually drawing: a slider under an unchecked row controls nothing.
             if (enabled) {

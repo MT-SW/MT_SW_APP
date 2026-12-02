@@ -207,7 +207,7 @@ fun MessageActionsContent(
 
         ListItem(
             headlineContent = { Text(stringResource(Res.string.copy)) },
-            leadingContent = { Icon(MeshtasticIcons.Copy, contentDescription = stringResource(Res.string.copy)) },
+            leadingContent = { Icon(MeshtasticIcons.Copy, contentDescription = null) },
             modifier =
             Modifier.clickable(
                 onClickLabel = stringResource(Res.string.action_copy_message),
@@ -230,7 +230,7 @@ fun MessageActionsContent(
                 }
             ListItem(
                 headlineContent = { Text(headline) },
-                leadingContent = { Icon(MeshtasticIcons.Translate, contentDescription = headline) },
+                leadingContent = { Icon(MeshtasticIcons.Translate, contentDescription = null) },
                 modifier =
                 Modifier.clickable(
                     onClickLabel = onClickLabel,
@@ -271,9 +271,7 @@ fun MessageActionsContent(
 
         ListItem(
             headlineContent = { Text(stringResource(Res.string.select)) },
-            leadingContent = {
-                Icon(MeshtasticIcons.SelectAll, contentDescription = stringResource(Res.string.select))
-            },
+            leadingContent = { Icon(MeshtasticIcons.SelectAll, contentDescription = null) },
             modifier =
             Modifier.clickable(
                 onClickLabel = stringResource(Res.string.action_select_message),
@@ -284,7 +282,7 @@ fun MessageActionsContent(
 
         ListItem(
             headlineContent = { Text(stringResource(Res.string.delete)) },
-            leadingContent = { Icon(MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.delete)) },
+            leadingContent = { Icon(MeshtasticIcons.Delete, contentDescription = null) },
             modifier =
             Modifier.clickable(
                 onClickLabel = stringResource(Res.string.action_delete_message),
@@ -396,7 +394,7 @@ private fun ReplyAction(canReply: Boolean, onReply: () -> Unit) {
     if (!canReply) return
     ListItem(
         headlineContent = { Text(stringResource(Res.string.reply)) },
-        leadingContent = { Icon(MeshtasticIcons.Reply, contentDescription = stringResource(Res.string.reply)) },
+        leadingContent = { Icon(MeshtasticIcons.Reply, contentDescription = null) },
         modifier =
         Modifier.clickable(
             onClickLabel = stringResource(Res.string.action_send_reply),

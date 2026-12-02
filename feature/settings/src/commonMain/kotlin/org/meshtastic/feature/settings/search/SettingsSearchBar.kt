@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.settings.search
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,8 +23,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -153,16 +155,20 @@ internal fun SettingsSearchResults(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SettingsSearchResult(entry: ResolvedSettingsEntry, onClick: () -> Unit) {
     ListItem(
-        headlineContent = { Text(entry.title) },
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
         supportingContent =
         entry.description?.let { description ->
             { Text(text = description, maxLines = 2, overflow = TextOverflow.Ellipsis) }
         },
         // The destination's name, so "Enabled" says which Enabled it is.
         overlineContent = { Text(entry.screenTitle) },
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-    )
+        shapes = ListItemDefaults.shapes(shape = RectangleShape),
+    ) {
+        Text(entry.title)
+    }
 }

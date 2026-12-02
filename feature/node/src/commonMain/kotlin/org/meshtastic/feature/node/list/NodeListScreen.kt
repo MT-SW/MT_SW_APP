@@ -19,7 +19,6 @@
 package org.meshtastic.feature.node.list
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -200,7 +199,7 @@ private fun rememberMenuOpener(open: () -> Unit): () -> Unit {
 }
 
 @Suppress("LongMethod", "CyclomaticComplexMethod")
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NodeListScreen(
     navigateToNodeDetails: (Int) -> Unit,
@@ -218,6 +217,9 @@ fun NodeListScreen(
 ) {
     val showToast = org.meshtastic.core.ui.util.rememberShowToastResource()
     val scope = rememberCoroutineScope()
+    // Rows also render in the search overlay, so anything that leaves the list collapses the bar first.
+    val searchBarState = rememberMeshtasticSearchBarState()
+    val leaveList: (() -> Unit) -> Unit = { action -> searchBarState.collapseThen(scope, action) }
     val state by viewModel.nodesUiState.collectAsStateWithLifecycle()
     val lastTracerouteTime by viewModel.lastTracerouteTime.collectAsStateWithLifecycle()
 
@@ -669,10 +671,7 @@ private fun UnheardNodesBanner(
 
     if (count == 0 || removing) return
 
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
-    ) {
+    Card(modifier = modifier) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(

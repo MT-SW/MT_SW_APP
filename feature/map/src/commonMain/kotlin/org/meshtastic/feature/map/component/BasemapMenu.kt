@@ -73,9 +73,14 @@ private fun BasemapMenuItem(choice: BasemapChoice, selected: Boolean, onClick: (
     DropdownMenuItem(
         text = { Text(text = choice.label) },
         onClick = onClick,
+        modifier =
+        Modifier.semantics {
+            role = Role.RadioButton
+            this.selected = selected
+        },
         trailingIcon =
         if (selected) {
-            { Icon(MeshtasticIcons.Check, contentDescription = stringResource(Res.string.selected_map_type)) }
+            { Icon(MeshtasticIcons.Check, contentDescription = null) }
         } else {
             null
         },

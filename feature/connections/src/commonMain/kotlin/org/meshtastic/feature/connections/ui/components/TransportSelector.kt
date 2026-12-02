@@ -60,7 +60,6 @@ import org.meshtastic.core.ui.icon.Wifi
  * @param showUsb false on hardware with no USB host, unless Demo Mode needs the USB pane.
  * @param showNetwork false where the transport factory cannot open TCP, as in a browser.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransportSelector(
     activeTransport: DeviceType,
@@ -143,7 +142,6 @@ internal const val TRANSPORT_ICON_TAG = "TransportIcon"
  * of its segment. When [showLabel] is false (some label would not fit at this width and font scale) the segment is
  * icon-only: the transport icon carries [label] as its content description.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SingleChoiceSegmentedButtonRowScope.TransportSegment(
     selected: Boolean,

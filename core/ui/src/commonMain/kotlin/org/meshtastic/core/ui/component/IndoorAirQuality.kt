@@ -47,7 +47,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
@@ -228,7 +227,7 @@ fun IndoorAirQuality(iaq: Int?, displayMode: IaqDisplayMode = IaqDisplayMode.Pil
                     val legendLabel = stringResource(Res.string.show_iaq_legend)
                     Text(
                         text = iaqDescriptionWithRange(iaqEnum),
-                        fontSize = 12.sp,
+                        style = MaterialTheme.typography.bodySmall,
                         modifier =
                         Modifier.clickable(
                             onClickLabel = legendLabel,
@@ -272,7 +271,7 @@ fun IndoorAirQuality(iaq: Int?, displayMode: IaqDisplayMode = IaqDisplayMode.Pil
                             color = iaqEnum.color,
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = stringResource(iaqEnum.label), fontSize = 12.sp)
+                        Text(text = stringResource(iaqEnum.label), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

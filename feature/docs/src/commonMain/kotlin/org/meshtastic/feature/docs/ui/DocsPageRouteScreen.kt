@@ -107,7 +107,6 @@ private fun docsTypography(scale: Float) = MaterialTheme.typography.let { t ->
 
 /** Routes a page ID to the appropriate page renderer surface. */
 @Suppress("LongMethod", "LongParameterList")
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DocsPageRouteScreen(
     pageId: String,

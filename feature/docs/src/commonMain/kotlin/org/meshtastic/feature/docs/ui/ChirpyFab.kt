@@ -22,13 +22,13 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -93,9 +93,6 @@ private fun AvailableFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
     FloatingActionButton(
         onClick = onClick,
         modifier = modifier.scale(scale),
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        elevation = FloatingActionButtonDefaults.elevation(),
     ) {
         Image(
             painter = painterResource(CoreRes.drawable.img_chirpy),
@@ -131,7 +128,7 @@ private fun DownloadingFab(readiness: ModelReadiness.Downloading, onClick: () ->
     val animatedProgress by
         animateFloatAsState(
             targetValue = targetProgress,
-            animationSpec = spring(dampingRatio = 0.8f, stiffness = 200f),
+            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
             label = "downloadProgress",
         )
 
@@ -139,7 +136,6 @@ private fun DownloadingFab(readiness: ModelReadiness.Downloading, onClick: () ->
         onClick = onClick,
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
     ) {
         Box(contentAlignment = Alignment.Center) {
             if (targetProgress > 0f) {

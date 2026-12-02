@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.node.component
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -44,7 +43,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -76,9 +74,8 @@ internal fun SectionCard(
             ) {
                 Text(
                     text = stringResource(title),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleLargeEmphasized,
                     color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold,
                     modifier =
                     Modifier.weight(1f).padding(vertical = 8.dp).semantics {
                         heading()
@@ -97,7 +94,7 @@ internal fun InfoItem(
     value: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    valueStyle: TextStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+    valueStyle: TextStyle = MaterialTheme.typography.titleMediumEmphasized,
     valueColor: Color = MaterialTheme.colorScheme.onSurface,
     iconTint: Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f),
     iconSize: Dp = 14.dp,
@@ -114,13 +111,12 @@ internal fun InfoItem(
 }
 
 /** [InfoItem] with the leading glyph as a slot, for a composite icon that is not a single [ImageVector]. */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun InfoItem(
     label: String,
     value: String,
     modifier: Modifier = Modifier,
-    valueStyle: TextStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+    valueStyle: TextStyle = MaterialTheme.typography.titleMediumEmphasized,
     valueColor: Color = MaterialTheme.colorScheme.onSurface,
     onClick: (() -> Unit)? = null,
     icon: @Composable () -> Unit,
@@ -139,7 +135,7 @@ internal fun InfoItem(
                 onLongClick = { coroutineScope.launch { clipboard.setClipEntry(createClipEntry(value, label)) } },
                 onLongClickLabel = copyLabel, // Clear intent for accessibility
                 onClick = onClick ?: {},
-                role = Role.Button,
+                role = if (onClick != null) Role.Button else null,
             )
             .padding(horizontal = 20.dp, vertical = 8.dp)
             .semantics(mergeDescendants = true) {
@@ -152,9 +148,8 @@ internal fun InfoItem(
             Spacer(Modifier.width(6.dp))
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelSmallEmphasized,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Bold,
             )
         }
         Spacer(Modifier.height(4.dp))

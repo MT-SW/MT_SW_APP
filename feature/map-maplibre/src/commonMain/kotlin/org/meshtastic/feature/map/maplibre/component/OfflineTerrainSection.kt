@@ -32,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
@@ -191,7 +192,10 @@ private fun TerrainDownloadControls(
 @Composable
 private fun DownloadedTerrainRow(region: OfflineTerrainRegion, onShow: () -> Unit, onDelete: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).clickable(onClick = onShow),
+        modifier =
+        Modifier.fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .clickable(onClickLabel = stringResource(Res.string.view_on_map), role = Role.Button, onClick = onShow),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {

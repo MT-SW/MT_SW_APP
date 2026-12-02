@@ -27,11 +27,23 @@ import org.meshtastic.core.repository.isBle
 import org.meshtastic.core.repository.isSerial
 import org.meshtastic.core.repository.isTcp
 import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
+import org.meshtastic.feature.firmware.ota.UpdateEvent
+import org.meshtastic.feature.firmware.ota.dfu.DfuJob
 import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
+
+/** Which update path a connection and device architecture take. */
+internal enum class FirmwareUpdateRoute {
+    Usb,
+    NordicDfu,
+    Esp32Ota,
+}
 
 /**
  * Default [FirmwareUpdateManager] that routes to the correct handler based on the current connection type and device
  * architecture. All handlers are KMP-ready and work on Android, Desktop, and (future) iOS.
+ *
+ * The BLE handlers take a prepared image from [FirmwareImageObtainer] and report [UpdateEvent]s through an
+ * [UpdateStateMapper]; the returned artifact is the downloaded file the caller deletes.
  */
 @Single
 class DefaultFirmwareUpdateManager(
@@ -39,6 +51,7 @@ class DefaultFirmwareUpdateManager(
     private val secureDfuHandler: SecureDfuHandler,
     private val usbUpdateHandler: UsbUpdateHandler,
     private val esp32OtaUpdateHandler: Esp32OtaUpdateHandler,
+    private val imageObtainer: FirmwareImageObtainer,
     private val radioOperationLock: RadioOperationLock,
 ) : FirmwareUpdateManager {
 
@@ -49,16 +62,27 @@ class DefaultFirmwareUpdateManager(
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
-        val handler = getHandler(hardware)
         val target = getTarget(address)
+        when (route(hardware)) {
+            FirmwareUpdateRoute.Usb ->
+                usbUpdateHandler.startUpdate(
+                    release = release,
+                    hardware = hardware,
+                    target = target,
+                    updateState = updateState,
+                    firmwareUri = firmwareUri,
+                )
 
-        handler.startUpdate(
-            release = release,
-            hardware = hardware,
-            target = target,
-            updateState = updateState,
-            firmwareUri = firmwareUri,
-        )
+            FirmwareUpdateRoute.NordicDfu -> nordicDfu(release, hardware, target, updateState, firmwareUri)
+
+            FirmwareUpdateRoute.Esp32Ota -> {
+                val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
+                obtained.image?.let {
+                    esp32OtaUpdateHandler.startUpdate(it, target, UpdateStateMapper(updateState)::onEvent)
+                }
+                obtained.artifact
+            }
+        }
     }
 
     override suspend fun recoverDfuDevice(
@@ -69,15 +93,9 @@ class DefaultFirmwareUpdateManager(
         firmwareUri: CommonUri?,
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
         // Recovery is inherently a BLE DFU operation — route straight to the DFU handler rather than the
-        // connection-type dispatch in getHandler(), which would fail with no live connection. The handler derives
+        // connection-type dispatch in route(), which would fail with no live connection. The handler derives
         // MAC+1 from address and its buttonless trigger already no-ops when the device is already in DFU mode.
-        secureDfuHandler.startUpdate(
-            release = release,
-            hardware = hardware,
-            target = address,
-            updateState = updateState,
-            firmwareUri = firmwareUri,
-        )
+        nordicDfu(release, hardware, address, updateState, firmwareUri = firmwareUri)
     }
 
     override suspend fun upgradeBootloaderOverBle(
@@ -88,28 +106,47 @@ class DefaultFirmwareUpdateManager(
         updateState: (FirmwareUpdateState) -> Unit,
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
         check(radioPrefs.isBle() && hardware.isNrf52Arc) { "BLE bootloader upgrade needs an nRF52 node on BLE" }
-        secureDfuHandler.upgradeBootloader(release, hardware, address, bootloader, updateState)
+        val obtained = imageObtainer.nordicBootloaderUpgrade(release, hardware, bootloader, updateState)
+        obtained.image?.let {
+            val job = DfuJob.BootloaderUpgrade(it, bootloader)
+            secureDfuHandler.update(job, address, UpdateStateMapper(updateState)::onEvent)
+        }
+        obtained.artifact
     }
 
-    internal fun getHandler(hardware: DeviceHardware): FirmwareUpdateHandler = when {
+    private suspend fun nordicDfu(
+        release: FirmwareRelease,
+        hardware: DeviceHardware,
+        target: String,
+        updateState: (FirmwareUpdateState) -> Unit,
+        firmwareUri: CommonUri?,
+    ): FirmwareArtifact? {
+        val obtained = imageObtainer.nordicDfu(release, hardware, firmwareUri, updateState)
+        obtained.image?.let {
+            secureDfuHandler.update(DfuJob.Application(it), target, UpdateStateMapper(updateState)::onEvent)
+        }
+        return obtained.artifact
+    }
+
+    internal fun route(hardware: DeviceHardware): FirmwareUpdateRoute = when {
         radioPrefs.isSerial() -> {
             if (hardware.isEsp32Arc) {
                 error("Serial/USB firmware update not supported for ESP32 devices")
             }
-            usbUpdateHandler
+            FirmwareUpdateRoute.Usb
         }
 
         radioPrefs.isBle() -> {
             if (hardware.isEsp32Arc) {
-                esp32OtaUpdateHandler
+                FirmwareUpdateRoute.Esp32Ota
             } else {
-                secureDfuHandler
+                FirmwareUpdateRoute.NordicDfu
             }
         }
 
         radioPrefs.isTcp() -> {
             if (hardware.isEsp32Arc) {
-                esp32OtaUpdateHandler
+                FirmwareUpdateRoute.Esp32Ota
             } else {
                 error("Wi-Fi OTA only supported for ESP32 devices")
             }

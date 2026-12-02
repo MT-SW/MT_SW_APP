@@ -17,7 +17,6 @@
 package org.meshtastic.feature.settings
 
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -100,7 +98,6 @@ import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.component.SupportProjectSection
 
 private const val CAROUSEL_INTERVAL_MS = 3000L
-private const val CROSSFADE_DURATION_MS = 500
 private val CAROUSEL_IMAGE_WIDTH = 110.dp
 private val CAROUSEL_IMAGE_HEIGHT = 130.dp
 
@@ -359,7 +356,7 @@ private fun NeedHardwareRow(onOpenHardwareLink: () -> Unit, modifier: Modifier =
         ) {
             Crossfade(
                 targetState = POPULAR_DEVICES[currentDeviceIndex],
-                animationSpec = tween(durationMillis = CROSSFADE_DURATION_MS),
+                animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
             ) { device ->
                 val imageUri = remember(device.svgFileName) { Res.getUri("files/${device.svgFileName}") }
                 AsyncImage(
@@ -374,8 +371,7 @@ private fun NeedHardwareRow(onOpenHardwareLink: () -> Unit, modifier: Modifier =
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = stringResource(Res.string.need_hardware),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleMediumEmphasized,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(

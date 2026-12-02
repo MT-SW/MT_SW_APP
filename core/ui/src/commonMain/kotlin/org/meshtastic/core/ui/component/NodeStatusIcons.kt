@@ -56,7 +56,6 @@ import org.meshtastic.core.ui.util.LocalMeshActivity
 import org.meshtastic.core.ui.util.label
 import org.meshtastic.sdk.ConnectionState
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NodeStatusIcons(
     isThisNode: Boolean,
@@ -115,7 +114,6 @@ fun NodeStatusIcons(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThisNodeStatusBadge(connectionState: ConnectionState, deviceType: DeviceType?) {
     androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -155,7 +153,6 @@ private fun ThisNodeConnectionIcon(connectionState: ConnectionState, deviceType:
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StatusBadge(
     imageVector: ImageVector,
