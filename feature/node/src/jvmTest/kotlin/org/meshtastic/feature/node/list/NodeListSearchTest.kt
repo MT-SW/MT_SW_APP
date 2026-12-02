@@ -19,8 +19,7 @@ package org.meshtastic.feature.node.list
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -28,8 +27,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import dev.mokkery.MockMode
 import dev.mokkery.answering.returns
-import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
-import org.meshtastic.core.common.di.AppGraphHolder
 import dev.mokkery.every
 import dev.mokkery.matcher.any
 import dev.mokkery.mock
@@ -40,6 +37,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
+import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.ConnectionStateProvider
 import org.meshtastic.core.repository.NodeManager
@@ -51,11 +49,11 @@ import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeRadioInterfaceService
 import org.meshtastic.core.testing.FakeUiPrefs
-import org.meshtastic.core.ui.component.SEARCH_BAR_EXPANDED_TAG_SUFFIX
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.feature.node.component.NODE_FILTER_SEARCH_BAR_INPUT_FIELD_TAG
 import org.meshtastic.feature.node.detail.NodeManagementActions
 import org.meshtastic.feature.node.detail.NodeRequestActions
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.feature.node.domain.usecase.GetFilteredNodesUseCase
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.User
@@ -137,20 +135,15 @@ class NodeListSearchTest {
     }
 
     @Test
-    fun openingANodeFromSearchResultsClosesTheOverlay() = runComposeUiTest {
-        val expandedTag = NODE_FILTER_SEARCH_BAR_INPUT_FIELD_TAG + SEARCH_BAR_EXPANDED_TAG_SUFFIX
+    fun openingANodeFromTheListNavigatesToItsDetails() = runComposeUiTest {
         var opened: Int? = null
         setContent { AppTheme { NodeListScreen(navigateToNodeDetails = { opened = it }, viewModel = viewModel) } }
 
-        onNodeWithTag(NODE_FILTER_SEARCH_BAR_INPUT_FIELD_TAG).performClick()
-        waitUntil(timeoutMillis = 5_000) { onAllNodesWithTag(expandedTag).fetchSemanticsNodes().isNotEmpty() }
-
-        // The list under the overlay renders the node too; the overlay's copy is the last one, as its window is
-        // added last.
-        onAllNodes(hasText("Ridge Runner") and hasClickAction()).onLast().performClick()
+        // MT_SW: the search field is an inline one that filters the list in place, so there is no overlay to close.
+        onNodeWithTag(NODE_FILTER_SEARCH_BAR_INPUT_FIELD_TAG).assertExists()
+        onAllNodes(hasText("Ridge Runner") and hasClickAction()).onFirst().performClick()
         waitForIdle()
 
         assertEquals(42, opened)
-        onNodeWithTag(expandedTag).assertDoesNotExist()
     }
 }

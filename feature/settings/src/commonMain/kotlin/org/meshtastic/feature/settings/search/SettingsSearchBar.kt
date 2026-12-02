@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.settings.search
 
-import dev.zacsweers.metrox.viewmodel.metroViewModel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,6 +41,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.navigation.Route
 import org.meshtastic.core.navigation.TopLevelDestination
@@ -86,7 +86,7 @@ fun SettingsSearchBar(
     // (see SettingsSearchResultsInline) instead of opening a small panel next to it.
     MeshtasticSearchBar(
         query = query,
-        onQueryChange = viewModel::setQuery,
+        onQueryChange = { viewModel.setQuery(it) },
         placeholder = stringResource(Res.string.settings_search_placeholder),
         modifier = modifier,
         resetKey = resetKey,
