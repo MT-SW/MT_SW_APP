@@ -299,10 +299,11 @@ private fun rememberMapScreenMapState(
     viewModel: SharedMapViewModel = metroViewModel(),
     survey: SignalSurveyViewModel = metroViewModel(),
 ): MapState {
-    val viewModel: SharedMapViewModel = metroViewModel()
+    val layerOpacityStore: LayerOpacityStore = remember {
+        graphAccessor<FeatureMapMaplibreCommonAccessors>().layerOpacityStore
+    }
     val linksViewModel: MapLinksViewModel = metroViewModel()
     val links by linksViewModel.links.collectAsStateWithLifecycle()
-    val survey: SignalSurveyViewModel = metroViewModel()
     val surveyCells by survey.cells.collectAsStateWithLifecycle()
     val surveyHeatPoints by survey.heatPoints.collectAsStateWithLifecycle()
     val surveyLinks by survey.selectedLinks.collectAsStateWithLifecycle()
@@ -478,6 +479,7 @@ private fun BoxScope.MapToolbar(
     layersSheetExtra: @Composable () -> Unit,
     offlineMapsSupported: Boolean,
     onPlannerClick: (() -> Unit)?,
+    filterViewModel: SharedMapViewModel = metroViewModel(),
 ) {
     var filterMenuExpanded by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
