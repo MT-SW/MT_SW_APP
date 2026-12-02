@@ -4957,7 +4957,7 @@
     <string name="remote_read_never">Jeszcze nie odczytano</string>
     <string name="remote_read_at">Odczytano: %1$s</string>
     <string name="remote_read_get">Pobierz listy</string>
-    <string name="remote_read_update">Aktualizuj</string>
+    <string name="remote_read_update">Aktualizuj listę</string>
     <string name="remote_read_waiting">Pobieram…</string>
     <string name="remote_read_part">Pobieram, część %1$d z %2$d</string>
     <string name="remote_read_need_v3">Wymaga MT_SW_FIRMWARE v3</string>

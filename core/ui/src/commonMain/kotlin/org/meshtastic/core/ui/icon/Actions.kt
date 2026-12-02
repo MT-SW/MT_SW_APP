@@ -30,6 +30,8 @@ import org.meshtastic.core.resources.ic_delete_fill1
 import org.meshtastic.core.resources.ic_download
 import org.meshtastic.core.resources.ic_list_download
 import org.meshtastic.core.resources.ic_list_download_outline
+import org.meshtastic.core.resources.ic_list_update
+import org.meshtastic.core.resources.ic_list_update_outline
 import org.meshtastic.core.resources.ic_drag_handle
 import org.meshtastic.core.resources.ic_edit
 import org.meshtastic.core.resources.ic_file_download
@@ -166,5 +168,16 @@ val MeshtasticIcons.ListDownload: ImageVector
         val outline = rememberUiOptions()[UiOptions.ICON_STYLE] == UiOptions.ICON_STYLE_OUTLINE
         return styledVectorResource(
             if (outline) Res.drawable.ic_list_download_outline else Res.drawable.ic_list_download,
+        )
+    }
+
+val MeshtasticIcons.ListUpdate: ImageVector
+    @Composable
+    get() {
+        // The outline style has its own drawing made of thin lines only (an outline of the filled shapes would blur the
+        // thin bars into thick ones).
+        val outline = rememberUiOptions()[UiOptions.ICON_STYLE] == UiOptions.ICON_STYLE_OUTLINE
+        return styledVectorResource(
+            if (outline) Res.drawable.ic_list_update_outline else Res.drawable.ic_list_update,
         )
     }

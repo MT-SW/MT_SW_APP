@@ -3723,7 +3723,7 @@
     <string name="remote_read_remove_ignored">Remove selected from ignored (%1$d)</string>
     <string name="remote_read_title">On the device now</string>
     <string name="remote_read_unknown">not in our database</string>
-    <string name="remote_read_update">Update</string>
+    <string name="remote_read_update">Update list</string>
     <string name="remote_read_view_compact">Compact list</string>
     <string name="remote_read_view_off">As before (no reading)</string>
     <string name="remote_read_view_tiles">Tiles</string>
