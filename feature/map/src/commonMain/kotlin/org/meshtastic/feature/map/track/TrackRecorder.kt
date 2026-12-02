@@ -44,6 +44,7 @@ import org.meshtastic.core.repository.HeardSignals
 import org.meshtastic.core.repository.LocationRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.QuietMode
+import org.meshtastic.core.repository.QuietModeState
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.UiPrefs
@@ -282,11 +283,11 @@ class TrackRecorder(
      * devices chosen by hand, see [QuietMode]). It ends when the recording ends; the exceptions are kept for the next
      * time.
      */
-    fun setQuiet(mode: QuietMode.Mode) {
+    fun setQuiet(mode: QuietModeState) {
         quietJob?.cancel()
         quietJob = null
         QuietMode.set(mode)
-        if (mode == QuietMode.Mode.Silent) {
+        if (mode == QuietModeState.Silent) {
             quietJob = scope.launch {
                 nodeRepository.nodeDBbyNum.collect { nodes ->
                     QuietMode.setFavorites(nodes.values.filter { it.isFavorite }.map { it.num }.toSet())
@@ -297,7 +298,7 @@ class TrackRecorder(
 
     /** Stops recording; the route stays until it is saved or a new one starts. */
     fun stop() {
-        setQuiet(QuietMode.Mode.Off)
+        setQuiet(QuietModeState.Off)
         phoneJob?.cancel()
         radioJob?.cancel()
         signalJob?.cancel()

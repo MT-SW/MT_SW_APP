@@ -25,13 +25,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * ([exceptFavorites]) and nodes chosen by hand ([exceptNodes]); their direct messages and the notices about the node
  * itself get through.
  */
-object QuietMode {
-    enum class Mode {
-        Off,
-        Silent,
-    }
+/** The two states of the quiet mode; a top-level type, because a nested one cannot be mapped for the iPhone header. */
+enum class QuietModeState {
+    Off,
+    Silent,
+}
 
-    val mode = MutableStateFlow(Mode.Off)
+object QuietMode {
+    val mode = MutableStateFlow(QuietModeState.Off)
 
     /** Whether the favourite nodes are an exception. */
     val exceptFavorites = MutableStateFlow(false)
@@ -69,19 +70,20 @@ object QuietMode {
         exemptIds = nums + names.flatMap { name -> (0 until CHANNELS).map { "$it$name".hashCode() } }
     }
 
-    fun set(newMode: Mode) {
+    fun set(newMode: QuietModeState) {
         if (mode.value != newMode) Logger.i { "Tryb ciszy: $newMode" }
         mode.value = newMode
     }
 
     /** Whether a notice keyed by [id] (a node number or the hash of a conversation) is held back now. */
     fun blocksId(id: Int): Boolean = when (mode.value) {
-        Mode.Off -> false
-        Mode.Silent -> id !in exemptIds
+        QuietModeState.Off -> false
+        QuietModeState.Silent -> id !in exemptIds
     }
 
     fun blocks(notification: Notification): Boolean {
-        if (mode.value == Mode.Off || notification.alarm || notification.category == Notification.Category.Alert) {
+        val passes = notification.alarm || notification.category == Notification.Category.Alert
+        if (mode.value == QuietModeState.Off || passes) {
             return false
         }
         val link = notification.deepLink.orEmpty()

@@ -53,6 +53,7 @@ import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.QuietMode
+import org.meshtastic.core.repository.QuietModeState
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.sos_nodes_empty
@@ -260,8 +261,8 @@ internal fun TrackRecordingSection() {
                 modifier = Modifier.weight(1f),
             )
             Switch(
-                checked = quiet == QuietMode.Mode.Silent,
-                onCheckedChange = { recorder.setQuiet(if (it) QuietMode.Mode.Silent else QuietMode.Mode.Off) },
+                checked = quiet == QuietModeState.Silent,
+                onCheckedChange = { recorder.setQuiet(if (it) QuietModeState.Silent else QuietModeState.Off) },
             )
         }
         Text(text = stringResource(Res.string.trips_quiet_exceptions), style = MaterialTheme.typography.bodyMedium)
