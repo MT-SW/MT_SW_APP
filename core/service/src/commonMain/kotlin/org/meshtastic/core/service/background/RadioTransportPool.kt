@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString.Companion.toByteString
 import org.koin.core.annotation.Single
 import org.meshtastic.core.common.util.safeCatching
@@ -129,7 +130,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
 
     /** Connects the transport of [entry] once; later callers wait for the same attempt. */
     @Suppress("SuspendFunSwallowedCancellation") // The launched connect passes the cancellation on and rethrows it.
-    private suspend fun open(entry: Entry) {
+    private suspend fun open(entry: Entry, timeoutMs: Long? = null) {
         var mine = false
         val attempt =
             synchronized(lock) {
@@ -143,7 +144,16 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         if (mine) {
             entry.scope.launch {
                 try {
-                    entry.transport.connect()
+                    if (timeoutMs == null) {
+                        entry.transport.connect()
+                    } else {
+                        // A Bluetooth connect to a device that is asleep or out of range may wait forever: end it.
+                        val done = withTimeoutOrNull(timeoutMs) { entry.transport.connect() }
+                        if (done == null) {
+                            Logger.w { "Pooled connection: no answer within $timeoutMs ms, giving up this attempt" }
+                            error("Connecting took longer than $timeoutMs ms")
+                        }
+                    }
                     synchronized(lock) { entry.connected = true }
                     publish()
                     Logger.i { "Pooled connection open" }
@@ -245,7 +255,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         } else {
             poolScope.launch {
                 // A failed attempt has already been reported to the listener by drop().
-                safeCatching { open(entry) }
+                safeCatching { open(entry, BACKGROUND_CONNECT_TIMEOUT_MS) }
             }
         }
         return true
@@ -422,6 +432,9 @@ private fun wantedConfiguration(bytes: ByteArray): Int =
     runCatching { ToRadio.ADAPTER.decode(bytes).want_config_id }.getOrNull() ?: 0
 
 private const val ORPHAN_GRACE_MS = 60_000L
+
+/** A quiet link that has not connected after this long is closed and tried again by the collector. */
+private const val BACKGROUND_CONNECT_TIMEOUT_MS = 45_000L
 
 /** The pause before a request for the configuration is answered from the copy, like a radio's answer takes. */
 private const val REPLAY_DELAY_MS = 30L
