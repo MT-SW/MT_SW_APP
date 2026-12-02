@@ -21,10 +21,13 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import okio.FileSystem
 import okio.Path.Companion.toPath
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Single
 import org.meshtastic.core.database.iosDataDir
 import org.meshtastic.core.datastore.di.CorePreferencesDataStore
 import org.meshtastic.core.datastore.di.DataStoreScope
@@ -57,53 +60,68 @@ import org.meshtastic.core.prefs.store.asPrefsStore
 
 /** Typed preference-datastore singletons for each preference domain, one file each under the data directory. */
 @Suppress("TooManyFunctions")
-@Module
-class IosPreferencesDataStoreModule {
+@ContributesTo(AppScope::class)
+@BindingContainer
+object IosPreferencesDataStoreModule {
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun analyticsDataStore(scope: DataStoreScope): AnalyticsDataStore =
         prefsStore("analytics", scope).asPrefsStore().asAnalyticsDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun homoglyphEncodingDataStore(scope: DataStoreScope): HomoglyphEncodingDataStore =
         prefsStore("homoglyph_encoding", scope).asPrefsStore().asHomoglyphEncodingDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun appDataStore(scope: DataStoreScope): AppDataStore = prefsStore("app", scope).asPrefsStore().asAppDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun customEmojiDataStore(scope: DataStoreScope): CustomEmojiDataStore =
         prefsStore("custom_emoji", scope).asPrefsStore().asCustomEmojiDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun mapDataStore(scope: DataStoreScope): MapDataStore = prefsStore("map", scope).asPrefsStore().asMapDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun mapConsentDataStore(scope: DataStoreScope): MapConsentDataStore =
         prefsStore("map_consent", scope).asPrefsStore().asMapConsentDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun mapTileProviderDataStore(scope: DataStoreScope): MapTileProviderDataStore =
         prefsStore("map_tile_provider", scope).asPrefsStore().asMapTileProviderDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun meshDataStore(scope: DataStoreScope): MeshDataStore = prefsStore("mesh", scope).asPrefsStore().asMeshDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun radioDataStore(scope: DataStoreScope): RadioDataStore =
         prefsStore("radio", scope).asPrefsStore().asRadioDataStore()
 
-    @Single fun uiDataStore(scope: DataStoreScope): UiDataStore = prefsStore("ui", scope).asPrefsStore().asUiDataStore()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun uiDataStore(scope: DataStoreScope): UiDataStore = prefsStore("ui", scope).asPrefsStore().asUiDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun meshLogDataStore(scope: DataStoreScope): MeshLogDataStore =
         prefsStore("meshlog", scope).asPrefsStore().asMeshLogDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun filterDataStore(scope: DataStoreScope): FilterDataStore =
         prefsStore("filter", scope).asPrefsStore().asFilterDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun corePreferencesDataStore(scope: DataStoreScope): CorePreferencesDataStore =
         prefsStore("core_preferences", scope).asCorePreferencesDataStore()
 }

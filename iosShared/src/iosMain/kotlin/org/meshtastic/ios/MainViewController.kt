@@ -28,15 +28,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.uikit.OnFocusBehavior
 import androidx.compose.ui.window.ComposeUIViewController
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.createGraph
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
-import org.koin.core.Koin
-import org.koin.plugin.module.dsl.startKoin
 import org.meshtastic.core.ble.configureIosBleBackground
 import org.meshtastic.core.common.background.AppBackgroundControls
+import org.meshtastic.core.common.di.AppGraphHolder
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceAddress
@@ -54,6 +55,7 @@ import org.meshtastic.core.service.stats.MeshStatsFeed
 import org.meshtastic.core.ui.component.DataNoticeScreen
 import org.meshtastic.core.ui.component.LogFolderScreen
 import org.meshtastic.core.ui.component.logFolderMissing
+import org.meshtastic.core.ui.di.MeshtasticDiRoot
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.theme.EventTheme
 import org.meshtastic.core.ui.theme.EventThemeToggle
@@ -79,7 +81,8 @@ import org.meshtastic.core.ui.util.brandPalette
 import org.meshtastic.core.ui.util.rememberIosBarcodeScanner
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.feature.intro.IosWelcomeScreen
-import org.meshtastic.ios.di.IosKoinApp
+import org.meshtastic.ios.di.IosAppAccessors
+import org.meshtastic.ios.di.IosAppGraph
 import org.meshtastic.ios.map.ProvideIosMaps
 import org.meshtastic.ios.notification.IosNotificationSettingsSync
 import org.meshtastic.ios.ui.IosMainScreen
@@ -98,7 +101,7 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
 /** Starts the dependency graph once for the whole life of the app process. */
-private val koin: Koin by lazy {
+private val graph: IosAppGraph by lazy {
     // The system gives no wallpaper colours on an iPhone: the saturated theme is the default look.
     UiPrefsDefaults.theme = MODE_VIVID
     IosFileLog.install()
@@ -108,11 +111,18 @@ private val koin: Koin by lazy {
     AppBackgroundControls.current = IosBackgroundKeepAlive
     SosAlarmSounds.current = IosSosAlarmSound
     IosBackgroundKeepAlive.restore()
-    startKoin<IosKoinApp> {}.koin
+    createGraph<IosAppGraph>().also { AppGraphHolder.graph = it }
+}
+
+private val accessors: IosAppAccessors by lazy {
+    graph
+    graphAccessor<IosAppAccessors>()
 }
 
 /** One shared screen model for the whole app, also used by links opened from outside. */
-private val sharedUiViewModel: UIViewModel by lazy { koin.get<UIViewModel>(UIViewModel::class) }
+private val sharedUiViewModel: UIViewModel by lazy {
+    graph.viewModelProviders.getValue(UIViewModel::class).invoke() as UIViewModel
+}
 
 /** Called from the iPhone app when a link (e.g. a shared channel or contact) is opened. */
 fun handleIosDeepLink(url: String) {
@@ -124,7 +134,7 @@ fun handleIosDeepLink(url: String) {
  * the alarm with the settings of the SOS screen and opens that screen to follow the answers.
  */
 fun handleIosSosFromWidget() {
-    koin.get<SosController>(SosController::class).start(koin.get<SosPrefs>(SosPrefs::class).config.value)
+    accessors.sosController.start(accessors.sosPrefs.config.value)
     handleIosDeepLink("meshtastic://meshtastic/sos")
 }
 
@@ -137,18 +147,20 @@ fun MainViewController() = ComposeUIViewController(
     configure = { onFocusBehavior = OnFocusBehavior.DoNothing },
 ) {
     val uiViewModel = sharedUiViewModel
-    MeshServiceLifecycle()
-    BackgroundCleanup()
-    WidgetPublishing()
-    NotificationSettingsSync()
-    AppUpdateLifecycle()
-    ThemedApp(uiViewModel)
+    MeshtasticDiRoot(graph.metroViewModelFactory) {
+        MeshServiceLifecycle()
+        BackgroundCleanup()
+        WidgetPublishing()
+        NotificationSettingsSync()
+        AppUpdateLifecycle()
+        ThemedApp(uiViewModel)
+    }
 }
 
 /** Starts the radio service with the screen and stops it with it. */
 @Composable
 private fun MeshServiceLifecycle() {
-    val orchestrator = remember { koin.get<MeshServiceOrchestrator>(MeshServiceOrchestrator::class) }
+    val orchestrator = remember { accessors.meshServiceOrchestrator }
     DisposableEffect(Unit) {
         orchestrator.start()
         onDispose { orchestrator.stop() }
@@ -161,8 +173,8 @@ private val NODE_CLEANUP_START_DELAY = 1.minutes
 /** Hourly clean-up of old logs and (when enabled) inactive nodes, while the app is open. */
 @Composable
 private fun BackgroundCleanup() {
-    val scheduler = remember { koin.get<IosNodeCleanupScheduler>(IosNodeCleanupScheduler::class) }
-    val logCleanup = remember { koin.get<MeshLogCleanup>(MeshLogCleanup::class) }
+    val scheduler = remember { accessors.iosNodeCleanupScheduler }
+    val logCleanup = remember { accessors.meshLogCleanup }
     LaunchedEffect(Unit) { withContext(Dispatchers.Default) { logCleanup.runHourly() } }
     LaunchedEffect(Unit) {
         delay(NODE_CLEANUP_START_DELAY)
@@ -176,7 +188,7 @@ private fun BackgroundCleanup() {
 /** Keeps the notification switches of the iPhone settings (Settings → MT_SW) and of the app the same. */
 @Composable
 private fun NotificationSettingsSync() {
-    val sync = remember { IosNotificationSettingsSync(koin.get<NotificationPrefs>(NotificationPrefs::class)) }
+    val sync = remember { IosNotificationSettingsSync(accessors.notificationPrefs) }
     LaunchedEffect(Unit) { sync.run() }
 }
 
@@ -186,9 +198,9 @@ private fun WidgetPublishing() {
     @Suppress("LongMethod")
     val publisher = remember {
         IosWidgetPublisher(
-            koin.get<MeshStatsFeed>(MeshStatsFeed::class),
-            koin.get<UiPrefs>(UiPrefs::class),
-            koin.get<SosPrefs>(SosPrefs::class),
+            accessors.meshStatsFeed,
+            accessors.uiPrefs,
+            accessors.sosPrefs,
         )
     }
     LaunchedEffect(Unit) { withContext(Dispatchers.Default) { publisher.run() } }
@@ -198,7 +210,7 @@ private fun WidgetPublishing() {
 @Suppress("ViewModelForwarding", "LongMethod")
 @Composable
 private fun ThemedApp(uiViewModel: UIViewModel) {
-    val uiPrefs = remember { koin.get<UiPrefs>(UiPrefs::class) }
+    val uiPrefs = remember { accessors.uiPrefs }
     val themePref by uiPrefs.theme.collectAsState(initial = UiPrefsDefaults.theme)
     val isDarkTheme =
         when (themePref) {
@@ -224,7 +236,7 @@ private fun ThemedApp(uiViewModel: UIViewModel) {
     val uiScale by uiViewModel.uiScale.collectAsState()
     // "Force stop" like on Android/desktop: disconnect the radio and stop the service, then end the process.
     val terminate: () -> Unit = {
-        runCatching { koin.get<MeshServiceOrchestrator>(MeshServiceOrchestrator::class).stop() }
+        runCatching { accessors.meshServiceOrchestrator.stop() }
         exit(0)
     }
     // The map is a native view drawn in real screen points; it needs the density from before the in-app scale.

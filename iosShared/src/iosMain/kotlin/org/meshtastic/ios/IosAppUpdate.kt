@@ -20,11 +20,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.network.update.AppUpdateService
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.app_update_dialog_message
@@ -34,6 +35,7 @@ import org.meshtastic.core.resources.app_update_title
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.util.rememberOpenUrl
+import org.meshtastic.ios.di.IosAppAccessors
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
@@ -47,7 +49,7 @@ private val APP_UPDATE_START_DELAY = 1.minutes
  */
 @Composable
 internal fun AppUpdateLifecycle() {
-    val service = koinInject<AppUpdateService>()
+    val service = remember { graphAccessor<IosAppAccessors>().appUpdateService }
     LaunchedEffect(Unit) {
         launch { service.checkWhenSettingsChange() }
         delay(APP_UPDATE_START_DELAY)

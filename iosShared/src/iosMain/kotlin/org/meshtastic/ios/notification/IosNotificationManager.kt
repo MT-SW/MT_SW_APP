@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
-import org.koin.mp.KoinPlatform
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.repository.ActiveConversationTracker
 import org.meshtastic.core.repository.Notification
@@ -42,6 +42,7 @@ import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.sos_alarm_confirm
 import org.meshtastic.core.resources.sos_reply_button_calling_help
 import org.meshtastic.core.resources.sos_reply_button_coming
+import org.meshtastic.ios.di.IosAppAccessors
 import org.meshtastic.ios.handleIosDeepLink
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
@@ -158,14 +159,14 @@ class IosNotificationManager(
     /**
      * The red number on the icon of the app (MT_SW): all unread messages, of the device shown and of the devices kept
      * in the background. It is kept here, not in a screen, so it also changes while the app is not on the screen. The
-     * sources are taken later from Koin (they need this manager themselves).
+     * sources are taken later from the graph (they need this manager themselves).
      */
     private fun keepIconBadge() {
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             delay(BADGE_START_DELAY_MS)
-            val koin = KoinPlatform.getKoin()
-            val packets = koin.get<PacketRepository>()
-            val background = koin.get<RadioBackgroundMonitor>()
+            val accessors = graphAccessor<IosAppAccessors>()
+            val packets = accessors.packetRepository
+            val background = accessors.radioBackgroundMonitor
             combine(packets.getUnreadCountTotal(), background.unreadByAddress) { shown, quiet ->
                 (shown.coerceAtLeast(0) + quiet.values.sum()).toLong()
             }

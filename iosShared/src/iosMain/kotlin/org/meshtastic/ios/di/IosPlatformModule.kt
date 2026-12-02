@@ -19,9 +19,12 @@ package org.meshtastic.ios.di
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Named
-import org.koin.core.annotation.Single
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.di.PROCESS_LIFECYCLE
 
@@ -40,9 +43,11 @@ internal class IosProcessLifecycleOwner : LifecycleOwner {
 }
 
 /** iPhone platform basics: build information and the process lifecycle. */
-@Module
-class IosPlatformModule {
-    @Single
+@ContributesTo(AppScope::class)
+@BindingContainer
+object IosPlatformModule {
+    @Provides
+    @SingleIn(AppScope::class)
     fun buildConfigProvider(): BuildConfigProvider = object : BuildConfigProvider {
         override val isDebug: Boolean = false
         override val applicationId: String = "pl.sw.mt"
@@ -52,9 +57,12 @@ class IosPlatformModule {
         override val minFwVersion: String = "2.5.14"
     }
 
-    @Single internal fun processLifecycleOwner(): IosProcessLifecycleOwner = IosProcessLifecycleOwner()
+    @Provides
+    @SingleIn(AppScope::class)
+    internal fun processLifecycleOwner(): IosProcessLifecycleOwner = IosProcessLifecycleOwner()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     @Named(PROCESS_LIFECYCLE)
     internal fun processLifecycle(owner: IosProcessLifecycleOwner): Lifecycle = owner.lifecycle
 }

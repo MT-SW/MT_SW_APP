@@ -16,8 +16,11 @@
  */
 package org.meshtastic.ios.di
 
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Single
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.domain.usecase.settings.CleanNodeDatabaseUseCase
 import org.meshtastic.core.repository.AppWidgetUpdater
 import org.meshtastic.core.repository.LocationRepository
@@ -36,32 +39,51 @@ import org.meshtastic.ios.stub.NoopMeshWorkerManager
 import org.meshtastic.ios.worker.IosNodeCleanupScheduler
 
 /** Things the iPhone does not do yet (location, compass, barometer, widgets): the app works without them. */
-@Module
-class IosStubsModule {
-    @Single fun platformAnalytics(): PlatformAnalytics = NoopPlatformAnalytics()
+@ContributesTo(AppScope::class)
+@BindingContainer
+object IosStubsModule {
+    @Provides
+    @SingleIn(AppScope::class)
+    fun platformAnalytics(): PlatformAnalytics = NoopPlatformAnalytics()
 
-    @Single fun appWidgetUpdater(): AppWidgetUpdater = NoopAppWidgetUpdater()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun appWidgetUpdater(): AppWidgetUpdater = NoopAppWidgetUpdater()
 
-    @Single fun meshWorkerManager(): MeshWorkerManager = NoopMeshWorkerManager()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun meshWorkerManager(): MeshWorkerManager = NoopMeshWorkerManager()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun nodeCleanupScheduler(
         uiPrefs: UiPrefs,
         cleanNodeDatabaseUseCase: CleanNodeDatabaseUseCase,
     ): IosNodeCleanupScheduler =
         IosNodeCleanupScheduler(uiPrefs = uiPrefs, cleanNodeDatabaseUseCase = cleanNodeDatabaseUseCase)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun locationRepository(provider: PhoneLocationProvider): LocationRepository =
         org.meshtastic.ios.sensor.IosLocationRepository(provider)
 
-    @Single fun compassHeadingProvider(): CompassHeadingProvider = org.meshtastic.ios.sensor.IosCompassHeadingProvider()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun compassHeadingProvider(): CompassHeadingProvider = org.meshtastic.ios.sensor.IosCompassHeadingProvider()
 
-    @Single fun phoneLocationProvider(): PhoneLocationProvider = org.meshtastic.ios.sensor.IosPhoneLocationProvider()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun phoneLocationProvider(): PhoneLocationProvider = org.meshtastic.ios.sensor.IosPhoneLocationProvider()
 
-    @Single fun magneticFieldProvider(): MagneticFieldProvider = NoopMagneticFieldProvider()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun magneticFieldProvider(): MagneticFieldProvider = NoopMagneticFieldProvider()
 
-    @Single fun cameraPoseProvider(): CameraPoseProvider = org.meshtastic.feature.map.hud.IosCameraPoseProvider()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun cameraPoseProvider(): CameraPoseProvider = org.meshtastic.feature.map.hud.IosCameraPoseProvider()
 
-    @Single fun phonePressureProvider(): PhonePressureProvider = org.meshtastic.ios.sensor.IosPhonePressureProvider()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun phonePressureProvider(): PhonePressureProvider = org.meshtastic.ios.sensor.IosPhonePressureProvider()
 }

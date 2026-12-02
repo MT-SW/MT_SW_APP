@@ -18,13 +18,15 @@ package org.meshtastic.ios.map
 
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.feature.map.maplibre.MapLibreMapViewProvider
 import org.meshtastic.feature.map.maplibre.component.ImportedLayersSlot
 import org.meshtastic.feature.map.maplibre.layers.rememberRenderableLayers
 import org.meshtastic.feature.map.survey.SignalSurveySection
+import org.meshtastic.ios.di.IosMapAccessors
 
 /**
  * The iPhone map provider: the shared MapLibre surfaces (which include the native MT_SW Planner) and — through the same
@@ -33,7 +35,7 @@ import org.meshtastic.feature.map.survey.SignalSurveySection
  */
 internal fun iosMapViewProvider(): MapLibreMapViewProvider = MapLibreMapViewProvider(
     customLayers = {
-        val layersManager: MapLayersManager = koinInject()
+        val layersManager: MapLayersManager = remember { graphAccessor<IosMapAccessors>().mapLayersManager }
         val importedLayers by layersManager.mapLayers.collectAsStateWithLifecycle()
         rememberRenderableLayers(layersManager, importedLayers.filter { it.isVisible })
     },

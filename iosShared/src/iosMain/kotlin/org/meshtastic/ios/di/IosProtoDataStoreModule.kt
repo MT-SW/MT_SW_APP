@@ -21,10 +21,13 @@ import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.core.okio.OkioSerializer
 import androidx.datastore.core.okio.OkioStorage
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import okio.FileSystem
 import okio.Path.Companion.toPath
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Single
 import org.meshtastic.core.database.iosDataDir
 import org.meshtastic.core.datastore.di.CoreLocalConfigDataStore
 import org.meshtastic.core.datastore.di.CoreLocalStatsDataStore
@@ -42,22 +45,26 @@ import org.meshtastic.proto.LocalModuleConfig
 import org.meshtastic.proto.LocalStats
 
 /** Proto [DataStore] instances (OkioStorage-backed). */
-@Module
-class IosProtoDataStoreModule {
+@ContributesTo(AppScope::class)
+@BindingContainer
+object IosProtoDataStoreModule {
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun localConfigDataStore(scope: DataStoreScope): CoreLocalConfigDataStore =
         protoStore(LocalConfigSerializer, "local_config.pb", { LocalConfig.Builder().build() }, scope)
             .asStore()
             .asCoreLocalConfigDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun moduleConfigDataStore(scope: DataStoreScope): CoreModuleConfigDataStore =
         protoStore(ModuleConfigSerializer, "module_config.pb", { LocalModuleConfig.Builder().build() }, scope)
             .asStore()
             .asCoreModuleConfigDataStore()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun localStatsDataStore(scope: DataStoreScope): CoreLocalStatsDataStore =
         protoStore(LocalStatsSerializer, "local_stats.pb", { LocalStats.Builder().build() }, scope)
             .asStore()

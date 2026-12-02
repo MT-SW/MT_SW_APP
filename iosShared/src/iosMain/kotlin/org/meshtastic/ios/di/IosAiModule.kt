@@ -18,8 +18,11 @@
 
 package org.meshtastic.ios.di
 
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Single
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.database.iosDataDir
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
@@ -62,23 +65,34 @@ import org.meshtastic.feature.messaging.translation.UpdatableKnowledge
  * AI on iPhone: the assistant, the translator and the dictation run on-device in llama.cpp; the guide search and the
  * discovery summary work without a model.
  */
-@Module
-class IosAiModule {
-    @Single fun aiDocAssistant(fallback: KeywordFallbackAssistant): AIDocAssistant = fallback
+@ContributesTo(AppScope::class)
+@BindingContainer
+object IosAiModule {
+    @Provides
+    @SingleIn(AppScope::class)
+    fun aiDocAssistant(fallback: KeywordFallbackAssistant): AIDocAssistant = fallback
 
-    @Single fun discoverySummaryAiProvider(fallback: AlgorithmicSummaryProvider): DiscoverySummaryAiProvider = fallback
+    @Provides
+    @SingleIn(AppScope::class)
+    fun discoverySummaryAiProvider(fallback: AlgorithmicSummaryProvider): DiscoverySummaryAiProvider = fallback
 
-    @Single fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun iosAiModelStore(): IosAiModelStore {
         AiModels.platform = AiPlatform.IOS
         return IosAiModelStore(iosDataDir())
     }
 
-    @Single fun aiModelStore(impl: IosAiModelStore): AiModelStore = impl
+    @Provides
+    @SingleIn(AppScope::class)
+    fun aiModelStore(impl: IosAiModelStore): AiModelStore = impl
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun aiTextEngine(store: IosAiModelStore): AiTextEngine {
         IosEngineLog.dir = iosDataDir() + "/engine-logs"
         val engine =
@@ -92,15 +106,21 @@ class IosAiModule {
         return engine
     }
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun iosTranslationRouter(engine: AiTextEngine, store: IosAiModelStore, uiPrefs: UiPrefs): IosTranslationRouter =
         IosTranslationRouter(GemmaTranslator(engine), store, uiPrefs)
 
-    @Single fun messageTranslationService(router: IosTranslationRouter): MessageTranslationService = router
+    @Provides
+    @SingleIn(AppScope::class)
+    fun messageTranslationService(router: IosTranslationRouter): MessageTranslationService = router
 
-    @Single fun translatorModelManager(router: IosTranslationRouter): TranslatorModelManager = router
+    @Provides
+    @SingleIn(AppScope::class)
+    fun translatorModelManager(router: IosTranslationRouter): TranslatorModelManager = router
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantDataProvider(
         nodeRepository: NodeRepository,
         radioConfigRepository: RadioConfigRepository,
@@ -120,7 +140,8 @@ class IosAiModule {
         uiPrefs.currentInverted.value
     }
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun assistantService(
         engine: AiTextEngine,
         store: IosAiModelStore,
@@ -138,11 +159,16 @@ class IosAiModule {
         testReports = IosAssistantTestReports(),
     )
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun dictationService(engine: AiTextEngine, store: IosAiModelStore, uiPrefs: UiPrefs): DictationService =
         IosDictationService(engine, store, uiPrefs)
 
-    @Single fun assistantHistoryStore(): AssistantHistoryStore = IosAssistantHistoryStore(iosDataDir())
+    @Provides
+    @SingleIn(AppScope::class)
+    fun assistantHistoryStore(): AssistantHistoryStore = IosAssistantHistoryStore(iosDataDir())
 
-    @Single fun assistantMemory(): AssistantMemory = IosAssistantMemory(iosDataDir())
+    @Provides
+    @SingleIn(AppScope::class)
+    fun assistantMemory(): AssistantMemory = IosAssistantMemory(iosDataDir())
 }

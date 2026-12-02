@@ -66,8 +66,7 @@ kotlin {
             implementation(projects.feature.mapMaplibre)
             implementation(libs.maplibre.compose)
 
-            implementation(libs.koin.core)
-            implementation(libs.koin.compose.viewmodel)
+            implementation(libs.metrox.viewmodel.compose)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.core)
             implementation(libs.kermit)

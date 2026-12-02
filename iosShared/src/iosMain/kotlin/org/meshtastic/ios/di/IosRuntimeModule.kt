@@ -16,6 +16,12 @@
  */
 package org.meshtastic.ios.di
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
 import io.ktor.client.plugins.DefaultRequest
@@ -28,8 +34,6 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import okio.FileSystem
 import okio.Path.Companion.toPath
-import org.koin.core.annotation.Module
-import org.koin.core.annotation.Single
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.data.datasource.BundledAssetReader
 import org.meshtastic.core.data.radio.RadioSessionPipeline
@@ -61,36 +65,33 @@ import org.meshtastic.ios.radio.IosRadioLinks
 import platform.Foundation.NSBundle
 
 /** Radio, network, notifications and message queue for iPhone. */
-@Module
-class IosRuntimeModule {
-    @Single(
-        binds =
-        [
-            ServiceRepository::class,
-            ConnectionStateProvider::class,
-            TracerouteResponseProvider::class,
-            NeighborInfoResponseProvider::class,
-            ServiceStateWriter::class,
-        ],
-    )
-    fun serviceRepository(): ServiceRepository = ServiceRepositoryImpl()
+@ContributesTo(AppScope::class)
+@BindingContainer
+object IosRuntimeModule {
+    @Provides
+    @SingleIn(AppScope::class)
+    fun serviceRepositoryImpl(): ServiceRepositoryImpl = ServiceRepositoryImpl()
 
-    @Single(binds = [RadioLinks::class, RadioTransportSource::class])
+    @Provides
+    @SingleIn(AppScope::class)
     fun radioLinks(
         bluetoothRepository: BluetoothRepository,
         pipeline: RadioSessionPipeline,
         shared: Lazy<SharedRadioTransports>,
     ): IosRadioLinks = IosRadioLinks(bluetoothRepository, pipeline, shared)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun notificationManager(prefs: NotificationPrefs, tracker: ActiveConversationTracker): NotificationManager =
         IosNotificationManager(prefs, tracker)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun meshNotificationManager(notificationManager: NotificationManager): MeshNotificationManager =
         IosMeshNotificationManager(notificationManager)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun messageQueue(
         packetRepository: PacketRepository,
         radioController: RadioController,
@@ -101,9 +102,12 @@ class IosRuntimeModule {
         dispatchers = dispatchers,
     )
 
-    @Single fun apiService(httpClient: HttpClient): ApiService = ApiServiceImpl(httpClient)
+    @Provides
+    @SingleIn(AppScope::class)
+    fun apiService(httpClient: HttpClient): ApiService = ApiServiceImpl(httpClient)
 
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun httpClient(json: Json): HttpClient = HttpClient(Darwin) {
         install(ContentNegotiation) { json(json) }
         install(DefaultRequest) {
@@ -122,9 +126,25 @@ class IosRuntimeModule {
      * The bundled JSON assets (firmware releases, device list, links ...) are copied into the app by `project.yml` from
      * the same folder the Android app reads, so a fresh install has them before the first network refresh.
      */
-    @Single
+    @Provides
+    @SingleIn(AppScope::class)
     fun bundledAssetReader(): BundledAssetReader = BundledAssetReader { name ->
         val path = NSBundle.mainBundle.pathForResource(name.substringBeforeLast('.'), name.substringAfterLast('.', ""))
         path?.let { runCatching { FileSystem.SYSTEM.source(it.toPath()) }.getOrNull() }
     }
+}
+
+/** Jedna instancja [ServiceRepositoryImpl] służy pod wszystkimi swoimi interfejsami (jak na komputerze). */
+@ContributesTo(AppScope::class)
+@BindingContainer
+interface IosRuntimeBinds {
+    @Binds val ServiceRepositoryImpl.bindServiceRepository: ServiceRepository
+
+    @Binds val ServiceRepositoryImpl.bindConnectionStateProvider: ConnectionStateProvider
+
+    @Binds val ServiceRepositoryImpl.bindTracerouteResponseProvider: TracerouteResponseProvider
+
+    @Binds val ServiceRepositoryImpl.bindNeighborInfoResponseProvider: NeighborInfoResponseProvider
+
+    @Binds val ServiceRepositoryImpl.bindServiceStateWriter: ServiceStateWriter
 }

@@ -17,6 +17,7 @@
 package org.meshtastic.ios
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import coil3.ImageLoader
 import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.setSingletonImageLoaderFactory
@@ -27,9 +28,10 @@ import coil3.request.crossfade
 import coil3.svg.SvgDecoder
 import io.ktor.client.HttpClient
 import okio.Path.Companion.toPath
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.database.iosDataDir
 import org.meshtastic.core.ui.image.CssInliningDecoderFactory
+import org.meshtastic.ios.di.IosMapAccessors
 
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L
 private const val DISK_CACHE_MAX_BYTES = 32L * 1024L * 1024L
@@ -38,7 +40,7 @@ private const val DISK_CACHE_MAX_BYTES = 32L * 1024L * 1024L
 @OptIn(ExperimentalCoilApi::class)
 @Composable
 fun IosCoilSetup() {
-    val httpClient = koinInject<HttpClient>()
+    val httpClient = remember { graphAccessor<IosMapAccessors>().httpClient }
     setSingletonImageLoaderFactory { context ->
         ImageLoader.Builder(context)
             .components {

@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
-import org.koin.compose.viewmodel.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.core.ui.util.LocalDiscoveryMapProvider
 import org.meshtastic.core.ui.util.LocalHorizonPickMapProvider
 import org.meshtastic.core.ui.util.LocalInlineMapProvider
@@ -54,7 +54,7 @@ fun ProvideIosMaps(content: @Composable () -> Unit) {
         LocalMapMainScreenProvider provides
             { onClickNodeChip, navigateToNodeDetails, waypointId, plannerNodeNum, focusNodeNum, onOpenMeshHud ->
                 MapScreen(
-                    viewModel = koinViewModel<SharedMapViewModel>(),
+                    viewModel = metroViewModel<SharedMapViewModel>(),
                     onClickNodeChip = onClickNodeChip,
                     navigateToNodeDetails = navigateToNodeDetails,
                     waypointId = waypointId,
