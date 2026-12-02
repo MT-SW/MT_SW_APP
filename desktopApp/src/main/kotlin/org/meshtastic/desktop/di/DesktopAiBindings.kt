@@ -78,10 +78,6 @@ object DesktopAiBindings {
     @SingleIn(AppScope::class)
     fun discoverySummaryAiProvider(fallback: AlgorithmicSummaryProvider): DiscoverySummaryAiProvider = fallback
 
-    @Provides
-    @SingleIn(AppScope::class)
-    fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
-
     /**
      * The whole data folder (database, settings, logs, maps, models, engine programs) is the one a person chose
      * (default: ~/.meshtastic); a change is made at the next start by [AppDataRoot].
