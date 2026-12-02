@@ -31,9 +31,9 @@ import org.meshtastic.core.network.update.AppUpdateService
 @AssistedInject
 class AppUpdateWorker(
     appContext: Context,
-    @Assisted workerParams: WorkerParameters,
+    @Assisted params: WorkerParameters,
     private val appUpdateService: AppUpdateService,
-) : CoroutineWorker(appContext, workerParams) {
+) : CoroutineWorker(appContext, params) {
 
     @WorkerKey(AppUpdateWorker::class)
     @ContributesIntoMap(AppScope::class, binding = binding<MetroWorkerFactory.WorkerInstanceFactory<*>>())

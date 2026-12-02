@@ -76,7 +76,6 @@ interface PooledRadioListener {
  */
 @Suppress("TooManyFunctions")
 @SingleIn(AppScope::class)
-@ContributesBinding(AppScope::class, binding = binding<RadioTransportPool>())
 @ContributesBinding(AppScope::class, binding = binding<SharedRadioTransports>())
 class RadioTransportPool(private val source: RadioTransportSource, private val dispatchers: CoroutineDispatchers) :
     SharedRadioTransports {

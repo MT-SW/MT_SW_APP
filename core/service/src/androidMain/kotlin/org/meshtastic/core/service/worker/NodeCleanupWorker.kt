@@ -34,10 +34,10 @@ import org.meshtastic.core.repository.UiPrefs
 @AssistedInject
 class NodeCleanupWorker(
     appContext: Context,
-    @Assisted workerParams: WorkerParameters,
+    @Assisted params: WorkerParameters,
     private val cleanNodeDatabaseUseCase: CleanNodeDatabaseUseCase,
     private val uiPrefs: UiPrefs,
-) : CoroutineWorker(appContext, workerParams) {
+) : CoroutineWorker(appContext, params) {
 
     @WorkerKey(NodeCleanupWorker::class)
     @ContributesIntoMap(AppScope::class, binding = binding<MetroWorkerFactory.WorkerInstanceFactory<*>>())
