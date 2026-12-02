@@ -64,7 +64,7 @@ Przed wysłaniem:
 - [ ] Analiza statyczna przechodzi: `./gradlew detekt detektTypeResolved`
 - [ ] Nowy kod ma odpowiednie pokrycie testami
 - [ ] Brak importów `android.*` w `commonMain`
-- [ ] Moduły Koin zarejestrowane, jeśli dodano nowe DI
+- [ ] Powiązania Metro dodane (adnotacje przy klasach), jeśli dodano nowe DI
 - [ ] Trasy dodane do `Routes.kt` i zarejestrowane w `NavigationConfig.kt`, jeśli wprowadzono nową nawigację
 - [ ] Dokumentacja zaktualizowana, jeśli zmienia się zachowanie widoczne dla użytkownika
 
@@ -86,7 +86,7 @@ Uruchom formatowanie:
 - `commonMain` nie może zawierać `android.*`, `java.io.*` ani importów specyficznych dla platformy
 - Dla złożonych zachowań platformowych preferuj interfejs + DI zamiast `expect`/`actual`
 - Wszystkie trasy nawigacji muszą być `@Serializable` i zdefiniowane w `Routes.kt`
-- Do wstrzykiwania zależności używaj adnotacji Koin (`@Single`, `@Factory`, `@Module`)
+- Do wstrzykiwania zależności używaj adnotacji Metro (`@SingleIn`, `@ContributesBinding`, `@Inject`, `@ContributesTo`)
 
 ## Weryfikacja
 

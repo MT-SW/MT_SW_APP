@@ -70,26 +70,22 @@ include(
 )
 ```
 
-## Utwórz moduł DI
+## Dodaj powiązania
 
-`src/commonMain/kotlin/org/meshtastic/feature/myfeature/di/FeatureMyFeatureModule.kt`:
+Nie piszesz klasy modułu DI. Adnotuj każdą klasę tam, gdzie leży, a agregacja `AppScope` w Metro sama ją zbierze:
 
 ```kotlin
-package org.meshtastic.feature.myfeature.di
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
+class MyFeatureViewModel(private val nodeRepository: NodeRepository) : ViewModel()
 
-import org.koin.core.annotation.ComponentScan
-import org.koin.core.annotation.Module
-
-@Module
-@ComponentScan("org.meshtastic.feature.myfeature")
-class FeatureMyFeatureModule
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
+class MyFeatureRepositoryImpl(...) : MyFeatureRepository
 ```
 
-## Zarejestruj DI w aplikacji/Desktopie
-
-Dodaj swój moduł do:
-- `androidApp/src/main/kotlin/org/meshtastic/app/di/AppKoinModule.kt`
-- `desktopApp/src/main/kotlin/org/meshtastic/desktop/di/DesktopKoinModule.kt`
+Funkcja kompozycyjna, która potrzebuje zależności bez ViewModelu, bierze ją przez interfejs wejść w tym samym module
+(`graphAccessor<FeatureMyFeatureCommonAccessors>().nodeRepository`), zadeklarowany z `@ContributesTo(AppScope::class)`.
 
 ## Dodaj trasy nawigacji
 

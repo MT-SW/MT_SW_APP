@@ -35,7 +35,7 @@ Aplikacje MT_SW_APP na Androida i komputery stacjonarne mają modularną archite
 
 Punkt wejścia aplikacji na Androida:
 - Definicje Activity, Application i Manifestu
-- Kompozycja modułów DI Koin (`AppKoinModule`)
+- Graf zależności Metro (`AndroidAppGraph`) i punkty wejścia do niego
 - Powiązania specyficzne dla flavorów (`google/`, `fdroid/`)
 - Integracje tylko dla Androida (widżety, usługi)
 
@@ -43,7 +43,7 @@ Punkt wejścia aplikacji na Androida:
 
 Punkt wejścia aplikacji desktopowej (Linux/macOS/Windows):
 - Zarządzanie oknami Compose Desktop
-- DI specyficzne dla desktopu (`DesktopKoinModule`)
+- DI specyficzne dla desktopu (`DesktopAppGraph` i powiązania `Desktop*Bindings`)
 - Zaślepki platformy dla możliwości dostępnych tylko na Androidzie
 - `DesktopRadioTransportFactory`, która podpina transporty. Same transporty to kod współdzielony w `core:network`: BLE zbudowane na prymitywach z `core:ble`, TCP oraz oparty na jSerialComm `SerialTransport` w `jvmMain` modułu `core:network`
 
@@ -148,9 +148,10 @@ modułach, które ich potrzebują.
 
 ## Wstrzykiwanie zależności
 
-Projekt używa **Koin** z przetwarzaniem adnotacji:
-- Adnotacje `@Module`, `@Single`, `@Factory`
-- `@ComponentScan` do automatycznej rejestracji
+Projekt używa **Metro** (sprawdzanie powiązań już przy kompilacji):
+- Klasy oznaczone `@SingleIn(AppScope::class)` i `@ContributesBinding(AppScope::class)` trafiają do grafu same
+- ViewModele: `@ViewModelKey` i `@ContributesIntoMap(AppScope::class, binding<ViewModel>())`
+- Zależności dla funkcji kompozycyjnych: interfejs wejść `@ContributesTo(AppScope::class)` i `graphAccessor<...>()`
 - Moduły funkcji eksportują własną klasę `Feature*Module`
 - Aplikacja/Desktop składają wszystkie moduły w swojej głównej konfiguracji DI
 
