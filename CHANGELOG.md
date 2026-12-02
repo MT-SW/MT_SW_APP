@@ -37,6 +37,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **iPhone/iPad: systemowy aparat w rozmowach i na wędrówkach.** Zamiast naszych trzech przycisków otwiera się pełny aparat telefonu (m.in. zoom, lampa błyskowa, zmiana kamery).
 * **Bluetooth: nowsza biblioteka Kable 0.46.0 (wszystkie wersje).** Gdy łączenie na Androidzie nie uda się na ustalaniu rozmiaru pakietu, następna próba idzie bez tej prośby. Komputer odczytuje rozmiar pakietu z urządzenia. Do sprawdzenia na urządzeniach.
 * **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b12774 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
+* **Czerwona plakietka z liczbą nieprzeczytanych wiadomości (wszystkie wersje).** Była różowa i płaska (na dolnym pasku, przy przełączniku urządzeń), a na liście rozmów żółta. Teraz wszędzie jest jedna czerwona plakietka w kolorze aplikacji i w stylu przycisków z „Wygląd” (domyślnie cienki obrys na szkle z delikatną poświatą, do wyboru szkło i klasyczny). Ma pełne tło, więc ikona pod nią nie prześwituje.
 
 ##### Poprawione błędy
 
@@ -220,6 +221,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * **Okna informacyjne i listy wyboru wyglądają jednakowo.** Także w wiadomościach, węzłach, mapie i ustawieniach: krzyżyk u góry i zamykanie przeciągnięciem w dół, bez przycisków „OK”, „Zamknij” i „Anuluj”. Potrzebny przycisk (np. „Wyślij ponownie”, „Pokaż na mapie”) jest pod treścią i przewija się razem z nią. Pytania z wyborem (np. usuwanie) mają przyciski jak dotąd.
 * **Dobra nazwa przy łączeniu.** Urządzenie łączone w tle mogło dostać nazwę innego (np. Bluetooth pokazywał adres sieciowy). Teraz każde zachowuje swoją.
 * **Mysz i płytka dotykowa: okna nie zamykają się przypadkiem przy przewijaniu.** Szybkie przewinięcie kółkiem lub płytką dotykową zatrzymuje się na górze. Okno zamyka dopiero drugie przewinięcie do góry po krótkiej przerwie. Na komputerze reszta tego ruchu nie przybliża już mapy pod oknem.
+* **Czerwona plakietka z liczbą nieprzeczytanych wiadomości (wszystkie wersje).** Była różowa i płaska (na dolnym pasku, przy przełączniku urządzeń), a na liście rozmów żółta. Teraz wszędzie jest jedna czerwona plakietka w kolorze aplikacji i w stylu przycisków z „Wygląd” (domyślnie cienki obrys na szkle z delikatną poświatą, do wyboru szkło i klasyczny). Ma pełne tło, więc ikona pod nią nie prześwituje.
 * Zaktualizowano do oryginału w wersji 2.8.6.
 
 ### v5 (2.8.5) — wersje testowe od 5 listopada 2026
@@ -1048,6 +1050,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **iPhone/iPad: the system camera in conversations and on hikes.** Instead of our three buttons the phone's full camera opens (zoom, flash, camera switch and more).
 * **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
 * **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
+* **Red badge with the number of unread messages (all versions).** It was pink and flat (on the bottom bar, at the device switcher) and yellow on the conversation list. Now there is one red badge everywhere, in the red of the app and in the style of the buttons chosen in "Look" (by default a thin outline on glass with a soft glow; glass and classic are available). It has a solid background, so the icon below does not shine through.
 
 ##### Fixed bugs
 
@@ -1231,6 +1234,7 @@ Every new change goes under the heading of the current version.
 * **Information windows and pick lists look the same.** In messages, nodes, map and settings too: a cross at the top and swipe down to close, without "OK", "Close" and "Cancel" buttons. A needed button (e.g. "Resend", "Show on map") sits under the content and scrolls with it. Questions with a choice (e.g. deleting) keep their buttons.
 * **Correct name while connecting.** A device connected in the background could get another one's name (e.g. Bluetooth showing a network address). Each now keeps its own.
 * **Mouse and trackpad: windows no longer close by accident while scrolling.** A fast wheel or trackpad scroll stops at the top. Only a second scroll up after a short pause closes the window. On the computer the rest of that scroll no longer zooms the map under the window.
+* **Red badge with the number of unread messages (all versions).** It was pink and flat (on the bottom bar, at the device switcher) and yellow on the conversation list. Now there is one red badge everywhere, in the red of the app and in the style of the buttons chosen in "Look" (by default a thin outline on glass with a soft glow; glass and classic are available). It has a solid background, so the icon below does not shine through.
 * Updated to the original app, version 2.8.6.
 
 ### v5 (2.8.5) — test versions from 5 November 2026

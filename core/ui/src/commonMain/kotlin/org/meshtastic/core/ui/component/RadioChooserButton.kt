@@ -33,10 +33,8 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.IconButton
@@ -92,7 +90,6 @@ data class RadioChooserActions(
 
 private const val PULSE_MAX_ALPHA = 0.55f
 private const val PULSE_MIN_ALPHA = 0.08f
-private const val UNREAD_MAX = 99
 
 /**
  * The radio chooser: one grey radio icon with the number of connected radios, next to the plate of our node. When the
@@ -153,21 +150,7 @@ private fun RadioChooserIcon(
         Icon(MeshtasticIcons.MeshRadio, contentDescription = description, modifier = Modifier.size(22.dp))
         // The circle with the number of new messages on the devices that are not shown (nothing when zero).
         if (state.unreadTotal > 0) {
-            Box(
-                modifier =
-                Modifier.align(Alignment.TopEnd)
-                    .defaultMinSize(minWidth = 16.dp, minHeight = 16.dp)
-                    .background(MaterialTheme.colorScheme.error, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = if (state.unreadTotal > UNREAD_MAX) "$UNREAD_MAX+" else state.unreadTotal.toString(),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onError,
-                    modifier = Modifier.padding(horizontal = 3.dp),
-                )
-            }
+            UnreadBadge(count = state.unreadTotal, modifier = Modifier.align(Alignment.TopEnd))
         }
         if (showCount) {
             Text(
@@ -246,17 +229,7 @@ private fun RadioItem(radio: RadioChoice, onChoose: () -> Unit) {
     ) {
         RadioPlate(radio)
         if (radio.unread > 0) {
-            Text(
-                text = radio.unread.toString(),
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onError,
-                modifier =
-                Modifier.align(Alignment.TopEnd)
-                    .background(MaterialTheme.colorScheme.error, CircleShape)
-                    .defaultMinSize(minWidth = 16.dp)
-                    .padding(horizontal = 4.dp),
-            )
+            UnreadBadge(count = radio.unread, modifier = Modifier.align(Alignment.TopEnd))
         }
     }
 }

@@ -19,7 +19,6 @@
 package org.meshtastic.feature.messaging.ui.contact
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +32,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -69,6 +67,7 @@ import org.meshtastic.core.resources.contact_draft_prefix
 import org.meshtastic.core.resources.contact_pinned
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.SecurityIcon
+import org.meshtastic.core.ui.component.UnreadBadge
 import org.meshtastic.core.ui.component.nodeChipLook
 import org.meshtastic.core.ui.component.nodeChipTextColor
 import org.meshtastic.core.ui.component.pressSpring
@@ -337,24 +336,7 @@ private fun ChatMetadata(contact: Contact, modifier: Modifier = Modifier, descri
             )
         }
         AnimatedVisibility(modifier = Modifier.padding(start = 4.dp), visible = contact.unreadCount > 0) {
-            val text =
-                if (contact.unreadCount > UNREAD_MESSAGE_LIMIT) {
-                    "$UNREAD_MESSAGE_LIMIT+"
-                } else {
-                    contact.unreadCount.toString()
-                }
-
-            Text(
-                text = text,
-                modifier =
-                Modifier.background(MaterialTheme.colorScheme.primary, shape = CircleShape)
-                    .defaultMinSize(minWidth = 20.dp)
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onPrimary,
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-            )
+            UnreadBadge(count = contact.unreadCount, max = UNREAD_MESSAGE_LIMIT)
         }
     }
 }
