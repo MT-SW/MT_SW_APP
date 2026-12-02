@@ -19,18 +19,18 @@ package org.meshtastic.core.repository
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/**
- * MT_SW: the quiet mode (for a hike, for instance): while it is on, notifications from all devices are held back so
- * nothing disturbs. Alarms (the SOS) and alerts always get through. Exceptions can be made: the favourite nodes
- * ([exceptFavorites]) and nodes chosen by hand ([exceptNodes]); their direct messages and the notices about the node
- * itself get through.
- */
 /** The two states of the quiet mode; a top-level type, because a nested one cannot be mapped for the iPhone header. */
 enum class QuietModeState {
     Off,
     Silent,
 }
 
+/**
+ * MT_SW: the quiet mode (for a hike, for instance): while it is on, notifications from all devices are held back so
+ * nothing disturbs. Alarms (the SOS) and alerts always get through. Exceptions can be made: the favourite nodes
+ * ([exceptFavorites]) and nodes chosen by hand ([exceptNodes]); their direct messages and the notices about the node
+ * itself get through.
+ */
 object QuietMode {
     val mode = MutableStateFlow(QuietModeState.Off)
 
