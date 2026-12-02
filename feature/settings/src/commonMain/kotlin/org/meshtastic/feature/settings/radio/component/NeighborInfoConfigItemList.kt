@@ -83,11 +83,7 @@ fun NeighborInfoConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit
                     containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
-                val unlocked by remember {
-                    graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock
-                }
-                    .unlocked
-                    .collectAsStateWithLifecycle()
+                val unlocked = rememberHiddenUnlocked()
                 val items =
                     IntervalConfiguration.NEIGHBOR_INFO.intervals(
                         unlocked,
@@ -122,4 +118,10 @@ fun NeighborInfoConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit
             }
         }
     }
+}
+
+@Composable
+private fun rememberHiddenUnlocked(): Boolean {
+    val flow = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock.unlocked }
+    return flow.collectAsStateWithLifecycle().value
 }

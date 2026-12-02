@@ -28,6 +28,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import dev.mokkery.MockMode
 import dev.mokkery.answering.returns
+import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
+import org.meshtastic.core.common.di.AppGraphHolder
 import dev.mokkery.every
 import dev.mokkery.matcher.any
 import dev.mokkery.mock
@@ -86,6 +88,10 @@ class NodeListSearchTest {
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
+        // MT_SW: the list screen reads the "import menu in the top bar" option from the graph.
+        val accessors = mock<FeatureNodeCommonMainMtswAccessors>(MockMode.autofill)
+        every { accessors.uiPrefs } returns FakeUiPrefs()
+        AppGraphHolder.setTestOverride(FeatureNodeCommonMainMtswAccessors::class, accessors)
         val radioConfigRepository: RadioConfigRepository = mock(MockMode.autofill)
         every { radioConfigRepository.localConfigFlow } returns MutableStateFlow(LocalConfig.Builder().build())
         val connectionStateProvider: ConnectionStateProvider = mock(MockMode.autofill)
@@ -127,6 +133,7 @@ class NodeListSearchTest {
     fun tearDown() {
         viewModel.viewModelScope.cancel()
         Dispatchers.resetMain()
+        AppGraphHolder.clearTestOverrides()
     }
 
     @Test

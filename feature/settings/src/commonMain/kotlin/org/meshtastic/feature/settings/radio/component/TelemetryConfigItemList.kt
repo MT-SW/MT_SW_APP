@@ -71,12 +71,8 @@ import org.meshtastic.feature.settings.util.intervals
 import org.meshtastic.feature.settings.util.toDisplayString
 import org.meshtastic.proto.LocalStatsBroadcastConfig
 import org.meshtastic.proto.ModuleConfig
-import org.meshtastic.proto.air_quality_interval
 import org.meshtastic.proto.air_quality_screen_enabled
 import org.meshtastic.proto.device_telemetry_enabled
-import org.meshtastic.proto.device_update_interval
-import org.meshtastic.proto.environment_update_interval
-import org.meshtastic.proto.power_update_interval
 
 @Composable
 fun TelemetryConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {

@@ -229,8 +229,10 @@ internal object IosFileLog : LogWriter() {
                     }
                 val out = sink ?: FileSystem.SYSTEM.appendingSink(dir / currentName).buffer().also { sink = it }
                 out.writeUtf8(head + line)
-                // Warnings and errors go to the file at once; the other lines are written together, at most every half second.
-                // A write to the file for every line kept the processor busy (the device got warm) with the detailed log.
+                // Warnings and errors go to the file at once; the other lines are written together, at most every half
+                // second.
+                // A write to the file for every line kept the processor busy (the device got warm) with the detailed
+                // log.
                 if (severity >= Severity.Warn || nowMillis() - lastFlushAt >= FLUSH_DELAY_MS) {
                     out.flush()
                     lastFlushAt = nowMillis()

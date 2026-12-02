@@ -256,13 +256,12 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             SettingsSearchBar(
-                viewModel = searchViewModel,
                 // This phone's own settings are hidden below while administering another node; search hides them too.
                 includeAppLocal = state.isLocal,
             )
             val searching = searchViewModel.query.collectAsStateWithLifecycle().value.isNotBlank()
             if (searching) {
-                SettingsSearchResultsInline(viewModel = searchViewModel, onNavigate = onNavigate)
+                SettingsSearchResultsInline(onNavigate = onNavigate)
             } else {
                 RadioConfigItemList(
                     state = state,

@@ -30,8 +30,8 @@ import kotlin.test.assertIs
 
 /**
  * Metro rejects a duplicate binding at compile time, so a core-level default can no longer silently take over a flavor
- * binding. This pins which implementation the fdroid flavor contributes (our AiTranslationRouter and the document no-op): the
- * Google flavor's MlKitMessageTranslator builds a RemoteModelManager in a field initializer.
+ * binding. This pins which implementation the fdroid flavor contributes (our AiTranslationRouter and the document
+ * no-op): the Google flavor's MlKitMessageTranslator builds a RemoteModelManager in a field initializer.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [34])

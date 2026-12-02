@@ -41,8 +41,8 @@ fun IosTracerouteMap(
     tracerouteNodePositions: Map<Int, Position>,
     onMappableCountChange: (shown: Int, total: Int) -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: SharedMapViewModel = metroViewModel(),
 ) {
-    val viewModel: SharedMapViewModel = metroViewModel()
     // The effect below restarts on hop-count changes; capturing the callback keeps a recomposition
     // with a fresh lambda from firing a stale one.
     val reportCount by rememberUpdatedState(onMappableCountChange)

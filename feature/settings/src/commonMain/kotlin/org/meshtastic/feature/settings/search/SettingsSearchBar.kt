@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.settings.search
 
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -62,9 +63,9 @@ const val SETTINGS_SEARCH_BAR_INPUT_FIELD_TAG = "SettingsSearchBarInputField"
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsSearchBar(
-    viewModel: SettingsSearchViewModel,
     modifier: Modifier = Modifier,
     includeAppLocal: Boolean = true,
+    viewModel: SettingsSearchViewModel = metroViewModel(),
 ) {
     val query by viewModel.query.collectAsStateWithLifecycle()
     var resetKey by remember { mutableIntStateOf(0) }
@@ -97,9 +98,9 @@ fun SettingsSearchBar(
 /** The matches of the settings search, drawn over the whole width in place of the settings list while typing. */
 @Composable
 fun SettingsSearchResultsInline(
-    viewModel: SettingsSearchViewModel,
     onNavigate: (Route) -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: SettingsSearchViewModel = metroViewModel(),
 ) {
     val results by viewModel.results.collectAsStateWithLifecycle()
     if (results.isEmpty()) {
