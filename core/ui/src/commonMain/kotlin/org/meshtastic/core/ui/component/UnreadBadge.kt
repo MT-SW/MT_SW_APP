@@ -36,9 +36,9 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusDisconnected
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val UNREAD_BADGE_MAX = 99
-private const val UNREAD_BADGE_MIN_SIZE_DP = 18
-private const val UNREAD_BADGE_TEXT_SP = 10
-private const val UNREAD_BADGE_OUTLINE_DP = 1.5f
+private const val UNREAD_BADGE_MIN_SIZE_DP = 14
+private const val UNREAD_BADGE_TEXT_SP = 8
+private const val UNREAD_BADGE_OUTLINE_DP = 1f
 private const val UNREAD_BADGE_GLOW = 0.5f
 private const val UNREAD_BADGE_TEXT_MIX = 0.25f
 
@@ -95,7 +95,7 @@ fun UnreadBadge(count: Int, modifier: Modifier = Modifier, max: Int = UNREAD_BAD
             fontWeight = FontWeight.Bold,
             color = textColor,
             maxLines = 1,
-            modifier = Modifier.padding(horizontal = 4.dp),
+            modifier = Modifier.padding(horizontal = 3.dp),
         )
     }
 }
