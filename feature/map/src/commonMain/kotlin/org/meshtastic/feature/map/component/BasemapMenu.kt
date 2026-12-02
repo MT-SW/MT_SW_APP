@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.selected_map_type
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.DropdownMenuGroup
 import org.meshtastic.core.ui.icon.Check
