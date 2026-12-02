@@ -37,7 +37,7 @@ import org.meshtastic.feature.connections.model.GetDiscoveredDevicesUseCase
  * On Desktop, the base [ScannerViewModel] is used directly. The default [requestBonding] connects without explicit
  * bonding since the OS Bluetooth stack handles pairing during the GATT connection.
  */
-@ViewModelKey
+@ViewModelKey(ScannerViewModel::class)
 @ContributesIntoMap(AppScope::class, binding<ViewModel>())
 @Suppress("LongParameterList")
 class IosScannerViewModel(
