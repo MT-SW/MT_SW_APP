@@ -176,8 +176,9 @@ import org.meshtastic.feature.node.model.NodeDetailAction
 import org.meshtastic.proto.RemoteHardwarePin
 
 private const val MAX_GPIO_PIN = 62
-/** The same fully rounded ends as the input of the assistant. */
-private val RemoteFieldShape = RoundedCornerShape(50)
+
+/** The same lightly rounded corners as the input of the assistant (50 px, not 50 percent, which would be a pill). */
+private val RemoteFieldShape = RoundedCornerShape(50f)
 private const val TINT_ALPHA = 0.14f
 private const val DISABLED_ALPHA = 0.45f
 private const val ICON_BOX_DP = 40
@@ -654,10 +655,8 @@ internal fun RemoteNodeManagementPanel(
         )
         OutlinedTextField(
             state = targetIdState,
-            labelPosition = TextFieldLabelPosition.Above(),
             lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.node_id)) },
-            placeholder = { Text("!a1b2c3d4") },
+            placeholder = { Text("${stringResource(Res.string.node_id)}  !a1b2c3d4") },
             isError = idInvalid,
             supportingText = if (idInvalid) ({ Text(stringResource(Res.string.remote_id_invalid)) }) else null,
             trailingIcon =
@@ -763,9 +762,8 @@ internal fun RemoteNodeManagementPanel(
         )
         OutlinedTextField(
             state = longNameState,
-            labelPosition = TextFieldLabelPosition.Above(),
             lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.long_name)) },
+            placeholder = { Text(stringResource(Res.string.long_name)) },
             enabled = !isEnsuringSession,
             shape = RemoteFieldShape,
             colors = inputFieldColors(),
@@ -773,9 +771,8 @@ internal fun RemoteNodeManagementPanel(
         )
         OutlinedTextField(
             state = shortNameState,
-            labelPosition = TextFieldLabelPosition.Above(),
             lineLimits = TextFieldLineLimits.SingleLine,
-            label = { Text(stringResource(Res.string.short_name)) },
+            placeholder = { Text(stringResource(Res.string.short_name)) },
             enabled = !isEnsuringSession,
             shape = RemoteFieldShape,
             colors = inputFieldColors(),
