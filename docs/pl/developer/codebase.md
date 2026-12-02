@@ -106,7 +106,7 @@ Znajdują się w `build-logic/convention/src/main/kotlin/`. Pełny zestaw jest z
 
 | Wtyczka | Przeznaczenie |
 |--------|---------|
-| `meshtastic.kmp.feature` | Konfiguracja modułu funkcji: stosuje `meshtastic.kmp.library`, `meshtastic.kmp.library.compose` i `meshtastic.metro` oraz dodaje zależności Compose, Navigation 3, Lifecycle i Koin potrzebne każdej funkcji |
+| `meshtastic.kmp.feature` | Konfiguracja modułu funkcji: stosuje `meshtastic.kmp.library`, `meshtastic.kmp.library.compose` i `meshtastic.metro` oraz dodaje zależności Compose, Navigation 3, Lifecycle i Metro (`metrox-viewmodel-compose`) potrzebne każdej funkcji |
 | `meshtastic.kmp.library` | Współdzielony moduł biblioteki KMP |
 | `meshtastic.kmp.library.compose` | Biblioteka KMP, która dostarcza także UI w Compose |
 | `meshtastic.kmp.jvm.android` | Dodaje zestaw źródeł `jvmAndroidMain` współdzielony przez cele Android i desktopowy JVM |

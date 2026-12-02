@@ -55,7 +55,7 @@ kotlin {
 ```
 
 `meshtastic.kmp.feature` deklaruje cel `jvm()` oraz `iosSimulatorArm64()` na komputerach, które potrafią uruchomić
-Kotlin/Native. Dodaje zależności Compose, Navigation 3, Lifecycle i Koin oraz umieszcza `core:testing` w `commonTest`.
+Kotlin/Native. Dodaje zależności Compose, Navigation 3, Lifecycle i `metrox-viewmodel-compose` oraz umieszcza `core:testing` w `commonTest`.
 Jeśli nie ustawisz przestrzeni nazw, wyprowadza też przestrzeń nazw Androida ze ścieżki modułu, a dla ścieżki z myślnikiem,
 takiej jak `:feature:my-feature`, nie jest to poprawna nazwa pakietu, więc ustaw `namespace` samodzielnie.
 
