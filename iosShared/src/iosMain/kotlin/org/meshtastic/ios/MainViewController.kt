@@ -44,14 +44,7 @@ import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.navigation.TopLevelDestination
 import org.meshtastic.core.navigation.rememberMultiBackstack
 import org.meshtastic.core.prefs.ui.UiPrefsDefaults
-import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.core.repository.SosAlarmSounds
-import org.meshtastic.core.repository.SosController
-import org.meshtastic.core.repository.SosPrefs
-import org.meshtastic.core.repository.UiPrefs
-import org.meshtastic.core.service.MeshLogCleanup
-import org.meshtastic.core.service.MeshServiceOrchestrator
-import org.meshtastic.core.service.stats.MeshStatsFeed
 import org.meshtastic.core.ui.component.DataNoticeScreen
 import org.meshtastic.core.ui.component.LogFolderScreen
 import org.meshtastic.core.ui.component.logFolderMissing
@@ -87,7 +80,6 @@ import org.meshtastic.ios.map.ProvideIosMaps
 import org.meshtastic.ios.notification.IosNotificationSettingsSync
 import org.meshtastic.ios.ui.IosMainScreen
 import org.meshtastic.ios.widget.IosWidgetPublisher
-import org.meshtastic.ios.worker.IosNodeCleanupScheduler
 import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSBundle
 import platform.Foundation.NSCachesDirectory

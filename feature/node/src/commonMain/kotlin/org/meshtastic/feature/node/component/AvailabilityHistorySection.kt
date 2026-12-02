@@ -47,7 +47,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.availability_empty
 import org.meshtastic.core.resources.availability_hint

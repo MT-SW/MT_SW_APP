@@ -48,7 +48,6 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.TranslatorModelState
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.assistant_dictate

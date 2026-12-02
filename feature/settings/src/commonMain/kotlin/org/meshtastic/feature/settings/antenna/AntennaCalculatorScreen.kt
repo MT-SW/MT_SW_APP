@@ -96,15 +96,12 @@ import org.meshtastic.core.model.antenna.Dim
 import org.meshtastic.core.model.antenna.DimKind
 import org.meshtastic.core.model.antenna.FeederBuilder
 import org.meshtastic.core.model.antenna.FeederConfig
-import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 import org.meshtastic.core.model.antenna.Insulation
 import org.meshtastic.core.model.antenna.Note
 import org.meshtastic.core.model.antenna.PatternKind
 import org.meshtastic.core.model.antenna.PlannerHandoff
 import org.meshtastic.core.model.antenna.Polarization
-import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.RadioConfigRepository
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.antenna_accuracy
 import org.meshtastic.core.resources.antenna_boom
@@ -289,6 +286,7 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToLong
 import kotlin.math.sin
+import org.meshtastic.core.model.antenna.FeederSection as FeederSectionData
 
 private val FREQ_CHIPS = listOf(AntennaMath.OUR_MHZ, 868.0, 433.0, 915.0, 2440.0)
 
@@ -809,7 +807,9 @@ private fun FeedSection(
     setups: List<AntennaSetup>,
     onData: (AntennaFeedData) -> Unit,
 ) {
-    val radioConfig: RadioConfigRepository = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().radioConfigRepository }
+    val radioConfig: RadioConfigRepository = remember {
+        graphAccessor<FeatureSettingsCommonMainMtswAccessors>().radioConfigRepository
+    }
     val lora = radioConfig.localConfigFlow.collectAsState(null).value?.lora
     // Radio output power; 0 means "the region's maximum", which is known here only for the EU 868 regions.
     val radioDbm: Double? =

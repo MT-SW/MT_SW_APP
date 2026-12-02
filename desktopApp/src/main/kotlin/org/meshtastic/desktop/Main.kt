@@ -70,16 +70,8 @@ import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import coil3.svg.SvgDecoder
 import coil3.util.DebugLogger
-import coil3.util.Logger as CoilLogger
 import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import io.ktor.client.HttpClient
-import java.awt.Desktop
-import java.io.File
-import java.util.Locale
-import kotlin.system.exitProcess
-import kotlin.time.Duration.Companion.hours
-import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
@@ -91,7 +83,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.maplibre.compose.desktop.ProvideMapPresentationHost
 import org.maplibre.compose.desktop.rememberAwtComposeMapPresentationHost
 import org.meshtastic.appshell.MeshServiceLifecycle
-import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.background.AutostartControls
 import org.meshtastic.core.common.background.SingleInstanceControls
 import org.meshtastic.core.common.di.AppGraphHolder
@@ -108,16 +99,12 @@ import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.core.navigation.TopLevelDestination
 import org.meshtastic.core.navigation.rememberMultiBackstack
-import org.meshtastic.core.network.update.AppUpdateService
 import org.meshtastic.core.prefs.ui.UiPrefsDefaults
-import org.meshtastic.core.repository.SosAlarmCenter
 import org.meshtastic.core.repository.SosAlarmSounds
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.desktop_tray_quit
 import org.meshtastic.core.resources.desktop_tray_show
 import org.meshtastic.core.resources.desktop_tray_tooltip
-import org.meshtastic.core.service.MeshLogCleanup
 import org.meshtastic.core.ui.component.DataNoticeScreen
 import org.meshtastic.core.ui.component.LogFolderScreen
 import org.meshtastic.core.ui.component.logFolderMissing
@@ -156,7 +143,6 @@ import org.meshtastic.desktop.map.desktopMapViewProvider
 import org.meshtastic.desktop.mcp.DesktopMcpLifecycle
 import org.meshtastic.desktop.notification.DesktopOS
 import org.meshtastic.desktop.notification.DesktopSosAlarmSound
-import org.meshtastic.desktop.notification.NativeNotificationSender
 import org.meshtastic.desktop.notification.NotificationClicks
 import org.meshtastic.desktop.tray.SniTrayEffect
 import org.meshtastic.desktop.tray.TRAY_ICON_DARK
@@ -164,7 +150,6 @@ import org.meshtastic.desktop.tray.TRAY_ICON_LIGHT
 import org.meshtastic.desktop.tray.TrayMenuItem
 import org.meshtastic.desktop.tray.canHideToTray
 import org.meshtastic.desktop.ui.DesktopMainScreen
-import org.meshtastic.desktop.worker.DesktopNodeCleanupScheduler
 import org.meshtastic.feature.intro.DesktopWelcomeScreen
 import org.meshtastic.feature.map.MapScreen
 import org.meshtastic.feature.map.SharedMapViewModel
@@ -175,6 +160,13 @@ import org.meshtastic.feature.map.maplibre.MapLibreNeighborMap
 import org.meshtastic.feature.map.maplibre.MapLibreNodeTrackMap
 import org.meshtastic.feature.map.maplibre.MapLibreTracerouteMapSlot
 import org.meshtastic.feature.settings.component.StorageFolderFirstRunDialog
+import java.awt.Desktop
+import java.io.File
+import java.util.Locale
+import kotlin.system.exitProcess
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
+import coil3.util.Logger as CoilLogger
 
 /** Meshtastic Desktop — the first non-Android target for the shared KMP module graph. */
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L // 64 MiB

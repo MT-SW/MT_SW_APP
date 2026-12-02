@@ -48,7 +48,6 @@ import org.meshtastic.core.model.asDeviceVersion
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.shortFirmwareVersion
 import org.meshtastic.core.navigation.NodeDetailRoute
-import org.meshtastic.core.repository.EventFirmwareRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.administration
 import org.meshtastic.core.resources.close
@@ -89,7 +88,6 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
 import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
 import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
-import org.meshtastic.feature.node.di.FeatureNodeCommonAccessors
 import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import org.meshtastic.feature.node.model.MetricsState
 import org.meshtastic.feature.node.model.NodeDetailAction
@@ -360,7 +358,9 @@ private fun FirmwareSection(
     SectionCard(title = Res.string.firmware) {
         Column {
             if (showEdition) {
-                val eventFirmwareRepository = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().eventFirmwareRepository }
+                val eventFirmwareRepository = remember {
+                    graphAccessor<FeatureNodeCommonMainMtswAccessors>().eventFirmwareRepository
+                }
                 val icon =
                     when {
                         isMtSwBuild -> MeshtasticIcons.ForkLeft

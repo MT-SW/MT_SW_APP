@@ -42,7 +42,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.antenna.AntennaPrefill
 import org.meshtastic.core.model.antenna.AntennaSetups
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.planner_antenna_gain
 import org.meshtastic.core.resources.planner_antenna_gain_title

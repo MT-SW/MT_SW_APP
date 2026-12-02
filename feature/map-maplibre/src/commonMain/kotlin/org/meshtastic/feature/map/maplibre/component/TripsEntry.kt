@@ -64,7 +64,6 @@ import org.meshtastic.core.resources.trips_item
 import org.meshtastic.core.resources.trips_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.ui.component.ListItem as StyledListItem
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.ScrollWithBar
@@ -83,6 +82,7 @@ import org.meshtastic.feature.map.trip.TripArchive
 import org.meshtastic.feature.map.trip.TripShare
 import org.meshtastic.feature.map.trip.TripStore
 import org.meshtastic.feature.map.trip.stats
+import org.meshtastic.core.ui.component.ListItem as StyledListItem
 
 /**
  * MT_SW: the "Hikes" entry of the map layers menu. It opens a window with everything about hikes: recording the own

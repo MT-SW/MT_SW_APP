@@ -30,6 +30,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.SearchBarState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -71,13 +72,12 @@ import org.meshtastic.core.ui.component.DropdownMenuGroup
 import org.meshtastic.core.ui.component.MeshtasticSearchBar
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.SignedNodeIcon
+import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Lock
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Sort
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
-import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
-import androidx.compose.material3.SearchBarState
 
 /**
  * The node list's search field: an inline [MeshtasticSearchBar] that filters the node list in place, with the sort and

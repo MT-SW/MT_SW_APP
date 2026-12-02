@@ -84,8 +84,6 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.repository.FileService
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.assistant_ai_label
 import org.meshtastic.core.resources.assistant_copy_all
@@ -174,12 +172,20 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
         }
 
         val listState = rememberLazyListState()
-        val internetOn by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.assistantInternetEnabled.collectAsStateWithLifecycle()
+        val internetOn by remember {
+            graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+        }
+            .assistantInternetEnabled
+            .collectAsStateWithLifecycle()
         val lastLength = state.lines.lastOrNull()?.text?.length ?: 0
         // Follows the end of the answer while it is written (a long answer is taller than the screen).
         // With the switch in the info window off, only the user's own message scrolls the chat (so it stays in sight);
         // the answer comes in below and the user keeps reading where they are.
-        val autoScroll by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.assistantAutoScroll.collectAsStateWithLifecycle()
+        val autoScroll by remember {
+            graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+        }
+            .assistantAutoScroll
+            .collectAsStateWithLifecycle()
         LaunchedEffect(state.lines.size, lastLength, autoScroll) {
             if (state.lines.isNotEmpty() && (autoScroll || state.lines.last().fromUser)) {
                 listState.scrollToItem(state.lines.lastIndex, FOLLOW_END_OFFSET)
@@ -191,7 +197,11 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
         // on the opposite swipe, so that on a strongly enlarged screen it does not take the whole chat. The switch is
         // in the
         // info window; only a swipe of the user counts, not the chat following a new answer by itself.
-        val collapsible by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.assistantHeaderCollapse.collectAsStateWithLifecycle()
+        val collapsible by remember {
+            graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+        }
+            .assistantHeaderCollapse
+            .collectAsStateWithLifecycle()
         var headerFolded by rememberSaveable { mutableStateOf(false) }
         val collapsibleNow by rememberUpdatedState(collapsible)
         val headerShown = !(collapsible && headerFolded)
@@ -223,7 +233,11 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                     if (internetOn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
                 )
-                val memoryOn by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.assistantMemoryEnabled.collectAsStateWithLifecycle()
+                val memoryOn by remember {
+                    graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+                }
+                    .assistantMemoryEnabled
+                    .collectAsStateWithLifecycle()
                 if (memoryOn) {
                     Text(
                         text = stringResource(Res.string.assistant_memory_notice),

@@ -25,7 +25,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.NodeMetricsHistoryEntry
 import org.meshtastic.core.model.swapBatteryPolarity
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.battery_invert
 import org.meshtastic.core.resources.battery_invert_description

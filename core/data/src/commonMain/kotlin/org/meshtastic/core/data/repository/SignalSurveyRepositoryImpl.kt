@@ -22,34 +22,32 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.data.datasource.SignalSurveyLocalDataSource
 import org.meshtastic.core.data.datasource.SurveySessionHandle
+import org.meshtastic.core.database.entity.SignalSurveySessionEntity
 import org.meshtastic.core.database.entity.asEntity
 import org.meshtastic.core.database.entity.asExternalModel
-import org.meshtastic.core.database.entity.SignalSurveySessionEntity
 import org.meshtastic.core.model.SignalSample
 import org.meshtastic.core.model.SignalSurveySession
 import org.meshtastic.core.model.util.isDirectReception
@@ -63,6 +61,8 @@ import org.meshtastic.core.repository.SignalSurveyBlocker
 import org.meshtastic.core.repository.SignalSurveyRepository
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.sdk.ConnectionState
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.seconds
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)

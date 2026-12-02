@@ -64,7 +64,6 @@ import org.meshtastic.core.model.noiseFloorOrNull
 import org.meshtastic.core.model.util.TimeConstants.MS_PER_SEC
 import org.meshtastic.core.model.util.rxTimeOrNull
 import org.meshtastic.core.model.util.snrOrNull
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.ble_rssi_definition
 import org.meshtastic.core.resources.ble_rssi_signal

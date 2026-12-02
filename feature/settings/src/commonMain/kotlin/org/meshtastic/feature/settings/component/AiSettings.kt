@@ -45,15 +45,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.repository.AiModelInfo
-import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
 import org.meshtastic.core.repository.AiRole
 import org.meshtastic.core.repository.TranslatorModelState
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.ai_assistant_summary
 import org.meshtastic.core.resources.ai_assistant_title

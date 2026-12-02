@@ -102,7 +102,6 @@ import org.meshtastic.feature.settings.radio.component.TrafficManagementConfigSc
 import org.meshtastic.feature.settings.radio.component.UserConfigScreen
 import org.meshtastic.feature.settings.radio.setup.RadioSetupScreen
 import org.meshtastic.feature.settings.search.LocalSettingsFieldFocus
-import org.meshtastic.feature.settings.search.SettingsFieldFocus
 import org.meshtastic.feature.settings.sniffer.SnifferLogViewModel
 import org.meshtastic.feature.settings.sniffer.SnifferPanelViewModel
 import org.meshtastic.feature.settings.sniffer.SnifferSettingsScreen

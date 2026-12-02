@@ -601,8 +601,8 @@ internal fun Modifier.glassEdge(
 }
 
 /**
- * The one shape of every text input of the app (message field, assistants, remote fields, search): a rounded
- * rectangle, never a pill. In dp, so it looks the same on every screen density.
+ * The one shape of every text input of the app (message field, assistants, remote fields, search): a rounded rectangle,
+ * never a pill. In dp, so it looks the same on every screen density.
  */
 val InputFieldShape = RoundedCornerShape(20.dp)
 

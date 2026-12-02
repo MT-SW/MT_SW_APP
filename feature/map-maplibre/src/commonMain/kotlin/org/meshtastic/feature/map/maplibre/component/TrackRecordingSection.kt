@@ -48,7 +48,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.UiOptions
@@ -196,7 +195,11 @@ internal fun TrackRecordingSection() {
                 style = MaterialTheme.typography.bodySmall,
             )
         }
-        val hiddenOpen by remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().hiddenFeaturesUnlock }.unlocked.collectAsStateWithLifecycle()
+        val hiddenOpen by remember {
+            graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().hiddenFeaturesUnlock
+        }
+            .unlocked
+            .collectAsStateWithLifecycle()
         if (hiddenOpen) {
             val testOn = UiOptions(options)[UiOptions.HIKE_RANGE_TEST] == 1
             Row(
@@ -230,7 +233,9 @@ internal fun TrackRecordingSection() {
         val quiet by QuietMode.mode.collectAsStateWithLifecycle()
         val exceptFavorites by QuietMode.exceptFavorites.collectAsStateWithLifecycle()
         val exceptNodes by QuietMode.exceptNodes.collectAsStateWithLifecycle()
-        val nodeRepository: NodeRepository = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().nodeRepository }
+        val nodeRepository: NodeRepository = remember {
+            graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().nodeRepository
+        }
         val nodeDb by nodeRepository.nodeDBbyNum.collectAsStateWithLifecycle()
         val myInfo by nodeRepository.myNodeInfo.collectAsStateWithLifecycle()
         var pickingQuietNodes by remember { mutableStateOf(false) }

@@ -80,8 +80,6 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.repository.NodeRepository
-import org.meshtastic.core.repository.RemoteLastPicks
 import org.meshtastic.core.repository.RemotePickKind
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.add_contact
@@ -579,7 +577,11 @@ internal fun RemoteNodeManagementPanel(
     val targetNodeNum = NodeAddress.idToNum(idText)
     val idInvalid = idText.isNotBlank() && targetNodeNum == null
     // MT_SW: nodes ticked from our own node list; they are managed together with the typed ID.
-    val nodeDb by remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().nodeRepository }.nodeDBbyNum.collectAsState()
+    val nodeDb by remember {
+        graphAccessor<FeatureNodeCommonMainMtswAccessors>().nodeRepository
+    }
+        .nodeDBbyNum
+        .collectAsState()
     val selected = remember { mutableStateListOf<Int>() }
     var pickerOpen by remember { mutableStateOf(false) }
     var confirmRemove by remember { mutableStateOf(false) }

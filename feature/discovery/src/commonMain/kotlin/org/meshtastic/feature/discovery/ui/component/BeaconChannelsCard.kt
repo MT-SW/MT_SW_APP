@@ -35,7 +35,6 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.mesh_beacon_channels_title
-import org.meshtastic.core.resources.mesh_beacon_preset_indicator
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.ElevatedCard
 import org.meshtastic.core.ui.icon.CellTower

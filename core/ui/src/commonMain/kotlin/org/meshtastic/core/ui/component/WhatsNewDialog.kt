@@ -55,12 +55,10 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.model.MtswRelease
 import org.meshtastic.core.model.WhatsNew
 import org.meshtastic.core.model.WhatsNewRelease
 import org.meshtastic.core.model.WhatsNewRequest
-import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.getStringSuspend

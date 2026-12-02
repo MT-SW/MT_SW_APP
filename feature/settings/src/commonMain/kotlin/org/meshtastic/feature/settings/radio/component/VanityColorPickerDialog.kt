@@ -260,7 +260,9 @@ private fun ColorPreview(label: String, color: Color) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit, onDismiss: () -> Unit) {
-    val grinder: GenerateVanityKeyUseCase = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().generateVanityKeyUseCase }
+    val grinder: GenerateVanityKeyUseCase = remember {
+        graphAccessor<FeatureSettingsCommonMainMtswAccessors>().generateVanityKeyUseCase
+    }
     val scope = rememberCoroutineScope()
 
     var selectedColor by remember { mutableStateOf(VANITY_COLOR_PALETTE.first().rgb) }

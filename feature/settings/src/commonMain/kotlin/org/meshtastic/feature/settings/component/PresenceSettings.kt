@@ -35,10 +35,8 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowSeconds
-import org.meshtastic.core.domain.usecase.settings.NodePresenceUseCase
 import org.meshtastic.core.model.NodePresence
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.presence_ask_now_all
 import org.meshtastic.core.resources.presence_ask_now_favorites

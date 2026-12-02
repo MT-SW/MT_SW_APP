@@ -81,8 +81,9 @@ class RadioSlotsPrefsImpl(private val dataStore: RadioDataStore, dispatchers: Co
             val moved = current.filter { it.id != target && normalizeAddress(it.address) == key }.map { it.id }
             val replaced = current.firstOrNull { it.id == target }
             val next =
-                (current.filterNot { it.id == target || it.id in moved } + RadioSlot(target, address, name))
-                    .sortedBy { it.id }
+                (current.filterNot { it.id == target || it.id in moved } + RadioSlot(target, address, name)).sortedBy {
+                    it.id
+                }
             prefs[KEY_SLOTS] = RadioSlotsCodec.encode(next)
             if (moved.isNotEmpty()) {
                 val off = decodeIds(prefs[KEY_OFF]) - moved.toSet()

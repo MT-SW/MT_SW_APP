@@ -25,8 +25,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.resources.Res
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.DropdownMenuGroup
 import org.meshtastic.core.ui.icon.Check

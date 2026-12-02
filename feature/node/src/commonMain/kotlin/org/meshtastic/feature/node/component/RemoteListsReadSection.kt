@@ -66,9 +66,6 @@ import org.meshtastic.core.model.RemoteNodeListsState
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.remoteNodeListsFrom
 import org.meshtastic.core.model.util.ON_DEMAND_PORT_NUM
-import org.meshtastic.core.repository.MeshLogRepository
-import org.meshtastic.core.repository.RadioController
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.remote_list_favorites
 import org.meshtastic.core.resources.remote_list_ignored

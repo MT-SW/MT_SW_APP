@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.neighbor_info
 import org.meshtastic.core.resources.neighbor_info_config
@@ -84,7 +83,11 @@ fun NeighborInfoConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit
                     containerColor = CardDefaults.cardColors().containerColor,
                 )
                 HorizontalDivider()
-                val unlocked by remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock }.unlocked.collectAsStateWithLifecycle()
+                val unlocked by remember {
+                    graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock
+                }
+                    .unlocked
+                    .collectAsStateWithLifecycle()
                 val items =
                     IntervalConfiguration.NEIGHBOR_INFO.intervals(
                         unlocked,

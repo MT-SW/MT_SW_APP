@@ -32,7 +32,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.model.Position
 import org.meshtastic.core.model.schemaLabelRes
 import org.meshtastic.core.resources.Res
@@ -176,7 +175,11 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
             )
         fieldItem(cards.removeFirst()) {
             TitledCard(title = stringResource(Res.string.position_packet)) {
-                val unlocked by remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock }.unlocked.collectAsStateWithLifecycle()
+                val unlocked by remember {
+                    graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock
+                }
+                    .unlocked
+                    .collectAsStateWithLifecycle()
                 val items =
                     IntervalConfiguration.POSITION_BROADCAST.intervals(
                         unlocked,

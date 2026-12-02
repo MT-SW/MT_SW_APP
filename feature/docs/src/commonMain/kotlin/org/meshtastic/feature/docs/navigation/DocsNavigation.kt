@@ -37,8 +37,6 @@ import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.core.navigation.popUnlessRoot
 import org.meshtastic.core.ui.component.MeshtasticPanes
-import org.meshtastic.feature.docs.ai.AIDocAssistant
-import org.meshtastic.feature.docs.ai.ChirpySessionHolder
 import org.meshtastic.feature.docs.data.DefaultDocBundleLoader
 import org.meshtastic.feature.docs.di.FeatureDocsCommonAccessors
 import org.meshtastic.feature.docs.model.DocPage

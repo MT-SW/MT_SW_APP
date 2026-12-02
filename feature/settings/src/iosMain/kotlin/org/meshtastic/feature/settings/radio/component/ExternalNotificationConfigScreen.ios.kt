@@ -30,7 +30,6 @@ import kotlinx.coroutines.launch
 import okio.Buffer
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.import_label

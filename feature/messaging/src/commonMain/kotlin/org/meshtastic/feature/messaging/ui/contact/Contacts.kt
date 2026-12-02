@@ -33,7 +33,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
@@ -72,7 +71,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlin.time.Duration.Companion.days
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
@@ -90,7 +88,6 @@ import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.ContactSettings
 import org.meshtastic.core.model.util.formatMuteRemainingTime
 import org.meshtastic.core.repository.MuteDurations
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.are_you_sure
 import org.meshtastic.core.resources.cancel
@@ -167,6 +164,7 @@ import org.meshtastic.core.ui.util.rememberShowToastResource
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.sdk.ConnectionState
+import kotlin.time.Duration.Companion.days
 
 @Suppress("LongMethod", "CyclomaticComplexMethod", "LongParameterList")
 @Composable
@@ -279,10 +277,11 @@ fun ContactsScreen(
     }
 
     // MT_SW option: the import / share menu in the top bar instead of the floating button.
-    val importInTopBar by
-        remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
-            .importMenuInTopBar
-            .collectAsStateWithLifecycle()
+    val importInTopBar by remember {
+        graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+    }
+        .importMenuInTopBar
+        .collectAsStateWithLifecycle()
     val importMenu: @Composable (Boolean) -> Unit = { inBar ->
         MeshtasticImportFAB(
             asTopBarMenu = inBar,

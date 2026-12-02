@@ -29,14 +29,14 @@ import dev.mokkery.MockMode
 import dev.mokkery.answering.returns
 import dev.mokkery.every
 import dev.mokkery.mock
-import kotlin.test.AfterTest
-import kotlin.test.BeforeTest
-import kotlin.test.Test
-import kotlin.test.assertTrue
 import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class AppVersionRowsTest {

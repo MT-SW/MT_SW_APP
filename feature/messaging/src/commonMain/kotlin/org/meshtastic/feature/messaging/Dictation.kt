@@ -35,7 +35,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
-import org.meshtastic.feature.messaging.translation.DictationService
 
 /** What the dictation is doing right now. */
 enum class DictationPhase {

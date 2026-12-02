@@ -53,7 +53,6 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.disconnected
 import org.meshtastic.core.resources.widget_label_favorite

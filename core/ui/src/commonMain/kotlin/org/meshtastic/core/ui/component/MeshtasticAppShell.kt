@@ -40,12 +40,8 @@ import org.meshtastic.core.navigation.FirmwareRoute
 import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.navigation.NodeDetailRoute
 import org.meshtastic.core.navigation.NodesRoute
-import org.meshtastic.core.repository.NodeRepository
-import org.meshtastic.core.repository.RadioConfigRepository
-import org.meshtastic.core.repository.SosController
-import org.meshtastic.core.repository.SosPrefs
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.ui.assistant.AssistantLinks
+import org.meshtastic.core.ui.di.CoreUiCommonAccessors
 import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.util.LnaCorrection
 import org.meshtastic.core.ui.util.LocalLnaCorrection
@@ -57,7 +53,6 @@ import org.meshtastic.core.ui.viewmodel.RadioChooserViewModel
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.ConnectionState
-import org.meshtastic.core.ui.di.CoreUiCommonAccessors
 
 /**
  * The preset to rate signal quality against. With a manual (non-preset) configuration `modem_preset` is only a leftover

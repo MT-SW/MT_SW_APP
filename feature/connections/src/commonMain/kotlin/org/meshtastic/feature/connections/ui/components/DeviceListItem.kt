@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -43,7 +42,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.rememberResourceEnvironment
 import org.meshtastic.core.model.Node
@@ -75,6 +73,7 @@ import org.meshtastic.feature.connections.model.DeviceListEntry
 import org.meshtastic.proto.User
 import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.sdk.isInProgress
+import kotlin.time.Duration.Companion.seconds
 
 private val RSSI_UPDATE_RATE = 2.seconds
 

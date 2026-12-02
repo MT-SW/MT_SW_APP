@@ -97,7 +97,6 @@ import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
-import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -113,13 +112,11 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.isAckProofForged
 import org.meshtastic.core.repository.MuteDurations
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.a11y_message_from
 import org.meshtastic.core.resources.action_react_with_emoji
 import org.meshtastic.core.resources.action_select_message
 import org.meshtastic.core.resources.action_show_message_status
-import org.meshtastic.core.resources.action_view_original_message
 import org.meshtastic.core.resources.filter_message_label
 import org.meshtastic.core.resources.image_preview_failed
 import org.meshtastic.core.resources.image_preview_loading
@@ -188,6 +185,7 @@ import org.meshtastic.feature.messaging.receivedRelayNode
 import org.meshtastic.feature.messaging.rememberImageSaver
 import org.meshtastic.feature.messaging.rememberSpeaker
 import org.meshtastic.feature.messaging.toImageFileExtension
+import kotlin.time.Clock
 
 internal const val MESSAGE_STATUS_LABEL_TEST_TAG = "message_status_label"
 
@@ -699,7 +697,11 @@ fun MessageItem(
                     }
 
                     val linkUrl = remember(message.text) { firstUrl(message.text) }
-                    val autoLoadChatImages by remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }.autoLoadChatImages.collectAsStateWithLifecycle()
+                    val autoLoadChatImages by remember {
+                        graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+                    }
+                        .autoLoadChatImages
+                        .collectAsStateWithLifecycle()
                     var linkImageFailed by remember(linkUrl) { mutableStateOf(false) }
                     var linkImageLoading by remember(linkUrl) { mutableStateOf(true) }
                     var linkImageAttempt by remember(linkUrl) { mutableStateOf(0) }

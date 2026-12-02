@@ -442,7 +442,9 @@ private fun ClusterMembersSlot(
 @Composable
 private fun rememberPlannerBridge(mapState: MapState): PlannerMapBridge {
     val scope = rememberCoroutineScope()
-    val layersManager: MapLayersManager = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager }
+    val layersManager: MapLayersManager = remember {
+        graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager
+    }
     return remember(mapState, layersManager) {
         PlannerMapBridge(
             mapCenter = { mapState.cameraPosition.center.let { it.latitude to it.longitude } },

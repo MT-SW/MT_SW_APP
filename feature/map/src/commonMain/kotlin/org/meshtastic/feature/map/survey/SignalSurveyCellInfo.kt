@@ -54,7 +54,6 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.model.NodeAddress
-import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.dbm_value
@@ -90,7 +89,11 @@ private const val LINKS_MAX_HEIGHT_DP = 120
 fun SignalSurveyCellInfo(modifier: Modifier = Modifier, viewModel: SignalSurveyViewModel = metroViewModel()) {
     val selected by viewModel.selectedCell.collectAsStateWithLifecycle()
     val links by viewModel.selectedLinks.collectAsStateWithLifecycle()
-    val nodes by remember { graphAccessor<FeatureMapCommonMainMtswAccessors>().nodeRepository }.nodeDBbyNum.collectAsStateWithLifecycle()
+    val nodes by remember {
+        graphAccessor<FeatureMapCommonMainMtswAccessors>().nodeRepository
+    }
+        .nodeDBbyNum
+        .collectAsStateWithLifecycle()
     val names =
         remember(nodes) { nodes.mapValues { (_, node) -> node.user.short_name.ifBlank { node.user.long_name } } }
     selected?.let {

@@ -16,30 +16,27 @@
  */
 package org.meshtastic.core.data.repository
 
-import androidx.paging.map
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.PagingSource
+import androidx.paging.map
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import okio.ByteString.Companion.toByteString
+import org.meshtastic.core.database.DatabaseProvider
 import org.meshtastic.core.database.dao.NodeInfoDao
 import org.meshtastic.core.database.dao.PacketDao
-import org.meshtastic.core.database.DatabaseProvider
-import org.meshtastic.core.database.entity.ContactSettings as ContactSettingsEntity
-import org.meshtastic.core.database.entity.Packet as RoomPacket
 import org.meshtastic.core.database.entity.PacketEntity
-import org.meshtastic.core.database.entity.ReactionEntity as RoomReaction
 import org.meshtastic.core.database.entity.toReaction
 import org.meshtastic.core.database.retryOnDbPoolFailure
 import org.meshtastic.core.di.CoroutineDispatchers
@@ -50,13 +47,16 @@ import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.Reaction
-import org.meshtastic.core.repository.PacketRepository as SharedPacketRepository
 import org.meshtastic.core.repository.PersistedPacket
 import org.meshtastic.core.repository.PersistedPacketId
 import org.meshtastic.core.repository.PersistedReaction
 import org.meshtastic.core.repository.PersistedReactionId
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.PortNum
+import org.meshtastic.core.database.entity.ContactSettings as ContactSettingsEntity
+import org.meshtastic.core.database.entity.Packet as RoomPacket
+import org.meshtastic.core.database.entity.ReactionEntity as RoomReaction
+import org.meshtastic.core.repository.PacketRepository as SharedPacketRepository
 
 @Suppress("TooManyFunctions", "LongParameterList")
 @SingleIn(AppScope::class)

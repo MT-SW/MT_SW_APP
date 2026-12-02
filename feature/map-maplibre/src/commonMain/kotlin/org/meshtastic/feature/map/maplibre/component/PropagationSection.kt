@@ -103,7 +103,9 @@ internal fun PropagationSection(
     opacity: Map<String, Float>,
     onOpacityChange: (String, Float) -> Unit,
 ) {
-    val controller: PropagationController = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().propagationController }
+    val controller: PropagationController = remember {
+        graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().propagationController
+    }
     val state by controller.state.collectAsStateWithLifecycle()
     var detail by remember { mutableStateOf(PropagationDetail.NORMAL) }
     var name by remember { mutableStateOf("") }

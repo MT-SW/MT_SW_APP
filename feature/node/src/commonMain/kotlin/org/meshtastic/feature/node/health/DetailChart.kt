@@ -62,7 +62,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.ui.component.rememberChartStyle
 import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import kotlin.math.abs
@@ -100,7 +99,11 @@ internal fun LineAreaChart(
     scale: LevelScale? = null,
     palette: Map<HealthLevel, Color> = emptyMap(),
 ) {
-    val skipBadTimes by remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().uiPrefs }.skipBadTimeChartPoints.collectAsStateWithLifecycle()
+    val skipBadTimes by remember {
+        graphAccessor<FeatureNodeCommonMainMtswAccessors>().uiPrefs
+    }
+        .skipBadTimeChartPoints
+        .collectAsStateWithLifecycle()
     val sorted =
         remember(points, skipBadTimes) {
             val finite = points.filter { it.value.isFinite() }

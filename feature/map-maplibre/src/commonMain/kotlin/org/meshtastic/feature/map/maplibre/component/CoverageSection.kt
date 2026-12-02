@@ -85,7 +85,9 @@ import org.meshtastic.feature.map.maplibre.layers.COVERAGE_LAYER_ID
 @Composable
 @Suppress("LongMethod")
 internal fun CoverageSection(opacity: Map<String, Float>, onOpacityChange: (String, Float) -> Unit) {
-    val controller: CoverageController = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().coverageController }
+    val controller: CoverageController = remember {
+        graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().coverageController
+    }
     val state by controller.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 

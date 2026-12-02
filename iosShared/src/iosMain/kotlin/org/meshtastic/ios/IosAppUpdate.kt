@@ -26,7 +26,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
-import org.meshtastic.core.network.update.AppUpdateService
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.app_update_dialog_message
 import org.meshtastic.core.resources.app_update_dialog_test_message

@@ -25,13 +25,14 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.SosConfig
-import org.meshtastic.core.repository.SosController
-import org.meshtastic.core.repository.SosPrefs
 
 /** The number of quick taps the SOS widget needs, read from the SOS settings. */
 internal object SosTapSettings {
-    fun current(): Int =
-        graphAccessor<FeatureWidgetMainMtswAccessors>().sosPrefs.widgetTaps.value.coerceAtLeast(SosConfig.WIDGET_MIN_TAPS)
+    fun current(): Int = graphAccessor<FeatureWidgetMainMtswAccessors>()
+        .sosPrefs
+        .widgetTaps
+        .value
+        .coerceAtLeast(SosConfig.WIDGET_MIN_TAPS)
 }
 
 /**

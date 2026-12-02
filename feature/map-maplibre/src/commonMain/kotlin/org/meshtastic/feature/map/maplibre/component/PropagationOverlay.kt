@@ -52,7 +52,9 @@ private const val SLIDER_HEIGHT_DP = 32
  */
 @Composable
 internal fun PropagationOverlay(modifier: Modifier = Modifier) {
-    val controller: PropagationController = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().propagationController }
+    val controller: PropagationController = remember {
+        graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().propagationController
+    }
     val state by controller.state.collectAsStateWithLifecycle()
     val grid = state.grid
     if (!state.enabled || grid == null) return

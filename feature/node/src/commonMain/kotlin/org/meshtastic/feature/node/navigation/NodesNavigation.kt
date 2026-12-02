@@ -121,7 +121,7 @@ fun EntryProviderScope<NavKey>.networkHealthGraph(backStack: NavBackStack<NavKey
             assistedMetroViewModel<
                 org.meshtastic.feature.node.health.NodeMetricDetailViewModel,
                 org.meshtastic.feature.node.health.NodeMetricDetailViewModel.Factory,
-            > {
+                > {
                 create(args.destNum, metric)
             }
         org.meshtastic.feature.node.health.NodeMetricDetailScreen(
@@ -168,7 +168,8 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     }
 
     entry<NodeDetailRoute.TracerouteLog>(metadata = { MeshtasticPanes.extra() }) { args ->
-        val metricsViewModel = assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
+        val metricsViewModel =
+            assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
         metricsViewModel.setNodeId(args.destNum)
 
         TracerouteLogScreen(
@@ -187,7 +188,8 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     }
 
     entry<NodeDetailRoute.TracerouteMap>(metadata = { MeshtasticPanes.extra() }) { args ->
-        val metricsViewModel = assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
+        val metricsViewModel =
+            assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
         metricsViewModel.setNodeId(args.destNum)
 
         TracerouteMapScreen(
@@ -214,7 +216,8 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     }
 
     entry<NodeDetailRoute.OnDemandLog>(metadata = { MeshtasticPanes.extra() }) { args ->
-        val viewModel = assistedMetroViewModel<OnDemandLogViewModel, OnDemandLogViewModel.Factory> { create(args.destNum) }
+        val viewModel =
+            assistedMetroViewModel<OnDemandLogViewModel, OnDemandLogViewModel.Factory> { create(args.destNum) }
         OnDemandLogScreen(viewModel = viewModel, onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() })
     }
 
@@ -230,7 +233,8 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     }
 
     entry<NodeDetailRoute.PositionLog>(metadata = { MeshtasticPanes.extra() }) { args ->
-        val metricsViewModel = assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
+        val metricsViewModel =
+            assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
         metricsViewModel.setNodeId(args.destNum)
         PositionLogScreen(
             viewModel = metricsViewModel,

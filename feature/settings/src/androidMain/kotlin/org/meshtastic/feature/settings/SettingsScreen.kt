@@ -88,6 +88,7 @@ import org.meshtastic.feature.settings.component.UnitsOption
 import org.meshtastic.feature.settings.component.UnitsPickerDialog
 import org.meshtastic.feature.settings.component.themeSummary
 import org.meshtastic.feature.settings.component.uiScaleLabel
+import org.meshtastic.feature.settings.di.FeatureSettingsAndroidAccessors
 import org.meshtastic.feature.settings.liveupdate.LiveUpdateSection
 import org.meshtastic.feature.settings.navigation.ConfigRoute
 import org.meshtastic.feature.settings.navigation.ModuleRoute
@@ -103,7 +104,6 @@ import org.meshtastic.feature.settings.util.LanguageUtils.languageMap
 import org.meshtastic.feature.settings.util.deviceProfileExportFileName
 import org.meshtastic.proto.DeviceProfile
 import kotlin.time.Instant.Companion.fromEpochMilliseconds
-import org.meshtastic.feature.settings.di.FeatureSettingsAndroidAccessors
 
 @Suppress("LongMethod", "CyclomaticComplexMethod")
 @Composable

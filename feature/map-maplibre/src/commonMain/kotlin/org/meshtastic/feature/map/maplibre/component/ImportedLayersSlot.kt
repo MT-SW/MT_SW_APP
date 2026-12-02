@@ -31,7 +31,6 @@ import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.layers.LayerOpacityStore
 import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.feature.map.layers.rememberMapLayerPicker
-import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
 
 /**
  * The imported-layers manager, wired to the shared store and the platform's own file picker.
@@ -41,8 +40,12 @@ import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
  */
 @Composable
 fun ImportedLayersSlot(modifier: Modifier = Modifier) {
-    val manager: MapLayersManager = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager }
-    val opacityStore: LayerOpacityStore = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().layerOpacityStore }
+    val manager: MapLayersManager = remember {
+        graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager
+    }
+    val opacityStore: LayerOpacityStore = remember {
+        graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().layerOpacityStore
+    }
     val layers by manager.mapLayers.collectAsStateWithLifecycle()
     val opacity by opacityStore.opacity.collectAsStateWithLifecycle()
     val picker = rememberMapLayerPicker(onPick = manager::addMapLayer)

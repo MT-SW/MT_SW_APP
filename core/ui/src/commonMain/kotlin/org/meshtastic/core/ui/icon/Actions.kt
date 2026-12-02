@@ -28,10 +28,6 @@ import org.meshtastic.core.resources.ic_close
 import org.meshtastic.core.resources.ic_content_copy
 import org.meshtastic.core.resources.ic_delete_fill1
 import org.meshtastic.core.resources.ic_download
-import org.meshtastic.core.resources.ic_list_download
-import org.meshtastic.core.resources.ic_list_download_outline
-import org.meshtastic.core.resources.ic_list_update
-import org.meshtastic.core.resources.ic_list_update_outline
 import org.meshtastic.core.resources.ic_drag_handle
 import org.meshtastic.core.resources.ic_edit
 import org.meshtastic.core.resources.ic_file_download
@@ -41,6 +37,10 @@ import org.meshtastic.core.resources.ic_folder
 import org.meshtastic.core.resources.ic_folder_open
 import org.meshtastic.core.resources.ic_keep
 import org.meshtastic.core.resources.ic_list
+import org.meshtastic.core.resources.ic_list_download
+import org.meshtastic.core.resources.ic_list_download_outline
+import org.meshtastic.core.resources.ic_list_update
+import org.meshtastic.core.resources.ic_list_update_outline
 import org.meshtastic.core.resources.ic_mark_chat_read
 import org.meshtastic.core.resources.ic_mark_chat_unread
 import org.meshtastic.core.resources.ic_mic
@@ -177,7 +177,5 @@ val MeshtasticIcons.ListUpdate: ImageVector
         // The outline style has its own drawing made of thin lines only (an outline of the filled shapes would blur the
         // thin bars into thick ones).
         val outline = rememberUiOptions()[UiOptions.ICON_STYLE] == UiOptions.ICON_STYLE_OUTLINE
-        return styledVectorResource(
-            if (outline) Res.drawable.ic_list_update_outline else Res.drawable.ic_list_update,
-        )
+        return styledVectorResource(if (outline) Res.drawable.ic_list_update_outline else Res.drawable.ic_list_update)
     }
