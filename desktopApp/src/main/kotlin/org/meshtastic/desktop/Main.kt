@@ -284,27 +284,6 @@ private fun ApplicationScope.DesktopShell(
 ) {
     DeepLinkHandler(args, uiViewModel, accessors.launchOptions)
     MeshServiceLifecycle()
-    DesktopMcpLifecycle()
-    // Desktop has no WorkManager, so the hourly mesh log cleanup lives as long as the application composition.
-    LaunchedEffect(Unit) { withContext(ioDispatcher) { accessors.meshLogCleanup.runHourly() } }
-    ThemeAndLocaleProvider(uiViewModel)
-}
-
-private class AppViewModelStoreOwner : ViewModelStoreOwner {
-    override val viewModelStore: ViewModelStore = ViewModelStore()
-
-    fun clear() = viewModelStore.clear()
-}
-
-@Suppress("ViewModelForwarding")
-@Composable
-private fun ApplicationScope.DesktopShell(
-    args: Array<String>,
-    accessors: DesktopAppAccessors,
-    uiViewModel: UIViewModel = metroViewModel(),
-) {
-    DeepLinkHandler(args, uiViewModel, accessors.launchOptions)
-    MeshServiceLifecycle()
     NodeCleanupLifecycle()
     AppUpdateLifecycle()
     DesktopMcpLifecycle()

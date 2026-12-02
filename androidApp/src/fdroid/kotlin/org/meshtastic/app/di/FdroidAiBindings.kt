@@ -76,10 +76,6 @@ object FdroidAiBindings {
     @SingleIn(AppScope::class)
     fun discoverySummaryAiProvider(fallback: AlgorithmicSummaryProvider): DiscoverySummaryAiProvider = fallback
 
-    @Provides
-    @SingleIn(AppScope::class)
-    fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
-
     /**
      * Where the models are kept: the phone's memory, or an SD card when a person chooses it. The engine programs always
      * stay in the app's own memory (the system runs programs only from there).

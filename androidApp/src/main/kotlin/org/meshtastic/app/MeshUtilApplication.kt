@@ -46,6 +46,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.meshtastic.app.di.AndroidAppGraph
 import org.meshtastic.app.di.AndroidAppMainAccessors
+import org.meshtastic.app.di.AndroidAppMtswAccessors
 import org.meshtastic.core.common.ContextServices
 import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.log.RoomPoolTimeoutLog

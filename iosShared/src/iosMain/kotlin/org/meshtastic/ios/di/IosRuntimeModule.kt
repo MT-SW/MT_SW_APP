@@ -80,6 +80,10 @@ object IosRuntimeModule {
         shared: Lazy<SharedRadioTransports>,
     ): IosRadioLinks = IosRadioLinks(bluetoothRepository, pipeline, shared)
 
+    @Provides fun radioLinksBinding(links: IosRadioLinks): RadioLinks = links
+
+    @Provides fun radioTransportSource(links: IosRadioLinks): RadioTransportSource = links
+
     @Provides
     @SingleIn(AppScope::class)
     fun notificationManager(prefs: NotificationPrefs, tracker: ActiveConversationTracker): NotificationManager =

@@ -19,6 +19,7 @@ package org.meshtastic.feature.connections.domain.usecase
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.repository.NodeManager
@@ -38,7 +39,7 @@ import org.meshtastic.feature.connections.model.GetDiscoveredDevicesUseCase
  * [CommonGetDiscoveredDevicesUseCase], which the annotation processor does not walk.
  */
 @SingleIn(AppScope::class)
-@ContributesBinding(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<GetDiscoveredDevicesUseCase>())
 class IosGetDiscoveredDevicesUseCase(
     recentAddressesDataSource: RecentAddressesSource,
     nodeRepository: NodeRepository,
