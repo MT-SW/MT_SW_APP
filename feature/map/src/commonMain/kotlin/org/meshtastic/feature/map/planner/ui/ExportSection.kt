@@ -36,10 +36,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
-import org.koin.mp.KoinPlatform
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.planner_export_csv_profile
 import org.meshtastic.core.resources.planner_export_csv_summary
@@ -54,6 +53,7 @@ import org.meshtastic.core.resources.planner_export_saved
 import org.meshtastic.core.resources.planner_export_unavailable
 import org.meshtastic.core.resources.planner_section_export
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.di.CoreUiCommonAccessors
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.map.planner.state.PlannerReportStrings
 import org.meshtastic.feature.map.planner.state.PlannerUiState
@@ -200,7 +200,7 @@ internal fun ExportSection(
 private fun withBom(text: String): ByteArray = UTF8_BOM + text.encodeToByteArray()
 
 private suspend fun writeBytes(uri: CommonUri, bytes: ByteArray): Boolean = try {
-    val fileService = KoinPlatform.getKoin().get<FileService>()
+    val fileService = graphAccessor<CoreUiCommonAccessors>().fileService
     withContext(Dispatchers.Default) { fileService.write(uri) { sink -> sink.write(bytes) } }
 } catch (e: CancellationException) {
     throw e

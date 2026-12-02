@@ -42,24 +42,15 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import org.koin.android.ext.android.get
-import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.workmanager.factory.KoinWorkerFactory
-import org.koin.androidx.workmanager.koin.workManagerFactory
-import org.koin.plugin.module.dsl.startKoin
-import org.meshtastic.app.di.AndroidKoinApp
 import org.meshtastic.core.common.ContextServices
 import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.log.RoomPoolTimeoutLog
 import org.meshtastic.core.database.DatabaseManager
-import org.meshtastic.core.network.update.AppUpdateService
 import org.meshtastic.core.prefs.ui.UiPrefsDefaults
 import org.meshtastic.core.repository.MeshPrefs
-import org.meshtastic.core.repository.MeshWorkerManager
 import org.meshtastic.core.repository.PlatformAnalytics
 import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.SosAlarmSounds
-import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.discovery_interrupted_scan_restored
 import org.meshtastic.core.resources.getStringSuspend
@@ -111,6 +102,9 @@ open class MeshUtilApplication :
         private set
 
     private val accessors: AndroidAppMainAccessors
+        get() = checkNotNull(graph) { "The app graph is not created" }
+
+    private val mtswAccessors: AndroidAppMtswAccessors
         get() = checkNotNull(graph) { "The app graph is not created" }
 
     /** Supplies Coil's process-wide loader without retaining an Activity in its singleton factory. */
@@ -166,9 +160,9 @@ open class MeshUtilApplication :
         applicationScope.launch { scheduleNodeCleanup() }
 
         // Twice-a-day check for a newer MT_SW_APP release (the worker itself honours the setting).
-        applicationScope.launch { get<MeshWorkerManager>().scheduleAppUpdateCheck() }
+        applicationScope.launch { mtswAccessors.meshWorkerManager.scheduleAppUpdateCheck() }
         // A change of the update switches in the settings is checked at once, not at the next scheduled run.
-        applicationScope.launch { get<AppUpdateService>().checkWhenSettingsChange() }
+        applicationScope.launch { mtswAccessors.appUpdateService.checkWhenSettingsChange() }
 
         // ApplicationExitInfo requires API 30+. A "MemoryLimiter:AnonSwap" reason means Android 17's per-app
         // memory ceiling zram-swapped then killed the previous process — see reportMemoryLimiterExitIfPresent.
@@ -289,8 +283,8 @@ open class MeshUtilApplication :
     }
 
     private suspend fun scheduleNodeCleanup() {
-        val intervalDays = get<UiPrefs>().awaitAutoCleanNodesPolicy().checkIntervalDays
-        get<MeshWorkerManager>().scheduleNodeCleanup(intervalDays)
+        val intervalDays = mtswAccessors.uiPrefs.awaitAutoCleanNodesPolicy().checkIntervalDays
+        mtswAccessors.meshWorkerManager.scheduleNodeCleanup(intervalDays)
     }
 
     /**

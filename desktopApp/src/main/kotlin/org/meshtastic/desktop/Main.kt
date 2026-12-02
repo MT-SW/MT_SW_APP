@@ -70,6 +70,8 @@ import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import coil3.svg.SvgDecoder
 import coil3.util.DebugLogger
+import coil3.util.Logger as CoilLogger
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -110,6 +112,7 @@ import org.meshtastic.core.service.MeshLogCleanup
 import org.meshtastic.core.ui.component.DataNoticeScreen
 import org.meshtastic.core.ui.component.LogFolderScreen
 import org.meshtastic.core.ui.component.logFolderMissing
+import org.meshtastic.core.ui.di.MeshtasticDiRoot
 import org.meshtastic.core.ui.image.CssInliningDecoderFactory
 import org.meshtastic.core.ui.navigation.startDestination
 import org.meshtastic.core.ui.theme.AppTheme
@@ -139,6 +142,7 @@ import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.desktop.data.DesktopPreferencesDataSource
 import org.meshtastic.desktop.di.DesktopAppAccessors
 import org.meshtastic.desktop.di.DesktopAppGraph
+import org.meshtastic.desktop.di.DesktopAppMtswAccessors
 import org.meshtastic.desktop.map.desktopMapViewProvider
 import org.meshtastic.desktop.mcp.DesktopMcpLifecycle
 import org.meshtastic.desktop.notification.DesktopOS
@@ -168,7 +172,6 @@ import java.util.Locale
 import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
-import coil3.util.Logger as CoilLogger
 
 /** Meshtastic Desktop — the first non-Android target for the shared KMP module graph. */
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L // 64 MiB
@@ -239,14 +242,13 @@ fun main(args: Array<String>) {
         }
         LaunchedEffect(Unit) { publishExitApplication(::exitApplication) }
 
-        DeepLinkHandler(args, uiViewModel, remember { koinApp.koin.get<LaunchOptions>() })
-        MeshServiceLifecycle()
-        NodeCleanupLifecycle()
-        AppUpdateLifecycle()
-        DesktopMcpLifecycle()
-        // Desktop has no WorkManager, so the hourly mesh log cleanup lives as long as the application composition.
-        LaunchedEffect(Unit) { withContext(ioDispatcher) { koinApp.koin.get<MeshLogCleanup>().runHourly() } }
-        ThemeAndLocaleProvider(uiViewModel)
+        // Windows each own a ViewModelStore; app-wide ViewModels outlive them, so they get a root store cleared
+        // when application() leaves the composition.
+        val appViewModelStoreOwner = remember { AppViewModelStoreOwner() }
+        DisposableEffect(appViewModelStoreOwner) { onDispose(appViewModelStoreOwner::clear) }
+        CompositionLocalProvider(LocalViewModelStoreOwner provides appViewModelStoreOwner) {
+            MeshtasticDiRoot(appGraph.metroViewModelFactory) { DesktopShell(args, accessors) }
+        }
     }
 
     // Runs on the main thread with the UI already gone. The native sender must be closed before the graph is released,
@@ -279,6 +281,29 @@ private fun ApplicationScope.DesktopShell(
 ) {
     DeepLinkHandler(args, uiViewModel, accessors.launchOptions)
     MeshServiceLifecycle()
+    DesktopMcpLifecycle()
+    // Desktop has no WorkManager, so the hourly mesh log cleanup lives as long as the application composition.
+    LaunchedEffect(Unit) { withContext(ioDispatcher) { accessors.meshLogCleanup.runHourly() } }
+    ThemeAndLocaleProvider(uiViewModel)
+}
+
+private class AppViewModelStoreOwner : ViewModelStoreOwner {
+    override val viewModelStore: ViewModelStore = ViewModelStore()
+
+    fun clear() = viewModelStore.clear()
+}
+
+@Suppress("ViewModelForwarding")
+@Composable
+private fun ApplicationScope.DesktopShell(
+    args: Array<String>,
+    accessors: DesktopAppAccessors,
+    uiViewModel: UIViewModel = metroViewModel(),
+) {
+    DeepLinkHandler(args, uiViewModel, accessors.launchOptions)
+    MeshServiceLifecycle()
+    NodeCleanupLifecycle()
+    AppUpdateLifecycle()
     DesktopMcpLifecycle()
     // Desktop has no WorkManager, so the hourly mesh log cleanup lives as long as the application composition.
     LaunchedEffect(Unit) { withContext(ioDispatcher) { accessors.meshLogCleanup.runHourly() } }
@@ -378,7 +403,7 @@ private val NODE_CLEANUP_START_DELAY = 1.minutes
  */
 @Composable
 private fun NodeCleanupLifecycle() {
-    val scheduler = koinInject<DesktopNodeCleanupScheduler>()
+    val scheduler = remember { graphAccessor<DesktopAppMtswAccessors>().desktopNodeCleanupScheduler }
     LaunchedEffect(Unit) {
         // Not while the app is still opening: it reads every node, and the database serves one query at a time.
         delay(NODE_CLEANUP_START_DELAY)
@@ -397,7 +422,7 @@ private fun NodeCleanupLifecycle() {
 @OptIn(ExperimentalCoilApi::class)
 private fun ApplicationScope.ThemeAndLocaleProvider(uiViewModel: UIViewModel) {
     val systemLocale = remember { Locale.getDefault() }
-    val uiPrefs = koinInject<UiPrefs>()
+    val uiPrefs = remember { graphAccessor<DesktopAppAccessors>().uiPrefs }
     val themePref by uiPrefs.theme.collectAsState(initial = UiPrefsDefaults.theme)
     val localePref by uiPrefs.locale.collectAsState(initial = "")
     Locale.setDefault(resolveLocale(localePref, systemLocale))
@@ -440,7 +465,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
         }
     }
     // An SOS that arrives brings the window forward, even from the tray.
-    val sosAlarm = koinInject<SosAlarmCenter>()
+    val sosAlarm = remember { graphAccessor<DesktopAppMtswAccessors>().sosAlarmCenter }
     LaunchedEffect(Unit) {
         sosAlarm.alert.collect {
             if (it != null) {
@@ -452,7 +477,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
     val trayState = rememberTrayState()
     val density = LocalDensity.current
     // The window icon follows the style picked in Funkcje MT_SW → Ikona aplikacji; automatic keeps the usual one.
-    val iconStyle by koinInject<UiPrefs>().appIconStyle.collectAsState()
+    val iconStyle by remember { graphAccessor<DesktopAppAccessors>().uiPrefs }.appIconStyle.collectAsState()
     val iconFile = appIconFile(iconStyle)
     val appIcon = if (iconFile == null) svgPainterResource(TRAY_ICON_DARK, density) else painterResource(iconFile)
     LaunchedEffect(iconFile) { setTaskbarIcon(iconFile) }
@@ -574,7 +599,7 @@ private val APP_UPDATE_START_DELAY = 1.minutes
  */
 @Composable
 private fun AppUpdateLifecycle() {
-    val service = koinInject<AppUpdateService>()
+    val service = remember { graphAccessor<DesktopAppMtswAccessors>().appUpdateService }
     LaunchedEffect(Unit) {
         if (System.getenv("FLATPAK_ID") != null) return@LaunchedEffect
         launch { service.checkWhenSettingsChange() }

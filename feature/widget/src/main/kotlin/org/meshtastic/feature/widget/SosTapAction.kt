@@ -23,9 +23,7 @@ import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.state.updateAppWidgetState
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
-import org.koin.mp.KoinPlatform
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.SosConfig
 import org.meshtastic.core.repository.SosController
 import org.meshtastic.core.repository.SosPrefs
@@ -33,7 +31,7 @@ import org.meshtastic.core.repository.SosPrefs
 /** The number of quick taps the SOS widget needs, read from the SOS settings. */
 internal object SosTapSettings {
     fun current(): Int =
-        KoinPlatform.getKoin().get<SosPrefs>().widgetTaps.value.coerceAtLeast(SosConfig.WIDGET_MIN_TAPS)
+        graphAccessor<FeatureWidgetMainMtswAccessors>().sosPrefs.widgetTaps.value.coerceAtLeast(SosConfig.WIDGET_MIN_TAPS)
 }
 
 /**
@@ -41,12 +39,10 @@ internal object SosTapSettings {
  * the SOS settings the alarm is sent with the settings of the SOS screen and the widget says "Sent" for a while. A run
  * that stops short is forgotten after the window, so single touches of a pocket never add up over time.
  */
-class SosTapAction :
-    ActionCallback,
-    KoinComponent {
+class SosTapAction : ActionCallback {
 
-    private val sosController: SosController by inject()
-    private val sosPrefs: SosPrefs by inject()
+    private val sosController by lazy { graphAccessor<FeatureWidgetMainMtswAccessors>().sosController }
+    private val sosPrefs by lazy { graphAccessor<FeatureWidgetMainMtswAccessors>().sosPrefs }
 
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
         val now = System.currentTimeMillis()

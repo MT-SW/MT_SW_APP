@@ -16,9 +16,8 @@
  */
 package org.meshtastic.feature.settings.component
 
-import org.koin.core.qualifier.named
-import org.koin.mp.KoinPlatform
-import org.meshtastic.core.common.di.GOOGLE_SERVICES_AVAILABLE
+import org.meshtastic.core.common.di.AppGraphHolder
+import org.meshtastic.core.common.di.SupportLinkPolicy
 
 /**
  * False in the Google flavor (the Google Play build): Google Play's payments policy does not allow a link to a donation
@@ -27,7 +26,7 @@ import org.meshtastic.core.common.di.GOOGLE_SERVICES_AVAILABLE
  */
 @Suppress("TooGenericExceptionCaught", "SwallowedException")
 actual fun isSupportLinkAllowed(): Boolean = try {
-    KoinPlatform.getKoin().getOrNull<Boolean>(named(GOOGLE_SERVICES_AVAILABLE)) != true
+    (AppGraphHolder.graph as? SupportLinkPolicy)?.supportLinkAllowed != false
 } catch (e: Exception) {
     true
 }

@@ -84,44 +84,46 @@ class BubbleActivity : AppCompatActivity() {
         WindowCompat.enableEdgeToEdge(window)
 
         setContent {
-            val theme by model.theme.collectAsStateWithLifecycle()
-            val dark =
-                when (theme) {
-                    AppCompatDelegate.MODE_NIGHT_YES,
-                    MODE_MONO_DARK,
-                    -> true
+            MeshtasticDiRoot(graph.metroViewModelFactory) {
+                val theme by model.theme.collectAsStateWithLifecycle()
+                val dark =
+                    when (theme) {
+                        AppCompatDelegate.MODE_NIGHT_YES,
+                        MODE_MONO_DARK,
+                        -> true
 
-                    AppCompatDelegate.MODE_NIGHT_NO,
-                    MODE_MONO_LIGHT,
-                    -> false
+                        AppCompatDelegate.MODE_NIGHT_NO,
+                        MODE_MONO_LIGHT,
+                        -> false
 
-                    else -> isVividDark(theme) || (!isVividLight(theme) && isSystemInDarkTheme())
+                        else -> isVividDark(theme) || (!isVividLight(theme) && isSystemInDarkTheme())
+                    }
+                SideEffect {
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = !dark
+                        isAppearanceLightNavigationBars = !dark
+                    }
                 }
-            SideEffect {
-                WindowCompat.getInsetsController(window, window.decorView).apply {
-                    isAppearanceLightStatusBars = !dark
-                    isAppearanceLightNavigationBars = !dark
-                }
-            }
-            AppTheme(
-                dynamicColor = theme == MODE_DYNAMIC,
-                darkTheme = dark,
-                monochrome = isMonochromeMode(theme),
-                saturation = saturationFor(theme),
-            ) {
-                // Edge to edge, only this padding keeps the composer clear of the keyboard and the navigation bar.
-                Box(Modifier.fillMaxSize().recalculateWindowInsets().safeDrawingPadding()) {
-                    MessageScreen(
-                        contactKey = contactKey,
-                        message = "",
-                        viewModel = messageViewModel,
-                        navigateToNodeDetails = { nodeNum -> openInApp("nodes/$nodeNum") },
-                        // Quick chat and message filters have no deep link of their own, so the full app opens on
-                        // this conversation, the screen those menu items live on.
-                        navigateToQuickChatOptions = { openInApp("messages/$contactKey") },
-                        navigateToFilterSettings = { openInApp("messages/$contactKey") },
-                        onNavigateBack = { finish() },
-                    )
+                AppTheme(
+                    dynamicColor = theme == MODE_DYNAMIC,
+                    darkTheme = dark,
+                    monochrome = isMonochromeMode(theme),
+                    saturation = saturationFor(theme),
+                ) {
+                    // Edge to edge, only this padding keeps the composer clear of the keyboard and the navigation bar.
+                    Box(Modifier.fillMaxSize().recalculateWindowInsets().safeDrawingPadding()) {
+                        MessageScreen(
+                            contactKey = contactKey,
+                            message = "",
+                            viewModel = messageViewModel,
+                            navigateToNodeDetails = { nodeNum -> openInApp("nodes/$nodeNum") },
+                            // Quick chat and message filters have no deep link of their own, so the full app opens on
+                            // this conversation, the screen those menu items live on.
+                            navigateToQuickChatOptions = { openInApp("messages/$contactKey") },
+                            navigateToFilterSettings = { openInApp("messages/$contactKey") },
+                            onNavigateBack = { finish() },
+                        )
+                    }
                 }
             }
         }

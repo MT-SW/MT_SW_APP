@@ -52,8 +52,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import org.jetbrains.compose.resources.stringResource
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.disconnected
@@ -102,13 +101,11 @@ private val GOLD = Color(0xFFF5C738)
  * node, or favorites, or the whole network in turn, our node first). A line too long for a column is cut into several
  * rows, so nothing ends in "…".
  */
-class MeshStatusWidget :
-    GlanceAppWidget(),
-    KoinComponent {
+class MeshStatusWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
-    private val stateProvider: MeshStatusWidgetStateProvider by inject()
-    private val uiPrefs: UiPrefs by inject()
+    private val stateProvider by lazy { graphAccessor<FeatureWidgetMainMtswAccessors>().meshStatusWidgetStateProvider }
+    private val uiPrefs by lazy { graphAccessor<FeatureWidgetMainMtswAccessors>().uiPrefs }
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {

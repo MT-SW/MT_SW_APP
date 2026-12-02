@@ -109,6 +109,7 @@ import org.meshtastic.feature.map.maplibre.component.TripsHost
 import org.meshtastic.feature.map.maplibre.component.WithFloatingBarInset
 import org.meshtastic.feature.map.maplibre.component.ZOOM_BOTTOM_INSET
 import org.meshtastic.feature.map.maplibre.component.meshMapOrnaments
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.feature.map.maplibre.layers.COVERAGE_DEFAULT_OPACITY
@@ -803,7 +804,7 @@ private const val PLAYBACK_PITCH = 60.0
  */
 @Composable
 private fun RoutePlaybackCamera(mapState: MapState) {
-    val playback: org.meshtastic.feature.map.playback.RoutePlayback = org.koin.compose.koinInject()
+    val playback = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().routePlayback }
     LaunchedEffect(mapState, playback) {
         var started = false
         snapshotFlow { playback.state.value.current }

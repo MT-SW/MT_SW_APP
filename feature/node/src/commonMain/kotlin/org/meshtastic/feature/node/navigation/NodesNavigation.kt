@@ -118,8 +118,11 @@ fun EntryProviderScope<NavKey>.networkHealthGraph(backStack: NavBackStack<NavKey
     entry<NetworkHealthRoute.NodeMetricDetail> { args ->
         val metric = org.meshtastic.feature.node.health.NetworkHealthMetric.valueOf(args.metricName)
         val viewModel =
-            koinViewModel<org.meshtastic.feature.node.health.NodeMetricDetailViewModel> {
-                parametersOf(args.destNum, metric)
+            assistedMetroViewModel<
+                org.meshtastic.feature.node.health.NodeMetricDetailViewModel,
+                org.meshtastic.feature.node.health.NodeMetricDetailViewModel.Factory,
+            > {
+                create(args.destNum, metric)
             }
         org.meshtastic.feature.node.health.NodeMetricDetailScreen(
             viewModel = viewModel,
@@ -140,7 +143,7 @@ fun EntryProviderScope<NavKey>.networkHealthGraph(backStack: NavBackStack<NavKey
 @Suppress("LongMethod")
 fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) {
     entry<NodesRoute.NodeDetail>(metadata = { MeshtasticPanes.detail() }) { args ->
-        val nodeDetailViewModel: NodeDetailViewModel = metroViewModel()
+        val nodeDetailViewModel: NodeDetailViewModel = assistedMetroViewModel()
         val compassViewModel: CompassViewModel = metroViewModel()
         val destNum = args.destNum ?: 0
         NodeDetailScreen(
@@ -165,7 +168,7 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     }
 
     entry<NodeDetailRoute.TracerouteLog>(metadata = { MeshtasticPanes.extra() }) { args ->
-        val metricsViewModel = koinViewModel<MetricsViewModel> { parametersOf(args.destNum) }
+        val metricsViewModel = assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
         metricsViewModel.setNodeId(args.destNum)
 
         TracerouteLogScreen(
@@ -184,7 +187,7 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     }
 
     entry<NodeDetailRoute.TracerouteMap>(metadata = { MeshtasticPanes.extra() }) { args ->
-        val metricsViewModel = koinViewModel<MetricsViewModel> { parametersOf(args.destNum) }
+        val metricsViewModel = assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
         metricsViewModel.setNodeId(args.destNum)
 
         TracerouteMapScreen(
@@ -211,7 +214,7 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     }
 
     entry<NodeDetailRoute.OnDemandLog>(metadata = { MeshtasticPanes.extra() }) { args ->
-        val viewModel = koinViewModel<OnDemandLogViewModel> { parametersOf(args.destNum) }
+        val viewModel = assistedMetroViewModel<OnDemandLogViewModel, OnDemandLogViewModel.Factory> { create(args.destNum) }
         OnDemandLogScreen(viewModel = viewModel, onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() })
     }
 
@@ -227,7 +230,7 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
     }
 
     entry<NodeDetailRoute.PositionLog>(metadata = { MeshtasticPanes.extra() }) { args ->
-        val metricsViewModel = koinViewModel<MetricsViewModel> { parametersOf(args.destNum) }
+        val metricsViewModel = assistedMetroViewModel<MetricsViewModel, MetricsViewModel.Factory> { create(args.destNum) }
         metricsViewModel.setNodeId(args.destNum)
         PositionLogScreen(
             viewModel = metricsViewModel,

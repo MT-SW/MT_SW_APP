@@ -19,8 +19,9 @@ package org.meshtastic.desktop
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.network.update.AppUpdateService
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.app_update_dialog_message
@@ -30,6 +31,7 @@ import org.meshtastic.core.resources.app_update_title
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.util.rememberOpenUrl
+import org.meshtastic.desktop.di.DesktopAppMtswAccessors
 
 /**
  * The window behind the "new version" notification. A desktop notification cannot open a web page, so clicking it only
@@ -37,7 +39,7 @@ import org.meshtastic.core.ui.util.rememberOpenUrl
  */
 @Composable
 internal fun AppUpdateDialog() {
-    val service = koinInject<AppUpdateService>()
+    val service = remember { graphAccessor<DesktopAppMtswAccessors>().appUpdateService }
     val update by service.pendingUpdate.collectAsState()
     val openUrl = rememberOpenUrl()
     val pending = update ?: return

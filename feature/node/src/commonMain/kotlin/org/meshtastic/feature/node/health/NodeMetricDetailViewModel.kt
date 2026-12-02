@@ -21,6 +21,13 @@ package org.meshtastic.feature.node.health
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -91,14 +98,20 @@ data class NodeMetricDetailUiState(
     val isRefreshing: Boolean = false,
 )
 
-@KoinViewModel
+@AssistedInject
 class NodeMetricDetailViewModel(
-    @InjectedParam val nodeNum: Int,
-    @InjectedParam private val initialMetric: NetworkHealthMetric,
+    @Assisted val nodeNum: Int,
+    @Assisted private val initialMetric: NetworkHealthMetric,
     private val nodeRepository: NodeRepository,
     private val meshLogRepository: MeshLogRepository,
     private val uiPrefs: UiPrefs,
 ) : ViewModel() {
+    @AssistedFactory
+    @ManualViewModelAssistedFactoryKey
+    @ContributesIntoMap(AppScope::class)
+    fun interface Factory : ManualViewModelAssistedFactory {
+        fun create(nodeNum: Int, initialMetric: NetworkHealthMetric): NodeMetricDetailViewModel
+    }
 
     private val rangeFlow = MutableStateFlow(NodeMetricRange.DAY)
     val range: StateFlow<NodeMetricRange> = rangeFlow.asStateFlow()

@@ -24,6 +24,13 @@
 package org.meshtastic.feature.node.detail
 
 import androidx.lifecycle.ViewModel
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -90,13 +97,19 @@ data class OnDemandLogUiState(
  * correlated (OnDemand responses don't carry one) — acceptable for a manually-tapped diagnostics screen with one
  * request in flight at a time.
  */
-@KoinViewModel
+@AssistedInject
 class OnDemandLogViewModel(
-    @InjectedParam private val destNum: Int,
+    @Assisted private val destNum: Int,
     private val nodeRequestActions: NodeRequestActions,
     private val meshLogRepository: MeshLogRepository,
     private val nodeManager: NodeManager,
 ) : ViewModel() {
+    @AssistedFactory
+    @ManualViewModelAssistedFactoryKey
+    @ContributesIntoMap(AppScope::class)
+    fun interface Factory : ManualViewModelAssistedFactory {
+        fun create(destNum: Int): OnDemandLogViewModel
+    }
 
     private val longName: String
         get() = nodeManager.nodeDBbyNodeNum[destNum]?.user?.long_name.orEmpty()

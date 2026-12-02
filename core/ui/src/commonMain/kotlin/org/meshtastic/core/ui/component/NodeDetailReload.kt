@@ -26,13 +26,14 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.filterNotNull
-import org.koin.mp.KoinPlatform
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.navigation.NodeDetailRoute
 import org.meshtastic.core.navigation.NodesRoute
 import org.meshtastic.core.navigation.replaceAll
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioInterfaceService
+import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 
 /** A device change settles for this long before the node card is reloaded (a quick off-and-on is no change). */
 private const val DEVICE_SETTLE_MS = 300L
@@ -48,10 +49,10 @@ private const val NODE_LIST_SETTLE_MS = 700L
 @OptIn(FlowPreview::class)
 @Composable
 fun ReloadNodeDetailsOnDeviceChange(multiBackstack: MultiBackstack) {
-    // Without Koin (previews, tests) there is nothing to follow.
-    val koin = remember { KoinPlatform.getKoinOrNull() } ?: return
-    val radio: RadioInterfaceService = remember(koin) { koin.get() }
-    val nodes: NodeRepository = remember(koin) { koin.get() }
+    // Without the graph (previews, tests) there is nothing to follow.
+    val accessors = remember { runCatching { graphAccessor<CoreUiCommonMainMtswAccessors>() }.getOrNull() } ?: return
+    val radio: RadioInterfaceService = accessors.radioInterfaceService
+    val nodes: NodeRepository = accessors.nodeRepository
     LaunchedEffect(multiBackstack) {
         var shown = radio.currentDeviceAddressFlow.value
         radio.currentDeviceAddressFlow.filterNotNull().debounce(DEVICE_SETTLE_MS).collect { address ->
