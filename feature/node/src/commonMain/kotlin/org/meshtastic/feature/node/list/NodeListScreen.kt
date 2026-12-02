@@ -461,6 +461,7 @@ fun NodeListScreen(
                                 currentSortOption = state.sort,
                                 onSortSelect = viewModel::setSortOption,
                                 modifier = Modifier.fillMaxWidth(),
+                                searchBarState = searchBarState,
                                 toggles =
                                 NodeFilterToggles(
                                     includeUnknown = state.filter.includeUnknown,

@@ -63,6 +63,7 @@ fun InfoCard(
 ) {
     val clipboard: Clipboard = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
+    val shape = MaterialTheme.shapes.medium
     val copyLabel = stringResource(Res.string.copy)
     val contentDescriptionText = stringResource(Res.string.a11y_label_value, text, value)
 
@@ -70,7 +71,7 @@ fun InfoCard(
         modifier =
         modifier
             .defaultMinSize(minHeight = 48.dp)
-            .clip(CardDefaults.shape)
+            .clip(shape)
             .combinedClickable(
                 onLongClick = { coroutineScope.launch { clipboard.setClipEntry(createClipEntry(value, text)) } },
                 onLongClickLabel = copyLabel,

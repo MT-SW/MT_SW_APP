@@ -92,6 +92,7 @@ import org.meshtastic.core.ui.util.rememberLiveUpdateSupport
 fun LiveUpdateSection(modifier: Modifier = Modifier) {
     val support = rememberLiveUpdateSupport()
     if (!support.available) return
+    val viewModel: LiveUpdateViewModel = metroViewModel()
     val mode by viewModel.mode.collectAsStateWithLifecycle()
     val trackedNode by viewModel.trackedNode.collectAsStateWithLifecycle()
     val candidates by viewModel.candidates.collectAsStateWithLifecycle()

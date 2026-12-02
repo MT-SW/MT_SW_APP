@@ -48,7 +48,6 @@ data class DeviceHistoryEntry(
  * in all) in a small file for each device, on this device only.
  */
 @SingleIn(AppScope::class)
-@ContributesBinding(AppScope::class, binding = binding<DeviceHistoryStore>())
 @ContributesBinding(AppScope::class, binding = binding<DeviceHistoryRecorder>())
 class DeviceHistoryStore : DeviceHistoryRecorder {
     private val fs = mapLayerFileSystem()

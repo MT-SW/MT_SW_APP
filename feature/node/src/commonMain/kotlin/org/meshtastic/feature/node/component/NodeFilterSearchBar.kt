@@ -76,6 +76,8 @@ import org.meshtastic.core.ui.icon.Lock
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Sort
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
+import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
+import androidx.compose.material3.SearchBarState
 
 /**
  * The node list's search field: an inline [MeshtasticSearchBar] that filters the node list in place, with the sort and
@@ -93,6 +95,7 @@ fun NodeFilterSearchBar(
     onSortSelect: (NodeSortOption) -> Unit,
     toggles: NodeFilterToggles,
     modifier: Modifier = Modifier,
+    searchBarState: SearchBarState = rememberMeshtasticSearchBarState(),
 ) {
     Column(modifier = modifier) {
         MeshtasticSearchBar(
