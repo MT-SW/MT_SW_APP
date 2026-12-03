@@ -66,6 +66,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.ResourceEnvironment
 import org.jetbrains.compose.resources.rememberResourceEnvironment
@@ -965,6 +966,10 @@ fun ConnectionsScreen(
                         }
                     },
                     onToggleBleScan = {
+                        Logger.i {
+                            "BLE scan button: scanning=$isBleScanning permission=${bluetoothPermission.status} " +
+                                "bluetoothOff=$bluetoothDisabled locationBlocks=$bleBlockedByLocationServices"
+                        }
                         // Always allow stopping an in-progress scan, whatever the permission says.
                         if (isBleScanning) {
                             scanModel.toggleBleScan()

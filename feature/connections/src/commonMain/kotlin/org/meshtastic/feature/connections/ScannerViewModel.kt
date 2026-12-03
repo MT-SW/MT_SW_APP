@@ -526,6 +526,7 @@ open class ScannerViewModel(
                 } catch (ex: BleScanStartException) {
                     handleBleScanStartFailure(ex, generation)
                 } finally {
+                    Logger.i { "BLE scan ended: found=${scannedBleDevices.value.size}" }
                     if (scanGeneration.value == generation) {
                         isBleScanning.value = false
                         scanJob = null
