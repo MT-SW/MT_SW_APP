@@ -502,7 +502,7 @@ internal suspend fun nodeTapAt(
     // The finger's own place on the map view, as the map reports it with the click: nothing is converted back from the
     // geographic position, so no scale or offset of the map's projection can move it.
     val at = finger
-    val projected = state.screenLocationFromPosition(tap)
+    val projected = state.viewport?.screenLocationFromPosition(tap)
     val scale = screenScale(state, tap, at)
     val search = chipCandidates(state, at, scale)
     val candidates = search.candidates
@@ -554,7 +554,7 @@ private class ChipSearch(
 private fun screenScale(state: MapState, tap: Position, at: DpOffset): Float {
     val metersPerDp = state.viewport?.metersPerDpAtCenter ?: 0.0
     val probe = if (metersPerDp > 0.0) probeSpotEast(state, tap, metersPerDp) else null
-    val east = probe?.let { state.screenLocationFromPosition(it) }
+    val east = probe?.let { state.viewport?.screenLocationFromPosition(it) }
     val scale = east?.let { (hypot((it.x - at.x).value, (it.y - at.y).value) / SCALE_PROBE_DP).toFloat() } ?: 1f
     val usable = scale in SCALE_LIMIT_MIN..SCALE_LIMIT_MAX && scale !in SCALE_TRUSTED_MIN..SCALE_TRUSTED_MAX
     return if (usable) scale else 1f
@@ -591,7 +591,7 @@ private suspend fun chipCandidates(state: MapState, at: DpOffset, scale: Float):
     var nearestDistance = Float.MAX_VALUE
     val found = dots.mapNotNull { feature ->
         val spot = (feature.geometry as? Point)?.coordinates
-        val dot = spot?.let { state.screenLocationFromPosition(it) }
+        val dot = spot?.let { state.viewport?.screenLocationFromPosition(it) }
         val dx = ((dot?.x?.value ?: Float.NaN) - at.x.value) / scale
         val below = ((dot?.y?.value ?: Float.NaN) - at.y.value) / scale
         val dy = below - CHIP_CENTRE_DP

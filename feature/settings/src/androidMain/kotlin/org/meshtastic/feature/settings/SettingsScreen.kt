@@ -266,6 +266,7 @@ fun SettingsScreen(
             } else {
                 RadioConfigItemList(
                     state = state,
+                    connectionIdentity = connectionIdentity,
                     isManaged = localConfig.security?.is_managed ?: false,
                     isOtaCapable = isOtaCapable,
                     onClearResponse = viewModel::clearPacketResponse,

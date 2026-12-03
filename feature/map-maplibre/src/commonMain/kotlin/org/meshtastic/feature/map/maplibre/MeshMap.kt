@@ -507,7 +507,7 @@ private fun DpOffset.dividedBy(scale: Float) = DpOffset(x / scale, y / scale)
 /** The tapped position with the map's drawn-larger-than-projected scale taken out of the finger's place. */
 private fun ClickEvent.correctedPosition(state: MapState, shown: DpSize): Position? {
     val scale = state.displayScale(shown)
-    return if (scale == 1f) position else state.positionFromScreenLocation(screenOffset.dividedBy(scale))
+    return if (scale == 1f) position else state.viewport?.positionFromScreenLocation(screenOffset.dividedBy(scale))
 }
 
 /** Remembers the last padded box between recompositions; see [rememberStickyBounds]. */
