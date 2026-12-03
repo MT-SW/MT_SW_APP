@@ -16,19 +16,88 @@
  */
 package org.meshtastic.core.service.bridge
 
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import java.io.BufferedWriter
+import java.io.File
+import kotlin.concurrent.thread
 
-/** Sharing over Bluetooth is not written for this platform yet. */
+/**
+ * The peripheral of the computer. Java has no way to act as a Bluetooth device, so a small helper program of ours does
+ * it and talks to the app in lines of text (see native/multiplexer). Only macOS has a helper so far.
+ */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class DesktopBlePeripheral : BlePeripheral {
-    override val supported: Boolean = false
+    private var process: Process? = null
+    private var input: BufferedWriter? = null
 
-    override fun start(listener: BlePeripheralListener): Boolean = false
+    override val supported: Boolean = helperResource() != null
 
-    override fun stop() = Unit
+    @Synchronized
+    override fun start(listener: BlePeripheralListener): Boolean = runCatching {
+        stop()
+        val resource = checkNotNull(helperResource()) { "no helper for this system" }
+        val file = File.createTempFile("mtsw-ble", null).apply { deleteOnExit() }
+        resource.openStream().use { from -> file.outputStream().use { from.copyTo(it) } }
+        check(file.setExecutable(true)) { "the helper cannot be made executable" }
+        val started = ProcessBuilder(file.absolutePath).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+        process = started
+        input = started.outputStream.bufferedWriter()
+        thread(isDaemon = true, name = "mtsw-ble") {
+            runCatching { started.inputStream.bufferedReader().forEachLine { handle(it, listener) } }
+                .onFailure { Logger.d { "Multiplexer: reading from the helper ended: ${it.message}" } }
+            Logger.i { "Multiplexer: the Bluetooth helper ended" }
+        }
+    }
+        .onFailure { Logger.w(it) { "Multiplexer: Bluetooth sharing could not start: ${it.message}" } }
+        .isSuccess
 
-    override fun notify(id: String, number: Int) = Unit
+    @Synchronized
+    override fun stop() {
+        process?.destroy()
+        process = null
+        input = null
+    }
+
+    override fun notify(id: String, number: Int) = send("notify $id $number")
+
+    @Synchronized
+    private fun send(line: String) {
+        runCatching {
+            input?.apply {
+                write(line)
+                newLine()
+                flush()
+            }
+        }
+            .onFailure { Logger.d { "Multiplexer: writing to the helper failed: ${it.message}" } }
+    }
+
+    /** One line of the helper: `central id`, `read request id`, `write id hex`, `gone id` or `log text`. */
+    private fun handle(line: String, listener: BlePeripheralListener) {
+        val parts = line.split(' ', limit = 3)
+        val first = parts.getOrNull(1) ?: return
+        val second = parts.getOrNull(2).orEmpty()
+        when (parts[0]) {
+            "central" -> listener.onCentral(first)
+
+            "read" -> send("value $first ${listener.onRead(second).toHexString()}")
+
+            "write" -> runCatching { listener.onWrite(first, second.hexToByteArray()) }
+                .onFailure { Logger.w { "Multiplexer: a damaged write from the helper" } }
+
+            "gone" -> listener.onGone(first)
+
+            "log" -> Logger.i { "Multiplexer helper: $first $second" }
+        }
+    }
+
+    private fun helperResource() = if (System.getProperty("os.name").startsWith("Mac")) {
+        javaClass.getResource("/multiplexer/mtsw-ble-mac")
+    } else {
+        null
+    }
 }

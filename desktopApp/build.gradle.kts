@@ -146,6 +146,28 @@ class McpPortArgumentProvider(@get:Input @get:Optional val port: String?) : Comm
     override fun asArguments(): Iterable<String> = listOfNotNull(port?.let { "-Dmeshtastic.mcp.port=$it" })
 }
 
+// MT_SW Multiplexer: the Bluetooth helper of macOS is compiled on a Mac and packed into the app's resources.
+val multiplexerHelperDir = layout.buildDirectory.dir("generated/multiplexer")
+val buildMultiplexerHelper =
+    tasks.register<Exec>("buildMultiplexerHelper") {
+        val sources = isolated.rootProject.projectDirectory.dir("native/multiplexer")
+        val source = sources.file("mac.swift").asFile
+        val plist = sources.file("mac-info.plist").asFile
+        val output = multiplexerHelperDir.get().file("multiplexer/mtsw-ble-mac").asFile
+        val isMac = System.getProperty("os.name").startsWith("Mac")
+        inputs.files(source, plist)
+        outputs.dir(multiplexerHelperDir)
+        onlyIf { isMac }
+        doFirst { output.parentFile.mkdirs() }
+        commandLine(
+            "xcrun", "swiftc", "-O", source.absolutePath, "-o", output.absolutePath,
+            "-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__info_plist",
+            "-Xlinker", plist.absolutePath,
+        )
+    }
+
+sourceSets.named("main") { resources.srcDir(files(multiplexerHelperDir).builtBy(buildMultiplexerHelper)) }
+
 tasks.withType<JavaExec>().configureEach {
     jvmArgumentProviders.add(McpPortArgumentProvider(providers.environmentVariable("MESHTASTIC_MCP_PORT").orNull))
 }
