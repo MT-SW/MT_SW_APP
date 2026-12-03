@@ -70,7 +70,9 @@ fun <T> SliderPreference(
             Column {
                 summary?.let { Text(text = it, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) }
                 Slider(
-                    state = rememberHoistedSliderState(animatedValue, steps, valueRange),
+                    value = animatedValue,
+                    valueRange = valueRange,
+                    steps = steps,
                     onValueChange = {
                         val index = it.roundToInt()
                         if (index in items.indices) {

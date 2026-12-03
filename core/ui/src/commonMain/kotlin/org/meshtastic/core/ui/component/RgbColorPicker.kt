@@ -126,7 +126,8 @@ private fun ChannelSlider(label: String, value: Int, enabled: Boolean, onValueCh
             Text(text = value.toString(), style = MaterialTheme.typography.bodyMedium)
         }
         Slider(
-            state = rememberHoistedSliderState(value.toFloat(), valueRange = 0f..RGB_CHANNEL_MAX.toFloat()),
+            value = value.toFloat(),
+            valueRange = 0f..RGB_CHANNEL_MAX.toFloat(),
             onValueChange = { onValueChange(it.roundToInt().coerceIn(0, RGB_CHANNEL_MAX)) },
             modifier = Modifier.semantics { contentDescription = label },
             enabled = enabled,

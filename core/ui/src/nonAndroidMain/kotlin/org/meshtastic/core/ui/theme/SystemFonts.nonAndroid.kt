@@ -21,6 +21,7 @@ import androidx.compose.ui.text.platform.Typeface
 import org.jetbrains.skia.FontMgr
 import org.jetbrains.skia.FontSlant
 import org.jetbrains.skia.FontStyle
+import org.jetbrains.skia.FontWeight
 import org.jetbrains.skia.FontWidth
 
 actual fun systemFontNames(): List<String> = FontMgr.default
@@ -30,6 +31,6 @@ actual fun systemFontNames(): List<String> = FontMgr.default
     .sorted()
 
 actual fun systemFontFamily(name: String, weight: Int): FontFamily? =
-    FontMgr.default.matchFamilyStyle(name, FontStyle(weight, FontWidth.NORMAL, FontSlant.UPRIGHT))?.let {
+    FontMgr.default.matchFamilyStyle(name, FontStyle(FontWeight(weight), FontWidth.NORMAL, FontSlant.UPRIGHT))?.let {
         FontFamily(Typeface(it))
     }

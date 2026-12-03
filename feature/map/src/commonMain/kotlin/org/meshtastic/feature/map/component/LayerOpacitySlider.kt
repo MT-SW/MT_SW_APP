@@ -32,7 +32,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.map_layer_opacity
 import org.meshtastic.core.ui.component.Slider
-import org.meshtastic.core.ui.component.rememberHoistedSliderState
 import org.meshtastic.feature.map.layers.LAYER_OPACITY_OPAQUE
 import kotlin.math.roundToInt
 
@@ -65,7 +64,8 @@ fun LayerOpacitySlider(
             style = MaterialTheme.typography.labelMedium,
         )
         Slider(
-            state = rememberHoistedSliderState(position, valueRange = 0f..LAYER_OPACITY_OPAQUE),
+            value = position,
+            valueRange = 0f..LAYER_OPACITY_OPAQUE,
             onValueChange = { position = it },
             onValueChangeFinished = { onOpacityChange(layerKey, position) },
             modifier = Modifier.testTag(layerOpacityTestTag(layerKey)),

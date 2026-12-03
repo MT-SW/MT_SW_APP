@@ -28,6 +28,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuAnchorPosition
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.MenuGroupShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -59,7 +61,12 @@ fun DropdownMenu(
     val shape = RoundedCornerShape(MENU_CORNER_DP.dp)
     // The menu opens in its own window, which would lose the in-app scale; its content gets it back.
     val appDensity = LocalDensity.current
-    DropdownMenuPopup(expanded = expanded, onDismissRequest = onDismissRequest, offset = offset) {
+    val position = MenuDefaults.rememberDropdownMenuPopupPositionProvider(MenuAnchorPosition.Below, offset)
+    DropdownMenuPopup(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        popupPositionProvider = position,
+    ) {
         ProvideAppDensity(appDensity) {
             // A menu opened from a dialog must not inherit the dialog's place for the scroll bar.
             CompositionLocalProvider(LocalScrollbarOutset provides 0.dp) {

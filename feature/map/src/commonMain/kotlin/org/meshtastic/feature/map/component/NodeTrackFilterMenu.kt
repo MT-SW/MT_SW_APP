@@ -32,7 +32,6 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.last_heard_filter_label
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.Slider
-import org.meshtastic.core.ui.component.rememberHoistedSliderState
 import org.meshtastic.feature.map.LastHeardFilter
 import kotlin.math.roundToInt
 
@@ -73,7 +72,9 @@ internal fun LastHeardSlider(selected: LastHeardFilter, onSelect: (LastHeardFilt
             style = MaterialTheme.typography.labelLarge,
         )
         Slider(
-            state = rememberHoistedSliderState(sliderPosition, options.size - 2, 0f..options.lastIndex.toFloat()),
+            value = sliderPosition,
+            steps = options.size - 2,
+            valueRange = 0f..options.lastIndex.toFloat(),
             onValueChange = { sliderPosition = it },
             onValueChangeFinished = { onSelect(options[sliderPosition.roundToInt().coerceIn(0, options.lastIndex)]) },
         )

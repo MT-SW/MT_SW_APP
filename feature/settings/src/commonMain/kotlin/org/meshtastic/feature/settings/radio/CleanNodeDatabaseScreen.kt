@@ -68,7 +68,6 @@ import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.floatingBarEndPadding
-import org.meshtastic.core.ui.component.rememberHoistedSliderState
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 
 /**
@@ -292,7 +291,9 @@ private fun DaysThresholdFilter(olderThanDays: Float, onlyUnknownNodes: Boolean,
             text = stringResource(Res.string.clean_nodes_older_than, olderThanDays.toInt()),
         )
         Slider(
-            state = rememberHoistedSliderState(olderThanDays, steps, valueRange),
+            value = olderThanDays,
+            steps = steps,
+            valueRange = valueRange,
             onValueChange = onDaysChanged,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         )

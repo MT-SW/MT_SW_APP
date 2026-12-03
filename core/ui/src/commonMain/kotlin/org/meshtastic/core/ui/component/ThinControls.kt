@@ -238,17 +238,15 @@ fun Slider(
     val source = interactionSource ?: remember { MutableInteractionSource() }
     if (rememberThinControls()) {
         MaterialSlider(
-            value = value,
+            state = rememberHoistedSliderState(value, steps, valueRange),
             onValueChange = onValueChange,
             modifier = modifier,
             enabled = enabled,
             onValueChangeFinished = onValueChangeFinished,
             colors = colors,
             interactionSource = source,
-            steps = steps,
             thumb = { ThinSliderThumb(enabled) },
             track = { state -> ThinSliderTrack(state, enabled) },
-            valueRange = valueRange,
         )
     } else {
         MaterialSlider(
@@ -281,8 +279,8 @@ private fun DrawScope.capsuleOutline(left: Float, right: Float, color: Color) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThinSliderTrack(state: SliderState, enabled: Boolean) {
-    val span = state.valueRange.endInclusive - state.valueRange.start
-    val fraction = if (span > 0f) ((state.value - state.valueRange.start) / span).coerceIn(0f, 1f) else 0f
+    val span = state.trackRange.endInclusive - state.trackRange.start
+    val fraction = if (span > 0f) ((state.value - state.trackRange.start) / span).coerceIn(0f, 1f) else 0f
     val alpha = if (enabled) 1f else DISABLED_ALPHA
     val inactive = thinTrackColor().let { it.copy(alpha = it.alpha * alpha) }
     val active = thinFillColor(fraction).copy(alpha = alpha)
