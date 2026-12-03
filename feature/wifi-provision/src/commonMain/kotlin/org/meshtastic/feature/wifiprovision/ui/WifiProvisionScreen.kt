@@ -46,7 +46,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
@@ -88,8 +87,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -171,6 +168,7 @@ import org.meshtastic.core.ui.component.MaterialBluetoothSignalInfo
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SecretTextField
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.StyledSnackbar
 import org.meshtastic.core.ui.component.Switch
@@ -899,12 +897,11 @@ internal fun ConnectedContent(
         )
 
         // Password input
-        OutlinedTextField(
+        SecretTextField(
             value = password,
             onValueChange = { password = it },
+            revealed = passwordVisible,
             label = { Text(stringResource(Res.string.password)) },
-            singleLine = true,
-            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
                 IconToggleButton(checked = passwordVisible, onCheckedChange = { passwordVisible = it }) {
                     Icon(
@@ -920,7 +917,7 @@ internal fun ConnectedContent(
                 }
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { onProvision(ssid, password, hiddenNetwork) }),
+            onKeyboardAction = { onProvision(ssid, password, hiddenNetwork) },
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -1086,7 +1083,7 @@ private fun ProvisionSuccessContent(ipAddress: String?, onDone: () -> Unit) {
 private fun ProvisionInfoItem(label: String, value: String, copyEnabled: Boolean = true) {
     ListItem(
         overlineContent = { Text(text = label, style = MaterialTheme.typography.labelLarge) },
-        headlineContent = { Text(text = value, style = MaterialTheme.typography.bodyLargeEmphasized) },
+        content = { Text(text = value, style = MaterialTheme.typography.bodyLargeEmphasized) },
         trailingContent = {
             if (copyEnabled) {
                 CopyIconButton(valueToCopy = value)

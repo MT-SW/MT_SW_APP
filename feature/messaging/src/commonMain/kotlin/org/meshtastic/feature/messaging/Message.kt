@@ -157,6 +157,7 @@ import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.util.ChatDraftRequest
+import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.isFromSoftKeyboard
 import org.meshtastic.core.ui.util.rememberCameraLauncher
@@ -190,6 +191,8 @@ private const val FORMATTING_TOOLBAR_MIN_CHARS = 3
 
 // Byte counter appears only once the draft is within this much of the limit.
 private const val COUNTER_VISIBLE_WITHIN_BYTES = 20
+
+// The field's 4dp outer padding plus half of (56dp field - 48dp button) centres the button on a one-line field.
 
 /**
  * The main screen for displaying and sending messages to a contact or channel.
@@ -655,6 +658,8 @@ fun MessageScreen(
             }
         },
     ) { paddingValues ->
+        // On a TV this catch-all focus target would swallow the D-pad before it reaches a message.
+        val listFocus = if (LocalTvMode.current) Modifier else Modifier.focusable()
         Box(
             Modifier.fillMaxSize()
                 .padding(paddingValues)
@@ -665,7 +670,7 @@ fun MessageScreen(
                         focusManager.clearFocus()
                     }
                 }
-                .focusable(),
+                .then(listFocus),
         ) {
             MessageListPaged(
                 modifier = Modifier.fillMaxSize(),
@@ -1136,6 +1141,26 @@ internal fun MessageInput(
         )
     }
 
+    val sendButton: @Composable () -> Unit = {
+        // Colour, not just enablement, carries "this will send" — a greyed-out icon reads as broken rather
+        // than as waiting for input.
+        val sendEnabled = isEnabled && (canSend || mentionActive)
+        IconButton(onClick = onSendAction, enabled = sendEnabled) {
+            Icon(
+                imageVector = MeshtasticIcons.Send,
+                contentDescription = stringResource(Res.string.send),
+                tint =
+                if (sendEnabled) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+        }
+    }
+    // D-pad focus search looks beyond the focused field's edge, so a trailing icon inside the field is unreachable.
+    val tvMode = LocalTvMode.current
+
     Column(modifier = modifier.fillMaxWidth()) {
         val imageUpload by ChatImageUploader.state.collectAsStateWithLifecycle()
         ImageUploadBar(imageUpload)
@@ -1272,6 +1297,8 @@ internal fun MessageInput(
                 }
             },
         )
+        // On a TV the remote cannot reach a button inside the field, so Send is repeated under it.
+        if (tvMode) Box(modifier = Modifier.align(Alignment.End).padding(end = 8.dp)) { sendButton() }
     }
 }
 

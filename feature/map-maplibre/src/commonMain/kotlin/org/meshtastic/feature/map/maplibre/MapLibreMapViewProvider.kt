@@ -50,7 +50,6 @@ import org.maplibre.compose.location.rememberLocationState
 import org.maplibre.compose.location.rememberSystemSettingsLauncher
 import org.maplibre.compose.map.MapState
 import org.maplibre.spatialk.geojson.Position
-import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.antenna.PlannerHandoff
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.Quality
@@ -67,8 +66,8 @@ import org.meshtastic.feature.map.component.MapFilterSheet
 import org.meshtastic.feature.map.component.OfflineStatusBanner
 import org.meshtastic.feature.map.component.mapFilterActions
 import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
-import org.meshtastic.feature.map.layers.LayerOpacityStore
 import org.meshtastic.feature.map.layers.MapLayersManager
+import org.meshtastic.feature.map.layers.MapLayersViewModel
 import org.meshtastic.feature.map.maplibre.component.BasemapButton
 import org.meshtastic.feature.map.maplibre.component.BasemapSelection
 import org.meshtastic.feature.map.maplibre.component.BoxAuthoringBar
@@ -82,7 +81,6 @@ import org.meshtastic.feature.map.maplibre.component.WaypointEditing
 import org.meshtastic.feature.map.maplibre.component.customRasterBasemaps
 import org.meshtastic.feature.map.maplibre.component.rememberBasemapSelection
 import org.meshtastic.feature.map.maplibre.component.rememberWaypointEditing
-import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
 import org.meshtastic.feature.map.maplibre.geojson.ClusterMember
 import org.meshtastic.feature.map.maplibre.layers.CustomLayer
 import org.meshtastic.feature.map.maplibre.style.Basemap
@@ -299,11 +297,10 @@ private fun rememberMapScreenMapState(
     viewModel: SharedMapViewModel = metroViewModel(),
     survey: SignalSurveyViewModel = metroViewModel(),
     linksViewModel: MapLinksViewModel = metroViewModel(),
+    layers: MapLayersViewModel = metroViewModel(),
 ): MapState {
-    val layerOpacityStore: LayerOpacityStore = remember {
-        graphAccessor<FeatureMapMaplibreCommonAccessors>().layerOpacityStore
-    }
     val links by linksViewModel.links.collectAsStateWithLifecycle()
+    val layerOpacity by layers.layerOpacity.collectAsStateWithLifecycle()
     val surveyCells by survey.cells.collectAsStateWithLifecycle()
     val surveyHeatPoints by survey.heatPoints.collectAsStateWithLifecycle()
     val surveyLinks by survey.selectedLinks.collectAsStateWithLifecycle()
@@ -319,7 +316,7 @@ private fun rememberMapScreenMapState(
         basemap = basemap,
         initialCameraPosition = restored.position ?: CameraPosition(),
         overlays = screen.overlays,
-        layerOpacity = layerOpacityStore.opacity.collectAsStateWithLifecycle().value,
+        layerOpacity = layerOpacity,
         customLayers = customLayers,
         onClusterMembers = { screen.clusterMembers = it },
         onWaypointClick = { screen.infoWaypointId = it },

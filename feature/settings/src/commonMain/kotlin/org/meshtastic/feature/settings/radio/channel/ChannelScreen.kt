@@ -57,6 +57,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -118,7 +119,8 @@ import org.meshtastic.sdk.ConnectionState
 @Suppress("LongMethod")
 fun ChannelScreen(
     viewModel: ChannelViewModel = metroViewModel(),
-    radioConfigViewModel: RadioConfigViewModel = metroViewModel(),
+    radioConfigViewModel: RadioConfigViewModel =
+        assistedMetroViewModel<RadioConfigViewModel, RadioConfigViewModel.Factory> { create(null) },
     onNavigate: (Route) -> Unit,
     onNavigateUp: () -> Unit,
 ) {

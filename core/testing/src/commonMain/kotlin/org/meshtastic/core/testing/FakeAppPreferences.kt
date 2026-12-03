@@ -35,6 +35,7 @@ import org.meshtastic.core.repository.MapConsentPrefs
 import org.meshtastic.core.repository.MapFilterPrefs
 import org.meshtastic.core.repository.MapPrefs
 import org.meshtastic.core.repository.MapTileProviderPrefs
+import org.meshtastic.core.repository.MeshBeaconPrefs
 import org.meshtastic.core.repository.MeshPrefs
 import org.meshtastic.core.repository.NodeFilterPrefs
 import org.meshtastic.core.repository.RadioPrefs
@@ -593,6 +594,14 @@ class FakeUiPrefs : UiPrefs {
     override fun setAppUpdateLastNotified(tag: String, millis: Long) {
         appUpdateLastNotifiedTag.value = tag
         appUpdateLastNotifiedMillis.value = millis
+    }
+}
+
+class FakeMeshBeaconPrefs : MeshBeaconPrefs {
+    override val storedBeacons = MutableStateFlow(emptyList<String>())
+
+    override fun setStoredBeacons(records: List<String>) {
+        storedBeacons.value = records
     }
 }
 

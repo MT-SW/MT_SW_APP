@@ -14,13 +14,9 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.node.di
+package org.meshtastic.feature.map.maplibre.tiles
 
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.ContributesTo
-import org.meshtastic.core.repository.EventFirmwareRepository
+import io.ktor.client.HttpClient
+import kotlin.coroutines.CoroutineContext
 
-@ContributesTo(AppScope::class)
-interface FeatureNodeCommonAccessors {
-    val eventFirmwareRepository: EventFirmwareRepository
-}
+internal actual fun installRadarSmoothing(client: HttpClient, renderContext: CoroutineContext) = Unit

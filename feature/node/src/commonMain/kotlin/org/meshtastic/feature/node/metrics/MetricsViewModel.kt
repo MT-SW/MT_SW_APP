@@ -100,11 +100,11 @@ import org.meshtastic.feature.node.domain.usecase.NodeLogSource
 import org.meshtastic.feature.node.model.MetricsState
 import org.meshtastic.feature.node.model.TimeFrame
 import org.meshtastic.proto.MeshPacket
+import org.meshtastic.proto.Paxcount as ProtoPaxcount
 import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.RouteDiscovery
 import org.meshtastic.proto.Telemetry
 import kotlin.time.Instant
-import org.meshtastic.proto.Paxcount as ProtoPaxcount
 
 /**
  * ViewModel responsible for managing and graphing metrics (telemetry, signal strength, paxcount) for a specific node.
@@ -333,6 +333,10 @@ open class MetricsViewModel(
 
     fun clearLocalStats() = safeLaunch(context = dispatchers.io, tag = "clearLocalStats") {
         (manualNodeId.value ?: nodeIdFromRoute)?.let { meshLogRepository.deleteLocalStatsLogs(it) }
+    }
+
+    fun deleteTelemetry(telemetry: Telemetry) = safeLaunch(context = dispatchers.io, tag = "deleteTelemetry") {
+        (manualNodeId.value ?: nodeIdFromRoute)?.let { meshLogRepository.deleteTelemetryLog(it, telemetry) }
     }
 
     fun requestPosition() {

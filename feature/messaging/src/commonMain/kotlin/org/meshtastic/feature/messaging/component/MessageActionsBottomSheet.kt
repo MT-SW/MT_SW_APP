@@ -133,7 +133,7 @@ fun MessageActionsContent(
 
         if (xeddsaSigned) {
             ListItem(
-                headlineContent = { Text(stringResource(Res.string.security_signed_verified)) },
+                content = { Text(stringResource(Res.string.security_signed_verified)) },
                 supportingContent = { Text(stringResource(Res.string.security_signed_message_info)) },
                 leadingContent = {
                     Icon(
@@ -147,7 +147,7 @@ fun MessageActionsContent(
 
         if (channelKeyEncrypted) {
             ListItem(
-                headlineContent = { Text(stringResource(Res.string.security_channel_key_message)) },
+                content = { Text(stringResource(Res.string.security_channel_key_message)) },
                 supportingContent = { Text(stringResource(Res.string.security_channel_key_message_info)) },
                 leadingContent = {
                     Icon(
@@ -164,7 +164,7 @@ fun MessageActionsContent(
         // The caller supplies the same compact or full timestamp shown in the conversation header.
         if (timestamp != null) {
             ListItem(
-                headlineContent = {
+                content = {
                     Text(
                         stringResource(
                             Res.string.device_metrics_label_value,
@@ -179,7 +179,7 @@ fun MessageActionsContent(
 
         if (relay != null) {
             ListItem(
-                headlineContent = { Text(stringResource(Res.string.relayed_by, relay)) },
+                content = { Text(stringResource(Res.string.relayed_by, relay)) },
                 leadingContent = { Icon(MeshtasticIcons.HopCount, contentDescription = null) },
             )
         }
@@ -190,7 +190,7 @@ fun MessageActionsContent(
             val statusText = statusString?.second?.let { stringResource(it) }
 
             ListItem(
-                headlineContent = {
+                content = {
                     Text(stringResource(Res.string.device_metrics_label_value, title, statusText.orEmpty()))
                 },
                 leadingContent = { MessageStatusIcon(status = status) },
@@ -206,7 +206,7 @@ fun MessageActionsContent(
         ReplyAction(canReply = canReply, onReply = onReply)
 
         ListItem(
-            headlineContent = { Text(stringResource(Res.string.copy)) },
+            content = { Text(stringResource(Res.string.copy)) },
             leadingContent = { Icon(MeshtasticIcons.Copy, contentDescription = null) },
             modifier =
             Modifier.clickable(
@@ -229,7 +229,7 @@ fun MessageActionsContent(
                     else -> stringResource(Res.string.action_toggle_translation)
                 }
             ListItem(
-                headlineContent = { Text(headline) },
+                content = { Text(headline) },
                 leadingContent = { Icon(MeshtasticIcons.Translate, contentDescription = null) },
                 modifier =
                 Modifier.clickable(
@@ -270,7 +270,7 @@ fun MessageActionsContent(
         }
 
         ListItem(
-            headlineContent = { Text(stringResource(Res.string.select)) },
+            content = { Text(stringResource(Res.string.select)) },
             leadingContent = { Icon(MeshtasticIcons.SelectAll, contentDescription = null) },
             modifier =
             Modifier.clickable(
@@ -281,7 +281,7 @@ fun MessageActionsContent(
         )
 
         ListItem(
-            headlineContent = { Text(stringResource(Res.string.delete)) },
+            content = { Text(stringResource(Res.string.delete)) },
             leadingContent = { Icon(MeshtasticIcons.Delete, contentDescription = null) },
             modifier =
             Modifier.clickable(
@@ -314,7 +314,7 @@ private fun AckProofListItem(ackProofStatus: Int) {
             else -> MaterialTheme.colorScheme.primary
         }
     ListItem(
-        headlineContent = { Text(stringResource(headline)) },
+        content = { Text(stringResource(headline)) },
         supportingContent = { Text(stringResource(supporting)) },
         leadingContent = { Icon(icon, contentDescription = null, tint = tint) },
     )
@@ -393,7 +393,7 @@ internal fun QuickEmojiRow(
 private fun ReplyAction(canReply: Boolean, onReply: () -> Unit) {
     if (!canReply) return
     ListItem(
-        headlineContent = { Text(stringResource(Res.string.reply)) },
+        content = { Text(stringResource(Res.string.reply)) },
         leadingContent = { Icon(MeshtasticIcons.Reply, contentDescription = null) },
         modifier =
         Modifier.clickable(

@@ -391,7 +391,6 @@
     <string name="debug_filter_add">Dodaj filtr</string>
     <string name="debug_filter_add_custom">Dodaj niestandardowy filtr</string>
     <string name="debug_filter_clear">Wyczyść wszystkie filtry</string>
-    <string name="debug_filter_included">Filtr włączony</string>
     <string name="debug_filter_preset_title">Wstępnie ustawione filtry</string>
     <string name="debug_filters">Filtry</string>
     <string name="debug_logcat_empty">Brak dzienników aplikacji do wyświetlenia</string>
@@ -2213,7 +2212,6 @@
     <string name="select">Wybierz</string>
     <string name="select_all">Zaznacz wszystko</string>
     <string name="selected">Wybrane</string>
-    <string name="selected_map_type">Wybierz typ mapy</string>
     <string name="send">Wyślij</string>
     <!-- SERIAL -->
     <string name="serial">Port szeregowy</string>
@@ -2543,7 +2541,6 @@
     <string name="unmonitored_or_infrastructure">Niemonitorowany lub infrastruktura</string>
     <string name="unmute">Wyłącz wyciszenie</string>
     <string name="unmute_selected">Wyłącz wyciszenie zaznaczonych</string>
-    <string name="unpin_selected">Odepnij</string>
     <string name="unrecognized">Nierozpoznany</string>
     <string name="unset">Nieustawiony - 0</string>
     <string name="unsupported_device">To urządzenie nie jest obsługiwane</string>
@@ -4973,4 +4970,9 @@
     <string name="remote_lists_info_6">„Teraz na urządzeniu” odczytuje listy ulubionych i ignorowanych z urządzenia z MT_SW_FIRMWARE v3, na którym jest Twój klucz administratora. Ostatni odczyt zostaje widoczny, a po zmianie listy są czytane ponownie. Wygląd wybierasz w Funkcjach MT_SW.</string>
     <string name="debug_log_settings">Ustawienia logów</string>
     <string name="request_position">Poproś o lokalizację</string>
+    <string name="label_print_ethernet">Ethernet</string>
+    <string name="label_print_pin">PIN</string>
+    <string name="label_print_wifi">Wi-Fi</string>
+    <string name="move_down">Przesuń w dół</string>
+    <string name="move_up">Przesuń w górę</string>
 </resources>

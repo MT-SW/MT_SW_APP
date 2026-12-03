@@ -205,6 +205,8 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+- **Google TV:** na telewizorze używany jest zwykły pasek nawigacji zamiast pływającego, a przycisk wysyłania jest powtórzony pod polem wiadomości, żeby dało się go wybrać pilotem.
+
 * **Zdalny zapis ustawień statystyk i statusu aktywności (wszystkie wersje).** Zmiana wysyłana do zdalnego urządzenia idzie teraz zaszyfrowana jak zdalne zarządzanie, bo inną drogą urządzenie mogło ją odrzucać.
 
 * **Odczyt zdalnych ulubionych i ignorowanych (wszystkie wersje).** W oknie „Zdalne kontakty i listy” jest nowa sekcja „Teraz na urządzeniu” z przyciskiem „Pobierz listy” (potem „Aktualizuj listę”, z ikoną kółka ze strzałką). Dwa przyciski z liczbami w stylu aplikacji (ulubione żółte, ignorowane fioletowe, z gradientem wybranego wyglądu) przełączają listę; węzły mają plakietki, nieznane samo ID, węzeł z obu list ma oba znaki. Zaznaczone można usunąć z listy, a po zmianie listy są czytane ponownie. Ostatni odczyt zostaje widoczny. Pola wyboru i pola wpisywania ID i nazw mają nasz wygląd (zaokrąglone jak w asystencie), a przycisk pobierania ikonę kartki ze strzałką. Wygląd w Funkcjach MT_SW: kafle (domyślny), zwarta lista albo jak dotąd. Wymaga MT_SW_FIRMWARE v3 i Twojego klucza administratora na urządzeniu.
@@ -1218,6 +1220,8 @@ The main things of every version, split by kind of change (the "What's new in th
 Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
+
+- **Google TV:** on a TV the ordinary navigation bar is used instead of the floating one, and Send is repeated under the message field so the remote can reach it.
 
 * **Remote saving of statistics and activity status settings (all versions).** A change sent to a remote device now goes encrypted like remote administration, as the device could reject it otherwise.
 

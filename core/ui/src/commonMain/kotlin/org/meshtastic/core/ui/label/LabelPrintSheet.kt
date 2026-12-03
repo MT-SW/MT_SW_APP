@@ -34,9 +34,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -148,7 +150,14 @@ fun LabelPrintSheet(
         onDispose { viewModel.stop() }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState =
+        rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        ),
+    ) {
         val scroll = rememberScrollState()
         Box {
             Column(
@@ -263,7 +272,8 @@ private val LabelPrintState.printLabel: StringResource
 private fun rememberRenderedLabel(spec: LabelSpec, lengthMm: Int): RenderedLabel? {
     val textMeasurer = rememberTextMeasurer()
     val emojiFont = FontFamily(Font(Res.font.NotoEmoji_Regular))
-    val rasterizer = remember(textMeasurer, emojiFont) { LabelRasterizer(textMeasurer, emojiFont) }
+    val rasterizer =
+        remember(textMeasurer, emojiFont) { LabelRasterizer(textMeasurer, emojiFont, bandFont = labelBandFont()) }
     return remember(spec, lengthMm, rasterizer) {
         spec.layout(labelLengthDots(lengthMm), rasterizer)?.let(rasterizer::render)
     }

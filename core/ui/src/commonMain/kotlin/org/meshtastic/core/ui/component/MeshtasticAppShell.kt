@@ -25,26 +25,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
-import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.model.noiseFloorOrNull
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.navigation.FirmwareRoute
 import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.navigation.NodeDetailRoute
 import org.meshtastic.core.navigation.NodesRoute
 import org.meshtastic.core.ui.assistant.AssistantLinks
-import org.meshtastic.core.ui.di.CoreUiCommonAccessors
 import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.util.LnaCorrection
 import org.meshtastic.core.ui.util.LocalLnaCorrection
+import org.meshtastic.core.ui.util.LocalMeasurementSystem
 import org.meshtastic.core.ui.util.LocalMeshActivity
 import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.LocalNodePresence
@@ -94,22 +89,11 @@ fun MeshtasticAppShell(
         }
     }
 
-    // Connected device's modem preset, provided once here so signal-quality rating is preset-relative across all
-    // screens without per-screen plumbing. Distinct so the value only changes when the preset itself does.
-    val radioConfigRepository = remember { graphAccessor<CoreUiCommonAccessors>().radioConfigRepository }
-    val modemPreset by
-        remember(radioConfigRepository) {
-            radioConfigRepository.localConfigFlow.map { it.lora?.effectiveModemPreset() }.distinctUntilChanged()
-        }
-            .collectAsStateWithLifecycle(initialValue = null)
-
-    // Connected device's own noise floor (dBm, from its LocalStats telemetry), provided once here so signal-quality
-    // rating can blend it in (design#15) without per-screen plumbing. See [noiseFloorOrNull] for the "no reading yet"
-    // sentinel normalization.
-    val nodeRepository = remember { graphAccessor<CoreUiCommonAccessors>().nodeRepository }
-    val noiseFloor by
-        remember(nodeRepository) { nodeRepository.localStats.map { it.noiseFloorOrNull }.distinctUntilChanged() }
-            .collectAsStateWithLifecycle(initialValue = null)
+    // Provided once here so signal-quality rating is preset-relative (and blends in the noise floor, design#15) and
+    // units follow the locale across all screens without per-screen plumbing.
+    val modemPreset by uiViewModel.modemPreset.collectAsStateWithLifecycle()
+    val noiseFloor by uiViewModel.noiseFloor.collectAsStateWithLifecycle()
+    val measurementSystem by uiViewModel.measurementSystem.collectAsStateWithLifecycle()
 
     // LNA gain correction: display-only offsets for noise floor / RSSI, remembered per node (see [LnaCorrection]).
     val uiPrefs = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().uiPrefs }
@@ -186,6 +170,7 @@ fun MeshtasticAppShell(
             LocalModemPreset provides modemPreset,
             LocalNoiseFloor provides noiseFloor,
             LocalLnaCorrection provides lnaCorrection,
+            LocalMeasurementSystem provides measurementSystem,
             LocalMeshActivity provides uiViewModel.meshActivity,
             LocalNodePresence provides nodePresence,
             LocalAppBarExtras provides appBarExtras,

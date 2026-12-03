@@ -37,11 +37,15 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.content.IntentCompat
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -123,6 +127,7 @@ import org.meshtastic.core.ui.util.LocalPlannerAvailable
 import org.meshtastic.core.ui.util.LocalTerminateApplication
 import org.meshtastic.core.ui.util.LocalTracerouteMapOverlayInsetsProvider
 import org.meshtastic.core.ui.util.LocalTracerouteMapProvider
+import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.LocalWipeApplicationData
 import org.meshtastic.core.ui.util.accentColorOrNull
 import org.meshtastic.core.ui.util.brandHighlightOrNull
@@ -172,14 +177,11 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // MainActivity is exported, so any app can send these extras; only the shell can start the debug alias.
-        val automationLaunch = BuildConfig.DEBUG && intent.component?.className == AUTOMATION_LAUNCHER
-        if (automationLaunch && intent.getBooleanExtra(EXTRA_SKIP_ONBOARDING, false)) {
+        if (intent.automationSwitch(EXTRA_SKIP_ONBOARDING)) {
             launchOptions.skipOnboarding = true
             model.onAppIntroCompleted()
         }
-        launchOptions.skipDeepLinkConfirmation =
-            automationLaunch && intent.getBooleanExtra(EXTRA_SKIP_CONNECT_CONFIRM, false)
+        launchOptions.skipDeepLinkConfirmation = intent.automationSwitch(EXTRA_SKIP_CONNECT_CONFIRM)
 
         // Transparent bars, cutout mode ALWAYS and no contrast scrim, which Play's edge-to-edge checks expect.
         WindowCompat.enableEdgeToEdge(window)
@@ -224,28 +226,30 @@ class MainActivity : AppCompatActivity() {
                         // once we've decided whether to show the intro or the main screen.
                         ReportDrawnWhen { true }
 
-                        if (!launchOptions.skipOnboarding && dataNoticeAcceptedAt == null) {
-                            // Still reading the stored consent: show nothing rather than flash the notice.
-                        } else if (!launchOptions.skipOnboarding && dataNoticeAcceptedAt == 0L) {
-                            DataNoticeScreen(onAccept = { model.onDataNoticeAccepted() })
-                        } else if (!launchOptions.skipOnboarding && logFolderMissing(AppLogControls.current)) {
-                            // The folder for the logs must be chosen first (every system).
-                            AppLogControls.current?.let { LogFolderScreen(it) }
-                        } else if (appIntroCompleted || launchOptions.skipOnboarding) {
-                            AppSpatialShell { MainScreen() }
+                        // Shows test tags, such as each screen's `screen:` tag, to UI Automator as resource ids.
+                        Box(Modifier.semantics { testTagsAsResourceId = true }, propagateMinConstraints = true) {
+                            if (!launchOptions.skipOnboarding && dataNoticeAcceptedAt == null) {
+                                // Still reading the stored consent: show nothing rather than flash the notice.
+                            } else if (!launchOptions.skipOnboarding && dataNoticeAcceptedAt == 0L) {
+                                DataNoticeScreen(onAccept = { model.onDataNoticeAccepted() })
+                            } else if (!launchOptions.skipOnboarding && logFolderMissing(AppLogControls.current)) {
+                                // The folder for the logs must be chosen first (every system).
+                                AppLogControls.current?.let { LogFolderScreen(it) }
+                            } else if (appIntroCompleted || launchOptions.skipOnboarding) {
+                                AppSpatialShell { MainScreen() }
 
-                            val showNarrowBandWarning by model.showNarrowBandWarning.collectAsStateWithLifecycle()
-                            if (showNarrowBandWarning) {
-                                NarrowBandWarningDialog(onClose = { model.dismissNarrowBandWarning() })
-                            }
+                                val showNarrowBandWarning by model.showNarrowBandWarning.collectAsStateWithLifecycle()
+                                if (showNarrowBandWarning) {
+                                    NarrowBandWarningDialog(onClose = { model.dismissNarrowBandWarning() })
+                                }
 
-                            val showRegionWarning by model.showRegionWarning.collectAsStateWithLifecycle()
-                            if (showRegionWarning) {
-                                RegionWarningDialog(onClose = { model.dismissRegionWarning() })
-                            }
-                        } else {
-                            val introViewModel = metroViewModel<IntroViewModel>()
-                            AppIntroductionScreen(onDone = { model.onAppIntroCompleted() }, viewModel = introViewModel)
+                                val showRegionWarning by model.showRegionWarning.collectAsStateWithLifecycle()
+                                if (showRegionWarning) {
+                                    RegionWarningDialog(onClose = { model.dismissRegionWarning() })
+                                }
+                            } else {
+                                val introViewModel = metroViewModel<IntroViewModel>()
+                                AppIntroductionScreen(onDone = { model.onAppIntroCompleted() }, viewModel = introViewModel)
                         }
                     }
                 }
@@ -254,8 +258,8 @@ class MainActivity : AppCompatActivity() {
 
         // Listen for new intents (e.g. deep links, NFC) without overriding onNewIntent
         addOnNewIntentListener { intent ->
-            // The switch covers the launch it came with; a link that arrives later still asks.
-            launchOptions.skipDeepLinkConfirmation = false
+            // The switch covers the launch it came with, so a link that arrives later without it still asks.
+            launchOptions.skipDeepLinkConfirmation = intent.automationSwitch(EXTRA_SKIP_CONNECT_CONFIRM)
             handleIntent(intent)
         }
 
@@ -310,8 +314,12 @@ class MainActivity : AppCompatActivity() {
         val stableDensity =
             android.util.DisplayMetrics.DENSITY_DEVICE_STABLE.toFloat() / android.util.DisplayMetrics.DENSITY_DEFAULT
         val scaledDensity = rememberScaledDensity(percent = uiScale, baseDensity = stableDensity)
+        val tvMode = remember { packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
+        // A TV usually has no camera, and a Scan QR action there would open a scanner with nothing to see.
+        val hasCamera = remember { !tvMode || packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
         CompositionLocalProvider(
             LocalDensity provides scaledDensity,
+            LocalTvMode provides tvMode,
             LocalEventBranding provides eventEdition,
             LocalEventTheme provides
                 if (eventThemeEnabled && eventEdition != null) {
@@ -329,7 +337,7 @@ class MainActivity : AppCompatActivity() {
             LocalBarcodeScannerProvider provides { onResult -> rememberBarcodeScanner(onResult) },
             LocalNfcScannerProvider provides { onResult, onDisabled -> NfcScannerEffect(onResult, onDisabled) },
             LocalNfcWriterProvider provides { url, onResult, onDisabled -> NfcWriterEffect(url, onResult, onDisabled) },
-            LocalBarcodeScannerSupported provides true,
+            LocalBarcodeScannerSupported provides hasCamera,
             LocalTerminateApplication provides ::terminateApplication,
             LocalWipeApplicationData provides ::wipeApplicationData,
             // Was a constant true, so the NFC affordance appeared on phones with no NFC radio and
@@ -557,6 +565,13 @@ class MainActivity : AppCompatActivity() {
         const val AUTOMATION_LAUNCHER = "org.meshtastic.app.AutomationLauncher"
     }
 }
+
+/** The DUMP-guarded alias in the debug manifest. */
+private const val AUTOMATION_LAUNCHER = "org.meshtastic.app.AutomationLauncher"
+
+// MainActivity is exported, so any app can send these extras; only the shell can start the debug alias.
+private fun Intent.automationSwitch(extra: String): Boolean =
+    BuildConfig.DEBUG && component?.className == AUTOMATION_LAUNCHER && getBooleanExtra(extra, false)
 
 /**
  * Shared text that is a channel link, and nothing else, goes to the channel import like a tapped link; any other text,

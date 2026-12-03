@@ -130,7 +130,6 @@ import org.meshtastic.core.resources.swipe_action_unmute
 import org.meshtastic.core.resources.undo
 import org.meshtastic.core.resources.unmute
 import org.meshtastic.core.resources.unmute_selected
-import org.meshtastic.core.resources.unpin_selected
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
@@ -161,6 +160,7 @@ import org.meshtastic.core.ui.icon.VolumeMute
 import org.meshtastic.core.ui.icon.VolumeUp
 import org.meshtastic.core.ui.util.parseDeepLinkOrInvalid
 import org.meshtastic.core.ui.util.rememberShowToastResource
+import org.meshtastic.core.ui.util.rememberTvListEntryFocus
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.sdk.ConnectionState
@@ -585,8 +585,7 @@ private fun SelectionToolbar(
             IconToggleButton(checked = isAllPinned, onCheckedChange = { onTogglePin() }) {
                 Icon(
                     imageVector = MeshtasticIcons.Keep,
-                    contentDescription =
-                    stringResource(if (isAllPinned) Res.string.unpin_selected else Res.string.pin_selected),
+                    contentDescription = stringResource(Res.string.pin_selected),
                 )
             }
             IconButton(onClick = onMarkUnread) {
@@ -639,6 +638,10 @@ private fun ContactListView(
     val uiPrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
     val channelDescriptions by uiPrefs.channelDescriptions.collectAsStateWithLifecycle()
 
+    // On a TV, the screen opens on the first contact rather than a top-bar action.
+    val firstRowFocus = rememberTvListEntryFocus()
+    val channelsCollapsed = ContactSection.CHANNELS.key in collapsedSections
+    val channelsLeadFocus = channelContacts.isNotEmpty() && !channelsCollapsed
     // A channel's description is shown in the list exactly when it was set in the channel's settings.
     CompositionLocalProvider(LocalChannelDescriptions provides channelDescriptions) {
         Box(modifier = modifier.fillMaxSize()) {
@@ -654,7 +657,8 @@ private fun ContactListView(
                     section = ContactSection.CHANNELS,
                     title = channelsTitle,
                     sectionContacts = channelContacts,
-                    collapsed = ContactSection.CHANNELS.key in collapsedSections,
+                    collapsed = channelsCollapsed,
+                    firstRowFocus = if (channelsLeadFocus) firstRowFocus else Modifier,
                     onToggleCollapse = onToggleSectionCollapse,
                     selectedList = selectedList,
                     activeContactKey = activeContactKey,
@@ -672,6 +676,7 @@ private fun ContactListView(
                     title = dmTitle,
                     sectionContacts = dmContacts,
                     collapsed = ContactSection.DIRECT_MESSAGES.key in collapsedSections,
+                    firstRowFocus = if (channelsLeadFocus) Modifier else firstRowFocus,
                     onToggleCollapse = onToggleSectionCollapse,
                     selectedList = selectedList,
                     activeContactKey = activeContactKey,
@@ -703,6 +708,7 @@ private fun LazyListScope.contactSection(
     onSwipeDelete: (Contact) -> Unit,
     channels: ChannelSet?,
     haptic: HapticFeedback,
+    firstRowFocus: Modifier = Modifier,
 ) {
     if (sectionContacts.isEmpty()) return
 
@@ -718,26 +724,28 @@ private fun LazyListScope.contactSection(
     if (!collapsed) {
         items(count = sectionContacts.size, key = { index -> sectionContacts[index].contactKey }) { index ->
             val contact = sectionContacts[index]
-            SwipeableContactRow(
-                contact = contact,
-                // Selection mode owns the row's gestures; a swipe there would fight multi-select.
-                enabled = selectedList.isEmpty(),
-                onMute = { onSwipeMute(contact) },
-                onDelete = { onSwipeDelete(contact) },
-            ) {
-                ContactItem(
+            Box(modifier = if (index == 0) firstRowFocus else Modifier) {
+                SwipeableContactRow(
                     contact = contact,
-                    selected = selectedList.contains(contact.contactKey),
-                    isActive = contact.contactKey == activeContactKey,
-                    onClick = { onClick(contact) },
-                    onLongClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onLongClick(contact)
-                    },
-                    onNodeChipClick = { onNodeChipClick(contact) },
-                    channels = channels,
-                    inSelectionMode = selectedList.isNotEmpty(),
-                )
+                    // Selection mode owns the row's gestures; a swipe there would fight multi-select.
+                    enabled = selectedList.isEmpty(),
+                    onMute = { onSwipeMute(contact) },
+                    onDelete = { onSwipeDelete(contact) },
+                ) {
+                    ContactItem(
+                        contact = contact,
+                        selected = selectedList.contains(contact.contactKey),
+                        isActive = contact.contactKey == activeContactKey,
+                        onClick = { onClick(contact) },
+                        onLongClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onLongClick(contact)
+                        },
+                        onNodeChipClick = { onNodeChipClick(contact) },
+                        channels = channels,
+                        inSelectionMode = selectedList.isNotEmpty(),
+                    )
+                }
             }
         }
     }

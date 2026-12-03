@@ -141,8 +141,10 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
 import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
 import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.core.ui.util.LocalNeighborMapProvider
+import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.annotateNeighborInfo
 import org.meshtastic.core.ui.util.parseDeepLinkOrInvalid
+import org.meshtastic.core.ui.util.rememberTvListEntryFocus
 import org.meshtastic.feature.node.component.DisplayNameDialog
 import org.meshtastic.feature.node.component.LocalNodeContextMenu
 import org.meshtastic.feature.node.component.NodeContextMenu
@@ -421,9 +423,13 @@ fun NodeListScreen(
                 }
             },
         ) { contentPadding ->
-            Box(modifier = Modifier.fillMaxSize().padding(contentPadding).focusable()) {
+            // On a TV this catch-all focus target would swallow the D-pad before it reaches a node row.
+            val listFocus = if (LocalTvMode.current) Modifier else Modifier.focusable()
+            Box(modifier = Modifier.fillMaxSize().padding(contentPadding).then(listFocus)) {
                 // The list runs under the floating bar (shows through its glass) and ends above it.
                 FloatingBarUnderlap()
+                // On a TV, the screen opens on its first node rather than the filter field.
+                val firstRowFocus = rememberTvListEntryFocus()
                 ScrollbarLazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
@@ -502,7 +508,11 @@ fun NodeListScreen(
                             )
                         }
 
-                        Box(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+                        Box(
+                            modifier =
+                            Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                .then(if (node.num == nodes.firstOrNull()?.num) firstRowFocus else Modifier),
+                        ) {
                             val isThisNode = node.num == ourNode?.num
                             val canEditStatus = canEditStatusMessage(node, ourNode, connectionState)
                             // Our own node only earns a long press while it has something to offer, or it opens an

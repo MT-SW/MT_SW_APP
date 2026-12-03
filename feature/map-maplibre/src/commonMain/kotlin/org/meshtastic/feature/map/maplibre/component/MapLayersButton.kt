@@ -26,7 +26,9 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,8 +37,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.manage_map_layers
 import org.meshtastic.core.ui.component.ModalBottomSheet
@@ -46,9 +48,8 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.map.component.MapButton
 import org.meshtastic.feature.map.component.RasterOverlayToggles
 import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
-import org.meshtastic.feature.map.layers.LayerOpacityStore
 import org.meshtastic.feature.map.layers.MapLayersManager
-import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
+import org.meshtastic.feature.map.layers.MapLayersViewModel
 import org.meshtastic.feature.map.maplibre.style.MapOverlay
 import org.meshtastic.feature.map.maplibre.style.MapOverlays
 import org.meshtastic.feature.map.tiles.MapTileCatalogue
@@ -72,13 +73,11 @@ internal fun MapLayersButton(
     onOverlaysChange: (List<MapOverlay>) -> Unit,
     offlineTarget: OfflineMapTarget,
     offlineMapsSupported: Boolean,
+    viewModel: MapLayersViewModel = metroViewModel(),
     extra: @Composable () -> Unit,
 ) {
     var sheetVisible by remember { mutableStateOf(false) }
-    val opacityStore: LayerOpacityStore = remember {
-        graphAccessor<FeatureMapMaplibreCommonAccessors>().layerOpacityStore
-    }
-    val opacity by opacityStore.opacity.collectAsStateWithLifecycle()
+    val opacity by viewModel.layerOpacity.collectAsStateWithLifecycle()
 
     val layersManager: MapLayersManager = remember {
         graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager
@@ -102,12 +101,19 @@ internal fun MapLayersButton(
     }
 
     if (sheetVisible) {
-        ModalBottomSheet(onDismissRequest = { sheetVisible = false }) {
+        ModalBottomSheet(
+            onDismissRequest = { sheetVisible = false },
+            sheetState =
+            rememberBottomSheetState(
+                initialValue = SheetValue.Hidden,
+                enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+            ),
+        ) {
             MapLayersSheet(
                 overlays = overlays,
                 onOverlaysChange = onOverlaysChange,
                 opacity = opacity,
-                onOpacityChange = opacityStore::setOpacity,
+                onOpacityChange = viewModel::setOpacity,
                 offlineTarget = offlineTarget,
                 offlineMapsSupported = offlineMapsSupported,
                 onDismiss = { sheetVisible = false },

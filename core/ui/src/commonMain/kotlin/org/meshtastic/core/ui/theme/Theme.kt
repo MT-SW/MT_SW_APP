@@ -21,8 +21,10 @@ package org.meshtastic.core.ui.theme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme.Companion.expressive
+import androidx.compose.material3.RippleThemeConfiguration
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -48,8 +50,10 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CancellationException
+import org.meshtastic.core.ui.util.LocalTvMode
 import kotlin.concurrent.Volatile
 
 private val lightScheme =
@@ -423,11 +427,29 @@ fun AppTheme(
                 LocalColorSaturation provides saturation,
                 LocalUiOptions provides uiOptions,
             ) {
-                if (monochrome) GrayscaleLayer(content) else content()
+                val shown: @Composable () -> Unit =
+                    if (monochrome) ({ GrayscaleLayer(content) }) else content
+                if (LocalTvMode.current) {
+                    CompositionLocalProvider(LocalRippleThemeConfiguration provides TvRippleTheme, content = shown)
+                } else {
+                    shown()
+                }
             }
         }
     }
 }
+
+// Material's 10% focus layer is invisible from a sofa; a ring is the TV focus cue a remote user can find.
+private val TvRippleTheme =
+    RippleThemeConfiguration(
+        focus =
+        RippleThemeConfiguration.Focus.InsetRing(
+            outerStrokeInset = 0.dp,
+            outerStrokeWidth = 3.dp,
+            innerStrokeInset = 3.dp,
+            innerStrokeWidth = 2.dp,
+        ),
+    )
 
 const val MODE_DYNAMIC = 6969420
 

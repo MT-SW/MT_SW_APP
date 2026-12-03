@@ -67,6 +67,7 @@ import com.mikepenz.markdown.m3.Markdown
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.resources.Res as CoreRes
 import org.meshtastic.core.resources.chirpy
 import org.meshtastic.core.resources.chirpy_assistant_title
 import org.meshtastic.core.resources.chirpy_checking
@@ -91,7 +92,6 @@ import org.meshtastic.feature.docs.model.AIDocAssistantSessionState
 import org.meshtastic.feature.docs.model.ChirpyMessage
 import org.meshtastic.feature.docs.model.ChirpyRole
 import org.meshtastic.feature.docs.model.ModelReadiness
-import org.meshtastic.core.resources.Res as CoreRes
 
 /** Chirpy AI Assistant bottom sheet with chat UI. Hidden entirely when the assistant reports unsupported. */
 @Composable
@@ -208,7 +208,15 @@ private const val PERCENT_MULTIPLIER = 100
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ChirpyCheckingSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    ModalBottomSheet(onDismissRequest = onDismiss, modifier = modifier) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        modifier = modifier,
+        sheetState =
+        rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        ),
+    ) {
         Column(modifier = Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             ProgressSpinner(size = 32.dp)
             Spacer(modifier = Modifier.height(16.dp))

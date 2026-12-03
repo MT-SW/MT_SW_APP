@@ -139,6 +139,7 @@ fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, 
                         telemetryGroup = group,
                         isSelected = group.first().time.toDouble() == selectedX,
                         onClick = { onCardClick(group.first().time.toDouble()) },
+                        onDelete = { group.forEach(viewModel::deleteTelemetry) },
                     )
                 }
             }
@@ -148,7 +149,12 @@ fun HostMetricsLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit, 
 
 /** A selectable card summarising a single host metrics telemetry snapshot. */
 @Composable
-private fun HostMetricsCard(telemetryGroup: List<Telemetry>, isSelected: Boolean, onClick: () -> Unit) {
+internal fun HostMetricsCard(
+    telemetryGroup: List<Telemetry>,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    onDelete: () -> Unit,
+) {
     val hostMetrics = telemetryGroup.firstNotNullOfOrNull { it.host_metrics }
     val localStatsExtended = telemetryGroup.firstNotNullOfOrNull { it.decodeLocalStatsExtended() }
     val localStats = telemetryGroup.firstNotNullOfOrNull { it.local_stats }
@@ -188,7 +194,12 @@ private fun HostMetricsCard(telemetryGroup: List<Telemetry>, isSelected: Boolean
                 heapTotalBytes = heapTotalBytes,
             )
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) { DeleteItem { expanded = false } }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            DeleteItem {
+                onDelete()
+                expanded = false
+            }
+        }
     }
 }
 

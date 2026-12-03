@@ -24,16 +24,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.map.MapState
 import org.maplibre.spatialk.geojson.Position
-import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.MapCameraPosition
-import org.meshtastic.core.repository.MapPrefs
-import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
-import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
+import org.meshtastic.feature.map.SharedMapViewModel
 
 /*
  * Reads back the camera the user left the map on.
@@ -55,14 +53,13 @@ import org.meshtastic.feature.map.maplibre.di.FeatureMapMaplibreCommonAccessors
 private const val RESTORE_CAMERA_ENABLED = false
 
 @Composable
-internal fun rememberRestoredCamera(): RestoredCamera? {
+internal fun rememberRestoredCamera(viewModel: SharedMapViewModel = metroViewModel()): RestoredCamera? {
     if (!RESTORE_CAMERA_ENABLED) return RestoredCamera(null)
 
-    val mapPrefs: MapPrefs = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapPrefs }
     var restored by remember { mutableStateOf<RestoredCamera?>(null) }
 
-    LaunchedEffect(mapPrefs) {
-        val saved = mapPrefs.awaitCameraPosition()
+    LaunchedEffect(viewModel) {
+        val saved = viewModel.awaitCameraPosition()
         restored =
             RestoredCamera(
                 saved?.let {
@@ -81,15 +78,13 @@ internal fun rememberRestoredCamera(): RestoredCamera? {
  * matters is the one the user stopped on.
  */
 @Composable
-internal fun SaveCameraPosition(mapState: MapState) {
-    val mapPrefs: MapPrefs = remember { graphAccessor<FeatureMapMaplibreCommonAccessors>().mapPrefs }
-
-    LaunchedEffect(mapState) {
+internal fun SaveCameraPosition(mapState: MapState, viewModel: SharedMapViewModel = metroViewModel()) {
+    LaunchedEffect(mapState, viewModel) {
         snapshotFlow { mapState.cameraPosition.takeUnless { mapState.isCameraMoving } }
             .filterNotNull()
             .distinctUntilChanged()
             .collect { position ->
-                mapPrefs.setCameraPosition(
+                viewModel.saveCameraPosition(
                     MapCameraPosition(
                         latitude = position.center.latitude,
                         longitude = position.center.longitude,

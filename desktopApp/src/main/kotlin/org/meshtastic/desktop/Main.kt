@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,6 +71,7 @@ import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import coil3.svg.SvgDecoder
 import coil3.util.DebugLogger
+import coil3.util.Logger as CoilLogger
 import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.delay
@@ -166,7 +168,6 @@ import java.util.Locale
 import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
-import coil3.util.Logger as CoilLogger
 
 /** Meshtastic Desktop — the first non-Android target for the shared KMP module graph. */
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L // 64 MiB
@@ -281,7 +282,7 @@ private fun ApplicationScope.DesktopShell(
     DesktopMcpLifecycle()
     // Desktop has no WorkManager, so the hourly mesh log cleanup lives as long as the application composition.
     LaunchedEffect(Unit) { withContext(ioDispatcher) { accessors.meshLogCleanup.runHourly() } }
-    ThemeAndLocaleProvider(uiViewModel)
+    ThemeAndLocaleProvider(uiViewModel, accessors)
 }
 
 // ----- Deep link handling -----
@@ -394,7 +395,7 @@ private fun NodeCleanupLifecycle() {
 @Suppress("ViewModelForwarding")
 @Composable
 @OptIn(ExperimentalCoilApi::class)
-private fun ApplicationScope.ThemeAndLocaleProvider(uiViewModel: UIViewModel) {
+private fun ApplicationScope.ThemeAndLocaleProvider(uiViewModel: UIViewModel, accessors: DesktopAppAccessors) {
     val systemLocale = remember { Locale.getDefault() }
     val uiPrefs = remember { graphAccessor<DesktopAppAccessors>().uiPrefs }
     val themePref by uiPrefs.theme.collectAsState(initial = UiPrefsDefaults.theme)
@@ -414,7 +415,7 @@ private fun ApplicationScope.ThemeAndLocaleProvider(uiViewModel: UIViewModel) {
             else -> isVividDark(themePref) || (!isVividLight(themePref) && isSystemInDarkTheme())
         }
 
-    MeshtasticDesktopApp(uiViewModel, isDarkTheme, isMonochromeMode(themePref), saturationFor(themePref))
+    MeshtasticDesktopApp(uiViewModel, isDarkTheme, isMonochromeMode(themePref), saturationFor(themePref), accessors)
 }
 
 // ----- Application chrome (tray, window, navigation) -----
@@ -428,6 +429,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
     isDarkTheme: Boolean,
     monochrome: Boolean,
     saturation: Int,
+    accessors: DesktopAppAccessors,
 ) {
     var isAppVisible by remember { mutableStateOf(!startedMinimized) }
     var isWindowReady by remember { mutableStateOf(false) }
@@ -458,7 +460,6 @@ private fun ApplicationScope.MeshtasticDesktopApp(
 
     val trayIcon = svgPainterResource(if (isSystemInDarkTheme()) TRAY_ICON_LIGHT else TRAY_ICON_DARK, density)
 
-    val accessors = remember { graphAccessor<DesktopAppAccessors>() }
     val notificationManager = accessors.desktopNotificationManager
     val desktopPrefs = accessors.desktopPreferencesDataSource
     val windowState = rememberWindowState()
@@ -546,6 +547,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
             appIcon,
             windowState,
             visible = isAppVisible,
+            accessors = accessors,
         ) {
             // Minimize to the tray on close — but only where the tray icon can actually be clicked
             // back. Where it cannot, there is nowhere to minimize to, so quit instead; otherwise the
@@ -637,6 +639,7 @@ private fun ApplicationScope.MeshtasticWindow(
     appIcon: Painter,
     windowState: WindowState,
     visible: Boolean,
+    accessors: DesktopAppAccessors,
     onCloseRequest: () -> Unit,
 ) {
     val multiBackstack = rememberMultiBackstack(startDestination(uiViewModel.currentDeviceAddressFlow.value))
@@ -651,7 +654,7 @@ private fun ApplicationScope.MeshtasticWindow(
     ) {
         val eventEdition by uiViewModel.eventEdition.collectAsStateWithLifecycle()
 
-        CoilImageLoaderSetup()
+        CoilImageLoaderSetup(accessors)
         // Each window hands MapLibre its own GPU context; the map composites into Compose from there.
         ProvideMapPresentationHost(host = rememberAwtComposeMapPresentationHost(window)) {
             CompositionLocalProvider(
@@ -739,9 +742,9 @@ private fun ApplicationScope.MeshtasticWindow(
 
 /** Configures the Coil singleton [ImageLoader] with Ktor networking, SVG decoding, and caching. */
 @Composable
+@ReadOnlyComposable
 @OptIn(ExperimentalCoilApi::class)
-private fun CoilImageLoaderSetup() {
-    val accessors = remember { graphAccessor<DesktopAppAccessors>() }
+private fun CoilImageLoaderSetup(accessors: DesktopAppAccessors) {
     val httpClient = accessors.httpClient
     val buildConfigProvider = accessors.buildConfigProvider
 

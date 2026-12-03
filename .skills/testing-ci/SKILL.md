@@ -97,7 +97,7 @@ Compose Preview Screenshot Testing (AGP/layoutlib) is split into two modules —
 
 The update and validate tasks fail under Isolated Projects after rendering, so pass `-Dorg.gradle.isolated-projects=false`. Run `copyDocsScreenshots` as a separate command after the updates; in one invocation Gradle runs it first.
 
-Rendering is **host-deterministic** (layoutlib): a local `update` produces references byte-identical to CI, so locally-recorded goldens pass `validate`. The convention plugin pins the render JVM to `user.timezone=UTC` (CST itself pins only the locale), so a preview that formats an absolute date records the same day on every host. **Exception — color emoji: do NOT gate CI on them.** Layoutlib bundles the text fonts but resolves color emoji through the host's emoji font, so glyph edges rasterize differently on macOS than on the Linux runner. Layout, text and vectors still match exactly; only the emoji anti-aliasing moves, which is enough to blow the 0.0005 `imageDifferenceThreshold` on an emoji-dense composition and cannot be fixed by re-running `update` locally. Assert the layout rule in a unit test instead — see `core/ui/src/commonTest/.../emoji/EmojiCellSizeTest.kt` — or put the composition in generate-only `:docs-screenshots`. `copyDocsScreenshots` overwrites a stale committed `nodes_detail_local.png` each run; restore it with `git restore --source=HEAD --staged --worktree -- docs/assets/screenshots/nodes_detail_local.png`. Public previews consumed cross-module by a wrapper need a `detekt-baseline.xml` entry (PreviewPublic). New screenshot? Pick the module by purpose; see `docs/assets/screenshots/README.md`.
+Rendering is **host-deterministic** (layoutlib): a local `update` produces references byte-identical to CI, so locally-recorded goldens pass `validate`. The convention plugin pins the render JVM to `user.timezone=UTC` (CST itself pins only the locale), so a preview that formats an absolute date records the same day on every host. **Exception — color emoji: do NOT gate CI on them.** Layoutlib bundles the text fonts but resolves color emoji through the host's emoji font, so glyph edges rasterize differently on macOS than on the Linux runner. Layout, text and vectors still match exactly; only the emoji anti-aliasing moves, which is enough to blow the 0.0005 `imageDifferenceThreshold` on an emoji-dense composition and cannot be fixed by re-running `update` locally. Assert the layout rule in a unit test instead — see `core/ui/src/commonTest/.../emoji/EmojiCellSizeTest.kt` — or put the composition in generate-only `:docs-screenshots`. Commit whatever `copyDocsScreenshots` changes: the Docs Quality Gate fails when `docs/assets` differs from the references. Public previews consumed cross-module by a wrapper need a `detekt-baseline.xml` entry (PreviewPublic). New screenshot? Pick the module by purpose; see `docs/assets/screenshots/README.md`.
 
 ## 3c) Fresh-install manual/agent testing: skip onboarding
 
@@ -107,11 +107,16 @@ Debug builds accept an intent extra to skip the intro flow, honored only on a la
 adb shell pm grant <pkg> android.permission.BLUETOOTH_SCAN
 adb shell pm grant <pkg> android.permission.BLUETOOTH_CONNECT
 adb shell pm grant <pkg> android.permission.ACCESS_FINE_LOCATION
+adb shell pm grant <pkg> android.permission.ACCESS_COARSE_LOCATION
 adb shell pm grant <pkg> android.permission.POST_NOTIFICATIONS   # API 33+
+adb shell pm grant <pkg> android.permission.CAMERA
+adb shell pm grant <pkg> android.permission.ACCESS_LOCAL_NETWORK # API 37+
 adb shell am start -n <pkg>/org.meshtastic.app.AutomationLauncher --ez skip_onboarding true
 ```
 
 Add `--ez skip_connect_confirm true` and a `/connections?address=` deep link to connect without the new-device trust dialog.
+
+`adb install -r -g <apk>` grants every runtime permission at install instead. Each destination's root carries the test tag `screen:<route>` (`screen:NodesRoute.Nodes`), shown to UI Automator as a resource id, so `android layout --full` or `uiautomator dump` names the screen that is up; plain `android layout` leaves out the non-interactive node that carries it.
 
 Use this whenever driving the app from a fresh install/uninstall (screenshot tests, UI automation, agent-driven exploration) instead of clicking through the intro screens.
 

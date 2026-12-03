@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -86,6 +87,8 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.theme.rememberUiOptions
+import org.meshtastic.core.ui.util.LocalTvMode
+import org.meshtastic.core.ui.util.verticalDpadMovesFocus
 
 /** Appended to the caller's tag for the field the expanded overlay shows, so a test can target one of the two. */
 const val SEARCH_BAR_EXPANDED_TAG_SUFFIX = "Expanded"
@@ -134,7 +137,8 @@ fun SearchBarState.collapseThen(scope: CoroutineScope, action: () -> Unit) {
  * @param scrollBehavior lets the bar react to the content scrolling under it; see
  *   [SearchBarDefaults.enterAlwaysSearchBarScrollBehavior].
  * @param trailingActions extra icons after the clear button, for controls that belong to the search itself (a sort
- *   menu, a filter menu). They render in the collapsed and expanded field alike.
+ *   menu, a filter menu). They render in the collapsed and expanded field alike, except on a TV, where they sit beside
+ *   the collapsed bar so the D-pad can reach them.
  * @param inline when true the bar is a plain always-visible text field and never expands: whatever the caller filters
  *   (the list under it) is the result, so no second list is drawn over the first. [expandedContent] is ignored.
  * @param expandedContent the results shown under the field once expanded.
@@ -191,6 +195,8 @@ fun MeshtasticSearchBar(
         return
     }
 
+    // D-pad search never enters a field's trailing icon, so on a TV the actions sit beside the bar instead.
+    val tvMode = LocalTvMode.current
     val inputField: @Composable (String) -> Unit = { tag ->
         SearchInputField(
             textFieldState = textFieldState,
@@ -198,14 +204,25 @@ fun MeshtasticSearchBar(
             placeholder = placeholder,
             clearDescription = clearDescription,
             testTag = tag,
-            trailingActions = trailingActions,
+            trailingActions = if (tvMode) ({}) else trailingActions,
         )
     }
 
-    val barModifier =
-        modifier.fillMaxWidth().let { base ->
-            scrollBehavior?.let { behavior -> with(behavior) { base.searchBarScrollBehavior() } } ?: base
+    val barModifier = modifier.fillMaxWidth().then(scrollBehavior?.searchBarScrollBehaviorModifier ?: Modifier)
+    if (tvMode) {
+        // The collapsed field turns D-pad Down into "expand", which would trap focus above the list it filters.
+        Row(
+            modifier = barModifier.verticalDpadMovesFocus(enabled = true, LocalFocusManager.current),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SearchBar(
+                state = searchBarState,
+                inputField = { inputField(inputFieldTag) },
+                modifier = Modifier.weight(1f),
+            )
+            trailingActions()
         }
+    } else {
     // MT_SW: the look the person chose for the search (plain, with depth, see-through or glass).
     val searchLook = rememberUiOptions().element(UiOptions.GROUP_SEARCH)
     val searchFade =
@@ -223,23 +240,27 @@ fun MeshtasticSearchBar(
             containerColor = SearchBarDefaults.colors().containerColor.copy(alpha = searchFade),
         ),
     )
+    }
 
     val expandedTag = inputFieldTag + SEARCH_BAR_EXPANDED_TAG_SUFFIX
     // Material docks the expanded bar on medium and larger windows and only goes full-screen on compact ones. The
     // pane directive is the width test the rest of the app already adapts on, so search agrees with the panes.
     val splitsHorizontally = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoSafe()).maxHorizontalPartitions > 1
+    // The expanded bar is its own window, so on a TV the actions beside the collapsed bar are out of D-pad reach there;
+    // repeat them as the first row of the results.
+    val content: @Composable ColumnScope.() -> Unit =
+        if (tvMode) {
+            {
+                Row(modifier = Modifier.align(Alignment.End), content = trailingActions)
+                expandedContent()
+            }
+        } else {
+            expandedContent
+        }
     if (splitsHorizontally) {
-        ExpandedDockedSearchBar(
-            state = searchBarState,
-            inputField = { inputField(expandedTag) },
-            content = expandedContent,
-        )
+        ExpandedDockedSearchBar(state = searchBarState, inputField = { inputField(expandedTag) }, content = content)
     } else {
-        ExpandedFullScreenSearchBar(
-            state = searchBarState,
-            inputField = { inputField(expandedTag) },
-            content = expandedContent,
-        )
+        ExpandedFullScreenSearchBar(state = searchBarState, inputField = { inputField(expandedTag) }, content = content)
     }
 }
 

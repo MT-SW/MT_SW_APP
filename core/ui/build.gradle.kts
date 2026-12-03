@@ -40,7 +40,7 @@ kotlin {
             implementation(projects.core.navigation)
             implementation(projects.core.prefs)
             implementation(libs.meshtastic.protobufs)
-            implementation(projects.core.repository)
+            api(projects.core.repository)
             implementation(projects.core.resources)
 
             implementation(libs.haze)
@@ -87,7 +87,7 @@ kotlin {
             dependencies {
                 implementation(libs.kotlinx.browser)
                 // QR decoding where the browser has no BarcodeDetector for QR codes. Apache-2.0, no dependencies.
-                implementation(npm("jsqr", libs.versions.jsqr.get()))
+                npm("jsqr", libs.versions.jsqr.get())
             }
         }
 

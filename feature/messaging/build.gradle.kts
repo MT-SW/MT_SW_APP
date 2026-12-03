@@ -106,10 +106,10 @@ if (llamaXcframework.isDirectory) {
     }
 }
 
-// Compose UI tests that find no displayed node, or cannot inject input, in headless Chrome.
+// Compose UI tests that find no displayed node or cannot inject input in headless Chrome, or that read string
+// resources, which Karma does not serve.
 meshtasticWeb.browserTestExclusions.addAll(
     "*MessageItemTest.*",
     "*ReactionDialogTest.*",
-    "*ContactsSelectionToolbarTest.selectingAPinnedConversationOffersUnpin",
-    "*ContactsSelectionToolbarTest.selectingAnUnmutedConversationOffersMute",
+    "*ContactsSelectionToolbarTest.*",
 )

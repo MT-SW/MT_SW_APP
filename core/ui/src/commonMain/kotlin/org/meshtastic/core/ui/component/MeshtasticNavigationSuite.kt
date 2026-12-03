@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
@@ -56,13 +57,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.window.core.layout.WindowSizeClass
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.Flow
@@ -84,6 +92,7 @@ import org.meshtastic.core.ui.navigation.newIcon
 import org.meshtastic.core.ui.theme.monochromeLayer
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.util.AppIconBadge
+import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.MapViewReset
 import org.meshtastic.core.ui.util.hideKeyboardOnTapOrScroll
 import org.meshtastic.core.ui.util.label
@@ -178,10 +187,22 @@ fun MeshtasticNavigationSuite(
         )
     }
 
+    // TV navigation guidance: Back from a screen's content moves focus to the active tab, and only a further Back goes
+    // Home. Registered ahead of the content, so a screen's own back handling (a pop, a selection mode) comes first.
+    val tvMode = LocalTvMode.current
+    val activeTabFocus = remember { FocusRequester() }
+    var contentHasFocus by remember { mutableStateOf(false) }
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = tvMode && contentHasFocus,
+        onBackCompleted = { activeTabFocus.requestFocus() },
+    )
+
     val items: NavigationSuiteScope.() -> Unit = {
         entries.forEach { entry ->
             item(
                 selected = entry.selected,
+                modifier = if (tvMode && entry.selected) Modifier.focusRequester(activeTabFocus) else Modifier,
                 onClick = entry.onClick,
                 icon = entry.icon,
                 label = if (showLabels) entry.label else null,
@@ -189,7 +210,8 @@ fun MeshtasticNavigationSuite(
         }
     }
 
-    if (floatingNavBar) {
+    // A TV has no touch, so it keeps the ordinary bar, which the remote can walk.
+    if (floatingNavBar && !tvMode) {
         // The floating bar: a rounded island above the screen's bottom edge, on the phone, the tablet and the computer
         // alike (see FloatingNavBarHost for its look, hiding and vibration).
         FloatingNavBarHost(
@@ -223,7 +245,7 @@ fun MeshtasticNavigationSuite(
                 },
                 layoutType = layoutType,
             ) {
-                Row { tabContent() }
+                Row(modifier = Modifier.onFocusChanged { contentHasFocus = it.hasFocus }) { tabContent() }
             }
         }
     } else if (layoutType == NavigationSuiteType.NavigationRail) {
@@ -241,6 +263,8 @@ fun MeshtasticNavigationSuite(
                         entries.forEach { entry ->
                             NavigationRailItem(
                                 selected = entry.selected,
+                                modifier =
+                                if (tvMode && entry.selected) Modifier.focusRequester(activeTabFocus) else Modifier,
                                 onClick = entry.onClick,
                                 icon = entry.icon,
                                 label = entry.label,
@@ -251,7 +275,7 @@ fun MeshtasticNavigationSuite(
                 },
                 layoutType = layoutType,
             ) {
-                Row { tabContent() }
+                Row(modifier = Modifier.onFocusChanged { contentHasFocus = it.hasFocus }) { tabContent() }
             }
         }
     } else {
@@ -260,7 +284,7 @@ fun MeshtasticNavigationSuite(
             layoutType = layoutType,
             navigationSuiteItems = items,
         ) {
-            Row { tabContent() }
+            Row(modifier = Modifier.onFocusChanged { contentHasFocus = it.hasFocus }) { tabContent() }
         }
     }
 }
@@ -320,6 +344,7 @@ private fun handleNavigation(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun NavigationIconContent(
     destination: TopLevelDestination,

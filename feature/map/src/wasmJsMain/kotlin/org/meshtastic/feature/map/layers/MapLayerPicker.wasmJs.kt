@@ -14,13 +14,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.connections.di
+package org.meshtastic.feature.map.layers
 
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.ContributesTo
-import org.meshtastic.core.common.state.LaunchOptions
+import androidx.compose.runtime.Composable
 
-@ContributesTo(AppScope::class)
-interface FeatureConnectionsCommonAccessors {
-    val launchOptions: LaunchOptions
-}
+/** No file picker on web yet, so importing a layer does nothing. */
+@Composable
+actual fun rememberMapLayerPicker(onPick: (PickedMapFile) -> Unit): MapLayerPickerLauncher = MapLayerPickerLauncher {}

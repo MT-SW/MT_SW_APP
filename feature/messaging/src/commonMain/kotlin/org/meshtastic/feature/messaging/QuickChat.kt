@@ -328,7 +328,7 @@ internal fun QuickChatItem(
                     )
                 }
             },
-            headlineContent = { Text(text = action.name) },
+            content = { Text(text = action.name) },
             supportingContent = { Text(text = action.message) },
             trailingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically) {

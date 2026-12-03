@@ -39,8 +39,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -64,7 +68,9 @@ import org.meshtastic.core.resources.okay
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.theme.link
 import org.meshtastic.core.ui.theme.rememberUiOptions
+import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.annotatedStringFromHtml
+import org.meshtastic.core.ui.util.requestFocusAfterLayout
 
 /** The confirm and dismiss buttons of a [MeshtasticDialog], for tests that cannot match their resolved labels. */
 const val DIALOG_CONFIRM_BUTTON_TAG = "dialog_confirm_button"
@@ -157,6 +163,9 @@ fun MeshtasticDialog(
 
     // A dialog opens in its own window whose composition resets LocalDensity to the system value, which would
     // ignore the in-app scale setting. The density is captured here and provided again inside the dialog.
+    // A remote has no pointer: open on the safe button, so the first press never lands on a destructive confirm.
+    val tvMode = LocalTvMode.current
+    val initialFocus = remember { FocusRequester() }
     val appDensity = LocalDensity.current
     val scrollState = rememberScrollState()
 
@@ -229,6 +238,7 @@ fun MeshtasticDialog(
                         }
                     }
                     if (choices.isEmpty() && (onDismiss != null || onConfirm != null)) {
+                        if (tvMode) LaunchedEffect(Unit) { initialFocus.requestFocusAfterLayout() }
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
                             horizontalArrangement = Arrangement.End,
@@ -236,7 +246,10 @@ fun MeshtasticDialog(
                             if (onDismiss != null) {
                                 TextButton(
                                     onClick = onDismiss,
-                                    modifier = Modifier.padding(horizontal = 16.dp).testTag(DIALOG_DISMISS_BUTTON_TAG),
+                                    modifier =
+                                    Modifier.padding(horizontal = 16.dp)
+                                        .testTag(DIALOG_DISMISS_BUTTON_TAG)
+                                        .then(if (tvMode) Modifier.focusRequester(initialFocus) else Modifier),
                                     colors =
                                     ButtonDefaults.textButtonColors(
                                         contentColor = MaterialTheme.colorScheme.onSurface,
@@ -248,7 +261,16 @@ fun MeshtasticDialog(
                             if (onConfirm != null) {
                                 TextButton(
                                     onClick = onConfirm,
-                                    modifier = Modifier.padding(horizontal = 16.dp).testTag(DIALOG_CONFIRM_BUTTON_TAG),
+                                    modifier =
+                                    Modifier.padding(horizontal = 16.dp)
+                                        .testTag(DIALOG_CONFIRM_BUTTON_TAG)
+                                        .then(
+                                            if (tvMode && onDismiss == null) {
+                                                Modifier.focusRequester(initialFocus)
+                                            } else {
+                                                Modifier
+                                            },
+                                        ),
                                     colors =
                                     ButtonDefaults.textButtonColors(
                                         contentColor = MaterialTheme.colorScheme.onSurface,

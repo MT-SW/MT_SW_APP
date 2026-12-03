@@ -52,6 +52,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
@@ -88,7 +89,6 @@ import org.meshtastic.core.ui.input.RemoteKeyHandler
 import org.meshtastic.core.ui.input.RemoteKeyboardSink
 import org.meshtastic.proto.DisplayFrame
 import org.meshtastic.proto.DisplayInfo
-import org.meshtastic.proto.DisplayPalette
 import org.meshtastic.sdk.DisplayImage
 
 // M3 comfortable target for remote-control keys (48dp minimum + breathing room).
@@ -145,7 +145,7 @@ internal fun MirrorHeaderRow(
 @Composable
 fun DisplayMirrorContent(modifier: Modifier = Modifier, viewModel: DisplayMirrorViewModel = metroViewModel()) {
     val frame by viewModel.frame.collectAsStateWithLifecycle()
-    val palette by viewModel.palette.collectAsStateWithLifecycle()
+    val renderedFrame by viewModel.renderedFrame.collectAsStateWithLifecycle()
     val mirroring by viewModel.mirroring.collectAsStateWithLifecycle()
     val connected by viewModel.connected.collectAsStateWithLifecycle()
     val displayInfo by viewModel.displayInfo.collectAsStateWithLifecycle()
@@ -204,7 +204,7 @@ fun DisplayMirrorContent(modifier: Modifier = Modifier, viewModel: DisplayMirror
             else ->
                 MirrorWithControls(
                     currentFrame,
-                    palette,
+                    renderedFrame,
                     enabled = active,
                     // MUI (the only RGB565 source) feeds taps to its own virtual pointer, touch panel or not
                     hasTouch = displayInfo?.has_touch == true || currentFrame.format == DisplayFrame.Format.RGB565,
@@ -221,7 +221,7 @@ fun DisplayMirrorContent(modifier: Modifier = Modifier, viewModel: DisplayMirror
 @Composable
 private fun MirrorWithControls(
     frame: DisplayImage,
-    palette: DisplayPalette?,
+    bitmap: ImageBitmap?,
     enabled: Boolean,
     hasTouch: Boolean,
     onEvent: (Int) -> Unit,
@@ -237,7 +237,7 @@ private fun MirrorWithControls(
             ) {
                 MirrorSurface(
                     frame,
-                    palette,
+                    bitmap,
                     enabled,
                     hasTouch,
                     onEvent,
@@ -253,7 +253,7 @@ private fun MirrorWithControls(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                MirrorSurface(frame, palette, enabled, hasTouch, onEvent, onTouch, onChar)
+                MirrorSurface(frame, bitmap, enabled, hasTouch, onEvent, onTouch, onChar)
                 DpadCluster(enabled = enabled, onEvent = onEvent)
             }
         }
@@ -270,7 +270,7 @@ private fun MirrorWithControls(
 @Suppress("LongParameterList")
 private fun MirrorSurface(
     frame: DisplayImage,
-    palette: DisplayPalette?,
+    bitmap: ImageBitmap?,
     enabled: Boolean,
     hasTouch: Boolean,
     onEvent: (Int) -> Unit,
@@ -329,7 +329,7 @@ private fun MirrorSurface(
                 Modifier
             }
         Box(modifier = gestureModifier.border(width = 2.dp, color = if (focused) focusColor else Color.Transparent)) {
-            MirrorFrameImage(frame, palette)
+            MirrorFrameImage(frame, bitmap)
             RemoteKeyboardSink(
                 focusRequester = focusRequester,
                 handler = mirrorKeyHandler(onEvent, onChar),

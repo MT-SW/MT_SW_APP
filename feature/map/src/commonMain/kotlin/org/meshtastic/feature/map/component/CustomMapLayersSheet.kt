@@ -188,7 +188,7 @@ private fun MapLayerRow(
         )
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(layer.name) },
+            content = { Text(layer.name) },
             supportingContent = {
                 Text(
                     text =

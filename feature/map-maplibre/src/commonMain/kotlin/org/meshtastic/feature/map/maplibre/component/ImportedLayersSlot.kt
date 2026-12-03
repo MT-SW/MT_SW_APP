@@ -21,15 +21,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.meshtastic.core.common.di.graphAccessor
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.feature.map.component.CustomMapLayersSheet
-import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
-import org.meshtastic.feature.map.layers.LayerOpacityStore
-import org.meshtastic.feature.map.layers.MapLayersManager
+import org.meshtastic.feature.map.layers.MapLayersViewModel
 import org.meshtastic.feature.map.layers.rememberMapLayerPicker
 
 /**
@@ -39,28 +36,22 @@ import org.meshtastic.feature.map.layers.rememberMapLayerPicker
  * which is what makes "import a KML on desktop" the same feature rather than a port of one.
  */
 @Composable
-fun ImportedLayersSlot(modifier: Modifier = Modifier) {
-    val manager: MapLayersManager = remember {
-        graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().mapLayersManager
-    }
-    val opacityStore: LayerOpacityStore = remember {
-        graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().layerOpacityStore
-    }
-    val layers by manager.mapLayers.collectAsStateWithLifecycle()
-    val opacity by opacityStore.opacity.collectAsStateWithLifecycle()
-    val picker = rememberMapLayerPicker(onPick = manager::addMapLayer)
+fun ImportedLayersSlot(modifier: Modifier = Modifier, viewModel: MapLayersViewModel = metroViewModel()) {
+    val layers by viewModel.mapLayers.collectAsStateWithLifecycle()
+    val opacity by viewModel.layerOpacity.collectAsStateWithLifecycle()
+    val picker = rememberMapLayerPicker(onPick = viewModel::addMapLayer)
 
     // Bounded here so a long list of imported layers never pushes the parts below it off the sheet.
     Box(modifier = modifier.fillMaxWidth().heightIn(max = 420.dp)) {
         CustomMapLayersSheet(
             mapLayers = layers,
-            onToggleVisibility = manager::toggleLayerVisibility,
-            onRemoveLayer = manager::removeMapLayer,
+            onToggleVisibility = viewModel::toggleLayerVisibility,
+            onRemoveLayer = viewModel::removeMapLayer,
             onAddLayerClicked = picker::pick,
-            onRefreshLayer = manager::refreshMapLayer,
-            onAddNetworkLayer = manager::addNetworkMapLayer,
+            onRefreshLayer = viewModel::refreshMapLayer,
+            onAddNetworkLayer = viewModel::addNetworkMapLayer,
             opacity = opacity,
-            onOpacityChange = opacityStore::setOpacity,
+            onOpacityChange = viewModel::setOpacity,
         )
     }
 }

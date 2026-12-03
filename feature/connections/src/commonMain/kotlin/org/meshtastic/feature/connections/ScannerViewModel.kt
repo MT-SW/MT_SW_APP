@@ -46,6 +46,7 @@ import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.ble.MeshtasticBleConstants
 import org.meshtastic.core.ble.NordicDfu
 import org.meshtastic.core.ble.addressOnlyBleDevice
+import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.datastore.model.PendingFirmwareRecovery
@@ -166,6 +167,7 @@ open class ScannerViewModel(
     private val dispatchers: CoroutineDispatchers,
     private val uiPrefs: UiPrefs,
     private val firmwareRecoveryDataSource: PendingFirmwareRecoverySource,
+    private val launchOptions: LaunchOptions,
     private val bleScanner: BleScanner? = null,
     /** False on hardware with no Bluetooth LE: the BLE pane is hidden and never selected or scanned. */
     val bluetoothSupported: Boolean = true,
@@ -180,6 +182,10 @@ open class ScannerViewModel(
     /** The saved devices; with it a second device can be connected in the background (see [changeDeviceAddress]). */
     private val slotsPrefs: RadioSlotsPrefs? = null,
 ) : ViewModel() {
+
+    /** The debug launch switch that applies a `connections` deep link without asking. */
+    val skipDeepLinkConfirmation: Boolean
+        get() = launchOptions.skipDeepLinkConfirmation
 
     /**
      * True where the system itself forbids USB serial access (iPhone / iPad): the USB pane stays visible but shows a
