@@ -19,10 +19,13 @@ package org.meshtastic.feature.connections
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import dev.mokkery.MockMode
+import dev.mokkery.answering.returns
+import dev.mokkery.every
 import dev.mokkery.mock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -72,6 +75,8 @@ class AndroidScannerViewModelBondingTest {
     fun setUp() {
         harness = ScannerViewModelHarness()
         Dispatchers.setMain(harness.testDispatcher)
+        // No device is shown, so a picked device is connected the usual way, not in the background.
+        every { harness.radioPrefs.devAddr } returns MutableStateFlow(null)
         viewModel =
             AndroidScannerViewModel(
                 serviceRepository = harness.serviceRepository,
