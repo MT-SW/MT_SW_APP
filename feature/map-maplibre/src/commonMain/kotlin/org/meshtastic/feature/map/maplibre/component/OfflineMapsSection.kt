@@ -18,6 +18,7 @@ package org.meshtastic.feature.map.maplibre.component
 
 import androidx.compose.runtime.Composable
 import org.maplibre.spatialk.geojson.BoundingBox
+import org.meshtastic.feature.map.maplibre.style.Basemap
 
 /** Offline downloads, as a section of the layers sheet. Offline packs are native-only, so web draws nothing. */
 @Composable internal expect fun OfflineMapsSection(target: OfflineMapTarget, onShowRegion: (BoundingBox) -> Unit)

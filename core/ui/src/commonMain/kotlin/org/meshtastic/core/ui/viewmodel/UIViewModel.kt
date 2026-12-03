@@ -111,6 +111,7 @@ import org.meshtastic.core.ui.util.SnackbarManager
 import org.meshtastic.core.ui.util.TabRepress
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.proto.ClientNotification
+import org.meshtastic.proto.Config
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.SharedContact
@@ -118,6 +119,20 @@ import org.meshtastic.sdk.ConnectionState
 import kotlin.random.Random
 
 private const val TAB_OPENED_EVENT_DELAY_MS = 150L
+
+/**
+ * The preset to rate signal quality against. With a manual (non-preset) configuration `modem_preset` is only a leftover
+ * default, so the bandwidth decides: up to 62.5 kHz is rated as Narrow, up to 125 kHz as Lite.
+ */
+private fun Config.LoRaConfig.effectiveModemPreset(): Config.LoRaConfig.ModemPreset = when {
+    use_preset -> modem_preset
+    bandwidth in 1..NARROW_MAX_BANDWIDTH_KHZ -> Config.LoRaConfig.ModemPreset.NARROW_FAST
+    bandwidth in 1..LITE_MAX_BANDWIDTH_KHZ -> Config.LoRaConfig.ModemPreset.LITE_FAST
+    else -> modem_preset
+}
+
+private const val NARROW_MAX_BANDWIDTH_KHZ = 64
+private const val LITE_MAX_BANDWIDTH_KHZ = 130
 
 /**
  * Shared base for the application-level ViewModel.
@@ -250,7 +265,7 @@ class UIViewModel(
     /** The connected device's active modem preset; distinct so it only changes when the preset itself does. */
     val modemPreset: StateFlow<ModemPreset?> =
         radioConfigRepository.localConfigFlow
-            .map { it.lora?.modem_preset }
+            .map { it.lora?.effectiveModemPreset() }
             .distinctUntilChanged()
             .stateInWhileSubscribed(initialValue = null)
 
