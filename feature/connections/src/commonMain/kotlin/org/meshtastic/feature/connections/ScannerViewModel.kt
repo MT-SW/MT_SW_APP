@@ -482,11 +482,16 @@ open class ScannerViewModel(
      */
     fun startBleScan() {
         if (isBleScanning.value || bleScanner == null || !bluetoothSupported || scanStartFailureCooldownActive.value) {
+            Logger.i {
+                "BLE scan not started: running=${isBleScanning.value} scanner=${bleScanner != null} " +
+                    "supported=$bluetoothSupported cooldown=${scanStartFailureCooldownActive.value}"
+            }
             return
         }
         // Cancel the other scan first so only one flag is ever true. Both stop methods are idempotent.
         stopNetworkScan()
 
+        Logger.i { "BLE scan started" }
         isBleScanning.value = true
         // A scan that starts is evidence the last refusal is behind us. Cleared optimistically rather than on connect:
         // the failure handler below re-sets it if the platform refuses again, and leaving it set would park an error
