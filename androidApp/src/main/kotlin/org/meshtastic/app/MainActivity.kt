@@ -250,6 +250,7 @@ class MainActivity : AppCompatActivity() {
                             } else {
                                 val introViewModel = metroViewModel<IntroViewModel>()
                                 AppIntroductionScreen(onDone = { model.onAppIntroCompleted() }, viewModel = introViewModel)
+                            }
                         }
                     }
                 }
@@ -560,9 +561,6 @@ class MainActivity : AppCompatActivity() {
 
         /** Time given to the stopped service before the process is killed. */
         const val TERMINATE_DELAY_MS = 400L
-
-        /** The DUMP-guarded alias in the debug manifest. */
-        const val AUTOMATION_LAUNCHER = "org.meshtastic.app.AutomationLauncher"
     }
 }
 

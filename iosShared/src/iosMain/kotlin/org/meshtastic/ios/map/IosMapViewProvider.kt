@@ -37,7 +37,7 @@ internal fun iosMapViewProvider(): MapLibreMapViewProvider = MapLibreMapViewProv
     customLayers = {
         val layersManager: MapLayersManager = remember { graphAccessor<IosMapAccessors>().mapLayersManager }
         val importedLayers by layersManager.mapLayers.collectAsStateWithLifecycle()
-        rememberRenderableLayers(layersManager, importedLayers.filter { it.isVisible })
+        rememberRenderableLayers(importedLayers.filter { it.isVisible }, layersManager::readLayerBytes)
     },
     // The signal survey sits under the imported layers, as on Android.
     layersSheetExtra = {
