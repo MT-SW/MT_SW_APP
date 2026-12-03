@@ -108,6 +108,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         var background: PooledRadioListener? = null
         var connected = false
         var opening: CompletableDeferred<Unit>? = null
+        var sendFailures = 0
     }
 
     private fun publish() {
@@ -291,10 +292,17 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         entry.scope.launch {
             try {
                 entry.transport.send(frameOf(bytes))
+                synchronized(lock) { entry.sendFailures = 0 }
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                Logger.w(e) { "Sending through a pooled connection failed" }
+                val (failures, quiet) = synchronized(lock) { ++entry.sendFailures to (entry.foreground == null) }
+                Logger.w(e) { "Sending through a pooled connection failed ($failures in a row)" }
+                // A link that died without saying so: only the failed sends (the heartbeat) show it.
+                if (quiet && failures >= MAX_SEND_FAILURES) {
+                    Logger.w { "Pooled connection: treated as lost after $failures failed sends" }
+                    drop(entry, e)
+                }
             }
         }
         return true
@@ -444,6 +452,9 @@ private fun wantedConfiguration(bytes: ByteArray): Int =
     runCatching { ToRadio.ADAPTER.decode(bytes).want_config_id }.getOrNull() ?: 0
 
 private const val ORPHAN_GRACE_MS = 60_000L
+
+/** This many failed sends in a row end a quiet link, so that it is opened again. */
+private const val MAX_SEND_FAILURES = 3
 
 /** A quiet link that has not connected after this long is closed and tried again by the collector. */
 private const val BACKGROUND_CONNECT_TIMEOUT_MS = 45_000L
