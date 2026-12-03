@@ -53,8 +53,9 @@ class JvmScannerViewModel(
     uiPrefs: UiPrefs,
     firmwareRecoveryDataSource: PendingFirmwareRecoverySource,
     launchOptions: LaunchOptions,
-    bleScanner: org.meshtastic.core.ble.BleScanner? = null,
-    slotsPrefs: org.meshtastic.core.repository.RadioSlotsPrefs? = null,
+    // Never nullable here: the injection treats "BleScanner?" as another type and would silently pass null.
+    bleScanner: org.meshtastic.core.ble.BleScanner,
+    slotsPrefs: org.meshtastic.core.repository.RadioSlotsPrefs,
 ) : ScannerViewModel(
     serviceRepository,
     radioController,

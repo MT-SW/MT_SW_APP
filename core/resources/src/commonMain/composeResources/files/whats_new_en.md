@@ -12,6 +12,7 @@
 - **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
 ## fix | Fixed bugs
+- **Bluetooth device search works again (all versions).** After an internal rebuild the button did nothing; the list of known devices, connecting a second device in the background from the Connect tab and, on desktop, the USB device search were broken the same way.
 - **iPhone/iPad: the app no longer asks for the log folder at every start.** The choice of the app's own folder is now remembered.
 - **Column widths no longer reset (all versions).** A dragged divider stays after switching between Messages and Nodes while the app is running.
 - **Connection icon.** The icon carries no badges any more: just our radio, the colour shows the state, and "disconnected" is the same radio crossed out.

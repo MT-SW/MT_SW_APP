@@ -44,8 +44,9 @@ class JvmGetDiscoveredDevicesUseCase(
     nodeRepository: NodeRepository,
     databaseManager: DatabaseManager,
     nodeManager: NodeManager,
-    usbScanner: UsbScanner? = null,
-    bluetoothRepository: BluetoothRepository? = null,
+    // Never nullable here: the injection would silently pass null.
+    usbScanner: UsbScanner,
+    bluetoothRepository: BluetoothRepository,
 ) : CommonGetDiscoveredDevicesUseCase(
     recentAddressesDataSource,
     nodeRepository,

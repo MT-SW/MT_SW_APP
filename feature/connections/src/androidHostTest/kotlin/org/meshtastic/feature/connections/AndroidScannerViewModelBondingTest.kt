@@ -18,6 +18,8 @@ package org.meshtastic.feature.connections
 
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
+import dev.mokkery.MockMode
+import dev.mokkery.mock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,6 +29,7 @@ import kotlinx.coroutines.test.setMain
 import org.jetbrains.compose.resources.getString
 import org.junit.runner.RunWith
 import org.meshtastic.core.network.repository.UsbRepository
+import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.bonding_failed_retry
 import org.meshtastic.core.testing.FakeBleDevice
@@ -85,6 +88,7 @@ class AndroidScannerViewModelBondingTest {
                 firmwareRecoveryDataSource = harness.firmwareRecoveryDataSource,
                 launchOptions = harness.launchOptions,
                 bleScanner = harness.bleScanner,
+                slotsPrefs = mock<RadioSlotsPrefs>(MockMode.autofill),
             )
     }
 

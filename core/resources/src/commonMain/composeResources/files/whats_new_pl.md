@@ -12,6 +12,7 @@
 - **Bluetooth: nowsza biblioteka Kable 0.46.0 (wszystkie wersje).** Gdy łączenie na Androidzie nie uda się na ustalaniu rozmiaru pakietu, następna próba idzie bez tej prośby. Komputer odczytuje rozmiar pakietu z urządzenia. Do sprawdzenia na urządzeniach.
 - **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b12774 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
 ## fix | Naprawione błędy
+- **Wyszukiwanie urządzeń Bluetooth znów działa (wszystkie wersje).** Po przebudowie wnętrza aplikacji przycisk nic nie robił; tak samo nie działała lista znanych urządzeń, łączenie drugiego urządzenia w tle z karty „Połącz” i na komputerze szukanie urządzeń USB.
 - **iPhone/iPad: aplikacja nie pyta o folder logów przy każdym uruchomieniu.** Wybór „Zapisuj w folderze aplikacji” jest teraz pamiętany.
 - **Podział kolumn nie wraca do domyślnego (wszystkie wersje).** Przesunięta granica zostaje po przejściu między Wiadomościami a Węzłami, dopóki aplikacja działa.
 - **Ikona połączenia.** Na ikonie nie ma już żadnych znaczków: jest tylko nasze urządzenie, stan pokazuje kolor, a „rozłączone” to to samo urządzenie przekreślone.

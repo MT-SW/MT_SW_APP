@@ -45,13 +45,14 @@ class IosGetDiscoveredDevicesUseCase(
     nodeRepository: NodeRepository,
     databaseManager: DatabaseManager,
     nodeManager: NodeManager,
-    usbScanner: UsbScanner? = null,
-    bluetoothRepository: BluetoothRepository? = null,
+    // Never nullable here: the injection would silently pass null.
+    bluetoothRepository: BluetoothRepository,
 ) : CommonGetDiscoveredDevicesUseCase(
     recentAddressesDataSource,
     nodeRepository,
     databaseManager,
     nodeManager,
-    usbScanner,
-    bluetoothRepository,
+    // iPhone and iPad have no USB serial access.
+    usbScanner = null,
+    bluetoothRepository = bluetoothRepository,
 )
