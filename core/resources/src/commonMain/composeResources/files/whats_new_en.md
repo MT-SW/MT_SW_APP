@@ -12,6 +12,8 @@
 - **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
 ## fix | Fixed bugs
+- **iPhone/iPad: the app no longer asks for the log folder at every start.** The choice of the app's own folder is now remembered.
+- **Column widths no longer reset (all versions).** A dragged divider stays after switching between Messages and Nodes while the app is running.
 - **Connection icon.** The icon carries no badges any more: just our radio, the colour shows the state, and "disconnected" is the same radio crossed out.
 - **Remote saving of statistics and activity status settings (all versions).** A change sent to a remote device now goes encrypted like remote administration, as the device could reject it otherwise.
 - **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.

@@ -41,6 +41,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **iPhone/iPad: aplikacja nie pyta o folder logów przy każdym uruchomieniu.** Wybór „Zapisuj w folderze aplikacji” jest teraz pamiętany.
+* **Podział kolumn nie wraca do domyślnego (wszystkie wersje).** Przesunięta granica zostaje po przejściu między Wiadomościami a Węzłami, dopóki aplikacja działa.
 * **Ikona połączenia.** Na ikonie nie ma już żadnych znaczków: jest tylko nasze urządzenie, stan pokazuje kolor, a „rozłączone” to to samo urządzenie przekreślone.
 * **Zdalny zapis ustawień statystyk i statusu aktywności (wszystkie wersje).** Zmiana wysyłana do zdalnego urządzenia idzie teraz zaszyfrowana jak zdalne zarządzanie, bo inną drogą urządzenie mogło ją odrzucać.
 * **Logi bez treści wiadomości i pozycji (wszystkie wersje).** Do logu trafiały teksty wiadomości, dokładne pozycje węzłów i miejsce dotknięcia mapy. Teraz zapisywany jest tylko rodzaj zdarzenia.
@@ -1058,6 +1060,8 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **iPhone/iPad: the app no longer asks for the log folder at every start.** The choice of the app's own folder is now remembered.
+* **Column widths no longer reset (all versions).** A dragged divider stays after switching between Messages and Nodes while the app is running.
 * **Message and remote-contact fields shaped like the assistant (all versions).** The message field and the fields in "Remote contacts and lists" are a rectangle with lightly rounded corners (not a pill), set in dp so they look the same on phone and computer.
 * **Device places stay where they were chosen (all versions).** A new device picked on the Connect card is always saved in the place shown on the card (1–3) and replaces what was there. The same device never takes two places, and another way of writing the same address no longer makes a new entry. Place changes are in the log.
 * **Connection icon.** The icon carries no badges any more: just our radio, the colour shows the state, and "disconnected" is the same radio crossed out.
