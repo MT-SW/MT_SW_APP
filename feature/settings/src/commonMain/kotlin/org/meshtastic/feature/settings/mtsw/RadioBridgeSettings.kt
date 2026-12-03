@@ -20,6 +20,7 @@ package org.meshtastic.feature.settings.mtsw
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,8 +33,15 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.radio_bridge_address
+import org.meshtastic.core.resources.radio_bridge_ble_failed
+import org.meshtastic.core.resources.radio_bridge_ble_name
+import org.meshtastic.core.resources.radio_bridge_ble_name_summary
+import org.meshtastic.core.resources.radio_bridge_ble_starting
+import org.meshtastic.core.resources.radio_bridge_ble_visible
 import org.meshtastic.core.resources.radio_bridge_block_admin
 import org.meshtastic.core.resources.radio_bridge_block_messages
+import org.meshtastic.core.resources.radio_bridge_bluetooth
+import org.meshtastic.core.resources.radio_bridge_bluetooth_client
 import org.meshtastic.core.resources.radio_bridge_config_age
 import org.meshtastic.core.resources.radio_bridge_config_age_connection
 import org.meshtastic.core.resources.radio_bridge_config_age_hours
@@ -53,16 +61,14 @@ import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.icon.AdminPanelSettings
+import org.meshtastic.core.ui.icon.Bluetooth
+import org.meshtastic.core.ui.icon.BluetoothConnected
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Message
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Share
 import org.meshtastic.core.ui.icon.Udp
 import org.meshtastic.core.ui.icon.Visibility
-import org.meshtastic.core.resources.radio_bridge_bluetooth
-import org.meshtastic.core.resources.radio_bridge_bluetooth_client
-import org.meshtastic.core.ui.icon.Bluetooth
-import org.meshtastic.core.ui.icon.BluetoothConnected
 import org.meshtastic.core.ui.util.rememberBluetoothAdvertisePermissionState
 import org.meshtastic.proto.User
 
@@ -79,9 +85,10 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
         return
     }
     val clients by viewModel.bluetoothClients.collectAsStateWithLifecycle()
+    val advertising by viewModel.bluetoothAdvertising.collectAsStateWithLifecycle()
     val permission = rememberBluetoothAdvertisePermissionState()
     devices.forEach { device ->
-        RadioBridgeDeviceSettings(device, onRefresh = { viewModel.refreshConfiguration(device.slotId) }) { change ->
+        RadioBridgeDeviceSettings(device) { change ->
             viewModel.update(device.slotId, change)
         }
         if (viewModel.bluetoothSupported) {
@@ -93,6 +100,39 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
                     if (!permission.isGranted) permission.request() else viewModel.toggleBluetooth(device.slotId)
                 },
             )
+        }
+        if (viewModel.bluetoothSupported && device.config.bluetooth) {
+            Text(
+                text =
+                stringResource(
+                    when (advertising) {
+                        true -> Res.string.radio_bridge_ble_visible
+                        false -> Res.string.radio_bridge_ble_failed
+                        null -> Res.string.radio_bridge_ble_starting
+                    },
+                ),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            EditTextPreference(
+                title = stringResource(Res.string.radio_bridge_ble_name),
+                summary = stringResource(Res.string.radio_bridge_ble_name_summary),
+                value = device.config.bluetoothName,
+                enabled = true,
+                isError = false,
+                keyboardOptions = KeyboardOptions.Default,
+                keyboardActions = KeyboardActions {},
+                onValueChanged = { value ->
+                    viewModel.update(device.slotId) {
+                        it.copy(bluetoothName = value.take(RadioBridgeConfig.MAX_BLUETOOTH_NAME))
+                    }
+                },
+            )
+        }
+        // The limits apply to both ways of sharing.
+        if (device.config.enabled || device.config.bluetooth) {
+            RadioBridgeLimits(device, onRefresh = { viewModel.refreshConfiguration(device.slotId) }) { change ->
+                viewModel.update(device.slotId, change)
+            }
         }
         clients
             .filter { it.slotId == device.slotId }
@@ -111,7 +151,6 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
 @Composable
 private fun RadioBridgeDeviceSettings(
     device: RadioBridgeDevice,
-    onRefresh: () -> Unit,
     update: ((RadioBridgeConfig) -> RadioBridgeConfig) -> Unit,
 ) {
     val slotId = device.slotId
@@ -130,8 +169,7 @@ private fun RadioBridgeDeviceSettings(
         checked = config.enabled,
         onClick = { update { it.copy(enabled = !it.enabled) } },
     )
-    // The limits below also apply to Bluetooth sharing.
-    if (!config.enabled && !config.bluetooth) return
+    if (!config.enabled) return
     val port = config.portFor(slotId)
     Text(stringResource(Res.string.radio_bridge_address, if (config.lanAccess) "0.0.0.0" else "127.0.0.1", port))
     EditTextPreference(
@@ -151,6 +189,15 @@ private fun RadioBridgeDeviceSettings(
         checked = config.lanAccess,
         onClick = { update { it.copy(lanAccess = !it.lanAccess) } },
     )
+}
+
+@Composable
+private fun RadioBridgeLimits(
+    device: RadioBridgeDevice,
+    onRefresh: () -> Unit,
+    update: ((RadioBridgeConfig) -> RadioBridgeConfig) -> Unit,
+) {
+    val config = device.config
     DropDownPreference(
         title = stringResource(Res.string.radio_bridge_max_clients),
         enabled = true,

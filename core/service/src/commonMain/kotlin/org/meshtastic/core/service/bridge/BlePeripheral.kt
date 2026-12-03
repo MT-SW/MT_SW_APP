@@ -35,6 +35,9 @@ interface BlePeripheralListener {
     fun onWrite(id: String, value: ByteArray)
 
     fun onGone(id: String)
+
+    /** Whether the platform managed to start advertising. */
+    fun onAdvertising(ok: Boolean) = Unit
 }
 
 /** The Bluetooth LE peripheral of the platform: it only moves bytes, the rules are in [RadioBridgeServer]. */
@@ -42,7 +45,7 @@ interface BlePeripheral {
     val supported: Boolean
 
     /** Starts advertising the service. False when it could not be started (the reason is logged). */
-    fun start(listener: BlePeripheralListener): Boolean
+    fun start(name: String, listener: BlePeripheralListener): Boolean
 
     fun stop()
 

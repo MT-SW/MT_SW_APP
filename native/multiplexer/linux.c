@@ -15,6 +15,8 @@
 #define ADVERT ROOT "/advert"
 #define SERVICE_UUID "6ba1b218-15a8-461f-9fa8-5dcae273eafd"
 
+static const char *local_name = "MT_SW";
+
 static const char *XML =
     "<node>"
     "<interface name='org.bluez.GattService1'><property name='UUID' type='s' access='read'/>"
@@ -51,7 +53,7 @@ static GVariant *property(GDBusConnection *c, const gchar *sender, const gchar *
     if (!strcmp(name, "Primary")) return g_variant_new_boolean(TRUE);
     if (!strcmp(name, "Service")) return g_variant_new_object_path(SERVICE);
     if (!strcmp(name, "Type")) return g_variant_new_string("peripheral");
-    if (!strcmp(name, "LocalName")) return g_variant_new_string("MT_SW");
+    if (!strcmp(name, "LocalName")) return g_variant_new_string(local_name);
     if (!strcmp(name, "ServiceUUIDs")) {
         const gchar *list[] = {SERVICE_UUID, NULL};
         return g_variant_new_strv(list, -1);
@@ -218,7 +220,8 @@ static void register_at(const char *iface, const char *method_name, const char *
                            registered, (gpointer) method_name);
 }
 
-int main(void) {
+int main(int argc, char **argv) {
+    if (argc > 1) local_name = argv[1];
     bus = g_bus_get_sync(G_BUS_TYPE_SYSTEM, NULL, NULL);
     if (!bus) return 1;
     pending = g_hash_table_new(NULL, NULL);

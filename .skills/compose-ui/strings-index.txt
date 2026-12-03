@@ -3524,6 +3524,11 @@ radio_background
 radio_background_off
 radio_background_on
 radio_bridge_address
+radio_bridge_ble_failed
+radio_bridge_ble_name
+radio_bridge_ble_name_summary
+radio_bridge_ble_starting
+radio_bridge_ble_visible
 radio_bridge_block_admin
 radio_bridge_block_messages
 radio_bridge_bluetooth

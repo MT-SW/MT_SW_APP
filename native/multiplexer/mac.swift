@@ -55,9 +55,12 @@ final class Peripheral: NSObject, CBPeripheralManagerDelegate {
         peripheral.add(service)
         peripheral.startAdvertising([
             CBAdvertisementDataServiceUUIDsKey: [serviceId],
-            CBAdvertisementDataLocalNameKey: "MT_SW",
+            CBAdvertisementDataLocalNameKey: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "MT_SW",
         ])
-        say("log published")
+    }
+
+    func peripheralManagerDidStartAdvertising(_ peripheral: CBPeripheralManager, error: Error?) {
+        say(error.map { "log failed \($0.localizedDescription)" } ?? "log published")
     }
 
     private func seen(_ central: CBCentral) -> String {

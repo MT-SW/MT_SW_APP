@@ -3602,6 +3602,11 @@
     <string name="radio_background_off">Off</string>
     <string name="radio_background_on">On (every saved device keeps collecting packets in its own database)</string>
     <string name="radio_bridge_address">TCP address: %1$s, port %2$d</string>
+    <string name="radio_bridge_ble_failed">Others cannot see this device: Bluetooth sharing failed. Check Bluetooth and its permission.</string>
+    <string name="radio_bridge_ble_name">Bluetooth name</string>
+    <string name="radio_bridge_ble_name_summary">Empty means MT_SW. Android always shows the name of the phone, Windows the name of the computer.</string>
+    <string name="radio_bridge_ble_starting">Starting Bluetooth sharing…</string>
+    <string name="radio_bridge_ble_visible">Visible to others over Bluetooth. Search for it in the MT_SW app, not in the system settings.</string>
     <string name="radio_bridge_block_admin">Block remote administration</string>
     <string name="radio_bridge_block_messages">Block sending messages</string>
     <string name="radio_bridge_bluetooth">Share over Bluetooth (one device at a time)</string>
@@ -3612,7 +3617,7 @@
     <string name="radio_bridge_config_age_minutes">%1$d min</string>
     <string name="radio_bridge_device_number">Device %1$d</string>
     <string name="radio_bridge_enabled">Share over the network (TCP)</string>
-    <string name="radio_bridge_info">Shares the device with others over the network or Bluetooth. Multiplexer lets other programs and phones use your device through this app. Over the network they connect to the shown address and port. Over Bluetooth they find this phone like a device. Every new Bluetooth client has to be allowed here first. Bluetooth sharing works on Android, iPhone/iPad and computers. On an iPhone a new client connects most easily while the app is in front.</string>
+    <string name="radio_bridge_info">Shares the device with others over the network or Bluetooth. Multiplexer lets other programs and phones use your device through this app. Over the network they connect to the shown address and port. Over Bluetooth they find this phone like a device. Every new Bluetooth client has to be allowed here first. Bluetooth sharing works on Android, iPhone/iPad and computers. On an iPhone a new client connects most easily while the app is in front. You can set the Bluetooth name (iPhone, Mac, Linux) and see whether others can find the device.</string>
     <string name="radio_bridge_lan">Access from the local network (default: this device only)</string>
     <string name="radio_bridge_max_clients">Most connected programs</string>
     <string name="radio_bridge_no_radio">Save a device in the Connect window first.</string>

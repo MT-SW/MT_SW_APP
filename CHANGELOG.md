@@ -205,7 +205,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
-* **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić.
+* **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić. Można ustawić nazwę Bluetooth (iPhone, Mac, Linux), widać, czy udostępnianie działa, a opcje sieci pojawiają się tylko przy włączonym TCP.
 - **Google TV:** na telewizorze używany jest zwykły pasek nawigacji zamiast pływającego, a przycisk wysyłania jest powtórzony pod polem wiadomości, żeby dało się go wybrać pilotem.
 
 * **Zdalny zapis ustawień statystyk i statusu aktywności (wszystkie wersje).** Zmiana wysyłana do zdalnego urządzenia idzie teraz zaszyfrowana jak zdalne zarządzanie, bo inną drogą urządzenie mogło ją odrzucać.
@@ -1222,7 +1222,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
-* **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed.
+* **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed. The Bluetooth name can be set (iPhone, Mac, Linux), the app shows whether sharing works, and network options appear only with TCP on.
 - **Google TV:** on a TV the ordinary navigation bar is used instead of the floating one, and Send is repeated under the message field so the remote can reach it.
 
 * **Remote saving of statistics and activity status settings (all versions).** A change sent to a remote device now goes encrypted like remote administration, as the device could reject it otherwise.

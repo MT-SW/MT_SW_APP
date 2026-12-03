@@ -100,6 +100,10 @@ class RadioBridgeServer(
 
     override val bluetoothClients: StateFlow<List<BleShareClient>> = bleClientsState
 
+    private val bleAdvertisingState = MutableStateFlow<Boolean?>(null)
+    override val bluetoothAdvertising: StateFlow<Boolean?> = bleAdvertisingState
+    private var bleName = ""
+
     /** Where a server listens; a change of this moves the server, a change of anything else does not. */
     private data class Listen(val port: Int, val lanAccess: Boolean)
 
@@ -205,7 +209,10 @@ class RadioBridgeServer(
             val router = routerFor(wanted.key.address)
             synchronized(lock) { router.config = wanted.value }
         }
-        if (current?.address == wanted?.key?.address) return
+        val name = wanted?.value?.bluetoothName?.trim().orEmpty().ifEmpty { RadioBridgeConfig.DEFAULT_BLUETOOTH_NAME }
+        if (current?.address == wanted?.key?.address && (current == null || name == bleName)) return
+        bleName = name
+        bleAdvertisingState.value = null
         if (current != null) {
             ble.stop()
             synchronized(lock) {
@@ -221,13 +228,19 @@ class RadioBridgeServer(
             bleSlot = wanted.key
             bleHandshakeAsked = false
         }
-        val started = ble.start(bleListener)
+        val started = ble.start(name, bleListener)
+        if (!started) bleAdvertisingState.value = false
         Logger.i { "Multiplexer: Bluetooth sharing of device ${wanted.key.id}, started: $started" }
         if (!started) synchronized(lock) { bleSlot = null }
     }
 
     private val bleListener =
         object : BlePeripheralListener {
+            override fun onAdvertising(ok: Boolean) {
+                Logger.i { "Multiplexer: advertising works: $ok" }
+                bleAdvertisingState.value = ok
+            }
+
             override fun onCentral(id: String) {
                 val added =
                     synchronized(lock) {

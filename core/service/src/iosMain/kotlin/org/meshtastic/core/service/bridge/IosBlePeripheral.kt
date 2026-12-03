@@ -64,6 +64,7 @@ class IosBlePeripheral : BlePeripheral {
     override val supported: Boolean = true
 
     private var manager: CBPeripheralManager? = null
+    private var advertisedName = ""
     private var listener: BlePeripheralListener? = null
     private var fromNum: CBMutableCharacteristic? = null
     private val centrals = HashMap<String, CBCentral>()
@@ -77,11 +78,13 @@ class IosBlePeripheral : BlePeripheral {
                 if (peripheral.state == CBManagerStatePoweredOn) {
                     publish(peripheral)
                 } else {
+                    listener?.onAdvertising(false)
                     Logger.i { "Multiplexer: Bluetooth is not ready, state ${peripheral.state}" }
                 }
             }
 
             override fun peripheralManagerDidStartAdvertising(peripheral: CBPeripheralManager, error: NSError?) {
+                listener?.onAdvertising(error == null)
                 if (error != null) Logger.w { "Multiplexer: advertising failed: ${error.localizedDescription}" }
             }
 
@@ -134,9 +137,10 @@ class IosBlePeripheral : BlePeripheral {
             }
         }
 
-    override fun start(listener: BlePeripheralListener): Boolean {
+    override fun start(name: String, listener: BlePeripheralListener): Boolean {
         dispatch_async(dispatch_get_main_queue()) {
             this.listener = listener
+            advertisedName = name
             val running = manager
             if (running == null) {
                 // The service is published when the manager reports that Bluetooth is on.
@@ -196,7 +200,7 @@ class IosBlePeripheral : BlePeripheral {
         peripheral.startAdvertising(
             mapOf<Any?, Any?>(
                 CBAdvertisementDataServiceUUIDsKey to listOf(uuid),
-                CBAdvertisementDataLocalNameKey to "MT_SW",
+                CBAdvertisementDataLocalNameKey to advertisedName,
             ),
         )
         Logger.i { "Multiplexer: the Bluetooth service is published" }

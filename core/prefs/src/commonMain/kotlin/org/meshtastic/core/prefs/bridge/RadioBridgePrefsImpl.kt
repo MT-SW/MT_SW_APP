@@ -78,6 +78,7 @@ class RadioBridgePrefsImpl(private val dataStore: UiDataStore, dispatchers: Coro
                             "maxClients" to JsonPrimitive(c.maxClients),
                             "configMaxAge" to JsonPrimitive(c.configMaxAgeMinutes),
                             "ble" to JsonPrimitive(c.bluetooth),
+                            "bleName" to JsonPrimitive(c.bluetoothName),
                         ),
                     )
                 },
@@ -109,6 +110,7 @@ class RadioBridgePrefsImpl(private val dataStore: UiDataStore, dispatchers: Coro
                                 configMaxAgeMinutes =
                                 o["configMaxAge"]?.jsonPrimitive?.int ?: defaults.configMaxAgeMinutes,
                                 bluetooth = o["ble"]?.jsonPrimitive?.boolean ?: defaults.bluetooth,
+                                bluetoothName = o["bleName"]?.jsonPrimitive?.content ?: defaults.bluetoothName,
                             )
                     }
                     .toMap()

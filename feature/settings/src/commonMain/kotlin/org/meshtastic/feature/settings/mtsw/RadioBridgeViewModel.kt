@@ -62,6 +62,8 @@ class RadioBridgeViewModel(
     val bluetoothSupported: Boolean = bridge.bluetoothSupported
     val bluetoothClients: StateFlow<List<BleShareClient>> = bridge.bluetoothClients
 
+    val bluetoothAdvertising: StateFlow<Boolean?> = bridge.bluetoothAdvertising
+
     fun setBluetoothClientAllowed(id: String, allowed: Boolean) = bridge.setBluetoothClientAllowed(id, allowed)
 
     /** Turns sharing over Bluetooth on or off; only one device can be shared this way, so the others go off. */

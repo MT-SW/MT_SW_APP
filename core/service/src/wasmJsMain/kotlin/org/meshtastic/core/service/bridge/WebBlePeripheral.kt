@@ -26,7 +26,7 @@ import dev.zacsweers.metro.SingleIn
 class WebBlePeripheral : BlePeripheral {
     override val supported: Boolean = false
 
-    override fun start(listener: BlePeripheralListener): Boolean = false
+    override fun start(name: String, listener: BlePeripheralListener): Boolean = false
 
     override fun stop() = Unit
 

@@ -37,19 +37,21 @@ class DesktopBlePeripheral : BlePeripheral {
     override val supported: Boolean = helperResource() != null
 
     @Synchronized
-    override fun start(listener: BlePeripheralListener): Boolean = runCatching {
+    override fun start(name: String, listener: BlePeripheralListener): Boolean = runCatching {
         stop()
         val resource = checkNotNull(helperResource()) { "no helper for this system" }
         val file = File.createTempFile("mtsw-ble", ".exe").apply { deleteOnExit() }
         resource.openStream().use { from -> file.outputStream().use { from.copyTo(it) } }
         check(file.setExecutable(true)) { "the helper cannot be made executable" }
-        val started = ProcessBuilder(file.absolutePath).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+        val started = ProcessBuilder(file.absolutePath, name).redirectError(ProcessBuilder.Redirect.DISCARD).start()
         process = started
         input = started.outputStream.bufferedWriter()
         thread(isDaemon = true, name = "mtsw-ble") {
             runCatching { started.inputStream.bufferedReader().forEachLine { handle(it, listener) } }
                 .onFailure { Logger.d { "Multiplexer: reading from the helper ended: ${it.message}" } }
             Logger.i { "Multiplexer: the Bluetooth helper ended" }
+            // Not after a stop or a restart asked by the app.
+            if (process === started) listener.onAdvertising(false)
         }
     }
         .onFailure { Logger.w(it) { "Multiplexer: Bluetooth sharing could not start: ${it.message}" } }
@@ -91,7 +93,14 @@ class DesktopBlePeripheral : BlePeripheral {
 
             "gone" -> listener.onGone(first)
 
-            "log" -> Logger.i { "Multiplexer helper: $first $second" }
+            "log" -> {
+                Logger.i { "Multiplexer helper: $first $second" }
+                when (first) {
+                    "published" -> listener.onAdvertising(true)
+                    "RegisterAdvertisement" -> listener.onAdvertising(second == "ok")
+                    "failed", "state" -> listener.onAdvertising(false)
+                }
+            }
         }
     }
 

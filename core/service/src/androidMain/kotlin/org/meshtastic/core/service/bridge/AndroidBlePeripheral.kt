@@ -58,12 +58,17 @@ class AndroidBlePeripheral(private val context: Context) : BlePeripheral {
 
     private val advertiseCallback =
         object : AdvertiseCallback() {
+            override fun onStartSuccess(settingsInEffect: AdvertiseSettings?) {
+                listener?.onAdvertising(true)
+            }
+
             override fun onStartFailure(errorCode: Int) {
+                listener?.onAdvertising(false)
                 Logger.w { "Multiplexer: advertising failed, code $errorCode" }
             }
         }
 
-    override fun start(listener: BlePeripheralListener): Boolean = runCatching {
+    override fun start(name: String, listener: BlePeripheralListener): Boolean = runCatching {
         val bluetooth = checkNotNull(manager) { "no Bluetooth" }
         val advertiser = checkNotNull(bluetooth.adapter?.bluetoothLeAdvertiser) { "off or cannot advertise" }
         this.listener = listener

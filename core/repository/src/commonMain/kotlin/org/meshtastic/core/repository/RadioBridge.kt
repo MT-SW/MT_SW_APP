@@ -46,6 +46,8 @@ data class RadioBridgeConfig(
     val configMaxAgeMinutes: Int = 0,
     /** On: the device is also shared over Bluetooth LE. Only one device at a time can be shared this way. */
     val bluetooth: Boolean = false,
+    /** The name shown to those who search over Bluetooth; empty means [DEFAULT_BLUETOOTH_NAME]. */
+    val bluetoothName: String = "",
 ) {
     /** The port to listen on for the saved radio [slotId]: the chosen one, or the default of that radio. */
     fun portFor(slotId: Int): Int = if (port in MIN_PORT..MAX_PORT) port else defaultPort(slotId)
@@ -55,6 +57,8 @@ data class RadioBridgeConfig(
         private const val RADIO_PORT = 4403
 
         const val MIN_PORT = 1024
+        const val DEFAULT_BLUETOOTH_NAME = "MT_SW"
+        const val MAX_BLUETOOTH_NAME = 20
         const val MAX_PORT = 65535
         const val DEFAULT_MAX_CLIENTS = 4
         val MAX_CLIENTS_CHOICES = listOf(1, 2, 4, 8)
@@ -93,6 +97,10 @@ interface RadioBridgeMonitor {
 
     val bluetoothClients: StateFlow<List<BleShareClient>>
         get() = MutableStateFlow(emptyList())
+
+    /** Whether others can find the shared device now: null while it is starting, false when it failed. */
+    val bluetoothAdvertising: StateFlow<Boolean?>
+        get() = MutableStateFlow(null)
 
     /** Lets the Bluetooth client [id] use the shared device, or takes that back. */
     fun setBluetoothClientAllowed(id: String, allowed: Boolean) = Unit
