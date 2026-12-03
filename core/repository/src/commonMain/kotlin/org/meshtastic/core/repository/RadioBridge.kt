@@ -17,6 +17,7 @@
 package org.meshtastic.core.repository
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import okio.ByteString
 
@@ -43,6 +44,8 @@ data class RadioBridgeConfig(
      * without asking the radio again, in minutes. 0 = until the app connects to the radio again.
      */
     val configMaxAgeMinutes: Int = 0,
+    /** On: the device is also shared over Bluetooth LE. Only one device at a time can be shared this way. */
+    val bluetooth: Boolean = false,
 ) {
     /** The port to listen on for the saved radio [slotId]: the chosen one, or the default of that radio. */
     fun portFor(slotId: Int): Int = if (port in MIN_PORT..MAX_PORT) port else defaultPort(slotId)
@@ -71,6 +74,9 @@ interface RadioBridgePrefs {
     fun setConfig(slotId: Int, config: RadioBridgeConfig)
 }
 
+/** A program or phone connected over Bluetooth. It gets and sends nothing until [allowed]. */
+data class BleShareClient(val id: String, val slotId: Int, val allowed: Boolean)
+
 /** Runs the bridge while the mesh service runs; it hands the frames of the radios on to the connected clients. */
 interface RadioBridgeMonitor {
     fun start(scope: CoroutineScope)
@@ -80,4 +86,14 @@ interface RadioBridgeMonitor {
 
     /** Asks the device at [address] for its configuration again, so the copy handed to clients is renewed. */
     fun refreshConfiguration(address: String) = Unit
+
+    /** Whether this platform can share a device over Bluetooth. */
+    val bluetoothSupported: Boolean
+        get() = false
+
+    val bluetoothClients: StateFlow<List<BleShareClient>>
+        get() = MutableStateFlow(emptyList())
+
+    /** Lets the Bluetooth client [id] use the shared device, or takes that back. */
+    fun setBluetoothClientAllowed(id: String, allowed: Boolean) = Unit
 }

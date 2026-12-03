@@ -138,6 +138,9 @@ expect val isDesktopPlatform: Boolean
  */
 @Composable expect fun rememberBluetoothPermissionState(): PermissionUiState
 
+/** The permission to let others find and connect to this device over Bluetooth. */
+@Composable expect fun rememberBluetoothAdvertisePermissionState(): PermissionUiState
+
 /**
  * Returns the reactive [PermissionUiState] for the POST_NOTIFICATIONS permission. Always [PermissionStatus.GRANTED] on
  * API levels / platforms that don't gate notifications behind a runtime permission.

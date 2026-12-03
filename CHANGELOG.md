@@ -205,6 +205,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (Android, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić. iPhone/iPad i komputer: na razie tylko sieć.
 - **Google TV:** na telewizorze używany jest zwykły pasek nawigacji zamiast pływającego, a przycisk wysyłania jest powtórzony pod polem wiadomości, żeby dało się go wybrać pilotem.
 
 * **Zdalny zapis ustawień statystyk i statusu aktywności (wszystkie wersje).** Zmiana wysyłana do zdalnego urządzenia idzie teraz zaszyfrowana jak zdalne zarządzanie, bo inną drogą urządzenie mogło ją odrzucać.
@@ -1221,6 +1222,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (Android, one device at a time). Every new client has to be allowed. iPhone/iPad and desktop: network only for now.
 - **Google TV:** on a TV the ordinary navigation bar is used instead of the floating one, and Send is repeated under the message field so the remote can reach it.
 
 * **Remote saving of statistics and activity status settings (all versions).** A change sent to a remote device now goes encrypted like remote administration, as the device could reject it otherwise.

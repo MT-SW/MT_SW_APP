@@ -4331,11 +4331,11 @@
     <string name="radio_chooser_settings">Wybór urządzenia w górnym pasku</string>
     <string name="radio_count_show">Pokazuj</string>
     <string name="radio_count_hide">Ukrywaj</string>
-    <string name="radio_bridge_title">Mostek TCP urządzeń</string>
-    <string name="radio_bridge_enabled">Włącz mostek</string>
+    <string name="radio_bridge_title">Multiplexer TCP/BT</string>
+    <string name="radio_bridge_enabled">Udostępniaj przez sieć (TCP)</string>
     <string name="radio_bridge_no_radio">Najpierw zapisz urządzenie w oknie „Połącz”.</string>
     <string name="radio_bridge_device_number">Urządzenie %1$d</string>
-    <string name="radio_bridge_address">Adres mostka: %1$s, port %2$d</string>
+    <string name="radio_bridge_address">Adres TCP: %1$s, port %2$d</string>
     <string name="radio_bridge_port">Port</string>
     <string name="radio_bridge_port_summary">0 oznacza port domyślny tego urządzenia (%1$d)</string>
     <string name="radio_bridge_lan">Dostęp z sieci lokalnej (domyślnie tylko to urządzenie)</string>
@@ -4344,8 +4344,8 @@
     <string name="radio_bridge_block_admin">Blokuj zdalne administrowanie</string>
     <string name="radio_bridge_block_messages">Blokuj wysyłanie wiadomości</string>
     <string name="console_title">Konsola</string>
-    <string name="console_info_body">Konsola: proste polecenia do urządzeń, połączeń i mostka. Wpisz polecenie i stuknij Wyślij (albo naciśnij Enter). W trakcie pisania pod polem pojawiają się podpowiedzi; dotknięcie uzupełnia polecenie lub argument. Przyciski „Wcześniejsze” i „Następne” przywołują wcześniej wpisane linie.\n\nPolecenia:\npomoc – lista poleceń albo opis jednego (pomoc &lt;polecenie&gt;)\nwyczyść – czyści ekran\nurządzenia – zapisane urządzenia, ich numery i stan\nurządzenie &lt;numer&gt; – przełącza wyświetlanie na to urządzenie (nic nie jest rozłączane)\nrozłącz [numer] – rozłącza pokazywane urządzenie albo to o podanym numerze (zostaje zapisane i wyłączone, także w tle, dopóki go nie połączysz w zakładce „Połącz”)\nusuń &lt;numer&gt; – usuwa urządzenie z listy zapisanych\nstan – połączenie, liczba węzłów i mostek TCP\nwęzły [tekst] – szuka węzłów po nazwie, skrócie albo numerze\nmost [włącz|wyłącz] – pokazuje, włącza albo wyłącza mostek TCP wybranego urządzenia\npozycja &lt;szerokość&gt; &lt;długość&gt; [wysokość] – ustawia stałą pozycję połączonego urządzenia (np. pozycja 50.87 20.63 260)\ninfo – połączone urządzenie i liczba węzłów\nwyślij [kanał &lt;0-7&gt;] [do &lt;węzeł&gt;] &lt;tekst&gt; – wysyła wiadomość (węzeł podajesz jako !id, numer albo skrót)\nrestart potwierdź, zamknij potwierdź, fabryczne potwierdź – restartuje, wyłącza albo przywraca ustawienia fabryczne połączonego urządzenia\nreset-węzłów potwierdź [zachowaj] – czyści listę węzłów (zachowaj = zostawia ulubione)\nusuń-węzeł &lt;węzeł&gt; – usuwa węzeł z listy\nulubiony &lt;węzeł&gt; [włącz|wyłącz], ignorowany &lt;węzeł&gt; [włącz|wyłącz] – oznacza węzeł jako ulubiony albo ignorowany\ntrasa &lt;węzeł&gt;, pozycja-węzła &lt;węzeł&gt;, telemetria &lt;węzeł&gt; [rodzaj] – prosi węzeł o trasę, pozycję albo telemetrię\nwłaściciel &lt;długa nazwa&gt;[; &lt;krótka&gt;] – ustawia nazwę urządzenia\nczas – ustawia czas urządzenia\ndzwonek [tekst] – odtwarza albo ustawia dzwonek\ngotowe &lt;tekst|tekst|…&gt; – ustawia gotowe wiadomości\ngpio czytaj &lt;maska&gt; | gpio zapisz &lt;maska&gt; &lt;wartość&gt; – czyta albo zapisuje piny GPIO\nustaw &lt;nazwa&gt; &lt;wartość&gt; […], pobierz [nazwa] – zmienia albo pokazuje ustawienia urządzenia nazwane jak w poleceniach Meshtastic (np. ustaw lora.region EU_868, pobierz lora)\neksport – wypisuje wszystkie ustawienia i kanały jako polecenia do ponownego wpisania\nkanały, kanał-ustaw &lt;0-7&gt; &lt;nazwa|psk|wysyłanie|odbiór|włączony&gt; &lt;wartość&gt; – pokazuje albo zmienia kanały\nham &lt;znak&gt; [długa nazwa] – włącza tryb krótkofalarski\npołącz &lt;adres&gt; – zapisuje urządzenie sieciowe i łączy je w tle\nwiadomości [ile] [węzeł] – ostatnie wiadomości\nzasięg &lt;węzeł&gt;, bateria [węzeł], blisko [ile] – sygnał, bateria i najbliższe węzły\npętla &lt;sekundy&gt; &lt;polecenie&gt; – powtarza polecenie (pętla stop kończy)\nszukaj &lt;tekst&gt; – szuka w wiadomościach\npowiadom &lt;węzeł&gt; [włącz|wyłącz] – włącza albo wyłącza powiadomienia od węzła\n\nPolecenia można pisać bez polskich liter. Łączenie urządzenia robisz w zakładce „Połącz”.</string>
-    <string name="console_summary">Polecenia do urządzenia, połączeń i mostka</string>
+    <string name="console_info_body">Konsola: proste polecenia do urządzeń, połączeń i Multiplexera. Wpisz polecenie i stuknij Wyślij (albo naciśnij Enter). W trakcie pisania pod polem pojawiają się podpowiedzi; dotknięcie uzupełnia polecenie lub argument. Przyciski „Wcześniejsze” i „Następne” przywołują wcześniej wpisane linie.\n\nPolecenia:\npomoc – lista poleceń albo opis jednego (pomoc &lt;polecenie&gt;)\nwyczyść – czyści ekran\nurządzenia – zapisane urządzenia, ich numery i stan\nurządzenie &lt;numer&gt; – przełącza wyświetlanie na to urządzenie (nic nie jest rozłączane)\nrozłącz [numer] – rozłącza pokazywane urządzenie albo to o podanym numerze (zostaje zapisane i wyłączone, także w tle, dopóki go nie połączysz w zakładce „Połącz”)\nusuń &lt;numer&gt; – usuwa urządzenie z listy zapisanych\nstan – połączenie, liczba węzłów i Multiplexer\nwęzły [tekst] – szuka węzłów po nazwie, skrócie albo numerze\nmost [włącz|wyłącz] – pokazuje, włącza albo wyłącza Multiplexer (sieć) wybranego urządzenia\npozycja &lt;szerokość&gt; &lt;długość&gt; [wysokość] – ustawia stałą pozycję połączonego urządzenia (np. pozycja 50.87 20.63 260)\ninfo – połączone urządzenie i liczba węzłów\nwyślij [kanał &lt;0-7&gt;] [do &lt;węzeł&gt;] &lt;tekst&gt; – wysyła wiadomość (węzeł podajesz jako !id, numer albo skrót)\nrestart potwierdź, zamknij potwierdź, fabryczne potwierdź – restartuje, wyłącza albo przywraca ustawienia fabryczne połączonego urządzenia\nreset-węzłów potwierdź [zachowaj] – czyści listę węzłów (zachowaj = zostawia ulubione)\nusuń-węzeł &lt;węzeł&gt; – usuwa węzeł z listy\nulubiony &lt;węzeł&gt; [włącz|wyłącz], ignorowany &lt;węzeł&gt; [włącz|wyłącz] – oznacza węzeł jako ulubiony albo ignorowany\ntrasa &lt;węzeł&gt;, pozycja-węzła &lt;węzeł&gt;, telemetria &lt;węzeł&gt; [rodzaj] – prosi węzeł o trasę, pozycję albo telemetrię\nwłaściciel &lt;długa nazwa&gt;[; &lt;krótka&gt;] – ustawia nazwę urządzenia\nczas – ustawia czas urządzenia\ndzwonek [tekst] – odtwarza albo ustawia dzwonek\ngotowe &lt;tekst|tekst|…&gt; – ustawia gotowe wiadomości\ngpio czytaj &lt;maska&gt; | gpio zapisz &lt;maska&gt; &lt;wartość&gt; – czyta albo zapisuje piny GPIO\nustaw &lt;nazwa&gt; &lt;wartość&gt; […], pobierz [nazwa] – zmienia albo pokazuje ustawienia urządzenia nazwane jak w poleceniach Meshtastic (np. ustaw lora.region EU_868, pobierz lora)\neksport – wypisuje wszystkie ustawienia i kanały jako polecenia do ponownego wpisania\nkanały, kanał-ustaw &lt;0-7&gt; &lt;nazwa|psk|wysyłanie|odbiór|włączony&gt; &lt;wartość&gt; – pokazuje albo zmienia kanały\nham &lt;znak&gt; [długa nazwa] – włącza tryb krótkofalarski\npołącz &lt;adres&gt; – zapisuje urządzenie sieciowe i łączy je w tle\nwiadomości [ile] [węzeł] – ostatnie wiadomości\nzasięg &lt;węzeł&gt;, bateria [węzeł], blisko [ile] – sygnał, bateria i najbliższe węzły\npętla &lt;sekundy&gt; &lt;polecenie&gt; – powtarza polecenie (pętla stop kończy)\nszukaj &lt;tekst&gt; – szuka w wiadomościach\npowiadom &lt;węzeł&gt; [włącz|wyłącz] – włącza albo wyłącza powiadomienia od węzła\n\nPolecenia można pisać bez polskich liter. Łączenie urządzenia robisz w zakładce „Połącz”.</string>
+    <string name="console_summary">Polecenia do urządzenia, połączeń i Multiplexera</string>
     <string name="console_intro">Wpisz polecenie i naciśnij Enter. Polecenie „pomoc” pokazuje wszystkie.</string>
     <string name="console_input">Polecenie</string>
     <string name="console_send">Wykonaj</string>
@@ -4372,13 +4372,13 @@
     <string name="console_cmd_remove_summary">Usuwa urządzenie z listy zapisanych</string>
     <string name="console_cmd_remove_usage">usuń &lt;numer&gt;</string>
     <string name="console_cmd_status_name">stan</string>
-    <string name="console_cmd_status_summary">Pokazuje stan połączenia, węzłów i mostka</string>
+    <string name="console_cmd_status_summary">Pokazuje stan połączenia, węzłów i Multiplexera</string>
     <string name="console_cmd_status_usage">stan</string>
     <string name="console_cmd_nodes_name">węzły</string>
     <string name="console_cmd_nodes_summary">Wyszukuje węzły po nazwie albo numerze</string>
     <string name="console_cmd_nodes_usage">węzły [tekst]</string>
     <string name="console_cmd_bridge_name">most</string>
-    <string name="console_cmd_bridge_summary">Pokazuje, włącza albo wyłącza mostek TCP wybranego urządzenia</string>
+    <string name="console_cmd_bridge_summary">Pokazuje, włącza albo wyłącza Multiplexer wybranego urządzenia</string>
     <string name="console_cmd_bridge_usage">most [włącz|wyłącz]</string>
     <string name="console_cmd_position_name">pozycja</string>
     <string name="console_cmd_position_summary">Ustawia stałą pozycję połączonego urządzenia</string>
@@ -4405,12 +4405,12 @@
     <string name="console_out_status_connection">Połączenie: %1$s</string>
     <string name="console_out_status_radio">Urządzenie: %1$s</string>
     <string name="console_out_status_nodes">Węzły: %1$d (online: %2$d)</string>
-    <string name="console_out_status_bridge">Mostek TCP: %1$s</string>
+    <string name="console_out_status_bridge">Multiplexer: %1$s</string>
     <string name="console_out_bridge_on">włączony, port %1$d</string>
     <string name="console_out_bridge_off">wyłączony</string>
     <string name="console_out_bridge_none">Najpierw zapisz urządzenie w oknie „Połącz”.</string>
-    <string name="console_out_bridge_unselected">Wybierz urządzenie na górnym pasku, aby zobaczyć jego mostek.</string>
-    <string name="console_out_bridge_changed">Mostek TCP: %1$s.</string>
+    <string name="console_out_bridge_unselected">Wybierz urządzenie na górnym pasku, aby zobaczyć jego Multiplexer.</string>
+    <string name="console_out_bridge_changed">Multiplexer: %1$s.</string>
     <string name="console_out_nodes_none">Brak pasujących węzłów.</string>
     <string name="console_out_nodes_more">…i jeszcze %1$d.</string>
     <string name="console_out_node_online">w sieci</string>
@@ -4419,8 +4419,8 @@
     <string name="radio_background_on">Włączone (każde zapisane urządzenie zbiera pakiety do swojej bazy)</string>
     <string name="radio_background_off">Wyłączone</string>
     <string name="connection_center_title">Centrum połączeń</string>
-    <string name="connection_center_summary">Wiele urządzeń, wybór w górnym pasku, mostek TCP i konsola</string>
-    <string name="connection_center_intro">Wszystko o kilku urządzeniach w jednym miejscu: lista urządzeń w górnym pasku, zbieranie w tle z pozostałych urządzeń, mostek TCP do dzielenia urządzenia z innymi programami i konsola z poleceniami.</string>
+    <string name="connection_center_summary">Wiele urządzeń, wybór w górnym pasku, Multiplexer i konsola</string>
+    <string name="connection_center_intro">Wszystko o kilku urządzeniach w jednym miejscu: lista urządzeń w górnym pasku, zbieranie w tle z pozostałych urządzeń, Multiplexer do dzielenia urządzenia z innymi programami i konsola z poleceniami.</string>
     <string name="radio_slot_background">Połączone w tle</string>
     <string name="radio_slot_empty">Puste miejsce na urządzenie. Wybierz urządzenie z listy poniżej, a zostanie zapisane tutaj.</string>
     <string name="radio_slot_position">Urządzenie %1$d z %2$d</string>
@@ -4975,4 +4975,8 @@
     <string name="label_print_wifi">Wi-Fi</string>
     <string name="move_down">Przesuń w dół</string>
     <string name="move_up">Przesuń w górę</string>
+    <string name="radio_bridge_bluetooth">Udostępniaj przez Bluetooth (jedno urządzenie naraz)</string>
+    <string name="radio_bridge_bluetooth_client">Zezwól klientowi Bluetooth …%1$s</string>
+    <string name="radio_bridge_summary">Udostępnia urządzenie innym przez sieć lub Bluetooth</string>
+    <string name="radio_bridge_info">Multiplexer pozwala innym programom i telefonom korzystać z Twojego urządzenia przez tę aplikację. Przez sieć łączą się z pokazanym adresem i portem. Przez Bluetooth znajdują ten telefon tak jak urządzenie. Każdego nowego klienta Bluetooth trzeba najpierw tutaj zatwierdzić. Udostępnianie przez Bluetooth działa na Androidzie.</string>
 </resources>

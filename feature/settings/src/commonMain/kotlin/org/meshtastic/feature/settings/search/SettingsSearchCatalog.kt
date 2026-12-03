@@ -297,6 +297,7 @@ object SettingsSearchCatalog {
             Res.string.console_title to SettingsRoute.Console,
             Res.string.console_summary to SettingsRoute.Console,
             Res.string.radio_bridge_enabled to SettingsRoute.ConnectionCenter,
+            Res.string.radio_bridge_bluetooth to SettingsRoute.ConnectionCenter,
             Res.string.radio_bridge_port to SettingsRoute.ConnectionCenter,
             Res.string.radio_bridge_lan to SettingsRoute.ConnectionCenter,
             Res.string.radio_bridge_max_clients to SettingsRoute.ConnectionCenter,

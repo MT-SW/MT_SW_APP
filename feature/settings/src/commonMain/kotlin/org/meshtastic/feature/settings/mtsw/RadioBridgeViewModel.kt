@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import org.meshtastic.core.repository.BleShareClient
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.repository.RadioBridgeMonitor
@@ -57,6 +58,19 @@ class RadioBridgeViewModel(
     private val bridge: RadioBridgeMonitor,
 ) : ViewModel() {
     private var savedSlots: List<RadioSlot> = emptyList()
+
+    val bluetoothSupported: Boolean = bridge.bluetoothSupported
+    val bluetoothClients: StateFlow<List<BleShareClient>> = bridge.bluetoothClients
+
+    fun setBluetoothClientAllowed(id: String, allowed: Boolean) = bridge.setBluetoothClientAllowed(id, allowed)
+
+    /** Turns sharing over Bluetooth on or off; only one device can be shared this way, so the others go off. */
+    fun toggleBluetooth(slotId: Int) {
+        val on = devices.value.firstOrNull { it.slotId == slotId }?.config?.bluetooth != true
+        devices.value
+            .filter { it.slotId == slotId || (on && it.config.bluetooth) }
+            .forEach { device -> update(device.slotId) { it.copy(bluetooth = on && device.slotId == slotId) } }
+    }
 
     val devices: StateFlow<List<RadioBridgeDevice>> =
         combine(slotsPrefs.slots, bridgePrefs.configs, background.connectedAddresses, background.badges) {

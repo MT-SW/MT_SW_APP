@@ -18,6 +18,12 @@
 
 package org.meshtastic.feature.settings.mtsw
 
+import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
+import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.resources.radio_bridge_summary
+import org.meshtastic.core.resources.radio_bridge_info
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -90,7 +96,24 @@ fun ConnectionCenterScreen(settingsViewModel: SettingsViewModel, onBack: () -> U
             ExpressiveSection(title = stringResource(Res.string.radio_chooser_settings)) {
                 RadioChooserSettings(options = options, onChange = settingsViewModel::setUiOption)
             }
-            ExpressiveSection(title = stringResource(Res.string.radio_bridge_title)) { RadioBridgeSettings() }
+            ExpressiveSection(title = stringResource(Res.string.radio_bridge_title)) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(Res.string.radio_bridge_summary),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    InfoButton(
+                        Res.string.radio_bridge_title,
+                        Res.string.radio_bridge_info,
+                        tint = MaterialTheme.colorScheme.StatusYellow,
+                    )
+                }
+                RadioBridgeSettings()
+            }
             ExpressiveSection(title = stringResource(Res.string.device_compare_title)) { DeviceCompareEntry() }
             ExpressiveSection(title = stringResource(Res.string.console_title)) {
                 ListItem(

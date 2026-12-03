@@ -996,8 +996,8 @@
     <string name="connected_sleeping">Connected to radio, but it is sleeping</string>
     <string name="connecting">Connecting</string>
     <!-- CONNECTION -->
-    <string name="connection_center_intro">Everything about several devices in one place: the device list in the top bar, background collection from the other devices, the TCP bridge for sharing a device with other programs and the console with commands.</string>
-    <string name="connection_center_summary">Several devices, the top bar chooser, the TCP bridge and the console</string>
+    <string name="connection_center_intro">Everything about several devices in one place: the device list in the top bar, background collection from the other devices, the Multiplexer for sharing a device with other programs and the console with commands.</string>
+    <string name="connection_center_summary">Several devices, the top bar chooser, the Multiplexer and the console</string>
     <string name="connection_center_title">Connection center</string>
     <string name="connection_failed">Connection failed</string>
     <string name="connection_failure_bluetooth_or_location_unavailable">Bluetooth or location services are off.</string>
@@ -1045,7 +1045,7 @@
     <string name="console_cmd_battery_summary">Shows the battery of a node (of the connected device without a name)</string>
     <string name="console_cmd_battery_usage">battery [node]</string>
     <string name="console_cmd_bridge_name">bridge</string>
-    <string name="console_cmd_bridge_summary">Shows, turns on or turns off the TCP bridge of the chosen device</string>
+    <string name="console_cmd_bridge_summary">Shows, turns on or turns off the Multiplexer of the chosen device</string>
     <string name="console_cmd_bridge_usage">bridge [on|off]</string>
     <string name="console_cmd_canned_name">canned</string>
     <string name="console_cmd_canned_summary">Sets the canned messages of the device (separated by |)</string>
@@ -1164,12 +1164,12 @@
     <string name="console_cmd_traceroute_name">traceroute</string>
     <string name="console_cmd_traceroute_summary">Traces the route to a node</string>
     <string name="console_cmd_traceroute_usage">traceroute &lt;node&gt;</string>
-    <string name="console_info_body">Console: simple commands for the devices, the connections and the bridge. Type a command and tap Send (or press Enter). While you type, hints appear under the field; a tap completes the command or its argument. The buttons "Earlier" and "Next" bring back lines typed before.\n\nCommands:\nhelp – the list of commands, or the description of one (help &lt;command&gt;)\nclear – clears the screen\ndevices – the saved devices, their numbers and their state\ndevice &lt;number&gt; – switches what the app shows to that device (nothing is disconnected)\ndisconnect [number] – disconnects the shown device or the one with the given number (it stays saved and stays off, also in the background, until you connect it on the Connect tab)\nremove &lt;number&gt; – removes a device from the saved list\nstatus – the connection, the number of nodes and the TCP bridge\nnodes [text] – finds nodes by name, short name or number\nbridge [on|off] – shows, turns on or turns off the TCP bridge of the chosen device\nposition &lt;latitude&gt; &lt;longitude&gt; [altitude] – sets a fixed position on the connected device (e.g. position 50.87 20.63 260)\ninfo – the connected device and the number of nodes\nsend [channel &lt;0-7&gt;] [to &lt;node&gt;] &lt;text&gt; – sends a message (a node is given as !id, number or short name)\nreboot confirm, shutdown confirm, factory-reset confirm – restart, turn off or restore the factory settings of the connected device\nreset-nodes confirm [keep] – clears the list of nodes (keep = keeps the favourites)\nremove-node &lt;node&gt; – removes a node from the list\nfavorite &lt;node&gt; [on|off], ignored &lt;node&gt; [on|off] – marks a node as a favourite or ignored\ntraceroute &lt;node&gt;, request-position &lt;node&gt;, telemetry &lt;node&gt; [type] – ask a node for the route, the position or telemetry\nowner &lt;long name&gt;[; &lt;short&gt;] – sets the name of the device\ntime – sets the time of the device\nringtone [text] – plays or sets the ringtone\ncanned &lt;text|text|…&gt; – sets the canned messages\ngpio read &lt;mask&gt; | gpio write &lt;mask&gt; &lt;value&gt; – reads or writes the GPIO pins\nset &lt;name&gt; &lt;value&gt; […], get [name] – changes or shows settings of the device named like in the Meshtastic command line (e.g. set lora.region EU_868, get lora)\nexport – prints all settings and channels as commands to type again\nchannels, channel-set &lt;0-7&gt; &lt;name|psk|uplink|downlink|enabled&gt; &lt;value&gt; – shows or changes channels\nham &lt;call sign&gt; [long name] – turns on the licensed mode\nconnect &lt;address&gt; – saves a network device and connects it in the background\nmessages [count] [node] – the last messages\nsignal &lt;node&gt;, battery [node], nearby [count] – the signal, the battery and the nearest nodes\nloop &lt;seconds&gt; &lt;command&gt; – repeats a command (loop stop ends it)\nsearch &lt;text&gt; – searches the messages\nnotify &lt;node&gt; [on|off] – turns the notifications of a node on or off\n\nThe commands can be typed without Polish letters. Connecting a device is done on the Connect tab.</string>
+    <string name="console_info_body">Console: simple commands for the devices, the connections and the bridge. Type a command and tap Send (or press Enter). While you type, hints appear under the field; a tap completes the command or its argument. The buttons "Earlier" and "Next" bring back lines typed before.\n\nCommands:\nhelp – the list of commands, or the description of one (help &lt;command&gt;)\nclear – clears the screen\ndevices – the saved devices, their numbers and their state\ndevice &lt;number&gt; – switches what the app shows to that device (nothing is disconnected)\ndisconnect [number] – disconnects the shown device or the one with the given number (it stays saved and stays off, also in the background, until you connect it on the Connect tab)\nremove &lt;number&gt; – removes a device from the saved list\nstatus – the connection, the number of nodes and the Multiplexer\nnodes [text] – finds nodes by name, short name or number\nbridge [on|off] – shows, turns on or turns off the TCP bridge of the chosen device\nposition &lt;latitude&gt; &lt;longitude&gt; [altitude] – sets a fixed position on the connected device (e.g. position 50.87 20.63 260)\ninfo – the connected device and the number of nodes\nsend [channel &lt;0-7&gt;] [to &lt;node&gt;] &lt;text&gt; – sends a message (a node is given as !id, number or short name)\nreboot confirm, shutdown confirm, factory-reset confirm – restart, turn off or restore the factory settings of the connected device\nreset-nodes confirm [keep] – clears the list of nodes (keep = keeps the favourites)\nremove-node &lt;node&gt; – removes a node from the list\nfavorite &lt;node&gt; [on|off], ignored &lt;node&gt; [on|off] – marks a node as a favourite or ignored\ntraceroute &lt;node&gt;, request-position &lt;node&gt;, telemetry &lt;node&gt; [type] – ask a node for the route, the position or telemetry\nowner &lt;long name&gt;[; &lt;short&gt;] – sets the name of the device\ntime – sets the time of the device\nringtone [text] – plays or sets the ringtone\ncanned &lt;text|text|…&gt; – sets the canned messages\ngpio read &lt;mask&gt; | gpio write &lt;mask&gt; &lt;value&gt; – reads or writes the GPIO pins\nset &lt;name&gt; &lt;value&gt; […], get [name] – changes or shows settings of the device named like in the Meshtastic command line (e.g. set lora.region EU_868, get lora)\nexport – prints all settings and channels as commands to type again\nchannels, channel-set &lt;0-7&gt; &lt;name|psk|uplink|downlink|enabled&gt; &lt;value&gt; – shows or changes channels\nham &lt;call sign&gt; [long name] – turns on the licensed mode\nconnect &lt;address&gt; – saves a network device and connects it in the background\nmessages [count] [node] – the last messages\nsignal &lt;node&gt;, battery [node], nearby [count] – the signal, the battery and the nearest nodes\nloop &lt;seconds&gt; &lt;command&gt; – repeats a command (loop stop ends it)\nsearch &lt;text&gt; – searches the messages\nnotify &lt;node&gt; [on|off] – turns the notifications of a node on or off\n\nThe commands can be typed without Polish letters. Connecting a device is done on the Connect tab.</string>
     <string name="console_input">Command</string>
     <string name="console_intro">Type a command and press Enter. The "help" command shows all of them.</string>
     <string name="console_next">Next</string>
     <string name="console_out_battery_line">%1$s: battery %2$s%, %3$s V</string>
-    <string name="console_out_bridge_changed">TCP bridge: %1$s.</string>
+    <string name="console_out_bridge_changed">Multiplexer: %1$s.</string>
     <string name="console_out_bridge_none">Save a device in the Connect window first.</string>
     <string name="console_out_bridge_off">off</string>
     <string name="console_out_bridge_on">on, port %1$d</string>
@@ -1218,7 +1218,7 @@
     <string name="console_out_state_connecting">connecting</string>
     <string name="console_out_state_disconnected">disconnected</string>
     <string name="console_out_state_sleep">asleep</string>
-    <string name="console_out_status_bridge">TCP bridge: %1$s</string>
+    <string name="console_out_status_bridge">Multiplexer: %1$s</string>
     <string name="console_out_status_bridge_none">not available (no saved device)</string>
     <string name="console_out_status_bridge_unselected">not available (choose a device in the top bar)</string>
     <string name="console_out_status_connection">Connection: %1$s</string>
@@ -3601,15 +3601,18 @@
     <string name="radio_background">Background collection from the other devices</string>
     <string name="radio_background_off">Off</string>
     <string name="radio_background_on">On (every saved device keeps collecting packets in its own database)</string>
-    <string name="radio_bridge_address">Bridge address: %1$s, port %2$d</string>
+    <string name="radio_bridge_address">TCP address: %1$s, port %2$d</string>
     <string name="radio_bridge_block_admin">Block remote administration</string>
     <string name="radio_bridge_block_messages">Block sending messages</string>
+    <string name="radio_bridge_bluetooth">Share over Bluetooth (one device at a time)</string>
+    <string name="radio_bridge_bluetooth_client">Allow Bluetooth client …%1$s</string>
     <string name="radio_bridge_config_age">Keep the copy of the configuration for</string>
     <string name="radio_bridge_config_age_connection">Until the next connection</string>
     <string name="radio_bridge_config_age_hours">%1$d h</string>
     <string name="radio_bridge_config_age_minutes">%1$d min</string>
     <string name="radio_bridge_device_number">Device %1$d</string>
-    <string name="radio_bridge_enabled">Turn on the bridge</string>
+    <string name="radio_bridge_enabled">Share over the network (TCP)</string>
+    <string name="radio_bridge_info">Multiplexer lets other programs and phones use your device through this app. Over the network they connect to the shown address and port. Over Bluetooth they find this phone like a device. Every new Bluetooth client has to be allowed here first. Bluetooth sharing works on Android.</string>
     <string name="radio_bridge_lan">Access from the local network (default: this device only)</string>
     <string name="radio_bridge_max_clients">Most connected programs</string>
     <string name="radio_bridge_no_radio">Save a device in the Connect window first.</string>
@@ -3617,7 +3620,8 @@
     <string name="radio_bridge_port_summary">0 means the default port of this device (%1$d)</string>
     <string name="radio_bridge_read_only">Read only (nothing reaches the device)</string>
     <string name="radio_bridge_refresh_now">Renew the copy now</string>
-    <string name="radio_bridge_title">TCP bridge of the devices</string>
+    <string name="radio_bridge_summary">Shares the device with others over the network or Bluetooth</string>
+    <string name="radio_bridge_title">Multiplexer TCP/BT</string>
     <string name="radio_chooser_connect">Connect</string>
     <string name="radio_chooser_count">Connected devices: %1$d</string>
     <string name="radio_chooser_disconnect">Disconnect</string>

@@ -149,6 +149,9 @@ actual fun rememberOpenAppSettings(): () -> Unit = { Logger.w { "App settings no
 /** JVM — Desktop does not gate Bluetooth behind a runtime permission. */
 @Composable actual fun rememberBluetoothPermissionState(): PermissionUiState = grantedPermissionUiState()
 
+@Composable
+actual fun rememberBluetoothAdvertisePermissionState(): PermissionUiState = grantedPermissionUiState()
+
 /** JVM — Desktop does not gate notifications behind a runtime permission. */
 @Composable actual fun rememberNotificationPermissionState(): PermissionUiState = grantedPermissionUiState()
 

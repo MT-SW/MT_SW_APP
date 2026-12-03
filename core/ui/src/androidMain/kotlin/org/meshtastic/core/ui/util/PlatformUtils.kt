@@ -447,6 +447,16 @@ actual fun rememberBluetoothPermissionState(): PermissionUiState {
 }
 
 @Composable
+actual fun rememberBluetoothAdvertisePermissionState(): PermissionUiState {
+    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) return rememberGrantedPermissionState()
+    return rememberRuntimePermissionState(
+        permissions =
+        arrayOf(android.Manifest.permission.BLUETOOTH_ADVERTISE, android.Manifest.permission.BLUETOOTH_CONNECT),
+        requireAll = true,
+    )
+}
+
+@Composable
 actual fun rememberNotificationPermissionState(): PermissionUiState {
     if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
         // Pre-Android 13, no runtime notification permission required.

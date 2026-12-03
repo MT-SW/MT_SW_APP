@@ -59,6 +59,11 @@ import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Share
 import org.meshtastic.core.ui.icon.Udp
 import org.meshtastic.core.ui.icon.Visibility
+import org.meshtastic.core.resources.radio_bridge_bluetooth
+import org.meshtastic.core.resources.radio_bridge_bluetooth_client
+import org.meshtastic.core.ui.icon.Bluetooth
+import org.meshtastic.core.ui.icon.BluetoothConnected
+import org.meshtastic.core.ui.util.rememberBluetoothAdvertisePermissionState
 import org.meshtastic.proto.User
 
 /**
@@ -73,10 +78,32 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
         Text(stringResource(Res.string.radio_bridge_no_radio))
         return
     }
+    val clients by viewModel.bluetoothClients.collectAsStateWithLifecycle()
+    val permission = rememberBluetoothAdvertisePermissionState()
     devices.forEach { device ->
         RadioBridgeDeviceSettings(device, onRefresh = { viewModel.refreshConfiguration(device.slotId) }) { change ->
             viewModel.update(device.slotId, change)
         }
+        if (viewModel.bluetoothSupported) {
+            SwitchListItem(
+                text = stringResource(Res.string.radio_bridge_bluetooth),
+                leadingIcon = MeshtasticIcons.Bluetooth,
+                checked = device.config.bluetooth,
+                onClick = {
+                    if (!permission.isGranted) permission.request() else viewModel.toggleBluetooth(device.slotId)
+                },
+            )
+        }
+        clients
+            .filter { it.slotId == device.slotId }
+            .forEach { client ->
+                SwitchListItem(
+                    text = stringResource(Res.string.radio_bridge_bluetooth_client, client.id.takeLast(CLIENT_TAIL)),
+                    leadingIcon = MeshtasticIcons.BluetoothConnected,
+                    checked = client.allowed,
+                    onClick = { viewModel.setBluetoothClientAllowed(client.id, !client.allowed) },
+                )
+            }
     }
 }
 
@@ -103,7 +130,8 @@ private fun RadioBridgeDeviceSettings(
         checked = config.enabled,
         onClick = { update { it.copy(enabled = !it.enabled) } },
     )
-    if (!config.enabled) return
+    // The limits below also apply to Bluetooth sharing.
+    if (!config.enabled && !config.bluetooth) return
     val port = config.portFor(slotId)
     Text(stringResource(Res.string.radio_bridge_address, if (config.lanAccess) "0.0.0.0" else "127.0.0.1", port))
     EditTextPreference(
@@ -173,5 +201,6 @@ private fun RadioBridgeDeviceSettings(
     )
 }
 
+private const val CLIENT_TAIL = 5
 private const val MINUTES_IN_HOUR = 60
 private const val MINUTES_IN_HOUR_LESS = 59

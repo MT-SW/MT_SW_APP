@@ -35,12 +35,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.network.transport.StreamFrameCodec
+import org.meshtastic.core.repository.BleShareClient
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.repository.RadioBridgeMonitor
 import org.meshtastic.core.repository.RadioBridgePrefs
@@ -71,6 +74,7 @@ class RadioBridgeServer(
     private val slotsPrefs: RadioSlotsPrefs,
     private val bridgePrefs: RadioBridgePrefs,
     private val dispatchers: CoroutineDispatchers,
+    private val ble: BlePeripheral,
 ) : RadioBridgeMonitor {
     private val lock = SynchronizedObject()
     private val instances = LinkedHashMap<Int, Instance>()
@@ -84,6 +88,17 @@ class RadioBridgeServer(
         synchronized(lock) { routers.getOrPut(address) { BridgeRouter() } }
 
     private var nextClientId = 1
+
+    // The one device shared over Bluetooth and its centrals; guarded by [lock].
+    private var bleSlot: RadioSlot? = null
+    private val bleSessions = LinkedHashMap<String, BleShareSession>()
+    private var bleHandshakeAsked = false
+    private val bleClientsState = MutableStateFlow<List<BleShareClient>>(emptyList())
+
+    override val bluetoothSupported: Boolean
+        get() = ble.supported
+
+    override val bluetoothClients: StateFlow<List<BleShareClient>> = bleClientsState
 
     /** Where a server listens; a change of this moves the server, a change of anything else does not. */
     private data class Listen(val port: Int, val lanAccess: Boolean)
@@ -108,7 +123,10 @@ class RadioBridgeServer(
             combine(slotsPrefs.slots, bridgePrefs.configs) { slots, all ->
                 slots.associateWith { slot -> all[slot.id] ?: RadioBridgeConfig() }
             }
-                .collect { desired -> reconcile(scope, desired) }
+                .collect { desired ->
+                    reconcile(scope, desired)
+                    reconcileBle(desired)
+                }
         }
     }
 
@@ -153,6 +171,8 @@ class RadioBridgeServer(
 
     override fun onDeviceFrame(address: String, payload: ByteString) {
         val bytes = payload.toByteArray()
+        // The device shared over Bluetooth has one path for all its clients, so the router sees a frame only once.
+        if (deliverShared(address, bytes)) return
         val instance = synchronized(lock) { instances.values.firstOrNull { it.slot.address == address } }
         if (instance == null || !instance.serving) {
             // Nobody listens yet: only keep the configuration for later.
@@ -175,6 +195,167 @@ class RadioBridgeServer(
         if (!channel.trySend(frame(out.payload)).isSuccess) {
             Logger.w { "Radio bridge: client ${out.clientId} is too slow, closing it" }
             channel.close()
+        }
+    }
+
+    private fun reconcileBle(desired: Map<RadioSlot, RadioBridgeConfig>) {
+        val wanted = desired.entries.firstOrNull { it.value.bluetooth }
+        val current = synchronized(lock) { bleSlot }
+        if (wanted != null) {
+            val router = routerFor(wanted.key.address)
+            synchronized(lock) { router.config = wanted.value }
+        }
+        if (current?.address == wanted?.key?.address) return
+        if (current != null) {
+            ble.stop()
+            synchronized(lock) {
+                bleSessions.values.forEach { routers[current.address]?.onClientGone(it.clientId) }
+                bleSessions.clear()
+                bleSlot = null
+            }
+            publishBleClients()
+            Logger.i { "Multiplexer: Bluetooth sharing stopped" }
+        }
+        if (wanted == null) return
+        synchronized(lock) {
+            bleSlot = wanted.key
+            bleHandshakeAsked = false
+        }
+        val started = ble.start(bleListener)
+        Logger.i { "Multiplexer: Bluetooth sharing of device ${wanted.key.id}, started: $started" }
+        if (!started) synchronized(lock) { bleSlot = null }
+    }
+
+    private val bleListener =
+        object : BlePeripheralListener {
+            override fun onCentral(id: String) {
+                val added =
+                    synchronized(lock) {
+                        val slot = bleSlot ?: return
+                        val max = routers[slot.address]?.config?.maxClients?.coerceAtLeast(1) ?: 1
+                        val fits = id !in bleSessions && bleSessions.size < max
+                        if (fits) bleSessions[id] = BleShareSession(nextClientId++)
+                        fits
+                    }
+                if (added) {
+                    Logger.i { "Multiplexer: a Bluetooth client appeared, waiting for approval" }
+                    publishBleClients()
+                }
+            }
+
+            override fun onRead(id: String): ByteArray =
+                synchronized(lock) { bleSessions[id]?.takeIf { it.allowed }?.poll() ?: ByteArray(0) }
+
+            override fun onWrite(id: String, value: ByteArray) {
+                onCentral(id)
+                onBleFrame(id, value)
+            }
+
+            override fun onGone(id: String) {
+                synchronized(lock) {
+                    val session = bleSessions.remove(id) ?: return
+                    bleSlot?.let { routers[it.address]?.onClientGone(session.clientId) }
+                }
+                Logger.i { "Multiplexer: a Bluetooth client left" }
+                publishBleClients()
+            }
+        }
+
+    private fun onBleFrame(id: String, value: ByteArray) {
+        var toRadio: ByteArray? = null
+        var ask = false
+        val slot = synchronized(lock) { bleSlot } ?: return
+        val router = routerFor(slot.address)
+        synchronized(lock) {
+            val session = bleSessions[id] ?: return
+            if (!session.allowed) {
+                if (runCatching { ToRadio.ADAPTER.decode(value).want_config_id }.getOrNull() != null) {
+                    session.held = value
+                }
+                return
+            }
+            router.expireIfOlderThan(router.config.configMaxAgeMinutes * MINUTE_MS, router.monotonicNowMs())
+            val result = router.onClientFrame(session.clientId, value)
+            result.replies.forEach { offerBle(it) }
+            toRadio = result.toRadio
+            if (result.close) session.clear()
+            if (router.waitingWithoutHandshake && !bleHandshakeAsked) {
+                bleHandshakeAsked = true
+                ask = true
+            }
+        }
+        if (ask) askConfiguration(slot.address)
+        toRadio?.let { toDeviceAt(slot.address, it) }
+        notifyBle(id)
+    }
+
+    /**
+     * Gives a frame of the device shared over Bluetooth to all its clients (Bluetooth and TCP). False when [address]
+     * is not that device.
+     */
+    private fun deliverShared(address: String, bytes: ByteArray): Boolean {
+        if (synchronized(lock) { bleSlot?.address != address }) return false
+        val router = routerFor(address)
+        val touched = LinkedHashSet<String>()
+        val tcpOuts = ArrayList<BridgeOut>()
+        val tcp =
+            synchronized(lock) {
+                val server = instances.values.firstOrNull { it.slot.address == address && it.serving }
+                val bleIds = bleSessions.values.filter { it.allowed }.map { it.clientId }.toSet()
+                for (out in router.onFromRadio(bytes, bleIds + server?.clients?.keys.orEmpty())) {
+                    val id = offerBle(out)
+                    if (id != null) touched.add(id) else tcpOuts.add(out)
+                }
+                if (router.hasConfiguration) {
+                    bleHandshakeAsked = false
+                    server?.handshakeAsked = false
+                }
+                server
+            }
+        if (tcp != null) tcpOuts.forEach { send(tcp, it) }
+        touched.forEach(::notifyBle)
+        return true
+    }
+
+    /** Queues [out] when it is for a Bluetooth client and returns that client; call only while holding [lock]. */
+    private fun offerBle(out: BridgeOut): String? {
+        val entry = bleSessions.entries.firstOrNull { it.value.clientId == out.clientId } ?: return null
+        if (!entry.value.offer(out.payload)) {
+            Logger.w { "Multiplexer: a Bluetooth client is too slow, its queue is dropped" }
+            entry.value.clear()
+        }
+        return entry.key
+    }
+
+    private fun notifyBle(id: String) {
+        val number = synchronized(lock) { bleSessions[id]?.number } ?: return
+        ble.notify(id, number)
+    }
+
+    override fun setBluetoothClientAllowed(id: String, allowed: Boolean) {
+        val held =
+            synchronized(lock) {
+                val session = bleSessions[id] ?: return
+                session.allowed = allowed
+                if (!allowed) session.clear()
+                session.held.takeIf { allowed }?.also { session.held = null }
+            }
+        Logger.i { "Multiplexer: a Bluetooth client was ${if (allowed) "allowed" else "blocked"}" }
+        publishBleClients()
+        held?.let { onBleFrame(id, it) }
+    }
+
+    private fun publishBleClients() {
+        bleClientsState.value =
+            synchronized(lock) {
+                val slotId = bleSlot?.id
+                if (slotId == null) emptyList() else bleSessions.map { BleShareClient(it.key, slotId, it.value.allowed) }
+            }
+    }
+
+    private fun toDeviceAt(address: String, bytes: ByteArray) {
+        if (!pool.send(address, bytes)) {
+            Logger.d { "Multiplexer: the device is not connected, a frame of a client was not sent" }
         }
     }
 
