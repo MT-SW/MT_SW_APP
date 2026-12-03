@@ -249,7 +249,10 @@ class MainActivity : AppCompatActivity() {
                                 }
                             } else {
                                 val introViewModel = metroViewModel<IntroViewModel>()
-                                AppIntroductionScreen(onDone = { model.onAppIntroCompleted() }, viewModel = introViewModel)
+                                AppIntroductionScreen(
+                                    onDone = { model.onAppIntroCompleted() },
+                                    viewModel = introViewModel,
+                                )
                             }
                         }
                     }

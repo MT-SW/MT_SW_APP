@@ -44,7 +44,12 @@ class HostMetricsCardDeleteTest {
         var deletes = 0
         setContent {
             MaterialTheme {
-                HostMetricsCard(telemetryGroup = listOf(telemetry), isSelected = false, onClick = {}, onDelete = { deletes++ })
+                HostMetricsCard(
+                    telemetryGroup = listOf(telemetry),
+                    isSelected = false,
+                    onClick = {},
+                    onDelete = { deletes++ },
+                )
             }
         }
 

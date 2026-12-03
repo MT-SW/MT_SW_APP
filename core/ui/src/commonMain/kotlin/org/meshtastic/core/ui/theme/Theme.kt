@@ -427,8 +427,7 @@ fun AppTheme(
                 LocalColorSaturation provides saturation,
                 LocalUiOptions provides uiOptions,
             ) {
-                val shown: @Composable () -> Unit =
-                    if (monochrome) ({ GrayscaleLayer(content) }) else content
+                val shown: @Composable () -> Unit = if (monochrome) ({ GrayscaleLayer(content) }) else content
                 if (LocalTvMode.current) {
                     CompositionLocalProvider(LocalRippleThemeConfiguration provides TvRippleTheme, content = shown)
                 } else {

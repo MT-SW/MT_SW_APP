@@ -38,7 +38,6 @@ import org.meshtastic.core.model.FirmwareUpdateNotice
 import org.meshtastic.core.model.MeshBeaconOffer
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
-import org.meshtastic.core.repository.Notification as MeshNotification
 import org.meshtastic.core.repository.notificationId
 import org.meshtastic.core.testing.FakeLiveUpdatePrefs
 import org.meshtastic.core.testing.FakeLocaleUnitsProvider
@@ -59,6 +58,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.meshtastic.core.repository.Notification as MeshNotification
 
 /** Every notification that is not a conversation: its channel, tray slot, tap target and alerting flags. */
 @RunWith(AndroidJUnit4::class)

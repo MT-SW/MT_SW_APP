@@ -223,23 +223,23 @@ fun MeshtasticSearchBar(
             trailingActions()
         }
     } else {
-    // MT_SW: the look the person chose for the search (plain, with depth, see-through or glass).
-    val searchLook = rememberUiOptions().element(UiOptions.GROUP_SEARCH)
-    val searchFade =
-        if (searchLook.look == ElementLook.TRANSPARENT || searchLook.look == ElementLook.GLASS) {
-            (1f - searchLook.strength / SEARCH_PERCENT).coerceIn(SEARCH_MIN_ALPHA, 1f)
-        } else {
-            1f
-        }
-    SearchBar(
-        state = searchBarState,
-        inputField = { inputField(inputFieldTag) },
-        modifier = barModifier.elementLook(UiOptions.GROUP_SEARCH, SearchBarDefaults.inputFieldShape),
-        colors =
-        SearchBarDefaults.colors(
-            containerColor = SearchBarDefaults.colors().containerColor.copy(alpha = searchFade),
-        ),
-    )
+        // MT_SW: the look the person chose for the search (plain, with depth, see-through or glass).
+        val searchLook = rememberUiOptions().element(UiOptions.GROUP_SEARCH)
+        val searchFade =
+            if (searchLook.look == ElementLook.TRANSPARENT || searchLook.look == ElementLook.GLASS) {
+                (1f - searchLook.strength / SEARCH_PERCENT).coerceIn(SEARCH_MIN_ALPHA, 1f)
+            } else {
+                1f
+            }
+        SearchBar(
+            state = searchBarState,
+            inputField = { inputField(inputFieldTag) },
+            modifier = barModifier.elementLook(UiOptions.GROUP_SEARCH, SearchBarDefaults.inputFieldShape),
+            colors =
+            SearchBarDefaults.colors(
+                containerColor = SearchBarDefaults.colors().containerColor.copy(alpha = searchFade),
+            ),
+        )
     }
 
     val expandedTag = inputFieldTag + SEARCH_BAR_EXPANDED_TAG_SUFFIX
