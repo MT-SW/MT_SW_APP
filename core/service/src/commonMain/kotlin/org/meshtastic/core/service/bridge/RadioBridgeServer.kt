@@ -92,6 +92,9 @@ class RadioBridgeServer(
     // The one device shared over Bluetooth and its centrals; guarded by [lock].
     private var bleSlot: RadioSlot? = null
     private val bleSessions = LinkedHashMap<String, BleShareSession>()
+
+    // Clients allowed since the app started: one that gave up while waiting and comes back is not asked again.
+    private val bleAllowed = HashSet<String>()
     private var bleHandshakeAsked = false
     private val bleClientsState = MutableStateFlow<List<BleShareClient>>(emptyList())
 
@@ -247,11 +250,12 @@ class RadioBridgeServer(
                         val slot = bleSlot ?: return
                         val max = routers[slot.address]?.config?.maxClients?.coerceAtLeast(1) ?: 1
                         val fits = id !in bleSessions && bleSessions.size < max
-                        if (fits) bleSessions[id] = BleShareSession(nextClientId++)
+                        if (fits) bleSessions[id] = BleShareSession(nextClientId++).also { it.allowed = id in bleAllowed }
                         fits
                     }
                 if (added) {
-                    Logger.i { "Multiplexer: a Bluetooth client appeared, waiting for approval" }
+                    val known = synchronized(lock) { id in bleAllowed }
+                    Logger.i { "Multiplexer: a Bluetooth client appeared, allowed before: $known" }
                     publishBleClients()
                 }
             }
@@ -268,8 +272,11 @@ class RadioBridgeServer(
                 synchronized(lock) {
                     val session = bleSessions.remove(id) ?: return
                     bleSlot?.let { routers[it.address]?.onClientGone(session.clientId) }
+                    Logger.i {
+                        "Multiplexer: a Bluetooth client left, allowed=${session.allowed} " +
+                            "frames queued=${session.number} taken=${session.taken}"
+                    }
                 }
-                Logger.i { "Multiplexer: a Bluetooth client left" }
                 publishBleClients()
             }
         }
@@ -290,6 +297,9 @@ class RadioBridgeServer(
             router.expireIfOlderThan(router.config.configMaxAgeMinutes * MINUTE_MS, router.monotonicNowMs())
             val result = router.onClientFrame(session.clientId, value)
             result.replies.forEach { offerBle(it) }
+            if (result.replies.isNotEmpty()) {
+                Logger.i { "Multiplexer: configuration queued for a client: ${result.replies.size} frames" }
+            }
             toRadio = result.toRadio
             if (result.close) session.clear()
             if (router.waitingWithoutHandshake && !bleHandshakeAsked) {
@@ -350,6 +360,7 @@ class RadioBridgeServer(
             synchronized(lock) {
                 val session = bleSessions[id] ?: return
                 session.allowed = allowed
+                if (allowed) bleAllowed.add(id) else bleAllowed.remove(id)
                 if (!allowed) session.clear()
                 session.held.takeIf { allowed }?.also { session.held = null }
             }

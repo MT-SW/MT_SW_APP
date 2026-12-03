@@ -34,7 +34,11 @@ class BleShareSession(val clientId: Int) {
         return true
     }
 
-    fun poll(): ByteArray = queue.removeFirstOrNull() ?: ByteArray(0)
+    /** How many frames the central has taken. */
+    var taken = 0
+        private set
+
+    fun poll(): ByteArray = queue.removeFirstOrNull()?.also { taken++ } ?: ByteArray(0)
 
     fun clear() = queue.clear()
 

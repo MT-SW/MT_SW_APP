@@ -109,6 +109,16 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
                 },
             )
         }
+        clients
+            .filter { it.slotId == device.slotId }
+            .forEach { client ->
+                SwitchListItem(
+                    text = stringResource(Res.string.radio_bridge_bluetooth_client, client.id.takeLast(CLIENT_TAIL)),
+                    leadingIcon = MeshtasticIcons.BluetoothConnected,
+                    checked = client.allowed,
+                    onClick = { viewModel.setBluetoothClientAllowed(client.id, !client.allowed) },
+                )
+            }
         if (viewModel.bluetoothSupported && device.config.bluetooth) {
             Text(
                 text =
@@ -137,16 +147,6 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
                 viewModel.update(device.slotId, change)
             }
         }
-        clients
-            .filter { it.slotId == device.slotId }
-            .forEach { client ->
-                SwitchListItem(
-                    text = stringResource(Res.string.radio_bridge_bluetooth_client, client.id.takeLast(CLIENT_TAIL)),
-                    leadingIcon = MeshtasticIcons.BluetoothConnected,
-                    checked = client.allowed,
-                    onClick = { viewModel.setBluetoothClientAllowed(client.id, !client.allowed) },
-                )
-            }
     }
 }
 
