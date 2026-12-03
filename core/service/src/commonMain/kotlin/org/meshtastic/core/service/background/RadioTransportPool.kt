@@ -29,6 +29,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -38,6 +39,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -166,8 +168,14 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
                     val listener = synchronized(lock) { entry.background.takeIf { entry.foreground == null } }
                     listener?.onConnect()
                 } catch (e: CancellationException) {
-                    attempt.cancel(e)
-                    throw e
+                    if (!currentCoroutineContext().isActive) {
+                        attempt.cancel(e)
+                        throw e
+                    }
+                    // The transport cancelled its own attempt: that is a failure, or the entry would wait forever.
+                    Logger.w(e) { "Pooled connection: the attempt was cancelled by the transport" }
+                    attempt.completeExceptionally(IllegalStateException("Connection attempt cancelled", e))
+                    drop(entry, e)
                 } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                     Logger.w(e) { "Pooled connection failed to open" }
                     attempt.completeExceptionally(e)

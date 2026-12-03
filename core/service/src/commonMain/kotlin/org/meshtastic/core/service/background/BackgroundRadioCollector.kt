@@ -270,7 +270,11 @@ class BackgroundRadioCollector(
         val link = BackgroundRadioLink { bytes -> bridge.onDeviceFrame(address, bytes.toByteString()) }
         link.attach { bytes -> pool.sendFromBackground(address, bytes) }
         pool.awaitReopenGap(address)
-        pool.attachBackground(address, link)
+        if (!pool.attachBackground(address, link)) {
+            // No transport could be made (for example Bluetooth is not ready): try again after the usual pause.
+            Logger.w { "Background collection: no connection could be prepared for ${anonymize(address)}, will retry" }
+            return
+        }
         try {
             supervisorScope {
                 val writer = launch { writeLogs(address, link) }
