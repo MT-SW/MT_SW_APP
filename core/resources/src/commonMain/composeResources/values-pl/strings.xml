@@ -4978,5 +4978,5 @@
     <string name="radio_bridge_bluetooth">Udostępniaj przez Bluetooth (jedno urządzenie naraz)</string>
     <string name="radio_bridge_bluetooth_client">Zezwól klientowi Bluetooth …%1$s</string>
     <string name="radio_bridge_summary">Udostępnia urządzenie innym przez sieć lub Bluetooth</string>
-    <string name="radio_bridge_info">Multiplexer pozwala innym programom i telefonom korzystać z Twojego urządzenia przez tę aplikację. Przez sieć łączą się z pokazanym adresem i portem. Przez Bluetooth znajdują ten telefon tak jak urządzenie. Każdego nowego klienta Bluetooth trzeba najpierw tutaj zatwierdzić. Udostępnianie przez Bluetooth działa na Androidzie.</string>
+    <string name="radio_bridge_info">Multiplexer pozwala innym programom i telefonom korzystać z Twojego urządzenia przez tę aplikację. Przez sieć łączą się z pokazanym adresem i portem. Przez Bluetooth znajdują ten telefon tak jak urządzenie. Każdego nowego klienta Bluetooth trzeba najpierw tutaj zatwierdzić. Udostępnianie przez Bluetooth działa na Androidzie i iPhonie/iPadzie. Na iPhonie nowy klient najłatwiej się połączy, gdy aplikacja jest na wierzchu.</string>
 </resources>

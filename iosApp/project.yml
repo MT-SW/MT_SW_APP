@@ -102,6 +102,7 @@ targets:
           - _meshtastic._tcp
         UIBackgroundModes:
           - bluetooth-central
+          - bluetooth-peripheral
           - location
           - audio
         NSBluetoothAlwaysUsageDescription: "MT_SW łączy się przez Bluetooth z radiem LoRa (mesh)."

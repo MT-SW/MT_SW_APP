@@ -3612,7 +3612,7 @@
     <string name="radio_bridge_config_age_minutes">%1$d min</string>
     <string name="radio_bridge_device_number">Device %1$d</string>
     <string name="radio_bridge_enabled">Share over the network (TCP)</string>
-    <string name="radio_bridge_info">Multiplexer lets other programs and phones use your device through this app. Over the network they connect to the shown address and port. Over Bluetooth they find this phone like a device. Every new Bluetooth client has to be allowed here first. Bluetooth sharing works on Android.</string>
+    <string name="radio_bridge_info">Multiplexer lets other programs and phones use your device through this app. Over the network they connect to the shown address and port. Over Bluetooth they find this phone like a device. Every new Bluetooth client has to be allowed here first. Bluetooth sharing works on Android and iPhone/iPad. On an iPhone a new client connects most easily while the app is in front.</string>
     <string name="radio_bridge_lan">Access from the local network (default: this device only)</string>
     <string name="radio_bridge_max_clients">Most connected programs</string>
     <string name="radio_bridge_no_radio">Save a device in the Connect window first.</string>
