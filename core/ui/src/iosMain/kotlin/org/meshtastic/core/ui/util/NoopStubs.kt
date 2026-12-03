@@ -42,8 +42,7 @@ actual val bleScanRequiresLocationServices: Boolean = false
 
 @Composable actual fun rememberBluetoothPermissionState(): PermissionUiState = grantedPermissionUiState()
 
-@Composable
-actual fun rememberBluetoothAdvertisePermissionState(): PermissionUiState = grantedPermissionUiState()
+@Composable actual fun rememberBluetoothAdvertisePermissionState(): PermissionUiState = grantedPermissionUiState()
 
 @Composable actual fun rememberLocalNetworkPermissionState(): PermissionUiState = grantedPermissionUiState()
 

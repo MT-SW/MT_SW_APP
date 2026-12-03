@@ -117,8 +117,9 @@ private val sharedUiViewModel: UIViewModel by lazy {
 }
 
 /**
- * Called from the iPhone app at every launch, also when the system starts it in the background (a saved Bluetooth device
- * came back) and no screen is ever drawn: the radio service must run then too. Starting it again later does nothing.
+ * Called from the iPhone app at every launch, also when the system starts it in the background (a saved Bluetooth
+ * device came back) and no screen is ever drawn: the radio service must run then too. Starting it again later does
+ * nothing.
  */
 fun handleIosLaunch() {
     Logger.i { "App launched: starting the radio service" }

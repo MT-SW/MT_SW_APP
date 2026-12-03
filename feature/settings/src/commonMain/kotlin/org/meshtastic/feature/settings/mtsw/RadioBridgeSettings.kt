@@ -24,7 +24,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -253,8 +253,8 @@ private fun RadioBridgeLimits(
 }
 
 /**
- * A text field with the look of the message field. It keeps its own text while typing: the saved value comes back
- * later than the next key, and writing it into the field moved the cursor.
+ * A text field with the look of the message field. It keeps its own text while typing: the saved value comes back later
+ * than the next key, and writing it into the field moved the cursor.
  */
 @Composable
 private fun BridgeTextField(
@@ -268,7 +268,7 @@ private fun BridgeTextField(
 ) {
     var text by remember(key) { mutableStateOf(saved) }
     var focused by remember { mutableStateOf(false) }
-    LaunchedEffect(saved) { if (!focused) text = saved }
+    SideEffect(saved) { if (!focused) text = saved }
     OutlinedTextField(
         value = text,
         onValueChange = { new ->
@@ -286,8 +286,7 @@ private fun BridgeTextField(
         singleLine = true,
         shape = InputFieldShape,
         colors = inputFieldColors(),
-        keyboardOptions =
-        KeyboardOptions(keyboardType = if (digitsOnly) KeyboardType.Number else KeyboardType.Text),
+        keyboardOptions = KeyboardOptions(keyboardType = if (digitsOnly) KeyboardType.Number else KeyboardType.Text),
     )
 }
 

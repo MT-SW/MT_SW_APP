@@ -88,8 +88,9 @@ class DesktopBlePeripheral : BlePeripheral {
 
             "read" -> send("value $first ${listener.onRead(second).toHexString()}")
 
-            "write" -> runCatching { listener.onWrite(first, second.hexToByteArray()) }
-                .onFailure { Logger.w { "Multiplexer: a damaged write from the helper" } }
+            "write" ->
+                runCatching { listener.onWrite(first, second.hexToByteArray()) }
+                    .onFailure { Logger.w { "Multiplexer: a damaged write from the helper" } }
 
             "gone" -> listener.onGone(first)
 
@@ -97,8 +98,12 @@ class DesktopBlePeripheral : BlePeripheral {
                 Logger.i { "Multiplexer helper: $first $second" }
                 when (first) {
                     "published" -> listener.onAdvertising(true)
+
                     "RegisterAdvertisement" -> listener.onAdvertising(second == "ok")
-                    "failed", "state" -> listener.onAdvertising(false)
+
+                    "failed",
+                    "state",
+                    -> listener.onAdvertising(false)
                 }
             }
         }

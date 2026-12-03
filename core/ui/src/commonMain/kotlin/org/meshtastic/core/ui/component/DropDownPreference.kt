@@ -49,8 +49,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import kotlin.enums.enumEntries
-import kotlin.jvm.JvmName
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.schemaLabelRes
@@ -59,6 +57,8 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.verticalDpadMovesFocus
+import kotlin.enums.enumEntries
+import kotlin.jvm.JvmName
 
 // Reified so the entries come from enumEntries, which every target has; reading them off an instance takes JVM
 // reflection, which Kotlin/Wasm and Kotlin/Native lack.
@@ -208,7 +208,7 @@ fun <T> DropDownPreference(
                     .verticalDpadMovesFocus(LocalTvMode.current, LocalFocusManager.current)
                     .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
                 readOnly = true,
-                value = currentItem?.label?.let { if (likeInput) "$title: $it" else it } ?: "",
+                value = currentItem?.label?.let { if (likeInput) "$title: $it" else it }.orEmpty(),
                 onValueChange = {},
                 leadingIcon =
                 currentItem?.icon?.let { { Icon(imageVector = it, contentDescription = null) } }

@@ -159,8 +159,7 @@ actual fun rememberLocationPermissionState(): PermissionUiState =
 
 @Composable actual fun rememberBluetoothPermissionState(): PermissionUiState = grantedPermissionUiState()
 
-@Composable
-actual fun rememberBluetoothAdvertisePermissionState(): PermissionUiState = grantedPermissionUiState()
+@Composable actual fun rememberBluetoothAdvertisePermissionState(): PermissionUiState = grantedPermissionUiState()
 
 /** Without the Notifications API (iOS Safari outside a home-screen app) nothing can be shown, so nothing is asked. */
 @Composable

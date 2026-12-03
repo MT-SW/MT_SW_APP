@@ -250,7 +250,9 @@ class RadioBridgeServer(
                         val slot = bleSlot ?: return
                         val max = routers[slot.address]?.config?.maxClients?.coerceAtLeast(1) ?: 1
                         val fits = id !in bleSessions && bleSessions.size < max
-                        if (fits) bleSessions[id] = BleShareSession(nextClientId++).also { it.allowed = id in bleAllowed }
+                        if (fits) {
+                            bleSessions[id] = BleShareSession(nextClientId++).also { it.allowed = id in bleAllowed }
+                        }
                         fits
                     }
                 if (added) {
@@ -289,6 +291,7 @@ class RadioBridgeServer(
             }
         }
 
+    @Suppress("ReturnCount") // Three early exits: no shared device, unknown client, client not allowed yet.
     private fun onBleFrame(id: String, value: ByteArray) {
         var toRadio: ByteArray? = null
         var ask = false
@@ -321,8 +324,8 @@ class RadioBridgeServer(
     }
 
     /**
-     * Gives a frame of the device shared over Bluetooth to all its clients (Bluetooth and TCP). False when [address]
-     * is not that device.
+     * Gives a frame of the device shared over Bluetooth to all its clients (Bluetooth and TCP). False when [address] is
+     * not that device.
      */
     private fun deliverShared(address: String, bytes: ByteArray): Boolean {
         if (synchronized(lock) { bleSlot?.address != address }) return false
@@ -381,7 +384,11 @@ class RadioBridgeServer(
         bleClientsState.value =
             synchronized(lock) {
                 val slotId = bleSlot?.id
-                if (slotId == null) emptyList() else bleSessions.map { BleShareClient(it.key, slotId, it.value.allowed) }
+                if (slotId == null) {
+                    emptyList()
+                } else {
+                    bleSessions.map { BleShareClient(it.key, slotId, it.value.allowed) }
+                }
             }
     }
 

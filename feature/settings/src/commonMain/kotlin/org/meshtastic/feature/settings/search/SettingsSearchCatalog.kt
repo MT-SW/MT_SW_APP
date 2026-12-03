@@ -123,9 +123,9 @@ import org.meshtastic.core.resources.radio_alert
 import org.meshtastic.core.resources.radio_alert_color
 import org.meshtastic.core.resources.radio_alert_speed
 import org.meshtastic.core.resources.radio_background
-import org.meshtastic.core.resources.radio_bridge_bluetooth
 import org.meshtastic.core.resources.radio_bridge_block_admin
 import org.meshtastic.core.resources.radio_bridge_block_messages
+import org.meshtastic.core.resources.radio_bridge_bluetooth
 import org.meshtastic.core.resources.radio_bridge_config_age
 import org.meshtastic.core.resources.radio_bridge_enabled
 import org.meshtastic.core.resources.radio_bridge_lan

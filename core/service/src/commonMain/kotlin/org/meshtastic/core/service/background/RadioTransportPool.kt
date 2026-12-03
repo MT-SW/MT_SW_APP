@@ -29,8 +29,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -299,7 +299,11 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                val (failures, quiet) = synchronized(lock) { ++entry.sendFailures to (entry.foreground == null) }
+                val (failures, quiet) =
+                    synchronized(lock) {
+                        entry.sendFailures += 1
+                        entry.sendFailures to (entry.foreground == null)
+                    }
                 Logger.w(e) { "Sending through a pooled connection failed ($failures in a row)" }
                 // A link that died without saying so: only the failed sends (the heartbeat) show it.
                 if (quiet && failures >= MAX_SEND_FAILURES) {

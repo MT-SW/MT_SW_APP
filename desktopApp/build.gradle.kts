@@ -167,21 +167,36 @@ val buildMultiplexerHelper =
         when {
             system.startsWith("Mac") ->
                 commandLine(
-                    "xcrun", "swiftc", "-O", "$root/mac.swift", "-o", "$dir/mtsw-ble-mac",
-                    "-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__info_plist",
-                    "-Xlinker", "$root/mac-info.plist",
+                    "xcrun",
+                    "swiftc",
+                    "-O",
+                    "$root/mac.swift",
+                    "-o",
+                    "$dir/mtsw-ble-mac",
+                    "-Xlinker",
+                    "-sectcreate",
+                    "-Xlinker",
+                    "__TEXT",
+                    "-Xlinker",
+                    "__info_plist",
+                    "-Xlinker",
+                    "$root/mac-info.plist",
                 )
+
             system.startsWith("Windows") -> {
                 val work = temporaryDir.absolutePath
                 commandLine(
-                    "cmd", "/c",
+                    "cmd",
+                    "/c",
                     "dotnet publish \"$root\\windows\\mtsw-ble.csproj\" -c Release -o \"$dir\" " +
                         "--artifacts-path \"$work\" || echo WARNING: Multiplexer helper not built",
                 )
             }
+
             else ->
                 commandLine(
-                    "sh", "-c",
+                    "sh",
+                    "-c",
                     "gcc -O2 '$root/linux.c' -o '$dir/mtsw-ble-linux' \$(pkg-config --cflags --libs gio-2.0) " +
                         "|| echo 'WARNING: Multiplexer helper not built'",
                 )
