@@ -85,6 +85,7 @@ fun MeshtasticAppShell(
     val measurementSystem by uiViewModel.measurementSystem.collectAsStateWithLifecycle()
 
     // LNA gain correction: display-only offsets for noise floor / RSSI, remembered per node (see [LnaCorrection]).
+    val nodeRepository = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().nodeRepository }
     val uiPrefs = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().uiPrefs }
     val myNodeNum by
         remember(nodeRepository) { nodeRepository.myNodeInfo.map { it?.myNodeNum }.distinctUntilChanged() }
