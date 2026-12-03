@@ -18,12 +18,6 @@
 
 package org.meshtastic.feature.settings.mtsw
 
-import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
-import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.resources.radio_bridge_summary
-import org.meshtastic.core.resources.radio_bridge_info
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -34,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
@@ -46,9 +41,11 @@ import org.meshtastic.core.resources.connection_center_title
 import org.meshtastic.core.resources.console_summary
 import org.meshtastic.core.resources.console_title
 import org.meshtastic.core.resources.device_compare_title
+import org.meshtastic.core.resources.radio_bridge_info
 import org.meshtastic.core.resources.radio_bridge_title
 import org.meshtastic.core.resources.radio_chooser_settings
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
+import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.SosBarScreen
@@ -96,22 +93,12 @@ fun ConnectionCenterScreen(settingsViewModel: SettingsViewModel, onBack: () -> U
             ExpressiveSection(title = stringResource(Res.string.radio_chooser_settings)) {
                 RadioChooserSettings(options = options, onChange = settingsViewModel::setUiOption)
             }
-            ExpressiveSection(title = stringResource(Res.string.radio_bridge_title)) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(Res.string.radio_bridge_summary),
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    InfoButton(
-                        Res.string.radio_bridge_title,
-                        Res.string.radio_bridge_info,
-                        tint = MaterialTheme.colorScheme.StatusYellow,
-                    )
-                }
+            ExpressiveSection(
+                title = stringResource(Res.string.radio_bridge_title),
+                titleAction = {
+                    InfoButton(Res.string.radio_bridge_title, Res.string.radio_bridge_info, tint = Color(INFO_YELLOW))
+                },
+            ) {
                 RadioBridgeSettings()
             }
             ExpressiveSection(title = stringResource(Res.string.device_compare_title)) { DeviceCompareEntry() }
@@ -127,3 +114,5 @@ fun ConnectionCenterScreen(settingsViewModel: SettingsViewModel, onBack: () -> U
         }
     }
 }
+
+private const val INFO_YELLOW = 0xFFF5C839

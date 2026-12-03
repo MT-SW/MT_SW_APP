@@ -3542,7 +3542,6 @@ radio_bridge_port
 radio_bridge_port_summary
 radio_bridge_read_only
 radio_bridge_refresh_now
-radio_bridge_summary
 radio_bridge_title
 radio_chooser_connect
 radio_chooser_count
