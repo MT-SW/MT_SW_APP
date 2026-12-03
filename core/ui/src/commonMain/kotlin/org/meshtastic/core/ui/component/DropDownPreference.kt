@@ -199,14 +199,16 @@ fun <T> DropDownPreference(
         ) {
             val currentItem = items.firstOrNull { it.value == selectedItem }
             OutlinedTextField(
-                label = { Text(text = title) },
+                // MT_SW: with the look of the message field there is no label on the border (it left a shadowed strip
+                // above the field); the title is written inside, before the value.
+                label = if (likeInput) null else ({ Text(text = title) }),
                 modifier =
                 Modifier.fillMaxWidth()
                     .then(if (likeInput) Modifier.elementLook(UiOptions.GROUP_INPUT, InputFieldShape) else Modifier)
                     .verticalDpadMovesFocus(LocalTvMode.current, LocalFocusManager.current)
                     .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
                 readOnly = true,
-                value = currentItem?.label ?: "",
+                value = currentItem?.label?.let { if (likeInput) "$title: $it" else it } ?: "",
                 onValueChange = {},
                 leadingIcon =
                 currentItem?.icon?.let { { Icon(imageVector = it, contentDescription = null) } }

@@ -124,6 +124,7 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
             BridgeTextField(
                 key = device.slotId,
                 label = stringResource(Res.string.radio_bridge_ble_name),
+                hint = RadioBridgeConfig.DEFAULT_BLUETOOTH_NAME,
                 saved = device.config.bluetoothName,
                 maxLength = RadioBridgeConfig.MAX_BLUETOOTH_NAME,
             ) { value ->
@@ -176,7 +177,8 @@ private fun RadioBridgeDeviceSettings(
     Text(stringResource(Res.string.radio_bridge_address, if (config.lanAccess) "0.0.0.0" else "127.0.0.1", port))
     BridgeTextField(
         key = slotId,
-        label = stringResource(Res.string.radio_bridge_port) + " (" + RadioBridgeConfig.defaultPort(slotId) + ")",
+        label = stringResource(Res.string.radio_bridge_port),
+        hint = RadioBridgeConfig.defaultPort(slotId).toString(),
         saved = config.port.takeIf { it != 0 }?.toString().orEmpty(),
         maxLength = PORT_DIGITS,
         digitsOnly = true,
@@ -258,6 +260,7 @@ private fun RadioBridgeLimits(
 private fun BridgeTextField(
     key: Int,
     label: String,
+    hint: String,
     saved: String,
     maxLength: Int,
     digitsOnly: Boolean = false,
@@ -278,7 +281,8 @@ private fun BridgeTextField(
             .padding(horizontal = 16.dp, vertical = 6.dp)
             .elementLook(UiOptions.GROUP_INPUT, InputFieldShape)
             .onFocusChanged { focused = it.isFocused },
-        label = { Text(label) },
+        prefix = { Text("$label: ") },
+        placeholder = { Text(hint) },
         singleLine = true,
         shape = InputFieldShape,
         colors = inputFieldColors(),
