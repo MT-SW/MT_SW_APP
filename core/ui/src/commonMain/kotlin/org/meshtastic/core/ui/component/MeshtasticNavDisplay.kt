@@ -240,16 +240,21 @@ private fun MeshtasticNavDisplayHost(
     // In the desktop app the list and the detail start at half of the width each (the divider can still be dragged);
     // other devices keep the original proportions.
     val windowWidthDp = LocalWindowInfo.current.containerSize.width / LocalDensity.current.density
-    val paneExpansionState = rememberPaneExpansionState()
     // The conversations list is narrow on desktop and tablet alike, so the messages beside it are wide. Other lists
-    // (nodes, documentation) keep their usual proportions; leaving the conversations returns to those.
+    // (nodes, documentation) keep their usual proportions. Each of the two has its own state, so a divider dragged by
+    // hand stays where it was after going to the other screen and back.
     val narrowList = entries.lastOrNull { MeshtasticPanes.isList(it) }?.let(MeshtasticPanes::isNarrowList) == true
-    LaunchedEffect(paneExpansionState, narrowList) {
-        when {
-            narrowList -> paneExpansionState.setFirstPaneProportion(ThreeColumnWidths.chatListShare(windowWidthDp))
-            isDesktopPlatform -> paneExpansionState.setFirstPaneProportion(INITIAL_LIST_PANE_PROPORTION)
-            else -> paneExpansionState.clear()
-        }
+    val chatPaneState = rememberPaneExpansionState()
+    val listPaneState = rememberPaneExpansionState()
+    LaunchedEffect(chatPaneState) {
+        chatPaneState.setFirstPaneProportion(ThreeColumnWidths.chatListShare(windowWidthDp))
+    }
+    LaunchedEffect(listPaneState) {
+        if (isDesktopPlatform) listPaneState.setFirstPaneProportion(INITIAL_LIST_PANE_PROPORTION)
+    }
+    val paneExpansionState = if (narrowList) chatPaneState else listPaneState
+    LaunchedEffect(narrowList) {
+        Logger.d { "Columns: widths of the ${if (narrowList) "chat" else "other"} list" }
     }
     val listDetailSceneStrategy =
         rememberListDetailSceneStrategy<NavKey>(
