@@ -26,7 +26,7 @@ import kotlin.concurrent.thread
 
 /**
  * The peripheral of the computer. Java has no way to act as a Bluetooth device, so a small helper program of ours does
- * it and talks to the app in lines of text (see native/multiplexer). Only macOS has a helper so far.
+ * it and talks to the app in lines of text (see native/multiplexer). One helper for macOS, Linux and Windows.
  */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
@@ -40,7 +40,7 @@ class DesktopBlePeripheral : BlePeripheral {
     override fun start(listener: BlePeripheralListener): Boolean = runCatching {
         stop()
         val resource = checkNotNull(helperResource()) { "no helper for this system" }
-        val file = File.createTempFile("mtsw-ble", null).apply { deleteOnExit() }
+        val file = File.createTempFile("mtsw-ble", ".exe").apply { deleteOnExit() }
         resource.openStream().use { from -> file.outputStream().use { from.copyTo(it) } }
         check(file.setExecutable(true)) { "the helper cannot be made executable" }
         val started = ProcessBuilder(file.absolutePath).redirectError(ProcessBuilder.Redirect.DISCARD).start()
@@ -95,9 +95,15 @@ class DesktopBlePeripheral : BlePeripheral {
         }
     }
 
-    private fun helperResource() = if (System.getProperty("os.name").startsWith("Mac")) {
-        javaClass.getResource("/multiplexer/mtsw-ble-mac")
-    } else {
-        null
+    // Null when the helper of this system was not built into this copy of the app.
+    private fun helperResource(): java.net.URL? {
+        val system = System.getProperty("os.name")
+        val name =
+            when {
+                system.startsWith("Mac") -> "mtsw-ble-mac"
+                system.startsWith("Windows") -> "mtsw-ble.exe"
+                else -> "mtsw-ble-linux"
+            }
+        return javaClass.getResource("/multiplexer/$name")
     }
 }

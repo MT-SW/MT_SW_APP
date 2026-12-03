@@ -146,24 +146,46 @@ class McpPortArgumentProvider(@get:Input @get:Optional val port: String?) : Comm
     override fun asArguments(): Iterable<String> = listOfNotNull(port?.let { "-Dmeshtastic.mcp.port=$it" })
 }
 
-// MT_SW Multiplexer: the Bluetooth helper of macOS is compiled on a Mac and packed into the app's resources.
+// MT_SW Multiplexer: the Bluetooth helper of the system that builds the app is compiled and packed into its resources.
+// Linux needs gcc and libglib2.0-dev, Windows the .NET 8 SDK; without them the app builds and only lacks the helper.
 val multiplexerHelperDir = layout.buildDirectory.dir("generated/multiplexer")
 val buildMultiplexerHelper =
     tasks.register<Exec>("buildMultiplexerHelper") {
         val sources = isolated.rootProject.projectDirectory.dir("native/multiplexer")
-        val source = sources.file("mac.swift").asFile
-        val plist = sources.file("mac-info.plist").asFile
-        val output = multiplexerHelperDir.get().file("multiplexer/mtsw-ble-mac").asFile
-        val isMac = System.getProperty("os.name").startsWith("Mac")
-        inputs.files(source, plist)
-        outputs.dir(multiplexerHelperDir)
-        onlyIf { isMac }
-        doFirst { output.parentFile.mkdirs() }
-        commandLine(
-            "xcrun", "swiftc", "-O", source.absolutePath, "-o", output.absolutePath,
-            "-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__info_plist",
-            "-Xlinker", plist.absolutePath,
+        val dir = multiplexerHelperDir.get().dir("multiplexer").asFile
+        val system = System.getProperty("os.name")
+        val root = sources.asFile.absolutePath
+        inputs.files(
+            sources.file("mac.swift"),
+            sources.file("mac-info.plist"),
+            sources.file("linux.c"),
+            sources.file("windows/Program.cs"),
+            sources.file("windows/mtsw-ble.csproj"),
         )
+        outputs.dir(multiplexerHelperDir)
+        doFirst { dir.mkdirs() }
+        when {
+            system.startsWith("Mac") ->
+                commandLine(
+                    "xcrun", "swiftc", "-O", "$root/mac.swift", "-o", "$dir/mtsw-ble-mac",
+                    "-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__info_plist",
+                    "-Xlinker", "$root/mac-info.plist",
+                )
+            system.startsWith("Windows") -> {
+                val work = temporaryDir.absolutePath
+                commandLine(
+                    "cmd", "/c",
+                    "dotnet publish \"$root\\windows\\mtsw-ble.csproj\" -c Release -o \"$dir\" " +
+                        "--artifacts-path \"$work\" || echo WARNING: Multiplexer helper not built",
+                )
+            }
+            else ->
+                commandLine(
+                    "sh", "-c",
+                    "gcc -O2 '$root/linux.c' -o '$dir/mtsw-ble-linux' \$(pkg-config --cflags --libs gio-2.0) " +
+                        "|| echo 'WARNING: Multiplexer helper not built'",
+                )
+        }
     }
 
 sourceSets.named("main") { resources.srcDir(files(multiplexerHelperDir).builtBy(buildMultiplexerHelper)) }

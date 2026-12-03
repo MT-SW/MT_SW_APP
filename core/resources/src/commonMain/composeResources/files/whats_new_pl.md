@@ -1,6 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
-- **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (Android, iPhone/iPad i Mac, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić. Windows i Linux: na razie tylko sieć.
+- **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić.
 - **Google TV (Android).** Aplikacją można sterować pilotem na telewizorze: zwykły pasek nawigacji i przycisk wysyłania pod polem wiadomości. Nie sprawdzone na telewizorze.
 - **Odczyt zdalnych ulubionych i ignorowanych.** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.
 - **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.

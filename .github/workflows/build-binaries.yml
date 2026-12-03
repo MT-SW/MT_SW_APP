@@ -242,6 +242,10 @@ jobs:
           echo "org.gradle.java.installations.paths=$jdk21" >> ~/.gradle/gradle.properties
           echo "Gradle will also look for a JDK in: $jdk21"
 
+      # Program pomocniczy Multiplexera (Bluetooth) na Linuksie.
+      - name: Install Multiplexer build dependency
+        run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev
+
       # AppImage potrzebuje biblioteki FUSE na Linuksie.
       - name: Install AppImage runtime dependency
         if: ${{ inputs.linux_appimage }}

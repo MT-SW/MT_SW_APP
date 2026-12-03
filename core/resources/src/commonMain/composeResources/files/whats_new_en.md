@@ -1,6 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | New features
-- **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (Android, iPhone/iPad and Mac, one device at a time). Every new client has to be allowed. Windows and Linux: network only for now.
+- **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed.
 - **Google TV (Android).** The app can be driven with a TV remote: the ordinary navigation bar and a Send button under the message field. Not yet tried on a TV.
 - **Reading remote favorites and ignored.** The "Remote contacts and lists" window shows who is on the lists of a device with MT_SW_FIRMWARE v3, and marked nodes can be removed right there.
 - **Labels on a Niimbot D110 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
