@@ -140,7 +140,10 @@ internal object IosLogControl : AppLogControl {
 
     /** Reads the remembered folder and starts the automatic saving. Called once at start-up. */
     fun start() {
-        folderName.value = runCatching { FileSystem.SYSTEM.read(namePath) { readUtf8() } }.getOrNull()?.ifBlank { null }
+        // Either the picked folder or the app's own folder was chosen earlier; each is kept in its own file.
+        val picked = runCatching { FileSystem.SYSTEM.read(namePath) { readUtf8() } }.getOrNull()?.ifBlank { null }
+        val own = runCatching { FileSystem.SYSTEM.read(appFolderPath) { readUtf8() } }.getOrNull()?.ifBlank { null }
+        folderName.value = picked ?: own
         scope.launch {
             while (true) {
                 runCatching { IosFileLog.pruneRecent() }
@@ -149,6 +152,9 @@ internal object IosLogControl : AppLogControl {
             }
         }
         logPreviousExit()
+        Logger.i(tag = "Log") {
+            "Log folder: at start picked=${picked != null} own=${own != null} (neither: the app will ask)"
+        }
         markState("foreground")
         observe(UIApplicationDidEnterBackgroundNotification) {
             markState("background")
