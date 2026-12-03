@@ -33,7 +33,10 @@ internal fun Project.configureSpotless(extension: SpotlessExtension) {
             targetExclude("**/build/**/*.kt")
             ktfmt(libs.version("ktfmt")).kotlinlangStyle().configure { it.setMaxWidth(maxLineWidth) }
             ktlint(ktlintVersion).setEditorConfigPath(spotlessConfigDir.file(".editorconfig").asFile.path)
+            // Files written for MT_SW keep their own copyright line; every other file gets the common header.
             licenseHeaderFile(spotlessConfigDir.file("copyright.kt").asFile)
+                .named("common")
+                .onlyIfContentMatches("^(?![\\s\\S]*Copyright \\(c\\) \\d{4} MT_SW)[\\s\\S]*")
         }
         kotlinGradle {
             target("**/*.gradle.kts")
