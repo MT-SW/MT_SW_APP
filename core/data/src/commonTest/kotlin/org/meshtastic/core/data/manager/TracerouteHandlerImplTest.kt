@@ -28,6 +28,9 @@ import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.repository.RadioSessionContext
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.getStringSuspend
+import org.meshtastic.core.resources.traceroute_time_label
 import org.meshtastic.core.testing.FakeMeshLogRepository
 import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioInterfaceService
@@ -167,7 +170,9 @@ class TracerouteHandlerImplTest {
 
         handler.handleAndSettle(response(REQUEST_ID))
         val alert = assertNotNull(serviceRepository.tracerouteResponse.value)
-        assertTrue(alert.message.contains("Duration: "), "the intended request's duration was lost: ${alert.message}")
+        // The label follows the system language (Polish on a Polish computer).
+        val label = runCatching { getStringSuspend(Res.string.traceroute_time_label) }.getOrDefault("Duration")
+        assertTrue(alert.message.contains("$label: "), "the intended request's duration was lost: ${alert.message}")
     }
 
     @Test

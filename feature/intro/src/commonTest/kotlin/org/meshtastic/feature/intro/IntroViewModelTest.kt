@@ -96,7 +96,7 @@ class IntroViewModelTest {
 
     @Test
     fun testTvStillAsksForBluetooth() {
-        val next = viewModel.getNextKey(Welcome, allPermissionsGranted = false, tvMode = true)
+        val next = viewModel.getNextKey(MtSwFeatures, allPermissionsGranted = false, tvMode = true)
         assertEquals(Bluetooth, next)
     }
 
@@ -114,9 +114,9 @@ class IntroViewModelTest {
     }
 
     @Test
-    fun testTvWithoutBluetoothEndsAfterWelcome() {
+    fun testTvWithoutBluetoothEndsAfterMtSwFeatures() {
         val next =
-            viewModel.getNextKey(Welcome, allPermissionsGranted = true, bluetoothSupported = false, tvMode = true)
+            viewModel.getNextKey(MtSwFeatures, allPermissionsGranted = true, bluetoothSupported = false, tvMode = true)
         assertNull(next)
     }
 }

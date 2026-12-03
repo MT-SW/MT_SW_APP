@@ -20,13 +20,11 @@ import dev.mokkery.MockMode
 import dev.mokkery.answering.returns
 import dev.mokkery.every
 import dev.mokkery.mock
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.meshtastic.core.model.EventFirmwareEdition
 import org.meshtastic.core.model.Node
@@ -44,7 +42,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /** The firmware edition row shows the event display name, and the enum name when no event metadata is known. */
-@OptIn(ExperimentalCoroutinesApi::class)
 class FirmwareEditionDisplayNameUseCaseTest {
 
     private val nodeRequestActions =
@@ -79,17 +76,16 @@ class FirmwareEditionDisplayNameUseCaseTest {
 
     @Test
     fun `the edition row follows the manifest and falls back to the enum name`() = runTest {
-        val shown = mutableListOf<String?>()
-        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-            useCase().invoke(1).collect { shown += it.metricsState.firmwareEditionDisplayName }
+        // The use case computes on Dispatchers.Default, so wait for each value instead of advancing virtual time.
+        val shown = MutableStateFlow<String?>(null)
+        backgroundScope.launch {
+            useCase().invoke(1).collect { shown.value = it.metricsState.firmwareEditionDisplayName }
         }
-        advanceUntilIdle()
-        assertEquals(EVENT_NAME, shown.last())
+        assertEquals(EVENT_NAME, shown.first { it != null })
 
         eventFirmware.publish(emptyMap())
-        advanceUntilIdle()
 
-        assertEquals("DEFCON", shown.last())
+        assertEquals("DEFCON", shown.first { it != EVENT_NAME })
     }
 }
 
