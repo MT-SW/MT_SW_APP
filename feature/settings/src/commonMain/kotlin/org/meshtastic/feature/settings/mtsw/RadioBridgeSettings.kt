@@ -18,24 +18,31 @@
 
 package org.meshtastic.feature.settings.mtsw
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.Node
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.radio_bridge_address
 import org.meshtastic.core.resources.radio_bridge_ble_failed
 import org.meshtastic.core.resources.radio_bridge_ble_name
-import org.meshtastic.core.resources.radio_bridge_ble_name_summary
 import org.meshtastic.core.resources.radio_bridge_ble_starting
 import org.meshtastic.core.resources.radio_bridge_ble_visible
 import org.meshtastic.core.resources.radio_bridge_block_admin
@@ -52,14 +59,15 @@ import org.meshtastic.core.resources.radio_bridge_lan
 import org.meshtastic.core.resources.radio_bridge_max_clients
 import org.meshtastic.core.resources.radio_bridge_no_radio
 import org.meshtastic.core.resources.radio_bridge_port
-import org.meshtastic.core.resources.radio_bridge_port_summary
 import org.meshtastic.core.resources.radio_bridge_read_only
 import org.meshtastic.core.resources.radio_bridge_refresh_now
 import org.meshtastic.core.ui.component.DropDownPreference
-import org.meshtastic.core.ui.component.EditTextPreference
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.SwitchListItem
+import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.AdminPanelSettings
 import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.BluetoothConnected
@@ -113,20 +121,14 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
                 ),
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
-            EditTextPreference(
-                title = stringResource(Res.string.radio_bridge_ble_name),
-                summary = stringResource(Res.string.radio_bridge_ble_name_summary),
-                value = device.config.bluetoothName,
-                enabled = true,
-                isError = false,
-                keyboardOptions = KeyboardOptions.Default,
-                keyboardActions = KeyboardActions {},
-                onValueChanged = { value ->
-                    viewModel.update(device.slotId) {
-                        it.copy(bluetoothName = value.take(RadioBridgeConfig.MAX_BLUETOOTH_NAME))
-                    }
-                },
-            )
+            BridgeTextField(
+                key = device.slotId,
+                label = stringResource(Res.string.radio_bridge_ble_name),
+                saved = device.config.bluetoothName,
+                maxLength = RadioBridgeConfig.MAX_BLUETOOTH_NAME,
+            ) { value ->
+                viewModel.update(device.slotId) { it.copy(bluetoothName = value) }
+            }
         }
         // The limits apply to both ways of sharing.
         if (device.config.enabled || device.config.bluetooth) {
@@ -172,17 +174,15 @@ private fun RadioBridgeDeviceSettings(
     if (!config.enabled) return
     val port = config.portFor(slotId)
     Text(stringResource(Res.string.radio_bridge_address, if (config.lanAccess) "0.0.0.0" else "127.0.0.1", port))
-    EditTextPreference(
-        title = stringResource(Res.string.radio_bridge_port),
-        summary = stringResource(Res.string.radio_bridge_port_summary, RadioBridgeConfig.defaultPort(slotId)),
-        value = config.port,
-        enabled = true,
-        isError = config.port != 0 && config.port !in RadioBridgeConfig.MIN_PORT..RadioBridgeConfig.MAX_PORT,
-        keyboardActions = KeyboardActions {},
-        onValueChanged = { value ->
-            update { it.copy(port = value.coerceIn(0, RadioBridgeConfig.MAX_PORT)) }
-        },
-    )
+    BridgeTextField(
+        key = slotId,
+        label = stringResource(Res.string.radio_bridge_port) + " (" + RadioBridgeConfig.defaultPort(slotId) + ")",
+        saved = config.port.takeIf { it != 0 }?.toString().orEmpty(),
+        maxLength = PORT_DIGITS,
+        digitsOnly = true,
+    ) { value ->
+        update { it.copy(port = (value.toIntOrNull() ?: 0).coerceAtMost(RadioBridgeConfig.MAX_PORT)) }
+    }
     SwitchListItem(
         text = stringResource(Res.string.radio_bridge_lan),
         leadingIcon = MeshtasticIcons.Udp,
@@ -203,6 +203,7 @@ private fun RadioBridgeLimits(
         enabled = true,
         items = RadioBridgeConfig.MAX_CLIENTS_CHOICES.map { it to it.toString() },
         selectedItem = config.maxClients,
+        likeInput = true,
         onItemSelected = { value -> update { it.copy(maxClients = value) } },
     )
     DropDownPreference(
@@ -221,6 +222,7 @@ private fun RadioBridgeLimits(
                 }
         },
         selectedItem = config.configMaxAgeMinutes,
+        likeInput = true,
         onItemSelected = { value -> update { it.copy(configMaxAgeMinutes = value) } },
     )
     ListItem(
@@ -248,6 +250,44 @@ private fun RadioBridgeLimits(
     )
 }
 
+/**
+ * A text field with the look of the message field. It keeps its own text while typing: the saved value comes back
+ * later than the next key, and writing it into the field moved the cursor.
+ */
+@Composable
+private fun BridgeTextField(
+    key: Int,
+    label: String,
+    saved: String,
+    maxLength: Int,
+    digitsOnly: Boolean = false,
+    onChange: (String) -> Unit,
+) {
+    var text by remember(key) { mutableStateOf(saved) }
+    var focused by remember { mutableStateOf(false) }
+    LaunchedEffect(saved) { if (!focused) text = saved }
+    OutlinedTextField(
+        value = text,
+        onValueChange = { new ->
+            val value = (if (digitsOnly) new.filter(Char::isDigit) else new).take(maxLength)
+            text = value
+            onChange(value)
+        },
+        modifier =
+        Modifier.fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .elementLook(UiOptions.GROUP_INPUT, InputFieldShape)
+            .onFocusChanged { focused = it.isFocused },
+        label = { Text(label) },
+        singleLine = true,
+        shape = InputFieldShape,
+        colors = inputFieldColors(),
+        keyboardOptions =
+        KeyboardOptions(keyboardType = if (digitsOnly) KeyboardType.Number else KeyboardType.Text),
+    )
+}
+
+private const val PORT_DIGITS = 5
 private const val CLIENT_TAIL = 5
 private const val MINUTES_IN_HOUR = 60
 private const val MINUTES_IN_HOUR_LESS = 59

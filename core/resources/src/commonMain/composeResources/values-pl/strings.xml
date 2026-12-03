@@ -4337,7 +4337,6 @@
     <string name="radio_bridge_device_number">Urządzenie %1$d</string>
     <string name="radio_bridge_address">Adres TCP: %1$s, port %2$d</string>
     <string name="radio_bridge_port">Port</string>
-    <string name="radio_bridge_port_summary">0 oznacza port domyślny tego urządzenia (%1$d)</string>
     <string name="radio_bridge_lan">Dostęp z sieci lokalnej (domyślnie tylko to urządzenie)</string>
     <string name="radio_bridge_max_clients">Najwięcej podłączonych programów</string>
     <string name="radio_bridge_read_only">Tylko odczyt (nic nie trafia do urządzenia)</string>
@@ -4977,10 +4976,9 @@
     <string name="move_up">Przesuń w górę</string>
     <string name="radio_bridge_bluetooth">Udostępniaj przez Bluetooth (jedno urządzenie naraz)</string>
     <string name="radio_bridge_bluetooth_client">Zezwól klientowi Bluetooth …%1$s</string>
-    <string name="radio_bridge_info">Udostępnia urządzenie innym przez sieć lub Bluetooth. Multiplexer pozwala innym programom i telefonom korzystać z Twojego urządzenia przez tę aplikację. Przez sieć łączą się z pokazanym adresem i portem. Przez Bluetooth znajdują ten telefon tak jak urządzenie. Każdego nowego klienta Bluetooth trzeba najpierw tutaj zatwierdzić. Udostępnianie przez Bluetooth działa na Androidzie, iPhonie/iPadzie i komputerze. Na iPhonie nowy klient najłatwiej się połączy, gdy aplikacja jest na wierzchu. Możesz ustawić nazwę Bluetooth (iPhone, Mac, Linux) i sprawdzić, czy inni mogą znaleźć urządzenie.</string>
+    <string name="radio_bridge_info">Udostępnia urządzenie innym przez sieć lub Bluetooth. Multiplexer pozwala innym programom i telefonom korzystać z Twojego urządzenia przez tę aplikację. Przez sieć łączą się z pokazanym adresem i portem. Przez Bluetooth znajdują ten telefon tak jak urządzenie. Każdego nowego klienta Bluetooth trzeba najpierw tutaj zatwierdzić. Udostępnianie przez Bluetooth działa na Androidzie, iPhonie/iPadzie i komputerze. Na iPhonie nowy klient najłatwiej się połączy, gdy aplikacja jest na wierzchu. Możesz ustawić nazwę Bluetooth (iPhone, Mac, Linux) i sprawdzić, czy inni mogą znaleźć urządzenie. Port: puste pole oznacza port domyślny urządzenia. Android zawsze pokazuje nazwę telefonu, a Windows nazwę komputera; puste pole nazwy oznacza MT_SW.</string>
     <string name="radio_bridge_ble_visible">Widoczne dla innych przez Bluetooth. Szukaj w aplikacji MT_SW, nie w ustawieniach systemu.</string>
     <string name="radio_bridge_ble_failed">Inni nie widzą urządzenia: udostępnianie przez Bluetooth się nie uruchomiło. Sprawdź Bluetooth i zgodę.</string>
     <string name="radio_bridge_ble_starting">Uruchamianie udostępniania przez Bluetooth…</string>
     <string name="radio_bridge_ble_name">Nazwa Bluetooth</string>
-    <string name="radio_bridge_ble_name_summary">Puste oznacza MT_SW. Android zawsze pokazuje nazwę telefonu, a Windows nazwę komputera.</string>
 </resources>

@@ -3526,7 +3526,6 @@ radio_background_on
 radio_bridge_address
 radio_bridge_ble_failed
 radio_bridge_ble_name
-radio_bridge_ble_name_summary
 radio_bridge_ble_starting
 radio_bridge_ble_visible
 radio_bridge_block_admin
@@ -3544,7 +3543,6 @@ radio_bridge_lan
 radio_bridge_max_clients
 radio_bridge_no_radio
 radio_bridge_port
-radio_bridge_port_summary
 radio_bridge_read_only
 radio_bridge_refresh_now
 radio_bridge_title

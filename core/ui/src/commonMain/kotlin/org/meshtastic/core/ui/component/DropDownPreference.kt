@@ -32,6 +32,7 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,15 +49,16 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import kotlin.enums.enumEntries
+import kotlin.jvm.JvmName
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.schemaLabelRes
 import org.meshtastic.core.ui.assistant.assistantHighlight
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.verticalDpadMovesFocus
-import kotlin.enums.enumEntries
-import kotlin.jvm.JvmName
 
 // Reified so the entries come from enumEntries, which every target has; reading them off an instance takes JVM
 // reflection, which Kotlin/Wasm and Kotlin/Native lack.
@@ -154,6 +156,8 @@ fun <T> DropDownPreference(
     onItemSelected: (T) -> Unit,
     modifier: Modifier = Modifier,
     summary: String? = null,
+    /** MT_SW: the look of the message field (rounded corners, shadow). */
+    likeInput: Boolean = false,
 ) {
     DropDownPreference(
         title = title,
@@ -163,6 +167,7 @@ fun <T> DropDownPreference(
         onItemSelected = onItemSelected,
         modifier = modifier,
         summary = summary,
+        likeInput = likeInput,
     )
 }
 
@@ -177,6 +182,8 @@ fun <T> DropDownPreference(
     onItemSelected: (T) -> Unit,
     modifier: Modifier = Modifier,
     summary: String? = null,
+    /** MT_SW: the look of the message field (rounded corners, shadow). */
+    likeInput: Boolean = false,
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -195,6 +202,7 @@ fun <T> DropDownPreference(
                 label = { Text(text = title) },
                 modifier =
                 Modifier.fillMaxWidth()
+                    .then(if (likeInput) Modifier.elementLook(UiOptions.GROUP_INPUT, InputFieldShape) else Modifier)
                     .verticalDpadMovesFocus(LocalTvMode.current, LocalFocusManager.current)
                     .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
                 readOnly = true,
@@ -212,7 +220,8 @@ fun <T> DropDownPreference(
                         }
                     },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                colors = ExposedDropdownMenuDefaults.textFieldColors(),
+                colors = if (likeInput) inputFieldColors() else ExposedDropdownMenuDefaults.textFieldColors(),
+                shape = if (likeInput) InputFieldShape else OutlinedTextFieldDefaults.shape,
                 enabled = enabled,
                 supportingText =
                 if (summary != null) {

@@ -3604,7 +3604,6 @@
     <string name="radio_bridge_address">TCP address: %1$s, port %2$d</string>
     <string name="radio_bridge_ble_failed">Others cannot see this device: Bluetooth sharing failed. Check Bluetooth and its permission.</string>
     <string name="radio_bridge_ble_name">Bluetooth name</string>
-    <string name="radio_bridge_ble_name_summary">Empty means MT_SW. Android always shows the name of the phone, Windows the name of the computer.</string>
     <string name="radio_bridge_ble_starting">Starting Bluetooth sharing…</string>
     <string name="radio_bridge_ble_visible">Visible to others over Bluetooth. Search for it in the MT_SW app, not in the system settings.</string>
     <string name="radio_bridge_block_admin">Block remote administration</string>
@@ -3617,12 +3616,11 @@
     <string name="radio_bridge_config_age_minutes">%1$d min</string>
     <string name="radio_bridge_device_number">Device %1$d</string>
     <string name="radio_bridge_enabled">Share over the network (TCP)</string>
-    <string name="radio_bridge_info">Shares the device with others over the network or Bluetooth. Multiplexer lets other programs and phones use your device through this app. Over the network they connect to the shown address and port. Over Bluetooth they find this phone like a device. Every new Bluetooth client has to be allowed here first. Bluetooth sharing works on Android, iPhone/iPad and computers. On an iPhone a new client connects most easily while the app is in front. You can set the Bluetooth name (iPhone, Mac, Linux) and see whether others can find the device.</string>
+    <string name="radio_bridge_info">Shares the device with others over the network or Bluetooth. Multiplexer lets other programs and phones use your device through this app. Over the network they connect to the shown address and port. Over Bluetooth they find this phone like a device. Every new Bluetooth client has to be allowed here first. Bluetooth sharing works on Android, iPhone/iPad and computers. On an iPhone a new client connects most easily while the app is in front. You can set the Bluetooth name (iPhone, Mac, Linux) and see whether others can find the device. Port: empty means the default of the device. Android always shows the phone name, Windows the computer name; an empty name means MT_SW.</string>
     <string name="radio_bridge_lan">Access from the local network (default: this device only)</string>
     <string name="radio_bridge_max_clients">Most connected programs</string>
     <string name="radio_bridge_no_radio">Save a device in the Connect window first.</string>
     <string name="radio_bridge_port">Port</string>
-    <string name="radio_bridge_port_summary">0 means the default port of this device (%1$d)</string>
     <string name="radio_bridge_read_only">Read only (nothing reaches the device)</string>
     <string name="radio_bridge_refresh_now">Renew the copy now</string>
     <string name="radio_bridge_title">Multiplexer TCP/BT</string>
