@@ -78,6 +78,14 @@ class IosRadioLinks(
         }
     }
 
+    override suspend fun awaitBackgroundReady(address: String) {
+        val peripheral = peripherals[address] ?: return
+        awaitBluetooth()
+        Logger.i { "Background Bluetooth: pending connection request handed to the system" }
+        peripheral.connect()
+        Logger.i { "Background Bluetooth: the device answered the pending request" }
+    }
+
     override fun openBle(address: String, scope: CoroutineScope): RadioLink? = sharedLink(
         address,
         scope,

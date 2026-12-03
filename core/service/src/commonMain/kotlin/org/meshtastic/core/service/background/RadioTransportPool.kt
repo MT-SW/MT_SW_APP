@@ -151,6 +151,9 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         if (mine) {
             entry.scope.launch {
                 try {
+                    // iPhone and iPad: the pending Bluetooth request must stay with the system, with no time limit,
+                    // because only it wakes the suspended app when the device comes back.
+                    if (timeoutMs != null) source.awaitBackgroundReady(entry.address)
                     if (timeoutMs == null) {
                         entry.transport.connect()
                     } else {

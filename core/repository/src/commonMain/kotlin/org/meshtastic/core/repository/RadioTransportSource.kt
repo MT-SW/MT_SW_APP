@@ -26,6 +26,12 @@ import org.meshtastic.sdk.TransportIdentity
 fun interface RadioTransportSource {
     /** A new, not yet connected transport for [address], or null when this platform cannot open it. */
     fun transportFor(address: String): RadioTransport?
+
+    /**
+     * Waits, without a time limit, until a quiet (background) connection to [address] can be made. Platforms where the
+     * system holds a pending connection by itself override this; elsewhere it returns at once.
+     */
+    suspend fun awaitBackgroundReady(address: String) {}
 }
 
 /** The one connection per device: what the app view uses instead of a transport of its own. */

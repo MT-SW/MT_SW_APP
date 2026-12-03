@@ -116,6 +116,15 @@ private val sharedUiViewModel: UIViewModel by lazy {
     graph.viewModelProviders.getValue(UIViewModel::class).invoke() as UIViewModel
 }
 
+/**
+ * Called from the iPhone app at every launch, also when the system starts it in the background (a saved Bluetooth device
+ * came back) and no screen is ever drawn: the radio service must run then too. Starting it again later does nothing.
+ */
+fun handleIosLaunch() {
+    Logger.i { "App launched: starting the radio service" }
+    accessors.meshServiceOrchestrator.start()
+}
+
 /** Called from the iPhone app when a link (e.g. a shared channel or contact) is opened. */
 fun handleIosDeepLink(url: String) {
     sharedUiViewModel.handleDeepLink(CommonUri.parse(url)) { Logger.e { "Invalid link from iOS: $url" } }
