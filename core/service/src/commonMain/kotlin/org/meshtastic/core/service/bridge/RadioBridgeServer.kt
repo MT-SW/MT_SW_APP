@@ -260,8 +260,16 @@ class RadioBridgeServer(
                 }
             }
 
-            override fun onRead(id: String): ByteArray =
-                synchronized(lock) { bleSessions[id]?.takeIf { it.allowed }?.poll() ?: ByteArray(0) }
+            override fun onRead(id: String): ByteArray {
+                var progress: String? = null
+                val frame =
+                    synchronized(lock) {
+                        val session = bleSessions[id]?.takeIf { it.allowed }
+                        session?.poll()?.also { progress = session.progress(it) } ?: ByteArray(0)
+                    }
+                progress?.let { Logger.i { "Multiplexer: Bluetooth reading, $it" } }
+                return frame
+            }
 
             override fun onWrite(id: String, value: ByteArray) {
                 onCentral(id)

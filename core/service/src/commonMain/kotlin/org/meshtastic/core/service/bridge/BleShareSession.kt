@@ -16,6 +16,8 @@
  */
 package org.meshtastic.core.service.bridge
 
+import kotlin.time.TimeSource
+
 /** The waiting frames of one Bluetooth central. Not thread safe: the owner guards it. */
 class BleShareSession(val clientId: Int) {
     var allowed = false
@@ -38,11 +40,24 @@ class BleShareSession(val clientId: Int) {
     var taken = 0
         private set
 
-    fun poll(): ByteArray = queue.removeFirstOrNull()?.also { taken++ } ?: ByteArray(0)
+    private var emptyReads = 0
+    private var mark = TimeSource.Monotonic.markNow()
+
+    fun poll(): ByteArray = queue.removeFirstOrNull()?.also { taken++ } ?: ByteArray(0).also { emptyReads++ }
+
+    /** For the log: how fast the central reads. Not null every tenth frame and when the queue has just run out. */
+    fun progress(frame: ByteArray): String? {
+        if (frame.isEmpty() || (taken % PROGRESS_STEP != 0 && queue.isNotEmpty())) return null
+        val millis = mark.elapsedNow().inWholeMilliseconds
+        mark = TimeSource.Monotonic.markNow()
+        return "taken=$taken waiting=${queue.size} emptyReads=$emptyReads sinceLast=${millis}ms size=${frame.size}"
+    }
 
     fun clear() = queue.clear()
 
     private companion object {
+        const val PROGRESS_STEP = 10
+
         // A whole configuration with a large node list has to fit.
         const val CAPACITY = 6_000
     }
