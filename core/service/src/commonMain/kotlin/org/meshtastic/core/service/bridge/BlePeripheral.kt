@@ -16,6 +16,8 @@
  */
 package org.meshtastic.core.service.bridge
 
+import org.meshtastic.core.repository.BleShareProblem
+
 /** The values of the Bluetooth service of a device, as the programs that connect to it expect them. */
 object BlePeripheralIds {
     const val SERVICE = "6ba1b218-15a8-461f-9fa8-5dcae273eafd"
@@ -38,6 +40,9 @@ interface BlePeripheralListener {
 
     /** Whether the platform managed to start advertising. */
     fun onAdvertising(ok: Boolean) = Unit
+
+    /** Why advertising cannot work. */
+    fun onProblem(problem: BleShareProblem) = Unit
 
     /** The system asks the app to confirm a pairing; a null [id] means the question was withdrawn. */
     fun onPairing(id: String?, code: String?) = Unit

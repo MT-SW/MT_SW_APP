@@ -3530,7 +3530,11 @@ radio_background_on
 radio_bridge_address
 radio_bridge_ble_failed
 radio_bridge_ble_name
+radio_bridge_ble_no_adapter
+radio_bridge_ble_no_permission
+radio_bridge_ble_off
 radio_bridge_ble_starting
+radio_bridge_ble_unsupported
 radio_bridge_ble_visible
 radio_bridge_block_admin
 radio_bridge_block_messages

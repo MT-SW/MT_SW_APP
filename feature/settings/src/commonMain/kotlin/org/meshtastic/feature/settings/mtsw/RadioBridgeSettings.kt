@@ -38,12 +38,17 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.repository.BleShareProblem
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.radio_bridge_address
 import org.meshtastic.core.resources.radio_bridge_ble_failed
 import org.meshtastic.core.resources.radio_bridge_ble_name
+import org.meshtastic.core.resources.radio_bridge_ble_no_adapter
+import org.meshtastic.core.resources.radio_bridge_ble_no_permission
+import org.meshtastic.core.resources.radio_bridge_ble_off
 import org.meshtastic.core.resources.radio_bridge_ble_starting
+import org.meshtastic.core.resources.radio_bridge_ble_unsupported
 import org.meshtastic.core.resources.radio_bridge_ble_visible
 import org.meshtastic.core.resources.radio_bridge_block_admin
 import org.meshtastic.core.resources.radio_bridge_block_messages
@@ -94,6 +99,7 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
     }
     val clients by viewModel.bluetoothClients.collectAsStateWithLifecycle()
     val advertising by viewModel.bluetoothAdvertising.collectAsStateWithLifecycle()
+    val problem by viewModel.bluetoothProblem.collectAsStateWithLifecycle()
     val permission = rememberBluetoothAdvertisePermissionState()
     devices.forEach { device ->
         RadioBridgeDeviceSettings(device) { change ->
@@ -123,10 +129,21 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
             Text(
                 text =
                 stringResource(
-                    when (advertising) {
-                        true -> Res.string.radio_bridge_ble_visible
-                        false -> Res.string.radio_bridge_ble_failed
-                        null -> Res.string.radio_bridge_ble_starting
+                    when (problem) {
+                        BleShareProblem.NO_ADAPTER -> Res.string.radio_bridge_ble_no_adapter
+
+                        BleShareProblem.UNSUPPORTED -> Res.string.radio_bridge_ble_unsupported
+
+                        BleShareProblem.OFF -> Res.string.radio_bridge_ble_off
+
+                        BleShareProblem.NO_PERMISSION -> Res.string.radio_bridge_ble_no_permission
+
+                        null ->
+                            when (advertising) {
+                                true -> Res.string.radio_bridge_ble_visible
+                                false -> Res.string.radio_bridge_ble_failed
+                                null -> Res.string.radio_bridge_ble_starting
+                            }
                     },
                 ),
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),

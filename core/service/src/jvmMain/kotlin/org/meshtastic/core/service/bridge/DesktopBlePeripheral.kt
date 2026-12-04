@@ -16,6 +16,8 @@
  */
 package org.meshtastic.core.service.bridge
 
+import org.meshtastic.core.repository.BleShareProblem
+
 import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -108,6 +110,7 @@ class DesktopBlePeripheral : BlePeripheral {
 
             "log" -> {
                 Logger.i { "Multiplexer helper: $first $second" }
+                problemOf(first, second)?.let(listener::onProblem)
                 when (first) {
                     "published" -> listener.onAdvertising(true)
 
@@ -120,6 +123,30 @@ class DesktopBlePeripheral : BlePeripheral {
                 }
             }
         }
+    }
+
+    // The reason in a log line of a helper; null when it does not tell one.
+    private fun problemOf(what: String, detail: String): BleShareProblem? = when {
+        what == "failed" && detail == "noadapter" -> BleShareProblem.NO_ADAPTER
+
+        what == "failed" && (detail == "unsupported" || "0x8007013c" in detail) -> BleShareProblem.UNSUPPORTED
+
+        // The state numbers of macOS.
+        what == "state" && detail == "2" -> BleShareProblem.UNSUPPORTED
+
+        what == "state" && detail == "3" -> BleShareProblem.NO_PERMISSION
+
+        what == "state" && detail == "4" -> BleShareProblem.OFF
+
+        what == "service" && detail == "RadioNotAvailable" -> BleShareProblem.OFF
+
+        // BlueZ: no adapter or one without advertising, and an adapter switched off.
+        what == "RegisterAdvertisement" && ("UnknownMethod" in detail || "UnknownObject" in detail) ->
+            BleShareProblem.UNSUPPORTED
+
+        what == "RegisterAdvertisement" && "NotReady" in detail -> BleShareProblem.OFF
+
+        else -> null
     }
 
     private companion object {

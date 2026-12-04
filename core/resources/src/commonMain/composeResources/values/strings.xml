@@ -3608,7 +3608,11 @@
     <string name="radio_bridge_address">TCP address: %1$s, port %2$d</string>
     <string name="radio_bridge_ble_failed">Others cannot see this device: Bluetooth sharing failed. Check Bluetooth and its permission.</string>
     <string name="radio_bridge_ble_name">Bluetooth name</string>
+    <string name="radio_bridge_ble_no_adapter">No Bluetooth adapter was found. Use sharing over the network (TCP).</string>
+    <string name="radio_bridge_ble_no_permission">The app has no permission to use Bluetooth. Allow it in the system settings.</string>
+    <string name="radio_bridge_ble_off">Bluetooth is turned off.</string>
     <string name="radio_bridge_ble_starting">Starting Bluetooth sharing…</string>
+    <string name="radio_bridge_ble_unsupported">This Bluetooth adapter cannot share the connection. Use sharing over the network (TCP) or another adapter.</string>
     <string name="radio_bridge_ble_visible">Visible to others over Bluetooth. Search for it in the MT_SW app, not in the system settings.</string>
     <string name="radio_bridge_block_admin">Block remote administration</string>
     <string name="radio_bridge_block_messages">Block sending messages</string>

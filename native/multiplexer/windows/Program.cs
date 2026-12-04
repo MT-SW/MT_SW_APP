@@ -22,10 +22,15 @@ AppDomain.CurrentDomain.UnhandledException += (_, args) =>
 var adapter = await Windows.Devices.Bluetooth.BluetoothAdapter.GetDefaultAsync();
 if (adapter == null)
 {
-    Say("log failed no Bluetooth adapter");
+    Say("log failed noadapter");
     return;
 }
 Say($"log adapter lowEnergy={adapter.IsLowEnergySupported} peripheralRole={adapter.IsPeripheralRoleSupported}");
+if (!adapter.IsPeripheralRoleSupported)
+{
+    Say("log failed unsupported");
+    return;
+}
 
 var serviceId = Guid.Parse("6ba1b218-15a8-461f-9fa8-5dcae273eafd");
 var created = await GattServiceProvider.CreateAsync(serviceId);

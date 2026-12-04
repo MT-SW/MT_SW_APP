@@ -84,6 +84,14 @@ data class BleShareClient(val id: String, val slotId: Int, val allowed: Boolean)
 /** A system asking whether to pair with [id]; [code] is the number both sides show, null when there is none. */
 data class BlePairingRequest(val id: String, val code: String?)
 
+/** Why a computer cannot share a device over Bluetooth, when the system tells. */
+enum class BleShareProblem {
+    NO_ADAPTER,
+    UNSUPPORTED,
+    OFF,
+    NO_PERMISSION,
+}
+
 /** Runs the bridge while the mesh service runs; it hands the frames of the radios on to the connected clients. */
 interface RadioBridgeMonitor {
     fun start(scope: CoroutineScope)
@@ -103,6 +111,9 @@ interface RadioBridgeMonitor {
 
     /** Whether others can find the shared device now: null while it is starting, false when it failed. */
     val bluetoothAdvertising: StateFlow<Boolean?>
+        get() = MutableStateFlow(null)
+
+    val bluetoothProblem: StateFlow<BleShareProblem?>
         get() = MutableStateFlow(null)
 
     /** A pairing waiting for the user. Only where the system has no window of its own for it (Linux). */

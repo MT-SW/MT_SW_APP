@@ -4985,4 +4985,8 @@
     <string name="bridge_pairing_code">Inne urządzenie chce się sparować. Sprawdź, czy pokazuje ten sam kod: %1$s</string>
     <string name="bridge_pairing_no_code">Inne urządzenie chce się sparować z tym komputerem.</string>
     <string name="bridge_pairing_accept">Sparuj</string>
+    <string name="radio_bridge_ble_no_adapter">Nie znaleziono karty Bluetooth. Użyj udostępniania przez sieć (TCP).</string>
+    <string name="radio_bridge_ble_unsupported">Ta karta Bluetooth nie potrafi udostępniać połączenia. Użyj udostępniania przez sieć (TCP) albo innej karty.</string>
+    <string name="radio_bridge_ble_off">Bluetooth jest wyłączony.</string>
+    <string name="radio_bridge_ble_no_permission">Aplikacja nie ma zgody na Bluetooth. Pozwól na to w ustawieniach systemu.</string>
 </resources>
