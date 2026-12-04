@@ -92,8 +92,8 @@ fun EntryProviderScope<NavKey>.contactsGraph(
 
     entry<ContactsRoute.Translator> {
         AiHomeScreen(
-            translatorViewModel = metroViewModel(),
-            assistantViewModel = metroViewModel(),
+            translatorViewModel = metroViewModel<TranslatorViewModel>(),
+            assistantViewModel = metroViewModel<AssistantViewModel>(),
             onBack = dropUnlessResumed { backStack.removeLastOrNull() },
             // As the root of its own bottom-bar tab there is nothing to go back to.
             canNavigateUp = backStack.size > 1,

@@ -4461,6 +4461,7 @@
     <string name="connection_failure_pairing_failed">Parowanie nie powiodło się. PIN jest na ekranie urządzenia albo jest to stały PIN ustawiony w jego konfiguracji Bluetooth.</string>
     <string name="connection_failure_pairing_required">Urządzenie wymaga sparowania. Gdy system poprosi o PIN, wpisz ten z ekranu urządzenia albo jego stały PIN, jeśli jest ustawiony.</string>
     <string name="connection_failure_unknown">Połączenie nie powiodło się.</string>
+    <string name="connection_failure_unreachable">Nie udało się połączyć. Upewnij się, że urządzenie jest włączone i osiągalne.</string>
     <string name="connection_phase_connecting">Łączenie z urządzeniem</string>
     <string name="connection_phase_discovering_services">Sprawdzanie urządzenia</string>
     <string name="connection_phase_finding_device">Szukanie urządzenia</string>
@@ -4989,4 +4990,6 @@
     <string name="radio_bridge_ble_unsupported">Ta karta Bluetooth nie potrafi udostępniać połączenia. Użyj udostępniania przez sieć (TCP) albo innej karty.</string>
     <string name="radio_bridge_ble_off">Bluetooth jest wyłączony.</string>
     <string name="radio_bridge_ble_no_permission">Aplikacja nie ma zgody na Bluetooth. Pozwól na to w ustawieniach systemu.</string>
+    <string name="audio_bitrate_codec2_700">700 b/s</string>
+    <string name="audio_bitrate_codec2_700b">700 b/s (700B)</string>
 </resources>

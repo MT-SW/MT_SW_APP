@@ -77,6 +77,7 @@ import org.meshtastic.core.ui.util.LocalBarcodeScannerProvider
 import org.meshtastic.core.ui.util.LocalBarcodeScannerSupported
 import org.meshtastic.core.ui.util.LocalNfcScannerProvider
 import org.meshtastic.core.ui.util.LocalNfcScannerSupported
+import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.proto.SharedContact
 
 /**
@@ -92,6 +93,7 @@ import org.meshtastic.proto.SharedContact
  * @param isContactContext Hint to customize UI strings for contact importing context.
  * @param importKind What is being imported, which picks the UI strings. Derived from [isContactContext] by default.
  * @param testTag Optional test tag for UI testing.
+ * @param showOnTv Keeps the button on a TV, where it is hidden by default; for a screen with no other way in.
  * @param importDialog Composable to display the import dialog. Defaults to [SharedContactImportDialog].
  */
 @Suppress("LongMethod")
@@ -108,6 +110,7 @@ fun MeshtasticImportFAB(
     asTopBarMenu: Boolean = false,
     importKind: ImportKind = if (isContactContext) ImportKind.Contact else ImportKind.Channel,
     testTag: String? = null,
+    showOnTv: Boolean = false,
     importDialog: @Composable (SharedContact, () -> Unit) -> Unit = { contact, dismiss ->
         SharedContactImportDialog(sharedContact = contact, onDismiss = dismiss)
     },
@@ -157,6 +160,9 @@ fun MeshtasticImportFAB(
             },
         )
     }
+
+    // A TV has no camera or NFC, a remote cannot paste a link, and a button floating over a list hides its last rows.
+    if (LocalTvMode.current && !showOnTv) return
 
     if (showAddManualContactDialog) {
         AddManualContactDialog(

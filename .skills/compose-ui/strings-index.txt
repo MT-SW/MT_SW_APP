@@ -635,6 +635,8 @@ assistant_web_sources
 assistant_web_used
 assistant_you
 audio
+audio_bitrate_codec2_700
+audio_bitrate_codec2_700b
 audio_config
 ### AUTO ###
 auto_clean_nodes_check_interval_days
@@ -974,6 +976,7 @@ connection_failure_out_of_range
 connection_failure_pairing_failed
 connection_failure_pairing_required
 connection_failure_unknown
+connection_failure_unreachable
 connection_phase_connecting
 connection_phase_handshake_config
 connection_phase_handshake_nodes

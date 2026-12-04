@@ -560,6 +560,7 @@ fun ConnectionsScreen(
                         onConnectCode?.let {
                             MeshtasticImportFAB(
                                 asTopBarMenu = true,
+                                showOnTv = true,
                                 onImport = it,
                                 importKind = ImportKind.ConnectCode,
                                 testTag = "connect_code_fab",
@@ -579,6 +580,7 @@ fun ConnectionsScreen(
                             onImport = it,
                             importKind = ImportKind.ConnectCode,
                             testTag = "connect_code_fab",
+                            showOnTv = true,
                         )
                     }
                 }

@@ -63,6 +63,7 @@ import org.meshtastic.core.ui.util.rememberMeshHudSupported
 import org.meshtastic.feature.node.compass.CompassViewModel
 import org.meshtastic.feature.node.detail.NodeDetailScreen
 import org.meshtastic.feature.node.detail.NodeDetailViewModel
+import org.meshtastic.feature.node.detail.NodeLiveUpdateViewModel
 import org.meshtastic.feature.node.detail.OnDemandLogScreen
 import org.meshtastic.feature.node.detail.OnDemandLogViewModel
 import org.meshtastic.feature.node.metrics.AirQualityMetricsScreen
@@ -103,7 +104,7 @@ fun EntryProviderScope<NavKey>.nodesGraph(
 
 fun EntryProviderScope<NavKey>.networkHealthGraph(backStack: NavBackStack<NavKey>) {
     entry<NetworkHealthRoute.NetworkHealth> {
-        val viewModel: org.meshtastic.feature.node.health.NetworkHealthViewModel = metroViewModel()
+        val viewModel = metroViewModel<org.meshtastic.feature.node.health.NetworkHealthViewModel>()
         org.meshtastic.feature.node.health.NetworkHealthScreen(
             viewModel = viewModel,
             onNodeClick = { num, metric ->
@@ -131,7 +132,7 @@ fun EntryProviderScope<NavKey>.networkHealthGraph(backStack: NavBackStack<NavKey
     }
 
     entry<NetworkHealthRoute.Summary> {
-        val viewModel: org.meshtastic.feature.node.health.NetworkSummaryViewModel = metroViewModel()
+        val viewModel = metroViewModel<org.meshtastic.feature.node.health.NetworkSummaryViewModel>()
         org.meshtastic.feature.node.health.NetworkSummaryScreen(
             viewModel = viewModel,
             onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
@@ -151,7 +152,7 @@ fun EntryProviderScope<NavKey>.nodeDetailGraph(backStack: NavBackStack<NavKey>) 
             viewModel = nodeDetailViewModel,
             compassViewModel = compassViewModel,
             openCompass = args.openCompass,
-            liveUpdateViewModel = metroViewModel(),
+            liveUpdateViewModel = metroViewModel<NodeLiveUpdateViewModel>(),
             navigateToMessages = { key -> backStack.add(ContactsRoute.Messages(key)) },
             onNavigate = { route -> backStack.navigateFromNodeDetail(route) },
             // The back arrow of the details closes all the statistics opened beside them at once (they show again

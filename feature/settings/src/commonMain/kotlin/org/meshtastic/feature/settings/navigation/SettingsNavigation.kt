@@ -21,7 +21,6 @@ package org.meshtastic.feature.settings.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -51,6 +50,7 @@ import org.meshtastic.feature.settings.AcknowledgementsScreen
 import org.meshtastic.feature.settings.AdministrationScreen
 import org.meshtastic.feature.settings.DeviceConfigurationScreen
 import org.meshtastic.feature.settings.DeviceLinkDirectoryScreen
+import org.meshtastic.feature.settings.DeviceLinkDirectoryViewModel
 import org.meshtastic.feature.settings.ModuleConfigurationScreen
 import org.meshtastic.feature.settings.NodeListScreen
 import org.meshtastic.feature.settings.SettingsViewModel
@@ -292,7 +292,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
     entry<SettingsRoute.Settings> { args ->
         val isTabRoot = backStack.firstOrNull() == args
         SettingsMainScreen(
-            settingsViewModel = metroViewModel(),
+            settingsViewModel = metroViewModel<SettingsViewModel>(),
             radioConfigViewModel = radioConfigViewModelProvider(args),
             onClickNodeChip = { backStack.add(NodesRoute.NodeDetail(it)) },
             onNavigate = backStack::addSettingsRoute,
@@ -505,7 +505,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
 
     entry<SettingsRoute.DeviceLinks> {
         DeviceLinkDirectoryScreen(
-            viewModel = metroViewModel(),
+            viewModel = metroViewModel<DeviceLinkDirectoryViewModel>(),
             onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
         )
     }
@@ -598,7 +598,10 @@ fun <R : Route> EntryProviderScope<NavKey>.configComposable(
         // Remote settings need a blocking progress overlay from the first frame. Local settings already have their
         // connect-time repository snapshot, so their route refresh stays non-blocking and does not flash a 0% overlay.
         remember(viewModel, routeInfo) { viewModel.ensureLoadingForRemote().let { true } }
-        LaunchedEffect(viewModel, routeInfo) { viewModel.loadConfigRoute(routeInfo) }
+        DisposableEffect(viewModel, routeInfo) {
+            val reads = viewModel.loadConfigRoute(routeInfo)
+            onDispose { viewModel.leaveConfigRoute(reads) }
+        }
         val allowCustomDurations by viewModel.allowCustomDurations.collectAsStateWithLifecycle()
         CompositionLocalProvider(
             LocalSettingsFieldFocus provides
