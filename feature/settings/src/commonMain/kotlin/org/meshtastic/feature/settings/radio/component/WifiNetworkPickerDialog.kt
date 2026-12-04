@@ -26,7 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -214,7 +214,7 @@ fun WifiPasswordDialog(ssid: String, onConnect: (String) -> Unit, onDismiss: () 
                     value = password,
                     onValueChange = { password = it },
                     revealed = visible,
-                    inputTransformation = InputTransformation.maxLength(MAX_PASSWORD_LENGTH),
+                    inputTransformation = InputTransformation.maxLengthTrim(MAX_PASSWORD_LENGTH),
                     label = { Text("Hasło") },
                     trailingIcon = {
                         IconButton(onClick = { visible = !visible }) {
