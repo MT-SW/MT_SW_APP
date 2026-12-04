@@ -67,6 +67,8 @@ class DesktopBlePeripheral : BlePeripheral {
 
     override fun notify(id: String, number: Int) = send("notify $id $number")
 
+    override fun answerPairing(id: String, accept: Boolean) = send("pairing $id ${if (accept) "yes" else "no"}")
+
     @Synchronized
     private fun send(line: String) {
         runCatching {
@@ -100,6 +102,10 @@ class DesktopBlePeripheral : BlePeripheral {
 
             "gone" -> listener.onGone(first)
 
+            "pair" -> listener.onPairing(first, second.takeIf { it != "-" })
+
+            "unpair" -> listener.onPairing(null, null)
+
             "log" -> {
                 Logger.i { "Multiplexer helper: $first $second" }
                 when (first) {
@@ -117,7 +123,7 @@ class DesktopBlePeripheral : BlePeripheral {
     }
 
     private companion object {
-        val COMMANDS = setOf("central", "read", "write", "gone", "log")
+        val COMMANDS = setOf("central", "read", "write", "gone", "log", "pair", "unpair")
     }
 
     // Null when the helper of this system was not built into this copy of the app.

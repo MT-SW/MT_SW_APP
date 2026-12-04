@@ -710,6 +710,10 @@ bonding_failed_retry
 boot_reconnect_blocked_message
 boot_reconnect_blocked_title
 bottom_nav_settings
+bridge_pairing_accept
+bridge_pairing_code
+bridge_pairing_no_code
+bridge_pairing_title
 ### BRIGHTNESS ###
 brightness_1
 brightness_2

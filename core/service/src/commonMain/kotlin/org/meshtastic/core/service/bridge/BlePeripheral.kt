@@ -38,6 +38,9 @@ interface BlePeripheralListener {
 
     /** Whether the platform managed to start advertising. */
     fun onAdvertising(ok: Boolean) = Unit
+
+    /** The system asks the app to confirm a pairing; a null [id] means the question was withdrawn. */
+    fun onPairing(id: String?, code: String?) = Unit
 }
 
 /** The Bluetooth LE peripheral of the platform: it only moves bytes, the rules are in [RadioBridgeServer]. */
@@ -51,4 +54,6 @@ interface BlePeripheral {
 
     /** Tells the central that [number] frames have been queued so far, so it should read. */
     fun notify(id: String, number: Int)
+
+    fun answerPairing(id: String, accept: Boolean) = Unit
 }

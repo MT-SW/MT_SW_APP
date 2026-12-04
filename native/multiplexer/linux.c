@@ -13,6 +13,7 @@
 #define FROM_RADIO SERVICE "/char1"
 #define FROM_NUM SERVICE "/char2"
 #define ADVERT ROOT "/advert"
+#define AGENT ROOT "/agent"
 #define SERVICE_UUID "6ba1b218-15a8-461f-9fa8-5dcae273eafd"
 
 static const char *local_name = "MT_SW";
@@ -30,6 +31,11 @@ static const char *XML =
     "<interface name='org.bluez.LEAdvertisement1'><method name='Release'/>"
     "<property name='Type' type='s' access='read'/><property name='ServiceUUIDs' type='as' access='read'/>"
     "<property name='LocalName' type='s' access='read'/></interface>"
+    "<interface name='org.bluez.Agent1'><method name='Release'/><method name='Cancel'/>"
+    "<method name='RequestConfirmation'><arg type='o' direction='in'/><arg type='u' direction='in'/></method>"
+    "<method name='RequestAuthorization'><arg type='o' direction='in'/></method>"
+    "<method name='AuthorizeService'><arg type='o' direction='in'/><arg type='s' direction='in'/></method>"
+    "</interface>"
     "<interface name='org.freedesktop.DBus.ObjectManager'><method name='GetManagedObjects'>"
     "<arg type='a{oa{sa{sv}}}' direction='out'/></method></interface>"
     "</node>";
@@ -39,6 +45,34 @@ static GHashTable *pending; // request number -> invocation
 static GHashTable *offsets; // invocation -> offset of the first part
 static GHashTable *values;  // device -> last frame, for reads in parts
 static guint next_request;
+static GDBusMethodInvocation *pairing; // the pairing waiting for the user
+static char *pairing_device;
+static GHashTable *paired; // devices the user has accepted while sharing
+
+// Asks the app; the answer comes back as "pairing device yes|no".
+static void ask_pairing(GDBusMethodInvocation *call, const char *device, const char *code) {
+    if (pairing) g_dbus_method_invocation_return_dbus_error(pairing, "org.bluez.Error.Canceled", "replaced");
+    g_free(pairing_device);
+    pairing = call;
+    pairing_device = g_strdup(device);
+    printf("pair %s %s\n", device, code);
+    fflush(stdout);
+}
+
+static void answer_pairing(const char *device, gboolean accept) {
+    if (!pairing || strcmp(device, pairing_device)) return;
+    if (accept) {
+        g_hash_table_add(paired, g_strdup(device));
+        // A trusted device connects later without any question.
+        g_dbus_connection_call(bus, "org.bluez", device, "org.freedesktop.DBus.Properties", "Set",
+                               g_variant_new("(ssv)", "org.bluez.Device1", "Trusted", g_variant_new_boolean(TRUE)),
+                               NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL, NULL, NULL);
+        g_dbus_method_invocation_return_value(pairing, NULL);
+    } else {
+        g_dbus_method_invocation_return_dbus_error(pairing, "org.bluez.Error.Rejected", "rejected by the user");
+    }
+    pairing = NULL;
+}
 
 static const char *uuid_of(const char *path) {
     if (!strcmp(path, SERVICE)) return SERVICE_UUID;
@@ -108,6 +142,29 @@ static void method(GDBusConnection *c, const gchar *sender, const gchar *path, c
             g_variant_builder_add(&objects, "{oa{sa{sv}}}", paths[i], &interfaces);
         }
         g_dbus_method_invocation_return_value(call, g_variant_new("(a{oa{sa{sv}}})", &objects));
+    } else if (!strcmp(name, "RequestConfirmation")) {
+        const char *device;
+        guint32 passkey;
+        g_variant_get(args, "(&ou)", &device, &passkey);
+        char code[16];
+        snprintf(code, sizeof code, "%06u", passkey);
+        ask_pairing(call, device, code);
+    } else if (!strcmp(name, "RequestAuthorization")) {
+        const char *device;
+        g_variant_get(args, "(&o)", &device);
+        ask_pairing(call, device, "-");
+    } else if (!strcmp(name, "AuthorizeService")) {
+        const char *device, *uuid;
+        g_variant_get(args, "(&o&s)", &device, &uuid);
+        if (g_hash_table_contains(paired, device))
+            g_dbus_method_invocation_return_value(call, NULL);
+        else
+            g_dbus_method_invocation_return_dbus_error(call, "org.bluez.Error.Rejected", "not paired here");
+    } else if (!strcmp(name, "Cancel")) {
+        if (pairing) g_dbus_method_invocation_return_dbus_error(pairing, "org.bluez.Error.Canceled", "cancelled");
+        pairing = NULL;
+        printf("unpair -\n");
+        g_dbus_method_invocation_return_value(call, NULL);
     } else if (!strcmp(name, "ReadValue")) {
         GVariant *options = g_variant_get_child_value(args, 0);
         guint16 offset;
@@ -198,6 +255,8 @@ static gboolean line_from_app(GIOChannel *channel, GIOCondition condition, gpoin
             reply_bytes(call, bytes, 0);
             g_bytes_unref(bytes);
         }
+    } else if (g_strv_length(parts) == 3 && !strcmp(parts[0], "pairing")) {
+        answer_pairing(parts[1], !strcmp(parts[2], "yes"));
     } else if (g_strv_length(parts) == 3 && !strcmp(parts[0], "notify")) {
         notify_number((guint32) strtoul(parts[2], NULL, 10));
     }
@@ -238,6 +297,7 @@ int main(int argc, char **argv) {
     pending = g_hash_table_new(NULL, NULL);
     offsets = g_hash_table_new_full(NULL, NULL, NULL, g_free);
     values = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, (GDestroyNotify) g_bytes_unref);
+    paired = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
     GDBusNodeInfo *info = g_dbus_node_info_new_for_xml(XML, NULL);
     const char *paths[] = {ROOT, SERVICE, TO_RADIO, FROM_RADIO, FROM_NUM, ADVERT};
     const char *interfaces[] = {"org.freedesktop.DBus.ObjectManager", "org.bluez.GattService1",
@@ -249,6 +309,15 @@ int main(int argc, char **argv) {
     g_dbus_connection_signal_subscribe(bus, "org.bluez", "org.freedesktop.DBus.Properties", "PropertiesChanged",
                                        NULL, "org.bluez.Device1", G_DBUS_SIGNAL_FLAGS_NONE, device_changed, NULL,
                                        NULL);
+    g_dbus_connection_register_object(bus, AGENT, g_dbus_node_info_lookup_interface(info, "org.bluez.Agent1"),
+                                      &TABLE, NULL, NULL, NULL);
+    // The default agent while the helper runs; BlueZ drops it when the helper ends.
+    g_dbus_connection_call(bus, "org.bluez", "/org/bluez", "org.bluez.AgentManager1", "RegisterAgent",
+                           g_variant_new("(os)", AGENT, "DisplayYesNo"), NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL,
+                           registered, (gpointer) "RegisterAgent");
+    g_dbus_connection_call(bus, "org.bluez", "/org/bluez", "org.bluez.AgentManager1", "RequestDefaultAgent",
+                           g_variant_new("(o)", AGENT), NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL, registered,
+                           (gpointer) "RequestDefaultAgent");
     register_at("org.bluez.GattManager1", "RegisterApplication", ROOT);
     register_at("org.bluez.LEAdvertisingManager1", "RegisterAdvertisement", ADVERT);
     GMainLoop *loop = g_main_loop_new(NULL, FALSE);

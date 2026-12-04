@@ -43,6 +43,7 @@ import okio.ByteString
 import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.network.transport.StreamFrameCodec
+import org.meshtastic.core.repository.BlePairingRequest
 import org.meshtastic.core.repository.BleShareClient
 import org.meshtastic.core.repository.RadioBridgeConfig
 import org.meshtastic.core.repository.RadioBridgeMonitor
@@ -102,6 +103,15 @@ class RadioBridgeServer(
         get() = ble.supported
 
     override val bluetoothClients: StateFlow<List<BleShareClient>> = bleClientsState
+
+    private val blePairingState = MutableStateFlow<BlePairingRequest?>(null)
+    override val bluetoothPairing: StateFlow<BlePairingRequest?> = blePairingState
+
+    override fun answerBluetoothPairing(id: String, accept: Boolean) {
+        Logger.i { "Multiplexer: pairing ${if (accept) "accepted" else "rejected"} by the user" }
+        blePairingState.value = null
+        ble.answerPairing(id, accept)
+    }
 
     private val bleAdvertisingState = MutableStateFlow<Boolean?>(null)
     override val bluetoothAdvertising: StateFlow<Boolean?> = bleAdvertisingState
@@ -216,6 +226,7 @@ class RadioBridgeServer(
         if (current?.address == wanted?.key?.address && (current == null || name == bleName)) return
         bleName = name
         bleAdvertisingState.value = null
+        blePairingState.value = null
         if (current != null) {
             ble.stop()
             synchronized(lock) {
@@ -242,6 +253,12 @@ class RadioBridgeServer(
             override fun onAdvertising(ok: Boolean) {
                 Logger.i { "Multiplexer: advertising works: $ok" }
                 bleAdvertisingState.value = ok
+                if (!ok) blePairingState.value = null
+            }
+
+            override fun onPairing(id: String?, code: String?) {
+                Logger.i { "Multiplexer: pairing ${if (id == null) "withdrawn" else "asked by the system"}" }
+                blePairingState.value = id?.let { BlePairingRequest(it, code) }
             }
 
             override fun onCentral(id: String) {

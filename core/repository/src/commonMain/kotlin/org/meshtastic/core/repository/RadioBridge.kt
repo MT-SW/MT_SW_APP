@@ -81,6 +81,9 @@ interface RadioBridgePrefs {
 /** A program or phone connected over Bluetooth. It gets and sends nothing until [allowed]. */
 data class BleShareClient(val id: String, val slotId: Int, val allowed: Boolean)
 
+/** A system asking whether to pair with [id]; [code] is the number both sides show, null when there is none. */
+data class BlePairingRequest(val id: String, val code: String?)
+
 /** Runs the bridge while the mesh service runs; it hands the frames of the radios on to the connected clients. */
 interface RadioBridgeMonitor {
     fun start(scope: CoroutineScope)
@@ -101,6 +104,12 @@ interface RadioBridgeMonitor {
     /** Whether others can find the shared device now: null while it is starting, false when it failed. */
     val bluetoothAdvertising: StateFlow<Boolean?>
         get() = MutableStateFlow(null)
+
+    /** A pairing waiting for the user. Only where the system has no window of its own for it (Linux). */
+    val bluetoothPairing: StateFlow<BlePairingRequest?>
+        get() = MutableStateFlow(null)
+
+    fun answerBluetoothPairing(id: String, accept: Boolean) = Unit
 
     /** Lets the Bluetooth client [id] use the shared device, or takes that back. */
     fun setBluetoothClientAllowed(id: String, allowed: Boolean) = Unit

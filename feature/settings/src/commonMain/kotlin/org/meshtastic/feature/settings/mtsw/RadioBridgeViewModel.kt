@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import org.meshtastic.core.repository.BlePairingRequest
 import org.meshtastic.core.repository.BleShareClient
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioBridgeConfig
@@ -63,6 +64,10 @@ class RadioBridgeViewModel(
     val bluetoothClients: StateFlow<List<BleShareClient>> = bridge.bluetoothClients
 
     val bluetoothAdvertising: StateFlow<Boolean?> = bridge.bluetoothAdvertising
+
+    val bluetoothPairing: StateFlow<BlePairingRequest?> = bridge.bluetoothPairing
+
+    fun answerBluetoothPairing(id: String, accept: Boolean) = bridge.answerBluetoothPairing(id, accept)
 
     fun setBluetoothClientAllowed(id: String, allowed: Boolean) = bridge.setBluetoothClientAllowed(id, allowed)
 

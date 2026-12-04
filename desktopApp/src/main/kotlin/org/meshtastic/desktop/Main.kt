@@ -161,6 +161,7 @@ import org.meshtastic.feature.map.maplibre.MapLibreNeighborMap
 import org.meshtastic.feature.map.maplibre.MapLibreNodeTrackMap
 import org.meshtastic.feature.map.maplibre.MapLibreTracerouteMapSlot
 import org.meshtastic.feature.settings.component.StorageFolderFirstRunDialog
+import org.meshtastic.feature.settings.mtsw.BridgePairingDialog
 import java.awt.Desktop
 import java.io.File
 import java.util.Locale
@@ -729,6 +730,7 @@ private fun ApplicationScope.MeshtasticWindow(
                         } else if (introCompleted) {
                             DesktopMainScreen(uiViewModel, multiBackstack)
                             AppUpdateDialog()
+                            BridgePairingDialog()
                             StorageFolderFirstRunDialog()
                         } else {
                             DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
