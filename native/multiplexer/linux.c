@@ -159,6 +159,8 @@ static void notify_number(guint32 count) {
                                   NULL);
 }
 
+static void advertise_again(void);
+
 static void device_changed(GDBusConnection *c, const gchar *sender, const gchar *path, const gchar *iface,
                            const gchar *signal, GVariant *args, gpointer data) {
     GVariant *changed = g_variant_get_child_value(args, 1);
@@ -167,6 +169,7 @@ static void device_changed(GDBusConnection *c, const gchar *sender, const gchar 
         printf("gone %s\n", path);
         fflush(stdout);
         g_hash_table_remove(values, path);
+        advertise_again();
     }
     g_variant_unref(changed);
 }
@@ -218,6 +221,14 @@ static void register_at(const char *iface, const char *method_name, const char *
     g_dbus_connection_call(bus, "org.bluez", "/org/bluez/hci0", iface, method_name,
                            g_variant_new("(oa{sv})", path, &options), NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL,
                            registered, (gpointer) method_name);
+}
+
+// Some adapters stay silent after a connection ends, so the advertisement is registered anew.
+static void advertise_again(void) {
+    g_dbus_connection_call(bus, "org.bluez", "/org/bluez/hci0", "org.bluez.LEAdvertisingManager1",
+                           "UnregisterAdvertisement", g_variant_new("(o)", ADVERT), NULL, G_DBUS_CALL_FLAGS_NONE, -1,
+                           NULL, registered, (gpointer) "UnregisterAdvertisement");
+    register_at("org.bluez.LEAdvertisingManager1", "RegisterAdvertisement", ADVERT);
 }
 
 int main(int argc, char **argv) {
