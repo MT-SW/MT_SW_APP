@@ -83,6 +83,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     SharedRadioTransports {
     /** How long a just-closed device waits before it is opened again; tests set it to 0 (their clock is virtual). */
     internal var reopenGapMs: Long = REOPEN_GAP_MS
+    internal var silenceLimitMs: Long = SILENCE_LIMIT_MS
 
     private val lock = SynchronizedObject()
     private val poolScope = CoroutineScope(SupervisorJob() + dispatchers.io)
@@ -109,6 +110,10 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         var connected = false
         var opening: CompletableDeferred<Unit>? = null
         var sendFailures = 0
+
+        // Silence check of a background connection: when the radio was last heard and what was sent since then.
+        var heardAt = 0L
+        var unanswered = 0
     }
 
     private fun publish() {
@@ -164,7 +169,11 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
                             error("Connecting took longer than $timeoutMs ms")
                         }
                     }
-                    synchronized(lock) { entry.connected = true }
+                    synchronized(lock) {
+                        entry.connected = true
+                        entry.heardAt = monotonicMillis()
+                        entry.unanswered = 0
+                    }
                     publish()
                     Logger.i { "Pooled connection open" }
                     listen(entry)
@@ -209,6 +218,10 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
 
     private fun deliver(entry: Entry, frame: Frame) {
         val payload = frame.bytes.substring(WireFraming.HEADER_SIZE).toByteArray()
+        synchronized(lock) {
+            entry.heardAt = monotonicMillis()
+            entry.unanswered = 0
+        }
         entry.mirror.onFromRadio(payload)
         val (front, back) = synchronized(lock) { entry.foreground to entry.background }
         if (front == null) {
@@ -296,6 +309,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
             try {
                 entry.transport.send(frameOf(bytes))
                 synchronized(lock) { entry.sendFailures = 0 }
+                dropIfSilent(entry)
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
@@ -316,6 +330,24 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     }
 
     /** The background collector no longer wants [address]. The transport is closed unless the app view uses it. */
+    /**
+     * A radio answers the heartbeat, so a link that takes several sends and gives nothing back is dead even though
+     * sending still succeeds. Counted per send and not by a timer: a suspended app sends nothing, so waking up does not
+     * look like silence. The connection in use has its own check.
+     */
+    private fun dropIfSilent(entry: Entry) {
+        val silentMs =
+            synchronized(lock) {
+                if (entry.foreground != null || entry.background == null) return
+                entry.unanswered += 1
+                val silent = monotonicMillis() - entry.heardAt
+                if (entry.unanswered < MIN_UNANSWERED_SENDS || silent < silenceLimitMs) return
+                silent
+            }
+        Logger.w { "Pooled connection: nothing heard for ${silentMs / MS_PER_SECOND} s, treated as lost" }
+        drop(entry, IllegalStateException("No data from the device"))
+    }
+
     suspend fun detachBackground(address: String, listener: PooledRadioListener) {
         val toClose =
             synchronized(lock) {
@@ -462,6 +494,13 @@ private const val ORPHAN_GRACE_MS = 60_000L
 
 /** This many failed sends in a row end a quiet link, so that it is opened again. */
 private const val MAX_SEND_FAILURES = 3
+
+// With a heartbeat every 30 s: the radio has missed several in a row.
+private const val SILENCE_LIMIT_MS = 120_000L
+
+private const val MIN_UNANSWERED_SENDS = 3
+
+private const val MS_PER_SECOND = 1_000L
 
 /** A quiet link that has not connected after this long is closed and tried again by the collector. */
 private const val BACKGROUND_CONNECT_TIMEOUT_MS = 45_000L
