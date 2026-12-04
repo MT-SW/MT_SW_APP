@@ -11,6 +11,22 @@ void Say(string line)
     lock (output) { Console.Out.WriteLine(line); Console.Out.Flush(); }
 }
 
+// Whatever ends the helper has to reach the log of the app.
+AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+{
+    var error = (Exception)args.ExceptionObject;
+    Say($"log failed 0x{error.HResult:x8} {error.GetType().Name}: {error.Message.ReplaceLineEndings(" ")}");
+    Environment.Exit(1);
+};
+
+var adapter = await Windows.Devices.Bluetooth.BluetoothAdapter.GetDefaultAsync();
+if (adapter == null)
+{
+    Say("log failed no Bluetooth adapter");
+    return;
+}
+Say($"log adapter lowEnergy={adapter.IsLowEnergySupported} peripheralRole={adapter.IsPeripheralRoleSupported}");
+
 var serviceId = Guid.Parse("6ba1b218-15a8-461f-9fa8-5dcae273eafd");
 var created = await GattServiceProvider.CreateAsync(serviceId);
 if (created.Error != Windows.Devices.Bluetooth.BluetoothError.Success)
