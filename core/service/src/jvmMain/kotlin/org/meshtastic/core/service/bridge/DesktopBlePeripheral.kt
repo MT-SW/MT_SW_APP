@@ -43,13 +43,14 @@ class DesktopBlePeripheral : BlePeripheral {
         val file = File.createTempFile("mtsw-ble", ".exe").apply { deleteOnExit() }
         resource.openStream().use { from -> file.outputStream().use { from.copyTo(it) } }
         check(file.setExecutable(true)) { "the helper cannot be made executable" }
-        val started = ProcessBuilder(file.absolutePath, name).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+        val started = ProcessBuilder(file.absolutePath, name).redirectErrorStream(true).start()
         process = started
         input = started.outputStream.bufferedWriter()
         thread(isDaemon = true, name = "mtsw-ble") {
             runCatching { started.inputStream.bufferedReader().forEachLine { handle(it, listener) } }
                 .onFailure { Logger.d { "Multiplexer: reading from the helper ended: ${it.message}" } }
-            Logger.i { "Multiplexer: the Bluetooth helper ended" }
+            val code = runCatching { started.waitFor() }.getOrNull()
+            Logger.i { "Multiplexer: the Bluetooth helper ended, exit code $code" }
             // Not after a stop or a restart asked by the app.
             if (process === started) listener.onAdvertising(false)
         }
@@ -81,6 +82,11 @@ class DesktopBlePeripheral : BlePeripheral {
     /** One line of the helper: `central id`, `read request id`, `write id hex`, `gone id` or `log text`. */
     private fun handle(line: String, listener: BlePeripheralListener) {
         val parts = line.split(' ', limit = 3)
+        if (parts[0] !in COMMANDS) {
+            // Anything else is an error text of the system, printed by the helper or its runtime.
+            if (line.isNotBlank()) Logger.w { "Multiplexer helper said: $line" }
+            return
+        }
         val first = parts.getOrNull(1) ?: return
         val second = parts.getOrNull(2).orEmpty()
         when (parts[0]) {
@@ -103,10 +109,15 @@ class DesktopBlePeripheral : BlePeripheral {
 
                     "failed",
                     "state",
+                    "service",
                     -> listener.onAdvertising(false)
                 }
             }
         }
+    }
+
+    private companion object {
+        val COMMANDS = setOf("central", "read", "write", "gone", "log")
     }
 
     // Null when the helper of this system was not built into this copy of the app.
