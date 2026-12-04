@@ -93,7 +93,9 @@ class IosFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
 
     override suspend fun deleteFile(file: FirmwareArtifact) {
         if (!file.isTemporary) return
-        pathOf(file)?.let { val _ = runCatching { fs.delete(it, mustExist = false) } }
+        pathOf(file)?.let {
+            val _ = runCatching { fs.delete(it, mustExist = false) }
+        }
     }
 
     override suspend fun checkUrlExists(url: String): Boolean = try {

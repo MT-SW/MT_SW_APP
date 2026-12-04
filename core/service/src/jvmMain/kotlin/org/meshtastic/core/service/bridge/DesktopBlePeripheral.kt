@@ -16,12 +16,11 @@
  */
 package org.meshtastic.core.service.bridge
 
-import org.meshtastic.core.repository.BleShareProblem
-
 import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import org.meshtastic.core.repository.BleShareProblem
 import java.io.BufferedWriter
 import java.io.File
 import kotlin.concurrent.thread

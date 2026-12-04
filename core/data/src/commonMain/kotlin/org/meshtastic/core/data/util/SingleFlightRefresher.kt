@@ -57,17 +57,16 @@ internal class SingleFlightRefresher(
      * timeout/retry policy.
      */
     suspend fun refresh(maxWaitMs: Long? = null) {
-        val refresh =
-            guard.withLock {
-                inFlight?.takeIf { it.isActive }
-                    ?: scope
-                        .async {
-                            safeCatching { fetchAndPersist() }
-                                .onFailure { e -> Logger.w(e) { "$tag: network refresh failed" } }
-                            Unit
-                        }
-                        .also { inFlight = it }
-            }
+        val refresh = guard.withLock {
+            inFlight?.takeIf { it.isActive }
+                ?: scope
+                    .async {
+                        safeCatching { fetchAndPersist() }
+                            .onFailure { e -> Logger.w(e) { "$tag: network refresh failed" } }
+                        Unit
+                    }
+                    .also { inFlight = it }
+        }
         if (maxWaitMs == null) {
             refresh.join()
         } else if (withTimeoutOrNull(maxWaitMs) { refresh.join() } == null) {

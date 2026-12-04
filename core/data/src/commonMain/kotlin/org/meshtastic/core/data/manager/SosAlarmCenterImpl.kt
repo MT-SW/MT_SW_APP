@@ -121,7 +121,9 @@ class SosAlarmCenterImpl(
             style != SosAlarmStyle.SILENT &&
                 (sounding == null || (sounding == SosAlarmStyle.BELL && style == SosAlarmStyle.SIREN))
         if (!louder) return
-        if (sounding != null) { val _ = runCatching { SosAlarmSounds.current?.stop() } }
+        if (sounding != null) {
+            val _ = runCatching { SosAlarmSounds.current?.stop() }
+        }
         sounding = style
         val flash = prefs.alarmFlash.value && style == SosAlarmStyle.SIREN
         val _ = runCatching { SosAlarmSounds.current?.start(flash, style) }

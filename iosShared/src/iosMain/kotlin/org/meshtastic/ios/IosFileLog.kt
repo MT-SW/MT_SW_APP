@@ -306,7 +306,9 @@ internal object IosFileLog : LogWriter() {
         var drop = false
         var oldestKeptStart = 0L
         for (f in all.reversed()) {
-            if (drop && f.name != currentName) { val _ = runCatching { FileSystem.SYSTEM.delete(f) } }
+            if (drop && f.name != currentName) {
+                val _ = runCatching { FileSystem.SYSTEM.delete(f) }
+            }
             val meta = FileSystem.SYSTEM.metadataOrNull(f)
             val end = meta?.lastModifiedAtMillis ?: 0L
             val start = meta?.createdAtMillis ?: end
@@ -388,7 +390,9 @@ internal object IosFileLog : LogWriter() {
                         "Memory: device ${NSProcessInfo.processInfo.physicalMemory / BYTES_IN_MB} MB\n\n$trace\n",
                 )
             }
-            crashFiles().dropLast(MAX_CRASH_FILES).forEach { val _ = runCatching { FileSystem.SYSTEM.delete(it) } }
+            crashFiles().dropLast(MAX_CRASH_FILES).forEach {
+                val _ = runCatching { FileSystem.SYSTEM.delete(it) }
+            }
         }
     }
 }
