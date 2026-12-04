@@ -329,7 +329,6 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         return true
     }
 
-    /** The background collector no longer wants [address]. The transport is closed unless the app view uses it. */
     /**
      * A radio answers the heartbeat, so a link that takes several sends and gives nothing back is dead even though
      * sending still succeeds. Counted per send and not by a timer: a suspended app sends nothing, so waking up does not
@@ -348,6 +347,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         drop(entry, IllegalStateException("No data from the device"))
     }
 
+    /** The background collector no longer wants [address]. The transport is closed unless the app view uses it. */
     suspend fun detachBackground(address: String, listener: PooledRadioListener) {
         val toClose =
             synchronized(lock) {
