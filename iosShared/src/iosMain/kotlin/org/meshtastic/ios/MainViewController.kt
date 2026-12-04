@@ -122,8 +122,10 @@ private val sharedUiViewModel: UIViewModel by lazy {
  * nothing.
  */
 fun handleIosLaunch() {
+    // The services first: they install the file log, so the line below is not lost.
+    val orchestrator = accessors.meshServiceOrchestrator
     Logger.i { "App launched: starting the radio service" }
-    accessors.meshServiceOrchestrator.start()
+    orchestrator.start()
 }
 
 /** Called from the iPhone app when a link (e.g. a shared channel or contact) is opened. */
@@ -238,7 +240,7 @@ private fun ThemedApp(uiViewModel: UIViewModel) {
     val uiScale by uiViewModel.uiScale.collectAsState()
     // "Force stop" like on Android/desktop: disconnect the radio and stop the service, then end the process.
     val terminate: () -> Unit = {
-        runCatching { accessors.meshServiceOrchestrator.stop() }
+        val _ = runCatching { accessors.meshServiceOrchestrator.stop() }
         exit(0)
     }
     // The map is a native view drawn in real screen points; it needs the density from before the in-app scale.

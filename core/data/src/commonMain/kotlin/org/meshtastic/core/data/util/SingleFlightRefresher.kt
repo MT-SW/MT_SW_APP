@@ -71,7 +71,9 @@ internal class SingleFlightRefresher(
         if (maxWaitMs == null) {
             refresh.join()
         } else if (withTimeoutOrNull(maxWaitMs) { refresh.join() } == null) {
-            Logger.w { "$tag: refresh still in flight after ${maxWaitMs}ms; using cached data" }
+            val message = "$tag: refresh still in flight after ${maxWaitMs}ms; using cached data"
+            // No wait asked for: using the cached data is the plan, not a problem.
+            if (maxWaitMs > 0) Logger.w { message } else Logger.d { message }
         }
     }
 }
