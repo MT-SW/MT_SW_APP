@@ -137,7 +137,7 @@ internal object IosFileLog : LogWriter() {
             UIDevice.currentDevice.model
 
     fun install() {
-        runCatching {
+        val _ = runCatching {
             FileSystem.SYSTEM.createDirectories(crashDir)
             // The single-file logs of the earlier versions are replaced by the parts.
             for (name in listOf("ios-app.log", "ios-app.old.log")) {
@@ -157,7 +157,7 @@ internal object IosFileLog : LogWriter() {
         Logger.setLogWriters(MinSeverityLogWriter(platformLogWriter(), baseSeverity), this, LogInsights.writer)
         @OptIn(ExperimentalNativeApi::class)
         setUnhandledExceptionHook { error ->
-            runCatching { Logger.e(error, tag = "Log") { "Uncaught exception in thread ${threadName()}" } }
+            val _ = runCatching { Logger.e(error, tag = "Log") { "Uncaught exception in thread ${threadName()}" } }
             captureScreen("Unhandled exception: ${error::class.simpleName}")
             writeCrash(error.stackTraceToString())
         }
@@ -193,7 +193,7 @@ internal object IosFileLog : LogWriter() {
     }
 
     private fun saveConf() {
-        runCatching {
+        val _ = runCatching {
             FileSystem.SYSTEM.write(dir / CONF_NAME) {
                 writeUtf8(levelFlow.value.key + "\nrecent=on")
             }
@@ -256,7 +256,7 @@ internal object IosFileLog : LogWriter() {
     /** Closes the part being written; the next line opens a new one. Called with the lock held. */
     private fun closeSink() {
         open = false
-        runCatching { sink?.close() }
+        val _ = runCatching { sink?.close() }
         sink = null
     }
 
@@ -290,7 +290,7 @@ internal object IosFileLog : LogWriter() {
             if (f.name == currentName) continue
             if (modified(f) < cutoff || total > RECENT_MAX_BYTES) {
                 total -= size(f)
-                runCatching { FileSystem.SYSTEM.delete(f) }
+                val _ = runCatching { FileSystem.SYSTEM.delete(f) }
             }
         }
     }
@@ -306,7 +306,7 @@ internal object IosFileLog : LogWriter() {
         var drop = false
         var oldestKeptStart = 0L
         for (f in all.reversed()) {
-            if (drop && f.name != currentName) runCatching { FileSystem.SYSTEM.delete(f) }
+            if (drop && f.name != currentName) { val _ = runCatching { FileSystem.SYSTEM.delete(f) } }
             val meta = FileSystem.SYSTEM.metadataOrNull(f)
             val end = meta?.lastModifiedAtMillis ?: 0L
             val start = meta?.createdAtMillis ?: end
@@ -319,7 +319,7 @@ internal object IosFileLog : LogWriter() {
     }
 
     private fun delete(path: Path) {
-        runCatching { FileSystem.SYSTEM.delete(path) }
+        val _ = runCatching { FileSystem.SYSTEM.delete(path) }
     }
 
     /** The saved window pictures and sizes, oldest first. */
@@ -340,7 +340,7 @@ internal object IosFileLog : LogWriter() {
         val now = nowMillis()
         if (now - lastScreenAt < SCREEN_MIN_GAP_MS) return
         lastScreenAt = now
-        runCatching {
+        val _ = runCatching {
             FileSystem.SYSTEM.createDirectories(screenDir)
             val name = format("yyyyMMdd-HHmmss")
             val window = UIApplication.sharedApplication.keyWindow
@@ -371,13 +371,13 @@ internal object IosFileLog : LogWriter() {
             if (total <= MAX_TOTAL_BYTES) break
             if (f.name.contains(session)) continue
             total -= size(f)
-            runCatching { FileSystem.SYSTEM.delete(f) }
+            val _ = runCatching { FileSystem.SYSTEM.delete(f) }
         }
     }
 
     /** The cause of a crash: the stack trace and nothing else (no messages, no positions, no keys). */
     private fun writeCrash(trace: String) {
-        runCatching {
+        val _ = runCatching {
             FileSystem.SYSTEM.createDirectories(crashDir)
             val name = "crash_" + format("yyyyMMdd-HHmmss") + ".txt"
             FileSystem.SYSTEM.write(crashDir / name) {
@@ -388,7 +388,7 @@ internal object IosFileLog : LogWriter() {
                         "Memory: device ${NSProcessInfo.processInfo.physicalMemory / BYTES_IN_MB} MB\n\n$trace\n",
                 )
             }
-            crashFiles().dropLast(MAX_CRASH_FILES).forEach { runCatching { FileSystem.SYSTEM.delete(it) } }
+            crashFiles().dropLast(MAX_CRASH_FILES).forEach { val _ = runCatching { FileSystem.SYSTEM.delete(it) } }
         }
     }
 }

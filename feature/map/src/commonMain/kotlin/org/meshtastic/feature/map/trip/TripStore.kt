@@ -308,7 +308,7 @@ class TripStore {
     }
 
     fun removePhoto(tripId: String, stopId: String, file: String) {
-        runCatching {
+        val _ = runCatching {
             fs.delete(root / tripId / file)
             fs.delete(root / tripId / "th_$file")
         }
@@ -322,7 +322,7 @@ class TripStore {
     fun removeStop(tripId: String, stopId: String) {
         val stop = find(tripId)?.stops?.firstOrNull { it.id == stopId } ?: return
         stop.photos.forEach {
-            runCatching {
+            val _ = runCatching {
                 fs.delete(root / tripId / it.file)
                 fs.delete(root / tripId / "th_${it.file}")
             }

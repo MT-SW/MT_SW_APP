@@ -87,7 +87,7 @@ fun Modifier.assistantHighlight(title: String): Modifier {
     val requester = remember { BringIntoViewRequester() }
     LaunchedEffect(active) {
         if (active) {
-            runCatching { requester.bringIntoView() }
+            val _ = runCatching { requester.bringIntoView() }
             delay(HIGHLIGHT_MS)
             if (SettingHighlight.target.value.equals(title.trim(), ignoreCase = true)) SettingHighlight.clear()
         }

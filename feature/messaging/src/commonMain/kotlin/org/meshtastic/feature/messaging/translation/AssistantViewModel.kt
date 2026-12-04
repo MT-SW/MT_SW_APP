@@ -432,7 +432,7 @@ class AssistantViewModel(
     fun deleteSaved(id: String) {
         if (id == chatId) startNew()
         viewModelScope.launch {
-            runCatching { history.delete(id) }
+            val _ = runCatching { history.delete(id) }
             refreshSaved()
         }
     }
@@ -442,7 +442,7 @@ class AssistantViewModel(
         if (lines.none { it.fromUser }) return
         val id = chatId ?: nowMillis.toString().also { chatId = it }
         val title = lines.first { it.fromUser }.text.lines().first().take(TITLE_LENGTH)
-        runCatching {
+        val _ = runCatching {
             history.save(
                 StoredChat(
                     id,

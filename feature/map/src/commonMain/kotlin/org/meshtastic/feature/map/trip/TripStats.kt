@@ -74,7 +74,7 @@ fun Trip.stats(): TripStats {
     val descent = if (heights.size < 2) null else -steps.filter { it < 0 }.sum().toInt()
     var maxMps = 0.0
     var moving = 0L
-    points.zipWithNext { a, b ->
+    val _ = points.zipWithNext { a, b ->
         val dt = (b.t - a.t) / MS_PER_SECOND_D
         if (dt > 0) {
             val v = TripStore.meters(a.lat, a.lon, b.lat, b.lon) / dt

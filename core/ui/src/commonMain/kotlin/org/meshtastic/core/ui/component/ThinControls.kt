@@ -250,12 +250,10 @@ fun Slider(
         )
     } else {
         MaterialSlider(
-            value = value,
+            state = rememberHoistedSliderState(value, steps, valueRange),
             onValueChange = onValueChange,
             modifier = modifier,
             enabled = enabled,
-            valueRange = valueRange,
-            steps = steps,
             onValueChangeFinished = onValueChangeFinished,
             colors = colors,
             interactionSource = source,

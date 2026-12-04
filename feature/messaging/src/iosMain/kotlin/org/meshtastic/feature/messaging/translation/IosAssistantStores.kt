@@ -47,7 +47,7 @@ class IosAssistantHistoryStore(baseDir: String) : AssistantHistoryStore {
     }
 
     override suspend fun delete(id: String) {
-        runCatching { fs.delete(fileOf(id), mustExist = false) }
+        val _ = runCatching { fs.delete(fileOf(id), mustExist = false) }
     }
 }
 
@@ -83,7 +83,7 @@ class IosAssistantMemory(baseDir: String) : AssistantMemory {
 
     override fun delete(name: String) {
         val n = safe(name)
-        runCatching { fs.delete(dir / "$n.md", mustExist = false) }
+        val _ = runCatching { fs.delete(dir / "$n.md", mustExist = false) }
         state.update { old -> old.filterNot { it.name == n } }
     }
 

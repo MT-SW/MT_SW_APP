@@ -165,12 +165,12 @@ fun SilenceAlertSection(nodeNum: Int, modifier: Modifier = Modifier) {
                 label = { Text(stringResource(Res.string.node_silence_alert_custom)) },
                 shape = MaterialTheme.shapes.large,
                 trailingIcon = {
-                    IconButton(onClick = { save() }, enabled = hoursValue != null) {
+                    IconButton(onClick = { val _ = save() }, enabled = hoursValue != null) {
                         Icon(imageVector = MeshtasticIcons.Save, contentDescription = stringResource(Res.string.save))
                     }
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { save() }),
+                keyboardActions = KeyboardActions(onDone = { val _ = save() }),
             )
 
             Spacer(Modifier.height(12.dp))

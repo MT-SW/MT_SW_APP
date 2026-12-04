@@ -323,7 +323,7 @@ class LlamaAssistantService(
                 }
                 println("===== ASSISTANT TEST ${i + 1}/${questions.size} =====$block")
                 report.append(block)
-                runCatching { testReports?.write(resultName, report.toString()) }
+                val _ = runCatching { testReports?.write(resultName, report.toString()) }
                 onResult(q.text, answer)
                 previous = history + AssistantTurn(false, text)
             }
@@ -370,7 +370,7 @@ class LlamaAssistantService(
                         "\n## T${i + 1}. ${c.from} -> ${c.to}\nTime: $seconds s\nText: ${c.text}\nTranslation: $out\nCheck: $verdict\n"
                     println("===== TRANSLATION TEST ${i + 1}/${cases.size} =====$block")
                     report.append(block)
-                    runCatching { testReports?.write(resultName, report.toString()) }
+                    val _ = runCatching { testReports?.write(resultName, report.toString()) }
                     onResult("${c.from} -> ${c.to}: ${c.text}", "$out\n($verdict)")
                 }
             }

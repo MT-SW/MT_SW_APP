@@ -99,7 +99,7 @@ class MapLayersManager(
                             resolveLayerType(path.name.substringAfterLast('.', "").ifBlank { null })?.let { type ->
                                 // Planner coverage is a scratch result: it is dropped on restart, not restored.
                                 if (type == LayerType.COVERAGE) {
-                                    runCatching { fileSystem.delete(path) }
+                                    val _ = runCatching { fileSystem.delete(path) }
                                     return@let null
                                 }
                                 val uri = path.toFileUri()

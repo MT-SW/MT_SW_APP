@@ -220,7 +220,7 @@ internal fun SignalSurveyContent(
         )
         ListItem(
             modifier = Modifier.clickable(onClick = actions.onImport),
-            headlineContent = { Text(stringResource(Res.string.signal_survey_import)) },
+            content = { Text(stringResource(Res.string.signal_survey_import)) },
             supportingContent = { Text(stringResource(Res.string.signal_survey_import_hint)) },
         )
         fixLabel(blocker)?.let { label ->

@@ -67,7 +67,7 @@ fun rememberDictation(translator: Boolean = false, onText: (String) -> Unit): Di
     var phase by remember { mutableStateOf(DictationPhase.IDLE) }
     var limit by remember { mutableStateOf<Job?>(null) }
 
-    DisposableEffect(mic) { onDispose { if (phase == DictationPhase.LISTENING) runCatching { mic.stop() } } }
+    DisposableEffect(mic) { onDispose { if (phase == DictationPhase.LISTENING) { val _ = runCatching { mic.stop() } } } }
 
     fun finish() {
         limit?.cancel()

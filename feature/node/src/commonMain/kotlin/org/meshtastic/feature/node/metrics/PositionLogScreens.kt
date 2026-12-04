@@ -338,7 +338,7 @@ private fun TrackCompareDialog(
                     ScrollbarLazyColumn(modifier = Modifier.heightIn(max = COMPARE_LIST_MAX_HEIGHT.dp)) {
                         items(candidates, key = { it.num }) { node ->
                             ListItem(
-                                headlineContent = { Text(node.effectiveLongName) },
+                                content = { Text(node.effectiveLongName) },
                                 modifier = Modifier.clickable { onSelect(node.num) },
                             )
                         }

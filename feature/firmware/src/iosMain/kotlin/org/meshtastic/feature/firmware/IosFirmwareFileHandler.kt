@@ -93,7 +93,7 @@ class IosFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
 
     override suspend fun deleteFile(file: FirmwareArtifact) {
         if (!file.isTemporary) return
-        pathOf(file)?.let { runCatching { fs.delete(it, mustExist = false) } }
+        pathOf(file)?.let { val _ = runCatching { fs.delete(it, mustExist = false) } }
     }
 
     override suspend fun checkUrlExists(url: String): Boolean = try {
@@ -152,11 +152,11 @@ class IosFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
                 }
                 if (ok) artifactFor(target) else null
             } catch (e: CancellationException) {
-                runCatching { fs.delete(target, mustExist = false) }
+                val _ = runCatching { fs.delete(target, mustExist = false) }
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                 Logger.w(e) { "Download failed for $url" }
-                runCatching { fs.delete(target, mustExist = false) }
+                val _ = runCatching { fs.delete(target, mustExist = false) }
                 null
             }
         }

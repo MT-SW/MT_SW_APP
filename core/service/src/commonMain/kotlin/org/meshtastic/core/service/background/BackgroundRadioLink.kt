@@ -84,7 +84,7 @@ class BackgroundRadioLink(
             } ?: return
         // Asking for the configuration is what makes the radio send the packets it hears.
         val request = ToRadio.Builder().also { it.want_config_id = (1..Int.MAX_VALUE).random() }.build()
-        send(request.encode())
+        val _ = send(request.encode())
     }
 
     private var myNodeNum = 0

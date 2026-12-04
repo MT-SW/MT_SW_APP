@@ -66,7 +66,7 @@ class BusyTimeoutSQLiteDriver(
      * mode keeps its full protection. Failing to read or set it never stops the connection from opening.
      */
     private fun relaxSyncInWal(connection: SQLiteConnection) {
-        runCatching {
+        val _ = runCatching {
             val mode = connection.prepare("PRAGMA journal_mode").use { if (it.step()) it.getText(0) else "" }
             if (mode.equals("wal", ignoreCase = true)) connection.execSQL("PRAGMA synchronous = NORMAL")
             // Only for the log: slow writes were traced to this setting once, so each connection says what it got.

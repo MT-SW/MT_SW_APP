@@ -174,7 +174,7 @@ private fun TripsWindow(onDismiss: () -> Unit) {
             trips.forEach { trip ->
                 ListItem(
                     modifier = Modifier.clickable { openId = trip.id },
-                    headlineContent = { Text(trip.name) },
+                    content = { Text(trip.name) },
                     supportingContent = {
                         val stats = trip.stats()
                         Text(

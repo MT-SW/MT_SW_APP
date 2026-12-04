@@ -248,7 +248,7 @@ fun MessageActionsContent(
         if (onReadAloud != null) {
             val readLabel = stringResource(Res.string.read_aloud)
             ListItem(
-                headlineContent = { Text(readLabel) },
+                content = { Text(readLabel) },
                 leadingContent = { Icon(MeshtasticIcons.VolumeUp, contentDescription = readLabel) },
                 modifier = Modifier.clickable(role = Role.Button, onClick = onReadAloud),
             )
@@ -258,7 +258,7 @@ fun MessageActionsContent(
             val muteLabel =
                 stringResource(if (senderMuted) Res.string.unmute_sender_action else Res.string.mute_sender_action)
             ListItem(
-                headlineContent = { Text(muteLabel) },
+                content = { Text(muteLabel) },
                 leadingContent = {
                     Icon(
                         if (senderMuted) MeshtasticIcons.VolumeUp else MeshtasticIcons.VolumeOff,

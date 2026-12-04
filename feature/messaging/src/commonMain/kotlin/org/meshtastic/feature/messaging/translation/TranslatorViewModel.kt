@@ -198,7 +198,7 @@ class TranslatorViewModel(
         if (entries.isEmpty()) return
         val id = sessionId ?: (SESSION_PREFIX + nowMillis).also { sessionId = it }
         val title = entries.first().source.lines().first().take(TITLE_LENGTH)
-        runCatching {
+        val _ = runCatching {
             savedStore.save(
                 StoredChat(
                     id,
@@ -256,7 +256,7 @@ class TranslatorViewModel(
     fun deleteSaved(id: String) {
         if (id == sessionId) startNew()
         viewModelScope.launch {
-            runCatching { savedStore.delete(id) }
+            val _ = runCatching { savedStore.delete(id) }
             refreshSaved()
         }
     }

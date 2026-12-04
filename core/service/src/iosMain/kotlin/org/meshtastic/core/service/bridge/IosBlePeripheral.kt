@@ -15,7 +15,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 @file:OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-@file:Suppress("CONFLICTING_OVERLOADS")
 
 package org.meshtastic.core.service.bridge
 

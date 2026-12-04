@@ -146,7 +146,7 @@ internal object IosLogControl : AppLogControl {
         folderName.value = picked ?: own
         scope.launch {
             while (true) {
-                runCatching { IosFileLog.pruneRecent() }
+                val _ = runCatching { IosFileLog.pruneRecent() }
                 exportNow()
                 delay(AUTO_EXPORT_EVERY_MS)
             }
@@ -197,7 +197,7 @@ internal object IosLogControl : AppLogControl {
 
     /** Remembers the last known state, so the next start can say how the earlier run ended. */
     private fun markState(state: String) {
-        runCatching { FileSystem.SYSTEM.write(statePath) { writeUtf8("${IosFileLog.nowMillis()} $state") } }
+        val _ = runCatching { FileSystem.SYSTEM.write(statePath) { writeUtf8("${IosFileLog.nowMillis()} $state") } }
     }
 
     /**
@@ -295,7 +295,7 @@ internal object IosLogControl : AppLogControl {
     }
 
     private fun keep(data: NSData, name: String) {
-        runCatching { FileSystem.SYSTEM.createDirectories((iosDataDir() + "/logs").toPath()) }
+        val _ = runCatching { FileSystem.SYSTEM.createDirectories((iosDataDir() + "/logs").toPath()) }
         if (!data.writeToFile(bookmarkPath, atomically = true)) {
             Logger.w(tag = "Log") { "Log folder: the bookmark could not be written" }
             return
@@ -313,7 +313,7 @@ internal object IosLogControl : AppLogControl {
 
     private fun forgetExports() {
         for (marker in listOf("last_export_24h.txt", "last_export_full.txt")) {
-            runCatching { FileSystem.SYSTEM.delete((iosDataDir() + "/logs/" + marker).toPath()) }
+            val _ = runCatching { FileSystem.SYSTEM.delete((iosDataDir() + "/logs/" + marker).toPath()) }
         }
     }
 
@@ -428,7 +428,7 @@ internal object IosLogControl : AppLogControl {
             FileSystem.SYSTEM.createDirectories(folder)
             FileSystem.SYSTEM.list(folder)
                 .filter { IosFileLog.modified(it) < now - IosFileLog.RECENT_WINDOW_MS }
-                .forEach { runCatching { FileSystem.SYSTEM.delete(it) } }
+                .forEach { val _ = runCatching { FileSystem.SYSTEM.delete(it) } }
             val name = "mt_sw_zgloszenie_" + IosFileLog.stamp().replace(Regex("[^0-9]"), "") + ".zip"
             val file = folder / name
             val bytes = // A report always carries all the logs: the last 24 hours, the full log (up to 7 days) and

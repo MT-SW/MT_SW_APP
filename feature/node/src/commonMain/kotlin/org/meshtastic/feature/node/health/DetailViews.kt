@@ -489,7 +489,7 @@ internal fun HeatmapView(
                 val acc = sums.getOrPut(key) { DoubleArray(2) }
                 acc[0] += p.value.toDouble()
                 acc[1] += 1.0
-                firstTime.getOrPut(key) { p.timestampMillis }
+                val _ = firstTime.getOrPut(key) { p.timestampMillis }
             }
             val averages = sums.mapValues { (key, acc) ->
                 MetricPoint(firstTime.getValue(key), (acc[0] / acc[1]).toFloat())

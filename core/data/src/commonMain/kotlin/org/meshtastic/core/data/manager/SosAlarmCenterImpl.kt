@@ -121,10 +121,10 @@ class SosAlarmCenterImpl(
             style != SosAlarmStyle.SILENT &&
                 (sounding == null || (sounding == SosAlarmStyle.BELL && style == SosAlarmStyle.SIREN))
         if (!louder) return
-        if (sounding != null) runCatching { SosAlarmSounds.current?.stop() }
+        if (sounding != null) { val _ = runCatching { SosAlarmSounds.current?.stop() } }
         sounding = style
         val flash = prefs.alarmFlash.value && style == SosAlarmStyle.SIREN
-        runCatching { SosAlarmSounds.current?.start(flash, style) }
+        val _ = runCatching { SosAlarmSounds.current?.start(flash, style) }
         scope.launch { notifications.showSosAlarmNotification(shown.contactKey, shown.senderName, shown.text, style) }
     }
 
@@ -215,7 +215,7 @@ class SosAlarmCenterImpl(
         val ringing = mutableAlert.value ?: return null
         mutableAlert.value = null
         sounding = null
-        runCatching { SosAlarmSounds.current?.stop() }
+        val _ = runCatching { SosAlarmSounds.current?.stop() }
         notifications.cancelSosAlarmNotification()
         Logger.i { "SOS alarm: confirmed" }
         return ringing

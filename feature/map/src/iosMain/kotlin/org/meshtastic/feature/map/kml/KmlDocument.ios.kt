@@ -71,7 +71,7 @@ private fun <T> withZip(bytes: ByteArray, block: (FileSystem) -> T): T? {
         log.w(e) { "Failed to read the KMZ archive" }
         null
     } finally {
-        runCatching { fileSystem.delete(file) }
+        val _ = runCatching { fileSystem.delete(file) }
     }
 }
 
