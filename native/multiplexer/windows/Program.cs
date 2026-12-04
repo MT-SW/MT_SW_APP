@@ -59,7 +59,17 @@ var reading = new ConcurrentDictionary<string, byte[]>();
 var subscribed = new ConcurrentDictionary<string, GattSubscribedClient>();
 var nextRequest = 0;
 
-async void Read(GattLocalCharacteristic characteristic, GattReadRequestedEventArgs args)
+// One failed request (the other side has just gone) must not end the helper.
+async Task Guard(string what, Func<Task> work)
+{
+    try { await work(); }
+    catch (Exception error) { Say($"log {what} 0x{error.HResult:x8} {error.Message.ReplaceLineEndings(" ")}"); }
+}
+
+async void Read(GattLocalCharacteristic characteristic, GattReadRequestedEventArgs args) =>
+    await Guard("read", () => Answer(characteristic, args));
+
+async Task Answer(GattLocalCharacteristic characteristic, GattReadRequestedEventArgs args)
 {
     using var deferral = args.GetDeferral();
     var id = args.Session.DeviceId.Id;
@@ -88,7 +98,7 @@ async void Read(GattLocalCharacteristic characteristic, GattReadRequestedEventAr
 fromRadio.ReadRequested += Read;
 fromNum.ReadRequested += Read;
 
-toRadio.WriteRequested += async (_, args) =>
+toRadio.WriteRequested += async (_, args) => await Guard("write", async () =>
 {
     using var deferral = args.GetDeferral();
     var id = args.Session.DeviceId.Id;
@@ -97,7 +107,7 @@ toRadio.WriteRequested += async (_, args) =>
     Say($"central {id}");
     Say($"write {id} {Convert.ToHexString(request.Value.ToArray()).ToLowerInvariant()}");
     if (request.Option == GattWriteOption.WriteWithResponse) request.Respond();
-};
+});
 
 fromNum.SubscribedClientsChanged += (characteristic, _) =>
 {
@@ -114,6 +124,9 @@ fromNum.SubscribedClientsChanged += (characteristic, _) =>
     }
 };
 
+provider.AdvertisementStatusChanged += (_, args) =>
+    Say($"log advertisement {args.Status} {args.Error}");
+
 provider.StartAdvertising(new GattServiceProviderAdvertisingParameters { IsConnectable = true, IsDiscoverable = true });
 Say("log published");
 
@@ -129,7 +142,8 @@ while (Console.In.ReadLine() is { } line)
     else if (parts[0] == "notify" && subscribed.TryGetValue(parts[1], out var client)
              && uint.TryParse(parts[2], out var count))
     {
-        await fromNum.NotifyValueAsync(BitConverter.GetBytes(count).AsBuffer(), client);
+        // Not awaited: a slow notification must not hold back the answers to reads waiting in the input.
+        _ = Guard("notify", async () => await fromNum.NotifyValueAsync(BitConverter.GetBytes(count).AsBuffer(), client));
     }
 }
 provider.StopAdvertising();
