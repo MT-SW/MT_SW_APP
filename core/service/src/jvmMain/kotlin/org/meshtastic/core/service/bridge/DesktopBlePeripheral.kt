@@ -42,8 +42,7 @@ class DesktopBlePeripheral : BlePeripheral {
     override fun start(name: String, listener: BlePeripheralListener): Boolean = runCatching {
         stop()
         val resource = checkNotNull(helperResource()) { "no helper for this system" }
-        val file = File.createTempFile("mtsw-ble", ".exe").apply { deleteOnExit() }
-        resource.openStream().use { from -> file.outputStream().use { from.copyTo(it) } }
+        val file = unpack(resource)
         check(file.setExecutable(true)) { "the helper cannot be made executable" }
         val started = ProcessBuilder(file.absolutePath, name).redirectErrorStream(true).start()
         process = started
@@ -125,6 +124,27 @@ class DesktopBlePeripheral : BlePeripheral {
         }
     }
 
+    // One copy in our own folder, written again only when the app brings a different helper.
+    private fun unpack(resource: java.net.URL): File {
+        removeOldCopies()
+        val folder = File(System.getProperty("user.home"), "MT_SW/helpers")
+        check(folder.isDirectory || folder.mkdirs()) { "the folder of the helper cannot be made" }
+        val file = File(folder, "mtsw-ble.exe")
+        val bytes = resource.openStream().use { it.readBytes() }
+        if (!file.isFile || !file.readBytes().contentEquals(bytes)) {
+            file.writeBytes(bytes)
+            Logger.i { "Multiplexer: the Bluetooth helper was unpacked" }
+        }
+        return file
+    }
+
+    // Earlier builds left a new copy in the temporary folder at every start.
+    private fun removeOldCopies() {
+        val old = File(System.getProperty("java.io.tmpdir")).listFiles { _, name -> OLD_COPY.matches(name) }.orEmpty()
+        val removed = old.count { it.delete() }
+        if (old.isNotEmpty()) Logger.i { "Multiplexer: removed $removed of ${old.size} old copies of the helper" }
+    }
+
     // The reason in a log line of a helper; null when it does not tell one.
     private fun problemOf(what: String, detail: String): BleShareProblem? = when {
         what == "failed" && detail == "noadapter" -> BleShareProblem.NO_ADAPTER
@@ -150,6 +170,8 @@ class DesktopBlePeripheral : BlePeripheral {
     }
 
     private companion object {
+        val OLD_COPY = Regex("mtsw-ble\\d+\\.exe")
+
         val COMMANDS = setOf("central", "read", "write", "gone", "log", "pair", "unpair")
     }
 
