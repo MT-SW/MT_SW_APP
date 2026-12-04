@@ -24,8 +24,10 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -278,8 +280,9 @@ class BackgroundRadioCollector(
         try {
             supervisorScope {
                 val writer = launch { writeLogs(address, link) }
-                launch {
-                    link.lastStatus.collect { status ->
+                // Never ends by itself: it has to be cancelled, or this connection never returns and is not retried.
+                val follower = launch {
+                    followWhile(link.lastStatus, link.ended) { status ->
                         statuses.update { if (status == null) it - address else it + (address to status) }
                     }
                 }
@@ -312,6 +315,8 @@ class BackgroundRadioCollector(
                 writer.join()
                 processor.join()
                 store.join()
+                follower.join()
+                Logger.i { "Background collection: connection over for ${anonymize(address)}, will reconnect" }
             }
         } finally {
             withContext(NonCancellable) {
@@ -383,3 +388,13 @@ class BackgroundRadioCollector(
         const val POLL_MS = 250L
     }
 }
+
+/** Passes on the values of [values] until [end] completes, then returns. */
+internal suspend fun <T> followWhile(values: StateFlow<T>, end: Deferred<Unit>, onValue: (T) -> Unit) {
+    coroutineScope {
+        val collecting = launch { values.collect { onValue(it) } }
+        end.await()
+        collecting.cancel()
+    }
+}
+
