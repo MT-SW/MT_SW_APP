@@ -27,3 +27,5 @@ Thomas Zoechling).
 
 ESP32 updates over USB use jSerialComm (Apache-2.0 / LGPL-3.0) on desktop and usb-serial-for-android (MIT) on Android.
 The flashing code is our own, following the protocol documented by Espressif esptool and esptool-js.
+Reading the flash uses Espressif's esp-flasher-stub 2.0.0 binaries, shipped unchanged (Apache-2.0 OR MIT,
+Copyright (c) Espressif Systems); licence texts are next to them in files/esp32stub.

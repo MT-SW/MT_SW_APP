@@ -18,6 +18,7 @@ package org.meshtastic.feature.firmware.esp32usb
 
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
+import okio.ByteString.Companion.toByteString
 
 /** Serial port as the bootloader needs it. Implemented per platform. */
 interface Esp32SerialPort {
@@ -36,6 +37,14 @@ interface Esp32SerialPort {
 internal class Esp32LoaderException(message: String) : Exception(message)
 
 private const val CMD_FLASH_BEGIN = 0x02
+private const val CMD_MEM_BEGIN = 0x05
+private const val CMD_MEM_END = 0x06
+private const val CMD_MEM_DATA = 0x07
+private const val CMD_READ_FLASH = 0xD2
+private const val RAM_BLOCK = 0x1800
+private const val FLASH_SECTOR_SIZE = 0x1000L
+private const val READ_IN_FLIGHT = 64L
+private const val STUB_STATUS_SIZE = 2
 private const val CMD_FLASH_DATA = 0x03
 private const val CMD_FLASH_END = 0x04
 private const val CMD_SYNC = 0x08
@@ -77,6 +86,8 @@ private fun le32(vararg values: Long): ByteArray =
  */
 internal class Esp32RomLoader(private val port: Esp32SerialPort) {
     private val pending = ArrayDeque<Byte>()
+
+    private var statusSize = STATUS_SIZE
 
     /** Chip id as found in image headers, or null when the chip is not one we know. */
     var chipId: Int? = null
@@ -132,6 +143,59 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         command(CMD_FLASH_BEGIN, begin, timeoutMs = ERASE_TIMEOUT_MS)
     }
 
+    /** Loads Espressif's flasher stub into RAM; needed for reading the flash back. */
+    suspend fun runStub(stub: Esp32Stub) {
+        loadRam(stub.textStart, stub.text)
+        loadRam(stub.dataStart, stub.data)
+        command(CMD_MEM_END, le32(if (stub.entry == 0L) 1 else 0, stub.entry))
+        val hello = awaitFrame(COMMAND_TIMEOUT_MS).decodeToString()
+        if (hello != "OHAI") throw Esp32LoaderException("flasher stub did not start")
+        statusSize = STUB_STATUS_SIZE
+        Logger.i { "ESP32 USB: flasher stub running" }
+    }
+
+    /** Reads [size] bytes from [address]. Only works after [runStub]. */
+    suspend fun readFlash(address: Long, size: Int, onProgress: (Float) -> Unit): ByteArray {
+        check(statusSize == STUB_STATUS_SIZE) { "flasher stub is not running" }
+        Logger.i { "ESP32 USB: read address=$address size=$size" }
+        command(CMD_READ_FLASH, le32(address, size.toLong(), FLASH_SECTOR_SIZE, READ_IN_FLIGHT))
+        val out = ByteArray(size)
+        var received = 0
+        while (received < size) {
+            val packet = awaitFrame(COMMAND_TIMEOUT_MS)
+            if (received + packet.size > size) throw Esp32LoaderException("read overflow")
+            packet.copyInto(out, received)
+            received += packet.size
+            port.write(Slip.encode(le32(received.toLong())))
+            onProgress(received.toFloat() / size)
+        }
+        val digest = awaitFrame(COMMAND_TIMEOUT_MS).toByteString().hex()
+        if (digest != out.toByteString().md5().hex()) throw Esp32LoaderException("MD5 mismatch on read")
+        return out
+    }
+
+    private suspend fun loadRam(address: Long, bytes: ByteArray) {
+        val blocks = (bytes.size + RAM_BLOCK - 1) / RAM_BLOCK
+        command(CMD_MEM_BEGIN, le32(bytes.size.toLong(), blocks.toLong(), RAM_BLOCK.toLong(), address))
+        for (index in 0 until blocks) {
+            val block = bytes.copyOfRange(index * RAM_BLOCK, minOf((index + 1) * RAM_BLOCK, bytes.size))
+            val checksum = block.fold(CHECKSUM_SEED) { acc, b -> acc xor (b.toInt() and 0xFF) }
+            command(CMD_MEM_DATA, le32(block.size.toLong(), index.toLong(), 0, 0) + block, checksum)
+        }
+    }
+
+    private suspend fun awaitFrame(timeoutMs: Long): ByteArray {
+        var waited = 0L
+        while (waited < timeoutMs) {
+            nextFrame()?.let {
+                return it
+            }
+            val chunk = port.read(READ_SLICE_MS)
+            if (chunk.isEmpty()) waited += READ_SLICE_MS else chunk.forEach { pending.addLast(it) }
+        }
+        throw Esp32LoaderException("timeout waiting for data")
+    }
+
     /** Writes [image] at [address] and verifies it by MD5 when [expectedMd5] is given. */
     suspend fun write(address: Long, image: ByteArray, expectedMd5: String?, onProgress: (Float) -> Unit) {
         val blocks = (image.size + BLOCK_SIZE - 1) / BLOCK_SIZE
@@ -184,8 +248,8 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
             if (frame == null) {
                 val chunk = port.read(READ_SLICE_MS)
                 if (chunk.isEmpty()) waited += READ_SLICE_MS else chunk.forEach { pending.addLast(it) }
-            } else if (frame.size >= HEADER_SIZE + STATUS_SIZE && frame[0] == 1.toByte() && frame[1] == code.toByte()) {
-                val status = frame.size - STATUS_SIZE
+            } else if (frame.size >= HEADER_SIZE + statusSize && frame[0] == 1.toByte() && frame[1] == code.toByte()) {
+                val status = frame.size - statusSize
                 if (frame[status] != 0.toByte()) {
                     throw Esp32LoaderException("command $code failed, error ${frame[status + 1]}")
                 }
