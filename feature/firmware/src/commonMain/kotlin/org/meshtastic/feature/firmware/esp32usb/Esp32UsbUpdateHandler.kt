@@ -48,7 +48,6 @@ import kotlin.time.Clock
 /** Start of the first application partition in the standard ESP32 layouts. */
 private const val APP_ADDRESS = 0x10000L
 private const val PORT_RELEASE_MS = 1_500L
-private const val FAST_BAUD = 460_800
 
 /** Writes an image over USB. Without an explicit choice only a bare application image is written. */
 /** What the last finished flash did, for the screen to show. */
@@ -185,7 +184,7 @@ class Esp32UsbUpdateHandler(
                     return
                 }
             }
-            if (options.advanced && options.fastBaud) loader.tryFasterBaudRate(FAST_BAUD)
+            if (options.advanced && options.baud > 0) loader.tryFasterBaudRate(options.baud)
             writing = true
             val started = Clock.System.now()
             if (eraseSize != null) {

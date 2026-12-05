@@ -28,7 +28,7 @@ internal data class Esp32UsbOptions(
     val advanced: Boolean = false,
     val address: String = "",
     val eraseAll: Boolean = false,
-    val fastBaud: Boolean = false,
+    val baud: Int = 0,
     val compress: Boolean = true,
     val extras: List<Esp32ExtraFile> = emptyList(),
 ) {

@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.firmware_esp_usb_merged_warning
 import org.meshtastic.core.resources.firmware_esp_usb_remove_file
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.InputFieldShape
@@ -72,12 +73,13 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Pressure
 import org.meshtastic.core.ui.icon.Settings
-import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 import org.meshtastic.feature.firmware.BigChoice
 
 private const val INFO_YELLOW = 0xFFF5C839
+private const val BAUD_FAST = 460_800
+private const val BAUD_FASTEST = 921_600
 
 /** What to flash, as two big choices; everything for advanced users is behind the gear. */
 @Composable
@@ -86,7 +88,7 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
     var window by remember { mutableStateOf(false) }
     fun set(value: Esp32UsbOptions) {
         val advanced =
-            value.address.isNotBlank() || value.eraseAll || value.fastBaud || !value.compress || value.extras.isNotEmpty()
+            value.address.isNotBlank() || value.eraseAll || value.baud > 0 || !value.compress || value.extras.isNotEmpty()
         Logger.i { "ESP32 USB options: merged=${value.allowMerged} advanced=$advanced" }
         Esp32UsbOptions.current.value = value.copy(advanced = advanced)
     }
@@ -157,14 +159,15 @@ private fun AdvancedSettings(options: Esp32UsbOptions, onChange: (Esp32UsbOption
                 onCheckedChange = { onChange(options.copy(eraseAll = it)) },
                 icon = MeshtasticIcons.Delete,
             )
-            SwitchPreference(
-                title = stringResource(Res.string.firmware_esp_usb_fast),
-                summary = stringResource(Res.string.firmware_esp_usb_fast_hint),
-                checked = options.fastBaud,
-                enabled = true,
-                onCheckedChange = { onChange(options.copy(fastBaud = it)) },
-                icon = MeshtasticIcons.Speed,
-            )
+            Text(stringResource(Res.string.firmware_esp_usb_fast))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(0, BAUD_FAST, BAUD_FASTEST).forEach { baud ->
+                    GlassChoiceChip(onClick = { onChange(options.copy(baud = baud)) }, selected = options.baud == baud) {
+                        Text(if (baud == 0) "115200" else baud.toString())
+                    }
+                }
+            }
+            Hint(Res.string.firmware_esp_usb_fast_hint)
             SwitchPreference(
                 title = stringResource(Res.string.firmware_esp_usb_compress),
                 summary = stringResource(Res.string.firmware_esp_usb_compress_hint),

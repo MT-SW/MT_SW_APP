@@ -5035,7 +5035,7 @@
     <string name="firmware_esp_usb_remove_file">Usuń ten plik</string>
     <string name="firmware_esp_usb_bad_extra">Błąd w dodatkowych plikach: sprawdź adresy i czy pliki się nie nakładają. Niczego nie wgrano.</string>
     <string name="firmware_esp_usb_erase">Wyczyść całą pamięć przed wgraniem</string>
-    <string name="firmware_esp_usb_fast">Szybsze wgrywanie (460800)</string>
+    <string name="firmware_esp_usb_fast">Prędkość wgrywania</string>
     <string name="firmware_esp_usb_erase_refused">Czyszczenie działa tylko z plikiem factory lub full i włączoną pełną instalacją. Niczego nie wgrano.</string>
     <string name="firmware_esp_tools_title">Narzędzia ESP32</string>
     <string name="firmware_esp_tools_info_text">NARZĘDZIA (urządzenie podłączone kablem)\n\n• Informacje o układzie: jaki to układ, ile ma pamięci i jak jest podzielona.\n• Kopia całej pamięci: zapis wszystkiego do jednego pliku. Przywracasz go jako pełną instalację.\n• Monitor portu: to, co urządzenie wypisuje po starcie.\n• Automatyczna kopia: przed wgraniem zapisuje ustawienia w folderze MT_SW/kopie. Taki plik przywracasz pod zębatką, pod adresem z jego nazwy. Można ją wyłączyć.\n\nKopie zawierają klucze urządzenia. Nie udostępniaj ich nikomu.</string>
@@ -5056,7 +5056,7 @@
     <string name="firmware_esp_usb_advanced_active">Włączone są ustawienia zaawansowane (zębatka).</string>
     <string name="firmware_esp_usb_app_only_hint">Zwykła aktualizacja: wgrywa sam program, urządzenie nie jest czyszczone.</string>
     <string name="firmware_esp_usb_erase_hint">Kasuje całą pamięć przed wgraniem, razem z ustawieniami i kluczami. Tylko przy pełnej instalacji.</string>
-    <string name="firmware_esp_usb_fast_hint">Krótsze wgrywanie. Gdy się nie uda, aplikacja sama wraca na zwykłą prędkość.</string>
+    <string name="firmware_esp_usb_fast_hint">115200 to zwykła prędkość. Wyższa skraca wgrywanie; gdy się nie uda, aplikacja sama wraca na zwykłą.</string>
     <string name="firmware_esp_usb_address_hint">Własny adres: miejsce w pamięci, od którego zacznie się zapis. Zostaw puste, a aplikacja dobierze je sama. Zły adres może unieruchomić urządzenie.</string>
     <string name="firmware_esp_usb_files_hint">Dodatkowe pliki wgrywane razem z głównym, każdy pod własnym adresem.</string>
     <string name="firmware_esp_tools_buttons_hint">Te trzy przyciski niczego nie zapisują na urządzeniu: pokazują układ, robią kopię pamięci do pliku i wyświetlają to, co urządzenie wypisuje.</string>

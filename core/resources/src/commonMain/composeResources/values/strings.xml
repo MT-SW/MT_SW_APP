@@ -1808,8 +1808,8 @@
     <string name="firmware_esp_usb_erase_hint">Wipes the whole memory first, including settings and keys. Full install only.</string>
     <string name="firmware_esp_usb_erase_refused">Erasing works only with a factory or full file and full install on. Nothing was written.</string>
     <string name="firmware_esp_usb_failed">USB update failed. Details are in the log.</string>
-    <string name="firmware_esp_usb_fast">Faster writing (460800)</string>
-    <string name="firmware_esp_usb_fast_hint">Shorter flashing. If it fails, the app goes back to the normal speed.</string>
+    <string name="firmware_esp_usb_fast">Upload speed</string>
+    <string name="firmware_esp_usb_fast_hint">115200 is the normal speed. A higher one is quicker; if it fails the app goes back to normal.</string>
     <string name="firmware_esp_usb_files_hint">Extra files written with the main one, each at its own address.</string>
     <string name="firmware_esp_usb_info">ESP32 DEVICE ON A CABLE\n\nWHAT TO FLASH\n• Application only: normal update, nothing is wiped.\n• Full install: first flash or repair (factory or full file). A release from the list is downloaded as .factory.bin.\n\nGEAR (advanced)\n• Erase memory before flashing.\n• Faster flashing.\n• Own address and extra files.\n\nThe choices apply to one flash only. If the device does not enter flashing mode, hold BOOT, press RESET briefly and release BOOT.</string>
     <string name="firmware_esp_usb_merged">Full install (factory / full)</string>
