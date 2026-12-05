@@ -40,6 +40,7 @@ import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioPrefs
+import org.meshtastic.core.testing.FakeUiPrefs
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
 import org.meshtastic.feature.firmware.ota.DefaultEsp32OtaUpdateEnvironment
 import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
@@ -115,7 +116,12 @@ class DefaultFirmwareUpdateManagerTest {
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = esp32OtaHandler,
             esp32UsbUpdateHandler =
-            Esp32UsbUpdateHandler(NoEsp32Usb(), RadioMeshLink(radioController, nodeRepository), fileHandler),
+            Esp32UsbUpdateHandler(
+                NoEsp32Usb(),
+                RadioMeshLink(radioController, nodeRepository),
+                fileHandler,
+                FakeUiPrefs(),
+            ),
             imageObtainer = FirmwareImageObtainer(firmwareRetriever, fileHandler),
             radioOperationLock = RadioOperationLock(),
         )

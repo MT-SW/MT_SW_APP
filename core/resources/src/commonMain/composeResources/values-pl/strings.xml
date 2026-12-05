@@ -5037,4 +5037,13 @@
     <string name="firmware_esp_usb_erase">Wyczyść całą pamięć przed wgraniem</string>
     <string name="firmware_esp_usb_fast">Szybsze wgrywanie (460800)</string>
     <string name="firmware_esp_usb_erase_refused">Czyszczenie działa tylko z plikiem factory lub full i włączoną pełną instalacją. Niczego nie wgrano.</string>
+    <string name="firmware_esp_tools_title">Narzędzia ESP32</string>
+    <string name="firmware_esp_tools_info_text">Urządzenie musi być podłączone kablem. Przed wgraniem aplikacja może sama zapisać kopię partycji z ustawieniami (w folderze MT_SW/kopie); można to wyłączyć. Kopię partycji przywraca się w trybie zaawansowanym pod adresem z nazwy pliku. „Kopia całej pamięci” zapisuje wszystko do jednego pliku; przywraca się go jako pełną instalację. Kopie zawierają klucze urządzenia, nie udostępniaj ich nikomu. Monitor portu pokazuje, co urządzenie wypisuje po starcie.</string>
+    <string name="firmware_esp_tools_auto_backup">Automatyczna kopia ustawień przed wgraniem</string>
+    <string name="firmware_esp_tools_info">Informacje o układzie</string>
+    <string name="firmware_esp_tools_backup">Kopia całej pamięci</string>
+    <string name="firmware_esp_tools_monitor">Monitor portu</string>
+    <string name="firmware_esp_tools_close">Zamknij</string>
+    <string name="firmware_esp_tools_flash_size">Pamięć (według partycji): %1$d MB</string>
+    <string name="firmware_esp_usb_partition_mismatch">Plik nie pasuje do partycji tego urządzenia, nic nie zostało zapisane.</string>
 </resources>

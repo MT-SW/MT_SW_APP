@@ -88,6 +88,8 @@ Ta sama informacja pojawia się na ekranie aktualizacji, gdy wybierzesz **Plik l
 
 ### ESP32 przez USB (Android i komputer)
 
+**Narzędzia ESP32 (Android i komputer).** Automatyczna kopia ustawień przed wgraniem (można wyłączyć), kontrola czy plik mieści się w partycji, kopia całej pamięci do pliku, informacje o układzie i monitor portu. Niesprawdzone na urządzeniu. Kopie zawierają klucze urządzenia, nie udostępniaj ich.
+
 Podłącz urządzenie kablem i połącz się z nim przez USB. Zwykły plik aplikacji zapisuje tylko aplikację. Pliki factory i full wymagają włączenia „Pełnej instalacji”. W trybie zaawansowanym można podać adres, dodać kolejne pliki, wyczyścić pamięć (tylko przy pełnej instalacji) i przyspieszyć wgrywanie. Na iPhonie/iPadzie system na to nie pozwala.
 
 ### Aktualizacja USB w aplikacji

@@ -76,6 +76,8 @@ import org.meshtastic.core.resources.element_look_short
 import org.meshtastic.core.resources.element_look_title
 import org.meshtastic.core.resources.firmware_dfu_summary
 import org.meshtastic.core.resources.firmware_dfu_title
+import org.meshtastic.core.resources.firmware_esp_tools_auto_backup
+import org.meshtastic.core.resources.firmware_esp_tools_title
 import org.meshtastic.core.resources.firmware_esp_usb_summary
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.floating_nav_bar
@@ -359,6 +361,13 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     text = stringResource(Res.string.firmware_esp_usb_title),
                     supportingText = stringResource(Res.string.firmware_esp_usb_summary),
                     leadingIcon = MeshtasticIcons.Usb,
+                ) {
+                    onNavigate(FirmwareRoute.FirmwareUpdate)
+                }
+                ListItem(
+                    text = stringResource(Res.string.firmware_esp_tools_title),
+                    supportingText = stringResource(Res.string.firmware_esp_tools_auto_backup),
+                    leadingIcon = MeshtasticIcons.Save,
                 ) {
                     onNavigate(FirmwareRoute.FirmwareUpdate)
                 }

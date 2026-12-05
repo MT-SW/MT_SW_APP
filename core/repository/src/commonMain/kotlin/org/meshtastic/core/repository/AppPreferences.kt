@@ -124,6 +124,11 @@ interface UiPrefs {
 
     fun setWhatsNewFull(pending: Boolean)
 
+    /** Whether the device's settings partitions are saved to a file before an ESP32 is flashed over USB. */
+    val esp32AutoBackup: StateFlow<Boolean>
+
+    fun setEsp32AutoBackup(enabled: Boolean)
+
     /** When the user accepted the terms and data notice (epoch millis); 0 = not accepted; null = not read yet. */
     val dataNoticeAcceptedAt: StateFlow<Long?>
 

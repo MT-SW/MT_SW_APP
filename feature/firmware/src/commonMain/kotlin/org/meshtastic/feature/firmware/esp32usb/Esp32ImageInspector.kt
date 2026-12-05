@@ -19,7 +19,7 @@ package org.meshtastic.feature.firmware.esp32usb
 import co.touchlab.kermit.Logger
 
 /** One row of the ESP32 partition table. */
-internal data class Esp32Partition(val type: Int, val subtype: Int, val offset: Long, val size: Long, val label: String)
+data class Esp32Partition(val type: Int, val subtype: Int, val offset: Long, val size: Long, val label: String)
 
 /** What a `.bin` file holds, judged by its content and never by its name. */
 internal sealed interface Esp32Image {

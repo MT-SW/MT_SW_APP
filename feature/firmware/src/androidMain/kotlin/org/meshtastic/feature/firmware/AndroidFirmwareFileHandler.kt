@@ -213,6 +213,19 @@ class AndroidFirmwareFileHandler(private val context: Context, client: HttpClien
                 .getOrNull()
         }
 
+    override suspend fun writeBytes(bytes: ByteArray, destinationUri: CommonUri): Unit = withContext(ioDispatcher) {
+        val output =
+            context.contentResolver.openOutputStream(destinationUri.toAndroidUri())
+                ?: throw IOException("Cannot open content URI for writing")
+        output.use { it.write(bytes) }
+    }
+
+    override suspend fun storeBackup(name: String, bytes: ByteArray): String = withContext(ioDispatcher) {
+        val folder = File(context.getExternalFilesDir(null) ?: context.filesDir, "MT_SW/kopie")
+        folder.mkdirs()
+        File(folder, name).apply { writeBytes(bytes) }.absolutePath
+    }
+
     override suspend fun copyToUri(source: FirmwareArtifact, destinationUri: CommonUri): Long =
         withContext(ioDispatcher) {
             val inputStream =

@@ -107,6 +107,11 @@ class FakeUiPrefs : UiPrefs {
     }
 
     override val whatsNewFull = MutableStateFlow(false)
+    override val esp32AutoBackup = MutableStateFlow(true)
+
+    override fun setEsp32AutoBackup(enabled: Boolean) {
+        esp32AutoBackup.value = enabled
+    }
 
     override fun setWhatsNewFull(pending: Boolean) {
         whatsNewFull.value = pending

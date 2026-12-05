@@ -86,6 +86,10 @@ import org.meshtastic.core.resources.firmware_dfu_retry_delay
 import org.meshtastic.core.resources.firmware_dfu_scan_time
 import org.meshtastic.core.resources.firmware_dfu_small_packets
 import org.meshtastic.core.resources.firmware_dfu_title
+import org.meshtastic.core.resources.firmware_esp_tools_auto_backup
+import org.meshtastic.core.resources.firmware_esp_tools_backup
+import org.meshtastic.core.resources.firmware_esp_tools_monitor
+import org.meshtastic.core.resources.firmware_esp_tools_title
 import org.meshtastic.core.resources.firmware_esp_usb_advanced
 import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_title
@@ -325,6 +329,10 @@ object SettingsSearchCatalog {
             Res.string.firmware_esp_usb_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_usb_merged to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_usb_advanced to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_esp_tools_title to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_esp_tools_auto_backup to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_esp_tools_backup to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_esp_tools_monitor to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_attempts to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_receipt to FirmwareRoute.FirmwareUpdate,

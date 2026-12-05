@@ -1774,6 +1774,14 @@
     <string name="firmware_dfu_use_nordic">Update with the Nordic library</string>
     <string name="firmware_dfu_weak_signal">Weak Bluetooth signal (%1$d dBm). Recommended: turn on small packets.</string>
     <string name="firmware_edition">Firmware Edition</string>
+    <string name="firmware_esp_tools_auto_backup">Back up settings automatically before flashing</string>
+    <string name="firmware_esp_tools_backup">Full memory backup</string>
+    <string name="firmware_esp_tools_close">Close</string>
+    <string name="firmware_esp_tools_flash_size">Flash (from partitions): %1$d MB</string>
+    <string name="firmware_esp_tools_info">Chip information</string>
+    <string name="firmware_esp_tools_info_text">The device has to be on a cable. Before flashing, the app can save the settings partitions (in the MT_SW/kopie folder); this can be turned off. Restore a partition in advanced mode at the address in the file name. “Full memory backup” saves everything to one file; restore it as a full install. Backups contain the device keys, do not share them. The serial monitor shows what the device prints after starting.</string>
+    <string name="firmware_esp_tools_monitor">Serial monitor</string>
+    <string name="firmware_esp_tools_title">ESP32 tools</string>
     <string name="firmware_esp_usb_add_file">Add another file</string>
     <string name="firmware_esp_usb_address">Flash address (e.g. 0x10000)</string>
     <string name="firmware_esp_usb_advanced">Advanced mode</string>
@@ -1790,6 +1798,7 @@
     <string name="firmware_esp_usb_merged_warning">The device contents, including settings, may be removed.</string>
     <string name="firmware_esp_usb_no_bootloader">The device did not enter flashing mode, nothing was written. Hold BOOT, press RESET briefly, release BOOT and try again.</string>
     <string name="firmware_esp_usb_no_port">The USB port could not be opened.</string>
+    <string name="firmware_esp_usb_partition_mismatch">The file does not fit this device\'s partitions, nothing was written.</string>
     <string name="firmware_esp_usb_remove_file">Remove this file</string>
     <string name="firmware_esp_usb_summary">ESP32 on a cable: update, full install and own address (Android, desktop)</string>
     <string name="firmware_esp_usb_title">Update over USB</string>

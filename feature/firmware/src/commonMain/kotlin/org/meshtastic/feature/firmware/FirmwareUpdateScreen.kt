@@ -207,6 +207,7 @@ import org.meshtastic.core.ui.util.rememberOpenDocumentTreeLauncher
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 import org.meshtastic.core.ui.util.rememberOpenUrl
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
+import org.meshtastic.feature.firmware.esp32usb.Esp32ToolsCard
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbOptionsCard
 import org.meshtastic.feature.firmware.game.ChirpyHopDialog
 import org.meshtastic.feature.firmware.game.ChirpyHopPlayButton
@@ -701,6 +702,8 @@ private fun ReadyState(
 
     if (state.updateMethod is FirmwareUpdateMethod.EspUsb) {
         Esp32UsbOptionsCard()
+        Spacer(Modifier.height(16.dp))
+        Esp32ToolsCard()
     }
 
     Spacer(Modifier.height(16.dp))

@@ -1723,6 +1723,14 @@ firmware_dfu_title
 firmware_dfu_use_nordic
 firmware_dfu_weak_signal
 firmware_edition
+firmware_esp_tools_auto_backup
+firmware_esp_tools_backup
+firmware_esp_tools_close
+firmware_esp_tools_flash_size
+firmware_esp_tools_info
+firmware_esp_tools_info_text
+firmware_esp_tools_monitor
+firmware_esp_tools_title
 firmware_esp_usb_add_file
 firmware_esp_usb_address
 firmware_esp_usb_advanced
@@ -1739,6 +1747,7 @@ firmware_esp_usb_merged_refused
 firmware_esp_usb_merged_warning
 firmware_esp_usb_no_bootloader
 firmware_esp_usb_no_port
+firmware_esp_usb_partition_mismatch
 firmware_esp_usb_remove_file
 firmware_esp_usb_summary
 firmware_esp_usb_title

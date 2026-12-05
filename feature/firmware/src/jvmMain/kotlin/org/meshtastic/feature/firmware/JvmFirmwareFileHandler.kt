@@ -22,6 +22,7 @@ import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.AppDataRoot
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.common.util.safeCatching
@@ -84,6 +85,17 @@ class JvmFirmwareFileHandler(client: HttpClient) :
             }
             file.inputStream().use { extractZipEntriesBounded(it) }
         }
+
+    override suspend fun writeBytes(bytes: ByteArray, destinationUri: CommonUri): Unit = withContext(ioDispatcher) {
+        val file = destinationUri.toLocalFileOrNull() ?: throw IOException("Cannot open destination URI")
+        file.writeBytes(bytes)
+    }
+
+    override suspend fun storeBackup(name: String, bytes: ByteArray): String = withContext(ioDispatcher) {
+        val folder = File(AppDataRoot.dir, "kopie")
+        folder.mkdirs()
+        File(folder, name).apply { writeBytes(bytes) }.absolutePath
+    }
 
     override suspend fun copyToUri(source: FirmwareArtifact, destinationUri: CommonUri): Long =
         withContext(ioDispatcher) {

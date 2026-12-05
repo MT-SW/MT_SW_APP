@@ -111,6 +111,12 @@ interface FirmwareFileHandler {
      */
     suspend fun isDestinationReadable(destinationUri: CommonUri): Boolean
 
+    /** Writes [bytes] to a destination the user picked. */
+    suspend fun writeBytes(bytes: ByteArray, destinationUri: CommonUri): Unit = error("not supported here")
+
+    /** Keeps [bytes] as [name] in the app's own backup folder and returns where it landed. */
+    suspend fun storeBackup(name: String, bytes: ByteArray): String = error("not supported here")
+
     // ── Zip / extraction ─────────────────────────────────────────────────
 
     /**

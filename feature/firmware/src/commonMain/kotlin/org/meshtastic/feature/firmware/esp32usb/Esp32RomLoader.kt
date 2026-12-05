@@ -96,6 +96,9 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         private set
 
     suspend fun connect() {
+        // A reset leaves the ROM loader running, whatever ran before.
+        statusSize = STATUS_SIZE
+        pending.clear()
         // Classic auto-reset circuit: hold EN low, then release it while IO0 is low.
         port.setControlLines(dtr = false, rts = true)
         delay(RESET_HOLD_MS)
@@ -169,6 +172,12 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         if (hello != "OHAI") throw Esp32LoaderException("flasher stub did not start")
         statusSize = STUB_STATUS_SIZE
         Logger.i { "ESP32 USB: flasher stub running" }
+    }
+
+    /** Tells the loader how big the flash is, so that reads past 4 MB are accepted. */
+    suspend fun setFlashSize(size: Long) {
+        // id, total size, block, sector, page, status mask
+        command(CMD_SPI_SET_PARAMS, le32(0, size, 0x10000, 0x1000, 0x100, 0xFFFF))
     }
 
     /** Reads [size] bytes from [address]. Only works after [runStub]. */

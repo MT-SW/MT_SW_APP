@@ -17,6 +17,9 @@
 package org.meshtastic.feature.firmware.esp32usb
 
 import co.touchlab.kermit.Logger
+import org.meshtastic.core.repository.UiPrefs
+import org.meshtastic.core.resources.firmware_esp_usb_partition_mismatch
+import kotlin.time.Clock
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -53,7 +56,33 @@ class Esp32UsbUpdateHandler(
     private val usbManager: FirmwareUsbManager,
     private val meshLink: MeshLink,
     private val fileHandler: FirmwareFileHandler,
+    private val uiPrefs: UiPrefs,
 ) {
+
+    /**
+     * Saves the settings partitions and checks that an application image fits where it is about to go. Returns false
+     * when it does not. Leaves the device in the ROM loader again.
+     */
+    private suspend fun backUpSettings(loader: Esp32RomLoader, appWrite: Pair<Long, Int>?): Boolean {
+        loader.startStub()
+        val partitions = loader.readPartitions()
+        val target = appWrite?.let { (at, _) -> partitions.firstOrNull { it.offset == at } }
+        if (appWrite != null && partitions.isNotEmpty() && (target == null || appWrite.second > target.size)) {
+            Logger.w { "ESP32 USB: file does not fit the partitions, found=${target != null}" }
+            loader.finish()
+            return false
+        }
+        val stamp = Clock.System.now().epochSeconds
+        val wanted = settingsPartitions(partitions)
+        for (partition in wanted) {
+            val bytes = loader.readFlash(partition.offset, partition.size.toInt()) {}
+            fileHandler.storeBackup(backupName(stamp, partition), bytes)
+        }
+        Logger.i { "ESP32 USB: saved ${wanted.size} settings partition(s)" }
+        loader.connect()
+        return true
+    }
+
 
     internal suspend fun startUpdate(
         firmware: ByteArray,
@@ -143,6 +172,13 @@ class Esp32UsbUpdateHandler(
                 refuse(UiText.Resource(Res.string.firmware_esp_usb_chip_mismatch))
                 return
             }
+            if (uiPrefs.esp32AutoBackup.value) {
+                val appWrite = if (image is Esp32Image.App) address to firmware.size else null
+                if (!backUpSettings(loader, appWrite)) {
+                    refuse(UiText.Resource(Res.string.firmware_esp_usb_partition_mismatch))
+                    return
+                }
+            }
             if (options.advanced && options.fastBaud) loader.tryFasterBaudRate(FAST_BAUD)
             writing = true
             if (eraseSize != null) {
@@ -159,6 +195,7 @@ class Esp32UsbUpdateHandler(
                 done += bytes.size
             }
             loader.finish()
+            Logger.i { "ESP32 USB: done, chip=${loader.chipId} files=${writes.size} bytes=$total" }
             onEvent(UpdateEvent.Completed(lowSpeed = false))
         } catch (e: CancellationException) {
             throw e
