@@ -272,6 +272,7 @@ internal fun DfuSessionTimings.tunedBy(tuning: DfuTuning): DfuSessionTimings {
 private const val WEAK_DFU_RSSI = -80
 private const val MAX_SLOW_LEVEL = 2
 private const val MILLIS_PER_SECOND = 1000L
+private const val PERCENT = 100f
 
 /** All timings with the user's choices applied; the default choices leave them unchanged. */
 private fun FirmwareUpdateTimings.tunedBy(tuning: DfuTuning): FirmwareUpdateTimings = FirmwareUpdateTimings(
@@ -432,6 +433,7 @@ class SecureDfuHandler(
     private val dispatchers: CoroutineDispatchers,
     private val timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
     private val dfuPrefs: FirmwareDfuPrefs = InMemoryFirmwareDfuPrefs(),
+    private val library: NordicDfuLibrary = UnavailableNordicDfuLibrary,
 ) {
     // The user's choices, read once per update; updates are serialised by the radio operation lock.
     private var tuning = DfuTuning()
@@ -441,6 +443,52 @@ class SecureDfuHandler(
     private var slowLevel = 0
     private var drops = 0
     private var bytesPerSecond = 0
+
+    /** True when the user chose Nordic's library and this platform has it. */
+    internal val usesLibrary: Boolean
+        get() = library.isAvailable && dfuPrefs.tuning.value.useNordic
+
+    /** Installs the package at [zipUri] with Nordic's library, which enters update mode and retries by itself. */
+    internal suspend fun updateWithLibrary(zipUri: String, size: Int, target: String, onEvent: (UpdateEvent) -> Unit) {
+        val choice = dfuPrefs.tuning.value
+        Logger.i { "Nordic DFU: start, settings $choice" }
+        dfuPrefs.setReport(null)
+        val started = TimeSource.Monotonic.markNow()
+        var speed = 0
+        var streaming = false
+        try {
+            meshLink.release()
+            delay(timings.dfuSession.gattReleaseDelay)
+            library.flash(NordicDfuRequest(zipUri, target, choice)).collect { event ->
+                when (event) {
+                    NordicDfuEvent.Connecting -> onEvent(UpdateEvent.Connecting(1, choice.attempts))
+                    NordicDfuEvent.EnteringDfu -> onEvent(UpdateEvent.EnablingDfu)
+                    is NordicDfuEvent.Progress -> {
+                        if (!streaming) onEvent(UpdateEvent.Streaming(UploadImage.Application, lowSpeed = false))
+                        streaming = true
+                        speed = event.bytesPerSecond
+                        onEvent(UpdateEvent.Progress(event.percent / PERCENT, size))
+                    }
+                    NordicDfuEvent.Validating -> onEvent(UpdateEvent.Validating)
+                    NordicDfuEvent.Completed -> {
+                        val seconds = started.elapsedNow().inWholeSeconds.toInt()
+                        Logger.i { "Nordic DFU: done in $seconds s, $speed B/s" }
+                        dfuPrefs.setReport(DfuReport(seconds, speed, 0, null))
+                        onEvent(UpdateEvent.Completed(lowSpeed = false))
+                    }
+                    is NordicDfuEvent.Failed -> {
+                        Logger.w { "Nordic DFU: failed: ${event.message}" }
+                        onEvent(UpdateEvent.Failed(UpdateFailure.Other(event.message)))
+                    }
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            Logger.e(e) { "Nordic DFU: failed" }
+            onEvent(e.toFailedEvent())
+        }
+    }
 
     /** Installs [job] on the radio at [target]. */
     internal suspend fun update(job: DfuJob, target: String, onEvent: (UpdateEvent) -> Unit) {

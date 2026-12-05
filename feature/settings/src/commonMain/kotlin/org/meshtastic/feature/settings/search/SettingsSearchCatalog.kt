@@ -86,6 +86,7 @@ import org.meshtastic.core.resources.firmware_dfu_retry_delay
 import org.meshtastic.core.resources.firmware_dfu_scan_time
 import org.meshtastic.core.resources.firmware_dfu_small_packets
 import org.meshtastic.core.resources.firmware_dfu_title
+import org.meshtastic.core.resources.firmware_dfu_use_nordic
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.font_family
 import org.meshtastic.core.resources.font_size
@@ -326,6 +327,7 @@ object SettingsSearchCatalog {
             Res.string.firmware_dfu_reboot_time to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_data_delay to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_adaptive to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_dfu_use_nordic to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_preset_long_range to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_small_packets to FirmwareRoute.FirmwareUpdate,
             Res.string.antenna_calc_title to SettingsRoute.AntennaCalculator,

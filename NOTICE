@@ -20,3 +20,7 @@ changes and new files is recorded in the git history and in CHANGELOG.md. All ch
 fork are released under the same GPL v3 (or later).
 Meshtastic® is a registered trademark of Meshtastic LLC. This project is not affiliated with Meshtastic LLC.
 Third-party libraries and models and their licences: "About" screen → "Feature sources" / "Acknowledgements".
+
+This application can update nRF52 firmware with Nordic Semiconductor's Android-DFU-Library and IOS-DFU-Library
+(BSD-3-Clause, Copyright (c) Nordic Semiconductor ASA); the iOS build also uses ZIPFoundation (MIT, Copyright (c)
+Thomas Zoechling).

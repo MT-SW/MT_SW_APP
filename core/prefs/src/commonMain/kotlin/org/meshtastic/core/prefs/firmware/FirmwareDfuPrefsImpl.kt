@@ -51,6 +51,7 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
                     rebootSeconds = it[KEY_REBOOT] ?: defaults.rebootSeconds,
                     dataDelayMillis = it[KEY_DATA_DELAY] ?: defaults.dataDelayMillis,
                     adaptive = it[KEY_ADAPTIVE] ?: defaults.adaptive,
+                    useNordic = it[KEY_NORDIC] ?: defaults.useNordic,
                 )
             }
             .stateIn(scope, SharingStarted.Eagerly, DfuTuning())
@@ -66,6 +67,7 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
                 it[KEY_REBOOT] = tuning.rebootSeconds
                 it[KEY_DATA_DELAY] = tuning.dataDelayMillis
                 it[KEY_ADAPTIVE] = tuning.adaptive
+                it[KEY_NORDIC] = tuning.useNordic
             }
         }
     }
@@ -86,5 +88,6 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
         val KEY_REBOOT = intPrefsKey("firmware_dfu_reboot_seconds")
         val KEY_DATA_DELAY = intPrefsKey("firmware_dfu_data_delay_ms")
         val KEY_ADAPTIVE = booleanPrefsKey("firmware_dfu_adaptive")
+        val KEY_NORDIC = booleanPrefsKey("firmware_dfu_use_nordic")
     }
 }

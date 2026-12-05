@@ -80,9 +80,11 @@ import org.meshtastic.core.resources.firmware_dfu_scan_time
 import org.meshtastic.core.resources.firmware_dfu_signal
 import org.meshtastic.core.resources.firmware_dfu_small_packets
 import org.meshtastic.core.resources.firmware_dfu_title
+import org.meshtastic.core.resources.firmware_dfu_use_nordic
 import org.meshtastic.core.resources.firmware_dfu_weak_signal
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.icon.Acknowledged
+import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.DataArray
 import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Icon
@@ -92,6 +94,8 @@ import org.meshtastic.core.ui.icon.RestartAlt
 import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Tune
+import org.meshtastic.feature.firmware.ota.dfu.NordicDfuLibrary
+import org.meshtastic.feature.firmware.ota.dfu.UnavailableNordicDfuLibrary
 
 private const val INFO_YELLOW = 0xFFFFC107
 
@@ -108,7 +112,10 @@ internal val LocalFirmwareDfuSettings = staticCompositionLocalOf<@Composable () 
 class FirmwareDfuSettingsViewModel(
     private val prefs: FirmwareDfuPrefs,
     localStats: LocalStatsExtendedDataSource,
+    library: NordicDfuLibrary = UnavailableNordicDfuLibrary,
 ) : ViewModel() {
+    val hasLibrary: Boolean = library.isAvailable
+
     val tuning: StateFlow<DfuTuning> = prefs.tuning
 
     /** The last Bluetooth signal the device reported, only when it is weak; 0 there means it reports none. */
@@ -161,7 +168,7 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
                     Res.string.firmware_dfu_preset_long_range to DfuTuning.LONG_RANGE,
                 )
                     .forEach { (name, preset) ->
-                        val chosen = preset.copy(adaptive = tuning.adaptive)
+                        val chosen = preset.copy(adaptive = tuning.adaptive, useNordic = tuning.useNordic)
                         FilterChip(
                             selected = tuning == chosen,
                             onClick = { viewModel.change(chosen) },
@@ -175,6 +182,15 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
                     checked = tuning.adaptive,
                     onCheckedChange = { viewModel.change(tuning.copy(adaptive = it)) },
                 )
+            }
+            if (viewModel.hasLibrary) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Label(MeshtasticIcons.Bluetooth, Res.string.firmware_dfu_use_nordic, Modifier.weight(1f))
+                    Switch(
+                        checked = tuning.useNordic,
+                        onCheckedChange = { viewModel.change(tuning.copy(useNordic = it)) },
+                    )
+                }
             }
             val rssi = weakRssi
             if (rssi != null && !tuning.smallPackets) {

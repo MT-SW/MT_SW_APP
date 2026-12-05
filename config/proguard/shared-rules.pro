@@ -143,3 +143,6 @@
 -keep class * implements androidx.room3.RoomDatabaseConstructor { *; }
 -keep class org.meshtastic.core.database.MeshtasticDatabaseConstructor { *; }
 -keep class org.meshtastic.core.database.MeshtasticDatabase { *; }
+
+# ---- Nordic Android-DFU-Library --------------------------------------------
+-keep class no.nordicsemi.android.dfu.** { *; }

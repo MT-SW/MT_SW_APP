@@ -351,6 +351,8 @@ Na samej górze jest podgląd na żywo (karta, dymek, pole i pasek na kolorowym 
 
 ## Ustawienia aktualizacji firmware (nRF52)
 
+Na Androidzie i iPhonie/iPadzie można też wybrać aktualizację biblioteką Nordic (BSD-3-Clause).
+
 Są też zestawy Szybka / Zwykła / Daleki zasięg, pomiar sygnału po przejściu w tryb aktualizacji, samoczynne zwalnianie po nieudanych próbach i podsumowanie po aktualizacji.
 
 Na ekranie aktualizacji, przy połączeniu Bluetooth: liczba prób, paczki między potwierdzeniami, przerwa między próbami, czas szukania urządzenia i małe paczki. Na słabe łącze zwiększ liczbę prób i włącz małe paczki; aktualizacja trwa wtedy dłużej.

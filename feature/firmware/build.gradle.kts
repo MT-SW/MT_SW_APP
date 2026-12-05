@@ -60,6 +60,8 @@ kotlin {
             // :core:network exposes usb-serial as `implementation`, so it is not on our classpath transitively —
             // feature/connections declares it the same way for the same reason.
             implementation(libs.usb.serial.android)
+            // The second nRF52 update method: Nordic's own library (BSD-3-Clause).
+            implementation(libs.nordic.dfu)
         }
 
         // iPhone: files are handled with okio (including reading the zip with the firmware).

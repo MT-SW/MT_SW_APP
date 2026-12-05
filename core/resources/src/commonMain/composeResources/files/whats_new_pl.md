@@ -1,6 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
-- **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania i małe paczki. Niesprawdzone na urządzeniu. Są też zestawy Szybka / Zwykła / Daleki zasięg, pomiar sygnału po przejściu w tryb aktualizacji, samoczynne zwalnianie po nieudanych próbach i podsumowanie po aktualizacji.
+- **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania i małe paczki. Niesprawdzone na urządzeniu. Są też zestawy Szybka / Zwykła / Daleki zasięg, pomiar sygnału po przejściu w tryb aktualizacji, samoczynne zwalnianie po nieudanych próbach i podsumowanie po aktualizacji. Na Androidzie i iPhonie/iPadzie można też wybrać aktualizację biblioteką Nordic (BSD-3-Clause).
 - **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić.
 - **Google TV (Android).** Aplikacją można sterować pilotem na telewizorze: zwykły pasek nawigacji i przycisk wysyłania pod polem wiadomości. Nie sprawdzone na telewizorze.
 - **Odczyt zdalnych ulubionych i ignorowanych.** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.

@@ -26,6 +26,7 @@ struct MTSWApp: App {
     init() {
         // Usługa radia rusza od razu, także gdy system uruchomił aplikację w tle bez ekranu.
         MainViewControllerKt.handleIosLaunch()
+        NordicDfuBridge.shared.install()
 
         // Kotlin zapisuje nowe statystyki i daje znać tym powiadomieniem: widżet odświeża się od razu.
         NotificationCenter.default.addObserver(forName: Notification.Name("MTSWWidgetRefresh"), object: nil, queue: .main) { _ in

@@ -30,6 +30,8 @@ data class DfuTuning(
     val dataDelayMillis: Int = 400,
     /** Slow down by itself on a weak signal and after each failed attempt. */
     val adaptive: Boolean = true,
+    /** Upload with Nordic's own library instead of the app's method; Android and iPhone/iPad only. */
+    val useNordic: Boolean = false,
 ) {
     /** The choices to use after [level] steps of slowing down; level 0 changes nothing. */
     fun slowedDown(level: Int): DfuTuning = if (!adaptive || level <= 0) {

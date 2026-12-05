@@ -76,7 +76,8 @@ class DefaultFirmwareUpdateManager(
                     firmwareUri = firmwareUri,
                 )
 
-            FirmwareUpdateRoute.NordicDfu -> nordicDfu(release, hardware, target, updateState, firmwareUri)
+            FirmwareUpdateRoute.NordicDfu ->
+                nordicDfu(release, hardware, target, updateState, firmwareUri, mayUseLibrary = true)
 
             FirmwareUpdateRoute.Esp32Ota -> {
                 val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
@@ -123,10 +124,18 @@ class DefaultFirmwareUpdateManager(
         target: String,
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
+        // Recovery stays on the app's method: it finds a device already in update mode at its other address.
+        mayUseLibrary: Boolean = false,
     ): FirmwareArtifact? {
         val obtained = imageObtainer.nordicDfu(release, hardware, firmwareUri, updateState)
         obtained.image?.let {
-            secureDfuHandler.update(DfuJob.Application(it), target, UpdateStateMapper(updateState)::onEvent)
+            val onEvent = UpdateStateMapper(updateState)::onEvent
+            val zip = obtained.artifact
+            if (mayUseLibrary && zip != null && secureDfuHandler.usesLibrary) {
+                secureDfuHandler.updateWithLibrary(zip.uri.toString(), it.firmware.size, target, onEvent)
+            } else {
+                secureDfuHandler.update(DfuJob.Application(it), target, onEvent)
+            }
         }
         return obtained.artifact
     }
