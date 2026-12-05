@@ -47,6 +47,7 @@ class AndroidFirmwareUsbManager(private val context: Context, private val usbRep
 
     override val supportsEsp32Usb: Boolean = true
 
+    @Suppress("ReturnCount") // each failed precondition must abort without opening a port
     override suspend fun openEsp32Port(portKey: String): Esp32SerialPort? {
         val devices = usbRepository.serialDevices.value
         // Never guess between several attached devices: writing the wrong one cannot be undone.

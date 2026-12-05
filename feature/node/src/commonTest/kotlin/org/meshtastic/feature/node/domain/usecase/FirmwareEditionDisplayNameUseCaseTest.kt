@@ -81,7 +81,8 @@ class FirmwareEditionDisplayNameUseCaseTest {
         backgroundScope.launch {
             useCase().invoke(1).collect { shown.value = it.metricsState.firmwareEditionDisplayName }
         }
-        assertEquals(EVENT_NAME, shown.first { it != null })
+        // The enum name may show first, until the event metadata arrives.
+        assertEquals(EVENT_NAME, shown.first { it == EVENT_NAME })
 
         eventFirmware.publish(emptyMap())
 
