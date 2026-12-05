@@ -91,19 +91,20 @@ internal fun inspectEsp32Image(data: ByteArray): Esp32Image? {
     val partitions = parsePartitionTable(data)
     val image =
         if (partitions.isNotEmpty()) {
-            val boot =
-                BOOTLOADER_OFFSETS.firstOrNull { it + CHIP_ID_OFFSET + 2 <= data.size && data.u8(it) == IMAGE_MAGIC }
+            val boot = BOOTLOADER_OFFSETS.firstOrNull {
+                it + CHIP_ID_OFFSET + 2 <= data.size && data.u8(it) == IMAGE_MAGIC
+            }
             val firstApp = partitions.filter { it.type == PARTITION_TYPE_APP }.minByOrNull { it.offset }
             when {
                 boot == null || firstApp == null -> null
+
                 data.size > firstApp.offset + firstApp.size ->
                     Esp32Image.Full(data.u16(boot + CHIP_ID_OFFSET), partitions)
+
                 else -> Esp32Image.Factory(data.u16(boot + CHIP_ID_OFFSET), partitions)
             }
         } else if (
-            data.size >= APP_DESC_OFFSET + 4 &&
-            data.u8(0) == IMAGE_MAGIC &&
-            data.u32(APP_DESC_OFFSET) == APP_DESC_MAGIC
+            data.size >= APP_DESC_OFFSET + 4 && data.u8(0) == IMAGE_MAGIC && data.u32(APP_DESC_OFFSET) == APP_DESC_MAGIC
         ) {
             Esp32Image.App(data.u16(CHIP_ID_OFFSET))
         } else {

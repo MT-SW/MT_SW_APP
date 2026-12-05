@@ -41,14 +41,16 @@ class RadioMeshLinkTest {
     fun `an OTA request goes to the node the app is connected to`() = runTest {
         val nodes = FakeNodeRepository().apply { setMyNodeInfo(TestDataFactory.createMyNodeInfo(myNodeNum = 42)) }
 
-        RadioMeshLink(radio, nodes, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)).requestOtaReboot(mode = 1, hash = null)
+        RadioMeshLink(radio, nodes, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+            .requestOtaReboot(mode = 1, hash = null)
 
         assertEquals(listOf(42), requests)
     }
 
     @Test
     fun `an unknown node number sends no OTA request`() = runTest {
-        RadioMeshLink(radio, FakeNodeRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)).requestOtaReboot(mode = 1, hash = null)
+        RadioMeshLink(radio, FakeNodeRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+            .requestOtaReboot(mode = 1, hash = null)
 
         assertTrue(requests.isEmpty())
     }

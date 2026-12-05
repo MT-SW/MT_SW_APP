@@ -20,6 +20,7 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,7 +44,6 @@ import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
 import org.meshtastic.feature.firmware.ota.MeshLink
 import org.meshtastic.feature.firmware.ota.UpdateEvent
 import org.meshtastic.feature.firmware.ota.UploadImage
-import kotlin.time.Clock
 
 /** Start of the first application partition in the standard ESP32 layouts. */
 private const val APP_ADDRESS = 0x10000L
@@ -87,7 +87,6 @@ class Esp32UsbUpdateHandler(
         loader.connect()
         return true
     }
-
 
     internal suspend fun startUpdate(
         firmware: ByteArray,
@@ -218,7 +217,7 @@ class Esp32UsbUpdateHandler(
             Logger.e(e) { "ESP32 USB: update failed, writing=$writing" }
             val message =
                 UiText.Resource(
-                    if (connected) Res.string.firmware_esp_usb_failed else Res.string.firmware_esp_usb_no_bootloader,
+                    if (connected) Res.string.firmware_esp_usb_failed else Res.string.firmware_esp_usb_no_bootloader
                 )
             updateState(FirmwareUpdateState.Error(message, nothingWritten = !writing))
         } finally {

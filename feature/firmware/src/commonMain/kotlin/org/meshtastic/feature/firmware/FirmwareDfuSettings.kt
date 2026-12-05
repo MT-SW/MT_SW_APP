@@ -215,12 +215,16 @@ private fun Presets(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
             Triple(MeshtasticIcons.CellTower, Res.string.firmware_dfu_preset_long_range, DfuTuning.LONG_RANGE),
         )
             .map { (icon, name, preset) ->
-                Triple(icon, name, preset.copy(
-                    adaptive = tuning.adaptive,
-                    useNordic = tuning.useNordic,
-                    startDelayMillis = tuning.startDelayMillis,
-                    waitForDevice = tuning.waitForDevice,
-                ))
+                Triple(
+                    icon,
+                    name,
+                    preset.copy(
+                        adaptive = tuning.adaptive,
+                        useNordic = tuning.useNordic,
+                        startDelayMillis = tuning.startDelayMillis,
+                        waitForDevice = tuning.waitForDevice,
+                    ),
+                )
             }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         presets.forEach { (icon, name, preset) ->
@@ -332,7 +336,12 @@ private fun AdvancedSettings(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
             ) {
                 onChange(tuning.copy(retryDelaySeconds = it))
             }
-            Choice(MeshtasticIcons.Search, Res.string.firmware_dfu_scan_time, DfuTuning.SCAN_TIMES, tuning.scanSeconds) {
+            Choice(
+                MeshtasticIcons.Search,
+                Res.string.firmware_dfu_scan_time,
+                DfuTuning.SCAN_TIMES,
+                tuning.scanSeconds,
+            ) {
                 onChange(tuning.copy(scanSeconds = it))
             }
             Choice(
@@ -397,7 +406,13 @@ private fun Label(icon: ImageVector, text: StringResource, modifier: Modifier = 
 }
 
 @Composable
-private fun Choice(icon: ImageVector, text: StringResource, options: List<Int>, selected: Int, onSelect: (Int) -> Unit) {
+private fun Choice(
+    icon: ImageVector,
+    text: StringResource,
+    options: List<Int>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),

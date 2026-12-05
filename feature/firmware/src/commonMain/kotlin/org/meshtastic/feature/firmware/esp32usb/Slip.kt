@@ -32,10 +32,12 @@ internal object Slip {
                     out.add(ESC)
                     out.add(ESC_END)
                 }
+
                 ESC -> {
                     out.add(ESC)
                     out.add(ESC_ESC)
                 }
+
                 else -> out.add(b)
             }
         }

@@ -44,7 +44,15 @@ private data class StubJson(
 )
 
 private val STUB_NAMES =
-    mapOf(0 to "esp32", 2 to "esp32s2", 5 to "esp32c3", 9 to "esp32s3", 12 to "esp32c2", 13 to "esp32c6", 16 to "esp32h2")
+    mapOf(
+        0 to "esp32",
+        2 to "esp32s2",
+        5 to "esp32c3",
+        9 to "esp32s3",
+        12 to "esp32c2",
+        13 to "esp32c6",
+        16 to "esp32h2",
+    )
 
 private val stubJson = Json { ignoreUnknownKeys = true }
 

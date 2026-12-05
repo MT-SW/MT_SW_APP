@@ -172,11 +172,11 @@ internal fun isValidFirmwareFile(filename: String, target: String, fileExtension
     val baseName = filename.substringAfterLast('/')
     if (
         baseName.startsWith("littlefs-") ||
-        baseName.startsWith("bleota") ||
-        baseName.startsWith("mt-") ||
-        filename.contains(".factory.") ||
-        target.isBlank() ||
-        !filename.endsWith(fileExtension)
+            baseName.startsWith("bleota") ||
+            baseName.startsWith("mt-") ||
+            filename.contains(".factory.") ||
+            target.isBlank() ||
+            !filename.endsWith(fileExtension)
     ) {
         return false
     }
@@ -259,8 +259,7 @@ internal fun preferredLocalFirmwareArchiveFilenames(
             }
 
         FirmwareUpdateMethod.Wifi,
-        FirmwareUpdateMethod.EspUsb,
-        -> listOf("firmware-$target-$version-update.bin", "firmware-$target-$version.bin")
+        FirmwareUpdateMethod.EspUsb -> listOf("firmware-$target-$version-update.bin", "firmware-$target-$version.bin")
 
         FirmwareUpdateMethod.Usb -> listOf("firmware-$target-$version.uf2")
 
@@ -314,8 +313,7 @@ internal fun validateLocalFirmwareFileName(
             }
 
         FirmwareUpdateMethod.Wifi,
-        FirmwareUpdateMethod.EspUsb,
-        -> validateEsp32LocalFirmware(normalizedFileName, target)
+        FirmwareUpdateMethod.EspUsb -> validateEsp32LocalFirmware(normalizedFileName, target)
 
         FirmwareUpdateMethod.Usb -> validateUsbLocalFirmware(normalizedFileName, target)
 
@@ -335,8 +333,7 @@ internal fun localFirmwarePayloadExtension(hardware: DeviceHardware, updateMetho
     when (updateMethod) {
         FirmwareUpdateMethod.Ble -> if (hardware.isEsp32Arc) ".bin" else ".zip"
         FirmwareUpdateMethod.Wifi,
-        FirmwareUpdateMethod.EspUsb,
-        -> ".bin"
+        FirmwareUpdateMethod.EspUsb -> ".bin"
         FirmwareUpdateMethod.Usb -> ".uf2"
         FirmwareUpdateMethod.Unknown -> null
     }
@@ -351,11 +348,12 @@ private fun validateExtensionOnly(
     hardware: DeviceHardware,
     updateMethod: FirmwareUpdateMethod,
 ): LocalFirmwareFileValidation {
-    fun require(extension: String, reason: LocalFirmwareFileValidationReason) = if (fileName.endsWith(extension)) {
-        LocalFirmwareFileValidation.Valid
-    } else {
-        LocalFirmwareFileValidation.Invalid(reason)
-    }
+    fun require(extension: String, reason: LocalFirmwareFileValidationReason) =
+        if (fileName.endsWith(extension)) {
+            LocalFirmwareFileValidation.Valid
+        } else {
+            LocalFirmwareFileValidation.Invalid(reason)
+        }
     return when (updateMethod) {
         FirmwareUpdateMethod.Ble ->
             when {
@@ -365,8 +363,7 @@ private fun validateExtensionOnly(
             }
 
         FirmwareUpdateMethod.Wifi,
-        FirmwareUpdateMethod.EspUsb,
-        -> require(".bin", LocalFirmwareFileValidationReason.RequiresBin)
+        FirmwareUpdateMethod.EspUsb -> require(".bin", LocalFirmwareFileValidationReason.RequiresBin)
 
         FirmwareUpdateMethod.Usb -> require(".uf2", LocalFirmwareFileValidationReason.RequiresUf2)
 

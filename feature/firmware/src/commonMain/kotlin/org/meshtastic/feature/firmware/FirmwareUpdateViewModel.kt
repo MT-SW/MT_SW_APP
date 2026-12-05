@@ -784,14 +784,13 @@ class FirmwareUpdateViewModel(
         updateJob?.cancel()
         updateJob = viewModelScope.launch {
             Logger.i { "Firmware update: switching to USB after a failed Bluetooth start" }
-            val artifact =
-                safeCatching {
-                    downloadWithProgress({ state.value = it }) { progress ->
-                        firmwareRetriever.retrieveUsbFirmware(release, hardware, progress)
-                    }
+            val artifact = safeCatching {
+                downloadWithProgress({ state.value = it }) { progress ->
+                    firmwareRetriever.retrieveUsbFirmware(release, hardware, progress)
                 }
-                    .onFailure { Logger.w(it) { "Firmware update: USB image download failed" } }
-                    .getOrNull()
+            }
+                .onFailure { Logger.w(it) { "Firmware update: USB image download failed" } }
+                .getOrNull()
             if (artifact == null) {
                 Logger.w { "Firmware update: no USB image for this release" }
                 state.value = failed.copy(usbHint = false)
@@ -808,11 +807,12 @@ class FirmwareUpdateViewModel(
         val own = ownFileUpdate ?: return
         updateJob?.cancel()
         updateJob = viewModelScope.launch {
-            val fileName =
-                safeCatching { fileHandler.getDisplayName(uri) }
-                    .onFailure { Logger.w(it) { "Firmware update: could not read the picked file name" } }
-                    .getOrNull()
-                    ?.takeIf { it.isNotBlank() }
+            val fileName = safeCatching {
+                fileHandler.getDisplayName(uri)
+            }
+                .onFailure { Logger.w(it) { "Firmware update: could not read the picked file name" } }
+                .getOrNull()
+                ?.takeIf { it.isNotBlank() }
             if (fileName == null) {
                 state.value = failed.copy(error = UiText.Resource(Res.string.firmware_update_filename_unavailable))
                 return@launch
@@ -830,8 +830,7 @@ class FirmwareUpdateViewModel(
                 is LocalFirmwareResolution.Resolved -> {
                     Logger.i { "Firmware update: continuing over USB with the user's own file" }
                     tempFirmwareFile = resolution.temporaryArtifact
-                    val artifact =
-                        resolution.temporaryArtifact ?: FirmwareArtifact(resolution.uri, resolution.fileName)
+                    val artifact = resolution.temporaryArtifact ?: FirmwareArtifact(resolution.uri, resolution.fileName)
                     state.value = FirmwareUpdateState.AwaitingFileSave(artifact, resolution.fileName)
                 }
             }

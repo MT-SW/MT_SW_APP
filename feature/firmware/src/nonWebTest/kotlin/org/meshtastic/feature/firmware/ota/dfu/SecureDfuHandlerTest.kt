@@ -104,7 +104,13 @@ class SecureDfuHandlerTest {
             }
         val handler =
             SecureDfuHandler(
-                meshLink = RadioMeshLink(radio, FakeNodeRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+                meshLink =
+                RadioMeshLink(
+                    radio,
+                    FakeNodeRepository(),
+                    FakeRadioPrefs(),
+                    mock<RadioBackgroundMonitor>(MockMode.autofill),
+                ),
                 bleScanner = scanner,
                 bleConnectionFactory = FakeBleConnectionFactory(connection),
                 dispatchers = dispatchers,

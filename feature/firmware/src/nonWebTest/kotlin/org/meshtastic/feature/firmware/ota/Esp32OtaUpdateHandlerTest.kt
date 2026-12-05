@@ -75,7 +75,13 @@ class Esp32OtaUpdateHandlerTest {
         firmwareUpdateStatusRepository: FirmwareUpdateStatusRepository,
         environment: TestEsp32OtaUpdateEnvironment,
     ): Esp32OtaUpdateHandler = Esp32OtaUpdateHandler(
-        meshLink = RadioMeshLink(radioController, nodeRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+        meshLink =
+        RadioMeshLink(
+            radioController,
+            nodeRepository,
+            FakeRadioPrefs(),
+            mock<RadioBackgroundMonitor>(MockMode.autofill),
+        ),
         firmwareUpdateStatusRepository = firmwareUpdateStatusRepository,
         environment = environment,
         bleScanner = mock(MockMode.autofill),

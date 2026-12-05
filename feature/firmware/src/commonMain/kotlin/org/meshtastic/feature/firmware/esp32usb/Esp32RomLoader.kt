@@ -93,9 +93,7 @@ private val CHIP_MAGICS =
 private fun le32(vararg values: Long): ByteArray =
     ByteArray(values.size * 4) { (values[it / 4] shr (8 * (it % 4))).toByte() }
 
-/**
- * Talks to the ESP32 ROM bootloader. Writes only the address ranges it is given: there is no implicit full erase.
- */
+/** Talks to the ESP32 ROM bootloader. Writes only the address ranges it is given: there is no implicit full erase. */
 internal class Esp32RomLoader(private val port: Esp32SerialPort) {
     private val pending = ArrayDeque<Byte>()
 
@@ -203,9 +201,18 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         val base =
             when (chipId) {
                 0 -> 0x3FF42000L
+
                 2 -> 0x3F402000L
-                5, 9, 12 -> 0x60002000L
-                13, 16 -> 0x60003000L
+
+                5,
+                9,
+                12,
+                -> 0x60002000L
+
+                13,
+                16,
+                -> 0x60003000L
+
                 else -> return null
             }
         val user = base + if (classic) 0x1C else 0x18

@@ -115,16 +115,15 @@ class BackgroundRadioCollector(
         Logger.i { "Background collection: ${anonymize(address)} is left alone (firmware work)" }
         held.update { it + normalizeAddress(address) }
         holdTimer?.cancel()
-        holdTimer =
-            holdScope?.launch {
-                // Over when the app takes the device again, or after a while when the work never ends well.
-                val key = normalizeAddress(address)
-                withTimeoutOrNull(HOLD_MS) {
-                    radioPrefs.devAddr.first { it == null || normalizeAddress(it) != key }
-                    radioPrefs.devAddr.first { it != null && normalizeAddress(it) == key }
-                }
-                releaseHolds()
+        holdTimer = holdScope?.launch {
+            // Over when the app takes the device again, or after a while when the work never ends well.
+            val key = normalizeAddress(address)
+            withTimeoutOrNull(HOLD_MS) {
+                radioPrefs.devAddr.first { it == null || normalizeAddress(it) != key }
+                radioPrefs.devAddr.first { it != null && normalizeAddress(it) == key }
             }
+            releaseHolds()
+        }
     }
 
     private fun releaseHolds() {

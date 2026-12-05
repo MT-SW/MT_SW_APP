@@ -23,7 +23,6 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -40,6 +39,7 @@ import org.meshtastic.core.repository.selectedDevice
 import org.meshtastic.feature.firmware.FirmwareFileHandler
 import org.meshtastic.feature.firmware.FirmwareUsbManager
 import org.meshtastic.feature.firmware.ota.MeshLink
+import kotlin.time.Clock
 
 private const val PORT_RELEASE_MS = 1_500L
 private const val MONITOR_READ_MS = 200L
@@ -105,9 +105,10 @@ class Esp32ToolsViewModel(
                 ?: partitions.takeIf { it.isNotEmpty() }?.let { flashSizeFor(it) }
                 ?: throw Esp32LoaderException("flash size unknown")
         loader.setFlashSize(size)
-        val bytes = loader.readFlash(0, size.toInt()) {
-            state.value = state.value.copy(progress = it)
-        }
+        val bytes =
+            loader.readFlash(0, size.toInt()) {
+                state.value = state.value.copy(progress = it)
+            }
         state.value = state.value.copy(backup = Esp32Backup(bytes))
     }
 
@@ -173,31 +174,30 @@ class Esp32ToolsViewModel(
         if (job?.isActive == true) return
         val portKey = radioPrefs.selectedDevice?.identity
         val address = radioPrefs.devAddr.value
-        job =
-            viewModelScope.launch {
-                state.value = state.value.copy(busy = true, failed = false, erased = false, progress = 0f)
-                var port: Esp32SerialPort? = null
-                try {
-                    // The app holds the port while connected to the device.
-                    meshLink.release()
-                    delay(PORT_RELEASE_MS)
-                    port = portKey?.let { usbManager.openEsp32Port(it) }
-                    if (port == null) {
-                        Logger.w { "ESP32 tools: no port" }
-                        state.value = state.value.copy(failed = true)
-                    } else {
-                        block(port)
-                    }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                    Logger.e(e) { "ESP32 tools: failed" }
+        job = viewModelScope.launch {
+            state.value = state.value.copy(busy = true, failed = false, erased = false, progress = 0f)
+            var port: Esp32SerialPort? = null
+            try {
+                // The app holds the port while connected to the device.
+                meshLink.release()
+                delay(PORT_RELEASE_MS)
+                port = portKey?.let { usbManager.openEsp32Port(it) }
+                if (port == null) {
+                    Logger.w { "ESP32 tools: no port" }
                     state.value = state.value.copy(failed = true)
-                } finally {
-                    port?.close()
-                    address?.let { radioController.setDeviceAddress(it) }
-                    state.value = state.value.copy(busy = false)
+                } else {
+                    block(port)
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                Logger.e(e) { "ESP32 tools: failed" }
+                state.value = state.value.copy(failed = true)
+            } finally {
+                port?.close()
+                address?.let { radioController.setDeviceAddress(it) }
+                state.value = state.value.copy(busy = false)
             }
+        }
     }
 }

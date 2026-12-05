@@ -138,11 +138,20 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
                         contentDescription = stringResource(Res.string.firmware_esp_usb_advanced),
                     )
                 }
-                InfoButton(Res.string.firmware_esp_usb_title, Res.string.firmware_esp_usb_info, tint = Color(INFO_YELLOW))
+                InfoButton(
+                    Res.string.firmware_esp_usb_title,
+                    Res.string.firmware_esp_usb_info,
+                    tint = Color(INFO_YELLOW),
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val half = Modifier.weight(1f)
-                BigChoice(MeshtasticIcons.CheckCircle, Res.string.firmware_esp_usb_app_only, !options.allowMerged, half) {
+                BigChoice(
+                    MeshtasticIcons.CheckCircle,
+                    Res.string.firmware_esp_usb_app_only,
+                    !options.allowMerged,
+                    half,
+                ) {
                     set(options.copy(allowMerged = false))
                 }
                 BigChoice(MeshtasticIcons.Warning, Res.string.firmware_esp_usb_merged, options.allowMerged, half) {

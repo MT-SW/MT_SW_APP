@@ -130,7 +130,10 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier) {
             state.chip?.let { Text(it) }
             state.flashMegabytes?.let { Text(stringResource(Res.string.firmware_esp_tools_flash_size, it.toInt())) }
             state.partitions.forEach {
-                Text("${it.label}  0x${it.offset.toString(16)}  ${it.size / 1024} KB", fontFamily = FontFamily.Monospace)
+                Text(
+                    "${it.label}  0x${it.offset.toString(16)}  ${it.size / 1024} KB",
+                    fontFamily = FontFamily.Monospace,
+                )
             }
         }
     }

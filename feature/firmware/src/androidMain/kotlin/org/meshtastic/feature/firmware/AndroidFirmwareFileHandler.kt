@@ -26,16 +26,16 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
 import io.ktor.client.HttpClient
+import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.common.util.ioDispatcher
+import org.meshtastic.core.common.util.safeCatching
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.util.zip.Deflater
 import java.util.zip.DeflaterOutputStream
-import kotlinx.coroutines.withContext
-import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.common.util.ioDispatcher
-import org.meshtastic.core.common.util.safeCatching
 
 /** SAF provider for physical volumes; the only one a UF2 bootloader drive can appear under. */
 private const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"

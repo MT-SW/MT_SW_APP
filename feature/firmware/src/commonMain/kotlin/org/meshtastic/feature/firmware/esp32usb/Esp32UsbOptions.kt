@@ -38,10 +38,8 @@ internal data class Esp32UsbOptions(
 }
 
 /** True when no two [writes] (address to length) touch the same flash sector. */
-internal fun writesDoNotOverlap(writes: List<Pair<Long, Int>>): Boolean = writes
-    .sortedBy { it.first }
-    .zipWithNext()
-    .all { (first, second) -> first.first + first.second <= second.first }
+internal fun writesDoNotOverlap(writes: List<Pair<Long, Int>>): Boolean =
+    writes.sortedBy { it.first }.zipWithNext().all { (first, second) -> first.first + first.second <= second.first }
 
 private const val FLASH_SECTOR = 0x1000L
 private const val MAX_FLASH = 0x4000000L

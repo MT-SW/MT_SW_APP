@@ -75,15 +75,21 @@ class IosNordicDfuLibrary : NordicDfuLibrary {
 
     private fun Map<Any?, *>.toEvent(): NordicDfuEvent? = when (this["type"] as? String) {
         "connecting" -> NordicDfuEvent.Connecting
+
         "enteringDfu" -> NordicDfuEvent.EnteringDfu
+
         "progress" ->
             NordicDfuEvent.Progress(
                 (this["percent"] as? String)?.toIntOrNull() ?: 0,
                 (this["speed"] as? String)?.toIntOrNull() ?: 0,
             )
+
         "validating" -> NordicDfuEvent.Validating
+
         "completed" -> NordicDfuEvent.Completed
+
         "failed" -> NordicDfuEvent.Failed(this["message"] as? String ?: "")
+
         else -> null
     }
 }

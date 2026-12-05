@@ -464,20 +464,25 @@ class SecureDfuHandler(
             library.flash(NordicDfuRequest(zipUri, target, choice)).collect { event ->
                 when (event) {
                     NordicDfuEvent.Connecting -> onEvent(UpdateEvent.Connecting(1, choice.attempts))
+
                     NordicDfuEvent.EnteringDfu -> onEvent(UpdateEvent.EnablingDfu)
+
                     is NordicDfuEvent.Progress -> {
                         if (!streaming) onEvent(UpdateEvent.Streaming(UploadImage.Application, lowSpeed = false))
                         streaming = true
                         speed = event.bytesPerSecond
                         onEvent(UpdateEvent.Progress(event.percent / PERCENT, size))
                     }
+
                     NordicDfuEvent.Validating -> onEvent(UpdateEvent.Validating)
+
                     NordicDfuEvent.Completed -> {
                         val seconds = started.elapsedNow().inWholeSeconds.toInt()
                         Logger.i { "Nordic DFU: done in $seconds s, $speed B/s" }
                         dfuPrefs.setReport(DfuReport(seconds, speed, 0, null))
                         onEvent(UpdateEvent.Completed(lowSpeed = false))
                     }
+
                     is NordicDfuEvent.Failed -> {
                         Logger.w { "Nordic DFU: failed: ${event.message}" }
                         onEvent(UpdateEvent.Failed(UpdateFailure.Other(event.message)))

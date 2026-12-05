@@ -131,18 +131,19 @@ class DeviceSettingsBackup(
     }
 
     private suspend fun restoreIfWiped(nodeNum: Int) {
-        val wiped = withTimeoutOrNull(RESTORE_WATCH) {
-            combine(
-                serviceRepository.connectionState,
-                nodeRepository.ourNodeInfo,
-                radioConfigRepository.localConfigFlow,
-            ) { connection, node, config ->
-                connection is ConnectionState.Connected &&
-                    node?.num == nodeNum &&
-                    config.lora?.region == Config.LoRaConfig.RegionCode.UNSET
+        val wiped =
+            withTimeoutOrNull(RESTORE_WATCH) {
+                combine(
+                    serviceRepository.connectionState,
+                    nodeRepository.ourNodeInfo,
+                    radioConfigRepository.localConfigFlow,
+                ) { connection, node, config ->
+                    connection is ConnectionState.Connected &&
+                        node?.num == nodeNum &&
+                        config.lora?.region == Config.LoRaConfig.RegionCode.UNSET
+                }
+                    .first { it }
             }
-                .first { it }
-        }
         if (wiped != true) return
         Logger.i { "Device backup: device came back with default settings" }
         val latest = prefs.backups(nodeNum).first().firstNotNullOfOrNull(::parseBackupEntry) ?: return

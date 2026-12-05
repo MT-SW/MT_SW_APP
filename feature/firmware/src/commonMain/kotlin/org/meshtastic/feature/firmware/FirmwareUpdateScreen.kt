@@ -944,9 +944,11 @@ private fun ReadyActionButton(
                     imageVector =
                     when (state.updateMethod) {
                         FirmwareUpdateMethod.Ble -> MeshtasticIcons.Bluetooth
+
                         FirmwareUpdateMethod.Usb,
                         FirmwareUpdateMethod.EspUsb,
                         -> MeshtasticIcons.Usb
+
                         FirmwareUpdateMethod.Wifi -> MeshtasticIcons.Wifi
                     },
                     contentDescription = null,

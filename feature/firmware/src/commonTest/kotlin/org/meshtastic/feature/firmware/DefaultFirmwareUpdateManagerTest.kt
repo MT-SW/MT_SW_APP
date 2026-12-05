@@ -87,7 +87,13 @@ class DefaultFirmwareUpdateManagerTest {
 
     private val secureDfuHandler =
         SecureDfuHandler(
-            meshLink = RadioMeshLink(radioController, nodeRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+            meshLink =
+            RadioMeshLink(
+                radioController,
+                nodeRepository,
+                FakeRadioPrefs(),
+                mock<RadioBackgroundMonitor>(MockMode.autofill),
+            ),
             bleScanner = bleScanner,
             bleConnectionFactory = bleConnectionFactory,
             dispatchers = dispatchers,
@@ -102,7 +108,13 @@ class DefaultFirmwareUpdateManagerTest {
 
     private val esp32OtaHandler =
         Esp32OtaUpdateHandler(
-            meshLink = RadioMeshLink(radioController, nodeRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+            meshLink =
+            RadioMeshLink(
+                radioController,
+                nodeRepository,
+                FakeRadioPrefs(),
+                mock<RadioBackgroundMonitor>(MockMode.autofill),
+            ),
             firmwareUpdateStatusRepository = FirmwareUpdateStatusRepository(),
             environment = DefaultEsp32OtaUpdateEnvironment(),
             bleScanner = bleScanner,
@@ -120,7 +132,12 @@ class DefaultFirmwareUpdateManagerTest {
             esp32UsbUpdateHandler =
             Esp32UsbUpdateHandler(
                 NoEsp32Usb(),
-                RadioMeshLink(radioController, nodeRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+                RadioMeshLink(
+                    radioController,
+                    nodeRepository,
+                    FakeRadioPrefs(),
+                    mock<RadioBackgroundMonitor>(MockMode.autofill),
+                ),
                 fileHandler,
                 FakeUiPrefs(),
             ),

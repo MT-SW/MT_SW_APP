@@ -525,7 +525,14 @@ class MeshDataHandlerImpl(
             Logger.d {
                 "Saving packet: packetId=${dataPacket.id} order=$receivedTime radioTime=${dataPacket.time}"
             }
-            insert(dataPacket, myNodeNum, contactKey, receivedTime, read = fromLocal || isFiltered, filtered = isFiltered)
+            insert(
+                dataPacket,
+                myNodeNum,
+                contactKey,
+                receivedTime,
+                read = fromLocal || isFiltered,
+                filtered = isFiltered,
+            )
             if (!isFiltered) {
                 raiseSosAlarmIfNeeded(dataPacket, contactKey, fromLocal)
                 handlePacketNotification(dataPacket, contactKey, updateNotification)
