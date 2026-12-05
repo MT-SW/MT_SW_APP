@@ -16,6 +16,8 @@
  */
 package org.meshtastic.feature.map.maplibre
 
+import co.touchlab.kermit.Logger
+
 /**
  * The JNI shim MapLibre Compose loads before its first frame.
  *
@@ -24,11 +26,12 @@ package org.meshtastic.feature.map.maplibre
  * engine in behind it, so one load answers for both. **Re-check this name when maplibre-compose is bumped** — a rename
  * upstream would make the probe fail closed and hide the map on every device.
  */
-private const val MAPLIBRE_JNI_LIBRARY = "jniMaplibreNativeC"
+private const val MAPLIBRE_JNI_LIBRARY = "maplibre-native-ffi-jni"
 
 private val runtimeAvailable: Boolean by lazy {
     // System.loadLibrary is process-wide and idempotent, so MapLibre's own load later finds this one already done.
     probeNativeRuntime { System.loadLibrary(MAPLIBRE_JNI_LIBRARY) }
+        .also { loaded -> if (!loaded) Logger.e { "Mapa: nie wczytała się biblioteka $MAPLIBRE_JNI_LIBRARY" } }
 }
 
 internal actual fun isMapLibreRuntimeAvailable(): Boolean = runtimeAvailable
