@@ -1781,6 +1781,7 @@
     <string name="firmware_esp_tools_info">Chip information</string>
     <string name="firmware_esp_tools_info_text">The device has to be on a cable. Before flashing, the app can save the settings partitions (in the MT_SW/kopie folder); this can be turned off. Restore a partition in advanced mode at the address in the file name. “Full memory backup” saves everything to one file; restore it as a full install. Backups contain the device keys, do not share them. The serial monitor shows what the device prints after starting.</string>
     <string name="firmware_esp_tools_monitor">Serial monitor</string>
+    <string name="firmware_esp_tools_summary">Last flash and check succeeded. Files: %1$d, KB: %2$d, seconds: %3$d.</string>
     <string name="firmware_esp_tools_title">ESP32 tools</string>
     <string name="firmware_esp_usb_add_file">Add another file</string>
     <string name="firmware_esp_usb_address">Flash address (e.g. 0x10000)</string>

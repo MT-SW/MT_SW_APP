@@ -51,6 +51,7 @@ import org.meshtastic.core.resources.firmware_esp_tools_flash_size
 import org.meshtastic.core.resources.firmware_esp_tools_info
 import org.meshtastic.core.resources.firmware_esp_tools_info_text
 import org.meshtastic.core.resources.firmware_esp_tools_monitor
+import org.meshtastic.core.resources.firmware_esp_tools_summary
 import org.meshtastic.core.resources.firmware_esp_tools_title
 import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.ui.component.InfoButton
@@ -65,6 +66,7 @@ private const val INFO_YELLOW = 0xFFFFC107
 internal fun Esp32ToolsCard(modifier: Modifier = Modifier) {
     val viewModel = metroViewModel<Esp32ToolsViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val lastFlash by esp32LastFlash.collectAsStateWithLifecycle()
     val autoBackup by viewModel.autoBackup.collectAsStateWithLifecycle()
     val save = rememberSaveFileLauncher { viewModel.saveBackup(it) }
     LaunchedEffect(state.backup != null) {
@@ -107,6 +109,9 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier) {
             }
             if (state.failed) {
                 Text(stringResource(Res.string.firmware_esp_usb_failed), color = MaterialTheme.colorScheme.error)
+            }
+            lastFlash?.let {
+                Text(stringResource(Res.string.firmware_esp_tools_summary, it.files, it.kilobytes, it.seconds.toInt()))
             }
             state.chip?.let { Text(it) }
             state.flashMegabytes?.let { Text(stringResource(Res.string.firmware_esp_tools_flash_size, it.toInt())) }

@@ -25,6 +25,7 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.firmware_esp_usb_bad_address
@@ -50,6 +51,11 @@ private const val PORT_RELEASE_MS = 1_500L
 private const val FAST_BAUD = 460_800
 
 /** Writes an image over USB. Without an explicit choice only a bare application image is written. */
+/** What the last finished flash did, for the screen to show. */
+internal data class Esp32FlashSummary(val files: Int, val kilobytes: Int, val seconds: Long)
+
+internal val esp32LastFlash = MutableStateFlow<Esp32FlashSummary?>(null)
+
 @SingleIn(AppScope::class)
 @Inject
 class Esp32UsbUpdateHandler(
@@ -181,6 +187,7 @@ class Esp32UsbUpdateHandler(
             }
             if (options.advanced && options.fastBaud) loader.tryFasterBaudRate(FAST_BAUD)
             writing = true
+            val started = Clock.System.now()
             if (eraseSize != null) {
                 onEvent(UpdateEvent.Erasing)
                 loader.eraseAll(eraseSize)
@@ -195,6 +202,8 @@ class Esp32UsbUpdateHandler(
                 done += bytes.size
             }
             loader.finish()
+            val seconds = (Clock.System.now() - started).inWholeSeconds
+            esp32LastFlash.value = Esp32FlashSummary(writes.size, total / 1024, seconds)
             Logger.i { "ESP32 USB: done, chip=${loader.chipId} files=${writes.size} bytes=$total" }
             onEvent(UpdateEvent.Completed(lowSpeed = false))
         } catch (e: CancellationException) {

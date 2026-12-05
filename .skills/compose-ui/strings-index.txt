@@ -1730,6 +1730,7 @@ firmware_esp_tools_flash_size
 firmware_esp_tools_info
 firmware_esp_tools_info_text
 firmware_esp_tools_monitor
+firmware_esp_tools_summary
 firmware_esp_tools_title
 firmware_esp_usb_add_file
 firmware_esp_usb_address

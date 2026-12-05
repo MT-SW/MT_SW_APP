@@ -47,13 +47,16 @@ private const val RESET_PULSE_MS = 100L
 private val CHIP_NAMES =
     mapOf(0 to "ESP32", 2 to "ESP32-S2", 5 to "ESP32-C3", 9 to "ESP32-S3", 12 to "ESP32-C2", 13 to "ESP32-C6")
 
+/** Not a data class, so that two backups are never compared byte by byte. */
+class Esp32Backup(val bytes: ByteArray)
+
 data class Esp32ToolsState(
     val busy: Boolean = false,
     val progress: Float = 0f,
     val chip: String? = null,
     val flashMegabytes: Long? = null,
     val partitions: List<Esp32Partition> = emptyList(),
-    val backup: ByteArray? = null,
+    val backup: Esp32Backup? = null,
     val monitor: String? = null,
     val failed: Boolean = false,
 )
@@ -97,11 +100,11 @@ class Esp32ToolsViewModel(
         val bytes = loader.readFlash(0, flashSizeFor(partitions).toInt()) {
             state.value = state.value.copy(progress = it)
         }
-        state.value = state.value.copy(backup = bytes)
+        state.value = state.value.copy(backup = Esp32Backup(bytes))
     }
 
     fun saveBackup(destination: CommonUri) {
-        val bytes = state.value.backup ?: return
+        val bytes = state.value.backup?.bytes ?: return
         viewModelScope.launch {
             try {
                 fileHandler.writeBytes(bytes, destination)
