@@ -354,7 +354,8 @@ internal constructor(
         // Packet size = negotiated ATT MTU − 3, word-aligned and capped at 244 (see computeStreamPacketSize). Falls
         // back to 20 bytes when the bootloader did not negotiate a larger MTU, which is the self-gating safety against
         // bootloaders that can't accept large DFU writes — the 20-byte path is the slow but universally-safe default.
-        val mtu = if (streamProfile.smallPackets || forceSmallPackets) LEGACY_DFU_PACKET_SIZE else computeStreamPacketSize()
+        val smallPackets = streamProfile.smallPackets || forceSmallPackets
+        val mtu = if (smallPackets) LEGACY_DFU_PACKET_SIZE else computeStreamPacketSize()
         val prnInterval = receiptInterval
         // Reset stream progress for this attempt. These are @Volatile instance properties so the disconnect-tripwire
         // callback (running in a child coroutine on the caller's dispatcher) has a visible snapshot.
