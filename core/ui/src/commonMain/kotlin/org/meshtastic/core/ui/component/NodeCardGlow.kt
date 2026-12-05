@@ -29,6 +29,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
@@ -62,5 +63,8 @@ private fun Modifier.heardBlink(lastHeard: Int): Modifier {
         }
         previous.intValue = lastHeard
     }
-    return this.drawBehind { drawBlinkGlow(cardShape, color, alpha.value, outsideOnly = true) }
+    // The two layers keep the repaint to the glow itself: not the card above it and not the cards around.
+    return this.graphicsLayer()
+        .drawBehind { drawBlinkGlow(cardShape, color, alpha.value, outsideOnly = true) }
+        .graphicsLayer()
 }

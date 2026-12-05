@@ -44,6 +44,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.Flow
@@ -99,7 +100,7 @@ fun AnimatedConnectionsNavIcon(
 
     Box(
         modifier =
-        modifier.drawWithCache {
+        modifier.graphicsLayer().drawWithCache {
             val glowRadius = size.minDimension
             val glowBrush =
                 Brush.radialGradient(

@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -147,7 +148,9 @@ internal fun Modifier.activityBlink(shape: Shape, outsideOnly: Boolean = false):
             alpha.animateTo(0f, tween(durationMillis = BLINK_MILLIS, easing = LinearEasing))
         }
     }
-    return drawBehind { drawBlinkGlow(shape, glow, alpha.value, outsideOnly = outsideOnly) }
+    return graphicsLayer()
+        .drawBehind { drawBlinkGlow(shape, glow, alpha.value, outsideOnly = outsideOnly) }
+        .graphicsLayer()
 }
 
 /** MT_SW: the layered soft glow around a rounded shape used by every blinking shadow (top-bar chip and node list). */

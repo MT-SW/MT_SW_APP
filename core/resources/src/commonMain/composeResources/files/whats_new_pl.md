@@ -16,6 +16,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Mniejsze obciążenie przy rysowaniu.** Cienie nie są liczone od nowa przy każdym przerysowaniu, a mignięcia przerysowują tylko siebie. Wygląd bez zmian.
 - **Aktualizacja firmware nRF52 przy słabym Bluetooth (wszystkie wersje).** Po zerwaniu w trakcie wysyłania kolejna próba idzie małymi paczkami: dużo wolniej, ale łagodniej dla łącza. Niesprawdzone na urządzeniu.
 - **Synchronizacja statystyk tylko przy łączeniu i rozłączaniu (wszystkie wersje).** Zamiast co 15 minut działa, gdy urządzenie się łączy lub rozłącza, oraz po zmianie pokazywanego. Mniej pracy w tle.
 - **iPhone/iPad: systemowy aparat w rozmowach i na wędrówkach.** Zamiast naszych trzech przycisków otwiera się pełny aparat telefonu (m.in. zoom, lampa błyskowa, zmiana kamery).

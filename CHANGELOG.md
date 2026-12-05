@@ -35,6 +35,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Mniejsze obciążenie przy rysowaniu (wszystkie wersje).** Cienie nie są liczone od nowa przy każdym przerysowaniu, a mignięcia przerysowują tylko siebie.
 * **Aktualizacja firmware nRF52 przy słabym Bluetooth (wszystkie wersje).** Po zerwaniu połączenia w trakcie wysyłania (starszy sposób aktualizacji, Legacy DFU) kolejna próba idzie małymi paczkami po 20 bajtów. Trwa to dużo dłużej, ale łącze ma łatwiej. Niesprawdzone jeszcze na urządzeniu.
 
 * **Aktualizacja firmware: więcej prób po niepowodzeniu (wszystkie wersje).** Gdy urządzenie nRF52 nie pokaże się w trybie aktualizacji, aplikacja prosi je o to jeszcze do ośmiu razy. „Ponów próbę” po nieudanej aktualizacji ESP32 najpierw łączy się z urządzeniem. Przez Wi-Fi dłużej szuka urządzenia (10 s zamiast 3 s). Gdy aktualizacja nRF52 przez Bluetooth nie ruszy, pojawia się przycisk „Zaktualizuj przez USB” (przy własnym pliku prosi o plik .uf2). Przez Wi-Fi przyjmowana jest tylko odpowiedź od aktualizowanego urządzenia.
@@ -1079,6 +1080,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Lighter drawing (all versions).** Shadows are no longer rebuilt on every repaint and blinks repaint only themselves.
 * **nRF52 firmware update on a weak Bluetooth link (all versions).** After the link drops mid-upload (the older update method, Legacy DFU), the next attempt sends small 20-byte packets. It takes much longer but is easier on the link. Not yet tried on a device.
 
 * **Firmware update: more tries after a failure (all versions).** When an nRF52 radio does not show up in update mode, the app asks it up to eight more times. “Retry” after a failed ESP32 update reconnects to the radio first. Over Wi-Fi the app looks for the radio longer (10 s instead of 3 s). When an nRF52 Bluetooth update does not start, an “Update over USB instead” button is shown (with your own file it asks for a .uf2). Over Wi-Fi only an answer from the radio being updated is accepted.
