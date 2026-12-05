@@ -23,4 +23,4 @@ internal const val WIFI_OTA_CHUNK_SIZE = 1024
 internal expect fun createWifiOtaTransport(deviceIp: String): UnifiedOtaProtocol
 
 /** The OTA loader's address from its UDP discovery broadcast, or null on timeout or where UDP is unavailable. */
-internal expect suspend fun discoverWifiOtaDeviceOnLan(): String?
+internal expect suspend fun discoverWifiOtaDeviceOnLan(expectedIp: String, nodeNum: Int?): String?

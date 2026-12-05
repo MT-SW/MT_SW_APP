@@ -35,6 +35,7 @@ data class FirmwareUpdateActions(
     val onConfirmLocalFile: () -> Unit,
     val onDismissLocalFile: () -> Unit,
     val onRetry: () -> Unit,
+    val onUsbInstead: () -> Unit = {},
     /** Waits again for the flashed device to come back, without flashing it again. */
     val onRetryVerification: () -> Unit,
     val onCancel: () -> Unit,

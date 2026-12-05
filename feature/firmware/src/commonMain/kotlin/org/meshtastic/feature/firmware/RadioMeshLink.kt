@@ -42,4 +42,7 @@ class RadioMeshLink(private val radioController: RadioController, private val no
 
     // "n" is the no-op interface: the service disconnects and does not reconnect.
     override suspend fun release() = radioController.setDeviceAddress("n")
+
+    override val nodeNum: Int?
+        get() = nodeRepository.myNodeInfo.value?.myNodeNum
 }

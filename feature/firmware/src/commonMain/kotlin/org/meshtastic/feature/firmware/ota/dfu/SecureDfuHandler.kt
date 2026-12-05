@@ -65,7 +65,7 @@ internal const val LEGACY_SESSION_ATTEMPTS = 3
 internal const val MAX_LEGACY_STALE_RESETS = 2
 
 /** How many times the radio is asked to enter its bootloader before an unseen one is tried blind. */
-private const val DETECT_ROUNDS = 3
+private const val DETECT_ROUNDS = 9
 
 /** Limited probe/fallback budget for inconclusive detection or alternate-protocol attempts. */
 internal const val LIMITED_SESSION_ATTEMPTS = 1

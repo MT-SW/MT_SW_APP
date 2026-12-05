@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -136,6 +137,7 @@ import org.meshtastic.core.resources.firmware_update_rak4631_bootloader_hint
 import org.meshtastic.core.resources.firmware_update_release_notes
 import org.meshtastic.core.resources.firmware_update_retry
 import org.meshtastic.core.resources.firmware_update_usb_hint
+import org.meshtastic.core.resources.firmware_update_usb_instead
 import org.meshtastic.core.resources.firmware_update_save_dfu_file
 import org.meshtastic.core.resources.firmware_update_select_file
 import org.meshtastic.core.resources.firmware_update_slow_bootloader_hint
@@ -269,6 +271,7 @@ fun FirmwareUpdateScreen(onNavigateUp: () -> Unit, viewModel: FirmwareUpdateView
                 onConfirmLocalFile = viewModel::confirmLocalFirmwareFile,
                 onDismissLocalFile = viewModel::dismissLocalFirmwareFile,
                 onRetry = viewModel::retryAfterError,
+                onUsbInstead = viewModel::updateOverUsbInstead,
                 onRetryVerification = viewModel::retryVerification,
                 onCancel = { showExitConfirmation = true },
                 onPlayChirpyHop = { showChirpyHop = true },
@@ -527,7 +530,12 @@ private fun FirmwareUpdateContent(
                 VerificationFailedState(onRetry = actions.onRetryVerification, onIgnore = actions.onDone)
 
             is FirmwareUpdateState.Error ->
-                ErrorState(error = state.error, onRetry = actions.onRetry, usbHint = state.usbHint)
+                ErrorState(
+                    error = state.error,
+                    onRetry = actions.onRetry,
+                    usbHint = state.usbHint,
+                    onUsbUpdate = actions.onUsbInstead,
+                )
 
             // A handler reports Success before the app has reconnected; the update is not final until verified.
             is FirmwareUpdateState.Success if !state.verified -> VerifyingState(onPlayChirpyHop = onPlayChirpyHop)
@@ -1564,7 +1572,7 @@ private fun VerificationFailedState(onRetry: () -> Unit, onIgnore: () -> Unit) {
 }
 
 @Composable
-internal fun ErrorState(error: UiText, onRetry: () -> Unit, usbHint: Boolean = false) {
+internal fun ErrorState(error: UiText, onRetry: () -> Unit, usbHint: Boolean = false, onUsbUpdate: () -> Unit = {}) {
     Icon(
         MeshtasticIcons.Dangerous,
         contentDescription = null,
@@ -1585,6 +1593,8 @@ internal fun ErrorState(error: UiText, onRetry: () -> Unit, usbHint: Boolean = f
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )
+        Spacer(Modifier.height(16.dp))
+        Button(onClick = onUsbUpdate) { Text(stringResource(Res.string.firmware_update_usb_instead)) }
     }
     Spacer(Modifier.height(32.dp))
     OutlinedButton(onClick = onRetry) {

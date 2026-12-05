@@ -42,6 +42,8 @@ internal object WifiOtaDiscovery {
     suspend fun discoverOtaDevice(
         port: Int = WifiOtaTransport.DEFAULT_PORT,
         timeoutMs: Long = DEFAULT_TIMEOUT_MS,
+        expectedIp: String? = null,
+        nodeNum: Int? = null,
     ): String? = withContext(ioDispatcher) {
         // NOTE: No MulticastLock acquired — that is an Android-only API and this is commonMain. All-ones
         // limited broadcasts (255.255.255.255) are typically delivered without it; if a specific device filters
@@ -58,11 +60,15 @@ internal object WifiOtaDiscovery {
                             val datagram = socket.receive()
                             val candidate = senderHost(datagram.address)
                             val payload = datagram.packet.readByteArray()
-                            if (candidate != null && isOtaDiscoveryBeacon(payload)) {
+                            if (
+                                candidate != null &&
+                                isOtaDiscoveryBeacon(payload) &&
+                                isFromRadio(payload, candidate, expectedIp, nodeNum)
+                            ) {
                                 Logger.i { "WiFi OTA: Discovered OTA device broadcast" }
                                 discovered = candidate
                             } else {
-                                Logger.d { "WiFi OTA: Ignoring non-Meshtastic OTA discovery datagram" }
+                                Logger.d { "WiFi OTA: Ignoring a datagram that is not this radio's OTA loader" }
                             }
                         }
                     } finally {
@@ -93,6 +99,20 @@ internal object WifiOtaDiscovery {
         val message = payload.decodeToString().trim()
         return OTA_DISCOVERY_PATTERN.matches(message)
     }
+
+    /**
+     * True when the broadcast comes from the radio being updated: sent from its known address, or naming it
+     * ("Meshtastic_" plus the low 16 bits of the node number). With the number unknown nothing can be told apart.
+     */
+    internal fun isFromRadio(payload: ByteArray, sender: String, expectedIp: String?, nodeNum: Int?): Boolean {
+        if (nodeNum == null || sender == expectedIp) return true
+        val suffix = (nodeNum and SUFFIX_MASK).toString(HEX).padStart(SUFFIX_DIGITS, '0')
+        return payload.decodeToString().trim().startsWith("Meshtastic_$suffix", ignoreCase = true)
+    }
+
+    private const val SUFFIX_MASK = 0xFFFF
+    private const val SUFFIX_DIGITS = 4
+    private const val HEX = 16
 
     // esp32-unified-ota broadcasts "<deviceName> <version>", where deviceName is "Meshtastic_" plus 4 MAC hex digits.
     private val OTA_DISCOVERY_PATTERN = Regex("""^Meshtastic_[0-9A-Fa-f]{4}\s+\S{1,32}$""")

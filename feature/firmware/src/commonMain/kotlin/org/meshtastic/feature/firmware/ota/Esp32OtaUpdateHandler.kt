@@ -68,7 +68,7 @@ interface Esp32OtaUpdateEnvironment {
 
     fun createWifiTransport(deviceIp: String): UnifiedOtaProtocol
 
-    suspend fun discoverWifiOtaDevice(): String?
+    suspend fun discoverWifiOtaDevice(expectedIp: String, nodeNum: Int?): String?
 }
 
 @SingleIn(AppScope::class)
@@ -94,7 +94,8 @@ class DefaultEsp32OtaUpdateEnvironment(private val timings: FirmwareUpdateTiming
 
     override fun createWifiTransport(deviceIp: String): UnifiedOtaProtocol = createWifiOtaTransport(deviceIp)
 
-    override suspend fun discoverWifiOtaDevice(): String? = discoverWifiOtaDeviceOnLan()
+    override suspend fun discoverWifiOtaDevice(expectedIp: String, nodeNum: Int?): String? =
+        discoverWifiOtaDeviceOnLan(expectedIp, nodeNum)
 }
 
 internal fun isBleMacAddress(target: String): Boolean = MAC_ADDRESS_REGEX.matches(target)
@@ -115,6 +116,8 @@ class Esp32OtaUpdateHandler(
     private val dispatchers: CoroutineDispatchers,
     private val timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
 ) {
+
+    private var wifiTarget: Pair<String, Int?> = "" to null
 
     /** Sends [firmware] to [target]: over BLE when it is a MAC address, otherwise over WiFi. */
     internal suspend fun startUpdate(firmware: ByteArray, target: String, onEvent: (UpdateEvent) -> Unit) =
@@ -142,6 +145,7 @@ class Esp32OtaUpdateHandler(
             onEvent = onEvent,
             transportFactory = { environment.createWifiTransport(deviceIp) },
             rebootMode = REBOOT_MODE_WIFI,
+            wifiIp = deviceIp,
             connectionAttempts = timings.esp32Ota.wifiConnectAttempts,
             postConfirmReadinessDelayMs = environment.wifiOtaReadinessDelayMs,
         )
@@ -153,7 +157,11 @@ class Esp32OtaUpdateHandler(
         rebootMode: Int,
         connectionAttempts: Int,
         postConfirmReadinessDelayMs: Long,
+        wifiIp: String = "",
     ) {
+        // Read before the link is released, to recognise this radio's discovery broadcast later.
+        val nodeNum = meshLink.nodeNum
+        wifiTarget = wifiIp to nodeNum
         firmwareUpdateStatusRepository.beginOtaUpdate()
         try {
             try {
@@ -281,7 +289,7 @@ class Esp32OtaUpdateHandler(
         }
 
         onEvent(UpdateEvent.SearchingDevice)
-        val discoveredIp = environment.discoverWifiOtaDevice()
+        val discoveredIp = environment.discoverWifiOtaDevice(wifiTarget.first, wifiTarget.second)
         val factory: () -> UnifiedOtaProtocol =
             if (discoveredIp != null) {
                 val discoveredFactory: () -> UnifiedOtaProtocol = { environment.createWifiTransport(discoveredIp) }

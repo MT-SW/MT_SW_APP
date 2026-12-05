@@ -103,6 +103,7 @@ import org.meshtastic.core.resources.firmware_update_unknown_error
 import org.meshtastic.core.resources.firmware_update_unsupported_update_method
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.unknown
+import org.meshtastic.feature.firmware.ota.downloadWithProgress
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState
 import kotlin.time.Duration.Companion.seconds
@@ -722,6 +723,8 @@ class FirmwareUpdateViewModel(
     private suspend fun endFailedUpdate(error: FirmwareUpdateState.Error, strandedBefore: Boolean) {
         val offerUsb =
             !transferStarted &&
+                selectedReleaseType.value != FirmwareReleaseType.LOCAL &&
+                selectedRelease.value != null &&
                 deviceHardware.value?.isNrf52Arc == true &&
                 originalDeviceAddress?.startsWith(BLE_ADDRESS_PREFIX) == true
         if (offerUsb) Logger.i { "Firmware update: BLE start failed, suggesting USB" }
@@ -758,6 +761,36 @@ class FirmwareUpdateViewModel(
             val back = withTimeoutOrNull(VERIFY_TIMEOUT) { radioPrefs.devAddr.first { it == address } }
             if (back == null) Logger.w { "Firmware update: retry, radio address was not restored in time" }
             checkForUpdates()
+        }
+    }
+
+    /**
+     * "Update over USB instead" after a Bluetooth update that never started: downloads the release's `.uf2` and shows
+     * the save step. The user puts the radio into its update mode, since there is no link to ask it over.
+     */
+    @Suppress("ReturnCount") // preconditions
+    fun updateOverUsbInstead() {
+        val failed = state.value as? FirmwareUpdateState.Error ?: return
+        val release = selectedRelease.value ?: return
+        val hardware = deviceHardware.value ?: return
+        updateJob?.cancel()
+        updateJob = viewModelScope.launch {
+            Logger.i { "Firmware update: switching to USB after a failed Bluetooth start" }
+            val artifact =
+                safeCatching {
+                    downloadWithProgress({ state.value = it }) { progress ->
+                        firmwareRetriever.retrieveUsbFirmware(release, hardware, progress)
+                    }
+                }
+                    .onFailure { Logger.w(it) { "Firmware update: USB image download failed" } }
+                    .getOrNull()
+            if (artifact == null) {
+                Logger.w { "Firmware update: no USB image for this release" }
+                state.value = failed.copy(usbHint = false)
+                return@launch
+            }
+            tempFirmwareFile = artifact
+            state.value = FirmwareUpdateState.AwaitingFileSave(artifact, artifact.fileName ?: "firmware.uf2")
         }
     }
 

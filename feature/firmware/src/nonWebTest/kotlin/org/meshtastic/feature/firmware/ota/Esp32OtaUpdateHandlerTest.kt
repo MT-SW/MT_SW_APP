@@ -475,7 +475,8 @@ private class TestEsp32OtaUpdateEnvironment : Esp32OtaUpdateEnvironment {
     override fun createWifiTransport(deviceIp: String): UnifiedOtaProtocol =
         wifiTransportFactory?.invoke(deviceIp) ?: WifiOtaTransport(deviceIp)
 
-    override suspend fun discoverWifiOtaDevice(): String? = discoverWifiOtaDeviceBlock.invoke()
+    override suspend fun discoverWifiOtaDevice(expectedIp: String, nodeNum: Int?): String? =
+        discoverWifiOtaDeviceBlock.invoke()
 }
 
 private class FakeOtaTransport(

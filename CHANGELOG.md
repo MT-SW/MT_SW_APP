@@ -31,7 +31,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
-* **Aktualizacja firmware: więcej prób po niepowodzeniu (wszystkie wersje).** Gdy urządzenie nRF52 nie pokaże się w trybie aktualizacji, aplikacja prosi je o to jeszcze dwa razy. „Ponów próbę” po nieudanej aktualizacji ESP32 najpierw łączy się z urządzeniem. Przez Wi-Fi dłużej szuka urządzenia (10 s zamiast 3 s). Gdy aktualizacja nRF52 przez Bluetooth nie ruszy, pojawia się podpowiedź o aktualizacji przez USB.
+* **Aktualizacja firmware: więcej prób po niepowodzeniu (wszystkie wersje).** Gdy urządzenie nRF52 nie pokaże się w trybie aktualizacji, aplikacja prosi je o to jeszcze do ośmiu razy. „Ponów próbę” po nieudanej aktualizacji ESP32 najpierw łączy się z urządzeniem. Przez Wi-Fi dłużej szuka urządzenia (10 s zamiast 3 s). Gdy aktualizacja nRF52 przez Bluetooth nie ruszy, pojawia się przycisk „Zaktualizuj przez USB”. Przez Wi-Fi przyjmowana jest tylko odpowiedź od aktualizowanego urządzenia.
 * **Nowa warstwa połączeń z oryginału (wszystkie wersje).** Łączenie z urządzeniem działa na bibliotece Meshtastic SDK, a karta łączenia pokazuje nowe, krótsze etapy. Do sprawdzenia na urządzeniach.
 
 * **Synchronizacja statystyk tylko przy łączeniu i rozłączaniu (wszystkie wersje).** Zamiast co 15 minut działa, gdy urządzenie się łączy lub rozłącza, oraz po zmianie pokazywanego. Mniej pracy w tle.
@@ -1057,7 +1057,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
-* **Firmware update: more tries after a failure (all versions).** When an nRF52 radio does not show up in update mode, the app asks it two more times. “Retry” after a failed ESP32 update reconnects to the radio first. Over Wi-Fi the app looks for the radio longer (10 s instead of 3 s). When an nRF52 Bluetooth update does not start, a hint about updating over USB is shown.
+* **Firmware update: more tries after a failure (all versions).** When an nRF52 radio does not show up in update mode, the app asks it up to eight more times. “Retry” after a failed ESP32 update reconnects to the radio first. Over Wi-Fi the app looks for the radio longer (10 s instead of 3 s). When an nRF52 Bluetooth update does not start, an “Update over USB instead” button is shown. Over Wi-Fi only an answer from the radio being updated is accepted.
 * **New connection layer from the original (all versions).** The connection to the device runs on the Meshtastic SDK library, and the connection card shows its new, shorter stages. Still to be checked on devices.
 
 * **Statistics sync only on connect and disconnect (all versions).** Instead of every 15 minutes it runs when a device connects or disconnects, and after switching the shown one. Less background work.

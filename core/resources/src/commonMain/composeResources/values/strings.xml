@@ -1900,7 +1900,8 @@
     <string name="firmware_update_uploading_after_bootloader">Uploading firmware, step 2 of 2...</string>
     <string name="firmware_update_usb_bootloader_warning">%1$s often ships with a bootloader that can't take Bluetooth updates. Upgrade the bootloader first.</string>
     <string name="firmware_update_usb_failed">USB Update failed</string>
-    <string name="firmware_update_usb_hint">Bluetooth update did not start. Connect the radio with a USB cable and update it over USB.</string>
+    <string name="firmware_update_usb_hint">Bluetooth update did not start. Connect the radio with a USB cable, double-press its reset button, then update over USB.</string>
+    <string name="firmware_update_usb_instead">Update over USB instead</string>
     <string name="firmware_update_usb_instruction_text">Your device has rebooted into DFU mode and should appear as a USB drive (e.g., RAK4631).\n\nWhen the file picker opens, please select the root of that drive to save the firmware file.</string>
     <string name="firmware_update_usb_instruction_title">Select DFU USB Drive</string>
     <string name="firmware_update_validating">Validating firmware...</string>

@@ -4992,5 +4992,6 @@
     <string name="radio_bridge_ble_no_permission">Aplikacja nie ma zgody na Bluetooth. Pozwól na to w ustawieniach systemu.</string>
     <string name="audio_bitrate_codec2_700">700 b/s</string>
     <string name="audio_bitrate_codec2_700b">700 b/s (700B)</string>
-    <string name="firmware_update_usb_hint">Aktualizacja przez Bluetooth nie ruszyła. Podłącz urządzenie kablem USB i zaktualizuj je przez USB.</string>
+    <string name="firmware_update_usb_hint">Aktualizacja przez Bluetooth nie ruszyła. Podłącz urządzenie kablem USB, naciśnij dwa razy przycisk reset i zaktualizuj przez USB.</string>
+    <string name="firmware_update_usb_instead">Zaktualizuj przez USB</string>
 </resources>

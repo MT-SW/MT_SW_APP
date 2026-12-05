@@ -20,4 +20,4 @@ package org.meshtastic.feature.firmware.ota
 internal actual fun createWifiOtaTransport(deviceIp: String): UnifiedOtaProtocol =
     throw UnsupportedOperationException("A browser cannot open the TCP socket Wi-Fi OTA needs")
 
-internal actual suspend fun discoverWifiOtaDeviceOnLan(): String? = null
+internal actual suspend fun discoverWifiOtaDeviceOnLan(expectedIp: String, nodeNum: Int?): String? = null

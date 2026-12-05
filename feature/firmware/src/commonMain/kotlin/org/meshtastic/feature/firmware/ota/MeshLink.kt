@@ -31,4 +31,8 @@ interface MeshLink {
 
     /** Drops the mesh connection without reconnecting, freeing the radio's BLE link for the update. */
     suspend fun release()
+
+    /** The radio's node number, or null when unknown. */
+    val nodeNum: Int?
+        get() = null
 }
