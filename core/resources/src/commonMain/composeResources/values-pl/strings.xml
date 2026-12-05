@@ -5068,4 +5068,9 @@
     <string name="firmware_esp_usb_wipe">Wyczyść pamięć</string>
     <string name="firmware_esp_usb_wipe_confirm">Cała pamięć urządzenia zostanie skasowana: program, ustawienia i klucze. Urządzenie nie będzie działać, dopóki nie wgrasz pełnej instalacji.</string>
     <string name="firmware_esp_usb_wiped">Pamięć została wyczyszczona. Wgraj teraz pełną instalację.</string>
+    <string name="firmware_esp_usb_preset_boot_old">Bootloader ESP32/S2</string>
+    <string name="firmware_esp_usb_preset_boot_new">Bootloader S3/C</string>
+    <string name="firmware_esp_usb_preset_partitions">Partycje</string>
+    <string name="firmware_esp_usb_preset_ota">Wybór OTA</string>
+    <string name="firmware_esp_usb_preset_app">Aplikacja</string>
 </resources>

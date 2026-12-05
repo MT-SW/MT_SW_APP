@@ -1818,6 +1818,11 @@
     <string name="firmware_esp_usb_no_bootloader">The device did not enter flashing mode, nothing was written. Hold BOOT, press RESET briefly, release BOOT and try again.</string>
     <string name="firmware_esp_usb_no_port">The USB port could not be opened.</string>
     <string name="firmware_esp_usb_partition_mismatch">The file does not fit this device\'s partitions, nothing was written.</string>
+    <string name="firmware_esp_usb_preset_app">Application</string>
+    <string name="firmware_esp_usb_preset_boot_new">Bootloader S3/C</string>
+    <string name="firmware_esp_usb_preset_boot_old">Bootloader ESP32/S2</string>
+    <string name="firmware_esp_usb_preset_ota">OTA selector</string>
+    <string name="firmware_esp_usb_preset_partitions">Partitions</string>
     <string name="firmware_esp_usb_remove_file">Remove this file</string>
     <string name="firmware_esp_usb_summary">ESP32 on a cable: update, full install and own address (Android, desktop)</string>
     <string name="firmware_esp_usb_title">Update over USB</string>

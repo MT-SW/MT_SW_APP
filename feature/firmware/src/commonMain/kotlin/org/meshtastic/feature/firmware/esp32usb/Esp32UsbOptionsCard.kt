@@ -16,11 +16,13 @@
  */
 package org.meshtastic.feature.firmware.esp32usb
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -58,6 +60,11 @@ import org.meshtastic.core.resources.firmware_esp_usb_files_hint
 import org.meshtastic.core.resources.firmware_esp_usb_info
 import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_merged_warning
+import org.meshtastic.core.resources.firmware_esp_usb_preset_app
+import org.meshtastic.core.resources.firmware_esp_usb_preset_boot_new
+import org.meshtastic.core.resources.firmware_esp_usb_preset_boot_old
+import org.meshtastic.core.resources.firmware_esp_usb_preset_ota
+import org.meshtastic.core.resources.firmware_esp_usb_preset_partitions
 import org.meshtastic.core.resources.firmware_esp_usb_remove_file
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.firmware_esp_usb_wipe
@@ -84,6 +91,16 @@ import org.meshtastic.feature.firmware.BigChoice
 private const val INFO_YELLOW = 0xFFF5C839
 private const val BAUD_FAST = 460_800
 private const val BAUD_FASTEST = 921_600
+
+/** Usual places in the standard layouts; the bootloader's differs between chip families. */
+private val ADDRESS_PRESETS =
+    listOf(
+        Res.string.firmware_esp_usb_preset_boot_old to "0x1000",
+        Res.string.firmware_esp_usb_preset_boot_new to "0x0",
+        Res.string.firmware_esp_usb_preset_partitions to "0x8000",
+        Res.string.firmware_esp_usb_preset_ota to "0xE000",
+        Res.string.firmware_esp_usb_preset_app to "0x10000",
+    )
 
 /** What to flash, as two big choices; everything for advanced users is behind the gear. */
 @Composable
@@ -244,6 +261,22 @@ private fun ExtraFiles(options: Esp32UsbOptions, onChange: (Esp32UsbOptions) -> 
             shape = InputFieldShape,
             modifier = Modifier.fillMaxWidth(),
         )
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            ADDRESS_PRESETS.forEach { (label, address) ->
+                GlassChoiceChip(
+                    onClick = {
+                        Logger.i { "ESP32 USB options: preset address $address" }
+                        replace(options.extras.mapIndexed { i, e -> if (i == index) e.copy(address = address) else e })
+                    },
+                    selected = extra.address == address,
+                ) {
+                    Text("${stringResource(label)} $address")
+                }
+            }
+        }
         OutlinedButton(onClick = { replace(options.extras.filterIndexed { i, _ -> i != index }) }) {
             Text(stringResource(Res.string.firmware_esp_usb_remove_file))
         }
