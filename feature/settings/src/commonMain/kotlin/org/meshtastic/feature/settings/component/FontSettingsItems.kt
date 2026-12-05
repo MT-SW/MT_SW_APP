@@ -17,6 +17,11 @@
 package org.meshtastic.feature.settings.component
 
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -38,12 +43,11 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.ui.icon.Bold
 import org.meshtastic.core.ui.icon.Abc
-import org.meshtastic.core.ui.component.BasicListItem
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.resources.font_same_as_text
-import org.meshtastic.core.resources.font_emphasized_weight
 import org.meshtastic.core.resources.font_emphasized_info
-import org.meshtastic.core.resources.font_emphasized_family
+import org.meshtastic.core.resources.font_part_emphasized
+import org.meshtastic.core.resources.font_part_text
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.font_default
@@ -82,21 +86,40 @@ private fun fontWeightLabel(shift: Int): String =
 /** Searchable list of every font installed on this device; each name is shown in its own font. */
 @Composable
 private fun FontFamilyDialog(
-    title: StringResource,
-    defaultLabel: StringResource,
-    current: String,
-    onPick: (String) -> Unit,
+    family: String,
+    emphasizedFamily: String,
+    onFamily: (String) -> Unit,
+    onEmphasizedFamily: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    var emphasized by remember { mutableStateOf(false) }
+    val current = if (emphasized) emphasizedFamily else family
+    val onPick = if (emphasized) onEmphasizedFamily else onFamily
     val all = remember { systemFontNames() }
     var query by remember { mutableStateOf("") }
     val shown = remember(query, all) { all.filter { it.contains(query.trim(), ignoreCase = true) } }
-    val defaultName = stringResource(defaultLabel)
+    val defaultName = stringResource(if (emphasized) Res.string.font_same_as_text else Res.string.font_default)
     MeshtasticDialog(
-        title = stringResource(title),
+        title = stringResource(Res.string.font_family),
         onDismiss = onDismiss,
         text = {
             Column {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChip(
+                        selected = !emphasized,
+                        onClick = { emphasized = false },
+                        label = { Text(stringResource(Res.string.font_part_text)) },
+                    )
+                    FilterChip(
+                        selected = emphasized,
+                        onClick = { emphasized = true },
+                        label = { Text(stringResource(Res.string.font_part_emphasized)) },
+                    )
+                    InfoButton(Res.string.font_family, Res.string.font_emphasized_info)
+                }
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
@@ -133,41 +156,50 @@ private fun FontFamilyDialog(
     )
 }
 
-/** Slider that changes the weight of all text live, with a sample line that shows the result. */
+/** One weight slider with its title, value and a sample line that shows the result. */
 @Composable
-private fun FontWeightDialog(
-    title: StringResource,
-    emphasized: Boolean,
-    current: Int,
-    onChange: (Int) -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun FontWeightSlider(title: StringResource, sample: TextStyle, current: Int, onChange: (Int) -> Unit) {
     var value by remember { mutableIntStateOf(current) }
     val steps = (FONT_WEIGHT_MAX - FONT_WEIGHT_MIN) / FONT_WEIGHT_STEP - 1
+    Text(
+        stringResource(title) + ": " + fontWeightLabel(value),
+        style = MaterialTheme.typography.titleMedium,
+    )
+    Slider(
+        value = value.toFloat(),
+        onValueChange = {
+            value = it.toInt()
+            onChange(value)
+        },
+        valueRange = FONT_WEIGHT_MIN.toFloat()..FONT_WEIGHT_MAX.toFloat(),
+        steps = steps,
+    )
+    Text(stringResource(Res.string.font_preview), style = sample)
+}
+
+/** Sliders that change the weight of the plain and of the emphasized texts live. */
+@Composable
+private fun FontWeightDialog(
+    weight: Int,
+    emphasizedWeight: Int,
+    onWeight: (Int) -> Unit,
+    onEmphasizedWeight: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
     MeshtasticDialog(
-        title = stringResource(title),
+        title = stringResource(Res.string.font_weight),
         onDismiss = onDismiss,
         text = {
             Column(Modifier.verticalScrollWithBar(rememberScrollState())) {
-                Text(fontWeightLabel(value), style = MaterialTheme.typography.titleMedium)
-                Slider(
-                    value = value.toFloat(),
-                    onValueChange = {
-                        value = it.toInt()
-                        onChange(value)
-                    },
-                    valueRange = FONT_WEIGHT_MIN.toFloat()..FONT_WEIGHT_MAX.toFloat(),
-                    steps = steps,
+                FontWeightSlider(Res.string.font_part_text, MaterialTheme.typography.bodyLarge, weight, onWeight)
+                Spacer(Modifier.height(16.dp))
+                FontWeightSlider(
+                    Res.string.font_part_emphasized,
+                    MaterialTheme.typography.bodyLargeEmphasized,
+                    emphasizedWeight,
+                    onEmphasizedWeight,
                 )
-                Text(
-                    stringResource(Res.string.font_preview),
-                    style =
-                    if (emphasized) {
-                        MaterialTheme.typography.bodyLargeEmphasized
-                    } else {
-                        MaterialTheme.typography.bodyLarge
-                    },
-                )
+                InfoButton(Res.string.font_weight, Res.string.font_emphasized_info)
             }
         },
     )
@@ -199,11 +231,9 @@ private enum class FontDialogKind {
     Family,
     Weight,
     Size,
-    EmphasizedFamily,
-    EmphasizedWeight,
 }
 
-/** Rows for the font, weight and text size, and for the emphasized texts, with their pickers; they apply to the whole app on every platform. */
+/** Three rows (font, weight, text size) with their pickers; they apply to the whole app on every platform. */
 @Composable
 fun FontSettingsItems(
     family: String,
@@ -224,42 +254,33 @@ fun FontSettingsItems(
     Column(modifier) {
         when (open) {
             FontDialogKind.Family ->
-                FontFamilyDialog(Res.string.font_family, Res.string.font_default, family, onFamily, close)
+                FontFamilyDialog(family, emphasizedFamily, onFamily, onEmphasizedFamily, close)
 
-            FontDialogKind.Weight -> FontWeightDialog(Res.string.font_weight, false, weight, onWeight, close)
-
-            FontDialogKind.EmphasizedFamily ->
-                FontFamilyDialog(
-                    Res.string.font_emphasized_family,
-                    Res.string.font_same_as_text,
-                    emphasizedFamily,
-                    onEmphasizedFamily,
-                    close,
-                )
-
-            FontDialogKind.EmphasizedWeight ->
-                FontWeightDialog(
-                    Res.string.font_emphasized_weight,
-                    true,
-                    emphasizedWeight,
-                    onEmphasizedWeight,
-                    close,
-                )
+            FontDialogKind.Weight ->
+                FontWeightDialog(weight, emphasizedWeight, onWeight, onEmphasizedWeight, close)
 
             FontDialogKind.Size -> FontSizeDialog(size, onSize, close)
             FontDialogKind.None -> Unit
         }
         ListItem(
             text = stringResource(Res.string.font_family),
-            supportingText = family.ifEmpty { stringResource(Res.string.font_default) },
-            leadingIcon = MeshtasticIcons.FormatPaint,
+            supportingText =
+            family.ifEmpty { stringResource(Res.string.font_default) } +
+                if (emphasizedFamily.isEmpty()) {
+                    ""
+                } else {
+                    " · " + stringResource(Res.string.font_part_emphasized) + ": " + emphasizedFamily
+                },
+            leadingIcon = MeshtasticIcons.Abc,
         ) {
             open = FontDialogKind.Family
         }
         ListItem(
             text = stringResource(Res.string.font_weight),
-            supportingText = fontWeightLabel(weight),
-            leadingIcon = MeshtasticIcons.FormatPaint,
+            supportingText =
+            stringResource(Res.string.font_part_text) + ": " + fontWeightLabel(weight) + " · " +
+                stringResource(Res.string.font_part_emphasized) + ": " + fontWeightLabel(emphasizedWeight),
+            leadingIcon = MeshtasticIcons.Bold,
         ) {
             open = FontDialogKind.Weight
         }
@@ -269,22 +290,6 @@ fun FontSettingsItems(
             leadingIcon = MeshtasticIcons.FormatPaint,
         ) {
             open = FontDialogKind.Size
-        }
-        BasicListItem(
-            text = stringResource(Res.string.font_emphasized_family),
-            supportingText = emphasizedFamily.ifEmpty { stringResource(Res.string.font_same_as_text) },
-            leadingIcon = MeshtasticIcons.Abc,
-            trailingContent = {
-                InfoButton(Res.string.font_emphasized_family, Res.string.font_emphasized_info)
-            },
-            onClick = { open = FontDialogKind.EmphasizedFamily },
-        )
-        ListItem(
-            text = stringResource(Res.string.font_emphasized_weight),
-            supportingText = fontWeightLabel(emphasizedWeight),
-            leadingIcon = MeshtasticIcons.Bold,
-        ) {
-            open = FontDialogKind.EmphasizedWeight
         }
     }
 }

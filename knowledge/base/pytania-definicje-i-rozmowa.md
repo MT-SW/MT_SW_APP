@@ -65,7 +65,7 @@ Słowa: jedna kopia, druga kopia, dwie kopie, kilka kopii, drugie okno, ikona zn
 Źródło: Dokumentacja aplikacji: synchronizacja statystyk urządzeń (sprawdzono 2026-11)
 
 ### Jak zmienić czcionkę tytułów i nagłówków albo ich pogrubienie?
-W ustawieniach wyglądu aplikacji są „Czcionka wyróżnionych tekstów” i „Pogrubienie wyróżnionych tekstów”. Domyślnie wyróżnione teksty mają tę samą czcionkę i grubość co zwykłe.
+W ustawieniach wyglądu aplikacji, w „Czcionka” i „Pogrubienie czcionki”, osobno ustawiasz zwykłe i wyróżnione teksty. Domyślnie wyróżnione teksty mają tę samą czcionkę i grubość co zwykłe.
 Słowa: czcionka tytułów, nagłówki, pogrubione napisy, grubość czcionki, wyróżnione teksty
 Źródło: Dokumentacja aplikacji: czcionki
 
