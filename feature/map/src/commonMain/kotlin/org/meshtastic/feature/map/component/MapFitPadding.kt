@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.dp
 /**
  * How far the mesh map keeps each framed node from the edges, so the node's chip clears the map's own chrome.
  *
- * Asymmetric because the chrome is: [MapControlsOverlay] reaches 72dp down from the top, the zoom pair reaches 72dp in
- * from the lower trailing corner, and the logo and attribution run along the foot. A node chip is about 64 by 28dp,
- * centred on its point, so each edge also leaves half a chip.
+ * Left and right are equal so the mesh is centred across the screen; a node may end up under the zoom buttons.
+ * [MapControlsOverlay] reaches 72dp down from the top and the logo and attribution run along the foot. A node chip is
+ * about 64 by 28dp, centred on its point, so each edge also leaves half a chip.
  */
-val MeshMapFitPadding = PaddingValues(start = 40.dp, top = 88.dp, end = 104.dp, bottom = 56.dp)
+val MeshMapFitPadding = PaddingValues(start = 40.dp, top = 88.dp, end = 40.dp, bottom = 56.dp)
