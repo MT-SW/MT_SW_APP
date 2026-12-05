@@ -87,18 +87,23 @@ class Esp32ToolsViewModel(
 
     fun readInfo() = withLoader { loader ->
         val partitions = loader.readPartitions()
+        val detected = loader.detectFlashSize()
         state.value =
             state.value.copy(
                 chip = loader.chipId?.let { CHIP_NAMES[it] },
-                flashMegabytes = partitions.takeIf { it.isNotEmpty() }?.let { flashSizeFor(it) shr 20 },
+                flashMegabytes = (detected ?: partitions.takeIf { it.isNotEmpty() }?.let { flashSizeFor(it) })?.shr(20),
                 partitions = partitions,
             )
     }
 
     fun readBackup() = withLoader { loader ->
         val partitions = loader.readPartitions()
-        if (partitions.isEmpty()) throw Esp32LoaderException("no partition table, flash size unknown")
-        val bytes = loader.readFlash(0, flashSizeFor(partitions).toInt()) {
+        val size =
+            loader.detectFlashSize()
+                ?: partitions.takeIf { it.isNotEmpty() }?.let { flashSizeFor(it) }
+                ?: throw Esp32LoaderException("flash size unknown")
+        loader.setFlashSize(size)
+        val bytes = loader.readFlash(0, size.toInt()) {
             state.value = state.value.copy(progress = it)
         }
         state.value = state.value.copy(backup = Esp32Backup(bytes))

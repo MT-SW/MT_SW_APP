@@ -44,6 +44,12 @@ private const val CMD_MEM_DATA = 0x07
 private const val CMD_FLASH_DEFL_BEGIN = 0x10
 private const val CMD_FLASH_DEFL_DATA = 0x11
 private const val BLOCK_WRITE_TIMEOUT_MS = 30_000L
+private const val CMD_WRITE_REG = 0x09
+private const val SPI_USR = 1L shl 18
+private const val SPI_USR_COMMAND_AND_MISO = (1L shl 31) or (1L shl 28)
+private const val SPI_READ_ID = (7L shl 28) or 0x9FL
+private const val FLASH_ID_BITS = 24L
+private const val SPI_POLLS = 10
 private const val CMD_READ_FLASH = 0xD2
 private const val RAM_BLOCK = 0x1800
 private const val FLASH_SECTOR_SIZE = 0x1000L
@@ -181,6 +187,43 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
     suspend fun setFlashSize(size: Long) {
         // id, total size, block, sector, page, status mask
         command(CMD_SPI_SET_PARAMS, le32(0, size, 0x10000, 0x1000, 0x100, 0xFFFF))
+    }
+
+    private suspend fun writeRegister(address: Long, value: Long) {
+        command(CMD_WRITE_REG, le32(address, value, 0xFFFFFFFFL, 0))
+    }
+
+    /**
+     * Flash size in bytes as the memory chip itself reports it (JEDEC ID read through the SPI registers), or null when
+     * the answer is not a usual size. Reads only.
+     */
+    suspend fun detectFlashSize(): Long? {
+        val classic = chipId == 0
+        val base =
+            when (chipId) {
+                0 -> 0x3FF42000L
+                2 -> 0x3F402000L
+                5, 9, 12 -> 0x60002000L
+                13, 16 -> 0x60003000L
+                else -> return null
+            }
+        val user = base + if (classic) 0x1C else 0x18
+        val user2 = base + if (classic) 0x24 else 0x20
+        val misoLength = base + if (classic) 0x2C else 0x28
+        val data = base + if (classic) 0x80 else 0x58
+        writeRegister(misoLength, FLASH_ID_BITS - 1)
+        writeRegister(user, SPI_USR_COMMAND_AND_MISO)
+        writeRegister(user2, SPI_READ_ID)
+        writeRegister(data, 0)
+        writeRegister(base, SPI_USR)
+        var polls = 0
+        while (command(CMD_READ_REG, le32(base)).value and SPI_USR != 0L) {
+            if (++polls >= SPI_POLLS) return null
+        }
+        val id = command(CMD_READ_REG, le32(data)).value
+        val code = ((id shr 16) and 0xFF).toInt()
+        Logger.i { "ESP32 USB: flash id=$id" }
+        return if (code in 0x12..0x1A) 1L shl code else null
     }
 
     /** Reads [size] bytes from [address]. Only works after [runStub]. */

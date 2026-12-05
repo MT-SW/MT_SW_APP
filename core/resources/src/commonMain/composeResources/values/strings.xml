@@ -1786,7 +1786,7 @@
     <string name="firmware_esp_tools_auto_backup_hint">Saves the settings to the MT_SW/kopie folder before every flash.</string>
     <string name="firmware_esp_tools_backup">Full memory backup</string>
     <string name="firmware_esp_tools_buttons_hint">These three buttons write nothing to the device: they show the chip, save the memory to a file and show what the device prints.</string>
-    <string name="firmware_esp_tools_flash_size">Flash (from partitions): %1$d MB</string>
+    <string name="firmware_esp_tools_flash_size">Flash memory: %1$d MB</string>
     <string name="firmware_esp_tools_info">Chip information</string>
     <string name="firmware_esp_tools_info_text">TOOLS (device on a cable)\n\n• Chip information: which chip, how much memory and how it is divided.\n• Full memory backup: everything in one file. Restore it as a full install.\n• Serial monitor: what the device prints after starting.\n• Automatic backup: saves the settings to MT_SW/kopie before flashing. Restore such a file behind the gear, at the address in its name. Can be turned off.\n\nBackups contain the device keys. Do not share them.</string>
     <string name="firmware_esp_tools_monitor">Serial monitor</string>
