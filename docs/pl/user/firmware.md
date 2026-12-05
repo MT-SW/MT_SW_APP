@@ -86,6 +86,10 @@ Aktualizacja przez OTA z tej aplikacji działa na ESP32 dopiero po jednorazowym 
 
 Ta sama informacja pojawia się na ekranie aktualizacji, gdy wybierzesz **Plik lokalny** dla ESP32.
 
+### ESP32 przez USB (Android i komputer)
+
+Podłącz urządzenie kablem i połącz się z nim przez USB. Zwykły plik aplikacji zapisuje tylko aplikację. Pliki factory i full wymagają włączenia „Pełnej instalacji”. W trybie zaawansowanym można podać adres, dodać kolejne pliki, wyczyścić pamięć (tylko przy pełnej instalacji) i przyspieszyć wgrywanie. Na iPhonie/iPadzie system na to nie pozwala.
+
 ### Aktualizacja USB w aplikacji
 
 Gdy radio nRF52 lub RP2040 jest połączone przez **USB/port szeregowy** (a nie Bluetooth), ekran Aktualizacja oprogramowania oferuje **Transfer pliku przez USB**. Aplikacja restartuje urządzenie w tryb DFU, a następnie prosi o zapisanie pliku `.uf2` na dysku DFU urządzenia za pomocą systemowego selektora plików. Ta opcja pojawia się tylko przy połączeniu USB/szeregowym. Nie jest dostępna przez Bluetooth, a radia ESP32 nie mają w aplikacji aktualizacji przez USB.

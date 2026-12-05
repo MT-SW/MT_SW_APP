@@ -5033,4 +5033,7 @@
     <string name="firmware_esp_usb_add_file">Dodaj kolejny plik</string>
     <string name="firmware_esp_usb_remove_file">Usuń ten plik</string>
     <string name="firmware_esp_usb_bad_extra">Błąd w dodatkowych plikach: sprawdź adresy i czy pliki się nie nakładają. Niczego nie wgrano.</string>
+    <string name="firmware_esp_usb_erase">Wyczyść całą pamięć przed wgraniem</string>
+    <string name="firmware_esp_usb_fast">Szybsze wgrywanie (460800)</string>
+    <string name="firmware_esp_usb_erase_refused">Czyszczenie działa tylko z plikiem factory lub full i włączoną pełną instalacją. Niczego nie wgrano.</string>
 </resources>

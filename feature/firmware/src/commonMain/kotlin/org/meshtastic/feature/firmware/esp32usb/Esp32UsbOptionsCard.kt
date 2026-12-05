@@ -41,6 +41,8 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.firmware_esp_usb_add_file
 import org.meshtastic.core.resources.firmware_esp_usb_address
 import org.meshtastic.core.resources.firmware_esp_usb_advanced
+import org.meshtastic.core.resources.firmware_esp_usb_erase
+import org.meshtastic.core.resources.firmware_esp_usb_fast
 import org.meshtastic.core.resources.firmware_esp_usb_info
 import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_merged_warning
@@ -49,8 +51,10 @@ import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Settings
+import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 
@@ -137,6 +141,12 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
+                OptionRow(MeshtasticIcons.Delete, Res.string.firmware_esp_usb_erase, options.eraseAll) {
+                    set(options.copy(eraseAll = it))
+                }
+                OptionRow(MeshtasticIcons.Speed, Res.string.firmware_esp_usb_fast, options.fastBaud) {
+                    set(options.copy(fastBaud = it))
+                }
                 ExtraFiles(options, ::set)
             }
         }

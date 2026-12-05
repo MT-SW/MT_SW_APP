@@ -28,6 +28,8 @@ interface Esp32SerialPort {
 
     suspend fun setControlLines(dtr: Boolean, rts: Boolean)
 
+    suspend fun setBaudRate(baud: Int)
+
     fun close()
 }
 
@@ -38,7 +40,9 @@ private const val CMD_FLASH_DATA = 0x03
 private const val CMD_FLASH_END = 0x04
 private const val CMD_SYNC = 0x08
 private const val CMD_READ_REG = 0x0A
+private const val CMD_SPI_SET_PARAMS = 0x0B
 private const val CMD_SPI_ATTACH = 0x0D
+private const val CMD_CHANGE_BAUD = 0x0F
 private const val CMD_FLASH_MD5 = 0x13
 private const val BLOCK_SIZE = 0x400
 private const val CHECKSUM_SEED = 0xEF
@@ -107,6 +111,25 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         chipId = CHIP_MAGICS[magic]
         Logger.i { "ESP32 USB: synced after $attempt attempt(s), chip=$chipId magic=$magic" }
         command(CMD_SPI_ATTACH, ByteArray(8))
+    }
+
+    /** Switches both ends to a faster rate; call after [connect]. */
+    suspend fun changeBaudRate(baud: Int) {
+        command(CMD_CHANGE_BAUD, le32(baud.toLong(), 0))
+        port.setBaudRate(baud)
+        delay(BOOT_HOLD_MS)
+        pending.clear()
+        Logger.i { "ESP32 USB: baud rate $baud" }
+    }
+
+    /** Erases the whole flash of [flashSize] bytes, using the ROM's erase-on-begin. */
+    suspend fun eraseAll(flashSize: Long) {
+        Logger.i { "ESP32 USB: erasing $flashSize bytes" }
+        // id, total size, block, sector, page, status mask
+        command(CMD_SPI_SET_PARAMS, le32(0, flashSize, 0x10000, 0x1000, 0x100, 0xFFFF))
+        var begin = le32(flashSize, 0, BLOCK_SIZE.toLong(), 0)
+        if (chipId != 0) begin += le32(0)
+        command(CMD_FLASH_BEGIN, begin, timeoutMs = ERASE_TIMEOUT_MS)
     }
 
     /** Writes [image] at [address] and verifies it by MD5 when [expectedMd5] is given. */

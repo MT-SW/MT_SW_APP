@@ -24,3 +24,6 @@ Third-party libraries and models and their licences: "About" screen → "Feature
 This application can update nRF52 firmware with Nordic Semiconductor's Android-DFU-Library and IOS-DFU-Library
 (BSD-3-Clause, Copyright (c) Nordic Semiconductor ASA); the iOS build also uses ZIPFoundation (MIT, Copyright (c)
 Thomas Zoechling).
+
+ESP32 updates over USB use jSerialComm (Apache-2.0 / LGPL-3.0) on desktop and usb-serial-for-android (MIT) on Android.
+The flashing code is our own, following the protocol documented by Espressif esptool and esptool-js.

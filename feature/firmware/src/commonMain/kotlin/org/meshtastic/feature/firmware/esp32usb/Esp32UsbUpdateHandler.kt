@@ -27,6 +27,7 @@ import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.firmware_esp_usb_bad_address
 import org.meshtastic.core.resources.firmware_esp_usb_bad_extra
 import org.meshtastic.core.resources.firmware_esp_usb_chip_mismatch
+import org.meshtastic.core.resources.firmware_esp_usb_erase_refused
 import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.resources.firmware_esp_usb_merged_refused
 import org.meshtastic.core.resources.firmware_esp_usb_no_port
@@ -42,6 +43,7 @@ import org.meshtastic.feature.firmware.ota.UploadImage
 /** Start of the first application partition in the standard ESP32 layouts. */
 private const val APP_ADDRESS = 0x10000L
 private const val PORT_RELEASE_MS = 1_500L
+private const val FAST_BAUD = 460_800
 
 /** Writes an image over USB. Without an explicit choice only a bare application image is written. */
 @SingleIn(AppScope::class)
@@ -82,6 +84,24 @@ class Esp32UsbUpdateHandler(
             refuse(UiText.Resource(reason))
             return
         }
+        // Erasing is only allowed when a merged image then rewrites the bootloader at address 0.
+        val partitions =
+            when (image) {
+                is Esp32Image.Factory -> image.partitions
+                is Esp32Image.Full -> image.partitions
+                else -> null
+            }
+        val eraseSize =
+            if (options.advanced && options.eraseAll) {
+                if (partitions == null || address != 0L) {
+                    Logger.w { "ESP32 USB: erase refused for a file that is not a full install" }
+                    refuse(UiText.Resource(Res.string.firmware_esp_usb_erase_refused))
+                    return
+                }
+                flashSizeFor(partitions)
+            } else {
+                null
+            }
         // Every extra file is read and checked before anything is written.
         val extras = if (options.advanced) options.extras else emptyList()
         val writes = mutableListOf(address to firmware)
@@ -120,8 +140,13 @@ class Esp32UsbUpdateHandler(
                 refuse(UiText.Resource(Res.string.firmware_esp_usb_chip_mismatch))
                 return
             }
-            onEvent(UpdateEvent.Streaming(UploadImage.Application, lowSpeed = false))
+            if (options.advanced && options.fastBaud) loader.changeBaudRate(FAST_BAUD)
             writing = true
+            if (eraseSize != null) {
+                onEvent(UpdateEvent.Erasing)
+                loader.eraseAll(eraseSize)
+            }
+            onEvent(UpdateEvent.Streaming(UploadImage.Application, lowSpeed = false))
             val total = writes.sumOf { it.second.size }
             var done = 0
             for ((at, bytes) in writes) {

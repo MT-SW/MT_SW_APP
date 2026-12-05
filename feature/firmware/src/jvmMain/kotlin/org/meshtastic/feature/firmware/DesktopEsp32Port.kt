@@ -44,6 +44,10 @@ internal class DesktopEsp32Port private constructor(private val port: SerialPort
         if (rts) port.setRTS() else port.clearRTS()
     }
 
+    override suspend fun setBaudRate(baud: Int) = withContext(ioDispatcher) {
+        if (!port.setBaudRate(baud)) throw IOException("cannot change baud rate")
+    }
+
     override fun close() {
         port.closePort()
     }

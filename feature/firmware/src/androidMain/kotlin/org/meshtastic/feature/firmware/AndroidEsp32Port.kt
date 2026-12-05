@@ -43,6 +43,10 @@ internal class AndroidEsp32Port private constructor(private val port: UsbSerialP
         port.rts = rts
     }
 
+    override suspend fun setBaudRate(baud: Int) = withContext(ioDispatcher) {
+        port.setParameters(baud, DATA_BITS, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE)
+    }
+
     override fun close() {
         try {
             port.close()

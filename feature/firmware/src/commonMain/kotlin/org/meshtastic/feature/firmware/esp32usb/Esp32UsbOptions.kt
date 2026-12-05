@@ -27,6 +27,8 @@ internal data class Esp32UsbOptions(
     val allowMerged: Boolean = false,
     val advanced: Boolean = false,
     val address: String = "",
+    val eraseAll: Boolean = false,
+    val fastBaud: Boolean = false,
     val extras: List<Esp32ExtraFile> = emptyList(),
 ) {
     companion object {

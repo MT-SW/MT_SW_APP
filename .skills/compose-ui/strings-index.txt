@@ -1729,7 +1729,10 @@ firmware_esp_usb_advanced
 firmware_esp_usb_bad_address
 firmware_esp_usb_bad_extra
 firmware_esp_usb_chip_mismatch
+firmware_esp_usb_erase
+firmware_esp_usb_erase_refused
 firmware_esp_usb_failed
+firmware_esp_usb_fast
 firmware_esp_usb_info
 firmware_esp_usb_merged
 firmware_esp_usb_merged_refused

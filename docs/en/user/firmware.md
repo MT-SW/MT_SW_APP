@@ -86,6 +86,10 @@ Updating over the air (OTA) from this app works on an ESP32 only after you have 
 
 The same information is shown on the Firmware Update screen when you choose **Local File** for an ESP32.
 
+### ESP32 over USB (Android and desktop)
+
+Connect the device with a cable and connect to it over USB. A plain application file writes only the application. Factory and full files need "Full install". Advanced mode allows an address, more files, erasing the flash (full install only) and faster writing. iPhone/iPad do not allow this.
+
 ### In-App USB Update
 
 When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app reboots the device into DFU mode, then prompts you to save the `.uf2` file to the device's DFU drive using the system file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.

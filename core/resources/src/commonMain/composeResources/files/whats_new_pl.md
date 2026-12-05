@@ -1,5 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
+- **Aktualizacja ESP32 przez USB (Android i komputer).** Zwykły plik wgrywa tylko aplikację. Pliki factory i full po włączeniu pełnej instalacji; w trybie zaawansowanym własny adres, kilka plików, czyszczenie pamięci i szybsze wgrywanie.
 - **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania i małe paczki. Niesprawdzone na urządzeniu. Są też zestawy Szybka / Zwykła / Daleki zasięg, pomiar sygnału po przejściu w tryb aktualizacji, samoczynne zwalnianie po nieudanych próbach i podsumowanie po aktualizacji. Na Androidzie i iPhonie/iPadzie można też wybrać aktualizację biblioteką Nordic (BSD-3-Clause).
 - **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić.
 - **Google TV (Android).** Aplikacją można sterować pilotem na telewizorze: zwykły pasek nawigacji i przycisk wysyłania pod polem wiadomości. Nie sprawdzone na telewizorze.

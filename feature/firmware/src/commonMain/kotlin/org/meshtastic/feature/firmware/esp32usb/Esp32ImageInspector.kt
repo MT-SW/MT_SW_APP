@@ -78,6 +78,14 @@ internal fun parsePartitionTable(data: ByteArray): List<Esp32Partition> = (0 unt
     }
     .toList()
 
+private const val MIN_FLASH = 0x400000L
+
+/** The smallest standard flash size (4 MB and up, doubling) that holds every partition. */
+internal fun flashSizeFor(partitions: List<Esp32Partition>): Long {
+    val end = partitions.maxOfOrNull { it.offset + it.size } ?: 0L
+    return generateSequence(MIN_FLASH) { it * 2 }.first { it >= end }
+}
+
 /** Returns null for a file that is not a recognisable ESP32 image; such a file must not be written automatically. */
 internal fun inspectEsp32Image(data: ByteArray): Esp32Image? {
     val partitions = parsePartitionTable(data)
