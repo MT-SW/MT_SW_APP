@@ -105,6 +105,7 @@ class DfuSessionTimings(
     val legacySessionAttempts: Int = LEGACY_SESSION_ATTEMPTS,
     val limitedSessionAttempts: Int = LIMITED_SESSION_ATTEMPTS,
     val maxLegacyStaleResets: Int = MAX_LEGACY_STALE_RESETS,
+    val secureSessionAttempts: Int = limitedSessionAttempts,
 ) {
     init {
         // Checked here, not in DfuAttemptBudget: that one throws after the device has rebooted into its bootloader.

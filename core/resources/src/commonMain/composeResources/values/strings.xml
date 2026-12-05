@@ -1753,7 +1753,7 @@
     <!-- FIRMWARE -->
     <string name="firmware">Firmware</string>
     <string name="firmware_dfu_attempts">Number of attempts</string>
-    <string name="firmware_dfu_info">For updating an nRF52 device over Bluetooth. If the link keeps dropping, raise the number of attempts, lower the number of packets between confirmations, lengthen the pause and turn on small packets. The update then takes much longer. Attempts and the confirmation interval apply to the older update method (Legacy DFU), as do small packets.</string>
+    <string name="firmware_dfu_info">For updating an nRF52 device over Bluetooth. If the link keeps dropping, raise the number of attempts, lower the number of packets between confirmations, lengthen the pause and turn on small packets. The update then takes much longer.</string>
     <string name="firmware_dfu_receipt">Packets between confirmations</string>
     <string name="firmware_dfu_retry_delay">Pause between attempts (seconds)</string>
     <string name="firmware_dfu_scan_time">Search time for the device (seconds)</string>

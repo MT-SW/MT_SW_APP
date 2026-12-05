@@ -195,8 +195,8 @@ internal class DfuFallbackCoordinator(
     private fun budgetFor(protocol: DfuProtocolKind, isPrimary: Boolean): DfuAttemptBudget = when {
         protocol == DfuProtocolKind.SECURE ->
             DfuAttemptBudget(
-                preEngagementAttempts = timings.limitedSessionAttempts,
-                engagedAttempts = timings.limitedSessionAttempts,
+                preEngagementAttempts = timings.secureSessionAttempts,
+                engagedAttempts = timings.secureSessionAttempts,
             )
 
         protocol == DfuProtocolKind.LEGACY && isPrimary && detection == BootloaderDetection.LegacyObserved ->
@@ -260,6 +260,8 @@ internal fun DfuSessionTimings.tunedBy(tuning: DfuTuning): DfuSessionTimings {
         legacySessionAttempts = if (tuning.attempts == defaults.attempts) legacySessionAttempts else tuning.attempts,
         limitedSessionAttempts = limitedSessionAttempts,
         maxLegacyStaleResets = maxLegacyStaleResets,
+        // Secure DFU resumes where it stopped; it gets more sessions only when the user asked for more attempts.
+        secureSessionAttempts = if (tuning.attempts == defaults.attempts) secureSessionAttempts else tuning.attempts,
     )
 }
 
@@ -699,7 +701,15 @@ class SecureDfuHandler(
             )
 
         DfuProtocolKind.SECURE ->
-            SecureDfuTransport(bleScanner, bleConnectionFactory, target, dispatchers.default, timings)
+            SecureDfuTransport(
+                bleScanner,
+                bleConnectionFactory,
+                target,
+                dispatchers.default,
+                timings,
+                receiptIntervalLimit = tuning.receiptInterval,
+                forceSmallPackets = tuning.smallPackets,
+            )
     }
 
     /**

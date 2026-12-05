@@ -4996,7 +4996,7 @@
     <string name="firmware_update_usb_instead">Zaktualizuj przez USB</string>
     <string name="firmware_update_usb_pick_file">Wybierz plik .uf2 i zaktualizuj przez USB</string>
     <string name="firmware_dfu_title">Ustawienia aktualizacji (nRF52)</string>
-    <string name="firmware_dfu_info">Dotyczy aktualizacji urządzenia nRF52 przez Bluetooth. Gdy połączenie się zrywa, zwiększ liczbę prób, zmniejsz liczbę paczek między potwierdzeniami, wydłuż przerwę i włącz małe paczki. Aktualizacja trwa wtedy dużo dłużej. Liczba prób, potwierdzenia i małe paczki działają przy starszym sposobie aktualizacji (Legacy DFU).</string>
+    <string name="firmware_dfu_info">Dotyczy aktualizacji urządzenia nRF52 przez Bluetooth. Gdy połączenie się zrywa, zwiększ liczbę prób, zmniejsz liczbę paczek między potwierdzeniami, wydłuż przerwę i włącz małe paczki. Aktualizacja trwa wtedy dużo dłużej.</string>
     <string name="firmware_dfu_attempts">Liczba prób</string>
     <string name="firmware_dfu_receipt">Paczki między potwierdzeniami</string>
     <string name="firmware_dfu_retry_delay">Przerwa między próbami (sekundy)</string>

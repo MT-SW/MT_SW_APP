@@ -67,8 +67,13 @@ class SecureDfuTransport(
     private val address: String,
     dispatcher: CoroutineDispatcher,
     timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
+    private val receiptIntervalLimit: Int = Int.MAX_VALUE,
+    private val forceSmallPackets: Boolean = false,
 ) : DfuUploadTransport {
     private val dfuTimings = timings.dfu
+
+    /** The usual receipt interval, or the user's stricter one. */
+    private val receiptInterval = minOf(PRN_INTERVAL, receiptIntervalLimit.coerceAtLeast(1))
     private val secureTimings = timings.secureDfu
     private val session =
         DfuControlPointSession(
@@ -288,7 +293,7 @@ class SecureDfuTransport(
             // Default Android intervals (~30-50 ms) starve the link during sustained DFU and trigger LSTO.
             val highPriorityRequested = bleConnection.requestHighConnectionPriority()
             Logger.i { "Secure DFU: requestHighConnectionPriority -> $highPriorityRequested" }
-            setPrn(PRN_INTERVAL)
+            setPrn(receiptInterval)
             transferObjectWithRetry(DfuObjectType.DATA, firmware, onProgress)
             Logger.i { "DFU: Firmware transferred and executed." }
         }
@@ -358,7 +363,7 @@ class SecureDfuTransport(
         val totalBytes = data.size
         var offset = 0
         var isFirstChunk = true
-        var currentPrnInterval = if (objectType == DfuObjectType.COMMAND) 0 else PRN_INTERVAL
+        var currentPrnInterval = if (objectType == DfuObjectType.COMMAND) 0 else receiptInterval
 
         // Resume logic — per Nordic DFU spec, distinguish between executed objects and partial current object.
         if (selectResult.offset in 1..totalBytes) {
@@ -483,7 +488,8 @@ class SecureDfuTransport(
      * 0 to disable PRN (used for init packets).
      */
     private suspend fun writePackets(data: ByteArray, from: Int, until: Int, prnInterval: Int) {
-        val mtu = bleConnection.maximumWriteValueLength(BleWriteType.WITHOUT_RESPONSE) ?: DEFAULT_BLE_WRITE_VALUE_LENGTH
+        val negotiated = bleConnection.maximumWriteValueLength(BleWriteType.WITHOUT_RESPONSE)
+        val mtu = negotiated?.takeUnless { forceSmallPackets } ?: DEFAULT_BLE_WRITE_VALUE_LENGTH
         var pos = from
 
         bleConnection.withDisconnectTripwire(
