@@ -51,7 +51,6 @@ import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.domain.usecase.session.EnsureRemoteAdminSessionUseCase
 import org.meshtastic.core.domain.usecase.session.EnsureSessionResult
 import org.meshtastic.core.domain.usecase.session.ObserveRemoteAdminSessionStatusUseCase
-import org.meshtastic.core.model.isInPolishWideBand
 import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.Node
@@ -62,6 +61,7 @@ import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.geofence.SwietokrzyskieRegion
 import org.meshtastic.core.model.getMessageRoutingErrorDetailResFrom
 import org.meshtastic.core.model.getStringResFrom
+import org.meshtastic.core.model.isInPolishWideBand
 import org.meshtastic.core.navigation.NodeDetailRoute
 import org.meshtastic.core.navigation.Route
 import org.meshtastic.core.navigation.SettingsRoute

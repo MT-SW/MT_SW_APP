@@ -57,7 +57,6 @@ import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.core.model.isInPolishWideBand
 import org.meshtastic.core.model.EventFirmwareEdition
 import org.meshtastic.core.model.MeshActivity
 import org.meshtastic.core.model.MyNodeInfo
@@ -70,6 +69,7 @@ import org.meshtastic.core.model.effectiveBandwidthKHz
 import org.meshtastic.core.model.evaluateTracerouteMapAvailability
 import org.meshtastic.core.model.geofence.GeofencePolygon
 import org.meshtastic.core.model.geofence.SwietokrzyskieRegion
+import org.meshtastic.core.model.isInPolishWideBand
 import org.meshtastic.core.model.noiseFloorOrNull
 import org.meshtastic.core.model.service.TracerouteResponse
 import org.meshtastic.core.model.util.MESHTASTIC_HOST
