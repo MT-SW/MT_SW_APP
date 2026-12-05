@@ -5077,4 +5077,13 @@
     <string name="firmware_file_hint_ble">Wybierz plik OTA .zip (zwykle ma w nazwie „-ota”). Plik .uf2 nie zadziała przez Bluetooth.</string>
     <string name="firmware_file_hint_usb">Wybierz plik .uf2 albo dużą paczkę firmware, która go zawiera. Plik OTA .zip nie zadziała przez USB.</string>
     <string name="firmware_file_hint_info">OTA .zip: do aktualizacji przez Bluetooth.\n\n.uf2: do aktualizacji przez USB.\n\nSkąd je wziąć: z plików wydania firmware, dokładnie dla Twojej płytki. Duża paczka firmware nRF52 zawiera pliki dla wielu płytek.\n\nNierozpoznana płytka lub własny, niesprawdzony plik: najbezpieczniej wgrać .uf2 przez USB.</string>
+    <string name="device_backup_title">Kopia ustawień urządzenia</string>
+    <string name="device_backup_auto">Kopia ustawień przed aktualizacją</string>
+    <string name="device_backup_restore_auto">Przywracaj samo po wyczyszczeniu</string>
+    <string name="device_backup_save">Zapisz teraz</string>
+    <string name="device_backup_restore">Przywróć ustawienia</string>
+    <string name="device_backup_last">Ostatnia kopia: %1$s</string>
+    <string name="device_backup_none">Nie ma jeszcze kopii tego urządzenia</string>
+    <string name="device_backup_confirm">Wgrać zapisane nazwy, ustawienia, kanały i klucze do podłączonego urządzenia? Może się ono uruchomić ponownie.</string>
+    <string name="device_backup_info">Przed aktualizacją firmware aplikacja zapisuje ustawienia podłączonego urządzenia: nazwy, konfigurację, moduły, kanały i klucze. Sama aktualizacja działa tak jak dotąd.\n\nW aplikacji zostają 3 ostatnie kopie każdego urządzenia. Zawierają klucz prywatny. Odinstalowanie aplikacji je usuwa.\n\nPrzywracaj samo: gdy po aktualizacji urządzenie wróci z ustawieniami domyślnymi (bez regionu), aplikacja wgra ostatnią kopię. Czeka na to 15 minut. Domyślnie wyłączone i nigdy nie działa, gdy wybierzesz wyczyszczenie urządzenia.\n\nTo nie jest kopia całej pamięci: nie obejmuje firmware ani danych zebranych przez urządzenie.</string>
 </resources>

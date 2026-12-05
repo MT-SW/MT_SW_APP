@@ -355,6 +355,8 @@ Można też dodać pauzę po rozpoczęciu (Legacy DFU) i włączyć czekanie, a�
 
 Przy wyborze pliku lokalnego aplikacja podpowiada, jaki plik wybrać (Bluetooth: OTA .zip, USB: .uf2), a żółte „i” opisuje oba rodzaje.
 
+Kopia ustawień urządzenia przed aktualizacją firmware (nazwy, konfiguracja, moduły, kanały, klucze): domyślnie włączona, z przyciskiem przywracania i opcją samoczynnego przywrócenia po wyczyszczeniu (domyślnie wyłączona).
+
 Na ekranie widać wybór zestawu (i metody), a pozostałe ustawienia są pod zębatką.
 
 Na Androidzie i iPhonie/iPadzie można też wybrać aktualizację biblioteką Nordic (BSD-3-Clause).

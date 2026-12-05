@@ -1399,6 +1399,15 @@
     <string name="detection_sensor_config">Detection Sensor Config</string>
     <!-- DEVICE -->
     <string name="device">Device</string>
+    <string name="device_backup_auto">Copy settings before an update</string>
+    <string name="device_backup_confirm">Write the saved names, settings, channels and keys to the connected device? It may restart.</string>
+    <string name="device_backup_info">Before a firmware update the app saves the connected device\'s settings: names, configuration, modules, channels and keys. The update itself works as before.\n\nThe last 3 copies of each device are kept in the app. They contain the private key. Uninstalling the app removes them.\n\nRestore by itself: if after an update the device comes back with default settings (no region), the app writes the last copy back. It watches for 15 minutes. It is off by default and never works after you chose to erase the device.\n\nThis is not a copy of the whole memory: firmware and data collected by the device are not included.</string>
+    <string name="device_backup_last">Last copy: %1$s</string>
+    <string name="device_backup_none">No copy of this device yet</string>
+    <string name="device_backup_restore">Restore settings</string>
+    <string name="device_backup_restore_auto">Restore by itself after a wipe</string>
+    <string name="device_backup_save">Save now</string>
+    <string name="device_backup_title">Settings copy</string>
     <string name="device_compare_battery">Battery: %1$s</string>
     <string name="device_compare_connected">Connected</string>
     <string name="device_compare_empty">No saved devices.</string>

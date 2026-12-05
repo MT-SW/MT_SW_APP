@@ -1351,6 +1351,15 @@ detection_sensor
 detection_sensor_config
 ### DEVICE ###
 device
+device_backup_auto
+device_backup_confirm
+device_backup_info
+device_backup_last
+device_backup_none
+device_backup_restore
+device_backup_restore_auto
+device_backup_save
+device_backup_title
 device_compare_battery
 device_compare_connected
 device_compare_empty

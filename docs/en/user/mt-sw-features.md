@@ -399,6 +399,8 @@ You can also add a pause after start (Legacy DFU) and wait for the device to sho
 
 When picking a local file, the app says which file to choose (Bluetooth: OTA .zip, USB: .uf2), and a yellow "i" describes both types.
 
+Copy of the device settings before a firmware update (names, configuration, modules, channels, keys): on by default, with a restore button and an optional automatic restore after a wipe (off by default).
+
 The screen shows the preset (and method) choice; the other settings are behind the gear.
 
 On Android and iPhone/iPad you can also choose to update with the Nordic library (BSD-3-Clause).

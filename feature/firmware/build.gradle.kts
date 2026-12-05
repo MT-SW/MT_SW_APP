@@ -33,6 +33,7 @@ kotlin {
             implementation(projects.core.common)
             implementation(projects.core.datastore)
             implementation(projects.core.di)
+            implementation(projects.core.domain)
             implementation(projects.core.model)
             implementation(projects.core.navigation)
             implementation(projects.core.network)

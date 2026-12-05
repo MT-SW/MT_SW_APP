@@ -64,6 +64,10 @@ import org.meshtastic.core.resources.data_logs_title
 import org.meshtastic.core.resources.db_sync_auto
 import org.meshtastic.core.resources.db_sync_title
 import org.meshtastic.core.resources.debug_panel
+import org.meshtastic.core.resources.device_backup_auto
+import org.meshtastic.core.resources.device_backup_restore
+import org.meshtastic.core.resources.device_backup_restore_auto
+import org.meshtastic.core.resources.device_backup_title
 import org.meshtastic.core.resources.device_compare_title
 import org.meshtastic.core.resources.device_links
 import org.meshtastic.core.resources.dictation_enabled_title
@@ -341,6 +345,10 @@ object SettingsSearchCatalog {
             Res.string.firmware_esp_tools_auto_backup to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_tools_backup to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_tools_monitor to FirmwareRoute.FirmwareUpdate,
+            Res.string.device_backup_title to FirmwareRoute.FirmwareUpdate,
+            Res.string.device_backup_auto to FirmwareRoute.FirmwareUpdate,
+            Res.string.device_backup_restore_auto to FirmwareRoute.FirmwareUpdate,
+            Res.string.device_backup_restore to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_attempts to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_receipt to FirmwareRoute.FirmwareUpdate,

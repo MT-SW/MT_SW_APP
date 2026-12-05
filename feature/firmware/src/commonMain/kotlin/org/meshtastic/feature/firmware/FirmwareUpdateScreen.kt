@@ -207,6 +207,7 @@ import org.meshtastic.core.ui.util.rememberOpenDocumentTreeLauncher
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 import org.meshtastic.core.ui.util.rememberOpenUrl
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
+import org.meshtastic.feature.firmware.backup.DeviceBackupCard
 import org.meshtastic.feature.firmware.esp32usb.Esp32ToolsCard
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbOptionsCard
 import org.meshtastic.feature.firmware.game.ChirpyHopDialog
@@ -693,6 +694,11 @@ private fun ReadyState(
             customFile = state.customFile,
             onCustomFileChange = actions.onCustomFileModeChange,
         )
+        Spacer(Modifier.height(16.dp))
+    }
+
+    if (state.updateMethod !is FirmwareUpdateMethod.Unknown) {
+        DeviceBackupCard()
         Spacer(Modifier.height(16.dp))
     }
 

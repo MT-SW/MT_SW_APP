@@ -72,6 +72,8 @@ import org.meshtastic.core.resources.data_logs_title
 import org.meshtastic.core.resources.data_notice_settings_title
 import org.meshtastic.core.resources.data_notice_shortcut_summary
 import org.meshtastic.core.resources.debug_panel
+import org.meshtastic.core.resources.device_backup_auto
+import org.meshtastic.core.resources.device_backup_title
 import org.meshtastic.core.resources.element_look_short
 import org.meshtastic.core.resources.element_look_title
 import org.meshtastic.core.resources.firmware_dfu_summary
@@ -189,6 +191,7 @@ import org.meshtastic.core.ui.icon.FilterList
 import org.meshtastic.core.ui.icon.FilterListOff
 import org.meshtastic.core.ui.icon.FormatPaint
 import org.meshtastic.core.ui.icon.HelpOutline
+import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.LinkIcon
@@ -368,6 +371,13 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     text = stringResource(Res.string.firmware_esp_tools_title),
                     supportingText = stringResource(Res.string.firmware_esp_tools_auto_backup),
                     leadingIcon = MeshtasticIcons.Save,
+                ) {
+                    onNavigate(FirmwareRoute.FirmwareUpdate)
+                }
+                ListItem(
+                    text = stringResource(Res.string.device_backup_title),
+                    supportingText = stringResource(Res.string.device_backup_auto),
+                    leadingIcon = MeshtasticIcons.History,
                 ) {
                     onNavigate(FirmwareRoute.FirmwareUpdate)
                 }

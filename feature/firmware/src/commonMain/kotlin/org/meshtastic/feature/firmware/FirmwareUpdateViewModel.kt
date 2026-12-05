@@ -104,6 +104,7 @@ import org.meshtastic.core.resources.firmware_update_unknown_error
 import org.meshtastic.core.resources.firmware_update_unsupported_update_method
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.unknown
+import org.meshtastic.feature.firmware.backup.DeviceSettingsBackup
 import org.meshtastic.feature.firmware.ota.downloadWithProgress
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState
@@ -150,6 +151,7 @@ class FirmwareUpdateViewModel(
     private val bluetoothRepository: BluetoothRepository,
     private val firmwareUpdateStatusRepository: FirmwareUpdateStatusRepository,
     private val uiPrefs: UiPrefs,
+    private val deviceBackup: DeviceSettingsBackup? = null,
 ) : ViewModel() {
 
     /** The USB maintenance sequence's hold on the radio. Spans several passes, so it cannot use `withOperation`. */
@@ -645,6 +647,7 @@ class FirmwareUpdateViewModel(
         expectedFirmwareVersion = release.reportedVersion()
         viewModelScope.launch {
             if (!checkBatteryLevel()) return@launch
+            deviceBackup?.beforeUpdate(mayRestore = !pendingFactoryResetAfterUpdate)
             launchUpdateJob {
                 // Persist a recovery record before flashing so a stranded bootloader (interrupted upload, app closed,
                 // missed reconnect) can be re-flashed later while disconnected.
@@ -953,6 +956,7 @@ class FirmwareUpdateViewModel(
             // Battery check comes first: an abort here has touched nothing, and acquiring before it would leak
             // the lock (nothing on this path releases it), suppressing transport recovery until the screen closes.
             if (!checkBatteryLevel()) return@launch
+            deviceBackup?.beforeUpdate(mayRestore = false)
             // Held until the sequence finishes or fails. Without it the environmental-recovery listeners restart
             // the radio transport mid-sequence and bind it to the erase firmware's bare CDC port.
             maintenanceLease = radioOperationLock.acquire(RadioOperation.FirmwareMaintenance)
@@ -1488,6 +1492,7 @@ class FirmwareUpdateViewModel(
                 cleanupPendingLocalFirmwareArtifact(pendingArtifact)
                 return@launch
             }
+            deviceBackup?.beforeUpdate(mayRestore = true)
             // Remember the attempt, so a flash that strands the device in bootloader mode can be re-done later
             // with the same kind of own file while disconnected -- see enterRecoveryModeOrError.
             if (!currentState.isRecovery) maybeRecordRecovery(currentState.copy(deviceHardware = hardware))
