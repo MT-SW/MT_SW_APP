@@ -5020,6 +5020,7 @@
     <string name="firmware_esp_usb_chip_mismatch">Ten plik jest do innego układu. Niczego nie wgrano.</string>
     <string name="firmware_esp_usb_failed">Aktualizacja przez USB nie powiodła się. Szczegóły są w logu.</string>
     <string name="firmware_esp_usb_merged_refused">Ten plik wyczyściłby całe urządzenie, więc go nie wgrano. Użyj zwykłego pliku aktualizacji.</string>
+    <string name="firmware_esp_usb_no_bootloader">Urządzenie nie weszło w tryb wgrywania, nic nie zostało zapisane. Przytrzymaj przycisk BOOT, naciśnij krótko RESET, puść BOOT i spróbuj ponownie.</string>
     <string name="firmware_esp_usb_no_port">Nie udało się otworzyć portu USB.</string>
     <string name="firmware_esp_usb_unknown_file">To nie jest rozpoznany plik oprogramowania ESP32. Niczego nie wgrano.</string>
     <string name="firmware_esp_usb_title">Aktualizacja przez USB</string>

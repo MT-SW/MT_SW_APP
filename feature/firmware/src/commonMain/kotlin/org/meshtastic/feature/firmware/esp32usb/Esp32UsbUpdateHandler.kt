@@ -30,6 +30,7 @@ import org.meshtastic.core.resources.firmware_esp_usb_chip_mismatch
 import org.meshtastic.core.resources.firmware_esp_usb_erase_refused
 import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.resources.firmware_esp_usb_merged_refused
+import org.meshtastic.core.resources.firmware_esp_usb_no_bootloader
 import org.meshtastic.core.resources.firmware_esp_usb_no_port
 import org.meshtastic.core.resources.firmware_esp_usb_unknown_file
 import org.meshtastic.feature.firmware.FirmwareFileHandler
@@ -125,6 +126,7 @@ class Esp32UsbUpdateHandler(
         delay(PORT_RELEASE_MS)
         var port: Esp32SerialPort? = null
         var writing = false
+        var connected = false
         try {
             port = usbManager.openEsp32Port(portKey)
             if (port == null) {
@@ -134,13 +136,14 @@ class Esp32UsbUpdateHandler(
             val loader = Esp32RomLoader(port)
             onEvent(UpdateEvent.Connecting(1, 1))
             loader.connect()
+            connected = true
             if (image != null && loader.chipId != image.chipId) {
                 Logger.w { "ESP32 USB: chip mismatch, file=${image.chipId} device=${loader.chipId}" }
                 loader.finish()
                 refuse(UiText.Resource(Res.string.firmware_esp_usb_chip_mismatch))
                 return
             }
-            if (options.advanced && options.fastBaud) loader.changeBaudRate(FAST_BAUD)
+            if (options.advanced && options.fastBaud) loader.tryFasterBaudRate(FAST_BAUD)
             writing = true
             if (eraseSize != null) {
                 onEvent(UpdateEvent.Erasing)
@@ -161,7 +164,10 @@ class Esp32UsbUpdateHandler(
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             Logger.e(e) { "ESP32 USB: update failed, writing=$writing" }
-            val message = UiText.Resource(Res.string.firmware_esp_usb_failed)
+            val message =
+                UiText.Resource(
+                    if (connected) Res.string.firmware_esp_usb_failed else Res.string.firmware_esp_usb_no_bootloader,
+                )
             updateState(FirmwareUpdateState.Error(message, nothingWritten = !writing))
         } finally {
             port?.close()

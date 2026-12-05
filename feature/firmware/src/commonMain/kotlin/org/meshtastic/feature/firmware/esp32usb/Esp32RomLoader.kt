@@ -17,6 +17,7 @@
 package org.meshtastic.feature.firmware.esp32usb
 
 import co.touchlab.kermit.Logger
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import okio.ByteString.Companion.toByteString
 
@@ -54,6 +55,7 @@ private const val CMD_SPI_ATTACH = 0x0D
 private const val CMD_CHANGE_BAUD = 0x0F
 private const val CMD_FLASH_MD5 = 0x13
 private const val BLOCK_SIZE = 0x400
+private const val ROM_BAUD = 115_200
 private const val CHECKSUM_SEED = 0xEF
 private const val HEADER_SIZE = 8
 private const val STATUS_SIZE = 4
@@ -131,6 +133,21 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         delay(BOOT_HOLD_MS)
         pending.clear()
         Logger.i { "ESP32 USB: baud rate $baud" }
+    }
+
+    /** Tries the faster rate and, when the device stops answering, resets it and carries on at the normal one. */
+    suspend fun tryFasterBaudRate(baud: Int) {
+        try {
+            changeBaudRate(baud)
+            command(CMD_READ_REG, le32(CHIP_MAGIC_REGISTER))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            Logger.w(e) { "ESP32 USB: $baud failed, back to $ROM_BAUD" }
+            port.setBaudRate(ROM_BAUD)
+            pending.clear()
+            connect()
+        }
     }
 
     /** Erases the whole flash of [flashSize] bytes, using the ROM's erase-on-begin. */
