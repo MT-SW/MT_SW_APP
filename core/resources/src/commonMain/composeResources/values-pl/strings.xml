@@ -5073,4 +5073,8 @@
     <string name="firmware_esp_usb_preset_partitions">Partycje</string>
     <string name="firmware_esp_usb_preset_ota">Wybór OTA</string>
     <string name="firmware_esp_usb_preset_app">Aplikacja</string>
+    <string name="firmware_file_hint_title">Który plik wybrać</string>
+    <string name="firmware_file_hint_ble">Wybierz plik OTA .zip (zwykle ma w nazwie „-ota”). Plik .uf2 nie zadziała przez Bluetooth.</string>
+    <string name="firmware_file_hint_usb">Wybierz plik .uf2 albo dużą paczkę firmware, która go zawiera. Plik OTA .zip nie zadziała przez USB.</string>
+    <string name="firmware_file_hint_info">OTA .zip: do aktualizacji przez Bluetooth.\n\n.uf2: do aktualizacji przez USB.\n\nSkąd je wziąć: z plików wydania firmware, dokładnie dla Twojej płytki. Duża paczka firmware nRF52 zawiera pliki dla wielu płytek.\n\nNierozpoznana płytka lub własny, niesprawdzony plik: najbezpieczniej wgrać .uf2 przez USB.</string>
 </resources>

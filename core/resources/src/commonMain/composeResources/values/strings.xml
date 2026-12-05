@@ -1832,6 +1832,10 @@
     <string name="firmware_esp_usb_wiped">Memory erased. Now do a full install.</string>
     <string name="firmware_event_ended_banner">%1$s has ended. Return to standard MT_SW firmware to restore normal features.</string>
     <string name="firmware_event_ended_button">Update firmware</string>
+    <string name="firmware_file_hint_ble">Pick the OTA .zip file (usually with \"-ota\" in its name). A .uf2 file will not work over Bluetooth.</string>
+    <string name="firmware_file_hint_info">OTA .zip: for updating over Bluetooth.\n\n.uf2: for updating over USB.\n\nWhere to get them: from the firmware release files, for exactly your board. The large nRF52 firmware bundle contains the files for many boards.\n\nUnrecognised board or your own unchecked file: the safest way is a .uf2 file over USB.</string>
+    <string name="firmware_file_hint_title">Which file to pick</string>
+    <string name="firmware_file_hint_usb">Pick the .uf2 file, or the large firmware bundle that contains it. The OTA .zip will not work over USB.</string>
     <string name="firmware_gate_message">This radio's firmware (%1$s) is older than the minimum this app supports (%2$s). Update the firmware to keep using the app. Latest stable firmware version: %3$s</string>
     <string name="firmware_gate_title">Firmware update required</string>
     <string name="firmware_gate_update">Update firmware</string>

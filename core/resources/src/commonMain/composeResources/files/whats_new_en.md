@@ -6,6 +6,7 @@
 - **New look of the ESP32 panels.** Like nRF52: big choice buttons, advanced settings behind the gear, tools as three buttons.
 - **Clean install from a release over USB.** With full install on, the app downloads the device's .factory.bin itself. Not tried on a device.
 - **nRF52 firmware update settings (all versions).** The Bluetooth update screen offers attempts, confirmations, pause, search time and small packets. Not yet tried on a device. There are also Fast / Normal / Long range presets, a signal measurement once in update mode, self-slowing after failed attempts and a summary after the update. On Android and iPhone/iPad you can also choose to update with the Nordic library (BSD-3-Clause). The screen shows the preset (and method) choice; the other settings are behind the gear. You can also add a pause after start (Legacy DFU) and wait for the device to show up; both are off by default.
+- When picking a local file for nRF52, the app says which file to choose (Bluetooth: OTA .zip, USB: .uf2), and a yellow "i" describes both types.
 - **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed.
 - **Google TV (Android).** The app can be driven with a TV remote: the ordinary navigation bar and a Send button under the message field. Not yet tried on a TV.
 - **Reading remote favorites and ignored.** The "Remote contacts and lists" window shows who is on the lists of a device with MT_SW_FIRMWARE v3, and marked nodes can be removed right there.

@@ -708,6 +708,13 @@ private fun ReadyState(
 
     Spacer(Modifier.height(16.dp))
 
+    val isBle = state.updateMethod is FirmwareUpdateMethod.Ble
+    val isNrf = !device.isEsp32Arc && (device.architecture.isBlank() || device.architecture.startsWith("nrf52"))
+    val isUsb = state.updateMethod is FirmwareUpdateMethod.Usb
+    if (selectedReleaseType == FirmwareReleaseType.LOCAL && isNrf && (isBle || isUsb)) {
+        FirmwareFileHint(overBluetooth = isBle)
+    }
+
     ReadyActionButton(state, selectedReleaseType) {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         showDisclaimer = true

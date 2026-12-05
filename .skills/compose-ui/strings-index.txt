@@ -1781,6 +1781,10 @@ firmware_esp_usb_wipe_confirm
 firmware_esp_usb_wiped
 firmware_event_ended_banner
 firmware_event_ended_button
+firmware_file_hint_ble
+firmware_file_hint_info
+firmware_file_hint_title
+firmware_file_hint_usb
 firmware_gate_message
 firmware_gate_title
 firmware_gate_update

@@ -397,6 +397,8 @@ All help and documentation in the app are available in Polish. You can change th
 
 You can also add a pause after start (Legacy DFU) and wait for the device to show up; both are off by default.
 
+When picking a local file, the app says which file to choose (Bluetooth: OTA .zip, USB: .uf2), and a yellow "i" describes both types.
+
 The screen shows the preset (and method) choice; the other settings are behind the gear.
 
 On Android and iPhone/iPad you can also choose to update with the Nordic library (BSD-3-Clause).
