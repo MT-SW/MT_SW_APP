@@ -753,9 +753,18 @@ open class ScannerViewModel(
      */
     fun changeDeviceAddress(address: String) {
         Logger.i { "Attempting to change device address to ${address.anonymize()}" }
+        // Picking a device switches it on again after an earlier disconnect.
+        if (address != NO_DEVICE_SELECTED) setSavedDeviceOff(address, off = false)
         safeLaunch(tag = "changeDeviceAddress") {
             if (!connectInBackground(address)) radioController.setDeviceAddress(address)
         }
+    }
+
+    private fun setSavedDeviceOff(address: String?, off: Boolean) {
+        val prefs = slotsPrefs ?: return
+        val id = prefs.slots.value.firstOrNull { it.address == address }?.id ?: return
+        Logger.i { "Saved device $id switched ${if (off) "off" else "on"}" }
+        safeLaunch(tag = "setSavedDeviceOff") { prefs.setOff(id, off) }
     }
 
     // Names of the devices picked from the lists, by address: a device connected in the background gets its own name.
@@ -914,6 +923,8 @@ open class ScannerViewModel(
 
     /** Clears the persisted device name and tells the radio controller to disconnect. */
     fun disconnect() {
+        // A saved device is also switched off, or the background connections would take it up again.
+        setSavedDeviceOff(radioPrefs.devAddr.value, off = true)
         radioPrefs.setDevName(null)
         changeDeviceAddress(NO_DEVICE_SELECTED)
     }

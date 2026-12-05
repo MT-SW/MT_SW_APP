@@ -87,6 +87,8 @@ internal suspend fun restoreLocalConfigurationIfOwned(
     return true
 }
 
+private const val NO_DEVICE_ADDRESS = "n"
+
 /**
  * Platform-agnostic [RadioController] composition root for any target where the service runs in-process (Desktop, iOS,
  * or Android in single-process mode).
@@ -324,8 +326,15 @@ class RadioControllerImpl(
                 // Revoke the old radio session before publishing a different database. Otherwise the old session
                 // can deliver one last frame after switchDevice() has moved currentDb, writing stale-session data into
                 // the new device's database.
-                // The device in use stays connected: its open connection goes to the background.
-                radioInterfaceService.disconnectForSwitch()
+                // On a change of device the one in use stays connected: its open connection goes to the background.
+                // Choosing no device is a disconnect, so the connection is closed.
+                if (address == NO_DEVICE_ADDRESS || address.isBlank()) {
+                    Logger.i { "Disconnect asked: the connection is closed" }
+                    radioInterfaceService.disconnect()
+                } else {
+                    Logger.i { "Device change: the connection stays open" }
+                    radioInterfaceService.disconnectForSwitch()
+                }
                 try {
                     switchDevice(address)
                     check(radioInterfaceService.setDeviceAddress(address)) {

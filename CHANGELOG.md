@@ -50,6 +50,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Milczące urządzenie w tle jest łączone od nowa.** Gdy przez około 2 minuty nie odpowiada, połączenie uchodzi za zerwane.
 * **Wiadomości zachowują kolejność.** Gdy przychodziło ich kilka naraz, np. po połączeniu, mogły się ustawić w złej kolejności.
 * **Stare pomieszane wiadomości są układane od nowa.** Raz, tylko te zapisane niemal w tej samej chwili.
+* **„Rozłącz” naprawdę rozłącza.** Aplikacja wracała do wyboru urządzeń, a połączenie zostawało.
 * **Wyszukiwanie urządzeń Bluetooth znów działa (wszystkie wersje).** Po przebudowie wnętrza aplikacji przycisk nic nie robił; tak samo nie działała lista znanych urządzeń, łączenie drugiego urządzenia w tle z karty „Połącz” i na komputerze szukanie urządzeń USB.
 * **iPhone/iPad: aplikacja nie pyta o folder logów przy każdym uruchomieniu.** Wybór „Zapisuj w folderze aplikacji” jest teraz pamiętany.
 * **Podział kolumn nie wraca do domyślnego (wszystkie wersje).** Przesunięta granica zostaje po przejściu między Wiadomościami a Węzłami, dopóki aplikacja działa.
@@ -1084,6 +1085,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **A silent background device is reconnected.** When it does not answer for about 2 minutes, the connection counts as lost.
 * **Messages keep their order.** When several came at once, for example after connecting, they could end up in the wrong order.
 * **Old mixed-up messages are sorted again.** Once, only those saved at almost the same moment.
+* **“Disconnect” really disconnects.** The app went back to the device list while the connection stayed.
 * **Bluetooth device search works again (all versions).** After an internal rebuild the button did nothing; the list of known devices, connecting a second device in the background from the Connect tab and, on desktop, the USB device search were broken the same way.
 * **iPhone/iPad: the app no longer asks for the log folder at every start.** The choice of the app's own folder is now remembered.
 * **Column widths no longer reset (all versions).** A dragged divider stays after switching between Messages and Nodes while the app is running.
