@@ -41,7 +41,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -111,7 +111,10 @@ fun RadioChooserButton(actions: RadioChooserActions, modifier: Modifier = Modifi
     val pulseColor = radioPulseColor(options)
     // Read only while drawing: the pulse must not rebuild the button on every frame.
     val alpha = if (pulsing) rememberRadioPulseAlpha(options) else null
-    LaunchedEffect(pulsing) { Logger.d { "Top bar: pulse of a dropped device running=$pulsing" } }
+    DisposableEffect(pulsing) {
+        Logger.d { "Top bar: pulse of a dropped device running=$pulsing" }
+        onDispose {}
+    }
     val description =
         stringResource(if (state.dropped) Res.string.radio_chooser_dropped else Res.string.radio_chooser_title)
     Box(modifier = modifier) {

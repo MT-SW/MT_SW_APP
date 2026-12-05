@@ -114,12 +114,8 @@ private fun FontFamilyDialog(
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val half = Modifier.weight(1f)
-                PartChoice(MeshtasticIcons.Abc, Res.string.font_part_text, !emphasized, half) {
-                    emphasized = false
-                }
-                PartChoice(MeshtasticIcons.Bold, Res.string.font_part_emphasized, emphasized, half) {
-                    emphasized = true
-                }
+                PartChoice(MeshtasticIcons.Abc, Res.string.font_part_text, !emphasized, { emphasized = false }, half)
+                PartChoice(MeshtasticIcons.Bold, Res.string.font_part_emphasized, emphasized, { emphasized = true }, half)
             }
             MeshtasticSearchBar(
                 query = query,
@@ -137,10 +133,10 @@ private fun FontFamilyDialog(
                     }
                 }
                 items(shown) { name ->
-                    val family = remember(name) { systemFontFamily(name, BASE_WEIGHT) }
+                    val itemFamily = remember(name) { systemFontFamily(name, BASE_WEIGHT) }
                     Text(
                         text = name + if (name == current) "  ✓" else "",
-                        style = MaterialTheme.typography.bodyLarge.merge(TextStyle(fontFamily = family)),
+                        style = MaterialTheme.typography.bodyLarge.merge(TextStyle(fontFamily = itemFamily)),
                         modifier =
                         Modifier.fillMaxWidth()
                             .clickable {
@@ -167,8 +163,8 @@ private fun PartChoice(
     icon: ImageVector,
     text: StringResource,
     selected: Boolean,
-    modifier: Modifier,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     GlassChoiceChip(onClick = onClick, modifier = modifier, selected = selected) {
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -183,20 +179,22 @@ private fun PartChoice(
 private fun FontWeightSlider(title: StringResource, sample: TextStyle, current: Int, onChange: (Int) -> Unit) {
     var value by remember { mutableIntStateOf(current) }
     val steps = (FONT_WEIGHT_MAX - FONT_WEIGHT_MIN) / FONT_WEIGHT_STEP - 1
-    Text(
-        stringResource(title) + ": " + fontWeightLabel(value),
-        style = MaterialTheme.typography.titleMedium,
-    )
-    Slider(
-        value = value.toFloat(),
-        onValueChange = {
-            value = it.toInt()
-            onChange(value)
-        },
-        valueRange = FONT_WEIGHT_MIN.toFloat()..FONT_WEIGHT_MAX.toFloat(),
-        steps = steps,
-    )
-    Text(stringResource(Res.string.font_preview), style = sample)
+    Column {
+        Text(
+            stringResource(title) + ": " + fontWeightLabel(value),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Slider(
+            value = value.toFloat(),
+            onValueChange = {
+                value = it.toInt()
+                onChange(value)
+            },
+            valueRange = FONT_WEIGHT_MIN.toFloat()..FONT_WEIGHT_MAX.toFloat(),
+            steps = steps,
+        )
+        Text(stringResource(Res.string.font_preview), style = sample)
+    }
 }
 
 /** Sliders that change the weight of the plain and of the emphasized texts live. */
