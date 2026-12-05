@@ -24,6 +24,7 @@
 - **Wiadomości zachowują kolejność.** Gdy przychodziło ich kilka naraz, np. po połączeniu, mogły się ustawić w złej kolejności.
 - **Stare pomieszane wiadomości są układane od nowa.** Raz, tylko te zapisane niemal w tej samej chwili.
 - **„Rozłącz” naprawdę rozłącza.** Aplikacja wracała do wyboru urządzeń, a połączenie zostawało.
+- **Rozłączenie wyłącza udostępnianie przez Bluetooth.** Włącza się je z powrotem ręcznie.
 - **Wyszukiwanie urządzeń Bluetooth znów działa (wszystkie wersje).** Po przebudowie wnętrza aplikacji przycisk nic nie robił; tak samo nie działała lista znanych urządzeń, łączenie drugiego urządzenia w tle z karty „Połącz” i na komputerze szukanie urządzeń USB.
 - **iPhone/iPad: aplikacja nie pyta o folder logów przy każdym uruchomieniu.** Wybór „Zapisuj w folderze aplikacji” jest teraz pamiętany.
 - **Podział kolumn nie wraca do domyślnego (wszystkie wersje).** Przesunięta granica zostaje po przejściu między Wiadomościami a Węzłami, dopóki aplikacja działa.

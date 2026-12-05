@@ -140,6 +140,20 @@ class RadioBridgeServer(
 
     override fun start(scope: CoroutineScope) {
         pool.setFrameTap("bridge") { address, payload -> onDeviceFrame(address, payload.toByteString()) }
+        // A device the user disconnects stops being shared over Bluetooth. It is turned on again only by hand.
+        scope.launch {
+            var before = emptySet<Int>()
+            slotsPrefs.offIds.collect { off ->
+                (off - before).forEach { id ->
+                    val config = bridgePrefs.configs.value[id]
+                    if (config?.bluetooth == true) {
+                        Logger.i { "Radio bridge: device $id disconnected, its Bluetooth sharing is turned off" }
+                        bridgePrefs.setConfig(id, config.copy(bluetooth = false))
+                    }
+                }
+                before = off
+            }
+        }
         scope.launch {
             combine(slotsPrefs.slots, bridgePrefs.configs) { slots, all ->
                 slots.associateWith { slot -> all[slot.id] ?: RadioBridgeConfig() }

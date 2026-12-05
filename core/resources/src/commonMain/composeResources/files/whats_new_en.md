@@ -23,6 +23,7 @@
 - **Messages keep their order.** When several came at once, for example after connecting, they could end up in the wrong order.
 - **Old mixed-up messages are sorted again.** Once, only those saved at almost the same moment.
 - **“Disconnect” really disconnects.** The app went back to the device list while the connection stayed.
+- **Disconnecting turns Bluetooth sharing off.** Turn it on again by hand.
 - **Background devices reconnect more reliably.** Fixed places where retrying could hang or a dead link counted as working; on iPhone and iPad the system itself waits for the Bluetooth device with no time limit, and connecting also starts when the app is launched in the background.
 - **Bluetooth device search works again (all versions).** After an internal rebuild the button did nothing; the list of known devices, connecting a second device in the background from the Connect tab and, on desktop, the USB device search were broken the same way.
 - **iPhone/iPad: the app no longer asks for the log folder at every start.** The choice of the app's own folder is now remembered.
