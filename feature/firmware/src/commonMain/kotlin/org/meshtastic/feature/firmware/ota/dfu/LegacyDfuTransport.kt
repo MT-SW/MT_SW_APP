@@ -26,11 +26,6 @@
 package org.meshtastic.feature.firmware.ota.dfu
 
 import co.touchlab.kermit.Logger
-import kotlin.concurrent.Volatile
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.TimeSource
-import kotlin.uuid.Uuid
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.TimeoutCancellationException
@@ -49,6 +44,11 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.TransportFailureKind
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateTimings
 import org.meshtastic.feature.firmware.ota.withDisconnectTripwire
+import kotlin.concurrent.Volatile
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
+import kotlin.uuid.Uuid
 
 /**
  * Kable-based transport for the Nordic **Legacy DFU** protocol (Nordic SDK 11/12 / Adafruit `BLEDfu`).

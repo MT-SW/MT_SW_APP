@@ -17,15 +17,13 @@
 package org.meshtastic.feature.firmware.esp32usb
 
 import co.touchlab.kermit.Logger
-import org.meshtastic.core.repository.UiPrefs
-import org.meshtastic.core.resources.firmware_esp_usb_partition_mismatch
-import kotlin.time.Clock
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.firmware_esp_usb_bad_address
@@ -36,6 +34,7 @@ import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.resources.firmware_esp_usb_merged_refused
 import org.meshtastic.core.resources.firmware_esp_usb_no_bootloader
 import org.meshtastic.core.resources.firmware_esp_usb_no_port
+import org.meshtastic.core.resources.firmware_esp_usb_partition_mismatch
 import org.meshtastic.core.resources.firmware_esp_usb_unknown_file
 import org.meshtastic.feature.firmware.FirmwareFileHandler
 import org.meshtastic.feature.firmware.FirmwareUpdateState
@@ -44,6 +43,7 @@ import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
 import org.meshtastic.feature.firmware.ota.MeshLink
 import org.meshtastic.feature.firmware.ota.UpdateEvent
 import org.meshtastic.feature.firmware.ota.UploadImage
+import kotlin.time.Clock
 
 /** Start of the first application partition in the standard ESP32 layouts. */
 private const val APP_ADDRESS = 0x10000L

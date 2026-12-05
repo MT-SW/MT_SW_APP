@@ -18,15 +18,15 @@ package org.meshtastic.feature.firmware
 
 import dev.mokkery.MockMode
 import dev.mokkery.mock
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.TestDataFactory
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class RadioMeshLinkTest {
 
