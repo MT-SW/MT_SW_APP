@@ -259,9 +259,11 @@ internal const val RECOVERY_PRN_INTERVAL_PACKETS = 5
  *   the tighter interval. A [LegacyDfuException.StaleSessionReset] alone does NOT switch the profile, since the link
  *   did not actually drop mid-upload.
  */
-internal enum class LegacyDfuStreamProfile(val prnIntervalPackets: Int) {
-    NORMAL(PRN_INTERVAL_PACKETS),
-    RECOVERY(RECOVERY_PRN_INTERVAL_PACKETS),
+internal enum class LegacyDfuStreamProfile(val prnIntervalPackets: Int, val smallPackets: Boolean) {
+    NORMAL(PRN_INTERVAL_PACKETS, smallPackets = false),
+
+    /** Also streams in 20-byte packets, whatever MTU was negotiated: much slower, but kinder to a weak link. */
+    RECOVERY(RECOVERY_PRN_INTERVAL_PACKETS, smallPackets = true),
 }
 
 // ---------------------------------------------------------------------------

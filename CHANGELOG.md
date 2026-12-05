@@ -31,6 +31,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Aktualizacja firmware nRF52 przy słabym Bluetooth (wszystkie wersje).** Po zerwaniu połączenia w trakcie wysyłania (starszy sposób aktualizacji, Legacy DFU) kolejna próba idzie małymi paczkami po 20 bajtów. Trwa to dużo dłużej, ale łącze ma łatwiej. Niesprawdzone jeszcze na urządzeniu.
+
 * **Aktualizacja firmware: więcej prób po niepowodzeniu (wszystkie wersje).** Gdy urządzenie nRF52 nie pokaże się w trybie aktualizacji, aplikacja prosi je o to jeszcze do ośmiu razy. „Ponów próbę” po nieudanej aktualizacji ESP32 najpierw łączy się z urządzeniem. Przez Wi-Fi dłużej szuka urządzenia (10 s zamiast 3 s). Gdy aktualizacja nRF52 przez Bluetooth nie ruszy, pojawia się przycisk „Zaktualizuj przez USB” (przy własnym pliku prosi o plik .uf2). Przez Wi-Fi przyjmowana jest tylko odpowiedź od aktualizowanego urządzenia.
 * **Nowa warstwa połączeń z oryginału (wszystkie wersje).** Łączenie z urządzeniem działa na bibliotece Meshtastic SDK, a karta łączenia pokazuje nowe, krótsze etapy. Do sprawdzenia na urządzeniach.
 
@@ -214,6 +216,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Aktualizacja firmware nRF52 przy słabym Bluetooth (wszystkie wersje).** Po zerwaniu w trakcie wysyłania kolejna próba (Legacy DFU) idzie paczkami po 20 bajtów: wolniej, ale łagodniej dla łącza.
 * **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić. Można ustawić nazwę Bluetooth (iPhone, Mac, Linux), widać, czy udostępnianie działa, a opcje sieci pojawiają się tylko przy włączonym TCP. Na Linuxie aplikacja sama pokazuje okienko parowania z kodem. Program pomocniczy Bluetooth nie zostawia już kolejnych kopii w folderze tymczasowym. Na komputerze widać, dlaczego udostępnianie przez Bluetooth nie działa (np. karta tego nie potrafi).
 - **Google TV:** na telewizorze używany jest zwykły pasek nawigacji zamiast pływającego, a przycisk wysyłania jest powtórzony pod polem wiadomości, żeby dało się go wybrać pilotem.
 
@@ -1057,6 +1060,8 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **nRF52 firmware update on a weak Bluetooth link (all versions).** After the link drops mid-upload (the older update method, Legacy DFU), the next attempt sends small 20-byte packets. It takes much longer but is easier on the link. Not yet tried on a device.
+
 * **Firmware update: more tries after a failure (all versions).** When an nRF52 radio does not show up in update mode, the app asks it up to eight more times. “Retry” after a failed ESP32 update reconnects to the radio first. Over Wi-Fi the app looks for the radio longer (10 s instead of 3 s). When an nRF52 Bluetooth update does not start, an “Update over USB instead” button is shown (with your own file it asks for a .uf2). Over Wi-Fi only an answer from the radio being updated is accepted.
 * **New connection layer from the original (all versions).** The connection to the device runs on the Meshtastic SDK library, and the connection card shows its new, shorter stages. Still to be checked on devices.
 
@@ -1240,6 +1245,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **nRF52 firmware update on a weak Bluetooth link (all versions).** After a mid-upload drop the next attempt (Legacy DFU) sends 20-byte packets: slower, but easier on the link.
 * **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed. The Bluetooth name can be set (iPhone, Mac, Linux), the app shows whether sharing works, and network options appear only with TCP on. On Linux the app shows its own pairing window with the code. The Bluetooth helper no longer leaves more copies in the temporary folder. On computers the app says why Bluetooth sharing does not work (for example the adapter cannot do it).
 - **Google TV:** on a TV the ordinary navigation bar is used instead of the floating one, and Send is repeated under the message field so the remote can reach it.
 
