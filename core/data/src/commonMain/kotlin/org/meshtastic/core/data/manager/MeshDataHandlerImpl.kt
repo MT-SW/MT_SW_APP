@@ -480,10 +480,17 @@ class MeshDataHandlerImpl(
         session: RadioSessionContext?,
     ) {
         if (dataPacket.dataType !in PERSISTED_DATA_PORT_NUMBERS) return
+        // Taken here, while packets still come one by one: the saves below run in parallel and finish in any order.
+        val arrival = nextArrivalTime()
         radioInterfaceService.launchSessionWork(scope, session) {
-            persistDataPacket(dataPacket, myNodeNum, updateNotification)
+            persistDataPacket(dataPacket, myNodeNum, updateNotification, arrival)
         }
     }
+
+    private var lastArrival = 0L
+
+    /** The time a message is sorted by: never the same twice, so messages that come together keep their order. */
+    private fun nextArrivalTime(): Long = maxOf(nowMillis, lastArrival + 1).also { lastArrival = it }
 
     /**
      * Deduplicates, filters, persists, and (when appropriate) notifies for a single [dataPacket]. Runs inside a session
@@ -491,7 +498,12 @@ class MeshDataHandlerImpl(
      * packet's [DataPacket.dataType] is one of [PERSISTED_DATA_PORT_NUMBERS]. Split out from [rememberDataPacket] so
      * the waypoint path can gate persistence on a repository read within the same launch (see [handleWaypoint]).
      */
-    private suspend fun persistDataPacket(dataPacket: DataPacket, myNodeNum: Int, updateNotification: Boolean) {
+    private suspend fun persistDataPacket(
+        dataPacket: DataPacket,
+        myNodeNum: Int,
+        updateNotification: Boolean,
+        receivedTime: Long = nowMillis,
+    ) {
         val fromLocal = dataPacket.isFromLocal(myNodeNum)
         val contactKey = dataPacket.contactKey(myNodeNum)
 
@@ -510,7 +522,10 @@ class MeshDataHandlerImpl(
             // Check if message should be filtered
             val isFiltered = shouldFilterMessage(dataPacket, contactKey)
 
-            insert(dataPacket, myNodeNum, contactKey, nowMillis, read = fromLocal || isFiltered, filtered = isFiltered)
+            Logger.d {
+                "Saving packet: packetId=${dataPacket.id} order=$receivedTime radioTime=${dataPacket.time}"
+            }
+            insert(dataPacket, myNodeNum, contactKey, receivedTime, read = fromLocal || isFiltered, filtered = isFiltered)
             if (!isFiltered) {
                 raiseSosAlarmIfNeeded(dataPacket, contactKey, fromLocal)
                 handlePacketNotification(dataPacket, contactKey, updateNotification)
