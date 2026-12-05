@@ -115,7 +115,9 @@ private fun FontFamilyDialog(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val half = Modifier.weight(1f)
                 PartChoice(
-                    MeshtasticIcons.Abc, Res.string.font_part_text, !emphasized,
+                    MeshtasticIcons.Abc,
+                    Res.string.font_part_text,
+                    !emphasized,
                     { emphasized = false },
                     half,
                 )
