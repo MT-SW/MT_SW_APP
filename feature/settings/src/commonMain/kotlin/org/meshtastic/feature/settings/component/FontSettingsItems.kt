@@ -114,8 +114,18 @@ private fun FontFamilyDialog(
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val half = Modifier.weight(1f)
-                PartChoice(MeshtasticIcons.Abc, Res.string.font_part_text, !emphasized, { emphasized = false }, half)
-                PartChoice(MeshtasticIcons.Bold, Res.string.font_part_emphasized, emphasized, { emphasized = true }, half)
+                PartChoice(
+                    MeshtasticIcons.Abc, Res.string.font_part_text, !emphasized,
+                    { emphasized = false },
+                    half,
+                )
+                PartChoice(
+                    MeshtasticIcons.Bold,
+                    Res.string.font_part_emphasized,
+                    emphasized,
+                    { emphasized = true },
+                    half,
+                )
             }
             MeshtasticSearchBar(
                 query = query,
