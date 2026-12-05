@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.ui.icon.Bold
 import org.meshtastic.core.ui.icon.Abc
+import org.meshtastic.core.ui.component.BasicListItem
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.resources.font_same_as_text
 import org.meshtastic.core.resources.font_emphasized_weight
@@ -269,16 +270,15 @@ fun FontSettingsItems(
         ) {
             open = FontDialogKind.Size
         }
-        ListItem(
+        BasicListItem(
             text = stringResource(Res.string.font_emphasized_family),
             supportingText = emphasizedFamily.ifEmpty { stringResource(Res.string.font_same_as_text) },
             leadingIcon = MeshtasticIcons.Abc,
             trailingContent = {
                 InfoButton(Res.string.font_emphasized_family, Res.string.font_emphasized_info)
             },
-        ) {
-            open = FontDialogKind.EmphasizedFamily
-        }
+            onClick = { open = FontDialogKind.EmphasizedFamily },
+        )
         ListItem(
             text = stringResource(Res.string.font_emphasized_weight),
             supportingText = fontWeightLabel(emphasizedWeight),
