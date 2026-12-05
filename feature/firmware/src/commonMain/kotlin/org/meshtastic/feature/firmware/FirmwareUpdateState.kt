@@ -104,7 +104,8 @@ sealed interface FirmwareUpdateState {
      * @property nothingWritten True when the device was never written to and boots its application as before, so no
      *   recovery is owed.
      */
-    data class Error(val error: UiText, val nothingWritten: Boolean = false) : FirmwareUpdateState
+    data class Error(val error: UiText, val nothingWritten: Boolean = false, val usbHint: Boolean = false) :
+        FirmwareUpdateState
 
     /**
      * The firmware update completed and the device reconnected successfully.

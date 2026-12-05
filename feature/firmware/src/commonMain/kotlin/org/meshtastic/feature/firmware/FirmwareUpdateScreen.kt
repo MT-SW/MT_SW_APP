@@ -135,6 +135,7 @@ import org.meshtastic.core.resources.firmware_update_own_file_warning_title
 import org.meshtastic.core.resources.firmware_update_rak4631_bootloader_hint
 import org.meshtastic.core.resources.firmware_update_release_notes
 import org.meshtastic.core.resources.firmware_update_retry
+import org.meshtastic.core.resources.firmware_update_usb_hint
 import org.meshtastic.core.resources.firmware_update_save_dfu_file
 import org.meshtastic.core.resources.firmware_update_select_file
 import org.meshtastic.core.resources.firmware_update_slow_bootloader_hint
@@ -267,7 +268,7 @@ fun FirmwareUpdateScreen(onNavigateUp: () -> Unit, viewModel: FirmwareUpdateView
                 onSkipBootloaderUpgrade = viewModel::skipBootloaderUpgrade,
                 onConfirmLocalFile = viewModel::confirmLocalFirmwareFile,
                 onDismissLocalFile = viewModel::dismissLocalFirmwareFile,
-                onRetry = viewModel::checkForUpdates,
+                onRetry = viewModel::retryAfterError,
                 onRetryVerification = viewModel::retryVerification,
                 onCancel = { showExitConfirmation = true },
                 onPlayChirpyHop = { showChirpyHop = true },
@@ -525,7 +526,8 @@ private fun FirmwareUpdateContent(
             is FirmwareUpdateState.VerificationFailed ->
                 VerificationFailedState(onRetry = actions.onRetryVerification, onIgnore = actions.onDone)
 
-            is FirmwareUpdateState.Error -> ErrorState(error = state.error, onRetry = actions.onRetry)
+            is FirmwareUpdateState.Error ->
+                ErrorState(error = state.error, onRetry = actions.onRetry, usbHint = state.usbHint)
 
             // A handler reports Success before the app has reconnected; the update is not final until verified.
             is FirmwareUpdateState.Success if !state.verified -> VerifyingState(onPlayChirpyHop = onPlayChirpyHop)
@@ -1562,7 +1564,7 @@ private fun VerificationFailedState(onRetry: () -> Unit, onIgnore: () -> Unit) {
 }
 
 @Composable
-internal fun ErrorState(error: UiText, onRetry: () -> Unit) {
+internal fun ErrorState(error: UiText, onRetry: () -> Unit, usbHint: Boolean = false) {
     Icon(
         MeshtasticIcons.Dangerous,
         contentDescription = null,
@@ -1576,6 +1578,14 @@ internal fun ErrorState(error: UiText, onRetry: () -> Unit) {
         style = MaterialTheme.typography.bodyLarge,
         textAlign = TextAlign.Center,
     )
+    if (usbHint) {
+        Spacer(Modifier.height(16.dp))
+        Text(
+            stringResource(Res.string.firmware_update_usb_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+        )
+    }
     Spacer(Modifier.height(32.dp))
     OutlinedButton(onClick = onRetry) {
         Icon(MeshtasticIcons.Refresh, contentDescription = null)

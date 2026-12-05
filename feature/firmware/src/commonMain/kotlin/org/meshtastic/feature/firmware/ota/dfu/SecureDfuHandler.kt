@@ -64,6 +64,9 @@ internal const val LEGACY_SESSION_ATTEMPTS = 3
  */
 internal const val MAX_LEGACY_STALE_RESETS = 2
 
+/** How many times the radio is asked to enter its bootloader before an unseen one is tried blind. */
+private const val DETECT_ROUNDS = 3
+
 /** Limited probe/fallback budget for inconclusive detection or alternate-protocol attempts. */
 internal const val LIMITED_SESSION_ATTEMPTS = 1
 
@@ -383,7 +386,16 @@ class SecureDfuHandler(
                         timings,
                         onEvent,
                     )
-                val detection = detectBootloaderProtocol(target, onEvent)
+                var detection = detectBootloaderProtocol(target, onEvent)
+                // The radio may have missed the trigger or come up late: send it again and look again.
+                var round = 1
+                while (job is DfuJob.Application && detection == BootloaderDetection.Unknown && round < DETECT_ROUNDS) {
+                    round++
+                    Logger.w { "DFU: bootloader not seen, triggering and scanning again ($round/$DETECT_ROUNDS)" }
+                    onEvent(UpdateEvent.RetryScheduled(round, DETECT_ROUNDS))
+                    enterDfuMode(target, meshLink, bleScanner, bleConnectionFactory, dispatchers, timings, onEvent)
+                    detection = detectBootloaderProtocol(target, onEvent)
+                }
                 when (job) {
                     is DfuJob.Application -> runApplication(detection, job.pkg, target, preStart, onEvent)
                     is DfuJob.BootloaderUpgrade -> runBootloaderUpgrade(detection, job, target, preStart, onEvent)

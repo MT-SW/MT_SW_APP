@@ -98,5 +98,5 @@ internal object WifiOtaDiscovery {
     private val OTA_DISCOVERY_PATTERN = Regex("""^Meshtastic_[0-9A-Fa-f]{4}\s+\S{1,32}$""")
     private const val IPV4_ADDRESS_BYTES = 4
     private const val BYTE_MASK = 0xFF
-    private const val DEFAULT_TIMEOUT_MS = 3_000L
+    private const val DEFAULT_TIMEOUT_MS = 10_000L
 }

@@ -114,6 +114,7 @@ private val DEVICE_DETACH_TIMEOUT = 60.seconds
 private const val USB_REATTACH_PERMISSION_WAIT = 30_000L
 private val VERIFY_TIMEOUT = 60.seconds
 private val VERIFY_DELAY = 2.seconds
+private const val BLE_ADDRESS_PREFIX = "x"
 private const val MIN_BATTERY_LEVEL = 10
 private const val LOCAL_RELEASE_ID = "local"
 
@@ -710,7 +711,12 @@ class FirmwareUpdateViewModel(
      * it again.
      */
     private suspend fun endFailedUpdate(error: FirmwareUpdateState.Error, strandedBefore: Boolean) {
-        state.value = error
+        val offerUsb =
+            error.nothingWritten &&
+                deviceHardware.value?.isNrf52Arc == true &&
+                originalDeviceAddress?.startsWith(BLE_ADDRESS_PREFIX) == true
+        if (offerUsb) Logger.i { "Firmware update: BLE start failed, suggesting USB" }
+        state.value = error.copy(usbHint = offerUsb)
         tempFirmwareFile = cleanupTemporaryFiles(fileHandler, tempFirmwareFile)
         if (!error.nothingWritten || strandedBefore) return
         // Only a record this run wrote is its own to retire; another device's record stays.
@@ -721,6 +727,29 @@ class FirmwareUpdateViewModel(
     private suspend fun retireRecoveryRecord() {
         pendingRecovery = null
         firmwareRecoveryDataSource.clear()
+    }
+
+    /**
+     * "Retry" after a failed update. An ESP32 has usually booted its normal firmware again by then, but the update
+     * released the link, so reconnect to it first.
+     */
+    fun retryAfterError() {
+        val address = originalDeviceAddress
+        val reconnect =
+            deviceHardware.value?.isEsp32Arc == true && address != null && address != radioPrefs.devAddr.value
+        if (!reconnect) {
+            checkForUpdates()
+            return
+        }
+        updateJob?.cancel()
+        updateJob = viewModelScope.launch {
+            state.value = FirmwareUpdateState.Checking
+            Logger.i { "Firmware update: retry, reconnecting to the radio first" }
+            radioController.setDeviceAddress(address)
+            val back = withTimeoutOrNull(VERIFY_TIMEOUT) { radioPrefs.devAddr.first { it == address } }
+            if (back == null) Logger.w { "Firmware update: retry, radio address was not restored in time" }
+            checkForUpdates()
+        }
     }
 
     /** Waits again for a flashed device to come back after [FirmwareUpdateState.VerificationFailed]. */
