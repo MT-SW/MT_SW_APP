@@ -1724,9 +1724,11 @@ firmware_dfu_section_retries
 firmware_dfu_section_transfer
 firmware_dfu_signal
 firmware_dfu_small_packets
+firmware_dfu_start_delay
 firmware_dfu_summary
 firmware_dfu_title
 firmware_dfu_use_nordic
+firmware_dfu_wait
 firmware_dfu_weak_signal
 firmware_edition
 firmware_esp_tools_auto_backup

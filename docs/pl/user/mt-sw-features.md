@@ -351,6 +351,8 @@ Na samej górze jest podgląd na żywo (karta, dymek, pole i pasek na kolorowym 
 
 ## Ustawienia aktualizacji firmware (nRF52)
 
+Można też dodać pauzę po rozpoczęciu (Legacy DFU) i włączyć czekanie, aż urządzenie się pojawi; obie rzeczy są domyślnie wyłączone.
+
 Na ekranie widać wybór zestawu (i metody), a pozostałe ustawienia są pod zębatką.
 
 Na Androidzie i iPhonie/iPadzie można też wybrać aktualizację biblioteką Nordic (BSD-3-Clause).

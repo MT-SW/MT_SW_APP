@@ -87,8 +87,10 @@ import org.meshtastic.core.resources.firmware_dfu_section_retries
 import org.meshtastic.core.resources.firmware_dfu_section_transfer
 import org.meshtastic.core.resources.firmware_dfu_signal
 import org.meshtastic.core.resources.firmware_dfu_small_packets
+import org.meshtastic.core.resources.firmware_dfu_start_delay
 import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.firmware_dfu_use_nordic
+import org.meshtastic.core.resources.firmware_dfu_wait
 import org.meshtastic.core.resources.firmware_dfu_weak_signal
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
@@ -100,12 +102,14 @@ import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.CellTower
 import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.DataArray
+import org.meshtastic.core.ui.icon.DeviceSleep
 import org.meshtastic.core.ui.icon.FastForward
 import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PowerSettingsNew
+import org.meshtastic.core.ui.icon.Reconnecting
 import org.meshtastic.core.ui.icon.RestartAlt
 import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.icon.Settings
@@ -211,7 +215,12 @@ private fun Presets(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
             Triple(MeshtasticIcons.CellTower, Res.string.firmware_dfu_preset_long_range, DfuTuning.LONG_RANGE),
         )
             .map { (icon, name, preset) ->
-                Triple(icon, name, preset.copy(adaptive = tuning.adaptive, useNordic = tuning.useNordic))
+                Triple(icon, name, preset.copy(
+                    adaptive = tuning.adaptive,
+                    useNordic = tuning.useNordic,
+                    startDelayMillis = tuning.startDelayMillis,
+                    waitForDevice = tuning.waitForDevice,
+                ))
             }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         presets.forEach { (icon, name, preset) ->
@@ -280,6 +289,14 @@ private fun AdvancedSettings(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
         }
         TitledCard(title = stringResource(Res.string.firmware_dfu_section_transfer)) {
             Choice(
+                MeshtasticIcons.DeviceSleep,
+                Res.string.firmware_dfu_start_delay,
+                DfuTuning.START_DELAYS,
+                tuning.startDelayMillis,
+            ) {
+                onChange(tuning.copy(startDelayMillis = it))
+            }
+            Choice(
                 MeshtasticIcons.Acknowledged,
                 Res.string.firmware_dfu_receipt,
                 DfuTuning.RECEIPT_INTERVALS,
@@ -297,6 +314,13 @@ private fun AdvancedSettings(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
             }
         }
         TitledCard(title = stringResource(Res.string.firmware_dfu_section_retries)) {
+            SwitchPreference(
+                title = stringResource(Res.string.firmware_dfu_wait),
+                checked = tuning.waitForDevice,
+                enabled = true,
+                onCheckedChange = { onChange(tuning.copy(waitForDevice = it)) },
+                icon = MeshtasticIcons.Reconnecting,
+            )
             Choice(MeshtasticIcons.RestartAlt, Res.string.firmware_dfu_attempts, DfuTuning.ATTEMPTS, tuning.attempts) {
                 onChange(tuning.copy(attempts = it))
             }

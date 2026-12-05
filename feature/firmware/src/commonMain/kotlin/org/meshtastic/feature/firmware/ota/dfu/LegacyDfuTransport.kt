@@ -26,11 +26,17 @@
 package org.meshtastic.feature.firmware.ota.dfu
 
 import co.touchlab.kermit.Logger
+import kotlin.concurrent.Volatile
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
@@ -43,10 +49,6 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.TransportFailureKind
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateTimings
 import org.meshtastic.feature.firmware.ota.withDisconnectTripwire
-import kotlin.concurrent.Volatile
-import kotlin.time.Duration
-import kotlin.time.TimeSource
-import kotlin.uuid.Uuid
 
 /**
  * Kable-based transport for the Nordic **Legacy DFU** protocol (Nordic SDK 11/12 / Adafruit `BLEDfu`).
@@ -72,6 +74,7 @@ internal constructor(
     timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
     private val receiptIntervalLimit: Int = PRN_INTERVAL_PACKETS,
     private val forceSmallPackets: Boolean = false,
+    private val startDelayMillis: Int = 0,
 ) : DfuUploadTransport {
     private val dfuTimings = timings.dfu
     private val legacyTimings = timings.legacyDfu
@@ -264,6 +267,10 @@ internal constructor(
         // seconds of silence, so tell the UI what the wait is.
         onPhase(DfuUploadPhase.PREPARING)
         writeControlPoint(legacyStartPayload(image))
+        if (startDelayMillis > 0) {
+            Logger.i { "Legacy DFU: pausing ${startDelayMillis}ms after START_DFU" }
+            delay(startDelayMillis.milliseconds)
+        }
         writePacket(legacyImageSizesPayload(image, firmware.size))
         handleStartResponse(awaitResponse(legacyTimings.startResponseTimeout))
         onPhase(DfuUploadPhase.STARTED)

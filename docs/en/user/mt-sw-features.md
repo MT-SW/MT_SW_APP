@@ -395,6 +395,8 @@ All help and documentation in the app are available in Polish. You can change th
 
 ## Firmware update settings (nRF52)
 
+You can also add a pause after start (Legacy DFU) and wait for the device to show up; both are off by default.
+
 The screen shows the preset (and method) choice; the other settings are behind the gear.
 
 On Android and iPhone/iPad you can also choose to update with the Nordic library (BSD-3-Clause).

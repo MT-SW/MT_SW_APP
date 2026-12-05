@@ -32,6 +32,10 @@ data class DfuTuning(
     val adaptive: Boolean = true,
     /** Upload with Nordic's own library instead of the app's method; Android and iPhone/iPad only. */
     val useNordic: Boolean = false,
+    /** Pause after START_DFU, before the image sizes; Legacy DFU only. */
+    val startDelayMillis: Int = 0,
+    /** Keep looking for a device that has not shown up in update mode yet. */
+    val waitForDevice: Boolean = false,
 ) {
     /** The choices to use after [level] steps of slowing down; level 0 changes nothing. */
     fun slowedDown(level: Int): DfuTuning = if (!adaptive || level <= 0) {
@@ -47,6 +51,7 @@ data class DfuTuning(
         val SCAN_TIMES = listOf(8, 15, 30)
         val REBOOT_TIMES = listOf(3, 5, 10, 20)
         val DATA_DELAYS = listOf(0, 400, 800, 1500)
+        val START_DELAYS = listOf(0, 400, 800, 1500)
 
         val FAST = DfuTuning(receiptInterval = 32)
         val NORMAL = DfuTuning()

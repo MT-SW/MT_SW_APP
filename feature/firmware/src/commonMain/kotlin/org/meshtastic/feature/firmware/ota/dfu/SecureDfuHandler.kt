@@ -22,6 +22,7 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 import kotlin.uuid.Uuid
@@ -73,6 +74,7 @@ internal const val MAX_LEGACY_STALE_RESETS = 2
 
 /** How many times the radio is asked to enter its bootloader before an unseen one is tried blind. */
 private const val DETECT_ROUNDS = 9
+private val WAIT_FOR_DEVICE = 10.minutes
 
 /** Limited probe/fallback budget for inconclusive detection or alternate-protocol attempts. */
 internal const val LIMITED_SESSION_ATTEMPTS = 1
@@ -504,7 +506,7 @@ class SecureDfuHandler(
         val started = TimeSource.Monotonic.markNow()
         try {
             withContext(ioDispatcher) {
-                val preStart =
+                var preStart =
                     enterDfuMode(
                         target,
                         meshLink,
@@ -524,6 +526,11 @@ class SecureDfuHandler(
                     enterDfuMode(target, meshLink, bleScanner, bleConnectionFactory, dispatchers, runTimings, onEvent)
                     detection = detectBootloaderProtocol(target, onEvent)
                 }
+                if (job is DfuJob.Application && detection == BootloaderDetection.Unknown && tuning.waitForDevice) {
+                    detection = waitForBootloader(target, onEvent)
+                    // The wait must not eat the time allowed before START.
+                    preStart = PreStartBudget(sessionTimings.preStartBudget)
+                }
                 when (job) {
                     is DfuJob.Application -> runApplication(detection, job.pkg, target, preStart, onEvent)
                     is DfuJob.BootloaderUpgrade -> runBootloaderUpgrade(detection, job, target, preStart, onEvent)
@@ -538,6 +545,18 @@ class SecureDfuHandler(
             return
         }
         publishReport(started.elapsedNow())
+    }
+
+    /** Scans again and again, for at most [WAIT_FOR_DEVICE], until the device shows up in update mode. */
+    private suspend fun waitForBootloader(target: String, onEvent: (UpdateEvent) -> Unit): BootloaderDetection {
+        Logger.i { "DFU: waiting for the device to show up, up to $WAIT_FOR_DEVICE" }
+        val deadline = TimeSource.Monotonic.markNow() + WAIT_FOR_DEVICE
+        var detection: BootloaderDetection = BootloaderDetection.Unknown
+        while (detection == BootloaderDetection.Unknown && deadline.hasNotPassedNow()) {
+            detection = detectBootloaderProtocol(target, onEvent)
+        }
+        Logger.i { "DFU: waiting ended, result=$detection" }
+        return detection
     }
 
     private fun publishReport(elapsed: Duration) {
@@ -815,6 +834,7 @@ class SecureDfuHandler(
                 runTimings,
                 receiptIntervalLimit = choice.receiptInterval,
                 forceSmallPackets = choice.smallPackets,
+                startDelayMillis = choice.startDelayMillis,
             )
 
         DfuProtocolKind.SECURE ->
