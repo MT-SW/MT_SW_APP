@@ -813,21 +813,24 @@ class FirmwareUpdateViewModel(
                 state.value = failed.copy(error = UiText.Resource(Res.string.firmware_update_filename_unavailable))
                 return@launch
             }
-            val validation =
-                validateLocalFirmwareFileName(
-                    fileName,
-                    own.deviceHardware,
-                    FirmwareUpdateMethod.Usb,
-                    own.lenientLocalFile,
-                )
-            if (validation is LocalFirmwareFileValidation.Invalid) {
-                Logger.w { "Firmware update: picked USB file refused (${validation.reason})" }
-                // The button stays, so another file can be picked.
-                state.value = failed.copy(error = localFirmwareValidationError(validation.reason, fileName, own))
-                return@launch
+            // The same checks as any own file for a USB radio, including unpacking the `.uf2` from a bundle.
+            val usb = own.copy(updateMethod = FirmwareUpdateMethod.Usb)
+            when (val resolution = resolveLocalFirmwareFile(uri, fileName, usb)) {
+                is LocalFirmwareResolution.Invalid -> {
+                    Logger.w { "Firmware update: picked USB file refused (${resolution.reason})" }
+                    // The button stays, so another file can be picked.
+                    state.value =
+                        failed.copy(error = localFirmwareValidationError(resolution.reason, resolution.fileName, usb))
+                }
+
+                is LocalFirmwareResolution.Resolved -> {
+                    Logger.i { "Firmware update: continuing over USB with the user's own file" }
+                    tempFirmwareFile = resolution.temporaryArtifact
+                    val artifact =
+                        resolution.temporaryArtifact ?: FirmwareArtifact(resolution.uri, resolution.fileName)
+                    state.value = FirmwareUpdateState.AwaitingFileSave(artifact, resolution.fileName)
+                }
             }
-            Logger.i { "Firmware update: continuing over USB with the user's own file" }
-            state.value = FirmwareUpdateState.AwaitingFileSave(FirmwareArtifact(uri, fileName), fileName)
         }
     }
 
