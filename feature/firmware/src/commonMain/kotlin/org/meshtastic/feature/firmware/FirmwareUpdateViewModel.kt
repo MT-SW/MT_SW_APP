@@ -198,6 +198,7 @@ class FirmwareUpdateViewModel(
     private var tempFirmwareFile: FirmwareArtifact? = null
     private var pendingLocalFirmwareArtifact: FirmwareArtifact? = null
     private var originalDeviceAddress: String? = null
+    private var transferStarted = false
 
     /** The firmware version verification waits for, from the release being installed; null for a local file. */
     private var expectedFirmwareVersion: String? = null
@@ -667,6 +668,12 @@ class FirmwareUpdateViewModel(
         runPersistedRecord = false
         updateJob = viewModelScope.launch {
             val failed = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_failed))
+            // Watches whether any firmware went across, for the USB hint after a failure.
+            transferStarted = false
+            val transferWatch = launch {
+                state.first { it is FirmwareUpdateState.Updating }
+                transferStarted = true
+            }
             try {
                 tempFirmwareFile = runUpdate()
                 when (val finalState = state.value) {
@@ -701,6 +708,8 @@ class FirmwareUpdateViewModel(
             } catch (e: Exception) {
                 Logger.e(e) { "Firmware update failed" }
                 endFailed(failed)
+            } finally {
+                transferWatch.cancel()
             }
         }
     }
@@ -712,7 +721,7 @@ class FirmwareUpdateViewModel(
      */
     private suspend fun endFailedUpdate(error: FirmwareUpdateState.Error, strandedBefore: Boolean) {
         val offerUsb =
-            error.nothingWritten &&
+            !transferStarted &&
                 deviceHardware.value?.isNrf52Arc == true &&
                 originalDeviceAddress?.startsWith(BLE_ADDRESS_PREFIX) == true
         if (offerUsb) Logger.i { "Firmware update: BLE start failed, suggesting USB" }
