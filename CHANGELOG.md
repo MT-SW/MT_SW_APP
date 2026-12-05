@@ -50,6 +50,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Android: mapa znów się wyświetla (po migracji aplikacja błędnie pokazywała brak renderera mapy).
 * Powiadomienia o kanale nie pojawiają się już poza pasmem 868 MHz (np. na 2,4 GHz).
 * **Długie wiadomości (wszystkie wersje).** Cytat w odpowiedzi pokazuje początek całej wiadomości, bez znaczników części.
 * **Mapa (wszystkie wersje).** Po otwarciu węzły są wyśrodkowane na szerokość.
@@ -1097,6 +1098,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* Android: the map shows again (after the migration the app wrongly reported a missing map renderer).
 * Channel notices no longer appear outside the 868 MHz band (for example on 2.4 GHz).
 * **Long messages (all versions).** A reply quotes the beginning of the whole message, without part markers.
 * **Map (all versions).** On opening, the nodes are centred across the width.
