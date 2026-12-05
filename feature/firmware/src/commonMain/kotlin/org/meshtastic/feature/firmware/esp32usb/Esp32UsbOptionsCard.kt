@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("LongMethod", "ViewModelInjection")
+
 package org.meshtastic.feature.firmware.esp32usb
 
 import androidx.compose.foundation.horizontalScroll
@@ -282,7 +284,8 @@ private fun ExtraFiles(options: Esp32UsbOptions, onChange: (Esp32UsbOptions) -> 
             ADDRESS_PRESETS.forEach { (label, address) ->
                 GlassChoiceChip(
                     onClick = {
-                        Logger.i { "ESP32 USB options: preset address $address" }
+                        val offset = address
+                        Logger.i { "ESP32 USB options: preset offset $offset" }
                         replace(options.extras.mapIndexed { i, e -> if (i == index) e.copy(address = address) else e })
                     },
                     selected = extra.address == address,

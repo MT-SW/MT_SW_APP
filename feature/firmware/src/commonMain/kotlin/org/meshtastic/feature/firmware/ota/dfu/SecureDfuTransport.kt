@@ -67,7 +67,7 @@ class SecureDfuTransport(
     private val address: String,
     dispatcher: CoroutineDispatcher,
     timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
-    private val receiptIntervalChoice: Int = DEFAULT_RECEIPT_INTERVAL,
+    receiptIntervalChoice: Int = DEFAULT_RECEIPT_INTERVAL,
     private val forceSmallPackets: Boolean = false,
 ) : DfuUploadTransport {
     private val dfuTimings = timings.dfu

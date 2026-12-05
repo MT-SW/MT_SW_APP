@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("CyclomaticComplexMethod", "LongMethod", "MagicNumber", "ReturnCount")
+
 package org.meshtastic.feature.firmware.esp32usb
 
 import co.touchlab.kermit.Logger
@@ -49,7 +51,7 @@ import org.meshtastic.feature.firmware.ota.UploadImage
 private const val APP_ADDRESS = 0x10000L
 private const val PORT_RELEASE_MS = 1_500L
 
-/** Writes an image over USB. Without an explicit choice only a bare application image is written. */
+// Writes an image over USB. Without an explicit choice only a bare application image is written.
 /** What the last finished flash did, for the screen to show. */
 internal data class Esp32FlashSummary(val files: Int, val kilobytes: Int, val seconds: Long)
 

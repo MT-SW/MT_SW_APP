@@ -38,6 +38,7 @@ data class DfuTuning(
     val waitForDevice: Boolean = false,
 ) {
     /** The choices to use after [level] steps of slowing down; level 0 changes nothing. */
+    @Suppress("MagicNumber") // the two receipt steps, explained above
     fun slowedDown(level: Int): DfuTuning = if (!adaptive || level <= 0) {
         this
     } else {

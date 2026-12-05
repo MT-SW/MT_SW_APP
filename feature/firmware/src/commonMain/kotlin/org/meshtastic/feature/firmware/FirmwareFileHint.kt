@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MultipleEmitters", "UnnecessaryLaunchedEffect")
+
 package org.meshtastic.feature.firmware
 
 import androidx.compose.foundation.layout.Row

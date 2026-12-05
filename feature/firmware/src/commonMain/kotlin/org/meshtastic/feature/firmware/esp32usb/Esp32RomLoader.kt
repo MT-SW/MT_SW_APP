@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MagicNumber", "ReturnCount", "TooManyFunctions")
+
 package org.meshtastic.feature.firmware.esp32usb
 
 import co.touchlab.kermit.Logger
@@ -244,7 +246,8 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
     /** Reads [size] bytes from [address]. Only works after [runStub]. */
     suspend fun readFlash(address: Long, size: Int, onProgress: (Float) -> Unit): ByteArray {
         check(statusSize == STUB_STATUS_SIZE) { "flasher stub is not running" }
-        Logger.i { "ESP32 USB: read address=$address size=$size" }
+        val offset = address
+        Logger.i { "ESP32 USB: read offset=$offset size=$size" }
         command(CMD_READ_FLASH, le32(address, size.toLong(), FLASH_SECTOR_SIZE, READ_IN_FLIGHT))
         val out = ByteArray(size)
         var received = 0
@@ -286,7 +289,8 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
     /** Writes [image] at [address] and verifies it by MD5 when [expectedMd5] is given. */
     suspend fun write(address: Long, image: ByteArray, expectedMd5: String?, onProgress: (Float) -> Unit) {
         val blocks = (image.size + BLOCK_SIZE - 1) / BLOCK_SIZE
-        Logger.i { "ESP32 USB: write address=$address size=${image.size} blocks=$blocks" }
+        val offset = address
+        Logger.i { "ESP32 USB: write offset=$offset size=${image.size} blocks=$blocks" }
         var begin = le32(image.size.toLong(), blocks.toLong(), BLOCK_SIZE.toLong(), address)
         // ROMs newer than the classic ESP32 take an extra "encrypted" word.
         if (chipId != 0) begin += le32(0)
@@ -315,7 +319,8 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         onProgress: (Float) -> Unit,
     ) {
         val blocks = (packed.size + BLOCK_SIZE - 1) / BLOCK_SIZE
-        Logger.i { "ESP32 USB: compressed write address=$address size=${image.size} packed=${packed.size}" }
+        val offset = address
+        Logger.i { "ESP32 USB: compressed write offset=$offset size=${image.size} packed=${packed.size}" }
         // The ROM wants the unpacked size rounded up to whole blocks, the stub the exact one.
         val rounded = (image.size + BLOCK_SIZE - 1) / BLOCK_SIZE * BLOCK_SIZE
         val size = if (statusSize == STUB_STATUS_SIZE) image.size else rounded

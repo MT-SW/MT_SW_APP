@@ -93,7 +93,8 @@ class AndroidScannerViewModelBondingTest {
                 firmwareRecoveryDataSource = harness.firmwareRecoveryDataSource,
                 launchOptions = harness.launchOptions,
                 bleScanner = harness.bleScanner,
-                slotsPrefs = mock<RadioSlotsPrefs>(MockMode.autofill),
+                slotsPrefs =
+                mock<RadioSlotsPrefs>(MockMode.autofill) { every { slots } returns MutableStateFlow(emptyList()) },
             )
     }
 
