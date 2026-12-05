@@ -17,17 +17,28 @@
 package org.meshtastic.feature.firmware.esp32usb
 
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.meshtastic.core.common.util.CommonUri
+
+/** One more file to write after the main one, at its own address (advanced mode). */
+internal data class Esp32ExtraFile(val uri: CommonUri, val name: String, val address: String = "")
 
 /** Choices for one USB update. Kept in memory only and cleared after every run, so nothing risky stays switched on. */
 internal data class Esp32UsbOptions(
     val allowMerged: Boolean = false,
     val advanced: Boolean = false,
     val address: String = "",
+    val extras: List<Esp32ExtraFile> = emptyList(),
 ) {
     companion object {
         val current = MutableStateFlow(Esp32UsbOptions())
     }
 }
+
+/** True when no two [writes] (address to length) touch the same flash sector. */
+internal fun writesDoNotOverlap(writes: List<Pair<Long, Int>>): Boolean = writes
+    .sortedBy { it.first }
+    .zipWithNext()
+    .all { (first, second) -> first.first + first.second <= second.first }
 
 private const val FLASH_SECTOR = 0x1000L
 private const val MAX_FLASH = 0x4000000L

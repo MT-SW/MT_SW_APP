@@ -25,11 +25,13 @@ import kotlinx.coroutines.delay
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.firmware_esp_usb_bad_address
+import org.meshtastic.core.resources.firmware_esp_usb_bad_extra
 import org.meshtastic.core.resources.firmware_esp_usb_chip_mismatch
 import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.resources.firmware_esp_usb_merged_refused
 import org.meshtastic.core.resources.firmware_esp_usb_no_port
 import org.meshtastic.core.resources.firmware_esp_usb_unknown_file
+import org.meshtastic.feature.firmware.FirmwareFileHandler
 import org.meshtastic.feature.firmware.FirmwareUpdateState
 import org.meshtastic.feature.firmware.FirmwareUsbManager
 import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
@@ -44,7 +46,11 @@ private const val PORT_RELEASE_MS = 1_500L
 /** Writes an image over USB. Without an explicit choice only a bare application image is written. */
 @SingleIn(AppScope::class)
 @Inject
-class Esp32UsbUpdateHandler(private val usbManager: FirmwareUsbManager, private val meshLink: MeshLink) {
+class Esp32UsbUpdateHandler(
+    private val usbManager: FirmwareUsbManager,
+    private val meshLink: MeshLink,
+    private val fileHandler: FirmwareFileHandler,
+) {
 
     internal suspend fun startUpdate(
         firmware: ByteArray,
@@ -76,6 +82,24 @@ class Esp32UsbUpdateHandler(private val usbManager: FirmwareUsbManager, private 
             refuse(UiText.Resource(reason))
             return
         }
+        // Every extra file is read and checked before anything is written.
+        val extras = if (options.advanced) options.extras else emptyList()
+        val writes = mutableListOf(address to firmware)
+        for (extra in extras) {
+            val at = parseFlashAddress(extra.address)
+            val bytes = fileHandler.importFromUri(extra.uri)?.let { fileHandler.readBytes(it) }
+            if (at == null || bytes == null || bytes.isEmpty()) {
+                Logger.w { "ESP32 USB: extra file refused, address ok=${at != null} read=${bytes != null}" }
+                refuse(UiText.Resource(Res.string.firmware_esp_usb_bad_extra))
+                return
+            }
+            writes += at to bytes
+        }
+        if (!writesDoNotOverlap(writes.map { it.first to it.second.size })) {
+            Logger.w { "ESP32 USB: files overlap" }
+            refuse(UiText.Resource(Res.string.firmware_esp_usb_bad_extra))
+            return
+        }
         // The app holds the port while connected to the device.
         meshLink.release()
         delay(PORT_RELEASE_MS)
@@ -98,8 +122,13 @@ class Esp32UsbUpdateHandler(private val usbManager: FirmwareUsbManager, private 
             }
             onEvent(UpdateEvent.Streaming(UploadImage.Application, lowSpeed = false))
             writing = true
-            loader.write(address, firmware, FirmwareHashUtil.calculateMd5Hex(firmware)) {
-                onEvent(UpdateEvent.Progress(it, firmware.size))
+            val total = writes.sumOf { it.second.size }
+            var done = 0
+            for ((at, bytes) in writes) {
+                loader.write(at, bytes, FirmwareHashUtil.calculateMd5Hex(bytes)) {
+                    onEvent(UpdateEvent.Progress((done + it * bytes.size) / total, total))
+                }
+                done += bytes.size
             }
             loader.finish()
             onEvent(UpdateEvent.Completed(lowSpeed = false))

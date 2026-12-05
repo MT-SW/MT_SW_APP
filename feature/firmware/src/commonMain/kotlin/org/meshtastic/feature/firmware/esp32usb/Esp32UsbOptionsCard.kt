@@ -25,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -37,11 +38,13 @@ import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.firmware_esp_usb_add_file
 import org.meshtastic.core.resources.firmware_esp_usb_address
 import org.meshtastic.core.resources.firmware_esp_usb_advanced
 import org.meshtastic.core.resources.firmware_esp_usb_info
 import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_merged_warning
+import org.meshtastic.core.resources.firmware_esp_usb_remove_file
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
@@ -49,6 +52,7 @@ import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.icon.Warning
+import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 
 private const val INFO_YELLOW = 0xFFFFC107
 
@@ -59,6 +63,36 @@ private fun OptionRow(icon: ImageVector, label: StringResource, checked: Boolean
         Text(stringResource(label), modifier = Modifier.weight(1f))
         Switch(checked = checked, onCheckedChange = onChange)
     }
+}
+
+@Composable
+private fun ExtraFiles(options: Esp32UsbOptions, onChange: (Esp32UsbOptions) -> Unit) {
+    val picker = rememberOpenFileLauncher { uri ->
+        if (uri != null) {
+            // Read the latest value: the options may have changed while the picker was open.
+            val latest = Esp32UsbOptions.current.value
+            val name = uri.pathSegments.lastOrNull().orEmpty()
+            onChange(latest.copy(advanced = true, extras = latest.extras + Esp32ExtraFile(uri, name)))
+        }
+    }
+    options.extras.forEachIndexed { index, extra ->
+        fun replace(list: List<Esp32ExtraFile>) = onChange(options.copy(extras = list))
+        OutlinedTextField(
+            value = extra.address,
+            onValueChange = { text ->
+                replace(options.extras.mapIndexed { i, item -> if (i == index) item.copy(address = text) else item })
+            },
+            label = { Text(extra.name) },
+            placeholder = { Text(stringResource(Res.string.firmware_esp_usb_address)) },
+            isError = parseFlashAddress(extra.address) == null,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        TextButton(onClick = { replace(options.extras.filterIndexed { i, _ -> i != index }) }) {
+            Text(stringResource(Res.string.firmware_esp_usb_remove_file))
+        }
+    }
+    TextButton(onClick = { picker("*/*") }) { Text(stringResource(Res.string.firmware_esp_usb_add_file)) }
 }
 
 @Composable
@@ -103,6 +137,7 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
+                ExtraFiles(options, ::set)
             }
         }
     }

@@ -115,7 +115,7 @@ class DefaultFirmwareUpdateManagerTest {
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = esp32OtaHandler,
             esp32UsbUpdateHandler =
-            Esp32UsbUpdateHandler(NoEsp32Usb(), RadioMeshLink(radioController, nodeRepository)),
+            Esp32UsbUpdateHandler(NoEsp32Usb(), RadioMeshLink(radioController, nodeRepository), fileHandler),
             imageObtainer = FirmwareImageObtainer(firmwareRetriever, fileHandler),
             radioOperationLock = RadioOperationLock(),
         )
