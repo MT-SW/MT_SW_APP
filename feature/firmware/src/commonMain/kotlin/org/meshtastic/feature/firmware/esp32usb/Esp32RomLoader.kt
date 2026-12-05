@@ -131,7 +131,8 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         }
         if (!synced) throw Esp32LoaderException("no answer from bootloader")
         // The ROM answers one sync several times; drop the extras.
-        while (port.read(SYNC_TIMEOUT_MS).isNotEmpty()) Unit
+        var extra = port.read(SYNC_TIMEOUT_MS)
+        while (extra.isNotEmpty()) extra = port.read(SYNC_TIMEOUT_MS)
         pending.clear()
         val magic = command(CMD_READ_REG, le32(CHIP_MAGIC_REGISTER)).value
         chipId = CHIP_MAGICS[magic]
