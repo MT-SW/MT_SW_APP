@@ -104,6 +104,8 @@ import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.firmware_esp_usb_wipe
 import org.meshtastic.core.resources.floating_nav_bar
+import org.meshtastic.core.resources.font_emphasized_family
+import org.meshtastic.core.resources.font_emphasized_weight
 import org.meshtastic.core.resources.font_family
 import org.meshtastic.core.resources.font_size
 import org.meshtastic.core.resources.font_weight
@@ -455,6 +457,8 @@ object SettingsSearchCatalog {
             Res.string.font_family to SettingsRoute.ElementLook,
             Res.string.font_weight to SettingsRoute.ElementLook,
             Res.string.font_size to SettingsRoute.ElementLook,
+            Res.string.font_emphasized_family to SettingsRoute.ElementLook,
+            Res.string.font_emphasized_weight to SettingsRoute.ElementLook,
             Res.string.app_log_level to SettingsRoute.DataAndLogs,
             Res.string.app_log_recent to SettingsRoute.DataAndLogs,
             Res.string.app_log_choose_folder to SettingsRoute.DataAndLogs,

@@ -64,6 +64,11 @@ Aplikacja na komputer domyślnie działa w jednej kopii: drugie uruchomienie pok
 Słowa: jedna kopia, druga kopia, dwie kopie, kilka kopii, drugie okno, ikona znika, bije się o węzeł, wiele instancji
 Źródło: Dokumentacja aplikacji: synchronizacja statystyk urządzeń (sprawdzono 2026-11)
 
+### Jak zmienić czcionkę tytułów i nagłówków albo ich pogrubienie?
+W ustawieniach wyglądu aplikacji są „Czcionka wyróżnionych tekstów” i „Pogrubienie wyróżnionych tekstów”. Domyślnie wyróżnione teksty mają tę samą czcionkę i grubość co zwykłe.
+Słowa: czcionka tytułów, nagłówki, pogrubione napisy, grubość czcionki, wyróżnione teksty
+Źródło: Dokumentacja aplikacji: czcionki
+
 ### Jak powiększyć interfejs aplikacji?
 Rozmiar tekstu i elementów zmieniasz w ustawieniach aplikacji przez skalowanie aplikacji: od 50% do 200%, niezależnie od ustawień telefonu. Domyślnie jest „Zgodnie z systemem”. Skrót do skalowania jest też w Ustawienia → Funkcje MT_SW. Działa także w wersji na komputer.
 Słowa: powiększyć interfejs, skalowanie aplikacji, rozmiar tekstu, rozmiar czcionki, wielkość czcionki, zmienić czcionkę, większa czcionka, zoom, mniejszy interfejs, skala

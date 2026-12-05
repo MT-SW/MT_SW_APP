@@ -209,6 +209,12 @@ class SettingsViewModel(
     val fontFamily = uiPrefs.fontFamily
     val fontWeightShift = uiPrefs.fontWeightShift
     val fontSizePercent = uiPrefs.fontSizePercent
+    val fontEmphasizedFamily = uiPrefs.fontEmphasizedFamily
+    val fontEmphasizedWeightShift = uiPrefs.fontEmphasizedWeightShift
+
+    fun setFontEmphasizedFamily(value: String) = uiPrefs.setFontEmphasizedFamily(value)
+
+    fun setFontEmphasizedWeightShift(value: Int) = uiPrefs.setFontEmphasizedWeightShift(value)
 
     fun setFontFamily(value: String) = uiPrefs.setFontFamily(value)
 

@@ -221,8 +221,18 @@ class UIViewModel(
     // The typeface settings reach the theme through one shared holder, so no platform entry point needs to pass them.
     @Suppress("unused")
     private val fontSync =
-        combine(uiPrefs.fontFamily, uiPrefs.fontWeightShift, uiPrefs.fontSizePercent) { family, weight, size ->
-            FontSettings(family, weight, size)
+        combine(
+            uiPrefs.fontFamily,
+            uiPrefs.fontWeightShift,
+            uiPrefs.fontSizePercent,
+            uiPrefs.fontEmphasizedFamily,
+            uiPrefs.fontEmphasizedWeightShift,
+        ) { family, weight, size, strongFamily, strongWeight ->
+            Logger.i {
+                "Czcionki: zwykłe waga $weight, wyróżnione waga $strongWeight, " +
+                    "osobna czcionka wyróżnionych: ${strongFamily.isNotBlank()}, rozmiar $size"
+            }
+            FontSettings(family, weight, size, strongFamily, strongWeight)
         }
             .onEach { AppFontSettings.state.value = it }
             .launchIn(viewModelScope)

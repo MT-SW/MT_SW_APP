@@ -36,6 +36,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.ui.icon.Bold
+import org.meshtastic.core.ui.icon.Abc
+import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.resources.font_same_as_text
+import org.meshtastic.core.resources.font_emphasized_weight
+import org.meshtastic.core.resources.font_emphasized_info
+import org.meshtastic.core.resources.font_emphasized_family
+import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.font_default
 import org.meshtastic.core.resources.font_family
@@ -72,13 +80,19 @@ private fun fontWeightLabel(shift: Int): String =
 
 /** Searchable list of every font installed on this device; each name is shown in its own font. */
 @Composable
-private fun FontFamilyDialog(current: String, onPick: (String) -> Unit, onDismiss: () -> Unit) {
+private fun FontFamilyDialog(
+    title: StringResource,
+    defaultLabel: StringResource,
+    current: String,
+    onPick: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
     val all = remember { systemFontNames() }
     var query by remember { mutableStateOf("") }
     val shown = remember(query, all) { all.filter { it.contains(query.trim(), ignoreCase = true) } }
-    val defaultName = stringResource(Res.string.font_default)
+    val defaultName = stringResource(defaultLabel)
     MeshtasticDialog(
-        title = stringResource(Res.string.font_family),
+        title = stringResource(title),
         onDismiss = onDismiss,
         text = {
             Column {
@@ -120,11 +134,17 @@ private fun FontFamilyDialog(current: String, onPick: (String) -> Unit, onDismis
 
 /** Slider that changes the weight of all text live, with a sample line that shows the result. */
 @Composable
-private fun FontWeightDialog(current: Int, onChange: (Int) -> Unit, onDismiss: () -> Unit) {
+private fun FontWeightDialog(
+    title: StringResource,
+    emphasized: Boolean,
+    current: Int,
+    onChange: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
     var value by remember { mutableIntStateOf(current) }
     val steps = (FONT_WEIGHT_MAX - FONT_WEIGHT_MIN) / FONT_WEIGHT_STEP - 1
     MeshtasticDialog(
-        title = stringResource(Res.string.font_weight),
+        title = stringResource(title),
         onDismiss = onDismiss,
         text = {
             Column(Modifier.verticalScrollWithBar(rememberScrollState())) {
@@ -140,7 +160,12 @@ private fun FontWeightDialog(current: Int, onChange: (Int) -> Unit, onDismiss: (
                 )
                 Text(
                     stringResource(Res.string.font_preview),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style =
+                    if (emphasized) {
+                        MaterialTheme.typography.bodyLargeEmphasized
+                    } else {
+                        MaterialTheme.typography.bodyLarge
+                    },
                 )
             }
         },
@@ -173,9 +198,11 @@ private enum class FontDialogKind {
     Family,
     Weight,
     Size,
+    EmphasizedFamily,
+    EmphasizedWeight,
 }
 
-/** Three rows (font, weight, text size) with their pickers; they apply to the whole app on every platform. */
+/** Rows for the font, weight and text size, and for the emphasized texts, with their pickers; they apply to the whole app on every platform. */
 @Composable
 fun FontSettingsItems(
     family: String,
@@ -184,6 +211,10 @@ fun FontSettingsItems(
     onFamily: (String) -> Unit,
     onWeight: (Int) -> Unit,
     onSize: (Int) -> Unit,
+    emphasizedFamily: String,
+    emphasizedWeight: Int,
+    onEmphasizedFamily: (String) -> Unit,
+    onEmphasizedWeight: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var open by remember { mutableStateOf(FontDialogKind.None) }
@@ -191,8 +222,29 @@ fun FontSettingsItems(
 
     Column(modifier) {
         when (open) {
-            FontDialogKind.Family -> FontFamilyDialog(family, onFamily, close)
-            FontDialogKind.Weight -> FontWeightDialog(weight, onWeight, close)
+            FontDialogKind.Family ->
+                FontFamilyDialog(Res.string.font_family, Res.string.font_default, family, onFamily, close)
+
+            FontDialogKind.Weight -> FontWeightDialog(Res.string.font_weight, false, weight, onWeight, close)
+
+            FontDialogKind.EmphasizedFamily ->
+                FontFamilyDialog(
+                    Res.string.font_emphasized_family,
+                    Res.string.font_same_as_text,
+                    emphasizedFamily,
+                    onEmphasizedFamily,
+                    close,
+                )
+
+            FontDialogKind.EmphasizedWeight ->
+                FontWeightDialog(
+                    Res.string.font_emphasized_weight,
+                    true,
+                    emphasizedWeight,
+                    onEmphasizedWeight,
+                    close,
+                )
+
             FontDialogKind.Size -> FontSizeDialog(size, onSize, close)
             FontDialogKind.None -> Unit
         }
@@ -216,6 +268,23 @@ fun FontSettingsItems(
             leadingIcon = MeshtasticIcons.FormatPaint,
         ) {
             open = FontDialogKind.Size
+        }
+        ListItem(
+            text = stringResource(Res.string.font_emphasized_family),
+            supportingText = emphasizedFamily.ifEmpty { stringResource(Res.string.font_same_as_text) },
+            leadingIcon = MeshtasticIcons.Abc,
+            trailingContent = {
+                InfoButton(Res.string.font_emphasized_family, Res.string.font_emphasized_info)
+            },
+        ) {
+            open = FontDialogKind.EmphasizedFamily
+        }
+        ListItem(
+            text = stringResource(Res.string.font_emphasized_weight),
+            supportingText = fontWeightLabel(emphasizedWeight),
+            leadingIcon = MeshtasticIcons.Bold,
+        ) {
+            open = FontDialogKind.EmphasizedWeight
         }
     }
 }

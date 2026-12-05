@@ -155,6 +155,20 @@ class UiPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDisp
         scope.launch { dataStore.edit { it[KEY_FONT_WEIGHT_SHIFT] = value } }
     }
 
+    override val fontEmphasizedFamily: StateFlow<String> =
+        dataStore.data.map { it[KEY_FONT_EMPHASIZED_FAMILY] ?: "" }.stateIn(scope, SharingStarted.Eagerly, "")
+
+    override fun setFontEmphasizedFamily(value: String) {
+        scope.launch { dataStore.edit { it[KEY_FONT_EMPHASIZED_FAMILY] = value } }
+    }
+
+    override val fontEmphasizedWeightShift: StateFlow<Int> =
+        dataStore.data.map { it[KEY_FONT_EMPHASIZED_WEIGHT_SHIFT] ?: 0 }.stateIn(scope, SharingStarted.Eagerly, 0)
+
+    override fun setFontEmphasizedWeightShift(value: Int) {
+        scope.launch { dataStore.edit { it[KEY_FONT_EMPHASIZED_WEIGHT_SHIFT] = value } }
+    }
+
     override val fontSizePercent: StateFlow<Int> =
         dataStore.data.map { it[KEY_FONT_SIZE_PERCENT] ?: 0 }.stateIn(scope, SharingStarted.Eagerly, 0)
 
@@ -988,6 +1002,8 @@ class UiPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDisp
         val KEY_UI_SCALE = intPrefsKey("ui-scale")
         val KEY_FONT_FAMILY = stringPrefsKey("font-family-name")
         val KEY_FONT_WEIGHT_SHIFT = intPrefsKey("font-weight-shift")
+        val KEY_FONT_EMPHASIZED_FAMILY = stringPrefsKey("font-emphasized-family-name")
+        val KEY_FONT_EMPHASIZED_WEIGHT_SHIFT = intPrefsKey("font-emphasized-weight-shift")
         val KEY_FONT_SIZE_PERCENT = intPrefsKey("font-size-percent")
         val KEY_APP_ICON_STYLE = stringPrefsKey("app-icon-style")
         val KEY_HEALTH_HERO_LOCKED = booleanPrefsKey("health-hero-locked")

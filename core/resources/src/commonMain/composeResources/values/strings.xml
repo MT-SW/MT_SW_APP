@@ -2012,8 +2012,12 @@
     <string name="folders_title">Folders for data and pictures</string>
     <!-- FONT -->
     <string name="font_default">As designed</string>
+    <string name="font_emphasized_family">Font of emphasized text</string>
+    <string name="font_emphasized_info">Emphasized text is mostly titles and headings. Here it can have its own font and weight. The weight is counted from the plain text: as designed means equally heavy.</string>
+    <string name="font_emphasized_weight">Weight of emphasized text</string>
     <string name="font_family">Font</string>
     <string name="font_preview">Sample text: The quick brown fox, Zażółć gęślą jaźń 0123</string>
+    <string name="font_same_as_text">Same as the other text</string>
     <string name="font_search">Search fonts</string>
     <string name="font_size">Text size</string>
     <string name="font_weight">Font weight</string>

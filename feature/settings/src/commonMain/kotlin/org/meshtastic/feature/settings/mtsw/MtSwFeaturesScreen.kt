@@ -678,6 +678,8 @@ fun ElementLookScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit, 
     val fontFamily by settingsViewModel.fontFamily.collectAsStateWithLifecycle()
     val fontWeight by settingsViewModel.fontWeightShift.collectAsStateWithLifecycle()
     val fontSize by settingsViewModel.fontSizePercent.collectAsStateWithLifecycle()
+    val strongFamily by settingsViewModel.fontEmphasizedFamily.collectAsStateWithLifecycle()
+    val strongWeight by settingsViewModel.fontEmphasizedWeightShift.collectAsStateWithLifecycle()
     val appIconStyle by settingsViewModel.appIconStyle.collectAsStateWithLifecycle()
     var showUiScalePicker by remember { mutableStateOf(false) }
     var showThemePicker by remember { mutableStateOf(false) }
@@ -744,6 +746,10 @@ fun ElementLookScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit, 
                     onFamily = { settingsViewModel.setFontFamily(it) },
                     onWeight = { settingsViewModel.setFontWeightShift(it) },
                     onSize = { settingsViewModel.setFontSizePercent(it) },
+                    emphasizedFamily = strongFamily,
+                    emphasizedWeight = strongWeight,
+                    onEmphasizedFamily = { settingsViewModel.setFontEmphasizedFamily(it) },
+                    onEmphasizedWeight = { settingsViewModel.setFontEmphasizedWeightShift(it) },
                 )
             }
             ExpressiveSection(title = stringResource(Res.string.look_section_layout)) {

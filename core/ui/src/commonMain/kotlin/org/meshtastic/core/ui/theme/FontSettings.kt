@@ -36,8 +36,17 @@ private const val MAX_WEIGHT = 900
 /**
  * [family] name of an installed font, empty for the design's own; [weightShift] see [FONT_WEIGHT_MIN]; [sizePercent] 0
  * follows the phone.
+ *
+ * The emphasized styles (mostly titles) take [emphasizedFamily] (empty means the same as [family]) and the weight of the
+ * matching plain style moved by [emphasizedWeightShift]; 0 makes them as heavy as the plain text.
  */
-data class FontSettings(val family: String = "", val weightShift: Int = 0, val sizePercent: Int = 0)
+data class FontSettings(
+    val family: String = "",
+    val weightShift: Int = 0,
+    val sizePercent: Int = 0,
+    val emphasizedFamily: String = "",
+    val emphasizedWeightShift: Int = 0,
+)
 
 /** The current typeface settings of the app; kept in step with the saved settings by the main view model. */
 object AppFontSettings {
@@ -56,12 +65,25 @@ private fun TextStyle.withFont(settings: FontSettings, cache: MutableMap<Int, Fo
     return copy(fontFamily = family, fontWeight = FontWeight(weight))
 }
 
-/** The whole typescale with the chosen installed font and weight shift; unchanged for the default settings. */
+/** An emphasized style: its weight is counted from the [plain] style, so the two sliders work from the same start. */
+private fun TextStyle.emphasized(
+    plain: TextStyle,
+    settings: FontSettings,
+    cache: MutableMap<Int, FontFamily?>,
+): TextStyle = copy(fontWeight = plain.fontWeight).withFont(
+    settings.copy(weightShift = settings.weightShift + settings.emphasizedWeightShift),
+    cache,
+)
+
+/** The whole typescale, plain and emphasized, with the chosen installed fonts and weight shifts. */
 fun Typography.withFontSettings(settings: FontSettings): Typography {
-    if (settings.family.isBlank() && settings.weightShift == 0) return this
     val cache = mutableMapOf<Int, FontFamily?>()
+    val strong = settings.copy(family = settings.emphasizedFamily.ifBlank { settings.family })
+    // A separate cache: the fonts are kept by weight, and the two sets may use different families.
+    val strongCache = mutableMapOf<Int, FontFamily?>()
 
     fun TextStyle.f() = withFont(settings, cache)
+    fun TextStyle.e(plain: TextStyle) = emphasized(plain, strong, strongCache)
     return copy(
         displayLarge = displayLarge.f(),
         displayMedium = displayMedium.f(),
@@ -78,5 +100,20 @@ fun Typography.withFontSettings(settings: FontSettings): Typography {
         labelLarge = labelLarge.f(),
         labelMedium = labelMedium.f(),
         labelSmall = labelSmall.f(),
+        displayLargeEmphasized = displayLargeEmphasized.e(displayLarge),
+        displayMediumEmphasized = displayMediumEmphasized.e(displayMedium),
+        displaySmallEmphasized = displaySmallEmphasized.e(displaySmall),
+        headlineLargeEmphasized = headlineLargeEmphasized.e(headlineLarge),
+        headlineMediumEmphasized = headlineMediumEmphasized.e(headlineMedium),
+        headlineSmallEmphasized = headlineSmallEmphasized.e(headlineSmall),
+        titleLargeEmphasized = titleLargeEmphasized.e(titleLarge),
+        titleMediumEmphasized = titleMediumEmphasized.e(titleMedium),
+        titleSmallEmphasized = titleSmallEmphasized.e(titleSmall),
+        bodyLargeEmphasized = bodyLargeEmphasized.e(bodyLarge),
+        bodyMediumEmphasized = bodyMediumEmphasized.e(bodyMedium),
+        bodySmallEmphasized = bodySmallEmphasized.e(bodySmall),
+        labelLargeEmphasized = labelLargeEmphasized.e(labelLarge),
+        labelMediumEmphasized = labelMediumEmphasized.e(labelMedium),
+        labelSmallEmphasized = labelSmallEmphasized.e(labelSmall),
     )
 }

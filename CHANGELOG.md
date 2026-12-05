@@ -24,6 +24,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Nowe funkcje
 
+* **Czcionka wyróżnionych tekstów (wszystkie wersje).** Tytuły i nagłówki mają osobny wybór czcionki i suwak grubości. Nasze ustawienia czcionki obejmują teraz także je (po migracji je omijały, a tekst zrobił się grubszy). Domyślnie są tak samo grube jak zwykły tekst, inaczej niż w oryginale.
 * **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania, czas na restart, pauzę przed danymi i małe paczki (oba sposoby aktualizacji, Legacy i Secure DFU). Jest ostrzeżenie o słabym zasięgu, a po niepowodzeniu przycisk włączający małe paczki. Zestawy Szybka / Zwykła / Daleki zasięg, pomiar sygnału w trybie aktualizacji, samoczynne zwalnianie po nieudanych próbach i podsumowanie po aktualizacji. Niesprawdzone na urządzeniu. Na Androidzie i iPhonie/iPadzie można też wybrać aktualizację biblioteką Nordic (BSD-3-Clause). Na ekranie widać wybór zestawu (i metody), a pozostałe ustawienia są pod zębatką. Można też dodać pauzę po rozpoczęciu (Legacy DFU) i włączyć czekanie, aż urządzenie się pojawi; obie rzeczy są domyślnie wyłączone.
 * Wygląd ekranów aktualizacji firmware: wszystkie karty w naszym stylu, bez przyciętych cieni i dziwnych obwódek.
 * Przy wyborze pliku lokalnego dla nRF52 aplikacja podpowiada, jaki plik wybrać (Bluetooth: OTA .zip, USB: .uf2), a żółte „i” opisuje oba rodzaje.
@@ -1069,6 +1070,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### New features
 
+* **Font of emphasized text (all versions).** Titles and headings have their own font choice and weight slider. Our font settings now reach them too (after the migration they were skipped and the text got heavier). By default they are as heavy as plain text, unlike the original.
 * **nRF52 firmware update settings (all versions).** The Bluetooth update screen offers attempts, confirmations, pause, search time, restart time, pause before data and small packets (both update methods, Legacy and Secure DFU). A weak-range warning, and after a failure a button that turns small packets on. Fast / Normal / Long range presets, a signal measurement in update mode, self-slowing after failed attempts and a summary afterwards. Not yet tried on a device. On Android and iPhone/iPad you can also choose to update with the Nordic library (BSD-3-Clause). The screen shows the preset (and method) choice; the other settings are behind the gear. You can also add a pause after start (Legacy DFU) and wait for the device to show up; both are off by default.
 * Firmware update screens: every card in the app's own look, with no clipped shadows or odd outlines.
 * When picking a local file for nRF52, the app says which file to choose (Bluetooth: OTA .zip, USB: .uf2), and a yellow "i" describes both types.

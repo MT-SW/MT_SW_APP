@@ -158,6 +158,16 @@ interface UiPrefs {
 
     fun setFontWeightShift(value: Int)
 
+    /** Font of the emphasized texts (mostly titles); empty means the same as [fontFamily]. */
+    val fontEmphasizedFamily: StateFlow<String>
+
+    fun setFontEmphasizedFamily(value: String)
+
+    /** Weight of the emphasized texts relative to the plain ones, in steps of 50; 0 makes them equal. */
+    val fontEmphasizedWeightShift: StateFlow<Int>
+
+    fun setFontEmphasizedWeightShift(value: Int)
+
     /** Size of the text only (not the elements) in percent; 0 follows the phone. */
     val fontSizePercent: StateFlow<Int>
 

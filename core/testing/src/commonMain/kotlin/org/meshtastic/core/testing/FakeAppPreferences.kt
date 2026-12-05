@@ -147,6 +147,18 @@ class FakeUiPrefs : UiPrefs {
         fontFamily.value = value
     }
 
+    override val fontEmphasizedFamily = MutableStateFlow("")
+
+    override fun setFontEmphasizedFamily(value: String) {
+        fontEmphasizedFamily.value = value
+    }
+
+    override val fontEmphasizedWeightShift = MutableStateFlow(0)
+
+    override fun setFontEmphasizedWeightShift(value: Int) {
+        fontEmphasizedWeightShift.value = value
+    }
+
     override val fontWeightShift = MutableStateFlow(0)
 
     override fun setFontWeightShift(value: Int) {

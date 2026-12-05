@@ -1961,8 +1961,12 @@ folder_usage
 folders_title
 ### FONT ###
 font_default
+font_emphasized_family
+font_emphasized_info
+font_emphasized_weight
 font_family
 font_preview
+font_same_as_text
 font_search
 font_size
 font_weight

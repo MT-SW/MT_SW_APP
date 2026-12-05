@@ -5086,4 +5086,8 @@
     <string name="device_backup_none">Nie ma jeszcze kopii tego urządzenia</string>
     <string name="device_backup_confirm">Wgrać zapisane nazwy, ustawienia, kanały i klucze do podłączonego urządzenia? Może się ono uruchomić ponownie.</string>
     <string name="device_backup_info">Przed aktualizacją firmware aplikacja zapisuje ustawienia podłączonego urządzenia: nazwy, konfigurację, moduły, kanały i klucze. Sama aktualizacja działa tak jak dotąd.\n\nW aplikacji zostają 3 ostatnie kopie każdego urządzenia. Zawierają klucz prywatny. Odinstalowanie aplikacji je usuwa.\n\nPrzywracaj samo: gdy po aktualizacji urządzenie wróci z ustawieniami domyślnymi (bez regionu), aplikacja wgra ostatnią kopię. Czeka na to 15 minut. Domyślnie wyłączone i nigdy nie działa, gdy wybierzesz wyczyszczenie urządzenia.\n\nTo nie jest kopia całej pamięci: nie obejmuje firmware ani danych zebranych przez urządzenie.</string>
+    <string name="font_emphasized_family">Czcionka wyróżnionych tekstów</string>
+    <string name="font_emphasized_weight">Pogrubienie wyróżnionych tekstów</string>
+    <string name="font_same_as_text">Taka sama jak reszta</string>
+    <string name="font_emphasized_info">Wyróżnione teksty to głównie tytuły i nagłówki. Tutaj mogą mieć własną czcionkę i grubość. Grubość liczy się od zwykłego tekstu: „Domyślne” oznacza tak samo gruby.</string>
 </resources>
