@@ -51,6 +51,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.domain.usecase.session.EnsureRemoteAdminSessionUseCase
 import org.meshtastic.core.domain.usecase.session.EnsureSessionResult
 import org.meshtastic.core.domain.usecase.session.ObserveRemoteAdminSessionStatusUseCase
+import org.meshtastic.core.model.isInPolishWideBand
 import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.Node
@@ -515,6 +516,7 @@ class NodeDetailViewModel(
         val lora = localConfig.value.lora ?: return
         val regionInfo = RegionInfo.fromRegionCode(lora.region)
         if (lora.effectiveBandwidthKHz(regionInfo) <= NARROW_BAND_WARNING_THRESHOLD_KHZ) return
+        if (!lora.isInPolishWideBand()) return
 
         safeLaunch(tag = "checkNarrowBandWarning") {
             val node = getNodeDetailsUseCase(destNum).first().node

@@ -57,6 +57,7 @@ import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.model.isInPolishWideBand
 import org.meshtastic.core.model.EventFirmwareEdition
 import org.meshtastic.core.model.MeshActivity
 import org.meshtastic.core.model.MyNodeInfo
@@ -628,7 +629,7 @@ class UIViewModel(
         val lora = localConfig.value.lora ?: return
         val regionInfo = RegionInfo.fromRegionCode(lora.region)
         if (lora.effectiveBandwidthKHz(regionInfo) <= NARROW_BAND_WARNING_THRESHOLD_KHZ) return
-        if (regionInfo != RegionInfo.EU_868 && regionInfo != RegionInfo.EU_N_868) return
+        if (!lora.isInPolishWideBand()) return
 
         val isPolishLanguage = Locale.current.language == "pl"
         val isInPoland =
@@ -679,6 +680,10 @@ class UIViewModel(
         val lora = localConfig.value.lora ?: return@withLock
         val regionInfo = RegionInfo.fromRegionCode(lora.region)
         if (lora.effectiveBandwidthKHz(regionInfo) <= NARROW_BAND_WARNING_THRESHOLD_KHZ) return@withLock
+        if (!lora.isInPolishWideBand()) {
+            Logger.d { "Channel notice skipped: radio outside the 869.4-869.65 MHz band" }
+            return@withLock
+        }
 
         val location = locationService.getCurrentLocation() ?: return@withLock
         val isInside = SwietokrzyskieRegion.polygon.contains(location.latitude, location.longitude)

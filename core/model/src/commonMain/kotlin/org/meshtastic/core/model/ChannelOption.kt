@@ -44,6 +44,19 @@ private const val VERY_LONG_SLOW_BANDWIDTH_KHZ = 62.5
 
 private const val KHZ_PER_MHZ = 1000f
 
+private const val PL_WIDE_BAND_LOW_MHZ = 869.4f
+private const val PL_WIDE_BAND_HIGH_MHZ = 869.65f
+
+/**
+ * Whether the radio works in the 869.4-869.65 MHz band: an EU 868 region and no own frequency outside it. The channel
+ * notices apply only there, never on other bands such as 2.4 GHz.
+ */
+fun LoRaConfig.isInPolishWideBand(): Boolean {
+    val regionInfo = RegionInfo.fromRegionCode(region)
+    val euRegion = regionInfo == RegionInfo.EU_868 || regionInfo == RegionInfo.EU_N_868
+    return euRegion && (override_frequency == 0f || override_frequency in PL_WIDE_BAND_LOW_MHZ..PL_WIDE_BAND_HIGH_MHZ)
+}
+
 /**
  * Effective RF channel bandwidth in kHz for this LoRa configuration, honoring [LoRaConfig.use_preset] vs a custom
  * [LoRaConfig.bandwidth] value and the region's wide-LoRa scaling factor.

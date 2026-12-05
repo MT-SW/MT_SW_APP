@@ -50,6 +50,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Powiadomienia o kanale nie pojawiają się już poza pasmem 868 MHz (np. na 2,4 GHz).
 * **Długie wiadomości (wszystkie wersje).** Cytat w odpowiedzi pokazuje początek całej wiadomości, bez znaczników części.
 * **Mapa (wszystkie wersje).** Po otwarciu węzły są wyśrodkowane na szerokość.
 * **Aktualizacja firmware (wszystkie wersje).** Połączenie w tle nie łączy się już z urządzeniem, które jest właśnie aktualizowane.
@@ -1096,6 +1097,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* Channel notices no longer appear outside the 868 MHz band (for example on 2.4 GHz).
 * **Long messages (all versions).** A reply quotes the beginning of the whole message, without part markers.
 * **Map (all versions).** On opening, the nodes are centred across the width.
 * **Firmware update (all versions).** The background connection no longer connects to the device that is being updated.
