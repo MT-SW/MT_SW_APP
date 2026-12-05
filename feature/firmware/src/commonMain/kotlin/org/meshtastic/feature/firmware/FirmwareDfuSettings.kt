@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Card
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -92,6 +91,7 @@ import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.firmware_dfu_use_nordic
 import org.meshtastic.core.resources.firmware_dfu_wait
 import org.meshtastic.core.resources.firmware_dfu_weak_signal
+import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow

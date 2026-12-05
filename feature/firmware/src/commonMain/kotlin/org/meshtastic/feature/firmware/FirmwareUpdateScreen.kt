@@ -18,7 +18,6 @@
 
 package org.meshtastic.feature.firmware
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -177,7 +176,6 @@ import org.meshtastic.core.resources.skip
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
-import org.meshtastic.core.ui.component.ElevatedCard
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -429,8 +427,7 @@ private fun FirmwareUpdateScaffold(
                 .fillMaxSize()
                 .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
                 .padding(horizontal = 24.dp)
-                .floatingBarEndPadding()
-                .animateContentSize(),
+                .floatingBarEndPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (deviceHardware != null) {
@@ -443,7 +440,8 @@ private fun FirmwareUpdateScaffold(
                             state is FirmwareUpdateState.Checking
                         ) &&
                         (state as? FirmwareUpdateState.Ready)?.isRecovery != true
-                AnimatedVisibility(visible = showReleaseSelector) {
+                // A plain condition: an animated one clips the shadow at its edges.
+                if (showReleaseSelector) {
                     Column {
                         ReleaseTypeSelector(selectedReleaseType, showNightly, actions.onReleaseTypeSelect)
                         Spacer(Modifier.height(16.dp))
@@ -1110,10 +1108,7 @@ private fun DeviceHardwareImage(deviceHardware: DeviceHardware, modifier: Modifi
 
 @Composable
 private fun ReleaseNotesCard(releaseNotes: String) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
-        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
-    ) {
+    Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = stringResource(Res.string.firmware_update_release_notes),
@@ -1135,7 +1130,7 @@ internal fun DeviceInfoCard(
 ) {
     val target = deviceHardware.hwModelSlug.ifEmpty { deviceHardware.platformioTarget }
 
-    ElevatedCard(modifier = Modifier.fillMaxWidth().animateContentSize()) {
+    Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -1246,7 +1241,7 @@ internal fun BootloaderUpgradeCard(
         )
     }
 
-    Card(modifier = Modifier.fillMaxWidth().animateContentSize()) {
+    Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             TextButton(onClick = { showUpgradeConfirmation = true }) {
                 Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
@@ -1352,9 +1347,9 @@ private fun usbMaintenanceRefusalText(refusal: UsbMaintenanceRefusal): String =
 private fun BootloaderWarningCard(deviceHardware: DeviceHardware, onDismissForDevice: () -> Unit) {
     val openUrl = rememberOpenUrl()
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
-        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
