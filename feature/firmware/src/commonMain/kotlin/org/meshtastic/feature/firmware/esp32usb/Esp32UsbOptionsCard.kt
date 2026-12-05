@@ -47,6 +47,8 @@ import org.meshtastic.core.resources.firmware_esp_usb_advanced
 import org.meshtastic.core.resources.firmware_esp_usb_advanced_active
 import org.meshtastic.core.resources.firmware_esp_usb_app_only
 import org.meshtastic.core.resources.firmware_esp_usb_app_only_hint
+import org.meshtastic.core.resources.firmware_esp_usb_compress
+import org.meshtastic.core.resources.firmware_esp_usb_compress_hint
 import org.meshtastic.core.resources.firmware_esp_usb_erase
 import org.meshtastic.core.resources.firmware_esp_usb_erase_hint
 import org.meshtastic.core.resources.firmware_esp_usb_fast
@@ -68,6 +70,7 @@ import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.Pressure
 import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Warning
@@ -83,7 +86,7 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
     var window by remember { mutableStateOf(false) }
     fun set(value: Esp32UsbOptions) {
         val advanced =
-            value.address.isNotBlank() || value.eraseAll || value.fastBaud || value.extras.isNotEmpty()
+            value.address.isNotBlank() || value.eraseAll || value.fastBaud || !value.compress || value.extras.isNotEmpty()
         Logger.i { "ESP32 USB options: merged=${value.allowMerged} advanced=$advanced" }
         Esp32UsbOptions.current.value = value.copy(advanced = advanced)
     }
@@ -161,6 +164,14 @@ private fun AdvancedSettings(options: Esp32UsbOptions, onChange: (Esp32UsbOption
                 enabled = true,
                 onCheckedChange = { onChange(options.copy(fastBaud = it)) },
                 icon = MeshtasticIcons.Speed,
+            )
+            SwitchPreference(
+                title = stringResource(Res.string.firmware_esp_usb_compress),
+                summary = stringResource(Res.string.firmware_esp_usb_compress_hint),
+                checked = options.compress,
+                enabled = true,
+                onCheckedChange = { onChange(options.copy(compress = it)) },
+                icon = MeshtasticIcons.Pressure,
             )
         }
         Hint(Res.string.firmware_esp_usb_address_hint)

@@ -196,8 +196,15 @@ class Esp32UsbUpdateHandler(
             val total = writes.sumOf { it.second.size }
             var done = 0
             for ((at, bytes) in writes) {
-                loader.write(at, bytes, FirmwareHashUtil.calculateMd5Hex(bytes)) {
+                val md5 = FirmwareHashUtil.calculateMd5Hex(bytes)
+                val progress: (Float) -> Unit = {
                     onEvent(UpdateEvent.Progress((done + it * bytes.size) / total, total))
+                }
+                val packed = if (options.compress) fileHandler.deflate(bytes) else null
+                if (packed != null) {
+                    loader.writeCompressed(at, bytes, packed, md5, progress)
+                } else {
+                    loader.write(at, bytes, md5, progress)
                 }
                 done += bytes.size
             }

@@ -1751,6 +1751,8 @@ firmware_esp_usb_app_only_hint
 firmware_esp_usb_bad_address
 firmware_esp_usb_bad_extra
 firmware_esp_usb_chip_mismatch
+firmware_esp_usb_compress
+firmware_esp_usb_compress_hint
 firmware_esp_usb_erase
 firmware_esp_usb_erase_hint
 firmware_esp_usb_erase_refused

@@ -115,6 +115,9 @@ interface FirmwareFileHandler {
     suspend fun writeBytes(bytes: ByteArray, destinationUri: CommonUri): Unit = error("not supported here")
 
     /** Keeps [bytes] as [name] in the app's own backup folder and returns where it landed. */
+    /** zlib stream of [bytes] for a compressed flash write; null where it is not available. */
+    suspend fun deflate(bytes: ByteArray): ByteArray? = null
+
     suspend fun storeBackup(name: String, bytes: ByteArray): String = error("not supported here")
 
     // ── Zip / extraction ─────────────────────────────────────────────────

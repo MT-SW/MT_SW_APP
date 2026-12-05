@@ -26,13 +26,16 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
 import io.ktor.client.HttpClient
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+import java.util.zip.Deflater
+import java.util.zip.DeflaterOutputStream
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.common.util.safeCatching
-import java.io.File
-import java.io.IOException
-import java.io.InputStream
 
 /** SAF provider for physical volumes; the only one a UF2 bootloader drive can appear under. */
 private const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"
@@ -218,6 +221,12 @@ class AndroidFirmwareFileHandler(private val context: Context, client: HttpClien
             context.contentResolver.openOutputStream(destinationUri.toAndroidUri())
                 ?: throw IOException("Cannot open content URI for writing")
         output.use { it.write(bytes) }
+    }
+
+    override suspend fun deflate(bytes: ByteArray): ByteArray = withContext(ioDispatcher) {
+        val out = ByteArrayOutputStream()
+        DeflaterOutputStream(out, Deflater(Deflater.BEST_COMPRESSION)).use { it.write(bytes) }
+        out.toByteArray()
     }
 
     override suspend fun storeBackup(name: String, bytes: ByteArray): String = withContext(ioDispatcher) {

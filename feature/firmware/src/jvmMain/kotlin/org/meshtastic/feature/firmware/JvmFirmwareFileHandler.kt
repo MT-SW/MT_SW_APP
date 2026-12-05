@@ -21,17 +21,20 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
 import io.ktor.client.HttpClient
-import kotlinx.coroutines.withContext
-import org.meshtastic.core.common.AppDataRoot
-import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.common.util.ioDispatcher
-import org.meshtastic.core.common.util.safeCatching
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.net.URI
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.util.zip.Deflater
+import java.util.zip.DeflaterOutputStream
+import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.AppDataRoot
+import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.common.util.ioDispatcher
+import org.meshtastic.core.common.util.safeCatching
 
 @Suppress("TooManyFunctions")
 @SingleIn(AppScope::class)
@@ -89,6 +92,12 @@ class JvmFirmwareFileHandler(client: HttpClient) :
     override suspend fun writeBytes(bytes: ByteArray, destinationUri: CommonUri): Unit = withContext(ioDispatcher) {
         val file = destinationUri.toLocalFileOrNull() ?: throw IOException("Cannot open destination URI")
         file.writeBytes(bytes)
+    }
+
+    override suspend fun deflate(bytes: ByteArray): ByteArray = withContext(ioDispatcher) {
+        val out = ByteArrayOutputStream()
+        DeflaterOutputStream(out, Deflater(Deflater.BEST_COMPRESSION)).use { it.write(bytes) }
+        out.toByteArray()
     }
 
     override suspend fun storeBackup(name: String, bytes: ByteArray): String = withContext(ioDispatcher) {

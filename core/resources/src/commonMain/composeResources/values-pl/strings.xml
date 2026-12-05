@@ -5063,4 +5063,6 @@
     <string name="firmware_esp_tools_auto_backup_hint">Przed każdym wgraniem zapisuje ustawienia w folderze MT_SW/kopie.</string>
     <string name="firmware_dfu_start_delay">Pauza po rozpoczęciu, Legacy DFU (milisekundy)</string>
     <string name="firmware_dfu_wait">Czekaj, aż urządzenie się pojawi</string>
+    <string name="firmware_esp_usb_compress">Kompresja przy wgrywaniu</string>
+    <string name="firmware_esp_usb_compress_hint">Plik jest wysyłany spakowany, więc wgrywanie trwa krócej. Domyślnie włączone.</string>
 </resources>

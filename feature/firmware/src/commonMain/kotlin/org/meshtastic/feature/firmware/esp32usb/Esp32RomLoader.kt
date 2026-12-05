@@ -41,6 +41,9 @@ private const val CMD_FLASH_BEGIN = 0x02
 private const val CMD_MEM_BEGIN = 0x05
 private const val CMD_MEM_END = 0x06
 private const val CMD_MEM_DATA = 0x07
+private const val CMD_FLASH_DEFL_BEGIN = 0x10
+private const val CMD_FLASH_DEFL_DATA = 0x11
+private const val BLOCK_WRITE_TIMEOUT_MS = 30_000L
 private const val CMD_READ_FLASH = 0xD2
 private const val RAM_BLOCK = 0x1800
 private const val FLASH_SECTOR_SIZE = 0x1000L
@@ -243,6 +246,34 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
             val actual = reply.data.take(MD5_HEX_LENGTH).toByteArray().decodeToString()
             if (!actual.equals(expectedMd5, ignoreCase = true)) throw Esp32LoaderException("MD5 mismatch")
         }
+    }
+
+    /** Like [write], sending [packed], the zlib stream of [image]; the device unpacks it. */
+    suspend fun writeCompressed(
+        address: Long,
+        image: ByteArray,
+        packed: ByteArray,
+        expectedMd5: String,
+        onProgress: (Float) -> Unit,
+    ) {
+        val blocks = (packed.size + BLOCK_SIZE - 1) / BLOCK_SIZE
+        Logger.i { "ESP32 USB: compressed write address=$address size=${image.size} packed=${packed.size}" }
+        // The ROM wants the unpacked size rounded up to whole blocks, the stub the exact one.
+        val rounded = (image.size + BLOCK_SIZE - 1) / BLOCK_SIZE * BLOCK_SIZE
+        val size = if (statusSize == STUB_STATUS_SIZE) image.size else rounded
+        var begin = le32(size.toLong(), blocks.toLong(), BLOCK_SIZE.toLong(), address)
+        if (chipId != 0 && statusSize != STUB_STATUS_SIZE) begin += le32(0)
+        command(CMD_FLASH_DEFL_BEGIN, begin, timeoutMs = ERASE_TIMEOUT_MS)
+        for (index in 0 until blocks) {
+            val block = packed.copyOfRange(index * BLOCK_SIZE, minOf((index + 1) * BLOCK_SIZE, packed.size))
+            val checksum = block.fold(CHECKSUM_SEED) { acc, b -> acc xor (b.toInt() and 0xFF) }
+            val payload = le32(block.size.toLong(), index.toLong(), 0, 0) + block
+            command(CMD_FLASH_DEFL_DATA, payload, checksum, BLOCK_WRITE_TIMEOUT_MS)
+            onProgress((index + 1f) / blocks)
+        }
+        val reply = command(CMD_FLASH_MD5, le32(address, image.size.toLong(), 0, 0), timeoutMs = ERASE_TIMEOUT_MS)
+        val actual = reply.data.take(MD5_HEX_LENGTH).toByteArray().decodeToString()
+        if (!actual.equals(expectedMd5, ignoreCase = true)) throw Esp32LoaderException("MD5 mismatch")
     }
 
     /** Leaves the bootloader and restarts the application. */
