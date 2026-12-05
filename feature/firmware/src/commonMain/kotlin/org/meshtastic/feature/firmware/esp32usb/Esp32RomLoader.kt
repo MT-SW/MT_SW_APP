@@ -50,6 +50,7 @@ private const val SPI_USR_COMMAND_AND_MISO = (1L shl 31) or (1L shl 28)
 private const val SPI_READ_ID = (7L shl 28) or 0x9FL
 private const val FLASH_ID_BITS = 24L
 private const val SPI_POLLS = 10
+private const val CMD_ERASE_FLASH = 0xD0
 private const val CMD_READ_FLASH = 0xD2
 private const val RAM_BLOCK = 0x1800
 private const val FLASH_SECTOR_SIZE = 0x1000L
@@ -224,6 +225,13 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         val code = ((id shr 16) and 0xFF).toInt()
         Logger.i { "ESP32 USB: flash id=$id" }
         return if (code in 0x12..0x1A) 1L shl code else null
+    }
+
+    /** Erases the whole flash. Only works after [runStub]. */
+    suspend fun eraseFlash() {
+        check(statusSize == STUB_STATUS_SIZE) { "flasher stub is not running" }
+        Logger.i { "ESP32 USB: erasing the whole flash" }
+        command(CMD_ERASE_FLASH, ByteArray(0), timeoutMs = ERASE_TIMEOUT_MS)
     }
 
     /** Reads [size] bytes from [address]. Only works after [runStub]. */

@@ -1822,6 +1822,9 @@
     <string name="firmware_esp_usb_summary">ESP32 on a cable: update, full install and own address (Android, desktop)</string>
     <string name="firmware_esp_usb_title">Update over USB</string>
     <string name="firmware_esp_usb_unknown_file">This is not a recognised ESP32 firmware file. Nothing was written.</string>
+    <string name="firmware_esp_usb_wipe">Erase memory</string>
+    <string name="firmware_esp_usb_wipe_confirm">The whole device memory will be erased: program, settings and keys. The device will not work until you do a full install.</string>
+    <string name="firmware_esp_usb_wiped">Memory erased. Now do a full install.</string>
     <string name="firmware_event_ended_banner">%1$s has ended. Return to standard MT_SW firmware to restore normal features.</string>
     <string name="firmware_event_ended_button">Update firmware</string>
     <string name="firmware_gate_message">This radio's firmware (%1$s) is older than the minimum this app supports (%2$s). Update the firmware to keep using the app. Latest stable firmware version: %3$s</string>

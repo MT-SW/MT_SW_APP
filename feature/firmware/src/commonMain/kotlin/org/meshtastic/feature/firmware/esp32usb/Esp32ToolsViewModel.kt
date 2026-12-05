@@ -23,6 +23,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -60,6 +61,7 @@ data class Esp32ToolsState(
     val backup: Esp32Backup? = null,
     val monitor: String? = null,
     val failed: Boolean = false,
+    val erased: Boolean = false,
 )
 
 /** Chip information, full memory backup and serial monitor for an ESP32 on the cable. */
@@ -107,6 +109,20 @@ class Esp32ToolsViewModel(
             state.value = state.value.copy(progress = it)
         }
         state.value = state.value.copy(backup = Esp32Backup(bytes))
+    }
+
+    /** Erases everything, after saving the settings partitions when automatic backups are on. */
+    fun eraseFlash() = withLoader { loader ->
+        if (uiPrefs.esp32AutoBackup.value) {
+            val stamp = Clock.System.now().epochSeconds
+            for (partition in settingsPartitions(loader.readPartitions())) {
+                val bytes = loader.readFlash(partition.offset, partition.size.toInt()) {}
+                fileHandler.storeBackup(backupName(stamp, partition), bytes)
+            }
+        }
+        loader.eraseFlash()
+        state.value = state.value.copy(erased = true)
+        Logger.i { "ESP32 tools: flash erased" }
     }
 
     fun saveBackup(destination: CommonUri) {
@@ -159,7 +175,7 @@ class Esp32ToolsViewModel(
         val address = radioPrefs.devAddr.value
         job =
             viewModelScope.launch {
-                state.value = state.value.copy(busy = true, failed = false, progress = 0f)
+                state.value = state.value.copy(busy = true, failed = false, erased = false, progress = 0f)
                 var port: Esp32SerialPort? = null
                 try {
                     // The app holds the port while connected to the device.

@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
@@ -59,11 +60,14 @@ import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_merged_warning
 import org.meshtastic.core.resources.firmware_esp_usb_remove_file
 import org.meshtastic.core.resources.firmware_esp_usb_title
+import org.meshtastic.core.resources.firmware_esp_usb_wipe
+import org.meshtastic.core.resources.firmware_esp_usb_wipe_confirm
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.InputFieldShape
+import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
@@ -86,6 +90,8 @@ private const val BAUD_FASTEST = 921_600
 internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
     val options by Esp32UsbOptions.current.collectAsStateWithLifecycle()
     var window by remember { mutableStateOf(false) }
+    var confirmErase by remember { mutableStateOf(false) }
+    val tools = metroViewModel<Esp32ToolsViewModel>()
     fun set(value: Esp32UsbOptions) {
         val advanced =
             value.address.isNotBlank() || value.eraseAll || value.baud > 0 || !value.compress || value.extras.isNotEmpty()
@@ -143,8 +149,30 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
     if (window) {
         InfoWindow(title = stringResource(Res.string.firmware_esp_usb_advanced), onDismiss = { window = false }) {
             AdvancedSettings(options, ::set)
+            OutlinedButton(onClick = { confirmErase = true }) { Text(stringResource(Res.string.firmware_esp_usb_wipe)) }
         }
     }
+    if (confirmErase) {
+        EraseConfirmation(
+            onConfirm = {
+                confirmErase = false
+                window = false
+                tools.eraseFlash()
+            },
+            onDismiss = { confirmErase = false },
+        )
+    }
+}
+
+@Composable
+private fun EraseConfirmation(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    MeshtasticDialog(
+        titleRes = Res.string.firmware_esp_usb_wipe,
+        messageRes = Res.string.firmware_esp_usb_wipe_confirm,
+        confirmTextRes = Res.string.firmware_esp_usb_wipe,
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+    )
 }
 
 @Composable

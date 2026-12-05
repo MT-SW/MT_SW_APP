@@ -1771,6 +1771,9 @@ firmware_esp_usb_remove_file
 firmware_esp_usb_summary
 firmware_esp_usb_title
 firmware_esp_usb_unknown_file
+firmware_esp_usb_wipe
+firmware_esp_usb_wipe_confirm
+firmware_esp_usb_wiped
 firmware_event_ended_banner
 firmware_event_ended_button
 firmware_gate_message
