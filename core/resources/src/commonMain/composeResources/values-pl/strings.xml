@@ -4994,4 +4994,5 @@
     <string name="audio_bitrate_codec2_700b">700 b/s (700B)</string>
     <string name="firmware_update_usb_hint">Aktualizacja przez Bluetooth nie ruszyła. Podłącz urządzenie kablem USB, naciśnij dwa razy przycisk reset i zaktualizuj przez USB.</string>
     <string name="firmware_update_usb_instead">Zaktualizuj przez USB</string>
+    <string name="firmware_update_usb_pick_file">Wybierz plik .uf2 i zaktualizuj przez USB</string>
 </resources>

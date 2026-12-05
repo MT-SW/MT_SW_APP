@@ -138,6 +138,7 @@ import org.meshtastic.core.resources.firmware_update_release_notes
 import org.meshtastic.core.resources.firmware_update_retry
 import org.meshtastic.core.resources.firmware_update_usb_hint
 import org.meshtastic.core.resources.firmware_update_usb_instead
+import org.meshtastic.core.resources.firmware_update_usb_pick_file
 import org.meshtastic.core.resources.firmware_update_save_dfu_file
 import org.meshtastic.core.resources.firmware_update_select_file
 import org.meshtastic.core.resources.firmware_update_slow_bootloader_hint
@@ -242,6 +243,9 @@ fun FirmwareUpdateScreen(onNavigateUp: () -> Unit, viewModel: FirmwareUpdateView
         uri?.let { viewModel.prepareLocalFirmwareFile(it) }
     }
 
+    val usbFileLauncher = rememberOpenFileLauncher { uri: CommonUri? ->
+        uri?.let { viewModel.updateOverUsbFromFile(it) }
+    }
     val saveFileLauncher = rememberSaveFileLauncher { uri -> viewModel.saveDfuFile(uri) }
 
     // USB passes pick the whole volume, not a filename, so the app can read INFO_UF2.TXT and confirm it really is the
@@ -272,6 +276,7 @@ fun FirmwareUpdateScreen(onNavigateUp: () -> Unit, viewModel: FirmwareUpdateView
                 onDismissLocalFile = viewModel::dismissLocalFirmwareFile,
                 onRetry = viewModel::retryAfterError,
                 onUsbInstead = viewModel::updateOverUsbInstead,
+                onUsbPickFile = { usbFileLauncher("*/*") },
                 onRetryVerification = viewModel::retryVerification,
                 onCancel = { showExitConfirmation = true },
                 onPlayChirpyHop = { showChirpyHop = true },
@@ -534,7 +539,8 @@ private fun FirmwareUpdateContent(
                     error = state.error,
                     onRetry = actions.onRetry,
                     usbHint = state.usbHint,
-                    onUsbUpdate = actions.onUsbInstead,
+                    onUsbUpdate = if (state.usbNeedsOwnFile) actions.onUsbPickFile else actions.onUsbInstead,
+                    needsOwnFile = state.usbNeedsOwnFile,
                 )
 
             // A handler reports Success before the app has reconnected; the update is not final until verified.
@@ -1572,7 +1578,13 @@ private fun VerificationFailedState(onRetry: () -> Unit, onIgnore: () -> Unit) {
 }
 
 @Composable
-internal fun ErrorState(error: UiText, onRetry: () -> Unit, usbHint: Boolean = false, onUsbUpdate: () -> Unit = {}) {
+internal fun ErrorState(
+    error: UiText,
+    onRetry: () -> Unit,
+    usbHint: Boolean = false,
+    onUsbUpdate: () -> Unit = {},
+    needsOwnFile: Boolean = false,
+) {
     Icon(
         MeshtasticIcons.Dangerous,
         contentDescription = null,
@@ -1594,7 +1606,9 @@ internal fun ErrorState(error: UiText, onRetry: () -> Unit, usbHint: Boolean = f
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(16.dp))
-        Button(onClick = onUsbUpdate) { Text(stringResource(Res.string.firmware_update_usb_instead)) }
+        val label =
+            if (needsOwnFile) Res.string.firmware_update_usb_pick_file else Res.string.firmware_update_usb_instead
+        Button(onClick = onUsbUpdate) { Text(stringResource(label)) }
     }
     Spacer(Modifier.height(32.dp))
     OutlinedButton(onClick = onRetry) {

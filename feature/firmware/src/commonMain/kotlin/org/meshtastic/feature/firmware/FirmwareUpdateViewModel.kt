@@ -201,6 +201,9 @@ class FirmwareUpdateViewModel(
     private var originalDeviceAddress: String? = null
     private var transferStarted = false
 
+    /** The screen state an own-file update started from, null for a release from the list. */
+    private var ownFileUpdate: FirmwareUpdateState.Ready? = null
+
     /** The firmware version verification waits for, from the release being installed; null for a local file. */
     private var expectedFirmwareVersion: String? = null
 
@@ -636,6 +639,7 @@ class FirmwareUpdateViewModel(
             )
         },
     ) {
+        ownFileUpdate = null
         originalDeviceAddress = radioPrefs.devAddr.value
         expectedFirmwareVersion = release.reportedVersion()
         viewModelScope.launch {
@@ -721,14 +725,14 @@ class FirmwareUpdateViewModel(
      * it again.
      */
     private suspend fun endFailedUpdate(error: FirmwareUpdateState.Error, strandedBefore: Boolean) {
+        val own = ownFileUpdate
         val offerUsb =
             !transferStarted &&
-                selectedReleaseType.value != FirmwareReleaseType.LOCAL &&
-                selectedRelease.value != null &&
-                deviceHardware.value?.isNrf52Arc == true &&
+                (own != null || selectedRelease.value != null) &&
+                (own?.deviceHardware ?: deviceHardware.value)?.isNrf52Arc == true &&
                 originalDeviceAddress?.startsWith(BLE_ADDRESS_PREFIX) == true
         if (offerUsb) Logger.i { "Firmware update: BLE start failed, suggesting USB" }
-        state.value = error.copy(usbHint = offerUsb)
+        state.value = error.copy(usbHint = offerUsb, usbNeedsOwnFile = offerUsb && own != null)
         tempFirmwareFile = cleanupTemporaryFiles(fileHandler, tempFirmwareFile)
         if (!error.nothingWritten || strandedBefore) return
         // Only a record this run wrote is its own to retire; another device's record stays.
@@ -791,6 +795,39 @@ class FirmwareUpdateViewModel(
             }
             tempFirmwareFile = artifact
             state.value = FirmwareUpdateState.AwaitingFileSave(artifact, artifact.fileName ?: "firmware.uf2")
+        }
+    }
+
+    /** The own-file form of [updateOverUsbInstead]: the user picks the `.uf2`, checked like any own file. */
+    fun updateOverUsbFromFile(uri: CommonUri) {
+        val failed = state.value as? FirmwareUpdateState.Error ?: return
+        val own = ownFileUpdate ?: return
+        updateJob?.cancel()
+        updateJob = viewModelScope.launch {
+            val fileName =
+                safeCatching { fileHandler.getDisplayName(uri) }
+                    .onFailure { Logger.w(it) { "Firmware update: could not read the picked file name" } }
+                    .getOrNull()
+                    ?.takeIf { it.isNotBlank() }
+            if (fileName == null) {
+                state.value = failed.copy(error = UiText.Resource(Res.string.firmware_update_filename_unavailable))
+                return@launch
+            }
+            val validation =
+                validateLocalFirmwareFileName(
+                    fileName,
+                    own.deviceHardware,
+                    FirmwareUpdateMethod.Usb,
+                    own.lenientLocalFile,
+                )
+            if (validation is LocalFirmwareFileValidation.Invalid) {
+                Logger.w { "Firmware update: picked USB file refused (${validation.reason})" }
+                // The button stays, so another file can be picked.
+                state.value = failed.copy(error = localFirmwareValidationError(validation.reason, fileName, own))
+                return@launch
+            }
+            Logger.i { "Firmware update: continuing over USB with the user's own file" }
+            state.value = FirmwareUpdateState.AwaitingFileSave(FirmwareArtifact(uri, fileName), fileName)
         }
     }
 
@@ -898,6 +935,7 @@ class FirmwareUpdateViewModel(
                 }
         }
 
+        ownFileUpdate = null
         originalDeviceAddress = radioPrefs.devAddr.value
         expectedFirmwareVersion = release.reportedVersion()
         maintenanceHardware = currentState.deviceHardware
@@ -1438,6 +1476,7 @@ class FirmwareUpdateViewModel(
         originalDeviceAddress = if (currentState.isRecovery) pendingRecovery?.fullAddress else radioPrefs.devAddr.value
         expectedFirmwareVersion = null
         val hardware = currentState.deviceHardware.forOwnFile(fileName)
+        ownFileUpdate = currentState.copy(deviceHardware = hardware)
         val localRelease = FirmwareRelease(id = LOCAL_RELEASE_ID, zipUrl = "", releaseNotes = "")
 
         viewModelScope.launch {
