@@ -32,6 +32,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -57,19 +58,26 @@ import kotlinx.coroutines.flow.stateIn
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.datastore.LocalStatsExtendedDataSource
+import org.meshtastic.core.repository.DfuReport
 import org.meshtastic.core.repository.DfuTuning
 import org.meshtastic.core.repository.FirmwareDfuPrefs
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.firmware_dfu_adaptive
 import org.meshtastic.core.resources.firmware_dfu_attempts
 import org.meshtastic.core.resources.firmware_dfu_data_delay
 import org.meshtastic.core.resources.firmware_dfu_distance_warning
 import org.meshtastic.core.resources.firmware_dfu_enable_small
 import org.meshtastic.core.resources.firmware_dfu_failure_hint
 import org.meshtastic.core.resources.firmware_dfu_info
+import org.meshtastic.core.resources.firmware_dfu_preset_fast
+import org.meshtastic.core.resources.firmware_dfu_preset_long_range
+import org.meshtastic.core.resources.firmware_dfu_preset_normal
 import org.meshtastic.core.resources.firmware_dfu_reboot_time
 import org.meshtastic.core.resources.firmware_dfu_receipt
+import org.meshtastic.core.resources.firmware_dfu_report
 import org.meshtastic.core.resources.firmware_dfu_retry_delay
 import org.meshtastic.core.resources.firmware_dfu_scan_time
+import org.meshtastic.core.resources.firmware_dfu_signal
 import org.meshtastic.core.resources.firmware_dfu_small_packets
 import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.firmware_dfu_weak_signal
@@ -83,12 +91,14 @@ import org.meshtastic.core.ui.icon.PowerSettingsNew
 import org.meshtastic.core.ui.icon.RestartAlt
 import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.icon.Speed
+import org.meshtastic.core.ui.icon.Tune
 
 private const val INFO_YELLOW = 0xFFFFC107
 
 /** Below this Bluetooth signal (dBm) small packets are suggested. */
 private const val WEAK_BLE_RSSI = -80
 private const val STOP_TIMEOUT_MS = 5_000L
+private const val SECONDS_PER_MINUTE = 60
 
 /** The firmware screen's slot for the update settings; empty in previews and tests, which have no view models. */
 internal val LocalFirmwareDfuSettings = staticCompositionLocalOf<@Composable () -> Unit> { {} }
@@ -108,6 +118,10 @@ class FirmwareDfuSettingsViewModel(
             .onEach { if (it != null) Logger.i { "DFU: weak Bluetooth signal $it dBm, suggesting small packets" } }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
 
+    val report: StateFlow<DfuReport?> = prefs.lastReport
+
+    fun clearReport() = prefs.setReport(null)
+
     fun change(tuning: DfuTuning) {
         Logger.i { "DFU: settings changed to $tuning" }
         prefs.setTuning(tuning)
@@ -116,6 +130,9 @@ class FirmwareDfuSettingsViewModel(
 
 /** The failure screen's slot for the weak-link hint; empty in previews and tests. */
 internal val LocalFirmwareDfuFailureHint = staticCompositionLocalOf<@Composable () -> Unit> { {} }
+
+/** The success and failure screens' slot for the update summary; empty in previews and tests. */
+internal val LocalFirmwareDfuReport = staticCompositionLocalOf<@Composable () -> Unit> { {} }
 
 /** The choices for the nRF52 Bluetooth update. */
 @Composable
@@ -137,6 +154,28 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(
+                    Res.string.firmware_dfu_preset_fast to DfuTuning.FAST,
+                    Res.string.firmware_dfu_preset_normal to DfuTuning.NORMAL,
+                    Res.string.firmware_dfu_preset_long_range to DfuTuning.LONG_RANGE,
+                )
+                    .forEach { (name, preset) ->
+                        val chosen = preset.copy(adaptive = tuning.adaptive)
+                        FilterChip(
+                            selected = tuning == chosen,
+                            onClick = { viewModel.change(chosen) },
+                            label = { Text(stringResource(name)) },
+                        )
+                    }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Label(MeshtasticIcons.Tune, Res.string.firmware_dfu_adaptive, Modifier.weight(1f))
+                Switch(
+                    checked = tuning.adaptive,
+                    onCheckedChange = { viewModel.change(tuning.copy(adaptive = it)) },
+                )
+            }
             val rssi = weakRssi
             if (rssi != null && !tuning.smallPackets) {
                 Text(
@@ -208,6 +247,30 @@ internal fun FirmwareDfuFailureHint(viewModel: FirmwareDfuSettingsViewModel = me
     )
     OutlinedButton(onClick = { viewModel.change(tuning.copy(smallPackets = true)) }) {
         Text(stringResource(Res.string.firmware_dfu_enable_small))
+    }
+}
+
+/** How the finished update went; forgotten once its screen is left. */
+@Composable
+internal fun FirmwareDfuReportText(viewModel: FirmwareDfuSettingsViewModel = metroViewModel()) {
+    val report by viewModel.report.collectAsStateWithLifecycle()
+    DisposableEffect(Unit) { onDispose { viewModel.clearReport() } }
+    val shown = report ?: return
+    Spacer(Modifier.height(16.dp))
+    Text(
+        text =
+        stringResource(
+            Res.string.firmware_dfu_report,
+            shown.seconds / SECONDS_PER_MINUTE,
+            shown.seconds % SECONDS_PER_MINUTE,
+            shown.bytesPerSecond,
+            shown.drops,
+        ),
+        style = MaterialTheme.typography.bodyMedium,
+        textAlign = TextAlign.Center,
+    )
+    shown.rssi?.let {
+        Text(text = stringResource(Res.string.firmware_dfu_signal, it), style = MaterialTheme.typography.bodySmall)
     }
 }
 

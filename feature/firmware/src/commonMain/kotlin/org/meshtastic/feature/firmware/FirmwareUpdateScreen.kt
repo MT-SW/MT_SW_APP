@@ -545,12 +545,14 @@ private fun FirmwareUpdateContent(
             // A handler reports Success before the app has reconnected; the update is not final until verified.
             is FirmwareUpdateState.Success if !state.verified -> VerifyingState(onPlayChirpyHop = onPlayChirpyHop)
 
-            is FirmwareUpdateState.Success ->
+            is FirmwareUpdateState.Success -> {
+                LocalFirmwareDfuReport.current()
                 SuccessState(
                     onDone = actions.onDone,
                     wasLowSpeedTransfer = state.wasLowSpeedTransfer,
                     deviceWasWiped = state.deviceWasWiped,
                 )
+            }
 
             is FirmwareUpdateState.ReviewingBootloader ->
                 BootloaderReviewState(
@@ -1613,6 +1615,7 @@ internal fun ErrorState(
             if (needsOwnFile) Res.string.firmware_update_usb_pick_file else Res.string.firmware_update_usb_instead
         Button(onClick = onUsbUpdate) { Text(stringResource(label)) }
     }
+    LocalFirmwareDfuReport.current()
     LocalFirmwareDfuFailureHint.current()
     Spacer(Modifier.height(32.dp))
     OutlinedButton(onClick = onRetry) {

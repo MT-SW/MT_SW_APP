@@ -42,7 +42,7 @@ internal sealed interface UpdateEvent {
     data object PreparingFlash : Phase
 
     /** Streaming of [image] begins at zero. [lowSpeed] is a bootloader that only negotiated small packets. */
-    data class Streaming(val image: UploadImage, val lowSpeed: Boolean) : UpdateEvent
+    data class Streaming(val image: UploadImage, val lowSpeed: Boolean, val rssi: Int? = null) : UpdateEvent
 
     data class Progress(val fraction: Float, val totalBytes: Int) : UpdateEvent
 

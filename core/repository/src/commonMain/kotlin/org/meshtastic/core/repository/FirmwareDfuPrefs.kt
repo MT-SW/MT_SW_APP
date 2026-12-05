@@ -28,7 +28,16 @@ data class DfuTuning(
     val scanSeconds: Int = 8,
     val rebootSeconds: Int = 3,
     val dataDelayMillis: Int = 400,
+    /** Slow down by itself on a weak signal and after each failed attempt. */
+    val adaptive: Boolean = true,
 ) {
+    /** The choices to use after [level] steps of slowing down; level 0 changes nothing. */
+    fun slowedDown(level: Int): DfuTuning = if (!adaptive || level <= 0) {
+        this
+    } else {
+        copy(receiptInterval = minOf(receiptInterval, if (level == 1) 8 else 4), smallPackets = true)
+    }
+
     companion object {
         val ATTEMPTS = listOf(3, 5, 10, 20)
         val RECEIPT_INTERVALS = listOf(32, 20, 12, 10, 8, 4, 2, 1)
@@ -36,13 +45,34 @@ data class DfuTuning(
         val SCAN_TIMES = listOf(8, 15, 30)
         val REBOOT_TIMES = listOf(3, 5, 10, 20)
         val DATA_DELAYS = listOf(0, 400, 800, 1500)
+
+        val FAST = DfuTuning(receiptInterval = 32)
+        val NORMAL = DfuTuning()
+        val LONG_RANGE =
+            DfuTuning(
+                attempts = 20,
+                receiptInterval = 4,
+                smallPackets = true,
+                retryDelaySeconds = 10,
+                scanSeconds = 30,
+                rebootSeconds = 10,
+                dataDelayMillis = 800,
+            )
     }
 }
+
+/** How the last Bluetooth update went. */
+data class DfuReport(val seconds: Int, val bytesPerSecond: Int, val drops: Int, val rssi: Int?)
 
 interface FirmwareDfuPrefs {
     val tuning: StateFlow<DfuTuning>
 
     fun setTuning(tuning: DfuTuning)
+
+    /** Kept in memory only. */
+    val lastReport: StateFlow<DfuReport?>
+
+    fun setReport(report: DfuReport?)
 }
 
 /** Keeps the choice in memory only; used where no stored preferences are wired, such as tests. */
@@ -52,5 +82,12 @@ class InMemoryFirmwareDfuPrefs : FirmwareDfuPrefs {
 
     override fun setTuning(tuning: DfuTuning) {
         state.value = tuning
+    }
+
+    private val report = MutableStateFlow<DfuReport?>(null)
+    override val lastReport: StateFlow<DfuReport?> = report
+
+    override fun setReport(report: DfuReport?) {
+        this.report.value = report
     }
 }

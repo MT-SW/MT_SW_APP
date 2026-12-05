@@ -395,4 +395,6 @@ All help and documentation in the app are available in Polish. You can change th
 
 ## Firmware update settings (nRF52)
 
+There are also Fast / Normal / Long range presets, a signal measurement once in update mode, self-slowing after failed attempts and a summary after the update.
+
 On the update screen, over Bluetooth: attempts, packets between confirmations, pause between attempts, device search time and small packets. On a weak link raise the attempts and turn on small packets; the update then takes longer.

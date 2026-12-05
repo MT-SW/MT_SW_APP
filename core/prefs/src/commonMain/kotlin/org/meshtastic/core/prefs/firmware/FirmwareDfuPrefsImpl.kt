@@ -19,6 +19,7 @@ package org.meshtastic.core.prefs.firmware
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -28,6 +29,7 @@ import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.prefs.di.UiDataStore
 import org.meshtastic.core.prefs.store.booleanPrefsKey
 import org.meshtastic.core.prefs.store.intPrefsKey
+import org.meshtastic.core.repository.DfuReport
 import org.meshtastic.core.repository.DfuTuning
 import org.meshtastic.core.repository.FirmwareDfuPrefs
 
@@ -48,6 +50,7 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
                     scanSeconds = it[KEY_SCAN] ?: defaults.scanSeconds,
                     rebootSeconds = it[KEY_REBOOT] ?: defaults.rebootSeconds,
                     dataDelayMillis = it[KEY_DATA_DELAY] ?: defaults.dataDelayMillis,
+                    adaptive = it[KEY_ADAPTIVE] ?: defaults.adaptive,
                 )
             }
             .stateIn(scope, SharingStarted.Eagerly, DfuTuning())
@@ -62,8 +65,16 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
                 it[KEY_SCAN] = tuning.scanSeconds
                 it[KEY_REBOOT] = tuning.rebootSeconds
                 it[KEY_DATA_DELAY] = tuning.dataDelayMillis
+                it[KEY_ADAPTIVE] = tuning.adaptive
             }
         }
+    }
+
+    private val report = MutableStateFlow<DfuReport?>(null)
+    override val lastReport: StateFlow<DfuReport?> = report
+
+    override fun setReport(report: DfuReport?) {
+        this.report.value = report
     }
 
     private companion object {
@@ -74,5 +85,6 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
         val KEY_SCAN = intPrefsKey("firmware_dfu_scan_seconds")
         val KEY_REBOOT = intPrefsKey("firmware_dfu_reboot_seconds")
         val KEY_DATA_DELAY = intPrefsKey("firmware_dfu_data_delay_ms")
+        val KEY_ADAPTIVE = booleanPrefsKey("firmware_dfu_adaptive")
     }
 }

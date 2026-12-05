@@ -1701,16 +1701,22 @@ filter_words_summary
 firebase_link
 ### FIRMWARE ###
 firmware
+firmware_dfu_adaptive
 firmware_dfu_attempts
 firmware_dfu_data_delay
 firmware_dfu_distance_warning
 firmware_dfu_enable_small
 firmware_dfu_failure_hint
 firmware_dfu_info
+firmware_dfu_preset_fast
+firmware_dfu_preset_long_range
+firmware_dfu_preset_normal
 firmware_dfu_reboot_time
 firmware_dfu_receipt
+firmware_dfu_report
 firmware_dfu_retry_delay
 firmware_dfu_scan_time
+firmware_dfu_signal
 firmware_dfu_small_packets
 firmware_dfu_summary
 firmware_dfu_title

@@ -20,6 +20,11 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
@@ -30,6 +35,7 @@ import org.meshtastic.core.ble.BleScanStartException
 import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.di.CoroutineDispatchers
+import org.meshtastic.core.repository.DfuReport
 import org.meshtastic.core.repository.DfuTuning
 import org.meshtastic.core.repository.FirmwareDfuPrefs
 import org.meshtastic.core.repository.InMemoryFirmwareDfuPrefs
@@ -47,11 +53,6 @@ import org.meshtastic.feature.firmware.ota.retryWithDelay
 import org.meshtastic.feature.firmware.ota.scanForBleDevice
 import org.meshtastic.feature.firmware.ota.toFailedEvent
 import org.meshtastic.feature.firmware.wireValue
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.TimeSource
-import kotlin.uuid.Uuid
 
 /**
  * Real upload attempts a confirmed Legacy primary is allowed before declaring failure. Legacy DFU has no resume, so a
@@ -267,6 +268,11 @@ internal fun DfuSessionTimings.tunedBy(tuning: DfuTuning): DfuSessionTimings {
     )
 }
 
+/** Below this signal (dBm), measured in update mode, the update starts carefully. */
+private const val WEAK_DFU_RSSI = -80
+private const val MAX_SLOW_LEVEL = 2
+private const val MILLIS_PER_SECOND = 1000L
+
 /** All timings with the user's choices applied; the default choices leave them unchanged. */
 private fun FirmwareUpdateTimings.tunedBy(tuning: DfuTuning): FirmwareUpdateTimings = FirmwareUpdateTimings(
     scan = scan,
@@ -431,6 +437,10 @@ class SecureDfuHandler(
     private var tuning = DfuTuning()
     private var sessionTimings = timings.dfuSession
     private var runTimings = timings
+    private var signal: Int? = null
+    private var slowLevel = 0
+    private var drops = 0
+    private var bytesPerSecond = 0
 
     /** Installs [job] on the radio at [target]. */
     internal suspend fun update(job: DfuJob, target: String, onEvent: (UpdateEvent) -> Unit) {
@@ -438,6 +448,12 @@ class SecureDfuHandler(
         runTimings = timings.tunedBy(tuning)
         sessionTimings = runTimings.dfuSession
         Logger.i { "DFU: settings $tuning" }
+        signal = null
+        slowLevel = 0
+        drops = 0
+        bytesPerSecond = 0
+        dfuPrefs.setReport(null)
+        val started = TimeSource.Monotonic.markNow()
         try {
             withContext(ioDispatcher) {
                 val preStart =
@@ -469,8 +485,25 @@ class SecureDfuHandler(
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             Logger.e(e) { if (job is DfuJob.BootloaderUpgrade) "Bootloader DFU: failed" else "DFU: update failed" }
+            publishReport(started.elapsedNow())
             onEvent(e.toFailedEvent())
+            return
         }
+        publishReport(started.elapsedNow())
+    }
+
+    private fun publishReport(elapsed: Duration) {
+        val report = DfuReport(elapsed.inWholeSeconds.toInt(), bytesPerSecond, drops, signal)
+        Logger.i { "DFU: summary $report" }
+        dfuPrefs.setReport(report)
+    }
+
+    /** Remembers the signal the bootloader was seen with, before anything is sent. */
+    private fun measured(rssi: Int?) {
+        signal = rssi
+        val weak = rssi != null && rssi < WEAK_DFU_RSSI
+        if (weak && tuning.adaptive) slowLevel = 1
+        Logger.i { "DFU: bootloader signal $rssi dBm, weak=$weak, slow level $slowLevel" }
     }
 
     private suspend fun runApplication(
@@ -624,6 +657,7 @@ class SecureDfuHandler(
             )
 
         if (legacyHit != null) {
+            measured(legacyHit.rssi)
             Logger.i {
                 "DFU: detect — Legacy service observed; skipping Secure DFU scan (Legacy wins per orderedProtocols)"
             }
@@ -638,6 +672,7 @@ class SecureDfuHandler(
                 predicate = { it.isUpdateTarget(target) },
             )
 
+        secureHit?.let { measured(it.rssi) }
         val detection = if (secureHit != null) BootloaderDetection.SecureObserved else BootloaderDetection.Unknown
         Logger.i { "DFU: detect — secureHit=${secureHit != null}, result=$detection" }
         return detection
@@ -701,7 +736,7 @@ class SecureDfuHandler(
             runUploadSession(protocol, target, pkg, profile, preStart, onEvent, session)
         },
         resetStaleBootloader = { resetStaleBootloader(protocol, target, preStart) },
-        interAttemptDelay = { delay(sessionTimings.sessionRetryDelay) },
+        interAttemptDelay = { delay(sessionTimings.sessionRetryDelay * if (tuning.adaptive) 1 + slowLevel else 1) },
         onRetryScheduled = { next, total -> onEvent(UpdateEvent.RetryScheduled(next, total)) },
     )
 
@@ -710,6 +745,14 @@ class SecureDfuHandler(
         target: String,
         legacyProfile: LegacyDfuStreamProfile = LegacyDfuStreamProfile.NORMAL,
         image: DfuImage = DfuImage.Application,
+    ): DfuUploadTransport = createTransport(protocol, target, legacyProfile, image, tuning.slowedDown(slowLevel))
+
+    private fun createTransport(
+        protocol: DfuProtocolKind,
+        target: String,
+        legacyProfile: LegacyDfuStreamProfile,
+        image: DfuImage,
+        choice: DfuTuning,
     ): DfuUploadTransport = when (protocol) {
         // Legacy transport receives the selected stream profile; default NORMAL keeps prior behavior for any caller
         // that does not pass an explicit profile (e.g. reset-prime, which is a control-point operation only).
@@ -722,8 +765,8 @@ class SecureDfuHandler(
                 legacyProfile,
                 image,
                 runTimings,
-                receiptIntervalLimit = tuning.receiptInterval,
-                forceSmallPackets = tuning.smallPackets,
+                receiptIntervalLimit = choice.receiptInterval,
+                forceSmallPackets = choice.smallPackets,
             )
 
         DfuProtocolKind.SECURE ->
@@ -733,8 +776,8 @@ class SecureDfuHandler(
                 target,
                 dispatchers.default,
                 runTimings,
-                receiptIntervalChoice = tuning.receiptInterval,
-                forceSmallPackets = tuning.smallPackets,
+                receiptIntervalChoice = choice.receiptInterval,
+                forceSmallPackets = choice.smallPackets,
             )
     }
 
@@ -804,7 +847,8 @@ class SecureDfuHandler(
             transport.transferInitPacket(pkg.initPacket).getOrThrow()
 
             val lowSpeed = transport.isLowSpeedTransfer
-            onEvent(UpdateEvent.Streaming(session.image, lowSpeed))
+            onEvent(UpdateEvent.Streaming(session.image, lowSpeed, signal))
+            val streamStarted = TimeSource.Monotonic.markNow()
 
             val firmwareSize = pkg.firmware.size
             transport
@@ -823,6 +867,8 @@ class SecureDfuHandler(
                 .getOrThrow()
 
             onEvent(UpdateEvent.Validating)
+            val millis = streamStarted.elapsedNow().inWholeMilliseconds.coerceAtLeast(1)
+            bytesPerSecond = (firmwareSize * MILLIS_PER_SECOND / millis).toInt()
 
             completed = true
             if (session.reportSuccess) {
@@ -841,6 +887,9 @@ class SecureDfuHandler(
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             sessionFailure = e
+            drops++
+            if (tuning.adaptive) slowLevel = (slowLevel + 1).coerceAtMost(MAX_SLOW_LEVEL)
+            Logger.w { "DFU: failed session $drops, slow level now $slowLevel" }
             return DfuUploadResult.Failure(e, protocolEngaged)
         } finally {
             cleanupDfuSessionTransport(transport, completed, sessionFailure)

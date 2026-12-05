@@ -18,6 +18,7 @@ package org.meshtastic.feature.firmware
 
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
+import org.meshtastic.core.resources.firmware_dfu_signal
 import org.meshtastic.core.resources.firmware_update_bootloader_installing
 import org.meshtastic.core.resources.firmware_update_bootloader_mismatch
 import org.meshtastic.core.resources.firmware_update_bootloader_model_unknown
@@ -65,7 +66,11 @@ internal class UpdateStateMapper(private val updateState: (FirmwareUpdateState) 
         is UpdateEvent.Streaming -> {
             uploadMessage = event.image.message()
             slowHint =
-                if (event.lowSpeed) UiText.Resource(Res.string.firmware_update_slow_bootloader_hint) else null
+                if (event.lowSpeed) {
+                    UiText.Resource(Res.string.firmware_update_slow_bootloader_hint)
+                } else {
+                    event.rssi?.let { UiText.Resource(Res.string.firmware_dfu_signal, it) }
+                }
             throughput = ThroughputTracker()
             FirmwareUpdateState.Updating(ProgressState(uploadMessage, 0f, hint = slowHint))
         }
