@@ -17,8 +17,14 @@
 package org.meshtastic.feature.settings.component
 
 import androidx.compose.foundation.clickable
+import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.component.MeshtasticSearchBar
+import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.GlassChoiceChip
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
-import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +35,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -74,6 +79,7 @@ import org.meshtastic.core.ui.theme.systemFontNames
 
 private const val LIST_HEIGHT_DP = 360
 private const val BASE_WEIGHT = 400
+private const val INFO_YELLOW = 0xFFF5C839
 
 @Composable
 private fun fontSizeLabel(percent: Int): String =
@@ -99,33 +105,27 @@ private fun FontFamilyDialog(
     var query by remember { mutableStateOf("") }
     val shown = remember(query, all) { all.filter { it.contains(query.trim(), ignoreCase = true) } }
     val defaultName = stringResource(if (emphasized) Res.string.font_same_as_text else Res.string.font_default)
-    MeshtasticDialog(
+    InfoWindow(
         title = stringResource(Res.string.font_family),
         onDismiss = onDismiss,
-        text = {
-            Column {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    FilterChip(
-                        selected = !emphasized,
-                        onClick = { emphasized = false },
-                        label = { Text(stringResource(Res.string.font_part_text)) },
-                    )
-                    FilterChip(
-                        selected = emphasized,
-                        onClick = { emphasized = true },
-                        label = { Text(stringResource(Res.string.font_part_emphasized)) },
-                    )
-                    InfoButton(Res.string.font_family, Res.string.font_emphasized_info)
+        scrolls = false,
+        info = { FontInfo(Res.string.font_family) },
+    ) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val half = Modifier.weight(1f)
+                    PartChoice(MeshtasticIcons.Abc, Res.string.font_part_text, !emphasized, half) {
+                        emphasized = false
+                    }
+                    PartChoice(MeshtasticIcons.Bold, Res.string.font_part_emphasized, emphasized, half) {
+                        emphasized = true
+                    }
                 }
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    label = { Text(stringResource(Res.string.font_search)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                MeshtasticSearchBar(
+                    query = query,
+                    onQueryChange = { query = it },
+                    placeholder = stringResource(Res.string.font_search),
+                    inline = true,
                 )
                 ScrollbarLazyColumn(Modifier.height(LIST_HEIGHT_DP.dp)) {
                     if (query.isBlank()) {
@@ -152,8 +152,30 @@ private fun FontFamilyDialog(
                     }
                 }
             }
-        },
-    )
+    }
+}
+
+/** The yellow "i" of the font windows. */
+@Composable
+private fun FontInfo(title: StringResource) {
+    InfoButton(title, Res.string.font_emphasized_info, tint = Color(INFO_YELLOW))
+}
+
+/** Which texts are being set: an icon over a short name in the app's glass choice button. */
+@Composable
+private fun PartChoice(
+    icon: ImageVector,
+    text: StringResource,
+    selected: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    GlassChoiceChip(onClick = onClick, modifier = modifier, selected = selected) {
+        Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(imageVector = icon, contentDescription = null)
+            Text(text = stringResource(text), textAlign = TextAlign.Center)
+        }
+    }
 }
 
 /** One weight slider with its title, value and a sample line that shows the result. */
@@ -186,23 +208,20 @@ private fun FontWeightDialog(
     onEmphasizedWeight: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    MeshtasticDialog(
+    InfoWindow(
         title = stringResource(Res.string.font_weight),
         onDismiss = onDismiss,
-        text = {
-            Column(Modifier.verticalScrollWithBar(rememberScrollState())) {
-                FontWeightSlider(Res.string.font_part_text, MaterialTheme.typography.bodyLarge, weight, onWeight)
-                Spacer(Modifier.height(16.dp))
-                FontWeightSlider(
-                    Res.string.font_part_emphasized,
-                    MaterialTheme.typography.bodyLargeEmphasized,
-                    emphasizedWeight,
-                    onEmphasizedWeight,
-                )
-                InfoButton(Res.string.font_weight, Res.string.font_emphasized_info)
-            }
-        },
-    )
+        info = { FontInfo(Res.string.font_weight) },
+    ) {
+        FontWeightSlider(Res.string.font_part_text, MaterialTheme.typography.bodyLarge, weight, onWeight)
+        Spacer(Modifier.height(8.dp))
+        FontWeightSlider(
+            Res.string.font_part_emphasized,
+            MaterialTheme.typography.bodyLargeEmphasized,
+            emphasizedWeight,
+            onEmphasizedWeight,
+        )
+    }
 }
 
 @Composable

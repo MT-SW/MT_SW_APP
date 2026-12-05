@@ -16,6 +16,8 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -44,6 +46,8 @@ fun InfoWindow(
     /** A narrow glass window (a neighbour list, a traceroute) instead of nearly the whole screen width. */
     compact: Boolean = false,
     closeCross: Boolean = true,
+    /** The yellow "i" of the window, shown at the end of the title line. */
+    info: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ModalBottomSheet(
@@ -63,11 +67,13 @@ fun InfoWindow(
                 .padding(bottom = SIDE_DP.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(top = 16.dp, end = (SHEET_CROSS_INSET_DP - SIDE_DP).dp),
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp, end = (SHEET_CROSS_INSET_DP - SIDE_DP).dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(text = title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                info?.invoke()
+            }
             content()
         }
     }
