@@ -35,6 +35,7 @@ import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.UiPrefs
+import org.meshtastic.core.repository.selectedDevice
 import org.meshtastic.feature.firmware.FirmwareFileHandler
 import org.meshtastic.feature.firmware.FirmwareUsbManager
 import org.meshtastic.feature.firmware.ota.MeshLink
