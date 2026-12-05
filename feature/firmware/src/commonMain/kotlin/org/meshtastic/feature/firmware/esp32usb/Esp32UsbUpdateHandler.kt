@@ -24,6 +24,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
+import org.meshtastic.core.resources.firmware_esp_usb_bad_address
 import org.meshtastic.core.resources.firmware_esp_usb_chip_mismatch
 import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.resources.firmware_esp_usb_merged_refused
@@ -40,7 +41,7 @@ import org.meshtastic.feature.firmware.ota.UploadImage
 private const val APP_ADDRESS = 0x10000L
 private const val PORT_RELEASE_MS = 1_500L
 
-/** Writes a bare application image over USB. Merged images are refused here: they would erase the device. */
+/** Writes an image over USB. Without an explicit choice only a bare application image is written. */
 @SingleIn(AppScope::class)
 @Inject
 class Esp32UsbUpdateHandler(private val usbManager: FirmwareUsbManager, private val meshLink: MeshLink) {
@@ -52,14 +53,25 @@ class Esp32UsbUpdateHandler(private val usbManager: FirmwareUsbManager, private 
         onEvent: (UpdateEvent) -> Unit,
     ) {
         fun refuse(message: UiText) = updateState(FirmwareUpdateState.Error(message, nothingWritten = true))
+        val options = Esp32UsbOptions.current.value
+        // One-shot: a full install or a manual address must be chosen again next time.
+        Esp32UsbOptions.current.value = Esp32UsbOptions()
         val image = inspectEsp32Image(firmware)
-        if (image !is Esp32Image.App) {
-            Logger.w { "ESP32 USB: file refused" }
+        val manual = options.address.takeIf { options.advanced && it.isNotBlank() }
+        val address =
+            when {
+                manual != null -> parseFlashAddress(manual)
+                image is Esp32Image.App -> APP_ADDRESS
+                image != null && options.allowMerged -> 0L
+                else -> null
+            }
+        if (address == null) {
+            Logger.w { "ESP32 USB: refused, manual=${manual != null} recognised=${image != null}" }
             val reason =
-                if (image == null) {
-                    Res.string.firmware_esp_usb_unknown_file
-                } else {
-                    Res.string.firmware_esp_usb_merged_refused
+                when {
+                    manual != null -> Res.string.firmware_esp_usb_bad_address
+                    image == null -> Res.string.firmware_esp_usb_unknown_file
+                    else -> Res.string.firmware_esp_usb_merged_refused
                 }
             refuse(UiText.Resource(reason))
             return
@@ -78,7 +90,7 @@ class Esp32UsbUpdateHandler(private val usbManager: FirmwareUsbManager, private 
             val loader = Esp32RomLoader(port)
             onEvent(UpdateEvent.Connecting(1, 1))
             loader.connect()
-            if (loader.chipId != image.chipId) {
+            if (image != null && loader.chipId != image.chipId) {
                 Logger.w { "ESP32 USB: chip mismatch, file=${image.chipId} device=${loader.chipId}" }
                 loader.finish()
                 refuse(UiText.Resource(Res.string.firmware_esp_usb_chip_mismatch))
@@ -86,7 +98,7 @@ class Esp32UsbUpdateHandler(private val usbManager: FirmwareUsbManager, private 
             }
             onEvent(UpdateEvent.Streaming(UploadImage.Application, lowSpeed = false))
             writing = true
-            loader.write(APP_ADDRESS, firmware, FirmwareHashUtil.calculateMd5Hex(firmware)) {
+            loader.write(address, firmware, FirmwareHashUtil.calculateMd5Hex(firmware)) {
                 onEvent(UpdateEvent.Progress(it, firmware.size))
             }
             loader.finish()

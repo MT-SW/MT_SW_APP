@@ -5022,4 +5022,12 @@
     <string name="firmware_esp_usb_merged_refused">Ten plik wyczyściłby całe urządzenie, więc go nie wgrano. Użyj zwykłego pliku aktualizacji.</string>
     <string name="firmware_esp_usb_no_port">Nie udało się otworzyć portu USB.</string>
     <string name="firmware_esp_usb_unknown_file">To nie jest rozpoznany plik oprogramowania ESP32. Niczego nie wgrano.</string>
+    <string name="firmware_esp_usb_title">Aktualizacja przez USB</string>
+    <string name="firmware_esp_usb_info">Zwykły plik aplikacji jest wgrywany bez czyszczenia urządzenia. Plik factory lub full wymaga włączenia pełnej instalacji. W trybie zaawansowanym możesz podać własny adres w pamięci. Wybory działają tylko na jedno wgranie.</string>
+    <string name="firmware_esp_usb_merged">Pełna instalacja (factory / full)</string>
+    <string name="firmware_esp_usb_merged_warning">Zawartość urządzenia, w tym ustawienia, może zostać usunięta.</string>
+    <string name="firmware_esp_usb_advanced">Tryb zaawansowany</string>
+    <string name="firmware_esp_usb_address">Adres w pamięci (np. 0x10000)</string>
+    <string name="firmware_esp_usb_bad_address">Nieprawidłowy adres. Niczego nie wgrano.</string>
+    <string name="firmware_esp_usb_summary">ESP32 kablem: aktualizacja, pełna instalacja i własny adres (Android, komputer)</string>
 </resources>

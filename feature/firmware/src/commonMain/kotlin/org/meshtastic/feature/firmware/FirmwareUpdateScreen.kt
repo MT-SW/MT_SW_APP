@@ -135,9 +135,6 @@ import org.meshtastic.core.resources.firmware_update_own_file_warning_title
 import org.meshtastic.core.resources.firmware_update_rak4631_bootloader_hint
 import org.meshtastic.core.resources.firmware_update_release_notes
 import org.meshtastic.core.resources.firmware_update_retry
-import org.meshtastic.core.resources.firmware_update_usb_hint
-import org.meshtastic.core.resources.firmware_update_usb_instead
-import org.meshtastic.core.resources.firmware_update_usb_pick_file
 import org.meshtastic.core.resources.firmware_update_save_dfu_file
 import org.meshtastic.core.resources.firmware_update_select_file
 import org.meshtastic.core.resources.firmware_update_slow_bootloader_hint
@@ -157,8 +154,11 @@ import org.meshtastic.core.resources.firmware_update_unknown_release
 import org.meshtastic.core.resources.firmware_update_unsupported_in_browser
 import org.meshtastic.core.resources.firmware_update_unsupported_transport
 import org.meshtastic.core.resources.firmware_update_usb_bootloader_warning
+import org.meshtastic.core.resources.firmware_update_usb_hint
+import org.meshtastic.core.resources.firmware_update_usb_instead
 import org.meshtastic.core.resources.firmware_update_usb_instruction_text
 import org.meshtastic.core.resources.firmware_update_usb_instruction_title
+import org.meshtastic.core.resources.firmware_update_usb_pick_file
 import org.meshtastic.core.resources.firmware_update_verification_failed
 import org.meshtastic.core.resources.firmware_update_verifying
 import org.meshtastic.core.resources.firmware_update_waiting_reconnect
@@ -207,6 +207,7 @@ import org.meshtastic.core.ui.util.rememberOpenDocumentTreeLauncher
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 import org.meshtastic.core.ui.util.rememberOpenUrl
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
+import org.meshtastic.feature.firmware.esp32usb.Esp32UsbOptionsCard
 import org.meshtastic.feature.firmware.game.ChirpyHopDialog
 import org.meshtastic.feature.firmware.game.ChirpyHopPlayButton
 import org.meshtastic.feature.firmware.game.ChirpyHopUpdatePhase
@@ -696,6 +697,10 @@ private fun ReadyState(
 
     if (state.updateMethod is FirmwareUpdateMethod.Ble && !device.isEsp32Arc) {
         LocalFirmwareDfuSettings.current()
+    }
+
+    if (state.updateMethod is FirmwareUpdateMethod.EspUsb) {
+        Esp32UsbOptionsCard()
     }
 
     Spacer(Modifier.height(16.dp))

@@ -76,6 +76,8 @@ import org.meshtastic.core.resources.element_look_short
 import org.meshtastic.core.resources.element_look_title
 import org.meshtastic.core.resources.firmware_dfu_summary
 import org.meshtastic.core.resources.firmware_dfu_title
+import org.meshtastic.core.resources.firmware_esp_usb_summary
+import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.folders_title
 import org.meshtastic.core.resources.import_menu_in_top_bar
@@ -197,6 +199,7 @@ import org.meshtastic.core.ui.icon.Serial
 import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.Upload
+import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.feature.settings.SettingsViewModel
 import org.meshtastic.feature.settings.component.AiSettings
@@ -351,6 +354,13 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     leadingIcon = MeshtasticIcons.Antenna,
                 ) {
                     onNavigate(SettingsRoute.AntennaCalculator)
+                }
+                ListItem(
+                    text = stringResource(Res.string.firmware_esp_usb_title),
+                    supportingText = stringResource(Res.string.firmware_esp_usb_summary),
+                    leadingIcon = MeshtasticIcons.Usb,
+                ) {
+                    onNavigate(FirmwareRoute.FirmwareUpdate)
                 }
                 ListItem(
                     text = stringResource(Res.string.firmware_dfu_title),
