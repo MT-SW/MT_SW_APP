@@ -1613,6 +1613,7 @@ internal fun ErrorState(
             if (needsOwnFile) Res.string.firmware_update_usb_pick_file else Res.string.firmware_update_usb_instead
         Button(onClick = onUsbUpdate) { Text(stringResource(label)) }
     }
+    LocalFirmwareDfuFailureHint.current()
     Spacer(Modifier.height(32.dp))
     OutlinedButton(onClick = onRetry) {
         Icon(MeshtasticIcons.Refresh, contentDescription = null)

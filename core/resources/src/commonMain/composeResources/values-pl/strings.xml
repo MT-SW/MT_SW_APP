@@ -5003,4 +5003,8 @@
     <string name="firmware_dfu_scan_time">Czas szukania urządzenia (sekundy)</string>
     <string name="firmware_dfu_small_packets">Małe paczki (20 bajtów), wolniej</string>
     <string name="firmware_dfu_summary">Próby, wielkość paczek i czasy na słabe łącze Bluetooth</string>
+    <string name="firmware_dfu_distance_warning">Aktualizujesz z daleka albo przy słabym zasięgu (urządzenie na dachu, drzewie)? Lepiej włącz małe paczki.</string>
+    <string name="firmware_dfu_weak_signal">Słaby sygnał Bluetooth (%1$d dBm). Zalecane: włącz małe paczki.</string>
+    <string name="firmware_dfu_failure_hint">Przy aktualizacji nRF52 przy słabym zasięgu spróbuj włączyć małe paczki i ponów próbę.</string>
+    <string name="firmware_dfu_enable_small">Włącz małe paczki</string>
 </resources>

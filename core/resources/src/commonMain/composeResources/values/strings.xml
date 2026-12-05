@@ -1753,6 +1753,9 @@
     <!-- FIRMWARE -->
     <string name="firmware">Firmware</string>
     <string name="firmware_dfu_attempts">Number of attempts</string>
+    <string name="firmware_dfu_distance_warning">Updating from far away or with a weak signal (device on a roof or a tree)? Better turn on small packets.</string>
+    <string name="firmware_dfu_enable_small">Turn on small packets</string>
+    <string name="firmware_dfu_failure_hint">If an nRF52 update fails at weak range, try turning on small packets and retry.</string>
     <string name="firmware_dfu_info">For updating an nRF52 device over Bluetooth. If the link keeps dropping, raise the number of attempts, lower the number of packets between confirmations, lengthen the pause and turn on small packets. The update then takes much longer. On a good link you can choose more packets between confirmations (12–32); the older method (Legacy DFU) still uses at most 10. Small packets are 20 bytes (MTU 23). When they are off, the app uses a high MTU by itself (packets up to 244 bytes) if the device supports it.</string>
     <string name="firmware_dfu_receipt">Packets between confirmations</string>
     <string name="firmware_dfu_retry_delay">Pause between attempts (seconds)</string>
@@ -1760,6 +1763,7 @@
     <string name="firmware_dfu_small_packets">Small packets (20 bytes), slower</string>
     <string name="firmware_dfu_summary">Attempts, packet size and times for a weak Bluetooth link</string>
     <string name="firmware_dfu_title">Update settings (nRF52)</string>
+    <string name="firmware_dfu_weak_signal">Weak Bluetooth signal (%1$d dBm). Recommended: turn on small packets.</string>
     <string name="firmware_edition">Firmware Edition</string>
     <string name="firmware_event_ended_banner">%1$s has ended. Return to standard MT_SW firmware to restore normal features.</string>
     <string name="firmware_event_ended_button">Update firmware</string>

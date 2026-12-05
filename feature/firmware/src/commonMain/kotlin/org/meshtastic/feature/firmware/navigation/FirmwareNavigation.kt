@@ -24,16 +24,21 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.core.navigation.FirmwareRoute
+import org.meshtastic.feature.firmware.FirmwareDfuFailureHint
 import org.meshtastic.feature.firmware.FirmwareDfuSettingsCard
 import org.meshtastic.feature.firmware.FirmwareUpdateScreen
 import org.meshtastic.feature.firmware.FirmwareUpdateViewModel
+import org.meshtastic.feature.firmware.LocalFirmwareDfuFailureHint
 import org.meshtastic.feature.firmware.LocalFirmwareDfuSettings
 import org.meshtastic.feature.firmware.game.ChirpyHopScreen
 import org.meshtastic.feature.firmware.game.ChirpyHopViewModel
 
 @Composable
 private fun FirmwareUpdateWithSettings(backStack: NavBackStack<NavKey>) {
-    CompositionLocalProvider(LocalFirmwareDfuSettings provides { FirmwareDfuSettingsCard() }) {
+    CompositionLocalProvider(
+        LocalFirmwareDfuSettings provides { FirmwareDfuSettingsCard() },
+        LocalFirmwareDfuFailureHint provides { FirmwareDfuFailureHint() },
+    ) {
         FirmwareUpdateScreen(
             onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
             viewModel = metroViewModel<FirmwareUpdateViewModel>(),
