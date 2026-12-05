@@ -37,8 +37,8 @@ private const val MAX_WEIGHT = 900
  * [family] name of an installed font, empty for the design's own; [weightShift] see [FONT_WEIGHT_MIN]; [sizePercent] 0
  * follows the phone.
  *
- * The emphasized styles (mostly titles) take [emphasizedFamily] (empty means the same as [family]) and the weight of the
- * matching plain style moved by [emphasizedWeightShift]; 0 makes them as heavy as the plain text.
+ * The emphasized styles (mostly titles) take [emphasizedFamily] (empty means the same as [family]) and the weight of
+ * the matching plain style moved by [emphasizedWeightShift]; 0 makes them as heavy as the plain text.
  */
 data class FontSettings(
     val family: String = "",
@@ -70,10 +70,11 @@ private fun TextStyle.emphasized(
     plain: TextStyle,
     settings: FontSettings,
     cache: MutableMap<Int, FontFamily?>,
-): TextStyle = copy(fontWeight = plain.fontWeight).withFont(
-    settings.copy(weightShift = settings.weightShift + settings.emphasizedWeightShift),
-    cache,
-)
+): TextStyle = copy(fontWeight = plain.fontWeight)
+    .withFont(
+        settings.copy(weightShift = settings.weightShift + settings.emphasizedWeightShift),
+        cache,
+    )
 
 /** The whole typescale, plain and emphasized, with the chosen installed fonts and weight shifts. */
 fun Typography.withFontSettings(settings: FontSettings): Typography {

@@ -343,10 +343,9 @@ private fun MessageListPagedContent(
                     } else {
                         rawMessage
                     }
-                val message =
-                    merged?.let { shown ->
-                        shown.originalMessage?.let { shown.copy(originalMessage = splitReassembly.quoted(it)) } ?: shown
-                    }
+                val message = merged?.let { shown ->
+                    shown.originalMessage?.let { shown.copy(originalMessage = splitReassembly.quoted(it)) } ?: shown
+                }
 
                 // The neighbours are the rows that really show a bubble: the other chunks of a split message draw
                 // nothing, and taking one of them as the neighbour made the merged bubble look like a continuation of

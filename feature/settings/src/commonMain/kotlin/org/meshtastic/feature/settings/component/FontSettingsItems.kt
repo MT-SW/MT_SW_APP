@@ -17,18 +17,10 @@
 package org.meshtastic.feature.settings.component
 
 import androidx.compose.foundation.clickable
-import org.meshtastic.core.ui.icon.Icon
-import org.meshtastic.core.ui.component.MeshtasticSearchBar
-import org.meshtastic.core.ui.component.InfoWindow
-import org.meshtastic.core.ui.component.GlassChoiceChip
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -42,33 +34,41 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.ui.icon.Bold
-import org.meshtastic.core.ui.icon.Abc
-import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.resources.font_same_as_text
-import org.meshtastic.core.resources.font_emphasized_info
-import org.meshtastic.core.resources.font_part_emphasized
-import org.meshtastic.core.resources.font_part_text
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.font_default
+import org.meshtastic.core.resources.font_emphasized_info
 import org.meshtastic.core.resources.font_family
+import org.meshtastic.core.resources.font_part_emphasized
+import org.meshtastic.core.resources.font_part_text
 import org.meshtastic.core.resources.font_preview
+import org.meshtastic.core.resources.font_same_as_text
 import org.meshtastic.core.resources.font_search
 import org.meshtastic.core.resources.font_size
 import org.meshtastic.core.resources.font_weight
 import org.meshtastic.core.resources.font_weight_designed
 import org.meshtastic.core.resources.ui_scale_follow_system
+import org.meshtastic.core.ui.component.GlassChoiceChip
+import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.MeshtasticSearchBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.core.ui.icon.Abc
+import org.meshtastic.core.ui.icon.Bold
 import org.meshtastic.core.ui.icon.FormatPaint
+import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.FONT_SIZE_OPTIONS
 import org.meshtastic.core.ui.theme.FONT_WEIGHT_MAX
@@ -111,47 +111,47 @@ private fun FontFamilyDialog(
         scrolls = false,
         info = { FontInfo(Res.string.font_family) },
     ) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val half = Modifier.weight(1f)
-                    PartChoice(MeshtasticIcons.Abc, Res.string.font_part_text, !emphasized, half) {
-                        emphasized = false
-                    }
-                    PartChoice(MeshtasticIcons.Bold, Res.string.font_part_emphasized, emphasized, half) {
-                        emphasized = true
-                    }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val half = Modifier.weight(1f)
+                PartChoice(MeshtasticIcons.Abc, Res.string.font_part_text, !emphasized, half) {
+                    emphasized = false
                 }
-                MeshtasticSearchBar(
-                    query = query,
-                    onQueryChange = { query = it },
-                    placeholder = stringResource(Res.string.font_search),
-                    inline = true,
-                )
-                ScrollbarLazyColumn(Modifier.height(LIST_HEIGHT_DP.dp)) {
-                    if (query.isBlank()) {
-                        item {
-                            ListItem(text = defaultName + if (current.isEmpty()) "  ✓" else "", trailingIcon = null) {
-                                onPick("")
-                                onDismiss()
-                            }
-                        }
-                    }
-                    items(shown) { name ->
-                        val family = remember(name) { systemFontFamily(name, BASE_WEIGHT) }
-                        Text(
-                            text = name + if (name == current) "  ✓" else "",
-                            style = MaterialTheme.typography.bodyLarge.merge(TextStyle(fontFamily = family)),
-                            modifier =
-                            Modifier.fillMaxWidth()
-                                .clickable {
-                                    onPick(name)
-                                    onDismiss()
-                                }
-                                .padding(vertical = 12.dp),
-                        )
-                    }
+                PartChoice(MeshtasticIcons.Bold, Res.string.font_part_emphasized, emphasized, half) {
+                    emphasized = true
                 }
             }
+            MeshtasticSearchBar(
+                query = query,
+                onQueryChange = { query = it },
+                placeholder = stringResource(Res.string.font_search),
+                inline = true,
+            )
+            ScrollbarLazyColumn(Modifier.height(LIST_HEIGHT_DP.dp)) {
+                if (query.isBlank()) {
+                    item {
+                        ListItem(text = defaultName + if (current.isEmpty()) "  ✓" else "", trailingIcon = null) {
+                            onPick("")
+                            onDismiss()
+                        }
+                    }
+                }
+                items(shown) { name ->
+                    val family = remember(name) { systemFontFamily(name, BASE_WEIGHT) }
+                    Text(
+                        text = name + if (name == current) "  ✓" else "",
+                        style = MaterialTheme.typography.bodyLarge.merge(TextStyle(fontFamily = family)),
+                        modifier =
+                        Modifier.fillMaxWidth()
+                            .clickable {
+                                onPick(name)
+                                onDismiss()
+                            }
+                            .padding(vertical = 12.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -272,12 +272,8 @@ fun FontSettingsItems(
 
     Column(modifier) {
         when (open) {
-            FontDialogKind.Family ->
-                FontFamilyDialog(family, emphasizedFamily, onFamily, onEmphasizedFamily, close)
-
-            FontDialogKind.Weight ->
-                FontWeightDialog(weight, emphasizedWeight, onWeight, onEmphasizedWeight, close)
-
+            FontDialogKind.Family -> FontFamilyDialog(family, emphasizedFamily, onFamily, onEmphasizedFamily, close)
+            FontDialogKind.Weight -> FontWeightDialog(weight, emphasizedWeight, onWeight, onEmphasizedWeight, close)
             FontDialogKind.Size -> FontSizeDialog(size, onSize, close)
             FontDialogKind.None -> Unit
         }
@@ -297,8 +293,13 @@ fun FontSettingsItems(
         ListItem(
             text = stringResource(Res.string.font_weight),
             supportingText =
-            stringResource(Res.string.font_part_text) + ": " + fontWeightLabel(weight) + " · " +
-                stringResource(Res.string.font_part_emphasized) + ": " + fontWeightLabel(emphasizedWeight),
+            stringResource(Res.string.font_part_text) +
+                ": " +
+                fontWeightLabel(weight) +
+                " · " +
+                stringResource(Res.string.font_part_emphasized) +
+                ": " +
+                fontWeightLabel(emphasizedWeight),
             leadingIcon = MeshtasticIcons.Bold,
         ) {
             open = FontDialogKind.Weight
