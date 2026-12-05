@@ -29,7 +29,7 @@ data class DfuTuning(
 ) {
     companion object {
         val ATTEMPTS = listOf(3, 5, 10, 20)
-        val RECEIPT_INTERVALS = listOf(10, 8, 4, 2, 1)
+        val RECEIPT_INTERVALS = listOf(32, 20, 12, 10, 8, 4, 2, 1)
         val RETRY_DELAYS = listOf(2, 5, 10, 20)
         val SCAN_TIMES = listOf(8, 15, 30)
     }

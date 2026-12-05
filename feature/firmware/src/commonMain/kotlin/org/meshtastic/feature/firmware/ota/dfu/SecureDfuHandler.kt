@@ -707,7 +707,7 @@ class SecureDfuHandler(
                 target,
                 dispatchers.default,
                 timings,
-                receiptIntervalLimit = tuning.receiptInterval,
+                receiptIntervalChoice = tuning.receiptInterval,
                 forceSmallPackets = tuning.smallPackets,
             )
     }

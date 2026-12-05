@@ -67,13 +67,13 @@ class SecureDfuTransport(
     private val address: String,
     dispatcher: CoroutineDispatcher,
     timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
-    private val receiptIntervalLimit: Int = Int.MAX_VALUE,
+    private val receiptIntervalChoice: Int = DEFAULT_RECEIPT_INTERVAL,
     private val forceSmallPackets: Boolean = false,
 ) : DfuUploadTransport {
     private val dfuTimings = timings.dfu
 
-    /** The usual receipt interval, or the user's stricter one. */
-    private val receiptInterval = minOf(PRN_INTERVAL, receiptIntervalLimit.coerceAtLeast(1))
+    /** The user's receipt interval; Legacy DFU caps its own at 10, Secure DFU takes larger ones. */
+    private val receiptInterval = receiptIntervalChoice.coerceAtLeast(1)
     private val secureTimings = timings.secureDfu
     private val session =
         DfuControlPointSession(
@@ -615,7 +615,7 @@ class SecureDfuTransport(
          * PRN interval: device sends a ChecksumResult notification every N packets. Provides flow control and early CRC
          * validation. 0 = disabled.
          */
-        private const val PRN_INTERVAL = 10
+        private const val DEFAULT_RECEIPT_INTERVAL = 10
 
         private const val DEFAULT_MAX_OBJECT_SIZE = 4096
     }
