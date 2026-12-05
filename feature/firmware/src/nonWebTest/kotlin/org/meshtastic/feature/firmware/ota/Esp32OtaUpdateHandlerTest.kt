@@ -19,25 +19,27 @@ package org.meshtastic.feature.firmware.ota
 import dev.mokkery.MockMode
 import dev.mokkery.matcher.any
 import dev.mokkery.mock
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeoutOrNull
-import org.meshtastic.core.di.CoroutineDispatchers
-import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioController
-import org.meshtastic.core.testing.TestDataFactory
-import org.meshtastic.feature.firmware.FirmwareUpdateState
-import org.meshtastic.feature.firmware.RadioMeshLink
-import org.meshtastic.feature.firmware.UpdateStateMapper
-import org.meshtastic.proto.ClientNotification
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
+import org.meshtastic.core.di.CoroutineDispatchers
+import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
+import org.meshtastic.core.repository.RadioBackgroundMonitor
+import org.meshtastic.core.testing.FakeNodeRepository
+import org.meshtastic.core.testing.FakeRadioController
+import org.meshtastic.core.testing.FakeRadioPrefs
+import org.meshtastic.core.testing.TestDataFactory
+import org.meshtastic.feature.firmware.FirmwareUpdateState
+import org.meshtastic.feature.firmware.RadioMeshLink
+import org.meshtastic.feature.firmware.UpdateStateMapper
+import org.meshtastic.proto.ClientNotification
 
 /**
  * Tests for [Esp32OtaUpdateHandler]'s OTA preflight gate — the bounded wait for firmware confirmation between
@@ -73,7 +75,7 @@ class Esp32OtaUpdateHandlerTest {
         firmwareUpdateStatusRepository: FirmwareUpdateStatusRepository,
         environment: TestEsp32OtaUpdateEnvironment,
     ): Esp32OtaUpdateHandler = Esp32OtaUpdateHandler(
-        meshLink = RadioMeshLink(radioController, nodeRepository),
+        meshLink = RadioMeshLink(radioController, nodeRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
         firmwareUpdateStatusRepository = firmwareUpdateStatusRepository,
         environment = environment,
         bleScanner = mock(MockMode.autofill),

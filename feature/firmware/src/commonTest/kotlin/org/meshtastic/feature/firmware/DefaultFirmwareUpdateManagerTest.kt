@@ -25,6 +25,12 @@ import dev.mokkery.matcher.any
 import dev.mokkery.mock
 import dev.mokkery.verify.VerifyMode
 import dev.mokkery.verifySuspend
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
@@ -38,19 +44,15 @@ import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.SoftDeviceVariant
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.NodeRepository
+import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioPrefs
+import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.FakeUiPrefs
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
 import org.meshtastic.feature.firmware.ota.DefaultEsp32OtaUpdateEnvironment
 import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
 import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertIs
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 /**
  * Tests for [DefaultFirmwareUpdateManager]: `route()` picks the update path from the connection type (BLE/Serial/TCP)
@@ -85,7 +87,7 @@ class DefaultFirmwareUpdateManagerTest {
 
     private val secureDfuHandler =
         SecureDfuHandler(
-            meshLink = RadioMeshLink(radioController, nodeRepository),
+            meshLink = RadioMeshLink(radioController, nodeRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
             bleScanner = bleScanner,
             bleConnectionFactory = bleConnectionFactory,
             dispatchers = dispatchers,
@@ -100,7 +102,7 @@ class DefaultFirmwareUpdateManagerTest {
 
     private val esp32OtaHandler =
         Esp32OtaUpdateHandler(
-            meshLink = RadioMeshLink(radioController, nodeRepository),
+            meshLink = RadioMeshLink(radioController, nodeRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
             firmwareUpdateStatusRepository = FirmwareUpdateStatusRepository(),
             environment = DefaultEsp32OtaUpdateEnvironment(),
             bleScanner = bleScanner,
@@ -118,7 +120,7 @@ class DefaultFirmwareUpdateManagerTest {
             esp32UsbUpdateHandler =
             Esp32UsbUpdateHandler(
                 NoEsp32Usb(),
-                RadioMeshLink(radioController, nodeRepository),
+                RadioMeshLink(radioController, nodeRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
                 fileHandler,
                 FakeUiPrefs(),
             ),

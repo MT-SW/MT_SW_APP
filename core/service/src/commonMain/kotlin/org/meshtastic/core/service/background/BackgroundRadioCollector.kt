@@ -35,10 +35,12 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
@@ -54,6 +56,7 @@ import org.meshtastic.core.repository.MessageFilter
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioBridgeMonitor
 import org.meshtastic.core.repository.RadioLinks
+import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.repository.SenderMutePrefs
 import org.meshtastic.core.repository.UiPrefs
@@ -83,6 +86,7 @@ class BackgroundRadioCollector(
     private val senderMutePrefs: SenderMutePrefs,
     private val messageFilter: MessageFilter,
     private val historyRecorder: DeviceHistoryRecorder,
+    private val radioPrefs: RadioPrefs,
 ) : RadioBackgroundMonitor {
     override val connectedAddresses: StateFlow<Set<String>> = pool.connectedAddresses
 
@@ -102,11 +106,39 @@ class BackgroundRadioCollector(
 
     override val statusByAddress: StateFlow<Map<String, org.meshtastic.sdk.ConnectionState>> = statuses
 
+    /** Devices left alone for a while; each hold ends by itself, so a failed update does not stop the collection. */
+    private val held = MutableStateFlow<Set<String>>(emptySet())
+    private var holdTimer: Job? = null
+    private var holdScope: CoroutineScope? = null
+
+    override fun hold(address: String) {
+        Logger.i { "Background collection: ${anonymize(address)} is left alone (firmware work)" }
+        held.update { it + normalizeAddress(address) }
+        holdTimer?.cancel()
+        holdTimer =
+            holdScope?.launch {
+                // Over when the app takes the device again, or after a while when the work never ends well.
+                val key = normalizeAddress(address)
+                withTimeoutOrNull(HOLD_MS) {
+                    radioPrefs.devAddr.first { it == null || normalizeAddress(it) != key }
+                    radioPrefs.devAddr.first { it != null && normalizeAddress(it) == key }
+                }
+                releaseHolds()
+            }
+    }
+
+    private fun releaseHolds() {
+        if (held.value.isEmpty()) return
+        Logger.i { "Background collection: the pause for firmware work is over" }
+        held.value = emptySet()
+    }
+
     override fun clearUnread(address: String) {
         unread.update { it - address }
     }
 
     override fun start(scope: CoroutineScope) {
+        holdScope = scope
         // Statistics are synchronized when a device kept in the background connects or disconnects.
         scope.launch {
             pool.connectedAddresses.drop(1).collect {
@@ -148,7 +180,7 @@ class BackgroundRadioCollector(
             }
         }
         scope.launch {
-            combine(slotsPrefs.slots, slotsPrefs.offIds, uiPrefs.uiOptions) { slots, off, options ->
+            combine(slotsPrefs.slots, slotsPrefs.offIds, uiPrefs.uiOptions, held) { slots, off, options, paused ->
                 if (UiOptions(options)[UiOptions.RADIO_BACKGROUND] != 1) {
                     return@combine emptySet<String>()
                 }
@@ -156,6 +188,7 @@ class BackgroundRadioCollector(
                     .filter { it.id !in off }
                     .map { it.address }
                     .filter { isValidDeviceAddress(it) && radioLinks.isAddressValid(it) }
+                    .filter { normalizeAddress(it) !in paused }
                     .toSet()
             }
                 .distinctUntilChanged()
@@ -382,6 +415,7 @@ class BackgroundRadioCollector(
         const val ADDRESS_TAIL = 4
         const val START_DELAY_MS = 2_000L
         const val RETRY_MS = 10_000L
+        const val HOLD_MS = 10 * 60_000L
         const val HEARTBEAT_MS = 30 * 1_000L
         const val BATCH_SIZE = 100
         const val FLUSH_MS = 5_000L

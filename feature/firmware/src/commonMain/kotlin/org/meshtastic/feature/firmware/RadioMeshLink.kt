@@ -21,15 +21,21 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.core.repository.NodeRepository
+import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioController
+import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.feature.firmware.ota.MeshLink
 import org.meshtastic.proto.ClientNotification
 
 /** [MeshLink] over the app's radio connection. */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
-class RadioMeshLink(private val radioController: RadioController, private val nodeRepository: NodeRepository) :
-    MeshLink {
+class RadioMeshLink(
+    private val radioController: RadioController,
+    private val nodeRepository: NodeRepository,
+    private val radioPrefs: RadioPrefs,
+    private val background: RadioBackgroundMonitor,
+) : MeshLink {
     override val notifications: StateFlow<ClientNotification?>
         get() = radioController.clientNotification
 
@@ -41,7 +47,11 @@ class RadioMeshLink(private val radioController: RadioController, private val no
     }
 
     // "n" is the no-op interface: the service disconnects and does not reconnect.
-    override suspend fun release() = radioController.setDeviceAddress("n")
+    // The background collection would otherwise connect to the released device in the middle of the update.
+    override suspend fun release() {
+        radioPrefs.devAddr.value?.let { background.hold(it) }
+        radioController.setDeviceAddress("n")
+    }
 
     override val nodeNum: Int?
         get() = nodeRepository.myNodeInfo.value?.myNodeNum

@@ -49,6 +49,9 @@ fun Map<String, DeviceBadge>.badgeFor(address: String?): DeviceBadge? =
  * of them is connected quietly and the packets it hears are kept in its own database.
  */
 interface RadioBackgroundMonitor {
+    /** Keeps the background collection away from [address], for example while its firmware is being replaced. */
+    fun hold(address: String) {}
+
     /** The plate of each saved device by address, read from the database of that device. */
     val badges: StateFlow<Map<String, DeviceBadge>>
 

@@ -21,6 +21,10 @@ import dev.mokkery.answering.calls
 import dev.mokkery.every
 import dev.mokkery.matcher.any
 import dev.mokkery.mock
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
@@ -28,21 +32,19 @@ import kotlinx.coroutines.runBlocking
 import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.SoftDeviceVariant
+import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.testing.FakeBleConnection
 import org.meshtastic.core.testing.FakeBleConnectionFactory
 import org.meshtastic.core.testing.FakeBleDevice
 import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioController
+import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.feature.firmware.BootloaderDfuZip
 import org.meshtastic.feature.firmware.BootloaderUpgradeImages
 import org.meshtastic.feature.firmware.FirmwareUpdateState
 import org.meshtastic.feature.firmware.RadioMeshLink
 import org.meshtastic.feature.firmware.UpdateStateMapper
 import org.meshtastic.feature.firmware.toErrorState
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 
 /** A bootloader upgrade refused before any write reports `nothingWritten`, so its recovery record is retired. */
 class SecureDfuHandlerTest {
@@ -102,7 +104,7 @@ class SecureDfuHandlerTest {
             }
         val handler =
             SecureDfuHandler(
-                meshLink = RadioMeshLink(radio, FakeNodeRepository()),
+                meshLink = RadioMeshLink(radio, FakeNodeRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
                 bleScanner = scanner,
                 bleConnectionFactory = FakeBleConnectionFactory(connection),
                 dispatchers = dispatchers,
