@@ -138,11 +138,12 @@ class FirmwareImageObtainer(
         hardware: DeviceHardware,
         firmwareUri: CommonUri?,
         updateState: (FirmwareUpdateState) -> Unit,
+        factory: Boolean = false,
     ): ObtainedImage<ByteArray> {
         var artifact: FirmwareArtifact? = null
         return try {
             withContext(ioDispatcher) {
-                artifact = obtainEsp32File(release, hardware, firmwareUri, updateState)
+                artifact = obtainEsp32File(release, hardware, firmwareUri, updateState, factory)
                 val file = artifact ?: return@withContext ObtainedImage(null, null)
                 ObtainedImage(file, firmwareFileHandler.readBytes(file))
             }
@@ -179,6 +180,7 @@ class FirmwareImageObtainer(
         hardware: DeviceHardware,
         firmwareUri: CommonUri?,
         updateState: (FirmwareUpdateState) -> Unit,
+        factory: Boolean,
     ): FirmwareArtifact? = if (firmwareUri != null) {
         updateState(
             FirmwareUpdateState.Processing(
@@ -189,7 +191,11 @@ class FirmwareImageObtainer(
     } else {
         val file =
             downloadWithProgress(updateState) { onProgress ->
-                firmwareRetriever.retrieveEsp32Firmware(release, hardware, onProgress)
+                if (factory) {
+                    firmwareRetriever.retrieveEsp32FactoryFirmware(release, hardware, onProgress)
+                } else {
+                    firmwareRetriever.retrieveEsp32Firmware(release, hardware, onProgress)
+                }
             }
         if (file == null) reportNotFound(hardware, updateState)
         file

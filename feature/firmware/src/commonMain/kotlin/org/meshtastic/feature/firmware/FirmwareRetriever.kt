@@ -253,6 +253,25 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         )
     }
 
+    /** The merged `.factory.bin` of a release, for a clean install of an ESP32 over the cable. */
+    open suspend fun retrieveEsp32FactoryFirmware(
+        release: FirmwareRelease,
+        hardware: DeviceHardware,
+        onProgress: (Float) -> Unit,
+    ): FirmwareArtifact? {
+        val version = release.id.removePrefix("v")
+        val target = hardware.platformioTarget.ifEmpty { hardware.hwModelSlug }
+        Logger.i { "ESP32 clean install: looking for the factory image of $target $version" }
+        return retrieveArtifact(
+            release = release,
+            hardware = hardware,
+            onProgress = onProgress,
+            fileSuffix = ".factory.bin",
+            internalFileExtension = ".factory.bin",
+            preferredFilename = "firmware-$target-$version.factory.bin",
+        )
+    }
+
     // ── Manifest resolution ──────────────────────────────────────────────────
 
     private sealed interface ManifestResolution {

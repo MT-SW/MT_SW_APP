@@ -2,6 +2,7 @@
 ## new | New features
 - **ESP32 update over USB (Android and desktop).** A plain file writes only the application. Factory and full files need full install; advanced mode adds your own address, several files, flash erase and faster writing. A failed faster speed falls back to the normal one, and when the device does not enter flashing mode the app suggests the BOOT and RESET buttons.
 - **ESP32 tools (Android and desktop).** Automatic settings backup before flashing (can be turned off), check that the file fits the partition, full memory backup to a file, chip information and a serial monitor. Not tried on a device.
+- **Clean install from a release over USB.** With full install on, the app downloads the device's .factory.bin itself. Not tried on a device.
 - **nRF52 firmware update settings (all versions).** The Bluetooth update screen offers attempts, confirmations, pause, search time and small packets. Not yet tried on a device. There are also Fast / Normal / Long range presets, a signal measurement once in update mode, self-slowing after failed attempts and a summary after the update. On Android and iPhone/iPad you can also choose to update with the Nordic library (BSD-3-Clause).
 - **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed.
 - **Google TV (Android).** The app can be driven with a TV remote: the ordinary navigation bar and a Send button under the message field. Not yet tried on a TV.

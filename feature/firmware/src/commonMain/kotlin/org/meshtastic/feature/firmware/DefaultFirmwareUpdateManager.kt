@@ -28,6 +28,7 @@ import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.isBle
 import org.meshtastic.core.repository.isSerial
 import org.meshtastic.core.repository.isTcp
+import org.meshtastic.feature.firmware.esp32usb.Esp32UsbOptions
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
 import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
 import org.meshtastic.feature.firmware.ota.UpdateEvent
@@ -80,7 +81,9 @@ class DefaultFirmwareUpdateManager(
                 )
 
             FirmwareUpdateRoute.Esp32Usb -> {
-                val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
+                // With full install on, a release is taken as its factory image.
+                val factory = Esp32UsbOptions.current.value.allowMerged
+                val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState, factory)
                 obtained.image?.let {
                     // The address passed in is the port key itself, without the transport prefix.
                     val onEvent = UpdateStateMapper(updateState)::onEvent
