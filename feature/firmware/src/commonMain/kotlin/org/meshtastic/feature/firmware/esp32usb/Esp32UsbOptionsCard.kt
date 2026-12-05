@@ -111,7 +111,11 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
     val tools = metroViewModel<Esp32ToolsViewModel>()
     fun set(value: Esp32UsbOptions) {
         val advanced =
-            value.address.isNotBlank() || value.eraseAll || value.baud > 0 || !value.compress || value.extras.isNotEmpty()
+            value.address.isNotBlank() ||
+                value.eraseAll ||
+                value.baud > 0 ||
+                !value.compress ||
+                value.extras.isNotEmpty()
         Logger.i { "ESP32 USB options: merged=${value.allowMerged} advanced=$advanced" }
         Esp32UsbOptions.current.value = value.copy(advanced = advanced)
     }
@@ -207,7 +211,8 @@ private fun AdvancedSettings(options: Esp32UsbOptions, onChange: (Esp32UsbOption
             Text(stringResource(Res.string.firmware_esp_usb_fast))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(0, BAUD_FAST, BAUD_FASTEST).forEach { baud ->
-                    GlassChoiceChip(onClick = { onChange(options.copy(baud = baud)) }, selected = options.baud == baud) {
+                    val selected = options.baud == baud
+                    GlassChoiceChip(onClick = { onChange(options.copy(baud = baud)) }, selected = selected) {
                         Text(if (baud == 0) "115200" else baud.toString())
                     }
                 }

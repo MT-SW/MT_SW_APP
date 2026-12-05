@@ -92,6 +92,8 @@ The same information is shown on the Firmware Update screen when you choose **Lo
 
 **ESP32 tools (Android and desktop).** Automatic settings backup before flashing (can be turned off), check that the file fits the partition, full memory backup to a file, chip information and a serial monitor. Not tried on a device. Backups contain the device keys, do not share them.
 
+**More ESP32 USB options.** Behind the ESP32 gear: compressed upload (on by default), speed up to 921600, ready addresses for extra files and memory erase with confirmation. The flash size is read from the chip. Not tried on a device.
+
 **Clean install from a release over USB.** With full install on, the app downloads the device's .factory.bin itself. Not tried on a device.
 
 Connect the device with a cable and connect to it over USB. A plain application file writes only the application. Factory and full files need "Full install". Advanced mode allows an address, more files, erasing the flash (full install only) and faster writing. iPhone/iPad do not allow this.

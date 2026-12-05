@@ -94,8 +94,11 @@ import org.meshtastic.core.resources.firmware_esp_tools_backup
 import org.meshtastic.core.resources.firmware_esp_tools_monitor
 import org.meshtastic.core.resources.firmware_esp_tools_title
 import org.meshtastic.core.resources.firmware_esp_usb_advanced
+import org.meshtastic.core.resources.firmware_esp_usb_compress
+import org.meshtastic.core.resources.firmware_esp_usb_fast
 import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_title
+import org.meshtastic.core.resources.firmware_esp_usb_wipe
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.font_family
 import org.meshtastic.core.resources.font_size
@@ -331,6 +334,9 @@ object SettingsSearchCatalog {
             Res.string.firmware_esp_usb_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_usb_merged to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_usb_advanced to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_esp_usb_compress to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_esp_usb_fast to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_esp_usb_wipe to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_tools_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_tools_auto_backup to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_esp_tools_backup to FirmwareRoute.FirmwareUpdate,

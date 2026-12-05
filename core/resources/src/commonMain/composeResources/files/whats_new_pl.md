@@ -1,5 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
+- **Więcej opcji ESP32 przez USB.** Pod zębatką ESP32 doszły: kompresja przy wgrywaniu (domyślnie włączona), prędkość do 921600, gotowe adresy dla dodatkowych plików i czyszczenie pamięci z potwierdzeniem. Rozmiar pamięci jest odczytywany z układu. Niesprawdzone na urządzeniu.
 - **Aktualizacja ESP32 przez USB (Android i komputer).** Zwykły plik wgrywa tylko aplikację. Pliki factory i full po włączeniu pełnej instalacji; w trybie zaawansowanym własny adres, kilka plików, czyszczenie pamięci i szybsze wgrywanie. Nieudane szybkie wgrywanie wraca do zwykłej prędkości, a gdy urządzenie nie wejdzie w tryb wgrywania, aplikacja podpowiada przyciski BOOT i RESET.
 - **Narzędzia ESP32 (Android i komputer).** Automatyczna kopia ustawień przed wgraniem (można wyłączyć), kontrola czy plik mieści się w partycji, kopia całej pamięci do pliku, informacje o układzie i monitor portu. Niesprawdzone na urządzeniu.
 - **Nowy wygląd paneli ESP32.** Jak przy nRF52: duże przyciski wyboru, ustawienia zaawansowane pod zębatką, narzędzia jako trzy przyciski.
