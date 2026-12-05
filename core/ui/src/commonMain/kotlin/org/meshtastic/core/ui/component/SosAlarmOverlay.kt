@@ -22,7 +22,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
@@ -102,7 +102,7 @@ fun SosAlarmOverlay(uiViewModel: UIViewModel) {
     }
     LaunchedEffect(current.id) { if (!current.test) openConversation() }
 
-    val pulse by
+    val pulse =
         rememberInfiniteTransition()
             .animateFloat(
                 initialValue = PULSE_MIN,
@@ -112,7 +112,7 @@ fun SosAlarmOverlay(uiViewModel: UIViewModel) {
     Box(
         modifier =
         Modifier.fillMaxSize()
-            .background(AlarmRed.copy(alpha = pulse))
+            .drawBehind { drawRect(AlarmRed.copy(alpha = pulse.value)) }
             // Everything under the alarm is out of reach until it is confirmed.
             .pointerInput(Unit) { detectTapGestures {} }
             .safeDrawingPadding()

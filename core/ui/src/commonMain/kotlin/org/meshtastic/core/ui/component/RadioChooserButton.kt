@@ -41,7 +41,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.UiOptions
@@ -106,7 +109,9 @@ fun RadioChooserButton(actions: RadioChooserActions, modifier: Modifier = Modifi
     val mode = options[UiOptions.RADIO_ALERT]
     val pulsing = state.dropped && mode == UiOptions.RADIO_ALERT_PULSE && !expanded
     val pulseColor = radioPulseColor(options)
-    val alpha = if (pulsing) rememberRadioPulseAlpha(options) else 0f
+    // Read only while drawing: the pulse must not rebuild the button on every frame.
+    val alpha = if (pulsing) rememberRadioPulseAlpha(options) else null
+    LaunchedEffect(pulsing) { Logger.d { "Top bar: pulse of a dropped device running=$pulsing" } }
     val description =
         stringResource(if (state.dropped) Res.string.radio_chooser_dropped else Res.string.radio_chooser_title)
     Box(modifier = modifier) {
@@ -119,7 +124,7 @@ fun RadioChooserButton(actions: RadioChooserActions, modifier: Modifier = Modifi
             RadioChooserIcon(
                 state = state,
                 description = description,
-                pulseAlpha = alpha,
+                pulseAlpha = { alpha?.value ?: 0f },
                 pulseColor = pulseColor,
                 showCount = options[UiOptions.RADIO_COUNT] == 1 || mode == UiOptions.RADIO_ALERT_DIGIT,
             )
@@ -138,13 +143,16 @@ fun RadioChooserButton(actions: RadioChooserActions, modifier: Modifier = Modifi
 private fun RadioChooserIcon(
     state: RadioChooserState,
     description: String,
-    pulseAlpha: Float,
+    pulseAlpha: () -> Float,
     pulseColor: Color,
     showCount: Boolean,
 ) {
     Box(
         modifier =
-        Modifier.size(32.dp).drawBehind { if (pulseAlpha > 0f) drawCircle(pulseColor.copy(alpha = pulseAlpha)) },
+        Modifier.size(32.dp).drawBehind {
+            val glow = pulseAlpha()
+            if (glow > 0f) drawCircle(pulseColor.copy(alpha = glow))
+        },
         contentAlignment = Alignment.Center,
     ) {
         Icon(MeshtasticIcons.MeshRadio, contentDescription = description, modifier = Modifier.size(22.dp))
@@ -190,7 +198,7 @@ private fun radioPulseColor(options: UiOptions): Color {
 }
 
 @Composable
-private fun rememberRadioPulseAlpha(options: UiOptions): Float {
+private fun rememberRadioPulseAlpha(options: UiOptions): State<Float> {
     val periods = UiOptions.RADIO_ALERT_PERIOD_MS
     val period = periods[options[UiOptions.RADIO_ALERT_SPEED].coerceIn(periods.indices)]
     return rememberInfiniteTransition(label = "radio-pulse")
@@ -200,7 +208,6 @@ private fun rememberRadioPulseAlpha(options: UiOptions): Float {
             animationSpec = infiniteRepeatable(tween(period / 2, easing = LinearEasing), RepeatMode.Reverse),
             label = "radio-pulse-alpha",
         )
-        .value
 }
 
 @Composable
