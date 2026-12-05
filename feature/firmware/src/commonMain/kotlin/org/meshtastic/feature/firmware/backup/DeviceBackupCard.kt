@@ -22,9 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,8 +49,10 @@ import org.meshtastic.core.resources.device_backup_restore
 import org.meshtastic.core.resources.device_backup_restore_auto
 import org.meshtastic.core.resources.device_backup_save
 import org.meshtastic.core.resources.device_backup_title
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.MeshtasticIcons

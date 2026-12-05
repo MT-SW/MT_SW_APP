@@ -151,6 +151,11 @@ fun Modifier.elementLook(group: String, shape: Shape = RoundedCornerShape(12.dp)
 internal fun Modifier.searchShadow(shape: Shape): Modifier =
     cardShadow(rememberUiOptions().glassShadowDp() * BUBBLE_SHADOW_SHARE, shape, isDarkSurface())
 
+/** The shadow under the one main action of a screen, the same as the cards cast. */
+@Composable
+fun Modifier.mainActionShadow(shape: Shape): Modifier =
+    cardShadow(rememberUiOptions().glassShadowDp(), shape, isDarkSurface())
+
 /** Whether the current theme is dark, judged by its surface colour. */
 @Composable
 internal fun isDarkSurface(): Boolean =
