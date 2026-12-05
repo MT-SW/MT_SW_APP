@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
@@ -107,10 +108,12 @@ internal fun DeviceBackupCard(modifier: Modifier = Modifier) {
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = viewModel::saveNow) { Text(stringResource(Res.string.device_backup_save)) }
-                Button(onClick = { confirm = true }, enabled = saved != null) {
-                    Text(stringResource(Res.string.device_backup_restore))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = viewModel::saveNow, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(Res.string.device_backup_save), textAlign = TextAlign.Center)
+                }
+                Button(onClick = { confirm = true }, modifier = Modifier.weight(1f), enabled = saved != null) {
+                    Text(stringResource(Res.string.device_backup_restore), textAlign = TextAlign.Center)
                 }
             }
         }
