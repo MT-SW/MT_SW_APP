@@ -168,7 +168,6 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(text = stringResource(Res.string.firmware_dfu_title), style = MaterialTheme.typography.titleMedium)
-                InfoButton(Res.string.firmware_dfu_title, Res.string.firmware_dfu_info, tint = Color(INFO_YELLOW))
                 Spacer(Modifier.weight(1f))
                 IconButton(
                     onClick = {
@@ -181,6 +180,7 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
                         contentDescription = stringResource(Res.string.firmware_dfu_advanced),
                     )
                 }
+                InfoButton(Res.string.firmware_dfu_title, Res.string.firmware_dfu_info, tint = Color(INFO_YELLOW))
             }
             Presets(tuning, viewModel::change)
             if (viewModel.hasLibrary) MethodChoice(tuning, viewModel::change)
