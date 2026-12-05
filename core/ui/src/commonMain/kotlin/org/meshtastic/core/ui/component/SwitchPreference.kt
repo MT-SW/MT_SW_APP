@@ -21,6 +21,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +37,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -55,6 +57,7 @@ fun SwitchPreference(
     padding: PaddingValues? = null,
     containerColor: Color? = null,
     loading: Boolean = false,
+    icon: ImageVector? = null,
 ) {
     // MT_SW: a switched-on row no longer gets Material's flat blue-grey fill. It gets a soft glass tint in the colour
     // of
@@ -79,6 +82,7 @@ fun SwitchPreference(
         enabled = enabled,
         shapes = ListItemDefaults.shapes(shape = RectangleShape),
         colors = currentColors,
+        leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
         trailingContent = {
             AnimatedContent(targetState = loading) { loading ->
                 if (loading) {

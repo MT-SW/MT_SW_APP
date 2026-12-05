@@ -395,6 +395,8 @@ All help and documentation in the app are available in Polish. You can change th
 
 ## Firmware update settings (nRF52)
 
+The screen shows the preset (and method) choice; the other settings are behind the gear.
+
 On Android and iPhone/iPad you can also choose to update with the Nordic library (BSD-3-Clause).
 
 There are also Fast / Normal / Long range presets, a signal measurement once in update mode, self-slowing after failed attempts and a summary after the update.

@@ -351,6 +351,8 @@ Na samej górze jest podgląd na żywo (karta, dymek, pole i pasek na kolorowym 
 
 ## Ustawienia aktualizacji firmware (nRF52)
 
+Na ekranie widać wybór zestawu (i metody), a pozostałe ustawienia są pod zębatką.
+
 Na Androidzie i iPhonie/iPadzie można też wybrać aktualizację biblioteką Nordic (BSD-3-Clause).
 
 Są też zestawy Szybka / Zwykła / Daleki zasięg, pomiar sygnału po przejściu w tryb aktualizacji, samoczynne zwalnianie po nieudanych próbach i podsumowanie po aktualizacji.

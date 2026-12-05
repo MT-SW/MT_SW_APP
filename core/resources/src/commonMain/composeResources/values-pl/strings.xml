@@ -4996,7 +4996,7 @@
     <string name="firmware_update_usb_instead">Zaktualizuj przez USB</string>
     <string name="firmware_update_usb_pick_file">Wybierz plik .uf2 i zaktualizuj przez USB</string>
     <string name="firmware_dfu_title">Ustawienia aktualizacji (nRF52)</string>
-    <string name="firmware_dfu_info">Można też aktualizować biblioteką Nordic (przełącznik poniżej, Android i iPhone/iPad); wtedy samoczynne dopasowanie i pomiar sygnału nie działają. Zestawy ustawiają wszystko jednym dotknięciem. Samoczynne dopasowanie mierzy sygnał po przejściu w tryb aktualizacji (poniżej -80 dBm od razu zwalnia) i zwalnia po każdej nieudanej próbie. Po aktualizacji widać podsumowanie. Dotyczy aktualizacji urządzenia nRF52 przez Bluetooth. Gdy połączenie się zrywa, zwiększ liczbę prób, zmniejsz liczbę paczek między potwierdzeniami, wydłuż przerwę i włącz małe paczki. Aktualizacja trwa wtedy dużo dłużej. Przy dobrym połączeniu możesz wybrać więcej paczek między potwierdzeniami (12–32); starszy sposób (Legacy DFU) i tak używa najwyżej 10. Małe paczki to 20 bajtów (MTU 23). Gdy są wyłączone, aplikacja sama używa wysokiego MTU (High MTU, paczki do 244 bajtów), jeśli urządzenie je obsługuje.</string>
+    <string name="firmware_dfu_info">Można też aktualizować biblioteką Nordic (wybór pod zestawami, Android i iPhone/iPad); wtedy samoczynne dopasowanie i pomiar sygnału nie działają. Zestawy ustawiają wszystko jednym dotknięciem. Samoczynne dopasowanie mierzy sygnał po przejściu w tryb aktualizacji (poniżej -80 dBm od razu zwalnia) i zwalnia po każdej nieudanej próbie. Po aktualizacji widać podsumowanie. Dotyczy aktualizacji urządzenia nRF52 przez Bluetooth. Gdy połączenie się zrywa, zwiększ liczbę prób, zmniejsz liczbę paczek między potwierdzeniami, wydłuż przerwę i włącz małe paczki. Aktualizacja trwa wtedy dużo dłużej. Przy dobrym połączeniu możesz wybrać więcej paczek między potwierdzeniami (12–32); starszy sposób (Legacy DFU) i tak używa najwyżej 10. Małe paczki to 20 bajtów (MTU 23). Gdy są wyłączone, aplikacja sama używa wysokiego MTU (High MTU, paczki do 244 bajtów), jeśli urządzenie je obsługuje.</string>
     <string name="firmware_dfu_attempts">Liczba prób</string>
     <string name="firmware_dfu_receipt">Paczki między potwierdzeniami</string>
     <string name="firmware_dfu_retry_delay">Przerwa między próbami (sekundy)</string>
@@ -5015,7 +5015,7 @@
     <string name="firmware_dfu_preset_long_range">Daleki zasięg</string>
     <string name="firmware_dfu_report">Czas: %1$d min %2$d s, prędkość: %3$d B/s, nieudane próby: %4$d</string>
     <string name="firmware_dfu_signal">Sygnał w trybie aktualizacji: %1$d dBm</string>
-    <string name="firmware_dfu_use_nordic">Aktualizuj biblioteką Nordic</string>
+    <string name="firmware_dfu_use_nordic">Biblioteka Nordic</string>
     <string name="firmware_update_method_esp_usb">USB (ESP32)</string>
     <string name="firmware_esp_usb_chip_mismatch">Ten plik jest do innego układu. Niczego nie wgrano.</string>
     <string name="firmware_esp_usb_failed">Aktualizacja przez USB nie powiodła się. Szczegóły są w logu.</string>
@@ -5047,4 +5047,10 @@
     <string name="firmware_esp_tools_flash_size">Pamięć (według partycji): %1$d MB</string>
     <string name="firmware_esp_usb_partition_mismatch">Plik nie pasuje do partycji tego urządzenia, nic nie zostało zapisane.</string>
     <string name="firmware_esp_tools_summary">Ostatnie wgranie i kontrola udane. Plików: %1$d, KB: %2$d, sekund: %3$d.</string>
+    <string name="firmware_dfu_advanced">Ustawienia zaawansowane</string>
+    <string name="firmware_dfu_method_ours">Nasza metoda</string>
+    <string name="firmware_dfu_preset_custom">Własne ustawienia</string>
+    <string name="firmware_dfu_section_link">Słabe łącze</string>
+    <string name="firmware_dfu_section_transfer">Przesyłanie</string>
+    <string name="firmware_dfu_section_retries">Próby i czasy</string>
 </resources>

@@ -26,14 +26,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,12 +65,15 @@ import org.meshtastic.core.repository.DfuTuning
 import org.meshtastic.core.repository.FirmwareDfuPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.firmware_dfu_adaptive
+import org.meshtastic.core.resources.firmware_dfu_advanced
 import org.meshtastic.core.resources.firmware_dfu_attempts
 import org.meshtastic.core.resources.firmware_dfu_data_delay
 import org.meshtastic.core.resources.firmware_dfu_distance_warning
 import org.meshtastic.core.resources.firmware_dfu_enable_small
 import org.meshtastic.core.resources.firmware_dfu_failure_hint
 import org.meshtastic.core.resources.firmware_dfu_info
+import org.meshtastic.core.resources.firmware_dfu_method_ours
+import org.meshtastic.core.resources.firmware_dfu_preset_custom
 import org.meshtastic.core.resources.firmware_dfu_preset_fast
 import org.meshtastic.core.resources.firmware_dfu_preset_long_range
 import org.meshtastic.core.resources.firmware_dfu_preset_normal
@@ -77,27 +82,39 @@ import org.meshtastic.core.resources.firmware_dfu_receipt
 import org.meshtastic.core.resources.firmware_dfu_report
 import org.meshtastic.core.resources.firmware_dfu_retry_delay
 import org.meshtastic.core.resources.firmware_dfu_scan_time
+import org.meshtastic.core.resources.firmware_dfu_section_link
+import org.meshtastic.core.resources.firmware_dfu_section_retries
+import org.meshtastic.core.resources.firmware_dfu_section_transfer
 import org.meshtastic.core.resources.firmware_dfu_signal
 import org.meshtastic.core.resources.firmware_dfu_small_packets
 import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.firmware_dfu_use_nordic
 import org.meshtastic.core.resources.firmware_dfu_weak_signal
+import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.core.ui.icon.Acknowledged
 import org.meshtastic.core.ui.icon.Bluetooth
+import org.meshtastic.core.ui.icon.CellTower
+import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.DataArray
+import org.meshtastic.core.ui.icon.FastForward
 import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PowerSettingsNew
 import org.meshtastic.core.ui.icon.RestartAlt
 import org.meshtastic.core.ui.icon.Search
+import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.feature.firmware.ota.dfu.NordicDfuLibrary
 import org.meshtastic.feature.firmware.ota.dfu.UnavailableNordicDfuLibrary
 
-private const val INFO_YELLOW = 0xFFFFC107
+private const val INFO_YELLOW = 0xFFF5C839
 
 /** Below this Bluetooth signal (dBm) small packets are suggested. */
 private const val WEAK_BLE_RSSI = -80
@@ -141,57 +158,32 @@ internal val LocalFirmwareDfuFailureHint = staticCompositionLocalOf<@Composable 
 /** The success and failure screens' slot for the update summary; empty in previews and tests. */
 internal val LocalFirmwareDfuReport = staticCompositionLocalOf<@Composable () -> Unit> { {} }
 
-/** The choices for the nRF52 Bluetooth update. */
+/** The basic choices for the nRF52 Bluetooth update; everything else is behind the gear. */
 @Composable
 internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = metroViewModel()) {
     val tuning by viewModel.tuning.collectAsStateWithLifecycle()
     val weakRssi by viewModel.weakRssi.collectAsStateWithLifecycle()
+    var advanced by remember { mutableStateOf(false) }
     Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(Res.string.firmware_dfu_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
+                Text(text = stringResource(Res.string.firmware_dfu_title), style = MaterialTheme.typography.titleMedium)
                 InfoButton(Res.string.firmware_dfu_title, Res.string.firmware_dfu_info, tint = Color(INFO_YELLOW))
-            }
-            Text(
-                text = stringResource(Res.string.firmware_dfu_distance_warning),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    Res.string.firmware_dfu_preset_fast to DfuTuning.FAST,
-                    Res.string.firmware_dfu_preset_normal to DfuTuning.NORMAL,
-                    Res.string.firmware_dfu_preset_long_range to DfuTuning.LONG_RANGE,
-                )
-                    .forEach { (name, preset) ->
-                        val chosen = preset.copy(adaptive = tuning.adaptive, useNordic = tuning.useNordic)
-                        FilterChip(
-                            selected = tuning == chosen,
-                            onClick = { viewModel.change(chosen) },
-                            label = { Text(stringResource(name)) },
-                        )
-                    }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Label(MeshtasticIcons.Tune, Res.string.firmware_dfu_adaptive, Modifier.weight(1f))
-                Switch(
-                    checked = tuning.adaptive,
-                    onCheckedChange = { viewModel.change(tuning.copy(adaptive = it)) },
-                )
-            }
-            if (viewModel.hasLibrary) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Label(MeshtasticIcons.Bluetooth, Res.string.firmware_dfu_use_nordic, Modifier.weight(1f))
-                    Switch(
-                        checked = tuning.useNordic,
-                        onCheckedChange = { viewModel.change(tuning.copy(useNordic = it)) },
+                Spacer(Modifier.weight(1f))
+                IconButton(
+                    onClick = {
+                        Logger.i { "DFU: advanced settings opened" }
+                        advanced = true
+                    },
+                ) {
+                    Icon(
+                        imageVector = MeshtasticIcons.Settings,
+                        contentDescription = stringResource(Res.string.firmware_dfu_advanced),
                     )
                 }
             }
+            Presets(tuning, viewModel::change)
+            if (viewModel.hasLibrary) MethodChoice(tuning, viewModel::change)
             val rssi = weakRssi
             if (rssi != null && !tuning.smallPackets) {
                 Text(
@@ -200,35 +192,100 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
                     color = MaterialTheme.colorScheme.error,
                 )
             }
-            Choice(MeshtasticIcons.RestartAlt, Res.string.firmware_dfu_attempts, DfuTuning.ATTEMPTS, tuning.attempts) {
-                viewModel.change(tuning.copy(attempts = it))
+        }
+    }
+    Spacer(Modifier.height(16.dp))
+    if (advanced) {
+        InfoWindow(title = stringResource(Res.string.firmware_dfu_advanced), onDismiss = { advanced = false }) {
+            AdvancedSettings(tuning, viewModel::change)
+        }
+    }
+}
+
+@Composable
+private fun Presets(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
+    val presets =
+        listOf(
+            Triple(MeshtasticIcons.FastForward, Res.string.firmware_dfu_preset_fast, DfuTuning.FAST),
+            Triple(MeshtasticIcons.CheckCircle, Res.string.firmware_dfu_preset_normal, DfuTuning.NORMAL),
+            Triple(MeshtasticIcons.CellTower, Res.string.firmware_dfu_preset_long_range, DfuTuning.LONG_RANGE),
+        )
+            .map { (icon, name, preset) ->
+                Triple(icon, name, preset.copy(adaptive = tuning.adaptive, useNordic = tuning.useNordic))
             }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        presets.forEach { (icon, name, preset) ->
+            BigChoice(icon, name, tuning == preset, Modifier.weight(1f)) { onChange(preset) }
+        }
+    }
+    if (presets.none { it.third == tuning }) {
+        Text(
+            text = stringResource(Res.string.firmware_dfu_preset_custom),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun MethodChoice(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val half = Modifier.weight(1f)
+        BigChoice(MeshtasticIcons.MeshRadio, Res.string.firmware_dfu_method_ours, !tuning.useNordic, half) {
+            onChange(tuning.copy(useNordic = false))
+        }
+        BigChoice(MeshtasticIcons.Bluetooth, Res.string.firmware_dfu_use_nordic, tuning.useNordic, half) {
+            onChange(tuning.copy(useNordic = true))
+        }
+    }
+}
+
+/** An icon over a short name, in the app's glass choice button: the chosen one is yellow, the others grey. */
+@Composable
+private fun BigChoice(
+    icon: ImageVector,
+    text: StringResource,
+    selected: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    GlassChoiceChip(onClick = onClick, modifier = modifier, selected = selected) {
+        Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(imageVector = icon, contentDescription = null)
+            Spacer(Modifier.height(4.dp))
+            Text(text = stringResource(text), textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun AdvancedSettings(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        TitledCard(title = stringResource(Res.string.firmware_dfu_section_link)) {
+            SwitchPreference(
+                title = stringResource(Res.string.firmware_dfu_adaptive),
+                checked = tuning.adaptive,
+                enabled = true,
+                onCheckedChange = { onChange(tuning.copy(adaptive = it)) },
+                icon = MeshtasticIcons.Tune,
+            )
+            SwitchPreference(
+                title = stringResource(Res.string.firmware_dfu_small_packets),
+                summary = stringResource(Res.string.firmware_dfu_distance_warning),
+                checked = tuning.smallPackets,
+                enabled = true,
+                onCheckedChange = { onChange(tuning.copy(smallPackets = it)) },
+                icon = MeshtasticIcons.DataArray,
+            )
+        }
+        TitledCard(title = stringResource(Res.string.firmware_dfu_section_transfer)) {
             Choice(
                 MeshtasticIcons.Acknowledged,
                 Res.string.firmware_dfu_receipt,
                 DfuTuning.RECEIPT_INTERVALS,
                 tuning.receiptInterval,
             ) {
-                viewModel.change(tuning.copy(receiptInterval = it))
-            }
-            Choice(
-                MeshtasticIcons.History,
-                Res.string.firmware_dfu_retry_delay,
-                DfuTuning.RETRY_DELAYS,
-                tuning.retryDelaySeconds,
-            ) {
-                viewModel.change(tuning.copy(retryDelaySeconds = it))
-            }
-            Choice(MeshtasticIcons.Search, Res.string.firmware_dfu_scan_time, DfuTuning.SCAN_TIMES, tuning.scanSeconds) {
-                viewModel.change(tuning.copy(scanSeconds = it))
-            }
-            Choice(
-                MeshtasticIcons.PowerSettingsNew,
-                Res.string.firmware_dfu_reboot_time,
-                DfuTuning.REBOOT_TIMES,
-                tuning.rebootSeconds,
-            ) {
-                viewModel.change(tuning.copy(rebootSeconds = it))
+                onChange(tuning.copy(receiptInterval = it))
             }
             Choice(
                 MeshtasticIcons.Speed,
@@ -236,18 +293,34 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
                 DfuTuning.DATA_DELAYS,
                 tuning.dataDelayMillis,
             ) {
-                viewModel.change(tuning.copy(dataDelayMillis = it))
+                onChange(tuning.copy(dataDelayMillis = it))
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Label(MeshtasticIcons.DataArray, Res.string.firmware_dfu_small_packets, Modifier.weight(1f))
-                Switch(
-                    checked = tuning.smallPackets,
-                    onCheckedChange = { viewModel.change(tuning.copy(smallPackets = it)) },
-                )
+        }
+        TitledCard(title = stringResource(Res.string.firmware_dfu_section_retries)) {
+            Choice(MeshtasticIcons.RestartAlt, Res.string.firmware_dfu_attempts, DfuTuning.ATTEMPTS, tuning.attempts) {
+                onChange(tuning.copy(attempts = it))
+            }
+            Choice(
+                MeshtasticIcons.History,
+                Res.string.firmware_dfu_retry_delay,
+                DfuTuning.RETRY_DELAYS,
+                tuning.retryDelaySeconds,
+            ) {
+                onChange(tuning.copy(retryDelaySeconds = it))
+            }
+            Choice(MeshtasticIcons.Search, Res.string.firmware_dfu_scan_time, DfuTuning.SCAN_TIMES, tuning.scanSeconds) {
+                onChange(tuning.copy(scanSeconds = it))
+            }
+            Choice(
+                MeshtasticIcons.PowerSettingsNew,
+                Res.string.firmware_dfu_reboot_time,
+                DfuTuning.REBOOT_TIMES,
+                tuning.rebootSeconds,
+            ) {
+                onChange(tuning.copy(rebootSeconds = it))
             }
         }
     }
-    Spacer(Modifier.height(16.dp))
 }
 
 /** Shown after a failed update while small packets are off: suggests them and can turn them on. */
@@ -301,11 +374,17 @@ private fun Label(icon: ImageVector, text: StringResource, modifier: Modifier = 
 
 @Composable
 private fun Choice(icon: ImageVector, text: StringResource, options: List<Int>, selected: Int, onSelect: (Int) -> Unit) {
-    Column {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         Label(icon, text)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             options.forEach { option ->
-                FilterChip(selected = option == selected, onClick = { onSelect(option) }, label = { Text("$option") })
+                GlassChoiceChip(onClick = { onSelect(option) }, selected = option == selected) { Text("$option") }
             }
         }
     }
