@@ -1198,6 +1198,29 @@ interface PacketDao {
         return updated
     }
 
+    @Query("SELECT * FROM packet WHERE port_num = 1 ORDER BY myNodeNum, contact_key, received_time")
+    suspend fun getTextPacketsForOrderRepair(): List<Packet>
+
+    @Query("UPDATE packet SET received_time = :time WHERE uuid = :uuid")
+    suspend fun updateReceivedTime(uuid: Long, time: Long)
+
+    /** Puts right the messages saved at the same moment but in the wrong order. Returns how many were moved. */
+    @Transaction
+    suspend fun repairMessageOrder(): Int {
+        var moved = 0
+        getTextPacketsForOrderRepair()
+            .groupBy { it.myNodeNum to it.contact_key }
+            .values
+            .forEach { conversation ->
+                val rows = conversation.map { OrderedMessage(it.uuid, it.received_time, it.data.time) }
+                repairedOrder(rows).forEach { (uuid, time) ->
+                    updateReceivedTime(uuid, time)
+                    moved++
+                }
+            }
+        return moved
+    }
+
     @Query("INSERT INTO packet_fts(packet_fts) VALUES('rebuild')")
     suspend fun rebuildFtsIndex()
 

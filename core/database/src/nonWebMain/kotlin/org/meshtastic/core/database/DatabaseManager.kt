@@ -2231,12 +2231,29 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
                     if (shouldDelayBackfill) delay(BACKFILL_COLD_START_DELAY_MS)
                     if (_currentDb.value !== db) return@launchManagerWork
                     backfillSearchIndexIfNeeded(db)
+                    repairMessageOrderOnce(dbName, db)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
                     Logger.w(e) { "Failed to backfill search index for ${anonymizeDbName(dbName)}" }
                 }
             }
+    }
+
+    /** Once for each database: puts right messages that an older version saved in the wrong order. */
+    private suspend fun repairMessageOrderOnce(dbName: String, scheduledDb: MeshtasticDatabase) {
+        val done = booleanPreferencesKey("db_message_order_repaired:$dbName")
+        if (datastore.data.first()[done] == true) return
+        val admission = beginWrite()
+        val admittedDb = admission.database
+        try {
+            if (admittedDb !== scheduledDb) return
+            val moved = runCancellableDbBlock(admittedDb) { it.packetDao().repairMessageOrder() }
+            Logger.i { "Message order repair of ${anonymizeDbName(dbName)}: $moved moved" }
+        } finally {
+            withContext(NonCancellable) { endWrite(admittedDb) }
+        }
+        datastore.edit { it[done] = true }
     }
 
     /**
