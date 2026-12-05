@@ -332,7 +332,7 @@ private fun MessageListPagedContent(
                     return@items
                 }
                 val splitInfo = rawMessage?.let { splitReassembly.groups[it.uuid] }
-                val message =
+                val merged =
                     if (splitInfo != null) {
                         rawMessage.copy(
                             text = splitInfo.displayText(),
@@ -342,6 +342,10 @@ private fun MessageListPagedContent(
                         )
                     } else {
                         rawMessage
+                    }
+                val message =
+                    merged?.let { shown ->
+                        shown.originalMessage?.let { shown.copy(originalMessage = splitReassembly.quoted(it)) } ?: shown
                     }
 
                 // The neighbours are the rows that really show a bubble: the other chunks of a split message draw
@@ -393,6 +397,7 @@ private fun MessageListPagedContent(
                             if (startsNewDay) DateSeparator(timestampMillis = message.displayTime)
                             if (isFirstUnread) UnreadMessagesDivider()
                             RenderPagedChatMessageRow(
+                                splitReassembly = splitReassembly,
                                 message = message,
                                 state = state,
                                 nodeMap = nodeMap,
@@ -414,6 +419,7 @@ private fun MessageListPagedContent(
                         }
                     } else {
                         RenderPagedChatMessageRow(
+                            splitReassembly = splitReassembly,
                             message = message,
                             state = state,
                             nodeMap = nodeMap,
@@ -477,6 +483,7 @@ private fun RenderPagedChatMessageRow(
     openReactionBarFor: Long?,
     onOpenReactionBarChange: (Long?) -> Unit,
     quickEmojis: List<String>,
+    splitReassembly: SplitReassembly,
 ) {
     val ourNode = state.ourNode ?: return
     val selected by
@@ -543,8 +550,10 @@ private fun RenderPagedChatMessageRow(
             coroutineScope.launch {
                 // Note: With pagination, we can't guarantee the original message is loaded
                 // Optimized: Use snapshot to find index to avoid side-effects during search
+                // A split message is shown on the row of its newest part, whichever part was answered.
+                val wanted = message.replyId?.let { splitReassembly.quotes[it]?.hostPacketId ?: it }
                 val targetIndex =
-                    state.messages.itemSnapshotList.indexOfFirst { it?.packetId == message.replyId }.takeIf { it != -1 }
+                    state.messages.itemSnapshotList.indexOfFirst { it?.packetId == wanted }.takeIf { it != -1 }
 
                 if (targetIndex != null) {
                     listState.animateScrollToItem(index = targetIndex)

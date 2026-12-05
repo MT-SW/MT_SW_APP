@@ -44,7 +44,12 @@ internal data class SplitGroupInfo(
     val fromLocal: Boolean,
 )
 
+/** What a reply to any part of a split message quotes, and the row that shows the whole of it. */
+internal data class SplitQuote(val text: String, val hostPacketId: Int)
+
 internal data class SplitReassembly(
+    /** By the packet id of every part. */
+    val quotes: Map<Int, SplitQuote> = emptyMap(),
     val suppressed: Set<Long> = emptySet(),
     val groups: Map<Long, SplitGroupInfo> = emptyMap(),
 )
@@ -72,6 +77,7 @@ internal fun buildSplitReassembly(messages: List<Message>): SplitReassembly {
 
     val suppressed = mutableSetOf<Long>()
     val groups = mutableMapOf<Long, SplitGroupInfo>()
+    val quotes = mutableMapOf<Int, SplitQuote>()
     val now = nowMillis
 
     for (entries in chunksByGroup.values) {
@@ -97,10 +103,15 @@ internal fun buildSplitReassembly(messages: List<Message>): SplitReassembly {
                 packetId = firstChunk?.packetId ?: hostEntry.first.packetId,
                 fromLocal = hostEntry.first.fromLocal,
             )
+        // The quote starts where the message starts; without the first part it says that something is missing.
+        val quoteText = if (1 in byIndex) mergedBody else "\u2026 $mergedBody"
+        entries.forEach { (message, _) ->
+            quotes[message.packetId] = SplitQuote(quoteText, hostEntry.first.packetId)
+        }
         entries.forEach { (message, _) -> if (message.uuid != hostEntry.first.uuid) suppressed += message.uuid }
     }
 
-    return SplitReassembly(suppressed = suppressed, groups = groups)
+    return SplitReassembly(quotes = quotes, suppressed = suppressed, groups = groups)
 }
 
 /**
@@ -122,4 +133,14 @@ internal fun SplitGroupInfo.displayText(): String {
             else -> stringResource(Res.string.message_split_receiving, haveCount, total)
         }
     return "$mergedBody\n\n$statusLine"
+}
+
+/** [message] as it should be quoted: never with a split tag, and from the beginning when the parts are loaded. */
+internal fun SplitReassembly.quoted(message: Message): Message {
+    val tag = MessageSplitter.parseSplitTag(message.text)
+    val text =
+        quotes[message.packetId]?.text
+            ?: tag?.let { if (it.index == 1) it.body else "\u2026 ${it.body}" }
+            ?: return message
+    return message.copy(text = text)
 }

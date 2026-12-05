@@ -638,7 +638,7 @@ fun MessageScreen(
                         )
                     }
                     ReplySnippet(
-                        originalMessage = originalMessage,
+                        originalMessage = originalMessage?.let { SplitReassembly().quoted(it) },
                         onClearReply = { replyingToPacketId = null },
                         ourNode = ourNode,
                     )

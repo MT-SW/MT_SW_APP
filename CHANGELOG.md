@@ -48,6 +48,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Długie wiadomości (wszystkie wersje).** Cytat w odpowiedzi pokazuje początek całej wiadomości, bez znaczników części.
 * **Mapa (wszystkie wersje).** Po otwarciu węzły są wyśrodkowane na szerokość.
 * **Aktualizacja firmware (wszystkie wersje).** Połączenie w tle nie łączy się już z urządzeniem, które jest właśnie aktualizowane.
 * **Urządzenia w tle łączą się ponownie pewniej.** Poprawione miejsca, w których ponawianie mogło się zawiesić albo martwe połączenie uchodziło za działające; na iPhonie i iPadzie system sam czeka na urządzenie Bluetooth, bez limitu czasu, a łączenie rusza także po uruchomieniu aplikacji w tle.
@@ -1091,6 +1092,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Long messages (all versions).** A reply quotes the beginning of the whole message, without part markers.
 * **Map (all versions).** On opening, the nodes are centred across the width.
 * **Firmware update (all versions).** The background connection no longer connects to the device that is being updated.
 * **Background devices reconnect more reliably.** Fixed places where retrying could hang or a dead link counted as working; on iPhone and iPad the system itself waits for the Bluetooth device with no time limit, and connecting also starts when the app is launched in the background.
