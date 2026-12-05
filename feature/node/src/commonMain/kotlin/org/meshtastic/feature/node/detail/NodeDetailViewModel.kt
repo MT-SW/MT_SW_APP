@@ -515,8 +515,8 @@ class NodeDetailViewModel(
     private fun checkNarrowBandWarning(destNum: Int) {
         val lora = localConfig.value.lora ?: return
         val regionInfo = RegionInfo.fromRegionCode(lora.region)
-        if (lora.effectiveBandwidthKHz(regionInfo) <= NARROW_BAND_WARNING_THRESHOLD_KHZ) return
-        if (!lora.isInPolishWideBand()) return
+        val wide = lora.effectiveBandwidthKHz(regionInfo) > NARROW_BAND_WARNING_THRESHOLD_KHZ
+        if (!wide || !lora.isInPolishWideBand()) return
 
         safeLaunch(tag = "checkNarrowBandWarning") {
             val node = getNodeDetailsUseCase(destNum).first().node
