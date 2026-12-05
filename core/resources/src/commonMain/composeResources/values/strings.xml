@@ -1752,6 +1752,14 @@
     <string name="firebase_link" translatable="false">Firebase: https://firebase.google.com/</string>
     <!-- FIRMWARE -->
     <string name="firmware">Firmware</string>
+    <string name="firmware_dfu_attempts">Number of attempts</string>
+    <string name="firmware_dfu_info">For updating an nRF52 device over Bluetooth. If the link keeps dropping, raise the number of attempts, lower the number of packets between confirmations, lengthen the pause and turn on small packets. The update then takes much longer. Attempts and the confirmation interval apply to the older update method (Legacy DFU), as do small packets.</string>
+    <string name="firmware_dfu_receipt">Packets between confirmations</string>
+    <string name="firmware_dfu_retry_delay">Pause between attempts (seconds)</string>
+    <string name="firmware_dfu_scan_time">Search time for the device (seconds)</string>
+    <string name="firmware_dfu_small_packets">Small packets (20 bytes), slower</string>
+    <string name="firmware_dfu_summary">Attempts, packet size and times for a weak Bluetooth link</string>
+    <string name="firmware_dfu_title">Update settings (nRF52)</string>
     <string name="firmware_edition">Firmware Edition</string>
     <string name="firmware_event_ended_banner">%1$s has ended. Return to standard MT_SW firmware to restore normal features.</string>
     <string name="firmware_event_ended_button">Update firmware</string>

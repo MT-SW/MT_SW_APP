@@ -47,6 +47,7 @@ import org.meshtastic.core.common.background.SingleInstanceControls
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.WhatsNewRequest
 import org.meshtastic.core.navigation.ContactsRoute
+import org.meshtastic.core.navigation.FirmwareRoute
 import org.meshtastic.core.navigation.MapRoute
 import org.meshtastic.core.navigation.Route
 import org.meshtastic.core.navigation.SettingsRoute
@@ -73,6 +74,8 @@ import org.meshtastic.core.resources.data_notice_shortcut_summary
 import org.meshtastic.core.resources.debug_panel
 import org.meshtastic.core.resources.element_look_short
 import org.meshtastic.core.resources.element_look_title
+import org.meshtastic.core.resources.firmware_dfu_summary
+import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.folders_title
 import org.meshtastic.core.resources.import_menu_in_top_bar
@@ -191,6 +194,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.RemoteContacts
 import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.icon.Serial
+import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.core.ui.icon.Warning
@@ -347,6 +351,13 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     leadingIcon = MeshtasticIcons.Antenna,
                 ) {
                     onNavigate(SettingsRoute.AntennaCalculator)
+                }
+                ListItem(
+                    text = stringResource(Res.string.firmware_dfu_title),
+                    supportingText = stringResource(Res.string.firmware_dfu_summary),
+                    leadingIcon = MeshtasticIcons.SystemUpdate,
+                ) {
+                    onNavigate(FirmwareRoute.FirmwareUpdate)
                 }
             }
 

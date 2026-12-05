@@ -18,6 +18,7 @@ package org.meshtastic.feature.settings.search
 
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.model.schemaEnumValuePrefixes
+import org.meshtastic.core.navigation.FirmwareRoute
 import org.meshtastic.core.navigation.Route
 import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.core.navigation.WifiProvisionRoute
@@ -75,6 +76,12 @@ import org.meshtastic.core.resources.element_group_navbar
 import org.meshtastic.core.resources.element_group_search
 import org.meshtastic.core.resources.element_look_title
 import org.meshtastic.core.resources.filter_settings
+import org.meshtastic.core.resources.firmware_dfu_attempts
+import org.meshtastic.core.resources.firmware_dfu_receipt
+import org.meshtastic.core.resources.firmware_dfu_retry_delay
+import org.meshtastic.core.resources.firmware_dfu_scan_time
+import org.meshtastic.core.resources.firmware_dfu_small_packets
+import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.font_family
 import org.meshtastic.core.resources.font_size
@@ -307,6 +314,12 @@ object SettingsSearchCatalog {
             Res.string.radio_bridge_read_only to SettingsRoute.ConnectionCenter,
             Res.string.radio_bridge_block_admin to SettingsRoute.ConnectionCenter,
             Res.string.radio_bridge_block_messages to SettingsRoute.ConnectionCenter,
+            Res.string.firmware_dfu_title to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_dfu_attempts to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_dfu_receipt to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_dfu_retry_delay to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_dfu_scan_time to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_dfu_small_packets to FirmwareRoute.FirmwareUpdate,
             Res.string.antenna_calc_title to SettingsRoute.AntennaCalculator,
             Res.string.kb_title to SettingsRoute.KnowledgeBase,
             Res.string.mt_sw_other_title to SettingsRoute.MtSwOtherFeatures,

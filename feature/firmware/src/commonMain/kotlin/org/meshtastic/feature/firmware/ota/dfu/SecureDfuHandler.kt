@@ -30,6 +30,9 @@ import org.meshtastic.core.ble.BleScanStartException
 import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.di.CoroutineDispatchers
+import org.meshtastic.core.repository.DfuTuning
+import org.meshtastic.core.repository.FirmwareDfuPrefs
+import org.meshtastic.core.repository.InMemoryFirmwareDfuPrefs
 import org.meshtastic.feature.firmware.BootloaderDfuZip
 import org.meshtastic.feature.firmware.ota.BleScanTimings
 import org.meshtastic.feature.firmware.ota.DfuSessionTimings
@@ -44,6 +47,7 @@ import org.meshtastic.feature.firmware.ota.scanForBleDevice
 import org.meshtastic.feature.firmware.ota.toFailedEvent
 import org.meshtastic.feature.firmware.wireValue
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 import kotlin.uuid.Uuid
 
@@ -233,6 +237,32 @@ internal class DfuFallbackCoordinator(
     }
 }
 
+/** These timings with the user's attempts, retry delay and scan time; the default choices leave them unchanged. */
+internal fun DfuSessionTimings.tunedBy(tuning: DfuTuning): DfuSessionTimings {
+    val defaults = DfuTuning()
+    return DfuSessionTimings(
+        gattReleaseDelay = gattReleaseDelay,
+        rebootWait = rebootWait,
+        connectAttempts = connectAttempts,
+        connectRetryDelay = connectRetryDelay,
+        detectScanTimeout =
+        if (tuning.scanSeconds == defaults.scanSeconds) detectScanTimeout else tuning.scanSeconds.seconds,
+        sessionRetryDelay =
+        if (tuning.retryDelaySeconds == defaults.retryDelaySeconds) {
+            sessionRetryDelay
+        } else {
+            tuning.retryDelaySeconds.seconds
+        },
+        resetPrimeRebootWait = resetPrimeRebootWait,
+        bootloaderSwapTimeout = bootloaderSwapTimeout,
+        bootloaderSwapFirstScanDelay = bootloaderSwapFirstScanDelay,
+        preStartBudget = preStartBudget,
+        legacySessionAttempts = if (tuning.attempts == defaults.attempts) legacySessionAttempts else tuning.attempts,
+        limitedSessionAttempts = limitedSessionAttempts,
+        maxLegacyStaleResets = maxLegacyStaleResets,
+    )
+}
+
 /** The DFU service UUID this protocol scans for, for diagnostic logging. Mirrors the transport's own scan filter. */
 private fun DfuProtocolKind.serviceUuid(): Uuid = when (this) {
     DfuProtocolKind.LEGACY -> LegacyDfuUuids.SERVICE
@@ -369,11 +399,17 @@ class SecureDfuHandler(
     private val bleConnectionFactory: BleConnectionFactory,
     private val dispatchers: CoroutineDispatchers,
     private val timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
+    private val dfuPrefs: FirmwareDfuPrefs = InMemoryFirmwareDfuPrefs(),
 ) {
-    private val sessionTimings = timings.dfuSession
+    // The user's choices, read once per update; updates are serialised by the radio operation lock.
+    private var tuning = DfuTuning()
+    private var sessionTimings = timings.dfuSession
 
     /** Installs [job] on the radio at [target]. */
     internal suspend fun update(job: DfuJob, target: String, onEvent: (UpdateEvent) -> Unit) {
+        tuning = dfuPrefs.tuning.value
+        sessionTimings = timings.dfuSession.tunedBy(tuning)
+        Logger.i { "DFU: settings $tuning" }
         try {
             withContext(ioDispatcher) {
                 val preStart =
@@ -658,6 +694,8 @@ class SecureDfuHandler(
                 legacyProfile,
                 image,
                 timings,
+                receiptIntervalLimit = tuning.receiptInterval,
+                forceSmallPackets = tuning.smallPackets,
             )
 
         DfuProtocolKind.SECURE ->

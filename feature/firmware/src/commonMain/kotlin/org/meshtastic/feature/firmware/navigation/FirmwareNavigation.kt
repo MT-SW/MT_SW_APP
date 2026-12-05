@@ -16,30 +16,38 @@
  */
 package org.meshtastic.feature.firmware.navigation
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.core.navigation.FirmwareRoute
+import org.meshtastic.feature.firmware.FirmwareDfuSettingsCard
 import org.meshtastic.feature.firmware.FirmwareUpdateScreen
 import org.meshtastic.feature.firmware.FirmwareUpdateViewModel
+import org.meshtastic.feature.firmware.LocalFirmwareDfuSettings
 import org.meshtastic.feature.firmware.game.ChirpyHopScreen
 import org.meshtastic.feature.firmware.game.ChirpyHopViewModel
 
-/** Registers the firmware update screen entries into the Navigation 3 entry provider. */
-fun EntryProviderScope<NavKey>.firmwareGraph(backStack: NavBackStack<NavKey>) {
-    entry<FirmwareRoute.FirmwareGraph> {
+@Composable
+private fun FirmwareUpdateWithSettings(backStack: NavBackStack<NavKey>) {
+    CompositionLocalProvider(LocalFirmwareDfuSettings provides { FirmwareDfuSettingsCard() }) {
         FirmwareUpdateScreen(
             onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
             viewModel = metroViewModel<FirmwareUpdateViewModel>(),
         )
     }
+}
+
+/** Registers the firmware update screen entries into the Navigation 3 entry provider. */
+fun EntryProviderScope<NavKey>.firmwareGraph(backStack: NavBackStack<NavKey>) {
+    entry<FirmwareRoute.FirmwareGraph> {
+        FirmwareUpdateWithSettings(backStack)
+    }
     entry<FirmwareRoute.FirmwareUpdate> {
-        FirmwareUpdateScreen(
-            onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
-            viewModel = metroViewModel<FirmwareUpdateViewModel>(),
-        )
+        FirmwareUpdateWithSettings(backStack)
     }
     entry<FirmwareRoute.ChirpyHop> {
         ChirpyHopScreen(

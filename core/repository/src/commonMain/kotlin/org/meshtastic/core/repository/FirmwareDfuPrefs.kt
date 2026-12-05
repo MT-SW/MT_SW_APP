@@ -1,0 +1,52 @@
+/*
+ * Copyright (c) 2026 MT_SW
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.meshtastic.core.repository
+
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+/** How the nRF52 Bluetooth firmware update behaves; the defaults keep the app's built-in behaviour. */
+data class DfuTuning(
+    val attempts: Int = 3,
+    val receiptInterval: Int = 10,
+    val smallPackets: Boolean = false,
+    val retryDelaySeconds: Int = 2,
+    val scanSeconds: Int = 8,
+) {
+    companion object {
+        val ATTEMPTS = listOf(3, 5, 10, 20)
+        val RECEIPT_INTERVALS = listOf(10, 8, 4, 2, 1)
+        val RETRY_DELAYS = listOf(2, 5, 10, 20)
+        val SCAN_TIMES = listOf(8, 15, 30)
+    }
+}
+
+interface FirmwareDfuPrefs {
+    val tuning: StateFlow<DfuTuning>
+
+    fun setTuning(tuning: DfuTuning)
+}
+
+/** Keeps the choice in memory only; used where no stored preferences are wired, such as tests. */
+class InMemoryFirmwareDfuPrefs : FirmwareDfuPrefs {
+    private val state = MutableStateFlow(DfuTuning())
+    override val tuning: StateFlow<DfuTuning> = state
+
+    override fun setTuning(tuning: DfuTuning) {
+        state.value = tuning
+    }
+}

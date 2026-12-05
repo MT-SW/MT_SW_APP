@@ -393,3 +393,6 @@ All help and documentation in the app are available in Polish. You can change th
 - [Node metrics](node-metrics) — telemetry charts that Network health is based on
 - [Help and documentation](help-and-docs) — how to use in-app help
 
+## Firmware update settings (nRF52)
+
+On the update screen, over Bluetooth: attempts, packets between confirmations, pause between attempts, device search time and small packets. On a weak link raise the attempts and turn on small packets; the update then takes longer.

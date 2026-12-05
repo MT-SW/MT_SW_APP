@@ -349,6 +349,10 @@ Na samej górze jest podgląd na żywo (karta, dymek, pole i pasek na kolorowym 
 - **Czyszczenie bazy węzłów** — na ekranie „Wyczyść bazę węzłów” można włączyć automatyczne usuwanie nieaktywnych węzłów (próg 1–90 dni, sprawdzanie co 1–30 dni), działa też na komputerze. Są przełączniki „Ignoruj datę” i „Tylko węzły z niezgodnym kluczem”.
 - **Niesłyszane węzły** — węzeł, od którego właśnie odebrano pakiet przez radio, nie jest już oznaczony jako niesłyszany.
 
+## Ustawienia aktualizacji firmware (nRF52)
+
+Na ekranie aktualizacji, przy połączeniu Bluetooth: liczba prób, paczki między potwierdzeniami, przerwa między próbami, czas szukania urządzenia i małe paczki. Na słabe łącze zwiększ liczbę prób i włącz małe paczki; aktualizacja trwa wtedy dłużej.
+
 ## Ustawienia i wygląd
 
 - **Grupa „Funkcje MT_SW”** — w Ustawieniach jest jeden wpis „Funkcje MT_SW”, który otwiera osobny ekran z naszymi ustawieniami: przełącznik podglądu obrazków z linków w czacie, powiadomienia o nowych wersjach (dwa przełączniki) i układ listy węzłów. Niżej są skróty do ustawień, które mają swoje naturalne miejsce gdzie indziej: skalowanie aplikacji, motyw, kolor węzła (otwiera ustawienia bezpieczeństwa, a przycisk „Wybierz kolor” mruga), LoRa (korekta LNA i przesunięcie częstotliwości), czyszczenie bazy węzłów, Sniffer, statystyki lokalne (dodatkowa telemetria), panel debugowania, konsola oraz nasze kopie zapasowe (kopia ustawień aplikacji i kopia zapasowa danych aplikacji; wiersz w ustawieniach radia mruga). Na końcu wpis „Pozostałe funkcje” opisuje funkcje przy węźle (korekta LNA węzła, odwrócony prąd i zasilanie, zdalne GPIO, diagnostyka na żądanie) i mówi, gdzie ich szukać. Wszystkie pozycje znajdzie też wyszukiwarka ustawień.

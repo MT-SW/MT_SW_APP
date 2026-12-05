@@ -70,6 +70,8 @@ internal constructor(
     private val streamProfile: LegacyDfuStreamProfile = LegacyDfuStreamProfile.NORMAL,
     private val image: DfuImage = DfuImage.Application,
     timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
+    private val receiptIntervalLimit: Int = PRN_INTERVAL_PACKETS,
+    private val forceSmallPackets: Boolean = false,
 ) : DfuUploadTransport {
     private val dfuTimings = timings.dfu
     private val legacyTimings = timings.legacyDfu
@@ -279,7 +281,7 @@ internal constructor(
         Logger.i { "Legacy DFU: requestHighConnectionPriority -> $highPriorityRequested" }
 
         // ── 3. PRN setup ────────────────────────────────────────────────────
-        writeControlPoint(legacyPrnRequestPayload(streamProfile.prnIntervalPackets))
+        writeControlPoint(legacyPrnRequestPayload(receiptInterval))
 
         // ── 4. RECEIVE_FIRMWARE_IMAGE ──────────────────────────────────────
         writeControlPoint(byteArrayOf(LegacyDfuOpcode.RECEIVE_FIRMWARE_IMAGE))
@@ -306,6 +308,10 @@ internal constructor(
         onProgress(1f)
         Logger.i { "Legacy DFU: Upload complete, device rebooting into new firmware." }
     }
+
+    /** The stricter of the profile's receipt interval and the user's choice. */
+    private val receiptInterval: Int
+        get() = minOf(streamProfile.prnIntervalPackets, receiptIntervalLimit.coerceAtLeast(1))
 
     /**
      * Low-speed when the bootloader did not negotiate a larger MTU, leaving us on the 20-byte packet floor. Valid once
@@ -348,8 +354,8 @@ internal constructor(
         // Packet size = negotiated ATT MTU − 3, word-aligned and capped at 244 (see computeStreamPacketSize). Falls
         // back to 20 bytes when the bootloader did not negotiate a larger MTU, which is the self-gating safety against
         // bootloaders that can't accept large DFU writes — the 20-byte path is the slow but universally-safe default.
-        val mtu = if (streamProfile.smallPackets) LEGACY_DFU_PACKET_SIZE else computeStreamPacketSize()
-        val prnInterval = streamProfile.prnIntervalPackets
+        val mtu = if (streamProfile.smallPackets || forceSmallPackets) LEGACY_DFU_PACKET_SIZE else computeStreamPacketSize()
+        val prnInterval = receiptInterval
         // Reset stream progress for this attempt. These are @Volatile instance properties so the disconnect-tripwire
         // callback (running in a child coroutine on the caller's dispatcher) has a visible snapshot.
         streamOffset = 0

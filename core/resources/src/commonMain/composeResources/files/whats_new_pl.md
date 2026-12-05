@@ -1,5 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
+- **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania i małe paczki. Niesprawdzone na urządzeniu.
 - **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić.
 - **Google TV (Android).** Aplikacją można sterować pilotem na telewizorze: zwykły pasek nawigacji i przycisk wysyłania pod polem wiadomości. Nie sprawdzone na telewizorze.
 - **Odczyt zdalnych ulubionych i ignorowanych.** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.

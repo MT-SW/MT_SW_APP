@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | New features
+- **nRF52 firmware update settings (all versions).** The Bluetooth update screen offers attempts, confirmations, pause, search time and small packets. Not yet tried on a device.
 - **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed.
 - **Google TV (Android).** The app can be driven with a TV remote: the ordinary navigation bar and a Send button under the message field. Not yet tried on a TV.
 - **Reading remote favorites and ignored.** The "Remote contacts and lists" window shows who is on the lists of a device with MT_SW_FIRMWARE v3, and marked nodes can be removed right there.

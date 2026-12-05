@@ -1701,6 +1701,14 @@ filter_words_summary
 firebase_link
 ### FIRMWARE ###
 firmware
+firmware_dfu_attempts
+firmware_dfu_info
+firmware_dfu_receipt
+firmware_dfu_retry_delay
+firmware_dfu_scan_time
+firmware_dfu_small_packets
+firmware_dfu_summary
+firmware_dfu_title
 firmware_edition
 firmware_event_ended_banner
 firmware_event_ended_button

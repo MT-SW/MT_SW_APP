@@ -692,6 +692,10 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
+    if (state.updateMethod is FirmwareUpdateMethod.Ble && !device.isEsp32Arc) {
+        LocalFirmwareDfuSettings.current()
+    }
+
     Spacer(Modifier.height(16.dp))
 
     ReadyActionButton(state, selectedReleaseType) {
