@@ -61,10 +61,12 @@ import org.meshtastic.core.repository.DfuTuning
 import org.meshtastic.core.repository.FirmwareDfuPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.firmware_dfu_attempts
+import org.meshtastic.core.resources.firmware_dfu_data_delay
 import org.meshtastic.core.resources.firmware_dfu_distance_warning
 import org.meshtastic.core.resources.firmware_dfu_enable_small
 import org.meshtastic.core.resources.firmware_dfu_failure_hint
 import org.meshtastic.core.resources.firmware_dfu_info
+import org.meshtastic.core.resources.firmware_dfu_reboot_time
 import org.meshtastic.core.resources.firmware_dfu_receipt
 import org.meshtastic.core.resources.firmware_dfu_retry_delay
 import org.meshtastic.core.resources.firmware_dfu_scan_time
@@ -77,8 +79,10 @@ import org.meshtastic.core.ui.icon.DataArray
 import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.PowerSettingsNew
 import org.meshtastic.core.ui.icon.RestartAlt
 import org.meshtastic.core.ui.icon.Search
+import org.meshtastic.core.ui.icon.Speed
 
 private const val INFO_YELLOW = 0xFFFFC107
 
@@ -162,6 +166,22 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
             }
             Choice(MeshtasticIcons.Search, Res.string.firmware_dfu_scan_time, DfuTuning.SCAN_TIMES, tuning.scanSeconds) {
                 viewModel.change(tuning.copy(scanSeconds = it))
+            }
+            Choice(
+                MeshtasticIcons.PowerSettingsNew,
+                Res.string.firmware_dfu_reboot_time,
+                DfuTuning.REBOOT_TIMES,
+                tuning.rebootSeconds,
+            ) {
+                viewModel.change(tuning.copy(rebootSeconds = it))
+            }
+            Choice(
+                MeshtasticIcons.Speed,
+                Res.string.firmware_dfu_data_delay,
+                DfuTuning.DATA_DELAYS,
+                tuning.dataDelayMillis,
+            ) {
+                viewModel.change(tuning.copy(dataDelayMillis = it))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Label(MeshtasticIcons.DataArray, Res.string.firmware_dfu_small_packets, Modifier.weight(1f))

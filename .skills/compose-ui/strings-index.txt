@@ -1702,10 +1702,12 @@ firebase_link
 ### FIRMWARE ###
 firmware
 firmware_dfu_attempts
+firmware_dfu_data_delay
 firmware_dfu_distance_warning
 firmware_dfu_enable_small
 firmware_dfu_failure_hint
 firmware_dfu_info
+firmware_dfu_reboot_time
 firmware_dfu_receipt
 firmware_dfu_retry_delay
 firmware_dfu_scan_time

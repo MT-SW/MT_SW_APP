@@ -77,6 +77,8 @@ import org.meshtastic.core.resources.element_group_search
 import org.meshtastic.core.resources.element_look_title
 import org.meshtastic.core.resources.filter_settings
 import org.meshtastic.core.resources.firmware_dfu_attempts
+import org.meshtastic.core.resources.firmware_dfu_data_delay
+import org.meshtastic.core.resources.firmware_dfu_reboot_time
 import org.meshtastic.core.resources.firmware_dfu_receipt
 import org.meshtastic.core.resources.firmware_dfu_retry_delay
 import org.meshtastic.core.resources.firmware_dfu_scan_time
@@ -319,6 +321,8 @@ object SettingsSearchCatalog {
             Res.string.firmware_dfu_receipt to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_retry_delay to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_scan_time to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_dfu_reboot_time to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_dfu_data_delay to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_small_packets to FirmwareRoute.FirmwareUpdate,
             Res.string.antenna_calc_title to SettingsRoute.AntennaCalculator,
             Res.string.kb_title to SettingsRoute.KnowledgeBase,

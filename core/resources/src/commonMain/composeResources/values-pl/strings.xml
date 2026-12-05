@@ -5007,4 +5007,6 @@
     <string name="firmware_dfu_weak_signal">Słaby sygnał Bluetooth (%1$d dBm). Zalecane: włącz małe paczki.</string>
     <string name="firmware_dfu_failure_hint">Przy aktualizacji nRF52 przy słabym zasięgu spróbuj włączyć małe paczki i ponów próbę.</string>
     <string name="firmware_dfu_enable_small">Włącz małe paczki</string>
+    <string name="firmware_dfu_reboot_time">Czas na restart urządzenia (sekundy)</string>
+    <string name="firmware_dfu_data_delay">Pauza przed danymi, Secure DFU (milisekundy)</string>
 </resources>

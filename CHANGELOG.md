@@ -24,7 +24,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Nowe funkcje
 
-* **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania i małe paczki (oba sposoby aktualizacji, Legacy i Secure DFU). Jest ostrzeżenie o słabym zasięgu, a po niepowodzeniu przycisk włączający małe paczki. Niesprawdzone na urządzeniu.
+* **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania, czas na restart, pauzę przed danymi i małe paczki (oba sposoby aktualizacji, Legacy i Secure DFU). Jest ostrzeżenie o słabym zasięgu, a po niepowodzeniu przycisk włączający małe paczki. Niesprawdzone na urządzeniu.
 * **Odczyt zdalnych ulubionych i ignorowanych (wszystkie wersje).** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.
 * **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
 * **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
@@ -217,7 +217,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
-* **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania i małe paczki (oba sposoby aktualizacji, Legacy i Secure DFU). Jest ostrzeżenie o słabym zasięgu, a po niepowodzeniu przycisk włączający małe paczki. Niesprawdzone na urządzeniu.
+* **Ustawienia aktualizacji firmware nRF52 (wszystkie wersje).** Na ekranie aktualizacji przez Bluetooth można wybrać liczbę prób, potwierdzanie, przerwę, czas szukania, czas na restart, pauzę przed danymi i małe paczki (oba sposoby aktualizacji, Legacy i Secure DFU). Jest ostrzeżenie o słabym zasięgu, a po niepowodzeniu przycisk włączający małe paczki. Niesprawdzone na urządzeniu.
 * **Aktualizacja firmware nRF52 przy słabym Bluetooth (wszystkie wersje).** Po zerwaniu w trakcie wysyłania kolejna próba (Legacy DFU) idzie paczkami po 20 bajtów: wolniej, ale łagodniej dla łącza.
 * **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić. Można ustawić nazwę Bluetooth (iPhone, Mac, Linux), widać, czy udostępnianie działa, a opcje sieci pojawiają się tylko przy włączonym TCP. Na Linuxie aplikacja sama pokazuje okienko parowania z kodem. Program pomocniczy Bluetooth nie zostawia już kolejnych kopii w folderze tymczasowym. Na komputerze widać, dlaczego udostępnianie przez Bluetooth nie działa (np. karta tego nie potrafi).
 - **Google TV:** na telewizorze używany jest zwykły pasek nawigacji zamiast pływającego, a przycisk wysyłania jest powtórzony pod polem wiadomości, żeby dało się go wybrać pilotem.
@@ -1055,7 +1055,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### New features
 
-* **nRF52 firmware update settings (all versions).** The Bluetooth update screen offers attempts, confirmations, pause, search time and small packets (both update methods, Legacy and Secure DFU). A weak-range warning, and after a failure a button that turns small packets on. Not yet tried on a device.
+* **nRF52 firmware update settings (all versions).** The Bluetooth update screen offers attempts, confirmations, pause, search time, restart time, pause before data and small packets (both update methods, Legacy and Secure DFU). A weak-range warning, and after a failure a button that turns small packets on. Not yet tried on a device.
 * **Reading remote favorites and ignored (all versions).** The "Remote contacts and lists" window shows who is on the lists of a device with MT_SW_FIRMWARE v3, and marked nodes can be removed right there.
 * **Labels on a Niimbot D110 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
 * **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
@@ -1248,7 +1248,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
-* **nRF52 firmware update settings (all versions).** The Bluetooth update screen offers attempts, confirmations, pause, search time and small packets (both update methods, Legacy and Secure DFU). A weak-range warning, and after a failure a button that turns small packets on. Not yet tried on a device.
+* **nRF52 firmware update settings (all versions).** The Bluetooth update screen offers attempts, confirmations, pause, search time, restart time, pause before data and small packets (both update methods, Legacy and Secure DFU). A weak-range warning, and after a failure a button that turns small packets on. Not yet tried on a device.
 * **nRF52 firmware update on a weak Bluetooth link (all versions).** After a mid-upload drop the next attempt (Legacy DFU) sends 20-byte packets: slower, but easier on the link.
 * **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed. The Bluetooth name can be set (iPhone, Mac, Linux), the app shows whether sharing works, and network options appear only with TCP on. On Linux the app shows its own pairing window with the code. The Bluetooth helper no longer leaves more copies in the temporary folder. On computers the app says why Bluetooth sharing does not work (for example the adapter cannot do it).
 - **Google TV:** on a TV the ordinary navigation bar is used instead of the floating one, and Send is repeated under the message field so the remote can reach it.

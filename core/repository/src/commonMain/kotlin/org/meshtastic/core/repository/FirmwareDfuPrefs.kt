@@ -26,12 +26,16 @@ data class DfuTuning(
     val smallPackets: Boolean = false,
     val retryDelaySeconds: Int = 2,
     val scanSeconds: Int = 8,
+    val rebootSeconds: Int = 3,
+    val dataDelayMillis: Int = 400,
 ) {
     companion object {
         val ATTEMPTS = listOf(3, 5, 10, 20)
         val RECEIPT_INTERVALS = listOf(32, 20, 12, 10, 8, 4, 2, 1)
         val RETRY_DELAYS = listOf(2, 5, 10, 20)
         val SCAN_TIMES = listOf(8, 15, 30)
+        val REBOOT_TIMES = listOf(3, 5, 10, 20)
+        val DATA_DELAYS = listOf(0, 400, 800, 1500)
     }
 }
 

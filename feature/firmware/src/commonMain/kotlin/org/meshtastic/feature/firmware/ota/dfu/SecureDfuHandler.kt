@@ -38,6 +38,7 @@ import org.meshtastic.feature.firmware.ota.BleScanTimings
 import org.meshtastic.feature.firmware.ota.DfuSessionTimings
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateTimings
 import org.meshtastic.feature.firmware.ota.MeshLink
+import org.meshtastic.feature.firmware.ota.SecureDfuTimings
 import org.meshtastic.feature.firmware.ota.UpdateEvent
 import org.meshtastic.feature.firmware.ota.UpdateFailure
 import org.meshtastic.feature.firmware.ota.UploadImage
@@ -47,6 +48,7 @@ import org.meshtastic.feature.firmware.ota.scanForBleDevice
 import org.meshtastic.feature.firmware.ota.toFailedEvent
 import org.meshtastic.feature.firmware.wireValue
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 import kotlin.uuid.Uuid
@@ -242,7 +244,7 @@ internal fun DfuSessionTimings.tunedBy(tuning: DfuTuning): DfuSessionTimings {
     val defaults = DfuTuning()
     return DfuSessionTimings(
         gattReleaseDelay = gattReleaseDelay,
-        rebootWait = rebootWait,
+        rebootWait = if (tuning.rebootSeconds == defaults.rebootSeconds) rebootWait else tuning.rebootSeconds.seconds,
         connectAttempts = connectAttempts,
         connectRetryDelay = connectRetryDelay,
         detectScanTimeout =
@@ -264,6 +266,28 @@ internal fun DfuSessionTimings.tunedBy(tuning: DfuTuning): DfuSessionTimings {
         secureSessionAttempts = if (tuning.attempts == defaults.attempts) secureSessionAttempts else tuning.attempts,
     )
 }
+
+/** All timings with the user's choices applied; the default choices leave them unchanged. */
+private fun FirmwareUpdateTimings.tunedBy(tuning: DfuTuning): FirmwareUpdateTimings = FirmwareUpdateTimings(
+    scan = scan,
+    dfu = dfu,
+    secureDfu =
+    if (tuning.dataDelayMillis == DfuTuning().dataDelayMillis) {
+        secureDfu
+    } else {
+        SecureDfuTimings(
+            buttonlessResponseTimeout = secureDfu.buttonlessResponseTimeout,
+            triggerTimeout = secureDfu.triggerTimeout,
+            retryDelay = secureDfu.retryDelay,
+            firstChunkDelay = tuning.dataDelayMillis.milliseconds,
+            objectRetryCount = secureDfu.objectRetryCount,
+        )
+    },
+    legacyDfu = legacyDfu,
+    dfuSession = dfuSession.tunedBy(tuning),
+    bleOta = bleOta,
+    esp32Ota = esp32Ota,
+)
 
 /** The DFU service UUID this protocol scans for, for diagnostic logging. Mirrors the transport's own scan filter. */
 private fun DfuProtocolKind.serviceUuid(): Uuid = when (this) {
@@ -406,11 +430,13 @@ class SecureDfuHandler(
     // The user's choices, read once per update; updates are serialised by the radio operation lock.
     private var tuning = DfuTuning()
     private var sessionTimings = timings.dfuSession
+    private var runTimings = timings
 
     /** Installs [job] on the radio at [target]. */
     internal suspend fun update(job: DfuJob, target: String, onEvent: (UpdateEvent) -> Unit) {
         tuning = dfuPrefs.tuning.value
-        sessionTimings = timings.dfuSession.tunedBy(tuning)
+        runTimings = timings.tunedBy(tuning)
+        sessionTimings = runTimings.dfuSession
         Logger.i { "DFU: settings $tuning" }
         try {
             withContext(ioDispatcher) {
@@ -421,7 +447,7 @@ class SecureDfuHandler(
                         bleScanner,
                         bleConnectionFactory,
                         dispatchers,
-                        timings,
+                        runTimings,
                         onEvent,
                     )
                 var detection = detectBootloaderProtocol(target, onEvent)
@@ -431,7 +457,7 @@ class SecureDfuHandler(
                     round++
                     Logger.w { "DFU: bootloader not seen, triggering and scanning again ($round/$DETECT_ROUNDS)" }
                     onEvent(UpdateEvent.RetryScheduled(round, DETECT_ROUNDS))
-                    enterDfuMode(target, meshLink, bleScanner, bleConnectionFactory, dispatchers, timings, onEvent)
+                    enterDfuMode(target, meshLink, bleScanner, bleConnectionFactory, dispatchers, runTimings, onEvent)
                     detection = detectBootloaderProtocol(target, onEvent)
                 }
                 when (job) {
@@ -695,7 +721,7 @@ class SecureDfuHandler(
                 dispatchers.default,
                 legacyProfile,
                 image,
-                timings,
+                runTimings,
                 receiptIntervalLimit = tuning.receiptInterval,
                 forceSmallPackets = tuning.smallPackets,
             )
@@ -706,7 +732,7 @@ class SecureDfuHandler(
                 bleConnectionFactory,
                 target,
                 dispatchers.default,
-                timings,
+                runTimings,
                 receiptIntervalChoice = tuning.receiptInterval,
                 forceSmallPackets = tuning.smallPackets,
             )

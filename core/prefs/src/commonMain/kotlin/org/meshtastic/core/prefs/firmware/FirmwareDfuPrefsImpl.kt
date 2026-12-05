@@ -46,6 +46,8 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
                     smallPackets = it[KEY_SMALL] ?: defaults.smallPackets,
                     retryDelaySeconds = it[KEY_DELAY] ?: defaults.retryDelaySeconds,
                     scanSeconds = it[KEY_SCAN] ?: defaults.scanSeconds,
+                    rebootSeconds = it[KEY_REBOOT] ?: defaults.rebootSeconds,
+                    dataDelayMillis = it[KEY_DATA_DELAY] ?: defaults.dataDelayMillis,
                 )
             }
             .stateIn(scope, SharingStarted.Eagerly, DfuTuning())
@@ -58,6 +60,8 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
                 it[KEY_SMALL] = tuning.smallPackets
                 it[KEY_DELAY] = tuning.retryDelaySeconds
                 it[KEY_SCAN] = tuning.scanSeconds
+                it[KEY_REBOOT] = tuning.rebootSeconds
+                it[KEY_DATA_DELAY] = tuning.dataDelayMillis
             }
         }
     }
@@ -68,5 +72,7 @@ class FirmwareDfuPrefsImpl(private val dataStore: UiDataStore, private val scope
         val KEY_SMALL = booleanPrefsKey("firmware_dfu_small_packets")
         val KEY_DELAY = intPrefsKey("firmware_dfu_retry_delay")
         val KEY_SCAN = intPrefsKey("firmware_dfu_scan_seconds")
+        val KEY_REBOOT = intPrefsKey("firmware_dfu_reboot_seconds")
+        val KEY_DATA_DELAY = intPrefsKey("firmware_dfu_data_delay_ms")
     }
 }
