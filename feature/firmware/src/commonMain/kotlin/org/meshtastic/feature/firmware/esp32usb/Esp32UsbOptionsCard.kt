@@ -21,26 +21,35 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.firmware_esp_usb_address_hint
+import org.meshtastic.core.resources.firmware_esp_usb_app_only_hint
+import org.meshtastic.core.resources.firmware_esp_usb_erase_hint
+import org.meshtastic.core.resources.firmware_esp_usb_fast_hint
+import org.meshtastic.core.resources.firmware_esp_usb_files_hint
+import org.meshtastic.core.resources.firmware_dfu_section_transfer
 import org.meshtastic.core.resources.firmware_esp_usb_add_file
 import org.meshtastic.core.resources.firmware_esp_usb_address
 import org.meshtastic.core.resources.firmware_esp_usb_advanced
+import org.meshtastic.core.resources.firmware_esp_usb_advanced_active
+import org.meshtastic.core.resources.firmware_esp_usb_app_only
 import org.meshtastic.core.resources.firmware_esp_usb_erase
 import org.meshtastic.core.resources.firmware_esp_usb_fast
 import org.meshtastic.core.resources.firmware_esp_usb_info
@@ -50,22 +59,122 @@ import org.meshtastic.core.resources.firmware_esp_usb_remove_file
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.InputFieldShape
+import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.TitledCard
+import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.Delete
+import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
+import org.meshtastic.feature.firmware.BigChoice
 
-private const val INFO_YELLOW = 0xFFFFC107
+private const val INFO_YELLOW = 0xFFF5C839
+
+/** What to flash, as two big choices; everything for advanced users is behind the gear. */
+@Composable
+internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
+    val options by Esp32UsbOptions.current.collectAsStateWithLifecycle()
+    var window by remember { mutableStateOf(false) }
+    fun set(value: Esp32UsbOptions) {
+        val advanced =
+            value.address.isNotBlank() || value.eraseAll || value.fastBaud || value.extras.isNotEmpty()
+        Logger.i { "ESP32 USB options: merged=${value.allowMerged} advanced=$advanced" }
+        Esp32UsbOptions.current.value = value.copy(advanced = advanced)
+    }
+    Card(modifier = modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(Res.string.firmware_esp_usb_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                    onClick = {
+                        Logger.i { "ESP32 USB: advanced settings opened" }
+                        window = true
+                    },
+                ) {
+                    Icon(
+                        imageVector = MeshtasticIcons.Settings,
+                        contentDescription = stringResource(Res.string.firmware_esp_usb_advanced),
+                    )
+                }
+                InfoButton(Res.string.firmware_esp_usb_title, Res.string.firmware_esp_usb_info, tint = Color(INFO_YELLOW))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val half = Modifier.weight(1f)
+                BigChoice(MeshtasticIcons.CheckCircle, Res.string.firmware_esp_usb_app_only, !options.allowMerged, half) {
+                    set(options.copy(allowMerged = false))
+                }
+                BigChoice(MeshtasticIcons.Warning, Res.string.firmware_esp_usb_merged, options.allowMerged, half) {
+                    set(options.copy(allowMerged = true))
+                }
+            }
+            if (!options.allowMerged) {
+                Hint(Res.string.firmware_esp_usb_app_only_hint)
+            } else {
+                Text(
+                    stringResource(Res.string.firmware_esp_usb_merged_warning),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            if (options.advanced) {
+                Text(
+                    stringResource(Res.string.firmware_esp_usb_advanced_active),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+    if (window) {
+        InfoWindow(title = stringResource(Res.string.firmware_esp_usb_advanced), onDismiss = { window = false }) {
+            AdvancedSettings(options, ::set)
+        }
+    }
+}
 
 @Composable
-private fun OptionRow(icon: ImageVector, label: StringResource, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Icon(icon, contentDescription = null)
-        Text(stringResource(label), modifier = Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onChange)
+private fun AdvancedSettings(options: Esp32UsbOptions, onChange: (Esp32UsbOptions) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        TitledCard(title = stringResource(Res.string.firmware_dfu_section_transfer)) {
+            SwitchPreference(
+                title = stringResource(Res.string.firmware_esp_usb_erase),
+                summary = stringResource(Res.string.firmware_esp_usb_erase_hint),
+                checked = options.eraseAll,
+                enabled = true,
+                onCheckedChange = { onChange(options.copy(eraseAll = it)) },
+                icon = MeshtasticIcons.Delete,
+            )
+            SwitchPreference(
+                title = stringResource(Res.string.firmware_esp_usb_fast),
+                summary = stringResource(Res.string.firmware_esp_usb_fast_hint),
+                checked = options.fastBaud,
+                enabled = true,
+                onCheckedChange = { onChange(options.copy(fastBaud = it)) },
+                icon = MeshtasticIcons.Speed,
+            )
+        }
+        Hint(Res.string.firmware_esp_usb_address_hint)
+        OutlinedTextField(
+            value = options.address,
+            onValueChange = { onChange(options.copy(address = it)) },
+            label = { Text(stringResource(Res.string.firmware_esp_usb_address)) },
+            isError = options.address.isNotBlank() && parseFlashAddress(options.address) == null,
+            singleLine = true,
+            shape = InputFieldShape,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Hint(Res.string.firmware_esp_usb_files_hint)
+        ExtraFiles(options, onChange)
     }
 }
 
@@ -76,7 +185,7 @@ private fun ExtraFiles(options: Esp32UsbOptions, onChange: (Esp32UsbOptions) -> 
             // Read the latest value: the options may have changed while the picker was open.
             val latest = Esp32UsbOptions.current.value
             val name = uri.pathSegments.lastOrNull().orEmpty()
-            onChange(latest.copy(advanced = true, extras = latest.extras + Esp32ExtraFile(uri, name)))
+            onChange(latest.copy(extras = latest.extras + Esp32ExtraFile(uri, name)))
         }
     }
     options.extras.forEachIndexed { index, extra ->
@@ -90,65 +199,21 @@ private fun ExtraFiles(options: Esp32UsbOptions, onChange: (Esp32UsbOptions) -> 
             placeholder = { Text(stringResource(Res.string.firmware_esp_usb_address)) },
             isError = parseFlashAddress(extra.address) == null,
             singleLine = true,
+            shape = InputFieldShape,
             modifier = Modifier.fillMaxWidth(),
         )
-        TextButton(onClick = { replace(options.extras.filterIndexed { i, _ -> i != index }) }) {
+        OutlinedButton(onClick = { replace(options.extras.filterIndexed { i, _ -> i != index }) }) {
             Text(stringResource(Res.string.firmware_esp_usb_remove_file))
         }
     }
-    TextButton(onClick = { picker("*/*") }) { Text(stringResource(Res.string.firmware_esp_usb_add_file)) }
+    OutlinedButton(onClick = { picker("*/*") }) { Text(stringResource(Res.string.firmware_esp_usb_add_file)) }
 }
 
 @Composable
-internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
-    val options by Esp32UsbOptions.current.collectAsStateWithLifecycle()
-    fun set(value: Esp32UsbOptions) {
-        Logger.i { "ESP32 USB options: merged=${value.allowMerged} advanced=${value.advanced}" }
-        Esp32UsbOptions.current.value = value
-    }
-    Card(modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(Res.string.firmware_esp_usb_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                InfoButton(
-                    Res.string.firmware_esp_usb_title,
-                    Res.string.firmware_esp_usb_info,
-                    tint = Color(INFO_YELLOW),
-                )
-            }
-            OptionRow(MeshtasticIcons.Warning, Res.string.firmware_esp_usb_merged, options.allowMerged) {
-                set(options.copy(allowMerged = it))
-            }
-            if (options.allowMerged) {
-                Text(
-                    stringResource(Res.string.firmware_esp_usb_merged_warning),
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-            OptionRow(MeshtasticIcons.Settings, Res.string.firmware_esp_usb_advanced, options.advanced) {
-                set(options.copy(advanced = it))
-            }
-            if (options.advanced) {
-                OutlinedTextField(
-                    value = options.address,
-                    onValueChange = { set(options.copy(address = it)) },
-                    label = { Text(stringResource(Res.string.firmware_esp_usb_address)) },
-                    isError = options.address.isNotBlank() && parseFlashAddress(options.address) == null,
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OptionRow(MeshtasticIcons.Delete, Res.string.firmware_esp_usb_erase, options.eraseAll) {
-                    set(options.copy(eraseAll = it))
-                }
-                OptionRow(MeshtasticIcons.Speed, Res.string.firmware_esp_usb_fast, options.fastBaud) {
-                    set(options.copy(fastBaud = it))
-                }
-                ExtraFiles(options, ::set)
-            }
-        }
-    }
+private fun Hint(text: StringResource) {
+    Text(
+        stringResource(text),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }

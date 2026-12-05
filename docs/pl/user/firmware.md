@@ -88,6 +88,8 @@ Ta sama informacja pojawia się na ekranie aktualizacji, gdy wybierzesz **Plik l
 
 ### ESP32 przez USB (Android i komputer)
 
+**Wybór i narzędzia:** „Tylko aplikacja” albo „Pełna instalacja”; ustawienia zaawansowane są pod zębatką.
+
 **Narzędzia ESP32 (Android i komputer).** Automatyczna kopia ustawień przed wgraniem (można wyłączyć), kontrola czy plik mieści się w partycji, kopia całej pamięci do pliku, informacje o układzie i monitor portu. Niesprawdzone na urządzeniu. Kopie zawierają klucze urządzenia, nie udostępniaj ich.
 
 **Czysta instalacja z wydania przez USB.** Przy włączonej pełnej instalacji aplikacja sama pobiera plik .factory.bin dla urządzenia. Niesprawdzone na urządzeniu.

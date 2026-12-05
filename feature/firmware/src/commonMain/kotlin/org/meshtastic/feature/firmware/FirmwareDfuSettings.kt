@@ -242,7 +242,7 @@ private fun MethodChoice(tuning: DfuTuning, onChange: (DfuTuning) -> Unit) {
 
 /** An icon over a short name, in the app's glass choice button: the chosen one is yellow, the others grey. */
 @Composable
-private fun BigChoice(
+internal fun BigChoice(
     icon: ImageVector,
     text: StringResource,
     selected: Boolean,

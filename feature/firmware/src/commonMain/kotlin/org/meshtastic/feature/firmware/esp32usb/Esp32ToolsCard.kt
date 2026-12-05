@@ -20,18 +20,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,8 +38,9 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.firmware_esp_tools_auto_backup
+import org.meshtastic.core.resources.firmware_esp_tools_auto_backup_hint
 import org.meshtastic.core.resources.firmware_esp_tools_backup
-import org.meshtastic.core.resources.firmware_esp_tools_close
+import org.meshtastic.core.resources.firmware_esp_tools_buttons_hint
 import org.meshtastic.core.resources.firmware_esp_tools_flash_size
 import org.meshtastic.core.resources.firmware_esp_tools_info
 import org.meshtastic.core.resources.firmware_esp_tools_info_text
@@ -55,12 +49,17 @@ import org.meshtastic.core.resources.firmware_esp_tools_summary
 import org.meshtastic.core.resources.firmware_esp_tools_title
 import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.icon.DataArray
+import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Save
+import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
+import org.meshtastic.feature.firmware.BigChoice
 
-private const val INFO_YELLOW = 0xFFFFC107
+private const val INFO_YELLOW = 0xFFF5C839
 
 @Composable
 internal fun Esp32ToolsCard(modifier: Modifier = Modifier) {
@@ -86,20 +85,31 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier) {
                     tint = Color(INFO_YELLOW),
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(MeshtasticIcons.Save, contentDescription = null)
-                Text(stringResource(Res.string.firmware_esp_tools_auto_backup), modifier = Modifier.weight(1f))
-                Switch(checked = autoBackup, onCheckedChange = viewModel::setAutoBackup)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val third = Modifier.weight(1f)
+                BigChoice(MeshtasticIcons.Search, Res.string.firmware_esp_tools_info, false, third) {
+                    viewModel.readInfo()
+                }
+                BigChoice(MeshtasticIcons.Save, Res.string.firmware_esp_tools_backup, false, third) {
+                    viewModel.readBackup()
+                }
+                BigChoice(MeshtasticIcons.DataArray, Res.string.firmware_esp_tools_monitor, false, third) {
+                    viewModel.startMonitor()
+                }
             }
-            TextButton(onClick = { viewModel.readInfo() }, enabled = !state.busy) {
-                Text(stringResource(Res.string.firmware_esp_tools_info))
-            }
-            TextButton(onClick = { viewModel.readBackup() }, enabled = !state.busy) {
-                Text(stringResource(Res.string.firmware_esp_tools_backup))
-            }
-            TextButton(onClick = { viewModel.startMonitor() }, enabled = !state.busy) {
-                Text(stringResource(Res.string.firmware_esp_tools_monitor))
-            }
+            Text(
+                stringResource(Res.string.firmware_esp_tools_buttons_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SwitchPreference(
+                title = stringResource(Res.string.firmware_esp_tools_auto_backup),
+                summary = stringResource(Res.string.firmware_esp_tools_auto_backup_hint),
+                checked = autoBackup,
+                enabled = true,
+                onCheckedChange = viewModel::setAutoBackup,
+                icon = MeshtasticIcons.History,
+            )
             if (state.busy) {
                 if (state.progress > 0f) {
                     LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
@@ -125,17 +135,7 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier) {
 
 @Composable
 private fun MonitorDialog(text: String, onClose: () -> Unit) {
-    val lines = text.split('\n')
-    val list = rememberLazyListState()
-    LaunchedEffect(text) { list.scrollToItem(lines.lastIndex.coerceAtLeast(0)) }
-    AlertDialog(
-        onDismissRequest = onClose,
-        title = { Text(stringResource(Res.string.firmware_esp_tools_monitor)) },
-        text = {
-            ScrollbarLazyColumn(state = list, modifier = Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
-                items(lines) { Text(it, fontFamily = FontFamily.Monospace) }
-            }
-        },
-        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(Res.string.firmware_esp_tools_close)) } },
-    )
+    InfoWindow(title = stringResource(Res.string.firmware_esp_tools_monitor), onDismiss = onClose) {
+        Text(text, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+    }
 }

@@ -5024,7 +5024,7 @@
     <string name="firmware_esp_usb_no_port">Nie udało się otworzyć portu USB.</string>
     <string name="firmware_esp_usb_unknown_file">To nie jest rozpoznany plik oprogramowania ESP32. Niczego nie wgrano.</string>
     <string name="firmware_esp_usb_title">Aktualizacja przez USB</string>
-    <string name="firmware_esp_usb_info">Zwykły plik aplikacji jest wgrywany bez czyszczenia urządzenia. Plik factory lub full wymaga włączenia pełnej instalacji. W trybie zaawansowanym możesz podać własny adres w pamięci i dodać kolejne pliki, każdy z własnym adresem. Wybory działają tylko na jedno wgranie. Przy włączonej pełnej instalacji wydanie z listy jest pobierane jako plik .factory.bin (czysta instalacja).</string>
+    <string name="firmware_esp_usb_info">URZĄDZENIE ESP32 PODŁĄCZONE KABLEM\n\nCO WGRAĆ\n• Tylko aplikacja: zwykła aktualizacja, bez czyszczenia urządzenia.\n• Pełna instalacja: pierwsze wgranie albo naprawa (plik factory lub full). Wydanie z listy pobiera się jako .factory.bin.\n\nZĘBATKA (dla zaawansowanych)\n• Czyszczenie pamięci: kasuje wszystko przed wgraniem.\n• Szybsze wgrywanie.\n• Własny adres i dodatkowe pliki.\n\nWybory działają tylko na jedno wgranie. Gdy urządzenie nie wejdzie w tryb wgrywania, przytrzymaj BOOT, naciśnij krótko RESET i puść BOOT.</string>
     <string name="firmware_esp_usb_merged">Pełna instalacja (factory / full)</string>
     <string name="firmware_esp_usb_merged_warning">Zawartość urządzenia, w tym ustawienia, może zostać usunięta.</string>
     <string name="firmware_esp_usb_advanced">Tryb zaawansowany</string>
@@ -5038,12 +5038,11 @@
     <string name="firmware_esp_usb_fast">Szybsze wgrywanie (460800)</string>
     <string name="firmware_esp_usb_erase_refused">Czyszczenie działa tylko z plikiem factory lub full i włączoną pełną instalacją. Niczego nie wgrano.</string>
     <string name="firmware_esp_tools_title">Narzędzia ESP32</string>
-    <string name="firmware_esp_tools_info_text">Urządzenie musi być podłączone kablem. Przed wgraniem aplikacja może sama zapisać kopię partycji z ustawieniami (w folderze MT_SW/kopie); można to wyłączyć. Kopię partycji przywraca się w trybie zaawansowanym pod adresem z nazwy pliku. „Kopia całej pamięci” zapisuje wszystko do jednego pliku; przywraca się go jako pełną instalację. Kopie zawierają klucze urządzenia, nie udostępniaj ich nikomu. Monitor portu pokazuje, co urządzenie wypisuje po starcie.</string>
+    <string name="firmware_esp_tools_info_text">NARZĘDZIA (urządzenie podłączone kablem)\n\n• Informacje o układzie: jaki to układ, ile ma pamięci i jak jest podzielona.\n• Kopia całej pamięci: zapis wszystkiego do jednego pliku. Przywracasz go jako pełną instalację.\n• Monitor portu: to, co urządzenie wypisuje po starcie.\n• Automatyczna kopia: przed wgraniem zapisuje ustawienia w folderze MT_SW/kopie. Taki plik przywracasz pod zębatką, pod adresem z jego nazwy. Można ją wyłączyć.\n\nKopie zawierają klucze urządzenia. Nie udostępniaj ich nikomu.</string>
     <string name="firmware_esp_tools_auto_backup">Automatyczna kopia ustawień przed wgraniem</string>
     <string name="firmware_esp_tools_info">Informacje o układzie</string>
     <string name="firmware_esp_tools_backup">Kopia całej pamięci</string>
     <string name="firmware_esp_tools_monitor">Monitor portu</string>
-    <string name="firmware_esp_tools_close">Zamknij</string>
     <string name="firmware_esp_tools_flash_size">Pamięć (według partycji): %1$d MB</string>
     <string name="firmware_esp_usb_partition_mismatch">Plik nie pasuje do partycji tego urządzenia, nic nie zostało zapisane.</string>
     <string name="firmware_esp_tools_summary">Ostatnie wgranie i kontrola udane. Plików: %1$d, KB: %2$d, sekund: %3$d.</string>
@@ -5053,4 +5052,13 @@
     <string name="firmware_dfu_section_link">Słabe łącze</string>
     <string name="firmware_dfu_section_transfer">Przesyłanie</string>
     <string name="firmware_dfu_section_retries">Próby i czasy</string>
+    <string name="firmware_esp_usb_app_only">Tylko aplikacja</string>
+    <string name="firmware_esp_usb_advanced_active">Włączone są ustawienia zaawansowane (zębatka).</string>
+    <string name="firmware_esp_usb_app_only_hint">Zwykła aktualizacja: wgrywa sam program, urządzenie nie jest czyszczone.</string>
+    <string name="firmware_esp_usb_erase_hint">Kasuje całą pamięć przed wgraniem, razem z ustawieniami i kluczami. Tylko przy pełnej instalacji.</string>
+    <string name="firmware_esp_usb_fast_hint">Krótsze wgrywanie. Gdy się nie uda, aplikacja sama wraca na zwykłą prędkość.</string>
+    <string name="firmware_esp_usb_address_hint">Własny adres: miejsce w pamięci, od którego zacznie się zapis. Zostaw puste, a aplikacja dobierze je sama. Zły adres może unieruchomić urządzenie.</string>
+    <string name="firmware_esp_usb_files_hint">Dodatkowe pliki wgrywane razem z głównym, każdy pod własnym adresem.</string>
+    <string name="firmware_esp_tools_buttons_hint">Te trzy przyciski niczego nie zapisują na urządzeniu: pokazują układ, robią kopię pamięci do pliku i wyświetlają to, co urządzenie wypisuje.</string>
+    <string name="firmware_esp_tools_auto_backup_hint">Przed każdym wgraniem zapisuje ustawienia w folderze MT_SW/kopie.</string>
 </resources>
