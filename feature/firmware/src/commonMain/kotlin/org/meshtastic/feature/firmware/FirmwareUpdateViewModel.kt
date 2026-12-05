@@ -89,6 +89,7 @@ import org.meshtastic.core.resources.firmware_update_filename_unavailable
 import org.meshtastic.core.resources.firmware_update_flashing
 import org.meshtastic.core.resources.firmware_update_invalid_local_file_detail
 import org.meshtastic.core.resources.firmware_update_method_ble
+import org.meshtastic.core.resources.firmware_update_method_esp_usb
 import org.meshtastic.core.resources.firmware_update_method_usb
 import org.meshtastic.core.resources.firmware_update_method_wifi
 import org.meshtastic.core.resources.firmware_update_missing_target
@@ -425,11 +426,10 @@ class FirmwareUpdateViewModel(
                     val firmwareUpdateMethod =
                         when {
                             radioPrefs.isSerial() -> {
-                                // Serial OTA is not yet supported for ESP32 — only nRF52/RP2040 UF2.
-                                if (deviceHardware.isEsp32Arc) {
-                                    FirmwareUpdateMethod.Unknown
-                                } else {
-                                    FirmwareUpdateMethod.Usb
+                                when {
+                                    !deviceHardware.isEsp32Arc -> FirmwareUpdateMethod.Usb
+                                    usbManager.supportsEsp32Usb -> FirmwareUpdateMethod.EspUsb
+                                    else -> FirmwareUpdateMethod.Unknown
                                 }
                             }
 
@@ -555,6 +555,7 @@ class FirmwareUpdateViewModel(
         val updateMethod =
             when (state.updateMethod) {
                 FirmwareUpdateMethod.Usb -> "usb"
+                FirmwareUpdateMethod.EspUsb -> "esp-usb"
                 FirmwareUpdateMethod.Ble -> "ble"
                 FirmwareUpdateMethod.Wifi -> "wifi"
                 FirmwareUpdateMethod.Unknown -> "unknown"
@@ -1817,6 +1818,8 @@ private fun FirmwareReleaseRepository.getReleaseFlow(type: FirmwareReleaseType):
 /** The transport mechanism used to deliver firmware to the device, determined by the active radio connection. */
 sealed class FirmwareUpdateMethod(val description: StringResource) {
     data object Usb : FirmwareUpdateMethod(Res.string.firmware_update_method_usb)
+
+    data object EspUsb : FirmwareUpdateMethod(Res.string.firmware_update_method_esp_usb)
 
     data object Ble : FirmwareUpdateMethod(Res.string.firmware_update_method_ble)
 

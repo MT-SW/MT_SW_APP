@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.network.repository.UsbRepository
+import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
 
 /** Manages USB-related interactions for firmware updates. */
 @SingleIn(AppScope::class)
@@ -43,6 +44,27 @@ class AndroidFirmwareUsbManager(private val context: Context, private val usbRep
     FirmwareUsbManager {
 
     override val supportsUf2Maintenance: Boolean = true
+
+    override val supportsEsp32Usb: Boolean = true
+
+    override suspend fun openEsp32Port(portKey: String): Esp32SerialPort? {
+        val devices = usbRepository.serialDevices.value
+        // Never guess between several attached devices: writing the wrong one cannot be undone.
+        val driver = devices[portKey] ?: devices.values.singleOrNull()
+        val usbManager = context.getSystemService(Context.USB_SERVICE) as? UsbManager
+        if (driver == null || usbManager == null) {
+            Logger.w { "ESP32 USB: no matching port among ${devices.size} device(s)" }
+            return null
+        }
+        if (
+            !usbRepository.hasPermission(driver.device) &&
+            usbRepository.requestPermission(driver.device).firstOrNull() != true
+        ) {
+            Logger.w { "ESP32 USB: permission denied" }
+            return null
+        }
+        return AndroidEsp32Port.open(usbManager, driver)
+    }
 
     override suspend fun serialPortKeys(): Set<String> = usbRepository.serialDevices.value.keys
 

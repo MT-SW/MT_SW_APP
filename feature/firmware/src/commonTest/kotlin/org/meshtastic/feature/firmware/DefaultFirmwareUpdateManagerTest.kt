@@ -40,6 +40,7 @@ import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioPrefs
+import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
 import org.meshtastic.feature.firmware.ota.DefaultEsp32OtaUpdateEnvironment
 import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
 import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
@@ -113,6 +114,8 @@ class DefaultFirmwareUpdateManagerTest {
             secureDfuHandler = secureDfuHandler,
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = esp32OtaHandler,
+            esp32UsbUpdateHandler =
+            Esp32UsbUpdateHandler(NoEsp32Usb(), RadioMeshLink(radioController, nodeRepository)),
             imageObtainer = FirmwareImageObtainer(firmwareRetriever, fileHandler),
             radioOperationLock = RadioOperationLock(),
         )
@@ -141,9 +144,9 @@ class DefaultFirmwareUpdateManagerTest {
     }
 
     @Test
-    fun `Serial + ESP32 throws error`() {
+    fun `Serial + ESP32 routes to ESP32 USB handler`() {
         val manager = createManager("s/dev/ttyUSB0")
-        assertFailsWith<IllegalStateException> { manager.route(esp32Hardware) }
+        assertEquals(FirmwareUpdateRoute.Esp32Usb, manager.route(esp32Hardware))
     }
 
     // ── route: TCP/WiFi connection ─────────────────────────────────────
@@ -317,3 +320,5 @@ class DefaultFirmwareUpdateManagerTest {
         assertEquals(imported, artifact)
     }
 }
+
+private class NoEsp32Usb : NoMaintenanceFirmwareUsbManager()

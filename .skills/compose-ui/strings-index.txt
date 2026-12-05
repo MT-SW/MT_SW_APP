@@ -1723,6 +1723,11 @@ firmware_dfu_title
 firmware_dfu_use_nordic
 firmware_dfu_weak_signal
 firmware_edition
+firmware_esp_usb_chip_mismatch
+firmware_esp_usb_failed
+firmware_esp_usb_merged_refused
+firmware_esp_usb_no_port
+firmware_esp_usb_unknown_file
 firmware_event_ended_banner
 firmware_event_ended_button
 firmware_gate_message
@@ -1813,6 +1818,7 @@ firmware_update_latest
 firmware_update_local_file
 firmware_update_method_ble
 firmware_update_method_detail
+firmware_update_method_esp_usb
 firmware_update_method_usb
 firmware_update_method_wifi
 firmware_update_missing_target

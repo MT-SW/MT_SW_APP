@@ -20,7 +20,12 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
+import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<FirmwareUsbManager>())
-class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager()
+class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager() {
+    override val supportsEsp32Usb: Boolean = true
+
+    override suspend fun openEsp32Port(portKey: String): Esp32SerialPort? = DesktopEsp32Port.open(portKey)
+}

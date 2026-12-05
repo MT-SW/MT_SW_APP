@@ -249,7 +249,9 @@ internal fun preferredLocalFirmwareArchiveFilenames(
                 listOf("firmware-$target-$version-ota.zip")
             }
 
-        FirmwareUpdateMethod.Wifi -> listOf("firmware-$target-$version-update.bin", "firmware-$target-$version.bin")
+        FirmwareUpdateMethod.Wifi,
+        FirmwareUpdateMethod.EspUsb,
+        -> listOf("firmware-$target-$version-update.bin", "firmware-$target-$version.bin")
 
         FirmwareUpdateMethod.Usb -> listOf("firmware-$target-$version.uf2")
 
@@ -302,7 +304,9 @@ internal fun validateLocalFirmwareFileName(
                 validateNrf52LocalFirmware(normalizedFileName, target)
             }
 
-        FirmwareUpdateMethod.Wifi -> validateEsp32LocalFirmware(normalizedFileName, target)
+        FirmwareUpdateMethod.Wifi,
+        FirmwareUpdateMethod.EspUsb,
+        -> validateEsp32LocalFirmware(normalizedFileName, target)
 
         FirmwareUpdateMethod.Usb -> validateUsbLocalFirmware(normalizedFileName, target)
 
@@ -321,7 +325,9 @@ internal fun validateLocalFirmwareFileName(
 internal fun localFirmwarePayloadExtension(hardware: DeviceHardware, updateMethod: FirmwareUpdateMethod): String? =
     when (updateMethod) {
         FirmwareUpdateMethod.Ble -> if (hardware.isEsp32Arc) ".bin" else ".zip"
-        FirmwareUpdateMethod.Wifi -> ".bin"
+        FirmwareUpdateMethod.Wifi,
+        FirmwareUpdateMethod.EspUsb,
+        -> ".bin"
         FirmwareUpdateMethod.Usb -> ".uf2"
         FirmwareUpdateMethod.Unknown -> null
     }
@@ -349,7 +355,9 @@ private fun validateExtensionOnly(
                 else -> require(".zip", LocalFirmwareFileValidationReason.RequiresOtaZip)
             }
 
-        FirmwareUpdateMethod.Wifi -> require(".bin", LocalFirmwareFileValidationReason.RequiresBin)
+        FirmwareUpdateMethod.Wifi,
+        FirmwareUpdateMethod.EspUsb,
+        -> require(".bin", LocalFirmwareFileValidationReason.RequiresBin)
 
         FirmwareUpdateMethod.Usb -> require(".uf2", LocalFirmwareFileValidationReason.RequiresUf2)
 

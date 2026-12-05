@@ -1,0 +1,104 @@
+/*
+ * Copyright (c) 2026 MT_SW
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.meshtastic.feature.firmware.esp32usb
+
+import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.UiText
+import org.meshtastic.core.resources.firmware_esp_usb_chip_mismatch
+import org.meshtastic.core.resources.firmware_esp_usb_failed
+import org.meshtastic.core.resources.firmware_esp_usb_merged_refused
+import org.meshtastic.core.resources.firmware_esp_usb_no_port
+import org.meshtastic.core.resources.firmware_esp_usb_unknown_file
+import org.meshtastic.feature.firmware.FirmwareUpdateState
+import org.meshtastic.feature.firmware.FirmwareUsbManager
+import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
+import org.meshtastic.feature.firmware.ota.MeshLink
+import org.meshtastic.feature.firmware.ota.UpdateEvent
+import org.meshtastic.feature.firmware.ota.UploadImage
+
+/** Start of the first application partition in the standard ESP32 layouts. */
+private const val APP_ADDRESS = 0x10000L
+private const val PORT_RELEASE_MS = 1_500L
+
+/** Writes a bare application image over USB. Merged images are refused here: they would erase the device. */
+@SingleIn(AppScope::class)
+@Inject
+class Esp32UsbUpdateHandler(private val usbManager: FirmwareUsbManager, private val meshLink: MeshLink) {
+
+    internal suspend fun startUpdate(
+        firmware: ByteArray,
+        portKey: String,
+        updateState: (FirmwareUpdateState) -> Unit,
+        onEvent: (UpdateEvent) -> Unit,
+    ) {
+        fun refuse(message: UiText) = updateState(FirmwareUpdateState.Error(message, nothingWritten = true))
+        val image = inspectEsp32Image(firmware)
+        if (image !is Esp32Image.App) {
+            Logger.w { "ESP32 USB: file refused" }
+            val reason =
+                if (image == null) {
+                    Res.string.firmware_esp_usb_unknown_file
+                } else {
+                    Res.string.firmware_esp_usb_merged_refused
+                }
+            refuse(UiText.Resource(reason))
+            return
+        }
+        // The app holds the port while connected to the device.
+        meshLink.release()
+        delay(PORT_RELEASE_MS)
+        var port: Esp32SerialPort? = null
+        var writing = false
+        try {
+            port = usbManager.openEsp32Port(portKey)
+            if (port == null) {
+                refuse(UiText.Resource(Res.string.firmware_esp_usb_no_port))
+                return
+            }
+            val loader = Esp32RomLoader(port)
+            onEvent(UpdateEvent.Connecting(1, 1))
+            loader.connect()
+            if (loader.chipId != image.chipId) {
+                Logger.w { "ESP32 USB: chip mismatch, file=${image.chipId} device=${loader.chipId}" }
+                loader.finish()
+                refuse(UiText.Resource(Res.string.firmware_esp_usb_chip_mismatch))
+                return
+            }
+            onEvent(UpdateEvent.Streaming(UploadImage.Application, lowSpeed = false))
+            writing = true
+            loader.write(APP_ADDRESS, firmware, FirmwareHashUtil.calculateMd5Hex(firmware)) {
+                onEvent(UpdateEvent.Progress(it, firmware.size))
+            }
+            loader.finish()
+            onEvent(UpdateEvent.Completed(lowSpeed = false))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            Logger.e(e) { "ESP32 USB: update failed, writing=$writing" }
+            val message = UiText.Resource(Res.string.firmware_esp_usb_failed)
+            updateState(FirmwareUpdateState.Error(message, nothingWritten = !writing))
+        } finally {
+            port?.close()
+        }
+    }
+}

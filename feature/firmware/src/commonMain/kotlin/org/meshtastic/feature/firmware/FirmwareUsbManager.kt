@@ -17,6 +17,7 @@
 package org.meshtastic.feature.firmware
 
 import kotlinx.coroutines.flow.Flow
+import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
 
 interface FirmwareUsbManager {
     /**
@@ -66,4 +67,11 @@ interface FirmwareUsbManager {
      * would have anyway.
      */
     suspend fun ensureSerialPermission(waitMillis: Long): Boolean
+
+    /** Whether this platform can flash an ESP32 over its serial port. False on iPhone/iPad and the web. */
+    val supportsEsp32Usb: Boolean
+        get() = false
+
+    /** Opens the serial port named by [portKey] at the bootloader's speed, or null when it cannot be opened. */
+    suspend fun openEsp32Port(portKey: String): Esp32SerialPort? = null
 }

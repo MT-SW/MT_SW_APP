@@ -28,6 +28,7 @@ import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.isBle
 import org.meshtastic.core.repository.isSerial
 import org.meshtastic.core.repository.isTcp
+import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
 import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
 import org.meshtastic.feature.firmware.ota.UpdateEvent
 import org.meshtastic.feature.firmware.ota.dfu.DfuJob
@@ -36,6 +37,7 @@ import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
 /** Which update path a connection and device architecture take. */
 internal enum class FirmwareUpdateRoute {
     Usb,
+    Esp32Usb,
     NordicDfu,
     Esp32Ota,
 }
@@ -54,6 +56,7 @@ class DefaultFirmwareUpdateManager(
     private val secureDfuHandler: SecureDfuHandler,
     private val usbUpdateHandler: UsbUpdateHandler,
     private val esp32OtaUpdateHandler: Esp32OtaUpdateHandler,
+    private val esp32UsbUpdateHandler: Esp32UsbUpdateHandler,
     private val imageObtainer: FirmwareImageObtainer,
     private val radioOperationLock: RadioOperationLock,
 ) : FirmwareUpdateManager {
@@ -75,6 +78,16 @@ class DefaultFirmwareUpdateManager(
                     updateState = updateState,
                     firmwareUri = firmwareUri,
                 )
+
+            FirmwareUpdateRoute.Esp32Usb -> {
+                val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
+                obtained.image?.let {
+                    // The address passed in is the port key itself, without the transport prefix.
+                    val onEvent = UpdateStateMapper(updateState)::onEvent
+                    esp32UsbUpdateHandler.startUpdate(it, address, updateState, onEvent)
+                }
+                obtained.artifact
+            }
 
             FirmwareUpdateRoute.NordicDfu ->
                 nordicDfu(release, hardware, target, updateState, firmwareUri, mayUseLibrary = true)
@@ -142,10 +155,7 @@ class DefaultFirmwareUpdateManager(
 
     internal fun route(hardware: DeviceHardware): FirmwareUpdateRoute = when {
         radioPrefs.isSerial() -> {
-            if (hardware.isEsp32Arc) {
-                error("Serial/USB firmware update not supported for ESP32 devices")
-            }
-            FirmwareUpdateRoute.Usb
+            if (hardware.isEsp32Arc) FirmwareUpdateRoute.Esp32Usb else FirmwareUpdateRoute.Usb
         }
 
         radioPrefs.isBle() -> {

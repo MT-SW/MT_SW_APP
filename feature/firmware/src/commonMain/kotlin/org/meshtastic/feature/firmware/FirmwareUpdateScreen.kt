@@ -923,7 +923,9 @@ private fun ReadyActionButton(
                     imageVector =
                     when (state.updateMethod) {
                         FirmwareUpdateMethod.Ble -> MeshtasticIcons.Bluetooth
-                        FirmwareUpdateMethod.Usb -> MeshtasticIcons.Usb
+                        FirmwareUpdateMethod.Usb,
+                        FirmwareUpdateMethod.EspUsb,
+                        -> MeshtasticIcons.Usb
                         FirmwareUpdateMethod.Wifi -> MeshtasticIcons.Wifi
                     },
                     contentDescription = null,
@@ -968,7 +970,9 @@ internal fun wipeOffer(state: FirmwareUpdateState.Ready, selectedReleaseType: Fi
                 FirmwareUpdateMethod.Wifi,
                 -> true
 
-                FirmwareUpdateMethod.Unknown -> false
+                FirmwareUpdateMethod.EspUsb,
+                FirmwareUpdateMethod.Unknown,
+                -> false
             }
     val refusal = state.maintenance.eraseRefusal.takeIf { state.updateMethod is FirmwareUpdateMethod.Usb }
     return WipeOffer(offered = offered, refusal = refusal)

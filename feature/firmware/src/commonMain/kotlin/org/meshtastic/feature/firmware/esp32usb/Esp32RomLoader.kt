@@ -20,13 +20,15 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
 
 /** Serial port as the bootloader needs it. Implemented per platform. */
-internal interface Esp32SerialPort {
+interface Esp32SerialPort {
     suspend fun write(data: ByteArray)
 
     /** Returns whatever arrived within [timeoutMs]; empty when nothing did. */
     suspend fun read(timeoutMs: Long): ByteArray
 
     suspend fun setControlLines(dtr: Boolean, rts: Boolean)
+
+    fun close()
 }
 
 internal class Esp32LoaderException(message: String) : Exception(message)

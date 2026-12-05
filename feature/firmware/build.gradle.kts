@@ -64,6 +64,9 @@ kotlin {
             implementation(libs.nordic.dfu)
         }
 
+        // ESP32 flashing over a serial port on desktop (jSerialComm, Apache-2.0 / LGPL-3.0).
+        jvmMain.dependencies { implementation(libs.jserialcomm) }
+
         // iPhone: files are handled with okio (including reading the zip with the firmware).
         matching { it.name == "iosMain" }.configureEach { dependencies { implementation(libs.okio) } }
 

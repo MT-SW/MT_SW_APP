@@ -139,6 +139,7 @@ private constructor(
 internal enum class FlashMethod(val wireName: String, val outcomeSource: String) {
     Esp32Ble("esp32-ble", SOURCE_DEVICE),
     Esp32Wifi("esp32-wifi", SOURCE_DEVICE),
+    Esp32Usb("esp32-usb", SOURCE_DEVICE),
     NrfDfu("nrf-dfu", SOURCE_DEVICE),
     NrfDfuBootloader("nrf-dfu-bootloader", SOURCE_DEVICE),
     Uf2("uf2", SOURCE_DOWNLOAD),
@@ -152,6 +153,7 @@ internal fun FirmwareUpdateState.Ready.flashMethod(): FlashMethod? = when (updat
     FirmwareUpdateMethod.Ble -> if (deviceHardware.isEsp32Arc) FlashMethod.Esp32Ble else FlashMethod.NrfDfu
     FirmwareUpdateMethod.Wifi -> FlashMethod.Esp32Wifi
     FirmwareUpdateMethod.Usb -> FlashMethod.Uf2
+    FirmwareUpdateMethod.EspUsb -> FlashMethod.Esp32Usb
     FirmwareUpdateMethod.Unknown -> null
 }
 
