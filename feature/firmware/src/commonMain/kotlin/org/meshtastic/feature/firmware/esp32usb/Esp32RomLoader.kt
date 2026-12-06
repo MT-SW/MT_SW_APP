@@ -67,6 +67,7 @@ private const val CMD_SPI_ATTACH = 0x0D
 private const val CMD_CHANGE_BAUD = 0x0F
 private const val CMD_FLASH_MD5 = 0x13
 private const val BLOCK_SIZE = 0x400
+private const val DEFAULT_FLASH_BYTES = 0x400000L
 private const val ROM_BAUD = 115_200
 private const val CHECKSUM_SEED = 0xEF
 private const val HEADER_SIZE = 8
@@ -287,11 +288,30 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         throw Esp32LoaderException("timeout waiting for data")
     }
 
+    /**
+     * Tells the loader the flash size before a write, as esptool does before every write: a ROM that has not been told
+     * refuses the begin command at once ("error 6"). The size the chip reports is used, else 4 MB; never less than the
+     * end of the write.
+     */
+    private suspend fun prepareFlash(end: Long) {
+        val detected =
+            try {
+                detectFlashSize()
+            } catch (e: Esp32LoaderException) {
+                Logger.w(e) { "ESP32 USB: flash size not read" }
+                null
+            }
+        val size = maxOf(detected ?: DEFAULT_FLASH_BYTES, end)
+        Logger.i { "ESP32 USB: flash parameters, detected=$detected using=$size" }
+        setFlashSize(size)
+    }
+
     /** Writes [image] at [address] and verifies it by MD5 when [expectedMd5] is given. */
     suspend fun write(address: Long, image: ByteArray, expectedMd5: String?, onProgress: (Float) -> Unit) {
         val blocks = (image.size + BLOCK_SIZE - 1) / BLOCK_SIZE
         val offset = address
         Logger.i { "ESP32 USB: write offset=$offset size=${image.size} blocks=$blocks" }
+        prepareFlash(address + image.size)
         var begin = le32(image.size.toLong(), blocks.toLong(), BLOCK_SIZE.toLong(), address)
         // ROMs newer than the classic ESP32 take an extra "encrypted" word.
         if (chipId != 0) begin += le32(0)
@@ -323,6 +343,7 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
         val offset = address
         Logger.i { "ESP32 USB: compressed write offset=$offset size=${image.size} packed=${packed.size}" }
         // The ROM wants the unpacked size rounded up to whole blocks, the stub the exact one.
+        prepareFlash(address + image.size)
         val rounded = (image.size + BLOCK_SIZE - 1) / BLOCK_SIZE * BLOCK_SIZE
         val size = if (statusSize == STUB_STATUS_SIZE) image.size else rounded
         var begin = le32(size.toLong(), blocks.toLong(), BLOCK_SIZE.toLong(), address)
@@ -372,6 +393,7 @@ internal class Esp32RomLoader(private val port: Esp32SerialPort) {
             } else if (frame.size >= HEADER_SIZE + statusSize && frame[0] == 1.toByte() && frame[1] == code.toByte()) {
                 val status = frame.size - statusSize
                 if (frame[status] != 0.toByte()) {
+                    Logger.w { "ESP32 USB: command $code refused, status=${frame[status]} error=${frame[status + 1]}" }
                     throw Esp32LoaderException("command $code failed, error ${frame[status + 1]}")
                 }
                 val value = (0 until 4).fold(0L) { acc, i -> acc or ((frame[4 + i].toLong() and 0xFF) shl (8 * i)) }
