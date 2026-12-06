@@ -1868,6 +1868,7 @@ firmware_update_device
 firmware_update_dfu_none
 firmware_update_dfu_scan
 firmware_update_dfu_scanning
+firmware_update_dfu_stop
 firmware_update_dfu_title
 firmware_update_dfu_update_mode
 firmware_update_disclaimer_chirpy_says

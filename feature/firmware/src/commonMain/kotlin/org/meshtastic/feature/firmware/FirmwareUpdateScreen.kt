@@ -130,6 +130,7 @@ import org.meshtastic.core.resources.firmware_update_device
 import org.meshtastic.core.resources.firmware_update_dfu_none
 import org.meshtastic.core.resources.firmware_update_dfu_scan
 import org.meshtastic.core.resources.firmware_update_dfu_scanning
+import org.meshtastic.core.resources.firmware_update_dfu_stop
 import org.meshtastic.core.resources.firmware_update_dfu_title
 import org.meshtastic.core.resources.firmware_update_dfu_update_mode
 import org.meshtastic.core.resources.firmware_update_disclaimer_chirpy_says
@@ -227,6 +228,7 @@ import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.CheckCircle
+import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Dangerous
 import org.meshtastic.core.ui.icon.Folder
@@ -236,6 +238,7 @@ import org.meshtastic.core.ui.icon.LinkTilted
 import org.meshtastic.core.ui.icon.MeshRadioSearch
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
+import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.icon.Wifi
@@ -1133,14 +1136,13 @@ private fun ChoosePortState(
     val scan by scanViewModel.state.collectAsStateWithLifecycle()
     var bluetoothChosen by rememberSaveable { mutableStateOf(false) }
     val bluetooth = scan.supported && (bluetoothChosen || !state.cableSupported)
-    LaunchedEffect(bluetooth) { if (bluetooth) scanViewModel.scan() }
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         if (state.cableSupported && scan.supported) {
             Spacer(Modifier.height(8.dp))
             TransportSwitch(bluetooth = bluetooth, onChange = { bluetoothChosen = it })
         }
         if (bluetooth) {
-            BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan)
+            BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan, scanViewModel::stop)
         } else {
             CablePortsPart(state, onSelect, onRefresh)
         }
@@ -1219,7 +1221,12 @@ private fun CablePortsPart(
 /** Devices over Bluetooth: those in their update mode and those that work as usual, also from other networks. */
 @Suppress("LongMethod")
 @Composable
-private fun BluetoothDevicesPart(scan: DfuScanState, onSelectDfu: (DfuDeviceChoice) -> Unit, onScan: () -> Unit) {
+private fun BluetoothDevicesPart(
+    scan: DfuScanState,
+    onSelectDfu: (DfuDeviceChoice) -> Unit,
+    onScan: () -> Unit,
+    onStop: () -> Unit,
+) {
     Spacer(Modifier.height(16.dp))
     Icon(
         MeshtasticIcons.Bluetooth,
@@ -1272,20 +1279,37 @@ private fun BluetoothDevicesPart(scan: DfuScanState, onSelectDfu: (DfuDeviceChoi
         }
         Spacer(Modifier.height(8.dp))
     }
-    OutlinedButton(
-        onClick = onScan,
-        enabled = !scan.scanning,
-        shapes = ButtonDefaults.shapesFor(largeHeight),
-        modifier = Modifier.fillMaxWidth().height(largeHeight),
-    ) {
-        Icon(MeshtasticIcons.Refresh, contentDescription = null)
-        Spacer(Modifier.width(8.dp))
-        Text(
-            stringResource(
-                if (scan.scanning) Res.string.firmware_update_dfu_scanning else Res.string.firmware_update_dfu_scan,
-            ),
-            style = ButtonDefaults.textStyleFor(largeHeight),
-        )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        Button(
+            onClick = onScan,
+            enabled = !scan.scanning,
+            shapes = ButtonDefaults.shapesFor(largeHeight),
+            modifier = Modifier.weight(1f).height(largeHeight),
+        ) {
+            Icon(MeshtasticIcons.Search, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(
+                    if (scan.scanning) Res.string.firmware_update_dfu_scanning else Res.string.firmware_update_dfu_scan,
+                ),
+                style = ButtonDefaults.textStyleFor(largeHeight),
+                maxLines = 1,
+            )
+        }
+        OutlinedButton(
+            onClick = onStop,
+            enabled = scan.scanning,
+            shapes = ButtonDefaults.shapesFor(largeHeight),
+            modifier = Modifier.weight(1f).height(largeHeight),
+        ) {
+            Icon(MeshtasticIcons.Close, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(Res.string.firmware_update_dfu_stop),
+                style = ButtonDefaults.textStyleFor(largeHeight),
+                maxLines = 1,
+            )
+        }
     }
 }
 

@@ -111,6 +111,13 @@ class DfuScanViewModel(private val scanner: BleScanner, private val bluetoothRep
         }
     }
 
+    /** Ends a search the user no longer wants; what was found so far stays in the list. */
+    fun stop() {
+        if (job?.isActive != true) return
+        Logger.i { "DFU scan: stopped by the user" }
+        job?.cancel()
+    }
+
     private fun nameOf(device: BleDevice): String = device.name?.takeIf { it.isNotBlank() } ?: device.address
 }
 

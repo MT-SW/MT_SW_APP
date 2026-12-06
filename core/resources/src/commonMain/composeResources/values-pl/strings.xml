@@ -959,6 +959,7 @@
     <string name="firmware_update_other_device">Inne urządzenie</string>
     <string name="firmware_update_connected_device">Podłączone urządzenie</string>
     <string name="firmware_update_dfu_scan">Szukaj urządzeń</string>
+    <string name="firmware_update_dfu_stop">Zatrzymaj szukanie</string>
     <string name="firmware_update_dfu_scanning">Szukam urządzeń…</string>
     <string name="firmware_update_dfu_title">Urządzenia przez Bluetooth</string>
     <string name="firmware_update_mode_bluetooth">Bluetooth</string>
