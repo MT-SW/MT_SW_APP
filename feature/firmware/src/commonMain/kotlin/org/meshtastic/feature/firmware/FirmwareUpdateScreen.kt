@@ -574,7 +574,7 @@ private fun FirmwareUpdateContent(
             val otherSelected = state is FirmwareUpdateState.ChoosePort || LocalStandaloneChoice.current != null
             DeviceModeTabs(
                 otherSelected = otherSelected,
-                onShowConnected = actions.onShowConnectedDevice,
+                onShowConnectedDevice = actions.onShowConnectedDevice,
                 onShowOther = actions.onOpenOtherDevice,
             )
             Spacer(Modifier.height(16.dp))
@@ -1066,14 +1066,14 @@ private fun GroupHeader(label: String) {
 
 /** The two ways in: the device connected to the app, or another one picked by cable or over Bluetooth. */
 @Composable
-private fun DeviceModeTabs(otherSelected: Boolean, onShowConnected: (() -> Unit)?, onShowOther: (() -> Unit)?) {
+private fun DeviceModeTabs(otherSelected: Boolean, onShowConnectedDevice: (() -> Unit)?, onShowOther: (() -> Unit)?) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         val connectedLabel = stringResource(Res.string.firmware_update_connected_device)
         val otherLabel = stringResource(Res.string.firmware_update_other_device)
         if (otherSelected) {
             OutlinedButton(
-                onClick = { onShowConnected?.invoke() },
-                enabled = onShowConnected != null,
+                onClick = { onShowConnectedDevice?.invoke() },
+                enabled = onShowConnectedDevice != null,
                 modifier = Modifier.weight(1f),
             ) {
                 Icon(MeshtasticIcons.LinkTilted, contentDescription = null)

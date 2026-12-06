@@ -108,6 +108,7 @@ val MeshtasticIcons.DisplaySettings: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_display_settings)
 val MeshtasticIcons.MeshRadio: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_mesh_radio)
+
 /** MT_SW: our radio with a magnifier (another device, picked by hand). */
 val MeshtasticIcons.MeshRadioSearch: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_mesh_radio_search)

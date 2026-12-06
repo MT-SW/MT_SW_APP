@@ -91,7 +91,7 @@ private fun VectorGroup.copyInto(builder: ImageVector.Builder, outline: Boolean,
                     stroke = lineBrush,
                     strokeAlpha = if (hasStroke) node.strokeAlpha else node.fillAlpha,
                     strokeLineWidth =
-                        if (hasStroke) maxOf(node.strokeLineWidth, if (fillShown) lineWidth else 0f) else lineWidth,
+                    if (hasStroke) maxOf(node.strokeLineWidth, if (fillShown) lineWidth else 0f) else lineWidth,
                     strokeLineCap = node.strokeLineCap,
                     strokeLineJoin = StrokeJoin.Round,
                     strokeLineMiter = node.strokeLineMiter,

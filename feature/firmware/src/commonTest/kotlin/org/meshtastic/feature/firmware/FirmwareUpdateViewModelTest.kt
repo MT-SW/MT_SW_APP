@@ -1017,24 +1017,24 @@ class FirmwareUpdateViewModelTest {
     }
 
     @Test
-    fun `checkForUpdates sets error when address is null`() = runTest {
+    fun `checkForUpdates offers the choice of another device when address is null`() = runTest {
         every { radioPrefs.devAddr } returns MutableStateFlow(null)
 
         viewModel = createViewModel()
         advanceUntilIdle()
 
-        assertIs<FirmwareUpdateState.Error>(viewModel.state.value)
+        assertIs<FirmwareUpdateState.ChoosePort>(viewModel.state.value)
     }
 
     @Test
-    fun `checkForUpdates sets error when myNodeInfo is null`() = runTest {
+    fun `checkForUpdates offers the choice of another device when myNodeInfo is null`() = runTest {
         nodeRepository.setMyNodeInfo(null)
         nodeRepository.setOurNode(null)
 
         viewModel = createViewModel()
         advanceUntilIdle()
 
-        assertIs<FirmwareUpdateState.Error>(viewModel.state.value)
+        assertIs<FirmwareUpdateState.ChoosePort>(viewModel.state.value)
     }
 
     @Test

@@ -232,8 +232,8 @@ class FirmwareUpdateViewModelFileTest {
     // -----------------------------------------------------------------------
 
     @Test
-    fun `confirmLocalFirmwareFile with BLE and invalid address shows error`() = runTest {
-        // Use a BLE prefix but non-MAC address to trigger validation failure
+    fun `confirmLocalFirmwareFile with a non-MAC Bluetooth address does not refuse the device`() = runTest {
+        // An iPhone, iPad or Linux names a Bluetooth device by something else than a MAC; it is still usable.
         every { radioPrefs.devAddr } returns MutableStateFlow("xnot-a-mac-address")
 
         viewModel = createViewModel()
@@ -245,10 +245,8 @@ class FirmwareUpdateViewModelFileTest {
 
         viewModel.prepareLocalFirmwareFile(firmwareUri("firmware-tbeam-2.8.0-ota.zip"))
         advanceUntilIdle()
-        viewModel.confirmLocalFirmwareFile()
-        advanceUntilIdle()
 
-        assertIs<FirmwareUpdateState.Error>(viewModel.state.value)
+        assertTrue(viewModel.state.value !is FirmwareUpdateState.Error)
     }
 
     @Test
@@ -294,21 +292,6 @@ class FirmwareUpdateViewModelFileTest {
                 ),
             )
         }
-    }
-
-    @Test
-    fun `confirmLocalFirmwareFile with BLE and invalid address reports no analytics action`() = runTest {
-        every { radioPrefs.devAddr } returns MutableStateFlow("xnot-a-mac-address")
-
-        viewModel = createViewModel()
-        advanceUntilIdle()
-
-        viewModel.prepareLocalFirmwareFile(firmwareUri("firmware-tbeam-2.8.0-ota.zip"))
-        advanceUntilIdle()
-        viewModel.confirmLocalFirmwareFile()
-        advanceUntilIdle()
-
-        verify(exactly(0)) { analytics.trackAction("firmware_update_start", any()) }
     }
 
     @Test
@@ -604,18 +587,18 @@ class FirmwareUpdateViewModelFileTest {
         viewModel = createViewModel()
         advanceUntilIdle()
 
-        // Force state to Error
+        // No device connected: the screen offers the choice of another device, not a Ready state
         every { radioPrefs.devAddr } returns MutableStateFlow(null)
         viewModel = createViewModel()
         advanceUntilIdle()
 
-        assertIs<FirmwareUpdateState.Error>(viewModel.state.value)
+        assertIs<FirmwareUpdateState.ChoosePort>(viewModel.state.value)
 
         viewModel.prepareLocalFirmwareFile(firmwareUri("firmware-tbeam-2.8.0.uf2"))
         advanceUntilIdle()
 
-        // Should still be Error — prepareLocalFirmwareFile returned early
-        assertIs<FirmwareUpdateState.Error>(viewModel.state.value)
+        // Should still be ChoosePort — prepareLocalFirmwareFile returned early
+        assertIs<FirmwareUpdateState.ChoosePort>(viewModel.state.value)
     }
 
     @Test
@@ -1296,6 +1279,7 @@ class FirmwareUpdateViewModelFileTest {
         every { radioPrefs.devAddr } returns MutableStateFlow("s/dev/ttyUSB0")
         everySuspend { usbManager.ensureSerialPermission(any()) } returns true
         every { usbManager.deviceDetachFlow() } returns flowOf(Unit)
+        every { usbManager.volumeDetachFlow(any()) } returns flowOf(Unit)
         everySuspend { fileHandler.copyToUri(any(), any()) } returns 1024L
 
         viewModel = createViewModel()

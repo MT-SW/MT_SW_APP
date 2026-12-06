@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.network.repository.UsbRepository
 import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
+import java.util.Locale
 
 /** Manages USB-related interactions for firmware updates. */
 @SingleIn(AppScope::class)
@@ -73,7 +74,7 @@ class AndroidFirmwareUsbManager(private val context: Context, private val usbRep
         .map { (key, driver) ->
             val device = driver.device
             val name = device.productName.orEmpty().ifBlank { device.deviceName }
-            SerialPortChoice(key, "$name (%04X:%04X)".format(device.vendorId, device.productId))
+            SerialPortChoice(key, "$name (" + "%04X:%04X".format(Locale.ROOT, device.vendorId, device.productId) + ")")
         }
         .also { Logger.i { "ESP32 USB: ${it.size} USB serial device(s) found" } }
 
