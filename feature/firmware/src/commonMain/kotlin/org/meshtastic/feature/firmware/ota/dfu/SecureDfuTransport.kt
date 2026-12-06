@@ -373,7 +373,12 @@ class SecureDfuTransport(
                 if (selectResult.offset == totalBytes) {
                     // Device already has the complete data. Just execute.
                     Logger.i { "DFU: Device already has all $totalBytes bytes (CRC match), executing..." }
-                    sendExecute()
+                    try {
+                        sendExecute()
+                    } catch (e: DfuException.ProtocolError) {
+                        if (e.resultCode != DfuResultCode.OPERATION_NOT_PERMITTED) throw e
+                        Logger.d { "DFU: Execute returned OPERATION_NOT_PERMITTED (already executed), continuing..." }
+                    }
                     onProgress?.invoke(1f)
                     return
                 } else if (pendingBytes == 0 && executedBytes > 0) {
@@ -522,6 +527,11 @@ class SecureDfuTransport(
     }
 
     private suspend fun sendCommand(payload: ByteArray): DfuResponse {
+        // Every command is a request with one answer. An answer that came late (after a timeout) or a receipt the
+        // device sent at the very end of an object would otherwise be read as the answer to this command.
+        var stale = 0
+        while (notificationChannel.tryReceive().isSuccess) stale++
+        if (stale > 0) Logger.w { "DFU: dropped $stale stale notification(s) before the next command" }
         session.writeControlPoint(payload)
         return awaitNotification(dfuTimings.commandTimeout)
     }
