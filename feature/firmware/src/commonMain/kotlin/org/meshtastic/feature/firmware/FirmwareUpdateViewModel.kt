@@ -127,7 +127,6 @@ private const val BLE_ADDRESS_PREFIX = "x"
 private const val MIN_BATTERY_LEVEL = 10
 private const val LOCAL_RELEASE_ID = "local"
 
-private val BLUETOOTH_ADDRESS_REGEX = Regex("([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}")
 
 /**
  * ViewModel driving the firmware update screen. Coordinates release checking, file retrieval, transport-specific update
@@ -1735,7 +1734,11 @@ class FirmwareUpdateViewModel(
         // Local-file installs never wipe; drop any opt-in left over from an earlier, failed attempt.
         pendingFactoryResetAfterUpdate = false
         bootloaderFault.value = null
-        if (currentState.updateMethod is FirmwareUpdateMethod.Ble && !isValidBluetoothAddress(standaloneDfuAddress(currentState.address) ?: currentState.address)) {
+        if (
+            currentState.updateMethod is FirmwareUpdateMethod.Ble &&
+            !isValidBluetoothAddress(standaloneDfuAddress(currentState.address) ?: currentState.address)
+        ) {
+            Logger.w { "Firmware update: no usable Bluetooth address for the device, update refused" }
             state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_no_device))
             cleanupPendingLocalFirmwareArtifact(pendingArtifact)
             return
@@ -2079,8 +2082,12 @@ private suspend fun cleanupTemporaryFiles(
     return null
 }
 
+/**
+ * A Bluetooth device is addressed by a MAC on Android and desktop, but by an app-only identifier (a UUID) on iPhone and
+ * iPad, which never see the MAC, and by a bus path on Linux. Any of them is usable: the update finds the device in its update mode by scanning for it.
+ */
 private fun isValidBluetoothAddress(address: String?): Boolean =
-    address != null && BLUETOOTH_ADDRESS_REGEX.matches(address)
+    address != null && address.isNotBlank()
 
 private fun isBluetoothInterfaceAddress(address: String): Boolean =
     DeviceAddress.parse(address)?.interfaceId == InterfaceId.BLUETOOTH
