@@ -26,24 +26,26 @@ import org.meshtastic.core.model.FirmwareRelease
 internal const val STANDALONE_PORT_PREFIX = "standalone-port:"
 
 /** The port key inside a standalone [address], or null when [address] belongs to a connected device. */
-internal fun standalonePortKey(address: String): String? = address.takeIf { it.startsWith(STANDALONE_PORT_PREFIX) }
-    ?.removePrefix(STANDALONE_PORT_PREFIX)
+internal fun standalonePortKey(address: String): String? =
+    address.takeIf { it.startsWith(STANDALONE_PORT_PREFIX) }?.removePrefix(STANDALONE_PORT_PREFIX)
 
 /** Marks the address of an update of a device found in its Bluetooth update mode, with no connection to it. */
 internal const val STANDALONE_DFU_PREFIX = "standalone-dfu:"
 
 /** The address the device advertises from in its update mode, inside a standalone address; null otherwise. */
-internal fun standaloneDfuAddress(address: String): String? = address.takeIf { it.startsWith(STANDALONE_DFU_PREFIX) }
-    ?.removePrefix(STANDALONE_DFU_PREFIX)
+internal fun standaloneDfuAddress(address: String): String? =
+    address.takeIf { it.startsWith(STANDALONE_DFU_PREFIX) }?.removePrefix(STANDALONE_DFU_PREFIX)
 
 private const val MAC_PARTS = 6
 private const val HEX = 16
 private const val BYTE = 0xFF
+private const val MIN_BRAND_LENGTH = 3
 
 /**
- * The address the device has when it runs its application: its update mode advertises from that address plus one in
- * the last byte (see `NordicDfu.bootloaderAddress`), so this takes one away. Unchanged when it is not a six-part MAC.
+ * The address the device has when it runs its application: its update mode advertises from that address plus one in the
+ * last byte (see `NordicDfu.bootloaderAddress`), so this takes one away. Unchanged when it is not a six-part MAC.
  */
+@Suppress("ReturnCount")
 internal fun applicationAddressOf(bootloaderAddress: String): String {
     val parts = bootloaderAddress.split(":")
     if (parts.size != MAC_PARTS) return bootloaderAddress
@@ -77,12 +79,16 @@ private val BRAND_ALIASES: List<Pair<Regex, String>> =
     )
 
 /** The maker of a board, read from its name, so a long list can be shown under the makers. */
+@Suppress("ReturnCount")
 internal fun deviceBrand(displayName: String): String {
     val name = displayName.trim()
     if (name.isEmpty()) return OTHER_BRAND
-    BRAND_ALIASES.firstOrNull { it.first.containsMatchIn(name) }?.let { return it.second }
+    BRAND_ALIASES.firstOrNull { it.first.containsMatchIn(name) }
+        ?.let {
+            return it.second
+        }
     val first = name.substringBefore(' ')
-    return if (first.length >= 3 && first.any { it.isLetter() }) first else OTHER_BRAND
+    return if (first.length >= MIN_BRAND_LENGTH && first.any { it.isLetter() }) first else OTHER_BRAND
 }
 
 internal const val OTHER_BRAND = "—"

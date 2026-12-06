@@ -43,11 +43,11 @@ interface DeviceHardwareRepository {
      * @param hwModel The hardware model identifier.
      * @param target Optional PlatformIO target environment name to disambiguate multiple variants.
      */
+    fun observeDeviceHardware(hwModel: Int, target: String? = null): Flow<DeviceHardware?>
+
     /**
      * Every device model of the catalogue that has a firmware target, by name: what the user chooses from when updating
      * a device that is not connected (like the model list of the web flasher). Empty when the catalogue is not there.
      */
     suspend fun listAll(): List<DeviceHardware> = emptyList()
-
-    fun observeDeviceHardware(hwModel: Int, target: String? = null): Flow<DeviceHardware?>
 }

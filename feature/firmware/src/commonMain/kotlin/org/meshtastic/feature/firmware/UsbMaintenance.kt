@@ -381,7 +381,8 @@ internal fun chooseMaintenanceImage(
 ): MaintenanceImageChoice = pickMaintenanceImage(manifest, request, hardware, volume).also {
     Logger.i {
         "UF2 maintenance: request=$request, board=${volume.boardId}, target=${hardware.effectiveTarget} -> " +
-            (it::class.simpleName ?: "?") + ((it as? MaintenanceImageChoice.Refused)?.let { r -> ", ${r.reason}" } ?: "")
+            (it::class.simpleName ?: "?") +
+            ((it as? MaintenanceImageChoice.Refused)?.let { r -> ", ${r.reason}" } ?: "")
     }
 }
 

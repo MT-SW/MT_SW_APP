@@ -132,7 +132,11 @@ class SecureDfuHandlerTest {
         val states = mutableListOf<FirmwareUpdateState>()
 
         runBlocking {
-            handler.update(DfuJob.BootloaderUpgrade(images, asset), target, UpdateStateMapper(states::add)::onEvent)
+            handler.update(
+                DfuJob.BootloaderUpgrade(images, asset),
+                target,
+                onEvent = UpdateStateMapper(states::add)::onEvent,
+            )
         }
         return states
     }
@@ -228,7 +232,13 @@ class SecureDfuHandlerTest {
         )
 
     private fun legacyHandler(scanner: BleScanner, connection: FakeBleConnection) = SecureDfuHandler(
-        meshLink = RadioMeshLink(FakeRadioController(), FakeNodeRepository()),
+        meshLink =
+        RadioMeshLink(
+            FakeRadioController(),
+            FakeNodeRepository(),
+            FakeRadioPrefs(),
+            mock<RadioBackgroundMonitor>(MockMode.autofill),
+        ),
         bleScanner = scanner,
         bleConnectionFactory = FakeBleConnectionFactory(connection),
         dispatchers = dispatchers,
@@ -252,7 +262,11 @@ class SecureDfuHandlerTest {
         val states = mutableListOf<FirmwareUpdateState>()
         runBlocking {
             legacyHandler(legacyBootloaderScanner(), connection)
-                .update(DfuJob.BootloaderUpgrade(images, asset), target, UpdateStateMapper(states::add)::onEvent)
+                .update(
+                    DfuJob.BootloaderUpgrade(images, asset),
+                    target,
+                    onEvent = UpdateStateMapper(states::add)::onEvent,
+                )
         }
         return states
     }

@@ -127,7 +127,6 @@ private const val BLE_ADDRESS_PREFIX = "x"
 private const val MIN_BATTERY_LEVEL = 10
 private const val LOCAL_RELEASE_ID = "local"
 
-
 /**
  * ViewModel driving the firmware update screen. Coordinates release checking, file retrieval, transport-specific update
  * execution, and post-update device verification.
@@ -623,8 +622,8 @@ class FirmwareUpdateViewModel(
         get() = usbManager.supportsEsp32Usb
 
     /**
-     * The user wants to update a different device than the connected one (for example one not yet in the network),
-     * by cable or over Bluetooth. The connected device stays as it is; only this screen moves to the choice of port.
+     * The user wants to update a different device than the connected one (for example one not yet in the network), by
+     * cable or over Bluetooth. The connected device stays as it is; only this screen moves to the choice of port.
      */
     fun openOtherDeviceChoice() {
         Logger.i { "Firmware update: another device than the connected one chosen" }
@@ -692,19 +691,17 @@ class FirmwareUpdateViewModel(
     }
 
     private suspend fun loadStandaloneModels() {
-        val models =
-            safeCatching { deviceHardwareRepository.listAll() }
-                .getOrDefault(emptyList())
-                .filter {
-                    if (standaloneDfuAddress(
-                            (state.value as? FirmwareUpdateState.Ready)?.address.orEmpty(),
-                        ) != null
-                    ) {
-                        it.isNrf52Arc
-                    } else {
-                        it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc
-                    }
+        val models = safeCatching {
+            deviceHardwareRepository.listAll()
+        }
+            .getOrDefault(emptyList())
+            .filter {
+                if (standaloneDfuAddress((state.value as? FirmwareUpdateState.Ready)?.address.orEmpty()) != null) {
+                    it.isNrf52Arc
+                } else {
+                    it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc
                 }
+            }
         Logger.i { "Firmware update: ${models.size} device models to choose from" }
         editChoice { it.copy(models = models, loading = false) }
     }
@@ -2104,10 +2101,10 @@ private suspend fun cleanupTemporaryFiles(
 
 /**
  * A Bluetooth device is addressed by a MAC on Android and desktop, but by an app-only identifier (a UUID) on iPhone and
- * iPad, which never see the MAC, and by a bus path on Linux. Any of them is usable: the update finds the device in its update mode by scanning for it.
+ * iPad, which never see the MAC, and by a bus path on Linux. Any of them is usable: the update finds the device in its
+ * update mode by scanning for it.
  */
-private fun isValidBluetoothAddress(address: String?): Boolean =
-    address != null && address.isNotBlank()
+private fun isValidBluetoothAddress(address: String?): Boolean = address != null && address.isNotBlank()
 
 private fun isBluetoothInterfaceAddress(address: String): Boolean =
     DeviceAddress.parse(address)?.interfaceId == InterfaceId.BLUETOOTH

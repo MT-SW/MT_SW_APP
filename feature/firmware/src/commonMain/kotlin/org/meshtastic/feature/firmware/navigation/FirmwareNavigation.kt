@@ -24,10 +24,10 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.core.navigation.FirmwareRoute
+import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.feature.firmware.FirmwareDfuFailureHint
 import org.meshtastic.feature.firmware.FirmwareDfuReportText
 import org.meshtastic.feature.firmware.FirmwareDfuSettingsCard
-import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.feature.firmware.FirmwareUpdateScreen
 import org.meshtastic.feature.firmware.FirmwareUpdateViewModel
 import org.meshtastic.feature.firmware.LocalFirmwareDfuFailureHint

@@ -70,9 +70,12 @@ class DefaultFirmwareUpdateManager(
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
-        // A device found in its Bluetooth update mode: its application address is one below the one it advertises from.
+        // A device found in its Bluetooth update mode: its application address is one below the one it advertises
+        // from.
         standaloneDfuAddress(address)?.let {
-            Logger.i { "Update: start, route=NordicDfu (device found in its update mode), ownFile=${firmwareUri != null}" }
+            Logger.i {
+                "Update: start, route=NordicDfu (device found in its update mode), ownFile=${firmwareUri != null}"
+            }
             return@withOperation nordicDfu(
                 release,
                 hardware,
@@ -84,7 +87,9 @@ class DefaultFirmwareUpdateManager(
         }
         val chosenRoute = route(hardware, address)
         Logger.i {
-            "Update: start, route=$chosenRoute, model=${hardware.platformioTarget.ifEmpty { hardware.hwModelSlug }}, " +
+            "Update: start, route=$chosenRoute, model=${hardware.platformioTarget.ifEmpty {
+                hardware.hwModelSlug
+            }}, " +
                 "ownFile=${firmwareUri != null}, release=${release.id}"
         }
         val target = getTarget(address)
@@ -104,13 +109,19 @@ class DefaultFirmwareUpdateManager(
 
             FirmwareUpdateRoute.Esp32Usb -> {
                 // With full install on, a release is taken as its factory image.
-                // With no connected device nothing is known of what it holds, so a release goes on as its full image.
+                // With no connected device nothing is known of what it holds, so a release goes on as its full
+                // image.
                 val factory = Esp32UsbOptions.current.value.allowMerged || standalonePortKey(address) != null
                 val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState, factory)
                 obtained.image?.let {
                     // The address passed in is the port key itself, without the transport prefix.
                     val onEvent = UpdateStateMapper(updateState)::onEvent
-                    esp32UsbUpdateHandler.startUpdate(it, standalonePortKey(address) ?: address, updateState, onEvent)
+                    esp32UsbUpdateHandler.startUpdate(
+                        it,
+                        standalonePortKey(address) ?: address,
+                        updateState,
+                        onEvent,
+                    )
                 }
                 obtained.artifact
             }
@@ -152,7 +163,7 @@ class DefaultFirmwareUpdateManager(
         val obtained = imageObtainer.nordicBootloaderUpgrade(release, hardware, bootloader, updateState)
         obtained.image?.let {
             val job = DfuJob.BootloaderUpgrade(it, bootloader)
-            secureDfuHandler.update(job, address, UpdateStateMapper(updateState)::onEvent)
+            secureDfuHandler.update(job, address, onEvent = UpdateStateMapper(updateState)::onEvent)
         }
         obtained.artifact
     }
@@ -174,7 +185,7 @@ class DefaultFirmwareUpdateManager(
             if (mayUseLibrary && zip != null && secureDfuHandler.usesLibrary) {
                 secureDfuHandler.updateWithLibrary(zip.uri.toString(), it.firmware.size, target, onEvent)
             } else {
-                secureDfuHandler.update(DfuJob.Application(it), target, onEvent, alreadyInUpdateMode)
+                secureDfuHandler.update(DfuJob.Application(it), target, alreadyInUpdateMode, onEvent)
             }
         }
         return obtained.artifact

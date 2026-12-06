@@ -39,12 +39,12 @@ interface FirmwareReleaseRepository {
      */
     suspend fun getManifestTargets(release: FirmwareRelease): Set<String>?
 
-    /** Invalidates the local cache of firmware releases. */
     /**
      * Every release of [type] the release list offers, newest first: the whole list of the web flasher, not only the
      * latest one. Empty for a type that has no list (nightly, own file) or when the list cannot be had.
      */
     suspend fun listReleases(type: FirmwareReleaseType): List<FirmwareRelease> = emptyList()
 
+    /** Invalidates the local cache of firmware releases. */
     suspend fun invalidateCache()
 }

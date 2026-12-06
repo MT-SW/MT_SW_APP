@@ -16,28 +16,30 @@
  */
 package org.meshtastic.feature.firmware
 
+import co.touchlab.kermit.Logger
+import com.fazecast.jSerialComm.SerialPort
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
-import co.touchlab.kermit.Logger
-import com.fazecast.jSerialComm.SerialPort
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.util.CommonUri
-import java.io.File
 import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
+import java.io.File
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<FirmwareUsbManager>())
 class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager() {
     /** Polls the written file and its drive: the UF2 bootloader unmounts the drive once it has taken the file. */
     override fun volumeDetachFlow(destination: CommonUri): Flow<Unit> = flow {
-        val file =
-            runCatching { java.net.URI(destination.toString()).takeIf { it.scheme == "file" }?.let(::File) }.getOrNull()
+        val file = runCatching {
+            java.net.URI(destination.toString()).takeIf { it.scheme == "file" }?.let(::File)
+        }
+            .getOrNull()
         val volume = file?.parentFile
         if (file == null || volume == null) {
             Logger.w { "UF2: the written file has no local path, not waiting for the drive to go away" }
@@ -54,7 +56,8 @@ class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager() {
         val windows = System.getProperty("os.name").orEmpty().startsWith("Windows", ignoreCase = true)
         val mac = System.getProperty("os.name").orEmpty().startsWith("Mac", ignoreCase = true)
         val ports = SerialPort.getCommPorts().toList()
-        // macOS lists every port twice (tty.* and cu.*); cu.* is the one to open for a device that is not dialled in.
+        // macOS lists every port twice (tty.* and cu.*); cu.* is the one to open for a device that is not dialled
+        // in.
         val usable = if (mac) ports.filterNot { it.systemPortPath.contains("/tty.") } else ports
         usable
             .map { port ->

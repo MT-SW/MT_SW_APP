@@ -60,30 +60,32 @@ class DfuScanViewModel(private val scanner: BleScanner, private val bluetoothRep
 
     fun scan() {
         if (job?.isActive == true || !state.value.supported) return
-        job =
-            viewModelScope.launch {
-                val found = linkedMapOf<String, DfuDeviceChoice>()
-                state.value = state.value.copy(devices = emptyList(), scanning = true)
-                Logger.i { "DFU scan: looking for devices in update mode" }
-                try {
-                    for (service in listOf(SECURE_DFU_SERVICE, NordicDfu.LEGACY_SERVICE_UUID)) {
-                        withTimeoutOrNull(SCAN_TIME + SCAN_GRACE) {
-                            scanner.scan(SCAN_TIME, serviceUuid = service).collect { device ->
-                                found[device.address] =
-                                    DfuDeviceChoice(device.address, device.name?.takeIf { it.isNotBlank() } ?: device.address)
-                                state.value = state.value.copy(devices = found.values.toList())
-                            }
+        job = viewModelScope.launch {
+            val found = linkedMapOf<String, DfuDeviceChoice>()
+            state.value = state.value.copy(devices = emptyList(), scanning = true)
+            Logger.i { "DFU scan: looking for devices in update mode" }
+            try {
+                for (service in listOf(SECURE_DFU_SERVICE, NordicDfu.LEGACY_SERVICE_UUID)) {
+                    withTimeoutOrNull(SCAN_TIME + SCAN_GRACE) {
+                        scanner.scan(SCAN_TIME, serviceUuid = service).collect { device ->
+                            found[device.address] =
+                                DfuDeviceChoice(
+                                    device.address,
+                                    device.name?.takeIf { it.isNotBlank() } ?: device.address,
+                                )
+                            state.value = state.value.copy(devices = found.values.toList())
                         }
                     }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                    Logger.w(e) { "DFU scan: failed" }
-                } finally {
-                    Logger.i { "DFU scan: ${found.size} device(s) in update mode found" }
-                    state.value = state.value.copy(scanning = false)
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                Logger.w(e) { "DFU scan: failed" }
+            } finally {
+                Logger.i { "DFU scan: ${found.size} device(s) in update mode found" }
+                state.value = state.value.copy(scanning = false)
             }
+        }
     }
 }
 

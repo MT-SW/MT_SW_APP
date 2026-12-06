@@ -142,7 +142,9 @@ open class FirmwareReleaseRepositoryImpl(
                 .onFailure { Logger.w(it) { "FirmwareReleaseRepository: release list not fetched" } }
                 .getOrNull()
                 ?: bundledSnapshot?.releases
-                ?: safeCatching { assetReader.decode<NetworkFirmwareReleases>("firmware_releases.json", json)?.releases }
+                ?: safeCatching {
+                    assetReader.decode<NetworkFirmwareReleases>("firmware_releases.json", json)?.releases
+                }
                     .getOrNull()
         val network = if (type == FirmwareReleaseType.STABLE) listed?.stable else listed?.alpha
         return network

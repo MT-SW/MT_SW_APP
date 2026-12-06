@@ -303,8 +303,8 @@ class BackgroundRadioCollector(
             failures = if (lived >= STABLE_MS) 0 else minOf(failures + 1, MAX_BACKOFF_STEPS)
             val pause = RETRY_MS shl (failures - 1).coerceAtLeast(0)
             Logger.i {
-                "Background collection: next try for ${anonymize(address)} in ${pause / 1_000} s " +
-                    "(link held ${lived / 1_000} s, $failures short in a row)"
+                "Background collection: next try for ${anonymize(address)} in ${pause / MS_PER_SECOND} s " +
+                    "(link held ${lived / MS_PER_SECOND} s, $failures short in a row)"
             }
             delay(pause.coerceAtMost(MAX_RETRY_MS))
         }
@@ -421,6 +421,7 @@ class BackgroundRadioCollector(
     }
 
     private companion object {
+        const val MS_PER_SECOND = 1_000L
         const val BADGE_MS = 60_000L
         const val HISTORY_FIRST_MS = 60_000L
         const val HISTORY_EVERY_MS = 10 * 60_000L

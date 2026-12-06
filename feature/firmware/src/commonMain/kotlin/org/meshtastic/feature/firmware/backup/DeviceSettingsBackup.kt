@@ -62,7 +62,7 @@ internal fun parseBackupEntry(entry: String): StoredBackup? = runCatching {
  */
 @SingleIn(AppScope::class)
 @Inject
-class DeviceSettingsBackup(
+open class DeviceSettingsBackup(
     private val prefs: DeviceBackupPrefs,
     private val radioConfigRepository: RadioConfigRepository,
     private val nodeRepository: NodeRepository,
@@ -73,7 +73,7 @@ class DeviceSettingsBackup(
     private var watch: Job? = null
 
     /** Called right before a flash. [mayRestore] is false when the user chose to erase the device. */
-    suspend fun beforeUpdate(mayRestore: Boolean) {
+    open suspend fun beforeUpdate(mayRestore: Boolean) {
         watch?.cancel()
         if (!prefs.autoBackup.value) {
             Logger.i { "Device backup: automatic copy is off" }
@@ -84,7 +84,7 @@ class DeviceSettingsBackup(
     }
 
     /** Saves a copy of the connected device. Returns its node number, or null when nothing was saved. */
-    suspend fun save(): Int? = try {
+    open suspend fun save(): Int? = try {
         withTimeoutOrNull(READ_TIMEOUT) {
             val nodeNum = nodeRepository.myNodeInfo.value?.myNodeNum
             if (nodeNum == null || serviceRepository.connectionState.value !is ConnectionState.Connected) {
@@ -111,7 +111,7 @@ class DeviceSettingsBackup(
     }
 
     /** Writes [backup] back to the connected device, only when it is the device [nodeNum] it came from. */
-    suspend fun restore(nodeNum: Int, backup: StoredBackup): Boolean = try {
+    open suspend fun restore(nodeNum: Int, backup: StoredBackup): Boolean = try {
         val node = nodeRepository.ourNodeInfo.value
         if (node?.num != nodeNum || serviceRepository.connectionState.value !is ConnectionState.Connected) {
             Logger.w { "Device backup: restore skipped, that device is not connected" }

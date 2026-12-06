@@ -53,7 +53,6 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -63,22 +62,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.meshtastic.core.resources.firmware_update_connected_device
-import org.meshtastic.core.resources.firmware_update_other_device
-import org.meshtastic.core.resources.firmware_update_dfu_none
-import org.meshtastic.core.resources.firmware_update_dfu_title
-import org.meshtastic.core.resources.firmware_update_dfu_scanning
-import org.meshtastic.core.resources.firmware_update_dfu_scan
-import dev.zacsweers.metrox.viewmodel.metroViewModel
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
@@ -87,6 +79,7 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.mikepenz.markdown.m3.Markdown
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -128,10 +121,15 @@ import org.meshtastic.core.resources.firmware_update_choose_port_title
 import org.meshtastic.core.resources.firmware_update_confirm_file_button
 import org.meshtastic.core.resources.firmware_update_confirm_file_message
 import org.meshtastic.core.resources.firmware_update_confirm_file_title
+import org.meshtastic.core.resources.firmware_update_connected_device
 import org.meshtastic.core.resources.firmware_update_currently_installed
 import org.meshtastic.core.resources.firmware_update_custom_file_summary
 import org.meshtastic.core.resources.firmware_update_custom_file_title
 import org.meshtastic.core.resources.firmware_update_device
+import org.meshtastic.core.resources.firmware_update_dfu_none
+import org.meshtastic.core.resources.firmware_update_dfu_scan
+import org.meshtastic.core.resources.firmware_update_dfu_scanning
+import org.meshtastic.core.resources.firmware_update_dfu_title
 import org.meshtastic.core.resources.firmware_update_disclaimer_chirpy_says
 import org.meshtastic.core.resources.firmware_update_disclaimer_text
 import org.meshtastic.core.resources.firmware_update_disclaimer_title
@@ -154,6 +152,7 @@ import org.meshtastic.core.resources.firmware_update_models_loading
 import org.meshtastic.core.resources.firmware_update_needs_pin_text
 import org.meshtastic.core.resources.firmware_update_needs_pin_title
 import org.meshtastic.core.resources.firmware_update_nightly
+import org.meshtastic.core.resources.firmware_update_other_device
 import org.meshtastic.core.resources.firmware_update_own_file_warning_body
 import org.meshtastic.core.resources.firmware_update_own_file_warning_title
 import org.meshtastic.core.resources.firmware_update_rak4631_bootloader_hint
@@ -204,24 +203,24 @@ import org.meshtastic.core.resources.skip
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
-import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressRing
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.core.ui.component.SosBarAction
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.mainActionShadow
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Bluetooth
-import org.meshtastic.core.ui.component.inputFieldColors
-import org.meshtastic.core.ui.component.StyledCard
-import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Dangerous
@@ -229,8 +228,6 @@ import org.meshtastic.core.ui.icon.Folder
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.icon.Refresh
-import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Warning
@@ -382,18 +379,18 @@ fun FirmwareUpdateScreen(
 
     val standaloneChoice by viewModel.standaloneChoice.collectAsStateWithLifecycle()
     CompositionLocalProvider(LocalStandaloneChoice provides standaloneChoice) {
-    FirmwareUpdateScaffold(
-        modifier = modifier,
-        onNavigateUp = onNavigateUp,
-        state = state,
-        selectedReleaseType = selectedReleaseType,
-        showNightly = nightlyUnlocked,
-        actions = actions,
-        deviceHardware = deviceHardware,
-        currentVersion = currentVersion,
-        selectedRelease = selectedRelease,
-        bootloaderFault = bootloaderFault,
-    )
+        FirmwareUpdateScaffold(
+            modifier = modifier,
+            onNavigateUp = onNavigateUp,
+            state = state,
+            selectedReleaseType = selectedReleaseType,
+            showNightly = nightlyUnlocked,
+            actions = actions,
+            deviceHardware = deviceHardware,
+            currentVersion = currentVersion,
+            selectedRelease = selectedRelease,
+            bootloaderFault = bootloaderFault,
+        )
     }
 }
 
@@ -540,6 +537,7 @@ private fun shouldKeepFirmwareScreenOn(state: FirmwareUpdateState): Boolean = wh
     else -> false
 }
 
+@Suppress("LongMethod")
 @Composable
 private fun FirmwareUpdateContent(
     state: FirmwareUpdateState,
@@ -560,8 +558,8 @@ private fun FirmwareUpdateContent(
             val otherSelected = state is FirmwareUpdateState.ChoosePort || LocalStandaloneChoice.current != null
             DeviceModeTabs(
                 otherSelected = otherSelected,
-                onConnected = actions.onShowConnectedDevice,
-                onOther = actions.onOpenOtherDevice,
+                onShowConnected = actions.onShowConnectedDevice,
+                onShowOther = actions.onOpenOtherDevice,
             )
             Spacer(Modifier.height(16.dp))
         }
@@ -924,9 +922,14 @@ private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFile
 }
 
 /** The model and version the user picked for a device with no connection; null for a connected device. */
+@Suppress("CompositionLocalAllowlist")
 internal val LocalStandaloneChoice = compositionLocalOf<StandaloneChoice?> { null }
 
-/** Model and version of a device with no connection, picked from the catalogue and the release list like in the web flasher. */
+/**
+ * Model and version of a device with no connection, picked from the catalogue and the release list like in the web
+ * flasher.
+ */
+@Suppress("LongMethod")
 @Composable
 private fun StandaloneChoiceCard(
     choice: StandaloneChoice,
@@ -1035,19 +1038,28 @@ private fun GroupHeader(label: String) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
     ) {
-        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+            maxLines = 1,
+        )
         HorizontalDivider(modifier = Modifier.weight(1f))
     }
 }
 
 /** The two ways in: the device connected to the app, or another one picked by cable or over Bluetooth. */
 @Composable
-private fun DeviceModeTabs(otherSelected: Boolean, onConnected: (() -> Unit)?, onOther: (() -> Unit)?) {
+private fun DeviceModeTabs(otherSelected: Boolean, onShowConnected: (() -> Unit)?, onShowOther: (() -> Unit)?) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         val connectedLabel = stringResource(Res.string.firmware_update_connected_device)
         val otherLabel = stringResource(Res.string.firmware_update_other_device)
         if (otherSelected) {
-            OutlinedButton(onClick = { onConnected?.invoke() }, enabled = onConnected != null, modifier = Modifier.weight(1f)) {
+            OutlinedButton(
+                onClick = { onShowConnected?.invoke() },
+                enabled = onShowConnected != null,
+                modifier = Modifier.weight(1f),
+            ) {
                 Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(connectedLabel, maxLines = 1)
@@ -1063,7 +1075,7 @@ private fun DeviceModeTabs(otherSelected: Boolean, onConnected: (() -> Unit)?, o
                 Spacer(Modifier.width(8.dp))
                 Text(connectedLabel, maxLines = 1)
             }
-            OutlinedButton(onClick = { onOther?.invoke() }, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = { onShowOther?.invoke() }, modifier = Modifier.weight(1f)) {
                 Icon(MeshtasticIcons.Usb, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(otherLabel, maxLines = 1)
@@ -1073,14 +1085,15 @@ private fun DeviceModeTabs(otherSelected: Boolean, onConnected: (() -> Unit)?, o
 }
 
 /** No device is connected: the serial ports to pick from, for an own or factory file written over the cable. */
+@Suppress("LongMethod")
 @Composable
 private fun ChoosePortState(
     state: FirmwareUpdateState.ChoosePort,
     onSelect: (SerialPortChoice) -> Unit,
     onRefresh: () -> Unit,
     onSelectDfu: (DfuDeviceChoice) -> Unit,
+    scanViewModel: DfuScanViewModel = metroViewModel(),
 ) {
-    val scanViewModel = metroViewModel<DfuScanViewModel>()
     val scan by scanViewModel.state.collectAsStateWithLifecycle()
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Spacer(Modifier.height(16.dp))
@@ -1182,7 +1195,11 @@ private fun ChoosePortState(
                 Spacer(Modifier.width(8.dp))
                 Text(
                     stringResource(
-                        if (scan.scanning) Res.string.firmware_update_dfu_scanning else Res.string.firmware_update_dfu_scan,
+                        if (scan.scanning) {
+                            Res.string.firmware_update_dfu_scanning
+                        } else {
+                            Res.string.firmware_update_dfu_scan
+                        },
                     ),
                     style = ButtonDefaults.textStyleFor(largeHeight),
                 )

@@ -589,11 +589,12 @@ class SecureDfuHandler(
     }
 
     /** Installs [job] on the radio at [target]. */
+    @Suppress("LongMethod")
     internal suspend fun update(
         job: DfuJob,
         target: String,
-        onEvent: (UpdateEvent) -> Unit,
         alreadyInUpdateMode: Boolean = false,
+        onEvent: (UpdateEvent) -> Unit,
     ) {
         tuning = dfuPrefs.tuning.value
         runTimings = timings.tunedBy(tuning)
@@ -608,7 +609,8 @@ class SecureDfuHandler(
         val run = DfuRun()
         try {
             withContext(ioDispatcher) {
-                // A device found in its update mode has no application to trigger: nothing to send, nothing to wait for.
+                // A device found in its update mode has no application to trigger: nothing to send, nothing to wait
+                // for.
                 var preStart =
                     if (alreadyInUpdateMode) {
                         Logger.i { "DFU: the device is already in its update mode, no trigger sent" }
