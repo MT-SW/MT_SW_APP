@@ -50,6 +50,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Po rozłączeniu pokazywanego urządzenia aplikacja przełącza się na inne zapamiętane (najpierw połączone), zamiast zostać bez urządzenia.
 * Android: mapa znów się wyświetla (po migracji aplikacja błędnie pokazywała brak renderera mapy).
 * Powiadomienia o kanale nie pojawiają się już poza pasmem 868 MHz (np. na 2,4 GHz).
 * **Długie wiadomości (wszystkie wersje).** Cytat w odpowiedzi pokazuje początek całej wiadomości, bez znaczników części.
@@ -1098,6 +1099,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* After disconnecting the shown device the app switches to another saved one (a connected one first) instead of showing no device.
 * Android: the map shows again (after the migration the app wrongly reported a missing map renderer).
 * Channel notices no longer appear outside the 868 MHz band (for example on 2.4 GHz).
 * **Long messages (all versions).** A reply quotes the beginning of the whole message, without part markers.

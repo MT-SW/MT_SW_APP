@@ -409,7 +409,11 @@ class RadioChooserViewModel(
         viewModelScope.launch { slotsPrefs.setOff(slot.id, false) }
     }
 
-    /** Disconnects the saved radio [id] (in use or in the background); it stays saved and stays off until connected. */
+    /**
+     * Disconnects the saved radio [id] (in use or in the background); it stays saved and stays off until connected.
+     * When the one in use is disconnected, the first other saved radio takes its place (one that is still connected
+     * before one that is off), so the app is not left showing no device.
+     */
     fun disconnect(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
         viewModelScope.launch {
@@ -418,6 +422,10 @@ class RadioChooserViewModel(
                 expectChange()
                 radioPrefs.setDevName(null)
                 radioController.setDeviceAddress(NO_DEVICE)
+                val others = slotsPrefs.slots.value.filter { it.id != slot.id }
+                val next = others.firstOrNull { it.id !in slotsPrefs.offIds.value } ?: others.firstOrNull()
+                Logger.i { "Device list: the shown device was disconnected, another one shown: ${next != null}" }
+                if (next != null) choose(next.id)
             }
         }
     }
