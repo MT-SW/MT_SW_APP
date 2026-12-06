@@ -62,6 +62,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -106,6 +107,11 @@ import org.meshtastic.core.resources.firmware_update_bootloader_installed
 import org.meshtastic.core.resources.firmware_update_bootloader_latest
 import org.meshtastic.core.resources.firmware_update_bootloader_older_than
 import org.meshtastic.core.resources.firmware_update_checking
+import org.meshtastic.core.resources.firmware_update_choose_port_empty
+import org.meshtastic.core.resources.firmware_update_choose_port_info
+import org.meshtastic.core.resources.firmware_update_choose_port_refresh
+import org.meshtastic.core.resources.firmware_update_choose_port_text
+import org.meshtastic.core.resources.firmware_update_choose_port_title
 import org.meshtastic.core.resources.firmware_update_confirm_file_button
 import org.meshtastic.core.resources.firmware_update_confirm_file_message
 import org.meshtastic.core.resources.firmware_update_confirm_file_title
@@ -181,6 +187,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressRing
@@ -200,6 +207,8 @@ import org.meshtastic.core.ui.icon.Folder
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.Refresh
+import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Warning
@@ -293,6 +302,8 @@ fun FirmwareUpdateScreen(
                 onDismissBootloaderWarning = viewModel::dismissBootloaderWarningForCurrentDevice,
                 onCustomFileModeChange = viewModel::setCustomFileMode,
                 onOpenBluetoothSettings = onOpenBluetoothSettings,
+                onSelectPort = viewModel::selectStandalonePort,
+                onRefreshPorts = viewModel::refreshPorts,
             )
         }
 
@@ -517,6 +528,9 @@ private fun FirmwareUpdateContent(
             FirmwareUpdateState.Checking,
             -> CheckingState()
 
+            is FirmwareUpdateState.ChoosePort ->
+                ChoosePortState(state = state, onSelect = actions.onSelectPort, onRefresh = actions.onRefreshPorts)
+
             is FirmwareUpdateState.Ready ->
                 ReadyState(state = state, selectedReleaseType = selectedReleaseType, actions = actions)
 
@@ -727,7 +741,7 @@ private fun ReadyState(
     if (state.updateMethod is FirmwareUpdateMethod.EspUsb) {
         Esp32UsbOptionsCard()
         Spacer(Modifier.height(16.dp))
-        Esp32ToolsCard()
+        Esp32ToolsCard(standalonePortKey = standalonePortKey(state.address))
     }
 
     Spacer(Modifier.height(16.dp))
@@ -848,6 +862,73 @@ private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFile
     if (unidentified || customFile) {
         Spacer(Modifier.height(12.dp))
         OwnFileWarning()
+    }
+}
+
+/** No device is connected: the serial ports to pick from, for an own or factory file written over the cable. */
+@Composable
+private fun ChoosePortState(state: FirmwareUpdateState.ChoosePort, onSelect: (SerialPortChoice) -> Unit, onRefresh: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+        Spacer(Modifier.height(16.dp))
+        Icon(
+            MeshtasticIcons.Usb,
+            contentDescription = null,
+            modifier = Modifier.size(48.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(16.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(Res.string.firmware_update_choose_port_title),
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+            )
+            InfoButton(
+                Res.string.firmware_update_choose_port_title,
+                Res.string.firmware_update_choose_port_info,
+                tint = Color(CHOOSE_PORT_INFO_YELLOW),
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(
+                if (state.ports.isEmpty()) {
+                    Res.string.firmware_update_choose_port_empty
+                } else {
+                    Res.string.firmware_update_choose_port_text
+                },
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(16.dp))
+        val largeHeight = ButtonDefaults.LargeContainerHeight
+        state.ports.forEach { port ->
+            Button(
+                onClick = { onSelect(port) },
+                shapes = ButtonDefaults.shapesFor(largeHeight),
+                modifier = Modifier.fillMaxWidth().height(largeHeight),
+            ) {
+                Icon(MeshtasticIcons.Usb, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(port.label, style = ButtonDefaults.textStyleFor(largeHeight), maxLines = 1)
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+        OutlinedButton(
+            onClick = onRefresh,
+            enabled = !state.refreshing,
+            shapes = ButtonDefaults.shapesFor(largeHeight),
+            modifier = Modifier.fillMaxWidth().height(largeHeight),
+        ) {
+            Icon(MeshtasticIcons.Refresh, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(Res.string.firmware_update_choose_port_refresh),
+                style = ButtonDefaults.textStyleFor(largeHeight),
+            )
+        }
     }
 }
 
@@ -1759,3 +1840,5 @@ internal fun SuccessState(wasLowSpeedTransfer: Boolean = false, deviceWasWiped: 
         }
     }
 }
+
+private const val CHOOSE_PORT_INFO_YELLOW = 0xFFF5C839

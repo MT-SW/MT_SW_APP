@@ -70,7 +70,7 @@ class DefaultFirmwareUpdateManager(
         firmwareUri: CommonUri?,
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
         val target = getTarget(address)
-        when (route(hardware)) {
+        when (route(hardware, address)) {
             FirmwareUpdateRoute.Usb ->
                 usbUpdateHandler.startUpdate(
                     release = release,
@@ -87,7 +87,7 @@ class DefaultFirmwareUpdateManager(
                 obtained.image?.let {
                     // The address passed in is the port key itself, without the transport prefix.
                     val onEvent = UpdateStateMapper(updateState)::onEvent
-                    esp32UsbUpdateHandler.startUpdate(it, address, updateState, onEvent)
+                    esp32UsbUpdateHandler.startUpdate(it, standalonePortKey(address) ?: address, updateState, onEvent)
                 }
                 obtained.artifact
             }
@@ -156,7 +156,10 @@ class DefaultFirmwareUpdateManager(
         return obtained.artifact
     }
 
-    internal fun route(hardware: DeviceHardware): FirmwareUpdateRoute = when {
+    internal fun route(hardware: DeviceHardware, address: String = ""): FirmwareUpdateRoute = when {
+        // No connected device: the user picked a serial port, which is always a cable update of an ESP32.
+        standalonePortKey(address) != null -> FirmwareUpdateRoute.Esp32Usb
+
         radioPrefs.isSerial() -> {
             if (hardware.isEsp32Arc) FirmwareUpdateRoute.Esp32Usb else FirmwareUpdateRoute.Usb
         }

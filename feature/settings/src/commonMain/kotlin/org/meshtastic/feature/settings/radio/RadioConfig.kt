@@ -59,6 +59,7 @@ import org.meshtastic.core.resources.device_configuration
 import org.meshtastic.core.resources.discovery_local_mesh
 import org.meshtastic.core.resources.export_configuration
 import org.meshtastic.core.resources.factory_reset
+import org.meshtastic.core.resources.firmware_standalone_title
 import org.meshtastic.core.resources.firmware_update_title
 import org.meshtastic.core.resources.ic_power_settings_new
 import org.meshtastic.core.resources.ic_restart_alt
@@ -95,6 +96,7 @@ import org.meshtastic.core.ui.icon.Rssi
 import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Tune
+import org.meshtastic.core.ui.icon.UsbOff
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.navigation.ConfigRoute
@@ -357,6 +359,15 @@ private fun AdvancedSection(
                 text = stringResource(Res.string.firmware_update_title),
                 leadingIcon = MeshtasticIcons.SystemUpdate,
                 enabled = enabled,
+                onClick = { onNavigate(FirmwareRoute.FirmwareUpdate) },
+            )
+        }
+
+        // Without a device that can be updated here, the cable update of a port chosen by hand stays reachable.
+        if (!isOtaCapable && settingsPlatform.firmware) {
+            ListItem(
+                text = stringResource(Res.string.firmware_standalone_title),
+                leadingIcon = MeshtasticIcons.UsbOff,
                 onClick = { onNavigate(FirmwareRoute.FirmwareUpdate) },
             )
         }

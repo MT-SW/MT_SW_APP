@@ -84,6 +84,13 @@ class Esp32ToolsViewModel(
 
     private var job: Job? = null
 
+    /** The port chosen by hand when no device is connected; null while the port of the connected device is used. */
+    private var standalonePort: String? = null
+
+    fun useStandalonePort(portKey: String?) {
+        standalonePort = portKey
+    }
+
     fun setAutoBackup(enabled: Boolean) {
         Logger.i { "ESP32 tools: automatic backup=$enabled" }
         uiPrefs.setEsp32AutoBackup(enabled)
@@ -174,8 +181,8 @@ class Esp32ToolsViewModel(
 
     private fun withPort(block: suspend (Esp32SerialPort) -> Unit) {
         if (job?.isActive == true) return
-        val portKey = radioPrefs.selectedDevice?.identity
-        val address = radioPrefs.devAddr.value
+        val portKey = standalonePort ?: radioPrefs.selectedDevice?.identity
+        val address = radioPrefs.devAddr.value.takeIf { standalonePort == null }
         job = viewModelScope.launch {
             state.value = state.value.copy(busy = true, failed = false, erased = false, progress = 0f)
             var port: Esp32SerialPort? = null

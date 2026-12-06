@@ -65,8 +65,9 @@ import org.meshtastic.feature.firmware.BigChoice
 private const val INFO_YELLOW = 0xFFF5C839
 
 @Composable
-internal fun Esp32ToolsCard(modifier: Modifier = Modifier) {
+internal fun Esp32ToolsCard(modifier: Modifier = Modifier, standalonePortKey: String? = null) {
     val viewModel = metroViewModel<Esp32ToolsViewModel>()
+    LaunchedEffect(standalonePortKey) { viewModel.useStandalonePort(standalonePortKey) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lastFlash by esp32LastFlash.collectAsStateWithLifecycle()
     val autoBackup by viewModel.autoBackup.collectAsStateWithLifecycle()

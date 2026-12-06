@@ -47,6 +47,12 @@ sealed interface FirmwareUpdateState {
     /** Resolving device hardware and fetching available firmware releases. */
     data object Checking : FirmwareUpdateState
 
+    /**
+     * No device is connected, so the user picks the serial port of one on the cable and installs an own or factory
+     * file on it, whatever firmware it holds now.
+     */
+    data class ChoosePort(val ports: List<SerialPortChoice>, val refreshing: Boolean = false) : FirmwareUpdateState
+
     /** Device and release info resolved; the user may initiate an update. */
     data class Ready(
         val release: FirmwareRelease?,
@@ -180,6 +186,7 @@ internal fun FirmwareUpdateState.toUpdateProgress(): FirmwareUpdateProgress? = w
     FirmwareUpdateState.Idle,
     FirmwareUpdateState.Checking,
     is FirmwareUpdateState.Ready,
+    is FirmwareUpdateState.ChoosePort,
     FirmwareUpdateState.VerificationFailed,
     is FirmwareUpdateState.Error,
     is FirmwareUpdateState.AwaitingFileSave,

@@ -48,4 +48,6 @@ data class FirmwareUpdateActions(
     val onCustomFileModeChange: (Boolean) -> Unit = {},
     /** Opens the radio's Bluetooth settings, where its pairing mode is changed. */
     val onOpenBluetoothSettings: () -> Unit,
+    val onSelectPort: (SerialPortChoice) -> Unit = {},
+    val onRefreshPorts: () -> Unit = {},
 )

@@ -81,6 +81,7 @@ fun FirmwareUpdateState.toChirpyHopStatus(): ChirpyHopUpdateStatus? = when (this
     FirmwareUpdateState.Idle,
     FirmwareUpdateState.Checking,
     is FirmwareUpdateState.Ready,
+    is FirmwareUpdateState.ChoosePort,
     is FirmwareUpdateState.AwaitingFileSave,
     is FirmwareUpdateState.ReviewingBootloader,
     -> null

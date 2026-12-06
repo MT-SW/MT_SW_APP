@@ -209,6 +209,9 @@ class FirmwareUpdateViewModel(
     private var tempFirmwareFile: FirmwareArtifact? = null
     private var pendingLocalFirmwareArtifact: FirmwareArtifact? = null
     private var originalDeviceAddress: String? = null
+
+    /** True while an update of a port chosen by hand runs: there is no connected device to back up or verify with. */
+    private var standaloneUpdate = false
     private var transferStarted = false
 
     /** The screen state an own-file update started from, null for a release from the list. */
@@ -430,6 +433,7 @@ class FirmwareUpdateViewModel(
 
     @Suppress("LongMethod")
     fun checkForUpdates() {
+        standaloneUpdate = false
         flashAttempt?.cancelled()
         updateJob?.cancel()
         clearPendingLocalFirmwareFile()
@@ -587,6 +591,46 @@ class FirmwareUpdateViewModel(
     }
 
     /**
+     * No device connected and nothing to recover: where a cable update is possible, offers the serial ports so that a
+     * device can be flashed whatever it holds now (a blank or half-flashed board has no mesh link to connect to).
+     */
+    private suspend fun showPortChoice() {
+        if (!usbManager.supportsEsp32Usb) {
+            state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_no_device))
+            return
+        }
+        val ports = safeCatching { usbManager.serialPortChoices() }.getOrDefault(emptyList())
+        Logger.i { "Firmware update: no device connected, ${ports.size} serial port(s) offered" }
+        state.value = FirmwareUpdateState.ChoosePort(ports)
+    }
+
+    /** Looks for serial ports again (a cable plugged in after the screen was opened). */
+    fun refreshPorts() {
+        val current = state.value as? FirmwareUpdateState.ChoosePort ?: return
+        state.value = current.copy(refreshing = true)
+        viewModelScope.launch { showPortChoice() }
+    }
+
+    /** The user picked [port]: from here on the update is a normal own-file one over the cable, with no connection. */
+    fun selectStandalonePort(port: SerialPortChoice) {
+        Logger.i { "Firmware update: serial port chosen by hand, no device connected" }
+        standaloneUpdate = true
+        val hardware = DeviceHardware(displayName = port.label, architecture = "esp32")
+        deviceHardware.value = hardware
+        currentFirmwareVersion.value = null
+        selectedReleaseType.value = FirmwareReleaseType.LOCAL
+        state.value =
+            FirmwareUpdateState.Ready(
+                release = null,
+                deviceHardware = hardware,
+                address = STANDALONE_PORT_PREFIX + port.key,
+                showBootloaderWarning = false,
+                updateMethod = FirmwareUpdateMethod.EspUsb,
+                customFile = true,
+            )
+    }
+
+    /**
      * Disconnected entry point: if a firmware update was interrupted and left a device stranded in bootloader mode,
      * rebuild a recovery-flavored [FirmwareUpdateState.Ready] from the saved record so the user can re-flash it without
      * first reconnecting (the bootloader exposes no mesh service to connect to). No record ⇒ the usual "no device".
@@ -596,7 +640,7 @@ class FirmwareUpdateViewModel(
         val recovery = firmwareRecoveryDataSource.pending.first()?.takeIf { bluetoothRepository.isSupported }
         if (recovery == null) {
             clearDeviceMetadata()
-            state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_no_device))
+            showPortChoice()
             return
         }
         pendingRecovery = recovery
@@ -737,7 +781,7 @@ class FirmwareUpdateViewModel(
         expectedFirmwareVersion = release.reportedVersion()
         viewModelScope.launch {
             if (!checkBatteryLevel()) return@launch
-            deviceBackup.beforeUpdate(mayRestore = !pendingFactoryResetAfterUpdate)
+            if (!standaloneUpdate) deviceBackup.beforeUpdate(mayRestore = !pendingFactoryResetAfterUpdate)
             launchUpdateJob {
                 // Persist a recovery record before flashing so a stranded bootloader (interrupted upload, app closed,
                 // missed reconnect) can be re-flashed later while disconnected.
@@ -1061,7 +1105,7 @@ class FirmwareUpdateViewModel(
             // Battery check comes first: an abort here has touched nothing, and acquiring before it would leak
             // the lock (nothing on this path releases it), suppressing transport recovery until the screen closes.
             if (!checkBatteryLevel()) return@launch
-            deviceBackup.beforeUpdate(mayRestore = false)
+            if (!standaloneUpdate) deviceBackup.beforeUpdate(mayRestore = false)
             // Held until the sequence finishes or fails. Without it the environmental-recovery listeners restart
             // the radio transport mid-sequence and bind it to the erase firmware's bare CDC port.
             maintenanceLease = radioOperationLock.acquire(RadioOperation.FirmwareMaintenance)
@@ -1598,10 +1642,12 @@ class FirmwareUpdateViewModel(
                 cleanupPendingLocalFirmwareArtifact(pendingArtifact)
                 return@launch
             }
-            deviceBackup.beforeUpdate(mayRestore = true)
+            if (!standaloneUpdate) deviceBackup.beforeUpdate(mayRestore = true)
             // Remember the attempt, so a flash that strands the device in bootloader mode can be re-done later
             // with the same kind of own file while disconnected -- see enterRecoveryModeOrError.
-            if (!currentState.isRecovery) maybeRecordRecovery(currentState.copy(deviceHardware = hardware))
+            if (!currentState.isRecovery && !standaloneUpdate) {
+                maybeRecordRecovery(currentState.copy(deviceHardware = hardware))
+            }
             launchUpdateJob {
                 // Owned before the handler runs, so a throw still cleans it up.
                 tempFirmwareFile = pendingArtifact
@@ -1705,6 +1751,12 @@ class FirmwareUpdateViewModel(
         // later update flow that did not opt in (e.g. a retry via a local file).
         val factoryResetAfterVerify = pendingFactoryResetAfterUpdate
         pendingFactoryResetAfterUpdate = false
+        if (standaloneUpdate) {
+            // A port chosen by hand has no connection to wait for: the file is written, which is all that is known.
+            Logger.i { "Firmware update: written to a port chosen by hand, nothing to verify against" }
+            state.value = FirmwareUpdateState.Success(verified = true)
+            return
+        }
         state.value = FirmwareUpdateState.Verifying
 
         // Trigger a fresh connection attempt by MeshService using the original prefixed address.
