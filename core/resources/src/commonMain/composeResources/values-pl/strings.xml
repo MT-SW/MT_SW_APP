@@ -960,6 +960,8 @@
     <string name="firmware_update_connected_device">Podłączone urządzenie</string>
     <string name="firmware_update_dfu_scan">Szukaj urządzeń</string>
     <string name="firmware_update_dfu_stop">Zatrzymaj szukanie</string>
+    <string name="firmware_update_usb_unsupported">To urządzenie nie obsługuje połączenia przez USB.</string>
+    <string name="firmware_update_bluetooth_unsupported">To urządzenie nie obsługuje Bluetooth.</string>
     <string name="firmware_update_dfu_scanning">Szukam urządzeń…</string>
     <string name="firmware_update_dfu_title">Urządzenia przez Bluetooth</string>
     <string name="firmware_update_mode_bluetooth">Bluetooth</string>

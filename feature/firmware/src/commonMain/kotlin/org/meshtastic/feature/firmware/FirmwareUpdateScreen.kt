@@ -110,6 +110,7 @@ import org.meshtastic.core.resources.firmware_recovery_button
 import org.meshtastic.core.resources.firmware_recovery_explanation
 import org.meshtastic.core.resources.firmware_update_almost_there
 import org.meshtastic.core.resources.firmware_update_alpha
+import org.meshtastic.core.resources.firmware_update_bluetooth_unsupported
 import org.meshtastic.core.resources.firmware_update_bootloader_installed
 import org.meshtastic.core.resources.firmware_update_bootloader_latest
 import org.meshtastic.core.resources.firmware_update_bootloader_older_than
@@ -187,6 +188,7 @@ import org.meshtastic.core.resources.firmware_update_usb_instead
 import org.meshtastic.core.resources.firmware_update_usb_instruction_text
 import org.meshtastic.core.resources.firmware_update_usb_instruction_title
 import org.meshtastic.core.resources.firmware_update_usb_pick_file
+import org.meshtastic.core.resources.firmware_update_usb_unsupported
 import org.meshtastic.core.resources.firmware_update_verification_failed
 import org.meshtastic.core.resources.firmware_update_verifying
 import org.meshtastic.core.resources.firmware_update_version_none
@@ -1100,7 +1102,12 @@ private fun DeviceModeTabs(otherSelected: Boolean, onShowConnected: (() -> Unit)
 
 /** The way to pick another device: by the USB cable or over Bluetooth, one at a time. */
 @Composable
-private fun TransportSwitch(bluetooth: Boolean, onChange: (Boolean) -> Unit) {
+private fun TransportSwitch(
+    bluetooth: Boolean,
+    usbAvailable: Boolean,
+    bluetoothAvailable: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         val usbLabel = stringResource(Res.string.firmware_update_mode_usb)
         val bluetoothLabel = stringResource(Res.string.firmware_update_mode_bluetooth)
@@ -1115,12 +1122,47 @@ private fun TransportSwitch(bluetooth: Boolean, onChange: (Boolean) -> Unit) {
             Text(bluetoothLabel, maxLines = 1)
         }
         if (bluetooth) {
-            OutlinedButton(onClick = { onChange(false) }, modifier = Modifier.weight(1f), content = usbContent)
-            Button(onClick = { onChange(true) }, modifier = Modifier.weight(1f), content = bluetoothContent)
+            OutlinedButton(
+                onClick = { onChange(false) },
+                enabled = usbAvailable,
+                modifier = Modifier.weight(1f),
+                content = usbContent,
+            )
+            Button(
+                onClick = { onChange(true) },
+                enabled = bluetoothAvailable,
+                modifier = Modifier.weight(1f),
+                content = bluetoothContent,
+            )
         } else {
-            Button(onClick = { onChange(false) }, modifier = Modifier.weight(1f), content = usbContent)
-            OutlinedButton(onClick = { onChange(true) }, modifier = Modifier.weight(1f), content = bluetoothContent)
+            Button(
+                onClick = { onChange(false) },
+                enabled = usbAvailable,
+                modifier = Modifier.weight(1f),
+                content = usbContent,
+            )
+            OutlinedButton(
+                onClick = { onChange(true) },
+                enabled = bluetoothAvailable,
+                modifier = Modifier.weight(1f),
+                content = bluetoothContent,
+            )
         }
+    }
+    val missing =
+        when {
+            !usbAvailable -> Res.string.firmware_update_usb_unsupported
+            !bluetoothAvailable -> Res.string.firmware_update_bluetooth_unsupported
+            else -> null
+        }
+    if (missing != null) {
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(missing),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -1137,10 +1179,13 @@ private fun ChoosePortState(
     var bluetoothChosen by rememberSaveable { mutableStateOf(false) }
     val bluetooth = scan.supported && (bluetoothChosen || !state.cableSupported)
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        if (state.cableSupported && scan.supported) {
-            Spacer(Modifier.height(8.dp))
-            TransportSwitch(bluetooth = bluetooth, onChange = { bluetoothChosen = it })
-        }
+        Spacer(Modifier.height(8.dp))
+        TransportSwitch(
+            bluetooth = bluetooth,
+            usbAvailable = state.cableSupported,
+            bluetoothAvailable = scan.supported,
+            onChange = { bluetoothChosen = it },
+        )
         if (bluetooth) {
             BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan, scanViewModel::stop)
         } else {
