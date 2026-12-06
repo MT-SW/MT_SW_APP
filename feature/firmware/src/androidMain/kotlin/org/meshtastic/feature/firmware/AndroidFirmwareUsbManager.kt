@@ -69,6 +69,14 @@ class AndroidFirmwareUsbManager(private val context: Context, private val usbRep
 
     override suspend fun serialPortKeys(): Set<String> = usbRepository.serialDevices.value.keys
 
+    override suspend fun serialPortChoices(): List<SerialPortChoice> = usbRepository.serialDevices.value
+        .map { (key, driver) ->
+            val device = driver.device
+            val name = device.productName.orEmpty().ifBlank { device.deviceName }
+            SerialPortChoice(key, "$name (%04X:%04X)".format(device.vendorId, device.productId))
+        }
+        .also { Logger.i { "ESP32 USB: ${it.size} USB serial device(s) found" } }
+
     @Suppress("ReturnCount") // each failed precondition must abort without poking an arbitrary port
     override suspend fun unblockCdcPort(excluding: Set<String>, waitMillis: Long, holdMillis: Long): Boolean {
         // The erase image enumerates a moment after the write, so poll rather than sampling once.

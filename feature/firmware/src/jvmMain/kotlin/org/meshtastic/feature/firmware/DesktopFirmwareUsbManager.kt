@@ -20,12 +20,33 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
+import co.touchlab.kermit.Logger
+import com.fazecast.jSerialComm.SerialPort
+import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<FirmwareUsbManager>())
 class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager() {
     override val supportsEsp32Usb: Boolean = true
+
+    override suspend fun serialPortChoices(): List<SerialPortChoice> = withContext(ioDispatcher) {
+        val windows = System.getProperty("os.name").orEmpty().startsWith("Windows", ignoreCase = true)
+        val mac = System.getProperty("os.name").orEmpty().startsWith("Mac", ignoreCase = true)
+        val ports = SerialPort.getCommPorts().toList()
+        // macOS lists every port twice (tty.* and cu.*); cu.* is the one to open for a device that is not dialled in.
+        val usable = if (mac) ports.filterNot { it.systemPortPath.contains("/tty.") } else ports
+        usable
+            .map { port ->
+                // The key is what getCommPort() takes back: the short name on Windows, the device path elsewhere.
+                val key = if (windows) port.systemPortName else port.systemPortPath
+                val name = port.descriptivePortName.orEmpty().ifBlank { port.portDescription.orEmpty() }
+                SerialPortChoice(key, if (name.isBlank() || name == key) key else "$key — $name")
+            }
+            .sortedBy { it.key }
+            .also { Logger.i { "ESP32 USB: ${it.size} serial port(s) found (windows=$windows mac=$mac)" } }
+    }
 
     override suspend fun openEsp32Port(portKey: String): Esp32SerialPort? = DesktopEsp32Port.open(portKey)
 }

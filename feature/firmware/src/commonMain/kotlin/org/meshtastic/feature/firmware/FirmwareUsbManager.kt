@@ -19,6 +19,9 @@ package org.meshtastic.feature.firmware
 import kotlinx.coroutines.flow.Flow
 import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
 
+/** A serial port the user can pick for an update when no device is connected: [key] opens it, [label] names it. */
+data class SerialPortChoice(val key: String, val label: String)
+
 interface FirmwareUsbManager {
     /**
      * Whether this platform can run the multi-pass UF2 maintenance sequence (factory erase, OTAFIX bootloader upgrade)
@@ -71,6 +74,13 @@ interface FirmwareUsbManager {
     /** Whether this platform can flash an ESP32 over its serial port. False on iPhone/iPad and the web. */
     val supportsEsp32Usb: Boolean
         get() = false
+
+    /**
+     * The serial ports present now, for an update with no connected device. Each system names and finds ports its own
+     * way (COM ports on Windows, /dev/cu.* on macOS, /dev/tty* on Linux, USB devices on Android), so each platform
+     * lists its own. Empty where ESP32 USB is not supported.
+     */
+    suspend fun serialPortChoices(): List<SerialPortChoice> = emptyList()
 
     /** Opens the serial port named by [portKey] at the bootloader's speed, or null when it cannot be opened. */
     suspend fun openEsp32Port(portKey: String): Esp32SerialPort? = null
