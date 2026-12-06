@@ -50,6 +50,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Łączenie w tle (wszystkie wersje).** Gdy urządzenie w tle nie odpowiada (zawieszone, poza zasięgiem, zajęta karta Bluetooth), kolejne próby są coraz rzadsze (od 10 s do 5 min) zamiast ponawiania co minutę przez wiele godzin; stabilne połączenie zeruje przerwę.
 * Po rozłączeniu pokazywanego urządzenia aplikacja przełącza się na inne zapamiętane (najpierw połączone), zamiast zostać bez urządzenia.
 * Android: mapa znów się wyświetla (po migracji aplikacja błędnie pokazywała brak renderera mapy).
 * Powiadomienia o kanale nie pojawiają się już poza pasmem 868 MHz (np. na 2,4 GHz).
@@ -1103,6 +1104,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Background connection (all versions).** When a background device does not answer (hung, out of range, busy Bluetooth adapter), the retries become less frequent (from 10 s up to 5 min) instead of repeating every minute for hours; a stable connection resets the pause.
 * After disconnecting the shown device the app switches to another saved one (a connected one first) instead of showing no device.
 * Android: the map shows again (after the migration the app wrongly reported a missing map renderer).
 * Channel notices no longer appear outside the 868 MHz band (for example on 2.4 GHz).

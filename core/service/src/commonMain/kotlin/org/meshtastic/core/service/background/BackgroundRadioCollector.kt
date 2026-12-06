@@ -287,30 +287,41 @@ class BackgroundRadioCollector(
     private suspend fun keepCollecting(address: String) {
         // A short pause first: a radio that has just been in use may still be closing its connection.
         delay(START_DELAY_MS)
+        var failures = 0
         while (true) {
+            var lived = 0L
             try {
-                collectOnce(address)
+                lived = collectOnce(address)
             } catch (e: CancellationException) {
                 throw e
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                 Logger.w(e) { "Background collection from a device failed: ${e.message}" }
             }
-            delay(RETRY_MS)
+            // A device that does not answer (hung, out of range, a busy Bluetooth adapter) must not be hammered with a
+            // new attempt every minute for hours: every attempt that did not hold a minute makes the pause twice as
+            // long, up to a limit. A connection that held resets it.
+            failures = if (lived >= STABLE_MS) 0 else minOf(failures + 1, MAX_BACKOFF_STEPS)
+            val pause = RETRY_MS shl (failures - 1).coerceAtLeast(0)
+            Logger.i {
+                "Background collection: next try for ${anonymize(address)} in ${pause / 1_000} s " +
+                    "(link held ${lived / 1_000} s, $failures short in a row)"
+            }
+            delay(pause.coerceAtMost(MAX_RETRY_MS))
         }
     }
 
     /** One connection: until the device goes away or this is cancelled. */
-    private suspend fun collectOnce(address: String) {
+    private suspend fun collectOnce(address: String): Long {
         val link = BackgroundRadioLink { bytes -> bridge.onDeviceFrame(address, bytes.toByteString()) }
         link.attach { bytes -> pool.sendFromBackground(address, bytes) }
         pool.awaitReopenGap(address)
         if (!pool.attachBackground(address, link)) {
             // No transport could be made (for example Bluetooth is not ready): try again after the usual pause.
             Logger.w { "Background collection: no connection could be prepared for ${anonymize(address)}, will retry" }
-            return
+            return 0L
         }
         try {
-            supervisorScope {
+            return supervisorScope {
                 val writer = launch { writeLogs(address, link) }
                 // Never ends by itself: it has to be cancelled, or this connection never returns and is not retried.
                 val follower = launch {
@@ -340,6 +351,7 @@ class BackgroundRadioCollector(
                     }
                 }
                 link.ended.await()
+                val lived = link.connectedForMs()
                 beat.cancel()
                 link.logs.close()
                 link.packets.close()
@@ -349,6 +361,7 @@ class BackgroundRadioCollector(
                 store.join()
                 follower.join()
                 Logger.i { "Background collection: connection over for ${anonymize(address)}, will reconnect" }
+                lived
             }
         } finally {
             withContext(NonCancellable) {
@@ -414,6 +427,9 @@ class BackgroundRadioCollector(
         const val ADDRESS_TAIL = 4
         const val START_DELAY_MS = 2_000L
         const val RETRY_MS = 10_000L
+        const val STABLE_MS = 60_000L
+        const val MAX_BACKOFF_STEPS = 6
+        const val MAX_RETRY_MS = 5 * 60_000L
         const val HOLD_MS = 10 * 60_000L
         const val HEARTBEAT_MS = 30 * 1_000L
         const val BATCH_SIZE = 100
