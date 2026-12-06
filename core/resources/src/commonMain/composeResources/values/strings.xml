@@ -2969,7 +2969,7 @@
     <string name="mt_sw_features_summary">Everything MT_SW_APP adds, in one place</string>
     <string name="mt_sw_features_switches">Switches</string>
     <string name="mt_sw_features_title">MT_SW features</string>
-    <string name="mt_sw_firmware_update_summary">Writes software to a device over USB or Bluetooth, also one not connected to the app, with a settings backup before the update and ESP32 tools.</string>
+    <string name="mt_sw_firmware_update_summary">Replaces the web flasher and the DFU app: writes software over USB or Bluetooth, also to devices not connected to the app, with a settings backup before the update and ESP32 tools.</string>
     <string name="mt_sw_group_help">News and more</string>
     <string name="mt_sw_group_look">Look, data and assistant</string>
     <string name="mt_sw_group_safety">Safety and presence</string>
