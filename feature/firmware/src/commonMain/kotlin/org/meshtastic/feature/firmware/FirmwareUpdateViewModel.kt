@@ -604,22 +604,27 @@ class FirmwareUpdateViewModel(
      * device can be flashed whatever it holds now (a blank or half-flashed board has no mesh link to connect to).
      */
     private suspend fun showPortChoice() {
-        if (!usbManager.supportsEsp32Usb) {
+        val cable = usbManager.supportsEsp32Usb
+        if (!cable && !bluetoothRepository.isSupported) {
             state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_no_device))
             return
         }
-        val ports = safeCatching { usbManager.serialPortChoices() }.getOrDefault(emptyList())
-        Logger.i { "Firmware update: no device connected, ${ports.size} serial port(s) offered" }
-        state.value = FirmwareUpdateState.ChoosePort(ports)
+        val ports =
+            if (cable) safeCatching { usbManager.serialPortChoices() }.getOrDefault(emptyList()) else emptyList()
+        Logger.i {
+            "Firmware update: no device connected, ${ports.size} serial port(s) offered, cable=$cable, " +
+                "bluetooth=${bluetoothRepository.isSupported}"
+        }
+        state.value = FirmwareUpdateState.ChoosePort(ports, cableSupported = cable)
     }
 
     /** True while a device is connected to the app, so the screen can offer to return to it from "other device". */
     var connectedDeviceAvailable: Boolean = false
         private set
 
-    /** Whether the update of another device by cable can be offered from this platform. */
+    /** Whether another device can be picked here: by cable, or over Bluetooth (the only way on iPhone and iPad). */
     val otherDeviceAvailable: Boolean
-        get() = usbManager.supportsEsp32Usb
+        get() = usbManager.supportsEsp32Usb || bluetoothRepository.isSupported
 
     /**
      * The user wants to update a different device than the connected one (for example one not yet in the network), by

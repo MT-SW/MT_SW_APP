@@ -35,13 +35,16 @@ import org.meshtastic.core.ble.NordicDfu
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
-/** A device found in its update mode over Bluetooth: [address] is the one it advertises from. */
+/**
+ * A device found in its update mode over Bluetooth: [address] is the one it advertises from (a hardware address, or on
+ * macOS, iPhone and iPad the identifier the system made up for it).
+ */
 data class DfuDeviceChoice(val address: String, val name: String)
 
 data class DfuScanState(
     val devices: List<DfuDeviceChoice> = emptyList(),
     val scanning: Boolean = false,
-    /** False where a scanned device has no hardware address to work from (iPhone and iPad give an app-only one). */
+    /** False only where Bluetooth is not there at all; every platform can pick a device in its update mode. */
     val supported: Boolean = false,
 )
 
@@ -54,7 +57,7 @@ data class DfuScanState(
 class DfuScanViewModel(private val scanner: BleScanner, private val bluetoothRepository: BluetoothRepository) :
     ViewModel() {
     val state: StateFlow<DfuScanState>
-        field = MutableStateFlow(DfuScanState(supported = scanner.addressIsHardware && bluetoothRepository.isSupported))
+        field = MutableStateFlow(DfuScanState(supported = bluetoothRepository.isSupported))
 
     private var job: Job? = null
 

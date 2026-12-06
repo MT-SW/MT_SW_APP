@@ -1103,65 +1103,67 @@ private fun ChoosePortState(
 ) {
     val scan by scanViewModel.state.collectAsStateWithLifecycle()
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        Spacer(Modifier.height(16.dp))
-        Icon(
-            MeshtasticIcons.Usb,
-            contentDescription = null,
-            modifier = Modifier.size(48.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(16.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        if (state.cableSupported) {
+            Spacer(Modifier.height(16.dp))
+            Icon(
+                MeshtasticIcons.Usb,
+                contentDescription = null,
+                modifier = Modifier.size(48.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(16.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(Res.string.firmware_update_choose_port_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                )
+                InfoButton(
+                    Res.string.firmware_update_choose_port_title,
+                    Res.string.firmware_update_choose_port_info,
+                    tint = Color(CHOOSE_PORT_INFO_YELLOW),
+                )
+            }
+            Spacer(Modifier.height(8.dp))
             Text(
-                stringResource(Res.string.firmware_update_choose_port_title),
-                style = MaterialTheme.typography.titleMedium,
+                stringResource(
+                    if (state.ports.isEmpty()) {
+                        Res.string.firmware_update_choose_port_empty
+                    } else {
+                        Res.string.firmware_update_choose_port_text
+                    },
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
-            InfoButton(
-                Res.string.firmware_update_choose_port_title,
-                Res.string.firmware_update_choose_port_info,
-                tint = Color(CHOOSE_PORT_INFO_YELLOW),
-            )
-        }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            stringResource(
-                if (state.ports.isEmpty()) {
-                    Res.string.firmware_update_choose_port_empty
-                } else {
-                    Res.string.firmware_update_choose_port_text
-                },
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(16.dp))
-        val largeHeight = ButtonDefaults.LargeContainerHeight
-        state.ports.forEach { port ->
-            Button(
-                onClick = { onSelect(port) },
+            Spacer(Modifier.height(16.dp))
+            val largeHeight = ButtonDefaults.LargeContainerHeight
+            state.ports.forEach { port ->
+                Button(
+                    onClick = { onSelect(port) },
+                    shapes = ButtonDefaults.shapesFor(largeHeight),
+                    modifier = Modifier.fillMaxWidth().height(largeHeight),
+                ) {
+                    Icon(MeshtasticIcons.Usb, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(port.label, style = ButtonDefaults.textStyleFor(largeHeight), maxLines = 1)
+                }
+                Spacer(Modifier.height(8.dp))
+            }
+            OutlinedButton(
+                onClick = onRefresh,
+                enabled = !state.refreshing,
                 shapes = ButtonDefaults.shapesFor(largeHeight),
                 modifier = Modifier.fillMaxWidth().height(largeHeight),
             ) {
-                Icon(MeshtasticIcons.Usb, contentDescription = null)
+                Icon(MeshtasticIcons.Refresh, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text(port.label, style = ButtonDefaults.textStyleFor(largeHeight), maxLines = 1)
+                Text(
+                    stringResource(Res.string.firmware_update_choose_port_refresh),
+                    style = ButtonDefaults.textStyleFor(largeHeight),
+                )
             }
-            Spacer(Modifier.height(8.dp))
-        }
-        OutlinedButton(
-            onClick = onRefresh,
-            enabled = !state.refreshing,
-            shapes = ButtonDefaults.shapesFor(largeHeight),
-            modifier = Modifier.fillMaxWidth().height(largeHeight),
-        ) {
-            Icon(MeshtasticIcons.Refresh, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(Res.string.firmware_update_choose_port_refresh),
-                style = ButtonDefaults.textStyleFor(largeHeight),
-            )
         }
         if (scan.supported) {
             Spacer(Modifier.height(24.dp))
