@@ -18,6 +18,7 @@
 
 package org.meshtastic.feature.firmware
 
+import co.touchlab.kermit.Logger
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 
@@ -297,6 +298,18 @@ internal fun validateLocalFirmwareFileName(
     hardware: DeviceHardware,
     updateMethod: FirmwareUpdateMethod,
     lenient: Boolean = false,
+): LocalFirmwareFileValidation = checkLocalFirmwareFileName(fileName, hardware, updateMethod, lenient).also {
+    Logger.i {
+        "Firmware file check: ${fileName.substringAfterLast('.', "?")} file, target=${hardware.effectiveTarget}, " +
+            "method=$updateMethod, lenient=$lenient -> $it"
+    }
+}
+
+private fun checkLocalFirmwareFileName(
+    fileName: String,
+    hardware: DeviceHardware,
+    updateMethod: FirmwareUpdateMethod,
+    lenient: Boolean,
 ): LocalFirmwareFileValidation {
     val normalizedFileName = fileName.substringAfterLast('/').substringAfterLast('\\').lowercase()
     if (lenient) return validateExtensionOnly(normalizedFileName, hardware, updateMethod)

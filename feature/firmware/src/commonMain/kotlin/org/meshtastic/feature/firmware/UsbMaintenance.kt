@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.firmware
 
+import co.touchlab.kermit.Logger
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.DeviceVersion
@@ -305,12 +306,22 @@ internal sealed interface VolumeInspection {
 @Suppress("ReturnCount") // two independent vetting gates, each of which must reject immediately
 internal suspend fun inspectMaintenanceVolume(treeUri: CommonUri, fileHandler: FirmwareFileHandler): VolumeInspection {
     if (!fileHandler.isRemovableDestination(treeUri)) {
+        Logger.w { "UF2 drive: refused, the destination is not a removable drive" }
         return VolumeInspection.Rejected(UsbMaintenanceRefusal.DestinationNotRemovable)
     }
     val info =
         fileHandler.readSiblingText(treeUri, INFO_UF2_FILE_NAME)
-            ?: return VolumeInspection.Rejected(UsbMaintenanceRefusal.NotABootloaderVolume)
-    val boardId = parseUf2BoardId(info) ?: return VolumeInspection.Rejected(UsbMaintenanceRefusal.NotABootloaderVolume)
+            ?: run {
+                Logger.w { "UF2 drive: refused, no readable INFO_UF2.TXT on it" }
+                return VolumeInspection.Rejected(UsbMaintenanceRefusal.NotABootloaderVolume)
+            }
+    val boardId =
+        parseUf2BoardId(info)
+            ?: run {
+                Logger.w { "UF2 drive: refused, INFO_UF2.TXT has no Board-ID" }
+                return VolumeInspection.Rejected(UsbMaintenanceRefusal.NotABootloaderVolume)
+            }
+    Logger.i { "UF2 drive: accepted, board=$boardId, bootloader=${parseUf2BootloaderVersion(info)}" }
 
     return VolumeInspection.Accepted(
         MaintenanceVolume(
