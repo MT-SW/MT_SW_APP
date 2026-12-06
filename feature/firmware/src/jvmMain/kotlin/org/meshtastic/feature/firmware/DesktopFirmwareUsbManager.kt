@@ -22,13 +22,32 @@ import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
 import co.touchlab.kermit.Logger
 import com.fazecast.jSerialComm.SerialPort
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.util.CommonUri
+import java.io.File
 import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<FirmwareUsbManager>())
 class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager() {
+    /** Polls the written file and its drive: the UF2 bootloader unmounts the drive once it has taken the file. */
+    override fun volumeDetachFlow(destination: CommonUri): Flow<Unit> = flow {
+        val file =
+            runCatching { java.net.URI(destination.toString()).takeIf { it.scheme == "file" }?.let(::File) }.getOrNull()
+        val volume = file?.parentFile
+        if (file == null || volume == null) {
+            Logger.w { "UF2: the written file has no local path, not waiting for the drive to go away" }
+            return@flow
+        }
+        while (file.exists() && volume.exists()) delay(DETACH_POLL_MS)
+        Logger.i { "UF2: the drive is gone, the bootloader took the file" }
+        emit(Unit)
+    }
+
     override val supportsEsp32Usb: Boolean = true
 
     override suspend fun serialPortChoices(): List<SerialPortChoice> = withContext(ioDispatcher) {
@@ -50,3 +69,5 @@ class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager() {
 
     override suspend fun openEsp32Port(portKey: String): Esp32SerialPort? = DesktopEsp32Port.open(portKey)
 }
+
+private const val DETACH_POLL_MS = 500L

@@ -1473,7 +1473,7 @@ class FirmwareUpdateViewModel(
                         FirmwareUpdateState.Processing(
                             ProgressState(UiText.Resource(Res.string.firmware_update_flashing)),
                         )
-                    withTimeoutOrNull(DEVICE_DETACH_TIMEOUT) { usbManager.deviceDetachFlow().firstOrNull() }
+                    withTimeoutOrNull(DEVICE_DETACH_TIMEOUT) { usbManager.volumeDetachFlow(uri).firstOrNull() }
                         ?: Logger.w { "Timed out waiting for device to detach, assuming success" }
 
                     // All writes are done once the device detached. Release before verifying: for serial,

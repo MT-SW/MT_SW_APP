@@ -37,6 +37,12 @@ interface FirmwareUsbManager {
     fun deviceDetachFlow(): Flow<Unit>
 
     /**
+     * Emits once the drive the firmware file was written to is gone (the bootloader took the file and restarted). Hosts
+     * that cannot see the drive itself fall back to [deviceDetachFlow].
+     */
+    fun volumeDetachFlow(destination: org.meshtastic.core.common.util.CommonUri): Flow<Unit> = deviceDetachFlow()
+
+    /**
      * Records which serial ports are present, so a port that appears *after* a UF2 write can be told apart from one
      * that was already there.
      *
