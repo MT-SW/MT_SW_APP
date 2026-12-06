@@ -439,10 +439,14 @@ private suspend fun enterDfuMode(
     dispatchers: CoroutineDispatchers,
     timings: FirmwareUpdateTimings,
     onEvent: (UpdateEvent) -> Unit,
+    releaseAppLink: Boolean = true,
 ): PreStartBudget {
     onEvent(UpdateEvent.EnablingDfu)
-    meshLink.release()
-    delay(timings.dfuSession.gattReleaseDelay)
+    // A device picked by hand has no link to the app: whatever the app is connected to stays as it is.
+    if (releaseAppLink) {
+        meshLink.release()
+        delay(timings.dfuSession.gattReleaseDelay)
+    }
     val triggerTransport = SecureDfuTransport(bleScanner, bleConnectionFactory, target, dispatchers.default, timings)
     try {
         triggerTransport.triggerButtonlessDfu().onFailure { e ->
@@ -594,6 +598,7 @@ class SecureDfuHandler(
         job: DfuJob,
         target: String,
         alreadyInUpdateMode: Boolean = false,
+        releaseAppLink: Boolean = true,
         onEvent: (UpdateEvent) -> Unit,
     ) {
         tuning = dfuPrefs.tuning.value
@@ -624,6 +629,7 @@ class SecureDfuHandler(
                             dispatchers,
                             runTimings,
                             onEvent,
+                            releaseAppLink,
                         )
                     }
                 run.triggered = true
@@ -640,7 +646,16 @@ class SecureDfuHandler(
                     round++
                     Logger.w { "DFU: bootloader not seen, triggering and scanning again ($round/$DETECT_ROUNDS)" }
                     onEvent(UpdateEvent.RetryScheduled(round, DETECT_ROUNDS))
-                    enterDfuMode(target, meshLink, bleScanner, bleConnectionFactory, dispatchers, runTimings, onEvent)
+                    enterDfuMode(
+                        target,
+                        meshLink,
+                        bleScanner,
+                        bleConnectionFactory,
+                        dispatchers,
+                        runTimings,
+                        onEvent,
+                        releaseAppLink,
+                    )
                     delay(sessionTimings.rebootWait)
                     detection = detectBootloaderProtocol(target, onEvent)
                 }

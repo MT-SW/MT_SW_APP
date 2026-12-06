@@ -1901,7 +1901,7 @@
     <string name="firmware_update_bootloader_version_unread">Firmware reinstalled, but the bootloader didn't report its version, so the upgrade isn't confirmed.</string>
     <string name="firmware_update_checking">Checking for updates...</string>
     <string name="firmware_update_choose_port_empty">No port was found. Plug the device in with a USB cable and refresh the list.</string>
-    <string name="firmware_update_choose_port_info">When no device is connected to the app (for example after a failed flash, or on a blank chip), you can pick the USB cable port and install your own file or pick the device model and a version from the full list (stable, alpha/beta, older). An nRF52 device in update mode can also be found over Bluetooth. It works whatever is on the device now. After the write the app does not wait for a connection. The port list depends on the system: COM ports on Windows, cu. entries on macOS, /dev/tty on Linux, USB devices on Android.</string>
+    <string name="firmware_update_choose_port_info">When no device is connected to the app (for example after a failed flash, or on a blank chip), you can pick the USB cable port and install your own file or pick the device model and a version from the full list (stable, alpha/beta, older). Over Bluetooth the list holds the devices paired with this device or in range, also from other networks, and nRF52 devices waiting in update mode. A device that works as usual is connected to the app first. It works whatever is on the device now. After the write the app does not wait for a connection. The port list depends on the system: COM ports on Windows, cu. entries on macOS, /dev/tty on Linux, USB devices on Android.</string>
     <string name="firmware_update_choose_port_refresh">Refresh the port list</string>
     <string name="firmware_update_choose_port_text">No device is connected. Pick the port it is plugged into and install your own file. It works whatever is on the device now.</string>
     <string name="firmware_update_choose_port_title">Device on the cable</string>
@@ -1916,10 +1916,11 @@
     <string name="firmware_update_custom_file_summary">Flash your own file without checking its name against the device model. Use only firmware built for this device.</string>
     <string name="firmware_update_custom_file_title">Own file (skip name check)</string>
     <string name="firmware_update_device">Device: %1$s</string>
-    <string name="firmware_update_dfu_none">No devices in update mode found. Put the device into that mode and search again.</string>
-    <string name="firmware_update_dfu_scan">Look for devices in update mode (BT)</string>
-    <string name="firmware_update_dfu_scanning">Looking for devices in update mode…</string>
-    <string name="firmware_update_dfu_title">Devices in update mode</string>
+    <string name="firmware_update_dfu_none">No devices found. Switch the device on and keep it close, or put it in update mode, and search again.</string>
+    <string name="firmware_update_dfu_scan">Search for devices</string>
+    <string name="firmware_update_dfu_scanning">Searching for devices…</string>
+    <string name="firmware_update_dfu_title">Devices over Bluetooth</string>
+    <string name="firmware_update_dfu_update_mode">In update mode</string>
     <string name="firmware_update_disclaimer_chirpy_says">Chirpy says, "Keep your ladder handy!"</string>
     <string name="firmware_update_disclaimer_text">You are about to flash new firmware to your device. This process carries risks.\n\n• Ensure your device is charged.\n• Keep the device close to your phone.\n• Do not close the app during the update.\n\nVerify you have selected the correct firmware for your hardware.</string>
     <string name="firmware_update_disclaimer_title">Update Warning</string>
@@ -1952,6 +1953,8 @@
     <string name="firmware_update_method_usb">USB File Transfer</string>
     <string name="firmware_update_method_wifi">Wi-Fi OTA</string>
     <string name="firmware_update_missing_target">Firmware target information is unavailable for this device.</string>
+    <string name="firmware_update_mode_bluetooth">Bluetooth</string>
+    <string name="firmware_update_mode_usb">USB cable</string>
     <string name="firmware_update_model_pick">Choose a model</string>
     <string name="firmware_update_model_search">Search for a model</string>
     <string name="firmware_update_model_title">Device model</string>

@@ -29,28 +29,31 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import org.meshtastic.core.ble.BleDevice
 import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.ble.BluetoothRepository
+import org.meshtastic.core.ble.MeshtasticBleConstants
 import org.meshtastic.core.ble.NordicDfu
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
 /**
- * A device found in its update mode over Bluetooth: [address] is the one it advertises from (a hardware address, or on
- * macOS, iPhone and iPad the identifier the system made up for it).
+ * A device found over Bluetooth: [address] is the one it advertises from (a hardware address, or on macOS, iPhone and
+ * iPad the identifier the system made up for it). [inUpdateMode] is true for one waiting in its update mode, false for
+ * one that works as usual (paired with this device, or in range, also in another network).
  */
-data class DfuDeviceChoice(val address: String, val name: String)
+data class DfuDeviceChoice(val address: String, val name: String, val inUpdateMode: Boolean = true)
 
 data class DfuScanState(
     val devices: List<DfuDeviceChoice> = emptyList(),
     val scanning: Boolean = false,
-    /** False only where Bluetooth is not there at all; every platform can pick a device in its update mode. */
+    /** False only where Bluetooth is not there at all; every platform can pick a device over Bluetooth. */
     val supported: Boolean = false,
 )
 
 /**
- * Looks for nRF52 devices that wait in their update mode, so one can be updated over Bluetooth with no connection to it
- * (the bootloader has no mesh link to connect to).
+ * Looks for devices over Bluetooth: nRF52 ones waiting in their update mode, devices paired with this one, and working
+ * ones in range (also from other networks). One is updated over Bluetooth with no connection to the app.
  */
 @ViewModelKey
 @ContributesIntoMap(AppScope::class, binding<ViewModel>())
@@ -65,18 +68,32 @@ class DfuScanViewModel(private val scanner: BleScanner, private val bluetoothRep
         if (job?.isActive == true || !state.value.supported) return
         job = viewModelScope.launch {
             val found = linkedMapOf<String, DfuDeviceChoice>()
+            fun publish() {
+                val all = found.values.sortedByDescending { it.inUpdateMode }
+                state.value = state.value.copy(devices = all)
+            }
             state.value = state.value.copy(devices = emptyList(), scanning = true)
-            Logger.i { "DFU scan: looking for devices in update mode" }
+            Logger.i { "DFU scan: looking for devices in update mode and for working ones" }
+            bluetoothRepository.state.value.bondedDevices.forEach { device ->
+                found[device.address] = DfuDeviceChoice(device.address, nameOf(device), inUpdateMode = false)
+            }
+            publish()
             try {
-                for (service in listOf(SECURE_DFU_SERVICE, NordicDfu.LEGACY_SERVICE_UUID)) {
+                val services =
+                    listOf(
+                        SECURE_DFU_SERVICE to true,
+                        NordicDfu.LEGACY_SERVICE_UUID to true,
+                        MeshtasticBleConstants.SERVICE_UUID to false,
+                    )
+                for ((service, inUpdateMode) in services) {
                     withTimeoutOrNull(SCAN_TIME + SCAN_GRACE) {
                         scanner.scan(SCAN_TIME, serviceUuid = service).collect { device ->
-                            found[device.address] =
-                                DfuDeviceChoice(
-                                    device.address,
-                                    device.name?.takeIf { it.isNotBlank() } ?: device.address,
-                                )
-                            state.value = state.value.copy(devices = found.values.toList())
+                            val known = found[device.address]
+                            // A device seen in its update mode stays one; a working one never replaces it.
+                            if (known == null || (inUpdateMode && !known.inUpdateMode)) {
+                                found[device.address] = DfuDeviceChoice(device.address, nameOf(device), inUpdateMode)
+                                publish()
+                            }
                         }
                     }
                 }
@@ -85,11 +102,16 @@ class DfuScanViewModel(private val scanner: BleScanner, private val bluetoothRep
             } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                 Logger.w(e) { "DFU scan: failed" }
             } finally {
-                Logger.i { "DFU scan: ${found.size} device(s) in update mode found" }
+                Logger.i {
+                    "DFU scan: ${found.values.count { it.inUpdateMode }} device(s) in update mode, " +
+                        "${found.values.count { !it.inUpdateMode }} working one(s) found"
+                }
                 state.value = state.value.copy(scanning = false)
             }
         }
     }
+
+    private fun nameOf(device: BleDevice): String = device.name?.takeIf { it.isNotBlank() } ?: device.address
 }
 
 private val SECURE_DFU_SERVICE: Uuid = Uuid.parse("0000FE59-0000-1000-8000-00805F9B34FB")

@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -130,6 +131,7 @@ import org.meshtastic.core.resources.firmware_update_dfu_none
 import org.meshtastic.core.resources.firmware_update_dfu_scan
 import org.meshtastic.core.resources.firmware_update_dfu_scanning
 import org.meshtastic.core.resources.firmware_update_dfu_title
+import org.meshtastic.core.resources.firmware_update_dfu_update_mode
 import org.meshtastic.core.resources.firmware_update_disclaimer_chirpy_says
 import org.meshtastic.core.resources.firmware_update_disclaimer_text
 import org.meshtastic.core.resources.firmware_update_disclaimer_title
@@ -145,6 +147,8 @@ import org.meshtastic.core.resources.firmware_update_keep_going
 import org.meshtastic.core.resources.firmware_update_latest
 import org.meshtastic.core.resources.firmware_update_local_file
 import org.meshtastic.core.resources.firmware_update_method_detail
+import org.meshtastic.core.resources.firmware_update_mode_bluetooth
+import org.meshtastic.core.resources.firmware_update_mode_usb
 import org.meshtastic.core.resources.firmware_update_model_pick
 import org.meshtastic.core.resources.firmware_update_model_search
 import org.meshtastic.core.resources.firmware_update_model_title
@@ -1091,8 +1095,33 @@ private fun DeviceModeTabs(otherSelected: Boolean, onShowConnected: (() -> Unit)
     }
 }
 
-/** No device is connected: the serial ports to pick from, for an own or factory file written over the cable. */
-@Suppress("LongMethod")
+/** The way to pick another device: by the USB cable or over Bluetooth, one at a time. */
+@Composable
+private fun TransportSwitch(bluetooth: Boolean, onChange: (Boolean) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        val usbLabel = stringResource(Res.string.firmware_update_mode_usb)
+        val bluetoothLabel = stringResource(Res.string.firmware_update_mode_bluetooth)
+        val usbContent: @Composable RowScope.() -> Unit = {
+            Icon(MeshtasticIcons.Usb, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(usbLabel, maxLines = 1)
+        }
+        val bluetoothContent: @Composable RowScope.() -> Unit = {
+            Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(bluetoothLabel, maxLines = 1)
+        }
+        if (bluetooth) {
+            OutlinedButton(onClick = { onChange(false) }, modifier = Modifier.weight(1f), content = usbContent)
+            Button(onClick = { onChange(true) }, modifier = Modifier.weight(1f), content = bluetoothContent)
+        } else {
+            Button(onClick = { onChange(false) }, modifier = Modifier.weight(1f), content = usbContent)
+            OutlinedButton(onClick = { onChange(true) }, modifier = Modifier.weight(1f), content = bluetoothContent)
+        }
+    }
+}
+
+/** No device is connected: the cable ports or the Bluetooth devices to pick from, for an own or factory file. */
 @Composable
 private fun ChoosePortState(
     state: FirmwareUpdateState.ChoosePort,
@@ -1102,118 +1131,161 @@ private fun ChoosePortState(
     scanViewModel: DfuScanViewModel = metroViewModel(),
 ) {
     val scan by scanViewModel.state.collectAsStateWithLifecycle()
-    val largeHeight = ButtonDefaults.LargeContainerHeight
+    var bluetoothChosen by rememberSaveable { mutableStateOf(false) }
+    val bluetooth = scan.supported && (bluetoothChosen || !state.cableSupported)
+    LaunchedEffect(bluetooth) { if (bluetooth) scanViewModel.scan() }
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        if (state.cableSupported) {
-            Spacer(Modifier.height(16.dp))
-            Icon(
-                MeshtasticIcons.Usb,
-                contentDescription = null,
-                modifier = Modifier.size(48.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(16.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(Res.string.firmware_update_choose_port_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center,
-                )
-                InfoButton(
-                    Res.string.firmware_update_choose_port_title,
-                    Res.string.firmware_update_choose_port_info,
-                    tint = Color(CHOOSE_PORT_INFO_YELLOW),
-                )
-            }
+        if (state.cableSupported && scan.supported) {
             Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(
-                    if (state.ports.isEmpty()) {
-                        Res.string.firmware_update_choose_port_empty
-                    } else {
-                        Res.string.firmware_update_choose_port_text
-                    },
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(16.dp))
-            state.ports.forEach { port ->
-                Button(
-                    onClick = { onSelect(port) },
-                    shapes = ButtonDefaults.shapesFor(largeHeight),
-                    modifier = Modifier.fillMaxWidth().height(largeHeight),
-                ) {
-                    Icon(MeshtasticIcons.Usb, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(port.label, style = ButtonDefaults.textStyleFor(largeHeight), maxLines = 1)
+            TransportSwitch(bluetooth = bluetooth, onChange = { bluetoothChosen = it })
+        }
+        if (bluetooth) {
+            BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan)
+        } else {
+            CablePortsPart(state, onSelect, onRefresh)
+        }
+    }
+}
+
+@Suppress("LongMethod")
+@Composable
+private fun CablePortsPart(
+    state: FirmwareUpdateState.ChoosePort,
+    onSelect: (SerialPortChoice) -> Unit,
+    onRefresh: () -> Unit,
+) {
+    Spacer(Modifier.height(16.dp))
+    Icon(
+        MeshtasticIcons.Usb,
+        contentDescription = null,
+        modifier = Modifier.size(48.dp),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(Modifier.height(16.dp))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            stringResource(Res.string.firmware_update_choose_port_title),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+        )
+        InfoButton(
+            Res.string.firmware_update_choose_port_title,
+            Res.string.firmware_update_choose_port_info,
+            tint = Color(CHOOSE_PORT_INFO_YELLOW),
+        )
+    }
+    Spacer(Modifier.height(8.dp))
+    Text(
+        stringResource(
+            if (state.ports.isEmpty()) {
+                Res.string.firmware_update_choose_port_empty
+            } else {
+                Res.string.firmware_update_choose_port_text
+            },
+        ),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+    )
+    Spacer(Modifier.height(16.dp))
+    val largeHeight = ButtonDefaults.LargeContainerHeight
+    state.ports.forEach { port ->
+        Button(
+            onClick = { onSelect(port) },
+            shapes = ButtonDefaults.shapesFor(largeHeight),
+            modifier = Modifier.fillMaxWidth().height(largeHeight),
+        ) {
+            Icon(MeshtasticIcons.Usb, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(port.label, style = ButtonDefaults.textStyleFor(largeHeight), maxLines = 1)
+        }
+        Spacer(Modifier.height(8.dp))
+    }
+    OutlinedButton(
+        onClick = onRefresh,
+        enabled = !state.refreshing,
+        shapes = ButtonDefaults.shapesFor(largeHeight),
+        modifier = Modifier.fillMaxWidth().height(largeHeight),
+    ) {
+        Icon(MeshtasticIcons.Refresh, contentDescription = null)
+        Spacer(Modifier.width(8.dp))
+        Text(
+            stringResource(Res.string.firmware_update_choose_port_refresh),
+            style = ButtonDefaults.textStyleFor(largeHeight),
+        )
+    }
+}
+
+/** Devices over Bluetooth: those in their update mode and those that work as usual, also from other networks. */
+@Suppress("LongMethod")
+@Composable
+private fun BluetoothDevicesPart(scan: DfuScanState, onSelectDfu: (DfuDeviceChoice) -> Unit, onScan: () -> Unit) {
+    Spacer(Modifier.height(16.dp))
+    Icon(
+        MeshtasticIcons.Bluetooth,
+        contentDescription = null,
+        modifier = Modifier.size(48.dp),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(Modifier.height(16.dp))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            stringResource(Res.string.firmware_update_dfu_title),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+        )
+        InfoButton(
+            Res.string.firmware_update_dfu_title,
+            Res.string.firmware_update_choose_port_info,
+            tint = Color(CHOOSE_PORT_INFO_YELLOW),
+        )
+    }
+    Spacer(Modifier.height(8.dp))
+    if (scan.devices.isEmpty() && !scan.scanning) {
+        Text(
+            stringResource(Res.string.firmware_update_dfu_none),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(8.dp))
+    }
+    val largeHeight = ButtonDefaults.LargeContainerHeight
+    scan.devices.forEach { device ->
+        Button(
+            onClick = { onSelectDfu(device) },
+            shapes = ButtonDefaults.shapesFor(largeHeight),
+            modifier = Modifier.fillMaxWidth().height(largeHeight),
+        ) {
+            Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(device.name, style = ButtonDefaults.textStyleFor(largeHeight), maxLines = 1)
+                if (device.inUpdateMode) {
+                    Text(
+                        stringResource(Res.string.firmware_update_dfu_update_mode),
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                    )
                 }
-                Spacer(Modifier.height(8.dp))
-            }
-            OutlinedButton(
-                onClick = onRefresh,
-                enabled = !state.refreshing,
-                shapes = ButtonDefaults.shapesFor(largeHeight),
-                modifier = Modifier.fillMaxWidth().height(largeHeight),
-            ) {
-                Icon(MeshtasticIcons.Refresh, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(Res.string.firmware_update_choose_port_refresh),
-                    style = ButtonDefaults.textStyleFor(largeHeight),
-                )
             }
         }
-        if (scan.supported) {
-            Spacer(Modifier.height(24.dp))
-            Text(
-                stringResource(Res.string.firmware_update_dfu_title),
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(8.dp))
-            if (scan.devices.isEmpty() && !scan.scanning) {
-                Text(
-                    stringResource(Res.string.firmware_update_dfu_none),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(8.dp))
-            }
-            scan.devices.forEach { device ->
-                Button(
-                    onClick = { onSelectDfu(device) },
-                    shapes = ButtonDefaults.shapesFor(largeHeight),
-                    modifier = Modifier.fillMaxWidth().height(largeHeight),
-                ) {
-                    Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(device.name, style = ButtonDefaults.textStyleFor(largeHeight), maxLines = 1)
-                }
-                Spacer(Modifier.height(8.dp))
-            }
-            OutlinedButton(
-                onClick = scanViewModel::scan,
-                enabled = !scan.scanning,
-                shapes = ButtonDefaults.shapesFor(largeHeight),
-                modifier = Modifier.fillMaxWidth().height(largeHeight),
-            ) {
-                Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(
-                        if (scan.scanning) {
-                            Res.string.firmware_update_dfu_scanning
-                        } else {
-                            Res.string.firmware_update_dfu_scan
-                        },
-                    ),
-                    style = ButtonDefaults.textStyleFor(largeHeight),
-                )
-            }
-        }
+        Spacer(Modifier.height(8.dp))
+    }
+    OutlinedButton(
+        onClick = onScan,
+        enabled = !scan.scanning,
+        shapes = ButtonDefaults.shapesFor(largeHeight),
+        modifier = Modifier.fillMaxWidth().height(largeHeight),
+    ) {
+        Icon(MeshtasticIcons.Refresh, contentDescription = null)
+        Spacer(Modifier.width(8.dp))
+        Text(
+            stringResource(
+                if (scan.scanning) Res.string.firmware_update_dfu_scanning else Res.string.firmware_update_dfu_scan,
+            ),
+            style = ButtonDefaults.textStyleFor(largeHeight),
+        )
     }
 }
 

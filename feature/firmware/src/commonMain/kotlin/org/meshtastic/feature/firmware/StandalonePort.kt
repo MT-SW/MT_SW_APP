@@ -32,9 +32,19 @@ internal fun standalonePortKey(address: String): String? =
 /** Marks the address of an update of a device found in its Bluetooth update mode, with no connection to it. */
 internal const val STANDALONE_DFU_PREFIX = "standalone-dfu:"
 
-/** The address the device advertises from in its update mode, inside a standalone address; null otherwise. */
+/**
+ * Marks the address of an update of a device that works as usual, picked over Bluetooth: no connection to the app, the
+ * update mode is started over Bluetooth straight from here.
+ */
+internal const val STANDALONE_BLE_PREFIX = "standalone-ble:"
+
+/** The Bluetooth address inside a standalone address (update mode or working device); null otherwise. */
 internal fun standaloneDfuAddress(address: String): String? =
     address.takeIf { it.startsWith(STANDALONE_DFU_PREFIX) }?.removePrefix(STANDALONE_DFU_PREFIX)
+        ?: address.takeIf { it.startsWith(STANDALONE_BLE_PREFIX) }?.removePrefix(STANDALONE_BLE_PREFIX)
+
+/** True when the standalone [address] is one of a device already waiting in its update mode. */
+internal fun standaloneInUpdateMode(address: String): Boolean = address.startsWith(STANDALONE_DFU_PREFIX)
 
 private const val MAC_PARTS = 6
 private const val HEX = 16

@@ -1869,6 +1869,7 @@ firmware_update_dfu_none
 firmware_update_dfu_scan
 firmware_update_dfu_scanning
 firmware_update_dfu_title
+firmware_update_dfu_update_mode
 firmware_update_disclaimer_chirpy_says
 firmware_update_disclaimer_text
 firmware_update_disclaimer_title
@@ -1901,6 +1902,8 @@ firmware_update_method_esp_usb
 firmware_update_method_usb
 firmware_update_method_wifi
 firmware_update_missing_target
+firmware_update_mode_bluetooth
+firmware_update_mode_usb
 firmware_update_model_pick
 firmware_update_model_search
 firmware_update_model_title

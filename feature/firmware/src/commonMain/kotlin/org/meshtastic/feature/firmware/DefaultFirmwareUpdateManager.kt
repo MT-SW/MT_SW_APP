@@ -70,19 +70,23 @@ class DefaultFirmwareUpdateManager(
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
-        // A device found in its Bluetooth update mode: its application address is one below the one it advertises
-        // from.
+        // A device picked over Bluetooth with no connection to the app: one found in its update mode has its
+        // application address one below the one it advertises from; a working one is addressed as it is, and the
+        // update mode is started over Bluetooth first.
         standaloneDfuAddress(address)?.let {
+            val inUpdateMode = standaloneInUpdateMode(address)
             Logger.i {
-                "Update: start, route=NordicDfu (device found in its update mode), ownFile=${firmwareUri != null}"
+                "Update: start, route=NordicDfu (device picked over Bluetooth, no app connection, " +
+                    "inUpdateMode=$inUpdateMode), ownFile=${firmwareUri != null}"
             }
             return@withOperation nordicDfu(
                 release,
                 hardware,
-                applicationAddressOf(it),
+                if (inUpdateMode) applicationAddressOf(it) else it,
                 updateState,
                 firmwareUri,
-                alreadyInUpdateMode = true,
+                alreadyInUpdateMode = inUpdateMode,
+                releaseAppLink = false,
             )
         }
         val chosenRoute = route(hardware, address)
@@ -177,6 +181,7 @@ class DefaultFirmwareUpdateManager(
         // Recovery stays on the app's method: it finds a device already in update mode at its other address.
         mayUseLibrary: Boolean = false,
         alreadyInUpdateMode: Boolean = false,
+        releaseAppLink: Boolean = true,
     ): FirmwareArtifact? {
         val obtained = imageObtainer.nordicDfu(release, hardware, firmwareUri, updateState)
         obtained.image?.let {
@@ -185,7 +190,7 @@ class DefaultFirmwareUpdateManager(
             if (mayUseLibrary && zip != null && secureDfuHandler.usesLibrary) {
                 secureDfuHandler.updateWithLibrary(zip.uri.toString(), it.firmware.size, target, onEvent)
             } else {
-                secureDfuHandler.update(DfuJob.Application(it), target, alreadyInUpdateMode, onEvent)
+                secureDfuHandler.update(DfuJob.Application(it), target, alreadyInUpdateMode, releaseAppLink, onEvent)
             }
         }
         return obtained.artifact

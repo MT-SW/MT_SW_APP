@@ -46,6 +46,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.ble.BluetoothRepository
+import org.meshtastic.core.ble.addressOnlyBleDevice
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.common.state.OperationLease
@@ -644,21 +645,32 @@ class FirmwareUpdateViewModel(
         viewModelScope.launch { showPortChoice() }
     }
 
-    /** The user picked a device found in its Bluetooth update mode: an own file or a chosen release goes to it. */
+    /**
+     * The user picked a device over Bluetooth, one waiting in its update mode or one that works as usual: an own file
+     * or a chosen release goes to it, with no connection to the app. A working device is paired with this one first
+     * where it is not yet.
+     */
     fun selectStandaloneDfuDevice(device: DfuDeviceChoice) {
-        Logger.i { "Firmware update: device in update mode chosen by hand, no connection" }
+        Logger.i { "Firmware update: device chosen over Bluetooth, inUpdateMode=${device.inUpdateMode}, no connection" }
         standaloneUpdate = true
         val hardware = DeviceHardware(displayName = device.name, architecture = "nrf52")
         deviceHardware.value = hardware
         currentFirmwareVersion.value = null
         standaloneChoice.value = StandaloneChoice(loading = true)
         selectedReleaseType.value = FirmwareReleaseType.LOCAL
-        viewModelScope.launch { loadStandaloneModels() }
+        viewModelScope.launch {
+            if (!device.inUpdateMode && !bluetoothRepository.isBonded(device.address)) {
+                Logger.i { "Firmware update: pairing with the chosen device" }
+                safeCatching { bluetoothRepository.bond(addressOnlyBleDevice(device.address)) }
+                    .onFailure { Logger.w(it) { "Firmware update: pairing failed, going on without it" } }
+            }
+            loadStandaloneModels()
+        }
         state.value =
             FirmwareUpdateState.Ready(
                 release = null,
                 deviceHardware = hardware,
-                address = STANDALONE_DFU_PREFIX + device.address,
+                address = (if (device.inUpdateMode) STANDALONE_DFU_PREFIX else STANDALONE_BLE_PREFIX) + device.address,
                 showBootloaderWarning = false,
                 updateMethod = FirmwareUpdateMethod.Ble,
                 customFile = true,
