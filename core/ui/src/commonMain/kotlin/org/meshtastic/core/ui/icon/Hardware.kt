@@ -32,6 +32,7 @@ import org.meshtastic.core.resources.ic_gpio_read
 import org.meshtastic.core.resources.ic_log_save
 import org.meshtastic.core.resources.ic_memory
 import org.meshtastic.core.resources.ic_mesh_radio
+import org.meshtastic.core.resources.ic_mesh_radio_search
 import org.meshtastic.core.resources.ic_nfc
 import org.meshtastic.core.resources.ic_photo_camera
 import org.meshtastic.core.resources.ic_photo_save
@@ -107,5 +108,9 @@ val MeshtasticIcons.DisplaySettings: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_display_settings)
 val MeshtasticIcons.MeshRadio: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_mesh_radio)
+/** MT_SW: our radio with a magnifier (another device, picked by hand). */
+val MeshtasticIcons.MeshRadioSearch: ImageVector
+    @Composable get() = styledVectorResource(Res.drawable.ic_mesh_radio_search)
+
 val MeshtasticIcons.AutoAwesome: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_auto_awesome)

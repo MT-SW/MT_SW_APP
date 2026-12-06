@@ -34,6 +34,13 @@ private const val OUTLINE_LINE_SHARE = 0.05f
 private const val BOLD_LINE_SHARE = 0.022f
 
 /**
+ * MT_SW: a path named like this is drawn with a thinner outline line, for the icons that have small details (slits,
+ * waves, a magnifier) which the normal outline line would fill in.
+ */
+private const val THIN_PATH_NAME = "thin"
+private const val THIN_LINE_SHARE = 0.025f
+
+/**
  * MT_SW: loads an icon the same way [vectorResource] does, and redraws it in the style the person chose ("icon style"
  * in the look of the elements): as it is, bolder, or as a thin outline (close to the line icons of iPhone). The same on
  * every platform, because only the vector is rebuilt.
@@ -59,14 +66,16 @@ internal fun ImageVector.restyled(style: Int): ImageVector {
             tintBlendMode = tintBlendMode,
             autoMirror = autoMirror,
         )
-    root.copyInto(builder, outline = style == UiOptions.ICON_STYLE_OUTLINE, line = line)
+    val thin = if (style == UiOptions.ICON_STYLE_OUTLINE) viewportWidth * THIN_LINE_SHARE else line
+    root.copyInto(builder, outline = style == UiOptions.ICON_STYLE_OUTLINE, line = line, thin = thin)
     return builder.build()
 }
 
-private fun VectorGroup.copyInto(builder: ImageVector.Builder, outline: Boolean, line: Float) {
+private fun VectorGroup.copyInto(builder: ImageVector.Builder, outline: Boolean, line: Float, thin: Float) {
     for (node in this) {
         when (node) {
             is VectorPath -> {
+                val lineWidth = if (node.name == THIN_PATH_NAME) thin else line
                 // A path may have a fill that is fully transparent (the thin line icons are drawn only with a stroke):
                 // it counts as "no fill", otherwise its line would take the transparent colour and vanish.
                 val fillBrush = node.fill
@@ -81,7 +90,8 @@ private fun VectorGroup.copyInto(builder: ImageVector.Builder, outline: Boolean,
                     fillAlpha = node.fillAlpha,
                     stroke = lineBrush,
                     strokeAlpha = if (hasStroke) node.strokeAlpha else node.fillAlpha,
-                    strokeLineWidth = if (hasStroke) maxOf(node.strokeLineWidth, if (fillShown) line else 0f) else line,
+                    strokeLineWidth =
+                        if (hasStroke) maxOf(node.strokeLineWidth, if (fillShown) lineWidth else 0f) else lineWidth,
                     strokeLineCap = node.strokeLineCap,
                     strokeLineJoin = StrokeJoin.Round,
                     strokeLineMiter = node.strokeLineMiter,
@@ -103,7 +113,7 @@ private fun VectorGroup.copyInto(builder: ImageVector.Builder, outline: Boolean,
                     translationY = node.translationY,
                     clipPathData = node.clipPathData,
                 )
-                node.copyInto(builder, outline, line)
+                node.copyInto(builder, outline, line, thin)
                 builder.clearGroup()
             }
         }

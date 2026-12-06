@@ -227,6 +227,8 @@ import org.meshtastic.core.ui.icon.Dangerous
 import org.meshtastic.core.ui.icon.Folder
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
+import org.meshtastic.core.ui.icon.LinkTilted
+import org.meshtastic.core.ui.icon.MeshRadioSearch
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Usb
@@ -1060,23 +1062,23 @@ private fun DeviceModeTabs(otherSelected: Boolean, onShowConnected: (() -> Unit)
                 enabled = onShowConnected != null,
                 modifier = Modifier.weight(1f),
             ) {
-                Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
+                Icon(MeshtasticIcons.LinkTilted, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(connectedLabel, maxLines = 1)
             }
             Button(onClick = {}, modifier = Modifier.weight(1f)) {
-                Icon(MeshtasticIcons.Usb, contentDescription = null)
+                Icon(MeshtasticIcons.MeshRadioSearch, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(otherLabel, maxLines = 1)
             }
         } else {
             Button(onClick = {}, modifier = Modifier.weight(1f)) {
-                Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
+                Icon(MeshtasticIcons.LinkTilted, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(connectedLabel, maxLines = 1)
             }
             OutlinedButton(onClick = { onShowOther?.invoke() }, modifier = Modifier.weight(1f)) {
-                Icon(MeshtasticIcons.Usb, contentDescription = null)
+                Icon(MeshtasticIcons.MeshRadioSearch, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(otherLabel, maxLines = 1)
             }

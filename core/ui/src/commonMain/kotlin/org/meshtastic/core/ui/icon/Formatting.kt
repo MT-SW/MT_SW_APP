@@ -24,6 +24,7 @@ import org.meshtastic.core.resources.ic_format_bold
 import org.meshtastic.core.resources.ic_format_italic
 import org.meshtastic.core.resources.ic_format_strikethrough
 import org.meshtastic.core.resources.ic_link
+import org.meshtastic.core.resources.ic_link_tilted
 
 val MeshtasticIcons.Bold: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_format_bold)
@@ -35,3 +36,7 @@ val MeshtasticIcons.Code: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_code)
 val MeshtasticIcons.Link: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_link)
+
+/** MT_SW: the link, tilted a little (the connected device). */
+val MeshtasticIcons.LinkTilted: ImageVector
+    @Composable get() = styledVectorResource(Res.drawable.ic_link_tilted)
