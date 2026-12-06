@@ -2969,6 +2969,7 @@
     <string name="mt_sw_features_summary">Everything MT_SW_APP adds, in one place</string>
     <string name="mt_sw_features_switches">Switches</string>
     <string name="mt_sw_features_title">MT_SW features</string>
+    <string name="mt_sw_firmware_update_summary">The same update as in Settings: USB or Bluetooth, ESP32 tools and the settings backup in one screen.</string>
     <string name="mt_sw_group_help">News and more</string>
     <string name="mt_sw_group_look">Look, data and assistant</string>
     <string name="mt_sw_group_safety">Safety and presence</string>

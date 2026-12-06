@@ -1009,6 +1009,7 @@
     <string name="firmware_update_success_wiped">Urządzenie zostało przywrócone do ustawień fabrycznych i wymaga ponownej konfiguracji (i sparowania).</string>
     <string name="firmware_update_taking_a_while">To może zająć minutę...</string>
     <string name="firmware_update_target">Cel: %1$s</string>
+    <string name="mt_sw_firmware_update_summary">Ta sama aktualizacja co w Ustawieniach: USB lub Bluetooth, narzędzia ESP32 i kopia ustawień w jednym ekranie.</string>
     <string name="firmware_update_title">Aktualizacja oprogramowania</string>
     <string name="firmware_update_transfer_percent">%1$d%</string>
     <string name="firmware_update_transfer_progress">%1$d% (%2$s/s, pozostało: %3$ds)</string>

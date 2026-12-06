@@ -30,10 +30,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -72,18 +70,9 @@ import org.meshtastic.core.resources.data_logs_title
 import org.meshtastic.core.resources.data_notice_settings_title
 import org.meshtastic.core.resources.data_notice_shortcut_summary
 import org.meshtastic.core.resources.debug_panel
-import org.meshtastic.core.resources.device_backup_auto
-import org.meshtastic.core.resources.device_backup_title
 import org.meshtastic.core.resources.element_look_short
 import org.meshtastic.core.resources.element_look_title
-import org.meshtastic.core.resources.firmware_dfu_summary
-import org.meshtastic.core.resources.firmware_dfu_title
-import org.meshtastic.core.resources.firmware_esp_tools_auto_backup
-import org.meshtastic.core.resources.firmware_esp_tools_title
-import org.meshtastic.core.resources.firmware_esp_usb_summary
-import org.meshtastic.core.resources.firmware_esp_usb_title
-import org.meshtastic.core.resources.firmware_standalone_summary
-import org.meshtastic.core.resources.firmware_standalone_title
+import org.meshtastic.core.resources.firmware_update_title
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.folders_title
 import org.meshtastic.core.resources.import_menu_in_top_bar
@@ -103,6 +92,7 @@ import org.meshtastic.core.resources.mt_sw_features_lora_summary
 import org.meshtastic.core.resources.mt_sw_features_own
 import org.meshtastic.core.resources.mt_sw_features_switches
 import org.meshtastic.core.resources.mt_sw_features_title
+import org.meshtastic.core.resources.mt_sw_firmware_update_summary
 import org.meshtastic.core.resources.mt_sw_group_help
 import org.meshtastic.core.resources.mt_sw_group_look
 import org.meshtastic.core.resources.mt_sw_group_safety
@@ -193,7 +183,6 @@ import org.meshtastic.core.ui.icon.FilterList
 import org.meshtastic.core.ui.icon.FilterListOff
 import org.meshtastic.core.ui.icon.FormatPaint
 import org.meshtastic.core.ui.icon.HelpOutline
-import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.LinkIcon
@@ -206,8 +195,6 @@ import org.meshtastic.core.ui.icon.Serial
 import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.Upload
-import org.meshtastic.core.ui.icon.Usb
-import org.meshtastic.core.ui.icon.UsbOff
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.feature.settings.SettingsViewModel
 import org.meshtastic.feature.settings.component.AiSettings
@@ -364,36 +351,8 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     onNavigate(SettingsRoute.AntennaCalculator)
                 }
                 ListItem(
-                    text = stringResource(Res.string.firmware_esp_usb_title),
-                    supportingText = stringResource(Res.string.firmware_esp_usb_summary),
-                    leadingIcon = MeshtasticIcons.Usb,
-                ) {
-                    onNavigate(FirmwareRoute.FirmwareUpdate)
-                }
-                ListItem(
-                    text = stringResource(Res.string.firmware_standalone_title),
-                    supportingText = stringResource(Res.string.firmware_standalone_summary),
-                    leadingIcon = MeshtasticIcons.UsbOff,
-                ) {
-                    onNavigate(FirmwareRoute.FirmwareUpdate)
-                }
-                ListItem(
-                    text = stringResource(Res.string.firmware_esp_tools_title),
-                    supportingText = stringResource(Res.string.firmware_esp_tools_auto_backup),
-                    leadingIcon = MeshtasticIcons.Save,
-                ) {
-                    onNavigate(FirmwareRoute.FirmwareUpdate)
-                }
-                ListItem(
-                    text = stringResource(Res.string.device_backup_title),
-                    supportingText = stringResource(Res.string.device_backup_auto),
-                    leadingIcon = MeshtasticIcons.History,
-                ) {
-                    onNavigate(FirmwareRoute.FirmwareUpdate)
-                }
-                ListItem(
-                    text = stringResource(Res.string.firmware_dfu_title),
-                    supportingText = stringResource(Res.string.firmware_dfu_summary),
+                    text = stringResource(Res.string.firmware_update_title),
+                    supportingText = stringResource(Res.string.mt_sw_firmware_update_summary),
                     leadingIcon = MeshtasticIcons.SystemUpdate,
                 ) {
                     onNavigate(FirmwareRoute.FirmwareUpdate)
