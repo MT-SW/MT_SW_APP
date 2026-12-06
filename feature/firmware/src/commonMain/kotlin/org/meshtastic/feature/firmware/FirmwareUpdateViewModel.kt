@@ -676,7 +676,16 @@ class FirmwareUpdateViewModel(
         val models =
             safeCatching { deviceHardwareRepository.listAll() }
                 .getOrDefault(emptyList())
-                .filter { it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc }
+                .filter {
+                    if (standaloneDfuAddress(
+                            (state.value as? FirmwareUpdateState.Ready)?.address.orEmpty(),
+                        ) != null
+                    ) {
+                        it.isNrf52Arc
+                    } else {
+                        it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc
+                    }
+                }
         Logger.i { "Firmware update: ${models.size} device models to choose from" }
         editChoice { it.copy(models = models, loading = false) }
     }
@@ -1092,7 +1101,7 @@ class FirmwareUpdateViewModel(
      * Persist a [PendingFirmwareRecovery] for the current BLE nRF-DFU update, so an interrupted flash that strands the
      * device in bootloader mode can be recovered later. Scoped to BLE + non-ESP32 + a re-fetchable release channel
      * (STABLE/ALPHA/NIGHTLY); ESP32 OTA and local-file flashes are intentionally not recoverable in this flow. A
-     * NIGHTLY record re-asserts the hidden-features unlock on recovery (see [enterRecoveryModeOrError]).
+     * NIGHTLY record keeps the nightly channel available on recovery (see [enterRecoveryModeOrError]).
      *
      * @return True when a record was persisted.
      */
