@@ -378,6 +378,18 @@ internal fun chooseMaintenanceImage(
     request: UsbMaintenanceRequest,
     hardware: DeviceHardware,
     volume: MaintenanceVolume,
+): MaintenanceImageChoice = pickMaintenanceImage(manifest, request, hardware, volume).also {
+    Logger.i {
+        "UF2 maintenance: request=$request, board=${volume.boardId}, target=${hardware.effectiveTarget} -> " +
+            (it::class.simpleName ?: "?") + ((it as? MaintenanceImageChoice.Refused)?.let { r -> ", ${r.reason}" } ?: "")
+    }
+}
+
+private fun pickMaintenanceImage(
+    manifest: MaintenanceUf2Manifest,
+    request: UsbMaintenanceRequest,
+    hardware: DeviceHardware,
+    volume: MaintenanceVolume,
 ): MaintenanceImageChoice = when (request) {
     UsbMaintenanceRequest.FactoryErase ->
         if (hardware.isNrf52Arc) {
