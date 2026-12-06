@@ -39,8 +39,8 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -219,6 +219,9 @@ import org.meshtastic.core.ui.component.mainActionShadow
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Bluetooth
+import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Dangerous
@@ -931,7 +934,7 @@ private fun StandaloneChoiceCard(
     onSelectModel: (DeviceHardware) -> Unit,
     onSelectRelease: (FirmwareRelease) -> Unit,
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(Res.string.firmware_update_model_title), style = MaterialTheme.typography.titleMedium)
             var modelMenu by remember { mutableStateOf(false) }
@@ -956,15 +959,19 @@ private fun StandaloneChoiceCard(
                         onValueChange = { query = it },
                         singleLine = true,
                         label = { Text(stringResource(Res.string.firmware_update_model_search)) },
+                        colors = inputFieldColors(),
                         modifier = Modifier.padding(horizontal = 12.dp),
                     )
-                    choice.models
-                        .filter {
+                    val shown =
+                        choice.models.filter {
                             query.isBlank() ||
                                 it.displayName.contains(query, ignoreCase = true) ||
-                                it.platformioTarget.contains(query, ignoreCase = true)
+                                it.platformioTarget.contains(query, ignoreCase = true) ||
+                                deviceBrand(it.displayName).contains(query, ignoreCase = true)
                         }
-                        .forEach { model ->
+                    groupModelsByBrand(shown).forEach { (brand, list) ->
+                        GroupHeader(brand)
+                        list.forEach { model ->
                             DropdownMenuItem(
                                 text = { Text(model.displayName.ifBlank { model.platformioTarget }) },
                                 onClick = {
@@ -973,6 +980,7 @@ private fun StandaloneChoiceCard(
                                 },
                             )
                         }
+                    }
                 }
             }
             if (selectedReleaseType != FirmwareReleaseType.LOCAL && choice.model != null) {
@@ -1000,19 +1008,35 @@ private fun StandaloneChoiceCard(
                         )
                     }
                     DropdownMenu(expanded = versionMenu, onDismissRequest = { versionMenu = false }) {
-                        choice.releases.forEach { release ->
-                            DropdownMenuItem(
-                                text = { Text(release.id.removePrefix("v")) },
-                                onClick = {
-                                    versionMenu = false
-                                    onSelectRelease(release)
-                                },
-                            )
+                        groupReleasesBySeries(choice.releases).forEach { (series, list) ->
+                            GroupHeader(series)
+                            list.forEach { release ->
+                                DropdownMenuItem(
+                                    text = { Text(release.id.removePrefix("v")) },
+                                    onClick = {
+                                        versionMenu = false
+                                        onSelectRelease(release)
+                                    },
+                                )
+                            }
                         }
                     }
                 }
             }
         }
+    }
+}
+
+/** A label with a line in a long list: the maker of the boards below it, or the series of the versions below it. */
+@Composable
+private fun GroupHeader(label: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+    ) {
+        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+        HorizontalDivider(modifier = Modifier.weight(1f))
     }
 }
 

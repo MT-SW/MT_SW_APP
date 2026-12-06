@@ -45,4 +45,21 @@ class StandalonePortTest {
         assertNull(standaloneDfuAddress("AA:BB:CC:DD:EE:10"))
         assertNull(standaloneDfuAddress(STANDALONE_PORT_PREFIX + "COM3"))
     }
+
+    @Test
+    fun boardsAreGroupedUnderTheirMakers() {
+        assertEquals("Heltec", deviceBrand("Heltec V3"))
+        assertEquals("LILYGO", deviceBrand("LilyGo T-Beam"))
+        assertEquals("LILYGO", deviceBrand("T-Echo"))
+        assertEquals("RAK", deviceBrand("RAK WisBlock 4631"))
+        assertEquals("Elecrow", deviceBrand("ThinkNode M1"))
+        assertEquals(OTHER_BRAND, deviceBrand(""))
+    }
+
+    @Test
+    fun versionsAreGroupedBySeries() {
+        assertEquals("2.8", releaseSeries("v2.8.3.cafa04a"))
+        assertEquals("2.7", releaseSeries("2.7.15"))
+        assertEquals("nightly", releaseSeries("nightly"))
+    }
 }
