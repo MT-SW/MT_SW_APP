@@ -208,6 +208,20 @@ class DeviceHardwareRepositoryImpl(
         }
     }
 
+    override suspend fun listAll(): List<DeviceHardware> = withContext(dispatchers.io) {
+        ensureSeeded()
+        if (refreshGate.shouldRefresh(nowMillis, forceRefresh = false, cacheNeedsRefresh = false)) {
+            refresher.refresh(maxWaitMs = NETWORK_REFRESH_TIMEOUT_MS)
+        }
+        localDataSource
+            .getAll()
+            .filter { it.platformioTarget.isNotBlank() }
+            .map { it.asExternalModel() }
+            .distinctBy { it.platformioTarget }
+            .sortedBy { it.displayName.lowercase() }
+            .also { Logger.i { "DeviceHardwareRepository: ${it.size} models listed" } }
+    }
+
     /**
      * Non-blocking Flow that emits cached/bundled hardware data immediately, then refreshes from the network if stale.
      * Safe to use inside Flow `combine` transforms.

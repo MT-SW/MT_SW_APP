@@ -39,8 +39,11 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -48,7 +51,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -66,6 +72,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.meshtastic.core.resources.firmware_update_dfu_none
+import org.meshtastic.core.resources.firmware_update_dfu_title
+import org.meshtastic.core.resources.firmware_update_dfu_scanning
+import org.meshtastic.core.resources.firmware_update_dfu_scan
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
@@ -134,6 +145,10 @@ import org.meshtastic.core.resources.firmware_update_keep_going
 import org.meshtastic.core.resources.firmware_update_latest
 import org.meshtastic.core.resources.firmware_update_local_file
 import org.meshtastic.core.resources.firmware_update_method_detail
+import org.meshtastic.core.resources.firmware_update_model_pick
+import org.meshtastic.core.resources.firmware_update_model_search
+import org.meshtastic.core.resources.firmware_update_model_title
+import org.meshtastic.core.resources.firmware_update_models_loading
 import org.meshtastic.core.resources.firmware_update_needs_pin_text
 import org.meshtastic.core.resources.firmware_update_needs_pin_title
 import org.meshtastic.core.resources.firmware_update_nightly
@@ -168,6 +183,8 @@ import org.meshtastic.core.resources.firmware_update_usb_instruction_title
 import org.meshtastic.core.resources.firmware_update_usb_pick_file
 import org.meshtastic.core.resources.firmware_update_verification_failed
 import org.meshtastic.core.resources.firmware_update_verifying
+import org.meshtastic.core.resources.firmware_update_version_none
+import org.meshtastic.core.resources.firmware_update_version_title
 import org.meshtastic.core.resources.firmware_update_waiting_reconnect
 import org.meshtastic.core.resources.firmware_update_wipe_ble_detail
 import org.meshtastic.core.resources.firmware_update_wipe_confirm_warning
@@ -303,7 +320,10 @@ fun FirmwareUpdateScreen(
                 onCustomFileModeChange = viewModel::setCustomFileMode,
                 onOpenBluetoothSettings = onOpenBluetoothSettings,
                 onSelectPort = viewModel::selectStandalonePort,
+                onSelectDfuDevice = viewModel::selectStandaloneDfuDevice,
                 onRefreshPorts = viewModel::refreshPorts,
+                onSelectModel = viewModel::selectStandaloneModel,
+                onSelectRelease = viewModel::selectStandaloneRelease,
             )
         }
 
@@ -353,6 +373,8 @@ fun FirmwareUpdateScreen(
         }
     }
 
+    val standaloneChoice by viewModel.standaloneChoice.collectAsStateWithLifecycle()
+    CompositionLocalProvider(LocalStandaloneChoice provides standaloneChoice) {
     FirmwareUpdateScaffold(
         modifier = modifier,
         onNavigateUp = onNavigateUp,
@@ -365,6 +387,7 @@ fun FirmwareUpdateScreen(
         selectedRelease = selectedRelease,
         bootloaderFault = bootloaderFault,
     )
+    }
 }
 
 @Composable
@@ -529,7 +552,12 @@ private fun FirmwareUpdateContent(
             -> CheckingState()
 
             is FirmwareUpdateState.ChoosePort ->
-                ChoosePortState(state = state, onSelect = actions.onSelectPort, onRefresh = actions.onRefreshPorts)
+                ChoosePortState(
+                    state = state,
+                    onSelect = actions.onSelectPort,
+                    onRefresh = actions.onRefreshPorts,
+                    onSelectDfu = actions.onSelectDfuDevice,
+                )
 
             is FirmwareUpdateState.Ready ->
                 ReadyState(state = state, selectedReleaseType = selectedReleaseType, actions = actions)
@@ -638,6 +666,16 @@ private fun ReadyState(
     if (state.blePairingNeedsPin) {
         PinPairingRequiredState(onOpenBluetoothSettings = actions.onOpenBluetoothSettings)
         return
+    }
+
+    LocalStandaloneChoice.current?.let { choice ->
+        StandaloneChoiceCard(
+            choice = choice,
+            selectedReleaseType = selectedReleaseType,
+            onSelectModel = actions.onSelectModel,
+            onSelectRelease = actions.onSelectRelease,
+        )
+        Spacer(Modifier.height(16.dp))
     }
 
     var showDisclaimer by remember { mutableStateOf(false) }
@@ -865,9 +903,112 @@ private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFile
     }
 }
 
+/** The model and version the user picked for a device with no connection; null for a connected device. */
+internal val LocalStandaloneChoice = compositionLocalOf<StandaloneChoice?> { null }
+
+/** Model and version of a device with no connection, picked from the catalogue and the release list like in the web flasher. */
+@Composable
+private fun StandaloneChoiceCard(
+    choice: StandaloneChoice,
+    selectedReleaseType: FirmwareReleaseType,
+    onSelectModel: (DeviceHardware) -> Unit,
+    onSelectRelease: (FirmwareRelease) -> Unit,
+) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(Res.string.firmware_update_model_title), style = MaterialTheme.typography.titleMedium)
+            var modelMenu by remember { mutableStateOf(false) }
+            var query by remember { mutableStateOf("") }
+            Box {
+                OutlinedButton(onClick = { modelMenu = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        choice.model?.displayName?.takeIf { it.isNotBlank() }
+                            ?: stringResource(
+                                if (choice.loading && choice.models.isEmpty()) {
+                                    Res.string.firmware_update_models_loading
+                                } else {
+                                    Res.string.firmware_update_model_pick
+                                },
+                            ),
+                        maxLines = 1,
+                    )
+                }
+                DropdownMenu(expanded = modelMenu, onDismissRequest = { modelMenu = false }) {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        singleLine = true,
+                        label = { Text(stringResource(Res.string.firmware_update_model_search)) },
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                    )
+                    choice.models
+                        .filter {
+                            query.isBlank() ||
+                                it.displayName.contains(query, ignoreCase = true) ||
+                                it.platformioTarget.contains(query, ignoreCase = true)
+                        }
+                        .forEach { model ->
+                            DropdownMenuItem(
+                                text = { Text(model.displayName.ifBlank { model.platformioTarget }) },
+                                onClick = {
+                                    modelMenu = false
+                                    onSelectModel(model)
+                                },
+                            )
+                        }
+                }
+            }
+            if (selectedReleaseType != FirmwareReleaseType.LOCAL && choice.model != null) {
+                Text(
+                    stringResource(Res.string.firmware_update_version_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                var versionMenu by remember { mutableStateOf(false) }
+                Box {
+                    OutlinedButton(
+                        onClick = { versionMenu = true },
+                        enabled = choice.releases.isNotEmpty(),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            choice.release?.id?.removePrefix("v")
+                                ?: stringResource(
+                                    if (choice.loading) {
+                                        Res.string.firmware_update_models_loading
+                                    } else {
+                                        Res.string.firmware_update_version_none
+                                    },
+                                ),
+                            maxLines = 1,
+                        )
+                    }
+                    DropdownMenu(expanded = versionMenu, onDismissRequest = { versionMenu = false }) {
+                        choice.releases.forEach { release ->
+                            DropdownMenuItem(
+                                text = { Text(release.id.removePrefix("v")) },
+                                onClick = {
+                                    versionMenu = false
+                                    onSelectRelease(release)
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 /** No device is connected: the serial ports to pick from, for an own or factory file written over the cable. */
 @Composable
-private fun ChoosePortState(state: FirmwareUpdateState.ChoosePort, onSelect: (SerialPortChoice) -> Unit, onRefresh: () -> Unit) {
+private fun ChoosePortState(
+    state: FirmwareUpdateState.ChoosePort,
+    onSelect: (SerialPortChoice) -> Unit,
+    onRefresh: () -> Unit,
+    onSelectDfu: (DfuDeviceChoice) -> Unit,
+) {
+    val scanViewModel = metroViewModel<DfuScanViewModel>()
+    val scan by scanViewModel.state.collectAsStateWithLifecycle()
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Spacer(Modifier.height(16.dp))
         Icon(
@@ -928,6 +1069,51 @@ private fun ChoosePortState(state: FirmwareUpdateState.ChoosePort, onSelect: (Se
                 stringResource(Res.string.firmware_update_choose_port_refresh),
                 style = ButtonDefaults.textStyleFor(largeHeight),
             )
+        }
+        if (scan.supported) {
+            Spacer(Modifier.height(24.dp))
+            Text(
+                stringResource(Res.string.firmware_update_dfu_title),
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(8.dp))
+            if (scan.devices.isEmpty() && !scan.scanning) {
+                Text(
+                    stringResource(Res.string.firmware_update_dfu_none),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(8.dp))
+            }
+            scan.devices.forEach { device ->
+                Button(
+                    onClick = { onSelectDfu(device) },
+                    shapes = ButtonDefaults.shapesFor(largeHeight),
+                    modifier = Modifier.fillMaxWidth().height(largeHeight),
+                ) {
+                    Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(device.name, style = ButtonDefaults.textStyleFor(largeHeight), maxLines = 1)
+                }
+                Spacer(Modifier.height(8.dp))
+            }
+            OutlinedButton(
+                onClick = scanViewModel::scan,
+                enabled = !scan.scanning,
+                shapes = ButtonDefaults.shapesFor(largeHeight),
+                modifier = Modifier.fillMaxWidth().height(largeHeight),
+            ) {
+                Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(
+                        if (scan.scanning) Res.string.firmware_update_dfu_scanning else Res.string.firmware_update_dfu_scan,
+                    ),
+                    style = ButtonDefaults.textStyleFor(largeHeight),
+                )
+            }
         }
     }
 }

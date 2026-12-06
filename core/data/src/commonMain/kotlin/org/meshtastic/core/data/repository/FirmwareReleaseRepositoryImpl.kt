@@ -134,6 +134,25 @@ open class FirmwareReleaseRepositoryImpl(
         tag = "FirmwareReleaseRepository",
     )
 
+    override suspend fun listReleases(type: FirmwareReleaseType): List<FirmwareRelease> {
+        if (type != FirmwareReleaseType.STABLE && type != FirmwareReleaseType.ALPHA) return emptyList()
+        // The network list first; the bundled snapshot when the network does not answer.
+        val listed =
+            safeCatching { remoteDataSource.getFirmwareReleases().releases }
+                .onFailure { Logger.w(it) { "FirmwareReleaseRepository: release list not fetched" } }
+                .getOrNull()
+                ?: bundledSnapshot?.releases
+                ?: safeCatching { assetReader.decode<NetworkFirmwareReleases>("firmware_releases.json", json)?.releases }
+                    .getOrNull()
+        val network = if (type == FirmwareReleaseType.STABLE) listed?.stable else listed?.alpha
+        return network
+            .orEmpty()
+            .map { it.asEntity(type) }
+            .sortedByDescending { it.asDeviceVersion() }
+            .map { it.asExternalModel() }
+            .also { Logger.i { "FirmwareReleaseRepository: ${it.size} $type releases listed" } }
+    }
+
     override suspend fun invalidateCache() {
         localDataSource.deleteAllFirmwareReleases()
     }

@@ -1915,6 +1915,10 @@
     <string name="firmware_update_custom_file_summary">Flash your own file without checking its name against the device model. Use only firmware built for this device.</string>
     <string name="firmware_update_custom_file_title">Own file (skip name check)</string>
     <string name="firmware_update_device">Device: %1$s</string>
+    <string name="firmware_update_dfu_none">No devices in update mode found. Put the device into that mode and search again.</string>
+    <string name="firmware_update_dfu_scan">Look for devices in update mode (BT)</string>
+    <string name="firmware_update_dfu_scanning">Looking for devices in update mode…</string>
+    <string name="firmware_update_dfu_title">Devices in update mode</string>
     <string name="firmware_update_disclaimer_chirpy_says">Chirpy says, "Keep your ladder handy!"</string>
     <string name="firmware_update_disclaimer_text">You are about to flash new firmware to your device. This process carries risks.\n\n• Ensure your device is charged.\n• Keep the device close to your phone.\n• Do not close the app during the update.\n\nVerify you have selected the correct firmware for your hardware.</string>
     <string name="firmware_update_disclaimer_title">Update Warning</string>
@@ -1947,6 +1951,10 @@
     <string name="firmware_update_method_usb">USB File Transfer</string>
     <string name="firmware_update_method_wifi">Wi-Fi OTA</string>
     <string name="firmware_update_missing_target">Firmware target information is unavailable for this device.</string>
+    <string name="firmware_update_model_pick">Choose a model</string>
+    <string name="firmware_update_model_search">Search for a model</string>
+    <string name="firmware_update_model_title">Device model</string>
+    <string name="firmware_update_models_loading">Loading…</string>
     <string name="firmware_update_needs_pin_text">This radio pairs with No PIN, and its Bluetooth update only works over a PIN-paired connection. Set Bluetooth pairing to Random PIN or Fixed PIN, pair again, then update.</string>
     <string name="firmware_update_needs_pin_title">Turn on PIN pairing first</string>
     <string name="firmware_update_nightly">Nightly</string>
@@ -2012,6 +2020,8 @@
     <string name="firmware_update_validating">Validating firmware...</string>
     <string name="firmware_update_verification_failed">Verification timed out. Device did not reconnect in time.</string>
     <string name="firmware_update_verifying">Verifying update...</string>
+    <string name="firmware_update_version_none">No versions to choose from</string>
+    <string name="firmware_update_version_title">Firmware version</string>
     <string name="firmware_update_waiting_reboot">Waiting for device to reboot into OTA mode...</string>
     <string name="firmware_update_waiting_reconnect">Waiting for device to reconnect...</string>
     <string name="firmware_update_wipe_ble_detail">Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed.</string>

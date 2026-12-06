@@ -45,6 +45,12 @@ private suspend fun rebootToUf2Bootloader(
     nodeRepository: NodeRepository,
     updateState: (FirmwareUpdateState) -> Unit,
 ) {
+    if (nodeRepository.myNodeInfo.value == null) {
+        // No connected device to ask: it must already be in its bootloader (a double press of reset), as its drive is
+        // what the user points at next.
+        Logger.i { "USB update: no connected device, not asking for a reboot" }
+        return
+    }
     updateState(FirmwareUpdateState.Processing(ProgressState(UiText.Resource(Res.string.firmware_update_rebooting))))
     radioController.rebootToDfu(nodeRepository.myNodeInfo.value?.myNodeNum ?: 0)
     delay(USB_REBOOT_DELAY)

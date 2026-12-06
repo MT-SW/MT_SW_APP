@@ -16,6 +16,8 @@
  */
 package org.meshtastic.feature.firmware
 
+import org.meshtastic.core.model.DeviceHardware
+import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
 
 data class FirmwareUpdateActions(
@@ -50,4 +52,7 @@ data class FirmwareUpdateActions(
     val onOpenBluetoothSettings: () -> Unit,
     val onSelectPort: (SerialPortChoice) -> Unit = {},
     val onRefreshPorts: () -> Unit = {},
+    val onSelectDfuDevice: (DfuDeviceChoice) -> Unit = {},
+    val onSelectModel: (DeviceHardware) -> Unit = {},
+    val onSelectRelease: (FirmwareRelease) -> Unit = {},
 )

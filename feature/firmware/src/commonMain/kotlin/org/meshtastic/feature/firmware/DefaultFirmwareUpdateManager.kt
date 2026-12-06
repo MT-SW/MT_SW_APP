@@ -69,6 +69,10 @@ class DefaultFirmwareUpdateManager(
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
+        // A device found in its Bluetooth update mode: its application address is one below the one it advertises from.
+        standaloneDfuAddress(address)?.let {
+            return@withOperation nordicDfu(release, hardware, applicationAddressOf(it), updateState, firmwareUri)
+        }
         val target = getTarget(address)
         when (route(hardware, address)) {
             FirmwareUpdateRoute.Usb ->
@@ -82,7 +86,8 @@ class DefaultFirmwareUpdateManager(
 
             FirmwareUpdateRoute.Esp32Usb -> {
                 // With full install on, a release is taken as its factory image.
-                val factory = Esp32UsbOptions.current.value.allowMerged
+                // With no connected device nothing is known of what it holds, so a release goes on as its full image.
+                val factory = Esp32UsbOptions.current.value.allowMerged || standalonePortKey(address) != null
                 val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState, factory)
                 obtained.image?.let {
                     // The address passed in is the port key itself, without the transport prefix.
@@ -158,7 +163,8 @@ class DefaultFirmwareUpdateManager(
 
     internal fun route(hardware: DeviceHardware, address: String = ""): FirmwareUpdateRoute = when {
         // No connected device: the user picked a serial port, which is always a cable update of an ESP32.
-        standalonePortKey(address) != null -> FirmwareUpdateRoute.Esp32Usb
+        standalonePortKey(address) != null ->
+            if (hardware.isEsp32Arc) FirmwareUpdateRoute.Esp32Usb else FirmwareUpdateRoute.Usb
 
         radioPrefs.isSerial() -> {
             if (hardware.isEsp32Arc) FirmwareUpdateRoute.Esp32Usb else FirmwareUpdateRoute.Usb

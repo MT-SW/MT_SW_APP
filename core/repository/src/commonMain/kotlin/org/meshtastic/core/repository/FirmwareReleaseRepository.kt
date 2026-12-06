@@ -18,6 +18,7 @@ package org.meshtastic.core.repository
 
 import kotlinx.coroutines.flow.Flow
 import org.meshtastic.core.model.FirmwareRelease
+import org.meshtastic.core.model.FirmwareReleaseType
 
 interface FirmwareReleaseRepository {
     /** A flow that provides the latest STABLE firmware release. */
@@ -39,5 +40,11 @@ interface FirmwareReleaseRepository {
     suspend fun getManifestTargets(release: FirmwareRelease): Set<String>?
 
     /** Invalidates the local cache of firmware releases. */
+    /**
+     * Every release of [type] the release list offers, newest first: the whole list of the web flasher, not only the
+     * latest one. Empty for a type that has no list (nightly, own file) or when the list cannot be had.
+     */
+    suspend fun listReleases(type: FirmwareReleaseType): List<FirmwareRelease> = emptyList()
+
     suspend fun invalidateCache()
 }

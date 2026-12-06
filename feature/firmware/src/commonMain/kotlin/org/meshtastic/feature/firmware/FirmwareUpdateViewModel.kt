@@ -210,6 +210,10 @@ class FirmwareUpdateViewModel(
     private var pendingLocalFirmwareArtifact: FirmwareArtifact? = null
     private var originalDeviceAddress: String? = null
 
+    /** The model and release the user picks for a device that is not connected; null for a connected device. */
+    val standaloneChoice: StateFlow<StandaloneChoice?>
+        field = MutableStateFlow<StandaloneChoice?>(null)
+
     /** True while an update of a port chosen by hand runs: there is no connected device to back up or verify with. */
     private var standaloneUpdate = false
     private var transferStarted = false
@@ -361,6 +365,11 @@ class FirmwareUpdateViewModel(
 
     fun setReleaseType(type: FirmwareReleaseType) {
         selectedReleaseType.value = type
+        if (standaloneUpdate) {
+            Logger.i { "Firmware update: channel $type chosen for a device with no connection" }
+            viewModelScope.launch { loadStandaloneReleases() }
+            return
+        }
         checkForUpdates()
     }
 
@@ -434,6 +443,7 @@ class FirmwareUpdateViewModel(
     @Suppress("LongMethod")
     fun checkForUpdates() {
         standaloneUpdate = false
+        standaloneChoice.value = null
         flashAttempt?.cancelled()
         updateJob?.cancel()
         clearPendingLocalFirmwareFile()
@@ -611,6 +621,27 @@ class FirmwareUpdateViewModel(
         viewModelScope.launch { showPortChoice() }
     }
 
+    /** The user picked a device found in its Bluetooth update mode: an own file or a chosen release goes to it. */
+    fun selectStandaloneDfuDevice(device: DfuDeviceChoice) {
+        Logger.i { "Firmware update: device in update mode chosen by hand, no connection" }
+        standaloneUpdate = true
+        val hardware = DeviceHardware(displayName = device.name, architecture = "nrf52")
+        deviceHardware.value = hardware
+        currentFirmwareVersion.value = null
+        standaloneChoice.value = StandaloneChoice(loading = true)
+        selectedReleaseType.value = FirmwareReleaseType.LOCAL
+        viewModelScope.launch { loadStandaloneModels() }
+        state.value =
+            FirmwareUpdateState.Ready(
+                release = null,
+                deviceHardware = hardware,
+                address = STANDALONE_DFU_PREFIX + device.address,
+                showBootloaderWarning = false,
+                updateMethod = FirmwareUpdateMethod.Ble,
+                customFile = true,
+            )
+    }
+
     /** The user picked [port]: from here on the update is a normal own-file one over the cable, with no connection. */
     fun selectStandalonePort(port: SerialPortChoice) {
         Logger.i { "Firmware update: serial port chosen by hand, no device connected" }
@@ -618,7 +649,9 @@ class FirmwareUpdateViewModel(
         val hardware = DeviceHardware(displayName = port.label, architecture = "esp32")
         deviceHardware.value = hardware
         currentFirmwareVersion.value = null
+        standaloneChoice.value = StandaloneChoice(loading = true)
         selectedReleaseType.value = FirmwareReleaseType.LOCAL
+        viewModelScope.launch { loadStandaloneModels() }
         state.value =
             FirmwareUpdateState.Ready(
                 release = null,
@@ -628,6 +661,70 @@ class FirmwareUpdateViewModel(
                 updateMethod = FirmwareUpdateMethod.EspUsb,
                 customFile = true,
             )
+    }
+
+    private fun editChoice(transform: (StandaloneChoice) -> StandaloneChoice) {
+        standaloneChoice.value = transform(standaloneChoice.value ?: StandaloneChoice())
+    }
+
+    private fun updateStandaloneReady(transform: (FirmwareUpdateState.Ready) -> FirmwareUpdateState.Ready) {
+        val ready = state.value as? FirmwareUpdateState.Ready ?: return
+        state.value = transform(ready)
+    }
+
+    private suspend fun loadStandaloneModels() {
+        val models =
+            safeCatching { deviceHardwareRepository.listAll() }
+                .getOrDefault(emptyList())
+                .filter { it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc }
+        Logger.i { "Firmware update: ${models.size} device models to choose from" }
+        editChoice { it.copy(models = models, loading = false) }
+    }
+
+    /** The user picked the model of the device on the cable; its channel and version list follow. */
+    fun selectStandaloneModel(model: DeviceHardware) {
+        if (!standaloneUpdate) return
+        Logger.i { "Firmware update: model chosen for a device with no connection (${model.platformioTarget})" }
+        deviceHardware.value = model
+        editChoice { it.copy(model = model) }
+        updateStandaloneReady {
+            it.copy(
+                deviceHardware = model,
+                updateMethod =
+                when {
+                    standaloneDfuAddress(it.address) != null -> FirmwareUpdateMethod.Ble
+                    model.isEsp32Arc -> FirmwareUpdateMethod.EspUsb
+                    else -> FirmwareUpdateMethod.Usb
+                },
+                customFile = false,
+            )
+        }
+        viewModelScope.launch { loadStandaloneReleases() }
+    }
+
+    /** The versions of the chosen channel, as the web flasher lists them, for the chosen model. */
+    private suspend fun loadStandaloneReleases() {
+        val type = selectedReleaseType.value
+        val model = standaloneChoice.value?.model
+        if (type == FirmwareReleaseType.LOCAL || model == null) {
+            editChoice { it.copy(releases = emptyList(), release = null, loading = false) }
+            updateStandaloneReady { it.copy(release = null) }
+            return
+        }
+        editChoice { it.copy(loading = true) }
+        val all = safeCatching { firmwareReleaseRepository.listReleases(type) }.getOrDefault(emptyList())
+        val releases = all
+        Logger.i { "Firmware update: ${releases.size} $type versions to choose from" }
+        val first = releases.firstOrNull()
+        editChoice { it.copy(releases = releases, release = first, loading = false) }
+        updateStandaloneReady { it.copy(release = first) }
+    }
+
+    fun selectStandaloneRelease(release: FirmwareRelease) {
+        if (!standaloneUpdate) return
+        Logger.i { "Firmware update: version ${release.id} chosen for a device with no connection" }
+        editChoice { it.copy(release = release) }
+        updateStandaloneReady { it.copy(release = release) }
     }
 
     /**
@@ -1567,11 +1664,16 @@ class FirmwareUpdateViewModel(
 
     private fun applyLocalFirmwareResolution(resolution: LocalFirmwareResolution, state: FirmwareUpdateState.Ready) {
         when (resolution) {
-            is LocalFirmwareResolution.Invalid ->
+            is LocalFirmwareResolution.Invalid -> {
+                Logger.w {
+                    "Firmware update: file refused, reason=${resolution.reason}, ownFileSwitch=${state.customFile}, " +
+                        "unidentified=${state.deviceHardware.isUnidentified}, method=${state.updateMethod}"
+                }
                 this.state.value =
                     FirmwareUpdateState.Error(
                         localFirmwareValidationError(resolution.reason, resolution.fileName, state),
                     )
+            }
 
             is LocalFirmwareResolution.Resolved -> {
                 pendingLocalFirmwareArtifact = resolution.temporaryArtifact
@@ -1624,7 +1726,7 @@ class FirmwareUpdateViewModel(
         // Local-file installs never wipe; drop any opt-in left over from an earlier, failed attempt.
         pendingFactoryResetAfterUpdate = false
         bootloaderFault.value = null
-        if (currentState.updateMethod is FirmwareUpdateMethod.Ble && !isValidBluetoothAddress(currentState.address)) {
+        if (currentState.updateMethod is FirmwareUpdateMethod.Ble && !isValidBluetoothAddress(standaloneDfuAddress(currentState.address) ?: currentState.address)) {
             state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_no_device))
             cleanupPendingLocalFirmwareArtifact(pendingArtifact)
             return
@@ -1895,6 +1997,7 @@ class FirmwareUpdateViewModel(
     /** Lets a self-built file be flashed under any name; unlisted devices are always in this mode. */
     fun setCustomFileMode(enabled: Boolean) {
         val current = state.value as? FirmwareUpdateState.Ready ?: return
+        Logger.i { "Firmware update: own-file switch ${if (enabled) "on" else "off"}" }
         state.value = current.copy(customFile = enabled)
     }
 
