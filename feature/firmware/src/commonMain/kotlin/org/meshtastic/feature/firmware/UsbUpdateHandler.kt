@@ -48,4 +48,21 @@ class UsbUpdateHandler(
         updateState = updateState,
         retrieveUsbFirmware = firmwareRetriever::retrieveUsbFirmware,
     )
+
+    /** An update of a device picked by hand: the connected device is never asked to reboot. */
+    suspend fun startPickedUpdate(
+        release: FirmwareRelease,
+        hardware: DeviceHardware,
+        updateState: (FirmwareUpdateState) -> Unit,
+        firmwareUri: CommonUri?,
+    ): FirmwareArtifact? = performUsbUpdate(
+        release = release,
+        hardware = hardware,
+        firmwareUri = firmwareUri,
+        radioController = radioController,
+        nodeRepository = nodeRepository,
+        updateState = updateState,
+        retrieveUsbFirmware = firmwareRetriever::retrieveUsbFirmware,
+        askNodeToReboot = false,
+    )
 }

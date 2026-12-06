@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.meshtastic.core.resources.firmware_update_other_device
 import org.meshtastic.core.resources.firmware_update_dfu_none
 import org.meshtastic.core.resources.firmware_update_dfu_title
 import org.meshtastic.core.resources.firmware_update_dfu_scanning
@@ -321,6 +322,7 @@ fun FirmwareUpdateScreen(
                 onOpenBluetoothSettings = onOpenBluetoothSettings,
                 onSelectPort = viewModel::selectStandalonePort,
                 onSelectDfuDevice = viewModel::selectStandaloneDfuDevice,
+                onOpenOtherDevice = viewModel::openOtherDeviceChoice.takeIf { viewModel.otherDeviceAvailable },
                 onRefreshPorts = viewModel::refreshPorts,
                 onSelectModel = viewModel::selectStandaloneModel,
                 onSelectRelease = viewModel::selectStandaloneRelease,
@@ -559,8 +561,18 @@ private fun FirmwareUpdateContent(
                     onSelectDfu = actions.onSelectDfuDevice,
                 )
 
-            is FirmwareUpdateState.Ready ->
+            is FirmwareUpdateState.Ready -> {
                 ReadyState(state = state, selectedReleaseType = selectedReleaseType, actions = actions)
+                val openOther = actions.onOpenOtherDevice
+                if (openOther != null && LocalStandaloneChoice.current == null) {
+                    Spacer(Modifier.height(16.dp))
+                    OutlinedButton(onClick = openOther, modifier = Modifier.fillMaxWidth()) {
+                        Icon(MeshtasticIcons.Usb, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(Res.string.firmware_update_other_device), maxLines = 2)
+                    }
+                }
+            }
 
             is FirmwareUpdateState.Downloading ->
                 ProgressContent(

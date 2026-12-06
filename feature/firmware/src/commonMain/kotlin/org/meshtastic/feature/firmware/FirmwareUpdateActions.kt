@@ -53,6 +53,8 @@ data class FirmwareUpdateActions(
     val onSelectPort: (SerialPortChoice) -> Unit = {},
     val onRefreshPorts: () -> Unit = {},
     val onSelectDfuDevice: (DfuDeviceChoice) -> Unit = {},
+    /** Null where updating another device is not possible, which hides the button. */
+    val onOpenOtherDevice: (() -> Unit)? = null,
     val onSelectModel: (DeviceHardware) -> Unit = {},
     val onSelectRelease: (FirmwareRelease) -> Unit = {},
 )

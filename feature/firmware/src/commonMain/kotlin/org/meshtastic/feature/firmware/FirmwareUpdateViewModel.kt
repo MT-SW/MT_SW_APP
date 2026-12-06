@@ -613,6 +613,21 @@ class FirmwareUpdateViewModel(
         state.value = FirmwareUpdateState.ChoosePort(ports)
     }
 
+    /** Whether the update of another device by cable can be offered from this platform. */
+    val otherDeviceAvailable: Boolean
+        get() = usbManager.supportsEsp32Usb
+
+    /**
+     * The user wants to update a different device than the connected one (for example one not yet in the network),
+     * by cable or over Bluetooth. The connected device stays as it is; only this screen moves to the choice of port.
+     */
+    fun openOtherDeviceChoice() {
+        Logger.i { "Firmware update: another device than the connected one chosen" }
+        updateJob?.cancel()
+        clearPendingLocalFirmwareFile()
+        viewModelScope.launch { showPortChoice() }
+    }
+
     /** Looks for serial ports again (a cable plugged in after the screen was opened). */
     fun refreshPorts() {
         val current = state.value as? FirmwareUpdateState.ChoosePort ?: return

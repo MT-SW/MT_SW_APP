@@ -90,13 +90,17 @@ class DefaultFirmwareUpdateManager(
         val target = getTarget(address)
         when (chosenRoute) {
             FirmwareUpdateRoute.Usb ->
-                usbUpdateHandler.startUpdate(
-                    release = release,
-                    hardware = hardware,
-                    target = target,
-                    updateState = updateState,
-                    firmwareUri = firmwareUri,
-                )
+                if (standalonePortKey(address) != null) {
+                    usbUpdateHandler.startPickedUpdate(release, hardware, updateState, firmwareUri)
+                } else {
+                    usbUpdateHandler.startUpdate(
+                        release = release,
+                        hardware = hardware,
+                        target = target,
+                        updateState = updateState,
+                        firmwareUri = firmwareUri,
+                    )
+                }
 
             FirmwareUpdateRoute.Esp32Usb -> {
                 // With full install on, a release is taken as its factory image.

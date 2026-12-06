@@ -44,7 +44,14 @@ private suspend fun rebootToUf2Bootloader(
     radioController: RadioController,
     nodeRepository: NodeRepository,
     updateState: (FirmwareUpdateState) -> Unit,
+    askNodeToReboot: Boolean = true,
 ) {
+    if (!askNodeToReboot) {
+        // The device to update was picked by hand and is not the connected one: asking the connected node to reboot
+        // would restart the wrong device. The drive of the picked device has to be in its bootloader already.
+        Logger.i { "USB update: picked by hand, the connected device is left alone" }
+        return
+    }
     if (nodeRepository.myNodeInfo.value == null) {
         // No connected device to ask: it must already be in its bootloader (a double press of reset), as its drive is
         // what the user points at next.
@@ -347,11 +354,12 @@ internal suspend fun performUsbUpdate(
     nodeRepository: NodeRepository,
     updateState: (FirmwareUpdateState) -> Unit,
     retrieveUsbFirmware: suspend (FirmwareRelease, DeviceHardware, (Float) -> Unit) -> FirmwareArtifact?,
+    askNodeToReboot: Boolean = true,
 ): FirmwareArtifact? {
     var cleanupArtifact: FirmwareArtifact? = null
     return try {
         if (firmwareUri != null) {
-            rebootToUf2Bootloader(radioController, nodeRepository, updateState)
+            rebootToUf2Bootloader(radioController, nodeRepository, updateState, askNodeToReboot)
 
             val sourceArtifact =
                 FirmwareArtifact(uri = firmwareUri, fileName = firmwareUri.pathSegments.lastOrNull() ?: "firmware.uf2")
@@ -371,7 +379,7 @@ internal suspend fun performUsbUpdate(
                 )
                 null
             } else {
-                rebootToUf2Bootloader(radioController, nodeRepository, updateState)
+                rebootToUf2Bootloader(radioController, nodeRepository, updateState, askNodeToReboot)
 
                 val fileName = firmwareFile.fileName ?: "firmware.uf2"
                 val fileSaveState = FirmwareUpdateState.AwaitingFileSave(firmwareFile, fileName)
