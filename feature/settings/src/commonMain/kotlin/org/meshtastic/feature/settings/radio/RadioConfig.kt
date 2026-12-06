@@ -97,7 +97,6 @@ import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.Upload
-import org.meshtastic.core.ui.icon.UsbOff
 import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.navigation.ConfigRoute
 import org.meshtastic.feature.settings.settingsPlatform
@@ -162,16 +161,6 @@ fun RadioConfigItemList(
         }
 
         if (state.isLocal) {
-            BackupRestoreSection(
-                isManaged = isManaged,
-                enabled = enabled,
-                onImport = onImport,
-                onExport = onExport,
-                databaseBackupAvailable = databaseBackupAvailable,
-                onBackupDatabase = onBackupDatabase,
-                onRestoreDatabase = onRestoreDatabase,
-                onMergeDatabase = onMergeDatabase,
-            )
             AdvancedSection(
                 isManaged = isManaged,
                 isOtaCapable = isOtaCapable,
@@ -181,6 +170,16 @@ fun RadioConfigItemList(
                 snifferLoading = snifferLoading,
                 snifferSupported = snifferSupported,
                 onSetSnifferEnabled = onSetSnifferEnabled,
+            )
+            BackupRestoreSection(
+                isManaged = isManaged,
+                enabled = enabled,
+                onImport = onImport,
+                onExport = onExport,
+                databaseBackupAvailable = databaseBackupAvailable,
+                onBackupDatabase = onBackupDatabase,
+                onRestoreDatabase = onRestoreDatabase,
+                onMergeDatabase = onMergeDatabase,
             )
         }
     }
@@ -367,7 +366,7 @@ private fun AdvancedSection(
         if (!isOtaCapable && settingsPlatform.firmware) {
             ListItem(
                 text = stringResource(Res.string.firmware_standalone_title),
-                leadingIcon = MeshtasticIcons.UsbOff,
+                leadingIcon = MeshtasticIcons.SystemUpdate,
                 onClick = { onNavigate(FirmwareRoute.FirmwareUpdate) },
             )
         }
