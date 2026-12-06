@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
@@ -75,6 +76,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
@@ -1101,6 +1103,8 @@ private fun DeviceModeTabs(otherSelected: Boolean, onShowConnectedDevice: (() ->
     }
 }
 
+private const val FIRMWARE_RELEASES_URL = "https://github.com/MT-SW/MT_SW_FIRMWARE/releases"
+
 /** The way to pick another device: by the USB cable or over Bluetooth, one at a time. */
 @Composable
 private fun TransportSwitch(
@@ -1194,6 +1198,15 @@ private fun ChoosePortState(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
+        val uriHandler = LocalUriHandler.current
+        TextButton(
+            onClick = {
+                Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
+                uriHandler.openUri(FIRMWARE_RELEASES_URL)
+            },
+        ) {
+            Text(FIRMWARE_RELEASES_URL.removePrefix("https://"), maxLines = 1)
+        }
         if (bluetooth) {
             BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan, scanViewModel::stop)
         } else {
