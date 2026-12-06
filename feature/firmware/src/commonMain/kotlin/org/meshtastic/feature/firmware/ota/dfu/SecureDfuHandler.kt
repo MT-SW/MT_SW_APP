@@ -589,7 +589,12 @@ class SecureDfuHandler(
     }
 
     /** Installs [job] on the radio at [target]. */
-    internal suspend fun update(job: DfuJob, target: String, onEvent: (UpdateEvent) -> Unit) {
+    internal suspend fun update(
+        job: DfuJob,
+        target: String,
+        onEvent: (UpdateEvent) -> Unit,
+        alreadyInUpdateMode: Boolean = false,
+    ) {
         tuning = dfuPrefs.tuning.value
         runTimings = timings.tunedBy(tuning)
         sessionTimings = runTimings.dfuSession
@@ -603,22 +608,33 @@ class SecureDfuHandler(
         val run = DfuRun()
         try {
             withContext(ioDispatcher) {
+                // A device found in its update mode has no application to trigger: nothing to send, nothing to wait for.
                 var preStart =
-                    enterDfuMode(
-                        target,
-                        meshLink,
-                        bleScanner,
-                        bleConnectionFactory,
-                        dispatchers,
-                        runTimings,
-                        onEvent,
-                    )
+                    if (alreadyInUpdateMode) {
+                        Logger.i { "DFU: the device is already in its update mode, no trigger sent" }
+                        PreStartBudget(sessionTimings.preStartBudget)
+                    } else {
+                        enterDfuMode(
+                            target,
+                            meshLink,
+                            bleScanner,
+                            bleConnectionFactory,
+                            dispatchers,
+                            runTimings,
+                            onEvent,
+                        )
+                    }
                 run.triggered = true
-                delay(sessionTimings.rebootWait)
+                if (!alreadyInUpdateMode) delay(sessionTimings.rebootWait)
                 var detection = detectBootloaderProtocol(target, onEvent)
                 // The radio may have missed the trigger or come up late: send it again and look again.
                 var round = 1
-                while (job is DfuJob.Application && detection == BootloaderDetection.Unknown && round < DETECT_ROUNDS) {
+                while (
+                    job is DfuJob.Application &&
+                    !alreadyInUpdateMode &&
+                    detection == BootloaderDetection.Unknown &&
+                    round < DETECT_ROUNDS
+                ) {
                     round++
                     Logger.w { "DFU: bootloader not seen, triggering and scanning again ($round/$DETECT_ROUNDS)" }
                     onEvent(UpdateEvent.RetryScheduled(round, DETECT_ROUNDS))

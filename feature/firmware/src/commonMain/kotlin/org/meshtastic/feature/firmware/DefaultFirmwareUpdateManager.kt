@@ -71,7 +71,14 @@ class DefaultFirmwareUpdateManager(
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
         // A device found in its Bluetooth update mode: its application address is one below the one it advertises from.
         standaloneDfuAddress(address)?.let {
-            return@withOperation nordicDfu(release, hardware, applicationAddressOf(it), updateState, firmwareUri)
+            return@withOperation nordicDfu(
+                release,
+                hardware,
+                applicationAddressOf(it),
+                updateState,
+                firmwareUri,
+                alreadyInUpdateMode = true,
+            )
         }
         val target = getTarget(address)
         when (route(hardware, address)) {
@@ -147,6 +154,7 @@ class DefaultFirmwareUpdateManager(
         firmwareUri: CommonUri?,
         // Recovery stays on the app's method: it finds a device already in update mode at its other address.
         mayUseLibrary: Boolean = false,
+        alreadyInUpdateMode: Boolean = false,
     ): FirmwareArtifact? {
         val obtained = imageObtainer.nordicDfu(release, hardware, firmwareUri, updateState)
         obtained.image?.let {
@@ -155,7 +163,7 @@ class DefaultFirmwareUpdateManager(
             if (mayUseLibrary && zip != null && secureDfuHandler.usesLibrary) {
                 secureDfuHandler.updateWithLibrary(zip.uri.toString(), it.firmware.size, target, onEvent)
             } else {
-                secureDfuHandler.update(DfuJob.Application(it), target, onEvent)
+                secureDfuHandler.update(DfuJob.Application(it), target, onEvent, alreadyInUpdateMode)
             }
         }
         return obtained.artifact
