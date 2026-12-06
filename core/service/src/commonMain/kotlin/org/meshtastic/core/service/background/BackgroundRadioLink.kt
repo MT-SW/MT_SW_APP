@@ -96,7 +96,7 @@ class BackgroundRadioLink(
         Logger.i { "Background radio link connected" }
         synchronized(lock) {
             connected = true
-            connectedAt = nowMillis()
+            connectedAt = nowMillis
             // A new start of the conversation (also after the device was in use): ask for the configuration again.
             configAsked = false
         }
@@ -104,7 +104,7 @@ class BackgroundRadioLink(
     }
 
     /** How long this link has been connected, 0 when it never was: tells a stable link from one that drops at once. */
-    fun connectedForMs(): Long = synchronized(lock) { if (connected) nowMillis() - connectedAt else 0L }
+    fun connectedForMs(): Long = synchronized(lock) { if (connected) nowMillis - connectedAt else 0L }
 
     override fun onDisconnect(errorMessage: String?) {
         Logger.i { "Background radio link ended: ${errorMessage ?: "-"}" }
