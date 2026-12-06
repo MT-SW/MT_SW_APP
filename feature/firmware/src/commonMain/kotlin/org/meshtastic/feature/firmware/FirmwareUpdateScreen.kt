@@ -201,6 +201,7 @@ import org.meshtastic.core.resources.open_bluetooth_settings
 import org.meshtastic.core.resources.save
 import org.meshtastic.core.resources.skip
 import org.meshtastic.core.resources.unknown
+import org.meshtastic.core.resources.unknown_device
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.DropdownMenu
@@ -480,7 +481,11 @@ private fun FirmwareUpdateScaffold(
                 .floatingBarEndPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            if (deviceHardware != null) {
+            // While the port of another device is being chosen, the card must not show the connected one.
+            val choosingOther = state is FirmwareUpdateState.ChoosePort
+            val unknownDevice = DeviceHardware(displayName = stringResource(Res.string.unknown_device))
+            val shownHardware = if (choosingOther) unknownDevice else deviceHardware
+            if (shownHardware != null) {
                 Spacer(Modifier.height(16.dp))
                 // Recovery flashes the stored channel's current release, so the channel picker would mislead.
                 val showReleaseSelector =
@@ -498,9 +503,9 @@ private fun FirmwareUpdateScaffold(
                     }
                 }
                 DeviceInfoCard(
-                    deviceHardware = deviceHardware,
-                    release = selectedRelease,
-                    currentFirmwareVersion = currentVersion,
+                    deviceHardware = shownHardware,
+                    release = if (choosingOther) null else selectedRelease,
+                    currentFirmwareVersion = if (choosingOther) null else currentVersion,
                     selectedReleaseType = selectedReleaseType,
                     bootloader = (state as? FirmwareUpdateState.Ready)?.bootloader,
                 )
@@ -1066,7 +1071,7 @@ private fun DeviceModeTabs(otherSelected: Boolean, onShowConnected: (() -> Unit)
                 Spacer(Modifier.width(8.dp))
                 Text(connectedLabel, maxLines = 1)
             }
-            Button(onClick = {}, modifier = Modifier.weight(1f)) {
+            Button(onClick = { onShowOther?.invoke() }, modifier = Modifier.weight(1f)) {
                 Icon(MeshtasticIcons.MeshRadioSearch, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(otherLabel, maxLines = 1)
