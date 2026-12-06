@@ -27,6 +27,7 @@ import org.meshtastic.core.navigation.FirmwareRoute
 import org.meshtastic.feature.firmware.FirmwareDfuFailureHint
 import org.meshtastic.feature.firmware.FirmwareDfuReportText
 import org.meshtastic.feature.firmware.FirmwareDfuSettingsCard
+import org.meshtastic.core.navigation.SettingsRoute
 import org.meshtastic.feature.firmware.FirmwareUpdateScreen
 import org.meshtastic.feature.firmware.FirmwareUpdateViewModel
 import org.meshtastic.feature.firmware.LocalFirmwareDfuFailureHint
@@ -44,6 +45,7 @@ private fun FirmwareUpdateWithSettings(backStack: NavBackStack<NavKey>) {
     ) {
         FirmwareUpdateScreen(
             onNavigateUp = dropUnlessResumed { backStack.removeLastOrNull() },
+            onOpenBluetoothSettings = dropUnlessResumed { backStack.add(SettingsRoute.Bluetooth) },
             viewModel = metroViewModel<FirmwareUpdateViewModel>(),
         )
     }

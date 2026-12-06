@@ -898,7 +898,7 @@
     <string name="firmware_maintenance_wrong_destination">Ta lokalizacja nie jest dyskiem aktualizacji urządzenia, więc nic nie zostało zapisane na urządzeniu. Wybierz dysk wymienny, który pojawia się, gdy urządzenie jest w trybie aktualizacji.</string>
     <string name="firmware_old">Oprogramowanie układowe radia jest zbyt stare, aby komunikować się z tą aplikacją. Aby uzyskać więcej informacji na ten temat, zobacz &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;nasz przewodnik instalacji oprogramowania układowego&lt;/a&gt;.</string>
     <string name="firmware_recovery_banner">Dokończ aktualizację %1$s</string>
-    <string name="firmware_recovery_ble_failed">Nie udało się dokończyć aktualizacji przez Bluetooth. Fabryczny bootloader tego urządzenia nie potrafi niezawodnie dokończyć przerwanej aktualizacji bezprzewodowo. Podłącz je do komputera przez USB i przeflashuj narzędziem DFU producenta (np. adafruit-nrfutil), aby odzyskać urządzenie.</string>
+    <string name="firmware_recovery_ble_usb">Nie udało się dokończyć aktualizacji przez Bluetooth. Podłącz urządzenie przez USB i wgraj firmware na jego dysk albo narzędziem DFU (np. adafruit-nrfutil).</string>
     <string name="firmware_recovery_button">Wznów aktualizację firmware</string>
     <string name="firmware_recovery_dismiss">Odrzuć odzyskiwanie firmware</string>
     <string name="firmware_recovery_explanation">To urządzenie jest w trybie bootloadera po niedokończonej aktualizacji firmware. Trzymaj je w pobliżu - zostanie przeflashowane, aby dokończyć aktualizację.</string>
@@ -3641,11 +3641,17 @@
     <string name="connect_code_invalid">Ten kod nie jest kodem połączenia mesh.</string>
     <string name="device_model_banana_for_scale">Banan dla porównania skali</string>
     <string name="device_model_in_space_hint">Stoi obok aplikacji, w prawdziwym rozmiarze. Ściśnij i przeciągnij palcami, aby go przesunąć.</string>
-    <string name="firmware_maintenance_ble_upgrade_text">Aktualizuje bootloader na %1$s przez Bluetooth, a potem instaluje firmware od nowa. Trwa około dziesięciu minut. Najpierw odłącz USB: przy podłączonym kablu nowy bootloader czeka na USB.</string>
+    <string name="firmware_maintenance_ble_upgrade_reinstall_text">Aktualizuje bootloader na %1$s przez Bluetooth, a potem instaluje firmware %2$s od nowa. Trwa około dziesięciu minut. Najpierw odłącz USB: przy podłączonym kablu nowy bootloader czeka na USB.</string>
     <string name="firmware_update_bootloader_downloading">Pobieranie bootloadera...</string>
     <string name="firmware_update_bootloader_installed">Bootloader: %1$s</string>
     <string name="firmware_update_bootloader_installing">Instalowanie bootloadera. To potrwa kilka minut.</string>
     <string name="firmware_update_bootloader_latest">Najnowszy bootloader: %1$s</string>
+    <string name="firmware_update_bootloader_already_current">Bootloader %1$s jest już aktualny. Nic nie zostało zapisane.</string>
+    <string name="firmware_update_bootloader_version_unread">Firmware został wgrany od nowa, ale bootloader nie podał swojej wersji, więc aktualizacja nie jest potwierdzona.</string>
+    <string name="firmware_update_may_have_no_firmware">%1$s Urządzenie może nie mieć firmware, dopóki aktualizacja się nie skończy. Spróbuj jeszcze raz albo zaktualizuj je przez USB.</string>
+    <string name="firmware_update_needs_pin_text">To urządzenie jest sparowane bez PIN-u, a aktualizacja przez Bluetooth działa tylko przy parowaniu z PIN-em. Ustaw parowanie Bluetooth na losowy lub stały PIN, sparuj ponownie i zaktualizuj.</string>
+    <string name="firmware_update_needs_pin_title">Najpierw włącz parowanie z PIN-em</string>
+    <string name="firmware_update_stopping">Zatrzymywanie aktualizacji…</string>
     <string name="firmware_update_bootloader_mismatch">Bootloader zgłasza %1$s, ale ta paczka jest dla %2$s. Nic nie zostało zapisane.</string>
     <string name="firmware_update_bootloader_model_unknown">Bootloader nie podał modelu, więc ta paczka dla %1$s nie została zapisana.</string>
     <string name="firmware_update_bootloader_not_back">Urządzenie nie wróciło przez Bluetooth. Na USB czeka jako dysk: zainstaluj tam firmware albo odłącz je, zresetuj i użyj odzyskiwania.</string>

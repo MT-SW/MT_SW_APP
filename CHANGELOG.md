@@ -83,11 +83,15 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Test asystenta i /sprzet po polsku (wszystkie wersje).** W polskiej aplikacji pytanie testowe i raport o sprzęcie były po angielsku. Teraz mają język aplikacji, a miejsce działania dyktowania jest opisane po polsku. Po polsku jest też porównanie NPU i karty graficznej. Na iPhonie/iPadzie test dyktowania pokazuje, gdzie ono działa (wcześniej „?”).
 * **iPhone/iPad: aplikacja nie zamyka się po zrobieniu zdjęcia i przy wejściu w „Dane i logi”.** Brakowało zgody na odczyt albumu ze zdjęciami. Przy pierwszym użyciu system zapyta o dostęp do Zdjęć.
 * **Wybór folderu na logi nie blokuje aplikacji (wszystkie wersje).** Przy starcie i w „Dane i logi” jest „Zapisuj w folderze aplikacji”. Na iPhonie/iPadzie wybrany folder jest zapamiętywany prościej, a nieudany wybór trafia do logu. Folder na logi jest teraz w sekcji „Foldery”, obok folderu zdjęć i ma własną ikonę. Usunięto „Nie zapisuj logów w folderze”. Pozycje w części o logach mają równy układ i osobne ikony.
+* **Kopia ustawień przed aktualizacją firmware (wszystkie wersje).** Kopia nie była robiona: obiekt kopii nie trafiał do ekranu aktualizacji. Teraz jest robiona przed każdą aktualizacją, zgodnie z ustawieniami.
+* **Aktualizacja bootloadera nRF52 przez Bluetooth: poprawki z oryginału (wszystkie wersje).** Z oryginału z 5–6 grudnia: bezpieczne zatrzymanie (po przerwaniu urządzenie dostaje reset i wraca do swojego firmware, ekran pokazuje „Zatrzymywanie…”), blokada przy parowaniu bez PIN-u z przyciskiem do ustawień Bluetooth, propozycja aktualizacji także gdy urządzenie nie podaje wersji bootloadera, wybór firmware do ponownego wgrania z jego wersją w potwierdzeniu, komunikat „bootloader już aktualny” i sprawdzenie wersji bootloadera po wgraniu. Działa razem z naszym wyglądem, kopią ustawień i ustawieniami aktualizacji.
 
 ##### Zmiany względem oryginału
 
 * **Połączenia w tle i nasze dodatki przeniesione na nową bibliotekę.** Każde urządzenie dalej ma własne, stale otwarte połączenie.
 
+* **Kopia ustawień przed aktualizacją firmware (wszystkie wersje).** Kopia nie była robiona: obiekt kopii nie trafiał do ekranu aktualizacji. Teraz jest robiona przed każdą aktualizacją, zgodnie z ustawieniami.
+* **Aktualizacja bootloadera nRF52 przez Bluetooth: poprawki z oryginału (wszystkie wersje).** Z oryginału z 5–6 grudnia: bezpieczne zatrzymanie (po przerwaniu urządzenie dostaje reset i wraca do swojego firmware, ekran pokazuje „Zatrzymywanie…”), blokada przy parowaniu bez PIN-u z przyciskiem do ustawień Bluetooth, propozycja aktualizacji także gdy urządzenie nie podaje wersji bootloadera, wybór firmware do ponownego wgrania z jego wersją w potwierdzeniu, komunikat „bootloader już aktualny” i sprawdzenie wersji bootloadera po wgraniu. Działa razem z naszym wyglądem, kopią ustawień i ustawieniami aktualizacji.
 * Zaktualizowano do oryginału w wersji 2.8.6.
 
 #### Wersja v5 (2.8.5)
@@ -1132,11 +1136,15 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Assistant test and /sprzet in the app's language (all versions).** In the Polish app the test question and the hardware report came out in English. Both now use the app's language, and the place where dictation runs is written in Polish there. The NPU and graphics card comparison follows the app's language too. On iPhone/iPad the dictation test now says where dictation runs (it showed “?”).
 * **iPhone/iPad: the app no longer closes after taking a picture or when opening “Data and logs”.** The permission to read the photo album was missing. The system asks for access to Photos at first use.
 * **The log folder choice no longer blocks the app (all versions).** “Save in the app folder” is offered at start and in “Data and logs”. On iPhone/iPad a picked folder is kept in a simpler way and a failed choice is logged. The log folder now sits in the “Folders” section, next to the photo folder, with its own icon. “Stop saving logs to the folder” was removed. The rows of the log section line up and each has its own icon.
+* **Settings backup before a firmware update (all versions).** The backup was not made: the backup object never reached the update screen. It is now made before every update, as set.
+* **nRF52 bootloader update over Bluetooth: fixes from the original (all versions).** From the original of 5–6 December: safe stop (after a cancel the device gets a reset and returns to its firmware, the screen shows “Stopping…”), a block when pairing is without a PIN with a button to the Bluetooth settings, the update is offered also when the device reports no bootloader version, the firmware to put back is chosen and its version shown in the confirmation, an “already current” message, and a bootloader version check after flashing. It works together with our look, settings backup and update settings.
 
 ##### Changes against the original
 
 * **Background connections and our additions moved to the new library.** Every device still has its own, always open connection.
 
+* **Settings backup before a firmware update (all versions).** The backup was not made: the backup object never reached the update screen. It is now made before every update, as set.
+* **nRF52 bootloader update over Bluetooth: fixes from the original (all versions).** From the original of 5–6 December: safe stop (after a cancel the device gets a reset and returns to its firmware, the screen shows “Stopping…”), a block when pairing is without a PIN with a button to the Bluetooth settings, the update is offered also when the device reports no bootloader version, the firmware to put back is chosen and its version shown in the confirmation, an “already current” message, and a bootloader version check after flashing. It works together with our look, settings backup and update settings.
 * Updated to the original app, version 2.8.6.
 
 #### Version v5 (2.8.5)
