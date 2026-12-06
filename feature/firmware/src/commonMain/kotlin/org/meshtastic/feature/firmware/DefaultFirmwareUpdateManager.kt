@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.firmware
 
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -71,6 +72,7 @@ class DefaultFirmwareUpdateManager(
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
         // A device found in its Bluetooth update mode: its application address is one below the one it advertises from.
         standaloneDfuAddress(address)?.let {
+            Logger.i { "Update: start, route=NordicDfu (device found in its update mode), ownFile=${firmwareUri != null}" }
             return@withOperation nordicDfu(
                 release,
                 hardware,
@@ -80,8 +82,13 @@ class DefaultFirmwareUpdateManager(
                 alreadyInUpdateMode = true,
             )
         }
+        val chosenRoute = route(hardware, address)
+        Logger.i {
+            "Update: start, route=$chosenRoute, model=${hardware.platformioTarget.ifEmpty { hardware.hwModelSlug }}, " +
+                "ownFile=${firmwareUri != null}, release=${release.id}"
+        }
         val target = getTarget(address)
-        when (route(hardware, address)) {
+        when (chosenRoute) {
             FirmwareUpdateRoute.Usb ->
                 usbUpdateHandler.startUpdate(
                     release = release,

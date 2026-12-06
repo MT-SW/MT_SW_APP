@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.firmware
 
+import co.touchlab.kermit.Logger
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.firmware_dfu_signal
@@ -61,7 +62,21 @@ internal class UpdateStateMapper(private val updateState: (FirmwareUpdateState) 
     private var slowHint: UiText? = null
     private var throughput = ThroughputTracker()
 
-    fun onEvent(event: UpdateEvent) = updateState(toState(event))
+    private var loggedProgressStep = -1
+
+    fun onEvent(event: UpdateEvent) {
+        if (event is UpdateEvent.Progress) {
+            // Progress comes many times a second; one line per tenth is enough to see where a transfer stopped.
+            val step = (event.fraction * PROGRESS_LOG_STEPS).toInt()
+            if (step != loggedProgressStep) {
+                loggedProgressStep = step
+                Logger.i { "Update: progress ${(event.fraction * PERCENT).toInt()}% of ${event.totalBytes} B" }
+            }
+        } else {
+            Logger.i { "Update: event ${event::class.simpleName}" }
+        }
+        updateState(toState(event))
+    }
 
     private fun toState(event: UpdateEvent): FirmwareUpdateState = when (event) {
         is UpdateEvent.Phase -> FirmwareUpdateState.Processing(ProgressState(event.text()))
@@ -148,3 +163,6 @@ internal fun UpdateEvent.Failed.toErrorState(): FirmwareUpdateState.Error {
 
 /** The error state a failure before the update started shows. */
 internal fun Exception.toErrorState(): FirmwareUpdateState.Error = toFailedEvent().toErrorState()
+
+private const val PROGRESS_LOG_STEPS = 10
+private const val PERCENT = 100
