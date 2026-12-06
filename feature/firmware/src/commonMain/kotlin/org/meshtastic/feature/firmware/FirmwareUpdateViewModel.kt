@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -1280,7 +1281,7 @@ class FirmwareUpdateViewModel(
             firmwareRetriever.retrieveMaintenanceUf2(asset, onProgress)
         },
         awaitDeviceDetach = { timeout ->
-            withTimeoutOrNull(timeout) { usbManager.deviceDetachFlow().first() } != null
+            withTimeoutOrNull(timeout) { usbManager.deviceDetachFlow().firstOrNull() } != null
         },
         unblockCdc = { wait, hold -> usbManager.unblockCdcPort(portsBefore, wait, hold) },
         onVolumeRead = ::onUpdateVolumeRead,
@@ -1322,7 +1323,7 @@ class FirmwareUpdateViewModel(
                         FirmwareUpdateState.Processing(
                             ProgressState(UiText.Resource(Res.string.firmware_update_flashing)),
                         )
-                    withTimeoutOrNull(DEVICE_DETACH_TIMEOUT) { usbManager.deviceDetachFlow().first() }
+                    withTimeoutOrNull(DEVICE_DETACH_TIMEOUT) { usbManager.deviceDetachFlow().firstOrNull() }
                         ?: Logger.w { "Timed out waiting for device to detach, assuming success" }
 
                     // All writes are done once the device detached. Release before verifying: for serial,
