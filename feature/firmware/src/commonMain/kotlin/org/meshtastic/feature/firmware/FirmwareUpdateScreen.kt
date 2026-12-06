@@ -1102,6 +1102,7 @@ private fun ChoosePortState(
     scanViewModel: DfuScanViewModel = metroViewModel(),
 ) {
     val scan by scanViewModel.state.collectAsStateWithLifecycle()
+    val largeHeight = ButtonDefaults.LargeContainerHeight
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         if (state.cableSupported) {
             Spacer(Modifier.height(16.dp))
@@ -1138,7 +1139,6 @@ private fun ChoosePortState(
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(16.dp))
-            val largeHeight = ButtonDefaults.LargeContainerHeight
             state.ports.forEach { port ->
                 Button(
                     onClick = { onSelect(port) },
