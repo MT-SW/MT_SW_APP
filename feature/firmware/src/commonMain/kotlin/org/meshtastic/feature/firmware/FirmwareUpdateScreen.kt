@@ -140,6 +140,7 @@ import org.meshtastic.core.resources.firmware_update_disclaimer_title
 import org.meshtastic.core.resources.firmware_update_disconnect_warning
 import org.meshtastic.core.resources.firmware_update_do_not_close
 import org.meshtastic.core.resources.firmware_update_done
+import org.meshtastic.core.resources.firmware_update_download_hint
 import org.meshtastic.core.resources.firmware_update_error
 import org.meshtastic.core.resources.firmware_update_esp_full_bin_body
 import org.meshtastic.core.resources.firmware_update_esp_full_bin_title
@@ -1185,6 +1186,13 @@ private fun ChoosePortState(
             usbAvailable = state.cableSupported,
             bluetoothAvailable = scan.supported,
             onChange = { bluetoothChosen = it },
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(Res.string.firmware_update_download_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
         if (bluetooth) {
             BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan, scanViewModel::stop)

@@ -1929,6 +1929,7 @@
     <string name="firmware_update_disconnect_warning">Note: This will temporarily disconnect your device during the update.</string>
     <string name="firmware_update_do_not_close">Do not close the app.</string>
     <string name="firmware_update_done">Done</string>
+    <string name="firmware_update_download_hint">To install MT_SW_FIRMWARE, first download it from a chosen release of the project on GitHub.</string>
     <string name="firmware_update_downloading">Downloading firmware...</string>
     <string name="firmware_update_downloading_percent">Downloading firmware... %1$d%</string>
     <string name="firmware_update_enabling_dfu">Enabling DFU mode...</string>
