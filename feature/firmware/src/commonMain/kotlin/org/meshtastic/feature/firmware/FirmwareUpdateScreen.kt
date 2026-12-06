@@ -38,6 +38,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenuItem
@@ -582,6 +583,10 @@ private fun FirmwareUpdateContent(
             )
             Spacer(Modifier.height(16.dp))
         }
+        if (state is FirmwareUpdateState.Ready || state is FirmwareUpdateState.ChoosePort) {
+            FirmwareDownloadHint()
+            Spacer(Modifier.height(16.dp))
+        }
         when (state) {
             is FirmwareUpdateState.Idle,
             FirmwareUpdateState.Checking,
@@ -1103,6 +1108,39 @@ private fun DeviceModeTabs(otherSelected: Boolean, onShowConnectedDevice: (() ->
     }
 }
 
+/** Where MT_SW_FIRMWARE is installed from: it has to be downloaded first, from a chosen release of its project. */
+@Composable
+private fun FirmwareDownloadHint() {
+    val uriHandler = LocalUriHandler.current
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        ) {
+            Icon(MeshtasticIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(Res.string.firmware_update_download_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                TextButton(
+                    onClick = {
+                        Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
+                        uriHandler.openUri(FIRMWARE_RELEASES_URL)
+                    },
+                ) {
+                    Text(FIRMWARE_RELEASES_URL.removePrefix("https://"), maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
 private const val FIRMWARE_RELEASES_URL = "https://github.com/MT-SW/MT_SW_FIRMWARE/releases"
 
 /** The way to pick another device: by the USB cable or over Bluetooth, one at a time. */
@@ -1191,22 +1229,6 @@ private fun ChoosePortState(
             bluetoothAvailable = scan.supported,
             onChange = { bluetoothChosen = it },
         )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            stringResource(Res.string.firmware_update_download_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        val uriHandler = LocalUriHandler.current
-        TextButton(
-            onClick = {
-                Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
-                uriHandler.openUri(FIRMWARE_RELEASES_URL)
-            },
-        ) {
-            Text(FIRMWARE_RELEASES_URL.removePrefix("https://"), maxLines = 1)
-        }
         if (bluetooth) {
             BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan, scanViewModel::stop)
         } else {
