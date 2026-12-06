@@ -83,15 +83,25 @@ class KableBleService(private val peripheral: Peripheral, private val serviceUui
     }
 
     override suspend fun write(characteristic: BleCharacteristic, data: ByteArray, writeType: BleWriteType) =
-        asException {
-            peripheral.write(
-                characteristicOf(serviceUuid, characteristic.uuid),
-                data,
-                when (writeType) {
-                    BleWriteType.WITH_RESPONSE -> WriteType.WithResponse
-                    BleWriteType.WITHOUT_RESPONSE -> WriteType.WithoutResponse
-                },
-            )
+        try {
+            asException {
+                peripheral.write(
+                    characteristicOf(serviceUuid, characteristic.uuid),
+                    data,
+                    when (writeType) {
+                        BleWriteType.WITH_RESPONSE -> WriteType.WithResponse
+                        BleWriteType.WITHOUT_RESPONSE -> WriteType.WithoutResponse
+                    },
+                )
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            Logger.w {
+                "BLE write failed: ${e::class.simpleName}: ${e.message}; type=$writeType, ${data.size} B, " +
+                    "service=$serviceUuid"
+            }
+            throw e
         }
 }
 
