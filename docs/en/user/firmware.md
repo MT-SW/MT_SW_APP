@@ -88,7 +88,7 @@ The same information is shown on the Firmware Update screen when you choose **Lo
 
 ### ESP32 over USB (Android and desktop)
 
-**Choice and tools:** “Application only” or “Full install”; advanced settings are behind the gear.
+**Choice and tools:** “Software update” or “Full installation”; advanced settings are behind the gear.
 
 **ESP32 tools (Android and desktop).** Automatic settings backup before flashing (can be turned off), check that the file fits the partition, full memory backup to a file, chip information and a serial monitor. Not tried on a device. Backups contain the device keys, do not share them.
 
@@ -96,7 +96,7 @@ The same information is shown on the Firmware Update screen when you choose **Lo
 
 **Clean install from a release over USB.** With full install on, the app downloads the device's .factory.bin itself. Not tried on a device.
 
-Connect the device with a cable and connect to it over USB. A plain application file writes only the application. Factory and full files need "Full install". Advanced mode allows an address, more files, erasing the flash (full install only) and faster writing. iPhone/iPad do not allow this.
+Connect the device with a cable and connect to it over USB. A plain application file writes only the application. Factory and full files need "Full installation". Advanced mode allows an address, more files, erasing the flash (full install only) and faster writing. iPhone/iPad do not allow this.
 
 ### In-App USB Update
 

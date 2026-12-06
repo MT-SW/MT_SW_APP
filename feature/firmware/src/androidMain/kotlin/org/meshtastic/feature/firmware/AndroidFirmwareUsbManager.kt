@@ -74,7 +74,10 @@ class AndroidFirmwareUsbManager(private val context: Context, private val usbRep
         .map { (key, driver) ->
             val device = driver.device
             val name = device.productName.orEmpty().ifBlank { device.deviceName }
-            SerialPortChoice(key, "$name (" + "%04X:%04X".format(Locale.ROOT, device.vendorId, device.productId) + ")")
+            SerialPortChoice(
+                key,
+                "$name (" + "%04X:%04X".format(Locale.ROOT, device.vendorId, device.productId) + ")",
+            )
         }
         .also { Logger.i { "ESP32 USB: ${it.size} USB serial device(s) found" } }
 
