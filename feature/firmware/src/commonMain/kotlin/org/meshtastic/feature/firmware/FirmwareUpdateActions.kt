@@ -55,6 +55,8 @@ data class FirmwareUpdateActions(
     val onSelectDfuDevice: (DfuDeviceChoice) -> Unit = {},
     /** Null where updating another device is not possible, which hides the button. */
     val onOpenOtherDevice: (() -> Unit)? = null,
+    /** Back to the connected device from the other-device choice; null when none is connected. */
+    val onShowConnectedDevice: (() -> Unit)? = null,
     val onSelectModel: (DeviceHardware) -> Unit = {},
     val onSelectRelease: (FirmwareRelease) -> Unit = {},
 )

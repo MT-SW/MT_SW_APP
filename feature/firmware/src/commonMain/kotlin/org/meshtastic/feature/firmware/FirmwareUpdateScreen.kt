@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.meshtastic.core.resources.firmware_update_connected_device
 import org.meshtastic.core.resources.firmware_update_other_device
 import org.meshtastic.core.resources.firmware_update_dfu_none
 import org.meshtastic.core.resources.firmware_update_dfu_title
@@ -323,6 +324,7 @@ fun FirmwareUpdateScreen(
                 onSelectPort = viewModel::selectStandalonePort,
                 onSelectDfuDevice = viewModel::selectStandaloneDfuDevice,
                 onOpenOtherDevice = viewModel::openOtherDeviceChoice.takeIf { viewModel.otherDeviceAvailable },
+                onShowConnectedDevice = viewModel::checkForUpdates.takeIf { viewModel.connectedDeviceAvailable },
                 onRefreshPorts = viewModel::refreshPorts,
                 onSelectModel = viewModel::selectStandaloneModel,
                 onSelectRelease = viewModel::selectStandaloneRelease,
@@ -548,6 +550,18 @@ private fun FirmwareUpdateContent(
     ) {
         val onPlayChirpyHop =
             actions.onPlayChirpyHop.takeIf { state.toChirpyHopStatus()?.phase == ChirpyHopUpdatePhase.Active }
+        val showTabs =
+            actions.onOpenOtherDevice != null &&
+                (state is FirmwareUpdateState.Ready || state is FirmwareUpdateState.ChoosePort)
+        if (showTabs) {
+            val otherSelected = state is FirmwareUpdateState.ChoosePort || LocalStandaloneChoice.current != null
+            DeviceModeTabs(
+                otherSelected = otherSelected,
+                onConnected = actions.onShowConnectedDevice,
+                onOther = actions.onOpenOtherDevice,
+            )
+            Spacer(Modifier.height(16.dp))
+        }
         when (state) {
             is FirmwareUpdateState.Idle,
             FirmwareUpdateState.Checking,
@@ -563,15 +577,6 @@ private fun FirmwareUpdateContent(
 
             is FirmwareUpdateState.Ready -> {
                 ReadyState(state = state, selectedReleaseType = selectedReleaseType, actions = actions)
-                val openOther = actions.onOpenOtherDevice
-                if (openOther != null && LocalStandaloneChoice.current == null) {
-                    Spacer(Modifier.height(16.dp))
-                    OutlinedButton(onClick = openOther, modifier = Modifier.fillMaxWidth()) {
-                        Icon(MeshtasticIcons.Usb, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(Res.string.firmware_update_other_device), maxLines = 2)
-                    }
-                }
             }
 
             is FirmwareUpdateState.Downloading ->
@@ -1006,6 +1011,38 @@ private fun StandaloneChoiceCard(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** The two ways in: the device connected to the app, or another one picked by cable or over Bluetooth. */
+@Composable
+private fun DeviceModeTabs(otherSelected: Boolean, onConnected: (() -> Unit)?, onOther: (() -> Unit)?) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        val connectedLabel = stringResource(Res.string.firmware_update_connected_device)
+        val otherLabel = stringResource(Res.string.firmware_update_other_device)
+        if (otherSelected) {
+            OutlinedButton(onClick = { onConnected?.invoke() }, enabled = onConnected != null, modifier = Modifier.weight(1f)) {
+                Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(connectedLabel, maxLines = 1)
+            }
+            Button(onClick = {}, modifier = Modifier.weight(1f)) {
+                Icon(MeshtasticIcons.Usb, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(otherLabel, maxLines = 1)
+            }
+        } else {
+            Button(onClick = {}, modifier = Modifier.weight(1f)) {
+                Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(connectedLabel, maxLines = 1)
+            }
+            OutlinedButton(onClick = { onOther?.invoke() }, modifier = Modifier.weight(1f)) {
+                Icon(MeshtasticIcons.Usb, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(otherLabel, maxLines = 1)
             }
         }
     }

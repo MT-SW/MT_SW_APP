@@ -956,7 +956,8 @@
     <string name="firmware_update_choose_port_text">Żadne urządzenie nie jest połączone. Wybierz port, do którego jest podpięte, i wgraj własny plik. Działa niezależnie od tego, co jest teraz w urządzeniu.</string>
     <string name="firmware_update_choose_port_empty">Nie znaleziono żadnego portu. Podepnij urządzenie kablem USB i odśwież listę.</string>
     <string name="firmware_update_choose_port_refresh">Odśwież listę portów</string>
-    <string name="firmware_update_other_device">Aktualizuj inne urządzenie (USB / Bluetooth)</string>
+    <string name="firmware_update_other_device">Inne urządzenie</string>
+    <string name="firmware_update_connected_device">Podłączone urządzenie</string>
     <string name="firmware_update_dfu_scan">Szukaj urządzeń w trybie aktualizacji (BT)</string>
     <string name="firmware_update_dfu_scanning">Szukam urządzeń w trybie aktualizacji…</string>
     <string name="firmware_update_dfu_title">Urządzenia w trybie aktualizacji</string>

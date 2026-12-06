@@ -1908,6 +1908,7 @@
     <string name="firmware_update_confirm_file_button">Start Flashing</string>
     <string name="firmware_update_confirm_file_message">Review the full selected filename before flashing. Flashing starts only after you confirm.</string>
     <string name="firmware_update_confirm_file_title">Confirm Firmware File</string>
+    <string name="firmware_update_connected_device">Connected device</string>
     <string name="firmware_update_connecting_attempt">Connecting to device (attempt %1$d/%2$d)...</string>
     <string name="firmware_update_context_changed">Device connection changed while confirming. Please reselect the firmware file.</string>
     <string name="firmware_update_copying">High-five! Wait, copying firmware...</string>
@@ -1967,7 +1968,7 @@
     <string name="firmware_update_open_flasher">Open MT_SW_APP Flasher</string>
     <string name="firmware_update_ota_failed">OTA update failed: %1$s</string>
     <string name="firmware_update_ota_unsupported_reason">This device's OTA loader rejected the requested update method: %1$s</string>
-    <string name="firmware_update_other_device">Update another device (USB / Bluetooth)</string>
+    <string name="firmware_update_other_device">Other device</string>
     <string name="firmware_update_own_file_warning_body">Flashing your own file or an unlisted device is risky and done at your own responsibility. The app cannot verify that the file fits this device. Firmware built for a different board or chip can leave the device unable to start, and recovery may need a cable and special tools. Before you continue: make sure the file is built exactly for this device, charge the device more than half, keep it close, and do not disconnect or close the app until the update finishes.</string>
     <string name="firmware_update_own_file_warning_title">Risky: file not verified</string>
     <string name="firmware_update_preparing_flash">Preparing device: erasing flash. This can take up to a minute...</string>

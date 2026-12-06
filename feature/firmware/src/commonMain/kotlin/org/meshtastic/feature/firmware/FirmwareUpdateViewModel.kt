@@ -452,6 +452,7 @@ class FirmwareUpdateViewModel(
             safeCatching {
                 val ourNode = nodeRepository.myNodeInfo.value
                 val address = radioPrefs.selectedDevice?.identity
+                connectedDeviceAvailable = address != null && ourNode != null
                 if (address == null || ourNode == null) {
                     // Not connected: offer to re-flash a device stranded in bootloader mode if we saved a
                     // recovery record when its (now-interrupted) update was triggered. Otherwise, no device.
@@ -612,6 +613,10 @@ class FirmwareUpdateViewModel(
         Logger.i { "Firmware update: no device connected, ${ports.size} serial port(s) offered" }
         state.value = FirmwareUpdateState.ChoosePort(ports)
     }
+
+    /** True while a device is connected to the app, so the screen can offer to return to it from "other device". */
+    var connectedDeviceAvailable: Boolean = false
+        private set
 
     /** Whether the update of another device by cable can be offered from this platform. */
     val otherDeviceAvailable: Boolean
