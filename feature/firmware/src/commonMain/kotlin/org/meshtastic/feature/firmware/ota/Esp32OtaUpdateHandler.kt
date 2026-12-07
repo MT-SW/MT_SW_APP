@@ -33,6 +33,7 @@ import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.util.isOtaStatusNotification
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
+import kotlin.concurrent.Volatile
 
 private const val REBOOT_MODE_BLE = 1
 private const val REBOOT_MODE_WIFI = 2

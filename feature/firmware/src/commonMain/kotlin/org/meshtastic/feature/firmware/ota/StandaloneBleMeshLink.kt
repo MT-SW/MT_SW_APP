@@ -45,6 +45,7 @@ import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.OTAMode
 import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.ToRadio
+import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
