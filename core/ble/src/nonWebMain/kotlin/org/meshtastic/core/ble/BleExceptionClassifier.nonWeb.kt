@@ -18,5 +18,15 @@ package org.meshtastic.core.ble
 
 import org.meshtastic.core.model.TransportFailureKind
 
-/** Every failure here arrives as a typed Kable or platform exception, so its message is never read. */
-internal actual fun Throwable.platformMessageFailureKind(): TransportFailureKind? = null
+/**
+ * Failures arrive as typed Kable or platform exceptions, so the message is read only for the two desktop (btleplug)
+ * refusals that carry no type of their own: BlueZ on Linux answers an unpaired radio with "Not paired", and Windows
+ * (WinRT) fails the first protected read of an unpaired radio with "Windows UWP threw error on read". Both mean the
+ * radio has to be paired in the system first.
+ */
+internal actual fun Throwable.platformMessageFailureKind(): TransportFailureKind? {
+    val text = message ?: return null
+    return if (DESKTOP_PAIRING_MESSAGES.any { it in text }) TransportFailureKind.PairingRequired else null
+}
+
+private val DESKTOP_PAIRING_MESSAGES = listOf("Not paired", "Windows UWP threw error on read")
