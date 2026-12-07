@@ -64,6 +64,12 @@ Tam, gdzie aplikacja to oferuje, nad przyciskiem aktualizacji pojawia się prze�
 
 Nie jest oferowane dla lokalnego pliku firmware, podczas aktualizacji odzyskiwania, ani przez USB w aplikacji desktopowej — kasowanie przez USB uruchamia opisaną niżej sekwencję serwisową tylko dla Androida. Przez USB jest oferowane tylko dla radiów nRF52 i RP2040, a gdy aplikacja nie może bezpiecznie wykasować któregoś z nich, przełącznik jest wyszarzony i podaje powód. Potem urządzenie wymaga ponownej konfiguracji — i sparowania.
 
+### ESP32 przez Bluetooth bez połączenia z aplikacją
+
+Pracujące urządzenie ESP32, które nie jest połączone z aplikacją, można wybrać na liście urządzeń przez Bluetooth (zakładka „Inne urządzenie”), wskazać jego model i wgrać plik. Aplikacja wysyła wtedy urządzeniu wprost polecenie uruchomienia trybu OTA i wgrywa plik przez Bluetooth.
+
+Zadziała tylko wtedy, gdy urządzenie ma już partycję OTA (zależy to od sposobu jego instalacji; aplikacja nie może tego zmienić). Bez niej urządzenie odmówi i nic się nie zmieni. Nie zadziała też na urządzeniu z włączonym trybem zarządzanym. Jeśli nie ma partycji OTA, podłącz urządzenie kablem i zrób w aplikacji pełną instalację (plik factory / full, także własny plik full z naszej dystrybucji). Pełna instalacja kasuje ustawienia, kanały i klucze, więc najpierw zapisz kopię danych. Po niej partycja OTA już jest.
+
 ### OTA przez Wi-Fi (ESP32 podłączony do sieci)
 
 Gdy radio ESP32 jest połączone przez sieć, a nie przez Bluetooth, aplikacja oferuje **WiFi OTA**, które przesyła tę samą aktualizację przez TCP:

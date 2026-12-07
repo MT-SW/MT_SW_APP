@@ -64,6 +64,12 @@ Where the app offers it, an **Erase device during update** switch appears above 
 
 It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
 
+### ESP32 over Bluetooth with no connection to the app
+
+A working ESP32 that is not connected to the app can be picked in the Bluetooth device list ("Other device" tab), given its model, and flashed with a file. The app then sends the device the OTA-mode command directly and writes the file over Bluetooth.
+
+It works only if the device already has an OTA partition (this depends on how it was installed; the app cannot change it). Without it the device refuses and nothing is changed. It also does not work on a device with managed mode turned on. If there is no OTA partition, connect the device with a cable and do a full install in the app (factory / full file, also your own full file from our distribution). A full install erases settings, channels and keys, so save a backup of your data first. After it the OTA partition is there.
+
 ### OTA via Wi-Fi (network-connected ESP32)
 
 When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
