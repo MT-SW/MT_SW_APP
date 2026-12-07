@@ -23,6 +23,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -99,7 +100,6 @@ import org.meshtastic.core.resources.firmware_update_method_usb
 import org.meshtastic.core.resources.firmware_update_method_wifi
 import org.meshtastic.core.resources.firmware_update_missing_target
 import org.meshtastic.core.resources.firmware_update_no_device
-import org.meshtastic.core.resources.firmware_update_ota_failed
 import org.meshtastic.core.resources.firmware_update_requires_bin
 import org.meshtastic.core.resources.firmware_update_requires_ota_zip
 import org.meshtastic.core.resources.firmware_update_requires_uf2
@@ -115,7 +115,6 @@ import org.meshtastic.feature.firmware.ota.downloadWithProgress
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState
-import kotlin.time.Duration.Companion.seconds
 
 // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
 private val DEVICE_DETACH_TIMEOUT = 60.seconds
@@ -304,7 +303,8 @@ class FirmwareUpdateViewModel(
                 if ((state.error as? UiText.Resource)?.res == Res.string.firmware_update_bootloader_already_current) {
                     attempt.notNeeded(state.error.flashErrorClass())
                 } else {
-                    attempt.failed(state.error.flashErrorClass(), state.error.flashErrorMessage())
+                    val failure = state.reportedFailure()
+                    attempt.failed(failure.flashErrorClass(), failure.flashErrorMessage())
                 }
 
             else -> Unit
@@ -404,7 +404,10 @@ class FirmwareUpdateViewModel(
         }
         // A BLE DFU run cancelled in the bootloader sends a RESET first; nothing else may reach the radio until then.
         state.value =
-            FirmwareUpdateState.Processing(ProgressState(UiText.Resource(Res.string.firmware_update_stopping)))
+            FirmwareUpdateState.Processing(
+                ProgressState(UiText.Resource(Res.string.firmware_update_stopping)),
+                FirmwareUpdateStage.Stopping,
+            )
         stopping = viewModelScope.launch {
             running.join()
             if (updateJob == null) {
@@ -422,12 +425,12 @@ class FirmwareUpdateViewModel(
         val flashing = { holders: Map<Long, RadioOperation> -> RadioOperation.FirmwareUpdate in holders.values }
         if (!flashing(radioOperationLock.holders.value)) return
         state.value =
-            FirmwareUpdateState.Processing(ProgressState(UiText.Resource(Res.string.firmware_update_stopping)))
+            FirmwareUpdateState.Processing(
+                ProgressState(UiText.Resource(Res.string.firmware_update_stopping)),
+                FirmwareUpdateStage.Stopping,
+            )
         radioOperationLock.holders.first { !flashing(it) }
     }
-
-    private fun FirmwareUpdateState.Error.isRawOtaFailure() =
-        (error as? UiText.Resource)?.res == Res.string.firmware_update_ota_failed
 
     /** Drops a USB maintenance sequence and the hold it owns. Idempotent. */
     private fun endMaintenanceSequence() {
@@ -595,7 +598,8 @@ class FirmwareUpdateViewModel(
                 .onFailure { e ->
                     Logger.e(e) { "Error checking for updates" }
                     val unknownError = UiText.Resource(Res.string.firmware_update_unknown_error)
-                    state.value = FirmwareUpdateState.Error(e.message?.let { UiText.DynamicString(it) } ?: unknownError)
+                    state.value =
+                        FirmwareUpdateState.Error(unknownError, details = e.message?.let { UiText.DynamicString(it) })
                 }
         }
     }
@@ -1173,7 +1177,7 @@ class FirmwareUpdateViewModel(
         // error; an error that wrote nothing keeps its own message.
         launchUpdateJob(
             mapError = {
-                if (it.nothingWritten && !it.isRawOtaFailure()) {
+                if (it.nothingWritten && !it.rawFailure) {
                     it
                 } else {
                     FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_recovery_ble_usb))
@@ -1502,12 +1506,14 @@ class FirmwareUpdateViewModel(
                     state.value =
                         FirmwareUpdateState.Processing(
                             ProgressState(UiText.Resource(Res.string.firmware_update_copying)),
+                            FirmwareUpdateStage.Sending,
                         )
                     fileHandler.copyToUri(firmwareArtifact, uri)
 
                     state.value =
                         FirmwareUpdateState.Processing(
                             ProgressState(UiText.Resource(Res.string.firmware_update_flashing)),
+                            FirmwareUpdateStage.Restarting,
                         )
                     withTimeoutOrNull(DEVICE_DETACH_TIMEOUT) { usbManager.volumeDetachFlow(uri).firstOrNull() }
                         ?: Logger.w { "Timed out waiting for device to detach, assuming success" }
@@ -1639,6 +1645,7 @@ class FirmwareUpdateViewModel(
             val extractingState =
                 FirmwareUpdateState.Processing(
                     ProgressState(UiText.Resource(Res.string.firmware_update_extracting)),
+                    FirmwareUpdateStage.CheckingFile,
                     beforeConfirmation = true,
                 )
             this.state.value = extractingState

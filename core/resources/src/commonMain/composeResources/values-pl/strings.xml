@@ -5125,4 +5125,27 @@
     <string name="font_emphasized_info">Wyróżnione teksty to głównie tytuły i nagłówki. Tutaj mogą mieć własną czcionkę i grubość. Grubość liczy się od zwykłego tekstu: „Domyślne” oznacza tak samo gruby.</string>
     <string name="font_part_text">Zwykłe</string>
     <string name="font_part_emphasized">Wyróżnione</string>
+    <string name="firmware_update_checklist_app_open">Aplikacja zostaje otwarta do końca aktualizacji</string>
+    <string name="firmware_update_checklist_ble">Telefon zostaje blisko urządzenia</string>
+    <string name="firmware_update_checklist_power">Urządzenie jest naładowane albo podłączone do zasilania</string>
+    <string name="firmware_update_checklist_title">Przed aktualizacją</string>
+    <string name="firmware_update_checklist_usb">Kabel zostaje podłączony</string>
+    <string name="firmware_update_checklist_wifi">Telefon i urządzenie zostają w tej samej sieci</string>
+    <string name="firmware_update_details">Szczegóły</string>
+    <string name="firmware_update_interrupted">Aktualizacja zatrzymała się przed końcem. W szczegółach zobaczysz, co zgłosiło urządzenie lub aplikacja.</string>
+    <string name="firmware_update_restarts_note">Urządzenie uruchomi się ponownie kilka razy i połączy się samo po zakończeniu.</string>
+    <string name="firmware_update_stage_checking_file">Sprawdzanie pliku</string>
+    <string name="firmware_update_stage_done">Aktualizacja zakończona</string>
+    <string name="firmware_update_stage_failed">Aktualizacja się nie powiodła</string>
+    <string name="firmware_update_stage_preparing">Przygotowanie urządzenia</string>
+    <string name="firmware_update_stage_preparing_message">Zostaw aplikację otwartą, gdy urządzenie przygotowuje się do aktualizacji.</string>
+    <string name="firmware_update_stage_restarting">Ponowne uruchamianie urządzenia</string>
+    <string name="firmware_update_stage_restarting_message">Urządzenie uruchamia nowe oprogramowanie. Aplikacja połączy się sama.</string>
+    <string name="firmware_update_stage_sending">Wysyłanie oprogramowania</string>
+    <string name="firmware_update_stage_sending_message">Zostaw aplikację otwartą i nie rozłączaj się z urządzeniem.</string>
+    <string name="firmware_update_stage_stopping">Zatrzymywanie aktualizacji</string>
+    <string name="firmware_update_try_again">Spróbuj ponownie</string>
+    <string name="firmware_update_update">Aktualizuj</string>
+    <string name="firmware_update_wipe_confirm_button">Skasuj i zaktualizuj</string>
+    <string name="firmware_update_wipe_confirm_title">Skasować i zaktualizować?</string>
 </resources>

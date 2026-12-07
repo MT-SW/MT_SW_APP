@@ -58,7 +58,12 @@ private suspend fun rebootToUf2Bootloader(
         Logger.i { "USB update: no connected device, not asking for a reboot" }
         return
     }
-    updateState(FirmwareUpdateState.Processing(ProgressState(UiText.Resource(Res.string.firmware_update_rebooting))))
+    updateState(
+        FirmwareUpdateState.Processing(
+            ProgressState(UiText.Resource(Res.string.firmware_update_rebooting)),
+            FirmwareUpdateStage.Preparing,
+        ),
+    )
     radioController.rebootToDfu(nodeRepository.myNodeInfo.value?.myNodeNum ?: 0)
     delay(USB_REBOOT_DELAY)
 }
@@ -224,7 +229,12 @@ internal class UsbPassWriter(
         val artifact = resolved.artifact
 
         val fileName = artifact.fileName ?: return UsbPassResult.CopyFailed
-        updateState(FirmwareUpdateState.Processing(ProgressState(UiText.Resource(Res.string.firmware_update_copying))))
+        updateState(
+            FirmwareUpdateState.Processing(
+                ProgressState(UiText.Resource(Res.string.firmware_update_copying)),
+                FirmwareUpdateStage.Sending,
+            ),
+        )
 
         val destination = fileHandler.createDocumentInTree(treeUri, fileName, UF2_MIME_TYPE)
         if (destination == null) {
@@ -239,7 +249,12 @@ internal class UsbPassWriter(
             .getOrNull()
         if (copied == null) return UsbPassResult.CopyFailed
 
-        updateState(FirmwareUpdateState.Processing(ProgressState(UiText.Resource(Res.string.firmware_update_flashing))))
+        updateState(
+            FirmwareUpdateState.Processing(
+                ProgressState(UiText.Resource(Res.string.firmware_update_flashing)),
+                FirmwareUpdateStage.Restarting,
+            ),
+        )
 
         // A UF2 bootloader consumes the image and reboots, so the volume vanishing is the success signal. Missing the
         // broadcast is common and harmless — the read-back below is the authority either way.
