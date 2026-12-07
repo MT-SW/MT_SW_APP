@@ -52,6 +52,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Udostępnianie Bluetooth nie włącza się samo po uruchomieniu aplikacji (komputer, Android).** Działa tylko wtedy, gdy włączysz je w tej sesji. Na Linuksie ogłaszanie się Bluetooth nie startuje od nowa przy rozłączeniu każdego radia, tylko przy odejściu klienta, który z niego korzystał.
 * **Łączenie w tle (wszystkie wersje).** Gdy urządzenie w tle nie odpowiada (zawieszone, poza zasięgiem, zajęta karta Bluetooth), kolejne próby są coraz rzadsze (od 10 s do 5 min) zamiast ponawiania co minutę przez wiele godzin; stabilne połączenie zeruje przerwę.
 * Po rozłączeniu pokazywanego urządzenia aplikacja przełącza się na inne zapamiętane (najpierw połączone), zamiast zostać bez urządzenia.
 * Android: mapa znów się wyświetla (po migracji aplikacja błędnie pokazywała brak renderera mapy).
@@ -1109,6 +1110,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Bluetooth sharing no longer turns itself on when the app starts (desktop, Android).** It runs only when you turn it on in this session. On Linux the Bluetooth advertisement no longer restarts when any radio link ends, only when a client that used it leaves.
 * **Background connection (all versions).** When a background device does not answer (hung, out of range, busy Bluetooth adapter), the retries become less frequent (from 10 s up to 5 min) instead of repeating every minute for hours; a stable connection resets the pause.
 * After disconnecting the shown device the app switches to another saved one (a connected one first) instead of showing no device.
 * Android: the map shows again (after the migration the app wrongly reported a missing map renderer).

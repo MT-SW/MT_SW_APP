@@ -48,6 +48,7 @@ static guint next_request;
 static GDBusMethodInvocation *pairing; // the pairing waiting for the user
 static char *pairing_device;
 static GHashTable *paired; // devices the user has accepted while sharing
+static GHashTable *centrals; // devices that read or wrote our service: only their leaving restarts advertising
 
 // Asks the app; the answer comes back as "pairing device yes|no".
 static void ask_pairing(GDBusMethodInvocation *call, const char *device, const char *code) {
@@ -169,6 +170,7 @@ static void method(GDBusConnection *c, const gchar *sender, const gchar *path, c
         GVariant *options = g_variant_get_child_value(args, 0);
         guint16 offset;
         const char *device = device_of(options, &offset);
+        g_hash_table_add(centrals, g_strdup(device));
         printf("central %s\n", device);
         if (strcmp(path, FROM_RADIO)) {
             static const guchar zero[4];
@@ -189,6 +191,7 @@ static void method(GDBusConnection *c, const gchar *sender, const gchar *path, c
         GVariant *options = g_variant_get_child_value(args, 1);
         guint16 offset;
         const char *device = device_of(options, &offset);
+        g_hash_table_add(centrals, g_strdup(device));
         gsize size = 0;
         const guchar *bytes = g_variant_get_fixed_array(value, &size, 1);
         printf("central %s\nwrite %s ", device, device);
@@ -222,10 +225,13 @@ static void device_changed(GDBusConnection *c, const gchar *sender, const gchar 
                            const gchar *signal, GVariant *args, gpointer data) {
     GVariant *changed = g_variant_get_child_value(args, 1);
     gboolean connected = TRUE;
-    if (g_variant_lookup(changed, "Connected", "b", &connected) && !connected) {
+    // The radios the app itself connects to as a client also leave this way; only a device that used our service
+    // may restart the advertising, or every radio link ending would unregister and register it again.
+    if (g_variant_lookup(changed, "Connected", "b", &connected) && !connected && g_hash_table_contains(centrals, path)) {
         printf("gone %s\n", path);
         fflush(stdout);
         g_hash_table_remove(values, path);
+        g_hash_table_remove(centrals, path);
         advertise_again();
     }
     g_variant_unref(changed);
@@ -298,6 +304,7 @@ int main(int argc, char **argv) {
     offsets = g_hash_table_new_full(NULL, NULL, NULL, g_free);
     values = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, (GDestroyNotify) g_bytes_unref);
     paired = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+    centrals = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
     GDBusNodeInfo *info = g_dbus_node_info_new_for_xml(XML, NULL);
     const char *paths[] = {ROOT, SERVICE, TO_RADIO, FROM_RADIO, FROM_NUM, ADVERT};
     const char *interfaces[] = {"org.freedesktop.DBus.ObjectManager", "org.bluez.GattService1",

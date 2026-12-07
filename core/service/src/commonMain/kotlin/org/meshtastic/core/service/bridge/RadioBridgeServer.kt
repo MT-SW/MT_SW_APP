@@ -155,6 +155,14 @@ class RadioBridgeServer(
             }
         }
         scope.launch {
+            // Bluetooth sharing does not come back by itself after the app was closed: it runs only when it was
+            // turned on in this run (or the app keeps running). The saved setting is cleared before anything starts.
+            bridgePrefs.configs.value.forEach { (id, config) ->
+                if (config.bluetooth) {
+                    Logger.i { "Radio bridge: start of the app, Bluetooth sharing of device $id stays off until turned on" }
+                    bridgePrefs.setConfig(id, config.copy(bluetooth = false))
+                }
+            }
             combine(slotsPrefs.slots, bridgePrefs.configs) { slots, all ->
                 slots.associateWith { slot -> all[slot.id] ?: RadioBridgeConfig() }
             }
