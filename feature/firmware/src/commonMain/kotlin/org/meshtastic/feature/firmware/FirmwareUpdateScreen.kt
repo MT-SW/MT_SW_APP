@@ -18,6 +18,7 @@
 
 package org.meshtastic.feature.firmware
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -217,6 +218,7 @@ import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.core.ui.component.SosBarAction
@@ -1544,7 +1546,9 @@ internal fun UpdateChecklist(updateMethod: FirmwareUpdateMethod) {
         when (updateMethod) {
             FirmwareUpdateMethod.Ble -> Res.string.firmware_update_checklist_ble
             FirmwareUpdateMethod.Wifi -> Res.string.firmware_update_checklist_wifi
-            FirmwareUpdateMethod.Usb -> Res.string.firmware_update_checklist_usb
+            FirmwareUpdateMethod.Usb,
+            FirmwareUpdateMethod.EspUsb,
+            -> Res.string.firmware_update_checklist_usb
             FirmwareUpdateMethod.Unknown -> null
         }
     val items =
@@ -2104,9 +2108,10 @@ internal fun ProgressContent(
         Spacer(Modifier.height(24.dp))
         val barModifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
         if (determinate && progressState != null) {
-            LinearWavyProgressIndicator(progress = { progressState.progress }, modifier = barModifier)
+            ProgressLine(progress = progressState.progress, modifier = barModifier)
         } else {
-            LinearWavyProgressIndicator(modifier = barModifier)
+            // Waits (reboot, bootloader swap) have no measure of progress; a full static bar read as stalled.
+            ProgressSpinner(size = 64.dp)
         }
 
         progressState?.details?.let { details ->
