@@ -1545,8 +1545,13 @@ internal fun UpdateChecklist(updateMethod: FirmwareUpdateMethod) {
     val staysConnected =
         when (updateMethod) {
             FirmwareUpdateMethod.Ble -> Res.string.firmware_update_checklist_ble
+
             FirmwareUpdateMethod.Wifi -> Res.string.firmware_update_checklist_wifi
-            FirmwareUpdateMethod.Usb, FirmwareUpdateMethod.EspUsb -> Res.string.firmware_update_checklist_usb
+
+            FirmwareUpdateMethod.Usb,
+            FirmwareUpdateMethod.EspUsb,
+            -> Res.string.firmware_update_checklist_usb
+
             FirmwareUpdateMethod.Unknown -> null
         }
     val items =
