@@ -37,9 +37,16 @@ class DesktopBlePeripheral : BlePeripheral {
 
     override val supported: Boolean = helperResource() != null
 
+    init {
+        // The helper is a process of its own: it must never outlive the app (a copy left behind would hold the
+        // Bluetooth adapter and disturb the connection with the radio).
+        Runtime.getRuntime().addShutdownHook(Thread { stop() })
+    }
+
     @Synchronized
     override fun start(name: String, listener: BlePeripheralListener): Boolean = runCatching {
         stop()
+        stopStrays()
         val resource = checkNotNull(helperResource()) { "no helper for this system" }
         val file = unpack(resource)
         check(file.setExecutable(true)) { "the helper cannot be made executable" }
@@ -137,6 +144,15 @@ class DesktopBlePeripheral : BlePeripheral {
         return file
     }
 
+    // A helper left behind by an app that was killed instead of closed; none may run next to the new one.
+    private fun stopStrays() {
+        val strays = ProcessHandle.allProcesses()
+            .filter { handle -> handle.info().command().map { STRAY.matches(File(it).name) }.orElse(false) }
+            .toList()
+        strays.forEach { it.destroyForcibly() }
+        if (strays.isNotEmpty()) Logger.i { "Multiplexer: stopped ${strays.size} helper(s) left from an earlier run" }
+    }
+
     // Earlier builds left a new copy in the temporary folder at every start.
     private fun removeOldCopies() {
         val old = File(System.getProperty("java.io.tmpdir")).listFiles { _, name -> OLD_COPY.matches(name) }.orEmpty()
@@ -170,6 +186,8 @@ class DesktopBlePeripheral : BlePeripheral {
 
     private companion object {
         val OLD_COPY = Regex("mtsw-ble\\d+\\.exe")
+
+        val STRAY = Regex("mtsw-ble(\\d+)?\\.exe")
 
         val COMMANDS = setOf("central", "read", "write", "gone", "log", "pair", "unpair")
     }

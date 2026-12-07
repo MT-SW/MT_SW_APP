@@ -54,6 +54,7 @@ import org.meshtastic.core.resources.radio_bridge_block_admin
 import org.meshtastic.core.resources.radio_bridge_block_messages
 import org.meshtastic.core.resources.radio_bridge_bluetooth
 import org.meshtastic.core.resources.radio_bridge_bluetooth_client
+import org.meshtastic.core.resources.radio_bridge_bluetooth_needs_connection
 import org.meshtastic.core.resources.radio_bridge_config_age
 import org.meshtastic.core.resources.radio_bridge_config_age_connection
 import org.meshtastic.core.resources.radio_bridge_config_age_hours
@@ -110,6 +111,9 @@ fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
                 text = stringResource(Res.string.radio_bridge_bluetooth),
                 leadingIcon = MeshtasticIcons.Bluetooth,
                 checked = device.config.bluetooth,
+                enabled = device.connected || device.config.bluetooth,
+                supportingText =
+                stringResource(Res.string.radio_bridge_bluetooth_needs_connection).takeIf { !device.connected },
                 onClick = {
                     if (!permission.isGranted) permission.request() else viewModel.toggleBluetooth(device.slotId)
                 },

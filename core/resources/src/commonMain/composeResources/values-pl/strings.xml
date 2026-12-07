@@ -5009,6 +5009,7 @@
     <string name="move_down">Przesuń w dół</string>
     <string name="move_up">Przesuń w górę</string>
     <string name="radio_bridge_bluetooth">Udostępniaj przez Bluetooth (jedno urządzenie naraz)</string>
+    <string name="radio_bridge_bluetooth_needs_connection">Włącza się tylko ręcznie, gdy urządzenie jest połączone. Wyłącza się samo przy rozłączeniu urządzenia i przy zamknięciu aplikacji.</string>
     <string name="radio_bridge_bluetooth_client">Zgoda dla klienta Bluetooth …%1$s (włącz, aby dostał dane)</string>
     <string name="radio_bridge_info">Udostępnia urządzenie innym przez sieć lub Bluetooth. Multiplexer pozwala innym programom i telefonom korzystać z Twojego urządzenia przez tę aplikację. Przez sieć łączą się z pokazanym adresem i portem. Przez Bluetooth znajdują ten telefon tak jak urządzenie. Każdego nowego klienta Bluetooth trzeba najpierw tutaj zatwierdzić. Udostępnianie przez Bluetooth działa na Androidzie, iPhonie/iPadzie i komputerze. Na iPhonie nowy klient najłatwiej się połączy, gdy aplikacja jest na wierzchu. Możesz ustawić nazwę Bluetooth (iPhone, Mac, Linux) i sprawdzić, czy inni mogą znaleźć urządzenie. Port: puste pole oznacza port domyślny urządzenia. Android zawsze pokazuje nazwę telefonu, a Windows nazwę komputera; puste pole nazwy oznacza MT_SW. Na Linuxie okienko parowania z kodem pokazuje sama aplikacja.</string>
     <string name="radio_bridge_ble_visible">Widoczne dla innych przez Bluetooth. Szukaj w aplikacji MT_SW, nie w ustawieniach systemu.</string>

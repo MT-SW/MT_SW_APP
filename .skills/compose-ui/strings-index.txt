@@ -3692,6 +3692,7 @@ radio_bridge_block_admin
 radio_bridge_block_messages
 radio_bridge_bluetooth
 radio_bridge_bluetooth_client
+radio_bridge_bluetooth_needs_connection
 radio_bridge_config_age
 radio_bridge_config_age_connection
 radio_bridge_config_age_hours

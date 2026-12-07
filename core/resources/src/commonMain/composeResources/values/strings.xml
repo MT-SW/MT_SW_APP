@@ -3770,6 +3770,7 @@
     <string name="radio_bridge_block_messages">Block sending messages</string>
     <string name="radio_bridge_bluetooth">Share over Bluetooth (one device at a time)</string>
     <string name="radio_bridge_bluetooth_client">Allow Bluetooth client …%1$s (turn on so it gets data)</string>
+    <string name="radio_bridge_bluetooth_needs_connection">Turns on only by hand, when the device is connected. Turns off by itself when the device disconnects or the app closes.</string>
     <string name="radio_bridge_config_age">Keep the copy of the configuration for</string>
     <string name="radio_bridge_config_age_connection">Until the next connection</string>
     <string name="radio_bridge_config_age_hours">%1$d h</string>

@@ -18,6 +18,7 @@ package org.meshtastic.feature.settings.mtsw
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
@@ -48,7 +49,13 @@ data class RadioBridgeState(
 /**
  * The bridge settings of one saved device. [name] is null while the device is not connected (its name is not shown).
  */
-data class RadioBridgeDevice(val slotId: Int, val name: String?, val nodeNum: Int?, val config: RadioBridgeConfig)
+data class RadioBridgeDevice(
+    val slotId: Int,
+    val name: String?,
+    val nodeNum: Int?,
+    val config: RadioBridgeConfig,
+    val connected: Boolean = true,
+)
 
 /** The settings of the TCP bridges (see [RadioBridgeConfig]): one set per saved device, and the chosen device. */
 @ViewModelKey
@@ -76,7 +83,13 @@ class RadioBridgeViewModel(
 
     /** Turns sharing over Bluetooth on or off; only one device can be shared this way, so the others go off. */
     fun toggleBluetooth(slotId: Int) {
-        val on = devices.value.firstOrNull { it.slotId == slotId }?.config?.bluetooth != true
+        val device = devices.value.firstOrNull { it.slotId == slotId }
+        val on = device?.config?.bluetooth != true
+        // Only a connected device can be shared, and only by hand.
+        if (on && device?.connected != true) {
+            Logger.i { "Radio bridge: Bluetooth sharing of device $slotId not turned on, the device is not connected" }
+            return
+        }
         devices.value
             .filter { it.slotId == slotId || (on && it.config.bluetooth) }
             .forEach { device -> update(device.slotId) { it.copy(bluetooth = on && device.slotId == slotId) } }
@@ -98,6 +111,7 @@ class RadioBridgeViewModel(
                     name = name.takeIf { slot.address in connected },
                     nodeNum = badges.badgeFor(slot.address)?.nodeNum?.takeIf { slot.address in connected },
                     config = configs[slot.id] ?: RadioBridgeConfig(),
+                    connected = slot.address in connected,
                 )
             }
         }

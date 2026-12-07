@@ -52,7 +52,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
-* **Udostępnianie Bluetooth nie włącza się samo po uruchomieniu aplikacji (komputer, Android).** Działa tylko wtedy, gdy włączysz je w tej sesji. Na Linuksie ogłaszanie się Bluetooth nie startuje od nowa przy rozłączeniu każdego radia, tylko przy odejściu klienta, który z niego korzystał.
+* **Udostępnianie Bluetooth nie włącza się samo po uruchomieniu aplikacji (komputer, Android).** Działa tylko wtedy, gdy włączysz je w tej sesji. Na Linuksie ogłaszanie się Bluetooth nie startuje od nowa przy rozłączeniu każdego radia, tylko przy odejściu klienta, który z niego korzystał. Udostępnianie można włączyć tylko ręcznie i tylko gdy urządzenie jest połączone (przełącznik jest wyszarzony z podpowiedzią), a wyłącza się samo przy rozłączeniu urządzenia. Na komputerze program pomocniczy Bluetooth jest zamykany razem z aplikacją, a po awaryjnym zamknięciu jego pozostałości są kończone przy następnym starcie (wszystkie wersje).
 * **Łączenie w tle (wszystkie wersje).** Gdy urządzenie w tle nie odpowiada (zawieszone, poza zasięgiem, zajęta karta Bluetooth), kolejne próby są coraz rzadsze (od 10 s do 5 min) zamiast ponawiania co minutę przez wiele godzin; stabilne połączenie zeruje przerwę.
 * Po rozłączeniu pokazywanego urządzenia aplikacja przełącza się na inne zapamiętane (najpierw połączone), zamiast zostać bez urządzenia.
 * Android: mapa znów się wyświetla (po migracji aplikacja błędnie pokazywała brak renderera mapy).
