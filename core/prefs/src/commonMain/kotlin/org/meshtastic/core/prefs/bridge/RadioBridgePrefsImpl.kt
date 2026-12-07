@@ -16,15 +16,19 @@
  */
 package org.meshtastic.core.prefs.bridge
 
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -49,10 +53,29 @@ import org.meshtastic.core.repository.RadioSlotsPrefs
 class RadioBridgePrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDispatchers) : RadioBridgePrefs {
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
 
+    // Bluetooth sharing never comes back by itself after the app was closed: a saved "on" counts only for a device
+    // it was turned on for in this run. The stored value is left alone and simply masked here, so nothing depends on
+    // when the settings finish loading.
+    private val bluetoothOnThisRun = MutableStateFlow(emptySet<Int>())
+    private val maskLogged = mutableSetOf<Int>()
+
     override val configs: StateFlow<Map<Int, RadioBridgeConfig>> =
-        dataStore.data.map { decode(it[KEY_BRIDGES]) }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
+        combine(dataStore.data.map { decode(it[KEY_BRIDGES]) }, bluetoothOnThisRun) { stored, turnedOn ->
+            stored.mapValues { (id, config) ->
+                if (config.bluetooth && id !in turnedOn) {
+                    if (maskLogged.add(id)) {
+                        Logger.i { "Radio bridge: saved Bluetooth sharing of device $id is off after the start of the app" }
+                    }
+                    config.copy(bluetooth = false)
+                } else {
+                    config
+                }
+            }
+        }
+            .stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
     override fun setConfig(slotId: Int, config: RadioBridgeConfig) {
+        bluetoothOnThisRun.update { if (config.bluetooth) it + slotId else it - slotId }
         scope.launch {
             dataStore.edit { prefs ->
                 val all = decode(prefs[KEY_BRIDGES]) + (slotId to config)
