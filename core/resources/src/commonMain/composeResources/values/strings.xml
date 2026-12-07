@@ -1878,7 +1878,7 @@
     <string name="firmware_recovery_button">Resume firmware update</string>
     <string name="firmware_recovery_dismiss">Dismiss firmware recovery</string>
     <string name="firmware_recovery_explanation">This device is in bootloader mode from a firmware update that did not finish. Keep it nearby and it will be re-flashed to complete the update.</string>
-    <string name="firmware_standalone_esp_ota_body">This device is not connected to the app, so the update mode is started over Bluetooth. It works only if the device already has an OTA partition, which depends on how it was installed and cannot be checked or changed here. Without it the device refuses and nothing is changed. It also does not work on a device with managed mode turned on.</string>
+    <string name="firmware_standalone_esp_ota_body">This device is not connected to the app, so the update mode is started over Bluetooth. It works only if the device already has an OTA partition, which depends on how it was installed and cannot be checked or changed here. Without it the device refuses and nothing is changed. It also does not work on a device with managed mode turned on. If the device has no OTA partition, connect it with a cable and do a full install in this app (factory / full file, also your own full file from our distribution). A full install erases settings, channels and keys, so save a backup of your data first. After it the OTA partition will be there.</string>
     <string name="firmware_standalone_esp_ota_title">Works only with an OTA partition</string>
     <string name="firmware_standalone_summary">Pick the cable port and write a file to an ESP32, a blank chip too</string>
     <string name="firmware_standalone_title">Update without a connection</string>
