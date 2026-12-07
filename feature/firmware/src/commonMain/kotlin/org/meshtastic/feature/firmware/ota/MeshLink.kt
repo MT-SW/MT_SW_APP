@@ -26,6 +26,9 @@ interface MeshLink {
 
     fun clearNotification()
 
+    /** Gets the link ready before the request, for a link that is not yet connected. Nothing to do by default. */
+    suspend fun prepare() {}
+
     /** Asks the radio to reboot into its OTA loader for [mode]. A radio whose node number is unknown is not asked. */
     suspend fun requestOtaReboot(mode: Int, hash: ByteArray?)
 

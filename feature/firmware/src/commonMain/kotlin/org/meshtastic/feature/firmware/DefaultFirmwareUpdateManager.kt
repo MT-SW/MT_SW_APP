@@ -74,6 +74,14 @@ class DefaultFirmwareUpdateManager(
         // application address one below the one it advertises from; a working one is addressed as it is, and the
         // update mode is started over Bluetooth first.
         standaloneDfuAddress(address)?.let {
+            if (hardware.isEsp32Arc && !standaloneInUpdateMode(address)) {
+                Logger.i { "Update: start, route=Esp32Ota (device picked over Bluetooth, no app connection)" }
+                val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
+                obtained.image?.let { image ->
+                    esp32OtaUpdateHandler.startStandaloneUpdate(image, it, UpdateStateMapper(updateState)::onEvent)
+                }
+                return@withOperation obtained.artifact
+            }
             val inUpdateMode = standaloneInUpdateMode(address)
             Logger.i {
                 "Update: start, route=NordicDfu (device picked over Bluetooth, no app connection, " +

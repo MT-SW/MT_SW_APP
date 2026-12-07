@@ -1827,6 +1827,8 @@ firmware_recovery_ble_usb
 firmware_recovery_button
 firmware_recovery_dismiss
 firmware_recovery_explanation
+firmware_standalone_esp_ota_body
+firmware_standalone_esp_ota_title
 firmware_standalone_summary
 firmware_standalone_title
 firmware_too_old

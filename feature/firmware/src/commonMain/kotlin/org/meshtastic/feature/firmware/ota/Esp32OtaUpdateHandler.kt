@@ -117,6 +117,8 @@ class Esp32OtaUpdateHandler(
     private val timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
 ) {
 
+    @Volatile private var activeLink: MeshLink = meshLink
+
     private var wifiTarget: Pair<String, Int?> = "" to null
 
     /** Sends [firmware] to [target]: over BLE when it is a MAC address, otherwise over WiFi. */
@@ -126,6 +128,21 @@ class Esp32OtaUpdateHandler(
         } else {
             startWifiUpdate(firmware, target, onEvent)
         }
+
+    /**
+     * Sends [firmware] to a working device over Bluetooth with no connection to the app: the OTA request goes straight
+     * to the device over its own link. It works only where the device has an OTA partition.
+     */
+    internal suspend fun startStandaloneUpdate(firmware: ByteArray, address: String, onEvent: (UpdateEvent) -> Unit) {
+        Logger.i { "ESP32 OTA: device with no app connection, request sent straight over Bluetooth" }
+        activeLink = StandaloneBleMeshLink(address, bleConnectionFactory, dispatchers.default)
+        try {
+            startBleUpdate(firmware, address, onEvent)
+        } finally {
+            runCatching { activeLink.release() }
+            activeLink = meshLink
+        }
+    }
 
     private suspend fun startBleUpdate(firmware: ByteArray, address: String, onEvent: (UpdateEvent) -> Unit) =
         performUpdate(
@@ -160,7 +177,7 @@ class Esp32OtaUpdateHandler(
         wifiIp: String = "",
     ) {
         // Read before the link is released, to recognise this radio's discovery broadcast later.
-        val nodeNum = meshLink.nodeNum
+        val nodeNum = activeLink.nodeNum
         wifiTarget = wifiIp to nodeNum
         firmwareUpdateStatusRepository.beginOtaUpdate()
         try {
@@ -202,6 +219,7 @@ class Esp32OtaUpdateHandler(
         connectionAttempts: Int,
         postConfirmReadinessDelayMs: Long,
     ) {
+        activeLink.prepare()
         val sha256Bytes = FirmwareHashUtil.calculateSha256Bytes(firmwareBytes)
         val sha256Hash = FirmwareHashUtil.bytesToHex(sha256Bytes)
         Logger.i { "ESP32 OTA: Firmware hash: $sha256Hash (${firmwareBytes.size} bytes)" }
@@ -211,13 +229,13 @@ class Esp32OtaUpdateHandler(
             // Clear any stale notification from a previous attempt so the firmware's response is always
             // treated as a fresh emission (StateFlow conflates identical values — a retry would otherwise
             // time out waiting for a value that the flow already holds).
-            meshLink.clearNotification()
+            activeLink.clearNotification()
 
             // Snapshot the current notification message BEFORE sending the OTA trigger. After the clear
             // above this is null today, but capturing it remains defense-in-depth: if the clear is ever
             // removed or the value is repopulated between the clear and the trigger, the predicate must
             // still distinguish the response from a pre-existing value.
-            val baselineMessage = meshLink.notifications.value?.message
+            val baselineMessage = activeLink.notifications.value?.message
             triggerRebootOta(rebootMode, sha256Bytes)
 
             // Step 3: Preflight — wait for the firmware to confirm OTA entry BEFORE tearing down the mesh
@@ -252,13 +270,13 @@ class Esp32OtaUpdateHandler(
 
     private suspend fun triggerRebootOta(mode: Int, hash: ByteArray?) {
         Logger.i { "ESP32 OTA: Triggering reboot OTA mode $mode with hash" }
-        meshLink.requestOtaReboot(mode, hash)
+        activeLink.requestOtaReboot(mode, hash)
     }
 
     /** Disconnect the mesh service BLE connection to free up the GATT for OTA. */
     private suspend fun disconnectMeshService() {
         Logger.i { "ESP32 OTA: Disconnecting mesh service for OTA" }
-        meshLink.release()
+        activeLink.release()
     }
 
     private suspend fun connectToDevice(
@@ -507,13 +525,13 @@ class Esp32OtaUpdateHandler(
         val modeName = otaModeName(rebootMode)
         val matched =
             withTimeoutOrNull(timeoutMs) {
-                meshLink.notifications.first { cn ->
+                activeLink.notifications.first { cn ->
                     cn != null && cn.message != baselineMessage && cn.isOtaStatusNotification()
                 }
             }
         matched ?: return OtaPreflightResult.LegacyFallback
 
-        meshLink.clearNotification()
+        activeLink.clearNotification()
 
         return when {
             // Defense-in-depth: require both the canonical "Rebooting to" prefix AND the requested mode name in the

@@ -139,6 +139,8 @@ import org.meshtastic.core.resources.firmware_update_dfu_update_mode
 import org.meshtastic.core.resources.firmware_update_disclaimer_chirpy_says
 import org.meshtastic.core.resources.firmware_update_disclaimer_text
 import org.meshtastic.core.resources.firmware_update_disclaimer_title
+import org.meshtastic.core.resources.firmware_standalone_esp_ota_body
+import org.meshtastic.core.resources.firmware_standalone_esp_ota_title
 import org.meshtastic.core.resources.firmware_update_disconnect_warning
 import org.meshtastic.core.resources.firmware_update_do_not_close
 import org.meshtastic.core.resources.firmware_update_done
@@ -794,6 +796,11 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
+    if (device.isEsp32Arc && standaloneDfuAddress(state.address) != null && !standaloneInUpdateMode(state.address)) {
+        EspStandaloneOtaWarning()
+        Spacer(Modifier.height(16.dp))
+    }
+
     if (selectedReleaseType == FirmwareReleaseType.LOCAL && device.isEsp32Arc) {
         EspFullBinNotice()
         Spacer(Modifier.height(16.dp))
@@ -864,6 +871,35 @@ private fun EspFullBinNotice(modifier: Modifier = Modifier) {
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(Res.string.firmware_update_esp_full_bin_body),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+    }
+}
+
+/** Warning for an ESP32 updated over Bluetooth with no app connection: it works only with an OTA partition. */
+@Composable
+private fun EspStandaloneOtaWarning(modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors =
+        CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(MeshtasticIcons.Warning, contentDescription = null, modifier = Modifier.size(24.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = stringResource(Res.string.firmware_standalone_esp_ota_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = stringResource(Res.string.firmware_standalone_esp_ota_body),
                 style = MaterialTheme.typography.bodySmall,
             )
         }
