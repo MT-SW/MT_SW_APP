@@ -34,7 +34,7 @@ Each modem preset has an SNR limit: the lowest SNR at which that preset can stil
 
 The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to the active preset's SNR limit. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
 
-With a manual LoRa configuration (no preset) the floor comes from that configuration's spreading factor (SF), as for the preset with the same SF. The narrow and lite bands have fixed limits.
+With a manual LoRa configuration (no preset) the floor comes from that configuration's spreading factor (SF), as for the preset with the same SF. The narrow and lite bands have their own limits (narrow from -3/-7/-12 dB at SF7, lite from -5/-10/-15 dB at SF9), lowered by 2.5 dB for each higher SF.
 
 Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be the active preset's SNR limit:
 

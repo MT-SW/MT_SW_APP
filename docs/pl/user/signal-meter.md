@@ -34,7 +34,7 @@ Każdy preset modemu ma limit SNR: najniższy SNR, przy którym ten preset jest 
 
 Aplikacja ocenia jakość sygnału (Brak, Zły, Dostateczny lub Dobry) na podstawie SNR względem limitu SNR aktywnego presetu. Gdy dostępne są zarówno RSSI, jak i odczyt poziomu szumu, ocenia również różnicę między nimi względem tego limitu i używa gorszej oceny. W przeciwnym razie używa samego SNR.
 
-Przy ręcznej konfiguracji LoRa (bez presetu) próg bierze się ze współczynnika rozpraszania (SF) tej konfiguracji, jak dla presetu o tym samym SF. Wąskie i lite pasma mają stałe progi.
+Przy ręcznej konfiguracji LoRa (bez presetu) próg bierze się ze współczynnika rozpraszania (SF) tej konfiguracji, jak dla presetu o tym samym SF. Wąskie i lite pasma mają własne progi (wąskie od -3/-7/-12 dB przy SF7, lite od -5/-10/-15 dB przy SF9), przesunięte o 2,5 dB na każdy wyższy SF.
 
 Ponieważ ocena jest względna wobec presetu, ten sam SNR jest oceniany inaczej na różnych presetach. SNR równy −16 dB jest oceniany jako Dobry na Long Fast (limit SNR −17,5 dB), ale jako Brak na Short Fast (limit SNR −7,5 dB). Niech `limit` oznacza limit SNR aktywnego presetu:
 

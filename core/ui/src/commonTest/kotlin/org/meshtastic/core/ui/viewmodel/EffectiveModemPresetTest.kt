@@ -47,8 +47,10 @@ class EffectiveModemPresetTest {
     }
 
     @Test
-    fun manualNarrowAndLiteConfig_keepTheirFixedBands() {
-        assertEquals(ModemPreset.NARROW_FAST, manual(62, 9).effectiveModemPreset())
+    fun manualNarrowAndLiteConfig_areRatedAsTheirFastOrSlowPreset() {
+        assertEquals(ModemPreset.NARROW_FAST, manual(62, 7).effectiveModemPreset())
+        assertEquals(ModemPreset.NARROW_SLOW, manual(62, 9).effectiveModemPreset())
         assertEquals(ModemPreset.LITE_FAST, manual(125, 9).effectiveModemPreset())
+        assertEquals(ModemPreset.LITE_SLOW, manual(125, 11).effectiveModemPreset())
     }
 }

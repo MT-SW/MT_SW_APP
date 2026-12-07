@@ -123,14 +123,24 @@ private const val TAB_OPENED_EVENT_DELAY_MS = 150L
 
 /**
  * The preset to rate signal quality against. With a manual (non-preset) configuration `modem_preset` is only a leftover
- * default, so the bandwidth decides: up to 62.5 kHz is rated as Narrow, up to 125 kHz as Lite. A wider manual
- * configuration is rated as the standard preset with the same spreading factor ([presetForSpreadingFactor]), since the
+ * default, so the bandwidth decides: up to 62.5 kHz is rated as Narrow, up to 125 kHz as Lite, the fast or slow one by
+ * its spreading factor (the slow one from SF8 / SF10 up). A wider manual configuration is rated as the standard preset with the same spreading factor ([presetForSpreadingFactor]), since the
  * demodulation floor depends on it alone.
  */
 internal fun Config.LoRaConfig.effectiveModemPreset(): Config.LoRaConfig.ModemPreset = when {
     use_preset -> modem_preset
-    bandwidth in 1..NARROW_MAX_BANDWIDTH_KHZ -> Config.LoRaConfig.ModemPreset.NARROW_FAST
-    bandwidth in 1..LITE_MAX_BANDWIDTH_KHZ -> Config.LoRaConfig.ModemPreset.LITE_FAST
+    bandwidth in 1..NARROW_MAX_BANDWIDTH_KHZ ->
+        if (spread_factor in 1..NARROW_FAST_SPREADING_FACTOR) {
+            Config.LoRaConfig.ModemPreset.NARROW_FAST
+        } else {
+            Config.LoRaConfig.ModemPreset.NARROW_SLOW
+        }
+    bandwidth in 1..LITE_MAX_BANDWIDTH_KHZ ->
+        if (spread_factor in 1..LITE_FAST_SPREADING_FACTOR) {
+            Config.LoRaConfig.ModemPreset.LITE_FAST
+        } else {
+            Config.LoRaConfig.ModemPreset.LITE_SLOW
+        }
     else -> presetForSpreadingFactor(spread_factor)
 }
 
@@ -147,6 +157,8 @@ internal fun presetForSpreadingFactor(spreadingFactor: Int): Config.LoRaConfig.M
     else -> Config.LoRaConfig.ModemPreset.LONG_FAST
 }
 
+private const val NARROW_FAST_SPREADING_FACTOR = 7
+private const val LITE_FAST_SPREADING_FACTOR = 9
 private const val NARROW_MAX_BANDWIDTH_KHZ = 64
 private const val LITE_MAX_BANDWIDTH_KHZ = 130
 

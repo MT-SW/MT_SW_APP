@@ -73,18 +73,31 @@ private const val SNR_BAD_OFFSET = 7.5f
 /** Absolute SNR (dB) band edges: above [good] is GOOD, above [fair] is FAIR, at or above [bad] is BAD, else NONE. */
 data class SnrBands(val good: Float, val fair: Float, val bad: Float)
 
-// Fixed bands for the narrow and lite presets, chosen for our network.
-private val NARROW_BANDS = SnrBands(good = -3f, fair = -7f, bad = -12f)
-private val LITE_BANDS = SnrBands(good = -5f, fair = -10f, bad = -15f)
+// The narrow and lite presets are rated against bands chosen for our network, but still relative to the spreading
+// factor like every other preset: GOOD starts a fixed margin above the preset's own demodulation floor, and the other
+// edges follow at fixed steps. The margins reproduce the original bands at each family's fastest preset (narrow SF7:
+// -3 / -7 / -12 dB, lite SF9: -5 / -10 / -15 dB); a slower preset, which demodulates 2.5 dB lower per step, gets
+// bands that much lower.
+private const val NARROW_GOOD_MARGIN_DB = 4.5f
+private const val NARROW_FAIR_STEP_DB = 4f
+private const val NARROW_BAD_STEP_DB = 9f
+private const val LITE_GOOD_MARGIN_DB = 7.5f
+private const val LITE_FAIR_STEP_DB = 5f
+private const val LITE_BAD_STEP_DB = 10f
+
+private fun bandsAboveFloor(floor: Float, goodMargin: Float, fairStep: Float, badStep: Float): SnrBands {
+    val good = floor + goodMargin
+    return SnrBands(good = good, fair = good - fairStep, bad = good - badStep)
+}
 
 fun ModemPreset?.snrBands(): SnrBands = when (this) {
     ModemPreset.NARROW_FAST,
     ModemPreset.NARROW_SLOW,
-    -> NARROW_BANDS
+    -> bandsAboveFloor(snrLimit, NARROW_GOOD_MARGIN_DB, NARROW_FAIR_STEP_DB, NARROW_BAD_STEP_DB)
 
     ModemPreset.LITE_FAST,
     ModemPreset.LITE_SLOW,
-    -> LITE_BANDS
+    -> bandsAboveFloor(snrLimit, LITE_GOOD_MARGIN_DB, LITE_FAIR_STEP_DB, LITE_BAD_STEP_DB)
 
     else -> snrLimit.let { SnrBands(good = it, fair = it - SNR_FAIR_OFFSET, bad = it - SNR_BAD_OFFSET) }
 }

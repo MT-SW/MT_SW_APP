@@ -111,26 +111,30 @@ class LoraSignalIndicatorTest {
     }
 
     @Test
-    fun `narrow presets use fixed -3 -7 -12 bands`() {
-        for (preset in listOf(ModemPreset.NARROW_FAST, ModemPreset.NARROW_SLOW)) {
-            assertEquals(Quality.GOOD, determineSignalQuality(snr = -2.9f, modemPreset = preset))
-            assertEquals(Quality.FAIR, determineSignalQuality(snr = -3f, modemPreset = preset))
-            assertEquals(Quality.FAIR, determineSignalQuality(snr = -6.9f, modemPreset = preset))
-            assertEquals(Quality.BAD, determineSignalQuality(snr = -7f, modemPreset = preset))
-            assertEquals(Quality.BAD, determineSignalQuality(snr = -12f, modemPreset = preset))
-            assertEquals(Quality.NONE, determineSignalQuality(snr = -12.1f, modemPreset = preset))
-        }
+    fun `narrow fast uses -3 -7 -12 bands`() {
+        val preset = ModemPreset.NARROW_FAST
+        assertEquals(Quality.GOOD, determineSignalQuality(snr = -2.9f, modemPreset = preset))
+        assertEquals(Quality.FAIR, determineSignalQuality(snr = -3f, modemPreset = preset))
+        assertEquals(Quality.FAIR, determineSignalQuality(snr = -6.9f, modemPreset = preset))
+        assertEquals(Quality.BAD, determineSignalQuality(snr = -7f, modemPreset = preset))
+        assertEquals(Quality.BAD, determineSignalQuality(snr = -12f, modemPreset = preset))
+        assertEquals(Quality.NONE, determineSignalQuality(snr = -12.1f, modemPreset = preset))
     }
 
     @Test
-    fun `lite presets use fixed -5 -10 -15 bands`() {
-        for (preset in listOf(ModemPreset.LITE_FAST, ModemPreset.LITE_SLOW)) {
-            assertEquals(Quality.GOOD, determineSignalQuality(snr = -4.9f, modemPreset = preset))
-            assertEquals(Quality.FAIR, determineSignalQuality(snr = -5f, modemPreset = preset))
-            assertEquals(Quality.BAD, determineSignalQuality(snr = -10f, modemPreset = preset))
-            assertEquals(Quality.BAD, determineSignalQuality(snr = -15f, modemPreset = preset))
-            assertEquals(Quality.NONE, determineSignalQuality(snr = -15.1f, modemPreset = preset))
-        }
+    fun `lite fast uses -5 -10 -15 bands`() {
+        val preset = ModemPreset.LITE_FAST
+        assertEquals(Quality.GOOD, determineSignalQuality(snr = -4.9f, modemPreset = preset))
+        assertEquals(Quality.FAIR, determineSignalQuality(snr = -5f, modemPreset = preset))
+        assertEquals(Quality.BAD, determineSignalQuality(snr = -10f, modemPreset = preset))
+        assertEquals(Quality.BAD, determineSignalQuality(snr = -15f, modemPreset = preset))
+        assertEquals(Quality.NONE, determineSignalQuality(snr = -15.1f, modemPreset = preset))
+    }
+
+    @Test
+    fun `slower narrow and lite presets get bands lower by their spreading factor`() {
+        assertEquals(SnrBands(-5.5f, -9.5f, -14.5f), ModemPreset.NARROW_SLOW.snrBands())
+        assertEquals(SnrBands(-7.5f, -12.5f, -17.5f), ModemPreset.LITE_SLOW.snrBands())
     }
 
     @Test
@@ -179,7 +183,7 @@ class LoraSignalIndicatorTest {
     @Test
     fun snrBands_followThePreset() {
         assertEquals(SnrBands(-3f, -7f, -12f), ModemPreset.NARROW_FAST.snrBands())
-        assertEquals(SnrBands(-5f, -10f, -15f), ModemPreset.LITE_SLOW.snrBands())
+        assertEquals(SnrBands(-5f, -10f, -15f), ModemPreset.LITE_FAST.snrBands())
         assertEquals(SnrBands(-17.5f, -23f, -25f), ModemPreset.LONG_FAST.snrBands())
     }
 
