@@ -715,7 +715,8 @@ class FirmwareUpdateViewModel(
             .filter {
                 val address = (state.value as? FirmwareUpdateState.Ready)?.address.orEmpty()
                 if (standaloneDfuAddress(address) != null) {
-                    // A device in its update mode is an nRF one; a working one may also be an ESP32 with an OTA partition.
+                    // A device in its update mode is an nRF one; a working one may also be an ESP32 with an OTA
+                    // partition.
                     it.isNrf52Arc || (it.isEsp32Arc && !standaloneInUpdateMode(address))
                 } else {
                     it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc

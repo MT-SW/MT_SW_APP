@@ -23,14 +23,13 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class EffectiveModemPresetTest {
-    private fun manual(bandwidth: Int, spreadFactor: Int) =
-        LoRaConfig.Builder()
-            .also {
-                it.use_preset = false
-                it.bandwidth = bandwidth
-                it.spread_factor = spreadFactor
-            }
-            .build()
+    private fun manual(bandwidth: Int, spreadFactor: Int) = LoRaConfig.Builder()
+        .also {
+            it.use_preset = false
+            it.bandwidth = bandwidth
+            it.spread_factor = spreadFactor
+        }
+        .build()
 
     @Test
     fun manualWideConfig_isRatedBySpreadingFactor() {

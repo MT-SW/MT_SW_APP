@@ -110,6 +110,8 @@ import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_text
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_title
 import org.meshtastic.core.resources.firmware_recovery_button
 import org.meshtastic.core.resources.firmware_recovery_explanation
+import org.meshtastic.core.resources.firmware_standalone_esp_ota_body
+import org.meshtastic.core.resources.firmware_standalone_esp_ota_title
 import org.meshtastic.core.resources.firmware_update_almost_there
 import org.meshtastic.core.resources.firmware_update_alpha
 import org.meshtastic.core.resources.firmware_update_bluetooth_unsupported
@@ -139,8 +141,6 @@ import org.meshtastic.core.resources.firmware_update_dfu_update_mode
 import org.meshtastic.core.resources.firmware_update_disclaimer_chirpy_says
 import org.meshtastic.core.resources.firmware_update_disclaimer_text
 import org.meshtastic.core.resources.firmware_update_disclaimer_title
-import org.meshtastic.core.resources.firmware_standalone_esp_ota_body
-import org.meshtastic.core.resources.firmware_standalone_esp_ota_title
 import org.meshtastic.core.resources.firmware_update_disconnect_warning
 import org.meshtastic.core.resources.firmware_update_do_not_close
 import org.meshtastic.core.resources.firmware_update_done

@@ -36,6 +36,7 @@ import org.meshtastic.core.ble.BleService
 import org.meshtastic.core.ble.BleWriteType
 import org.meshtastic.core.ble.MeshtasticBleConstants
 import org.meshtastic.core.ble.MeshtasticBleDevice
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.util.anonymize
 import org.meshtastic.proto.AdminMessage
 import org.meshtastic.proto.ClientNotification
@@ -102,13 +103,12 @@ class StandaloneBleMeshLink(
             val request = ToRadio.Builder().also { it.want_config_id = CONFIG_ID }.build()
             svc.write(toRadio, request.encode(), BleWriteType.WITH_RESPONSE)
             Logger.i { "Standalone OTA: configuration requested" }
-            pollJob =
-                launch {
-                    while (isActive) {
-                        val bytes = runCatching { svc.read(fromRadio) }.getOrDefault(ByteArray(0))
-                        if (bytes.isEmpty()) delay(POLL_DELAY_MS) else handleFrame(bytes)
-                    }
+            pollJob = launch {
+                while (isActive) {
+                    val bytes = safeCatching { svc.read(fromRadio) }.getOrDefault(ByteArray(0))
+                    if (bytes.isEmpty()) delay(POLL_DELAY_MS) else handleFrame(bytes)
                 }
+            }
         }
         val known =
             withTimeoutOrNull(NODE_NUM_WAIT_SECONDS.seconds) {
@@ -171,7 +171,7 @@ class StandaloneBleMeshLink(
         Logger.i { "Standalone OTA: closing the Bluetooth link" }
         pollJob?.cancel()
         pollJob = null
-        runCatching { connection.disconnect() }
+        safeCatching { connection.disconnect() }
         service = null
         scope.cancel()
     }

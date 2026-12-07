@@ -30,6 +30,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.ble.BleConnectionFactory
 import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.common.util.ioDispatcher
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.util.isOtaStatusNotification
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
@@ -140,7 +141,7 @@ class Esp32OtaUpdateHandler(
         try {
             startBleUpdate(firmware, address, onEvent)
         } finally {
-            runCatching { activeLink.release() }
+            safeCatching { activeLink.release() }
             activeLink = meshLink
         }
     }

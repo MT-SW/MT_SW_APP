@@ -82,6 +82,7 @@ class CoroutineScopeConstructionTest {
             "feature/docs/commonMain/ChirpySessionHolder.kt",
             "feature/firmware/commonMain/BleOtaTransport.kt",
             "feature/firmware/commonMain/DfuControlPointSession.kt",
+            "feature/firmware/commonMain/StandaloneBleMeshLink.kt",
             "feature/map-maplibre/commonMain/OfflineTerrainRepository.kt",
             "feature/map/commonMain/CustomTileProviderRepository.kt",
             "feature/map/commonMain/LayerOpacityStore.kt",

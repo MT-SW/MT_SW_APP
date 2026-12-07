@@ -93,7 +93,8 @@ private fun bandsAboveFloor(floor: Float, goodMargin: Float, fairStep: Float, ba
 fun ModemPreset?.snrBands(): SnrBands = when (this) {
     ModemPreset.NARROW_FAST,
     ModemPreset.NARROW_SLOW,
-    -> bandsAboveFloor(snrLimit, NARROW_GOOD_MARGIN_DB, NARROW_FAIR_STEP_DB, NARROW_BAD_STEP_DB)
+    ->
+        bandsAboveFloor(snrLimit, NARROW_GOOD_MARGIN_DB, NARROW_FAIR_STEP_DB, NARROW_BAD_STEP_DB)
 
     ModemPreset.LITE_FAST,
     ModemPreset.LITE_SLOW,

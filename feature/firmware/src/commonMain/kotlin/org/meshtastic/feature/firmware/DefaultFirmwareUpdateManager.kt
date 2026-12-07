@@ -75,12 +75,7 @@ class DefaultFirmwareUpdateManager(
         // update mode is started over Bluetooth first.
         standaloneDfuAddress(address)?.let {
             if (hardware.isEsp32Arc && !standaloneInUpdateMode(address)) {
-                Logger.i { "Update: start, route=Esp32Ota (device picked over Bluetooth, no app connection)" }
-                val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
-                obtained.image?.let { image ->
-                    esp32OtaUpdateHandler.startStandaloneUpdate(image, it, UpdateStateMapper(updateState)::onEvent)
-                }
-                return@withOperation obtained.artifact
+                return@withOperation standaloneEsp32Ota(release, hardware, it, updateState, firmwareUri)
             }
             val inUpdateMode = standaloneInUpdateMode(address)
             Logger.i {
@@ -149,6 +144,22 @@ class DefaultFirmwareUpdateManager(
                 obtained.artifact
             }
         }
+    }
+
+    /** A working ESP32 picked over Bluetooth with no app connection: the OTA request goes straight to the device. */
+    private suspend fun standaloneEsp32Ota(
+        release: FirmwareRelease,
+        hardware: DeviceHardware,
+        address: String,
+        updateState: (FirmwareUpdateState) -> Unit,
+        firmwareUri: CommonUri?,
+    ): FirmwareArtifact? {
+        Logger.i { "Update: start, route=Esp32Ota (device picked over Bluetooth, no app connection)" }
+        val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
+        obtained.image?.let { image ->
+            esp32OtaUpdateHandler.startStandaloneUpdate(image, address, UpdateStateMapper(updateState)::onEvent)
+        }
+        return obtained.artifact
     }
 
     override suspend fun recoverDfuDevice(
