@@ -37,6 +37,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Jakość sygnału przy ręcznej konfiguracji LoRa (wszystkie wersje).** Przy ręcznie ustawionych parametrach (bez presetu) ocena SNR liczy próg ze współczynnika rozpraszania (SF) tej konfiguracji, tak jak dla odpowiadającego mu presetu. Wąskie i lite pasma zostają przy naszych stałych progach.
 * **Mniejsze obciążenie przy rysowaniu (wszystkie wersje).** Cienie nie są liczone od nowa przy każdym przerysowaniu, a mignięcia przerysowują tylko siebie.
 * **Aktualizacja firmware nRF52 przy słabym Bluetooth (wszystkie wersje).** Po zerwaniu połączenia w trakcie wysyłania (starszy sposób aktualizacji, Legacy DFU) kolejna próba idzie małymi paczkami po 20 bajtów. Trwa to dużo dłużej, ale łącze ma łatwiej. Niesprawdzone jeszcze na urządzeniu.
 
@@ -1092,6 +1093,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Signal quality with a manual LoRa configuration (all versions).** With manually set parameters (no preset) the SNR rating takes its floor from that configuration's spreading factor (SF), as for the preset with the same SF. The narrow and lite bands keep our fixed limits.
 * **Lighter drawing (all versions).** Shadows are no longer rebuilt on every repaint and blinks repaint only themselves.
 * **nRF52 firmware update on a weak Bluetooth link (all versions).** After the link drops mid-upload (the older update method, Legacy DFU), the next attempt sends small 20-byte packets. It takes much longer but is easier on the link. Not yet tried on a device.
 
