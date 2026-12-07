@@ -146,9 +146,10 @@ class DesktopBlePeripheral : BlePeripheral {
 
     // A helper left behind by an app that was killed instead of closed; none may run next to the new one.
     private fun stopStrays() {
-        val strays = ProcessHandle.allProcesses()
-            .filter { handle -> handle.info().command().map { STRAY.matches(File(it).name) }.orElse(false) }
-            .toList()
+        val strays =
+            ProcessHandle.allProcesses()
+                .filter { handle -> handle.info().command().map { STRAY.matches(File(it).name) }.orElse(false) }
+                .toList()
         strays.forEach { it.destroyForcibly() }
         if (strays.isNotEmpty()) Logger.i { "Multiplexer: stopped ${strays.size} helper(s) left from an earlier run" }
     }

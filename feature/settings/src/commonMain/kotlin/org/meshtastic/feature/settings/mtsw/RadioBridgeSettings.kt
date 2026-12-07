@@ -91,6 +91,7 @@ import org.meshtastic.proto.User
  * each on its own port. Everything is off by default; the restrictions only limit what the connected programs may send.
  * The name of a device that is not connected is not shown.
  */
+@Suppress("LongMethod")
 @Composable
 fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
     val devices by viewModel.devices.collectAsStateWithLifecycle()

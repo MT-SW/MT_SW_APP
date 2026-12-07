@@ -162,10 +162,14 @@ class RadioBridgeServer(
                     reconcile(scope, desired)
                     // Bluetooth sharing exists only while its device is connected; a device that is gone loses it and
                     // it comes back only by hand (the switch is not offered to a device that is not connected).
-                    desired.filter { it.value.bluetooth && it.key.address !in connected }.forEach { (slot, config) ->
-                        Logger.i { "Radio bridge: device ${slot.id} is not connected, its Bluetooth sharing is turned off" }
-                        bridgePrefs.setConfig(slot.id, config.copy(bluetooth = false))
-                    }
+                    desired
+                        .filter { it.value.bluetooth && it.key.address !in connected }
+                        .forEach { (slot, config) ->
+                            Logger.i {
+                                "Radio bridge: device ${slot.id} is not connected, its Bluetooth sharing is turned off"
+                            }
+                            bridgePrefs.setConfig(slot.id, config.copy(bluetooth = false))
+                        }
                     reconcileBle(desired.filterKeys { it.address in connected })
                 }
         }

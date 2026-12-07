@@ -64,7 +64,9 @@ class RadioBridgePrefsImpl(private val dataStore: UiDataStore, dispatchers: Coro
             stored.mapValues { (id, config) ->
                 if (config.bluetooth && id !in turnedOn) {
                     if (maskLogged.add(id)) {
-                        Logger.i { "Radio bridge: saved Bluetooth sharing of device $id is off after the start of the app" }
+                        Logger.i {
+                            "Radio bridge: saved Bluetooth sharing of device $id is off after the start of the app"
+                        }
                     }
                     config.copy(bluetooth = false)
                 } else {
