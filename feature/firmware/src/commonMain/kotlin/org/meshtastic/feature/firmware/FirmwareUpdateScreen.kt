@@ -408,6 +408,8 @@ fun FirmwareUpdateScreen(
             onSaveBootloader = viewModel::saveBootloader,
             onRemoveSavedBootloader = viewModel::removeSavedBootloader,
             onUpdateSavedBootloaders = viewModel::updateSavedBootloaders,
+            onLoadModelVersions = viewModel::loadModelVersions,
+            onChooseManualBootloader = viewModel::chooseManualBootloader,
         )
 
     KeepScreenOn(shouldKeepFirmwareScreenOn(state))
@@ -866,6 +868,16 @@ private fun ReadyState(
             actions = actions,
             onUpgrade = actions.onBootloaderUpgrade,
         )
+        Spacer(Modifier.height(16.dp))
+    }
+
+    val manualPossible =
+        (device.isNrf52Arc || device.isUnidentified) &&
+            !state.isRecovery &&
+            !state.blePairingNeedsPin &&
+            (state.updateMethod is FirmwareUpdateMethod.Ble || state.updateMethod is FirmwareUpdateMethod.Usb)
+    if (manualPossible) {
+        ManualBootloaderCard(actions)
         Spacer(Modifier.height(16.dp))
     }
 

@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -43,12 +44,15 @@ import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.delete
 import org.meshtastic.core.resources.firmware_saved_bootloaders
 import org.meshtastic.core.resources.firmware_saved_bootloaders_add
+import org.meshtastic.core.resources.firmware_saved_bootloaders_ask
 import org.meshtastic.core.resources.firmware_saved_bootloaders_empty
 import org.meshtastic.core.resources.firmware_saved_bootloaders_full
 import org.meshtastic.core.resources.firmware_saved_bootloaders_info
+import org.meshtastic.core.resources.firmware_saved_bootloaders_not_now
 import org.meshtastic.core.resources.firmware_saved_bootloaders_outdated
 import org.meshtastic.core.resources.firmware_saved_bootloaders_replace
 import org.meshtastic.core.resources.firmware_saved_bootloaders_update
+import org.meshtastic.core.resources.firmware_saved_bootloaders_update_all
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
@@ -64,6 +68,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 internal fun SavedBootloadersCard(actions: FirmwareUpdateActions) {
     var open by rememberSaveable { mutableStateOf(false) }
     if (open) SavedBootloadersDialog(actions) { open = false }
+    NewerBootloaderPrompt(actions)
     Card(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(
@@ -86,12 +91,54 @@ internal fun SavedBootloadersCard(actions: FirmwareUpdateActions) {
     }
 }
 
+/** Asks once per new version whether to download it for one saved model or for all of them. */
+@Composable
+private fun NewerBootloaderPrompt(actions: FirmwareUpdateActions) {
+    val state = actions.savedBootloaders
+    var answeredFor by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(Unit) { actions.onLoadSavedBootloaders() }
+    if (state.outdated.isEmpty() || state.busy || answeredFor == state.latest) return
+    MeshtasticDialog(
+        onDismiss = { answeredFor = state.latest },
+        title = stringResource(Res.string.firmware_saved_bootloaders_outdated, state.latest),
+        dismissText = stringResource(Res.string.firmware_saved_bootloaders_not_now),
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(stringResource(Res.string.firmware_saved_bootloaders_ask))
+                Button(
+                    onClick = {
+                        answeredFor = state.latest
+                        actions.onUpdateSavedBootloaders(null)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(Res.string.firmware_saved_bootloaders_update_all))
+                }
+                state.outdated.forEach { item ->
+                    OutlinedButton(
+                        onClick = {
+                            answeredFor = state.latest
+                            actions.onUpdateSavedBootloaders(item.target)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(item.name)
+                    }
+                }
+            }
+        },
+    )
+}
+
 @Composable
 private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: () -> Unit) {
     val state = actions.savedBootloaders
-    var listShown by rememberSaveable { mutableStateOf(false) }
-    var replacing by rememberSaveable { mutableStateOf<String?>(null) }
-    val free = state.models.filterNot { model -> state.saved.any { it.target == model.first } }
+    // The place being filled: "" for a new one, a saved model to change or replace it, null for none.
+    var place by rememberSaveable { mutableStateOf<String?>(null) }
+    var model by rememberSaveable(place) { mutableStateOf<String?>(null) }
     MeshtasticDialog(
         onDismiss = onDismiss,
         title = stringResource(Res.string.firmware_saved_bootloaders),
@@ -103,6 +150,19 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
             ) {
                 if (state.busy) ProgressSpinner()
                 if (state.saved.isEmpty()) Text(stringResource(Res.string.firmware_saved_bootloaders_empty))
+                val picker: @Composable () -> Unit = {
+                    val taken = state.saved.map { it.target }.filter { it != place }
+                    ModelVersionPicker(
+                        actions = actions,
+                        models = state.models.filterNot { it.first in taken },
+                        model = model,
+                        onModel = { model = it },
+                        onVersion = { target, tag ->
+                            actions.onSaveBootloader(target, tag, place?.takeIf { it.isNotEmpty() })
+                            place = null
+                        },
+                    )
+                }
                 state.saved.forEach { item ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
@@ -117,10 +177,7 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                             }
                         }
                         TextButton(
-                            onClick = {
-                                listShown = false
-                                replacing = item.target.takeIf { it != replacing }
-                            },
+                            onClick = { place = item.target.takeIf { it != place } },
                             enabled = !state.busy,
                         ) {
                             Text(stringResource(Res.string.firmware_saved_bootloaders_replace))
@@ -129,12 +186,7 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                             Text(stringResource(Res.string.delete))
                         }
                     }
-                    if (replacing == item.target && !state.busy) {
-                        ModelList(free) { target ->
-                            replacing = null
-                            actions.onSaveBootloader(target, item.target)
-                        }
-                    }
+                    if (place == item.target && !state.busy) picker()
                 }
                 if (state.saved.size >= MAX_SAVED_BOOTLOADERS) {
                     Text(
@@ -143,16 +195,13 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                     )
                 }
                 if (state.outdated.isNotEmpty() && !state.busy) {
-                    Button(onClick = actions.onUpdateSavedBootloaders, modifier = Modifier.fillMaxWidth()) {
+                    Button(onClick = { actions.onUpdateSavedBootloaders(null) }, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(Res.string.firmware_saved_bootloaders_update))
                     }
                 }
                 if (state.saved.size < MAX_SAVED_BOOTLOADERS && !state.busy) {
                     OutlinedButton(
-                        onClick = {
-                            replacing = null
-                            listShown = !listShown
-                        },
+                        onClick = { place = if (place == "") null else "" },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
@@ -163,19 +212,45 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                             ),
                         )
                     }
-                    if (listShown) {
-                        ModelList(free) { target ->
-                            listShown = false
-                            actions.onSaveBootloader(target, null)
-                        }
-                    }
+                    if (place == "") picker()
                 }
             }
         },
     )
 }
 
+/** First the model, then one of its versions. */
 @Composable
-private fun ModelList(models: List<Pair<String, String>>, onPick: (String) -> Unit) {
-    Column { models.forEach { (target, name) -> TextButton(onClick = { onPick(target) }) { Text(name) } } }
+private fun ModelVersionPicker(
+    actions: FirmwareUpdateActions,
+    models: List<Pair<String, String>>,
+    model: String?,
+    onModel: (String) -> Unit,
+    onVersion: (String, String) -> Unit,
+) {
+    val state = actions.savedBootloaders
+    Column {
+        if (model == null) {
+            models.forEach { (target, name) ->
+                TextButton(
+                    onClick = {
+                        actions.onLoadModelVersions(target)
+                        onModel(target)
+                    },
+                ) {
+                    Text(name)
+                }
+            }
+        } else {
+            Text(
+                models.firstOrNull { it.first == model }?.second ?: model,
+                style = MaterialTheme.typography.titleSmall,
+            )
+            if (state.versionsFor != model || state.versions.isEmpty()) {
+                ProgressSpinner()
+            } else {
+                state.versions.forEach { tag -> TextButton(onClick = { onVersion(model, tag) }) { Text(tag) } }
+            }
+        }
+    }
 }

@@ -199,6 +199,8 @@ internal class UsbPassWriter(
     private val unblockCdc: suspend (waitMillis: Long, holdMillis: Long) -> Boolean,
     private val onVolumeRead: (MaintenanceVolume) -> Unit = {},
     private val onImageChosen: (MaintenanceUf2) -> Unit = {},
+    /** A bootloader image picked by hand, written whatever board the drive names. */
+    private val forcedBootloader: () -> MaintenanceUf2? = { null },
 ) {
 
     /**
@@ -292,7 +294,14 @@ internal class UsbPassWriter(
 
             is VolumeInspection.Accepted -> {
                 onVolumeRead(inspection.volume)
-                reviewBootloader(maintenanceUf2Repository.getSnapshot(), inspection.volume)
+                if (forcedBootloader() != null) {
+                    Logger.w { "Bootloader chosen by hand: the drive's Board-ID is ${inspection.volume.boardId}" }
+                    BootloaderReview.Ready(
+                        BootloaderVersions(inspection.volume.bootloaderVersion, "", chosen = true),
+                    )
+                } else {
+                    reviewBootloader(maintenanceUf2Repository.getSnapshot(), inspection.volume)
+                }
             }
         }
 
@@ -319,7 +328,15 @@ internal class UsbPassWriter(
         is UsbFileSavePass.FromVolume ->
             when (
                 val choice =
-                    chooseMaintenanceImage(maintenanceUf2Repository.getSnapshot(), pass.request, hardware, volume)
+                    forcedBootloader()
+                        ?.takeIf { pass.request == UsbMaintenanceRequest.BootloaderUpgrade }
+                        ?.let { MaintenanceImageChoice.Resolved(it) }
+                        ?: chooseMaintenanceImage(
+                            maintenanceUf2Repository.getSnapshot(),
+                            pass.request,
+                            hardware,
+                            volume,
+                        )
             ) {
                 is MaintenanceImageChoice.Refused -> ImageResolution.Failed(UsbPassResult.Refused(choice.reason))
 

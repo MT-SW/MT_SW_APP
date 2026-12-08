@@ -80,6 +80,7 @@ import org.meshtastic.core.resources.element_group_navbar
 import org.meshtastic.core.resources.element_group_search
 import org.meshtastic.core.resources.element_look_title
 import org.meshtastic.core.resources.filter_settings
+import org.meshtastic.core.resources.firmware_bootloader_manual
 import org.meshtastic.core.resources.firmware_dfu_adaptive
 import org.meshtastic.core.resources.firmware_dfu_attempts
 import org.meshtastic.core.resources.firmware_dfu_data_delay
@@ -355,6 +356,7 @@ object SettingsSearchCatalog {
             Res.string.device_backup_restore to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_maintenance_upgrade_bootloader_action to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_saved_bootloaders to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_bootloader_manual to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_attempts to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_receipt to FirmwareRoute.FirmwareUpdate,

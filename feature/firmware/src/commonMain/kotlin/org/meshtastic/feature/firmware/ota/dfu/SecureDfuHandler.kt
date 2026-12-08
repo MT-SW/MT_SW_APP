@@ -393,6 +393,11 @@ internal val STOCK_BOOTLOADER_MODELS: Map<String, Set<String>> =
 internal fun requireBootloaderMatches(identity: BootloaderIdentity, asset: BootloaderDfuZip) {
     val expectedSoftDevice = asset.softDevice.wireValue
     val acceptedModels = STOCK_BOOTLOADER_MODELS[asset.bleModel].orEmpty() + asset.bleModel
+    if (asset.forced) {
+        Logger.w { "Bootloader chosen by hand: package for ${asset.bleModel}, the board reports ${identity.model}" }
+        // A different SoftDevice still refuses, whenever the board says which one it has.
+        if (identity.softDevice == null || identity.softDevice == expectedSoftDevice) return
+    }
     if (identity.model !in acceptedModels || identity.softDevice != expectedSoftDevice) {
         throw DfuException.BootloaderMismatch(identity, asset.bleModel, expectedSoftDevice)
     }

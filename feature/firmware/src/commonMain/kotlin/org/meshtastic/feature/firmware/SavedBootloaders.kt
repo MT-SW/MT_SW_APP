@@ -37,6 +37,35 @@ internal fun savedBootloaderFile(fileName: String) = "saved-$fileName"
 @Serializable
 data class SavedBootloader(val target: String, val name: String, val version: String, val files: List<String>)
 
+/** A bootloader picked by model and version: the Bluetooth package and, when it is published, the drive image. */
+internal data class ModelBootloader(val zip: BootloaderDfuZip, val uf2: MaintenanceUf2?)
+
+internal fun bootloaderForModel(
+    manifest: MaintenanceUf2Manifest,
+    releases: List<BootloaderRelease>,
+    target: String,
+    tag: String,
+): ModelBootloader? {
+    val base = bleBootloaderDfuZipFor(manifest, target, null) ?: return null
+    val slug = manifest.otafixBleDfuByTarget[target]?.otafixBoardSlug ?: return null
+    val pick = if (tag == manifest.otafixReleaseTag) BootloaderPick.Latest else BootloaderPick.Version(tag)
+    val zip = releases.dfuZipFor(base, pick) ?: return null
+    val uf2Name = "update-${slug}_bootloader-${tag}_nosd.uf2"
+    val asset = releases.firstOrNull { it.tag == tag }?.assets?.firstOrNull { it.name == uf2Name }
+    val digest = asset?.digest
+    val uf2 =
+        if (
+            asset != null &&
+            digest?.startsWith(SHA256) == true &&
+            isBootloaderReleaseBase(asset.url.substringBeforeLast('/'))
+        ) {
+            MaintenanceUf2(asset.url, uf2Name, digest.removePrefix(SHA256))
+        } else {
+            null
+        }
+    return ModelBootloader(zip, uf2)
+}
+
 /** What the saved bootloaders dialog shows. */
 data class SavedBootloadersState(
     val saved: List<SavedBootloader> = emptyList(),
@@ -44,6 +73,9 @@ data class SavedBootloadersState(
     val models: List<Pair<String, String>> = emptyList(),
     val latest: String = "",
     val busy: Boolean = false,
+    /** The model [versions] belongs to, and its release tags, newest first. */
+    val versionsFor: String? = null,
+    val versions: List<String> = emptyList(),
 ) {
     val outdated: List<SavedBootloader>
         get() = saved.filter { latest.isNotBlank() && it.version != latest }
@@ -74,7 +106,7 @@ internal class SavedBootloaderStore(private val fileHandler: FirmwareFileHandler
     }
 
     /**
-     * Downloads the latest packages for [target], taking the place of [replacing] when given. The old copies stay when
+     * Downloads release [tag] for [target], taking the place of [replacing] when given. The old copies stay when
      * anything fails.
      */
     suspend fun save(
@@ -82,6 +114,7 @@ internal class SavedBootloaderStore(private val fileHandler: FirmwareFileHandler
         target: String,
         name: String,
         releases: List<BootloaderRelease>,
+        tag: String,
         replacing: String? = null,
     ) {
         val current = load()
@@ -91,23 +124,11 @@ internal class SavedBootloaderStore(private val fileHandler: FirmwareFileHandler
             Logger.w { "Saved bootloaders: all $MAX_SAVED_BOOTLOADERS places are taken" }
             return
         }
-        val zip = bleBootloaderDfuZipFor(manifest, target, null) ?: return
-        val slug = manifest.otafixBleDfuByTarget[target]?.otafixBoardSlug ?: return
-        val tag = manifest.otafixReleaseTag
-        if (!download(zip.url, zip.fileName, zip.sha256)) return
-        val files = mutableListOf(savedBootloaderFile(zip.fileName))
-        // The drive image for USB; its digest comes from the release list.
-        val uf2Name = "update-${slug}_bootloader-${tag}_nosd.uf2"
-        val uf2 = releases.firstOrNull { it.tag == tag }?.assets?.firstOrNull { it.name == uf2Name }
-        val digest = uf2?.digest
-        if (
-            uf2 != null &&
-            digest?.startsWith(SHA256) == true &&
-            isBootloaderReleaseBase(uf2.url.substringBeforeLast('/')) &&
-            download(uf2.url, uf2Name, digest.removePrefix(SHA256))
-        ) {
-            files += savedBootloaderFile(uf2Name)
-        }
+        val chosen = bootloaderForModel(manifest, releases, target, tag) ?: return
+        if (!download(chosen.zip.url, chosen.zip.fileName, chosen.zip.sha256)) return
+        val files = mutableListOf(savedBootloaderFile(chosen.zip.fileName))
+        val uf2 = chosen.uf2
+        if (uf2 != null && download(uf2.url, uf2.fileName, uf2.sha256)) files += savedBootloaderFile(uf2.fileName)
         listOfNotNull(old, replaced)
             .flatMap { it.files }
             .filterNot { it in files }

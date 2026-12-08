@@ -1762,6 +1762,12 @@
     <!-- FIRMWARE -->
     <string name="firmware">Firmware</string>
     <string name="firmware_bootloader_latest_option">Latest version</string>
+    <string name="firmware_bootloader_manual">Bootloader by hand</string>
+    <string name="firmware_bootloader_manual_info">For a home-made board or one without a known model. Pick the model whose bootloader you know fits, then the version: a saved one, or one downloaded now, used only once or saved to the list. Then pick your own firmware file. The model name of the board is not checked, so a wrong choice can permanently brick the device.</string>
+    <string name="firmware_bootloader_manual_once">Download only for this time</string>
+    <string name="firmware_bootloader_manual_pick_file">Pick firmware file</string>
+    <string name="firmware_bootloader_manual_replace">All places are taken. Which one to replace?</string>
+    <string name="firmware_bootloader_manual_save">Save to the list</string>
     <string name="firmware_bootloader_my_file">My firmware file</string>
     <string name="firmware_bootloader_no_release">The firmware on this device is not an official release, or is newer than the official ones, so the app has nothing to put back by itself.</string>
     <string name="firmware_bootloader_original_warning">If you do not give your own file, you can only put back the original mesh firmware %1$s. With other firmware (e.g. MT_SW_FIRMWARE) you would lose some of its functions.</string>
@@ -1894,12 +1900,15 @@
     <string name="firmware_recovery_explanation">This device is in bootloader mode from a firmware update that did not finish. Keep it nearby and it will be re-flashed to complete the update.</string>
     <string name="firmware_saved_bootloaders">Saved bootloaders</string>
     <string name="firmware_saved_bootloaders_add">Add a model (%1$d of %2$d)</string>
+    <string name="firmware_saved_bootloaders_ask">Download it for the saved models? Choose all or one.</string>
     <string name="firmware_saved_bootloaders_empty">Nothing saved yet.</string>
     <string name="firmware_saved_bootloaders_full">All places are taken. Use Replace to swap one.</string>
     <string name="firmware_saved_bootloaders_info">Save bootloaders for up to 5 models before you go somewhere without internet. One version per model. When you upgrade a bootloader, the saved package is used automatically. When a newer version comes out, Update downloads it for the saved models. Take your own firmware file with you: a bootloader upgrade erases the firmware. Downloading needs internet. Replace swaps a saved model for another one.</string>
+    <string name="firmware_saved_bootloaders_not_now">Not now</string>
     <string name="firmware_saved_bootloaders_outdated">Newer version: %1$s</string>
     <string name="firmware_saved_bootloaders_replace">Replace</string>
     <string name="firmware_saved_bootloaders_update">Update</string>
+    <string name="firmware_saved_bootloaders_update_all">All saved</string>
     <string name="firmware_standalone_esp_ota_body">This device is not connected to the app, so the update mode is started over Bluetooth. It works only if the device already has an OTA partition, which depends on how it was installed and cannot be checked or changed here. Without it the device refuses and nothing is changed. It also does not work on a device with managed mode turned on. If the device has no OTA partition, connect it with a cable and do a full install in this app (factory / full file, also your own full file from our distribution). A full install erases settings, channels and keys, so save a backup of your data first. After it the OTA partition will be there.</string>
     <string name="firmware_standalone_esp_ota_title">Works only with an OTA partition</string>
     <string name="firmware_standalone_summary">Pick the cable port and write a file to an ESP32, a blank chip too</string>

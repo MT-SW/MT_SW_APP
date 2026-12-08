@@ -134,6 +134,8 @@ Ostatnia pobrana paczka bootloadera zostaje w aplikacji: tę samą można wgrać
 
 Na ekranie aktualizacji, pod **Zapisane bootloadery**, można zapisać paczki dla maksymalnie 5 modeli (jedna wersja na model) przed wyjściem w teren bez internetu. Przy aktualizacji zapisana paczka jest używana sama. Gdy wyjdzie nowsza wersja, **Aktualizuj** pobiera ją dla zapisanych modeli, **Zamień** podmienia model na inny, a **Usuń** zwalnia miejsce. Oprogramowanie weź własne.
 
+Przy zapisywaniu wybierasz **model i wersję**. Gdy wyjdzie nowsza, ekran aktualizacji pyta, czy pobrać ją dla wszystkich zapisanych modeli, dla jednego, czy nie teraz. **Ręczny wybór bootloadera** (urządzenie nRF52 własnej produkcji albo bez znanego modelu) pozwala wybrać model i wersję, pobrać jednorazowo albo zapisać, i wgrać z własnym plikiem oprogramowania. Nazwa modelu nie jest wtedy sprawdzana: zły wybór może unieruchomić urządzenie.
+
 **Uwaga:** zły, uszkodzony albo starszy bootloader może trwale unieruchomić urządzenie. Inna wersja i własny plik wymagają zaznaczenia „Rozumiem ryzyko”. Aplikacja nie sprawdzi, czy własny plik pasuje do płytki.
 
 Aplikacja pyta też, co wgrać po bootloaderze: **własny plik OTA .zip** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu, że przy innym oprogramowaniu (np. MT_SW_FIRMWARE) straci się część funkcji. Gdy urządzenie ma oprogramowanie nowsze od oficjalnych, zostaje tylko własny plik.

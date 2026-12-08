@@ -150,6 +150,8 @@ data class BootloaderDfuZip(
     val chosen: Boolean = false,
     /** The user's own package, read instead of downloading; it has no digest to check. */
     val localUri: CommonUri? = null,
+    /** Picked by hand for a board without a known model, so the model name it reports is not compared. */
+    val forced: Boolean = false,
 ) {
     init {
         require(SAFE_DFU_ZIP_FILE_NAME.matches(fileName)) { "Unsafe bootloader package filename: $fileName" }

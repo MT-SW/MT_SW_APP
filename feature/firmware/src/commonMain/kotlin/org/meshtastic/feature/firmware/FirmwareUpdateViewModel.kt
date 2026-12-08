@@ -445,6 +445,7 @@ class FirmwareUpdateViewModel(
 
     @Suppress("LongMethod")
     fun checkForUpdates() {
+        manualBootloader = null
         standaloneUpdate = false
         standaloneChoice.value = null
         flashAttempt?.cancelled()
@@ -922,41 +923,90 @@ class FirmwareUpdateViewModel(
     val savedBootloaders: StateFlow<SavedBootloadersState>
         field: MutableStateFlow<SavedBootloadersState> = MutableStateFlow(SavedBootloadersState())
 
-    fun loadSavedBootloaders() = changeSavedBootloaders {}
+    /** A bootloader picked by hand for a board without a known model; used by the next own-file upgrade only. */
+    private var manualBootloader: ModelBootloader? = null
 
-    /** Downloads the latest bootloader for [target], into a free place or instead of [replacing]. */
-    fun saveBootloader(target: String, replacing: String?) = changeSavedBootloaders { manifest ->
+    fun loadSavedBootloaders() {
+        // Not awaited: with a poor connection it can take minutes, and the kept manifest is enough meanwhile.
+        viewModelScope.launch {
+            safeCatching { maintenanceUf2Repository.reconcile() }
+                .onFailure { Logger.w(it) { "Saved bootloaders: could not refresh the manifest" } }
+        }
+        changeSavedBootloaders {}
+    }
+
+    /** Reads which releases have a package for [target]. */
+    fun loadModelVersions(target: String) {
+        savedBootloaders.value = savedBootloaders.value.copy(versionsFor = target, versions = emptyList())
+        viewModelScope.launch {
+            val manifest = maintenanceUf2Repository.getSnapshot()
+            bootloaderReleases = fetchBootloaderReleases(fileHandler)
+            val tags =
+                bleBootloaderDfuZipFor(manifest, target, null)?.let { bootloaderReleases.tagsFor(it) }.orEmpty()
+            val versions = (listOf(manifest.otafixReleaseTag) + tags).distinct()
+            if (savedBootloaders.value.versionsFor == target) {
+                savedBootloaders.value = savedBootloaders.value.copy(versions = versions)
+            }
+        }
+    }
+
+    /** Downloads release [tag] for [target], into a free place or instead of [replacing]. */
+    fun saveBootloader(target: String, tag: String, replacing: String?) = changeSavedBootloaders { manifest ->
         val name = savedBootloaders.value.models.firstOrNull { it.first == target }?.second ?: target
-        savedStore.save(manifest, target, name, fetchBootloaderReleases(fileHandler), replacing)
+        savedStore.save(manifest, target, name, fetchBootloaderReleases(fileHandler), tag, replacing)
     }
 
     fun removeSavedBootloader(target: String) = changeSavedBootloaders { savedStore.remove(target) }
 
-    /** Downloads the newer version for every saved model that has an older one. */
-    fun updateSavedBootloaders() = changeSavedBootloaders { manifest ->
-        val outdated = savedBootloaders.value.outdated
+    /** Downloads the newer version for [target], or for every saved model that has an older one when it is `null`. */
+    fun updateSavedBootloaders(target: String?) = changeSavedBootloaders { manifest ->
+        val outdated = savedBootloaders.value.outdated.filter { target == null || it.target == target }
         Logger.i { "Saved bootloaders: updating ${outdated.size} model(s)" }
         val releases = fetchBootloaderReleases(fileHandler)
-        outdated.forEach { savedStore.save(manifest, it.target, it.name, releases) }
+        outdated.forEach {
+            savedStore.save(manifest, it.target, it.name, releases, manifest.otafixReleaseTag)
+        }
+    }
+
+    /** Takes release [tag] of [target]'s bootloader for the upgrade whose firmware file is picked next. */
+    fun chooseManualBootloader(target: String, tag: String) {
+        chooseBootloaderVersion(null)
+        viewModelScope.launch {
+            val manifest = maintenanceUf2Repository.getSnapshot()
+            val chosen = bootloaderForModel(manifest, bootloaderReleases, target, tag)
+            manualBootloader = chosen?.let { it.copy(zip = it.zip.copy(chosen = true, forced = true)) }
+            Logger.i {
+                "Bootloader by hand: $target $tag, found=${chosen != null}, drive image=${chosen?.uf2 != null}"
+            }
+        }
     }
 
     private fun changeSavedBootloaders(change: suspend (MaintenanceUf2Manifest) -> Unit) {
         if (savedBootloaders.value.busy) return
         savedBootloaders.value = savedBootloaders.value.copy(busy = true)
         viewModelScope.launch {
-            safeCatching { maintenanceUf2Repository.reconcile() }
-                .onFailure { Logger.w(it) { "Saved bootloaders: could not refresh the manifest" } }
             val manifest = maintenanceUf2Repository.getSnapshot()
             safeCatching { change(manifest) }.onFailure { Logger.w(it) { "Saved bootloaders: change failed" } }
             val catalogue = safeCatching { deviceHardwareRepository.listAll() }.getOrDefault(emptyList())
+            val before = savedBootloaders.value
             savedBootloaders.value =
                 SavedBootloadersState(
+                    versionsFor = before.versionsFor,
+                    versions = before.versions,
                     saved = savedStore.load(),
                     models = savedStore.models(manifest, catalogue),
                     latest = manifest.otafixReleaseTag,
                 )
         }
     }
+
+    /** A board without a known model takes a hand-picked bootloader as the nRF52 the user says it is. */
+    private fun FirmwareUpdateState.Ready.forManualBootloader(): FirmwareUpdateState.Ready =
+        if (manualBootloader != null && deviceHardware.isUnidentified) {
+            copy(deviceHardware = deviceHardware.copy(architecture = "nrf52"), customFile = true)
+        } else {
+            this
+        }
 
     /** Reads the list of bootloader releases for the choice dialog. A failure only goes to the log. */
     fun loadBootloaderVersions() {
@@ -973,6 +1023,7 @@ class FirmwareUpdateViewModel(
 
     /** Chooses release [tag], or the latest bootloader when it is `null`. */
     fun chooseBootloaderVersion(tag: String?) {
+        manualBootloader = null
         Logger.i { "Bootloader choice: version=${tag ?: "latest"}" }
         bootloaderPick = tag?.let { BootloaderPick.Version(it) } ?: BootloaderPick.Latest
         bootloaderPicker.value = bootloaderPicker.value.copy(version = tag, ownFileName = null)
@@ -1323,7 +1374,7 @@ class FirmwareUpdateViewModel(
 
     @Suppress("ReturnCount") // preconditions; each missing one must abort before the device is rebooted
     private fun startUsbMaintenance(request: UsbMaintenanceRequest, ownFirmware: FirmwareArtifact? = null) {
-        val currentState = state.value as? FirmwareUpdateState.Ready ?: return
+        val currentState = (state.value as? FirmwareUpdateState.Ready)?.forManualBootloader() ?: return
         val release =
             if (ownFirmware == null) {
                 currentState.release ?: return
@@ -1338,7 +1389,8 @@ class FirmwareUpdateViewModel(
         // A hidden gate carries no refusal (show=false, eraseRefusal=null), so the per-request checks below
         // would sail past it — refuse outright before anything can reboot the device.
         // An own file needs no selected release, which the gate otherwise asks for.
-        if (!gate.show && !(ownFirmware != null && currentState.usbBootloaderOwnFile)) {
+        val byHand = manualBootloader?.uf2 != null
+        if (!gate.show && !(ownFirmware != null && (currentState.usbBootloaderOwnFile || byHand))) {
             state.value =
                 FirmwareUpdateState.Error(usbMaintenanceRefusalMessage(UsbMaintenanceRefusal.UnsupportedArchitecture))
             return
@@ -1351,7 +1403,7 @@ class FirmwareUpdateViewModel(
                 }
 
             UsbMaintenanceRequest.BootloaderUpgrade ->
-                if (!gate.showBootloaderUpgrade && !currentState.usbBootloaderOwnFile) {
+                if (!gate.showBootloaderUpgrade && !currentState.usbBootloaderOwnFile && !byHand) {
                     state.value =
                         FirmwareUpdateState.Error(usbMaintenanceRefusalMessage(UsbMaintenanceRefusal.UnknownBoardId))
                     return
@@ -1512,8 +1564,11 @@ class FirmwareUpdateViewModel(
                     is BootloaderReview.Refused -> reofferOrFail(pass, usbMaintenanceRefusalMessage(review.reason))
 
                     is BootloaderReview.Ready -> {
+                        val byHand = manualBootloader
                         val versions =
-                            when (val pick = bootloaderPick) {
+                            if (byHand != null) {
+                                review.versions.copy(available = byHand.zip.version, chosen = true)
+                            } else when (val pick = bootloaderPick) {
                                 BootloaderPick.Latest -> review.versions
 
                                 is BootloaderPick.Version ->
@@ -1601,6 +1656,7 @@ class FirmwareUpdateViewModel(
     private fun usbPassWriter(portsBefore: Set<String>) = UsbPassWriter(
         fileHandler = fileHandler,
         maintenanceUf2Repository = maintenanceUf2Repository,
+        forcedBootloader = { manualBootloader?.uf2 },
         retrieveMaintenanceUf2 = { asset, onProgress ->
             val manifest = maintenanceUf2Repository.getSnapshot()
             bootloaderReleases.uf2For(manifest, asset, bootloaderPick)?.let {
@@ -1682,7 +1738,11 @@ class FirmwareUpdateViewModel(
 
     fun prepareLocalFirmwareFile(uri: CommonUri, afterBootloader: Boolean = false) {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
-        if (afterBootloader && currentState.bleBootloaderUpgrade == null && !currentState.usbBootloaderOwnFile) return
+        // A plain file update never uses a bootloader picked by hand.
+        if (!afterBootloader) manualBootloader = null
+        val offered =
+            currentState.bleBootloaderUpgrade != null || currentState.usbBootloaderOwnFile || manualBootloader != null
+        if (afterBootloader && !offered) return
         clearPendingLocalFirmwareFile()
         prepareJob = viewModelScope.launch {
             try {
@@ -1753,7 +1813,11 @@ class FirmwareUpdateViewModel(
                     pendingArtifact ?: FirmwareArtifact(pendingSelection.uri, pendingSelection.fileName),
                 )
             } else if (pendingSelection.afterBootloader) {
-                startBleBootloaderUpgradeWithFile(pendingSelection.uri, pendingArtifact, currentState)
+                startBleBootloaderUpgradeWithFile(
+                    pendingSelection.uri,
+                    pendingArtifact,
+                    currentState.forManualBootloader(),
+                )
             } else {
                 startUpdateFromFile(pendingSelection.uri, pendingArtifact, pendingSelection.fileName)
             }
@@ -1763,6 +1827,7 @@ class FirmwareUpdateViewModel(
     }
 
     fun dismissLocalFirmwareFile() {
+        manualBootloader = null
         clearPendingLocalFirmwareFile()
     }
 
@@ -1935,17 +2000,18 @@ class FirmwareUpdateViewModel(
         currentState: FirmwareUpdateState.Ready,
     ) {
         val offer = currentState.bleBootloaderUpgrade
-        if (offer == null) {
+        val manual = manualBootloader
+        if (offer == null && manual == null) {
             Logger.w { "Bootloader upgrade with own file: no longer offered, nothing done" }
             cleanupPendingLocalFirmwareArtifact(pendingArtifact)
             return
         }
-        val bootloader = chosenDfuZip(offer.asset)
+        val bootloader = manual?.zip ?: offer?.let { chosenDfuZip(it.asset) }
         if (bootloader == null) {
             cleanupPendingLocalFirmwareArtifact(pendingArtifact)
             return
         }
-        Logger.i { "Bootloader upgrade with own file: starting, official release offered=${offer.reinstall != null}" }
+        Logger.i { "Bootloader upgrade with own file: starting, official release offered=${offer?.reinstall != null}" }
         pendingFactoryResetAfterUpdate = false
         bootloaderFault.value = null
         trackUpdateStart(currentState, LOCAL_RELEASE_ID, wipeDevice = false)
