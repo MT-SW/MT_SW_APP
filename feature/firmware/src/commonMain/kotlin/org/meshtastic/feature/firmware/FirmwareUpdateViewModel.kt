@@ -274,6 +274,25 @@ class FirmwareUpdateViewModel(
     /** The update attempt being reported to analytics; finished once its first outcome is sent. */
     private var flashAttempt: FlashAttempt? = null
 
+    // Declared before init: checkForUpdates resets them and can run from there.
+    /** A saved release chosen on the screen; it stands in for the channel's latest one. */
+    private var pickedSavedRelease: FirmwareRelease? = null
+
+    val nrfDriveToolState: StateFlow<NrfDriveToolState>
+        field: MutableStateFlow<NrfDriveToolState> = MutableStateFlow(NrfDriveToolState.Idle)
+
+    /** Firmware to put back after an erase, held between the two drive picks. */
+    private var nrfToolFirmware: FirmwareArtifact? = null
+    private var nrfToolKey: String? = null
+    private var nrfToolLease: OperationLease? = null
+
+    /** What the prepared firmware follows: an erase, otherwise the bootloader. */
+    private var nrfToolErase = true
+
+    fun setNrfToolErase(erase: Boolean) {
+        nrfToolErase = erase
+    }
+
     init {
         // Cleanup potential leftovers
         viewModelScope.launch {
@@ -367,6 +386,7 @@ class FirmwareUpdateViewModel(
     }
 
     fun setReleaseType(type: FirmwareReleaseType) {
+        pickedSavedRelease = null
         selectedReleaseType.value = type
         if (standaloneUpdate) {
             Logger.i { "Firmware update: channel $type chosen for a device with no connection" }
@@ -450,6 +470,7 @@ class FirmwareUpdateViewModel(
     fun checkForUpdates() {
         resetNrfDriveTool()
         manualBootloader = null
+        pickedSavedRelease = null
         standaloneUpdate = false
         standaloneChoice.value = null
         flashAttempt?.cancelled()
@@ -530,7 +551,8 @@ class FirmwareUpdateViewModel(
                     ReleaseInputs(release, bootloaderVersion, reinstall, pairingNeedsPin)
                 }
                     .collectLatest { inputs ->
-                        val (release, bootloaderVersion, reinstall) = inputs
+                        val (latest, bootloaderVersion, reinstall) = inputs
+                        val release = pickedSavedRelease ?: latest
                         val pairingNeedsPin = inputs.blePairingNeedsPin
                         selectedRelease.value = release
                         val bootloader = bootloaderStatus(bootloaderVersion, maintenanceUf2Manifest)
@@ -664,6 +686,7 @@ class FirmwareUpdateViewModel(
      */
     fun openOtherDeviceChoice() {
         Logger.i { "Firmware update: another device than the connected one chosen" }
+        pickedSavedRelease = null
         resetNrfDriveTool()
         updateJob?.cancel()
         clearPendingLocalFirmwareFile()
@@ -764,6 +787,7 @@ class FirmwareUpdateViewModel(
     fun selectStandaloneModel(model: DeviceHardware) {
         if (!standaloneUpdate) return
         resetNrfDriveTool()
+        pickedSavedRelease = null
         Logger.i { "Firmware update: model chosen for a device with no connection (${model.platformioTarget})" }
         deviceHardware.value = model
         editChoice { it.copy(model = model) }
@@ -976,17 +1000,61 @@ class FirmwareUpdateViewModel(
         }
     }
 
+    private val savedFirmwareStore = SavedFirmwareStore(fileHandler, firmwareRetriever)
+
+    val savedFirmware: StateFlow<SavedFirmwareState>
+        field: MutableStateFlow<SavedFirmwareState> = MutableStateFlow(SavedFirmwareState())
+
+    fun loadSavedFirmware() = changeSavedFirmware {}
+
+    fun saveFirmware(model: DeviceHardware, release: FirmwareRelease) =
+        changeSavedFirmware { savedFirmwareStore.save(model, release) }
+
+    fun removeSavedFirmware(item: SavedFirmware) = changeSavedFirmware { savedFirmwareStore.remove(item) }
+
+    /** Reads the official releases to choose from. */
+    fun loadFirmwareToSave() {
+        viewModelScope.launch {
+            val releases =
+                listOf(FirmwareReleaseType.STABLE, FirmwareReleaseType.ALPHA).flatMap { type ->
+                    safeCatching { firmwareReleaseRepository.listReleases(type) }.getOrDefault(emptyList())
+                }
+            Logger.i { "Saved firmware: ${releases.size} release(s) to choose from" }
+            savedFirmware.value = savedFirmware.value.copy(releases = releases)
+        }
+    }
+
+    /** Takes a saved release for the device on the screen. */
+    fun useSavedFirmware(item: SavedFirmware) {
+        val ready = state.value as? FirmwareUpdateState.Ready ?: return
+        if (ready.deviceHardware.platformioTarget != item.target) return
+        resetNrfDriveTool()
+        val release = item.toRelease()
+        Logger.i { "Saved firmware: ${item.version} chosen on the update screen" }
+        pickedSavedRelease = release
+        selectedReleaseType.value = item.releaseType
+        selectedRelease.value = release
+        if (standaloneUpdate) editChoice { it.copy(release = release) }
+        state.value = ready.copy(release = release, customFile = false)
+    }
+
+    private fun changeSavedFirmware(change: suspend () -> Unit) {
+        if (savedFirmware.value.busy) return
+        savedFirmware.value = savedFirmware.value.copy(busy = true)
+        viewModelScope.launch {
+            safeCatching { change() }.onFailure { Logger.w(it) { "Saved firmware: change failed" } }
+            val models =
+                safeCatching { deviceHardwareRepository.listAll() }
+                    .getOrDefault(emptyList())
+                    .filter { it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc }
+            savedFirmware.value =
+                savedFirmware.value.copy(saved = savedFirmwareStore.load(), models = models, busy = false)
+        }
+    }
+
     /** The cable tools need a platform that can reach the update drive. */
     val supportsNrfDriveTools: Boolean
         get() = usbManager.supportsUf2Maintenance
-
-    val nrfDriveToolState: StateFlow<NrfDriveToolState>
-        field: MutableStateFlow<NrfDriveToolState> = MutableStateFlow(NrfDriveToolState.Idle)
-
-    /** Firmware to put back after an erase, held between the two drive picks. */
-    private var nrfToolFirmware: FirmwareArtifact? = null
-    private var nrfToolKey: String? = null
-    private var nrfToolLease: OperationLease? = null
 
     fun resetNrfDriveTool() {
         if (nrfDriveToolState.value == NrfDriveToolState.Working) return
@@ -1038,7 +1106,8 @@ class FirmwareUpdateViewModel(
                 nrfDriveToolState.value = NrfDriveToolState.Failed
             } else {
                 enterNrfUpdateMode()
-                nrfDriveToolState.value = NrfDriveToolState.PickEraseDrive
+                nrfDriveToolState.value =
+                    if (nrfToolErase) NrfDriveToolState.PickEraseDrive else NrfDriveToolState.PickBootloaderDrive
             }
         }
     }
@@ -1105,7 +1174,7 @@ class FirmwareUpdateViewModel(
         writeNrfDrive(UsbFileSavePass.FromVolume(step = step, request = request), treeUri) { written ->
             when {
                 !written -> NrfDriveToolState.Failed
-                erase && nrfToolFirmware != null -> NrfDriveToolState.PickFirmwareDrive
+                nrfToolFirmware != null -> NrfDriveToolState.PickFirmwareDrive
                 else -> NrfDriveToolState.Done
             }
         }

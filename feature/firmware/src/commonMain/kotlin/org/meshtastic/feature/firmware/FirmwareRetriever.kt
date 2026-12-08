@@ -425,6 +425,9 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         val version = release.id.removePrefix("v")
         val target = hardware.platformioTarget.ifEmpty { hardware.hwModelSlug }
         val filename = preferredFilename ?: "firmware-$target-$version$fileSuffix"
+        savedFirmware(filename)?.let {
+            return it
+        }
         val directUrl = "${release.artifactBaseUrl}/$filename"
 
         if (fileHandler.checkUrlExists(directUrl)) {
@@ -459,6 +462,16 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
             fileHandler.extractFirmwareFromZip(it, hardware, internalFileExtension, preferredFilename)
         }
     }
+
+    /** A copy saved by the user for use without internet. */
+    private suspend fun savedFirmware(fileName: String): FirmwareArtifact? = safeCatching {
+        fileHandler.keptFile(savedFirmwareFile(fileName))?.let { uri ->
+            Logger.i { "Saved firmware: using the saved $fileName, no download" }
+            fileHandler.importFromUri(uri)?.copy(fileName = fileName)
+        }
+    }
+        .onFailure { Logger.w(it) { "Saved firmware: could not read $fileName" } }
+        .getOrNull()
 
     /**
      * Base URL holding this release's artifacts. Nightly builds sit flat at the root of the nightly host; stable and

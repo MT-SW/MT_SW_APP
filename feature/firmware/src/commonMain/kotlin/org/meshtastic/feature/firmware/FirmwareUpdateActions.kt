@@ -39,6 +39,12 @@ data class FirmwareUpdateActions(
     /** A release tag, or null for the latest bootloader. */
     val onChooseBootloaderVersion: (String?) -> Unit = {},
     val onPickBootloaderPackage: () -> Unit = {},
+    val savedFirmware: SavedFirmwareState = SavedFirmwareState(),
+    val onLoadSavedFirmware: () -> Unit = {},
+    val onLoadFirmwareToSave: () -> Unit = {},
+    val onSaveFirmware: (DeviceHardware, FirmwareRelease) -> Unit = { _, _ -> },
+    val onRemoveSavedFirmware: (SavedFirmware) -> Unit = {},
+    val onUseSavedFirmware: (SavedFirmware) -> Unit = {},
     val savedBootloaders: SavedBootloadersState = SavedBootloadersState(),
     val onLoadSavedBootloaders: () -> Unit = {},
     val onLoadModelVersions: (String) -> Unit = {},
@@ -51,8 +57,11 @@ data class FirmwareUpdateActions(
     val onChooseManualBootloader: (String, String) -> Unit = { _, _ -> },
     /** Runs a cable tool: true erases the memory, false writes the bootloader. See [showNrfDriveTools]. */
     val onRunNrfDriveTool: (Boolean) -> Unit = {},
-    /** Gets the firmware to put back after an erase; true asks for the user's own file. */
-    val onPrepareNrfFirmware: (Boolean) -> Unit = {},
+    /**
+     * Gets the firmware to put back afterwards. First: ask for the user's own file. Second: true after an erase, false
+     * after the bootloader.
+     */
+    val onPrepareNrfFirmware: (Boolean, Boolean) -> Unit = { _, _ -> },
     val onWriteNrfFirmware: () -> Unit = {},
     val onStartNrfTool: (Boolean) -> Unit = {},
     val onCancelNrfTool: () -> Unit = {},

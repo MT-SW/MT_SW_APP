@@ -402,6 +402,7 @@ fun FirmwareUpdateScreen(
         }
     val savedBootloaders by viewModel.savedBootloaders.collectAsStateWithLifecycle()
     val nrfDriveTool by viewModel.nrfDriveToolState.collectAsStateWithLifecycle()
+    val savedFirmware by viewModel.savedFirmware.collectAsStateWithLifecycle()
     var erasing by rememberSaveable { mutableStateOf(false) }
     val nrfToolPicker = rememberOpenDocumentTreeLauncher { uri ->
         uri?.let { viewModel.runNrfDriveTool(erasing, it) }
@@ -416,6 +417,12 @@ fun FirmwareUpdateScreen(
         baseActions.copy(
             bootloaderPicker = bootloaderPicker,
             savedBootloaders = savedBootloaders,
+            savedFirmware = savedFirmware,
+            onLoadSavedFirmware = viewModel::loadSavedFirmware,
+            onLoadFirmwareToSave = viewModel::loadFirmwareToSave,
+            onSaveFirmware = viewModel::saveFirmware,
+            onRemoveSavedFirmware = viewModel::removeSavedFirmware,
+            onUseSavedFirmware = viewModel::useSavedFirmware,
             onLoadSavedBootloaders = viewModel::loadSavedBootloaders,
             onSaveBootloader = viewModel::saveBootloader,
             onRemoveSavedBootloader = viewModel::removeSavedBootloader,
@@ -428,7 +435,8 @@ fun FirmwareUpdateScreen(
                 erasing = erase
                 nrfToolPicker()
             },
-            onPrepareNrfFirmware = { ownFile ->
+            onPrepareNrfFirmware = { ownFile, erase ->
+                viewModel.setNrfToolErase(erase)
                 if (ownFile) nrfFilePicker("*/*") else viewModel.prepareNrfToolFirmware()
             },
             onWriteNrfFirmware = { nrfFirmwarePicker() },
@@ -929,6 +937,8 @@ private fun ReadyState(
         )
         Spacer(Modifier.height(16.dp))
     }
+
+    if (!state.isRecovery) SavedFirmwareChoice(actions, device.platformioTarget, state.release?.id)
 
     if ((device.isNrf52Arc || device.isUnidentified) && !state.isRecovery) {
         NrfDriveOptions(

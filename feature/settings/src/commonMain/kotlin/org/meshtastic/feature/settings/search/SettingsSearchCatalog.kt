@@ -94,9 +94,6 @@ import org.meshtastic.core.resources.firmware_dfu_start_delay
 import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.firmware_dfu_use_nordic
 import org.meshtastic.core.resources.firmware_dfu_wait
-import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
-import org.meshtastic.core.resources.firmware_nrf_tools_erase
-import org.meshtastic.core.resources.firmware_saved_bootloaders
 import org.meshtastic.core.resources.firmware_esp_tools_auto_backup
 import org.meshtastic.core.resources.firmware_esp_tools_backup
 import org.meshtastic.core.resources.firmware_esp_tools_monitor
@@ -108,6 +105,10 @@ import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.firmware_esp_usb_wipe
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_bootloader_action
+import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
+import org.meshtastic.core.resources.firmware_nrf_tools_erase
+import org.meshtastic.core.resources.firmware_saved_bootloaders
+import org.meshtastic.core.resources.firmware_saved_firmware
 import org.meshtastic.core.resources.firmware_standalone_title
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.font_family
@@ -358,6 +359,7 @@ object SettingsSearchCatalog {
             Res.string.device_backup_restore to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_maintenance_upgrade_bootloader_action to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_saved_bootloaders to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_saved_firmware to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_bootloader_manual to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_nrf_tools_bootloader to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_nrf_tools_erase to FirmwareRoute.FirmwareUpdate,

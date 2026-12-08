@@ -42,6 +42,8 @@ import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.firmware_bootloader_manual
 import org.meshtastic.core.resources.firmware_nrf_tools
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
+import org.meshtastic.core.resources.firmware_nrf_tools_bootloader_and_install
+import org.meshtastic.core.resources.firmware_nrf_tools_bootloader_only
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader_warning
 import org.meshtastic.core.resources.firmware_nrf_tools_done
 import org.meshtastic.core.resources.firmware_nrf_tools_erase
@@ -104,18 +106,18 @@ internal fun NrfDriveOptions(
             ),
             confirmText =
             stringResource(
-                if (ask == NrfAsk.Erase) {
-                    Res.string.firmware_nrf_tools_erase_and_install
-                } else {
-                    Res.string.firmware_nrf_tools_next
+                when (ask) {
+                    NrfAsk.Erase -> Res.string.firmware_nrf_tools_erase_and_install
+                    NrfAsk.Bootloader -> Res.string.firmware_nrf_tools_bootloader_and_install
+                    NrfAsk.EraseOnly -> Res.string.firmware_nrf_tools_next
                 },
             ),
             onConfirm = {
                 asking = null
-                if (ask == NrfAsk.Erase) {
-                    actions.onPrepareNrfFirmware(ownFile)
+                if (ask == NrfAsk.EraseOnly) {
+                    actions.onStartNrfTool(true)
                 } else {
-                    actions.onStartNrfTool(erase)
+                    actions.onPrepareNrfFirmware(ownFile, ask == NrfAsk.Erase)
                 }
             },
             dismissText = stringResource(Res.string.cancel),
@@ -136,6 +138,15 @@ internal fun NrfDriveOptions(
                             stringResource(Res.string.firmware_nrf_tools_bootloader_warning),
                             color = MaterialTheme.colorScheme.error,
                         )
+                        OutlinedButton(
+                            onClick = {
+                                asking = null
+                                actions.onStartNrfTool(false)
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(Res.string.firmware_nrf_tools_bootloader_only))
+                        }
                         TextButton(
                             onClick = {
                                 asking = null
