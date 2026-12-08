@@ -968,6 +968,53 @@ class FirmwareUpdateViewModel(
         }
     }
 
+    /** The cable tools need a platform that can reach the update drive. */
+    val supportsNrfDriveTools: Boolean
+        get() = usbManager.supportsUf2Maintenance
+
+    val nrfDriveToolState: StateFlow<NrfDriveToolState>
+        field: MutableStateFlow<NrfDriveToolState> = MutableStateFlow(NrfDriveToolState.Idle)
+
+    fun resetNrfDriveTool() {
+        if (nrfDriveToolState.value != NrfDriveToolState.Working) nrfDriveToolState.value = NrfDriveToolState.Idle
+    }
+
+    /**
+     * Writes only a bootloader, or only the erase image, to an nRF52 update drive. No app connection is needed: the
+     * user puts the device in update mode and picks its drive, which names the board.
+     */
+    fun runNrfDriveTool(erase: Boolean, treeUri: CommonUri) {
+        if (nrfDriveToolState.value == NrfDriveToolState.Working || maintenanceWriteJob?.isActive == true) return
+        manualBootloader = null
+        bootloaderPick = BootloaderPick.Latest
+        nrfDriveToolState.value = NrfDriveToolState.Working
+        val request =
+            if (erase) UsbMaintenanceRequest.FactoryErase else UsbMaintenanceRequest.BootloaderUpgrade
+        val step = if (erase) UsbFileSaveStep.FactoryErase else UsbFileSaveStep.BootloaderUpgrade
+        viewModelScope.launch {
+            Logger.i { "nRF drive tool: start, erase=$erase" }
+            val lease = radioOperationLock.acquire(RadioOperation.FirmwareMaintenance)
+            val result =
+                try {
+                    safeCatching {
+                        usbPassWriter(usbManager.serialPortKeys())
+                            .write(
+                                UsbFileSavePass.FromVolume(step = step, request = request),
+                                treeUri,
+                                DeviceHardware(architecture = "nrf52"),
+                            ) {}
+                    }
+                        .onFailure { Logger.e(it) { "nRF drive tool: failed" } }
+                        .getOrNull()
+                } finally {
+                    radioOperationLock.release(lease)
+                }
+            Logger.i { "nRF drive tool: result=$result" }
+            nrfDriveToolState.value =
+                if (result == UsbPassResult.Written) NrfDriveToolState.Done else NrfDriveToolState.Failed
+        }
+    }
+
     /** Takes release [tag] of [target]'s bootloader for the upgrade whose firmware file is picked next. */
     fun chooseManualBootloader(target: String, tag: String) {
         chooseBootloaderVersion(null)

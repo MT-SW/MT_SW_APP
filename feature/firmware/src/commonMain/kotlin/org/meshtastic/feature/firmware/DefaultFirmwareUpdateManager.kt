@@ -183,11 +183,23 @@ class DefaultFirmwareUpdateManager(
         updateState: (FirmwareUpdateState) -> Unit,
         firmwareUri: CommonUri?,
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
-        check(radioPrefs.isBle() && hardware.isNrf52Arc) { "BLE bootloader upgrade needs an nRF52 node on BLE" }
+        // A device picked over Bluetooth with no app connection is addressed like for a firmware update.
+        val picked = standaloneDfuAddress(address)
+        check((picked != null || radioPrefs.isBle()) && hardware.isNrf52Arc) {
+            "BLE bootloader upgrade needs an nRF52 node on BLE"
+        }
         val obtained = imageObtainer.nordicBootloaderUpgrade(release, hardware, bootloader, updateState, firmwareUri)
         obtained.image?.let {
             val job = DfuJob.BootloaderUpgrade(it, bootloader)
-            secureDfuHandler.update(job, address, onEvent = UpdateStateMapper(updateState)::onEvent)
+            val onEvent = UpdateStateMapper(updateState)::onEvent
+            if (picked == null) {
+                secureDfuHandler.update(job, address, onEvent = onEvent)
+            } else {
+                val inUpdateMode = standaloneInUpdateMode(address)
+                Logger.i { "Bootloader upgrade: device with no app connection, inUpdateMode=$inUpdateMode" }
+                val target = if (inUpdateMode) applicationAddressOf(picked) else picked
+                secureDfuHandler.update(job, target, inUpdateMode, releaseAppLink = false, onEvent = onEvent)
+            }
         }
         obtained.artifact
     }

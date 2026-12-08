@@ -168,6 +168,8 @@ On the update screen, **Saved bootloaders** keeps packages for up to 5 models (o
 
 When saving you choose the **model and version**. When a newer one comes out, the update screen asks whether to download it for all saved models, for one, or not now. **Bootloader by hand** (a home-made nRF52 board or one without a known model) lets you pick a model and version, download once or save it, and install it with your own firmware file. The model name is not checked then: a wrong choice can brick the device.
 
+**nRF by cable** (Android and desktop): **Install the bootloader only** and **Erase nRF memory** also work with no app connection. Press RESET twice and pick the device drive. Over Bluetooth a bootloader can also be installed on a device picked without a connection (**Bootloader by hand**).
+
 **Warning:** a wrong, damaged or older bootloader can permanently brick the device. Another version or an own file needs "I understand the risk". The app cannot check that your own file fits the board.
 
 The app also asks what to install after the bootloader: **your own OTA .zip file** or the original release. The original is installed only when you pick it, after a warning that other firmware (e.g. MT_SW_FIRMWARE) would lose some functions. When the device runs firmware newer than the official ones, only your own file is offered.

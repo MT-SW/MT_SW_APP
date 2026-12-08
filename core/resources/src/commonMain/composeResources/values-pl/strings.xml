@@ -5210,4 +5210,13 @@
     <string name="firmware_bootloader_manual_save">Zapisz na liście</string>
     <string name="firmware_bootloader_manual_replace">Brak wolnych miejsc. Który zastąpić?</string>
     <string name="firmware_bootloader_manual_pick_file">Wybierz plik oprogramowania</string>
+    <string name="firmware_nrf_tools">nRF przez kabel</string>
+    <string name="firmware_nrf_tools_bootloader">Wgraj sam bootloader</string>
+    <string name="firmware_nrf_tools_erase">Wykasuj pamięć nRF</string>
+    <string name="firmware_nrf_tools_info">Dla urządzenia nRF52 na kablu, podłączonego do aplikacji albo nie. „Wgraj sam bootloader”: aplikacja odczytuje płytkę z jej dysku i zapisuje najnowszy bootloader. „Wykasuj pamięć nRF”: usuwa ustawienia, kanały, klucze i listę węzłów; przy starszych bootloaderach trzeba potem wgrać oprogramowanie od nowa.</string>
+    <string name="firmware_nrf_tools_steps">1. Podłącz urządzenie kablem.\n2. Naciśnij szybko dwa razy RESET; pojawi się dysk.\n3. Naciśnij przycisk niżej i wskaż ten dysk.</string>
+    <string name="firmware_nrf_tools_pick_drive">Wskaż dysk</string>
+    <string name="firmware_nrf_tools_erase_warning">Ustawienia, kanały, klucze i lista węzłów znikną bezpowrotnie. Może być potrzebne ponowne wgranie oprogramowania.</string>
+    <string name="firmware_nrf_tools_done">Gotowe.</string>
+    <string name="firmware_nrf_tools_failed">Nie wykonano. Szczegóły w logu.</string>
 </resources>

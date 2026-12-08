@@ -49,6 +49,10 @@ data class FirmwareUpdateActions(
     val onUpdateSavedBootloaders: (String?) -> Unit = {},
     /** Model and release tag of a bootloader picked by hand; the firmware file is picked next. */
     val onChooseManualBootloader: (String, String) -> Unit = { _, _ -> },
+    /** Runs a cable tool: true erases the memory, false writes the bootloader. See [showNrfDriveTools]. */
+    val onRunNrfDriveTool: (Boolean) -> Unit = {},
+    val showNrfDriveTools: Boolean = false,
+    val nrfDriveTool: NrfDriveToolState = NrfDriveToolState.Idle,
     val onConfirmBootloaderUpgrade: () -> Unit,
     /** Leaves the bootloader as it is and moves on to reinstalling the firmware. */
     val onSkipBootloaderUpgrade: () -> Unit,

@@ -400,6 +400,11 @@ fun FirmwareUpdateScreen(
             )
         }
     val savedBootloaders by viewModel.savedBootloaders.collectAsStateWithLifecycle()
+    val nrfDriveTool by viewModel.nrfDriveToolState.collectAsStateWithLifecycle()
+    var erasing by rememberSaveable { mutableStateOf(false) }
+    val nrfToolPicker = rememberOpenDocumentTreeLauncher { uri ->
+        uri?.let { viewModel.runNrfDriveTool(erasing, it) }
+    }
     val actions =
         baseActions.copy(
             bootloaderPicker = bootloaderPicker,
@@ -410,6 +415,13 @@ fun FirmwareUpdateScreen(
             onUpdateSavedBootloaders = viewModel::updateSavedBootloaders,
             onLoadModelVersions = viewModel::loadModelVersions,
             onChooseManualBootloader = viewModel::chooseManualBootloader,
+            showNrfDriveTools = viewModel.supportsNrfDriveTools,
+            nrfDriveTool = nrfDriveTool,
+            onRunNrfDriveTool = { erase ->
+                erasing = erase
+                viewModel.resetNrfDriveTool()
+                nrfToolPicker()
+            },
         )
 
     KeepScreenOn(shouldKeepFirmwareScreenOn(state))
@@ -658,6 +670,10 @@ private fun FirmwareUpdateContent(
             Spacer(Modifier.height(16.dp))
             SavedBootloadersCard(actions)
             Spacer(Modifier.height(16.dp))
+            if (actions.showNrfDriveTools) {
+                NrfDriveToolsCard(actions)
+                Spacer(Modifier.height(16.dp))
+            }
         }
         // Held here so an opened Details stays open as the run moves on, and into the failure that ends it.
         var detailsExpanded by rememberSaveable { mutableStateOf(false) }
