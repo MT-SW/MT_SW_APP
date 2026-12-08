@@ -5239,6 +5239,6 @@
     <string name="firmware_nrf_tools_sure_no_firmware">Samo czyszczenie: urządzenie nie będzie działać, dopóki nie wgrasz oprogramowania.</string>
     <string name="firmware_update_uploading_eraser">Wysyłanie programu czyszczącego…</string>
     <string name="firmware_update_uploading_after_erase">Wyczyszczono. Wysyłanie oprogramowania…</string>
-    <string name="firmware_nrf_tools_erase_why_bluetooth">Żeby wyczyścić przez Bluetooth, aplikacja musi znać model urządzenia (wybierz go na tym ekranie), a parowanie Bluetooth nie może być ustawione na „bez PIN-u”.</string>
+    <string name="firmware_nrf_tools_erase_why_bluetooth">Żeby wyczyścić przez Bluetooth, aplikacja musi wiedzieć, że to urządzenie nRF52 (wybierz model na tym ekranie), a parowanie Bluetooth nie może być ustawione na „bez PIN-u”.</string>
     <string name="firmware_nrf_tools_erase_why_cable">Przez kabel czyszczenie działa tylko na Androidzie i komputerze.</string>
 </resources>

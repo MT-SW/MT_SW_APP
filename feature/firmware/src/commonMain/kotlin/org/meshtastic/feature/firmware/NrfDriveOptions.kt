@@ -29,7 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -250,7 +249,6 @@ internal fun NrfDriveOptions(
         }
         // A greyed button always says why.
         if (!canErase) {
-            LaunchedEffect(overBluetooth) { Logger.i { "Erase: not available, bluetooth=$overBluetooth" } }
             Text(
                 stringResource(
                     if (overBluetooth) {

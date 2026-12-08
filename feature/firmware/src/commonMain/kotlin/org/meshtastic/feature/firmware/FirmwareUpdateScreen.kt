@@ -943,17 +943,20 @@ private fun ReadyState(
     if (!state.isRecovery) SavedFirmwareChoice(actions, device.platformioTarget, state.release?.id)
 
     if ((device.isNrf52Arc || device.isUnidentified) && !state.isRecovery) {
+        // Over Bluetooth the bootloader itself says which eraser fits, so any known nRF52 will do.
+        val canErase =
+            if (overBluetooth) device.isNrf52Arc && !state.blePairingNeedsPin else actions.showNrfDriveTools
+        LaunchedEffect(canErase, device.platformioTarget) {
+            Logger.i {
+                "Erase: button enabled=$canErase, bluetooth=$overBluetooth, arch=${device.architecture}, " +
+                    "target=${device.platformioTarget}, pairingNeedsPin=${state.blePairingNeedsPin}"
+            }
+        }
         NrfDriveOptions(
             actions = actions,
             ownFile = selectedReleaseType == FirmwareReleaseType.LOCAL || state.release == null,
             showBootloader = !bootloaderOffered && actions.showNrfDriveTools && !overBluetooth,
-            // Over Bluetooth the app has to know the SoftDevice, to send the eraser built for it.
-            canErase =
-            if (overBluetooth) {
-                device.isNrf52Arc && device.softDeviceVariant != null && !state.blePairingNeedsPin
-            } else {
-                actions.showNrfDriveTools
-            },
+            canErase = canErase,
             overBluetooth = overBluetooth,
         )
         Spacer(Modifier.height(16.dp))

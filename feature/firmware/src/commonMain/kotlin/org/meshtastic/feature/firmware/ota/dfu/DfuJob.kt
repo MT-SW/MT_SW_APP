@@ -29,7 +29,12 @@ internal sealed interface DfuJob {
 
     /**
      * The eraser over Legacy DFU, which wipes the device's data and returns to the update mode, then [application],
-     * if any. [softDevice] is the SoftDevice the eraser was linked for.
+     * if any. [erasers] are keyed by the SoftDevice they were linked for; the bootloader says which one it has, and
+     * [softDeviceHint] from the hardware list stands in when it says nothing.
      */
-    class Erase(val eraser: DfuZipPackage, val softDevice: String, val application: DfuZipPackage?) : DfuJob
+    class Erase(
+        val erasers: Map<String, DfuZipPackage>,
+        val softDeviceHint: String?,
+        val application: DfuZipPackage?,
+    ) : DfuJob
 }

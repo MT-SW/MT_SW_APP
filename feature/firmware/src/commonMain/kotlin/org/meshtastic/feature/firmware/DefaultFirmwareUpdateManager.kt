@@ -188,13 +188,12 @@ class DefaultFirmwareUpdateManager(
     ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
         val picked = standaloneDfuAddress(address)
         check((picked != null || radioPrefs.isBle()) && hardware.isNrf52Arc) { "BLE erase needs an nRF52 node on BLE" }
-        val softDevice = checkNotNull(hardware.softDeviceVariant) { "BLE erase needs a known SoftDevice" }
         // The firmware is in hand before anything on the device is touched.
         val obtained =
             if (withFirmware) imageObtainer.nordicDfu(release, hardware, firmwareUri, updateState) else null
         if (obtained != null && obtained.image == null) return@withOperation obtained.artifact
-        val eraser = nrfEraserPackage(softDevice)
-        val job = DfuJob.Erase(eraser, softDevice.wireValue, obtained?.image)
+        val erasers = SoftDeviceVariant.entries.associate { it.wireValue to nrfEraserPackage(it) }
+        val job = DfuJob.Erase(erasers, hardware.softDeviceVariant?.wireValue, obtained?.image)
         val onEvent = UpdateStateMapper(updateState)::onEvent
         if (picked == null) {
             secureDfuHandler.update(job, address, onEvent = onEvent)

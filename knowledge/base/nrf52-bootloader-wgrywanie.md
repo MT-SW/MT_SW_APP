@@ -21,7 +21,7 @@ Słowa: factory erase, wymazanie, reset fabryczny, meshtastic_factory_erase.uf2,
 Źródło: https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/nrf52-erase/ (sprawdzono 2026-10)
 
 ### Jak wyczyścić nRF52 przez Bluetooth w aplikacji MT_SW?
-Na ekranie aktualizacji oprogramowania wybierz „Wyczyść” (działa na Androidzie, komputerze i iPhonie/iPadzie, bez internetu). Aplikacja wysyła mały program, który usuwa ustawienia, kanały, klucze, listę węzłów i parowania w nRF52840, po czym wgrywa oprogramowanie albo („Tylko wyczyść”) zostawia urządzenie w trybie aktualizacji bez oprogramowania. Pyta dwa razy i trzeba zaznaczyć pole. Bootloader i SoftDevice nie są ruszane, zewnętrzna pamięć nie jest czyszczona. Potem usuń stare parowanie w telefonie. Przycisk jest wyszarzony, gdy aplikacja nie zna modelu urządzenia.
+Na ekranie aktualizacji oprogramowania wybierz „Wyczyść” (działa na Androidzie, komputerze i iPhonie/iPadzie, bez internetu). Aplikacja wysyła mały program, który usuwa ustawienia, kanały, klucze, listę węzłów i parowania w nRF52840, po czym wgrywa oprogramowanie albo („Tylko wyczyść”) zostawia urządzenie w trybie aktualizacji bez oprogramowania. Pyta dwa razy i trzeba zaznaczyć pole. Bootloader i SoftDevice nie są ruszane, zewnętrzna pamięć nie jest czyszczona. Potem usuń stare parowanie w telefonie. Przycisk jest wyszarzony, gdy aplikacja nie wie, że to urządzenie nRF52, albo parowanie jest ustawione na „bez PIN-u”.
 Słowa: wyczyść, czyszczenie, factory erase, Bluetooth, OTA, nRF52, kasowanie bez kabla, iPhone
 Źródło: dokumentacja MT_SW (docs/pl/user/firmware.md)
 

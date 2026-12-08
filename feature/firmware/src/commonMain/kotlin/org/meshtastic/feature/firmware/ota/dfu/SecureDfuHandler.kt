@@ -887,26 +887,29 @@ class SecureDfuHandler(
             }
             throw DfuException.BootloaderNotLegacy()
         }
-        Logger.i { "Erase: sending the eraser for S140 ${job.softDevice}, firmware follows=${job.application != null}" }
+        val reportedSoftDevice = probeSoftDevice(target)
+        val softDevice = reportedSoftDevice ?: job.softDeviceHint
+        val eraser = softDevice?.let { job.erasers[it] }
+        Logger.i {
+            "Erase: SoftDevice reported=$reportedSoftDevice, from the list=${job.softDeviceHint}, " +
+                "eraser found=${eraser != null}, firmware follows=${job.application != null}"
+        }
+        if (eraser == null) {
+            // Nothing was written, so the device goes back to its application.
+            resetStaleBootloader(DfuProtocolKind.LEGACY, target, preStart)
+            throw DfuException.TransferFailed("No eraser for SoftDevice $softDevice")
+        }
         val budget = DfuAttemptBudget(sessionTimings.legacySessionAttempts, sessionTimings.legacySessionAttempts)
         runDfuUploadWithRetry(
             protocol = DfuProtocolKind.LEGACY,
             target = target,
-            pkg = job.eraser,
+            pkg = eraser,
             budget = budget,
             preStart = preStart,
             run = run,
             onEvent = onEvent,
             session =
             UploadSessionOptions(
-                // The bootloader refuses an image for another SoftDevice by itself; this only says why in the log.
-                beforeUpload = { transport ->
-                    val reported = readIdentity(transport).softDevice
-                    Logger.i { "Erase: bootloader SoftDevice $reported, eraser needs ${job.softDevice}" }
-                    if (reported != null && reported != job.softDevice) {
-                        throw DfuException.TransferFailed("SoftDevice $reported does not match the eraser")
-                    }
-                },
                 reportSuccess = false,
                 image = UploadImage.Eraser,
             ),
@@ -933,6 +936,19 @@ class SecureDfuHandler(
             session = UploadSessionOptions(image = UploadImage.ApplicationAfterErase),
         )
             .throwOnFailure()
+    }
+
+    /** Asks the bootloader which SoftDevice it runs, on a connection of its own; null when it cannot be read. */
+    private suspend fun probeSoftDevice(target: String): String? {
+        val transport = createTransport(DfuProtocolKind.LEGACY, target)
+        val softDevice =
+            try {
+                if (transport.connectToDfuMode().isSuccess) readIdentity(transport).softDevice else null
+            } finally {
+                withContext(NonCancellable) { transport.close() }
+            }
+        delay(sessionTimings.sessionRetryDelay)
+        return softDevice
     }
 
     /**
