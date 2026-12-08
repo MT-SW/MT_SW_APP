@@ -243,22 +243,24 @@ class DefaultFirmwareUpdateManagerTest {
     @Test
     fun `BLE bootloader upgrade refuses a node that is not nRF52 on BLE`() = runTest {
         assertFailsWith<IllegalStateException> {
-            createManager("s/dev/ttyUSB0").upgradeBootloaderOverBle(
-                FirmwareRelease(),
-                nrf52Hardware,
-                "",
-                bootloaderZip,
-                updateState = {},
-            )
+            createManager("s/dev/ttyUSB0")
+                .upgradeBootloaderOverBle(
+                    FirmwareRelease(),
+                    nrf52Hardware,
+                    "",
+                    bootloaderZip,
+                    updateState = {},
+                )
         }
         assertFailsWith<IllegalStateException> {
-            createManager("xAA:BB:CC:DD:EE:FF").upgradeBootloaderOverBle(
-                FirmwareRelease(),
-                esp32Hardware,
-                "AA:BB:CC:DD:EE:FF",
-                bootloaderZip,
-                updateState = {},
-            )
+            createManager("xAA:BB:CC:DD:EE:FF")
+                .upgradeBootloaderOverBle(
+                    FirmwareRelease(),
+                    esp32Hardware,
+                    "AA:BB:CC:DD:EE:FF",
+                    bootloaderZip,
+                    updateState = {},
+                )
         }
     }
 
@@ -267,13 +269,14 @@ class DefaultFirmwareUpdateManagerTest {
         val states = mutableListOf<FirmwareUpdateState>()
 
         val artifact =
-            createManager("xAA:BB:CC:DD:EE:FF").upgradeBootloaderOverBle(
-                FirmwareRelease(id = "v2.8.3.771efca", zipUrl = "https://example.com/fw.zip"),
-                nrf52Hardware,
-                "AA:BB:CC:DD:EE:FF",
-                bootloaderZip,
-                updateState = { states += it },
-            )
+            createManager("xAA:BB:CC:DD:EE:FF")
+                .upgradeBootloaderOverBle(
+                    FirmwareRelease(id = "v2.8.3.771efca", zipUrl = "https://example.com/fw.zip"),
+                    nrf52Hardware,
+                    "AA:BB:CC:DD:EE:FF",
+                    bootloaderZip,
+                    updateState = { states += it },
+                )
 
         assertNull(artifact)
         assertIs<FirmwareUpdateState.Error>(states.last())
