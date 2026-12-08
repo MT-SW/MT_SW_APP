@@ -1902,8 +1902,9 @@
     <string name="firmware_nrf_tools_failed">Not done. Details are in the log.</string>
     <string name="firmware_nrf_tools_firmware_drive">Erased. Now the firmware: pick the drive again (press RESET twice if it is gone).</string>
     <string name="firmware_nrf_tools_info">For an nRF52 device on a cable, connected to the app or not. Update bootloader: the app reads the board from its drive and writes the latest bootloader. Erase: removes settings, channels, keys and the node list; you can erase only, or erase and then install the firmware chosen on this screen.</string>
+    <string name="firmware_nrf_tools_next">Next</string>
     <string name="firmware_nrf_tools_pick_drive">Pick the drive</string>
-    <string name="firmware_nrf_tools_steps">1. Connect the device with a cable.\n2. Press RESET twice quickly; a drive appears.\n3. Press the button below and pick that drive.</string>
+    <string name="firmware_nrf_tools_steps">Connect the device with a cable. A device connected to the app restarts into update mode by itself. For a device picked from the list press RESET twice quickly. When the drive appears, pick it.</string>
     <string name="firmware_old">The radio firmware is too old to talk to this application. For more information on this see &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;our Firmware Installation guide&lt;/a&gt;.</string>
     <string name="firmware_recovery_banner">Finish updating %1$s</string>
     <string name="firmware_recovery_ble_usb">Couldn't finish over Bluetooth. Connect the radio over USB and save the firmware onto its drive, or install it with a serial update tool such as adafruit-nrfutil.</string>

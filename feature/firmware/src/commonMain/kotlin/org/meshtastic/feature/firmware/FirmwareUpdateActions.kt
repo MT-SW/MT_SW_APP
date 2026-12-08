@@ -54,6 +54,8 @@ data class FirmwareUpdateActions(
     /** Gets the firmware to put back after an erase; true asks for the user's own file. */
     val onPrepareNrfFirmware: (Boolean) -> Unit = {},
     val onWriteNrfFirmware: () -> Unit = {},
+    val onStartNrfTool: (Boolean) -> Unit = {},
+    val onCancelNrfTool: () -> Unit = {},
     val showNrfDriveTools: Boolean = false,
     val nrfDriveTool: NrfDriveToolState = NrfDriveToolState.Idle,
     val onConfirmBootloaderUpgrade: () -> Unit,

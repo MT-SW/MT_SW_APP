@@ -1851,6 +1851,7 @@ firmware_nrf_tools_erase_warning
 firmware_nrf_tools_failed
 firmware_nrf_tools_firmware_drive
 firmware_nrf_tools_info
+firmware_nrf_tools_next
 firmware_nrf_tools_pick_drive
 firmware_nrf_tools_steps
 firmware_old

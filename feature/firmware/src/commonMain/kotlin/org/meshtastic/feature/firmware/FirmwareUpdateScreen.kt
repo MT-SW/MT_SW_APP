@@ -425,16 +425,14 @@ fun FirmwareUpdateScreen(
             nrfDriveTool = nrfDriveTool,
             onRunNrfDriveTool = { erase ->
                 erasing = erase
-                // The second look keeps the firmware already prepared for after the erase.
-                if (viewModel.nrfDriveToolState.value != NrfDriveToolState.PickEraseDrive) {
-                    viewModel.resetNrfDriveTool()
-                }
                 nrfToolPicker()
             },
             onPrepareNrfFirmware = { ownFile ->
                 if (ownFile) nrfFilePicker("*/*") else viewModel.prepareNrfToolFirmware()
             },
             onWriteNrfFirmware = { nrfFirmwarePicker() },
+            onStartNrfTool = viewModel::startNrfDriveTool,
+            onCancelNrfTool = viewModel::resetNrfDriveTool,
         )
 
     KeepScreenOn(shouldKeepFirmwareScreenOn(state))

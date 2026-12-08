@@ -168,7 +168,7 @@ On the update screen, **Saved bootloaders** keeps packages for up to 5 models (o
 
 When saving you choose the **model and version**. When a newer one comes out, the update screen asks whether to download it for all saved models, for one, or not now. **Bootloader by hand** (a home-made nRF52 board or one without a known model) lets you pick a model and version, download once or save it, and install it with your own firmware file. The model name is not checked then: a wrong choice can brick the device.
 
-**nRF by cable** (Android and desktop): with an nRF52 device, connected or picked from the list, the update screen offers **Update bootloader** and **Erase** (erase only, or erase and install the firmware). Press RESET twice and pick the device drive. Over Bluetooth a bootloader can also be installed on a device picked without a connection (**Bootloader by hand**).
+**nRF by cable** (Android and desktop): with an nRF52 device, connected or picked from the list, the update screen offers **Update bootloader** and **Erase** (erase only, or erase and install the firmware). A connected device restarts into update mode by itself; for one picked from the list press RESET twice. Then pick the drive. Over Bluetooth a bootloader can also be installed on a device picked without a connection (**Bootloader by hand**).
 
 Saved bootloaders open from the **gear** in the update screen top bar, with any device (ESP32 too) or none.
 

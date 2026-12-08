@@ -5214,7 +5214,7 @@
     <string name="firmware_nrf_tools_bootloader">Aktualizuj bootloader</string>
     <string name="firmware_nrf_tools_erase">Wyczyść</string>
     <string name="firmware_nrf_tools_info">Dla urządzenia nRF52 na kablu, podłączonego do aplikacji albo nie. „Aktualizuj bootloader”: aplikacja odczytuje płytkę z jej dysku i zapisuje najnowszy bootloader. „Wyczyść”: usuwa ustawienia, kanały, klucze i listę węzłów; można tylko wyczyścić albo wyczyścić i potem wgrać oprogramowanie wybrane na tym ekranie.</string>
-    <string name="firmware_nrf_tools_steps">1. Podłącz urządzenie kablem.\n2. Naciśnij szybko dwa razy RESET; pojawi się dysk.\n3. Naciśnij przycisk niżej i wskaż ten dysk.</string>
+    <string name="firmware_nrf_tools_steps">Podłącz urządzenie kablem. Urządzenie połączone z aplikacją samo przejdzie w tryb aktualizacji. Przy urządzeniu wybranym z listy naciśnij szybko dwa razy RESET. Gdy pojawi się dysk, wskaż go.</string>
     <string name="firmware_nrf_tools_pick_drive">Wskaż dysk</string>
     <string name="firmware_nrf_tools_erase_warning">Ustawienia, kanały, klucze i lista węzłów znikną bezpowrotnie. Może być potrzebne ponowne wgranie oprogramowania.</string>
     <string name="firmware_nrf_tools_done">Gotowe.</string>
@@ -5222,4 +5222,5 @@
     <string name="firmware_nrf_tools_erase_only">Tylko wyczyść</string>
     <string name="firmware_nrf_tools_erase_and_install">Wyczyść i wgraj oprogramowanie</string>
     <string name="firmware_nrf_tools_firmware_drive">Wyczyszczone. Teraz oprogramowanie: wskaż dysk jeszcze raz (jeśli zniknął, naciśnij dwa razy RESET).</string>
+    <string name="firmware_nrf_tools_next">Dalej</string>
 </resources>

@@ -26,6 +26,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +49,7 @@ import org.meshtastic.core.resources.firmware_nrf_tools_erase_warning
 import org.meshtastic.core.resources.firmware_nrf_tools_failed
 import org.meshtastic.core.resources.firmware_nrf_tools_firmware_drive
 import org.meshtastic.core.resources.firmware_nrf_tools_info
+import org.meshtastic.core.resources.firmware_nrf_tools_next
 import org.meshtastic.core.resources.firmware_nrf_tools_pick_drive
 import org.meshtastic.core.resources.firmware_nrf_tools_steps
 import org.meshtastic.core.ui.component.InfoButton
@@ -62,6 +64,7 @@ import org.meshtastic.core.ui.icon.Usb
 enum class NrfDriveToolState {
     Idle,
     Working,
+    PickBootloaderDrive,
     PickEraseDrive,
     PickFirmwareDrive,
     Done,
@@ -91,7 +94,7 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean) {
                 if (ask == NrfAsk.Erase) {
                     Res.string.firmware_nrf_tools_erase_and_install
                 } else {
-                    Res.string.firmware_nrf_tools_pick_drive
+                    Res.string.firmware_nrf_tools_next
                 },
             ),
             onConfirm = {
@@ -99,7 +102,7 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean) {
                 if (ask == NrfAsk.Erase) {
                     actions.onPrepareNrfFirmware(ownFile)
                 } else {
-                    actions.onRunNrfDriveTool(erase)
+                    actions.onStartNrfTool(erase)
                 }
             },
             dismissText = stringResource(Res.string.cancel),
@@ -154,6 +157,7 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean) {
 
             NrfDriveToolState.Working -> ProgressSpinner()
 
+            NrfDriveToolState.PickBootloaderDrive,
             NrfDriveToolState.PickEraseDrive,
             NrfDriveToolState.PickFirmwareDrive,
             -> {
@@ -169,12 +173,14 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean) {
                 )
                 OutlinedButton(
                     onClick = {
-                        if (firmware) actions.onWriteNrfFirmware() else actions.onRunNrfDriveTool(true)
+                        val erase = tool == NrfDriveToolState.PickEraseDrive
+                        if (firmware) actions.onWriteNrfFirmware() else actions.onRunNrfDriveTool(erase)
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(stringResource(Res.string.firmware_nrf_tools_pick_drive))
                 }
+                TextButton(onClick = actions.onCancelNrfTool) { Text(stringResource(Res.string.cancel)) }
             }
 
             NrfDriveToolState.Done -> Text(stringResource(Res.string.firmware_nrf_tools_done))

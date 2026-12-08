@@ -120,6 +120,8 @@ import kotlin.time.Duration.Companion.seconds
 // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
 private val DEVICE_DETACH_TIMEOUT = 60.seconds
 
+private val NRF_REBOOT_DELAY = 5.seconds
+
 /** How long the post-update permission preflight waits for the updated firmware to enumerate. */
 private const val USB_REATTACH_PERMISSION_WAIT = 30_000L
 private val VERIFY_TIMEOUT = 60.seconds
@@ -1027,9 +1029,44 @@ class FirmwareUpdateViewModel(
             Logger.i { "nRF drive tool: firmware ready=${artifact != null}, ownFile=${ownFile != null}" }
             nrfToolFirmware = artifact
             nrfToolKey = nrfToolKeyOf(ready)
-            nrfDriveToolState.value =
-                if (artifact == null) NrfDriveToolState.Failed else NrfDriveToolState.PickEraseDrive
+            if (artifact == null) {
+                nrfDriveToolState.value = NrfDriveToolState.Failed
+            } else {
+                enterNrfUpdateMode()
+                nrfDriveToolState.value = NrfDriveToolState.PickEraseDrive
+            }
         }
+    }
+
+    /** Erase alone or bootloader: gets the device ready, then waits for its drive to be picked. */
+    fun startNrfDriveTool(erase: Boolean) {
+        if (nrfDriveToolState.value == NrfDriveToolState.Working) return
+        resetNrfDriveTool()
+        nrfDriveToolState.value = NrfDriveToolState.Working
+        viewModelScope.launch {
+            enterNrfUpdateMode()
+            nrfDriveToolState.value =
+                if (erase) NrfDriveToolState.PickEraseDrive else NrfDriveToolState.PickBootloaderDrive
+        }
+    }
+
+    /**
+     * The connected node is asked to restart into its update mode, as an ordinary cable update does. A device picked by
+     * hand has no connection to ask, so the user presses RESET.
+     */
+    private suspend fun enterNrfUpdateMode() {
+        val nodeNum = nodeRepository.myNodeInfo.value?.myNodeNum
+        if (standaloneUpdate || nodeNum == null) {
+            Logger.i { "nRF drive tool: no connected device to restart" }
+            return
+        }
+        safeCatching { deviceBackup.beforeUpdate(mayRestore = false) }
+            .onFailure { Logger.w(it) { "nRF drive tool: backup before the restart failed" } }
+        nrfToolLease = radioOperationLock.acquire(RadioOperation.FirmwareMaintenance)
+        Logger.i { "nRF drive tool: asking the connected node to restart into update mode" }
+        safeCatching { radioController.rebootToDfu(nodeNum) }
+            .onFailure { Logger.w(it) { "nRF drive tool: restart request failed" } }
+        delay(NRF_REBOOT_DELAY)
     }
 
     /**
