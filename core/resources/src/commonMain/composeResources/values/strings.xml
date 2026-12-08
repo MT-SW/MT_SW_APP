@@ -1766,6 +1766,8 @@
     <string name="firmware_bootloader_own_file_info">The bootloader upgrade erases the firmware, so it has to be installed again afterwards. Choose your own OTA .zip file (no firmware is downloaded then) or the original release, when there is one to put back. The small bootloader package is still downloaded from the internet.</string>
     <string name="firmware_bootloader_own_file_pick">Choose file</string>
     <string name="firmware_bootloader_own_file_text">This upgrades the bootloader on %1$s over Bluetooth and erases its firmware. Best choose your own firmware file (OTA .zip) to install afterwards, and check that it is made for this device. Unplug USB first.</string>
+    <string name="firmware_bootloader_usb_info">After the bootloader the firmware is written again. Choose your own .uf2 file (no firmware is downloaded then) or the original release, when one is selected. The bootloader package is downloaded from the internet.</string>
+    <string name="firmware_bootloader_usb_text">This upgrades the bootloader on %1$s over USB, then the firmware is written to the device again. Best choose your own firmware file (.uf2), and check that it is made for this device.</string>
     <string name="firmware_bootloader_use_original">Install the original %1$s</string>
     <string name="firmware_dfu_adaptive">Adjust by itself (weak signal and drops)</string>
     <string name="firmware_dfu_advanced">Advanced settings</string>

@@ -587,6 +587,16 @@ class FirmwareUpdateViewModel(
                                     bootloader = bootloader,
                                 ),
                                 bootloader = bootloader,
+                                usbBootloaderOwnFile =
+                                usbMaintenanceGate(
+                                    manifest = maintenanceUf2Manifest,
+                                    hardware = deviceHardware,
+                                    updateMethod = firmwareUpdateMethod,
+                                    hasRelease = true,
+                                    platformSupportsMaintenance = usbManager.supportsUf2Maintenance,
+                                    bootloader = bootloader,
+                                )
+                                    .showBootloaderUpgrade,
                                 bleBootloaderUpgrade =
                                 bleBootloaderUpgradeFor(
                                     manifest = maintenanceUf2Manifest,
@@ -1218,9 +1228,14 @@ class FirmwareUpdateViewModel(
     }
 
     @Suppress("ReturnCount") // preconditions; each missing one must abort before the device is rebooted
-    private fun startUsbMaintenance(request: UsbMaintenanceRequest) {
+    private fun startUsbMaintenance(request: UsbMaintenanceRequest, ownFirmware: FirmwareArtifact? = null) {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
-        val release = currentState.release ?: return
+        val release =
+            if (ownFirmware == null) {
+                currentState.release ?: return
+            } else {
+                FirmwareRelease(id = LOCAL_RELEASE_ID, zipUrl = "", releaseNotes = "")
+            }
 
         // Defence in depth: the screen already disables a refused erase and hides an unmapped bootloader upgrade,
         // but never reboot a device into DFU for a request the gate would not have offered — that costs the user a
@@ -1228,7 +1243,8 @@ class FirmwareUpdateViewModel(
         val gate = currentState.maintenance
         // A hidden gate carries no refusal (show=false, eraseRefusal=null), so the per-request checks below
         // would sail past it — refuse outright before anything can reboot the device.
-        if (!gate.show) {
+        // An own file needs no selected release, which the gate otherwise asks for.
+        if (!gate.show && !(ownFirmware != null && currentState.usbBootloaderOwnFile)) {
             state.value =
                 FirmwareUpdateState.Error(usbMaintenanceRefusalMessage(UsbMaintenanceRefusal.UnsupportedArchitecture))
             return
@@ -1241,7 +1257,7 @@ class FirmwareUpdateViewModel(
                 }
 
             UsbMaintenanceRequest.BootloaderUpgrade ->
-                if (!gate.showBootloaderUpgrade) {
+                if (!gate.showBootloaderUpgrade && !currentState.usbBootloaderOwnFile) {
                     state.value =
                         FirmwareUpdateState.Error(usbMaintenanceRefusalMessage(UsbMaintenanceRefusal.UnknownBoardId))
                     return
@@ -1250,7 +1266,7 @@ class FirmwareUpdateViewModel(
 
         ownFileUpdate = null
         originalDeviceAddress = radioPrefs.devAddr.value
-        expectedFirmwareVersion = release.reportedVersion()
+        expectedFirmwareVersion = release.takeIf { ownFirmware == null }?.reportedVersion()
         maintenanceHardware = currentState.deviceHardware
         destructiveWriteDone = false
         // A maintenance run is a new flow: it owns no record, whatever an earlier run left in these flags.
@@ -1278,7 +1294,9 @@ class FirmwareUpdateViewModel(
                             radioController = radioController,
                             nodeRepository = nodeRepository,
                             updateState = { state.value = it },
-                            retrieveUsbFirmware = firmwareRetriever::retrieveUsbFirmware,
+                            retrieveUsbFirmware = { wanted, hardware, onProgress ->
+                                ownFirmware ?: firmwareRetriever.retrieveUsbFirmware(wanted, hardware, onProgress)
+                            },
                         )
                     // The firmware image is the last pass, so it is also what must be cleaned up if the flow dies.
                     tempFirmwareFile =
@@ -1557,7 +1575,7 @@ class FirmwareUpdateViewModel(
 
     fun prepareLocalFirmwareFile(uri: CommonUri, afterBootloader: Boolean = false) {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
-        if (afterBootloader && currentState.bleBootloaderUpgrade == null) return
+        if (afterBootloader && currentState.bleBootloaderUpgrade == null && !currentState.usbBootloaderOwnFile) return
         clearPendingLocalFirmwareFile()
         prepareJob = viewModelScope.launch {
             try {
@@ -1620,6 +1638,13 @@ class FirmwareUpdateViewModel(
                         localFirmwareValidationError(validation.reason, pendingSelection.fileName, currentState),
                     )
                 cleanupPendingLocalFirmwareArtifact(pendingArtifact)
+            } else if (pendingSelection.afterBootloader && currentState.updateMethod is FirmwareUpdateMethod.Usb) {
+                Logger.i { "Bootloader upgrade over USB with own file: starting" }
+                beginFlashAttempt(currentState, FlashMethod.NrfBootloader, releaseId = null, FirmwareReleaseType.LOCAL)
+                startUsbMaintenance(
+                    UsbMaintenanceRequest.BootloaderUpgrade,
+                    pendingArtifact ?: FirmwareArtifact(pendingSelection.uri, pendingSelection.fileName),
+                )
             } else if (pendingSelection.afterBootloader) {
                 startBleBootloaderUpgradeWithFile(pendingSelection.uri, pendingArtifact, currentState)
             } else {

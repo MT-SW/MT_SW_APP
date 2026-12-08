@@ -109,6 +109,8 @@ import org.meshtastic.core.resources.firmware_bootloader_original_warning
 import org.meshtastic.core.resources.firmware_bootloader_own_file_info
 import org.meshtastic.core.resources.firmware_bootloader_own_file_pick
 import org.meshtastic.core.resources.firmware_bootloader_own_file_text
+import org.meshtastic.core.resources.firmware_bootloader_usb_info
+import org.meshtastic.core.resources.firmware_bootloader_usb_text
 import org.meshtastic.core.resources.firmware_bootloader_use_original
 import org.meshtastic.core.resources.firmware_maintenance_ble_upgrade_reinstall_text
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_available
@@ -826,19 +828,24 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (state.maintenance.showBootloaderUpgrade) {
-        BootloaderUpgradeCard(
-            deviceName = device.displayName,
+    if (state.maintenance.showBootloaderUpgrade || state.usbBootloaderOwnFile) {
+        BootloaderChoiceCard(
+            confirmText = stringResource(Res.string.firmware_bootloader_usb_text, device.displayName),
+            infoText = Res.string.firmware_bootloader_usb_info,
             latestBootloader = state.maintenance.latestBootloader,
-            onBootloaderUpgrade = actions.onBootloaderUpgrade,
+            reinstallVersion =
+            state.release?.id?.removePrefix("v")?.takeIf { state.maintenance.showBootloaderUpgrade },
+            onUpgrade = actions.onBootloaderUpgrade,
+            onPickOwnFile = actions.onBleBootloaderOwnFile,
         )
         Spacer(Modifier.height(16.dp))
     }
 
     val bleOffer = state.bleBootloaderUpgrade
     if (bleOffer != null && !state.isRecovery) {
-        BleBootloaderUpgradeCard(
-            deviceName = device.displayName,
+        BootloaderChoiceCard(
+            confirmText = stringResource(Res.string.firmware_bootloader_own_file_text, device.displayName),
+            infoText = Res.string.firmware_bootloader_own_file_info,
             reinstallVersion = bleOffer.reinstall?.id?.removePrefix("v"),
             onUpgrade = actions.onBleBootloaderUpgrade,
             onPickOwnFile = actions.onBleBootloaderOwnFile,
@@ -2005,15 +2012,17 @@ internal fun BootloaderUpgradeCard(
 }
 
 /**
- * The bootloader upgrade over Bluetooth. The upgrade erases the firmware, so the dialog asks what to install after it:
+ * The bootloader upgrade over Bluetooth or USB. The firmware goes back afterwards, so the dialog asks what to install:
  * the user's own file, or the official release when there is one, named as such with what that may cost.
  */
 @Composable
-private fun BleBootloaderUpgradeCard(
-    deviceName: String,
+private fun BootloaderChoiceCard(
+    confirmText: String,
+    infoText: StringResource,
     reinstallVersion: String?,
     onUpgrade: () -> Unit,
     onPickOwnFile: () -> Unit,
+    latestBootloader: String? = null,
 ) {
     var asking by rememberSaveable { mutableStateOf(false) }
 
@@ -2031,7 +2040,7 @@ private fun BleBootloaderUpgradeCard(
             text = {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = stringResource(Res.string.firmware_bootloader_own_file_text, deviceName),
+                        text = confirmText,
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Spacer(Modifier.height(12.dp))
@@ -2063,15 +2072,25 @@ private fun BleBootloaderUpgradeCard(
     }
 
     Card(modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { asking = true }, modifier = Modifier.weight(1f)) {
-                Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { asking = true }, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
+                }
+                InfoButton(
+                    Res.string.firmware_maintenance_upgrade_bootloader_action,
+                    infoText,
+                    tint = Color(HINT_INFO_YELLOW),
+                )
             }
-            InfoButton(
-                Res.string.firmware_maintenance_upgrade_bootloader_action,
-                Res.string.firmware_bootloader_own_file_info,
-                tint = Color(HINT_INFO_YELLOW),
-            )
+            latestBootloader?.let {
+                Text(
+                    text = stringResource(Res.string.firmware_maintenance_bootloader_latest_hint, it),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                )
+            }
         }
     }
 }

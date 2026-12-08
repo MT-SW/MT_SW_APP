@@ -109,6 +109,8 @@ sealed interface FirmwareUpdateState {
         val customFile: Boolean = false,
         /** The bootloader the connected device reports, on any transport; `null` when it reports none. */
         val bootloader: BootloaderStatus? = null,
+        /** The USB bootloader upgrade can run with the user's own firmware file, with or without a release. */
+        val usbBootloaderOwnFile: Boolean = false,
         /** The BLE bootloader upgrade offered; `null` when none is. */
         val bleBootloaderUpgrade: BleBootloaderOffer? = null,
         /** An nRF52 over BLE whose pairing mode is No PIN: its DFU service refuses the bond, so nothing is offered. */
