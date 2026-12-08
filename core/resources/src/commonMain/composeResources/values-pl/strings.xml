@@ -936,7 +936,7 @@
     <string name="firmware_update_custom_file_summary">Wgraj własny plik bez sprawdzania jego nazwy względem modelu urządzenia. Używaj tylko firmware zbudowanego dla tego urządzenia.</string>
     <string name="firmware_update_custom_file_title">Własny plik (bez sprawdzania nazwy)</string>
     <string name="firmware_update_unidentified_device">Nieznane urządzenie</string>
-    <string name="firmware_update_unidentified_summary">Tego urządzenia nie ma na liście sprzętu, więc można wgrać tylko własny plik firmware (.zip dla nRF52, .bin dla ESP32). Używaj tylko firmware zbudowanego dla tego urządzenia.</string>
+    <string name="firmware_update_unidentified_summary">Tego urządzenia nie ma na liście sprzętu, więc można wgrać tylko własny plik firmware (.zip lub .uf2 dla nRF52, .bin dla ESP32, .uf2 dla RP2040). Używaj tylko firmware zbudowanego dla tego urządzenia.</string>
     <string name="firmware_update_unidentified_title">Nieznane urządzenie</string>
     <string name="firmware_update_esp_full_bin_title">ESP32: najpierw wgraj pełny plik (-full.bin)</string>
     <string name="firmware_update_esp_full_bin_body">Aktualizacja przez OTA z tej aplikacji działa na ESP32 dopiero po jednorazowym wgraniu specjalnego pełnego pliku (-full.bin). Ten plik trzeba wgrać przez stronę internetową (oryginalny flasher Meshtastic albo inny); wgranie go przez tę aplikację nie zadziała. UWAGA: ten plik kasuje wszystkie ustawienia urządzenia, więc najpierw zrób kopię ustawień, potem wgraj plik i przywróć ustawienia. Po tym każda kolejna aktualizacja przez Wi-Fi zadziała z tej aplikacji. Jeśli wcześniej wgrywałeś oryginalne oprogramowanie przez stronę flashera i użyłeś wymazywania, to masz to już załatwione i możesz od razu aktualizować. Jeśli potrzebujesz pliku -full.bin dla swojego urządzenia, napisz do zespołu MT_SW i podaj, jaki masz sprzęt.</string>
@@ -1004,7 +1004,7 @@
     <string name="firmware_update_success_wiped">Urządzenie zostało przywrócone do ustawień fabrycznych i wymaga ponownej konfiguracji (i sparowania).</string>
     <string name="firmware_update_taking_a_while">To może zająć minutę...</string>
     <string name="firmware_update_target">Cel: %1$s</string>
-    <string name="mt_sw_firmware_update_summary">Zastępuje web flasher i aplikację DFU: wgrywa oprogramowanie przez USB lub Bluetooth, także do urządzeń niepodłączonych do aplikacji, z kopią ustawień przed aktualizacją i narzędziami ESP32. Bootloader: najnowszy, starszy albo własny plik, przez Bluetooth i USB. Czyszczenie nRF52 przez kabel (Android i komputer) i przez Bluetooth (wszystkie wersje), samo albo z wgraniem oprogramowania, zawsze z drugim potwierdzeniem. Do 5 modeli można zapisać na teren bez internetu. Do 5 oryginalnych wydań oprogramowania też można zapisać na teren.</string>
+    <string name="mt_sw_firmware_update_summary">Zastępuje web flasher i aplikację DFU: wgrywa oprogramowanie przez USB lub Bluetooth, także do urządzeń niepodłączonych do aplikacji, z kopią ustawień przed aktualizacją i narzędziami ESP32. Bootloader: najnowszy, starszy albo własny plik, przez Bluetooth i USB. Czyszczenie nRF52 przez kabel (Android i komputer) i przez Bluetooth (wszystkie wersje), samo albo z wgraniem oprogramowania, zawsze z drugim potwierdzeniem. Do 5 modeli można zapisać na teren bez internetu. Do 5 oryginalnych wydań oprogramowania też można zapisać na teren. Dla nieznanej (prywatnej) płytki wybierasz ESP32, nRF52 lub RP2040 i wgrywasz własny plik.</string>
     <string name="firmware_update_title">Aktualizacja oprogramowania</string>
     <string name="firmware_update_transfer_percent">%1$d%</string>
     <string name="firmware_update_transfer_progress">%1$d% (%2$s/s, pozostało: %3$ds)</string>
@@ -5240,4 +5240,7 @@
     <string name="firmware_update_uploading_after_erase">Wyczyszczono. Wysyłanie oprogramowania…</string>
     <string name="firmware_nrf_tools_erase_why_bluetooth">Żeby wyczyścić przez Bluetooth, aplikacja musi wiedzieć, że to urządzenie nRF52 (wybierz model na tym ekranie), a parowanie Bluetooth nie może być ustawione na „bez PIN-u”.</string>
     <string name="firmware_nrf_tools_erase_why_cable">Przez kabel czyszczenie działa tylko na Androidzie i komputerze.</string>
+    <string name="firmware_hardware_kind_title">Jaki to sprzęt?</string>
+    <string name="firmware_hardware_kind_info">Aplikacja nie wie, co to za płytka, więc wybierz jej rodzaj, żeby użyć właściwego instalatora.\n\nESP32: plik .bin, przez USB, Wi-Fi lub Bluetooth.\nnRF52: plik .zip przez Bluetooth albo .uf2 przez USB.\nRP2040: plik .uf2 przez USB.\n\nRodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Używaj tylko pliku zbudowanego dla Twojej płytki.</string>
+    <string name="firmware_hardware_kind_hint">Wybierz rodzaj sprzętu, żeby przejść dalej.</string>
 </resources>

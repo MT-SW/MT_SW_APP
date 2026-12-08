@@ -16,6 +16,8 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Choosing the kind of unknown hardware.** When the app cannot tell what the hardware is (a home-made board / PRIVATE_HW, or a port or device picked without a connection), the update screen shows **ESP32**, **nRF52** and **RP2040** buttons. The choice decides which installer is used; then you pick your own file. A kind that cannot be flashed over the current connection is greyed out. All versions (cable where the system supports it).
+- Warnings are red across the whole app, not pink.
 - **Bootloader upgrade and erase over USB on desktop.** The bootloader upgrade and erase during update, Android-only until now, also work on desktop (macOS, Windows, Linux). The plain update is unchanged. Not tried on a device.
 - **Bootloader choice (Bluetooth: Android, desktop, iPhone/iPad; USB: Android and desktop).** Install the latest, another (also older) release or your own bootloader file (BT .zip, USB .uf2). Anything but the latest needs a risk confirmation. The button also shows when the bootloader is current; the dialog has a scroll bar. Not tested on a device.
 - **Bootloader without internet.** The last downloaded bootloader package stays in the app: the same one can be installed again without internet, and the version list from the last download stays available. The original firmware is still downloaded from the internet.

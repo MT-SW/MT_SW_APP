@@ -65,6 +65,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -120,6 +121,9 @@ import org.meshtastic.core.resources.firmware_bootloader_usb_info
 import org.meshtastic.core.resources.firmware_bootloader_usb_text
 import org.meshtastic.core.resources.firmware_bootloader_use_original
 import org.meshtastic.core.resources.firmware_bootloader_which
+import org.meshtastic.core.resources.firmware_hardware_kind_hint
+import org.meshtastic.core.resources.firmware_hardware_kind_info
+import org.meshtastic.core.resources.firmware_hardware_kind_title
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_available
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_installed
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_last_fault
@@ -391,6 +395,7 @@ fun FirmwareUpdateScreen(
                 onDone = { onNavigateUp() },
                 onDismissBootloaderWarning = viewModel::dismissBootloaderWarningForCurrentDevice,
                 onCustomFileModeChange = viewModel::setCustomFileMode,
+                onSelectHardwareKind = viewModel::selectHardwareKind,
                 onOpenBluetoothSettings = onOpenBluetoothSettings,
                 onSelectPort = viewModel::selectStandalonePort,
                 onSelectDfuDevice = viewModel::selectStandaloneDfuDevice,
@@ -849,6 +854,23 @@ private fun ReadyState(
     selectedReleaseType: FirmwareReleaseType,
     actions: FirmwareUpdateActions,
 ) {
+    if (state.hardwareKindChoosable && !state.isRecovery) {
+        HardwareKindChoice(state, actions.onSelectHardwareKind)
+        Spacer(Modifier.height(16.dp))
+        // Nothing else is offered until the app knows which installer to use.
+        if (state.deviceHardware.isUnidentified) {
+            LocalStandaloneChoice.current?.let { choice ->
+                StandaloneChoiceCard(
+                    choice = choice,
+                    selectedReleaseType = selectedReleaseType,
+                    onSelectModel = actions.onSelectModel,
+                    onSelectRelease = actions.onSelectRelease,
+                )
+            }
+            return
+        }
+    }
+
     // Unknown == no update path for this transport+device combo (e.g. ESP32 over Serial, nRF52 over TCP). Say so
     // up front instead of offering a button whose handler would only throw on press.
     if (state.updateMethod is FirmwareUpdateMethod.Unknown) {
@@ -994,7 +1016,8 @@ private fun ReadyState(
 
     if (selectedReleaseType == FirmwareReleaseType.LOCAL && state.updateMethod !is FirmwareUpdateMethod.Unknown) {
         OwnFileCard(
-            unidentified = device.isUnidentified,
+            unidentified =
+            device.isUnidentified || (state.hardwareKindChoosable && LocalStandaloneChoice.current?.model == null),
             customFile = state.customFile,
             onCustomFileChange = actions.onCustomFileModeChange,
         )
@@ -1166,6 +1189,80 @@ private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFile
     if (unidentified || customFile) {
         Spacer(Modifier.height(12.dp))
         OwnFileWarning()
+    }
+}
+
+/**
+ * What kind of hardware this is, for a board the app cannot tell by itself. A kind the current connection cannot
+ * flash is greyed out.
+ */
+@Composable
+private fun HardwareKindChoice(state: FirmwareUpdateState.Ready, onSelect: (String) -> Unit) {
+    val device = state.deviceHardware
+    val method = state.updateMethod
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(Res.string.firmware_hardware_kind_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f),
+            )
+            InfoButton(
+                Res.string.firmware_hardware_kind_title,
+                Res.string.firmware_hardware_kind_info,
+                tint = Color(HINT_INFO_YELLOW),
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            HardwareKindButton(
+                label = "ESP32",
+                icon = MeshtasticIcons.Wifi,
+                selected = device.isEsp32Arc,
+                enabled = !standaloneInUpdateMode(state.address),
+                onClick = { onSelect("esp32") },
+            )
+            HardwareKindButton(
+                label = "nRF52",
+                icon = MeshtasticIcons.Bluetooth,
+                selected = device.isNrf52Arc,
+                enabled = method != FirmwareUpdateMethod.Wifi,
+                onClick = { onSelect("nrf52") },
+            )
+            HardwareKindButton(
+                label = "RP2040",
+                icon = MeshtasticIcons.Usb,
+                selected = device.isRp2040Arc,
+                enabled = method != FirmwareUpdateMethod.Wifi && method != FirmwareUpdateMethod.Ble,
+                onClick = { onSelect("rp2040") },
+            )
+        }
+        if (device.isUnidentified) {
+            Text(
+                stringResource(Res.string.firmware_hardware_kind_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun RowScope.HardwareKindButton(
+    label: String,
+    icon: ImageVector,
+    selected: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val content: @Composable RowScope.() -> Unit = {
+        Icon(icon, contentDescription = null)
+        Spacer(Modifier.width(4.dp))
+        Text(label, maxLines = 1)
+    }
+    if (selected) {
+        Button(onClick = onClick, enabled = enabled, modifier = Modifier.weight(1f), content = content)
+    } else {
+        OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.weight(1f), content = content)
     }
 }
 

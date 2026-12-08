@@ -16,6 +16,8 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Wybór rodzaju nieznanego sprzętu.** Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system).
+- Ostrzeżenia w całej aplikacji są czerwone, nie różowe.
 - **Bootloader i kasowanie przez USB na komputerze.** Aktualizacja bootloadera i kasowanie podczas aktualizacji, dotąd tylko na Androidzie, działają też na komputerze (macOS, Windows, Linux). Zwykła aktualizacja bez zmian. Niesprawdzone na urządzeniu.
 - **Wybór bootloadera (Bluetooth: Android, komputer, iPhone/iPad; USB: Android i komputer).** Można wgrać najnowszy, inną (także starszą) wersję albo własny plik bootloadera (BT .zip, USB .uf2). Inne niż najnowszy wymagają potwierdzenia ryzyka. Przycisk widać też przy aktualnym bootloaderze, okno ma pasek przewijania. Niesprawdzone na urządzeniu.
 - **Bootloader bez internetu.** Ostatnia pobrana paczka bootloadera zostaje w aplikacji: tę samą można wgrać ponownie bez internetu, a lista wersji z ostatniego pobrania też jest dostępna. Oryginalne oprogramowanie nadal pobiera się z internetu.

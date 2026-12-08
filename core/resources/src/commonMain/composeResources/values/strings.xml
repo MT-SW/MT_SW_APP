@@ -1869,6 +1869,9 @@
     <string name="firmware_gate_message">This radio's firmware (%1$s) is older than the minimum this app supports (%2$s). Update the firmware to keep using the app. Latest stable firmware version: %3$s</string>
     <string name="firmware_gate_title">Firmware update required</string>
     <string name="firmware_gate_update">Update firmware</string>
+    <string name="firmware_hardware_kind_hint">Choose the kind of hardware to go on.</string>
+    <string name="firmware_hardware_kind_info">The app cannot tell what this board is, so choose its kind to use the right installer.\n\nESP32: a .bin file, over USB, Wi-Fi or Bluetooth.\nnRF52: a .zip file over Bluetooth or a .uf2 file over USB.\nRP2040: a .uf2 file over USB.\n\nA kind that cannot be flashed over the current connection is greyed out. Use only a file built for your board.</string>
+    <string name="firmware_hardware_kind_title">What hardware is it?</string>
     <string name="firmware_maintenance_ble_upgrade_reinstall_text">Upgrades the bootloader on %1$s over Bluetooth, then reinstalls firmware %2$s. Takes about ten minutes. Unplug USB first: with a cable attached, the new bootloader waits on USB.</string>
     <string name="firmware_maintenance_bootloader_available">Latest: %1$s</string>
     <string name="firmware_maintenance_bootloader_installed">Installed: %1$s</string>
@@ -2081,7 +2084,7 @@
     <string name="firmware_update_transfer_progress">%1$d% (%2$s/s, ETA: %3$ds)</string>
     <string name="firmware_update_try_again">Try again</string>
     <string name="firmware_update_unidentified_device">Unknown device</string>
-    <string name="firmware_update_unidentified_summary">This device is not in the hardware list, so only your own firmware file can be flashed (.zip for nRF52, .bin for ESP32). Use only firmware built for this device.</string>
+    <string name="firmware_update_unidentified_summary">This device is not in the hardware list, so only your own firmware file can be flashed (.zip or .uf2 for nRF52, .bin for ESP32, .uf2 for RP2040). Use only firmware built for this device.</string>
     <string name="firmware_update_unidentified_title">Unknown device</string>
     <string name="firmware_update_unknown_error">Unknown error</string>
     <string name="firmware_update_unknown_hardware">Unknown hardware model: %1$d</string>
@@ -3065,7 +3068,7 @@
     <string name="mt_sw_features_summary">Everything MT_SW_APP adds, in one place</string>
     <string name="mt_sw_features_switches">Switches</string>
     <string name="mt_sw_features_title">MT_SW features</string>
-    <string name="mt_sw_firmware_update_summary">Replaces the web flasher and the DFU app: writes software over USB or Bluetooth, also to devices not connected to the app, with a settings backup before the update and ESP32 tools. Bootloader: latest, older or own file, over Bluetooth and USB. Up to 5 models can be saved for use without internet. nRF52 erase by cable (Android and desktop) and over Bluetooth (all versions), alone or followed by the firmware, always confirmed twice. Up to 5 official firmware releases can be saved for the field too.</string>
+    <string name="mt_sw_firmware_update_summary">Replaces the web flasher and the DFU app: writes software over USB or Bluetooth, also to devices not connected to the app, with a settings backup before the update and ESP32 tools. Bootloader: latest, older or own file, over Bluetooth and USB. Up to 5 models can be saved for use without internet. nRF52 erase by cable (Android and desktop) and over Bluetooth (all versions), alone or followed by the firmware, always confirmed twice. Up to 5 official firmware releases can be saved for the field too. For an unknown (private) board you choose ESP32, nRF52 or RP2040 and install your own file.</string>
     <string name="mt_sw_group_help">News and more</string>
     <string name="mt_sw_group_look">Look, data and assistant</string>
     <string name="mt_sw_group_safety">Safety and presence</string>

@@ -71,6 +71,10 @@ Where the app offers it, an **Erase device during update** switch appears above 
 
 It is not offered for a local firmware file or during a recovery update; the USB erase runs the maintenance sequence below (Android and desktop). Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
 
+### Unknown hardware: choosing the kind
+
+When the app cannot tell what the hardware is (a home-made board / PRIVATE_HW, or a port or device picked without a connection), the update screen shows **ESP32**, **nRF52** and **RP2040** buttons. The choice decides which installer is used; then you pick your own file. A kind that cannot be flashed over the current connection is greyed out. All versions (cable where the system supports it).
+
 ### ESP32 over Bluetooth with no connection to the app
 
 A working ESP32 that is not connected to the app can be picked in the Bluetooth device list ("Other device" tab), given its model, and flashed with a file. The app then sends the device the OTA-mode command directly and writes the file over Bluetooth.

@@ -467,6 +467,38 @@ class FirmwareUpdateViewModel(
     }
 
     @Suppress("LongMethod")
+    /** The kind of an unknown connected board as the user said it: device address to architecture. */
+    private var chosenKind: Pair<String, String>? = null
+
+    /** The user said what the hardware is ("esp32", "nrf52" or "rp2040"), so that the right installer is used. */
+    fun selectHardwareKind(architecture: String) {
+        val ready = state.value as? FirmwareUpdateState.Ready ?: return
+        Logger.i { "Firmware update: hardware kind $architecture chosen by hand, standalone=$standaloneUpdate" }
+        resetNrfDriveTool()
+        if (!standaloneUpdate) {
+            chosenKind = radioPrefs.selectedDevice?.identity?.let { it to architecture }
+            checkForUpdates()
+            return
+        }
+        val hardware = DeviceHardware(displayName = ready.deviceHardware.displayName, architecture = architecture)
+        pickedSavedRelease = null
+        deviceHardware.value = hardware
+        selectedReleaseType.value = FirmwareReleaseType.LOCAL
+        editChoice { it.copy(model = null, releases = emptyList(), release = null) }
+        state.value =
+            ready.copy(
+                release = null,
+                deviceHardware = hardware,
+                customFile = true,
+                updateMethod =
+                when {
+                    standaloneDfuAddress(ready.address) != null -> FirmwareUpdateMethod.Ble
+                    hardware.isEsp32Arc -> FirmwareUpdateMethod.EspUsb
+                    else -> FirmwareUpdateMethod.Usb
+                },
+            )
+    }
+
     fun checkForUpdates() {
         resetNrfDriveTool()
         manualBootloader = null
@@ -489,10 +521,13 @@ class FirmwareUpdateViewModel(
                     enterRecoveryModeOrError()
                     return@launch
                 }
-                val deviceHardware = getDeviceHardware(ourNode)
+                val found = getDeviceHardware(ourNode)
+                // A board the app does not know takes the kind the user chose for it, which decides the installer.
+                val kind = chosenKind?.takeIf { found.isUnidentified && it.first == address }?.second
+                val deviceHardware = if (kind != null) found.copy(architecture = kind) else found
                 this@FirmwareUpdateViewModel.deviceHardware.value = deviceHardware
                 // A device the catalogue does not know has no online releases: it can only take the user's own file.
-                if (deviceHardware.isUnidentified) selectedReleaseType.value = FirmwareReleaseType.LOCAL
+                if (found.isUnidentified) selectedReleaseType.value = FirmwareReleaseType.LOCAL
                 currentFirmwareVersion.value = ourNode.firmwareVersion
                 // Best-effort, once per check — not per release-flow emission below. A failed fetch, or one
                 // carrying no images at all, leaves the cache/seed untouched, so this never regresses the
@@ -575,7 +610,11 @@ class FirmwareUpdateViewModel(
 
                                 // A saved BLE address restored onto hardware with no Bluetooth LE has no BLE path.
                                 radioPrefs.isBle() -> {
-                                    if (bluetoothRepository.isSupported && bluetoothFirmwareUpdateSupported) {
+                                    if (
+                                        bluetoothRepository.isSupported &&
+                                        bluetoothFirmwareUpdateSupported &&
+                                        !deviceHardware.isRp2040Arc
+                                    ) {
                                         FirmwareUpdateMethod.Ble
                                     } else {
                                         FirmwareUpdateMethod.Unknown
@@ -605,6 +644,8 @@ class FirmwareUpdateViewModel(
                                     bootloader?.isCurrent != true,
                                 updateMethod = firmwareUpdateMethod,
                                 currentFirmwareVersion = ourNode.firmwareVersion,
+                                customFile = found.isUnidentified,
+                                hardwareKindChoosable = found.isUnidentified,
                                 maintenance =
                                 usbMaintenanceGate(
                                     manifest = maintenanceUf2Manifest,
@@ -709,7 +750,9 @@ class FirmwareUpdateViewModel(
         resetNrfDriveTool()
         Logger.i { "Firmware update: device chosen over Bluetooth, inUpdateMode=${device.inUpdateMode}, no connection" }
         standaloneUpdate = true
-        val hardware = DeviceHardware(displayName = device.name, architecture = "nrf52")
+        // A device waiting in its update mode over Bluetooth is an nRF one; a working one may be either.
+        val hardware =
+            DeviceHardware(displayName = device.name, architecture = if (device.inUpdateMode) "nrf52" else "")
         deviceHardware.value = hardware
         currentFirmwareVersion.value = null
         standaloneChoice.value = StandaloneChoice(loading = true)
@@ -730,6 +773,7 @@ class FirmwareUpdateViewModel(
                 showBootloaderWarning = false,
                 updateMethod = FirmwareUpdateMethod.Ble,
                 customFile = true,
+                hardwareKindChoosable = true,
             )
     }
 
@@ -738,7 +782,7 @@ class FirmwareUpdateViewModel(
         resetNrfDriveTool()
         Logger.i { "Firmware update: serial port chosen by hand, no device connected" }
         standaloneUpdate = true
-        val hardware = DeviceHardware(displayName = port.label, architecture = "esp32")
+        val hardware = DeviceHardware(displayName = port.label)
         deviceHardware.value = hardware
         currentFirmwareVersion.value = null
         standaloneChoice.value = StandaloneChoice(loading = true)
@@ -752,6 +796,7 @@ class FirmwareUpdateViewModel(
                 showBootloaderWarning = false,
                 updateMethod = FirmwareUpdateMethod.EspUsb,
                 customFile = true,
+                hardwareKindChoosable = true,
             )
     }
 

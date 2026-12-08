@@ -107,6 +107,8 @@ sealed interface FirmwareUpdateState {
          * [lenientLocalFile]). Always effectively on for a device the catalogue does not know.
          */
         val customFile: Boolean = false,
+        /** The app cannot tell what the hardware is (or there is no connection): the user may say which kind it is. */
+        val hardwareKindChoosable: Boolean = false,
         /** The bootloader the connected device reports, on any transport; `null` when it reports none. */
         val bootloader: BootloaderStatus? = null,
         /** The USB bootloader upgrade can run with the user's own firmware file, with or without a release. */

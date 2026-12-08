@@ -64,6 +64,10 @@ Tam, gdzie aplikacja to oferuje, nad przyciskiem aktualizacji pojawia się prze�
 
 Nie jest oferowane dla lokalnego pliku firmware, ani podczas aktualizacji odzyskiwania; kasowanie przez USB uruchamia opisaną niżej sekwencję serwisową (Android i komputer). Przez USB jest oferowane tylko dla radiów nRF52 i RP2040, a gdy aplikacja nie może bezpiecznie wykasować któregoś z nich, przełącznik jest wyszarzony i podaje powód. Potem urządzenie wymaga ponownej konfiguracji — i sparowania.
 
+### Nieznany sprzęt: wybór rodzaju
+
+Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system).
+
 ### ESP32 przez Bluetooth bez połączenia z aplikacją
 
 Pracujące urządzenie ESP32, które nie jest połączone z aplikacją, można wybrać na liście urządzeń przez Bluetooth (zakładka „Inne urządzenie”), wskazać jego model i wgrać plik. Aplikacja wysyła wtedy urządzeniu wprost polecenie uruchomienia trybu OTA i wgrywa plik przez Bluetooth.

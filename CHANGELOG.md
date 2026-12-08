@@ -242,6 +242,8 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Wybór rodzaju nieznanego sprzętu.** Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system). Niesprawdzone na urządzeniu.
+* Ostrzeżenia w całej aplikacji są czerwone, nie różowe.
 * **Bootloader i kasowanie przez USB na komputerze.** Aktualizacja bootloadera i kasowanie podczas aktualizacji, dotąd tylko na Androidzie, działają też na komputerze (macOS, Windows, Linux). Zwykła aktualizacja bez zmian. Niesprawdzone na urządzeniu.
 * **Wybór bootloadera (Bluetooth: Android, komputer, iPhone/iPad; USB: Android i komputer).** Przez Bluetooth i USB można wgrać najnowszy bootloader, inną (także starszą) wersję z listy wydań albo własny plik (.zip / .uf2). Wszystko poza najnowszym wymaga potwierdzenia ryzyka. Przycisk widać także przy aktualnym bootloaderze; okno w naszym stylu, z paskiem przewijania. Niesprawdzone na urządzeniu.
 * **Bootloader bez internetu.** Ostatnia pobrana paczka bootloadera zostaje w aplikacji: tę samą można wgrać ponownie bez internetu, a lista wersji z ostatniego pobrania też jest dostępna. Oryginalne oprogramowanie nadal pobiera się z internetu.
@@ -1322,6 +1324,8 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Choosing the kind of unknown hardware.** When the app cannot tell what the hardware is (a home-made board / PRIVATE_HW, or a port or device picked without a connection), the update screen shows **ESP32**, **nRF52** and **RP2040** buttons. The choice decides which installer is used; then you pick your own file. A kind that cannot be flashed over the current connection is greyed out. All versions (cable where the system supports it). Not tried on a device.
+* Warnings are red across the whole app, not pink.
 * **Bootloader upgrade and erase over USB on desktop.** The bootloader upgrade and erase during update, Android-only until now, also work on desktop (macOS, Windows, Linux). The plain update is unchanged. Not tried on a device.
 * **Bootloader choice (Bluetooth: Android, desktop, iPhone/iPad; USB: Android and desktop).** Over Bluetooth and USB you can install the latest bootloader, another (also older) release from the list, or your own file (.zip / .uf2). Anything but the latest needs a risk confirmation. The button also shows when the bootloader is current; the dialog uses our style and has a scroll bar. Not tried on a device.
 * **Bootloader without internet.** The last downloaded bootloader package stays in the app: the same one can be installed again without internet, and the version list from the last download stays available. The original firmware is still downloaded from the internet.

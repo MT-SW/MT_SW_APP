@@ -39,3 +39,7 @@ Słowa: esptool, device-install.sh, device-update.sh, chip-id, skrypt, bin, upda
 Podłącz antenę przed włączeniem zasilania: bez niej można uszkodzić układ radiowy. Użyj dokładnie firmware dla swojej płytki: zły wsad może zakończyć się bez błędu, a urządzenie będzie nie odpowiadać (np. pusty ekran), możliwe są też uszkodzenia związane z GPIO. T-Beam 0.7 wymaga firmware-tbeam0.7, zwykły firmware-tbeam jest niekompatybilny. Dokumentacja tej strony nie opisuje polecenia kasowania pamięci.
 Słowa: zły firmware, pusty ekran, T-Beam 0.7, cegła, antena, uszkodzenie, nie odpowiada po flashowaniu, dobór pliku
 Źródło: https://meshtastic.org/docs/getting-started/flashing-firmware/esp32/cli-script/ (sprawdzono 2026-10)
+
+## Nieznany (prywatny) sprzęt w MT_SW
+
+Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system).
