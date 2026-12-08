@@ -1062,8 +1062,8 @@ class FirmwareUpdateViewModel(
     }
 
     /**
-     * The connected node is asked to restart into its update mode, as an ordinary cable update does. If the request does
-     * not get through, the user presses RESET twice.
+     * The connected node is asked to restart into its update mode, as an ordinary cable update does. If the request
+     * does not get through, the user presses RESET twice.
      */
     private suspend fun enterNrfUpdateMode() {
         val nodeNum = nodeRepository.myNodeInfo.value?.myNodeNum
