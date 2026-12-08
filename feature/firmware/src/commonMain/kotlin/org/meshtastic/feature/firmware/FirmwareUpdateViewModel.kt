@@ -905,7 +905,7 @@ class FirmwareUpdateViewModel(
     fun startBleBootloaderUpgrade() {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
         val offer = currentState.bleBootloaderUpgrade ?: return
-        val release = offer.reinstall
+        val release = offer.reinstall ?: return
         pendingFactoryResetAfterUpdate = false
         bootloaderFault.value = null
         trackUpdateStart(currentState, release.id, wipeDevice = false)
@@ -1555,8 +1555,9 @@ class FirmwareUpdateViewModel(
         }
     }
 
-    fun prepareLocalFirmwareFile(uri: CommonUri) {
+    fun prepareLocalFirmwareFile(uri: CommonUri, afterBootloader: Boolean = false) {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
+        if (afterBootloader && currentState.bleBootloaderUpgrade == null) return
         clearPendingLocalFirmwareFile()
         prepareJob = viewModelScope.launch {
             try {
@@ -1578,11 +1579,14 @@ class FirmwareUpdateViewModel(
                             FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_filename_unavailable))
 
                     else -> {
-                        val resolution = resolveLocalFirmwareFile(uri, fileName, currentState)
+                        // The device may run unlisted firmware: only the file's kind is checked then.
+                        val checkedAs =
+                            if (afterBootloader) currentState.copy(customFile = true) else currentState
+                        val resolution = resolveLocalFirmwareFile(uri, fileName, checkedAs)
                         if (state.value != currentState) {
                             cleanupResolvedLocalFirmwareFile(resolution)
                         } else {
-                            applyLocalFirmwareResolution(resolution, currentState)
+                            applyLocalFirmwareResolution(resolution, currentState, afterBootloader)
                         }
                     }
                 }
@@ -1605,13 +1609,19 @@ class FirmwareUpdateViewModel(
         // The pairing mode can turn No PIN while the confirmation is open.
         val currentState = (state.value as? FirmwareUpdateState.Ready)?.takeUnless { it.blePairingNeedsPin }
         if (currentState != null) {
-            val validation = validatePendingLocalFirmwareFile(pendingSelection, currentState)
+            val validation =
+                validatePendingLocalFirmwareFile(
+                    pendingSelection,
+                    if (pendingSelection.afterBootloader) currentState.copy(customFile = true) else currentState,
+                )
             if (validation is LocalFirmwareFileValidation.Invalid) {
                 state.value =
                     FirmwareUpdateState.Error(
                         localFirmwareValidationError(validation.reason, pendingSelection.fileName, currentState),
                     )
                 cleanupPendingLocalFirmwareArtifact(pendingArtifact)
+            } else if (pendingSelection.afterBootloader) {
+                startBleBootloaderUpgradeWithFile(pendingSelection.uri, pendingArtifact, currentState)
             } else {
                 startUpdateFromFile(pendingSelection.uri, pendingArtifact, pendingSelection.fileName)
             }
@@ -1726,7 +1736,11 @@ class FirmwareUpdateViewModel(
         }
     }
 
-    private fun applyLocalFirmwareResolution(resolution: LocalFirmwareResolution, state: FirmwareUpdateState.Ready) {
+    private fun applyLocalFirmwareResolution(
+        resolution: LocalFirmwareResolution,
+        state: FirmwareUpdateState.Ready,
+        afterBootloader: Boolean,
+    ) {
         when (resolution) {
             is LocalFirmwareResolution.Invalid -> {
                 Logger.w {
@@ -1749,7 +1763,8 @@ class FirmwareUpdateViewModel(
                         platformioTarget = state.deviceHardware.effectiveTarget,
                         updateMethod = state.updateMethod,
                         address = state.address,
-                        ownFile = state.lenientLocalFile,
+                        ownFile = afterBootloader || state.lenientLocalFile,
+                        afterBootloader = afterBootloader,
                     )
             }
         }
@@ -1779,6 +1794,55 @@ class FirmwareUpdateViewModel(
                         .onFailure { e -> Logger.w(e) { "Failed to cleanup pending local firmware file" } }
                 }
             }
+    }
+
+    /** Upgrades the bootloader over BLE, then puts back the user's own file instead of a release. */
+    private fun startBleBootloaderUpgradeWithFile(
+        uri: CommonUri,
+        pendingArtifact: FirmwareArtifact?,
+        currentState: FirmwareUpdateState.Ready,
+    ) {
+        val offer = currentState.bleBootloaderUpgrade
+        if (offer == null) {
+            Logger.w { "Bootloader upgrade with own file: no longer offered, nothing done" }
+            cleanupPendingLocalFirmwareArtifact(pendingArtifact)
+            return
+        }
+        Logger.i { "Bootloader upgrade with own file: starting, official release offered=${offer.reinstall != null}" }
+        pendingFactoryResetAfterUpdate = false
+        bootloaderFault.value = null
+        trackUpdateStart(currentState, LOCAL_RELEASE_ID, wipeDevice = false)
+        beginFlashAttempt(currentState, FlashMethod.NrfDfuBootloader, releaseId = null, FirmwareReleaseType.LOCAL)
+        originalDeviceAddress = radioPrefs.devAddr.value
+        expectedFirmwareVersion = null
+        ownFileUpdate = currentState
+        val localRelease = FirmwareRelease(id = LOCAL_RELEASE_ID, zipUrl = "", releaseNotes = "")
+        viewModelScope.launch {
+            if (!checkBatteryLevel()) {
+                cleanupPendingLocalFirmwareArtifact(pendingArtifact)
+                return@launch
+            }
+            if (!standaloneUpdate) deviceBackup.beforeUpdate(mayRestore = true)
+            // Recorded as an own file, so a recovery never puts the official release back by itself.
+            if (!standaloneUpdate) maybeRecordRecovery(currentState, FirmwareReleaseType.LOCAL)
+            launchUpdateJob(mapError = currentState::withBootloaderAdvice) {
+                tempFirmwareFile = pendingArtifact
+                val updateArtifact =
+                    firmwareUpdateManager.upgradeBootloaderOverBle(
+                        release = localRelease,
+                        hardware = currentState.deviceHardware,
+                        address = currentState.address,
+                        bootloader = offer.asset,
+                        updateState = { state.value = it },
+                        firmwareUri = uri,
+                    )
+                val kept = updateArtifact?.takeIf { it.isTemporary } ?: pendingArtifact
+                if (pendingArtifact != null && pendingArtifact != kept) {
+                    cleanupTemporaryFiles(fileHandler, pendingArtifact)
+                }
+                kept
+            }
+        }
     }
 
     private fun startUpdateFromFile(

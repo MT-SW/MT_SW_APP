@@ -104,6 +104,12 @@ import org.meshtastic.core.resources.advanced
 import org.meshtastic.core.resources.back
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.dont_show_again_for_device
+import org.meshtastic.core.resources.firmware_bootloader_no_release
+import org.meshtastic.core.resources.firmware_bootloader_original_warning
+import org.meshtastic.core.resources.firmware_bootloader_own_file_info
+import org.meshtastic.core.resources.firmware_bootloader_own_file_pick
+import org.meshtastic.core.resources.firmware_bootloader_own_file_text
+import org.meshtastic.core.resources.firmware_bootloader_use_original
 import org.meshtastic.core.resources.firmware_maintenance_ble_upgrade_reinstall_text
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_available
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_installed
@@ -317,6 +323,10 @@ fun FirmwareUpdateScreen(
         uri?.let { viewModel.prepareLocalFirmwareFile(it) }
     }
 
+    val bootloaderFileLauncher = rememberOpenFileLauncher { uri: CommonUri? ->
+        uri?.let { viewModel.prepareLocalFirmwareFile(it, afterBootloader = true) }
+    }
+
     val usbFileLauncher = rememberOpenFileLauncher { uri: CommonUri? ->
         uri?.let { viewModel.updateOverUsbFromFile(it) }
     }
@@ -347,6 +357,7 @@ fun FirmwareUpdateScreen(
                 onPickVolume = volumePickerLauncher,
                 onBootloaderUpgrade = viewModel::startBootloaderUpgrade,
                 onBleBootloaderUpgrade = viewModel::startBleBootloaderUpgrade,
+                onBleBootloaderOwnFile = { bootloaderFileLauncher("*/*") },
                 onConfirmBootloaderUpgrade = viewModel::confirmBootloaderUpgrade,
                 onSkipBootloaderUpgrade = viewModel::skipBootloaderUpgrade,
                 onConfirmLocalFile = viewModel::confirmLocalFirmwareFile,
@@ -826,16 +837,11 @@ private fun ReadyState(
 
     val bleOffer = state.bleBootloaderUpgrade
     if (bleOffer != null && !state.isRecovery) {
-        BootloaderUpgradeCard(
+        BleBootloaderUpgradeCard(
             deviceName = device.displayName,
-            latestBootloader = null,
-            onBootloaderUpgrade = actions.onBleBootloaderUpgrade,
-            confirmMessage =
-            stringResource(
-                Res.string.firmware_maintenance_ble_upgrade_reinstall_text,
-                device.displayName,
-                bleOffer.reinstall.id.removePrefix("v"),
-            ),
+            reinstallVersion = bleOffer.reinstall?.id?.removePrefix("v"),
+            onUpgrade = actions.onBleBootloaderUpgrade,
+            onPickOwnFile = actions.onBleBootloaderOwnFile,
         )
         Spacer(Modifier.height(16.dp))
     }
@@ -1994,6 +2000,78 @@ internal fun BootloaderUpgradeCard(
                     modifier = Modifier.padding(horizontal = 12.dp),
                 )
             }
+        }
+    }
+}
+
+/**
+ * The bootloader upgrade over Bluetooth. The upgrade erases the firmware, so the dialog asks what to install after it:
+ * the user's own file, or the official release when there is one, named as such with what that may cost.
+ */
+@Composable
+private fun BleBootloaderUpgradeCard(
+    deviceName: String,
+    reinstallVersion: String?,
+    onUpgrade: () -> Unit,
+    onPickOwnFile: () -> Unit,
+) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+
+    if (asking) {
+        MeshtasticDialog(
+            onDismiss = { asking = false },
+            title = stringResource(Res.string.firmware_maintenance_upgrade_confirm_title),
+            confirmText = stringResource(Res.string.firmware_bootloader_own_file_pick),
+            onConfirm = {
+                asking = false
+                Logger.i { "Bootloader upgrade: own file chosen, official release offered=${reinstallVersion != null}" }
+                onPickOwnFile()
+            },
+            dismissText = stringResource(Res.string.cancel),
+            text = {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = stringResource(Res.string.firmware_bootloader_own_file_text, deviceName),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    if (reinstallVersion == null) {
+                        Text(
+                            text = stringResource(Res.string.firmware_bootloader_no_release),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        Text(
+                            text = stringResource(Res.string.firmware_bootloader_original_warning, reinstallVersion),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                        TextButton(
+                            onClick = {
+                                asking = false
+                                Logger.i { "Bootloader upgrade: official release chosen" }
+                                onUpgrade()
+                            },
+                        ) {
+                            Text(stringResource(Res.string.firmware_bootloader_use_original, reinstallVersion))
+                        }
+                    }
+                }
+            },
+        )
+    }
+
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = { asking = true }, modifier = Modifier.weight(1f)) {
+                Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
+            }
+            InfoButton(
+                Res.string.firmware_maintenance_upgrade_bootloader_action,
+                Res.string.firmware_bootloader_own_file_info,
+                tint = Color(HINT_INFO_YELLOW),
+            )
         }
     }
 }

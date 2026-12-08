@@ -1710,6 +1710,12 @@ filter_words_summary
 firebase_link
 ### FIRMWARE ###
 firmware
+firmware_bootloader_no_release
+firmware_bootloader_original_warning
+firmware_bootloader_own_file_info
+firmware_bootloader_own_file_pick
+firmware_bootloader_own_file_text
+firmware_bootloader_use_original
 firmware_dfu_adaptive
 firmware_dfu_advanced
 firmware_dfu_attempts

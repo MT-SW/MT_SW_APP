@@ -5178,4 +5178,10 @@
     <string name="xr_relay_title">Przekaźnik tutaj widzi %1$d z %2$d</string>
     <string name="xr_table_gestures">Dotknij powierzchni, aby ustawić. Rozsuń palce, aby zmienić rozmiar, przeciągnij, aby obrócić. Dotknij dwóch podpisów węzłów, aby sprawdzić łącze; przytrzymaj teren, aby zaplanować przekaźnik.</string>
     <string name="xr_terrain_on_desk">Zobacz na biurku</string>
+    <string name="firmware_bootloader_no_release">Oprogramowanie na tym urządzeniu nie jest oficjalnym wydaniem albo jest nowsze od oficjalnych, więc aplikacja sama nie ma czego przywrócić.</string>
+    <string name="firmware_bootloader_own_file_info">Aktualizacja bootloadera kasuje oprogramowanie, więc trzeba je potem wgrać od nowa. Wybierasz własny plik OTA .zip (oprogramowanie nie jest wtedy pobierane) albo oryginalne wydanie, gdy jest co przywrócić. Mała paczka z bootloaderem nadal jest pobierana z internetu.</string>
+    <string name="firmware_bootloader_own_file_pick">Wybierz plik</string>
+    <string name="firmware_bootloader_own_file_text">Zaktualizuje bootloader na %1$s przez Bluetooth i skasuje oprogramowanie. Najlepiej wybierz własny plik z oprogramowaniem (OTA .zip), który ma być wgrany potem, i sprawdź, czy jest dla tego urządzenia. Najpierw odłącz USB.</string>
+    <string name="firmware_bootloader_original_warning">Bez własnego pliku można przywrócić tylko oryginalne oprogramowanie mesh %1$s. Jeśli masz inne (np. MT_SW_FIRMWARE), stracisz część jego funkcji.</string>
+    <string name="firmware_bootloader_use_original">Wgraj oryginalne %1$s</string>
 </resources>

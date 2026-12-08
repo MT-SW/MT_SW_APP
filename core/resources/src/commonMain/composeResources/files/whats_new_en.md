@@ -16,6 +16,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Bootloader over Bluetooth with your own file (all versions).** The bootloader upgrade card no longer disappears with own or newer firmware: you can give your own OTA .zip, installed after the bootloader. The original is installed only if you pick it, after a warning. Not tried on a device.
 - **Desktop (Windows and Linux): Bluetooth connect with a search first.** The app looks for the device for a moment before connecting; when it does not hear it, it connects by the saved address as before. Not tried on a device.
 - **Firmware update: device card and USB steps (all versions, from the original).** The screen opens with a card showing the picture, installed version, "Up to date" or "Version available" and details under "Advanced"; the channel choice is below it. USB update, bootloader update and erase are numbered steps instead of an instruction dialog. When an nRF52 with an old bootloader never enters update mode, the app advises updating the bootloader. The button on the Connect card reads "Update". Our update options stay. Not tried on a device.
 - **Lighter drawing.** Shadows are no longer rebuilt on every repaint and blinks repaint only themselves. The look is unchanged.

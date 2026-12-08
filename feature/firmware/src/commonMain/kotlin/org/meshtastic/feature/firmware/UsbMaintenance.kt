@@ -220,11 +220,14 @@ internal fun usbMaintenanceGate(
     )
 }
 
-/** A BLE bootloader upgrade: the package it installs and the release it puts back, which the upgrade erases. */
-data class BleBootloaderOffer(val asset: BootloaderDfuZip, val reinstall: FirmwareRelease)
+/**
+ * A BLE bootloader upgrade: the package it installs and the release it puts back, which the upgrade erases. With no
+ * [reinstall] release the firmware can only come from the user's own file.
+ */
+data class BleBootloaderOffer(val asset: BootloaderDfuZip, val reinstall: FirmwareRelease?)
 
 /**
- * The BLE bootloader upgrade offered, or `null`: only an nRF52 node on BLE with a release to put back, whose
+ * The BLE bootloader upgrade offered, or `null`: only an nRF52 node on BLE whose
  * `DeviceMetadata.bootloader_version` is older than the latest or not reported. Firmware that predates the field
  * reports none; the bootloader's own version is then read in DFU mode, and nothing is written if it is current.
  */
@@ -236,7 +239,7 @@ internal fun bleBootloaderUpgradeFor(
     bootloader: BootloaderStatus?,
 ): BleBootloaderOffer? {
     val mayBeOutdated = bootloader == null || (bootloader.latest != null && !bootloader.isCurrent)
-    if (updateMethod !is FirmwareUpdateMethod.Ble || !hardware.isNrf52Arc || reinstall == null || !mayBeOutdated) {
+    if (updateMethod !is FirmwareUpdateMethod.Ble || !hardware.isNrf52Arc || !mayBeOutdated) {
         return null
     }
     return bootloaderDfuZipFor(manifest, hardware.effectiveTarget, hardware.softDeviceVariant)?.let {

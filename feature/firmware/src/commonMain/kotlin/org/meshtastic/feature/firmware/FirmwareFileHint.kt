@@ -39,7 +39,7 @@ import org.meshtastic.core.resources.firmware_file_hint_title
 import org.meshtastic.core.resources.firmware_file_hint_usb
 import org.meshtastic.core.ui.component.InfoButton
 
-private const val HINT_INFO_YELLOW = 0xFFF5C839
+internal const val HINT_INFO_YELLOW = 0xFFF5C839
 
 /** Says which file to pick for an nRF52 update from a local file, depending on the connection. */
 @Composable

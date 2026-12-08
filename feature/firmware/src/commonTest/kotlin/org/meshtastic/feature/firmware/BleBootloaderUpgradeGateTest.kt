@@ -142,7 +142,7 @@ class BleBootloaderUpgradeGateTest {
     fun hiddenOffBleWithoutAReleaseOrOffNrf52() {
         val older = BootloaderStatus(InstalledBootloader.OlderThanFirstNumbered, latest)
         assertNull(gate(older, method = FirmwareUpdateMethod.Usb))
-        assertNull(gate(older, reinstall = null))
+        assertNull(assertNotNull(gate(older, reinstall = null)).reinstall)
         assertNull(gate(older, hardware = rak4631.copy(architecture = "esp32-s3")))
     }
 

@@ -94,12 +94,13 @@ class FirmwareImageObtainer(
         hardware: DeviceHardware,
         asset: BootloaderDfuZip,
         updateState: (FirmwareUpdateState) -> Unit,
+        firmwareUri: CommonUri? = null,
     ): ObtainedImage<BootloaderUpgradeImages> {
         var appZip: FirmwareArtifact? = null
         var bootloaderZip: FirmwareArtifact? = null
         return try {
             withContext(ioDispatcher) {
-                appZip = obtainDfuZip(release, hardware, null, updateState)
+                appZip = obtainDfuZip(release, hardware, firmwareUri, updateState)
                 val appArtifact = appZip ?: return@withContext ObtainedImage(null, null)
                 val appPkg = parseDfuZipEntries(extractPackageEntries(appArtifact))
 

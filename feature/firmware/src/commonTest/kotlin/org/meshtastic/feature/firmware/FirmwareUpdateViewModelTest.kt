@@ -1320,7 +1320,7 @@ class FirmwareUpdateViewModelTest {
             }
         var requested: BootloaderDfuZip? = null
         var reinstalled: FirmwareRelease? = null
-        everySuspend { firmwareUpdateManager.upgradeBootloaderOverBle(any(), any(), any(), any(), any()) }
+        everySuspend { firmwareUpdateManager.upgradeBootloaderOverBle(any(), any(), any(), any(), any(), any()) }
             .calls {
                 reinstalled = it.args[0] as FirmwareRelease
                 requested = it.args[3] as BootloaderDfuZip

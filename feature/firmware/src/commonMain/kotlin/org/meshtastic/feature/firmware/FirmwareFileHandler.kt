@@ -201,6 +201,8 @@ data class PendingLocalFirmwareFile(
     val address: String,
     /** The name was not checked against the device model (own-file mode or an unlisted device): show the warning. */
     val ownFile: Boolean = false,
+    /** The file is put back after a bootloader upgrade over Bluetooth, not flashed on its own. */
+    val afterBootloader: Boolean = false,
 )
 
 /**
