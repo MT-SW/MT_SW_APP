@@ -19,12 +19,10 @@ package org.meshtastic.feature.firmware
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
@@ -54,40 +53,28 @@ import org.meshtastic.core.resources.firmware_saved_bootloaders_replace
 import org.meshtastic.core.resources.firmware_saved_bootloaders_update
 import org.meshtastic.core.resources.firmware_saved_bootloaders_update_all
 import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.verticalScrollWithBar
-import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.Settings
 
-/** Opens the bootloaders saved for use without internet. */
+/** The gear on the update screen: bootloaders kept for use without internet, whatever device is connected. */
 @Composable
-internal fun SavedBootloadersCard(actions: FirmwareUpdateActions) {
+internal fun SavedBootloadersAction(actions: FirmwareUpdateActions) {
     var open by rememberSaveable { mutableStateOf(false) }
     if (open) SavedBootloadersDialog(actions) { open = false }
     NewerBootloaderPrompt(actions)
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(
-                onClick = {
-                    actions.onLoadSavedBootloaders()
-                    open = true
-                },
-                modifier = Modifier.weight(1f),
-            ) {
-                Icon(MeshtasticIcons.CloudDownload, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(Res.string.firmware_saved_bootloaders))
-            }
-            InfoButton(
-                Res.string.firmware_saved_bootloaders,
-                Res.string.firmware_saved_bootloaders_info,
-                tint = Color(HINT_INFO_YELLOW),
-            )
-        }
+    IconButton(
+        onClick = {
+            Logger.i { "Firmware update: saved bootloaders opened from the gear" }
+            actions.onLoadSavedBootloaders()
+            open = true
+        },
+    ) {
+        Icon(MeshtasticIcons.Settings, contentDescription = stringResource(Res.string.firmware_saved_bootloaders))
     }
 }
 
@@ -148,6 +135,11 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                 modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                InfoButton(
+                    Res.string.firmware_saved_bootloaders,
+                    Res.string.firmware_saved_bootloaders_info,
+                    tint = Color(HINT_INFO_YELLOW),
+                )
                 if (state.busy) ProgressSpinner()
                 if (state.saved.isEmpty()) Text(stringResource(Res.string.firmware_saved_bootloaders_empty))
                 val picker: @Composable () -> Unit = {

@@ -170,6 +170,8 @@ When saving you choose the **model and version**. When a newer one comes out, th
 
 **nRF by cable** (Android and desktop): with an nRF52 device, connected or picked from the list, the update screen offers **Update bootloader** and **Erase** (erase only, or erase and install the firmware). Press RESET twice and pick the device drive. Over Bluetooth a bootloader can also be installed on a device picked without a connection (**Bootloader by hand**).
 
+Saved bootloaders open from the **gear** in the update screen top bar, with any device (ESP32 too) or none.
+
 **Warning:** a wrong, damaged or older bootloader can permanently brick the device. Another version or an own file needs "I understand the risk". The app cannot check that your own file fits the board.
 
 The app also asks what to install after the bootloader: **your own OTA .zip file** or the original release. The original is installed only when you pick it, after a warning that other firmware (e.g. MT_SW_FIRMWARE) would lose some functions. When the device runs firmware newer than the official ones, only your own file is offered.

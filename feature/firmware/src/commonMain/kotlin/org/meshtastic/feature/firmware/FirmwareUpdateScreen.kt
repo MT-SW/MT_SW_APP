@@ -574,7 +574,10 @@ private fun FirmwareUpdateScaffold(
                         Icon(MeshtasticIcons.ArrowBack, contentDescription = stringResource(Res.string.back))
                     }
                 },
-                actions = { SosBarAction() },
+                actions = {
+                    if (!shouldKeepFirmwareScreenOn(state)) SavedBootloadersAction(actions)
+                    SosBarAction()
+                },
             )
         },
     ) { padding ->
@@ -680,8 +683,6 @@ private fun FirmwareUpdateContent(
         }
         if (state is FirmwareUpdateState.Ready || state is FirmwareUpdateState.ChoosePort) {
             FirmwareDownloadHint()
-            Spacer(Modifier.height(16.dp))
-            SavedBootloadersCard(actions)
             Spacer(Modifier.height(16.dp))
         }
         // Held here so an opened Details stays open as the run moves on, and into the failure that ends it.

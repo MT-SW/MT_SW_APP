@@ -138,6 +138,8 @@ Przy zapisywaniu wybierasz **model i wersję**. Gdy wyjdzie nowsza, ekran aktual
 
 **nRF przez kabel** (Android i komputer): po wybraniu urządzenia nRF52, podłączonego albo z listy, na ekranie aktualizacji są opcje **Aktualizuj bootloader** i **Wyczyść** (samo czyszczenie albo czyszczenie i wgranie oprogramowania). Naciśnij dwa razy RESET i wskaż dysk urządzenia. Przez Bluetooth bootloader można też wgrać urządzeniu wybranemu bez połączenia (**Ręczny wybór bootloadera**).
 
+Pobrane bootloadery otwiera **kółko zębate** w górnym pasku ekranu aktualizacji, przy każdym urządzeniu (także ESP32) i bez urządzenia.
+
 **Uwaga:** zły, uszkodzony albo starszy bootloader może trwale unieruchomić urządzenie. Inna wersja i własny plik wymagają zaznaczenia „Rozumiem ryzyko”. Aplikacja nie sprawdzi, czy własny plik pasuje do płytki.
 
 Aplikacja pyta też, co wgrać po bootloaderze: **własny plik OTA .zip** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu, że przy innym oprogramowaniu (np. MT_SW_FIRMWARE) straci się część funkcji. Gdy urządzenie ma oprogramowanie nowsze od oficjalnych, zostaje tylko własny plik.
