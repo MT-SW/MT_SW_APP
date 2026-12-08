@@ -250,7 +250,16 @@ internal class UsbPassWriter(
         }
             .onFailure { Logger.e(it) { "Copying $fileName to the UF2 volume failed" } }
             .getOrNull()
-        if (copied == null) return UsbPassResult.CopyFailed
+        // The bootloader restarts as soon as it has the whole file, often before the system finishes closing it, so
+        // the copy can fail although it worked. A drive that is gone means the file was taken.
+        if (copied == null) {
+            delay(POST_WRITE_SETTLE)
+            val driveGone =
+                !fileHandler.isDestinationReadable(destination) &&
+                    fileHandler.readSiblingText(treeUri, INFO_UF2_FILE_NAME) == null
+            Logger.i { "UF2 write: copy reported an error, drive gone=$driveGone" }
+            if (!driveGone) return UsbPassResult.CopyFailed
+        }
 
         updateState(
             FirmwareUpdateState.Processing(

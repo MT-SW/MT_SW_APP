@@ -3322,6 +3322,7 @@ notifications_turn_on
 notifications_turn_on_summary
 notifications_updates
 now
+nox_index
 ### OFFLINE ###
 offline_area_hint
 offline_area_radius_km
@@ -4904,6 +4905,7 @@ view_style_flat
 view_style_glass
 view_style_standard
 view_style_summary
+voc_index
 voltage
 warning
 water_ph

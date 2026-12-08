@@ -34,12 +34,14 @@ import org.meshtastic.core.resources.co2
 import org.meshtastic.core.resources.co2_humidity
 import org.meshtastic.core.resources.co2_temperature
 import org.meshtastic.core.resources.micrograms_per_cubic_meter
+import org.meshtastic.core.resources.nox_index
 import org.meshtastic.core.resources.pm10
 import org.meshtastic.core.resources.pm1_0
 import org.meshtastic.core.resources.pm2_5
 import org.meshtastic.core.resources.pm_sensor_status
 import org.meshtastic.core.resources.pm_status_unknown_flags
 import org.meshtastic.core.resources.ppm
+import org.meshtastic.core.resources.voc_index
 import org.meshtastic.core.ui.component.Co2Severity
 import org.meshtastic.core.ui.component.PmAqiSeverity
 import org.meshtastic.core.ui.icon.AirQuality
@@ -88,6 +90,13 @@ private fun buildAirQualityCards(
         )
     }
     metrics.pm100_standard?.let { pm -> add(VectorMetricInfo(Res.string.pm10, "$pm $ugm3", icon).asGroup()) }
+    // Gas indices of SGP4x and SEN5x sensors: no unit.
+    add(
+        listOfNotNull(
+            metrics.pm_voc_idx?.let { VectorMetricInfo(Res.string.voc_index, "${it.toInt()}", icon) },
+            metrics.pm_nox_idx?.let { VectorMetricInfo(Res.string.nox_index, "${it.toInt()}", icon) },
+        ),
+    )
     // The SCD4x CO₂ sensor also reports its own temperature/humidity (#5873) — surfaced here so a node can double as a
     // weather station without a separate BME sensor. All three come from that one sensor, so they share a column.
     // `?.` hides only genuinely-absent readings.

@@ -138,6 +138,8 @@ Przy zapisywaniu wybierasz **model i wersję**. Gdy wyjdzie nowsza, ekran aktual
 
 **nRF przez kabel** (Android i komputer): po wybraniu urządzenia nRF52, podłączonego albo z listy, na ekranie aktualizacji są opcje **Aktualizuj bootloader** i **Wyczyść** (samo czyszczenie albo czyszczenie i wgranie oprogramowania). Aplikacja sama przełącza urządzenie w tryb aktualizacji (połączone albo wybrane z listy portów); jeśli dysk się nie pojawi, naciśnij dwa razy RESET. Potem wskaż dysk. Przez Bluetooth bootloader można też wgrać urządzeniu wybranemu bez połączenia (**Aktualizuj bootloader**).
 
+Aktualizacja: restart urządzenia w trakcie zapisu na dysk nie jest już zgłaszany jako błąd; podpowiedź o odłączeniu USB przy aktualizacji bootloadera. Jakość powietrza: indeksy VOC i NOx.
+
 Pod zębatką na ekranie aktualizacji można zapisać do 5 oryginalnych wydań oprogramowania na teren; przez kabel po bootloaderze aplikacja proponuje wgranie oprogramowania.
 
 Pliki czyszczące zapisują się razem z bootloaderami pod kółkiem.

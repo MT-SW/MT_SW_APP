@@ -69,12 +69,14 @@ import org.meshtastic.core.resources.co2
 import org.meshtastic.core.resources.co2_humidity
 import org.meshtastic.core.resources.co2_temperature
 import org.meshtastic.core.resources.micrograms_per_cubic_meter
+import org.meshtastic.core.resources.nox_index
 import org.meshtastic.core.resources.pm10
 import org.meshtastic.core.resources.pm1_0
 import org.meshtastic.core.resources.pm2_5
 import org.meshtastic.core.resources.pm_sensor_status
 import org.meshtastic.core.resources.pm_status_unknown_flags
 import org.meshtastic.core.resources.ppm
+import org.meshtastic.core.resources.voc_index
 import org.meshtastic.core.ui.component.Co2Severity
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
@@ -84,12 +86,14 @@ import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.theme.GraphColors.Blue
 import org.meshtastic.core.ui.theme.GraphColors.Cyan
 import org.meshtastic.core.ui.theme.GraphColors.Green
+import org.meshtastic.core.ui.theme.GraphColors.Orange
+import org.meshtastic.core.ui.theme.GraphColors.Pink
 import org.meshtastic.core.ui.theme.GraphColors.Purple
 import org.meshtastic.core.ui.theme.GraphColors.Red
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.node.domain.usecase.NodeLogSource
-import org.meshtastic.proto.Telemetry
 import org.meshtastic.proto.AirQualityMetrics as AirQualityMetricsProto
+import org.meshtastic.proto.Telemetry
 
 /**
  * Selectable chart metric enum for air quality data series. Internal (not private) so [getValue] can be unit-tested.
@@ -104,6 +108,8 @@ internal enum class AirQuality(val labelRes: StringResource, val unit: String, v
     PM10(Res.string.pm10, "µg/m³", Green),
     CO2(Res.string.co2, "ppm", Red),
     AQI(Res.string.aqi, "", Purple),
+    VOC(Res.string.voc_index, "", Orange),
+    NOX(Res.string.nox_index, "", Pink),
     ;
 
     /**
@@ -120,6 +126,8 @@ internal enum class AirQuality(val labelRes: StringResource, val unit: String, v
             PM2_5 -> aq?.pm25_standard?.toFloat()
             PM10 -> aq?.pm100_standard?.toFloat()
             CO2 -> aq?.co2?.toFloat()
+            VOC -> aq?.pm_voc_idx?.toFloat()
+            NOX -> aq?.pm_nox_idx?.toFloat()
             AQI -> aqi?.toFloat() // derived, so it arrives alongside the sample rather than inside the telemetry.
         }
     }
@@ -488,6 +496,16 @@ private fun AirQualityMetricsCard(
                             Text("${stringResource(label)}: $value $ugm3", style = MaterialTheme.typography.bodySmall)
                         }
                     sample.aqi?.let { AqiText(it) }
+                    listOfNotNull(
+                        aq.pm_voc_idx?.let { Res.string.voc_index to it.toFloat() },
+                        aq.pm_nox_idx?.let { Res.string.nox_index to it.toFloat() },
+                    )
+                        .forEach { (label, value) ->
+                            Text(
+                                "${stringResource(label)}: ${NumberFormatter.format(value, 0)}",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
                 }
                 Column {
                     aq.co2?.let { co2 ->
