@@ -867,8 +867,9 @@ private fun ReadyState(
             HardwareKindChoice(state, actions.onSelectHardwareKind)
             Spacer(Modifier.height(16.dp))
         }
-        // Nothing else is offered until the app knows which installer to use.
-        if (state.deviceHardware.isUnidentified) {
+        // Nothing else is offered until the app knows which installer to use, and a release can never be installed
+        // on a board the app does not know: only a model picked from the list opens that way.
+        if (state.deviceHardware.isUnidentified || (!ownFile && standalone?.model == null)) {
             standalone?.let { StandaloneSection(it, state, selectedReleaseType, actions) }
             if (standalone == null && !ownFile) {
                 Text(
