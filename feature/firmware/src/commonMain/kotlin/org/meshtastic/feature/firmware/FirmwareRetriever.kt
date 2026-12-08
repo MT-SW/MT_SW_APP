@@ -24,6 +24,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
@@ -31,6 +32,11 @@ import org.meshtastic.core.network.HttpClientDefaults
 import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
 
 private val KNOWN_ARCHS = setOf("esp32-s3", "esp32-c3", "esp32-c6", "nrf52840", "rp2040", "stm32", "esp32")
+
+/** One kept copy per kind: the last downloaded bootloader package replaces the earlier one. */
+private const val KEPT_DFU_ZIP = "bootloader-last.zip"
+private const val KEPT_UF2 = "bootloader-last.uf2"
+private const val OWN_UF2_NAME = "own_bootloader.uf2"
 
 /** Radix for the hex flash addresses in maintenance-image diagnostics. */
 private const val HEX_RADIX = 16
@@ -102,15 +108,18 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         onProgress: (Float) -> Unit,
     ): FirmwareArtifact? {
         asset.localUri?.let { return importOwnUf2(it) }
+        val isBootloader = isBootloaderReleaseBase(asset.url.substringBeforeLast('/'))
+        val kept = if (isBootloader) keptBootloader(KEPT_UF2, asset.fileName, asset.sha256) else null
         val artifact =
-            try {
-                fileHandler.downloadFile(asset.url, asset.fileName, onProgress)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                Logger.w(e) { "Maintenance image download failed: ${asset.fileName}" }
-                null
-            } ?: return null
+            kept
+                ?: try {
+                    fileHandler.downloadFile(asset.url, asset.fileName, onProgress)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                    Logger.w(e) { "Maintenance image download failed: ${asset.fileName}" }
+                    null
+                } ?: return null
 
         val bytes = fileHandler.readBytes(artifact)
         val actualDigest = FirmwareHashUtil.bytesToHex(FirmwareHashUtil.calculateSha256Bytes(bytes))
@@ -154,6 +163,7 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         }
 
         Logger.i { "Maintenance image ${asset.fileName} verified (${bytes.size} bytes)" }
+        if (isBootloader && kept == null) keepBootloader(KEPT_UF2, bytes)
         return artifact
     }
 
@@ -163,8 +173,32 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         val isUf2 = uf2FirstTargetAddress(fileHandler.readBytes(artifact)) != null
         Logger.i { "Bootloader image: the user's own file, is UF2=$isUf2" }
         if (!isUf2) fileHandler.deleteFile(artifact)
-        return artifact.takeIf { isUf2 }
+        return artifact.copy(fileName = OWN_UF2_NAME).takeIf { isUf2 }
     }
+
+    /** The last downloaded bootloader package, copied out for use when it is exactly the one with [sha256]. */
+    private suspend fun keptBootloader(keptName: String, fileName: String, sha256: String): FirmwareArtifact? =
+        safeCatching {
+            val uri = fileHandler.keptFile(keptName) ?: return@safeCatching null
+            val digest = sha256Of(fileHandler.readBytes(FirmwareArtifact(uri)))
+            if (!digest.equals(sha256, ignoreCase = true)) {
+                Logger.i { "Bootloader copy: another package is kept, downloading $fileName" }
+                return@safeCatching null
+            }
+            Logger.i { "Bootloader copy: using the kept $fileName, no download" }
+            fileHandler.importFromUri(uri)?.copy(fileName = fileName)
+        }
+            .onFailure { Logger.w(it) { "Bootloader copy: could not read the kept package" } }
+            .getOrNull()
+
+    private suspend fun keepBootloader(keptName: String, bytes: ByteArray) {
+        safeCatching { fileHandler.keepBytes(keptName, bytes) }
+            .onSuccess { Logger.i { "Bootloader copy: kept $keptName (${bytes.size} bytes)" } }
+            .onFailure { Logger.w(it) { "Bootloader copy: could not keep $keptName" } }
+    }
+
+    private fun sha256Of(bytes: ByteArray): String =
+        FirmwareHashUtil.bytesToHex(FirmwareHashUtil.calculateSha256Bytes(bytes))
 
     /**
      * Download a bootloader's SoftDevice+bootloader DFU package and check it against its pinned digest. A mismatch
@@ -179,22 +213,24 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
             Logger.i { "Bootloader package: reading the user's own file" }
             return fileHandler.importFromUri(it)
         }
+        val kept = keptBootloader(KEPT_DFU_ZIP, asset.fileName, asset.sha256)
         val artifact =
-            try {
-                fileHandler.downloadFile(asset.url, asset.fileName, onProgress)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                Logger.w(e) { "Bootloader package download failed: ${asset.fileName}" }
-                null
-            } ?: return null
-        val actualDigest =
-            FirmwareHashUtil.bytesToHex(FirmwareHashUtil.calculateSha256Bytes(fileHandler.readBytes(artifact)))
-        if (!actualDigest.equals(asset.sha256, ignoreCase = true)) {
+            kept
+                ?: try {
+                    fileHandler.downloadFile(asset.url, asset.fileName, onProgress)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                    Logger.w(e) { "Bootloader package download failed: ${asset.fileName}" }
+                    null
+                } ?: return null
+        val bytes = fileHandler.readBytes(artifact)
+        if (!sha256Of(bytes).equals(asset.sha256, ignoreCase = true)) {
             Logger.e { "Bootloader package ${asset.fileName} digest mismatch (expected ${asset.sha256})" }
             fileHandler.deleteFile(artifact)
             return null
         }
+        if (kept == null) keepBootloader(KEPT_DFU_ZIP, bytes)
         return artifact
     }
 

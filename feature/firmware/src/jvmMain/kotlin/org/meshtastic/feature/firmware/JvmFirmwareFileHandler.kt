@@ -101,6 +101,17 @@ class JvmFirmwareFileHandler(client: HttpClient) :
         out.toByteArray()
     }
 
+    override suspend fun keepBytes(name: String, bytes: ByteArray): Unit = withContext(ioDispatcher) {
+        val folder = File(AppDataRoot.dir, "bootloader")
+        folder.mkdirs()
+        File(folder, name).writeBytes(bytes)
+    }
+
+    override suspend fun keptFile(name: String): CommonUri? = withContext(ioDispatcher) {
+        val file = File(File(AppDataRoot.dir, "bootloader"), name)
+        if (file.isFile) CommonUri.parse(file.toURI().toString()) else null
+    }
+
     override suspend fun storeBackup(name: String, bytes: ByteArray): String = withContext(ioDispatcher) {
         val folder = File(AppDataRoot.dir, "kopie")
         folder.mkdirs()

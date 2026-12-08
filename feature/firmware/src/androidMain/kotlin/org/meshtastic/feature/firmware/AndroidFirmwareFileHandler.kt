@@ -229,6 +229,17 @@ class AndroidFirmwareFileHandler(private val context: Context, client: HttpClien
         out.toByteArray()
     }
 
+    override suspend fun keepBytes(name: String, bytes: ByteArray): Unit = withContext(ioDispatcher) {
+        val folder = File(context.filesDir, "MT_SW/bootloader")
+        folder.mkdirs()
+        File(folder, name).writeBytes(bytes)
+    }
+
+    override suspend fun keptFile(name: String): CommonUri? = withContext(ioDispatcher) {
+        val file = File(File(context.filesDir, "MT_SW/bootloader"), name)
+        if (file.isFile) CommonUri.parse(file.toURI().toString()) else null
+    }
+
     override suspend fun storeBackup(name: String, bytes: ByteArray): String = withContext(ioDispatcher) {
         val folder = File(context.getExternalFilesDir(null) ?: context.filesDir, "MT_SW/kopie")
         folder.mkdirs()

@@ -45,10 +45,13 @@ import okio.buffer
 import okio.openZip
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
+import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSData
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSSearchPathForDirectoriesInDomains
 import platform.Foundation.NSTemporaryDirectory
 import platform.Foundation.NSURL
+import platform.Foundation.NSUserDomainMask
 import platform.Foundation.create
 import platform.Foundation.dataWithContentsOfURL
 import platform.Foundation.writeToURL
@@ -170,6 +173,24 @@ class IosFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
         pathOf(artifact)?.let { runCatching { fs.read(it) { readByteArray() } }.getOrNull() } ?: ByteArray(0)
 
     @OptIn(ExperimentalForeignApi::class)
+    private fun keptDir(): Path {
+        val base =
+            NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true)
+                .first() as String
+        return "$base/MT_SW/bootloader".toPath()
+    }
+
+    override suspend fun keepBytes(name: String, bytes: ByteArray): Unit = withContext(Dispatchers.Default) {
+        val folder = keptDir()
+        fs.createDirectories(folder)
+        fs.write(folder / name) { write(bytes) }
+    }
+
+    override suspend fun keptFile(name: String): CommonUri? = withContext(Dispatchers.Default) {
+        val path = keptDir() / name
+        if (fs.exists(path)) artifactFor(path).uri else null
+    }
+
     override suspend fun importFromUri(uri: CommonUri): FirmwareArtifact? = withContext(Dispatchers.Default) {
         val url = NSURL.URLWithString(uri.toString()) ?: return@withContext null
         // A file picked by the user outside the app needs this permission while it is being read.

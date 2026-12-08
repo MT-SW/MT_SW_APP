@@ -121,6 +121,12 @@ interface FirmwareFileHandler {
     /** Keeps [bytes] as [name] in the app's own backup folder and returns where it landed. */
     suspend fun storeBackup(name: String, bytes: ByteArray): String = error("not supported here")
 
+    /** Keeps [bytes] as [name] in the app's private storage, replacing the earlier copy. */
+    suspend fun keepBytes(name: String, bytes: ByteArray) = Unit
+
+    /** The copy kept as [name], or `null` when there is none. It is not temporary, so it is never cleaned up. */
+    suspend fun keptFile(name: String): CommonUri? = null
+
     // ── Zip / extraction ─────────────────────────────────────────────────
 
     /**

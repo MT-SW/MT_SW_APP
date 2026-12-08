@@ -130,6 +130,8 @@ Po dotknięciu przycisku wybierasz **który bootloader** wgrać:
 - **Inna wersja**, także starsza, z listy wydań pobieranej z internetu; pobrany plik jest sprawdzany sumą kontrolną.
 - **Własny plik bootloadera**: `.zip` przez Bluetooth, `.uf2` przez USB.
 
+Ostatnia pobrana paczka bootloadera zostaje w aplikacji: tę samą można wgrać ponownie bez internetu, a lista wersji z ostatniego pobrania też jest dostępna. Oryginalne oprogramowanie nadal pobiera się z internetu.
+
 **Uwaga:** zły, uszkodzony albo starszy bootloader może trwale unieruchomić urządzenie. Inna wersja i własny plik wymagają zaznaczenia „Rozumiem ryzyko”. Aplikacja nie sprawdzi, czy własny plik pasuje do płytki.
 
 Aplikacja pyta też, co wgrać po bootloaderze: **własny plik OTA .zip** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu, że przy innym oprogramowaniu (np. MT_SW_FIRMWARE) straci się część funkcji. Gdy urządzenie ma oprogramowanie nowsze od oficjalnych, zostaje tylko własny plik.

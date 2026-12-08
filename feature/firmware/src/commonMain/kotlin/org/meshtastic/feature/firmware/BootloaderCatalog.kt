@@ -21,10 +21,12 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.MaintenanceUf2Manifest
 
 private const val BOOTLOADER_RELEASES_URL =
     "https://api.github.com/repos/meshtastic/nRF52_Bootloader/releases?per_page=30"
+private const val KEPT_RELEASES = "bootloader-releases.json"
 private const val SHA256_PREFIX = "sha256:"
 
 @Serializable
@@ -70,12 +72,29 @@ private val releaseJson = Json { ignoreUnknownKeys = true }
 
 /** The published bootloader releases, newest first, or an empty list when they cannot be read. */
 internal suspend fun fetchBootloaderReleases(fileHandler: FirmwareFileHandler): List<BootloaderRelease> {
-    val body = fileHandler.fetchText(BOOTLOADER_RELEASES_URL) ?: return emptyList()
-    return runCatching { releaseJson.decodeFromString<List<BootloaderRelease>>(body) }
-        .onFailure { Logger.w(it) { "Bootloader releases: unreadable list" } }
-        .getOrDefault(emptyList())
-        .filterNot { it.draft }
+    val online = fileHandler.fetchText(BOOTLOADER_RELEASES_URL)?.let { body -> parseReleases(body)?.to(body) }
+    if (online != null) {
+        safeCatching { fileHandler.keepBytes(KEPT_RELEASES, online.second.encodeToByteArray()) }
+            .onFailure { Logger.w(it) { "Bootloader releases: could not keep the list" } }
+        return online.first
+    }
+    val kept =
+        safeCatching {
+            fileHandler.keptFile(KEPT_RELEASES)?.let {
+                parseReleases(fileHandler.readBytes(FirmwareArtifact(it)).decodeToString())
+            }
+        }
+            .onFailure { Logger.w(it) { "Bootloader releases: could not read the kept list" } }
+            .getOrNull()
+    Logger.i { "Bootloader releases: offline, kept list has ${kept?.size ?: 0} release(s)" }
+    return kept.orEmpty()
 }
+
+private fun parseReleases(body: String): List<BootloaderRelease>? =
+    safeCatching { releaseJson.decodeFromString<List<BootloaderRelease>>(body).filterNot { it.draft } }
+        .onFailure { Logger.w(it) { "Bootloader releases: unreadable list" } }
+        .getOrNull()
+        ?.takeIf { it.isNotEmpty() }
 
 /** The download of [fileName] in release [tag]: only from the bootloader repository and only with a digest. */
 private fun List<BootloaderRelease>.assetFor(tag: String, fileName: String): BootloaderReleaseAsset? =
