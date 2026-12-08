@@ -411,20 +411,29 @@ class RadioChooserViewModel(
 
     /**
      * Disconnects the saved radio [id] (in use or in the background); it stays saved and stays off until connected.
-     * When the one in use is disconnected, the first other saved radio takes its place (one that is still connected
-     * before one that is off), so the app is not left showing no device.
+     * When the one in use was connected and is disconnected, another saved radio that is connected right now takes its
+     * place. A radio that is off or only trying to connect is never taken up, and stopping a connection attempt keeps
+     * the same place on the card.
      */
     fun disconnect(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
         viewModelScope.launch {
             slotsPrefs.setOff(slot.id, true)
             if (slot.address == radioPrefs.devAddr.value) {
+                val wasConnected = serviceRepository.connectionState.value is ConnectionState.Connected
                 expectChange()
                 radioPrefs.setDevName(null)
                 radioController.setDeviceAddress(NO_DEVICE)
-                val others = slotsPrefs.slots.value.filter { it.id != slot.id }
-                val next = others.firstOrNull { it.id !in slotsPrefs.offIds.value } ?: others.firstOrNull()
-                Logger.i { "Device list: the shown device was disconnected, another one shown: ${next != null}" }
+                val live = background.connectedAddresses.value
+                val off = slotsPrefs.offIds.value
+                val next =
+                    slotsPrefs.slots.value
+                        .firstOrNull { it.id != slot.id && it.id !in off && it.address in live }
+                        .takeIf { wasConnected }
+                Logger.i {
+                    "Device list: place ${slot.id} disconnected (was connected=$wasConnected, " +
+                        "other live links=${live.size}), place shown next=${next?.id ?: "none"}"
+                }
                 if (next != null) choose(next.id)
             }
         }

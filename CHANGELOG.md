@@ -56,7 +56,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 * **Udostępnianie Bluetooth nie włącza się samo po uruchomieniu aplikacji (komputer, Android).** Działa tylko wtedy, gdy włączysz je w tej sesji. Na Linuksie ogłaszanie się Bluetooth nie startuje od nowa przy rozłączeniu każdego radia, tylko przy odejściu klienta, który z niego korzystał. Udostępnianie można włączyć tylko ręcznie i tylko gdy urządzenie jest połączone (przełącznik jest wyszarzony z podpowiedzią), a wyłącza się samo przy rozłączeniu urządzenia. Na komputerze program pomocniczy Bluetooth jest zamykany razem z aplikacją, a po awaryjnym zamknięciu jego pozostałości są kończone przy następnym starcie (wszystkie wersje).
 * **Łączenie w tle (wszystkie wersje).** Gdy urządzenie w tle nie odpowiada (zawieszone, poza zasięgiem, zajęta karta Bluetooth), kolejne próby są coraz rzadsze (od 10 s do 5 min) zamiast ponawiania co minutę przez wiele godzin; stabilne połączenie zeruje przerwę.
-* Po rozłączeniu pokazywanego urządzenia aplikacja przełącza się na inne zapamiętane (najpierw połączone), zamiast zostać bez urządzenia.
+* Po rozłączeniu połączonego urządzenia aplikacja przełącza się tylko na inne, które jest w tej chwili połączone. Nie włącza i nie łączy sama wyłączonych urządzeń, a „Zatrzymaj łączenie” zostawia kartę na tym samym miejscu.
 * Android: mapa znów się wyświetla (po migracji aplikacja błędnie pokazywała brak renderera mapy).
 * Powiadomienia o kanale nie pojawiają się już poza pasmem 868 MHz (np. na 2,4 GHz).
 * **Długie wiadomości (wszystkie wersje).** Cytat w odpowiedzi pokazuje początek całej wiadomości, bez znaczników części.
@@ -1118,7 +1118,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 * **Bluetooth sharing no longer turns itself on when the app starts (desktop, Android).** It runs only when you turn it on in this session. On Linux the Bluetooth advertisement no longer restarts when any radio link ends, only when a client that used it leaves.
 * **Background connection (all versions).** When a background device does not answer (hung, out of range, busy Bluetooth adapter), the retries become less frequent (from 10 s up to 5 min) instead of repeating every minute for hours; a stable connection resets the pause.
-* After disconnecting the shown device the app switches to another saved one (a connected one first) instead of showing no device.
+* After disconnecting a connected device the app switches only to another one that is connected right now. It never switches on or connects a device that is off, and “Stop connecting” keeps the card on the same place.
 * Android: the map shows again (after the migration the app wrongly reported a missing map renderer).
 * Channel notices no longer appear outside the 868 MHz band (for example on 2.4 GHz).
 * **Long messages (all versions).** A reply quotes the beginning of the whole message, without part markers.
