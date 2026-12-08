@@ -1872,6 +1872,7 @@
     <string name="firmware_hardware_diy">Not on the list (DIY or other)</string>
     <string name="firmware_hardware_kind_hint">Choose the kind of hardware to go on.</string>
     <string name="firmware_hardware_kind_info">The app cannot tell what this board is, so choose its kind to use the right installer.\n\nESP32: a .bin file, over USB, Wi-Fi or Bluetooth.\nnRF52: a .zip file over Bluetooth or a .uf2 file over USB.\nRP2040: a .uf2 file over USB.\n\nA kind that cannot be flashed over the current connection is greyed out. Use only a file built for your board.</string>
+    <string name="firmware_hardware_kind_own_file_only">This board is unknown, so there is nothing to download for it. Choose the local file.</string>
     <string name="firmware_hardware_kind_title">What hardware is it?</string>
     <string name="firmware_maintenance_ble_upgrade_reinstall_text">Upgrades the bootloader on %1$s over Bluetooth, then reinstalls firmware %2$s. Takes about ten minutes. Unplug USB first: with a cable attached, the new bootloader waits on USB.</string>
     <string name="firmware_maintenance_bootloader_available">Latest: %1$s</string>

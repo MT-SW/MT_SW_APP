@@ -124,6 +124,7 @@ import org.meshtastic.core.resources.firmware_bootloader_which
 import org.meshtastic.core.resources.firmware_hardware_diy
 import org.meshtastic.core.resources.firmware_hardware_kind_hint
 import org.meshtastic.core.resources.firmware_hardware_kind_info
+import org.meshtastic.core.resources.firmware_hardware_kind_own_file_only
 import org.meshtastic.core.resources.firmware_hardware_kind_title
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_available
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_installed
@@ -860,13 +861,23 @@ private fun ReadyState(
     if (state.hardwareKindChoosable && !state.isRecovery) {
         // Without a connection the model list comes first; the kind is asked only for a board that is not on it.
         val standalone = LocalStandaloneChoice.current
-        if (standalone == null) {
+        // Only an own file can go to such a board: there are no releases to download for it.
+        val ownFile = selectedReleaseType == FirmwareReleaseType.LOCAL
+        if (standalone == null && ownFile) {
             HardwareKindChoice(state, actions.onSelectHardwareKind)
             Spacer(Modifier.height(16.dp))
         }
         // Nothing else is offered until the app knows which installer to use.
         if (state.deviceHardware.isUnidentified) {
             standalone?.let { StandaloneSection(it, state, selectedReleaseType, actions) }
+            if (standalone == null && !ownFile) {
+                Text(
+                    stringResource(Res.string.firmware_hardware_kind_own_file_only),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
             return
         }
     }
@@ -1200,7 +1211,7 @@ private fun StandaloneSection(
         onSelectRelease = actions.onSelectRelease,
     )
     Spacer(Modifier.height(16.dp))
-    if (choice.diy) {
+    if (choice.diy && selectedReleaseType == FirmwareReleaseType.LOCAL) {
         HardwareKindChoice(state, actions.onSelectHardwareKind)
         Spacer(Modifier.height(16.dp))
     }
@@ -1306,7 +1317,8 @@ private fun StandaloneChoiceCard(
                 OutlinedButton(onClick = { modelMenu = true }, modifier = Modifier.fillMaxWidth()) {
                     Text(
                         choice.model?.displayName?.takeIf { it.isNotBlank() }
-                            ?: stringResource(Res.string.firmware_hardware_diy).takeIf { choice.diy }
+                            ?: stringResource(Res.string.firmware_hardware_diy)
+                                .takeIf { choice.diy && selectedReleaseType == FirmwareReleaseType.LOCAL }
                             ?: stringResource(
                                 if (choice.loading && choice.models.isEmpty()) {
                                     Res.string.firmware_update_models_loading
@@ -1345,15 +1357,17 @@ private fun StandaloneChoiceCard(
                             )
                         }
                     }
-                    // Always last: a board that is not on the list.
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.firmware_hardware_diy)) },
-                        leadingIcon = { Icon(MeshtasticIcons.HardwareModel, contentDescription = null) },
-                        onClick = {
-                            modelMenu = false
-                            onSelectDiy()
-                        },
-                    )
+                    // Always last, with an own file only: a board that is not on the list.
+                    if (selectedReleaseType == FirmwareReleaseType.LOCAL) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(Res.string.firmware_hardware_diy)) },
+                            leadingIcon = { Icon(MeshtasticIcons.HardwareModel, contentDescription = null) },
+                            onClick = {
+                                modelMenu = false
+                                onSelectDiy()
+                            },
+                        )
+                    }
                 }
             }
             if (selectedReleaseType != FirmwareReleaseType.LOCAL && choice.model != null) {

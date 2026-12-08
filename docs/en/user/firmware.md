@@ -73,7 +73,7 @@ It is not offered for a local firmware file or during a recovery update; the USB
 
 ### Unknown hardware: choosing the kind
 
-When the app cannot tell what the hardware is (a home-made board / PRIVATE_HW, or a port or device picked without a connection), the update screen shows **ESP32**, **nRF52** and **RP2040** buttons. The choice decides which installer is used; then you pick your own file. A kind that cannot be flashed over the current connection is greyed out. All versions (cable where the system supports it). Without a connection the buttons appear only after choosing **Not on the list (DIY or other)** at the end of the model list.
+When the app cannot tell what the hardware is (a home-made board / PRIVATE_HW, or a port or device picked without a connection), the update screen shows **ESP32**, **nRF52** and **RP2040** buttons. The choice decides which installer is used; then you pick your own file. A kind that cannot be flashed over the current connection is greyed out. All versions (cable where the system supports it). Without a connection the buttons appear only after choosing **Not on the list (DIY or other)** at the end of the model list. The question and that entry appear only with the local file, as there is nothing to download for such a board.
 
 ### ESP32 over Bluetooth with no connection to the app
 
