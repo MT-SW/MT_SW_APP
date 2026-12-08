@@ -41,30 +41,28 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.firmware_bootloader_manual
 import org.meshtastic.core.resources.firmware_bootloader_manual_info
-import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_bootloader_manual_once
 import org.meshtastic.core.resources.firmware_bootloader_manual_pick_file
 import org.meshtastic.core.resources.firmware_bootloader_manual_replace
 import org.meshtastic.core.resources.firmware_bootloader_manual_save
 import org.meshtastic.core.resources.firmware_bootloader_risk
 import org.meshtastic.core.resources.firmware_bootloader_risk_accept
-import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
+import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.icon.Wrench
+import org.meshtastic.core.ui.icon.SystemUpdate
 
 /** A bootloader picked by hand, for a home-made board or one without a known model. */
 @Composable
-internal fun ManualBootloaderCard(actions: FirmwareUpdateActions, overBluetooth: Boolean) {
+internal fun ManualBootloaderCard(actions: FirmwareUpdateActions) {
     var open by rememberSaveable { mutableStateOf(false) }
     if (open) ManualBootloaderDialog(actions) { open = false }
-    // Over Bluetooth this is the bootloader update; by cable there is a separate button for the latest one.
-    val label =
-        if (overBluetooth) Res.string.firmware_nrf_tools_bootloader else Res.string.firmware_bootloader_manual
+    val label = Res.string.firmware_nrf_tools_bootloader
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         OutlinedButton(
             onClick = {
@@ -73,7 +71,7 @@ internal fun ManualBootloaderCard(actions: FirmwareUpdateActions, overBluetooth:
             },
             modifier = Modifier.weight(1f),
         ) {
-            Icon(MeshtasticIcons.Wrench, contentDescription = null)
+            Icon(MeshtasticIcons.SystemUpdate, contentDescription = null)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(label))
         }
@@ -83,7 +81,7 @@ internal fun ManualBootloaderCard(actions: FirmwareUpdateActions, overBluetooth:
 
 @Composable
 @Suppress("LongMethod")
-private fun ManualBootloaderDialog(actions: FirmwareUpdateActions, onDismiss: () -> Unit) {
+internal fun ManualBootloaderDialog(actions: FirmwareUpdateActions, onDismiss: () -> Unit) {
     val state = actions.savedBootloaders
     var model by rememberSaveable { mutableStateOf<String?>(null) }
     var version by rememberSaveable { mutableStateOf<String?>(null) }
@@ -179,13 +177,13 @@ private fun ModelAndVersion(
 
 @Composable
 private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
-    if (selected) {
-        Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-            Icon(MeshtasticIcons.Check, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
+    GlassChoiceChip(onClick = onClick, modifier = Modifier.fillMaxWidth(), selected = selected) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (selected) {
+                Icon(MeshtasticIcons.Check, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+            }
             Text(label)
         }
-    } else {
-        OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(label) }
     }
 }

@@ -5213,7 +5213,7 @@
     <string name="firmware_nrf_tools">nRF przez kabel</string>
     <string name="firmware_nrf_tools_bootloader">Aktualizuj bootloader</string>
     <string name="firmware_nrf_tools_erase">Wyczyść</string>
-    <string name="firmware_nrf_tools_info">Dla urządzenia nRF52 na kablu, podłączonego do aplikacji albo nie. „Aktualizuj bootloader”: aplikacja odczytuje płytkę z jej dysku i zapisuje najnowszy bootloader. „Wyczyść”: usuwa ustawienia, kanały, klucze i listę węzłów; można tylko wyczyścić albo wyczyścić i potem wgrać oprogramowanie wybrane na tym ekranie. Przez Bluetooth „Wyczyść” jest wyszarzone: działa tylko przez kabel.</string>
+    <string name="firmware_nrf_tools_info">Dla urządzenia nRF52 na kablu, podłączonego do aplikacji albo nie. „Aktualizuj bootloader”: aplikacja odczytuje płytkę z jej dysku i zapisuje najnowszy bootloader. „Wyczyść”: usuwa ustawienia, kanały, klucze i listę węzłów; można tylko wyczyścić albo wyczyścić i potem wgrać oprogramowanie wybrane na tym ekranie. „Wyczyść” jest wyszarzone przez Bluetooth i na iPhonie/iPadzie: działa tylko przez kabel.</string>
     <string name="firmware_nrf_tools_steps">Podłącz urządzenie kablem. Aplikacja sama próbuje przełączyć je w tryb aktualizacji. UWAGA: jeśli dysk się nie pojawi (np. urządzenie nie ma działającego oprogramowania albo było wybrane przez Bluetooth), naciśnij szybko dwa razy RESET. Gdy pojawi się dysk, wskaż go.</string>
     <string name="firmware_nrf_tools_pick_drive">Wskaż dysk</string>
     <string name="firmware_nrf_tools_erase_warning">Ustawienia, kanały, klucze i lista węzłów znikną bezpowrotnie. Może być potrzebne ponowne wgranie oprogramowania.</string>

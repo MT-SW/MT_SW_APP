@@ -104,21 +104,21 @@ import org.meshtastic.core.resources.advanced
 import org.meshtastic.core.resources.back
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.dont_show_again_for_device
-import org.meshtastic.core.resources.firmware_bootloader_my_file
-import org.meshtastic.core.resources.firmware_bootloader_then_firmware
-import org.meshtastic.core.resources.firmware_bootloader_risk_accept
-import org.meshtastic.core.resources.firmware_bootloader_risk
-import org.meshtastic.core.resources.firmware_bootloader_own_package
-import org.meshtastic.core.resources.firmware_bootloader_other_version
 import org.meshtastic.core.resources.firmware_bootloader_latest_option
-import org.meshtastic.core.resources.firmware_bootloader_which
+import org.meshtastic.core.resources.firmware_bootloader_my_file
 import org.meshtastic.core.resources.firmware_bootloader_no_release
 import org.meshtastic.core.resources.firmware_bootloader_original_warning
+import org.meshtastic.core.resources.firmware_bootloader_other_version
 import org.meshtastic.core.resources.firmware_bootloader_own_file_info
 import org.meshtastic.core.resources.firmware_bootloader_own_file_text
+import org.meshtastic.core.resources.firmware_bootloader_own_package
+import org.meshtastic.core.resources.firmware_bootloader_risk
+import org.meshtastic.core.resources.firmware_bootloader_risk_accept
+import org.meshtastic.core.resources.firmware_bootloader_then_firmware
 import org.meshtastic.core.resources.firmware_bootloader_usb_info
 import org.meshtastic.core.resources.firmware_bootloader_usb_text
 import org.meshtastic.core.resources.firmware_bootloader_use_original
+import org.meshtastic.core.resources.firmware_bootloader_which
 import org.meshtastic.core.resources.firmware_maintenance_ble_upgrade_reinstall_text
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_available
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_installed
@@ -129,6 +129,7 @@ import org.meshtastic.core.resources.firmware_maintenance_bootloader_up_to_date_
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_bootloader_action
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_text
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_title
+import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_recovery_button
 import org.meshtastic.core.resources.firmware_recovery_explanation
 import org.meshtastic.core.resources.firmware_standalone_esp_ota_body
@@ -895,13 +896,21 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
+    // One bootloader button on the screen: the offer with a reinstall wins, then the cable one, then the manual one.
+    val bootloaderOffered =
+        state.maintenance.showBootloaderUpgrade ||
+            state.usbBootloaderOwnFile ||
+            (state.bleBootloaderUpgrade != null && !state.isRecovery)
+    val overBluetooth = state.updateMethod is FirmwareUpdateMethod.Ble
     val manualPossible =
-        (device.isNrf52Arc || device.isUnidentified) &&
+        !bootloaderOffered &&
+            (overBluetooth || !actions.showNrfDriveTools) &&
+            (device.isNrf52Arc || device.isUnidentified) &&
             !state.isRecovery &&
             !state.blePairingNeedsPin &&
             (state.updateMethod is FirmwareUpdateMethod.Ble || state.updateMethod is FirmwareUpdateMethod.Usb)
     if (manualPossible) {
-        ManualBootloaderCard(actions, overBluetooth = state.updateMethod is FirmwareUpdateMethod.Ble)
+        ManualBootloaderCard(actions)
         Spacer(Modifier.height(16.dp))
     }
 
@@ -917,11 +926,12 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (actions.showNrfDriveTools && (device.isNrf52Arc || device.isUnidentified) && !state.isRecovery) {
+    if ((device.isNrf52Arc || device.isUnidentified) && !state.isRecovery) {
         NrfDriveOptions(
             actions = actions,
             ownFile = selectedReleaseType == FirmwareReleaseType.LOCAL || state.release == null,
-            overBluetooth = state.updateMethod is FirmwareUpdateMethod.Ble,
+            showBootloader = !bootloaderOffered && actions.showNrfDriveTools && !overBluetooth,
+            canErase = actions.showNrfDriveTools && !overBluetooth,
         )
         Spacer(Modifier.height(16.dp))
     }
@@ -2099,7 +2109,9 @@ private fun BootloaderChoiceCard(
     latestBootloader: String? = null,
 ) {
     var asking by rememberSaveable { mutableStateOf(false) }
+    var manual by rememberSaveable { mutableStateOf(false) }
 
+    if (manual) ManualBootloaderDialog(actions) { manual = false }
     if (asking) {
         BootloaderChoiceDialog(
             confirmText = confirmText,
@@ -2107,37 +2119,36 @@ private fun BootloaderChoiceCard(
             actions = actions,
             onUpgrade = onUpgrade,
             onDismiss = { asking = false },
+            onManual = {
+                asking = false
+                actions.onLoadSavedBootloaders()
+                manual = true
+            },
         )
     }
 
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(
-                    onClick = {
-                        actions.onChooseBootloaderVersion(null)
-                        asking = true
-                    },
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(MeshtasticIcons.SystemUpdate, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
-                }
-                InfoButton(
-                    Res.string.firmware_maintenance_upgrade_bootloader_action,
-                    infoText,
-                    tint = Color(HINT_INFO_YELLOW),
-                )
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedButton(
+                onClick = {
+                    actions.onChooseBootloaderVersion(null)
+                    asking = true
+                },
+                modifier = Modifier.weight(1f),
+            ) {
+                Icon(MeshtasticIcons.SystemUpdate, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(Res.string.firmware_nrf_tools_bootloader))
             }
-            latestBootloader?.let {
-                Text(
-                    text = stringResource(Res.string.firmware_maintenance_bootloader_latest_hint, it),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-            }
+            InfoButton(Res.string.firmware_nrf_tools_bootloader, infoText, tint = Color(HINT_INFO_YELLOW))
+        }
+        latestBootloader?.let {
+            Text(
+                text = stringResource(Res.string.firmware_maintenance_bootloader_latest_hint, it),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 12.dp),
+            )
         }
     }
 }
@@ -2150,6 +2161,7 @@ private fun BootloaderChoiceDialog(
     actions: FirmwareUpdateActions,
     onUpgrade: () -> Unit,
     onDismiss: () -> Unit,
+    onManual: () -> Unit,
 ) {
     val picker = actions.bootloaderPicker
     var listShown by rememberSaveable { mutableStateOf(false) }
@@ -2181,6 +2193,7 @@ private fun BootloaderChoiceDialog(
                 modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                TextButton(onClick = onManual) { Text(stringResource(Res.string.firmware_bootloader_manual)) }
                 Text(text = confirmText, style = MaterialTheme.typography.bodyMedium)
 
                 Text(

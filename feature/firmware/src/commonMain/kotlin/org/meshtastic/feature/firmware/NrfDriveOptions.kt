@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
+import org.meshtastic.core.resources.firmware_bootloader_manual
 import org.meshtastic.core.resources.firmware_nrf_tools
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_nrf_tools_done
@@ -59,7 +60,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.icon.Usb
+import org.meshtastic.core.ui.icon.SystemUpdate
 
 enum class NrfDriveToolState {
     Idle,
@@ -79,7 +80,14 @@ private enum class NrfAsk {
 
 /** Extra options of an nRF52 update: the bootloader alone, or an erase, alone or followed by the firmware. */
 @Composable
-internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean, overBluetooth: Boolean) {
+internal fun NrfDriveOptions(
+    actions: FirmwareUpdateActions,
+    ownFile: Boolean,
+    showBootloader: Boolean,
+    canErase: Boolean,
+) {
+    var manual by rememberSaveable { mutableStateOf(false) }
+    if (manual) ManualBootloaderDialog(actions) { manual = false }
     var asking by rememberSaveable { mutableStateOf<NrfAsk?>(null) }
     asking?.let { ask ->
         val erase = ask != NrfAsk.Bootloader
@@ -118,6 +126,17 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean, o
                         )
                     }
                     Text(stringResource(Res.string.firmware_nrf_tools_steps))
+                    if (ask == NrfAsk.Bootloader) {
+                        TextButton(
+                            onClick = {
+                                asking = null
+                                actions.onLoadSavedBootloaders()
+                                manual = true
+                            },
+                        ) {
+                            Text(stringResource(Res.string.firmware_bootloader_manual))
+                        }
+                    }
                     if (ask == NrfAsk.Erase) {
                         OutlinedButton(onClick = { asking = NrfAsk.EraseOnly }, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(Res.string.firmware_nrf_tools_erase_only))
@@ -131,14 +150,13 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean, o
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val tool = actions.nrfDriveTool
         val working = tool == NrfDriveToolState.Working
-        // Over Bluetooth the bootloader has its own button, which works without a cable.
-        if (!overBluetooth) {
+        if (showBootloader) {
             OutlinedButton(
                 onClick = { asking = NrfAsk.Bootloader },
                 enabled = !working,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Icon(MeshtasticIcons.Usb, contentDescription = null)
+                Icon(MeshtasticIcons.SystemUpdate, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.firmware_nrf_tools_bootloader))
             }
@@ -146,7 +164,7 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean, o
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(
                 onClick = { asking = NrfAsk.Erase },
-                enabled = !working && !overBluetooth,
+                enabled = !working && canErase,
                 modifier = Modifier.weight(1f),
             ) {
                 Icon(MeshtasticIcons.Delete, contentDescription = null)

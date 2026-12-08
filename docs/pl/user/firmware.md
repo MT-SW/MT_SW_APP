@@ -136,7 +136,9 @@ Na ekranie aktualizacji, pod **Zapisane bootloadery**, można zapisać paczki dl
 
 Przy zapisywaniu wybierasz **model i wersję**. Gdy wyjdzie nowsza, ekran aktualizacji pyta, czy pobrać ją dla wszystkich zapisanych modeli, dla jednego, czy nie teraz. **Ręczny wybór bootloadera** (urządzenie nRF52 własnej produkcji albo bez znanego modelu) pozwala wybrać model i wersję, pobrać jednorazowo albo zapisać, i wgrać z własnym plikiem oprogramowania. Nazwa modelu nie jest wtedy sprawdzana: zły wybór może unieruchomić urządzenie.
 
-**nRF przez kabel** (Android i komputer): po wybraniu urządzenia nRF52, podłączonego albo z listy, na ekranie aktualizacji są opcje **Aktualizuj bootloader** i **Wyczyść** (samo czyszczenie albo czyszczenie i wgranie oprogramowania). Aplikacja sama przełącza urządzenie w tryb aktualizacji (połączone albo wybrane z listy portów); jeśli dysk się nie pojawi, naciśnij dwa razy RESET. Potem wskaż dysk. Przez Bluetooth bootloader można też wgrać urządzeniu wybranemu bez połączenia (**Ręczny wybór bootloadera**).
+**nRF przez kabel** (Android i komputer): po wybraniu urządzenia nRF52, podłączonego albo z listy, na ekranie aktualizacji są opcje **Aktualizuj bootloader** i **Wyczyść** (samo czyszczenie albo czyszczenie i wgranie oprogramowania). Aplikacja sama przełącza urządzenie w tryb aktualizacji (połączone albo wybrane z listy portów); jeśli dysk się nie pojawi, naciśnij dwa razy RESET. Potem wskaż dysk. Przez Bluetooth bootloader można też wgrać urządzeniu wybranemu bez połączenia (**Aktualizuj bootloader**).
+
+Na ekranie jest jeden przycisk **Aktualizuj bootloader**; ręczny wybór modelu i wersji otwiera się z jego okna (przez Bluetooth od razu). **Wyczyść** jest wyszarzone, gdy nie da się go użyć.
 
 Przez Bluetooth przycisk **Aktualizuj bootloader** sam przełącza urządzenie w tryb aktualizacji (wszystkie wersje).
 
