@@ -20,6 +20,11 @@ Kasuje wszystko, co Meshtastic przechowuje: ustawienia, klucze szyfrowania, paro
 Słowa: factory erase, wymazanie, reset fabryczny, meshtastic_factory_erase.uf2, SoftDevice, S140, kasowanie, nRF52
 Źródło: https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/nrf52-erase/ (sprawdzono 2026-10)
 
+### Jak wyczyścić nRF52 przez Bluetooth w aplikacji MT_SW?
+Na ekranie aktualizacji oprogramowania wybierz „Wyczyść” (działa na Androidzie, komputerze i iPhonie/iPadzie, bez internetu). Aplikacja wysyła mały program, który usuwa ustawienia, kanały, klucze, listę węzłów i parowania w nRF52840, po czym wgrywa oprogramowanie albo („Tylko wyczyść”) zostawia urządzenie w trybie aktualizacji bez oprogramowania. Pyta dwa razy i trzeba zaznaczyć pole. Bootloader i SoftDevice nie są ruszane, zewnętrzna pamięć nie jest czyszczona. Potem usuń stare parowanie w telefonie. Przycisk jest wyszarzony, gdy aplikacja nie zna modelu urządzenia.
+Słowa: wyczyść, czyszczenie, factory erase, Bluetooth, OTA, nRF52, kasowanie bez kabla, iPhone
+Źródło: dokumentacja MT_SW (docs/pl/user/firmware.md)
+
 ### Jak zaktualizować lub odzyskać bootloader nRF52?
 Wersję sprawdzisz w INFO_UF2.TXT. Metody: (1) aplikacja Meshtastic na Androidzie przez USB: Advanced → Firmware Update → Upgrade bootloader, wskaż dysk dwa razy (bootloader, potem firmware); nie jest dostępna na iOS. (2) plik UF2 przeciągnięty w trybie bootloadera, potem wgraj firmware. (3) adafruit-nrfutil (pip install adafruit-nrfutil, weryfikuj SHA256, polecenie z --singlebank --touch 1200 ... dfu serial); ta metoda nie sprawdza, czy pakiet pasuje do płytki, więc zły pakiet może zablokować urządzenie. (4) debugger SWD (DAPLink, J-Link), gdy inne zawiodą. Po metodzie 3 na OTAFIX 2.0+ urządzenie może nie pokazywać dysku ani portu i czekać na aktualizację Bluetooth OTA: to nie błąd.
 Słowa: bootloader, aktualizacja bootloadera, adafruit-nrfutil, SWD, J-Link, DAPLink, brick, odzyskiwanie, OTAFIX, cegła

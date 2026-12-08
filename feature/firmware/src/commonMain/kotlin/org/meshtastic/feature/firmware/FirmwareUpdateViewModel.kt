@@ -1077,10 +1077,16 @@ class FirmwareUpdateViewModel(
      * Gets the firmware before anything is erased: the release chosen on the screen, or [ownFile] when the user brings
      * their own.
      */
+    @Suppress("LongMethod", "ReturnCount", "CyclomaticComplexMethod")
     fun prepareNrfToolFirmware(ownFile: CommonUri? = null) {
         val ready = state.value as? FirmwareUpdateState.Ready ?: return
         if (nrfDriveToolState.value == NrfDriveToolState.Working) return
         resetNrfDriveTool()
+        val overBluetooth = ready.updateMethod is FirmwareUpdateMethod.Ble
+        if (overBluetooth && ownFile == null) {
+            startBleErase(withFirmware = true)
+            return
+        }
         nrfDriveToolState.value = NrfDriveToolState.Working
         viewModelScope.launch {
             val artifact =
@@ -1089,7 +1095,8 @@ class FirmwareUpdateViewModel(
                         ready.release?.let { firmwareRetriever.retrieveUsbFirmware(it, ready.deviceHardware) {} }
                     } else {
                         fileHandler.getDisplayName(ownFile)?.let { name ->
-                            val checked = ready.copy(updateMethod = FirmwareUpdateMethod.Usb)
+                            val checked =
+                                if (overBluetooth) ready else ready.copy(updateMethod = FirmwareUpdateMethod.Usb)
                             val resolved = resolveLocalFirmwareFile(ownFile, name, checked)
                             (resolved as? LocalFirmwareResolution.Resolved)?.let {
                                 it.temporaryArtifact ?: FirmwareArtifact(it.uri, it.fileName)
@@ -1100,6 +1107,10 @@ class FirmwareUpdateViewModel(
                     .onFailure { Logger.e(it) { "nRF drive tool: firmware not prepared" } }
                     .getOrNull()
             Logger.i { "nRF drive tool: firmware ready=${artifact != null}, ownFile=${ownFile != null}" }
+            if (overBluetooth && artifact != null) {
+                startBleErase(withFirmware = true, ownFile = artifact)
+                return@launch
+            }
             nrfToolFirmware = artifact
             nrfToolKey = nrfToolKeyOf(ready)
             if (artifact == null) {
@@ -1300,6 +1311,76 @@ class FirmwareUpdateViewModel(
         return asset
     }
 
+    /**
+     * Erases an nRF52 over Bluetooth, then installs the release on the screen or [ownFile]; without [withFirmware]
+     * the device is left waiting in its update mode.
+     */
+    @Suppress("LongMethod")
+    fun startBleErase(withFirmware: Boolean, ownFile: FirmwareArtifact? = null) {
+        val currentState = (state.value as? FirmwareUpdateState.Ready)?.takeUnless { it.blePairingNeedsPin }
+        val localRelease = FirmwareRelease(id = LOCAL_RELEASE_ID, zipUrl = "", releaseNotes = "")
+        val release =
+            if (ownFile != null || !withFirmware) currentState?.release ?: localRelease else currentState?.release
+        if (currentState == null || release == null) {
+            Logger.w { "Erase over Bluetooth: no device or no release, nothing done" }
+            cleanupPendingLocalFirmwareArtifact(ownFile)
+            nrfDriveToolState.value = NrfDriveToolState.Failed
+            return
+        }
+        Logger.i { "Erase over Bluetooth: starting, firmware=$withFirmware, ownFile=${ownFile != null}" }
+        nrfDriveToolState.value = NrfDriveToolState.Idle
+        pendingFactoryResetAfterUpdate = false
+        bootloaderFault.value = null
+        val channel = if (ownFile != null) FirmwareReleaseType.LOCAL else selectedReleaseType.value
+        val releaseId = if (ownFile != null) LOCAL_RELEASE_ID else release.id
+        trackUpdateStart(currentState, releaseId, wipeDevice = true)
+        beginFlashAttempt(currentState, FlashMethod.NrfDfu, releaseId, channel, cleanInstall = true)
+        ownFileUpdate = if (ownFile != null) currentState else null
+        originalDeviceAddress = radioPrefs.devAddr.value
+        expectedFirmwareVersion = null
+        viewModelScope.launch {
+            if (!checkBatteryLevel()) {
+                cleanupPendingLocalFirmwareArtifact(ownFile)
+                return@launch
+            }
+            if (!standaloneUpdate) deviceBackup.beforeUpdate(mayRestore = false)
+            launchUpdateJob(
+                mapError = currentState::withBootloaderAdvice,
+                onSuccess = { finishBleErase(currentState, withFirmware) },
+            ) {
+                tempFirmwareFile = ownFile
+                if (!standaloneUpdate) runPersistedRecord = maybeRecordRecovery(currentState, channel)
+                val artifact =
+                    firmwareUpdateManager.eraseOverBle(
+                        release = release,
+                        hardware = currentState.deviceHardware,
+                        address = currentState.address,
+                        withFirmware = withFirmware,
+                        updateState = { state.value = it },
+                        firmwareUri = ownFile?.uri,
+                    )
+                artifact?.takeIf { it.isTemporary } ?: ownFile
+            }
+        }
+    }
+
+    /** An erased device has a new pairing and no region, so there is no version to wait for. */
+    private suspend fun finishBleErase(before: FirmwareUpdateState.Ready, withFirmware: Boolean) {
+        Logger.i { "Erase over Bluetooth: done, firmware=$withFirmware" }
+        tempFirmwareFile = cleanupTemporaryFiles(fileHandler, tempFirmwareFile)
+        if (!withFirmware) {
+            // The recovery record stays: the device has no firmware until one is installed.
+            state.value = before
+            nrfDriveToolState.value = NrfDriveToolState.ErasedOnly
+            return
+        }
+        if (!standaloneUpdate) {
+            if (runPersistedRecord) retireRecoveryRecord()
+            originalDeviceAddress?.let { radioController.setDeviceAddress(it) }
+        }
+        state.value = FirmwareUpdateState.Success(deviceWasWiped = true, verified = true)
+    }
+
     /** Upgrades the bootloader over BLE with the Ready state's offer, then puts back the offer's release. */
     fun startBleBootloaderUpgrade() {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
@@ -1362,6 +1443,8 @@ class FirmwareUpdateViewModel(
     private fun launchUpdateJob(
         mapError: (FirmwareUpdateState.Error) -> FirmwareUpdateState.Error = { it },
         strandedBefore: Boolean = false,
+        // Takes the place of the usual verification of a flashed device.
+        onSuccess: (suspend () -> Unit)? = null,
         runUpdate: suspend () -> FirmwareArtifact?,
     ) {
         val endFailed: suspend (FirmwareUpdateState.Error) -> Unit = { endFailedUpdate(mapError(it), strandedBefore) }
@@ -1381,7 +1464,11 @@ class FirmwareUpdateViewModel(
                 tempFirmwareFile = runUpdate()
                 when (val finalState = state.value) {
                     is FirmwareUpdateState.Success ->
-                        verifyUpdateResult(originalDeviceAddress, finalState.wasLowSpeedTransfer)
+                        if (onSuccess != null) {
+                            onSuccess()
+                        } else {
+                            verifyUpdateResult(originalDeviceAddress, finalState.wasLowSpeedTransfer)
+                        }
 
                     // The USB path pauses for the user to pick a save location; saveDfuFile() resumes it.
                     is FirmwareUpdateState.AwaitingFileSave -> Unit

@@ -62,6 +62,19 @@ interface FirmwareUpdateManager {
     ): FirmwareArtifact?
 
     /**
+     * Wipe an nRF52840's settings, channels, keys and node list over BLE, then install [release] or the user's own
+     * [firmwareUri]; with [withFirmware] false the device is left in its update mode without firmware.
+     */
+    suspend fun eraseOverBle(
+        release: FirmwareRelease,
+        hardware: DeviceHardware,
+        address: String,
+        withFirmware: Boolean,
+        updateState: (FirmwareUpdateState) -> Unit,
+        firmwareUri: CommonUri? = null,
+    ): FirmwareArtifact?
+
+    /**
      * Upgrade an nRF52 node's SoftDevice and bootloader over BLE with [bootloader], then reinstall [release], or the
      * user's own [firmwareUri], because the upgrade erases the firmware.
      */

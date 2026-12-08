@@ -64,6 +64,7 @@ data class FirmwareUpdateActions(
     val onPrepareNrfFirmware: (Boolean, Boolean) -> Unit = { _, _ -> },
     val onWriteNrfFirmware: () -> Unit = {},
     val onStartNrfTool: (Boolean) -> Unit = {},
+    val onBleEraseOnly: () -> Unit = {},
     val onCancelNrfTool: () -> Unit = {},
     val showNrfDriveTools: Boolean = false,
     val nrfDriveTool: NrfDriveToolState = NrfDriveToolState.Idle,

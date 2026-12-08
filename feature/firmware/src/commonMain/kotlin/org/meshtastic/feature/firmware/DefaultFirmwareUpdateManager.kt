@@ -25,15 +25,18 @@ import org.meshtastic.core.common.state.RadioOperationLock
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
+import org.meshtastic.core.model.SoftDeviceVariant
 import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.isBle
 import org.meshtastic.core.repository.isSerial
 import org.meshtastic.core.repository.isTcp
+import org.meshtastic.core.resources.Res
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbOptions
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
 import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
 import org.meshtastic.feature.firmware.ota.UpdateEvent
 import org.meshtastic.feature.firmware.ota.dfu.DfuJob
+import org.meshtastic.feature.firmware.ota.dfu.DfuZipPackage
 import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
 
 /** Which update path a connection and device architecture take. */
@@ -173,6 +176,48 @@ class DefaultFirmwareUpdateManager(
         // connection-type dispatch in route(), which would fail with no live connection. The handler derives
         // MAC+1 from address and its buttonless trigger already no-ops when the device is already in DFU mode.
         nordicDfu(release, hardware, address, updateState, firmwareUri = firmwareUri)
+    }
+
+    override suspend fun eraseOverBle(
+        release: FirmwareRelease,
+        hardware: DeviceHardware,
+        address: String,
+        withFirmware: Boolean,
+        updateState: (FirmwareUpdateState) -> Unit,
+        firmwareUri: CommonUri?,
+    ): FirmwareArtifact? = radioOperationLock.withOperation(RadioOperation.FirmwareUpdate) {
+        val picked = standaloneDfuAddress(address)
+        check((picked != null || radioPrefs.isBle()) && hardware.isNrf52Arc) { "BLE erase needs an nRF52 node on BLE" }
+        val softDevice = checkNotNull(hardware.softDeviceVariant) { "BLE erase needs a known SoftDevice" }
+        // The firmware is in hand before anything on the device is touched.
+        val obtained =
+            if (withFirmware) imageObtainer.nordicDfu(release, hardware, firmwareUri, updateState) else null
+        if (obtained != null && obtained.image == null) return@withOperation obtained.artifact
+        val eraser = nrfEraserPackage(softDevice)
+        val job = DfuJob.Erase(eraser, softDevice.wireValue, obtained?.image)
+        val onEvent = UpdateStateMapper(updateState)::onEvent
+        if (picked == null) {
+            secureDfuHandler.update(job, address, onEvent = onEvent)
+        } else {
+            val inUpdateMode = standaloneInUpdateMode(address)
+            Logger.i { "Erase: device with no app connection, inUpdateMode=$inUpdateMode" }
+            val target = if (inUpdateMode) applicationAddressOf(picked) else picked
+            secureDfuHandler.update(job, target, inUpdateMode, releaseAppLink = false, onEvent = onEvent)
+        }
+        obtained?.artifact
+    }
+
+    /** The eraser carried by the app (source: tools/nrf-eraser), so erasing needs no internet. */
+    private suspend fun nrfEraserPackage(softDevice: SoftDeviceVariant): DfuZipPackage {
+        val name =
+            when (softDevice) {
+                SoftDeviceVariant.S140_6_1_1 -> "s140_v6"
+                SoftDeviceVariant.S140_7_3_0 -> "s140_v7"
+            }
+        return DfuZipPackage(
+            initPacket = Res.readBytes("files/nrf_eraser/$name.dat"),
+            firmware = Res.readBytes("files/nrf_eraser/$name.bin"),
+        )
     }
 
     override suspend fun upgradeBootloaderOverBle(

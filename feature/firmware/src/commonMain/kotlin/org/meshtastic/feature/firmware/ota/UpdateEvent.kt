@@ -77,6 +77,12 @@ internal enum class UploadImage {
 
     /** The application again, which staging the new bootloader erased. */
     ApplicationAfterBootloader,
+
+    /** The small program that wipes the device's data. */
+    Eraser,
+
+    /** The application, after the data was wiped. */
+    ApplicationAfterErase,
 }
 
 internal sealed interface UpdateFailure {

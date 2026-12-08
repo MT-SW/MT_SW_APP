@@ -45,6 +45,8 @@ import org.meshtastic.core.resources.firmware_update_starting_dfu
 import org.meshtastic.core.resources.firmware_update_starting_ota
 import org.meshtastic.core.resources.firmware_update_uploading
 import org.meshtastic.core.resources.firmware_update_uploading_after_bootloader
+import org.meshtastic.core.resources.firmware_update_uploading_after_erase
+import org.meshtastic.core.resources.firmware_update_uploading_eraser
 import org.meshtastic.core.resources.firmware_update_validating
 import org.meshtastic.core.resources.firmware_update_waiting_reboot
 import org.meshtastic.feature.firmware.ota.ThroughputTracker
@@ -139,6 +141,8 @@ private fun UploadImage.message(): UiText = when (this) {
     UploadImage.Application -> UiText.Resource(Res.string.firmware_update_uploading)
     UploadImage.Bootloader -> UiText.Resource(Res.string.firmware_update_bootloader_uploading)
     UploadImage.ApplicationAfterBootloader -> UiText.Resource(Res.string.firmware_update_uploading_after_bootloader)
+    UploadImage.Eraser -> UiText.Resource(Res.string.firmware_update_uploading_eraser)
+    UploadImage.ApplicationAfterErase -> UiText.Resource(Res.string.firmware_update_uploading_after_erase)
 }
 
 internal fun UpdateEvent.Failed.toErrorState(): FirmwareUpdateState.Error {

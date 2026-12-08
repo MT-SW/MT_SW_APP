@@ -676,7 +676,7 @@ class SecureDfuHandler(
                 // The radio may have missed the trigger or come up late: send it again and look again.
                 var round = 1
                 while (
-                    job is DfuJob.Application &&
+                    job !is DfuJob.BootloaderUpgrade &&
                     !alreadyInUpdateMode &&
                     detection == BootloaderDetection.Unknown &&
                     round < DETECT_ROUNDS
@@ -698,7 +698,8 @@ class SecureDfuHandler(
                     delay(sessionTimings.rebootWait)
                     detection = detectBootloaderProtocol(target, onEvent)
                 }
-                if (job is DfuJob.Application && detection == BootloaderDetection.Unknown && tuning.waitForDevice) {
+                val mayWait = job !is DfuJob.BootloaderUpgrade && tuning.waitForDevice
+                if (mayWait && detection == BootloaderDetection.Unknown) {
                     detection = waitForBootloader(target, onEvent)
                     // The wait must not eat the time allowed before START.
                     preStart = PreStartBudget(sessionTimings.preStartBudget)
@@ -707,13 +708,14 @@ class SecureDfuHandler(
                 when (job) {
                     is DfuJob.Application -> runApplication(detection, job.pkg, target, preStart, run, onEvent)
                     is DfuJob.BootloaderUpgrade -> runBootloaderUpgrade(detection, job, target, preStart, run, onEvent)
+                    is DfuJob.Erase -> runErase(detection, job, target, preStart, run, onEvent)
                 }
             }
         } catch (e: CancellationException) {
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             Logger.e(e) { if (job is DfuJob.BootloaderUpgrade) "Bootloader DFU: failed" else "DFU: update failed" }
-            val notInUpdateMode = job is DfuJob.Application && run.neverInUpdateMode
+            val notInUpdateMode = job !is DfuJob.BootloaderUpgrade && run.neverInUpdateMode
             onEvent(e.toFailedEvent(writeStarted = run.writeStarted).copy(notInUpdateMode = notInUpdateMode))
         } finally {
             // Before a session connects there is no cleanup to send the RESET, so a cancel would leave the device
@@ -862,6 +864,75 @@ class SecureDfuHandler(
         } else {
             onEvent(UpdateEvent.Failed(failure, writeStarted = true, firmwareReinstalled = true))
         }
+    }
+
+    /**
+     * Sends the eraser, waits for the device to come back in its update mode and then sends the application, if the
+     * job has one. Without one the device stays in the update mode with no firmware.
+     */
+    @Suppress("LongParameterList", "ThrowsCount")
+    private suspend fun runErase(
+        detection: BootloaderDetection,
+        job: DfuJob.Erase,
+        target: String,
+        preStart: PreStartBudget,
+        run: DfuRun,
+        onEvent: (UpdateEvent) -> Unit,
+    ) {
+        if (detection == BootloaderDetection.SecureObserved) {
+            if (!resetStaleBootloader(DfuProtocolKind.SECURE, target, preStart)) {
+                throw DfuException.TransferFailed(
+                    "Bootloader speaks Secure DFU and could not be reset back to its application",
+                )
+            }
+            throw DfuException.BootloaderNotLegacy()
+        }
+        Logger.i { "Erase: sending the eraser for S140 ${job.softDevice}, firmware follows=${job.application != null}" }
+        val budget = DfuAttemptBudget(sessionTimings.legacySessionAttempts, sessionTimings.legacySessionAttempts)
+        runDfuUploadWithRetry(
+            protocol = DfuProtocolKind.LEGACY,
+            target = target,
+            pkg = job.eraser,
+            budget = budget,
+            preStart = preStart,
+            run = run,
+            onEvent = onEvent,
+            session =
+            UploadSessionOptions(
+                // The bootloader refuses an image for another SoftDevice by itself; this only says why in the log.
+                beforeUpload = { transport ->
+                    val reported = readIdentity(transport).softDevice
+                    Logger.i { "Erase: bootloader SoftDevice $reported, eraser needs ${job.softDevice}" }
+                    if (reported != null && reported != job.softDevice) {
+                        throw DfuException.TransferFailed("SoftDevice $reported does not match the eraser")
+                    }
+                },
+                reportSuccess = false,
+                image = UploadImage.Eraser,
+            ),
+        )
+            .throwOnFailure()
+
+        onEvent(UpdateEvent.Erasing)
+        if (!awaitBootloaderAfterSwap(target)) throw DfuException.TransferFailed("No update mode after the erase")
+        Logger.i { "Erase: the device is back in its update mode" }
+
+        val application = job.application
+        if (application == null) {
+            onEvent(UpdateEvent.Completed(lowSpeed = false))
+            return
+        }
+        runDfuUploadWithRetry(
+            protocol = DfuProtocolKind.LEGACY,
+            target = target,
+            pkg = application,
+            budget = budget,
+            preStart = PreStartBudget(sessionTimings.preStartBudget),
+            run = run,
+            onEvent = onEvent,
+            session = UploadSessionOptions(image = UploadImage.ApplicationAfterErase),
+        )
+            .throwOnFailure()
     }
 
     /**

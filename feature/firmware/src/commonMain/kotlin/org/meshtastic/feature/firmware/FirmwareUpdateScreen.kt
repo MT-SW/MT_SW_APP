@@ -442,6 +442,7 @@ fun FirmwareUpdateScreen(
             },
             onWriteNrfFirmware = { nrfFirmwarePicker() },
             onStartNrfTool = viewModel::startNrfDriveTool,
+            onBleEraseOnly = { viewModel.startBleErase(withFirmware = false) },
             onCancelNrfTool = viewModel::resetNrfDriveTool,
         )
 
@@ -946,7 +947,14 @@ private fun ReadyState(
             actions = actions,
             ownFile = selectedReleaseType == FirmwareReleaseType.LOCAL || state.release == null,
             showBootloader = !bootloaderOffered && actions.showNrfDriveTools && !overBluetooth,
-            canErase = actions.showNrfDriveTools && !overBluetooth,
+            // Over Bluetooth the app has to know the SoftDevice, to send the eraser built for it.
+            canErase =
+            if (overBluetooth) {
+                device.isNrf52Arc && device.softDeviceVariant != null && !state.blePairingNeedsPin
+            } else {
+                actions.showNrfDriveTools
+            },
+            overBluetooth = overBluetooth,
         )
         Spacer(Modifier.height(16.dp))
     }

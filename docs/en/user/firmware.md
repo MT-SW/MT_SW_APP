@@ -170,6 +170,8 @@ When saving you choose the **model and version**. When a newer one comes out, th
 
 **nRF by cable** (Android and desktop): with an nRF52 device, connected or picked from the list, the update screen offers **Update bootloader** and **Erase** (erase only, or erase and install the firmware). The app restarts the device into update mode by itself (connected, or picked from the port list); if no drive appears press RESET twice. Then pick the drive. Over Bluetooth a bootloader can also be installed on a device picked without a connection (**Update bootloader**).
 
+**nRF52 erase over Bluetooth (all versions).** The **Erase** button works over Bluetooth too, also on iPhone/iPad and without internet: the app sends its own small program, which wipes settings, channels, keys, the node list and pairings on an nRF52840, then installs the firmware or leaves the device in update mode. The bootloader is not touched; external memory is not erased. Before any erase (by cable too) the app asks a second time and you have to tick a box. Not tried on a device.
+
 Update: a device restarting during a drive write is no longer reported as a failure; a hint to unplug USB during a bootloader update. Air quality: VOC and NOx indices.
 
 Up to 5 official firmware releases can be saved for the field under the gear on the update screen; by cable the app offers to install the firmware after the bootloader.
