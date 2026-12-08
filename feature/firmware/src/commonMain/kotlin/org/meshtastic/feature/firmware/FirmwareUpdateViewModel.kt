@@ -530,6 +530,11 @@ class FirmwareUpdateViewModel(
                         val bootloader = bootloaderStatus(bootloaderVersion, maintenanceUf2Manifest)
 
                         val dismissed = bootloaderWarningDataSource.isDismissed(address)
+                        Logger.i {
+                            "Firmware update: bootloader notice, needed for this board=" +
+                                "${deviceHardware.requiresBootloaderUpgradeForOta == true}, hidden by the user=" +
+                                "$dismissed, bluetooth=${radioPrefs.isBle()}"
+                        }
                         val firmwareUpdateMethod =
                             when {
                                 radioPrefs.isSerial() -> {
