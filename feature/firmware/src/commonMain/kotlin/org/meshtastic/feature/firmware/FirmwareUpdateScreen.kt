@@ -901,7 +901,7 @@ private fun ReadyState(
             !state.blePairingNeedsPin &&
             (state.updateMethod is FirmwareUpdateMethod.Ble || state.updateMethod is FirmwareUpdateMethod.Usb)
     if (manualPossible) {
-        ManualBootloaderCard(actions)
+        ManualBootloaderCard(actions, overBluetooth = state.updateMethod is FirmwareUpdateMethod.Ble)
         Spacer(Modifier.height(16.dp))
     }
 
@@ -921,6 +921,7 @@ private fun ReadyState(
         NrfDriveOptions(
             actions = actions,
             ownFile = selectedReleaseType == FirmwareReleaseType.LOCAL || state.release == null,
+            overBluetooth = state.updateMethod is FirmwareUpdateMethod.Ble,
         )
         Spacer(Modifier.height(16.dp))
     }

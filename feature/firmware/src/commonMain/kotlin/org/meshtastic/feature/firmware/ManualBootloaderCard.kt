@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
@@ -42,6 +41,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.firmware_bootloader_manual
 import org.meshtastic.core.resources.firmware_bootloader_manual_info
+import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_bootloader_manual_once
 import org.meshtastic.core.resources.firmware_bootloader_manual_pick_file
 import org.meshtastic.core.resources.firmware_bootloader_manual_replace
@@ -49,7 +49,6 @@ import org.meshtastic.core.resources.firmware_bootloader_manual_save
 import org.meshtastic.core.resources.firmware_bootloader_risk
 import org.meshtastic.core.resources.firmware_bootloader_risk_accept
 import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -60,28 +59,25 @@ import org.meshtastic.core.ui.icon.Wrench
 
 /** A bootloader picked by hand, for a home-made board or one without a known model. */
 @Composable
-internal fun ManualBootloaderCard(actions: FirmwareUpdateActions) {
+internal fun ManualBootloaderCard(actions: FirmwareUpdateActions, overBluetooth: Boolean) {
     var open by rememberSaveable { mutableStateOf(false) }
     if (open) ManualBootloaderDialog(actions) { open = false }
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(
-                onClick = {
-                    actions.onLoadSavedBootloaders()
-                    open = true
-                },
-                modifier = Modifier.weight(1f),
-            ) {
-                Icon(MeshtasticIcons.Wrench, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(Res.string.firmware_bootloader_manual))
-            }
-            InfoButton(
-                Res.string.firmware_bootloader_manual,
-                Res.string.firmware_bootloader_manual_info,
-                tint = Color(HINT_INFO_YELLOW),
-            )
+    // Over Bluetooth this is the bootloader update; by cable there is a separate button for the latest one.
+    val label =
+        if (overBluetooth) Res.string.firmware_nrf_tools_bootloader else Res.string.firmware_bootloader_manual
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        OutlinedButton(
+            onClick = {
+                actions.onLoadSavedBootloaders()
+                open = true
+            },
+            modifier = Modifier.weight(1f),
+        ) {
+            Icon(MeshtasticIcons.Wrench, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(label))
         }
+        InfoButton(label, Res.string.firmware_bootloader_manual_info, tint = Color(HINT_INFO_YELLOW))
     }
 }
 

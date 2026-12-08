@@ -44,6 +44,7 @@ import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_nrf_tools_done
 import org.meshtastic.core.resources.firmware_nrf_tools_erase
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_and_install
+import org.meshtastic.core.resources.firmware_nrf_tools_erase_cable
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_only
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_warning
 import org.meshtastic.core.resources.firmware_nrf_tools_failed
@@ -79,7 +80,7 @@ private enum class NrfAsk {
 
 /** Extra options of an nRF52 update: the bootloader alone, or an erase, alone or followed by the firmware. */
 @Composable
-internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean) {
+internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean, overBluetooth: Boolean) {
     var asking by rememberSaveable { mutableStateOf<NrfAsk?>(null) }
     asking?.let { ask ->
         val erase = ask != NrfAsk.Bootloader
@@ -131,26 +132,41 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean) {
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val tool = actions.nrfDriveTool
         val working = tool == NrfDriveToolState.Working
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // Over Bluetooth the bootloader has its own button, which works without a cable.
+        if (!overBluetooth) {
             OutlinedButton(
                 onClick = { asking = NrfAsk.Bootloader },
                 enabled = !working,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(MeshtasticIcons.Usb, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.firmware_nrf_tools_bootloader))
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedButton(
+                onClick = { asking = NrfAsk.Erase },
+                enabled = !working,
+                modifier = Modifier.weight(1f),
+            ) {
+                Icon(MeshtasticIcons.Delete, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(
+                        if (overBluetooth) {
+                            Res.string.firmware_nrf_tools_erase_cable
+                        } else {
+                            Res.string.firmware_nrf_tools_erase
+                        },
+                    ),
+                )
             }
             InfoButton(
                 Res.string.firmware_nrf_tools,
                 Res.string.firmware_nrf_tools_info,
                 tint = Color(HINT_INFO_YELLOW),
             )
-        }
-        OutlinedButton(onClick = { asking = NrfAsk.Erase }, enabled = !working, modifier = Modifier.fillMaxWidth()) {
-            Icon(MeshtasticIcons.Delete, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(Res.string.firmware_nrf_tools_erase))
         }
         when (tool) {
             NrfDriveToolState.Idle -> Unit

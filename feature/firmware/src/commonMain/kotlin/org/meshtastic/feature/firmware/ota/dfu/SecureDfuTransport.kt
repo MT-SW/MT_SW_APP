@@ -127,7 +127,12 @@ class SecureDfuTransport(
         // If it isn't exposed, fall back to the Legacy DFU service (1530) used by Meshtastic builds that rely on
         // Adafruit's stock BLEDfu helper. Both ultimately reboot the device into the same bootloader.
         try {
-            triggerSecureButtonless()
+            try {
+                triggerSecureButtonless(SecureDfuUuids.BUTTONLESS_NO_BONDS)
+            } catch (e: NoSuchElementException) {
+                Logger.i(e) { "DFU: no unbonded buttonless characteristic, trying the bonded one" }
+                triggerSecureButtonless(SecureDfuUuids.BUTTONLESS_BONDED)
+            }
         } catch (e: NoSuchElementException) {
             Logger.i(e) { "DFU: Secure DFU service (FE59) not present — falling back to legacy DFU service (1530)" }
             triggerLegacyButtonless()
@@ -139,10 +144,10 @@ class SecureDfuTransport(
     }
 
     /** Nordic Secure DFU buttonless trigger — INDICATE + write 0x01, then wait for `0x20-01-STATUS` response. */
-    private suspend fun triggerSecureButtonless() {
+    private suspend fun triggerSecureButtonless(characteristic: Uuid) {
         triggerButtonless(
             serviceUuid = SecureDfuUuids.SERVICE,
-            characteristicUuid = SecureDfuUuids.BUTTONLESS_NO_BONDS,
+            characteristicUuid = characteristic,
             payload = byteArrayOf(BUTTONLESS_ENTER_BOOTLOADER),
             profileTimeout = secureTimings.triggerTimeout,
             logLabel = "secure",
