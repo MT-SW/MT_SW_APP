@@ -179,9 +179,13 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
     /** The last downloaded bootloader package, copied out for use when it is exactly the one with [sha256]. */
     private suspend fun keptBootloader(keptName: String, fileName: String, sha256: String): FirmwareArtifact? =
         safeCatching {
-            val uri = fileHandler.keptFile(keptName) ?: return@safeCatching null
-            val digest = sha256Of(fileHandler.readBytes(FirmwareArtifact(uri)))
-            if (!digest.equals(sha256, ignoreCase = true)) {
+            // A package saved by hand for this board comes first, then the last downloaded one.
+            val uri =
+                listOfNotNull(fileHandler.keptFile(savedBootloaderFile(fileName)), fileHandler.keptFile(keptName))
+                    .firstOrNull {
+                        sha256Of(fileHandler.readBytes(FirmwareArtifact(it))).equals(sha256, ignoreCase = true)
+                    }
+            if (uri == null) {
                 Logger.i { "Bootloader copy: another package is kept, downloading $fileName" }
                 return@safeCatching null
             }

@@ -93,6 +93,7 @@ import org.meshtastic.core.resources.firmware_dfu_start_delay
 import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.firmware_dfu_use_nordic
 import org.meshtastic.core.resources.firmware_dfu_wait
+import org.meshtastic.core.resources.firmware_saved_bootloaders
 import org.meshtastic.core.resources.firmware_esp_tools_auto_backup
 import org.meshtastic.core.resources.firmware_esp_tools_backup
 import org.meshtastic.core.resources.firmware_esp_tools_monitor
@@ -353,6 +354,7 @@ object SettingsSearchCatalog {
             Res.string.device_backup_restore_auto to FirmwareRoute.FirmwareUpdate,
             Res.string.device_backup_restore to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_maintenance_upgrade_bootloader_action to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_saved_bootloaders to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_attempts to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_receipt to FirmwareRoute.FirmwareUpdate,

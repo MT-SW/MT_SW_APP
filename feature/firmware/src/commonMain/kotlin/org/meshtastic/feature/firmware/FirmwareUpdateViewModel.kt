@@ -58,6 +58,7 @@ import org.meshtastic.core.datastore.model.PendingFirmwareRecovery
 import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
+import org.meshtastic.core.model.MaintenanceUf2Manifest
 import org.meshtastic.core.model.FirmwareReleaseType
 import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.MyNodeInfo
@@ -915,6 +916,47 @@ class FirmwareUpdateViewModel(
 
     private var bootloaderPick: BootloaderPick = BootloaderPick.Latest
     private var bootloaderReleases: List<BootloaderRelease> = emptyList()
+
+    private val savedStore = SavedBootloaderStore(fileHandler)
+
+    val savedBootloaders: StateFlow<SavedBootloadersState>
+        field: MutableStateFlow<SavedBootloadersState> = MutableStateFlow(SavedBootloadersState())
+
+    fun loadSavedBootloaders() = changeSavedBootloaders {}
+
+    /** Downloads the latest bootloader for [target], into a free place or instead of [replacing]. */
+    fun saveBootloader(target: String, replacing: String?) = changeSavedBootloaders { manifest ->
+        val name = savedBootloaders.value.models.firstOrNull { it.first == target }?.second ?: target
+        savedStore.save(manifest, target, name, fetchBootloaderReleases(fileHandler), replacing)
+    }
+
+    fun removeSavedBootloader(target: String) = changeSavedBootloaders { savedStore.remove(target) }
+
+    /** Downloads the newer version for every saved model that has an older one. */
+    fun updateSavedBootloaders() = changeSavedBootloaders { manifest ->
+        val outdated = savedBootloaders.value.outdated
+        Logger.i { "Saved bootloaders: updating ${outdated.size} model(s)" }
+        val releases = fetchBootloaderReleases(fileHandler)
+        outdated.forEach { savedStore.save(manifest, it.target, it.name, releases) }
+    }
+
+    private fun changeSavedBootloaders(change: suspend (MaintenanceUf2Manifest) -> Unit) {
+        if (savedBootloaders.value.busy) return
+        savedBootloaders.value = savedBootloaders.value.copy(busy = true)
+        viewModelScope.launch {
+            safeCatching { maintenanceUf2Repository.reconcile() }
+                .onFailure { Logger.w(it) { "Saved bootloaders: could not refresh the manifest" } }
+            val manifest = maintenanceUf2Repository.getSnapshot()
+            safeCatching { change(manifest) }.onFailure { Logger.w(it) { "Saved bootloaders: change failed" } }
+            val catalogue = safeCatching { deviceHardwareRepository.listAll() }.getOrDefault(emptyList())
+            savedBootloaders.value =
+                SavedBootloadersState(
+                    saved = savedStore.load(),
+                    models = savedStore.models(manifest, catalogue),
+                    latest = manifest.otafixReleaseTag,
+                )
+        }
+    }
 
     /** Reads the list of bootloader releases for the choice dialog. A failure only goes to the log. */
     fun loadBootloaderVersions() {

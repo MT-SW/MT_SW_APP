@@ -112,6 +112,10 @@ class JvmFirmwareFileHandler(client: HttpClient) :
         if (file.isFile) CommonUri.parse(file.toURI().toString()) else null
     }
 
+    override suspend fun deleteKept(name: String): Unit = withContext(ioDispatcher) {
+        File(File(AppDataRoot.dir, "bootloader"), name).delete()
+    }
+
     override suspend fun storeBackup(name: String, bytes: ByteArray): String = withContext(ioDispatcher) {
         val folder = File(AppDataRoot.dir, "kopie")
         folder.mkdirs()

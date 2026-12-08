@@ -39,6 +39,12 @@ data class FirmwareUpdateActions(
     /** A release tag, or null for the latest bootloader. */
     val onChooseBootloaderVersion: (String?) -> Unit = {},
     val onPickBootloaderPackage: () -> Unit = {},
+    val savedBootloaders: SavedBootloadersState = SavedBootloadersState(),
+    val onLoadSavedBootloaders: () -> Unit = {},
+    /** A model to save and, when it takes another one's place, that one. */
+    val onSaveBootloader: (String, String?) -> Unit = { _, _ -> },
+    val onRemoveSavedBootloader: (String) -> Unit = {},
+    val onUpdateSavedBootloaders: () -> Unit = {},
     val onConfirmBootloaderUpgrade: () -> Unit,
     /** Leaves the bootloader as it is and moves on to reinstalling the firmware. */
     val onSkipBootloaderUpgrade: () -> Unit,

@@ -1004,7 +1004,7 @@
     <string name="firmware_update_success_wiped">Urządzenie zostało przywrócone do ustawień fabrycznych i wymaga ponownej konfiguracji (i sparowania).</string>
     <string name="firmware_update_taking_a_while">To może zająć minutę...</string>
     <string name="firmware_update_target">Cel: %1$s</string>
-    <string name="mt_sw_firmware_update_summary">Zastępuje web flasher i aplikację DFU: wgrywa oprogramowanie przez USB lub Bluetooth, także do urządzeń niepodłączonych do aplikacji, z kopią ustawień przed aktualizacją i narzędziami ESP32. Bootloader: najnowszy, starszy albo własny plik, przez Bluetooth i USB.</string>
+    <string name="mt_sw_firmware_update_summary">Zastępuje web flasher i aplikację DFU: wgrywa oprogramowanie przez USB lub Bluetooth, także do urządzeń niepodłączonych do aplikacji, z kopią ustawień przed aktualizacją i narzędziami ESP32. Bootloader: najnowszy, starszy albo własny plik, przez Bluetooth i USB. Do 5 modeli można zapisać na teren bez internetu.</string>
     <string name="firmware_update_title">Aktualizacja oprogramowania</string>
     <string name="firmware_update_transfer_percent">%1$d%</string>
     <string name="firmware_update_transfer_progress">%1$d% (%2$s/s, pozostało: %3$ds)</string>
@@ -5193,4 +5193,12 @@
     <string name="firmware_bootloader_then_firmware">Oprogramowanie po aktualizacji</string>
     <string name="firmware_bootloader_which">Który bootloader wgrać</string>
     <string name="firmware_bootloader_my_file">Mój plik oprogramowania</string>
+    <string name="firmware_saved_bootloaders">Zapisane bootloadery</string>
+    <string name="firmware_saved_bootloaders_add">Dodaj model (%1$d z %2$d)</string>
+    <string name="firmware_saved_bootloaders_empty">Nic jeszcze nie zapisano.</string>
+    <string name="firmware_saved_bootloaders_info">Zapisz bootloadery dla maksymalnie 5 modeli przed wyjściem tam, gdzie nie ma internetu. Jedna wersja na model. Przy aktualizacji bootloadera zapisana paczka jest używana sama. Gdy wyjdzie nowsza wersja, „Aktualizuj” pobierze ją dla zapisanych modeli. Weź ze sobą własny plik oprogramowania: aktualizacja bootloadera kasuje oprogramowanie. Pobieranie wymaga internetu. „Zamień” podmienia zapisany model na inny.</string>
+    <string name="firmware_saved_bootloaders_outdated">Nowsza wersja: %1$s</string>
+    <string name="firmware_saved_bootloaders_update">Aktualizuj</string>
+    <string name="firmware_saved_bootloaders_full">Brak wolnych miejsc. Użyj „Zamień”, aby podmienić.</string>
+    <string name="firmware_saved_bootloaders_replace">Zamień</string>
 </resources>

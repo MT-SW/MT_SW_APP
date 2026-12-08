@@ -164,6 +164,8 @@ After tapping the button you choose **which bootloader** to install:
 
 The last downloaded bootloader package stays in the app: the same one can be installed again without internet, and the version list from the last download stays available. The original firmware is still downloaded from the internet.
 
+On the update screen, **Saved bootloaders** keeps packages for up to 5 models (one version per model) for places without internet. A saved package is used automatically. When a newer version comes out, **Update** downloads it for the saved models, **Replace** swaps a model for another one and **Delete** frees a place. Bring your own firmware file.
+
 **Warning:** a wrong, damaged or older bootloader can permanently brick the device. Another version or an own file needs "I understand the risk". The app cannot check that your own file fits the board.
 
 The app also asks what to install after the bootloader: **your own OTA .zip file** or the original release. The original is installed only when you pick it, after a warning that other firmware (e.g. MT_SW_FIRMWARE) would lose some functions. When the device runs firmware newer than the official ones, only your own file is offered.

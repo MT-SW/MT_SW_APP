@@ -132,6 +132,8 @@ Po dotknięciu przycisku wybierasz **który bootloader** wgrać:
 
 Ostatnia pobrana paczka bootloadera zostaje w aplikacji: tę samą można wgrać ponownie bez internetu, a lista wersji z ostatniego pobrania też jest dostępna. Oryginalne oprogramowanie nadal pobiera się z internetu.
 
+Na ekranie aktualizacji, pod **Zapisane bootloadery**, można zapisać paczki dla maksymalnie 5 modeli (jedna wersja na model) przed wyjściem w teren bez internetu. Przy aktualizacji zapisana paczka jest używana sama. Gdy wyjdzie nowsza wersja, **Aktualizuj** pobiera ją dla zapisanych modeli, **Zamień** podmienia model na inny, a **Usuń** zwalnia miejsce. Oprogramowanie weź własne.
+
 **Uwaga:** zły, uszkodzony albo starszy bootloader może trwale unieruchomić urządzenie. Inna wersja i własny plik wymagają zaznaczenia „Rozumiem ryzyko”. Aplikacja nie sprawdzi, czy własny plik pasuje do płytki.
 
 Aplikacja pyta też, co wgrać po bootloaderze: **własny plik OTA .zip** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu, że przy innym oprogramowaniu (np. MT_SW_FIRMWARE) straci się część funkcji. Gdy urządzenie ma oprogramowanie nowsze od oficjalnych, zostaje tylko własny plik.

@@ -399,7 +399,16 @@ fun FirmwareUpdateScreen(
                 onSelectRelease = viewModel::selectStandaloneRelease,
             )
         }
-    val actions = baseActions.copy(bootloaderPicker = bootloaderPicker)
+    val savedBootloaders by viewModel.savedBootloaders.collectAsStateWithLifecycle()
+    val actions =
+        baseActions.copy(
+            bootloaderPicker = bootloaderPicker,
+            savedBootloaders = savedBootloaders,
+            onLoadSavedBootloaders = viewModel::loadSavedBootloaders,
+            onSaveBootloader = viewModel::saveBootloader,
+            onRemoveSavedBootloader = viewModel::removeSavedBootloader,
+            onUpdateSavedBootloaders = viewModel::updateSavedBootloaders,
+        )
 
     KeepScreenOn(shouldKeepFirmwareScreenOn(state))
 
@@ -644,6 +653,8 @@ private fun FirmwareUpdateContent(
         }
         if (state is FirmwareUpdateState.Ready || state is FirmwareUpdateState.ChoosePort) {
             FirmwareDownloadHint()
+            Spacer(Modifier.height(16.dp))
+            SavedBootloadersCard(actions)
             Spacer(Modifier.height(16.dp))
         }
         // Held here so an opened Details stays open as the run moves on, and into the failure that ends it.

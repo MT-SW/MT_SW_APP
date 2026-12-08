@@ -191,6 +191,10 @@ class IosFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
         if (fs.exists(path)) artifactFor(path).uri else null
     }
 
+    override suspend fun deleteKept(name: String): Unit = withContext(Dispatchers.Default) {
+        fs.delete(keptDir() / name, mustExist = false)
+    }
+
     override suspend fun importFromUri(uri: CommonUri): FirmwareArtifact? = withContext(Dispatchers.Default) {
         val url = NSURL.URLWithString(uri.toString()) ?: return@withContext null
         // A file picked by the user outside the app needs this permission while it is being read.

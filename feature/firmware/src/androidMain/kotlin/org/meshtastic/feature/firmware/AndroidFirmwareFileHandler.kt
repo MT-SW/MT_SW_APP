@@ -240,6 +240,10 @@ class AndroidFirmwareFileHandler(private val context: Context, client: HttpClien
         if (file.isFile) CommonUri.parse(file.toURI().toString()) else null
     }
 
+    override suspend fun deleteKept(name: String): Unit = withContext(ioDispatcher) {
+        File(File(context.filesDir, "MT_SW/bootloader"), name).delete()
+    }
+
     override suspend fun storeBackup(name: String, bytes: ByteArray): String = withContext(ioDispatcher) {
         val folder = File(context.getExternalFilesDir(null) ?: context.filesDir, "MT_SW/kopie")
         folder.mkdirs()

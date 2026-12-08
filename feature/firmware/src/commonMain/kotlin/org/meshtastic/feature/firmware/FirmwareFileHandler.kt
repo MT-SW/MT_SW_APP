@@ -127,6 +127,9 @@ interface FirmwareFileHandler {
     /** The copy kept as [name], or `null` when there is none. It is not temporary, so it is never cleaned up. */
     suspend fun keptFile(name: String): CommonUri? = null
 
+    /** Removes the copy kept as [name]. */
+    suspend fun deleteKept(name: String) = Unit
+
     // ── Zip / extraction ─────────────────────────────────────────────────
 
     /**
