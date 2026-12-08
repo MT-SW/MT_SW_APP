@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
@@ -43,12 +42,14 @@ import org.meshtastic.core.resources.firmware_nrf_tools
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_nrf_tools_done
 import org.meshtastic.core.resources.firmware_nrf_tools_erase
+import org.meshtastic.core.resources.firmware_nrf_tools_erase_and_install
+import org.meshtastic.core.resources.firmware_nrf_tools_erase_only
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_warning
 import org.meshtastic.core.resources.firmware_nrf_tools_failed
+import org.meshtastic.core.resources.firmware_nrf_tools_firmware_drive
 import org.meshtastic.core.resources.firmware_nrf_tools_info
 import org.meshtastic.core.resources.firmware_nrf_tools_pick_drive
 import org.meshtastic.core.resources.firmware_nrf_tools_steps
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -61,26 +62,45 @@ import org.meshtastic.core.ui.icon.Usb
 enum class NrfDriveToolState {
     Idle,
     Working,
+    PickEraseDrive,
+    PickFirmwareDrive,
     Done,
     Failed,
 }
 
-/** Bootloader alone, or memory erase alone, for an nRF52 on a cable, connected to the app or not. */
+private enum class NrfAsk {
+    Bootloader,
+    Erase,
+    EraseOnly,
+}
+
+/** Extra options of an nRF52 update: the bootloader alone, or an erase, alone or followed by the firmware. */
 @Composable
-internal fun NrfDriveToolsCard(actions: FirmwareUpdateActions) {
-    // null: closed; true: erase; false: bootloader.
-    var asking by rememberSaveable { mutableStateOf<Boolean?>(null) }
-    asking?.let { erase ->
+internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean) {
+    var asking by rememberSaveable { mutableStateOf<NrfAsk?>(null) }
+    asking?.let { ask ->
+        val erase = ask != NrfAsk.Bootloader
         MeshtasticDialog(
             onDismiss = { asking = null },
             title =
             stringResource(
                 if (erase) Res.string.firmware_nrf_tools_erase else Res.string.firmware_nrf_tools_bootloader,
             ),
-            confirmText = stringResource(Res.string.firmware_nrf_tools_pick_drive),
+            confirmText =
+            stringResource(
+                if (ask == NrfAsk.Erase) {
+                    Res.string.firmware_nrf_tools_erase_and_install
+                } else {
+                    Res.string.firmware_nrf_tools_pick_drive
+                },
+            ),
             onConfirm = {
                 asking = null
-                actions.onRunNrfDriveTool(erase)
+                if (ask == NrfAsk.Erase) {
+                    actions.onPrepareNrfFirmware(ownFile)
+                } else {
+                    actions.onRunNrfDriveTool(erase)
+                }
             },
             dismissText = stringResource(Res.string.cancel),
             text = {
@@ -88,49 +108,78 @@ internal fun NrfDriveToolsCard(actions: FirmwareUpdateActions) {
                     modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(stringResource(Res.string.firmware_nrf_tools_steps))
                     if (erase) {
                         Text(
                             stringResource(Res.string.firmware_nrf_tools_erase_warning),
                             color = MaterialTheme.colorScheme.error,
                         )
                     }
+                    Text(stringResource(Res.string.firmware_nrf_tools_steps))
+                    if (ask == NrfAsk.Erase) {
+                        OutlinedButton(onClick = { asking = NrfAsk.EraseOnly }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(Res.string.firmware_nrf_tools_erase_only))
+                        }
+                    }
                 }
             },
         )
     }
 
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(Res.string.firmware_nrf_tools),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                InfoButton(
-                    Res.string.firmware_nrf_tools,
-                    Res.string.firmware_nrf_tools_info,
-                    tint = Color(HINT_INFO_YELLOW),
-                )
-            }
-            val working = actions.nrfDriveTool == NrfDriveToolState.Working
-            OutlinedButton(onClick = { asking = false }, enabled = !working, modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val tool = actions.nrfDriveTool
+        val working = tool == NrfDriveToolState.Working
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedButton(
+                onClick = { asking = NrfAsk.Bootloader },
+                enabled = !working,
+                modifier = Modifier.weight(1f),
+            ) {
                 Icon(MeshtasticIcons.Usb, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.firmware_nrf_tools_bootloader))
             }
-            OutlinedButton(onClick = { asking = true }, enabled = !working, modifier = Modifier.fillMaxWidth()) {
-                Icon(MeshtasticIcons.Delete, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(Res.string.firmware_nrf_tools_erase))
+            InfoButton(
+                Res.string.firmware_nrf_tools,
+                Res.string.firmware_nrf_tools_info,
+                tint = Color(HINT_INFO_YELLOW),
+            )
+        }
+        OutlinedButton(onClick = { asking = NrfAsk.Erase }, enabled = !working, modifier = Modifier.fillMaxWidth()) {
+            Icon(MeshtasticIcons.Delete, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(Res.string.firmware_nrf_tools_erase))
+        }
+        when (tool) {
+            NrfDriveToolState.Idle -> Unit
+
+            NrfDriveToolState.Working -> ProgressSpinner()
+
+            NrfDriveToolState.PickEraseDrive,
+            NrfDriveToolState.PickFirmwareDrive,
+            -> {
+                val firmware = tool == NrfDriveToolState.PickFirmwareDrive
+                Text(
+                    stringResource(
+                        if (firmware) {
+                            Res.string.firmware_nrf_tools_firmware_drive
+                        } else {
+                            Res.string.firmware_nrf_tools_steps
+                        },
+                    ),
+                )
+                OutlinedButton(
+                    onClick = {
+                        if (firmware) actions.onWriteNrfFirmware() else actions.onRunNrfDriveTool(true)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(Res.string.firmware_nrf_tools_pick_drive))
+                }
             }
-            when (actions.nrfDriveTool) {
-                NrfDriveToolState.Idle -> Unit
-                NrfDriveToolState.Working -> ProgressSpinner()
-                NrfDriveToolState.Done -> Text(stringResource(Res.string.firmware_nrf_tools_done))
-                NrfDriveToolState.Failed -> Text(stringResource(Res.string.firmware_nrf_tools_failed))
-            }
+
+            NrfDriveToolState.Done -> Text(stringResource(Res.string.firmware_nrf_tools_done))
+
+            NrfDriveToolState.Failed -> Text(stringResource(Res.string.firmware_nrf_tools_failed))
         }
     }
 }

@@ -344,6 +344,7 @@ class FirmwareUpdateViewModel(
         // leaked lock would permanently suppress the radio transport's auto-reconnect for the rest of the app
         // session — see startUsbMaintenance/advancePastPass. A no-op if no sequence was in flight.
         releaseMaintenanceLease()
+        radioOperationLock.release(nrfToolLease)
         flashAttempt?.cancelled()
         firmwareUpdateStatusRepository.publishProgress(null)
         // viewModelScope is already cancelled when onCleared() runs, so launch cleanup on the
@@ -975,43 +976,118 @@ class FirmwareUpdateViewModel(
     val nrfDriveToolState: StateFlow<NrfDriveToolState>
         field: MutableStateFlow<NrfDriveToolState> = MutableStateFlow(NrfDriveToolState.Idle)
 
+    /** Firmware to put back after an erase, held between the two drive picks. */
+    private var nrfToolFirmware: FirmwareArtifact? = null
+    private var nrfToolKey: String? = null
+    private var nrfToolLease: OperationLease? = null
+
     fun resetNrfDriveTool() {
-        if (nrfDriveToolState.value != NrfDriveToolState.Working) nrfDriveToolState.value = NrfDriveToolState.Idle
+        if (nrfDriveToolState.value == NrfDriveToolState.Working) return
+        endNrfTool()
+        nrfDriveToolState.value = NrfDriveToolState.Idle
+    }
+
+    private fun endNrfTool() {
+        radioOperationLock.release(nrfToolLease)
+        nrfToolLease = null
+        cleanupPendingLocalFirmwareArtifact(nrfToolFirmware)
+        nrfToolFirmware = null
+        nrfToolKey = null
+    }
+
+    private fun nrfToolKeyOf(ready: FirmwareUpdateState.Ready) =
+        "${ready.address}|${ready.deviceHardware.platformioTarget}|${ready.release?.id}|${selectedReleaseType.value}"
+
+    /**
+     * Gets the firmware before anything is erased: the release chosen on the screen, or [ownFile] when the user brings
+     * their own.
+     */
+    fun prepareNrfToolFirmware(ownFile: CommonUri? = null) {
+        val ready = state.value as? FirmwareUpdateState.Ready ?: return
+        if (nrfDriveToolState.value == NrfDriveToolState.Working) return
+        resetNrfDriveTool()
+        nrfDriveToolState.value = NrfDriveToolState.Working
+        viewModelScope.launch {
+            val artifact =
+                safeCatching {
+                    if (ownFile == null) {
+                        ready.release?.let { firmwareRetriever.retrieveUsbFirmware(it, ready.deviceHardware) {} }
+                    } else {
+                        fileHandler.getDisplayName(ownFile)?.let { name ->
+                            val checked = ready.copy(updateMethod = FirmwareUpdateMethod.Usb)
+                            val resolved = resolveLocalFirmwareFile(ownFile, name, checked)
+                            (resolved as? LocalFirmwareResolution.Resolved)?.let {
+                                it.temporaryArtifact ?: FirmwareArtifact(it.uri, it.fileName)
+                            }
+                        }
+                    }
+                }
+                    .onFailure { Logger.e(it) { "nRF drive tool: firmware not prepared" } }
+                    .getOrNull()
+            Logger.i { "nRF drive tool: firmware ready=${artifact != null}, ownFile=${ownFile != null}" }
+            nrfToolFirmware = artifact
+            nrfToolKey = nrfToolKeyOf(ready)
+            nrfDriveToolState.value =
+                if (artifact == null) NrfDriveToolState.Failed else NrfDriveToolState.PickEraseDrive
+        }
     }
 
     /**
-     * Writes only a bootloader, or only the erase image, to an nRF52 update drive. No app connection is needed: the
-     * user puts the device in update mode and picks its drive, which names the board.
+     * Writes a bootloader or the erase image to an nRF52 update drive picked by the user, who has put the device in
+     * update mode. The drive names the board, so no app connection is needed.
      */
     fun runNrfDriveTool(erase: Boolean, treeUri: CommonUri) {
         if (nrfDriveToolState.value == NrfDriveToolState.Working || maintenanceWriteJob?.isActive == true) return
+        val ready = state.value as? FirmwareUpdateState.Ready
+        if (nrfToolFirmware != null && ready?.let(::nrfToolKeyOf) != nrfToolKey) {
+            Logger.w { "nRF drive tool: the choice on the screen changed, nothing written" }
+            resetNrfDriveTool()
+            return
+        }
         manualBootloader = null
         bootloaderPick = BootloaderPick.Latest
-        nrfDriveToolState.value = NrfDriveToolState.Working
         val request =
             if (erase) UsbMaintenanceRequest.FactoryErase else UsbMaintenanceRequest.BootloaderUpgrade
         val step = if (erase) UsbFileSaveStep.FactoryErase else UsbFileSaveStep.BootloaderUpgrade
+        writeNrfDrive(UsbFileSavePass.FromVolume(step = step, request = request), treeUri) { written ->
+            when {
+                !written -> NrfDriveToolState.Failed
+                erase && nrfToolFirmware != null -> NrfDriveToolState.PickFirmwareDrive
+                else -> NrfDriveToolState.Done
+            }
+        }
+    }
+
+    /** The second step after an erase: the firmware prepared earlier goes to the drive. */
+    fun writeNrfToolFirmware(treeUri: CommonUri) {
+        val artifact = nrfToolFirmware ?: return
+        val fileName = artifact.fileName ?: return
+        if (nrfDriveToolState.value == NrfDriveToolState.Working) return
+        writeNrfDrive(UsbFileSavePass.Prepared(UsbFileSaveStep.Firmware, artifact, fileName), treeUri) { written ->
+            // A failed write keeps the firmware, so the drive can be picked again.
+            if (written) NrfDriveToolState.Done else NrfDriveToolState.PickFirmwareDrive
+        }
+    }
+
+    private fun writeNrfDrive(pass: UsbFileSavePass, treeUri: CommonUri, next: (Boolean) -> NrfDriveToolState) {
+        nrfDriveToolState.value = NrfDriveToolState.Working
         viewModelScope.launch {
-            Logger.i { "nRF drive tool: start, erase=$erase" }
-            val lease = radioOperationLock.acquire(RadioOperation.FirmwareMaintenance)
+            Logger.i { "nRF drive tool: writing ${pass.step}" }
+            // Held until the last step, so the radio transport does not grab the erase image's port.
+            if (nrfToolLease == null) {
+                nrfToolLease = radioOperationLock.acquire(RadioOperation.FirmwareMaintenance)
+            }
             val result =
-                try {
-                    safeCatching {
-                        usbPassWriter(usbManager.serialPortKeys())
-                            .write(
-                                UsbFileSavePass.FromVolume(step = step, request = request),
-                                treeUri,
-                                DeviceHardware(architecture = "nrf52"),
-                            ) {}
-                    }
-                        .onFailure { Logger.e(it) { "nRF drive tool: failed" } }
-                        .getOrNull()
-                } finally {
-                    radioOperationLock.release(lease)
+                safeCatching {
+                    usbPassWriter(usbManager.serialPortKeys())
+                        .write(pass, treeUri, DeviceHardware(architecture = "nrf52")) {}
                 }
-            Logger.i { "nRF drive tool: result=$result" }
-            nrfDriveToolState.value =
-                if (result == UsbPassResult.Written) NrfDriveToolState.Done else NrfDriveToolState.Failed
+                    .onFailure { Logger.e(it) { "nRF drive tool: failed" } }
+                    .getOrNull()
+            Logger.i { "nRF drive tool: ${pass.step} result=$result" }
+            val after = next(result == UsbPassResult.Written)
+            if (after != NrfDriveToolState.PickFirmwareDrive) endNrfTool()
+            nrfDriveToolState.value = after
         }
     }
 

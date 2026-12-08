@@ -1893,12 +1893,15 @@
     <string name="firmware_maintenance_upgrade_confirm_title">Upgrade bootloader?</string>
     <string name="firmware_maintenance_wrong_destination">That location isn't the device's update drive, so nothing was written to the device. Select the removable drive that appears when the device is in update mode.</string>
     <string name="firmware_nrf_tools">nRF by cable</string>
-    <string name="firmware_nrf_tools_bootloader">Install the bootloader only</string>
+    <string name="firmware_nrf_tools_bootloader">Update bootloader</string>
     <string name="firmware_nrf_tools_done">Done.</string>
-    <string name="firmware_nrf_tools_erase">Erase nRF memory</string>
+    <string name="firmware_nrf_tools_erase">Erase</string>
+    <string name="firmware_nrf_tools_erase_and_install">Erase and install firmware</string>
+    <string name="firmware_nrf_tools_erase_only">Erase only</string>
     <string name="firmware_nrf_tools_erase_warning">Settings, channels, keys and the node list are lost for good. You may need to install the firmware again.</string>
     <string name="firmware_nrf_tools_failed">Not done. Details are in the log.</string>
-    <string name="firmware_nrf_tools_info">For an nRF52 device on a cable, connected to the app or not. Install the bootloader only: the app reads the board from its drive and writes the latest bootloader. Erase nRF memory: removes settings, channels, keys and the node list; with older bootloaders the firmware has to be installed again.</string>
+    <string name="firmware_nrf_tools_firmware_drive">Erased. Now the firmware: pick the drive again (press RESET twice if it is gone).</string>
+    <string name="firmware_nrf_tools_info">For an nRF52 device on a cable, connected to the app or not. Update bootloader: the app reads the board from its drive and writes the latest bootloader. Erase: removes settings, channels, keys and the node list; you can erase only, or erase and then install the firmware chosen on this screen.</string>
     <string name="firmware_nrf_tools_pick_drive">Pick the drive</string>
     <string name="firmware_nrf_tools_steps">1. Connect the device with a cable.\n2. Press RESET twice quickly; a drive appears.\n3. Press the button below and pick that drive.</string>
     <string name="firmware_old">The radio firmware is too old to talk to this application. For more information on this see &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;our Firmware Installation guide&lt;/a&gt;.</string>
