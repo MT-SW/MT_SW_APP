@@ -85,6 +85,28 @@ fun ErrorStatePreview() {
 
 @PreviewLightDark
 @Composable
+private fun BootloaderAdvicePreview() {
+    AppTheme {
+        Surface {
+            Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                ErrorState(
+                    state =
+                    FirmwareUpdateState.Error(
+                        UiText.Resource(Res.string.firmware_update_interrupted),
+                        rawFailure = true,
+                        details = UiText.DynamicString("Device not found"),
+                        notInUpdateMode = true,
+                        bootloaderAdvice = true,
+                    ),
+                    onRetry = {},
+                )
+            }
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
 fun SuccessStatePreview() {
     AppTheme {
         Surface {
@@ -129,6 +151,61 @@ fun SendingStateSample(modifier: Modifier = Modifier) {
     }
 }
 
+@Composable
+fun RadioCardSample(modifier: Modifier = Modifier) {
+    AppTheme {
+        Surface(modifier = modifier) {
+            Column(modifier = Modifier.padding(24.dp)) {
+                DeviceInfoCard(
+                    deviceHardware =
+                    DeviceHardware(
+                        hwModelSlug = "RAK4631",
+                        platformioTarget = "rak4631",
+                        displayName = "RAK4631",
+                        architecture = "nrf52840",
+                    ),
+                    release = FirmwareRelease(id = "v2.7.15.567b8ea", title = "Meshtastic Firmware 2.7.15.567b8ea"),
+                    currentFirmwareVersion = "2.7.14.d8b1b0e",
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun UsbFirmwareSaveSample(modifier: Modifier = Modifier) {
+    AppTheme {
+        Surface(modifier = modifier) {
+            Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                AwaitingFileSaveState(
+                    state =
+                    FirmwareUpdateState.AwaitingFileSave(
+                        uf2Artifact = null,
+                        fileName = "firmware-rak4631-2.7.15.uf2",
+                    ),
+                    onSaveFile = {},
+                    onPickVolume = {},
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun BootloaderReviewSample(modifier: Modifier = Modifier) {
+    AppTheme {
+        Surface(modifier = modifier) {
+            Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                BootloaderReviewState(
+                    versions = BootloaderVersions(installed = "0.9.2-OTAFIX2.1", available = "2.6.1"),
+                    onUpgrade = {},
+                    onSkip = {},
+                )
+            }
+        }
+    }
+}
+
 @PreviewLightDark
 @Composable
 internal fun UsbMaintenanceCardPreview() {
@@ -153,7 +230,7 @@ private fun DeviceInfoCardPreviewContent(bootloader: BootloaderStatus?) {
                 DeviceInfoCard(
                     deviceHardware =
                     DeviceHardware(hwModelSlug = "RAK4631", platformioTarget = "rak4631", displayName = "RAK4631"),
-                    release = FirmwareRelease(title = "2.8.3"),
+                    release = FirmwareRelease(id = "v2.8.3.a1b2c3d", title = "2.8.3"),
                     currentFirmwareVersion = "2.8.3",
                     bootloader = bootloader,
                 )
@@ -270,6 +347,12 @@ internal fun AwaitingEraseFileSavePreview() {
             }
         }
     }
+}
+
+@PreviewLightDark
+@Composable
+private fun AwaitingFirmwareFileSavePreview() {
+    UsbFirmwareSaveSample()
 }
 
 @PreviewLightDark

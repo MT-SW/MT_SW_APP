@@ -752,7 +752,8 @@ private fun CoilImageLoaderSetup(accessors: DesktopAppAccessors) {
     val buildConfigProvider = accessors.buildConfigProvider
 
     setSingletonImageLoaderFactory { context ->
-        val cacheDir = desktopDataDir() + "/image_cache_v3"
+        // Coil serves disk hits without revalidating; bump the suffix when served images change in place.
+        val cacheDir = desktopDataDir() + "/image_cache_v4"
         createOwnerOnlyDirectories(File(cacheDir))
         ImageLoader.Builder(context)
             // Every component is added below; release ProGuard strips the classes coil's service files name.

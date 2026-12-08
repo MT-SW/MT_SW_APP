@@ -552,6 +552,67 @@ class FirmwareUpdateViewModelTest {
         assertEquals("", error["error_message"])
     }
 
+    /** An nRF52 on BLE with a Meshtastic bootloader build, whose firmware reports [packedBootloader] (0 for none). */
+    private fun TestScope.useBleNrf52WithBootloaderBuild(packedBootloader: Int, notInUpdateMode: Boolean = true) {
+        val hardware = DeviceHardware(hwModel = 1, architecture = "nrf52", platformioTarget = "tbeam")
+        everySuspend { deviceHardwareRepository.getDeviceHardwareByModel(any(), any()) } returns
+            Result.success(hardware)
+        every { radioPrefs.devAddr } returns MutableStateFlow("x1234abcd")
+        every { radioPrefs.devName } returns MutableStateFlow(null)
+        everySuspend { maintenanceUf2Repository.getSnapshot() } returns
+            MaintenanceUf2Manifest(otafixReleaseTag = "2.6.0", otafixSupportedTargets = listOf("tbeam"))
+        val node = TestDataFactory.createTestNode(num = 123, userId = "!1234abcd")
+        nodeRepository.setOurNode(
+            node.copy(metadata = DeviceMetadata.Builder().bootloader_version(packedBootloader).build()),
+        )
+        viewModel = createViewModel()
+        advanceUntilIdle()
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+            .calls {
+                @Suppress("UNCHECKED_CAST")
+                val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
+                updateState(
+                    UpdateEvent.Failed(UpdateFailure.Other("device not found"), notInUpdateMode = notInUpdateMode)
+                        .toErrorState(),
+                )
+                null
+            }
+    }
+
+    @Test
+    fun `a radio on an outdated bootloader that never reaches update mode gets the bootloader advice`() = runTest {
+        useBleNrf52WithBootloaderBuild(packedBootloader = 0x020509)
+
+        viewModel.startUpdate()
+        advanceUntilIdle()
+
+        // The web app has no Bluetooth update, so it never gives Bluetooth advice.
+        assertEquals(
+            bluetoothFirmwareUpdateSupported,
+            assertIs<FirmwareUpdateState.Error>(viewModel.state.value).bootloaderAdvice,
+        )
+    }
+
+    @Test
+    fun `a radio on an outdated bootloader that failed for another reason gets no bootloader advice`() = runTest {
+        useBleNrf52WithBootloaderBuild(packedBootloader = 0x020509, notInUpdateMode = false)
+
+        viewModel.startUpdate()
+        advanceUntilIdle()
+
+        assertFalse(assertIs<FirmwareUpdateState.Error>(viewModel.state.value).bootloaderAdvice)
+    }
+
+    @Test
+    fun `a radio on a current bootloader that never reaches update mode gets no bootloader advice`() = runTest {
+        useBleNrf52WithBootloaderBuild(packedBootloader = 0x020600)
+
+        viewModel.startUpdate()
+        advanceUntilIdle()
+
+        assertFalse(assertIs<FirmwareUpdateState.Error>(viewModel.state.value).bootloaderAdvice)
+    }
+
     @Test
     fun `retrying verification waits for the device again without flashing it again`() = runTest {
         advanceUntilIdle()
@@ -603,6 +664,33 @@ class FirmwareUpdateViewModelTest {
         )
         advanceUntilIdle()
         assertIs<FirmwareUpdateState.Success>(viewModel.state.value)
+    }
+
+    @Test
+    fun `a verified update shows the version the radio now reports`() = runTest {
+        val release = FirmwareRelease(id = "v2.8.3.771efca", title = "2.8.3", zipUrl = "url", releaseNotes = "")
+        every { firmwareReleaseRepository.stableRelease } returns flowOf(release)
+        viewModel = createViewModel()
+        advanceUntilIdle()
+        val before = viewModel.currentFirmwareVersion.value
+        everySuspend { firmwareUpdateManager.startUpdate(any(), any(), any(), any()) }
+            .calls {
+                @Suppress("UNCHECKED_CAST")
+                val updateState = it.args[3] as (FirmwareUpdateState) -> Unit
+                updateState(FirmwareUpdateState.Success())
+                null
+            }
+
+        viewModel.startUpdate()
+        radioController.setConnectionState(ConnectionState.Connected)
+        nodeRepository.setMyNodeInfo(
+            TestDataFactory.createMyNodeInfo(myNodeNum = 123, firmwareVersion = "2.8.3.771efca", pioEnv = "tbeam"),
+        )
+        advanceUntilIdle()
+
+        assertIs<FirmwareUpdateState.Success>(viewModel.state.value)
+        assertNotEquals("2.8.3.771efca", before)
+        assertEquals("2.8.3.771efca", viewModel.currentFirmwareVersion.value)
     }
 
     @Test

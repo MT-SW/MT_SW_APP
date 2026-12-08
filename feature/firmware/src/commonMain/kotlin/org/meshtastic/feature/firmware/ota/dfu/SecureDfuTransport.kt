@@ -92,6 +92,9 @@ class SecureDfuTransport(
         )
     private val bleConnection = session.connection
 
+    override val bootloaderFound: Boolean
+        get() = session.deviceFound
+
     /** Receives binary notifications from the Control Point characteristic. */
     private val notificationChannel = Channel<ByteArray>(Channel.UNLIMITED)
 

@@ -21,6 +21,7 @@ import org.meshtastic.feature.map.terrain.spatial.SpatialNodeSnapshot
 import org.meshtastic.feature.map.terrain.spatial.Vec3
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class TerrainChipsTest {
@@ -50,10 +51,60 @@ class TerrainChipsTest {
     }
 
     @Test
+    fun `colocated chips keep their own node identity after priority sorting`() {
+        val top = Vec3(0f, 0.1f, 0.2f)
+        val first = marker(1)
+        val radio = marker(2) { copy(isConnectedRadio = true) }
+        val chips = terrainChips(listOf(NodeMarker(first.node, top), NodeMarker(radio.node, top)))
+
+        assertEquals(listOf(2L, 1L), chips.map { it.id })
+        assertEquals(listOf("N2", "N1"), chips.map { it.name })
+        assertEquals(chips[0].at, chips[1].at)
+    }
+
+    @Test
+    fun `tied taps pick the other label while closer labels and reach still win`() {
+        val tied = listOf(2L to 0f, 1L to 0f)
+        assertEquals(2L, nearestChip(tied, emptyList(), 100f))
+        assertEquals(1L, nearestChip(tied, listOf(2L), 100f))
+        assertEquals(2L, nearestChip(tied, listOf(1L), 100f))
+        assertEquals(2L, nearestChip(listOf(2L to 1f, 1L to 2f), listOf(2L), 100f))
+        assertNull(nearestChip(listOf(2L to 100f), emptyList(), 100f))
+    }
+
+    @Test
     fun `there are only so many chips`() {
         val chips = terrainChips(List(40) { marker(it + 1L) })
 
         assertEquals(18, chips.size)
+    }
+
+    @Test
+    fun `a picked node past the cut still gets a chip and one inside it gets no second`() {
+        val markers = List(40) { marker(it + 1L) }
+
+        val plain = terrainChips(markers)
+        assertTrue(40L !in plain.map { it.id }, "node 40 is past the cut of 18")
+        val kept = terrainChips(markers, keep = setOf(40L, 1L))
+
+        assertEquals(19, kept.size)
+        assertEquals(1, kept.count { it.id == 40L })
+        assertEquals(1, kept.count { it.id == 1L })
+        assertEquals(markers[39].top.x, kept.single { it.id == 40L }.at.x)
+    }
+
+    @Test
+    fun `picks past the cut are those with a name and no chip by the usual cut`() {
+        val markers = List(40) { marker(it + 1L) } + marker(41, name = "")
+
+        assertEquals(setOf(40L), picksOutsideCut(listOf(1L, 40L, 41L, 99L), markers))
+        assertTrue(picksOutsideCut(listOf(1L), markers).isEmpty(), "inside the cut needs no keeping")
+    }
+
+    @Test
+    fun `a pick whose node has left the table is dropped`() {
+        assertEquals(listOf(2L), livePicks(listOf(1L, 2L), setOf(2L, 3L)))
+        assertTrue(livePicks(listOf(1L), emptySet()).isEmpty())
     }
 
     @Test

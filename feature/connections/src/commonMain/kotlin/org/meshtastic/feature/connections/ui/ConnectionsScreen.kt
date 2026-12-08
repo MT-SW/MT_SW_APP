@@ -101,8 +101,8 @@ import org.meshtastic.core.resources.firmware_recovery_dismiss
 import org.meshtastic.core.resources.firmware_update_available
 import org.meshtastic.core.resources.firmware_update_notification_android
 import org.meshtastic.core.resources.firmware_update_notification_flasher
-import org.meshtastic.core.resources.firmware_update_open
 import org.meshtastic.core.resources.firmware_update_open_flasher
+import org.meshtastic.core.resources.firmware_update_update
 import org.meshtastic.core.resources.firmware_version
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.local_network_permission
@@ -1138,7 +1138,7 @@ private fun FirmwareUpdateNoticeCard(notice: FirmwareUpdateNotice, onAction: () 
     val actionLabel =
         stringResource(
             when (notice.destination) {
-                FirmwareUpdateDestination.AndroidUpdate -> Res.string.firmware_update_open
+                FirmwareUpdateDestination.AndroidUpdate -> Res.string.firmware_update_update
                 FirmwareUpdateDestination.MeshtasticFlasher -> Res.string.firmware_update_open_flasher
             },
         )

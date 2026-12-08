@@ -36,11 +36,8 @@ import org.meshtastic.core.resources.firmware_maintenance_unsupported_device
 import org.meshtastic.core.resources.firmware_maintenance_wrong_destination
 
 /**
- * Which leg of a multi-pass USB/UF2 sequence a file-save prompt belongs to.
- *
- * Also the recomposition key for the instruction dialog in `AwaitingFileSaveState`. Every sequence shipped today is
- * (FactoryErase | BootloaderUpgrade) → Firmware, so the key always changes between passes; a future sequence with two
- * consecutive identical steps would need a pass index added here.
+ * Which leg of a multi-pass USB/UF2 sequence a file-save prompt belongs to. Every sequence shipped today is
+ * (FactoryErase | BootloaderUpgrade) → Firmware.
  */
 enum class UsbFileSaveStep {
     /**
@@ -246,6 +243,30 @@ internal fun bleBootloaderUpgradeFor(
         BleBootloaderOffer(it, reinstall)
     }
 }
+
+/** [error] with the bootloader advice when this radio qualifies and the run never reached update mode. */
+internal fun FirmwareUpdateState.Ready.withBootloaderAdvice(
+    error: FirmwareUpdateState.Error,
+): FirmwareUpdateState.Error {
+    val advise = error.notInUpdateMode && bleBootloaderAdvice
+    if (error.notInUpdateMode) Logger.i { "Firmware update: never entered update mode, bootloader advice=$advise" }
+    return error.copy(bootloaderAdvice = advise)
+}
+
+/**
+ * Whether a Bluetooth update that never reaches update mode should point at the bootloader: an nRF52 on BLE with a
+ * Meshtastic bootloader build for its board, whose bootloader may predate 2.6.0. The advice is to update it over USB,
+ * since a Bluetooth bootloader upgrade needs the same update mode.
+ */
+internal fun bleBootloaderAdviceFor(
+    manifest: MaintenanceUf2Manifest,
+    hardware: DeviceHardware,
+    updateMethod: FirmwareUpdateMethod,
+    bootloader: BootloaderStatus?,
+): Boolean = updateMethod is FirmwareUpdateMethod.Ble &&
+    hardware.isNrf52Arc &&
+    otafixSupportsTarget(manifest, hardware.effectiveTarget) &&
+    bootloader.mayPredateFirstNumbered()
 
 /**
  * The release a BLE bootloader upgrade puts back: the one the node runs when it is listed, else the newest stable that

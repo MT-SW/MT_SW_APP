@@ -592,6 +592,13 @@ class FirmwareUpdateViewModel(
                                 )
                                     .takeUnless { pairingNeedsPin },
                                 blePairingNeedsPin = pairingNeedsPin,
+                                bleBootloaderAdvice =
+                                bleBootloaderAdviceFor(
+                                    manifest = maintenanceUf2Manifest,
+                                    hardware = deviceHardware,
+                                    updateMethod = firmwareUpdateMethod,
+                                    bootloader = bootloader,
+                                ),
                             )
                     }
             }
@@ -928,7 +935,7 @@ class FirmwareUpdateViewModel(
         viewModelScope.launch {
             if (!checkBatteryLevel()) return@launch
             if (!standaloneUpdate) deviceBackup.beforeUpdate(mayRestore = !pendingFactoryResetAfterUpdate)
-            launchUpdateJob {
+            launchUpdateJob(mapError = currentState::withBootloaderAdvice) {
                 // Persist a recovery record before flashing so a stranded bootloader (interrupted upload, app closed,
                 // missed reconnect) can be re-flashed later while disconnected.
                 runPersistedRecord = maybeRecordRecovery(currentState, recoveryChannel)
@@ -1806,7 +1813,7 @@ class FirmwareUpdateViewModel(
             if (!currentState.isRecovery && !standaloneUpdate) {
                 maybeRecordRecovery(currentState.copy(deviceHardware = hardware))
             }
-            launchUpdateJob {
+            launchUpdateJob(mapError = currentState::withBootloaderAdvice) {
                 // Owned before the handler runs, so a throw still cleans it up.
                 tempFirmwareFile = pendingArtifact
                 val updateArtifact =
@@ -1973,6 +1980,7 @@ class FirmwareUpdateViewModel(
             state.value = FirmwareUpdateState.VerificationFailed
         } else {
             // Device is back and healthy — retire any recovery record (covers both normal and recovery updates).
+            nodeRepository.myNodeInfo.value?.firmwareVersion?.let { currentFirmwareVersion.value = it }
             pendingRecovery = null
             firmwareRecoveryDataSource.clear()
             val wiped = factoryResetAfterVerify && sendPostUpdateFactoryReset()

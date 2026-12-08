@@ -2,7 +2,7 @@
 title: Aktualizacje firmware
 parent: Przewodnik użytkownika
 nav_order: 13
-last_updated: 2026-11-20
+last_updated: 2026-12-08
 description: Aktualizuj firmware radia przez Bluetooth, Wi-Fi lub USB — proces OTA, kanały wersji, kontrole przed aktualizacją i odzyskiwanie.
 aliases:
   - firmware
@@ -18,10 +18,10 @@ Utrzymuj firmware swojego radia w aktualnej wersji, aby mieć nowe funkcje, popr
 ## Sprawdzanie aktualizacji
 
 1. Otwórz **Ustawienia** połączonego radia i w sekcji **Zaawansowane** dotknij **Aktualizacja oprogramowania**. Pozycja pojawia się tylko dla radiów obsługujących OTA.
-2. Aplikacja sprawdza dostępne wersje firmware.
-3. Dostępne aktualizacje pokazują numer wersji i informacje o wydaniu.
+2. Na górze ekranu jest karta urządzenia: zdjęcie, nazwa, zainstalowane firmware oraz **Aktualne** albo **Dostępna wersja X** dla wybranego wydania. **Zaawansowane** na karcie pokazuje cel PlatformIO i architekturę.
+3. Pod kartą wybierz kanał wydań. Informacje o wybranym wydaniu są pod przyciskiem **Aktualizuj**.
 
-Aplikacja mówi też, gdy połączone radio ma starsze firmware niż najnowsze wydanie stabilne. Zakładka **Połącz** pokazuje wtedy kartę **Dostępna aktualizacja firmware** z zainstalowaną i stabilną wersją, a powiadomienie mówi to samo raz dla każdego radia i wydania. Jej przycisk to **Otwórz Aktualizacje firmware**, gdy aplikacja może zaktualizować radio przez obecne połączenie, albo **Otwórz MT_SW_APP Flasher**, gdy nie może.
+Aplikacja mówi też, gdy połączone radio ma starsze firmware niż najnowsze wydanie stabilne. Zakładka **Połącz** pokazuje wtedy kartę **Dostępna aktualizacja firmware** z zainstalowaną i stabilną wersją, a powiadomienie mówi to samo raz dla każdego radia i wydania. Jej przycisk to **Aktualizuj**, gdy aplikacja może zaktualizować radio przez obecne połączenie, albo **Otwórz MT_SW_APP Flasher**, gdy nie może.
 
 ## Metody aktualizacji
 
@@ -106,7 +106,7 @@ Podłącz urządzenie kablem i połącz się z nim przez USB. Zwykły plik aplik
 
 ### Aktualizacja USB w aplikacji
 
-Gdy radio nRF52 lub RP2040 jest połączone przez **USB/port szeregowy** (a nie Bluetooth), ekran Aktualizacja oprogramowania oferuje **Transfer pliku przez USB**. Aplikacja restartuje urządzenie w tryb DFU, a następnie prosi o zapisanie pliku `.uf2` na dysku DFU urządzenia za pomocą systemowego selektora plików. Ta opcja pojawia się tylko przy połączeniu USB/szeregowym. Nie jest dostępna przez Bluetooth, a radia ESP32 nie mają w aplikacji aktualizacji przez USB.
+Gdy radio nRF52 lub RP2040 jest połączone przez **USB/port szeregowy** (a nie Bluetooth), ekran Aktualizacja oprogramowania oferuje **Transfer pliku przez USB**. Aplikacja uruchamia urządzenie w trybie aktualizacji i pokazuje **Aktualizacja przez USB** jako ponumerowane kroki: pierwszy (tryb aktualizacji) jest już wykonany, a **Wybierz dysk** prosi o dysk urządzenia i zapisuje na nim plik `.uf2`. Na komputerze ten przycisk to **Zapisz firmware**. Ta opcja pojawia się tylko przy połączeniu USB/szeregowym. Nie jest dostępna przez Bluetooth, a ESP32 ma osobną drogę przez USB, opisaną wyżej.
 
 Bootloadera nRF od producenta dostarczanego jako `.zip` (np. RAK WisBlock RAK4631) nie można skopiować na dysk. Użyj aktualizacji bootloadera w aplikacji albo wgraj ten `.zip` narzędziem szeregowego DFU, takim jak `adafruit-nrfutil`. Bootloader dostarczany jako `update-....uf2` **można** zainstalować, kopiując go na dysk; tak działa aktualizacja bootloadera w samej aplikacji. Gdy dotyczy to drogi tylko przez port szeregowy, aplikacja wyświetla podpowiedź.
 
@@ -154,7 +154,7 @@ Obie funkcje są tylko dla Androida. Zależą od kontroli dysku aktualizacji w A
 
 Wybierz wersję firmware przed którąkolwiek z nich: aplikacja ukrywa obie, dopóki nie zostanie wybrane wydanie, ponieważ firmware jest instalowane ponownie po wykasowaniu urządzenia lub zapisaniu nowego bootloadera.
 
-Zarówno kasowanie przez USB, jak i aktualizacja bootloadera zapisują po kolei dwa pliki, więc jesteś proszony o wskazanie dysku aktualizacji urządzenia dwa razy: raz dla obrazu kasowania lub bootloadera, a potem ponownie dla firmware.
+Zarówno kasowanie przez USB, jak i aktualizacja bootloadera zapisują po kolei dwa pliki, więc dysk urządzenia wskazujesz dwa razy: raz dla pliku kasującego lub bootloadera, a potem dla firmware. Każde przejście pokazuje ponumerowane kroki. Kasowanie zaczyna się od razu po wskazaniu dysku, a bootloader jest zapisywany dopiero po dotknięciu **Zainstaluj bootloader**. **Pomiń** wgrywa ponownie firmware bez niego.
 
 Aplikacja odczytuje `INFO_UF2.TXT` z wybranego dysku, aby potwierdzić, że to naprawdę dysk aktualizacji urządzenia, i rozpoznać płytę przed zapisaniem czegokolwiek.
 
@@ -204,7 +204,7 @@ Gdy aktualizacja się powiedzie:
 - Radio restartuje się automatycznie
 - Połączenie Bluetooth zostaje nawiązane ponownie
 - Sprawdź, czy Twoje ustawienia są nienaruszone
-- Potwierdź nową wersję w **Aktualnie zainstalowano** na ekranie Aktualizacja oprogramowania — jest ona także pokazana na stronie szczegółów węzła i na ekranie Połączenia
+- Potwierdź nową wersję w karcie urządzenia na ekranie Aktualizacja oprogramowania — jest ona także pokazana na stronie szczegółów węzła i na ekranie Połączenia
 
 ![Aktualizacja firmware zakończona sukcesem](../../assets/screenshots/firmware_success.png)
 
@@ -217,15 +217,19 @@ Jeśli aktualizacja wygląda na zamarzniętą:
 - Jeśli po tym czasie nadal się zawiesza, wyłącz i włącz zasilanie radia.
 - Spróbuj aktualizacji ponownie.
 
-Komunikat **Upłynął limit czasu weryfikacji. Urządzenie nie podłączyło się ponownie w czasie.** oznacza, że obraz został zapisany, ale radio nie wróciło w tym oknie czasowym. **Ponów próbę** czeka na radio jeszcze raz, niczego nie zapisując, a **Wykonano** zamyka ekran. Jeśli radio nadal nie wraca, wyłącz i włącz jego zasilanie i sprawdź wersję w **Aktualnie zainstalowano**, zanim ponowisz aktualizację.
+Komunikat **Upłynął limit czasu weryfikacji. Urządzenie nie podłączyło się ponownie w czasie.** oznacza, że obraz został zapisany, ale radio nie wróciło w tym oknie czasowym. **Ponów próbę** czeka na radio jeszcze raz, niczego nie zapisując, a **Wykonano** zamyka ekran. Jeśli radio nadal nie wraca, wyłącz i włącz jego zasilanie i sprawdź wersję w karcie urządzenia, zanim ponowisz aktualizację.
 
 ![Błąd aktualizacji firmware](../../assets/screenshots/firmware_error.png)
+
+### Urządzenie nie weszło w tryb aktualizacji
+
+Urządzenie nRF52 z bootloaderem starszym niż 2.6.0 często od razu wraca do firmware, gdy aktualizacja przez Bluetooth każe mu czekać w trybie aktualizacji. Ekran mówi o tym, gdy urządzenie przyjęło prośbę o restart, nie zostało potem znalezione w trybie aktualizacji, jego bootloader jest starszy niż 2.6.0 albo nieznany, a aplikacja ma nowszy dla tej płytki. Zaktualizuj bootloader przez USB (na Androidzie: **Zaktualizuj bootloader** przy połączeniu kablem) i spróbuj ponownie. Jeśli bootloader jest aktualny, usuń urządzenie z ustawień Bluetooth telefonu i sparuj je od nowa.
 
 ### Radio nie uruchamia się po aktualizacji
 
 Aktualizacja przez Bluetooth, która urwie się w połowie, może zostawić radio czekające w trybie bootloadera. Gdy aplikacja jest rozłączona, zakładka **Połącz** pokazuje wtedy kartę **Dokończ aktualizację** z nazwą radia. Dotknij **Wznów aktualizację firmware** i trzymaj radio w pobliżu, aby aplikacja wgrała je ponownie, albo zamknij kartę, jeśli aktualizacji nie da się dokończyć z telefonu.
 
-Jeśli aplikacja poinformowała, że aktualizacji przez Bluetooth nie udało się dokończyć, postępuj zgodnie z podaną instrukcją: podłącz radio do komputera przez USB i wgraj firmware ponownie narzędziem szeregowego DFU od producenta, takim jak `adafruit-nrfutil`. Standardowy bootloader nRF nie potrafi niezawodnie dokończyć przerwanej aktualizacji bezprzewodowej.
+Jeśli aplikacja poinformowała, że aktualizacji przez Bluetooth nie udało się dokończyć, postępuj zgodnie z podaną instrukcją: podłącz radio przez USB i zapisz firmware na jego dysku aktualizacji (z komputera zadziała też narzędzie szeregowe DFU, takie jak `adafruit-nrfutil`). Standardowy bootloader nRF nie potrafi niezawodnie dokończyć przerwanej aktualizacji bezprzewodowej.
 
 W przeciwnym razie, jeśli Twoje radio się nie uruchamia:
 1. Spróbuj połączyć się z komputerem przez USB

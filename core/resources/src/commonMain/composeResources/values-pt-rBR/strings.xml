@@ -251,8 +251,10 @@
     <string name="firmware_gate_title">Atualização do firmware necessária</string>
     <string name="firmware_old">Versão de firmware do rádio muito antiga para comunicar com este aplicativo. Para mais informações consultar <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">Nosso guia de instalação de firmware</a>.</string>
     <string name="firmware_too_old">Atualização do firmware necessária.</string>
+    <string name="firmware_update_details">Detalhes</string>
     <string name="firmware_update_done">Concluído</string>
     <string name="firmware_update_failed">Atualização falhou</string>
+    <string name="firmware_usb_step_done">Concluído</string>
     <string name="firmware_version">Versão do firmware: %1$s</string>
     <!-- FORMAT -->
     <string name="freq">Freq</string>
@@ -687,5 +689,6 @@
     <string name="wind">Vento</string>
     <!-- WRITE -->
     <!-- XR -->
+    <string name="xr_link_clear">Limpar</string>
     <string name="you">Você</string>
 </resources>

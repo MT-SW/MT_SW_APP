@@ -442,6 +442,7 @@ private suspend fun enterDfuMode(
     bleConnectionFactory: BleConnectionFactory,
     dispatchers: CoroutineDispatchers,
     timings: FirmwareUpdateTimings,
+    run: DfuRun,
     onEvent: (UpdateEvent) -> Unit,
     releaseAppLink: Boolean = true,
 ): PreStartBudget {
@@ -453,9 +454,10 @@ private suspend fun enterDfuMode(
     }
     val triggerTransport = SecureDfuTransport(bleScanner, bleConnectionFactory, target, dispatchers.default, timings)
     try {
-        triggerTransport.triggerButtonlessDfu().onFailure { e ->
-            Logger.w(e) { "DFU: buttonless trigger failed; device may already be in DFU mode" }
-        }
+        triggerTransport
+            .triggerButtonlessDfu()
+            .onSuccess { run.triggerAccepted = true }
+            .onFailure { e -> Logger.w(e) { "DFU: buttonless trigger failed; device may already be in DFU mode" } }
     } finally {
         withContext(NonCancellable) { triggerTransport.close() }
     }
@@ -474,6 +476,27 @@ private class DfuRun {
 
     /** A firmware transfer began, so the device may be left without an application. */
     var writeStarted = false
+
+    /**
+     * The trigger reached the running firmware: it connected and nothing failed. A write that never ACKs counts, since
+     * a radio that reboots never sends the ACK, so a stale bond that blocked the write looks the same.
+     */
+    var triggerAccepted = false
+
+    /** A session's connect failed for a reason other than finding no bootloader, such as a refused connection. */
+    var connectFailedOtherwise = false
+
+    /** A session's scan found the bootloader, even if the start budget then cut its connect short. */
+    var sessionFoundBootloader = false
+
+    /** Took the trigger, but no bootloader was seen in detection or by any session. */
+    val neverInUpdateMode: Boolean
+        get() =
+            triggerAccepted &&
+                detection == BootloaderDetection.Unknown &&
+                !bootloaderConnected &&
+                !connectFailedOtherwise &&
+                !sessionFoundBootloader
 }
 
 /** Connects [transport] and sends RESET, then closes it; false when it did not connect or the RESET write failed. */
@@ -632,6 +655,7 @@ class SecureDfuHandler(
                             bleConnectionFactory,
                             dispatchers,
                             runTimings,
+                            run,
                             onEvent,
                             releaseAppLink,
                         )
@@ -657,6 +681,7 @@ class SecureDfuHandler(
                         bleConnectionFactory,
                         dispatchers,
                         runTimings,
+                        run,
                         onEvent,
                         releaseAppLink,
                     )
@@ -678,7 +703,8 @@ class SecureDfuHandler(
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             Logger.e(e) { if (job is DfuJob.BootloaderUpgrade) "Bootloader DFU: failed" else "DFU: update failed" }
-            onEvent(e.toFailedEvent(writeStarted = run.writeStarted))
+            val notInUpdateMode = job is DfuJob.Application && run.neverInUpdateMode
+            onEvent(e.toFailedEvent(writeStarted = run.writeStarted).copy(notInUpdateMode = notInUpdateMode))
         } finally {
             // Before a session connects there is no cleanup to send the RESET, so a cancel would leave the device
             // waiting out its bootloader's own timeout.
@@ -1036,7 +1062,11 @@ class SecureDfuHandler(
         var sessionFailure: Throwable? = null
         var cleanedUp = false
         try {
-            preStart.bounded { connectWithRetry(transport, protocol, onEvent) }
+            try {
+                preStart.bounded { connectWithRetry(transport, protocol, run, onEvent) }
+            } finally {
+                if (transport.bootloaderFound) run.sessionFoundBootloader = true
+            }
             protocolEngaged = true
             run.bootloaderConnected = true
             session.beforeUpload?.let { check -> preStart.bounded { check(transport) } }
@@ -1104,6 +1134,7 @@ class SecureDfuHandler(
     private suspend fun connectWithRetry(
         transport: DfuUploadTransport,
         protocol: DfuProtocolKind,
+        run: DfuRun,
         onEvent: (UpdateEvent) -> Unit,
     ) {
         val serviceUuid = protocol.serviceUuid()
@@ -1119,6 +1150,9 @@ class SecureDfuHandler(
                 transport.connectToDfuMode().onFailure {
                     Logger.w(it) {
                         "DFU: Connect attempt $attempt/$attempts via $protocol failed: ${it.message}"
+                    }
+                    if ((it as? DfuException.ConnectionFailed)?.deviceFound != false) {
+                        run.connectFailedOtherwise = true
                     }
                 }
             },

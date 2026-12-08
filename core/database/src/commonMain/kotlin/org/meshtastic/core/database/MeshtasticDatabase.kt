@@ -167,8 +167,10 @@ import org.meshtastic.core.database.entity.TracerouteNodePositionEntity
         AutoMigration(from = 69, to = 70),
         // 70 -> 71 drops the my_node columns nothing reads (upstream did it as its own 70).
         AutoMigration(from = 70, to = 71, spec = AutoMigration70to71::class),
+        // 71 -> 72 moves each board's SoftDevice onto its hardware row (upstream did it as its own 71).
+        AutoMigration(from = 71, to = 72, spec = AutoMigration71to72::class),
     ],
-    version = 71,
+    version = 72,
     exportSchema = true,
 )
 @androidx.room3.ConstructedBy(MeshtasticDatabaseConstructor::class)
@@ -412,3 +414,15 @@ object AutoMigration42to43 : AutoMigrationSpec
 @DeleteColumn(tableName = "my_node", columnName = "messageTimeoutMsec")
 @DeleteColumn(tableName = "my_node", columnName = "maxChannels")
 object AutoMigration70to71 : AutoMigrationSpec
+
+/**
+ * Each nRF52840 board's SoftDevice moved from the quirks document onto its `device_hardware` row. Rows cached before
+ * this have no `soft_device`; they stay for lookups but are marked stale so the next one refreshes them, and Android
+ * reseeds them from its bundled catalog first (`DeviceHardwareRepositoryImpl.ensureSeeded`).
+ */
+@DeleteColumn(tableName = "bootloader_ota_quirks_cache", columnName = "soft_device_variants_json")
+object AutoMigration71to72 : AutoMigrationSpec {
+    override suspend fun onPostMigrate(connection: SQLiteConnection) {
+        connection.executeSQL("UPDATE `device_hardware` SET `last_updated` = 0")
+    }
+}

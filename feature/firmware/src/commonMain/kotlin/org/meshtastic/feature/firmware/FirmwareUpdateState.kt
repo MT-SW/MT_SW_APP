@@ -17,7 +17,9 @@
 package org.meshtastic.feature.firmware
 
 import org.meshtastic.core.model.DeviceHardware
+import org.meshtastic.core.model.DeviceVersion
 import org.meshtastic.core.model.FirmwareRelease
+import org.meshtastic.core.model.FirmwareReleaseType
 import org.meshtastic.core.repository.FirmwareUpdateProgress
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
@@ -111,6 +113,11 @@ sealed interface FirmwareUpdateState {
         val bleBootloaderUpgrade: BleBootloaderOffer? = null,
         /** An nRF52 over BLE whose pairing mode is No PIN: its DFU service refuses the bond, so nothing is offered. */
         val blePairingNeedsPin: Boolean = false,
+        /**
+         * A Bluetooth update that never reaches update mode gets [Error.bootloaderAdvice]; see
+         * [bleBootloaderAdviceFor].
+         */
+        val bleBootloaderAdvice: Boolean = false,
     ) : FirmwareUpdateState
 
     /** Firmware file is being downloaded from the release server. */
@@ -148,6 +155,9 @@ sealed interface FirmwareUpdateState {
      * @property rawFailure True when the update failed with only the library's own text, so [error] is the plain
      *   message and that text is in [details].
      * @property details Technical text shown only when the person opens Details.
+     * @property notInUpdateMode True when the radio was asked to restart into update mode and never showed up in it.
+     * @property bootloaderAdvice True when the screen says the bootloader likely needs updating over USB. Set only by a
+     *   Bluetooth update whose [notInUpdateMode] radio has a bootloader that may predate 2.6.0.
      */
     data class Error(
         val error: UiText,
@@ -157,6 +167,8 @@ sealed interface FirmwareUpdateState {
         val firmwareReinstalled: Boolean = false,
         val rawFailure: Boolean = false,
         val details: UiText? = null,
+        val notInUpdateMode: Boolean = false,
+        val bootloaderAdvice: Boolean = false,
     ) : FirmwareUpdateState
 
     /**
@@ -180,8 +192,7 @@ sealed interface FirmwareUpdateState {
      *   pass: erase and bootloader images are chosen from what the mounted volume reports about itself, so the image
      *   cannot be known until the volume has been picked.
      * @property fileName Display name of [uf2Artifact], or `null` for the same reason.
-     * @property step Which leg of a multi-pass sequence this is. Also the recomposition key for the instruction dialog,
-     *   so each pass re-shows its own instructions.
+     * @property step Which leg of a multi-pass sequence this is, which sets the screen's title and steps.
      * @property retryMessage Set when a previous attempt at *this* pass failed. Once a destructive image has been
      *   written the flow never abandons the user on an error screen — it re-publishes the same pass with an
      *   explanation.
@@ -263,3 +274,43 @@ private val FORMAT_ARG_REGEX = Regex(":?\\s*%1\\\$d%?")
 
 /** Strip positional format arguments (e.g. `%1$d`) from a localized template to get a clean base message. */
 internal fun String.stripFormatArgs(): String = replace(FORMAT_ARG_REGEX, "").trim()
+
+/** What the radio card says about the selected release. */
+internal sealed interface RadioUpdateStatus {
+    data object UpToDate : RadioUpdateStatus
+
+    /** [version] is a newer release or another build of the same one, or the radio's firmware is unknown. */
+    data class Available(val version: String) : RadioUpdateStatus
+
+    data object LocalFile : RadioUpdateStatus
+}
+
+/** Null while no release has loaded. A radio running a newer build than the selected release is up to date. */
+internal fun radioUpdateStatus(
+    currentVersion: String?,
+    release: FirmwareRelease?,
+    selectedReleaseType: FirmwareReleaseType,
+): RadioUpdateStatus? = when {
+    selectedReleaseType == FirmwareReleaseType.LOCAL -> RadioUpdateStatus.LocalFile
+    release == null -> null
+    else -> releaseStatus(currentVersion?.trim()?.removePrefix("v").orEmpty(), release)
+}
+
+private val SEMVER_PREFIX = Regex("""^\d+\.\d+\.\d+""")
+
+private const val BUILD_SEPARATORS = 3
+
+private fun releaseStatus(current: String, release: FirmwareRelease): RadioUpdateStatus {
+    // Release ids are "v" + version + "." + build hash; nightlies share a version and differ only in the hash.
+    val offered = release.id.trim().removePrefix("v")
+    val offeredVersion = DeviceVersion(offered)
+    if (!offeredVersion.isValid) return RadioUpdateStatus.Available(release.title)
+    val order = DeviceVersion(current).compareTo(offeredVersion)
+    val bothBuilt = current.count { it == '.' } >= BUILD_SEPARATORS && offered.count { it == '.' } >= BUILD_SEPARATORS
+    return when {
+        order > 0 -> RadioUpdateStatus.UpToDate
+        order == 0 && (!bothBuilt || current.equals(offered, ignoreCase = true)) -> RadioUpdateStatus.UpToDate
+        order == 0 -> RadioUpdateStatus.Available(offered)
+        else -> RadioUpdateStatus.Available(SEMVER_PREFIX.find(offered)?.value ?: offered)
+    }
+}
