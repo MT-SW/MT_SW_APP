@@ -53,6 +53,7 @@ private val manifestJson = Json {
 /** Retrieves firmware files, either by direct download or by extracting from a release asset zip. */
 @SingleIn(AppScope::class)
 @Inject
+@Suppress("TooManyFunctions")
 open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
 
     /**
@@ -107,7 +108,9 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         asset: MaintenanceUf2,
         onProgress: (Float) -> Unit,
     ): FirmwareArtifact? {
-        asset.localUri?.let { return importOwnUf2(it) }
+        asset.localUri?.let {
+            return importOwnUf2(it)
+        }
         val isBootloader = isBootloaderReleaseBase(asset.url.substringBeforeLast('/'))
         // Also finds an erase image saved for use without internet; the digest decides.
         val kept = keptBootloader(KEPT_UF2, asset.fileName, asset.sha256)
@@ -120,7 +123,8 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
                 } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                     Logger.w(e) { "Maintenance image download failed: ${asset.fileName}" }
                     null
-                } ?: return null
+                }
+                ?: return null
 
         val bytes = fileHandler.readBytes(artifact)
         val actualDigest = FirmwareHashUtil.bytesToHex(FirmwareHashUtil.calculateSha256Bytes(bytes))
@@ -228,7 +232,8 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
                 } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                     Logger.w(e) { "Bootloader package download failed: ${asset.fileName}" }
                     null
-                } ?: return null
+                }
+                ?: return null
         val bytes = fileHandler.readBytes(artifact)
         if (!sha256Of(bytes).equals(asset.sha256, ignoreCase = true)) {
             Logger.e { "Bootloader package ${asset.fileName} digest mismatch (expected ${asset.sha256})" }
@@ -414,6 +419,7 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
 
     // ── Private helpers ──────────────────────────────────────────────────────
 
+    @Suppress("ReturnCount")
     private suspend fun retrieveArtifact(
         release: FirmwareRelease,
         hardware: DeviceHardware,

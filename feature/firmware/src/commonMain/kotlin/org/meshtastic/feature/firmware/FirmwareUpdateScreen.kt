@@ -567,6 +567,7 @@ private fun LocalFirmwareFileConfirmationDialog(
 }
 
 @Composable
+@Suppress("LongMethod")
 private fun FirmwareUpdateScaffold(
     onNavigateUp: () -> Unit,
     state: FirmwareUpdateState,
@@ -852,7 +853,7 @@ internal fun CheckingState() {
 }
 
 @Composable
-@Suppress("LongMethod")
+@Suppress("LongMethod", "ReturnCount", "CyclomaticComplexMethod")
 private fun ReadyState(
     state: FirmwareUpdateState.Ready,
     selectedReleaseType: FirmwareReleaseType,
@@ -928,8 +929,7 @@ private fun ReadyState(
             confirmText = stringResource(Res.string.firmware_bootloader_usb_text, device.displayName),
             infoText = Res.string.firmware_bootloader_usb_info,
             latestBootloader = state.maintenance.latestBootloader,
-            reinstallVersion =
-            state.release?.id?.removePrefix("v")?.takeIf { state.maintenance.showBootloaderUpgrade },
+            reinstallVersion = state.release?.id?.removePrefix("v")?.takeIf { state.maintenance.showBootloaderUpgrade },
             actions = actions,
             onUpgrade = actions.onBootloaderUpgrade,
         )
@@ -970,8 +970,7 @@ private fun ReadyState(
 
     if ((device.isNrf52Arc || device.isUnidentified) && !state.isRecovery) {
         // Over Bluetooth the bootloader itself says which eraser fits, so any known nRF52 will do.
-        val canErase =
-            if (overBluetooth) device.isNrf52Arc && !state.blePairingNeedsPin else actions.showNrfDriveTools
+        val canErase = if (overBluetooth) device.isNrf52Arc && !state.blePairingNeedsPin else actions.showNrfDriveTools
         LaunchedEffect(canErase, device.platformioTarget) {
             Logger.i {
                 "Erase: button enabled=$canErase, bluetooth=$overBluetooth, arch=${device.architecture}, " +
@@ -1219,8 +1218,8 @@ private fun StandaloneSection(
 }
 
 /**
- * What kind of hardware this is, for a board the app cannot tell by itself. A kind the current connection cannot
- * flash is greyed out.
+ * What kind of hardware this is, for a board the app cannot tell by itself. A kind the current connection cannot flash
+ * is greyed out.
  */
 @Composable
 private fun HardwareKindChoice(state: FirmwareUpdateState.Ready, onSelect: (String) -> Unit) {
@@ -1318,8 +1317,9 @@ private fun StandaloneChoiceCard(
                 OutlinedButton(onClick = { modelMenu = true }, modifier = Modifier.fillMaxWidth()) {
                     Text(
                         choice.model?.displayName?.takeIf { it.isNotBlank() }
-                            ?: stringResource(Res.string.firmware_hardware_diy)
-                                .takeIf { choice.diy && selectedReleaseType == FirmwareReleaseType.LOCAL }
+                            ?: stringResource(Res.string.firmware_hardware_diy).takeIf {
+                                choice.diy && selectedReleaseType == FirmwareReleaseType.LOCAL
+                            }
                             ?: stringResource(
                                 if (choice.loading && choice.models.isEmpty()) {
                                     Res.string.firmware_update_models_loading

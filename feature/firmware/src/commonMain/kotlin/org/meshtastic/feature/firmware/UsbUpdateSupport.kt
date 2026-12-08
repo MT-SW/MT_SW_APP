@@ -306,9 +306,7 @@ internal class UsbPassWriter(
                 onVolumeRead(inspection.volume)
                 if (forcedBootloader() != null) {
                     Logger.w { "Bootloader chosen by hand: the drive's Board-ID is ${inspection.volume.boardId}" }
-                    BootloaderReview.Ready(
-                        BootloaderVersions(inspection.volume.bootloaderVersion, "", chosen = true),
-                    )
+                    BootloaderReview.Ready(BootloaderVersions(inspection.volume.bootloaderVersion, "", chosen = true))
                 } else {
                     reviewBootloader(maintenanceUf2Repository.getSnapshot(), inspection.volume)
                 }

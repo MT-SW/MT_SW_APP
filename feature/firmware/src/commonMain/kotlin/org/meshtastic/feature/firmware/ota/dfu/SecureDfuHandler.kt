@@ -407,6 +407,7 @@ internal fun requireBootloaderMatches(identity: BootloaderIdentity, asset: Bootl
  * Refuses [asset] when the bootloader already runs its own build at the package's version or newer. Another board's
  * stock build is never current, whatever its version.
  */
+@Suppress("ReturnCount")
 internal fun requireBootloaderOutdated(identity: BootloaderIdentity, asset: BootloaderDfuZip) {
     if (asset.chosen) return
     val installed = identity.version ?: return
@@ -867,8 +868,8 @@ class SecureDfuHandler(
     }
 
     /**
-     * Sends the eraser, waits for the device to come back in its update mode and then sends the application, if the
-     * job has one. Without one the device stays in the update mode with no firmware.
+     * Sends the eraser, waits for the device to come back in its update mode and then sends the application, if the job
+     * has one. Without one the device stays in the update mode with no firmware.
      */
     @Suppress("LongParameterList", "ThrowsCount")
     private suspend fun runErase(

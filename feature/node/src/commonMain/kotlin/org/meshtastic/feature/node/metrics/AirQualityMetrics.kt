@@ -92,8 +92,8 @@ import org.meshtastic.core.ui.theme.GraphColors.Purple
 import org.meshtastic.core.ui.theme.GraphColors.Red
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.node.domain.usecase.NodeLogSource
-import org.meshtastic.proto.AirQualityMetrics as AirQualityMetricsProto
 import org.meshtastic.proto.Telemetry
+import org.meshtastic.proto.AirQualityMetrics as AirQualityMetricsProto
 
 /**
  * Selectable chart metric enum for air quality data series. Internal (not private) so [getValue] can be unit-tested.

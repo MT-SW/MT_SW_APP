@@ -311,7 +311,11 @@ class SecureDfuHandlerTest {
         val states = mutableListOf<FirmwareUpdateState>()
         runBlocking {
             legacyHandler(scanner, connection, timings)
-                .update(DfuJob.Application(images.application), target, UpdateStateMapper(states::add)::onEvent)
+                .update(
+                    DfuJob.Application(images.application),
+                    target,
+                    onEvent = UpdateStateMapper(states::add)::onEvent,
+                )
         }
         return states.filterIsInstance<FirmwareUpdateState.Error>().single()
     }
@@ -395,7 +399,7 @@ class SecureDfuHandlerTest {
         val events = mutableListOf<UpdateEvent>()
         runBlocking {
             legacyHandler(scanner, FakeBleConnection())
-                .update(DfuJob.BootloaderUpgrade(images, asset), target, events::add)
+                .update(DfuJob.BootloaderUpgrade(images, asset), target, onEvent = events::add)
         }
 
         assertFalse(events.filterIsInstance<UpdateEvent.Failed>().single().notInUpdateMode)

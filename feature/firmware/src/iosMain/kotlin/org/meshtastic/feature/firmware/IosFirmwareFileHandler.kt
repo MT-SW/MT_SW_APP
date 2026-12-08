@@ -175,8 +175,7 @@ class IosFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
     @OptIn(ExperimentalForeignApi::class)
     private fun keptDir(): Path {
         val base =
-            NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true)
-                .first() as String
+            NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String
         return "$base/MT_SW/bootloader".toPath()
     }
 

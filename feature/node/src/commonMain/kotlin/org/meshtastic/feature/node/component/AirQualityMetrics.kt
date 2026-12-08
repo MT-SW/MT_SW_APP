@@ -56,10 +56,9 @@ import org.meshtastic.proto.Telemetry
 
 /** Computes the EPA NowCast AQI (value + severity) from [pm25History], or null if there isn't enough data yet. */
 private fun nowCastAqi(pm25History: List<Telemetry>): Pair<Int, PmAqiSeverity>? {
-    val readings =
-        pm25History.mapNotNull { telemetry ->
-            telemetry.air_quality_metrics?.pm25_standard?.let { telemetry.time.toLong() to it.toDouble() }
-        }
+    val readings = pm25History.mapNotNull { telemetry ->
+        telemetry.air_quality_metrics?.pm25_standard?.let { telemetry.time.toLong() to it.toDouble() }
+    }
     val nowCastPm25 = AirQualityIndex.computeNowCastPm25(readings, nowSeconds) ?: return null
     val aqiValue = AirQualityIndex.pm25ToAqi(nowCastPm25)
     return PmAqiSeverity.fromAqi(aqiValue)?.let { aqiValue to it }
@@ -167,10 +166,9 @@ internal fun AirQualityInfoCards(
 
     val aqi = nowCastAqi(pm25History)
     // The category name always accompanies the value, so the AQI card never relies on color alone.
-    val aqiText =
-        aqi?.let { (value, severity) ->
-            stringResource(Res.string.aqi_value_with_severity, value, stringResource(severity.labelRes))
-        }
+    val aqiText = aqi?.let { (value, severity) ->
+        stringResource(Res.string.aqi_value_with_severity, value, stringResource(severity.labelRes))
+    }
     val status = pmStatusValues(metrics.pm_status_flags)
     val statusValues = status.keys.toList()
     val icon = MeshtasticIcons.AirQuality

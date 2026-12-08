@@ -18,10 +18,9 @@ package org.meshtastic.feature.firmware
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -30,7 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -74,7 +73,7 @@ internal fun SavedBootloadersAction(actions: FirmwareUpdateActions) {
     var open by rememberSaveable { mutableStateOf(false) }
     if (open) SavedBootloadersDialog(actions) { open = false }
     NewerBootloaderPrompt(actions)
-    LaunchedEffect(Unit) { actions.onLoadSavedFirmware() }
+    SideEffect(Unit) { actions.onLoadSavedFirmware() }
     IconButton(
         onClick = {
             Logger.i { "Firmware update: saved bootloaders opened from the gear" }
@@ -92,7 +91,7 @@ internal fun SavedBootloadersAction(actions: FirmwareUpdateActions) {
 private fun NewerBootloaderPrompt(actions: FirmwareUpdateActions) {
     val state = actions.savedBootloaders
     var answeredFor by rememberSaveable { mutableStateOf("") }
-    LaunchedEffect(Unit) { actions.onLoadSavedBootloaders() }
+    SideEffect(Unit) { actions.onLoadSavedBootloaders() }
     if (state.outdated.isEmpty() || state.busy || answeredFor == state.latest) return
     InfoWindow(
         title = stringResource(Res.string.firmware_saved_bootloaders_outdated, state.latest),
@@ -123,6 +122,7 @@ private fun NewerBootloaderPrompt(actions: FirmwareUpdateActions) {
 }
 
 @Composable
+@Suppress("LongMethod")
 private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: () -> Unit) {
     val state = actions.savedBootloaders
     // The place being filled: "" for a new one, a saved model to change or replace it, null for none.
@@ -214,7 +214,7 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
 
 /** Official releases saved for use without internet. */
 @Composable
-private fun SavedFirmwareSection(actions: FirmwareUpdateActions) {
+private fun ColumnScope.SavedFirmwareSection(actions: FirmwareUpdateActions) {
     val state = actions.savedFirmware
     var adding by rememberSaveable { mutableStateOf(false) }
     var target by rememberSaveable { mutableStateOf<String?>(null) }
@@ -282,7 +282,10 @@ private fun SavedFirmwareSection(actions: FirmwareUpdateActions) {
 internal fun SavedFirmwareChoice(actions: FirmwareUpdateActions, target: String, selected: String?) {
     val fitting = actions.savedFirmware.saved.filter { it.target == target }
     if (fitting.isEmpty()) return
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         Text(stringResource(Res.string.firmware_saved_firmware), style = MaterialTheme.typography.titleSmall)
         fitting.forEach { item ->
             GlassChoiceChip(
@@ -294,7 +297,6 @@ internal fun SavedFirmwareChoice(actions: FirmwareUpdateActions, target: String,
             }
         }
     }
-    Spacer(Modifier.height(16.dp))
 }
 
 /** First the model, then one of its versions. */

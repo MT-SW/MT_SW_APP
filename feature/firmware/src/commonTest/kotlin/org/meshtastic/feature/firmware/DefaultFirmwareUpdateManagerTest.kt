@@ -248,7 +248,8 @@ class DefaultFirmwareUpdateManagerTest {
                 nrf52Hardware,
                 "",
                 bootloaderZip,
-            ) {}
+                updateState = {},
+            )
         }
         assertFailsWith<IllegalStateException> {
             createManager("xAA:BB:CC:DD:EE:FF").upgradeBootloaderOverBle(
@@ -256,7 +257,8 @@ class DefaultFirmwareUpdateManagerTest {
                 esp32Hardware,
                 "AA:BB:CC:DD:EE:FF",
                 bootloaderZip,
-            ) {}
+                updateState = {},
+            )
         }
     }
 
@@ -270,9 +272,8 @@ class DefaultFirmwareUpdateManagerTest {
                 nrf52Hardware,
                 "AA:BB:CC:DD:EE:FF",
                 bootloaderZip,
-            ) {
-                states += it
-            }
+                updateState = { states += it },
+            )
 
         assertNull(artifact)
         assertIs<FirmwareUpdateState.Error>(states.last())

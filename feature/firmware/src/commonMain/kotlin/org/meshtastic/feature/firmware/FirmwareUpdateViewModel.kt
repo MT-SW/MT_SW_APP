@@ -23,6 +23,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -58,9 +59,9 @@ import org.meshtastic.core.datastore.model.PendingFirmwareRecovery
 import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
-import org.meshtastic.core.model.MaintenanceUf2Manifest
 import org.meshtastic.core.model.FirmwareReleaseType
 import org.meshtastic.core.model.InterfaceId
+import org.meshtastic.core.model.MaintenanceUf2Manifest
 import org.meshtastic.core.model.MyNodeInfo
 import org.meshtastic.core.model.util.anonymize
 import org.meshtastic.core.repository.DeviceHardwareRepository
@@ -115,7 +116,6 @@ import org.meshtastic.feature.firmware.ota.downloadWithProgress
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState
-import kotlin.time.Duration.Companion.seconds
 
 // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
 private val DEVICE_DETACH_TIMEOUT = 60.seconds
@@ -318,8 +318,7 @@ class FirmwareUpdateViewModel(
 
             // A transfer the radio confirmed, or a file the drive consumed; verification is a separate wait.
             is FirmwareUpdateState.Success,
-            FirmwareUpdateState.Verifying,
-            -> attempt.succeeded()
+            FirmwareUpdateState.Verifying -> attempt.succeeded()
 
             is FirmwareUpdateState.Error ->
                 if ((state.error as? UiText.Resource)?.res == Res.string.firmware_update_bootloader_already_current) {
@@ -466,7 +465,6 @@ class FirmwareUpdateViewModel(
         releaseMaintenanceLease()
     }
 
-    @Suppress("LongMethod")
     /** The kind of an unknown connected board as the user said it: device address to architecture. */
     private var chosenKind: Pair<String, String>? = null
 
@@ -491,14 +489,15 @@ class FirmwareUpdateViewModel(
                 deviceHardware = hardware,
                 customFile = true,
                 updateMethod =
-                when {
-                    standaloneDfuAddress(ready.address) != null -> FirmwareUpdateMethod.Ble
-                    hardware.isEsp32Arc -> FirmwareUpdateMethod.EspUsb
-                    else -> FirmwareUpdateMethod.Usb
-                },
+                    when {
+                        standaloneDfuAddress(ready.address) != null -> FirmwareUpdateMethod.Ble
+                        hardware.isEsp32Arc -> FirmwareUpdateMethod.EspUsb
+                        else -> FirmwareUpdateMethod.Usb
+                    },
             )
     }
 
+    @Suppress("LongMethod")
     fun checkForUpdates() {
         resetNrfDriveTool()
         manualBootloader = null
@@ -568,23 +567,23 @@ class FirmwareUpdateViewModel(
                         flowOf(false)
                     }
                 combine(
-                    releaseFlow,
-                    bootloaderVersionFlow,
-                    otherChannel(FirmwareReleaseType.STABLE),
-                    otherChannel(FirmwareReleaseType.ALPHA),
-                    pairingNeedsPinFlow,
-                ) { release, bootloaderVersion, stable, alpha, pairingNeedsPin ->
-                    fun channel(type: FirmwareReleaseType, other: FirmwareRelease?) =
-                        if (type == selectedType) release else other
-                    val reinstall =
-                        bleBootloaderReinstall(
-                            running = ourNode.firmwareVersion,
-                            stable = channel(FirmwareReleaseType.STABLE, stable),
-                            alpha = channel(FirmwareReleaseType.ALPHA, alpha),
-                            nightly = release.takeIf { selectedType == FirmwareReleaseType.NIGHTLY },
-                        )
-                    ReleaseInputs(release, bootloaderVersion, reinstall, pairingNeedsPin)
-                }
+                        releaseFlow,
+                        bootloaderVersionFlow,
+                        otherChannel(FirmwareReleaseType.STABLE),
+                        otherChannel(FirmwareReleaseType.ALPHA),
+                        pairingNeedsPinFlow,
+                    ) { release, bootloaderVersion, stable, alpha, pairingNeedsPin ->
+                        fun channel(type: FirmwareReleaseType, other: FirmwareRelease?) =
+                            if (type == selectedType) release else other
+                        val reinstall =
+                            bleBootloaderReinstall(
+                                running = ourNode.firmwareVersion,
+                                stable = channel(FirmwareReleaseType.STABLE, stable),
+                                alpha = channel(FirmwareReleaseType.ALPHA, alpha),
+                                nightly = release.takeIf { selectedType == FirmwareReleaseType.NIGHTLY },
+                            )
+                        ReleaseInputs(release, bootloaderVersion, reinstall, pairingNeedsPin)
+                    }
                     .collectLatest { inputs ->
                         val (latest, bootloaderVersion, reinstall) = inputs
                         val release = pickedSavedRelease ?: latest
@@ -612,8 +611,8 @@ class FirmwareUpdateViewModel(
                                 radioPrefs.isBle() -> {
                                     if (
                                         bluetoothRepository.isSupported &&
-                                        bluetoothFirmwareUpdateSupported &&
-                                        !deviceHardware.isRp2040Arc
+                                            bluetoothFirmwareUpdateSupported &&
+                                            !deviceHardware.isRp2040Arc
                                     ) {
                                         FirmwareUpdateMethod.Ble
                                     } else {
@@ -638,50 +637,50 @@ class FirmwareUpdateViewModel(
                                 deviceHardware = deviceHardware,
                                 address = address,
                                 showBootloaderWarning =
-                                deviceHardware.requiresBootloaderUpgradeForOta == true &&
-                                    !dismissed &&
-                                    radioPrefs.isBle() &&
-                                    bootloader?.isCurrent != true,
+                                    deviceHardware.requiresBootloaderUpgradeForOta == true &&
+                                        !dismissed &&
+                                        radioPrefs.isBle() &&
+                                        bootloader?.isCurrent != true,
                                 updateMethod = firmwareUpdateMethod,
                                 currentFirmwareVersion = ourNode.firmwareVersion,
                                 customFile = found.isUnidentified,
                                 hardwareKindChoosable = found.isUnidentified,
                                 maintenance =
-                                usbMaintenanceGate(
-                                    manifest = maintenanceUf2Manifest,
-                                    hardware = deviceHardware,
-                                    updateMethod = firmwareUpdateMethod,
-                                    hasRelease = release != null,
-                                    platformSupportsMaintenance = usbManager.supportsUf2Maintenance,
-                                    bootloader = bootloader,
-                                ),
+                                    usbMaintenanceGate(
+                                        manifest = maintenanceUf2Manifest,
+                                        hardware = deviceHardware,
+                                        updateMethod = firmwareUpdateMethod,
+                                        hasRelease = release != null,
+                                        platformSupportsMaintenance = usbManager.supportsUf2Maintenance,
+                                        bootloader = bootloader,
+                                    ),
                                 bootloader = bootloader,
                                 usbBootloaderOwnFile =
-                                usbMaintenanceGate(
-                                    manifest = maintenanceUf2Manifest,
-                                    hardware = deviceHardware,
-                                    updateMethod = firmwareUpdateMethod,
-                                    hasRelease = true,
-                                    platformSupportsMaintenance = usbManager.supportsUf2Maintenance,
-                                    bootloader = bootloader,
-                                )
-                                    .showBootloaderUpgrade,
+                                    usbMaintenanceGate(
+                                            manifest = maintenanceUf2Manifest,
+                                            hardware = deviceHardware,
+                                            updateMethod = firmwareUpdateMethod,
+                                            hasRelease = true,
+                                            platformSupportsMaintenance = usbManager.supportsUf2Maintenance,
+                                            bootloader = bootloader,
+                                        )
+                                        .showBootloaderUpgrade,
                                 bleBootloaderUpgrade =
-                                bleBootloaderUpgradeFor(
-                                    manifest = maintenanceUf2Manifest,
-                                    hardware = deviceHardware,
-                                    updateMethod = firmwareUpdateMethod,
-                                    reinstall = reinstall,
-                                )
-                                    .takeUnless { pairingNeedsPin },
+                                    bleBootloaderUpgradeFor(
+                                            manifest = maintenanceUf2Manifest,
+                                            hardware = deviceHardware,
+                                            updateMethod = firmwareUpdateMethod,
+                                            reinstall = reinstall,
+                                        )
+                                        .takeUnless { pairingNeedsPin },
                                 blePairingNeedsPin = pairingNeedsPin,
                                 bleBootloaderAdvice =
-                                bleBootloaderAdviceFor(
-                                    manifest = maintenanceUf2Manifest,
-                                    hardware = deviceHardware,
-                                    updateMethod = firmwareUpdateMethod,
-                                    bootloader = bootloader,
-                                ),
+                                    bleBootloaderAdviceFor(
+                                        manifest = maintenanceUf2Manifest,
+                                        hardware = deviceHardware,
+                                        updateMethod = firmwareUpdateMethod,
+                                        bootloader = bootloader,
+                                    ),
                             )
                     }
             }
@@ -856,11 +855,11 @@ class FirmwareUpdateViewModel(
             it.copy(
                 deviceHardware = model,
                 updateMethod =
-                when {
-                    standaloneDfuAddress(it.address) != null -> FirmwareUpdateMethod.Ble
-                    model.isEsp32Arc -> FirmwareUpdateMethod.EspUsb
-                    else -> FirmwareUpdateMethod.Usb
-                },
+                    when {
+                        standaloneDfuAddress(it.address) != null -> FirmwareUpdateMethod.Ble
+                        model.isEsp32Arc -> FirmwareUpdateMethod.EspUsb
+                        else -> FirmwareUpdateMethod.Usb
+                    },
                 customFile = false,
             )
         }
@@ -1034,8 +1033,7 @@ class FirmwareUpdateViewModel(
         viewModelScope.launch {
             val manifest = maintenanceUf2Repository.getSnapshot()
             bootloaderReleases = fetchBootloaderReleases(fileHandler)
-            val tags =
-                bootloaderDfuZipFor(manifest, target, null)?.let { bootloaderReleases.tagsFor(it) }.orEmpty()
+            val tags = bootloaderDfuZipFor(manifest, target, null)?.let { bootloaderReleases.tagsFor(it) }.orEmpty()
             val versions = (listOf(manifest.otafixReleaseTag) + tags).distinct()
             if (savedBootloaders.value.versionsFor == target) {
                 savedBootloaders.value = savedBootloaders.value.copy(versions = versions)
@@ -1068,8 +1066,9 @@ class FirmwareUpdateViewModel(
 
     fun loadSavedFirmware() = changeSavedFirmware {}
 
-    fun saveFirmware(model: DeviceHardware, release: FirmwareRelease) =
-        changeSavedFirmware { savedFirmwareStore.save(model, release) }
+    fun saveFirmware(model: DeviceHardware, release: FirmwareRelease) = changeSavedFirmware {
+        savedFirmwareStore.save(model, release)
+    }
 
     fun removeSavedFirmware(item: SavedFirmware) = changeSavedFirmware { savedFirmwareStore.remove(item) }
 
@@ -1104,10 +1103,11 @@ class FirmwareUpdateViewModel(
         savedFirmware.value = savedFirmware.value.copy(busy = true)
         viewModelScope.launch {
             safeCatching { change() }.onFailure { Logger.w(it) { "Saved firmware: change failed" } }
-            val models =
-                safeCatching { deviceHardwareRepository.listAll() }
-                    .getOrDefault(emptyList())
-                    .filter { it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc }
+            val models = safeCatching {
+                deviceHardwareRepository.listAll()
+            }
+                .getOrDefault(emptyList())
+                .filter { it.isEsp32Arc || it.isNrf52Arc || it.isRp2040Arc }
             savedFirmware.value =
                 savedFirmware.value.copy(saved = savedFirmwareStore.load(), models = models, busy = false)
         }
@@ -1150,23 +1150,21 @@ class FirmwareUpdateViewModel(
         }
         nrfDriveToolState.value = NrfDriveToolState.Working
         viewModelScope.launch {
-            val artifact =
-                safeCatching {
-                    if (ownFile == null) {
-                        ready.release?.let { firmwareRetriever.retrieveUsbFirmware(it, ready.deviceHardware) {} }
-                    } else {
-                        fileHandler.getDisplayName(ownFile)?.let { name ->
-                            val checked =
-                                if (overBluetooth) ready else ready.copy(updateMethod = FirmwareUpdateMethod.Usb)
-                            val resolved = resolveLocalFirmwareFile(ownFile, name, checked)
-                            (resolved as? LocalFirmwareResolution.Resolved)?.let {
-                                it.temporaryArtifact ?: FirmwareArtifact(it.uri, it.fileName)
-                            }
+            val artifact = safeCatching {
+                if (ownFile == null) {
+                    ready.release?.let { firmwareRetriever.retrieveUsbFirmware(it, ready.deviceHardware) {} }
+                } else {
+                    fileHandler.getDisplayName(ownFile)?.let { name ->
+                        val checked = if (overBluetooth) ready else ready.copy(updateMethod = FirmwareUpdateMethod.Usb)
+                        val resolved = resolveLocalFirmwareFile(ownFile, name, checked)
+                        (resolved as? LocalFirmwareResolution.Resolved)?.let {
+                            it.temporaryArtifact ?: FirmwareArtifact(it.uri, it.fileName)
                         }
                     }
                 }
-                    .onFailure { Logger.e(it) { "nRF drive tool: firmware not prepared" } }
-                    .getOrNull()
+            }
+                .onFailure { Logger.e(it) { "nRF drive tool: firmware not prepared" } }
+                .getOrNull()
             Logger.i { "nRF drive tool: firmware ready=${artifact != null}, ownFile=${ownFile != null}" }
             if (overBluetooth && artifact != null) {
                 startBleErase(withFirmware = true, ownFile = artifact)
@@ -1240,8 +1238,7 @@ class FirmwareUpdateViewModel(
         }
         manualBootloader = null
         bootloaderPick = BootloaderPick.Latest
-        val request =
-            if (erase) UsbMaintenanceRequest.FactoryErase else UsbMaintenanceRequest.BootloaderUpgrade
+        val request = if (erase) UsbMaintenanceRequest.FactoryErase else UsbMaintenanceRequest.BootloaderUpgrade
         val step = if (erase) UsbFileSaveStep.FactoryErase else UsbFileSaveStep.BootloaderUpgrade
         writeNrfDrive(UsbFileSavePass.FromVolume(step = step, request = request), treeUri) { written ->
             when {
@@ -1253,6 +1250,7 @@ class FirmwareUpdateViewModel(
     }
 
     /** The second step after an erase: the firmware prepared earlier goes to the drive. */
+    @Suppress("ReturnCount")
     fun writeNrfToolFirmware(treeUri: CommonUri) {
         val artifact = nrfToolFirmware ?: return
         val fileName = artifact.fileName ?: return
@@ -1271,13 +1269,15 @@ class FirmwareUpdateViewModel(
             if (nrfToolLease == null) {
                 nrfToolLease = radioOperationLock.acquire(RadioOperation.FirmwareMaintenance)
             }
-            val result =
-                safeCatching {
-                    usbPassWriter(usbManager.serialPortKeys())
-                        .write(pass, treeUri, DeviceHardware(architecture = "nrf52")) {}
-                }
-                    .onFailure { Logger.e(it) { "nRF drive tool: failed" } }
-                    .getOrNull()
+            val result = safeCatching {
+                usbPassWriter(usbManager.serialPortKeys()).write(
+                    pass,
+                    treeUri,
+                    DeviceHardware(architecture = "nrf52"),
+                ) {}
+            }
+                .onFailure { Logger.e(it) { "nRF drive tool: failed" } }
+                .getOrNull()
             Logger.i { "nRF drive tool: ${pass.step} result=$result" }
             val after = next(result == UsbPassResult.Written)
             if (after != NrfDriveToolState.PickFirmwareDrive) endNrfTool()
@@ -1373,8 +1373,8 @@ class FirmwareUpdateViewModel(
     }
 
     /**
-     * Erases an nRF52 over Bluetooth, then installs the release on the screen or [ownFile]; without [withFirmware]
-     * the device is left waiting in its update mode.
+     * Erases an nRF52 over Bluetooth, then installs the release on the screen or [ownFile]; without [withFirmware] the
+     * device is left waiting in its update mode.
      */
     @Suppress("LongMethod")
     fun startBleErase(withFirmware: Boolean, ownFile: FirmwareArtifact? = null) {
@@ -1443,6 +1443,7 @@ class FirmwareUpdateViewModel(
     }
 
     /** Upgrades the bootloader over BLE with the Ready state's offer, then puts back the offer's release. */
+    @Suppress("ReturnCount")
     fun startBleBootloaderUpgrade() {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
         val offer = currentState.bleBootloaderUpgrade ?: return
@@ -1722,7 +1723,7 @@ class FirmwareUpdateViewModel(
                 pioEnv = pioEnv,
                 releaseType = type.name,
                 deviceName = radioPrefs.devName.value ?: state.deviceHardware.displayName,
-            ),
+            )
         )
         return true
     }
@@ -1766,7 +1767,7 @@ class FirmwareUpdateViewModel(
         startUsbMaintenance(UsbMaintenanceRequest.BootloaderUpgrade)
     }
 
-    @Suppress("ReturnCount") // preconditions; each missing one must abort before the device is rebooted
+    @Suppress("ReturnCount", "LongMethod") // preconditions; each missing one must abort before the device is rebooted
     private fun startUsbMaintenance(request: UsbMaintenanceRequest, ownFirmware: FirmwareArtifact? = null) {
         val currentState = (state.value as? FirmwareUpdateState.Ready)?.forManualBootloader() ?: return
         val release =
@@ -1965,14 +1966,16 @@ class FirmwareUpdateViewModel(
                         val versions =
                             if (byHand != null) {
                                 review.versions.copy(available = byHand.zip.version, chosen = true)
-                            } else when (val pick = bootloaderPick) {
-                                BootloaderPick.Latest -> review.versions
+                            } else {
+                                when (val pick = bootloaderPick) {
+                                    BootloaderPick.Latest -> review.versions
 
-                                is BootloaderPick.Version ->
-                                    review.versions.copy(available = pick.tag, chosen = true)
+                                    is BootloaderPick.Version ->
+                                        review.versions.copy(available = pick.tag, chosen = true)
 
-                                is BootloaderPick.OwnFile ->
-                                    review.versions.copy(available = pick.fileName, chosen = true)
+                                    is BootloaderPick.OwnFile ->
+                                        review.versions.copy(available = pick.fileName, chosen = true)
+                                }
                             }
                         flashAttempt?.addDetail(KEY_BOOTLOADER_VERSION, versions.available)
                         reviewedVolume = treeUri
@@ -2050,23 +2053,24 @@ class FirmwareUpdateViewModel(
         }
     }
 
-    private fun usbPassWriter(portsBefore: Set<String>) = UsbPassWriter(
-        fileHandler = fileHandler,
-        maintenanceUf2Repository = maintenanceUf2Repository,
-        forcedBootloader = { manualBootloader?.uf2 },
-        retrieveMaintenanceUf2 = { asset, onProgress ->
-            val manifest = maintenanceUf2Repository.getSnapshot()
-            bootloaderReleases.uf2For(manifest, asset, bootloaderPick)?.let {
-                firmwareRetriever.retrieveMaintenanceUf2(it, onProgress)
-            }
-        },
-        awaitDeviceDetach = { timeout ->
-            withTimeoutOrNull(timeout) { usbManager.deviceDetachFlow().firstOrNull() } != null
-        },
-        unblockCdc = { wait, hold -> usbManager.unblockCdcPort(portsBefore, wait, hold) },
-        onVolumeRead = ::onUpdateVolumeRead,
-        onImageChosen = { flashAttempt?.addDetail(KEY_UF2_FILE, it.fileName) },
-    )
+    private fun usbPassWriter(portsBefore: Set<String>) =
+        UsbPassWriter(
+            fileHandler = fileHandler,
+            maintenanceUf2Repository = maintenanceUf2Repository,
+            forcedBootloader = { manualBootloader?.uf2 },
+            retrieveMaintenanceUf2 = { asset, onProgress ->
+                val manifest = maintenanceUf2Repository.getSnapshot()
+                bootloaderReleases.uf2For(manifest, asset, bootloaderPick)?.let {
+                    firmwareRetriever.retrieveMaintenanceUf2(it, onProgress)
+                }
+            },
+            awaitDeviceDetach = { timeout ->
+                withTimeoutOrNull(timeout) { usbManager.deviceDetachFlow().firstOrNull() } != null
+            },
+            unblockCdc = { wait, hold -> usbManager.unblockCdcPort(portsBefore, wait, hold) },
+            onVolumeRead = ::onUpdateVolumeRead,
+            onImageChosen = { flashAttempt?.addDetail(KEY_UF2_FILE, it.fileName) },
+        )
 
     private fun onUpdateVolumeRead(volume: MaintenanceVolume) {
         flashAttempt?.addDetail(KEY_BOARD_ID, volume.boardId)
@@ -2162,8 +2166,7 @@ class FirmwareUpdateViewModel(
 
                     else -> {
                         // The device may run unlisted firmware: only the file's kind is checked then.
-                        val checkedAs =
-                            if (afterBootloader) currentState.copy(customFile = true) else currentState
+                        val checkedAs = if (afterBootloader) currentState.copy(customFile = true) else currentState
                         val resolution = resolveLocalFirmwareFile(uri, fileName, checkedAs)
                         if (state.value != currentState) {
                             cleanupResolvedLocalFirmwareFile(resolution)
@@ -2199,7 +2202,7 @@ class FirmwareUpdateViewModel(
             if (validation is LocalFirmwareFileValidation.Invalid) {
                 state.value =
                     FirmwareUpdateState.Error(
-                        localFirmwareValidationError(validation.reason, pendingSelection.fileName, currentState),
+                        localFirmwareValidationError(validation.reason, pendingSelection.fileName, currentState)
                     )
                 cleanupPendingLocalFirmwareArtifact(pendingArtifact)
             } else if (pendingSelection.afterBootloader && currentState.updateMethod is FirmwareUpdateMethod.Usb) {
@@ -2343,7 +2346,7 @@ class FirmwareUpdateViewModel(
                 }
                 this.state.value =
                     FirmwareUpdateState.Error(
-                        localFirmwareValidationError(resolution.reason, resolution.fileName, state),
+                        localFirmwareValidationError(resolution.reason, resolution.fileName, state)
                     )
             }
 
@@ -2456,7 +2459,7 @@ class FirmwareUpdateViewModel(
         bootloaderFault.value = null
         if (
             currentState.updateMethod is FirmwareUpdateMethod.Ble &&
-            !isValidBluetoothAddress(standaloneDfuAddress(currentState.address) ?: currentState.address)
+                !isValidBluetoothAddress(standaloneDfuAddress(currentState.address) ?: currentState.address)
         ) {
             Logger.w { "Firmware update: no usable Bluetooth address for the device, update refused" }
             state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_no_device))
@@ -2519,41 +2522,42 @@ class FirmwareUpdateViewModel(
         reason: LocalFirmwareFileValidationReason,
         fileName: String,
         state: FirmwareUpdateState.Ready,
-    ): UiText = when (reason) {
-        LocalFirmwareFileValidationReason.MissingArchiveFirmware ->
-            UiText.Resource(
-                Res.string.firmware_update_archive_missing_target,
-                fileName,
-                state.deviceHardware.displayName,
-                state.deviceHardware.effectiveTarget,
-            )
+    ): UiText =
+        when (reason) {
+            LocalFirmwareFileValidationReason.MissingArchiveFirmware ->
+                UiText.Resource(
+                    Res.string.firmware_update_archive_missing_target,
+                    fileName,
+                    state.deviceHardware.displayName,
+                    state.deviceHardware.effectiveTarget,
+                )
 
-        LocalFirmwareFileValidationReason.MissingTarget ->
-            UiText.Resource(Res.string.firmware_update_missing_target)
+            LocalFirmwareFileValidationReason.MissingTarget ->
+                UiText.Resource(Res.string.firmware_update_missing_target)
 
-        LocalFirmwareFileValidationReason.UnsupportedUpdateMethod ->
-            UiText.Resource(Res.string.firmware_update_unsupported_update_method)
+            LocalFirmwareFileValidationReason.UnsupportedUpdateMethod ->
+                UiText.Resource(Res.string.firmware_update_unsupported_update_method)
 
-        LocalFirmwareFileValidationReason.RequiresOtaZip ->
-            UiText.Resource(Res.string.firmware_update_requires_ota_zip, state.deviceHardware.displayName)
+            LocalFirmwareFileValidationReason.RequiresOtaZip ->
+                UiText.Resource(Res.string.firmware_update_requires_ota_zip, state.deviceHardware.displayName)
 
-        LocalFirmwareFileValidationReason.RequiresBin ->
-            UiText.Resource(Res.string.firmware_update_requires_bin, state.deviceHardware.displayName)
+            LocalFirmwareFileValidationReason.RequiresBin ->
+                UiText.Resource(Res.string.firmware_update_requires_bin, state.deviceHardware.displayName)
 
-        LocalFirmwareFileValidationReason.RequiresUf2 ->
-            UiText.Resource(Res.string.firmware_update_requires_uf2, state.deviceHardware.displayName)
+            LocalFirmwareFileValidationReason.RequiresUf2 ->
+                UiText.Resource(Res.string.firmware_update_requires_uf2, state.deviceHardware.displayName)
 
-        LocalFirmwareFileValidationReason.ConfirmationContextChanged ->
-            UiText.Resource(Res.string.firmware_update_context_changed)
+            LocalFirmwareFileValidationReason.ConfirmationContextChanged ->
+                UiText.Resource(Res.string.firmware_update_context_changed)
 
-        LocalFirmwareFileValidationReason.TargetMismatch ->
-            UiText.Resource(
-                Res.string.firmware_update_invalid_local_file_detail,
-                fileName,
-                state.deviceHardware.displayName,
-                state.deviceHardware.effectiveTarget,
-            )
-    }
+            LocalFirmwareFileValidationReason.TargetMismatch ->
+                UiText.Resource(
+                    Res.string.firmware_update_invalid_local_file_detail,
+                    fileName,
+                    state.deviceHardware.displayName,
+                    state.deviceHardware.effectiveTarget,
+                )
+        }
 
     fun dismissBootloaderWarningForCurrentDevice() {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
@@ -2720,9 +2724,9 @@ class FirmwareUpdateViewModel(
         return known
             ?: DeviceHardware(
                 displayName =
-                nodeInfo?.user?.long_name?.takeIf { it.isNotBlank() }
-                    ?: safeCatching { getStringSuspend(Res.string.firmware_update_unidentified_device) }
-                        .getOrDefault("Unknown device"),
+                    nodeInfo?.user?.long_name?.takeIf { it.isNotBlank() }
+                        ?: safeCatching { getStringSuspend(Res.string.firmware_update_unidentified_device) }
+                            .getOrDefault("Unknown device"),
                 hwModel = hwModelInt ?: 0,
                 platformioTarget = target.orEmpty(),
             )
@@ -2753,11 +2757,12 @@ private sealed interface LocalFirmwareResolution {
  * For a device the catalogue could not identify, the file type decides the update path: `.bin` is an ESP32 image, any
  * other own file is treated as an nRF52 DFU package. Known hardware is left as it is.
  */
-private fun DeviceHardware.forOwnFile(fileName: String?): DeviceHardware = when {
-    !isUnidentified -> this
-    fileName?.lowercase()?.endsWith(".bin") == true -> copy(architecture = "esp32")
-    else -> copy(architecture = "nrf52")
-}
+private fun DeviceHardware.forOwnFile(fileName: String?): DeviceHardware =
+    when {
+        !isUnidentified -> this
+        fileName?.lowercase()?.endsWith(".bin") == true -> copy(architecture = "esp32")
+        else -> copy(architecture = "nrf52")
+    }
 
 private val REPORTED_VERSION = Regex("""\d+\.\d+\.\d+\.[0-9a-f]+""")
 
@@ -2773,27 +2778,26 @@ private fun shouldTryLocalFirmwareBundle(fileName: String, reason: LocalFirmware
         when (reason) {
             LocalFirmwareFileValidationReason.RequiresOtaZip,
             LocalFirmwareFileValidationReason.RequiresBin,
-            LocalFirmwareFileValidationReason.RequiresUf2,
-            -> true
+            LocalFirmwareFileValidationReason.RequiresUf2 -> true
 
             LocalFirmwareFileValidationReason.MissingArchiveFirmware,
             LocalFirmwareFileValidationReason.MissingTarget,
             LocalFirmwareFileValidationReason.TargetMismatch,
             LocalFirmwareFileValidationReason.ConfirmationContextChanged,
-            LocalFirmwareFileValidationReason.UnsupportedUpdateMethod,
-            -> false
+            LocalFirmwareFileValidationReason.UnsupportedUpdateMethod -> false
         }
 }
 
 /** Why a USB pass did not write, for the re-offered pick; `null` when it did. */
-private fun UsbPassResult.failureMessage(): UiText? = when (this) {
-    UsbPassResult.Written -> null
-    is UsbPassResult.Refused -> usbMaintenanceRefusalMessage(reason)
-    UsbPassResult.ImageDownloadFailed -> UiText.Resource(Res.string.firmware_update_retrieval_failed)
-    UsbPassResult.CopyFailed -> UiText.Resource(Res.string.firmware_maintenance_copy_failed)
-    UsbPassResult.WriteDidNotLand -> UiText.Resource(Res.string.firmware_maintenance_wrong_destination)
-    UsbPassResult.CdcUnblockFailed -> UiText.Resource(Res.string.firmware_maintenance_cdc_unblock_failed)
-}
+private fun UsbPassResult.failureMessage(): UiText? =
+    when (this) {
+        UsbPassResult.Written -> null
+        is UsbPassResult.Refused -> usbMaintenanceRefusalMessage(reason)
+        UsbPassResult.ImageDownloadFailed -> UiText.Resource(Res.string.firmware_update_retrieval_failed)
+        UsbPassResult.CopyFailed -> UiText.Resource(Res.string.firmware_maintenance_copy_failed)
+        UsbPassResult.WriteDidNotLand -> UiText.Resource(Res.string.firmware_maintenance_wrong_destination)
+        UsbPassResult.CdcUnblockFailed -> UiText.Resource(Res.string.firmware_maintenance_cdc_unblock_failed)
+    }
 
 private suspend fun cleanupTemporaryFiles(
     fileHandler: FirmwareFileHandler,
@@ -2814,12 +2818,13 @@ private fun isValidBluetoothAddress(address: String?): Boolean = address != null
 private fun isBluetoothInterfaceAddress(address: String): Boolean =
     DeviceAddress.parse(address)?.interfaceId == InterfaceId.BLUETOOTH
 
-private fun FirmwareReleaseRepository.getReleaseFlow(type: FirmwareReleaseType): Flow<FirmwareRelease?> = when (type) {
-    FirmwareReleaseType.STABLE -> stableRelease
-    FirmwareReleaseType.ALPHA -> alphaRelease
-    FirmwareReleaseType.NIGHTLY -> nightlyRelease
-    FirmwareReleaseType.LOCAL -> flowOf(null)
-}
+private fun FirmwareReleaseRepository.getReleaseFlow(type: FirmwareReleaseType): Flow<FirmwareRelease?> =
+    when (type) {
+        FirmwareReleaseType.STABLE -> stableRelease
+        FirmwareReleaseType.ALPHA -> alphaRelease
+        FirmwareReleaseType.NIGHTLY -> nightlyRelease
+        FirmwareReleaseType.LOCAL -> flowOf(null)
+    }
 
 /** The transport mechanism used to deliver firmware to the device, determined by the active radio connection. */
 sealed class FirmwareUpdateMethod(val description: StringResource) {

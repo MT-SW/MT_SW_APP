@@ -209,8 +209,7 @@ internal fun usbMaintenanceGate(
 
     // nRF-only: RP2040 boards run no Adafruit bootloader, so OTAFIX does not apply. This is a visibility hint only
     // — which image gets written is decided later from the Board-ID the drive reports.
-    val showBootloaderUpgrade =
-        hardware.isNrf52Arc && otafixSupportsTarget(manifest, hardware.effectiveTarget)
+    val showBootloaderUpgrade = hardware.isNrf52Arc && otafixSupportsTarget(manifest, hardware.effectiveTarget)
     return UsbMaintenanceGate(
         show = true,
         eraseRefusal = eraseRefusal,

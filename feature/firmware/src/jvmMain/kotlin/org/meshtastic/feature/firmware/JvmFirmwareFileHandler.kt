@@ -138,8 +138,7 @@ class JvmFirmwareFileHandler(client: HttpClient) :
     override suspend fun isRemovableDestination(destinationUri: CommonUri): Boolean = withContext(ioDispatcher) {
         val dir = destinationUri.toLocalFileOrNull()
         val size = dir?.takeIf { it.isDirectory }?.totalSpace ?: 0L
-        val isUpdateDrive =
-            dir != null && File(dir, "INFO_UF2.TXT").isFile && size in 1..MAX_UPDATE_DRIVE_BYTES
+        val isUpdateDrive = dir != null && File(dir, "INFO_UF2.TXT").isFile && size in 1..MAX_UPDATE_DRIVE_BYTES
         Logger.i { "UF2 drive check: update drive=$isUpdateDrive, size=$size bytes" }
         isUpdateDrive
     }

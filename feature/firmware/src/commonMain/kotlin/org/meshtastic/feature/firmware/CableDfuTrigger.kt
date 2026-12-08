@@ -98,17 +98,16 @@ internal suspend fun FirmwareUsbManager.restartIntoUpdateMode(portKey: String): 
         Logger.w { "Cable DFU: the picked port is gone" }
         return false
     }
-    val sent =
-        safeCatching {
-            val port = openEsp32Port(portKey) ?: return@safeCatching false
-            try {
-                port.sendEnterDfu()
-            } finally {
-                port.close()
-            }
+    val sent = safeCatching {
+        val port = openEsp32Port(portKey) ?: return@safeCatching false
+        try {
+            port.sendEnterDfu()
+        } finally {
+            port.close()
         }
-            .onFailure { Logger.w(it) { "Cable DFU: could not talk to the picked port" } }
-            .getOrDefault(false)
+    }
+        .onFailure { Logger.w(it) { "Cable DFU: could not talk to the picked port" } }
+        .getOrDefault(false)
     Logger.i { "Cable DFU: restart request sent=$sent" }
     if (sent) delay(DRIVE_WAIT_MS)
     return sent

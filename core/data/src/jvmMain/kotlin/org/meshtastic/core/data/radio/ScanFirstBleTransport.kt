@@ -19,6 +19,7 @@ package org.meshtastic.core.data.radio
 import co.touchlab.kermit.Logger
 import com.juul.kable.Peripheral
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -53,7 +54,11 @@ import kotlin.time.TimeSource
  * Bluetooth on Windows and Linux: every [connect] first looks for the device and connects to what was found. A device
  * that is not heard (held by another connection or by the system) is connected by its saved address, as before.
  */
-internal class ScanFirstBleTransport(private val address: String, private val scanner: BleScanner) : RadioTransport {
+internal class ScanFirstBleTransport(
+    private val address: String,
+    private val scanner: BleScanner,
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+) : RadioTransport {
 
     private class Link(val ble: BleTransport, val peripheral: Peripheral?) {
         var mirror: Job? = null
@@ -65,7 +70,7 @@ internal class ScanFirstBleTransport(private val address: String, private val sc
     private val status = MutableStateFlow<TransportState>(TransportState.Disconnected)
     override val state: StateFlow<TransportState> = status.asStateFlow()
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + dispatcher)
 
     @Volatile private var link: Link? = null
 
@@ -92,7 +97,6 @@ internal class ScanFirstBleTransport(private val address: String, private val sc
                 "${identity.forLog()} connected, found by scan=${found != null}, took ${started.elapsedNow()}"
             }
         } catch (e: CancellationException) {
-            Logger.i { "${identity.forLog()} connect stopped after ${started.elapsedNow()}" }
             throw e
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             Logger.w {
@@ -102,6 +106,7 @@ internal class ScanFirstBleTransport(private val address: String, private val sc
             throw e
         } finally {
             if (!connected) {
+                Logger.i { "${identity.forLog()} not connected, ended after ${started.elapsedNow()}" }
                 release()
                 status.value = TransportState.Disconnected
             }
@@ -110,15 +115,15 @@ internal class ScanFirstBleTransport(private val address: String, private val sc
 
     /** The advertisement of this device, or null when it was not heard or the scan could not run. */
     private suspend fun find(): MeshtasticBleDevice? = try {
-        scanning.withLock {
-            scanner
-                .scan(SCAN_TIME, MeshtasticBleConstants.SERVICE_UUID, address)
-                .firstOrNull {
+        scanning
+            .withLock {
+                scanner.scan(SCAN_TIME, MeshtasticBleConstants.SERVICE_UUID, address).firstOrNull {
                     // Linux also lists devices it only remembers; those carry no signal reading.
                     val advertisement = (it as? MeshtasticBleDevice)?.advertisement
                     advertisement != null && advertisement.rssi != Int.MIN_VALUE
                 } as? MeshtasticBleDevice
-        }.also { Logger.i { "${identity.forLog()} scan before connect: heard=${it != null}" } }
+            }
+            .also { Logger.i { "${identity.forLog()} scan before connect: heard=${it != null}" } }
     } catch (e: CancellationException) {
         throw e
     } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
@@ -137,8 +142,13 @@ internal class ScanFirstBleTransport(private val address: String, private val sc
         val old = link ?: return@withContext
         link = null
         old.mirror?.cancel()
-        runCatching { old.ble.disconnect() }
-            .onFailure { Logger.w { "${identity.forLog()} disconnect failed (${it::class.simpleName})" } }
+        try {
+            old.ble.disconnect()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            Logger.w { "${identity.forLog()} disconnect failed (${e::class.simpleName})" }
+        }
         old.ble.shutdown()
         // A peripheral handed to BleTransport stays ours to close.
         old.peripheral?.close()

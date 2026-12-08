@@ -28,8 +28,8 @@ internal sealed interface DfuJob {
     class BootloaderUpgrade(val images: BootloaderUpgradeImages, val asset: BootloaderDfuZip) : DfuJob
 
     /**
-     * The eraser over Legacy DFU, which wipes the device's data and returns to the update mode, then [application],
-     * if any. [erasers] are keyed by the SoftDevice they were linked for; the bootloader says which one it has, and
+     * The eraser over Legacy DFU, which wipes the device's data and returns to the update mode, then [application], if
+     * any. [erasers] are keyed by the SoftDevice they were linked for; the bootloader says which one it has, and
      * [softDeviceHint] from the hardware list stands in when it says nothing.
      */
     class Erase(

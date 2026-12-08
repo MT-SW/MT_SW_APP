@@ -41,6 +41,7 @@ data class SavedBootloader(val target: String, val name: String, val version: St
 /** A bootloader picked by model and version: the Bluetooth package and, when it is published, the drive image. */
 internal data class ModelBootloader(val zip: BootloaderDfuZip, val uf2: MaintenanceUf2?)
 
+@Suppress("ReturnCount")
 internal fun bootloaderForModel(
     manifest: MaintenanceUf2Manifest,
     releases: List<BootloaderRelease>,
@@ -110,6 +111,7 @@ internal class SavedBootloaderStore(private val fileHandler: FirmwareFileHandler
      * Downloads release [tag] for [target], taking the place of [replacing] when given. The old copies stay when
      * anything fails.
      */
+    @Suppress("ReturnCount")
     suspend fun save(
         manifest: MaintenanceUf2Manifest,
         target: String,
@@ -147,9 +149,8 @@ internal class SavedBootloaderStore(private val fileHandler: FirmwareFileHandler
     /** The erase images go along, so an erase works without internet too. They take none of the places. */
     private suspend fun saveEraseImages(manifest: MaintenanceUf2Manifest) {
         val images =
-            listOfNotNull(
-                bootloaderEraseUf2For(manifest, manifest.erase?.nrf52Bootloader?.expectedFamilyId),
-            ) + SoftDeviceVariant.entries.mapNotNull { eraseUf2ForVariant(manifest, it) }
+            listOfNotNull(bootloaderEraseUf2For(manifest, manifest.erase?.nrf52Bootloader?.expectedFamilyId)) +
+                SoftDeviceVariant.entries.mapNotNull { eraseUf2ForVariant(manifest, it) }
         var kept = 0
         images.forEach { image ->
             val have = fileHandler.keptFile(savedBootloaderFile(image.fileName)) != null
@@ -177,8 +178,7 @@ internal class SavedBootloaderStore(private val fileHandler: FirmwareFileHandler
         val artifact = fileHandler.downloadFile(url, fileName) {} ?: return false
         val bytes = fileHandler.readBytes(artifact)
         val matches =
-            FirmwareHashUtil.bytesToHex(FirmwareHashUtil.calculateSha256Bytes(bytes))
-                .equals(sha256, ignoreCase = true)
+            FirmwareHashUtil.bytesToHex(FirmwareHashUtil.calculateSha256Bytes(bytes)).equals(sha256, ignoreCase = true)
         if (matches) {
             fileHandler.keepBytes(savedBootloaderFile(fileName), bytes)
         } else {

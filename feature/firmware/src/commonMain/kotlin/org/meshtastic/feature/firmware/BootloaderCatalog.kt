@@ -78,36 +78,39 @@ internal suspend fun fetchBootloaderReleases(fileHandler: FirmwareFileHandler): 
             .onFailure { Logger.w(it) { "Bootloader releases: could not keep the list" } }
         return online.first
     }
-    val kept =
-        safeCatching {
-            fileHandler.keptFile(KEPT_RELEASES)?.let {
-                parseReleases(fileHandler.readBytes(FirmwareArtifact(it)).decodeToString())
-            }
+    val kept = safeCatching {
+        fileHandler.keptFile(KEPT_RELEASES)?.let {
+            parseReleases(fileHandler.readBytes(FirmwareArtifact(it)).decodeToString())
         }
-            .onFailure { Logger.w(it) { "Bootloader releases: could not read the kept list" } }
-            .getOrNull()
+    }
+        .onFailure { Logger.w(it) { "Bootloader releases: could not read the kept list" } }
+        .getOrNull()
     Logger.i { "Bootloader releases: offline, kept list has ${kept?.size ?: 0} release(s)" }
     return kept.orEmpty()
 }
 
-private fun parseReleases(body: String): List<BootloaderRelease>? =
-    safeCatching { releaseJson.decodeFromString<List<BootloaderRelease>>(body).filterNot { it.draft } }
-        .onFailure { Logger.w(it) { "Bootloader releases: unreadable list" } }
-        .getOrNull()
-        ?.takeIf { it.isNotEmpty() }
+private fun parseReleases(body: String): List<BootloaderRelease>? = safeCatching {
+    releaseJson.decodeFromString<List<BootloaderRelease>>(body).filterNot { it.draft }
+}
+    .onFailure { Logger.w(it) { "Bootloader releases: unreadable list" } }
+    .getOrNull()
+    ?.takeIf { it.isNotEmpty() }
 
 /** The download of [fileName] in release [tag]: only from the bootloader repository and only with a digest. */
-private fun List<BootloaderRelease>.assetFor(tag: String, fileName: String): BootloaderReleaseAsset? =
-    firstOrNull { it.tag == tag }
-        ?.assets
-        ?.firstOrNull { it.name == fileName }
-        ?.takeIf {
-            isBootloaderReleaseBase(it.url.substringBeforeLast('/')) && it.digest?.startsWith(SHA256_PREFIX) == true
-        }
+private fun List<BootloaderRelease>.assetFor(tag: String, fileName: String): BootloaderReleaseAsset? = firstOrNull {
+    it.tag == tag
+}
+    ?.assets
+    ?.firstOrNull { it.name == fileName }
+    ?.takeIf {
+        isBootloaderReleaseBase(it.url.substringBeforeLast('/')) && it.digest?.startsWith(SHA256_PREFIX) == true
+    }
 
 /** The release tags that carry a Bluetooth package for the board [base] was built for. */
-internal fun List<BootloaderRelease>.tagsFor(base: BootloaderDfuZip): List<String> =
-    map { it.tag }.filter { assetFor(it, base.fileName.replace(base.version, it)) != null }
+internal fun List<BootloaderRelease>.tagsFor(base: BootloaderDfuZip): List<String> = map {
+    it.tag
+}
+    .filter { assetFor(it, base.fileName.replace(base.version, it)) != null }
 
 /** The Bluetooth package for [pick], made from the latest one for this board. `null` when there is none. */
 internal fun List<BootloaderRelease>.dfuZipFor(base: BootloaderDfuZip, pick: BootloaderPick): BootloaderDfuZip? =

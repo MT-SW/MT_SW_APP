@@ -36,6 +36,7 @@ class CoroutineScopeConstructionTest {
             "core/data/commonMain/MockRadioTransport.kt",
             "core/data/commonMain/ReplayRadioTransport.kt",
             "core/data/commonMain/SingleFlightRefresher.kt",
+            "core/data/jvmMain/ScanFirstBleTransport.kt",
             "core/database/nonWebMain/DatabaseManager.kt",
             "core/datastore/commonMain/CoreDatastoreBindings.kt",
             "core/network/commonMain/MQTTRepositoryImpl.kt",

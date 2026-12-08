@@ -18,11 +18,11 @@
 
 package org.meshtastic.feature.firmware
 
+import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.EraseImageEntry
 import org.meshtastic.core.model.MaintenanceUf2Manifest
 import org.meshtastic.core.model.SoftDeviceVariant
-import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.network.HttpClientDefaults
 
 /**
