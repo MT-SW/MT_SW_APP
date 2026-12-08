@@ -44,7 +44,6 @@ import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_nrf_tools_done
 import org.meshtastic.core.resources.firmware_nrf_tools_erase
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_and_install
-import org.meshtastic.core.resources.firmware_nrf_tools_erase_cable
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_only
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_warning
 import org.meshtastic.core.resources.firmware_nrf_tools_failed
@@ -147,20 +146,12 @@ internal fun NrfDriveOptions(actions: FirmwareUpdateActions, ownFile: Boolean, o
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(
                 onClick = { asking = NrfAsk.Erase },
-                enabled = !working,
+                enabled = !working && !overBluetooth,
                 modifier = Modifier.weight(1f),
             ) {
                 Icon(MeshtasticIcons.Delete, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(
-                        if (overBluetooth) {
-                            Res.string.firmware_nrf_tools_erase_cable
-                        } else {
-                            Res.string.firmware_nrf_tools_erase
-                        },
-                    ),
-                )
+                Text(stringResource(Res.string.firmware_nrf_tools_erase))
             }
             InfoButton(
                 Res.string.firmware_nrf_tools,

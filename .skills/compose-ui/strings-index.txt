@@ -1846,7 +1846,6 @@ firmware_nrf_tools_bootloader
 firmware_nrf_tools_done
 firmware_nrf_tools_erase
 firmware_nrf_tools_erase_and_install
-firmware_nrf_tools_erase_cable
 firmware_nrf_tools_erase_only
 firmware_nrf_tools_erase_warning
 firmware_nrf_tools_failed

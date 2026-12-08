@@ -1897,12 +1897,11 @@
     <string name="firmware_nrf_tools_done">Done.</string>
     <string name="firmware_nrf_tools_erase">Erase</string>
     <string name="firmware_nrf_tools_erase_and_install">Erase and install firmware</string>
-    <string name="firmware_nrf_tools_erase_cable">Erase (cable)</string>
     <string name="firmware_nrf_tools_erase_only">Erase only</string>
     <string name="firmware_nrf_tools_erase_warning">Settings, channels, keys and the node list are lost for good. You may need to install the firmware again.</string>
     <string name="firmware_nrf_tools_failed">Not done. Details are in the log.</string>
     <string name="firmware_nrf_tools_firmware_drive">Erased. Now the firmware: pick the drive again (press RESET twice if it is gone).</string>
-    <string name="firmware_nrf_tools_info">For an nRF52 device on a cable, connected to the app or not. Update bootloader: the app reads the board from its drive and writes the latest bootloader. Erase: removes settings, channels, keys and the node list; you can erase only, or erase and then install the firmware chosen on this screen.</string>
+    <string name="firmware_nrf_tools_info">For an nRF52 device on a cable, connected to the app or not. Update bootloader: the app reads the board from its drive and writes the latest bootloader. Erase: removes settings, channels, keys and the node list; you can erase only, or erase and then install the firmware chosen on this screen. Over Bluetooth Erase is greyed out: it works only by cable.</string>
     <string name="firmware_nrf_tools_next">Next</string>
     <string name="firmware_nrf_tools_pick_drive">Pick the drive</string>
     <string name="firmware_nrf_tools_steps">Connect the device with a cable. The app tries to restart it into update mode by itself. WARNING: if no drive appears (for example the device has no working firmware, or you picked it over Bluetooth), press RESET twice quickly. When the drive appears, pick it.</string>
