@@ -94,6 +94,8 @@ offline-repository/
 !.claude/agents/
 !.claude/hooks/
 !.claude/skills/
+# Pobrane skille (chrisbanes/skills, android/skills) zostają tylko na tym komputerze
+.claude/skills/
 build-scan-*.scan
 # burningmesh capture replay assets (private data — generated via replay_server.py --export)
 *.fromradio
