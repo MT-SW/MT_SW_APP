@@ -39,12 +39,12 @@ Tam, gdzie w tabeli nie ma metody, ekran mówi, że aktualizacja firmware nie je
 
 Najczęstsza metoda aktualizacji dla użytkowników Androida:
 
-> ⚠️ **Ostrzeżenie:** Przerwanie aktualizacji firmware może sprawić, że radio nie uruchomi się. Trzymaj telefon w pobliżu, a oba urządzenia zasilane aż do zakończenia aktualizacji.
+> ⚠️ **Ostrzeżenie:** Przerwanie aktualizacji firmware może sprawić, że radio nie uruchomi się. Trzymaj telefon lub komputer w pobliżu, a oba urządzenia zasilane aż do zakończenia aktualizacji.
 
 1. Upewnij się, że radio jest połączone przez Bluetooth.
 2. Przejdź do ekranu Aktualizacja oprogramowania.
 3. Wybierz żądaną wersję firmware.
-4. Sprawdź listę **Przed aktualizacją** nad przyciskiem: urządzenie jest naładowane lub podłączone do zasilania, telefon zostaje blisko niego, a aplikacja zostaje otwarta do końca. Przez Wi-Fi druga pozycja mówi o tej samej sieci, przez USB o kablu, który zostaje podłączony. Dotknij **Aktualizuj** — aktualizacja rusza od razu (przy włączonym kasowaniu urządzenia najpierw pyta **Skasować i zaktualizować?**). Ekran podaje etap: **Przygotowanie urządzenia**, **Wysyłanie oprogramowania**, **Ponowne uruchamianie urządzenia**, a w **Szczegółach** widać, co aplikacja robi w tej chwili.
+4. Sprawdź listę **Przed aktualizacją upewnij się, że:** nad przyciskiem: urządzenie jest naładowane lub podłączone do zasilania, telefon lub komputer będzie blisko niego, a aplikacja będzie otwarta do końca. Przez Wi-Fi druga pozycja mówi o tej samej sieci, przez USB o kablu, który zostaje podłączony. Dotknij **Aktualizuj** — aktualizacja rusza od razu (przy włączonym kasowaniu urządzenia najpierw pyta **Skasować i zaktualizować?**). Ekran podaje etap: **Przygotowanie urządzenia**, **Wysyłanie oprogramowania**, **Ponowne uruchamianie urządzenia**, a w **Szczegółach** widać, co aplikacja robi w tej chwili.
 5. Poczekaj na zakończenie aktualizacji. Nie rozłączaj w trakcie aktualizacji.
 
 Gdy aktualizacja jest pobierana, przetwarzana, wgrywana lub weryfikowana, ekran pozostaje włączony. Systemowy przycisk lub gest wstecz podczas aktualizacji, także przy przeglądzie bootloadera, pyta **Zatrzymać aktualizację?** z wyborem **Zatrzymaj** i **Kontynuuj**. Strzałka na górnym pasku wychodzi bez pytania. Węzeł w trakcie aktualizacji zostaje w trybie aktualizacji, dopóki jej nie dokończysz lub go nie odzyskasz. Możesz też dotknąć **Zagraj w Chirpy Hop**, aby zagrać w krótką grę biegową: dotknij, aby skoczyć, przesuń w dół, aby się schylić. Postęp aktualizacji pozostaje widoczny nad grą, a przycisk wstecz wraca do ekranu aktualizacji. Gdy aktualizacja się zakończy lub nie powiedzie, gra się zatrzymuje i oferuje **Wróć do aktualizacji**. Twój najlepszy wynik jest zapisywany na tym urządzeniu.
@@ -76,7 +76,7 @@ Gdy radio ESP32 jest połączone przez sieć, a nie przez Bluetooth, aplikacja o
 
 1. Połącz się z radiem przez sieć (zobacz [Połączenia](connections)).
 2. Otwórz ekran Aktualizacja oprogramowania i wybierz wersję.
-3. Dotknij **Aktualizuj**. Trzymaj radio i telefon w tej samej sieci przez cały czas transferu.
+3. Dotknij **Aktualizuj**. Trzymaj radio oraz telefon lub komputer w tej samej sieci przez cały czas transferu.
 
 WiFi OTA instaluje obraz aplikacji ESP32, czyli plik `.bin`, a nie plik `.uf2` używany przy aktualizacji przez USB. Aplikacja sama wybiera właściwy plik z wydania.
 

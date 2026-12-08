@@ -916,7 +916,7 @@
     <string name="firmware_update_copying">Kopiowanie pliku na urządzenie</string>
     <string name="firmware_update_device">Urządzenie: %1$s</string>
     <string name="firmware_update_disclaimer_chirpy_says">Chirpy mówi: "Trzymaj drabinę w pogotowiu!"</string>
-    <string name="firmware_update_disclaimer_text">Zamierzasz przeflashować nowe firmware na swoim urządzeniu. Ten proces niesie ryzyko.\n\n• Upewnij się, że urządzenie jest naładowane.\n• Trzymaj urządzenie blisko telefonu.\n• Nie zamykaj aplikacji podczas aktualizacji.\n\nSprawdź, czy wybrałeś właściwe firmware dla swojego sprzętu.</string>
+    <string name="firmware_update_disclaimer_text">Zamierzasz przeflashować nowe firmware na swoim urządzeniu. Ten proces niesie ryzyko.\n\n• Upewnij się, że urządzenie jest naładowane.\n• Trzymaj urządzenie blisko telefonu lub komputera.\n• Nie zamykaj aplikacji podczas aktualizacji.\n\nSprawdź, czy wybrałeś właściwe firmware dla swojego sprzętu.</string>
     <string name="firmware_update_disclaimer_title">Ostrzeżenie o aktualizacji</string>
     <string name="firmware_update_disconnect_warning">Uwaga: To tymczasowo rozłączy Twoje urządzenie podczas aktualizacji.</string>
     <string name="firmware_update_do_not_close">Nie zamykaj aplikacji.</string>
@@ -932,7 +932,7 @@
     <string name="firmware_update_hang_tight">Chwila cierpliwości, pracujemy nad tym...</string>
     <string name="firmware_update_hash_rejected">Hash firmware odrzucony. Urządzenie może wymagać przypisania hasha lub aktualizacji bootloadera.</string>
     <string name="firmware_update_invalid_local_file_detail">Wybrany plik "%1$s" nie pasuje do %2$s (%3$s). Wybierz plik firmware dla tego urządzenia.</string>
-    <string name="firmware_update_keep_device_close">Trzymaj urządzenie blisko telefonu.</string>
+    <string name="firmware_update_keep_device_close">Trzymaj urządzenie blisko telefonu lub komputera.</string>
     <string name="firmware_update_custom_file_summary">Wgraj własny plik bez sprawdzania jego nazwy względem modelu urządzenia. Używaj tylko firmware zbudowanego dla tego urządzenia.</string>
     <string name="firmware_update_custom_file_title">Własny plik (bez sprawdzania nazwy)</string>
     <string name="firmware_update_unidentified_device">Nieznane urządzenie</string>
@@ -5022,7 +5022,7 @@
     <string name="firmware_update_usb_instead">Zaktualizuj przez USB</string>
     <string name="firmware_update_usb_pick_file">Wybierz plik .uf2 i zaktualizuj przez USB</string>
     <string name="firmware_dfu_title">Ustawienia aktualizacji (nRF52)</string>
-    <string name="firmware_dfu_info">Dotyczy aktualizacji urządzenia nRF52 przez Bluetooth.\n\nZESTAWY (jednym dotknięciem)\n• Szybka: przy urządzeniu tuż obok.\n• Zwykła: ustawienia domyślne.\n• Daleki zasięg: dach, drzewo, słaby sygnał. Dużo wolniej, ale spokojniej.\n\nSPOSÓB (Android i iPhone/iPad)\n• Nasza metoda: z pomiarem sygnału, samoczynnym dopasowaniem i podsumowaniem.\n• Biblioteka Nordic: druga metoda. Nie działa w niej pomiar sygnału ani samoczynne dopasowanie, a na iPhonie/iPadzie także małe paczki i czas na restart.\n\nSŁABE ŁĄCZE (pod zębatką)\n• Samoczynne dopasowanie: mierzy sygnał w trybie aktualizacji (poniżej -80 dBm od razu zwalnia) i zwalnia po każdej nieudanej próbie.\n• Małe paczki: 20 bajtów (MTU 23). Wyłączone: do 244 bajtów (High MTU), jeśli urządzenie je obsługuje.\n\nPRZESYŁANIE\n• Co ile paczek czekać na potwierdzenie: po tylu paczkach telefon czeka, aż urządzenie potwierdzi odbiór. Więcej = szybciej, mniej = pewniej. Starszy sposób (Legacy DFU) w naszej metodzie używa najwyżej 10. Poprawność pliku jest sprawdzana osobno.\n• Pauza po rozpoczęciu (tylko Legacy DFU): pomaga, gdy aktualizacja staje na samym początku.\n• Pauza przed danymi (tylko Secure DFU): chwila dla urządzenia na przygotowanie pamięci.\n\nPRÓBY I CZASY\n• Liczba prób: ile razy ponawiać po niepowodzeniu.\n• Przerwa między próbami: odczekanie przed kolejną.\n• Czas szukania urządzenia: jak długo szukać go w trybie aktualizacji.\n• Czas na restart: ile czekać, aż urządzenie przejdzie w tryb aktualizacji.\n• Czekaj, aż urządzenie się pojawi: szuka go dalej, najdłużej około 10 minut.</string>
+    <string name="firmware_dfu_info">Dotyczy aktualizacji urządzenia nRF52 przez Bluetooth.\n\nZESTAWY (jednym dotknięciem)\n• Szybka: przy urządzeniu tuż obok.\n• Zwykła: ustawienia domyślne.\n• Daleki zasięg: dach, drzewo, słaby sygnał. Dużo wolniej, ale spokojniej.\n\nSPOSÓB (Android i iPhone/iPad)\n• Nasza metoda: z pomiarem sygnału, samoczynnym dopasowaniem i podsumowaniem.\n• Biblioteka Nordic: druga metoda. Nie działa w niej pomiar sygnału ani samoczynne dopasowanie, a na iPhonie/iPadzie także małe paczki i czas na restart.\n\nSŁABE ŁĄCZE (pod zębatką)\n• Samoczynne dopasowanie: mierzy sygnał w trybie aktualizacji (poniżej -80 dBm od razu zwalnia) i zwalnia po każdej nieudanej próbie.\n• Małe paczki: 20 bajtów (MTU 23). Wyłączone: do 244 bajtów (High MTU), jeśli urządzenie je obsługuje.\n\nPRZESYŁANIE\n• Co ile paczek czekać na potwierdzenie: po tylu paczkach aplikacja czeka, aż urządzenie potwierdzi odbiór. Więcej = szybciej, mniej = pewniej. Starszy sposób (Legacy DFU) w naszej metodzie używa najwyżej 10. Poprawność pliku jest sprawdzana osobno.\n• Pauza po rozpoczęciu (tylko Legacy DFU): pomaga, gdy aktualizacja staje na samym początku.\n• Pauza przed danymi (tylko Secure DFU): chwila dla urządzenia na przygotowanie pamięci.\n\nPRÓBY I CZASY\n• Liczba prób: ile razy ponawiać po niepowodzeniu.\n• Przerwa między próbami: odczekanie przed kolejną.\n• Czas szukania urządzenia: jak długo szukać go w trybie aktualizacji.\n• Czas na restart: ile czekać, aż urządzenie przejdzie w tryb aktualizacji.\n• Czekaj, aż urządzenie się pojawi: szuka go dalej, najdłużej około 10 minut.</string>
     <string name="firmware_dfu_attempts">Liczba prób</string>
     <string name="firmware_dfu_receipt">Co ile paczek czekać na potwierdzenie</string>
     <string name="firmware_dfu_retry_delay">Przerwa między próbami (sekundy)</string>
@@ -5118,12 +5118,12 @@
     <string name="font_emphasized_info">Wyróżnione teksty to głównie tytuły i nagłówki. Tutaj mogą mieć własną czcionkę i grubość. Grubość liczy się od zwykłego tekstu: „Domyślne” oznacza tak samo gruby.</string>
     <string name="font_part_text">Zwykłe</string>
     <string name="font_part_emphasized">Wyróżnione</string>
-    <string name="firmware_update_checklist_app_open">Aplikacja zostaje otwarta do końca aktualizacji</string>
-    <string name="firmware_update_checklist_ble">Telefon zostaje blisko urządzenia</string>
-    <string name="firmware_update_checklist_power">Urządzenie jest naładowane albo podłączone do zasilania</string>
-    <string name="firmware_update_checklist_title">Przed aktualizacją</string>
-    <string name="firmware_update_checklist_usb">Kabel zostaje podłączony</string>
-    <string name="firmware_update_checklist_wifi">Telefon i urządzenie zostają w tej samej sieci</string>
+    <string name="firmware_update_checklist_app_open">aplikacja będzie otwarta do końca aktualizacji</string>
+    <string name="firmware_update_checklist_ble">telefon lub komputer będzie blisko urządzenia</string>
+    <string name="firmware_update_checklist_power">urządzenie jest naładowane albo podłączone do zasilania</string>
+    <string name="firmware_update_checklist_title">Przed aktualizacją upewnij się, że:</string>
+    <string name="firmware_update_checklist_usb">kabel będzie cały czas podłączony</string>
+    <string name="firmware_update_checklist_wifi">telefon lub komputer i urządzenie będą w tej samej sieci</string>
     <string name="firmware_update_details">Szczegóły</string>
     <string name="firmware_update_interrupted">Aktualizacja zatrzymała się przed końcem. W szczegółach zobaczysz, co zgłosiło urządzenie lub aplikacja.</string>
     <string name="firmware_update_restarts_note">Urządzenie uruchomi się ponownie kilka razy i połączy się samo po zakończeniu.</string>

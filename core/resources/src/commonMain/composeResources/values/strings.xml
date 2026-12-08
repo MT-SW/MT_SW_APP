@@ -1768,7 +1768,7 @@
     <string name="firmware_dfu_distance_warning">Updating from far away or with a weak signal (device on a roof or a tree)? Better turn on small packets.</string>
     <string name="firmware_dfu_enable_small">Turn on small packets</string>
     <string name="firmware_dfu_failure_hint">If an nRF52 update fails at weak range, try turning on small packets and retry.</string>
-    <string name="firmware_dfu_info">For updating an nRF52 device over Bluetooth.\n\nPRESETS (one tap)\n• Fast: the device is right next to you.\n• Normal: the defaults.\n• Long range: roof, tree, weak signal. Much slower but calmer.\n\nMETHOD (Android and iPhone/iPad)\n• Our method: with signal measurement, self-adjusting and a summary.\n• Nordic library: the second method. No signal measurement or self-adjusting, and on iPhone/iPad no small packets or restart time.\n\nWEAK LINK (behind the gear)\n• Self-adjusting: measures the signal in update mode (below -80 dBm it slows down at once) and slows down after each failed attempt.\n• Small packets: 20 bytes (MTU 23). Off: up to 244 bytes (High MTU) if the device supports it.\n\nTRANSFER\n• Wait for confirmation every N packets: after that many the phone waits for the device to confirm. More is faster, fewer is safer. Legacy DFU in our method uses at most 10. The file itself is checked separately.\n• Pause after start (Legacy DFU only): helps when the update stops at the very beginning.\n• Pause before data (Secure DFU only): time for the device to prepare its memory.\n\nATTEMPTS AND TIMES\n• Attempts: how many times to try again.\n• Pause between attempts: wait before the next one.\n• Device search time: how long to look for it in update mode.\n• Restart time: how long to wait for the device to enter update mode.\n• Wait for the device: keeps looking for it, about 10 minutes at most.</string>
+    <string name="firmware_dfu_info">For updating an nRF52 device over Bluetooth.\n\nPRESETS (one tap)\n• Fast: the device is right next to you.\n• Normal: the defaults.\n• Long range: roof, tree, weak signal. Much slower but calmer.\n\nMETHOD (Android and iPhone/iPad)\n• Our method: with signal measurement, self-adjusting and a summary.\n• Nordic library: the second method. No signal measurement or self-adjusting, and on iPhone/iPad no small packets or restart time.\n\nWEAK LINK (behind the gear)\n• Self-adjusting: measures the signal in update mode (below -80 dBm it slows down at once) and slows down after each failed attempt.\n• Small packets: 20 bytes (MTU 23). Off: up to 244 bytes (High MTU) if the device supports it.\n\nTRANSFER\n• Wait for confirmation every N packets: after that many the app waits for the device to confirm. More is faster, fewer is safer. Legacy DFU in our method uses at most 10. The file itself is checked separately.\n• Pause after start (Legacy DFU only): helps when the update stops at the very beginning.\n• Pause before data (Secure DFU only): time for the device to prepare its memory.\n\nATTEMPTS AND TIMES\n• Attempts: how many times to try again.\n• Pause between attempts: wait before the next one.\n• Device search time: how long to look for it in update mode.\n• Restart time: how long to wait for the device to enter update mode.\n• Wait for the device: keeps looking for it, about 10 minutes at most.</string>
     <string name="firmware_dfu_method_ours">Our method</string>
     <string name="firmware_dfu_preset_custom">Custom settings</string>
     <string name="firmware_dfu_preset_fast">Fast</string>
@@ -1902,12 +1902,12 @@
     <string name="firmware_update_bootloader_uploading">Uploading bootloader, step 1 of 2...</string>
     <string name="firmware_update_bootloader_version_unread">Firmware reinstalled, but the bootloader didn't report its version, so the upgrade isn't confirmed.</string>
     <string name="firmware_update_checking">Checking for updates...</string>
-    <string name="firmware_update_checklist_app_open">The app stays open until it finishes</string>
-    <string name="firmware_update_checklist_ble">Your phone stays close to the radio</string>
-    <string name="firmware_update_checklist_power">The radio is charged or plugged in</string>
-    <string name="firmware_update_checklist_title">Before you update</string>
-    <string name="firmware_update_checklist_usb">The cable stays plugged in</string>
-    <string name="firmware_update_checklist_wifi">Your phone and radio stay on the same network</string>
+    <string name="firmware_update_checklist_app_open">the app stays open until the update finishes</string>
+    <string name="firmware_update_checklist_ble">your phone or computer stays close to the device</string>
+    <string name="firmware_update_checklist_power">the device is charged or plugged in</string>
+    <string name="firmware_update_checklist_title">Before you update, make sure that:</string>
+    <string name="firmware_update_checklist_usb">the cable stays plugged in</string>
+    <string name="firmware_update_checklist_wifi">your phone or computer and the device stay on the same network</string>
     <string name="firmware_update_choose_port_empty">No port was found. Plug the device in with a USB cable and refresh the list.</string>
     <string name="firmware_update_choose_port_info">When no device is connected to the app (for example after a failed flash, or on a blank chip), you can pick the USB cable port and install your own file or pick the device model and a version from the full list (stable, alpha/beta, older). Over Bluetooth the list holds the devices paired with this device or in range, also from other networks, and nRF52 devices waiting in update mode. A device that works as usual is connected to the app first. It works whatever is on the device now. After the write the app does not wait for a connection. The port list depends on the system: COM ports on Windows, cu. entries on macOS, /dev/tty on Linux, USB devices on Android.</string>
     <string name="firmware_update_choose_port_refresh">Refresh the port list</string>
@@ -1931,7 +1931,7 @@
     <string name="firmware_update_dfu_title">Devices over Bluetooth</string>
     <string name="firmware_update_dfu_update_mode">In update mode</string>
     <string name="firmware_update_disclaimer_chirpy_says">Chirpy says, "Keep your ladder handy!"</string>
-    <string name="firmware_update_disclaimer_text">You are about to flash new firmware to your device. This process carries risks.\n\n• Ensure your device is charged.\n• Keep the device close to your phone.\n• Do not close the app during the update.\n\nVerify you have selected the correct firmware for your hardware.</string>
+    <string name="firmware_update_disclaimer_text">You are about to flash new firmware to your device. This process carries risks.\n\n• Ensure your device is charged.\n• Keep the device close to your phone or computer.\n• Do not close the app during the update.\n\nVerify you have selected the correct firmware for your hardware.</string>
     <string name="firmware_update_disclaimer_title">Update Warning</string>
     <string name="firmware_update_disconnect_warning">Note: This will temporarily disconnect your device during the update.</string>
     <string name="firmware_update_do_not_close">Do not close the app.</string>

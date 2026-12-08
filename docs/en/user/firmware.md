@@ -41,12 +41,12 @@ Where the table has no method, the screen says firmware updates are not supporte
 
 The most common update method for Android users:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone or computer nearby and both devices powered until the update completes.
 
 1. Ensure your node is connected via Bluetooth.
 2. Navigate to the Firmware Update screen.
 3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, your phone stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "Your phone and radio stay on the same network", over USB "The cable stays plugged in".
+4. Check the **Before you update, make sure that:** list above the button: the radio is charged or plugged in, your phone or computer stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "your phone or computer and the device stay on the same network", over USB "the cable stays plugged in".
 5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
 6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
 
@@ -83,7 +83,7 @@ When an ESP32 node is connected over the network rather than Bluetooth, the app 
 
 1. Connect to the node over the network (see [Connections](connections)).
 2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+3. Tap **Update**. Keep the node and your phone or computer on the same network for the whole transfer.
 
 Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
 
