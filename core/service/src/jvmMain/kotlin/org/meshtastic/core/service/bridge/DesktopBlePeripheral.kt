@@ -41,6 +41,16 @@ class DesktopBlePeripheral : BlePeripheral {
         // The helper is a process of its own: it must never outlive the app (a copy left behind would hold the
         // Bluetooth adapter and disturb the connection with the radio).
         Runtime.getRuntime().addShutdownHook(Thread { stop() })
+        // Also at the start of the app: sharing is switched on by hand, so waiting for it would leave a copy from an
+        // earlier run holding the adapter.
+        thread(isDaemon = true, name = "mtsw-ble-clean") {
+            synchronized(this) {
+                if (process == null) {
+                    runCatching { stopStrays() }
+                        .onFailure { Logger.w(it) { "Multiplexer: looking for old helpers failed" } }
+                }
+            }
+        }
     }
 
     @Synchronized
@@ -151,7 +161,7 @@ class DesktopBlePeripheral : BlePeripheral {
                 .filter { handle -> handle.info().command().map { STRAY.matches(File(it).name) }.orElse(false) }
                 .toList()
         strays.forEach { it.destroyForcibly() }
-        if (strays.isNotEmpty()) Logger.i { "Multiplexer: stopped ${strays.size} helper(s) left from an earlier run" }
+        Logger.i { "Multiplexer: stopped ${strays.size} helper(s) left from an earlier run" }
     }
 
     // Earlier builds left a new copy in the temporary folder at every start.
@@ -188,7 +198,7 @@ class DesktopBlePeripheral : BlePeripheral {
     private companion object {
         val OLD_COPY = Regex("mtsw-ble\\d+\\.exe")
 
-        val STRAY = Regex("mtsw-ble(\\d+)?\\.exe")
+        val STRAY = Regex("mtsw-ble(\\d+)?\\.exe( \\(deleted\\))?")
 
         val COMMANDS = setOf("central", "read", "write", "gone", "log", "pair", "unpair")
     }
