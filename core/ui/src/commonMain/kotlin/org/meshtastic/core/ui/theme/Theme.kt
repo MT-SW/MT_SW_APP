@@ -353,6 +353,10 @@ data class ColorFamily(val color: Color, val onColor: Color, val colorContainer:
 
 val unspecified_scheme = ColorFamily(Color.Unspecified, Color.Unspecified, Color.Unspecified, Color.Unspecified)
 
+/** MT_SW: warnings keep our red also with the colours of the wallpaper, which would make them pink. */
+private fun ColorScheme.withOurRed(dark: Boolean): ColorScheme =
+    copy(error = if (dark) errorDark else errorLight, onError = if (dark) onErrorDark else onErrorLight)
+
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -367,7 +371,8 @@ fun AppTheme(
         if (monochrome) {
             if (darkTheme) monoDarkScheme else monoLightScheme
         } else {
-            dynamicScheme ?: (if (darkTheme) darkScheme else lightScheme).withSaturation(saturation)
+            dynamicScheme?.withOurRed(darkTheme)
+                ?: (if (darkTheme) darkScheme else lightScheme).withSaturation(saturation)
         }
 
     // The stronger-colour themes go to true black in the dark: on an AMOLED screen the pixels are then switched off.
