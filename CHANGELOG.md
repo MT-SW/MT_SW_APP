@@ -242,7 +242,8 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
-* **Wybór bootloadera (Bluetooth: wszystkie wersje, USB: Android).** Przez Bluetooth i USB można wgrać najnowszy bootloader, inną (także starszą) wersję z listy wydań albo własny plik (.zip / .uf2). Wszystko poza najnowszym wymaga potwierdzenia ryzyka. Przycisk widać także przy aktualnym bootloaderze; okno w naszym stylu, z paskiem przewijania. Niesprawdzone na urządzeniu.
+* **Bootloader i kasowanie przez USB na komputerze.** Aktualizacja bootloadera i kasowanie podczas aktualizacji, dotąd tylko na Androidzie, działają też na komputerze (macOS, Windows, Linux). Zwykła aktualizacja bez zmian. Niesprawdzone na urządzeniu.
+* **Wybór bootloadera (Bluetooth: Android, komputer, iPhone/iPad; USB: Android i komputer).** Przez Bluetooth i USB można wgrać najnowszy bootloader, inną (także starszą) wersję z listy wydań albo własny plik (.zip / .uf2). Wszystko poza najnowszym wymaga potwierdzenia ryzyka. Przycisk widać także przy aktualnym bootloaderze; okno w naszym stylu, z paskiem przewijania. Niesprawdzone na urządzeniu.
 * **Bootloader przez USB z własnym plikiem.** Tak jak przez Bluetooth: po bootloaderze własny plik .uf2 albo oryginalne wydanie po ostrzeżeniu. Niesprawdzone na urządzeniu.
 * **Bootloader przez Bluetooth z własnym plikiem (wszystkie wersje).** Karta aktualizacji bootloadera jest widoczna także przy własnym lub nowszym oprogramowaniu i pozwala wybrać własny plik OTA .zip wgrywany po bootloaderze. Oryginał nie jest przywracany sam: trzeba go wybrać osobno, po ostrzeżeniu. Paczka z bootloaderem nadal jest pobierana. Niesprawdzone na urządzeniu.
 * **Komputer (Windows i Linux): łączenie Bluetooth z wyszukaniem.** Przed połączeniem aplikacja przez kilka sekund szuka urządzenia i łączy się z tym, co znalazła; gdy go nie słyszy, łączy się po zapisanym adresie jak dotąd. Niesprawdzone na urządzeniu.
@@ -1310,7 +1311,8 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
-* **Bootloader choice (Bluetooth: all versions, USB: Android).** Over Bluetooth and USB you can install the latest bootloader, another (also older) release from the list, or your own file (.zip / .uf2). Anything but the latest needs a risk confirmation. The button also shows when the bootloader is current; the dialog uses our style and has a scroll bar. Not tried on a device.
+* **Bootloader upgrade and erase over USB on desktop.** The bootloader upgrade and erase during update, Android-only until now, also work on desktop (macOS, Windows, Linux). The plain update is unchanged. Not tried on a device.
+* **Bootloader choice (Bluetooth: Android, desktop, iPhone/iPad; USB: Android and desktop).** Over Bluetooth and USB you can install the latest bootloader, another (also older) release from the list, or your own file (.zip / .uf2). Anything but the latest needs a risk confirmation. The button also shows when the bootloader is current; the dialog uses our style and has a scroll bar. Not tried on a device.
 * **Bootloader over USB with your own file.** As over Bluetooth: after the bootloader your own .uf2 or the original release after a warning. Not tried on a device.
 * **Bootloader over Bluetooth with your own file (all versions).** The bootloader upgrade card also shows with own or newer firmware and lets you pick your own OTA .zip to install after the bootloader. The original is never put back by itself: it has to be picked, after a warning. The bootloader package is still downloaded. Not tried on a device.
 * **Desktop (Windows and Linux): Bluetooth connect with a search first.** Before connecting the app looks for the device for a few seconds and connects to what it found; when it does not hear it, it connects by the saved address as before. Not tried on a device.

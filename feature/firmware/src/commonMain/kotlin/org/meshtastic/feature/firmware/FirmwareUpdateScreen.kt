@@ -736,7 +736,7 @@ private fun OtherStateContent(
             is FirmwareUpdateState.AwaitingFileSave ->
                 AwaitingFileSaveState(
                     state = state,
-                    onSaveFile = actions.onSaveFile,
+                    onSaveFile = actions.onSaveFile.takeUnless { state.needsDrive },
                     onPickVolume = actions.onPickVolume,
                 )
         }

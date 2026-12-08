@@ -34,6 +34,44 @@ import java.io.File
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<FirmwareUsbManager>())
 class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager() {
+    /** Factory erase and bootloader upgrade run here too; the plain update still saves the file as before. */
+    override val supportsUf2Maintenance: Boolean = true
+
+    override val picksDriveForUpdate: Boolean = false
+
+    /** Emits once an update drive that was mounted is gone, or at once when it has already restarted. */
+    override fun deviceDetachFlow(): Flow<Unit> = flow {
+        val before = withContext(ioDispatcher) { mountedUpdateDrives() }
+        while (before.isNotEmpty() && withContext(ioDispatcher) { mountedUpdateDrives().containsAll(before) }) {
+            delay(DETACH_POLL_MS)
+        }
+        Logger.i { "UF2 maintenance: update drive gone, watched=${before.size}" }
+        emit(Unit)
+    }
+
+    override suspend fun serialPortKeys(): Set<String> =
+        withContext(ioDispatcher) { SerialPort.getCommPorts().map { it.systemPortPath }.toSet() }
+
+    override suspend fun unblockCdcPort(excluding: Set<String>, waitMillis: Long, holdMillis: Long): Boolean =
+        withContext(ioDispatcher) {
+            var waited = 0L
+            var opened = false
+            while (!opened && waited <= waitMillis) {
+                val port = SerialPort.getCommPorts().firstOrNull { it.systemPortPath !in excluding }
+                if (port != null && port.openPort()) {
+                    port.setDTR()
+                    delay(holdMillis)
+                    port.closePort()
+                    opened = true
+                } else {
+                    delay(DETACH_POLL_MS)
+                    waited += DETACH_POLL_MS
+                }
+            }
+            Logger.i { "UF2 maintenance: serial port unblock, opened=$opened after $waited ms" }
+            opened
+        }
+
     /** Polls the written file and its drive: the UF2 bootloader unmounts the drive once it has taken the file. */
     override fun volumeDetachFlow(destination: CommonUri): Flow<Unit> = flow {
         val file = runCatching {
@@ -74,3 +112,14 @@ class DesktopFirmwareUsbManager : NoMaintenanceFirmwareUsbManager() {
 }
 
 private const val DETACH_POLL_MS = 500L
+
+/** The mounted drives that look like a UF2 update drive, wherever this system mounts removable drives. */
+private fun mountedUpdateDrives(): Set<String> {
+    val mounted =
+        listOf("/Volumes", "/media", "/run/media", "/mnt")
+            .flatMap { File(it).listFiles()?.toList().orEmpty() }
+            .flatMap { listOf(it) + it.listFiles()?.toList().orEmpty() }
+    val windows = System.getProperty("os.name").orEmpty().startsWith("Windows", ignoreCase = true)
+    val roots = if (windows) File.listRoots()?.toList().orEmpty() else emptyList()
+    return (mounted + roots).filter { File(it, "INFO_UF2.TXT").isFile }.map { it.absolutePath }.toSet()
+}

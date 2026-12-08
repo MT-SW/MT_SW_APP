@@ -69,7 +69,7 @@ Where the app offers it, an **Erase device during update** switch appears above 
 | BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
 | USB | Wipes the device's flash completely, then installs the selected firmware from scratch. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+It is not offered for a local firmware file or during a recovery update; the USB erase runs the maintenance sequence below (Android and desktop). Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
 
 ### ESP32 over Bluetooth with no connection to the app
 
@@ -125,7 +125,7 @@ A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't b
 
 On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+Both work on Android and desktop (on desktop you pick the device drive's folder). iPhone/iPad do not have them — use the [Web Flasher](https://flasher.meshtastic.org) on a computer.
 
 Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
 

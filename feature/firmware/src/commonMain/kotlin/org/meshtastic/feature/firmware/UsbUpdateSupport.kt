@@ -349,6 +349,7 @@ internal fun UsbFileSavePass.toAwaitingFileSave(retryMessage: UiText? = null): F
                 fileName = null,
                 step = step,
                 retryMessage = retryMessage,
+                needsDrive = true,
             )
 
         is UsbFileSavePass.Prepared ->
@@ -357,6 +358,7 @@ internal fun UsbFileSavePass.toAwaitingFileSave(retryMessage: UiText? = null): F
                 fileName = fileName,
                 step = step,
                 retryMessage = retryMessage,
+                needsDrive = true,
             )
     }
 

@@ -16,7 +16,8 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
-- **Wybór bootloadera (Bluetooth: wszystkie wersje, USB: Android).** Można wgrać najnowszy, inną (także starszą) wersję albo własny plik bootloadera (BT .zip, USB .uf2). Inne niż najnowszy wymagają potwierdzenia ryzyka. Przycisk widać też przy aktualnym bootloaderze, okno ma pasek przewijania. Niesprawdzone na urządzeniu.
+- **Bootloader i kasowanie przez USB na komputerze.** Aktualizacja bootloadera i kasowanie podczas aktualizacji, dotąd tylko na Androidzie, działają też na komputerze (macOS, Windows, Linux). Zwykła aktualizacja bez zmian. Niesprawdzone na urządzeniu.
+- **Wybór bootloadera (Bluetooth: Android, komputer, iPhone/iPad; USB: Android i komputer).** Można wgrać najnowszy, inną (także starszą) wersję albo własny plik bootloadera (BT .zip, USB .uf2). Inne niż najnowszy wymagają potwierdzenia ryzyka. Przycisk widać też przy aktualnym bootloaderze, okno ma pasek przewijania. Niesprawdzone na urządzeniu.
 - **Bootloader przez USB z własnym plikiem.** Tak jak przez Bluetooth: własny plik .uf2 albo oryginał po ostrzeżeniu. Niesprawdzone na urządzeniu.
 - **Bootloader przez Bluetooth z własnym plikiem (wszystkie wersje).** Karta aktualizacji bootloadera nie znika już przy własnym lub nowszym oprogramowaniu: można podać własny plik OTA .zip, który zostanie wgrany po bootloaderze. Przed przywróceniem oryginału aplikacja ostrzega i trzeba go wybrać osobno. Niesprawdzone na urządzeniu.
 - **Komputer (Windows i Linux): łączenie Bluetooth z wyszukaniem.** Przed połączeniem aplikacja przez chwilę szuka urządzenia; gdy go nie słyszy, łączy się po zapisanym adresie jak dotąd. Niesprawdzone na urządzeniu.

@@ -62,7 +62,7 @@ Tam, gdzie aplikacja to oferuje, nad przyciskiem aktualizacji pojawia się prze�
 | BLE / Wi-Fi OTA | Przywraca ustawienia fabryczne urządzenia po zweryfikowaniu aktualizacji. Wszystkie ustawienia i parowanie Bluetooth zostają usunięte. |
 | USB | Całkowicie kasuje pamięć flash urządzenia, a następnie instaluje wybrane firmware od nowa. |
 
-Nie jest oferowane dla lokalnego pliku firmware, podczas aktualizacji odzyskiwania, ani przez USB w aplikacji desktopowej — kasowanie przez USB uruchamia opisaną niżej sekwencję serwisową tylko dla Androida. Przez USB jest oferowane tylko dla radiów nRF52 i RP2040, a gdy aplikacja nie może bezpiecznie wykasować któregoś z nich, przełącznik jest wyszarzony i podaje powód. Potem urządzenie wymaga ponownej konfiguracji — i sparowania.
+Nie jest oferowane dla lokalnego pliku firmware, ani podczas aktualizacji odzyskiwania; kasowanie przez USB uruchamia opisaną niżej sekwencję serwisową (Android i komputer). Przez USB jest oferowane tylko dla radiów nRF52 i RP2040, a gdy aplikacja nie może bezpiecznie wykasować któregoś z nich, przełącznik jest wyszarzony i podaje powód. Potem urządzenie wymaga ponownej konfiguracji — i sparowania.
 
 ### ESP32 przez Bluetooth bez połączenia z aplikacją
 
@@ -160,7 +160,7 @@ W Meshtastic nRF52 Bootloader 2.6.0 i nowszym przerwana aktualizacja przez Bluet
 - Podłączony do komputera pokazuje NO FIRMWARE i pojawia się jako dysk aktualizacji, a nie przez Bluetooth. Skopiuj na dysk plik `.uf2` firmware swojej płyty albo użyj [Web Flashera](https://flasher.meshtastic.org). Odłącz go, aby wznowić przez Bluetooth. Aktualizacja USB w aplikacji nie może tu wystartować.
 
 
-Obie funkcje są tylko dla Androida. Zależą od kontroli dysku aktualizacji w Androidzie, więc aplikacja desktopowa ich nie pokazuje — tam użyj [Web Flashera](https://flasher.meshtastic.org).
+Obie funkcje działają na Androidzie i na komputerze (na komputerze wskazujesz folder dysku urządzenia). Na iPhonie/iPadzie ich nie ma — tam użyj [Web Flashera](https://flasher.meshtastic.org) na komputerze.
 
 Wybierz wersję firmware przed którąkolwiek z nich: aplikacja ukrywa obie, dopóki nie zostanie wybrane wydanie, ponieważ firmware jest instalowane ponownie po wykasowaniu urządzenia lub zapisaniu nowego bootloadera.
 

@@ -197,7 +197,7 @@ class FirmwareUpdateViewModel(
      * drive vetted first. Elsewhere the image is saved through a file picker, which grants access to that file only.
      */
     val picksUsbVolume: Boolean
-        get() = usbManager.supportsUf2Maintenance
+        get() = usbManager.picksDriveForUpdate
 
     val pendingLocalFirmwareFile: StateFlow<PendingLocalFirmwareFile?>
         field: MutableStateFlow<PendingLocalFirmwareFile?> = MutableStateFlow(null)

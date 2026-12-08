@@ -204,6 +204,8 @@ sealed interface FirmwareUpdateState {
         val fileName: String?,
         val step: UsbFileSaveStep = UsbFileSaveStep.Firmware,
         val retryMessage: UiText? = null,
+        /** A pass of a multi-file sequence: the drive is picked even where a plain update saves a file. */
+        val needsDrive: Boolean = false,
     ) : FirmwareUpdateState
 
     /**

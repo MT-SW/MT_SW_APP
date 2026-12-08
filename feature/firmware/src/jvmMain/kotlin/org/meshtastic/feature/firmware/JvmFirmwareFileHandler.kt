@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.firmware
 
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -116,19 +117,23 @@ class JvmFirmwareFileHandler(client: HttpClient) :
         }
 
     /**
-     * Always false on desktop: there is no Storage Access Framework to classify a volume with, and the multi-pass UF2
-     * maintenance flow is Android-only. Refusing is the fail-closed answer, consistent with [DesktopFirmwareUsbManager]
-     * reporting the CDC unblock unsupported.
+     * An update drive is recognised by its `INFO_UF2.TXT` and its tiny size, so a folder on a computer disk that merely
+     * holds a copy of that file is refused.
      */
-    override suspend fun isRemovableDestination(destinationUri: CommonUri): Boolean = false
+    override suspend fun isRemovableDestination(destinationUri: CommonUri): Boolean = withContext(ioDispatcher) {
+        val dir = destinationUri.toLocalFileOrNull()
+        val size = dir?.takeIf { it.isDirectory }?.totalSpace ?: 0L
+        val isUpdateDrive =
+            dir != null && File(dir, "INFO_UF2.TXT").isFile && size in 1..MAX_UPDATE_DRIVE_BYTES
+        Logger.i { "UF2 drive check: update drive=$isUpdateDrive, size=$size bytes" }
+        isUpdateDrive
+    }
 
     override suspend fun isDestinationReadable(destinationUri: CommonUri): Boolean =
         withContext(ioDispatcher) { destinationUri.toLocalFileOrNull()?.canRead() == true }
 
     /**
-     * Directory-based equivalents of the Android tree operations. Reachable only if a desktop maintenance flow is ever
-     * built — [isRemovableDestination] refuses first today — but implemented rather than stubbed so the behaviour is
-     * obvious to whoever gets there.
+     * Directory-based equivalents of the Android tree operations. Used by the desktop erase and bootloader sequence.
      */
     override suspend fun readSiblingText(treeUri: CommonUri, fileName: String): String? = withContext(ioDispatcher) {
         val dir = treeUri.toLocalFileOrNull() ?: return@withContext null
@@ -149,3 +154,6 @@ class JvmFirmwareFileHandler(client: HttpClient) :
                 .getOrNull()
         }
 }
+
+/** UF2 update drives are a few dozen MB; anything larger is a real disk. */
+private const val MAX_UPDATE_DRIVE_BYTES = 256L * 1024 * 1024
