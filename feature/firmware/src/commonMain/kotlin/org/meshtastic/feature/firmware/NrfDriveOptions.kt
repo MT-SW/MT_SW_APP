@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -53,6 +54,8 @@ import org.meshtastic.core.resources.firmware_nrf_tools_erase
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_and_install
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_only
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_warning
+import org.meshtastic.core.resources.firmware_nrf_tools_erase_why_bluetooth
+import org.meshtastic.core.resources.firmware_nrf_tools_erase_why_cable
 import org.meshtastic.core.resources.firmware_nrf_tools_erased_only
 import org.meshtastic.core.resources.firmware_nrf_tools_failed
 import org.meshtastic.core.resources.firmware_nrf_tools_firmware_drive
@@ -243,6 +246,21 @@ internal fun NrfDriveOptions(
                 Res.string.firmware_nrf_tools,
                 Res.string.firmware_nrf_tools_info,
                 tint = Color(HINT_INFO_YELLOW),
+            )
+        }
+        // A greyed button always says why.
+        if (!canErase) {
+            LaunchedEffect(overBluetooth) { Logger.i { "Erase: not available, bluetooth=$overBluetooth" } }
+            Text(
+                stringResource(
+                    if (overBluetooth) {
+                        Res.string.firmware_nrf_tools_erase_why_bluetooth
+                    } else {
+                        Res.string.firmware_nrf_tools_erase_why_cable
+                    },
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         when (tool) {

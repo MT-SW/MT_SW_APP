@@ -215,7 +215,8 @@ class DeviceHardwareRepositoryImpl(
         localDataSource
             .getAll()
             .filter { it.platformioTarget.isNotBlank() }
-            .map { it.asExternalModel() }
+            // Each entry is one row with its own target, so its SoftDevice is exact: erasing needs it.
+            .map { it.asExternalModel().copy(softDeviceVariant = SoftDeviceVariant.fromWire(it.softDevice)) }
             .distinctBy { it.platformioTarget }
             .sortedBy { it.displayName.lowercase() }
             .also { Logger.i { "DeviceHardwareRepository: ${it.size} models listed" } }
