@@ -470,26 +470,6 @@ class FirmwareUpdateViewModel(
     /** The kind of an unknown connected board as the user said it: device address to architecture. */
     private var chosenKind: Pair<String, String>? = null
 
-    /** The connected device the user marked as home-made, and the channel that was chosen before that. */
-    private var diyAddress: String? = null
-    private var channelBeforeDiy: FirmwareReleaseType? = null
-
-    /** The connected board is a home-made or other one: its kind is asked for instead of trusting the recognition. */
-    fun setDiyHardware(enabled: Boolean) {
-        val address = radioPrefs.selectedDevice?.identity ?: return
-        Logger.i { "Firmware update: connected board marked as DIY=$enabled" }
-        resetNrfDriveTool()
-        chosenKind = null
-        diyAddress = address.takeIf { enabled }
-        if (enabled) {
-            channelBeforeDiy = selectedReleaseType.value
-        } else {
-            channelBeforeDiy?.let { selectedReleaseType.value = it }
-            channelBeforeDiy = null
-        }
-        checkForUpdates()
-    }
-
     /** The user said what the hardware is ("esp32", "nrf52" or "rp2040"), so that the right installer is used. */
     fun selectHardwareKind(architecture: String) {
         val ready = state.value as? FirmwareUpdateState.Ready ?: return
@@ -541,10 +521,7 @@ class FirmwareUpdateViewModel(
                     enterRecoveryModeOrError()
                     return@launch
                 }
-                val detected = getDeviceHardware(ourNode)
-                val diy = diyAddress == address
-                // Marked as home-made: the recognised kind is not trusted, the user is asked for it.
-                val found = if (diy) detected.copy(architecture = "") else detected
+                val found = getDeviceHardware(ourNode)
                 // A board the app does not know takes the kind the user chose for it, which decides the installer.
                 val kind = chosenKind?.takeIf { found.isUnidentified && it.first == address }?.second
                 val deviceHardware = if (kind != null) found.copy(architecture = kind) else found
@@ -669,7 +646,6 @@ class FirmwareUpdateViewModel(
                                 currentFirmwareVersion = ourNode.firmwareVersion,
                                 customFile = found.isUnidentified,
                                 hardwareKindChoosable = found.isUnidentified,
-                                diyHardware = diy,
                                 maintenance =
                                 usbMaintenanceGate(
                                     manifest = maintenanceUf2Manifest,
@@ -852,6 +828,22 @@ class FirmwareUpdateViewModel(
         editChoice { it.copy(models = models, loading = false) }
     }
 
+    /** The board is not on the model list (home-made or other): its kind is asked for, then an own file is used. */
+    fun selectStandaloneDiy() {
+        if (!standaloneUpdate) return
+        val ready = state.value as? FirmwareUpdateState.Ready ?: return
+        Logger.i { "Firmware update: board not on the model list chosen, no connection" }
+        resetNrfDriveTool()
+        pickedSavedRelease = null
+        // Waiting in its update mode over Bluetooth, it can only be an nRF one.
+        val architecture = if (standaloneInUpdateMode(ready.address)) "nrf52" else ""
+        val hardware = DeviceHardware(displayName = ready.deviceHardware.displayName, architecture = architecture)
+        deviceHardware.value = hardware
+        selectedReleaseType.value = FirmwareReleaseType.LOCAL
+        editChoice { it.copy(diy = true, model = null, releases = emptyList(), release = null) }
+        state.value = ready.copy(release = null, deviceHardware = hardware, customFile = true)
+    }
+
     /** The user picked the model of the device on the cable; its channel and version list follow. */
     fun selectStandaloneModel(model: DeviceHardware) {
         if (!standaloneUpdate) return
@@ -859,7 +851,7 @@ class FirmwareUpdateViewModel(
         pickedSavedRelease = null
         Logger.i { "Firmware update: model chosen for a device with no connection (${model.platformioTarget})" }
         deviceHardware.value = model
-        editChoice { it.copy(model = model) }
+        editChoice { it.copy(model = model, diy = false) }
         updateStandaloneReady {
             it.copy(
                 deviceHardware = model,

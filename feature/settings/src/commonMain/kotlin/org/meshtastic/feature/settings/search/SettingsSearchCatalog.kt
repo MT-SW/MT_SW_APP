@@ -105,7 +105,6 @@ import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.firmware_esp_usb_wipe
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_bootloader_action
-import org.meshtastic.core.resources.firmware_hardware_diy
 import org.meshtastic.core.resources.firmware_hardware_kind_title
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_nrf_tools_erase
@@ -366,7 +365,6 @@ object SettingsSearchCatalog {
             Res.string.firmware_nrf_tools_bootloader to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_nrf_tools_erase to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_hardware_kind_title to FirmwareRoute.FirmwareUpdate,
-            Res.string.firmware_hardware_diy to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_attempts to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_receipt to FirmwareRoute.FirmwareUpdate,

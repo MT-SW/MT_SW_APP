@@ -122,7 +122,6 @@ import org.meshtastic.core.resources.firmware_bootloader_usb_text
 import org.meshtastic.core.resources.firmware_bootloader_use_original
 import org.meshtastic.core.resources.firmware_bootloader_which
 import org.meshtastic.core.resources.firmware_hardware_diy
-import org.meshtastic.core.resources.firmware_hardware_diy_info
 import org.meshtastic.core.resources.firmware_hardware_kind_hint
 import org.meshtastic.core.resources.firmware_hardware_kind_info
 import org.meshtastic.core.resources.firmware_hardware_kind_title
@@ -399,7 +398,7 @@ fun FirmwareUpdateScreen(
                 onDismissBootloaderWarning = viewModel::dismissBootloaderWarningForCurrentDevice,
                 onCustomFileModeChange = viewModel::setCustomFileMode,
                 onSelectHardwareKind = viewModel::selectHardwareKind,
-                onDiyHardwareChange = viewModel::setDiyHardware,
+                onSelectDiy = viewModel::selectStandaloneDiy,
                 onOpenBluetoothSettings = onOpenBluetoothSettings,
                 onSelectPort = viewModel::selectStandalonePort,
                 onSelectDfuDevice = viewModel::selectStandaloneDfuDevice,
@@ -858,26 +857,16 @@ private fun ReadyState(
     selectedReleaseType: FirmwareReleaseType,
     actions: FirmwareUpdateActions,
 ) {
-    // A connected board the app recognised can still be a home-made one; an unknown one is asked about anyway.
-    val connected = LocalStandaloneChoice.current == null && !state.isRecovery
-    if (connected && (state.diyHardware || !state.hardwareKindChoosable)) {
-        DiyHardwareButton(state.diyHardware, actions.onDiyHardwareChange)
-        Spacer(Modifier.height(16.dp))
-    }
-
     if (state.hardwareKindChoosable && !state.isRecovery) {
-        HardwareKindChoice(state, actions.onSelectHardwareKind)
-        Spacer(Modifier.height(16.dp))
+        // Without a connection the model list comes first; the kind is asked only for a board that is not on it.
+        val standalone = LocalStandaloneChoice.current
+        if (standalone == null) {
+            HardwareKindChoice(state, actions.onSelectHardwareKind)
+            Spacer(Modifier.height(16.dp))
+        }
         // Nothing else is offered until the app knows which installer to use.
         if (state.deviceHardware.isUnidentified) {
-            LocalStandaloneChoice.current?.let { choice ->
-                StandaloneChoiceCard(
-                    choice = choice,
-                    selectedReleaseType = selectedReleaseType,
-                    onSelectModel = actions.onSelectModel,
-                    onSelectRelease = actions.onSelectRelease,
-                )
-            }
+            standalone?.let { StandaloneSection(it, state, selectedReleaseType, actions) }
             return
         }
     }
@@ -893,15 +882,7 @@ private fun ReadyState(
         return
     }
 
-    LocalStandaloneChoice.current?.let { choice ->
-        StandaloneChoiceCard(
-            choice = choice,
-            selectedReleaseType = selectedReleaseType,
-            onSelectModel = actions.onSelectModel,
-            onSelectRelease = actions.onSelectRelease,
-        )
-        Spacer(Modifier.height(16.dp))
-    }
+    LocalStandaloneChoice.current?.let { StandaloneSection(it, state, selectedReleaseType, actions) }
 
     var showWipeConfirmation by remember { mutableStateOf(false) }
     // Deliberately not persisted anywhere: the wipe is an explicit per-update opt-in, never sticky.
@@ -1203,24 +1184,25 @@ private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFile
     }
 }
 
+/** The model list of a device with no connection and, for a board that is not on it, the question about its kind. */
 @Composable
-private fun DiyHardwareButton(selected: Boolean, onChange: (Boolean) -> Unit) {
-    val content: @Composable RowScope.() -> Unit = {
-        Icon(MeshtasticIcons.HardwareModel, contentDescription = null)
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(Res.string.firmware_hardware_diy))
-    }
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        if (selected) {
-            Button(onClick = { onChange(false) }, modifier = Modifier.weight(1f), content = content)
-        } else {
-            OutlinedButton(onClick = { onChange(true) }, modifier = Modifier.weight(1f), content = content)
-        }
-        InfoButton(
-            Res.string.firmware_hardware_diy,
-            Res.string.firmware_hardware_diy_info,
-            tint = Color(HINT_INFO_YELLOW),
-        )
+private fun StandaloneSection(
+    choice: StandaloneChoice,
+    state: FirmwareUpdateState.Ready,
+    selectedReleaseType: FirmwareReleaseType,
+    actions: FirmwareUpdateActions,
+) {
+    StandaloneChoiceCard(
+        choice = choice,
+        selectedReleaseType = selectedReleaseType,
+        onSelectModel = actions.onSelectModel,
+        onSelectDiy = actions.onSelectDiy,
+        onSelectRelease = actions.onSelectRelease,
+    )
+    Spacer(Modifier.height(16.dp))
+    if (choice.diy) {
+        HardwareKindChoice(state, actions.onSelectHardwareKind)
+        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -1312,6 +1294,7 @@ private fun StandaloneChoiceCard(
     choice: StandaloneChoice,
     selectedReleaseType: FirmwareReleaseType,
     onSelectModel: (DeviceHardware) -> Unit,
+    onSelectDiy: () -> Unit,
     onSelectRelease: (FirmwareRelease) -> Unit,
 ) {
     StyledCard(modifier = Modifier.fillMaxWidth()) {
@@ -1323,6 +1306,7 @@ private fun StandaloneChoiceCard(
                 OutlinedButton(onClick = { modelMenu = true }, modifier = Modifier.fillMaxWidth()) {
                     Text(
                         choice.model?.displayName?.takeIf { it.isNotBlank() }
+                            ?: stringResource(Res.string.firmware_hardware_diy).takeIf { choice.diy }
                             ?: stringResource(
                                 if (choice.loading && choice.models.isEmpty()) {
                                     Res.string.firmware_update_models_loading
@@ -1361,6 +1345,15 @@ private fun StandaloneChoiceCard(
                             )
                         }
                     }
+                    // Always last: a board that is not on the list.
+                    DropdownMenuItem(
+                        text = { Text(stringResource(Res.string.firmware_hardware_diy)) },
+                        leadingIcon = { Icon(MeshtasticIcons.HardwareModel, contentDescription = null) },
+                        onClick = {
+                            modelMenu = false
+                            onSelectDiy()
+                        },
+                    )
                 }
             }
             if (selectedReleaseType != FirmwareReleaseType.LOCAL && choice.model != null) {

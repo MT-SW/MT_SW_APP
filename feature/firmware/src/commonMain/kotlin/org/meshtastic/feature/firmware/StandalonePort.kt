@@ -71,6 +71,8 @@ internal fun applicationAddressOf(bootloaderAddress: String): String {
 data class StandaloneChoice(
     val models: List<DeviceHardware> = emptyList(),
     val model: DeviceHardware? = null,
+    /** The board is not on the model list: home-made or other. */
+    val diy: Boolean = false,
     val releases: List<FirmwareRelease> = emptyList(),
     val release: FirmwareRelease? = null,
     val loading: Boolean = false,

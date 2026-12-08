@@ -5243,6 +5243,5 @@
     <string name="firmware_hardware_kind_title">Jaki to sprzęt?</string>
     <string name="firmware_hardware_kind_info">Aplikacja nie wie, co to za płytka, więc wybierz jej rodzaj, żeby użyć właściwego instalatora.\n\nESP32: plik .bin, przez USB, Wi-Fi lub Bluetooth.\nnRF52: plik .zip przez Bluetooth albo .uf2 przez USB.\nRP2040: plik .uf2 przez USB.\n\nRodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Używaj tylko pliku zbudowanego dla Twojej płytki.</string>
     <string name="firmware_hardware_kind_hint">Wybierz rodzaj sprzętu, żeby przejść dalej.</string>
-    <string name="firmware_hardware_diy">Sprzęt DIY lub inny</string>
-    <string name="firmware_hardware_diy_info">Włącz, gdy podłączone urządzenie jest własnej produkcji albo aplikacja rozpoznała je źle. Aplikacja zapyta wtedy o rodzaj sprzętu (ESP32, nRF52 lub RP2040) i wgrasz własny plik. Naciśnij ponownie, żeby wrócić do rozpoznanego modelu. Wybór trwa do zamknięcia aplikacji.</string>
+    <string name="firmware_hardware_diy">Nie ma na liście (DIY lub inny)</string>
 </resources>

@@ -1869,8 +1869,7 @@
     <string name="firmware_gate_message">This radio's firmware (%1$s) is older than the minimum this app supports (%2$s). Update the firmware to keep using the app. Latest stable firmware version: %3$s</string>
     <string name="firmware_gate_title">Firmware update required</string>
     <string name="firmware_gate_update">Update firmware</string>
-    <string name="firmware_hardware_diy">DIY or other board</string>
-    <string name="firmware_hardware_diy_info">Turn it on when the connected device is home-made or the app recognised it wrongly. The app then asks for the hardware kind (ESP32, nRF52 or RP2040) and you install your own file. Press again to go back to the recognised model. The choice lasts until the app is closed.</string>
+    <string name="firmware_hardware_diy">Not on the list (DIY or other)</string>
     <string name="firmware_hardware_kind_hint">Choose the kind of hardware to go on.</string>
     <string name="firmware_hardware_kind_info">The app cannot tell what this board is, so choose its kind to use the right installer.\n\nESP32: a .bin file, over USB, Wi-Fi or Bluetooth.\nnRF52: a .zip file over Bluetooth or a .uf2 file over USB.\nRP2040: a .uf2 file over USB.\n\nA kind that cannot be flashed over the current connection is greyed out. Use only a file built for your board.</string>
     <string name="firmware_hardware_kind_title">What hardware is it?</string>

@@ -109,8 +109,6 @@ sealed interface FirmwareUpdateState {
         val customFile: Boolean = false,
         /** The app cannot tell what the hardware is (or there is no connection): the user may say which kind it is. */
         val hardwareKindChoosable: Boolean = false,
-        /** The user said that the connected board, though recognised, is a home-made or other one. */
-        val diyHardware: Boolean = false,
         /** The bootloader the connected device reports, on any transport; `null` when it reports none. */
         val bootloader: BootloaderStatus? = null,
         /** The USB bootloader upgrade can run with the user's own firmware file, with or without a release. */

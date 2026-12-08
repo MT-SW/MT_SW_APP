@@ -86,7 +86,7 @@ data class FirmwareUpdateActions(
     /** Turns the own-file mode (file name not compared with the device model) on or off. */
     val onCustomFileModeChange: (Boolean) -> Unit = {},
     val onSelectHardwareKind: (String) -> Unit = {},
-    val onDiyHardwareChange: (Boolean) -> Unit = {},
+    val onSelectDiy: () -> Unit = {},
     /** Opens the radio's Bluetooth settings, where its pairing mode is changed. */
     val onOpenBluetoothSettings: () -> Unit,
     val onSelectPort: (SerialPortChoice) -> Unit = {},
