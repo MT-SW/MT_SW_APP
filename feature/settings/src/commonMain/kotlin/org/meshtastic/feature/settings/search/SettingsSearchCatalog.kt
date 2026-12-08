@@ -103,6 +103,7 @@ import org.meshtastic.core.resources.firmware_esp_usb_fast
 import org.meshtastic.core.resources.firmware_esp_usb_merged
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.firmware_esp_usb_wipe
+import org.meshtastic.core.resources.firmware_maintenance_upgrade_bootloader_action
 import org.meshtastic.core.resources.firmware_standalone_title
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.font_family
@@ -351,6 +352,7 @@ object SettingsSearchCatalog {
             Res.string.device_backup_auto to FirmwareRoute.FirmwareUpdate,
             Res.string.device_backup_restore_auto to FirmwareRoute.FirmwareUpdate,
             Res.string.device_backup_restore to FirmwareRoute.FirmwareUpdate,
+            Res.string.firmware_maintenance_upgrade_bootloader_action to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_title to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_attempts to FirmwareRoute.FirmwareUpdate,
             Res.string.firmware_dfu_receipt to FirmwareRoute.FirmwareUpdate,

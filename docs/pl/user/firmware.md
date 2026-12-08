@@ -122,11 +122,12 @@ Ekran oferuje **Zaktualizuj bootloader** przez Bluetooth, gdy spełnione jest ws
 
 - węzeł jest połączony przez Bluetooth
 - zgłasza bootloader starszy niż najnowsze wydanie
-- wybrana jest wersja firmware
+
+Po dotknięciu przycisku aplikacja pyta, co wgrać po bootloaderze: **własny plik OTA .zip** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu, że przy innym oprogramowaniu (np. MT_SW_FIRMWARE) straci się część funkcji. Gdy urządzenie ma oprogramowanie nowsze od oficjalnych, zostaje tylko własny plik.
 
 Przed startem odłącz kabel USB. Przy podłączonym kablu nowy bootloader uruchamia się jako dysk aktualizacji, a nie przez Bluetooth, i aplikacja nie może wysłać firmware.
 
-Aplikacja wysyła nowy bootloader przez Bluetooth, a potem instaluje ponownie wybrane firmware, bo zapis bootloadera je kasuje. Cała aktualizacja trwa około 10 minut. Potem wiersz **Bootloader** pokazuje najnowsze wydanie.
+Aplikacja wysyła nowy bootloader przez Bluetooth, a potem instaluje wybrany plik albo oryginalne wydanie, bo zapis bootloadera je kasuje. Cała aktualizacja trwa około 10 minut. Potem wiersz **Bootloader** pokazuje najnowsze wydanie.
 
 Przed zapisem aplikacja sprawdza pobrany pakiet i odczytuje z bootloadera nazwę płyty. Jeśli pakiet nie przejdzie weryfikacji, nic nie jest zapisywane. Przez Bluetooth aktualizacja działa tylko na bootloaderze używającym Legacy DFU. Na każdym innym aktualizacja się zatrzymuje, nic nie jest zapisywane, a aplikacja próbuje przywrócić węzeł do jego firmware. Jeśli zostaje w trybie aktualizacji, zobacz [Aktualizacja się zawiesiła](#aktualizacja-się-zawiesiła). Jeśli bootloader podaje inną płytę albo żadnej, nic nie jest zapisywane, a węzeł uruchamia się ponownie w swoim firmware.
 
