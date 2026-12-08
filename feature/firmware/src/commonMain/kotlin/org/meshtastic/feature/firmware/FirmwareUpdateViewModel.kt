@@ -448,6 +448,7 @@ class FirmwareUpdateViewModel(
 
     @Suppress("LongMethod")
     fun checkForUpdates() {
+        resetNrfDriveTool()
         manualBootloader = null
         standaloneUpdate = false
         standaloneChoice.value = null
@@ -663,6 +664,7 @@ class FirmwareUpdateViewModel(
      */
     fun openOtherDeviceChoice() {
         Logger.i { "Firmware update: another device than the connected one chosen" }
+        resetNrfDriveTool()
         updateJob?.cancel()
         clearPendingLocalFirmwareFile()
         viewModelScope.launch { showPortChoice() }
@@ -681,6 +683,7 @@ class FirmwareUpdateViewModel(
      * where it is not yet.
      */
     fun selectStandaloneDfuDevice(device: DfuDeviceChoice) {
+        resetNrfDriveTool()
         Logger.i { "Firmware update: device chosen over Bluetooth, inUpdateMode=${device.inUpdateMode}, no connection" }
         standaloneUpdate = true
         val hardware = DeviceHardware(displayName = device.name, architecture = "nrf52")
@@ -709,6 +712,7 @@ class FirmwareUpdateViewModel(
 
     /** The user picked [port]: from here on the update is a normal own-file one over the cable, with no connection. */
     fun selectStandalonePort(port: SerialPortChoice) {
+        resetNrfDriveTool()
         Logger.i { "Firmware update: serial port chosen by hand, no device connected" }
         standaloneUpdate = true
         val hardware = DeviceHardware(displayName = port.label, architecture = "esp32")
@@ -759,6 +763,7 @@ class FirmwareUpdateViewModel(
     /** The user picked the model of the device on the cable; its channel and version list follow. */
     fun selectStandaloneModel(model: DeviceHardware) {
         if (!standaloneUpdate) return
+        resetNrfDriveTool()
         Logger.i { "Firmware update: model chosen for a device with no connection (${model.platformioTarget})" }
         deviceHardware.value = model
         editChoice { it.copy(model = model) }
@@ -1604,8 +1609,11 @@ class FirmwareUpdateViewModel(
             updateJob?.cancel()
             updateJob = viewModelScope.launch {
                 try {
+                    // A device picked by hand is restarted over its own port, never through the connected node.
+                    if (standaloneUpdate) restartByCableIfPicked(currentState.address, currentState.deviceHardware)
                     pendingUsbPasses =
                         performUsbMaintenance(
+                            askNodeToReboot = !standaloneUpdate,
                             request = request,
                             release = release,
                             hardware = currentState.deviceHardware,

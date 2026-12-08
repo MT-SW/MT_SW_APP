@@ -114,6 +114,7 @@ internal suspend fun performUsbMaintenance(
     nodeRepository: NodeRepository,
     updateState: (FirmwareUpdateState) -> Unit,
     retrieveUsbFirmware: suspend (FirmwareRelease, DeviceHardware, (Float) -> Unit) -> FirmwareArtifact?,
+    askNodeToReboot: Boolean = true,
 ): List<UsbFileSavePass> {
     val firmware =
         try {
@@ -141,7 +142,7 @@ internal suspend fun performUsbMaintenance(
             UsbMaintenanceRequest.BootloaderUpgrade -> UsbFileSaveStep.BootloaderUpgrade
         }
 
-    rebootToUf2Bootloader(radioController, nodeRepository, updateState)
+    rebootToUf2Bootloader(radioController, nodeRepository, updateState, askNodeToReboot)
 
     val passes =
         listOf(

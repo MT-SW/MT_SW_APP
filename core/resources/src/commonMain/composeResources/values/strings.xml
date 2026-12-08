@@ -1894,6 +1894,7 @@
     <string name="firmware_maintenance_wrong_destination">That location isn't the device's update drive, so nothing was written to the device. Select the removable drive that appears when the device is in update mode.</string>
     <string name="firmware_nrf_tools">nRF by cable</string>
     <string name="firmware_nrf_tools_bootloader">Update bootloader</string>
+    <string name="firmware_nrf_tools_bootloader_warning">After a new bootloader the firmware may have to be installed again. Have it with you.</string>
     <string name="firmware_nrf_tools_done">Done.</string>
     <string name="firmware_nrf_tools_erase">Erase</string>
     <string name="firmware_nrf_tools_erase_and_install">Erase and install firmware</string>
@@ -1916,7 +1917,7 @@
     <string name="firmware_saved_bootloaders_ask">Download it for the saved models? Choose all or one.</string>
     <string name="firmware_saved_bootloaders_empty">Nothing saved yet.</string>
     <string name="firmware_saved_bootloaders_full">All places are taken. Use Replace to swap one.</string>
-    <string name="firmware_saved_bootloaders_info">Save bootloaders for up to 5 models before you go somewhere without internet. One version per model. When you upgrade a bootloader, the saved package is used automatically. When a newer version comes out, Update downloads it for the saved models. Take your own firmware file with you: a bootloader upgrade erases the firmware. Downloading needs internet. Replace swaps a saved model for another one.</string>
+    <string name="firmware_saved_bootloaders_info">Save bootloaders for up to 5 models before you go somewhere without internet. One version per model. When you upgrade a bootloader, the saved package is used automatically. When a newer version comes out, Update downloads it for the saved models. Take your own firmware file with you: a bootloader upgrade erases the firmware. Downloading needs internet. Replace swaps a saved model for another one. Erase files are saved here too, so an erase works without internet.</string>
     <string name="firmware_saved_bootloaders_not_now">Not now</string>
     <string name="firmware_saved_bootloaders_outdated">Newer version: %1$s</string>
     <string name="firmware_saved_bootloaders_replace">Replace</string>

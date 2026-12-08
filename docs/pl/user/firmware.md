@@ -138,6 +138,8 @@ Przy zapisywaniu wybierasz **model i wersję**. Gdy wyjdzie nowsza, ekran aktual
 
 **nRF przez kabel** (Android i komputer): po wybraniu urządzenia nRF52, podłączonego albo z listy, na ekranie aktualizacji są opcje **Aktualizuj bootloader** i **Wyczyść** (samo czyszczenie albo czyszczenie i wgranie oprogramowania). Aplikacja sama przełącza urządzenie w tryb aktualizacji (połączone albo wybrane z listy portów); jeśli dysk się nie pojawi, naciśnij dwa razy RESET. Potem wskaż dysk. Przez Bluetooth bootloader można też wgrać urządzeniu wybranemu bez połączenia (**Aktualizuj bootloader**).
 
+Pliki czyszczące zapisują się razem z bootloaderami pod kółkiem.
+
 Na ekranie jest jeden przycisk **Aktualizuj bootloader**; ręczny wybór modelu i wersji otwiera się z jego okna (przez Bluetooth od razu). **Wyczyść** jest wyszarzone, gdy nie da się go użyć.
 
 Przez Bluetooth przycisk **Aktualizuj bootloader** sam przełącza urządzenie w tryb aktualizacji (wszystkie wersje).

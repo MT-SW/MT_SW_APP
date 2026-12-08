@@ -109,7 +109,8 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
     ): FirmwareArtifact? {
         asset.localUri?.let { return importOwnUf2(it) }
         val isBootloader = isBootloaderReleaseBase(asset.url.substringBeforeLast('/'))
-        val kept = if (isBootloader) keptBootloader(KEPT_UF2, asset.fileName, asset.sha256) else null
+        // Also finds an erase image saved for use without internet; the digest decides.
+        val kept = keptBootloader(KEPT_UF2, asset.fileName, asset.sha256)
         val artifact =
             kept
                 ?: try {

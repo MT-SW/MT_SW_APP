@@ -22,6 +22,7 @@ import kotlinx.serialization.json.Json
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.MaintenanceUf2Manifest
+import org.meshtastic.core.model.SoftDeviceVariant
 import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
 
 /** How many models can have a bootloader saved for use without internet. */
@@ -140,6 +141,26 @@ internal class SavedBootloaderStore(private val fileHandler: FirmwareFileHandler
         others.add(if (place in 0..others.size) place else others.size, entry)
         write(others)
         Logger.i { "Saved bootloaders: $target $tag saved, ${files.size} file(s)" }
+        saveEraseImages(manifest)
+    }
+
+    /** The erase images go along, so an erase works without internet too. They take none of the places. */
+    private suspend fun saveEraseImages(manifest: MaintenanceUf2Manifest) {
+        val images =
+            listOfNotNull(
+                bootloaderEraseUf2For(manifest, manifest.erase?.nrf52Bootloader?.expectedFamilyId),
+            ) + SoftDeviceVariant.entries.mapNotNull { eraseUf2ForVariant(manifest, it) }
+        var kept = 0
+        images.forEach { image ->
+            val have = fileHandler.keptFile(savedBootloaderFile(image.fileName)) != null
+            val ok =
+                have ||
+                    safeCatching { download(image.url, image.fileName, image.sha256) }
+                        .onFailure { Logger.w(it) { "Saved bootloaders: erase image not downloaded" } }
+                        .getOrDefault(false)
+            if (ok) kept++
+        }
+        Logger.i { "Saved bootloaders: $kept of ${images.size} erase image(s) kept" }
     }
 
     suspend fun remove(target: String) {

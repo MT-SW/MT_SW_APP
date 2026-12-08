@@ -42,6 +42,7 @@ import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.firmware_bootloader_manual
 import org.meshtastic.core.resources.firmware_nrf_tools
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
+import org.meshtastic.core.resources.firmware_nrf_tools_bootloader_warning
 import org.meshtastic.core.resources.firmware_nrf_tools_done
 import org.meshtastic.core.resources.firmware_nrf_tools_erase
 import org.meshtastic.core.resources.firmware_nrf_tools_erase_and_install
@@ -71,6 +72,10 @@ enum class NrfDriveToolState {
     Done,
     Failed,
 }
+
+/** A write is running, or the memory is erased and the firmware is still to be written. */
+internal val NrfDriveToolState.isBusy: Boolean
+    get() = this == NrfDriveToolState.Working || this == NrfDriveToolState.PickFirmwareDrive
 
 private enum class NrfAsk {
     Bootloader,
@@ -127,6 +132,10 @@ internal fun NrfDriveOptions(
                     }
                     Text(stringResource(Res.string.firmware_nrf_tools_steps))
                     if (ask == NrfAsk.Bootloader) {
+                        Text(
+                            stringResource(Res.string.firmware_nrf_tools_bootloader_warning),
+                            color = MaterialTheme.colorScheme.error,
+                        )
                         TextButton(
                             onClick = {
                                 asking = null

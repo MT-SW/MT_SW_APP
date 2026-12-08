@@ -170,6 +170,8 @@ When saving you choose the **model and version**. When a newer one comes out, th
 
 **nRF by cable** (Android and desktop): with an nRF52 device, connected or picked from the list, the update screen offers **Update bootloader** and **Erase** (erase only, or erase and install the firmware). The app restarts the device into update mode by itself (connected, or picked from the port list); if no drive appears press RESET twice. Then pick the drive. Over Bluetooth a bootloader can also be installed on a device picked without a connection (**Update bootloader**).
 
+Erase files are saved with the bootloaders under the gear.
+
 The screen has one **Update bootloader** button; picking model and version by hand opens from its window (at once over Bluetooth). **Erase** is greyed out when it cannot be used.
 
 Over Bluetooth the **Update bootloader** button restarts the device into update mode by itself (all versions).

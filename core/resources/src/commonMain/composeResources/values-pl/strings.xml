@@ -5196,7 +5196,7 @@
     <string name="firmware_saved_bootloaders">Zapisane bootloadery</string>
     <string name="firmware_saved_bootloaders_add">Dodaj model (%1$d z %2$d)</string>
     <string name="firmware_saved_bootloaders_empty">Nic jeszcze nie zapisano.</string>
-    <string name="firmware_saved_bootloaders_info">Zapisz bootloadery dla maksymalnie 5 modeli przed wyjściem tam, gdzie nie ma internetu. Jedna wersja na model. Przy aktualizacji bootloadera zapisana paczka jest używana sama. Gdy wyjdzie nowsza wersja, „Aktualizuj” pobierze ją dla zapisanych modeli. Weź ze sobą własny plik oprogramowania: aktualizacja bootloadera kasuje oprogramowanie. Pobieranie wymaga internetu. „Zamień” podmienia zapisany model na inny.</string>
+    <string name="firmware_saved_bootloaders_info">Zapisz bootloadery dla maksymalnie 5 modeli przed wyjściem tam, gdzie nie ma internetu. Jedna wersja na model. Przy aktualizacji bootloadera zapisana paczka jest używana sama. Gdy wyjdzie nowsza wersja, „Aktualizuj” pobierze ją dla zapisanych modeli. Weź ze sobą własny plik oprogramowania: aktualizacja bootloadera kasuje oprogramowanie. Pobieranie wymaga internetu. „Zamień” podmienia zapisany model na inny. Razem z bootloaderami zapisują się pliki czyszczące, więc „Wyczyść” działa też bez internetu.</string>
     <string name="firmware_saved_bootloaders_outdated">Nowsza wersja: %1$s</string>
     <string name="firmware_saved_bootloaders_update">Aktualizuj</string>
     <string name="firmware_saved_bootloaders_full">Brak wolnych miejsc. Użyj „Zamień”, aby podmienić.</string>
@@ -5223,4 +5223,5 @@
     <string name="firmware_nrf_tools_erase_and_install">Wyczyść i wgraj oprogramowanie</string>
     <string name="firmware_nrf_tools_firmware_drive">Wyczyszczone. Teraz oprogramowanie: wskaż dysk jeszcze raz (jeśli zniknął, naciśnij dwa razy RESET).</string>
     <string name="firmware_nrf_tools_next">Dalej</string>
+    <string name="firmware_nrf_tools_bootloader_warning">Po wgraniu bootloadera może być potrzebne ponowne wgranie oprogramowania. Miej je pod ręką.</string>
 </resources>

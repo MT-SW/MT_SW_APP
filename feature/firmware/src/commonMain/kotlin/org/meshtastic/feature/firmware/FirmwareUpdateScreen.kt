@@ -436,12 +436,13 @@ fun FirmwareUpdateScreen(
             onCancelNrfTool = viewModel::resetNrfDriveTool,
         )
 
-    KeepScreenOn(shouldKeepFirmwareScreenOn(state))
+    val keepOn = shouldKeepFirmwareScreenOn(state) || nrfDriveTool.isBusy
+    KeepScreenOn(keepOn)
 
     val backHandlerState = rememberNavigationEventState(NavigationEventInfo.None)
     NavigationBackHandler(
         state = backHandlerState,
-        isBackEnabled = shouldKeepFirmwareScreenOn(state),
+        isBackEnabled = keepOn,
         onBackCompleted = { showExitConfirmation = true },
     )
 
@@ -568,7 +569,10 @@ private fun FirmwareUpdateScaffold(
                 navigationIcon = {
                     // The same gate as the back gesture: leaving mid-update asks first.
                     IconButton(
-                        onClick = { if (shouldKeepFirmwareScreenOn(state)) actions.onCancel() else onNavigateUp() },
+                        onClick = {
+                            val busy = shouldKeepFirmwareScreenOn(state) || actions.nrfDriveTool.isBusy
+                            if (busy) actions.onCancel() else onNavigateUp()
+                        },
                     ) {
                         Icon(MeshtasticIcons.ArrowBack, contentDescription = stringResource(Res.string.back))
                     }
