@@ -5202,7 +5202,6 @@
     <string name="firmware_saved_bootloaders_full">Brak wolnych miejsc. Użyj „Zamień”, aby podmienić.</string>
     <string name="firmware_saved_bootloaders_replace">Zamień</string>
     <string name="firmware_saved_bootloaders_ask">Pobrać ją dla zapisanych modeli? Wybierz wszystkie albo jeden.</string>
-    <string name="firmware_saved_bootloaders_not_now">Nie teraz</string>
     <string name="firmware_saved_bootloaders_update_all">Wszystkie zapisane</string>
     <string name="firmware_bootloader_manual">Ręczny wybór bootloadera</string>
     <string name="firmware_bootloader_manual_info">Dla urządzenia własnej produkcji albo bez znanego modelu. Wybierz model, którego bootloader na pewno pasuje, potem wersję: zapisaną albo pobraną teraz, jednorazowo lub z zapisem na liście. Na koniec wskaż własny plik oprogramowania. Nazwa modelu urządzenia nie jest sprawdzana, więc zły wybór może trwale je unieruchomić.</string>

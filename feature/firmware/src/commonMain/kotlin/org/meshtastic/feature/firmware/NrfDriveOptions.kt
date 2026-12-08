@@ -19,11 +19,13 @@ package org.meshtastic.feature.firmware
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,8 +38,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
@@ -67,10 +71,9 @@ import org.meshtastic.core.resources.firmware_nrf_tools_sure_no_firmware
 import org.meshtastic.core.resources.firmware_nrf_tools_sure_title
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
-import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.SystemUpdate
@@ -133,88 +136,73 @@ internal fun NrfDriveOptions(
     }
     asking?.let { ask ->
         val erase = ask != NrfAsk.Bootloader
-        MeshtasticDialog(
-            onDismiss = { asking = null },
-            title =
-            stringResource(
-                if (erase) Res.string.firmware_nrf_tools_erase else Res.string.firmware_nrf_tools_bootloader,
-            ),
-            confirmText =
-            stringResource(
-                when (ask) {
-                    NrfAsk.Erase -> Res.string.firmware_nrf_tools_erase_and_install
-                    NrfAsk.Bootloader -> Res.string.firmware_nrf_tools_bootloader_and_install
-                    NrfAsk.EraseOnly -> Res.string.firmware_nrf_tools_next
-                },
-            ),
-            onConfirm = {
-                asking = null
-                if (erase) {
-                    sure = ask
-                } else {
-                    actions.onPrepareNrfFirmware(ownFile, false)
-                }
-            },
-            dismissText = stringResource(Res.string.cancel),
-            text = {
-                Column(
-                    modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (erase) {
-                        Text(
-                            stringResource(Res.string.firmware_nrf_tools_erase_warning),
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                    }
-                    Text(
-                        stringResource(
-                            if (erase && overBluetooth) {
-                                Res.string.firmware_nrf_tools_ble_steps
-                            } else {
-                                Res.string.firmware_nrf_tools_steps
-                            },
-                        ),
+        val title = if (erase) Res.string.firmware_nrf_tools_erase else Res.string.firmware_nrf_tools_bootloader
+        val proceed = {
+            asking = null
+            if (erase) sure = ask else actions.onPrepareNrfFirmware(ownFile, false)
+        }
+        // The cross at the top closes the window, so there is no separate cancel button.
+        InfoWindow(title = stringResource(title), onDismiss = { asking = null }) {
+            if (erase) {
+                Text(
+                    stringResource(Res.string.firmware_nrf_tools_erase_warning),
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Text(
+                stringResource(
+                    if (erase && overBluetooth) {
+                        Res.string.firmware_nrf_tools_ble_steps
+                    } else {
+                        Res.string.firmware_nrf_tools_steps
+                    },
+                ),
+            )
+            when (ask) {
+                NrfAsk.Erase ->
+                    ButtonPair(
+                        first = Res.string.firmware_nrf_tools_erase_only,
+                        onFirst = {
+                            // Over Bluetooth there is no cable step to explain, only the question.
+                            if (overBluetooth) sure = NrfAsk.EraseOnly
+                            asking = if (overBluetooth) null else NrfAsk.EraseOnly
+                        },
+                        second = Res.string.firmware_nrf_tools_erase_and_install,
+                        onSecond = proceed,
                     )
-                    if (ask == NrfAsk.Bootloader) {
-                        Text(
-                            stringResource(Res.string.firmware_nrf_tools_bootloader_warning),
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                        OutlinedButton(
-                            onClick = {
-                                asking = null
-                                actions.onStartNrfTool(false)
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(stringResource(Res.string.firmware_nrf_tools_bootloader_only))
-                        }
-                        TextButton(
-                            onClick = {
-                                asking = null
-                                actions.onLoadSavedBootloaders()
-                                manual = true
-                            },
-                        ) {
-                            Text(stringResource(Res.string.firmware_bootloader_manual))
-                        }
+
+                NrfAsk.Bootloader -> {
+                    Text(
+                        stringResource(Res.string.firmware_nrf_tools_bootloader_warning),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            asking = null
+                            actions.onLoadSavedBootloaders()
+                            manual = true
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(Res.string.firmware_bootloader_manual))
                     }
-                    if (ask == NrfAsk.Erase) {
-                        OutlinedButton(
-                            onClick = {
-                                // Over Bluetooth there is no cable step to explain, only the question.
-                                if (overBluetooth) sure = NrfAsk.EraseOnly
-                                asking = if (overBluetooth) null else NrfAsk.EraseOnly
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(stringResource(Res.string.firmware_nrf_tools_erase_only))
-                        }
-                    }
+                    ButtonPair(
+                        first = Res.string.firmware_nrf_tools_bootloader_only,
+                        onFirst = {
+                            asking = null
+                            actions.onStartNrfTool(false)
+                        },
+                        second = Res.string.firmware_nrf_tools_bootloader_and_install,
+                        onSecond = proceed,
+                    )
                 }
-            },
-        )
+
+                NrfAsk.EraseOnly ->
+                    OutlinedButton(onClick = proceed, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.firmware_nrf_tools_next))
+                    }
+            }
+        }
     }
 
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -301,43 +289,49 @@ internal fun NrfDriveOptions(
     }
 }
 
+/** Two choices of one window side by side, equally wide and high. */
+@Composable
+private fun ButtonPair(first: StringResource, onFirst: () -> Unit, second: StringResource, onSecond: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(onClick = onFirst, modifier = Modifier.weight(1f).fillMaxHeight()) {
+            Text(stringResource(first), textAlign = TextAlign.Center)
+        }
+        OutlinedButton(onClick = onSecond, modifier = Modifier.weight(1f).fillMaxHeight()) {
+            Text(stringResource(second), textAlign = TextAlign.Center)
+        }
+    }
+}
+
 /** Asks once more before an erase; the button stays off until the box is ticked, so one stray tap does nothing. */
 @Composable
 private fun ConfirmEraseDialog(withFirmware: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     var understood by rememberSaveable { mutableStateOf(false) }
-    MeshtasticDialog(
-        onDismiss = onDismiss,
-        title = stringResource(Res.string.firmware_nrf_tools_sure_title),
-        dismissText = stringResource(Res.string.cancel),
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    stringResource(Res.string.firmware_nrf_tools_erase_warning),
-                    color = MaterialTheme.colorScheme.error,
-                )
-                if (!withFirmware) {
-                    Text(
-                        stringResource(Res.string.firmware_nrf_tools_sure_no_firmware),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth().clickable { understood = !understood },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(checked = understood, onCheckedChange = { understood = it })
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(Res.string.firmware_nrf_tools_sure_check))
-                }
-                OutlinedButton(onClick = onConfirm, enabled = understood, modifier = Modifier.fillMaxWidth()) {
-                    Icon(MeshtasticIcons.Delete, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(Res.string.firmware_nrf_tools_erase))
-                }
-            }
-        },
-    )
+    InfoWindow(title = stringResource(Res.string.firmware_nrf_tools_sure_title), onDismiss = onDismiss) {
+        Text(
+            stringResource(Res.string.firmware_nrf_tools_erase_warning),
+            color = MaterialTheme.colorScheme.error,
+        )
+        if (!withFirmware) {
+            Text(
+                stringResource(Res.string.firmware_nrf_tools_sure_no_firmware),
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().clickable { understood = !understood },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Checkbox(checked = understood, onCheckedChange = { understood = it })
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(Res.string.firmware_nrf_tools_sure_check))
+        }
+        OutlinedButton(onClick = onConfirm, enabled = understood, modifier = Modifier.fillMaxWidth()) {
+            Icon(MeshtasticIcons.Delete, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(Res.string.firmware_nrf_tools_erase))
+        }
+    }
 }

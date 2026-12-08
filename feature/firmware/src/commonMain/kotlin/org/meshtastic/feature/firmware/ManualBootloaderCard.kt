@@ -16,13 +16,10 @@
  */
 package org.meshtastic.feature.firmware
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,7 +35,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.firmware_bootloader_manual
 import org.meshtastic.core.resources.firmware_bootloader_manual_info
 import org.meshtastic.core.resources.firmware_bootloader_manual_once
@@ -50,9 +46,8 @@ import org.meshtastic.core.resources.firmware_bootloader_risk_accept
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
-import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.SystemUpdate
@@ -92,56 +87,48 @@ internal fun ManualBootloaderDialog(actions: FirmwareUpdateActions, onDismiss: (
     val tag = version
     val needsPlace = save && state.saved.size >= MAX_SAVED_BOOTLOADERS && state.saved.none { it.target == target }
     val ready = target != null && tag != null && riskAccepted && (!needsPlace || replacing != null)
-    MeshtasticDialog(
-        onDismiss = onDismiss,
-        title = stringResource(Res.string.firmware_bootloader_manual),
-        confirmText = stringResource(Res.string.firmware_bootloader_manual_pick_file),
-        onConfirm =
-        if (ready) {
-            {
-                onDismiss()
-                if (save) actions.onSaveBootloader(target, tag, replacing.takeIf { needsPlace })
-                actions.onChooseManualBootloader(target, tag)
-                actions.onBleBootloaderOwnFile()
+    InfoWindow(title = stringResource(Res.string.firmware_bootloader_manual), onDismiss = onDismiss) {
+        // Saved ones first: they work without internet.
+        state.saved.forEach { item ->
+            Choice("${item.name} ${item.version}", target == item.target && tag == item.version) {
+                actions.onLoadModelVersions(item.target)
+                model = item.target
+                version = item.version
             }
-        } else {
-            null
-        },
-        dismissText = stringResource(Res.string.cancel),
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                // Saved ones first: they work without internet.
+        }
+        ModelAndVersion(actions, target, tag, { model = it }, { version = it })
+        if (target != null && tag != null) {
+            Choice(stringResource(Res.string.firmware_bootloader_manual_once), !save) { save = false }
+            Choice(stringResource(Res.string.firmware_bootloader_manual_save), save) { save = true }
+            if (needsPlace) {
+                Text(stringResource(Res.string.firmware_bootloader_manual_replace))
                 state.saved.forEach { item ->
-                    Choice("${item.name} ${item.version}", target == item.target && tag == item.version) {
-                        actions.onLoadModelVersions(item.target)
-                        model = item.target
-                        version = item.version
-                    }
-                }
-                ModelAndVersion(actions, target, tag, { model = it }, { version = it })
-                if (target != null && tag != null) {
-                    Choice(stringResource(Res.string.firmware_bootloader_manual_once), !save) { save = false }
-                    Choice(stringResource(Res.string.firmware_bootloader_manual_save), save) { save = true }
-                    if (needsPlace) {
-                        Text(stringResource(Res.string.firmware_bootloader_manual_replace))
-                        state.saved.forEach { item ->
-                            Choice(item.name, replacing == item.target) { replacing = item.target }
-                        }
-                    }
-                    Text(
-                        stringResource(Res.string.firmware_bootloader_risk),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    Choice(stringResource(Res.string.firmware_bootloader_risk_accept), riskAccepted) {
-                        riskAccepted = !riskAccepted
-                    }
+                    Choice(item.name, replacing == item.target) { replacing = item.target }
                 }
             }
-        },
-    )
+            Text(
+                stringResource(Res.string.firmware_bootloader_risk),
+                color = MaterialTheme.colorScheme.error,
+            )
+            Choice(stringResource(Res.string.firmware_bootloader_risk_accept), riskAccepted) {
+                riskAccepted = !riskAccepted
+            }
+        }
+        OutlinedButton(
+            onClick = {
+                if (target != null && tag != null) {
+                    onDismiss()
+                    if (save) actions.onSaveBootloader(target, tag, replacing.takeIf { needsPlace })
+                    actions.onChooseManualBootloader(target, tag)
+                    actions.onBleBootloaderOwnFile()
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = ready,
+        ) {
+            Text(stringResource(Res.string.firmware_bootloader_manual_pick_file))
+        }
+    }
 }
 
 @Composable

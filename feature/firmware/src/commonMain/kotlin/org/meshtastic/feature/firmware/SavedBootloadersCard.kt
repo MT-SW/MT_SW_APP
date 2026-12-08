@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.delete
 import org.meshtastic.core.resources.firmware_saved_bootloaders
 import org.meshtastic.core.resources.firmware_saved_bootloaders_add
@@ -51,7 +49,6 @@ import org.meshtastic.core.resources.firmware_saved_bootloaders_ask
 import org.meshtastic.core.resources.firmware_saved_bootloaders_empty
 import org.meshtastic.core.resources.firmware_saved_bootloaders_full
 import org.meshtastic.core.resources.firmware_saved_bootloaders_info
-import org.meshtastic.core.resources.firmware_saved_bootloaders_not_now
 import org.meshtastic.core.resources.firmware_saved_bootloaders_outdated
 import org.meshtastic.core.resources.firmware_saved_bootloaders_replace
 import org.meshtastic.core.resources.firmware_saved_bootloaders_update
@@ -63,10 +60,9 @@ import org.meshtastic.core.resources.firmware_saved_title
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
-import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
-import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Memory
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Settings
@@ -98,39 +94,32 @@ private fun NewerBootloaderPrompt(actions: FirmwareUpdateActions) {
     var answeredFor by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(Unit) { actions.onLoadSavedBootloaders() }
     if (state.outdated.isEmpty() || state.busy || answeredFor == state.latest) return
-    MeshtasticDialog(
-        onDismiss = { answeredFor = state.latest },
+    InfoWindow(
         title = stringResource(Res.string.firmware_saved_bootloaders_outdated, state.latest),
-        dismissText = stringResource(Res.string.firmware_saved_bootloaders_not_now),
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+        onDismiss = { answeredFor = state.latest },
+    ) {
+        Text(stringResource(Res.string.firmware_saved_bootloaders_ask))
+        Button(
+            onClick = {
+                answeredFor = state.latest
+                actions.onUpdateSavedBootloaders(null)
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(Res.string.firmware_saved_bootloaders_update_all))
+        }
+        state.outdated.forEach { item ->
+            OutlinedButton(
+                onClick = {
+                    answeredFor = state.latest
+                    actions.onUpdateSavedBootloaders(item.target)
+                },
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(stringResource(Res.string.firmware_saved_bootloaders_ask))
-                Button(
-                    onClick = {
-                        answeredFor = state.latest
-                        actions.onUpdateSavedBootloaders(null)
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(Res.string.firmware_saved_bootloaders_update_all))
-                }
-                state.outdated.forEach { item ->
-                    OutlinedButton(
-                        onClick = {
-                            answeredFor = state.latest
-                            actions.onUpdateSavedBootloaders(item.target)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(item.name)
-                    }
-                }
+                Text(item.name)
             }
-        },
-    )
+        }
+    }
 }
 
 @Composable
@@ -139,98 +128,88 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
     // The place being filled: "" for a new one, a saved model to change or replace it, null for none.
     var place by rememberSaveable { mutableStateOf<String?>(null) }
     var model by rememberSaveable(place) { mutableStateOf<String?>(null) }
-    MeshtasticDialog(
-        onDismiss = onDismiss,
-        title = stringResource(Res.string.firmware_saved_title),
-        dismissText = stringResource(Res.string.close),
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(MeshtasticIcons.SystemUpdate, contentDescription = null)
-                    Text(
-                        stringResource(Res.string.firmware_saved_bootloaders),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.weight(1f).padding(start = 8.dp),
-                    )
-                    InfoButton(
-                        Res.string.firmware_saved_bootloaders,
-                        Res.string.firmware_saved_bootloaders_info,
-                        tint = Color(HINT_INFO_YELLOW),
-                    )
-                }
-                if (state.busy) ProgressSpinner()
-                if (state.saved.isEmpty()) Text(stringResource(Res.string.firmware_saved_bootloaders_empty))
-                val picker: @Composable () -> Unit = {
-                    val taken = state.saved.map { it.target }.filter { it != place }
-                    ModelVersionPicker(
-                        actions = actions,
-                        models = state.models.filterNot { it.first in taken },
-                        model = model,
-                        onModel = { model = it },
-                        onVersion = { target, tag ->
-                            actions.onSaveBootloader(target, tag, place?.takeIf { it.isNotEmpty() })
-                            place = null
-                        },
-                    )
-                }
-                state.saved.forEach { item ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(item.name, style = MaterialTheme.typography.titleSmall)
-                            Text(item.version, style = MaterialTheme.typography.bodySmall)
-                            if (item in state.outdated) {
-                                Text(
-                                    stringResource(Res.string.firmware_saved_bootloaders_outdated, state.latest),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error,
-                                )
-                            }
-                        }
-                        TextButton(
-                            onClick = { place = item.target.takeIf { it != place } },
-                            enabled = !state.busy,
-                        ) {
-                            Text(stringResource(Res.string.firmware_saved_bootloaders_replace))
-                        }
-                        TextButton(onClick = { actions.onRemoveSavedBootloader(item.target) }, enabled = !state.busy) {
-                            Text(stringResource(Res.string.delete))
-                        }
-                    }
-                    if (place == item.target && !state.busy) picker()
-                }
-                if (state.saved.size >= MAX_SAVED_BOOTLOADERS) {
-                    Text(
-                        stringResource(Res.string.firmware_saved_bootloaders_full),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                if (state.outdated.isNotEmpty() && !state.busy) {
-                    Button(onClick = { actions.onUpdateSavedBootloaders(null) }, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(Res.string.firmware_saved_bootloaders_update))
-                    }
-                }
-                if (state.saved.size < MAX_SAVED_BOOTLOADERS && !state.busy) {
-                    OutlinedButton(
-                        onClick = { place = if (place == "") null else "" },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
+    InfoWindow(title = stringResource(Res.string.firmware_saved_title), onDismiss = onDismiss) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(MeshtasticIcons.SystemUpdate, contentDescription = null)
+            Text(
+                stringResource(Res.string.firmware_saved_bootloaders),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f).padding(start = 8.dp),
+            )
+            InfoButton(
+                Res.string.firmware_saved_bootloaders,
+                Res.string.firmware_saved_bootloaders_info,
+                tint = Color(HINT_INFO_YELLOW),
+            )
+        }
+        if (state.busy) ProgressSpinner()
+        if (state.saved.isEmpty()) Text(stringResource(Res.string.firmware_saved_bootloaders_empty))
+        val picker: @Composable () -> Unit = {
+            val taken = state.saved.map { it.target }.filter { it != place }
+            ModelVersionPicker(
+                actions = actions,
+                models = state.models.filterNot { it.first in taken },
+                model = model,
+                onModel = { model = it },
+                onVersion = { target, tag ->
+                    actions.onSaveBootloader(target, tag, place?.takeIf { it.isNotEmpty() })
+                    place = null
+                },
+            )
+        }
+        state.saved.forEach { item ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(item.name, style = MaterialTheme.typography.titleSmall)
+                    Text(item.version, style = MaterialTheme.typography.bodySmall)
+                    if (item in state.outdated) {
                         Text(
-                            stringResource(
-                                Res.string.firmware_saved_bootloaders_add,
-                                state.saved.size,
-                                MAX_SAVED_BOOTLOADERS,
-                            ),
+                            stringResource(Res.string.firmware_saved_bootloaders_outdated, state.latest),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
                         )
                     }
-                    if (place == "") picker()
                 }
-                SavedFirmwareSection(actions)
+                TextButton(
+                    onClick = { place = item.target.takeIf { it != place } },
+                    enabled = !state.busy,
+                ) {
+                    Text(stringResource(Res.string.firmware_saved_bootloaders_replace))
+                }
+                TextButton(onClick = { actions.onRemoveSavedBootloader(item.target) }, enabled = !state.busy) {
+                    Text(stringResource(Res.string.delete))
+                }
             }
-        },
-    )
+            if (place == item.target && !state.busy) picker()
+        }
+        if (state.saved.size >= MAX_SAVED_BOOTLOADERS) {
+            Text(
+                stringResource(Res.string.firmware_saved_bootloaders_full),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        if (state.outdated.isNotEmpty() && !state.busy) {
+            Button(onClick = { actions.onUpdateSavedBootloaders(null) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(Res.string.firmware_saved_bootloaders_update))
+            }
+        }
+        if (state.saved.size < MAX_SAVED_BOOTLOADERS && !state.busy) {
+            OutlinedButton(
+                onClick = { place = if (place == "") null else "" },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    stringResource(
+                        Res.string.firmware_saved_bootloaders_add,
+                        state.saved.size,
+                        MAX_SAVED_BOOTLOADERS,
+                    ),
+                )
+            }
+            if (place == "") picker()
+        }
+        SavedFirmwareSection(actions)
+    }
 }
 
 /** Official releases saved for use without internet. */

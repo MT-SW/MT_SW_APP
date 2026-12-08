@@ -1927,7 +1927,6 @@
     <string name="firmware_saved_bootloaders_empty">Nothing saved yet.</string>
     <string name="firmware_saved_bootloaders_full">All places are taken. Use Replace to swap one.</string>
     <string name="firmware_saved_bootloaders_info">Save bootloaders for up to 5 models before you go somewhere without internet. One version per model. When you upgrade a bootloader, the saved package is used automatically. When a newer version comes out, Update downloads it for the saved models. Take your own firmware file with you: a bootloader upgrade erases the firmware. Downloading needs internet. Replace swaps a saved model for another one. Erase files are saved here too, so an erase works without internet.</string>
-    <string name="firmware_saved_bootloaders_not_now">Not now</string>
     <string name="firmware_saved_bootloaders_outdated">Newer version: %1$s</string>
     <string name="firmware_saved_bootloaders_replace">Replace</string>
     <string name="firmware_saved_bootloaders_update">Update</string>

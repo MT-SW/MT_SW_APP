@@ -120,7 +120,6 @@ import org.meshtastic.core.resources.firmware_bootloader_usb_info
 import org.meshtastic.core.resources.firmware_bootloader_usb_text
 import org.meshtastic.core.resources.firmware_bootloader_use_original
 import org.meshtastic.core.resources.firmware_bootloader_which
-import org.meshtastic.core.resources.firmware_maintenance_ble_upgrade_reinstall_text
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_available
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_installed
 import org.meshtastic.core.resources.firmware_maintenance_bootloader_last_fault
@@ -255,6 +254,7 @@ import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
@@ -2197,103 +2197,93 @@ private fun BootloaderChoiceDialog(
     // Anything but the latest bootloader needs its own confirmation before the dialog can go on.
     val ready = picker.isLatest || riskAccepted
 
-    MeshtasticDialog(
-        onDismiss = onDismiss,
-        title = stringResource(Res.string.firmware_maintenance_upgrade_confirm_title),
-        confirmText = stringResource(Res.string.next),
-        onConfirm =
-        if (ready) {
-            {
-                onDismiss()
-                Logger.i {
-                    "Bootloader upgrade: confirmed, latest bootloader=${picker.isLatest}, official fw=$useOriginal"
-                }
-                if (useOriginal) onUpgrade() else actions.onBleBootloaderOwnFile()
-            }
-        } else {
-            null
-        },
-        dismissText = stringResource(Res.string.cancel),
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                TextButton(onClick = onManual) { Text(stringResource(Res.string.firmware_bootloader_manual)) }
-                Text(text = confirmText, style = MaterialTheme.typography.bodyMedium)
+    InfoWindow(title = stringResource(Res.string.firmware_maintenance_upgrade_confirm_title), onDismiss = onDismiss) {
+        OutlinedButton(onClick = onManual, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(Res.string.firmware_bootloader_manual))
+        }
+        Text(text = confirmText, style = MaterialTheme.typography.bodyMedium)
 
-                Text(
-                    text = stringResource(Res.string.firmware_bootloader_which),
-                    style = MaterialTheme.typography.titleSmall,
-                )
-                BootloaderOption(stringResource(Res.string.firmware_bootloader_latest_option), picker.isLatest) {
-                    actions.onChooseBootloaderVersion(null)
-                }
-                BootloaderOption(
-                    picker.version ?: stringResource(Res.string.firmware_bootloader_other_version),
-                    picker.version != null,
+        Text(
+            text = stringResource(Res.string.firmware_bootloader_which),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        BootloaderOption(stringResource(Res.string.firmware_bootloader_latest_option), picker.isLatest) {
+            actions.onChooseBootloaderVersion(null)
+        }
+        BootloaderOption(
+            picker.version ?: stringResource(Res.string.firmware_bootloader_other_version),
+            picker.version != null,
+        ) {
+            listShown = !listShown
+            if (picker.versions.isEmpty()) actions.onLoadBootloaderVersions()
+        }
+        if (listShown) {
+            if (picker.loading) ProgressSpinner()
+            picker.versions.forEach { tag ->
+                TextButton(
+                    onClick = {
+                        listShown = false
+                        actions.onChooseBootloaderVersion(tag)
+                    },
                 ) {
-                    listShown = !listShown
-                    if (picker.versions.isEmpty()) actions.onLoadBootloaderVersions()
-                }
-                if (listShown) {
-                    if (picker.loading) ProgressSpinner()
-                    picker.versions.forEach { tag ->
-                        TextButton(
-                            onClick = {
-                                listShown = false
-                                actions.onChooseBootloaderVersion(tag)
-                            },
-                        ) {
-                            Text(tag)
-                        }
-                    }
-                }
-                BootloaderOption(
-                    picker.ownFileName ?: stringResource(Res.string.firmware_bootloader_own_package),
-                    picker.ownFileName != null,
-                    actions.onPickBootloaderPackage,
-                )
-                if (!picker.isLatest) {
-                    Text(
-                        text = stringResource(Res.string.firmware_bootloader_risk),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    BootloaderOption(stringResource(Res.string.firmware_bootloader_risk_accept), riskAccepted) {
-                        riskAccepted = !riskAccepted
-                    }
-                }
-
-                Text(
-                    text = stringResource(Res.string.firmware_bootloader_then_firmware),
-                    style = MaterialTheme.typography.titleSmall,
-                )
-                BootloaderOption(stringResource(Res.string.firmware_bootloader_my_file), !useOriginal) {
-                    original = false
-                }
-                if (reinstallVersion == null) {
-                    Text(
-                        text = stringResource(Res.string.firmware_bootloader_no_release),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                } else {
-                    BootloaderOption(
-                        stringResource(Res.string.firmware_bootloader_use_original, reinstallVersion),
-                        useOriginal,
-                    ) {
-                        original = true
-                    }
-                    Text(
-                        text = stringResource(Res.string.firmware_bootloader_original_warning, reinstallVersion),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    Text(tag)
                 }
             }
-        },
-    )
+        }
+        BootloaderOption(
+            picker.ownFileName ?: stringResource(Res.string.firmware_bootloader_own_package),
+            picker.ownFileName != null,
+            actions.onPickBootloaderPackage,
+        )
+        if (!picker.isLatest) {
+            Text(
+                text = stringResource(Res.string.firmware_bootloader_risk),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+            )
+            BootloaderOption(stringResource(Res.string.firmware_bootloader_risk_accept), riskAccepted) {
+                riskAccepted = !riskAccepted
+            }
+        }
+
+        Text(
+            text = stringResource(Res.string.firmware_bootloader_then_firmware),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        BootloaderOption(stringResource(Res.string.firmware_bootloader_my_file), !useOriginal) {
+            original = false
+        }
+        if (reinstallVersion == null) {
+            Text(
+                text = stringResource(Res.string.firmware_bootloader_no_release),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            BootloaderOption(
+                stringResource(Res.string.firmware_bootloader_use_original, reinstallVersion),
+                useOriginal,
+            ) {
+                original = true
+            }
+            Text(
+                text = stringResource(Res.string.firmware_bootloader_original_warning, reinstallVersion),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        OutlinedButton(
+            onClick = {
+                onDismiss()
+                Logger.i { "Bootloader upgrade: confirmed, latest=${picker.isLatest}, official fw=$useOriginal" }
+                if (useOriginal) onUpgrade() else actions.onBleBootloaderOwnFile()
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = ready,
+        ) {
+            Text(stringResource(Res.string.next))
+        }
+    }
 }
 
 /** One choice in the bootloader dialog: filled with a tick when chosen, outlined otherwise. */
