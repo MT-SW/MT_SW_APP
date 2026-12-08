@@ -121,6 +121,8 @@ import org.meshtastic.core.resources.firmware_bootloader_usb_info
 import org.meshtastic.core.resources.firmware_bootloader_usb_text
 import org.meshtastic.core.resources.firmware_bootloader_use_original
 import org.meshtastic.core.resources.firmware_bootloader_which
+import org.meshtastic.core.resources.firmware_hardware_diy
+import org.meshtastic.core.resources.firmware_hardware_diy_info
 import org.meshtastic.core.resources.firmware_hardware_kind_hint
 import org.meshtastic.core.resources.firmware_hardware_kind_info
 import org.meshtastic.core.resources.firmware_hardware_kind_title
@@ -279,6 +281,7 @@ import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.ExpandLess
 import org.meshtastic.core.ui.icon.ExpandMore
 import org.meshtastic.core.ui.icon.Folder
+import org.meshtastic.core.ui.icon.HardwareModel
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.LinkTilted
@@ -396,6 +399,7 @@ fun FirmwareUpdateScreen(
                 onDismissBootloaderWarning = viewModel::dismissBootloaderWarningForCurrentDevice,
                 onCustomFileModeChange = viewModel::setCustomFileMode,
                 onSelectHardwareKind = viewModel::selectHardwareKind,
+                onDiyHardwareChange = viewModel::setDiyHardware,
                 onOpenBluetoothSettings = onOpenBluetoothSettings,
                 onSelectPort = viewModel::selectStandalonePort,
                 onSelectDfuDevice = viewModel::selectStandaloneDfuDevice,
@@ -854,6 +858,13 @@ private fun ReadyState(
     selectedReleaseType: FirmwareReleaseType,
     actions: FirmwareUpdateActions,
 ) {
+    // A connected board the app recognised can still be a home-made one; an unknown one is asked about anyway.
+    val connected = LocalStandaloneChoice.current == null && !state.isRecovery
+    if (connected && (state.diyHardware || !state.hardwareKindChoosable)) {
+        DiyHardwareButton(state.diyHardware, actions.onDiyHardwareChange)
+        Spacer(Modifier.height(16.dp))
+    }
+
     if (state.hardwareKindChoosable && !state.isRecovery) {
         HardwareKindChoice(state, actions.onSelectHardwareKind)
         Spacer(Modifier.height(16.dp))
@@ -1189,6 +1200,27 @@ private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFile
     if (unidentified || customFile) {
         Spacer(Modifier.height(12.dp))
         OwnFileWarning()
+    }
+}
+
+@Composable
+private fun DiyHardwareButton(selected: Boolean, onChange: (Boolean) -> Unit) {
+    val content: @Composable RowScope.() -> Unit = {
+        Icon(MeshtasticIcons.HardwareModel, contentDescription = null)
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(Res.string.firmware_hardware_diy))
+    }
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (selected) {
+            Button(onClick = { onChange(false) }, modifier = Modifier.weight(1f), content = content)
+        } else {
+            OutlinedButton(onClick = { onChange(true) }, modifier = Modifier.weight(1f), content = content)
+        }
+        InfoButton(
+            Res.string.firmware_hardware_diy,
+            Res.string.firmware_hardware_diy_info,
+            tint = Color(HINT_INFO_YELLOW),
+        )
     }
 }
 

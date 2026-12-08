@@ -66,7 +66,7 @@ Nie jest oferowane dla lokalnego pliku firmware, ani podczas aktualizacji odzysk
 
 ### Nieznany sprzęt: wybór rodzaju
 
-Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system).
+Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system). Rozpoznane, podłączone urządzenie można też oznaczyć przyciskiem **Sprzęt DIY lub inny**; wtedy aplikacja pyta o rodzaj.
 
 ### ESP32 przez Bluetooth bez połączenia z aplikacją
 

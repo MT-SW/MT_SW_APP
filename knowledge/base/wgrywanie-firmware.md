@@ -42,4 +42,4 @@ Słowa: zły firmware, pusty ekran, T-Beam 0.7, cegła, antena, uszkodzenie, nie
 
 ## Nieznany (prywatny) sprzęt w MT_SW
 
-Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system).
+Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system). Rozpoznane, podłączone urządzenie można też oznaczyć przyciskiem **Sprzęt DIY lub inny**; wtedy aplikacja pyta o rodzaj.

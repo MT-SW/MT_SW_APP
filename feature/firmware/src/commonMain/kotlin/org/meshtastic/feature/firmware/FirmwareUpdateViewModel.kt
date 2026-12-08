@@ -470,6 +470,26 @@ class FirmwareUpdateViewModel(
     /** The kind of an unknown connected board as the user said it: device address to architecture. */
     private var chosenKind: Pair<String, String>? = null
 
+    /** The connected device the user marked as home-made, and the channel that was chosen before that. */
+    private var diyAddress: String? = null
+    private var channelBeforeDiy: FirmwareReleaseType? = null
+
+    /** The connected board is a home-made or other one: its kind is asked for instead of trusting the recognition. */
+    fun setDiyHardware(enabled: Boolean) {
+        val address = radioPrefs.selectedDevice?.identity ?: return
+        Logger.i { "Firmware update: connected board marked as DIY=$enabled" }
+        resetNrfDriveTool()
+        chosenKind = null
+        diyAddress = address.takeIf { enabled }
+        if (enabled) {
+            channelBeforeDiy = selectedReleaseType.value
+        } else {
+            channelBeforeDiy?.let { selectedReleaseType.value = it }
+            channelBeforeDiy = null
+        }
+        checkForUpdates()
+    }
+
     /** The user said what the hardware is ("esp32", "nrf52" or "rp2040"), so that the right installer is used. */
     fun selectHardwareKind(architecture: String) {
         val ready = state.value as? FirmwareUpdateState.Ready ?: return
@@ -521,7 +541,10 @@ class FirmwareUpdateViewModel(
                     enterRecoveryModeOrError()
                     return@launch
                 }
-                val found = getDeviceHardware(ourNode)
+                val detected = getDeviceHardware(ourNode)
+                val diy = diyAddress == address
+                // Marked as home-made: the recognised kind is not trusted, the user is asked for it.
+                val found = if (diy) detected.copy(architecture = "") else detected
                 // A board the app does not know takes the kind the user chose for it, which decides the installer.
                 val kind = chosenKind?.takeIf { found.isUnidentified && it.first == address }?.second
                 val deviceHardware = if (kind != null) found.copy(architecture = kind) else found
@@ -646,6 +669,7 @@ class FirmwareUpdateViewModel(
                                 currentFirmwareVersion = ourNode.firmwareVersion,
                                 customFile = found.isUnidentified,
                                 hardwareKindChoosable = found.isUnidentified,
+                                diyHardware = diy,
                                 maintenance =
                                 usbMaintenanceGate(
                                     manifest = maintenanceUf2Manifest,

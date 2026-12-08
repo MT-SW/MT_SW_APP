@@ -1818,6 +1818,8 @@ firmware_file_hint_usb
 firmware_gate_message
 firmware_gate_title
 firmware_gate_update
+firmware_hardware_diy
+firmware_hardware_diy_info
 firmware_hardware_kind_hint
 firmware_hardware_kind_info
 firmware_hardware_kind_title
