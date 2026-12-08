@@ -41,6 +41,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.ByteString.Companion.toByteString
@@ -110,6 +112,12 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         var connected = false
         var opening: CompletableDeferred<Unit>? = null
         var sendFailures = 0
+
+        /** One writer at a time: two frames written together damage the buffer of the stream and end the link. */
+        val writing = Mutex()
+
+        /** How many frames the radio has sent over this transport; told in the log when the link ends. */
+        var framesHeard = 0
 
         // Silence check of a background connection: when the radio was last heard and what was sent since then.
         var heardAt = 0L
@@ -218,10 +226,13 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
 
     private fun deliver(entry: Entry, frame: Frame) {
         val payload = frame.bytes.substring(WireFraming.HEADER_SIZE).toByteArray()
-        synchronized(lock) {
-            entry.heardAt = monotonicMillis()
-            entry.unanswered = 0
-        }
+        val first =
+            synchronized(lock) {
+                entry.heardAt = monotonicMillis()
+                entry.unanswered = 0
+                entry.framesHeard++ == 0
+            }
+        if (first) Logger.i { "Pooled connection: first frame from the radio" }
         entry.mirror.onFromRadio(payload)
         val (front, back) = synchronized(lock) { entry.foreground to entry.background }
         if (front == null) {
@@ -250,7 +261,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
             entry.foreground = null
             entry.background = null
         }
-        Logger.i { "Pooled connection ended (error=${cause != null})" }
+        Logger.i { "Pooled connection ended (error=${cause != null}, frames heard=${entry.framesHeard})" }
         entry.mirror.reset()
         publish()
         front?.lost(cause)
@@ -259,6 +270,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
     }
 
     private suspend fun shutDown(entry: Entry) {
+        Logger.i { "Pooled connection: closing, frames heard=${entry.framesHeard}" }
         withContext(NonCancellable) {
             try {
                 entry.transport.disconnect()
@@ -307,7 +319,7 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         if (bytes.size > WireFraming.MAX_PAYLOAD_SIZE) return false
         entry.scope.launch {
             try {
-                entry.transport.send(frameOf(bytes))
+                write(entry, frameOf(bytes))
                 synchronized(lock) { entry.sendFailures = 0 }
                 dropIfSilent(entry)
             } catch (e: CancellationException) {
@@ -328,6 +340,8 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
         }
         return true
     }
+
+    private suspend fun write(entry: Entry, frame: Frame) = entry.writing.withLock { entry.transport.send(frame) }
 
     /**
      * A radio answers the heartbeat, so a link that takes several sends and gives nothing back is dead even though
@@ -408,8 +422,14 @@ class RadioTransportPool(private val source: RadioTransportSource, private val d
             // from the live copy, so switching between devices never negotiates with the radio.
             val nonce = message?.want_config_id ?: 0
             val copy = if (nonce != 0) entry.mirror.replay(nonce) else null
+            if (nonce != 0) {
+                Logger.i {
+                    "Pooled connection: configuration asked (from the copy=${copy != null}, " +
+                        "frames heard=${entry.framesHeard})"
+                }
+            }
             if (copy == null) {
-                entry.transport.send(frame)
+                write(entry, frame)
             } else {
                 entry.scope.launch {
                     delay(REPLAY_DELAY_MS)

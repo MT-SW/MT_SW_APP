@@ -54,6 +54,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Połączenie z urządzeniem (np. przez Wi-Fi) nie zrywa się już, gdy dwie wiadomości do urządzenia wychodzą w tej samej chwili.
 * **Udostępnianie Bluetooth nie włącza się samo po uruchomieniu aplikacji (komputer, Android).** Działa tylko wtedy, gdy włączysz je w tej sesji. Na Linuksie ogłaszanie się Bluetooth nie startuje od nowa przy rozłączeniu każdego radia, tylko przy odejściu klienta, który z niego korzystał. Udostępnianie można włączyć tylko ręcznie i tylko gdy urządzenie jest połączone (przełącznik jest wyszarzony z podpowiedzią), a wyłącza się samo przy rozłączeniu urządzenia. Na komputerze program pomocniczy Bluetooth jest zamykany razem z aplikacją, a po awaryjnym zamknięciu jego pozostałości są kończone przy następnym starcie (wszystkie wersje).
 * **Łączenie w tle (wszystkie wersje).** Gdy urządzenie w tle nie odpowiada (zawieszone, poza zasięgiem, zajęta karta Bluetooth), kolejne próby są coraz rzadsze (od 10 s do 5 min) zamiast ponawiania co minutę przez wiele godzin; stabilne połączenie zeruje przerwę.
 * Po rozłączeniu połączonego urządzenia aplikacja przełącza się tylko na inne, które jest w tej chwili połączone. Nie włącza i nie łączy sama wyłączonych urządzeń, a „Zatrzymaj łączenie” zostawia kartę na tym samym miejscu.
@@ -1116,6 +1117,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* The link to a device (for example over Wi-Fi) no longer drops when two messages go to the device at the same moment.
 * **Bluetooth sharing no longer turns itself on when the app starts (desktop, Android).** It runs only when you turn it on in this session. On Linux the Bluetooth advertisement no longer restarts when any radio link ends, only when a client that used it leaves.
 * **Background connection (all versions).** When a background device does not answer (hung, out of range, busy Bluetooth adapter), the retries become less frequent (from 10 s up to 5 min) instead of repeating every minute for hours; a stable connection resets the pause.
 * After disconnecting a connected device the app switches only to another one that is connected right now. It never switches on or connects a device that is off, and “Stop connecting” keeps the card on the same place.
