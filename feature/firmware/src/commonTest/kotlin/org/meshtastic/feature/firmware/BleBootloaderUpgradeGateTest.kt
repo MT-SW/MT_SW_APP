@@ -84,15 +84,14 @@ class BleBootloaderUpgradeGateTest {
     private val latest = KotlinVersion(2, 6, 0)
 
     private fun gate(
-        bootloader: BootloaderStatus?,
         hardware: DeviceHardware = rak4631,
         method: FirmwareUpdateMethod = FirmwareUpdateMethod.Ble,
         reinstall: FirmwareRelease? = stable,
-    ) = bleBootloaderUpgradeFor(manifest, hardware, method, reinstall, bootloader)
+    ) = bleBootloaderUpgradeFor(manifest, hardware, method, reinstall)
 
     @Test
-    fun offersThePinnedPackageForAnOlderBootloader() {
-        val offer = assertNotNull(gate(BootloaderStatus(InstalledBootloader.Known(KotlinVersion(2, 5, 0)), latest)))
+    fun offersThePinnedPackage() {
+        val offer = assertNotNull(gate())
         assertEquals(stable, offer.reinstall)
         val zip = offer.asset
         assertEquals("wiscore_rak4631_board_bootloader-2.6.0_s140_6.1.1.zip", zip.fileName)
@@ -117,45 +116,20 @@ class BleBootloaderUpgradeGateTest {
     }
 
     @Test
-    fun offersForTheSharedLegacyVersion() {
-        assertNotNull(gate(BootloaderStatus(InstalledBootloader.OlderThanFirstNumbered, latest)))
-    }
-
-    @Test
-    fun offeredWhenTheDeviceReportsNoBootloaderVersion() {
-        // Firmware before the field reports none; the bootloader's own DIS version decides in DFU mode.
-        assertNotNull(gate(null))
-    }
-
-    @Test
-    fun hiddenWhenTheBootloaderIsCurrent() {
-        assertNull(gate(BootloaderStatus(InstalledBootloader.Known(latest), latest)))
-        assertNull(gate(BootloaderStatus(InstalledBootloader.Known(KotlinVersion(2, 7, 0)), latest)))
-    }
-
-    @Test
-    fun hiddenWhenTheLatestTagHasNoOrder() {
-        assertNull(gate(BootloaderStatus(InstalledBootloader.Known(KotlinVersion(2, 5, 0)), latest = null)))
-    }
-
-    @Test
     fun hiddenOffBleWithoutAReleaseOrOffNrf52() {
-        val older = BootloaderStatus(InstalledBootloader.OlderThanFirstNumbered, latest)
-        assertNull(gate(older, method = FirmwareUpdateMethod.Usb))
-        assertNull(assertNotNull(gate(older, reinstall = null)).reinstall)
-        assertNull(gate(older, hardware = rak4631.copy(architecture = "esp32-s3")))
+        assertNull(gate(method = FirmwareUpdateMethod.Usb))
+        assertNull(assertNotNull(gate(reinstall = null)).reinstall)
+        assertNull(gate(hardware = rak4631.copy(architecture = "esp32-s3")))
     }
 
     @Test
     fun hiddenForAnUnmappedTarget() {
-        val older = BootloaderStatus(InstalledBootloader.OlderThanFirstNumbered, latest)
-        assertNull(gate(older, hardware = rak4631.copy(platformioTarget = "t-echo")))
+        assertNull(gate(hardware = rak4631.copy(platformioTarget = "t-echo")))
     }
 
     @Test
     fun refusesWhenTheQuirksSoftDeviceDisagreesWithThePackage() {
-        val older = BootloaderStatus(InstalledBootloader.OlderThanFirstNumbered, latest)
-        assertNull(gate(older, hardware = rak4631.copy(softDeviceVariant = SoftDeviceVariant.S140_7_3_0)))
+        assertNull(gate(hardware = rak4631.copy(softDeviceVariant = SoftDeviceVariant.S140_7_3_0)))
     }
 
     @Test

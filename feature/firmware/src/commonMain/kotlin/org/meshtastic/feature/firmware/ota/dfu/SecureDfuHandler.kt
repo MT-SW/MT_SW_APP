@@ -403,6 +403,7 @@ internal fun requireBootloaderMatches(identity: BootloaderIdentity, asset: Bootl
  * stock build is never current, whatever its version.
  */
 internal fun requireBootloaderOutdated(identity: BootloaderIdentity, asset: BootloaderDfuZip) {
+    if (asset.chosen) return
     val installed = identity.version ?: return
     val packaged = parsePlainBootloaderVersion(asset.version) ?: return
     if (identity.model == asset.bleModel && installed >= packaged) {
@@ -417,6 +418,10 @@ internal fun requireBootloaderOutdated(identity: BootloaderIdentity, asset: Boot
 internal fun postSwapFailure(reported: BootloaderIdentity?, asset: BootloaderDfuZip): UpdateFailure? {
     val version = reported?.version
     val model = reported?.model
+    // An own file or an old-style tag has no version to compare: the bootloader only has to answer.
+    if (asset.chosen && parsePlainBootloaderVersion(asset.version) == null) {
+        return if (model == null) UpdateFailure.BootloaderUnverified else null
+    }
     return when {
         version == null || model == null -> UpdateFailure.BootloaderUnverified
         model != asset.bleModel -> UpdateFailure.BootloaderNotUpgraded("$model $version", asset.version)

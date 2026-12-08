@@ -5179,11 +5179,18 @@
     <string name="xr_table_gestures">Dotknij powierzchni, aby ustawić. Rozsuń palce, aby zmienić rozmiar, przeciągnij, aby obrócić. Dotknij dwóch podpisów węzłów, aby sprawdzić łącze; przytrzymaj teren, aby zaplanować przekaźnik.</string>
     <string name="xr_terrain_on_desk">Zobacz na biurku</string>
     <string name="firmware_bootloader_no_release">Oprogramowanie na tym urządzeniu nie jest oficjalnym wydaniem albo jest nowsze od oficjalnych, więc aplikacja sama nie ma czego przywrócić.</string>
-    <string name="firmware_bootloader_own_file_info">Aktualizacja bootloadera kasuje oprogramowanie, więc trzeba je potem wgrać od nowa. Wybierasz własny plik OTA .zip (oprogramowanie nie jest wtedy pobierane) albo oryginalne wydanie, gdy jest co przywrócić. Mała paczka z bootloaderem nadal jest pobierana z internetu.</string>
-    <string name="firmware_bootloader_own_file_pick">Wybierz plik</string>
+    <string name="firmware_bootloader_own_file_info">Aktualizacja bootloadera kasuje oprogramowanie, więc trzeba je potem wgrać od nowa. Wybierasz własny plik OTA .zip (oprogramowanie nie jest wtedy pobierane) albo oryginalne wydanie, gdy jest co przywrócić. Mała paczka z bootloaderem nadal jest pobierana z internetu. W „Inna wersja” można wybrać starszy bootloader, można też podać własny plik bootloadera; oba wymagają osobnego potwierdzenia.</string>
     <string name="firmware_bootloader_own_file_text">Zaktualizuje bootloader na %1$s przez Bluetooth i skasuje oprogramowanie. Najlepiej wybierz własny plik z oprogramowaniem (OTA .zip), który ma być wgrany potem, i sprawdź, czy jest dla tego urządzenia. Najpierw odłącz USB.</string>
     <string name="firmware_bootloader_original_warning">Bez własnego pliku można przywrócić tylko oryginalne oprogramowanie mesh %1$s. Jeśli masz inne (np. MT_SW_FIRMWARE), stracisz część jego funkcji.</string>
     <string name="firmware_bootloader_use_original">Wgraj oryginalne %1$s</string>
     <string name="firmware_bootloader_usb_text">Zaktualizuje bootloader na %1$s przez USB, a potem oprogramowanie zostanie wgrane od nowa. Najlepiej wybierz własny plik z oprogramowaniem (.uf2) i sprawdź, czy jest dla tego urządzenia.</string>
-    <string name="firmware_bootloader_usb_info">Po bootloaderze oprogramowanie jest wgrywane od nowa. Wybierasz własny plik .uf2 (oprogramowanie nie jest wtedy pobierane) albo oryginalne wydanie, gdy jest wybrane. Paczka z bootloaderem jest pobierana z internetu.</string>
+    <string name="firmware_bootloader_usb_info">Po bootloaderze oprogramowanie jest wgrywane od nowa. Wybierasz własny plik .uf2 (oprogramowanie nie jest wtedy pobierane) albo oryginalne wydanie, gdy jest wybrane. Paczka z bootloaderem jest pobierana z internetu. W „Inna wersja” można wybrać starszy bootloader, można też podać własny plik bootloadera; oba wymagają osobnego potwierdzenia.</string>
+    <string name="firmware_bootloader_latest_option">Najnowsza wersja</string>
+    <string name="firmware_bootloader_other_version">Inna wersja</string>
+    <string name="firmware_bootloader_own_package">Własny plik bootloadera</string>
+    <string name="firmware_bootloader_risk">Zły, uszkodzony albo starszy bootloader może trwale unieruchomić urządzenie. Naprawa zwykle wymaga programatora. Aplikacja nie sprawdzi, czy Twój własny plik pasuje do tej płytki.</string>
+    <string name="firmware_bootloader_risk_accept">Rozumiem ryzyko</string>
+    <string name="firmware_bootloader_then_firmware">Oprogramowanie po aktualizacji</string>
+    <string name="firmware_bootloader_which">Który bootloader wgrać</string>
+    <string name="firmware_bootloader_my_file">Mój plik oprogramowania</string>
 </resources>

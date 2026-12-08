@@ -112,18 +112,27 @@ Bootloadera nRF od producenta dostarczanego jako `.zip` (np. RAK WisBlock RAK463
 
 ### Kasowanie fabryczne i aktualizacja bootloadera
 
-Przy połączeniu **USB/szeregowym** urządzenia nRF52 i RP2040 można wykasować w ramach aktualizacji — to zgoda **Wykasuj urządzenie podczas aktualizacji** opisana wcześniej na tej stronie. Urządzenia nRF52 dodatkowo oferują **Zaktualizuj bootloader**, gdy dla danej płyty opublikowano zaktualizowany bootloader; urządzenia RP2040 nie mają bootloadera Adafruit, więc nigdy go nie widzą. Aktualizacja instaluje wydanie [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) wskazane na karcie.
+Przy połączeniu **USB/szeregowym** urządzenia nRF52 i RP2040 można wykasować w ramach aktualizacji — to zgoda **Wykasuj urządzenie podczas aktualizacji** opisana wcześniej na tej stronie. Urządzenia nRF52 dodatkowo oferują **Zaktualizuj bootloader**, gdy dla danej płyty opublikowano zaktualizowany bootloader; urządzenia RP2040 nie mają bootloadera Adafruit, więc nigdy go nie widzą. Domyślnie instaluje najnowsze wydanie [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader).
+
+Po dotknięciu przycisku wybierasz też, jak przy Bluetooth, **który bootloader** wgrać (zobacz niżej) i co wgrać potem: **własny plik .uf2** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu.
 
 ### Wersja bootloadera i aktualizacja przez Bluetooth
 
-Węzeł nRF52 z firmware, które zgłasza wersję bootloadera, pokazuje ją podczas pracy. Karta urządzenia na ekranie firmware pokazuje wtedy wiersz **Bootloader** z najnowszym wydaniem obok, przy dowolnym połączeniu. Każdy bootloader sprzed 2.6.0 zgłasza tę samą wartość, więc takie węzły pokazują **Bootloader: starszy niż 2.6.0**. Węzeł, który nie zgłasza wersji, nie ma tego wiersza. Węzeł, który zgłasza najnowsze wydanie, nie dostaje propozycji aktualizacji.
+Węzeł nRF52 z firmware, które zgłasza wersję bootloadera, pokazuje ją podczas pracy. Karta urządzenia na ekranie firmware pokazuje wtedy wiersz **Bootloader** z najnowszym wydaniem obok, przy dowolnym połączeniu. Każdy bootloader sprzed 2.6.0 zgłasza tę samą wartość, więc takie węzły pokazują **Bootloader: starszy niż 2.6.0**. Węzeł, który nie zgłasza wersji, nie ma tego wiersza.
 
 Ekran oferuje **Zaktualizuj bootloader** przez Bluetooth, gdy spełnione jest wszystko naraz:
 
 - węzeł jest połączony przez Bluetooth
-- zgłasza bootloader starszy niż najnowsze wydanie
 
-Po dotknięciu przycisku aplikacja pyta, co wgrać po bootloaderze: **własny plik OTA .zip** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu, że przy innym oprogramowaniu (np. MT_SW_FIRMWARE) straci się część funkcji. Gdy urządzenie ma oprogramowanie nowsze od oficjalnych, zostaje tylko własny plik.
+Po dotknięciu przycisku wybierasz **który bootloader** wgrać:
+
+- **Najnowsza wersja** (domyślnie). Jeśli urządzenie już ją ma, nic nie jest zapisywane.
+- **Inna wersja**, także starsza, z listy wydań pobieranej z internetu; pobrany plik jest sprawdzany sumą kontrolną.
+- **Własny plik bootloadera**: `.zip` przez Bluetooth, `.uf2` przez USB.
+
+**Uwaga:** zły, uszkodzony albo starszy bootloader może trwale unieruchomić urządzenie. Inna wersja i własny plik wymagają zaznaczenia „Rozumiem ryzyko”. Aplikacja nie sprawdzi, czy własny plik pasuje do płytki.
+
+Aplikacja pyta też, co wgrać po bootloaderze: **własny plik OTA .zip** albo oryginalne wydanie. Oryginał jest wgrywany tylko po jego wybraniu, po ostrzeżeniu, że przy innym oprogramowaniu (np. MT_SW_FIRMWARE) straci się część funkcji. Gdy urządzenie ma oprogramowanie nowsze od oficjalnych, zostaje tylko własny plik.
 
 Przed startem odłącz kabel USB. Przy podłączonym kablu nowy bootloader uruchamia się jako dysk aktualizacji, a nie przez Bluetooth, i aplikacja nie może wysłać firmware.
 

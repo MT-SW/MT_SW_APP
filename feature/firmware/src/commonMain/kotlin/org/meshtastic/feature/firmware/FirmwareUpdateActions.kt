@@ -34,6 +34,11 @@ data class FirmwareUpdateActions(
     val onBleBootloaderUpgrade: () -> Unit,
     /** Picks the user's own firmware file to put back after a bootloader upgrade over BLE. */
     val onBleBootloaderOwnFile: () -> Unit = {},
+    val bootloaderPicker: BootloaderPickerState = BootloaderPickerState(),
+    val onLoadBootloaderVersions: () -> Unit = {},
+    /** A release tag, or null for the latest bootloader. */
+    val onChooseBootloaderVersion: (String?) -> Unit = {},
+    val onPickBootloaderPackage: () -> Unit = {},
     val onConfirmBootloaderUpgrade: () -> Unit,
     /** Leaves the bootloader as it is and moves on to reinstalling the firmware. */
     val onSkipBootloaderUpgrade: () -> Unit,

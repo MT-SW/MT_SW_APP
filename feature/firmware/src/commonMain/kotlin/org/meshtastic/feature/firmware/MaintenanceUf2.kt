@@ -22,6 +22,7 @@ import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.EraseImageEntry
 import org.meshtastic.core.model.MaintenanceUf2Manifest
 import org.meshtastic.core.model.SoftDeviceVariant
+import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.network.HttpClientDefaults
 
 /**
@@ -53,6 +54,8 @@ internal data class MaintenanceUf2(
     val expectedFirstTargetAddress: Long? = null,
     val expectedFamilyId: Long? = null,
     val requiresCdcUnblock: Boolean = false,
+    /** The user's own bootloader file, read instead of downloading; it has no digest to check. */
+    val localUri: CommonUri? = null,
 ) {
     init {
         // downloadFile interpolates fileName straight into a temp path. The mapping boundary already refuses unsafe
@@ -143,6 +146,10 @@ data class BootloaderDfuZip(
     val version: String,
     val softDevice: SoftDeviceVariant,
     val bleModel: String,
+    /** The user picked this package (a version or an own file), so it is written even when it is not newer. */
+    val chosen: Boolean = false,
+    /** The user's own package, read instead of downloading; it has no digest to check. */
+    val localUri: CommonUri? = null,
 ) {
     init {
         require(SAFE_DFU_ZIP_FILE_NAME.matches(fileName)) { "Unsafe bootloader package filename: $fileName" }

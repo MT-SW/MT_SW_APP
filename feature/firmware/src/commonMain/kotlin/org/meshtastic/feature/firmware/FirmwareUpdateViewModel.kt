@@ -603,7 +603,6 @@ class FirmwareUpdateViewModel(
                                     hardware = deviceHardware,
                                     updateMethod = firmwareUpdateMethod,
                                     reinstall = reinstall,
-                                    bootloader = bootloader,
                                 )
                                     .takeUnless { pairingNeedsPin },
                                 blePairingNeedsPin = pairingNeedsPin,
@@ -911,11 +910,64 @@ class FirmwareUpdateViewModel(
         }
     }
 
+    val bootloaderPicker: StateFlow<BootloaderPickerState>
+        field: MutableStateFlow<BootloaderPickerState> = MutableStateFlow(BootloaderPickerState())
+
+    private var bootloaderPick: BootloaderPick = BootloaderPick.Latest
+    private var bootloaderReleases: List<BootloaderRelease> = emptyList()
+
+    /** Reads the list of bootloader releases for the choice dialog. A failure only goes to the log. */
+    fun loadBootloaderVersions() {
+        if (bootloaderPicker.value.loading) return
+        val offer = (state.value as? FirmwareUpdateState.Ready)?.bleBootloaderUpgrade
+        bootloaderPicker.value = bootloaderPicker.value.copy(loading = true)
+        viewModelScope.launch {
+            bootloaderReleases = fetchBootloaderReleases(fileHandler)
+            val tags = offer?.let { bootloaderReleases.tagsFor(it.asset) } ?: bootloaderReleases.map { it.tag }
+            Logger.i { "Bootloader choice: ${tags.size} version(s) listed, over BLE=${offer != null}" }
+            bootloaderPicker.value = bootloaderPicker.value.copy(versions = tags, loading = false)
+        }
+    }
+
+    /** Chooses release [tag], or the latest bootloader when it is `null`. */
+    fun chooseBootloaderVersion(tag: String?) {
+        Logger.i { "Bootloader choice: version=${tag ?: "latest"}" }
+        bootloaderPick = tag?.let { BootloaderPick.Version(it) } ?: BootloaderPick.Latest
+        bootloaderPicker.value = bootloaderPicker.value.copy(version = tag, ownFileName = null)
+    }
+
+    /** Takes the user's own bootloader file: a .zip package over Bluetooth, a .uf2 image over USB. */
+    fun chooseOwnBootloaderFile(uri: CommonUri) {
+        val method = (state.value as? FirmwareUpdateState.Ready)?.updateMethod ?: return
+        val extension = if (method is FirmwareUpdateMethod.Usb) ".uf2" else ".zip"
+        viewModelScope.launch {
+            val name = safeCatching { fileHandler.getDisplayName(uri) }.getOrNull()
+            if (name == null || !name.endsWith(extension, ignoreCase = true)) {
+                Logger.w { "Bootloader choice: own file refused, a $extension file is needed" }
+                return@launch
+            }
+            Logger.i { "Bootloader choice: own $extension file" }
+            bootloaderPick = BootloaderPick.OwnFile(uri, name)
+            bootloaderPicker.value = bootloaderPicker.value.copy(version = null, ownFileName = name)
+        }
+    }
+
+    /** The package for the current choice, or `null` after reporting that there is none. */
+    private fun chosenDfuZip(base: BootloaderDfuZip): BootloaderDfuZip? {
+        val asset = bootloaderReleases.dfuZipFor(base, bootloaderPick)
+        if (asset == null) {
+            Logger.e { "Bootloader choice: the chosen version has no package for this board" }
+            state.value = FirmwareUpdateState.Error(UiText.Resource(Res.string.firmware_update_failed))
+        }
+        return asset
+    }
+
     /** Upgrades the bootloader over BLE with the Ready state's offer, then puts back the offer's release. */
     fun startBleBootloaderUpgrade() {
         val currentState = state.value as? FirmwareUpdateState.Ready ?: return
         val offer = currentState.bleBootloaderUpgrade ?: return
         val release = offer.reinstall ?: return
+        val bootloader = chosenDfuZip(offer.asset) ?: return
         pendingFactoryResetAfterUpdate = false
         bootloaderFault.value = null
         trackUpdateStart(currentState, release.id, wipeDevice = false)
@@ -925,7 +977,7 @@ class FirmwareUpdateViewModel(
                 release = release,
                 hardware = currentState.deviceHardware,
                 address = currentState.address,
-                bootloader = offer.asset,
+                bootloader = bootloader,
                 updateState = { state.value = it },
             )
         }
@@ -1418,9 +1470,19 @@ class FirmwareUpdateViewModel(
                     is BootloaderReview.Refused -> reofferOrFail(pass, usbMaintenanceRefusalMessage(review.reason))
 
                     is BootloaderReview.Ready -> {
-                        flashAttempt?.addDetail(KEY_BOOTLOADER_VERSION, review.versions.available)
+                        val versions =
+                            when (val pick = bootloaderPick) {
+                                BootloaderPick.Latest -> review.versions
+
+                                is BootloaderPick.Version ->
+                                    review.versions.copy(available = pick.tag, chosen = true)
+
+                                is BootloaderPick.OwnFile ->
+                                    review.versions.copy(available = pick.fileName, chosen = true)
+                            }
+                        flashAttempt?.addDetail(KEY_BOOTLOADER_VERSION, versions.available)
                         reviewedVolume = treeUri
-                        state.value = FirmwareUpdateState.ReviewingBootloader(review.versions)
+                        state.value = FirmwareUpdateState.ReviewingBootloader(versions)
                     }
                 }
             } catch (e: CancellationException) {
@@ -1498,7 +1560,10 @@ class FirmwareUpdateViewModel(
         fileHandler = fileHandler,
         maintenanceUf2Repository = maintenanceUf2Repository,
         retrieveMaintenanceUf2 = { asset, onProgress ->
-            firmwareRetriever.retrieveMaintenanceUf2(asset, onProgress)
+            val manifest = maintenanceUf2Repository.getSnapshot()
+            bootloaderReleases.uf2For(manifest, asset, bootloaderPick)?.let {
+                firmwareRetriever.retrieveMaintenanceUf2(it, onProgress)
+            }
         },
         awaitDeviceDetach = { timeout ->
             withTimeoutOrNull(timeout) { usbManager.deviceDetachFlow().firstOrNull() } != null
@@ -1833,6 +1898,11 @@ class FirmwareUpdateViewModel(
             cleanupPendingLocalFirmwareArtifact(pendingArtifact)
             return
         }
+        val bootloader = chosenDfuZip(offer.asset)
+        if (bootloader == null) {
+            cleanupPendingLocalFirmwareArtifact(pendingArtifact)
+            return
+        }
         Logger.i { "Bootloader upgrade with own file: starting, official release offered=${offer.reinstall != null}" }
         pendingFactoryResetAfterUpdate = false
         bootloaderFault.value = null
@@ -1857,7 +1927,7 @@ class FirmwareUpdateViewModel(
                         release = localRelease,
                         hardware = currentState.deviceHardware,
                         address = currentState.address,
-                        bootloader = offer.asset,
+                        bootloader = bootloader,
                         updateState = { state.value = it },
                         firmwareUri = uri,
                     )

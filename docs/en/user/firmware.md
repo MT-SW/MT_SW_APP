@@ -146,16 +146,25 @@ Once the drive is readable, how an nRF52 device is erased depends on its bootloa
 
 The app picks the path from what the drive reports; you don't choose it.
 
+As over Bluetooth, **Upgrade bootloader** asks which bootloader to install (see below) and what to put back: **your own .uf2 file** or the official release, which is written only when you choose it, after a warning.
+
 ### Bootloader version and upgrade over Bluetooth
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row.
 
 The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
 
 - the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
 
-The app then asks what to install after the bootloader: **your own OTA .zip file** or the original release. The original is installed only when you pick it, after a warning that other firmware (e.g. MT_SW_FIRMWARE) would lose some functions. When the device runs firmware newer than the official ones, only your own file is offered.
+After tapping the button you choose **which bootloader** to install:
+
+- **Latest version** (default). If the device already has it, nothing is written.
+- **Other version**, older ones included, from the release list read from the internet; the download is checked against its checksum.
+- **Own bootloader file**: `.zip` over Bluetooth, `.uf2` over USB.
+
+**Warning:** a wrong, damaged or older bootloader can permanently brick the device. Another version or an own file needs "I understand the risk". The app cannot check that your own file fits the board.
+
+The app also asks what to install after the bootloader: **your own OTA .zip file** or the original release. The original is installed only when you pick it, after a warning that other firmware (e.g. MT_SW_FIRMWARE) would lose some functions. When the device runs firmware newer than the official ones, only your own file is offered.
 
 Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
 

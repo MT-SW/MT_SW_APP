@@ -165,10 +165,10 @@ data class UsbMaintenanceGate(
  * @property installed From the drive's `INFO_UF2.TXT`, or `null` when it reports none.
  * @property available [MaintenanceUf2Manifest.otafixReleaseTag].
  */
-data class BootloaderVersions(val installed: String?, val available: String) {
+data class BootloaderVersions(val installed: String?, val available: String, val chosen: Boolean = false) {
     /** Exact match only: bench and vendor builds carry tags with no order to trust, so anything else just differs. */
     val isCurrent: Boolean
-        get() = installed != null && installed == available
+        get() = !chosen && installed != null && installed == available
 }
 
 /**
@@ -181,8 +181,8 @@ data class BootloaderVersions(val installed: String?, val available: String) {
  * @param platformSupportsMaintenance Whether this platform can run the sequence at all
  *   ([FirmwareUsbManager.supportsUf2Maintenance]). Hidden rather than refused: a platform with no UF2 maintenance flow
  *   is shaped like the wrong transport, not like data the user could go and fix.
- * @param bootloader What the running device reports, or `null` when it reports nothing. Only a bootloader known to be
- *   at or past the latest release withdraws the upgrade.
+ * @param bootloader What the running device reports, or `null` when it reports nothing. A current bootloader keeps the
+ *   action, because another version or an own file can still be installed.
  */
 internal fun usbMaintenanceGate(
     manifest: MaintenanceUf2Manifest,
@@ -210,7 +210,7 @@ internal fun usbMaintenanceGate(
     // nRF-only: RP2040 boards run no Adafruit bootloader, so OTAFIX does not apply. This is a visibility hint only
     // — which image gets written is decided later from the Board-ID the drive reports.
     val showBootloaderUpgrade =
-        hardware.isNrf52Arc && otafixSupportsTarget(manifest, hardware.effectiveTarget) && bootloader?.isCurrent != true
+        hardware.isNrf52Arc && otafixSupportsTarget(manifest, hardware.effectiveTarget)
     return UsbMaintenanceGate(
         show = true,
         eraseRefusal = eraseRefusal,
@@ -227,21 +227,17 @@ internal fun usbMaintenanceGate(
 data class BleBootloaderOffer(val asset: BootloaderDfuZip, val reinstall: FirmwareRelease?)
 
 /**
- * The BLE bootloader upgrade offered, or `null`: only an nRF52 node on BLE whose
- * `DeviceMetadata.bootloader_version` is older than the latest or not reported. Firmware that predates the field
- * reports none; the bootloader's own version is then read in DFU mode, and nothing is written if it is current.
+ * The BLE bootloader upgrade offered, or `null`: any nRF52 node on BLE with a package for its board. A current
+ * bootloader keeps the offer, because another version or an own file can be chosen; the latest one is still refused in
+ * DFU mode when it is already installed.
  */
 internal fun bleBootloaderUpgradeFor(
     manifest: MaintenanceUf2Manifest,
     hardware: DeviceHardware,
     updateMethod: FirmwareUpdateMethod,
     reinstall: FirmwareRelease?,
-    bootloader: BootloaderStatus?,
 ): BleBootloaderOffer? {
-    val mayBeOutdated = bootloader == null || (bootloader.latest != null && !bootloader.isCurrent)
-    if (updateMethod !is FirmwareUpdateMethod.Ble || !hardware.isNrf52Arc || !mayBeOutdated) {
-        return null
-    }
+    if (updateMethod !is FirmwareUpdateMethod.Ble || !hardware.isNrf52Arc) return null
     return bootloaderDfuZipFor(manifest, hardware.effectiveTarget, hardware.softDeviceVariant)?.let {
         BleBootloaderOffer(it, reinstall)
     }

@@ -1234,7 +1234,7 @@ class FirmwareUpdateViewModelTest {
     }
 
     @Test
-    fun `bootloader metadata that arrives after the check withdraws the usb upgrade`() = runTest {
+    fun `bootloader metadata that arrives after the check keeps the usb upgrade`() = runTest {
         val hardware =
             DeviceHardware(
                 hwModel = 1,
@@ -1265,7 +1265,7 @@ class FirmwareUpdateViewModelTest {
         val after = viewModel.state.value
         assertIs<FirmwareUpdateState.Ready>(after)
         assertEquals(InstalledBootloader.Known(KotlinVersion(2, 6, 0)), after.bootloader?.installed)
-        assertFalse(after.maintenance.showBootloaderUpgrade)
+        assertTrue(after.maintenance.showBootloaderUpgrade)
     }
 
     /** A RAK4631 over BLE on bootloader 0.9.2, which the 2.6.0 BLE bootloader package covers. */

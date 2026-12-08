@@ -104,10 +104,17 @@ import org.meshtastic.core.resources.advanced
 import org.meshtastic.core.resources.back
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.dont_show_again_for_device
+import org.meshtastic.core.resources.firmware_bootloader_my_file
+import org.meshtastic.core.resources.firmware_bootloader_then_firmware
+import org.meshtastic.core.resources.firmware_bootloader_risk_accept
+import org.meshtastic.core.resources.firmware_bootloader_risk
+import org.meshtastic.core.resources.firmware_bootloader_own_package
+import org.meshtastic.core.resources.firmware_bootloader_other_version
+import org.meshtastic.core.resources.firmware_bootloader_latest_option
+import org.meshtastic.core.resources.firmware_bootloader_which
 import org.meshtastic.core.resources.firmware_bootloader_no_release
 import org.meshtastic.core.resources.firmware_bootloader_original_warning
 import org.meshtastic.core.resources.firmware_bootloader_own_file_info
-import org.meshtastic.core.resources.firmware_bootloader_own_file_pick
 import org.meshtastic.core.resources.firmware_bootloader_own_file_text
 import org.meshtastic.core.resources.firmware_bootloader_usb_info
 import org.meshtastic.core.resources.firmware_bootloader_usb_text
@@ -273,6 +280,7 @@ import org.meshtastic.core.ui.icon.MeshRadioSearch
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Search
+import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Usb
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.icon.Wifi
@@ -329,6 +337,11 @@ fun FirmwareUpdateScreen(
         uri?.let { viewModel.prepareLocalFirmwareFile(it, afterBootloader = true) }
     }
 
+    val bootloaderPackageLauncher = rememberOpenFileLauncher { uri: CommonUri? ->
+        uri?.let { viewModel.chooseOwnBootloaderFile(it) }
+    }
+    val bootloaderPicker by viewModel.bootloaderPicker.collectAsStateWithLifecycle()
+
     val usbFileLauncher = rememberOpenFileLauncher { uri: CommonUri? ->
         uri?.let { viewModel.updateOverUsbFromFile(it) }
     }
@@ -340,7 +353,7 @@ fun FirmwareUpdateScreen(
         uri?.let { viewModel.writeToVolume(it) }
     }
 
-    val actions =
+    val baseActions =
         remember(viewModel, onNavigateUp, onOpenBluetoothSettings) {
             FirmwareUpdateActions(
                 onReleaseTypeSelect = viewModel::setReleaseType,
@@ -360,6 +373,9 @@ fun FirmwareUpdateScreen(
                 onBootloaderUpgrade = viewModel::startBootloaderUpgrade,
                 onBleBootloaderUpgrade = viewModel::startBleBootloaderUpgrade,
                 onBleBootloaderOwnFile = { bootloaderFileLauncher("*/*") },
+                onLoadBootloaderVersions = viewModel::loadBootloaderVersions,
+                onChooseBootloaderVersion = viewModel::chooseBootloaderVersion,
+                onPickBootloaderPackage = { bootloaderPackageLauncher("*/*") },
                 onConfirmBootloaderUpgrade = viewModel::confirmBootloaderUpgrade,
                 onSkipBootloaderUpgrade = viewModel::skipBootloaderUpgrade,
                 onConfirmLocalFile = viewModel::confirmLocalFirmwareFile,
@@ -383,6 +399,7 @@ fun FirmwareUpdateScreen(
                 onSelectRelease = viewModel::selectStandaloneRelease,
             )
         }
+    val actions = baseActions.copy(bootloaderPicker = bootloaderPicker)
 
     KeepScreenOn(shouldKeepFirmwareScreenOn(state))
 
@@ -835,8 +852,8 @@ private fun ReadyState(
             latestBootloader = state.maintenance.latestBootloader,
             reinstallVersion =
             state.release?.id?.removePrefix("v")?.takeIf { state.maintenance.showBootloaderUpgrade },
+            actions = actions,
             onUpgrade = actions.onBootloaderUpgrade,
-            onPickOwnFile = actions.onBleBootloaderOwnFile,
         )
         Spacer(Modifier.height(16.dp))
     }
@@ -847,8 +864,8 @@ private fun ReadyState(
             confirmText = stringResource(Res.string.firmware_bootloader_own_file_text, device.displayName),
             infoText = Res.string.firmware_bootloader_own_file_info,
             reinstallVersion = bleOffer.reinstall?.id?.removePrefix("v"),
+            actions = actions,
             onUpgrade = actions.onBleBootloaderUpgrade,
-            onPickOwnFile = actions.onBleBootloaderOwnFile,
         )
         Spacer(Modifier.height(16.dp))
     }
@@ -2012,69 +2029,43 @@ internal fun BootloaderUpgradeCard(
 }
 
 /**
- * The bootloader upgrade over Bluetooth or USB. The firmware goes back afterwards, so the dialog asks what to install:
- * the user's own file, or the official release when there is one, named as such with what that may cost.
+ * The bootloader upgrade over Bluetooth or USB. The dialog asks which bootloader to install (the latest, another
+ * release or an own file) and which firmware goes back afterwards: the user's own file, or the official release when
+ * there is one, named as such with what that may cost.
  */
 @Composable
 private fun BootloaderChoiceCard(
     confirmText: String,
     infoText: StringResource,
     reinstallVersion: String?,
+    actions: FirmwareUpdateActions,
     onUpgrade: () -> Unit,
-    onPickOwnFile: () -> Unit,
     latestBootloader: String? = null,
 ) {
     var asking by rememberSaveable { mutableStateOf(false) }
 
     if (asking) {
-        MeshtasticDialog(
+        BootloaderChoiceDialog(
+            confirmText = confirmText,
+            reinstallVersion = reinstallVersion,
+            actions = actions,
+            onUpgrade = onUpgrade,
             onDismiss = { asking = false },
-            title = stringResource(Res.string.firmware_maintenance_upgrade_confirm_title),
-            confirmText = stringResource(Res.string.firmware_bootloader_own_file_pick),
-            onConfirm = {
-                asking = false
-                Logger.i { "Bootloader upgrade: own file chosen, official release offered=${reinstallVersion != null}" }
-                onPickOwnFile()
-            },
-            dismissText = stringResource(Res.string.cancel),
-            text = {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        text = confirmText,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    if (reinstallVersion == null) {
-                        Text(
-                            text = stringResource(Res.string.firmware_bootloader_no_release),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    } else {
-                        Text(
-                            text = stringResource(Res.string.firmware_bootloader_original_warning, reinstallVersion),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                        TextButton(
-                            onClick = {
-                                asking = false
-                                Logger.i { "Bootloader upgrade: official release chosen" }
-                                onUpgrade()
-                            },
-                        ) {
-                            Text(stringResource(Res.string.firmware_bootloader_use_original, reinstallVersion))
-                        }
-                    }
-                }
-            },
         )
     }
 
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { asking = true }, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = {
+                        actions.onChooseBootloaderVersion(null)
+                        asking = true
+                    },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Icon(MeshtasticIcons.SystemUpdate, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
                 }
                 InfoButton(
@@ -2092,6 +2083,135 @@ private fun BootloaderChoiceCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+@Suppress("LongMethod")
+private fun BootloaderChoiceDialog(
+    confirmText: String,
+    reinstallVersion: String?,
+    actions: FirmwareUpdateActions,
+    onUpgrade: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val picker = actions.bootloaderPicker
+    var listShown by rememberSaveable { mutableStateOf(false) }
+    var original by rememberSaveable { mutableStateOf(false) }
+    var riskAccepted by rememberSaveable(picker.version, picker.ownFileName) { mutableStateOf(false) }
+    val useOriginal = original && reinstallVersion != null
+    // Anything but the latest bootloader needs its own confirmation before the dialog can go on.
+    val ready = picker.isLatest || riskAccepted
+
+    MeshtasticDialog(
+        onDismiss = onDismiss,
+        title = stringResource(Res.string.firmware_maintenance_upgrade_confirm_title),
+        confirmText = stringResource(Res.string.next),
+        onConfirm =
+        if (ready) {
+            {
+                onDismiss()
+                Logger.i {
+                    "Bootloader upgrade: confirmed, latest bootloader=${picker.isLatest}, official fw=$useOriginal"
+                }
+                if (useOriginal) onUpgrade() else actions.onBleBootloaderOwnFile()
+            }
+        } else {
+            null
+        },
+        dismissText = stringResource(Res.string.cancel),
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(text = confirmText, style = MaterialTheme.typography.bodyMedium)
+
+                Text(
+                    text = stringResource(Res.string.firmware_bootloader_which),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                BootloaderOption(stringResource(Res.string.firmware_bootloader_latest_option), picker.isLatest) {
+                    actions.onChooseBootloaderVersion(null)
+                }
+                BootloaderOption(
+                    picker.version ?: stringResource(Res.string.firmware_bootloader_other_version),
+                    picker.version != null,
+                ) {
+                    listShown = !listShown
+                    if (picker.versions.isEmpty()) actions.onLoadBootloaderVersions()
+                }
+                if (listShown) {
+                    if (picker.loading) ProgressSpinner()
+                    picker.versions.forEach { tag ->
+                        TextButton(
+                            onClick = {
+                                listShown = false
+                                actions.onChooseBootloaderVersion(tag)
+                            },
+                        ) {
+                            Text(tag)
+                        }
+                    }
+                }
+                BootloaderOption(
+                    picker.ownFileName ?: stringResource(Res.string.firmware_bootloader_own_package),
+                    picker.ownFileName != null,
+                    actions.onPickBootloaderPackage,
+                )
+                if (!picker.isLatest) {
+                    Text(
+                        text = stringResource(Res.string.firmware_bootloader_risk),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    BootloaderOption(stringResource(Res.string.firmware_bootloader_risk_accept), riskAccepted) {
+                        riskAccepted = !riskAccepted
+                    }
+                }
+
+                Text(
+                    text = stringResource(Res.string.firmware_bootloader_then_firmware),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                BootloaderOption(stringResource(Res.string.firmware_bootloader_my_file), !useOriginal) {
+                    original = false
+                }
+                if (reinstallVersion == null) {
+                    Text(
+                        text = stringResource(Res.string.firmware_bootloader_no_release),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    BootloaderOption(
+                        stringResource(Res.string.firmware_bootloader_use_original, reinstallVersion),
+                        useOriginal,
+                    ) {
+                        original = true
+                    }
+                    Text(
+                        text = stringResource(Res.string.firmware_bootloader_original_warning, reinstallVersion),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+        },
+    )
+}
+
+/** One choice in the bootloader dialog: filled with a tick when chosen, outlined otherwise. */
+@Composable
+private fun BootloaderOption(label: String, selected: Boolean, onClick: () -> Unit) {
+    if (selected) {
+        Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+            Icon(MeshtasticIcons.Check, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(label)
+        }
+    } else {
+        OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(label) }
     }
 }
 

@@ -23,6 +23,7 @@ import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
+import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
@@ -100,6 +101,7 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         asset: MaintenanceUf2,
         onProgress: (Float) -> Unit,
     ): FirmwareArtifact? {
+        asset.localUri?.let { return importOwnUf2(it) }
         val artifact =
             try {
                 fileHandler.downloadFile(asset.url, asset.fileName, onProgress)
@@ -155,6 +157,15 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         return artifact
     }
 
+    /** The user's own bootloader image: only checked to be a UF2 file at all. */
+    private suspend fun importOwnUf2(uri: CommonUri): FirmwareArtifact? {
+        val artifact = fileHandler.importFromUri(uri) ?: return null
+        val isUf2 = uf2FirstTargetAddress(fileHandler.readBytes(artifact)) != null
+        Logger.i { "Bootloader image: the user's own file, is UF2=$isUf2" }
+        if (!isUf2) fileHandler.deleteFile(artifact)
+        return artifact.takeIf { isUf2 }
+    }
+
     /**
      * Download a bootloader's SoftDevice+bootloader DFU package and check it against its pinned digest. A mismatch
      * deletes the file and returns `null`, with no fallback, for the same reason as [retrieveMaintenanceUf2].
@@ -164,6 +175,10 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         asset: BootloaderDfuZip,
         onProgress: (Float) -> Unit,
     ): FirmwareArtifact? {
+        asset.localUri?.let {
+            Logger.i { "Bootloader package: reading the user's own file" }
+            return fileHandler.importFromUri(it)
+        }
         val artifact =
             try {
                 fileHandler.downloadFile(asset.url, asset.fileName, onProgress)

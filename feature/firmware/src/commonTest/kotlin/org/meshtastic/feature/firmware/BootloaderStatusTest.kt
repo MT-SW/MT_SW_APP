@@ -122,8 +122,8 @@ class BootloaderStatusTest {
     }
 
     @Test
-    fun `a current bootloader withdraws the usb upgrade`() {
-        assertFalse(gate(bootloaderStatus(packed(2, 6, 0), manifest)).showBootloaderUpgrade)
+    fun `a current bootloader keeps the usb upgrade for another version or an own file`() {
+        assertTrue(gate(bootloaderStatus(packed(2, 6, 0), manifest)).showBootloaderUpgrade)
     }
 
     @Test
