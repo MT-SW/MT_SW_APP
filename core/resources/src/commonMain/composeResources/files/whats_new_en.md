@@ -16,7 +16,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
-- **Bootloader choice (all versions).** Install the latest, another (also older) release or your own bootloader file (BT .zip, USB .uf2). Anything but the latest needs a risk confirmation. The button also shows when the bootloader is current; the dialog has a scroll bar. Not tested on a device.
+- **Bootloader choice (Bluetooth: all versions, USB: Android).** Install the latest, another (also older) release or your own bootloader file (BT .zip, USB .uf2). Anything but the latest needs a risk confirmation. The button also shows when the bootloader is current; the dialog has a scroll bar. Not tested on a device.
 - **Bootloader over USB with your own file.** As over Bluetooth: your own .uf2 or the original after a warning. Not tried on a device.
 - **Bootloader over Bluetooth with your own file (all versions).** The bootloader upgrade card no longer disappears with own or newer firmware: you can give your own OTA .zip, installed after the bootloader. The original is installed only if you pick it, after a warning. Not tried on a device.
 - **Desktop (Windows and Linux): Bluetooth connect with a search first.** The app looks for the device for a moment before connecting; when it does not hear it, it connects by the saved address as before. Not tried on a device.
