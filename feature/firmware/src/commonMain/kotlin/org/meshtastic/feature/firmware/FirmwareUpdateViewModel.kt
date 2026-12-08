@@ -974,7 +974,7 @@ class FirmwareUpdateViewModel(
             val manifest = maintenanceUf2Repository.getSnapshot()
             bootloaderReleases = fetchBootloaderReleases(fileHandler)
             val tags =
-                bleBootloaderDfuZipFor(manifest, target, null)?.let { bootloaderReleases.tagsFor(it) }.orEmpty()
+                bootloaderDfuZipFor(manifest, target, null)?.let { bootloaderReleases.tagsFor(it) }.orEmpty()
             val versions = (listOf(manifest.otafixReleaseTag) + tags).distinct()
             if (savedBootloaders.value.versionsFor == target) {
                 savedBootloaders.value = savedBootloaders.value.copy(versions = versions)

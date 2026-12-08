@@ -61,16 +61,29 @@ private suspend fun Esp32SerialPort.sendEnterDfu(): Boolean {
         )
     setControlLines(dtr = true, rts = false)
     write(StreamFrameCodec.WAKE_BYTES)
-    write(framed(ToRadio(want_config_id = CONFIG_REQUEST_ID)))
+    write(framed(ToRadio.Builder().also { it.want_config_id = CONFIG_REQUEST_ID }.build()))
     withTimeoutOrNull(ANSWER_TIMEOUT_MS) {
         while (nodeNum == null) {
             read(READ_SLICE_MS).forEach { codec.processInputByte(it) }
         }
     }
     val target = nodeNum ?: return false
-    val admin = AdminMessage.ADAPTER.encode(AdminMessage(enter_dfu_mode_request = true))
-    val packet = MeshPacket(to = target, decoded = Data(portnum = PortNum.ADMIN_APP, payload = admin.toByteString()))
-    write(framed(ToRadio(packet = packet)))
+    val admin = AdminMessage.ADAPTER.encode(AdminMessage.Builder().also { it.enter_dfu_mode_request = true }.build())
+    val data =
+        Data.Builder()
+            .also {
+                it.portnum = PortNum.ADMIN_APP
+                it.payload = admin.toByteString()
+            }
+            .build()
+    val packet =
+        MeshPacket.Builder()
+            .also {
+                it.to = target
+                it.decoded = data
+            }
+            .build()
+    write(framed(ToRadio.Builder().also { it.packet = packet }.build()))
     delay(SEND_SETTLE_MS)
     return true
 }

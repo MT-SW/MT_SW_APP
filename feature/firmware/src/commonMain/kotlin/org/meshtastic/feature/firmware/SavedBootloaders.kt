@@ -47,7 +47,7 @@ internal fun bootloaderForModel(
     target: String,
     tag: String,
 ): ModelBootloader? {
-    val base = bleBootloaderDfuZipFor(manifest, target, null) ?: return null
+    val base = bootloaderDfuZipFor(manifest, target, null) ?: return null
     val slug = manifest.otafixBleDfuByTarget[target]?.otafixBoardSlug ?: return null
     val pick = if (tag == manifest.otafixReleaseTag) BootloaderPick.Latest else BootloaderPick.Version(tag)
     val zip = releases.dfuZipFor(base, pick) ?: return null
@@ -101,7 +101,7 @@ internal class SavedBootloaderStore(private val fileHandler: FirmwareFileHandler
     fun models(manifest: MaintenanceUf2Manifest, catalogue: List<DeviceHardware>): List<Pair<String, String>> {
         val names = catalogue.associate { it.platformioTarget.lowercase() to it.displayName }
         return manifest.otafixBleDfuByTarget.keys
-            .filter { bleBootloaderDfuZipFor(manifest, it, null) != null }
+            .filter { bootloaderDfuZipFor(manifest, it, null) != null }
             .map { it to (names[it.lowercase()]?.takeIf(String::isNotBlank) ?: it) }
             .sortedBy { it.second.lowercase() }
     }

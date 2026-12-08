@@ -105,6 +105,7 @@ import org.meshtastic.core.resources.back
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.dont_show_again_for_device
 import org.meshtastic.core.resources.firmware_bootloader_latest_option
+import org.meshtastic.core.resources.firmware_bootloader_manual
 import org.meshtastic.core.resources.firmware_bootloader_my_file
 import org.meshtastic.core.resources.firmware_bootloader_no_release
 import org.meshtastic.core.resources.firmware_bootloader_original_warning
