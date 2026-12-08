@@ -126,8 +126,8 @@ internal enum class AirQuality(val labelRes: StringResource, val unit: String, v
             PM2_5 -> aq?.pm25_standard?.toFloat()
             PM10 -> aq?.pm100_standard?.toFloat()
             CO2 -> aq?.co2?.toFloat()
-            VOC -> aq?.pm_voc_idx?.toFloat()
-            NOX -> aq?.pm_nox_idx?.toFloat()
+            VOC -> aq?.pm_voc_idx
+            NOX -> aq?.pm_nox_idx
             AQI -> aqi?.toFloat() // derived, so it arrives alongside the sample rather than inside the telemetry.
         }
     }
@@ -497,8 +497,8 @@ private fun AirQualityMetricsCard(
                         }
                     sample.aqi?.let { AqiText(it) }
                     listOfNotNull(
-                        aq.pm_voc_idx?.let { Res.string.voc_index to it.toFloat() },
-                        aq.pm_nox_idx?.let { Res.string.nox_index to it.toFloat() },
+                        aq.pm_voc_idx?.let { Res.string.voc_index to it },
+                        aq.pm_nox_idx?.let { Res.string.nox_index to it },
                     )
                         .forEach { (label, value) ->
                             Text(
