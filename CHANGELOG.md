@@ -242,6 +242,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Komputer (Windows i Linux): łączenie Bluetooth z wyszukaniem.** Przed połączeniem aplikacja przez kilka sekund szuka urządzenia i łączy się z tym, co znalazła; gdy go nie słyszy, łączy się po zapisanym adresie jak dotąd. Niesprawdzone na urządzeniu.
 * **Dane i biblioteki z oryginału (wszystkie wersje, 8 grudnia 2026).** Linki do producentów dla T-Echo-Card i T-Impulse Plus, biblioteka zdjęć Coil 3.7.0, nowe profile przyspieszające start (Android) i rosyjskie tłumaczenia.
 * **Aktualizacja firmware: karta urządzenia i kroki USB (wszystkie wersje, z oryginału).** Na górze ekranu karta ze zdjęciem, zainstalowaną wersją, informacją „Aktualne” albo „Dostępna wersja” i szczegółami pod „Zaawansowane”; wybór kanału jest pod kartą. Aktualizacja przez USB, bootloadera i kasowanie to ponumerowane kroki zamiast okienka z instrukcją. Gdy urządzenie nRF52 ze starym bootloaderem nie wejdzie w tryb aktualizacji, aplikacja radzi zaktualizować bootloader. Przycisk na karcie „Połącz” to „Aktualizuj”. Nasze opcje aktualizacji zostają. Niesprawdzone na urządzeniu.
 * **Jeden prosty przebieg aktualizacji (wszystkie wersje).** Aktualizacja oprogramowania ma etapy (przygotowanie, wysyłanie, ponowne uruchomienie), listę „Przed aktualizacją” i przycisk „Szczegóły”. Przebieg pochodzi z oryginału, a wygląd i nasze funkcje zostają nasze.
@@ -1306,6 +1307,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Desktop (Windows and Linux): Bluetooth connect with a search first.** Before connecting the app looks for the device for a few seconds and connects to what it found; when it does not hear it, it connects by the saved address as before. Not tried on a device.
 * **Data and libraries from the original (all versions, 8 December 2026).** Vendor links for T-Echo-Card and T-Impulse Plus, the Coil 3.7.0 image library, new startup profiles (Android) and Russian translations.
 * **Firmware update: device card and USB steps (all versions, from the original).** The screen opens with a card showing the picture, installed version, "Up to date" or "Version available" and details under "Advanced"; the channel choice is below it. USB update, bootloader update and erase are numbered steps instead of an instruction dialog. When an nRF52 with an old bootloader never enters update mode, the app advises updating the bootloader. The button on the Connect card reads "Update". Our update options stay. Not tried on a device.
 * **One plain update flow (all versions).** Firmware update has stages (preparing, sending, restarting), a "Before you update" list and a "Details" button. The flow comes from the original; the look and our features stay ours.

@@ -25,6 +25,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.model.DeviceType
@@ -55,6 +56,7 @@ class DesktopRadioLinks(
     private val networkRepository: NetworkRepository,
     private val serialDevicePresence: SerialDevicePresence,
     bluetoothRepository: BluetoothRepository,
+    private val bleScanner: BleScanner,
     pipeline: RadioSessionPipeline,
     shared: Lazy<SharedRadioTransports>,
 ) : BaseRadioLinks(bluetoothRepository, pipeline, shared) {
@@ -71,7 +73,7 @@ class DesktopRadioLinks(
     override fun createTransport(address: String): RadioTransport? {
         val rest = address.drop(1)
         return when {
-            address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") -> BleTransport(address = rest)
+            address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") -> bleTransport(rest)
 
             address.startsWith(InterfaceId.TCP.id) -> {
                 val (host, port) = parseTcpRadioAddress(rest)
@@ -87,6 +89,14 @@ class DesktopRadioLinks(
             else -> super.createTransport(address)
         }
     }
+
+    /** macOS connects by its saved identifier; Windows and Linux look for the device first. */
+    private fun bleTransport(address: String): RadioTransport =
+        if (System.getProperty("os.name").orEmpty().startsWith("Mac", ignoreCase = true)) {
+            BleTransport(address = address)
+        } else {
+            ScanFirstBleTransport(address, bleScanner)
+        }
 
     override fun openTcp(address: String, scope: CoroutineScope): RadioLink? = sharedLink(
         address,

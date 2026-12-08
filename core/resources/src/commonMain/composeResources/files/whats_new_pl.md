@@ -16,6 +16,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Komputer (Windows i Linux): łączenie Bluetooth z wyszukaniem.** Przed połączeniem aplikacja przez chwilę szuka urządzenia; gdy go nie słyszy, łączy się po zapisanym adresie jak dotąd. Niesprawdzone na urządzeniu.
 - **Aktualizacja firmware: karta urządzenia i kroki USB (wszystkie wersje, z oryginału).** Na górze ekranu karta ze zdjęciem, zainstalowaną wersją, informacją „Aktualne” albo „Dostępna wersja” i szczegółami pod „Zaawansowane”; wybór kanału jest pod kartą. Aktualizacja przez USB, bootloadera i kasowanie to ponumerowane kroki zamiast okienka z instrukcją. Gdy urządzenie nRF52 ze starym bootloaderem nie wejdzie w tryb aktualizacji, aplikacja radzi zaktualizować bootloader. Przycisk na karcie „Połącz” to „Aktualizuj”. Nasze opcje aktualizacji zostają. Niesprawdzone na urządzeniu.
 - **Mniejsze obciążenie przy rysowaniu.** Cienie nie są liczone od nowa przy każdym przerysowaniu, a mignięcia przerysowują tylko siebie. Wygląd bez zmian.
 - **Aktualizacja firmware nRF52 przy słabym Bluetooth (wszystkie wersje).** Po zerwaniu w trakcie wysyłania kolejna próba idzie małymi paczkami: dużo wolniej, ale łagodniej dla łącza. Niesprawdzone na urządzeniu.
