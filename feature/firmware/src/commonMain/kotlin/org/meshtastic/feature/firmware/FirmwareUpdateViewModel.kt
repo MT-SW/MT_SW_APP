@@ -1050,14 +1050,25 @@ class FirmwareUpdateViewModel(
         }
     }
 
+    /** A device picked by its serial port gets the same restart request straight over that port. */
+    private suspend fun restartPickedNrfByCable() {
+        val ready = state.value as? FirmwareUpdateState.Ready ?: return
+        restartByCableIfPicked(ready.address, ready.deviceHardware)
+    }
+
+    private suspend fun restartByCableIfPicked(address: String, hardware: DeviceHardware) {
+        val key = standalonePortKey(address) ?: return
+        if (hardware.isNrf52Arc) usbManager.restartIntoUpdateMode(key)
+    }
+
     /**
-     * The connected node is asked to restart into its update mode, as an ordinary cable update does. A device picked by
-     * hand has no connection to ask, so the user presses RESET.
+     * The connected node is asked to restart into its update mode, as an ordinary cable update does. If the request does
+     * not get through, the user presses RESET twice.
      */
     private suspend fun enterNrfUpdateMode() {
         val nodeNum = nodeRepository.myNodeInfo.value?.myNodeNum
         if (standaloneUpdate || nodeNum == null) {
-            Logger.i { "nRF drive tool: no connected device to restart" }
+            restartPickedNrfByCable()
             return
         }
         safeCatching { deviceBackup.beforeUpdate(mayRestore = false) }
@@ -1241,6 +1252,7 @@ class FirmwareUpdateViewModel(
         release: FirmwareRelease,
         recoveryChannel: FirmwareReleaseType = selectedReleaseType.value,
         runUpdate: suspend () -> FirmwareArtifact? = {
+            restartByCableIfPicked(currentState.address, currentState.deviceHardware)
             firmwareUpdateManager.startUpdate(
                 release = release,
                 hardware = currentState.deviceHardware,
@@ -2259,6 +2271,7 @@ class FirmwareUpdateViewModel(
                             firmwareUri = uri,
                         )
                     } else {
+                        restartByCableIfPicked(currentState.address, hardware)
                         firmwareUpdateManager.startUpdate(
                             release = localRelease,
                             hardware = hardware,
