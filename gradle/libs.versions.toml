@@ -93,7 +93,7 @@ aboutlibraries = "15.3.0"
 coil = "3.7.0"
 datadog-gradle = "1.32.0"
 detekt = "2.0.0-alpha.7"
-dokka = "2.3.0"
+dokka = "2.3.1"
 devtools-ksp = "2.3.15"
 firebase-crashlytics-gradle = "3.0.8"
 google-services-gradle = "4.6.0"
@@ -311,7 +311,7 @@ meshtastic-mqtt-client-transport-ws = { module = "org.meshtastic:mqtt-client-tra
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 okio-fakefilesystem = { module = "com.squareup.okio:okio-fakefilesystem", version.ref = "okio" }
 uri-kmp = { module = "com.eygraber:uri-kmp", version.ref = "uri-kmp" }
-kermit = { module = "co.touchlab:kermit", version = "2.2.0" }
+kermit = { module = "co.touchlab:kermit", version = "2.2.1" }
 # Runtime X.509 / PKCS#12 generation for the per-install TAK server PKI (jvmAndroidMain only).
 bouncycastle-bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
 bouncycastle-bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
