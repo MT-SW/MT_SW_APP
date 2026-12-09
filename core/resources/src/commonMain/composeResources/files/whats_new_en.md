@@ -41,6 +41,7 @@
 - **Firmware update: more tries after a failure (all versions).** When an nRF52 radio does not show up in update mode, the app asks it up to eight more times. “Retry” after a failed ESP32 update reconnects to the radio first. Over Wi-Fi the app looks for the radio longer (10 s instead of 3 s). When an nRF52 Bluetooth update does not start, an “Update over USB instead” button is shown (with your own file it asks for a .uf2). Over Wi-Fi only an answer from the radio being updated is accepted.
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
 ## fix | Fixed bugs
+- **iPhone/iPad: faster Bluetooth updates.** The app sent the smallest possible packets even when the device accepted larger ones, and wrongly showed the slow bootloader hint.
 - Desktop: a Bluetooth helper program left from an earlier run is closed as soon as the app starts (before, only when sharing was switched on).
 - The link to a device (for example over Wi-Fi) no longer drops when two messages go to the device at the same moment.
 - After disconnecting a connected device the app switches only to another one that is connected right now. It never switches on or connects a device that is off, and “Stop connecting” keeps the card on the same place.

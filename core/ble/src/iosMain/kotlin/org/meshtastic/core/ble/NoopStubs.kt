@@ -37,4 +37,5 @@ internal actual fun ScannerBuilder.platformScanConfig() {
 internal actual fun createPeripheral(address: String, builderAction: PeripheralBuilder.() -> Unit): Peripheral =
     com.juul.kable.Peripheral(address.toIdentifier(), builderAction)
 
-internal actual fun Peripheral.negotiatedMaxWriteLength(atConnect: Int?): Int? = null
+// CoreBluetooth reports the negotiated length only through Kable's suspend maximumWriteValueLengthForType.
+internal actual fun Peripheral.negotiatedMaxWriteLength(atConnect: Int?): Int? = atConnect
