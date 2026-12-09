@@ -56,6 +56,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Aktualizacja z własnego pliku zip (wszystkie wersje).** Plik DFU zbudowany dla własnego urządzenia (nie z wydania, z dowolną nazwą) jest przyjmowany także przy wybranym modelu z listy. Wcześniej aplikacja odrzucała go od razu, bez próby połączenia.
 * **iPhone/iPad: szybsza aktualizacja przez Bluetooth.** Aplikacja nie odczytywała, jak duże paczki przyjmuje urządzenie, więc wysyłała najmniejsze (20 bajtów) i pokazywała podpowiedź o wolnym bootloaderze także po jego aktualizacji.
 * Komputer: pomocniczy program Bluetooth, który został po wcześniejszym uruchomieniu, jest zamykany już przy starcie aplikacji (wcześniej dopiero po włączeniu udostępniania).
 * Połączenie z urządzeniem (np. przez Wi-Fi) nie zrywa się już, gdy dwie wiadomości do urządzenia wychodzą w tej samej chwili.
@@ -1140,6 +1141,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Update from your own zip file (all versions).** A DFU package built for your own device (not from a release, any name) is also accepted when a model is chosen from the list. Before, the app refused it at once, without trying to connect.
 * **iPhone/iPad: faster Bluetooth updates.** The app did not read how large packets the device accepts, so it sent the smallest ones (20 bytes) and showed the slow bootloader hint even after the bootloader was updated.
 * Desktop: a Bluetooth helper program left from an earlier run is closed as soon as the app starts (before, only when sharing was switched on).
 * The link to a device (for example over Wi-Fi) no longer drops when two messages go to the device at the same moment.

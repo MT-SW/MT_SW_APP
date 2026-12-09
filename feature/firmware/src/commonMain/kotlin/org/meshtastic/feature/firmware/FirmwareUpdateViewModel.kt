@@ -111,6 +111,7 @@ import org.meshtastic.core.resources.firmware_update_unsupported_update_method
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.feature.firmware.backup.DeviceSettingsBackup
+import org.meshtastic.feature.firmware.ota.dfu.parseDfuZipEntries
 import org.meshtastic.feature.firmware.ota.downloadWithProgress
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.AdminResult
@@ -2272,10 +2273,17 @@ class FirmwareUpdateViewModel(
             try {
                 val extractedArtifact = extractLocalFirmwareArchive(uri, fileName, state, payloadExtension)
                 if (extractedArtifact == null) {
-                    LocalFirmwareResolution.Invalid(
-                        reason = LocalFirmwareFileValidationReason.MissingArchiveFirmware,
-                        fileName = fileName,
-                    )
+                    // A package built for this very device (own build) is a Nordic DFU zip itself: not a bundle with
+                    // the device's firmware inside, and not named like a release file.
+                    if (payloadExtension == ".zip" && isNordicDfuPackage(uri, fileName)) {
+                        Logger.i { "Firmware update: the chosen zip is a DFU package itself, taken as it is" }
+                        LocalFirmwareResolution.Resolved(uri = uri, fileName = fileName)
+                    } else {
+                        LocalFirmwareResolution.Invalid(
+                            reason = LocalFirmwareFileValidationReason.MissingArchiveFirmware,
+                            fileName = fileName,
+                        )
+                    }
                 } else {
                     validateExtractedLocalFirmware(extractedArtifact, fileName, state)
                 }
@@ -2286,6 +2294,15 @@ class FirmwareUpdateViewModel(
             }
         }
     }
+
+    /** True when [uri] is a Nordic DFU package: a zip with a `manifest.json` that declares an application image. */
+    private suspend fun isNordicDfuPackage(uri: CommonUri, fileName: String): Boolean = safeCatching {
+        val entries = fileHandler.extractZipEntries(FirmwareArtifact(uri, fileName))
+        parseDfuZipEntries(entries)
+        true
+    }
+        .onFailure { e -> Logger.i { "Firmware update: the chosen zip is not a DFU package (${e::class.simpleName})" } }
+        .getOrDefault(false)
 
     private suspend fun extractLocalFirmwareArchive(
         uri: CommonUri,
