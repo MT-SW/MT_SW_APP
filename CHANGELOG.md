@@ -56,6 +56,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Aktualizacja bez połączenia: własny plik od razu bez sprawdzania nazwy (wszystkie wersje).** Po wyborze modelu z listy przy własnym pliku przełącznik „Własny plik (bez sprawdzania nazwy)” jest włączony. Wcześniej był wyłączony i plik o innej nazwie niż model był odrzucany, więc trzeba było wybierać „Sprzęt DIY lub inny”.
 * **Aktualizacja z własnego pliku zip (wszystkie wersje).** Plik DFU zbudowany dla własnego urządzenia (nie z wydania, z dowolną nazwą) jest przyjmowany także przy wybranym modelu z listy. Wcześniej aplikacja odrzucała go od razu, bez próby połączenia.
 * **iPhone/iPad: szybsza aktualizacja przez Bluetooth.** Aplikacja nie odczytywała, jak duże paczki przyjmuje urządzenie, więc wysyłała najmniejsze (20 bajtów) i pokazywała podpowiedź o wolnym bootloaderze także po jego aktualizacji.
 * Komputer: pomocniczy program Bluetooth, który został po wcześniejszym uruchomieniu, jest zamykany już przy starcie aplikacji (wcześniej dopiero po włączeniu udostępniania).
@@ -1141,6 +1142,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Update without a connection: own file without the name check from the start (all versions).** After a model is chosen from the list with an own file, the “Own file (no name check)” switch is on. Before, it was off and a file named differently from the model was refused, so “DIY or other hardware” had to be chosen.
 * **Update from your own zip file (all versions).** A DFU package built for your own device (not from a release, any name) is also accepted when a model is chosen from the list. Before, the app refused it at once, without trying to connect.
 * **iPhone/iPad: faster Bluetooth updates.** The app did not read how large packets the device accepts, so it sent the smallest ones (20 bytes) and showed the slow bootloader hint even after the bootloader was updated.
 * Desktop: a Bluetooth helper program left from an earlier run is closed as soon as the app starts (before, only when sharing was switched on).
