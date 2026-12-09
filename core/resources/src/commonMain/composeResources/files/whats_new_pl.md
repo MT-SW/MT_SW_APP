@@ -16,6 +16,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Dane z oryginału (9 grudnia 2026, po południu).** Nowe rosyjskie tłumaczenia, wtyczka Develocity 4.6.2 i Vercel 68.9.0 (tylko budowanie).
 - **Biblioteki z oryginału (9 grudnia 2026).** Biblioteka logów Kermit 2.2.1 (wszystkie wersje) i nowe profile przyspieszające start (Android).
 - **Wybór rodzaju nieznanego sprzętu.** Gdy aplikacja nie wie, co to za sprzęt (płytka własnej produkcji / PRIVATE_HW, port albo urządzenie wybrane bez połączenia), na ekranie aktualizacji są przyciski **ESP32**, **nRF52** i **RP2040**. Wybór decyduje, który instalator zostanie użyty; potem wskazujesz własny plik. Rodzaj, którego nie da się wgrać przez obecne połączenie, jest wyszarzony. Wszystkie wersje (kabel tam, gdzie go obsługuje system). Bez połączenia z aplikacją przyciski pojawiają się dopiero po wybraniu na końcu listy modeli pozycji **Nie ma na liście (DIY lub inny)**. Pytanie i ta pozycja są tylko przy pliku lokalnym, bo dla takiej płytki nie ma wersji do pobrania.
 - Ostrzeżenia w całej aplikacji są czerwone, nie różowe.

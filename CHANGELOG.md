@@ -37,6 +37,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Dane z oryginału (9 grudnia 2026, po południu).** Nowe rosyjskie tłumaczenia, wtyczka Develocity 4.6.2 i Vercel 68.9.0 (tylko budowanie).
 * **Biblioteki z oryginału (9 grudnia 2026).** Biblioteka logów Kermit 2.2.1 (wszystkie wersje) i nowe profile przyspieszające start (Android).
 * **Dane i biblioteki z oryginału (wszystkie wersje, 8 grudnia 2026).** Linki do producentów dla T-Echo-Card i T-Impulse Plus, biblioteka zdjęć Coil 3.7.0, nowe profile przyspieszające start (Android) i rosyjskie tłumaczenia.
 * **Aktualizacja firmware: karta urządzenia i kroki USB (wszystkie wersje, z oryginału).** Na górze ekranu karta ze zdjęciem, zainstalowaną wersją, informacją „Aktualne” albo „Dostępna wersja” i szczegółami pod „Zaawansowane”; wybór kanału jest pod kartą. Aktualizacja przez USB, bootloadera i kasowanie to ponumerowane kroki zamiast okienka z instrukcją. Gdy urządzenie nRF52 ze starym bootloaderem nie wejdzie w tryb aktualizacji, aplikacja radzi zaktualizować bootloader. Przycisk na karcie „Połącz” to „Aktualizuj”. Nasze opcje aktualizacji zostają. Niesprawdzone na urządzeniu.
@@ -1120,6 +1121,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Data from the original (9 December 2026, afternoon).** New Russian translations, the Develocity 4.6.2 plugin and Vercel 68.9.0 (build only).
 * **Libraries from the original (9 December 2026).** The Kermit 2.2.1 logging library (all versions) and new startup profiles (Android).
 * **Data and libraries from the original (all versions, 8 December 2026).** Vendor links for T-Echo-Card and T-Impulse Plus, the Coil 3.7.0 image library, new startup profiles (Android) and Russian translations.
 * **Firmware update: device card and USB steps (all versions, from the original).** The screen opens with a card showing the picture, installed version, "Up to date" or "Version available" and details under "Advanced"; the channel choice is below it. USB update, bootloader update and erase are numbered steps instead of an instruction dialog. When an nRF52 with an old bootloader never enters update mode, the app advises updating the bootloader. The button on the Connect card reads "Update". Our update options stay. Not tried on a device.
