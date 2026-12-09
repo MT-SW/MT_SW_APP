@@ -2059,7 +2059,7 @@
     <string name="firmware_update_running">Firmware %1$s</string>
     <string name="firmware_update_searching_device">Searching for OTA device on the network...</string>
     <string name="firmware_update_select_file">Select Local File</string>
-    <string name="firmware_update_slow_bootloader_hint">Updates are slow on this bootloader. The Meshtastic nRF52 Bootloader makes Bluetooth updates much faster.</string>
+    <string name="firmware_update_slow_bootloader_hint">Updates are slow on this bootloader. The MT nRF52 Bootloader makes Bluetooth updates much faster.</string>
     <string name="firmware_update_source_local">Source: Local File</string>
     <string name="firmware_update_stable">Stable</string>
     <string name="firmware_update_stage_checking_file">Checking the file</string>
