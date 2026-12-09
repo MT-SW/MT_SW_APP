@@ -392,10 +392,6 @@ class FirmwareUpdateViewModel(
         selectedReleaseType.value = type
         if (standaloneUpdate) {
             Logger.i { "Firmware update: channel $type chosen for a device with no connection" }
-            // The own-file switch follows the choice: on for an own file, off for a release (names are then checked).
-            updateStandaloneReady {
-                it.copy(customFile = type == FirmwareReleaseType.LOCAL || it.deviceHardware.isUnidentified)
-            }
             viewModelScope.launch { loadStandaloneReleases() }
             return
         }
@@ -867,8 +863,7 @@ class FirmwareUpdateViewModel(
                     model.isEsp32Arc -> FirmwareUpdateMethod.EspUsb
                     else -> FirmwareUpdateMethod.Usb
                 },
-                // Own file chosen: its name is not compared with the model (the switch can still be turned off).
-                customFile = selectedReleaseType.value == FirmwareReleaseType.LOCAL,
+                customFile = false,
             )
         }
         viewModelScope.launch { loadStandaloneReleases() }
