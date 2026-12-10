@@ -76,11 +76,22 @@ class SecureDfuTransport(
     private val forceSmallPackets: Boolean = false,
     private val timeSource: TimeSource = TimeSource.Monotonic,
     locator: DfuLocator? = null,
+    private val adaptive: Boolean = false,
 ) : DfuUploadTransport {
     private val dfuTimings = timings.dfu
 
-    /** The user's receipt interval; Legacy DFU caps its own at 10, Secure DFU takes larger ones. */
-    private val receiptInterval = receiptIntervalChoice.coerceAtLeast(1)
+    private val configuredReceiptInterval = receiptIntervalChoice.coerceAtLeast(1)
+
+    /**
+     * The user's receipt interval; Legacy DFU caps its own at 10, Secure DFU takes larger ones. On a link of 20-byte
+     * packets, with adaptive slowing down on, it is at most [SMALL_PACKET_RECEIPT_INTERVAL].
+     */
+    private val receiptInterval: Int
+        get() = receiptIntervalFor(configuredReceiptInterval, currentPacketSize(), adaptive)
+
+    /** One data packet: the negotiated write length, or 20 bytes when there is none or small ones are forced. */
+    private fun currentPacketSize(): Int = bleConnection.maximumWriteValueLength(LinkWriteType.WITHOUT_RESPONSE)
+        ?.takeUnless { forceSmallPackets } ?: DEFAULT_LINK_WRITE_LENGTH
     private val scanTimings = timings.scan
     private val secureTimings = timings.secureDfu
     private val session =
@@ -362,6 +373,10 @@ class SecureDfuTransport(
             // Default Android intervals (~30-50 ms) starve the link during sustained DFU and trigger LSTO.
             val highPriorityRequested = bleConnection.requestHighConnectionPriority()
             log.i(TAG) { "Secure DFU: requestHighConnectionPriority -> $highPriorityRequested" }
+            log.i(TAG) {
+                "Secure DFU: Streaming ${firmware.size} bytes with packet size ${currentPacketSize()}, " +
+                    "receipt every $receiptInterval packets (adaptive=$adaptive)"
+            }
             setPrn(receiptInterval)
             transferObjectWithRetry(DfuObjectType.DATA, firmware, onProgress)
             log.i(TAG) { "DFU: Firmware transferred and executed." }
@@ -616,8 +631,7 @@ class SecureDfuTransport(
      * 0 to disable PRN (used for init packets).
      */
     private suspend fun writePackets(data: ByteArray, from: Int, until: Int, prnInterval: Int, fromCrc: Int) {
-        val negotiated = bleConnection.maximumWriteValueLength(LinkWriteType.WITHOUT_RESPONSE)
-        val mtu = negotiated?.takeUnless { forceSmallPackets } ?: DEFAULT_LINK_WRITE_LENGTH
+        val mtu = currentPacketSize()
         var pos = from
         var runningCrc = fromCrc
         var crcPos = from

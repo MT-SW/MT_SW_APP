@@ -1192,6 +1192,7 @@ class SecureDfuHandler(
                 forceSmallPackets = choice.smallPackets,
                 startDelayMillis = choice.startDelayMillis,
                 locator = locator,
+                adaptive = choice.adaptive,
             )
 
         DfuProtocolKind.SECURE ->
@@ -1204,6 +1205,7 @@ class SecureDfuHandler(
                 receiptIntervalChoice = choice.receiptInterval,
                 forceSmallPackets = choice.smallPackets,
                 locator = locator,
+                adaptive = choice.adaptive,
             )
     }
 

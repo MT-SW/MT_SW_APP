@@ -74,6 +74,7 @@ class LegacyDfuTransport(
     private val forceSmallPackets: Boolean = false,
     private val startDelayMillis: Int = 0,
     locator: DfuLocator? = null,
+    private val adaptive: Boolean = false,
 ) : DfuUploadTransport {
     private val dfuTimings = timings.dfu
     private val legacyTimings = timings.legacyDfu
@@ -328,9 +329,22 @@ class LegacyDfuTransport(
         log.i(TAG) { "Legacy DFU: Upload complete, device rebooting into new firmware." }
     }
 
-    /** The stricter of the profile's receipt interval and the user's choice. */
+    /**
+     * The stricter of the profile's receipt interval and the user's choice, and on a link of 20-byte packets, with
+     * adaptive slowing down on, at most [SMALL_PACKET_RECEIPT_INTERVAL].
+     */
     private val receiptInterval: Int
-        get() = minOf(streamProfile.prnIntervalPackets, receiptIntervalLimit.coerceAtLeast(1))
+        get() =
+            receiptIntervalFor(
+                configured = minOf(streamProfile.prnIntervalPackets, receiptIntervalLimit.coerceAtLeast(1)),
+                packetSize =
+                if (streamProfile.smallPackets || forceSmallPackets) {
+                    LEGACY_DFU_PACKET_SIZE
+                } else {
+                    computeStreamPacketSize()
+                },
+                adaptive = adaptive,
+            )
 
     /**
      * Low-speed when the bootloader did not negotiate a larger MTU, leaving us on the 20-byte packet floor. Valid once

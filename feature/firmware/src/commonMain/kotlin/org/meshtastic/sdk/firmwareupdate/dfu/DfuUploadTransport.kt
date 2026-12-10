@@ -84,3 +84,21 @@ enum class DfuUploadPhase {
     /** Firmware bytes are streaming and progress callbacks follow. */
     STREAMING,
 }
+
+/** The packet size of a link that negotiated nothing larger than the original 20-byte ATT payload. */
+const val SMALL_PACKET_LINK_BYTES = 20
+
+/** How often a receipt is asked for on such a link, as in the tools that work on weak Bluetooth cards. */
+const val SMALL_PACKET_RECEIPT_INTERVAL = 8
+
+/**
+ * The receipt interval to use: the [configured] one, but at most [SMALL_PACKET_RECEIPT_INTERVAL] on a link stuck at
+ * [SMALL_PACKET_LINK_BYTES]-byte packets, when [adaptive] slowing down is on. Only this update changes; the user's own
+ * choice is never raised.
+ */
+fun receiptIntervalFor(configured: Int, packetSize: Int, adaptive: Boolean): Int =
+    if (adaptive && packetSize <= SMALL_PACKET_LINK_BYTES && configured > SMALL_PACKET_RECEIPT_INTERVAL) {
+        SMALL_PACKET_RECEIPT_INTERVAL
+    } else {
+        configured
+    }
