@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("AbstractClassCanBeInterface")
+
 package org.meshtastic.sdk.firmwareupdate
 
 /** Commands supported by the ESP32 Unified OTA protocol. All commands are text-based and terminated with '\n'. */

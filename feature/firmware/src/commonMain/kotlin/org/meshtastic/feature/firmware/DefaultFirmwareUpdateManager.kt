@@ -57,6 +57,7 @@ internal enum class FirmwareUpdateRoute {
  */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
+@Suppress("LongMethod", "LongParameterList")
 class DefaultFirmwareUpdateManager(
     private val radioPrefs: RadioPrefs,
     private val secureDfuHandler: SecureDfuHandler,

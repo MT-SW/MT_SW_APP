@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("TooGenericExceptionCaught")
+
 package org.meshtastic.sdk.firmwareupdate.link.kable
 
 import com.juul.kable.Advertisement
@@ -65,8 +67,7 @@ typealias PeripheralFactory = (address: String, advertisement: Advertisement?, a
  * The firmware update engine's [FirmwareLink], implemented directly on Kable. [setup] is what the host application
  * contributes; [ioDispatcher] runs profile setup.
  */
-class KableFirmwareLink
-constructor(
+class KableFirmwareLink(
     private val setup: KableLinkSetup,
     private val ioDispatcher: CoroutineDispatcher,
     private val log: LogSink,

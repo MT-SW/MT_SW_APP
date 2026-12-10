@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MagicNumber", "TooGenericExceptionCaught", "TooManyFunctions")
+
 package org.meshtastic.sdk.firmwareupdate.dfu
 
 import co.touchlab.kermit.Logger
@@ -60,8 +62,7 @@ private const val TAG = "LegacyDfuTransport"
  *
  * Phase-1 buttonless trigger is shared with [SecureDfuTransport] (see `triggerButtonlessDfu` there).
  */
-class LegacyDfuTransport
-constructor(
+class LegacyDfuTransport(
     link: FirmwareLink,
     address: String,
     dispatcher: CoroutineDispatcher,
@@ -390,7 +391,8 @@ constructor(
             onDrop = { state ->
                 log.w(TAG) {
                     "Legacy DFU: Link dropped mid-stream at host in-flight offset $streamOffset/${firmware.size} " +
-                        "(state=$state, lastConfirmedPrn=$streamLastPrnOffset, lastPrnLatencyMs=$streamLastPrnLatencyMs)"
+                        "(state=$state, lastConfirmedPrn=$streamLastPrnOffset, " +
+                        "lastPrnLatencyMs=$streamLastPrnLatencyMs)"
                 }
                 midStreamDrop(firmware.size, state, cause = null)
             },
@@ -423,7 +425,8 @@ constructor(
                         if (latencyMs >= PRN_LATENCY_WARN_THRESHOLD_MS) {
                             log.w(TAG) {
                                 "Legacy DFU: PRN receipt latency ${latencyMs}ms at offset $streamOffset " +
-                                    "(>= ${PRN_LATENCY_WARN_THRESHOLD_MS}ms — possible bootloader backpressure or BLE scheduling delay)"
+                                    "(>= ${PRN_LATENCY_WARN_THRESHOLD_MS}ms — possible bootloader backpressure or " +
+                                    "BLE scheduling delay)"
                             }
                         } else {
                             log.d(TAG) { "Legacy DFU: PRN receipt at offset $streamOffset latency=${latencyMs}ms" }

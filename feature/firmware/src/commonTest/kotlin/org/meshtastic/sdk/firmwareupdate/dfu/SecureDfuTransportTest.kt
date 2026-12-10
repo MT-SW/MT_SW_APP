@@ -171,7 +171,7 @@ internal class SecureDfuTransportTest {
                 kotlinx.coroutines.Dispatchers.Unconfined,
                 LogSink.Silent,
                 timings,
-                testScheduler.timeSource,
+                timeSource = testScheduler.timeSource,
             )
 
         val result = transport.triggerButtonlessDfu()
@@ -194,7 +194,7 @@ internal class SecureDfuTransportTest {
                 kotlinx.coroutines.Dispatchers.Unconfined,
                 LogSink.Silent,
                 timings,
-                testScheduler.timeSource,
+                timeSource = testScheduler.timeSource,
             )
 
         val result = transport.triggerButtonlessDfu()
