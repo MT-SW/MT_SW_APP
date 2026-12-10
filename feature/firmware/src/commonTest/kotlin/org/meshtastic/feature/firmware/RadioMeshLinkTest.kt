@@ -18,14 +18,21 @@ package org.meshtastic.feature.firmware
 
 import dev.mokkery.MockMode
 import dev.mokkery.mock
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.TestDataFactory
+import org.meshtastic.proto.ClientNotification
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class RadioMeshLinkTest {
@@ -41,17 +48,65 @@ class RadioMeshLinkTest {
     fun `an OTA request goes to the node the app is connected to`() = runTest {
         val nodes = FakeNodeRepository().apply { setMyNodeInfo(TestDataFactory.createMyNodeInfo(myNodeNum = 42)) }
 
-        RadioMeshLink(radio, nodes, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
-            .requestOtaReboot(mode = 1, hash = null)
+        RadioMeshLink(radio, nodes, FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)).requestOtaReboot(mode = 1, hash = null)
 
         assertEquals(listOf(42), requests)
     }
 
     @Test
     fun `an unknown node number sends no OTA request`() = runTest {
-        RadioMeshLink(radio, FakeNodeRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+        RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
             .requestOtaReboot(mode = 1, hash = null)
 
         assertTrue(requests.isEmpty())
     }
+
+    @Test
+    fun `OTA preflight flags the status while it runs and clears it when it throws`() = runTest {
+        val status = FirmwareUpdateStatusRepository()
+        val link = RadioMeshLink(radio, FakeNodeRepository(), status, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+        var during = false
+
+        assertFailsWith<IllegalStateException> {
+            link.withOtaPreflight {
+                during = status.status.value.isAwaitingOtaStatus
+                error("boom")
+            }
+        }
+
+        assertTrue(during)
+        assertFalse(status.status.value.isAwaitingOtaStatus)
+    }
+
+    @Test
+    fun `a retry sees an answer identical to the one the previous attempt received`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val answer = ClientNotification.Builder().also { it.message = "Rebooting to BLE OTA" }.build()
+            val link = RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+            radio.setClientNotification(answer)
+            val received = mutableListOf<ClientNotification>()
+
+            val collecting = launch { link.notifications.collect { received += it } }
+            assertTrue(received.isEmpty(), "a notification held before subscribing is not an answer")
+            radio.setClientNotification(answer)
+
+            assertEquals(listOf(answer), received)
+            collecting.cancel()
+        }
+
+    @Test
+    fun `an OTA status notification is cleared from the radio once it is delivered`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val link = RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+            val received = mutableListOf<ClientNotification>()
+            val collecting = launch { link.notifications.collect { received += it } }
+
+            radio.setClientNotification(
+                ClientNotification.Builder().also { it.message = "Rebooting to BLE OTA" }.build(),
+            )
+
+            assertEquals(1, received.size)
+            assertNull(radio.clientNotification.value)
+            collecting.cancel()
+        }
 }

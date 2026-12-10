@@ -38,18 +38,22 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withTimeout
-import org.meshtastic.core.ble.BleConnectionFactory
-import org.meshtastic.core.ble.BleScanner
-import org.meshtastic.core.ble.BleWriteType
-import org.meshtastic.core.ble.DEFAULT_BLE_WRITE_VALUE_LENGTH
-import org.meshtastic.core.ble.MeshtasticBleDevice
-import org.meshtastic.core.common.util.safeCatching
-import org.meshtastic.core.model.util.anonymize
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateTimings
+import org.meshtastic.feature.firmware.ota.d
+import org.meshtastic.feature.firmware.ota.i
+import org.meshtastic.feature.firmware.ota.link.DEFAULT_LINK_WRITE_LENGTH
+import org.meshtastic.feature.firmware.ota.link.FirmwareLink
+import org.meshtastic.feature.firmware.ota.link.LinkWriteType
+import org.meshtastic.feature.firmware.ota.otaCatching
 import org.meshtastic.feature.firmware.ota.receiveWithin
+import org.meshtastic.feature.firmware.ota.redacted
+import org.meshtastic.feature.firmware.ota.w
 import org.meshtastic.feature.firmware.ota.withDisconnectTripwire
+import org.meshtastic.sdk.LogSink
 import kotlin.time.Duration
 import kotlin.uuid.Uuid
+
+private const val TAG = "SecureDfuTransport"
 
 /**
  * Kable-based transport for the Nordic Secure DFU (Secure DFU over BLE) protocol.
@@ -62,10 +66,10 @@ import kotlin.uuid.Uuid
  * 5. [close] — tear down the connection.
  */
 class SecureDfuTransport(
-    scanner: BleScanner,
-    connectionFactory: BleConnectionFactory,
+    link: FirmwareLink,
     private val address: String,
     dispatcher: CoroutineDispatcher,
+    private val log: LogSink,
     timings: FirmwareUpdateTimings = FirmwareUpdateTimings(),
     receiptIntervalChoice: Int = DEFAULT_RECEIPT_INTERVAL,
     private val forceSmallPackets: Boolean = false,
@@ -77,8 +81,7 @@ class SecureDfuTransport(
     private val secureTimings = timings.secureDfu
     private val session =
         DfuControlPointSession(
-            scanner = scanner,
-            connectionFactory = connectionFactory,
+            link = link,
             address = address,
             dispatcher = dispatcher,
             ids =
@@ -89,6 +92,7 @@ class SecureDfuTransport(
                 logTag = "DFU",
             ),
             timings = timings,
+            log = log,
         )
     private val bleConnection = session.connection
 
@@ -115,13 +119,13 @@ class SecureDfuTransport(
      *
      * The caller must have already released the mesh-service BLE connection before calling this.
      */
-    suspend fun triggerButtonlessDfu(): Result<Unit> = safeCatching {
+    suspend fun triggerButtonlessDfu(): Result<Unit> = otaCatching {
         // No scan needed: the address is already bonded with the OS, so we can connect directly the same way the
         // Nordic Android DFU library does (BluetoothAdapter.getRemoteDevice(address).connectGatt). Scanning here is
         // unreliable because the device may not have resumed advertising in the brief window after we released the
         // mesh-service GATT.
-        Logger.i { "DFU: Connecting to ${address.anonymize()} to trigger buttonless DFU..." }
-        bleConnection.connectAndAwait(MeshtasticBleDevice(address), dfuTimings.connectTimeout)
+        log.i(TAG) { "DFU: Connecting to ${address.redacted()} to trigger buttonless DFU..." }
+        bleConnection.connectAndAwait(address, dfuTimings.connectTimeout)
 
         // Try the Nordic Secure DFU service (FE59) first — used when the firmware is built with BLE_DFU_SECURE.
         // If it isn't exposed, fall back to the Legacy DFU service (1530) used by Meshtastic builds that rely on
@@ -134,12 +138,12 @@ class SecureDfuTransport(
                 triggerSecureButtonless(SecureDfuUuids.BUTTONLESS_BONDED)
             }
         } catch (e: NoSuchElementException) {
-            Logger.i(e) { "DFU: Secure DFU service (FE59) not present — falling back to legacy DFU service (1530)" }
+            log.i(TAG, e) { "DFU: Secure DFU service (FE59) not present — falling back to legacy DFU service (1530)" }
             triggerLegacyButtonless()
         }
 
         // Device will disconnect and reboot — expected, not an error.
-        Logger.i { "DFU: Buttonless DFU triggered, device is rebooting..." }
+        log.i(TAG) { "DFU: Buttonless DFU triggered, device is rebooting..." }
         bleConnection.disconnect()
     }
 
@@ -160,16 +164,16 @@ class SecureDfuTransport(
                             response[0] == BUTTONLESS_RESPONSE_CODE &&
                             response[2] != 0x01.toByte()
                         ) {
-                            Logger.w { "DFU: Buttonless DFU response indicates error: ${response.toHexString()}" }
+                            log.w(TAG) { "DFU: Buttonless DFU response indicates error: ${response.toHexString()}" }
                         } else {
-                            Logger.i { "DFU: Buttonless DFU indication received successfully" }
+                            log.i(TAG) { "DFU: Buttonless DFU indication received successfully" }
                         }
                     }
                 } catch (_: TimeoutCancellationException) {
-                    Logger.d { "DFU: No buttonless indication received (device may have already disconnected)" }
+                    log.d(TAG) { "DFU: No buttonless indication received (device may have already disconnected)" }
                 } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                     if (e is CancellationException) currentCoroutineContext().ensureActive()
-                    Logger.d { "DFU: Buttonless indication wait interrupted (device disconnecting)" }
+                    log.d(TAG) { "DFU: Buttonless indication wait interrupted (device disconnecting)" }
                 }
             },
         )
@@ -211,7 +215,7 @@ class SecureDfuTransport(
         try {
             withTimeout(profileTimeout) {
                 bleConnection.profile(serviceUuid, timeout = profileTimeout) { service ->
-                    val char = service.characteristic(characteristicUuid)
+                    val char = characteristicUuid
 
                     val channel = Channel<ByteArray>(Channel.UNLIMITED)
                     val observeJob =
@@ -219,14 +223,14 @@ class SecureDfuTransport(
                             .observe(char)
                             .onEach { channel.trySend(it) }
                             .catch { e ->
-                                Logger.d(e) { "DFU: $logLabel notification stream ended (expected on disconnect)" }
+                                log.d(TAG, e) { "DFU: $logLabel notification stream ended (expected on disconnect)" }
                             }
                             .launchIn(this)
 
                     delay(dfuTimings.subscriptionSettle)
 
-                    Logger.i { "DFU: Writing $logLabel buttonless DFU trigger..." }
-                    service.write(char, payload, BleWriteType.WITH_RESPONSE)
+                    log.i(TAG) { "DFU: Writing $logLabel buttonless DFU trigger..." }
+                    service.write(char, payload, LinkWriteType.WITH_RESPONSE)
 
                     awaitResponse?.invoke(this, channel)
 
@@ -238,7 +242,7 @@ class SecureDfuTransport(
             // into the bootloader before sending it. connectToDfuMode()'s scan confirms whether the trigger actually
             // landed; only that scan failing indicates a real problem (e.g. a stale bond that blocked the trigger),
             // and it surfaces the Forget+Re-pair guidance there.
-            Logger.d {
+            log.d(TAG) {
                 "DFU: $logLabel buttonless trigger write did not ACK before timeout (expected — device rebooting)"
             }
         }
@@ -252,7 +256,7 @@ class SecureDfuTransport(
      * Scans for the device in DFU mode (address or address+1) and establishes the GATT connection, enabling
      * notifications on the Control Point.
      */
-    override suspend fun connectToDfuMode(): Result<Unit> = safeCatching {
+    override suspend fun connectToDfuMode(): Result<Unit> = otaCatching {
         session.connect(
             onNotification = { bytes -> notificationChannel.trySend(bytes) },
             notFoundHint =
@@ -273,11 +277,11 @@ class SecureDfuTransport(
      * PRN is explicitly disabled (set to 0) for the init packet per the Nordic DFU library convention — the init packet
      * is small (<512 bytes, fits in a single object) and does not benefit from flow control.
      */
-    override suspend fun transferInitPacket(initPacket: ByteArray): Result<Unit> = safeCatching {
-        Logger.i { "DFU: Transferring init packet (${initPacket.size} bytes)..." }
+    override suspend fun transferInitPacket(initPacket: ByteArray): Result<Unit> = otaCatching {
+        log.i(TAG) { "DFU: Transferring init packet (${initPacket.size} bytes)..." }
         setPrn(0)
         transferObjectWithRetry(DfuObjectType.COMMAND, initPacket, onProgress = null)
-        Logger.i { "DFU: Init packet transferred and executed." }
+        log.i(TAG) { "DFU: Init packet transferred and executed." }
     }
 
     // ---------------------------------------------------------------------------
@@ -295,15 +299,15 @@ class SecureDfuTransport(
      * @param onProgress Callback receiving progress in [0.0, 1.0].
      */
     override suspend fun transferFirmware(firmware: ByteArray, onProgress: suspend (Float) -> Unit): Result<Unit> =
-        safeCatching {
-            Logger.i { "DFU: Transferring firmware (${firmware.size} bytes)..." }
+        otaCatching {
+            log.i(TAG) { "DFU: Transferring firmware (${firmware.size} bytes)..." }
             // Bump BLE link to high-throughput mode (~7.5 ms interval) before streaming.
             // Default Android intervals (~30-50 ms) starve the link during sustained DFU and trigger LSTO.
             val highPriorityRequested = bleConnection.requestHighConnectionPriority()
-            Logger.i { "Secure DFU: requestHighConnectionPriority -> $highPriorityRequested" }
+            log.i(TAG) { "Secure DFU: requestHighConnectionPriority -> $highPriorityRequested" }
             setPrn(receiptInterval)
             transferObjectWithRetry(DfuObjectType.DATA, firmware, onProgress)
-            Logger.i { "DFU: Firmware transferred and executed." }
+            log.i(TAG) { "DFU: Firmware transferred and executed." }
         }
 
     // ---------------------------------------------------------------------------
@@ -320,11 +324,11 @@ class SecureDfuTransport(
     override suspend fun abort(): Boolean = sendAbort()
 
     /** Writes ABORT to the control point; returns whether the write completed. */
-    suspend fun sendAbort(): Boolean = safeCatching {
+    suspend fun sendAbort(): Boolean = otaCatching {
         session.writeControlPoint(byteArrayOf(DfuOpcode.ABORT))
-        Logger.i { "DFU: Abort sent to device." }
+        log.i(TAG) { "DFU: Abort sent to device." }
     }
-        .onFailure { Logger.w(it) { "DFU: Failed to send abort (device may have disconnected)" } }
+        .onFailure { log.w(TAG, it) { "DFU: Failed to send abort (device may have disconnected)" } }
         .isSuccess
 
     /** Disconnect from the DFU target and cancel the session scope. */
@@ -355,7 +359,7 @@ class SecureDfuTransport(
                 throw e
             } catch (e: Throwable) {
                 lastError = e
-                Logger.w(e) { "DFU: Object transfer failed (attempt ${attempt + 1}/$attempts): ${e.message}" }
+                log.w(TAG, e) { "DFU: Object transfer failed (attempt ${attempt + 1}/$attempts): ${e.message}" }
                 if (attempt < attempts - 1) delay(secureTimings.retryDelay)
             }
         }
@@ -380,23 +384,23 @@ class SecureDfuTransport(
 
                 if (selectResult.offset == totalBytes) {
                     // Device already has the complete data. Just execute.
-                    Logger.i { "DFU: Device already has all $totalBytes bytes (CRC match), executing..." }
+                    log.i(TAG) { "DFU: Device already has all $totalBytes bytes (CRC match), executing..." }
                     try {
                         sendExecute()
                     } catch (e: DfuException.ProtocolError) {
                         if (e.resultCode != DfuResultCode.OPERATION_NOT_PERMITTED) throw e
-                        Logger.d { "DFU: Execute returned OPERATION_NOT_PERMITTED (already executed), continuing..." }
+                        log.d(TAG) { "DFU: Execute returned OPERATION_NOT_PERMITTED (already executed), continuing..." }
                     }
                     onProgress?.invoke(1f)
                     return
                 } else if (pendingBytes == 0 && executedBytes > 0) {
                     // Offset is at an object boundary — last complete object may not be executed yet.
-                    Logger.i { "DFU: Resuming at object boundary $executedBytes, executing last object..." }
+                    log.i(TAG) { "DFU: Resuming at object boundary $executedBytes, executing last object..." }
                     try {
                         sendExecute()
                     } catch (e: DfuException.ProtocolError) {
                         if (e.resultCode != DfuResultCode.OPERATION_NOT_PERMITTED) throw e
-                        Logger.d { "DFU: Execute returned OPERATION_NOT_PERMITTED (already executed), continuing..." }
+                        log.d(TAG) { "DFU: Execute returned OPERATION_NOT_PERMITTED (already executed), continuing..." }
                     }
                     offset = executedBytes
                     isFirstChunk = false
@@ -404,14 +408,14 @@ class SecureDfuTransport(
                     // Partial object in progress — skip to the start of the current object and resume from there.
                     // We resume from the executed boundary because the partial object needs to be re-sent if we can't
                     // verify the partial state cleanly. The Nordic library does the same thing.
-                    Logger.i {
+                    log.i(TAG) {
                         "DFU: Resuming at offset $executedBytes (executed=$executedBytes, pending=$pendingBytes)"
                     }
                     offset = executedBytes
                     isFirstChunk = false
                 }
             } else {
-                Logger.w { "DFU: Offset ${selectResult.offset} CRC mismatch — restarting from 0" }
+                log.w(TAG) { "DFU: Offset ${selectResult.offset} CRC mismatch — restarting from 0" }
             }
         }
 
@@ -436,7 +440,7 @@ class SecureDfuTransport(
             // the BLE stack. Rather than throwing immediately, tighten PRN to 1 and retry the remaining bytes.
             if (checksumResult.offset < objectEnd) {
                 val bytesLost = objectEnd - checksumResult.offset
-                Logger.w {
+                log.w(TAG) {
                     "DFU: $bytesLost bytes lost in BLE stack (sent to $objectEnd, device at ${checksumResult.offset})"
                 }
                 // Verify CRC up to the device's offset is valid
@@ -446,7 +450,7 @@ class SecureDfuTransport(
                 }
                 // Tighten PRN to maximum flow control and resend the lost portion
                 currentPrnInterval = 1
-                Logger.i { "DFU: Forcing PRN=1 and resending from offset ${checksumResult.offset}" }
+                log.i(TAG) { "DFU: Forcing PRN=1 and resending from offset ${checksumResult.offset}" }
                 writePackets(data, checksumResult.offset, objectEnd, currentPrnInterval)
 
                 val recheckResult = sendCalculateChecksum()
@@ -459,7 +463,7 @@ class SecureDfuTransport(
                             "got offset=${recheckResult.offset} crc=0x$actualHex",
                     )
                 }
-                Logger.i { "DFU: Recovery successful, continuing with PRN=1" }
+                log.i(TAG) { "DFU: Recovery successful, continuing with PRN=1" }
             } else if (checksumResult.offset != objectEnd) {
                 throw DfuException.TransferFailed(
                     "Offset mismatch after object: expected $objectEnd, got ${checksumResult.offset}",
@@ -473,7 +477,7 @@ class SecureDfuTransport(
                 sendExecute()
             } catch (e: DfuException.ProtocolError) {
                 if (e.resultCode == DfuResultCode.INVALID_OBJECT && offset + objectSize >= totalBytes) {
-                    Logger.w { "DFU: Execute returned INVALID_OBJECT on final object, retrying once..." }
+                    log.w(TAG) { "DFU: Execute returned INVALID_OBJECT on final object, retrying once..." }
                     delay(secureTimings.retryDelay)
                     sendExecute()
                 } else {
@@ -483,7 +487,7 @@ class SecureDfuTransport(
 
             offset = objectEnd
             onProgress?.invoke(offset.toFloat() / totalBytes)
-            Logger.d { "DFU: Object complete. Progress: $offset/$totalBytes" }
+            log.d(TAG) { "DFU: Object complete. Progress: $offset/$totalBytes" }
         }
     }
 
@@ -499,22 +503,22 @@ class SecureDfuTransport(
      * 0 to disable PRN (used for init packets).
      */
     private suspend fun writePackets(data: ByteArray, from: Int, until: Int, prnInterval: Int) {
-        val negotiated = bleConnection.maximumWriteValueLength(BleWriteType.WITHOUT_RESPONSE)
-        val mtu = negotiated?.takeUnless { forceSmallPackets } ?: DEFAULT_BLE_WRITE_VALUE_LENGTH
+        val negotiated = bleConnection.maximumWriteValueLength(LinkWriteType.WITHOUT_RESPONSE)
+        val mtu = negotiated?.takeUnless { forceSmallPackets } ?: DEFAULT_LINK_WRITE_LENGTH
         var pos = from
 
         bleConnection.withDisconnectTripwire(
             onDrop = { state ->
-                Logger.w { "Secure DFU: Link dropped mid-stream at offset $pos/$until (state=$state)" }
+                log.w(TAG) { "Secure DFU: Link dropped mid-stream at offset $pos/$until (state=$state)" }
                 DfuException.ConnectionFailed("BLE link dropped mid-upload at byte $pos/$until")
             },
         ) {
             var packetsSincePrn = 0
             bleConnection.profile(SecureDfuUuids.SERVICE, timeout = dfuTimings.streamTimeout) { service ->
-                val packetChar = service.characteristic(SecureDfuUuids.PACKET)
+                val packetChar = SecureDfuUuids.PACKET
                 while (pos < until) {
                     val chunkEnd = minOf(pos + mtu, until)
-                    service.write(packetChar, data.copyOfRange(pos, chunkEnd), BleWriteType.WITHOUT_RESPONSE)
+                    service.write(packetChar, data.copyOfRange(pos, chunkEnd), LinkWriteType.WITHOUT_RESPONSE)
                     pos = chunkEnd
                     packetsSincePrn++
 
@@ -525,7 +529,7 @@ class SecureDfuTransport(
                             if (response.offset != pos || response.crc32 != expectedCrc) {
                                 throw DfuException.ChecksumMismatch(expected = expectedCrc, actual = response.crc32)
                             }
-                            Logger.d { "DFU: PRN checksum OK at offset $pos" }
+                            log.d(TAG) { "DFU: PRN checksum OK at offset $pos" }
                         }
                         packetsSincePrn = 0
                     }
@@ -548,7 +552,7 @@ class SecureDfuTransport(
         val payload = byteArrayOf(DfuOpcode.SET_PRN) + intToLeBytes(value).copyOfRange(0, 2)
         val response = sendCommand(payload)
         response.requireSuccess(DfuOpcode.SET_PRN)
-        Logger.d { "DFU: PRN set to $value" }
+        log.d(TAG) { "DFU: PRN set to $value" }
     }
 
     private suspend fun sendSelect(objectType: Byte): DfuResponse.SelectResult {
@@ -567,7 +571,7 @@ class SecureDfuTransport(
         val payload = byteArrayOf(DfuOpcode.CREATE, objectType) + intToLeBytes(size)
         val response = sendCommand(payload)
         response.requireSuccess(DfuOpcode.CREATE)
-        Logger.d { "DFU: Created object type=0x${objectType.toUByte().toString(16)} size=$size" }
+        log.d(TAG) { "DFU: Created object type=0x${objectType.toUByte().toString(16)} size=$size" }
     }
 
     private suspend fun sendCalculateChecksum(): DfuResponse.ChecksumResult {
@@ -589,7 +593,7 @@ class SecureDfuTransport(
     private suspend fun sendExecute() {
         val response = sendCommand(byteArrayOf(DfuOpcode.EXECUTE))
         response.requireSuccess(DfuOpcode.EXECUTE)
-        Logger.d { "DFU: Object executed." }
+        log.d(TAG) { "DFU: Object executed." }
     }
 
     private suspend fun awaitNotification(timeout: Duration): DfuResponse {
@@ -597,7 +601,7 @@ class SecureDfuTransport(
             notificationChannel.receiveWithin(timeout) {
                 DfuException.Timeout("No response from Control Point after $timeout")
             }
-        return DfuResponse.parse(bytes).also { Logger.d { "DFU: Notification → $it" } }
+        return DfuResponse.parse(bytes).also { log.d(TAG) { "DFU: Notification → $it" } }
     }
 
     private fun DfuResponse.requireSuccess(expectedOpcode: Byte) {

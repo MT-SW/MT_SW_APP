@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.firmware.ota
+package org.meshtastic.feature.firmware
 
 import dev.mokkery.MockMode
 import dev.mokkery.matcher.any
@@ -30,10 +30,17 @@ import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.TestDataFactory
-import org.meshtastic.feature.firmware.FirmwareUpdateState
-import org.meshtastic.feature.firmware.RadioMeshLink
-import org.meshtastic.feature.firmware.UpdateStateMapper
+import org.meshtastic.feature.firmware.ota.BleOtaTransport
+import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateEnvironment
+import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
+import org.meshtastic.feature.firmware.ota.OtaHandshakeStatus
+import org.meshtastic.feature.firmware.ota.OtaProtocolException
+import org.meshtastic.feature.firmware.ota.UnifiedOtaProtocol
+import org.meshtastic.feature.firmware.ota.WifiOtaTransport
+import org.meshtastic.feature.firmware.ota.link.FakeFirmwareLink
+import org.meshtastic.feature.firmware.ota.link.FirmwareLink
 import org.meshtastic.proto.ClientNotification
+import org.meshtastic.sdk.LogSink
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -54,9 +61,9 @@ import kotlin.test.assertTrue
  * - Silent firmware → legacy fallback disconnects the mesh transport and proceeds toward OTA connection attempts.
  *
  * The firmware response is published from inside [FakeRadioController.requestRebootOta] via a deterministic test hook
- * ([FakeRadioController.onRequestRebootOta]). The handler clears stale notifications and captures the baseline BEFORE
- * invoking `requestRebootOta` (see `performUpdate`), so the hook always fires after those steps — no fixed-delay
- * sibling coroutine that can race the handler under slower host timing.
+ * ([FakeRadioController.onRequestRebootOta]). The handler subscribes to notifications BEFORE invoking
+ * `requestRebootOta` (see `performUpdate`), so the hook always fires after that step — no fixed-delay sibling coroutine
+ * that can race the handler under slower host timing.
  */
 class Esp32OtaUpdateHandlerTest {
 
@@ -75,18 +82,12 @@ class Esp32OtaUpdateHandlerTest {
         firmwareUpdateStatusRepository: FirmwareUpdateStatusRepository,
         environment: TestEsp32OtaUpdateEnvironment,
     ): Esp32OtaUpdateHandler = Esp32OtaUpdateHandler(
-        meshLink =
-        RadioMeshLink(
-            radioController,
-            nodeRepository,
-            FakeRadioPrefs(),
-            mock<RadioBackgroundMonitor>(MockMode.autofill),
-        ),
-        firmwareUpdateStatusRepository = firmwareUpdateStatusRepository,
+        meshLink = RadioMeshLink(radioController, nodeRepository, firmwareUpdateStatusRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
         environment = environment,
-        bleScanner = mock(MockMode.autofill),
-        bleConnectionFactory = mock(MockMode.autofill),
-        dispatchers = dispatchers,
+        link = FakeFirmwareLink(),
+        ioDispatcher = Dispatchers.Default,
+        defaultDispatcher = dispatchers.default,
+        log = LogSink.Silent,
     )
 
     private fun newNodeRepository(): FakeNodeRepository = FakeNodeRepository().apply {
@@ -103,7 +104,7 @@ class Esp32OtaUpdateHandlerTest {
         confirmationMessage: String? = BLE_CONFIRMATION,
         configure: TestEsp32OtaUpdateEnvironment.() -> Unit = {},
         runUpdate: suspend PreflightFixture.() -> Unit = {
-            handler.startUpdate(firmware, target, UpdateStateMapper(states::add)::onEvent)
+            handler.startUpdate(firmware, target, onEvent = UpdateStateMapper(states::add)::onEvent)
         },
         assertions: PreflightFixture.() -> Unit,
     ) = runBlocking {
@@ -122,7 +123,7 @@ class Esp32OtaUpdateHandlerTest {
         val fixture = PreflightFixture(handler = handler, radioController = radioController, states = states)
 
         // Deterministically publish the simulated firmware confirmation from inside requestRebootOta, which the
-        // handler invokes AFTER clearing stale notifications and capturing the baseline (see performUpdate). This
+        // handler invokes AFTER subscribing to notifications (see performUpdate). This
         // makes the notification arrive after those steps on every dispatcher — no fixed-delay sibling coroutine
         // that can fire too early (or too late) under slower host timing.
         confirmationMessage?.let { msg ->
@@ -137,8 +138,8 @@ class Esp32OtaUpdateHandlerTest {
 
         fixture.assertions()
         assertFalse(
-            firmwareUpdateStatusRepository.status.value.isOtaUpdateActive,
-            "Firmware update status must reset after the handler finishes or is cancelled",
+            firmwareUpdateStatusRepository.status.value.isAwaitingOtaStatus,
+            "OTA preflight status must reset after the handler finishes or is cancelled",
         )
     }
 
@@ -473,15 +474,14 @@ private class TestEsp32OtaUpdateEnvironment : Esp32OtaUpdateEnvironment {
     }
 
     override fun createBleTransport(
-        bleScanner: org.meshtastic.core.ble.BleScanner,
-        bleConnectionFactory: org.meshtastic.core.ble.BleConnectionFactory,
+        link: FirmwareLink,
         address: String,
         dispatcher: CoroutineDispatcher,
     ): UnifiedOtaProtocol =
-        bleTransportFactory?.invoke(address) ?: BleOtaTransport(bleScanner, bleConnectionFactory, address, dispatcher)
+        bleTransportFactory?.invoke(address) ?: BleOtaTransport(link, address, dispatcher, log = LogSink.Silent)
 
     override fun createWifiTransport(deviceIp: String): UnifiedOtaProtocol =
-        wifiTransportFactory?.invoke(deviceIp) ?: WifiOtaTransport(deviceIp)
+        wifiTransportFactory?.invoke(deviceIp) ?: WifiOtaTransport(deviceIp, LogSink.Silent, Dispatchers.Default)
 
     override suspend fun discoverWifiOtaDevice(expectedIp: String, nodeNum: Int?): String? =
         discoverWifiOtaDeviceBlock.invoke()

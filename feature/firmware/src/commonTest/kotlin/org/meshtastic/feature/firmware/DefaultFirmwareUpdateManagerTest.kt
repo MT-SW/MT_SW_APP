@@ -17,6 +17,7 @@
 package org.meshtastic.feature.firmware
 
 import dev.mokkery.MockMode
+import dev.mokkery.answering.calls
 import dev.mokkery.answering.returns
 import dev.mokkery.answering.throws
 import dev.mokkery.every
@@ -25,17 +26,17 @@ import dev.mokkery.matcher.any
 import dev.mokkery.mock
 import dev.mokkery.verify.VerifyMode
 import dev.mokkery.verifySuspend
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
-import org.meshtastic.core.ble.BleConnectionFactory
-import org.meshtastic.core.ble.BleScanner
 import org.meshtastic.core.common.state.RadioOperationLock
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.SoftDeviceVariant
+import org.meshtastic.core.repository.FirmwareUpdateStatus
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioBackgroundMonitor
@@ -46,7 +47,10 @@ import org.meshtastic.core.testing.FakeUiPrefs
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
 import org.meshtastic.feature.firmware.ota.DefaultEsp32OtaUpdateEnvironment
 import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
+import org.meshtastic.feature.firmware.ota.MeshLink
 import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
+import org.meshtastic.feature.firmware.ota.link.FakeFirmwareLink
+import org.meshtastic.sdk.LogSink
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -75,9 +79,8 @@ class DefaultFirmwareUpdateManagerTest {
     private val fileHandler: FirmwareFileHandler = mock(MockMode.autofill)
     private val radioController: RadioController = mock(MockMode.autofill)
     private val nodeRepository: NodeRepository = mock(MockMode.autofill)
-    private val bleScanner: BleScanner = mock(MockMode.autofill)
-    private val bleConnectionFactory: BleConnectionFactory = mock(MockMode.autofill)
     private val firmwareRetriever = FirmwareRetriever(fileHandler)
+    private val firmwareUpdateStatusRepository = FirmwareUpdateStatusRepository()
     private val dispatchers =
         CoroutineDispatchers(
             io = Dispatchers.Unconfined,
@@ -87,16 +90,11 @@ class DefaultFirmwareUpdateManagerTest {
 
     private val secureDfuHandler =
         SecureDfuHandler(
-            meshLink =
-            RadioMeshLink(
-                radioController,
-                nodeRepository,
-                FakeRadioPrefs(),
-                mock<RadioBackgroundMonitor>(MockMode.autofill),
-            ),
-            bleScanner = bleScanner,
-            bleConnectionFactory = bleConnectionFactory,
-            dispatchers = dispatchers,
+            meshLink = RadioMeshLink(radioController, nodeRepository, firmwareUpdateStatusRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+            link = FakeFirmwareLink(),
+            ioDispatcher = Dispatchers.Default,
+            defaultDispatcher = dispatchers.default,
+            log = LogSink.Silent,
         )
 
     private val usbUpdateHandler =
@@ -108,18 +106,12 @@ class DefaultFirmwareUpdateManagerTest {
 
     private val esp32OtaHandler =
         Esp32OtaUpdateHandler(
-            meshLink =
-            RadioMeshLink(
-                radioController,
-                nodeRepository,
-                FakeRadioPrefs(),
-                mock<RadioBackgroundMonitor>(MockMode.autofill),
-            ),
-            firmwareUpdateStatusRepository = FirmwareUpdateStatusRepository(),
-            environment = DefaultEsp32OtaUpdateEnvironment(),
-            bleScanner = bleScanner,
-            bleConnectionFactory = bleConnectionFactory,
-            dispatchers = dispatchers,
+            meshLink = RadioMeshLink(radioController, nodeRepository, firmwareUpdateStatusRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+            environment = DefaultEsp32OtaUpdateEnvironment(LogSink.Silent, Dispatchers.Default),
+            link = FakeFirmwareLink(),
+            ioDispatcher = Dispatchers.Default,
+            defaultDispatcher = dispatchers.default,
+            log = LogSink.Silent,
         )
 
     private fun createManager(address: String?): DefaultFirmwareUpdateManager {
@@ -141,8 +133,9 @@ class DefaultFirmwareUpdateManagerTest {
                 fileHandler,
                 FakeUiPrefs(),
             ),
-            imageObtainer = FirmwareImageObtainer(firmwareRetriever, fileHandler),
+            imageObtainer = FirmwareImageObtainer(firmwareRetriever, fileHandler, LogSink.Silent),
             radioOperationLock = RadioOperationLock(),
+            firmwareUpdateStatusRepository = firmwareUpdateStatusRepository,
         )
     }
 
@@ -347,6 +340,80 @@ class DefaultFirmwareUpdateManagerTest {
                 )
 
         assertEquals(imported, artifact)
+    }
+
+    @Test
+    fun `an ESP32 update is active in its handler and idle while the image is obtained`() = runTest {
+        val status = FirmwareUpdateStatusRepository()
+        val whileObtaining = mutableListOf<Boolean>()
+        val atHandlerEntry = mutableListOf<FirmwareUpdateStatus>()
+        everySuspend { fileHandler.importFromUri(any()) } calls
+            {
+                whileObtaining += status.status.value.isOtaUpdateActive
+                FirmwareArtifact(uri = CommonUri.parse("file:///tmp/firmware.bin"), isTemporary = true)
+            }
+        everySuspend { fileHandler.readBytes(any()) } returns byteArrayOf(1, 2, 3)
+
+        esp32Manager(status) { atHandlerEntry += status.status.value }
+            .startUpdate(FirmwareRelease(), esp32Hardware, "AA:BB:CC:DD:EE:FF", {}, CommonUri.parse("content://f.bin"))
+
+        assertEquals(listOf(false), whileObtaining)
+        assertEquals(listOf(FirmwareUpdateStatus(isOtaUpdateActive = true)), atHandlerEntry)
+        assertEquals(FirmwareUpdateStatus(), status.status.value)
+    }
+
+    @Test
+    fun `a cancelled ESP32 update clears the OTA update flag`() = runTest {
+        val status = FirmwareUpdateStatusRepository()
+        everySuspend { fileHandler.importFromUri(any()) } returns
+            FirmwareArtifact(uri = CommonUri.parse("file:///tmp/firmware.bin"), isTemporary = true)
+        everySuspend { fileHandler.readBytes(any()) } returns byteArrayOf(1, 2, 3)
+        val manager = esp32Manager(status) { throw CancellationException("cancelled") }
+
+        assertFailsWith<CancellationException> {
+            manager.startUpdate(
+                FirmwareRelease(),
+                esp32Hardware,
+                "AA:BB:CC:DD:EE:FF",
+                {},
+                CommonUri.parse("content://f.bin"),
+            )
+        }
+
+        assertEquals(FirmwareUpdateStatus(), status.status.value)
+    }
+
+    private fun esp32Manager(
+        status: FirmwareUpdateStatusRepository,
+        atPreflight: suspend () -> Unit,
+    ): DefaultFirmwareUpdateManager {
+        val link =
+            object : MeshLink by RadioMeshLink(radioController, nodeRepository, status, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)) {
+                override suspend fun <T> withOtaPreflight(block: suspend () -> T): T {
+                    atPreflight()
+                    error("preflight stopped")
+                }
+            }
+        val handler =
+            Esp32OtaUpdateHandler(
+                meshLink = link,
+                environment = DefaultEsp32OtaUpdateEnvironment(LogSink.Silent, Dispatchers.Default),
+                link = FakeFirmwareLink(),
+                ioDispatcher = Dispatchers.Default,
+                defaultDispatcher = dispatchers.default,
+                log = LogSink.Silent,
+            )
+        val radioPrefs: RadioPrefs =
+            mock(MockMode.autofill) { every { devAddr } returns MutableStateFlow("xAA:BB:CC:DD:EE:FF") }
+        return DefaultFirmwareUpdateManager(
+            radioPrefs = radioPrefs,
+            secureDfuHandler = secureDfuHandler,
+            usbUpdateHandler = usbUpdateHandler,
+            esp32OtaUpdateHandler = handler,
+            imageObtainer = FirmwareImageObtainer(firmwareRetriever, fileHandler, LogSink.Silent),
+            radioOperationLock = RadioOperationLock(),
+            firmwareUpdateStatusRepository = status,
+        )
     }
 }
 

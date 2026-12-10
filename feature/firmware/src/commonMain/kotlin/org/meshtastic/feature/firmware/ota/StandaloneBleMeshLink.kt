@@ -23,8 +23,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -57,6 +57,7 @@ private const val NODE_NUM_WAIT_SECONDS = 15
 private const val CONNECT_TIMEOUT_SECONDS = 20
 private const val CONFIG_ID = 69420
 private const val ADMIN_HOP_LIMIT = 0
+private const val NOTIFICATION_BUFFER = 8
 
 /**
  * A [MeshLink] straight to a working ESP32 over Bluetooth, with no connection to the app: it connects to the device,
@@ -72,22 +73,22 @@ class StandaloneBleMeshLink(
     private val connection = connectionFactory.create(scope, "Standalone OTA")
     private val toRadio = BleCharacteristic(TO_RADIO)
     private val fromRadio = BleCharacteristic(FROM_RADIO)
-    private val notificationState = MutableStateFlow<ClientNotification?>(null)
+    // No replay: a collector sees only the notifications that arrive after it starts, as MeshLink asks.
+    private val received = MutableSharedFlow<ClientNotification>(extraBufferCapacity = NOTIFICATION_BUFFER)
 
     @Volatile private var learnedNodeNum: Int? = null
 
     @Volatile private var service: BleService? = null
     private var pollJob: Job? = null
 
-    override val notifications: StateFlow<ClientNotification?>
-        get() = notificationState
+    override val notifications: Flow<ClientNotification>
+        get() = received
 
     override val nodeNum: Int?
         get() = learnedNodeNum
 
-    override fun clearNotification() {
-        notificationState.value = null
-    }
+    /** Nothing else listens on this link, so there is nothing to redirect. */
+    override suspend fun <T> withOtaPreflight(block: suspend () -> T): T = block()
 
     override suspend fun prepare() {
         Logger.i { "Standalone OTA: connecting to ${address.anonymize()} to learn the node number" }
@@ -130,7 +131,7 @@ class StandaloneBleMeshLink(
         frame.my_info?.let { learnedNodeNum = it.my_node_num }
         frame.clientNotification?.let {
             Logger.i { "Standalone OTA: the device sent a notification" }
-            notificationState.value = it
+            received.tryEmit(it)
         }
     }
 

@@ -16,16 +16,17 @@
  */
 package org.meshtastic.feature.firmware.ota
 
-import co.touchlab.kermit.Logger
 import io.ktor.network.selector.SelectorManager
 import io.ktor.network.sockets.InetSocketAddress
 import io.ktor.network.sockets.SocketAddress
 import io.ktor.network.sockets.aSocket
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.io.readByteArray
-import org.meshtastic.core.common.util.ioDispatcher
-import org.meshtastic.core.common.util.safeCatching
+import org.meshtastic.sdk.LogSink
+
+private const val TAG = "WifiOtaDiscovery"
 
 /**
  * Listens for the ESP32 OTA loader's UDP discovery broadcast so the host can learn the device's post-reboot IP.
@@ -40,6 +41,8 @@ internal object WifiOtaDiscovery {
      * `null` on timeout, bind failure, or any other receive error — callers fall back to the original IP.
      */
     suspend fun discoverOtaDevice(
+        log: LogSink,
+        ioDispatcher: CoroutineDispatcher,
         port: Int = WifiOtaTransport.DEFAULT_PORT,
         timeoutMs: Long = DEFAULT_TIMEOUT_MS,
         expectedIp: String? = null,
@@ -48,14 +51,14 @@ internal object WifiOtaDiscovery {
         // NOTE: No MulticastLock acquired — that is an Android-only API and this is commonMain. All-ones
         // limited broadcasts (255.255.255.255) are typically delivered without it; if a specific device filters
         // them, add an expect/actual multicast-lock wrapper and acquire it for the duration of [receive].
-        safeCatching {
+        otaCatching {
             withTimeoutOrNull(timeoutMs) {
                 val selector = SelectorManager(ioDispatcher)
                 var discovered: String? = null
                 try {
                     val socket = aSocket(selector).udp().bind(InetSocketAddress("0.0.0.0", port))
                     try {
-                        Logger.i { "WiFi OTA: Listening for OTA device discovery broadcast on port $port" }
+                        log.i(TAG) { "WiFi OTA: Listening for OTA device discovery broadcast on port $port" }
                         while (discovered == null) {
                             val datagram = socket.receive()
                             val candidate = senderHost(datagram.address)
@@ -65,10 +68,10 @@ internal object WifiOtaDiscovery {
                                 isOtaDiscoveryBeacon(payload) &&
                                 isFromRadio(payload, candidate, expectedIp, nodeNum)
                             ) {
-                                Logger.i { "WiFi OTA: Discovered OTA device broadcast" }
+                                log.i(TAG) { "WiFi OTA: Discovered OTA device broadcast" }
                                 discovered = candidate
                             } else {
-                                Logger.d { "WiFi OTA: Ignoring a datagram that is not this radio's OTA loader" }
+                                log.d(TAG) { "WiFi OTA: Ignoring a datagram that is not this radio's OTA loader" }
                             }
                         }
                     } finally {

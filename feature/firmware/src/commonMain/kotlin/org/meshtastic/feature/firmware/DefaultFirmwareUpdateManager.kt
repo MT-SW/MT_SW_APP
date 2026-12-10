@@ -26,6 +26,7 @@ import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.SoftDeviceVariant
+import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.isBle
 import org.meshtastic.core.repository.isSerial
@@ -64,6 +65,7 @@ class DefaultFirmwareUpdateManager(
     private val esp32UsbUpdateHandler: Esp32UsbUpdateHandler,
     private val imageObtainer: FirmwareImageObtainer,
     private val radioOperationLock: RadioOperationLock,
+    private val firmwareUpdateStatusRepository: FirmwareUpdateStatusRepository,
 ) : FirmwareUpdateManager {
 
     override suspend fun startUpdate(
@@ -142,7 +144,12 @@ class DefaultFirmwareUpdateManager(
             FirmwareUpdateRoute.Esp32Ota -> {
                 val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
                 obtained.image?.let {
-                    esp32OtaUpdateHandler.startUpdate(it, target, UpdateStateMapper(updateState)::onEvent)
+                    firmwareUpdateStatusRepository.beginOtaUpdate()
+                    try {
+                        esp32OtaUpdateHandler.startUpdate(it, target, UpdateStateMapper(updateState)::onEvent)
+                    } finally {
+                        firmwareUpdateStatusRepository.endOtaUpdate()
+                    }
                 }
                 obtained.artifact
             }
@@ -237,7 +244,7 @@ class DefaultFirmwareUpdateManager(
         val obtained =
             imageObtainer.nordicBootloaderUpgrade(release, hardware, bootloader, updateState, firmwareUri)
         obtained.image?.let {
-            val job = DfuJob.BootloaderUpgrade(it, bootloader)
+            val job = DfuJob.BootloaderUpgrade(it, bootloader.toBootloaderTarget())
             val onEvent = UpdateStateMapper(updateState)::onEvent
             if (picked == null) {
                 secureDfuHandler.update(job, address, onEvent = onEvent)

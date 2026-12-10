@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.firmware.ota.dfu
 
-import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -26,36 +25,42 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import org.meshtastic.core.ble.BleConnection
-import org.meshtastic.core.ble.BleConnectionFactory
-import org.meshtastic.core.ble.BleConnectionState
-import org.meshtastic.core.ble.BleDevice
-import org.meshtastic.core.ble.BleScanner
-import org.meshtastic.core.ble.BleService
-import org.meshtastic.core.ble.BleWriteType
-import org.meshtastic.core.common.util.safeCatching
-import org.meshtastic.core.model.util.anonymize
 import org.meshtastic.feature.firmware.ota.DfuTransportTimings
 import org.meshtastic.feature.firmware.ota.FirmwareUpdateTimings
-import org.meshtastic.feature.firmware.ota.calculateMacPlusOne
+import org.meshtastic.feature.firmware.ota.d
+import org.meshtastic.feature.firmware.ota.e
+import org.meshtastic.feature.firmware.ota.i
 import org.meshtastic.feature.firmware.ota.isUpdateTarget
+import org.meshtastic.feature.firmware.ota.link.FirmwareLink
+import org.meshtastic.feature.firmware.ota.link.LinkConnection
+import org.meshtastic.feature.firmware.ota.link.LinkPeripheral
+import org.meshtastic.feature.firmware.ota.link.LinkService
+import org.meshtastic.feature.firmware.ota.link.LinkState
+import org.meshtastic.feature.firmware.ota.link.LinkWriteType
+import org.meshtastic.feature.firmware.ota.otaCatching
+import org.meshtastic.feature.firmware.ota.redacted
 import org.meshtastic.feature.firmware.ota.scanForBleDevice
+import org.meshtastic.feature.firmware.ota.updateModeAddresses
+import org.meshtastic.feature.firmware.ota.w
+import org.meshtastic.sdk.LogSink
 import kotlin.uuid.Uuid
+
+private const val TAG = "DfuControlPointSession"
 
 /**
  * One DFU link: its scope and connection, the scan for the device in DFU mode, the Control Point subscription and
  * writes, and teardown. Constructing it opens nothing, so the buttonless trigger can use [connection] directly.
  */
 internal class DfuControlPointSession(
-    private val scanner: BleScanner,
-    connectionFactory: BleConnectionFactory,
+    private val link: FirmwareLink,
     private val address: String,
     dispatcher: CoroutineDispatcher,
     private val ids: DfuProtocolIds,
     private val timings: FirmwareUpdateTimings,
+    private val log: LogSink,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
-    val connection: BleConnection = connectionFactory.create(scope, ids.connectionTag)
+    val connection: LinkConnection = link.open(scope, ids.connectionTag)
 
     /** True once a [connect] scan found the device in DFU mode, even if that connect then failed or was cancelled. */
     var deviceFound = false
@@ -65,8 +70,9 @@ internal class DfuControlPointSession(
     suspend fun connect(
         onNotification: (ByteArray) -> Unit,
         notFoundHint: String = "",
-        ready: suspend CoroutineScope.(BleService) -> Unit = {},
-    ): BleDevice = connection.connectToDfuControlPoint(
+        ready: suspend CoroutineScope.(LinkService) -> Unit = {},
+    ): LinkPeripheral = connection.connectToDfuControlPoint(
+        log = log,
         address = address,
         tag = ids.logTag,
         serviceUuid = ids.serviceUuid,
@@ -81,18 +87,20 @@ internal class DfuControlPointSession(
 
     suspend fun writeControlPoint(payload: ByteArray) {
         connection.profile(ids.serviceUuid) { service ->
-            service.write(service.characteristic(ids.controlPoint), payload, BleWriteType.WITH_RESPONSE)
+            service.write(ids.controlPoint, payload, LinkWriteType.WITH_RESPONSE)
         }
     }
 
     /** Disconnects and cancels the session scope. */
     suspend fun close() {
-        safeCatching { connection.disconnect() }.onFailure { Logger.w(it) { "${ids.logTag}: Error during disconnect" } }
+        otaCatching { connection.disconnect() }
+            .onFailure { log.w(TAG, it) { "${ids.logTag}: Error during disconnect" } }
         scope.cancel()
     }
 
-    private suspend fun scan(predicate: (BleDevice) -> Boolean): BleDevice? = scanForBleDevice(
-        scanner = scanner,
+    private suspend fun scan(predicate: (LinkPeripheral) -> Boolean): LinkPeripheral? = scanForBleDevice(
+        link = link,
+        log = log,
         tag = ids.logTag,
         serviceUuid = ids.serviceUuid,
         timings = timings.scan,
@@ -119,21 +127,22 @@ internal class DfuProtocolIds(
  * @param notFoundHint Appended to the not-found error, for protocol-specific advice.
  */
 @Suppress("LongParameterList")
-private suspend fun BleConnection.connectToDfuControlPoint(
+private suspend fun LinkConnection.connectToDfuControlPoint(
+    log: LogSink,
     address: String,
     tag: String,
     serviceUuid: Uuid,
     controlPoint: Uuid,
     logScope: CoroutineScope,
-    scan: suspend (predicate: (BleDevice) -> Boolean) -> BleDevice?,
+    scan: suspend (predicate: (LinkPeripheral) -> Boolean) -> LinkPeripheral?,
     onNotification: (ByteArray) -> Unit,
     notFoundHint: String = "",
     timings: DfuTransportTimings = DfuTransportTimings(),
-    ready: suspend CoroutineScope.(BleService) -> Unit = {},
-): BleDevice {
-    val targetAddresses = setOf(address, calculateMacPlusOne(address))
-    val shown = targetAddresses.map { it.anonymize() }
-    Logger.i { "$tag: Scanning for DFU mode device at $shown..." }
+    ready: suspend CoroutineScope.(LinkService) -> Unit = {},
+): LinkPeripheral {
+    val targetAddresses = updateModeAddresses(address)
+    val shown = targetAddresses.map { it.redacted() }
+    log.i(TAG) { "$tag: Scanning for DFU mode device at $shown..." }
     val device =
         scan { it.isUpdateTarget(address) }
             ?: throw DfuException.ConnectionFailed(
@@ -141,30 +150,30 @@ private suspend fun BleConnection.connectToDfuControlPoint(
                 deviceFound = false,
             )
 
-    Logger.i { "$tag: Found DFU mode device at ${device.address.anonymize()}, connecting..." }
-    connectionState.onEach { Logger.d { "$tag: Connection state → $it" } }.launchIn(logScope)
-    if (connectAndAwait(device, timings.connectTimeout) is BleConnectionState.Disconnected) {
-        throw DfuException.ConnectionFailed("Failed to connect to DFU device ${device.address.anonymize()}")
+    log.i(TAG) { "$tag: Found DFU mode device at ${device.address.redacted()}, connecting..." }
+    connectionState.onEach { log.d(TAG) { "$tag: Connection state → $it" } }.launchIn(logScope)
+    if (connectAndAwait(device, timings.connectTimeout) is LinkState.Disconnected) {
+        throw DfuException.ConnectionFailed("Failed to connect to DFU device ${device.address.redacted()}")
     }
 
     profile(serviceUuid) { service ->
         // launchIn(this) runs on the connection scope, so the subscription outlives this block.
         val subscribed = CompletableDeferred<Unit>()
         service
-            .observe(service.characteristic(controlPoint)) {
-                Logger.d { "$tag: Control Point subscribed" }
+            .observe(controlPoint) {
+                log.d(TAG) { "$tag: Control Point subscribed" }
                 subscribed.complete(Unit)
             }
             .onEach(onNotification)
             .catch { e ->
                 if (!subscribed.isCompleted) subscribed.completeExceptionally(e)
-                Logger.e(e) { "$tag: Control Point notification error" }
+                log.e(TAG, e) { "$tag: Control Point notification error" }
             }
             .launchIn(this)
         subscribed.await()
         delay(timings.subscriptionSettle)
         ready(service)
-        Logger.i { "$tag: Connected and ready (${device.address.anonymize()})" }
+        log.i(TAG) { "$tag: Connected and ready (${device.address.redacted()})" }
     }
     return device
 }
