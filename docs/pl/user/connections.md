@@ -192,7 +192,7 @@ Radio opuszcza fabrykę bez ustawionego regionu LoRa i nie nadaje, dopóki go ni
 3. **Nazwa.** Wpisz nazwy, które inni widzą na swoich listach węzłów i mapach. Na firmware, który to oferuje, strona ma też **Wiadomość statusu**. **Zapisz** zapisuje nazwy, a **Pomiń** idzie dalej bez zapisywania. Licencjonowani operatorzy pomijają tę stronę.
 4. **Pobliskie sieci.** Na węźle z modułem [Meshbeacon](discovery#mesh-beacon) włącz **Nasłuchuj pakietów meshbeacon**, aby zachować zaproszenia od pobliskich sieci, a potem dotknij **Dołącz** albo **Dodaj kanał** przy tej, którą usłyszałeś.
 
-Konfiguracja zapisuje dane tylko do węzła, z którym jesteś połączony, i tylko dopóki trwa to połączenie. Jeśli zamkniesz konfigurację, aplikacja nie otworzy jej sama ponownie dla tego węzła. Po ustawieniu regionu karta nazywa się **Konfiguracja radia**, a ekran **Ustawienia** ma wiersz **Konfiguracja radia** dla własnego węzła.
+Konfiguracja zapisuje dane tylko do węzła, z którym jesteś połączony, i tylko dopóki trwa to połączenie. Jeśli zamkniesz konfigurację, aplikacja nie otworzy jej sama ponownie dla tego węzła. Po ustawieniu regionu karta znika, a ekran **Ustawienia** ma dla własnego węzła wiersz **Edytuj ustawienia radia** (przed ustawieniem regionu: **Konfiguracja radia**).
 
 Po ustawieniu regionu zakładka ostrzega też, jeśli radio jest tylko do odbioru: karta **Nadawanie jest wyłączone** z treścią „To urządzenie może odbierać, ale nie będzie niczego wysyłać przez LoRa.” Dotknij jej, aby otworzyć ekran LoRa i ponownie włączyć **Nadawanie włączone** (Transmit Enabled). Nieustawiony region sam w sobie zatrzymuje nadawanie radia, więc aplikacja wskazuje najpierw to i wstrzymuje kartę nadawania, dopóki nie ustawisz regionu.
 

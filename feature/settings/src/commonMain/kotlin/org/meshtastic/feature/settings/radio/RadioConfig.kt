@@ -73,7 +73,6 @@ import org.meshtastic.core.resources.message_device_managed
 import org.meshtastic.core.resources.module_settings
 import org.meshtastic.core.resources.mt_sw_features_title
 import org.meshtastic.core.resources.nodedb_reset
-import org.meshtastic.core.resources.radio_setup_title
 import org.meshtastic.core.resources.reboot
 import org.meshtastic.core.resources.reboot_into_dfu
 import org.meshtastic.core.resources.restore_app_database
@@ -99,7 +98,9 @@ import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.navigation.ConfigRoute
+import org.meshtastic.feature.settings.radio.setup.radioSetupRowTitle
 import org.meshtastic.feature.settings.settingsPlatform
+import org.meshtastic.proto.Config.LoRaConfig.RegionCode
 
 @Composable
 fun RadioConfigItemList(
@@ -153,7 +154,9 @@ fun RadioConfigItemList(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (state.isLocal) SetUpRadioContent(enabled, connectionIdentity, onNavigate)
+            if (state.isLocal) {
+                SetUpRadioContent(state.radioConfig.lora?.region, enabled, connectionIdentity, onNavigate)
+            }
             RadioConfigContent(readable, onRouteClick)
             DeviceConfigContent(readable, onNavigate)
             ModuleSettingsContent(readable, onNavigate)
@@ -209,12 +212,13 @@ private fun ColumnScope.RadioConfigContent(enabled: Boolean, onRouteClick: (Enum
 /** The guided setup, local only: it is bound to the connected radio's address and never writes to a remote node. */
 @Composable
 private fun ColumnScope.SetUpRadioContent(
+    region: RegionCode?,
     enabled: Boolean,
     identity: ConnectionIdentity?,
     onNavigate: (Route) -> Unit,
 ) {
     ListItem(
-        text = stringResource(Res.string.radio_setup_title),
+        text = stringResource(radioSetupRowTitle(region)),
         leadingIcon = MeshtasticIcons.Language,
         trailingIcon = MeshtasticIcons.ChevronRight,
         enabled = enabled && identity != null,

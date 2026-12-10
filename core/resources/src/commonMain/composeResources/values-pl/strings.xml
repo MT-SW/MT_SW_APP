@@ -3694,6 +3694,7 @@
     <string name="radio_setup_beacons_waiting">Czekam na ustawienia sygnału zaproszeń z radia…</string>
     <string name="radio_setup_done_body">Radio nadaje z tymi ustawieniami. Możesz je zmienić w każdej chwili w konfiguracji radia.</string>
     <string name="radio_setup_done_headline">Gotowe</string>
+    <string name="radio_setup_edit_title">Edytuj ustawienia radia</string>
     <string name="radio_setup_intro_body">Radio potrzebuje regionu, zanim zacznie nadawać. Kolejne strony ustawią region, preset modemu i nazwę widoczną dla innych.</string>
     <string name="radio_setup_intro_headline">Skonfiguruj radio</string>
     <string name="radio_setup_name_body">Inni widzą te nazwy na swoich listach węzłów i na mapach.</string>
