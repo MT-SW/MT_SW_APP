@@ -16,6 +16,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Automatic slowing down in firmware updates (all versions).** The fast setting always stays first; slower steps start only after a failed try. nRF52 now has three slowing steps (receipt every 8, 4, 2 packets, small packets), and ESP32 over Bluetooth reconnects after a failed upload and tries again with smaller chunks (512, 128, 20 B). Every step goes to the log. Not yet checked on a device.
 - Firmware update: more detailed logs of the connection and of the choice of device in update mode (all versions).
 - **Data from the original (9 December 2026, afternoon).** New Russian translations, the Develocity 4.6.2 plugin and Vercel 68.9.0 (build only).
 - **Libraries from the original (9 December 2026).** The Kermit 2.2.1 logging library (all versions) and new startup profiles (Android).

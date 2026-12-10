@@ -280,7 +280,7 @@ fun DfuSessionTimings.tunedBy(tuning: DfuTuning): DfuSessionTimings {
 
 /** Below this signal (dBm), measured in update mode, the update starts carefully. */
 private const val WEAK_DFU_RSSI = -80
-private const val MAX_SLOW_LEVEL = 2
+private const val MAX_SLOW_LEVEL = 3
 private const val MILLIS_PER_SECOND = 1000L
 private const val PERCENT = 100f
 

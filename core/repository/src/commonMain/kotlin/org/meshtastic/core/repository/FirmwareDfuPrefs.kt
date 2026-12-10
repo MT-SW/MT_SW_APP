@@ -38,11 +38,17 @@ data class DfuTuning(
     val waitForDevice: Boolean = false,
 ) {
     /** The choices to use after [level] steps of slowing down; level 0 changes nothing. */
-    @Suppress("MagicNumber") // the two receipt steps, explained above
+    @Suppress("MagicNumber") // the three receipt steps: 8, 4 and 2 packets
     fun slowedDown(level: Int): DfuTuning = if (!adaptive || level <= 0) {
         this
     } else {
-        copy(receiptInterval = minOf(receiptInterval, if (level == 1) 8 else 4), smallPackets = true)
+        val receipt =
+            when (level) {
+                1 -> 8
+                2 -> 4
+                else -> 2
+            }
+        copy(receiptInterval = minOf(receiptInterval, receipt), smallPackets = true)
     }
 
     companion object {
