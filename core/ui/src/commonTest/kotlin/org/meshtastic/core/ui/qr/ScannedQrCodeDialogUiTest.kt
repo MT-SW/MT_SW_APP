@@ -403,26 +403,26 @@ class ScannedQrCodeDialogUiTest {
     @Test
     fun deselecting_the_primary_keeps_the_location_sharing_of_a_channel_that_inherits_its_key() =
         runComposeUiTest(testConfig) {
-        // MT_SW: the position precision is never capped, so "Guest" (no key of its own) keeps the precision it was
-        // shared with whichever channel is chosen as the primary.
-        val team = channel("Team", 0).newBuilder().also { it.psk = ByteArray(32) { 3 }.toByteString() }.build()
-        val guest =
-            channel("Guest", 0)
-                .newBuilder()
-                .also {
-                    it.psk = ByteArray(0).toByteString()
-                    it.module_settings = ModuleSettings.Builder().also { m -> m.position_precision = 32 }.build()
-                }
-                .build()
-        val incoming = link.newBuilder().also { it.settings = listOf(channel("Plaza", 1), team, guest) }.build()
-        show(incoming = incoming, calls = Calls())
+            // MT_SW: the position precision is never capped, so "Guest" (no key of its own) keeps the precision it was
+            // shared with whichever channel is chosen as the primary.
+            val team = channel("Team", 0).newBuilder().also { it.psk = ByteArray(32) { 3 }.toByteString() }.build()
+            val guest =
+                channel("Guest", 0)
+                    .newBuilder()
+                    .also {
+                        it.psk = ByteArray(0).toByteString()
+                        it.module_settings = ModuleSettings.Builder().also { m -> m.position_precision = 32 }.build()
+                    }
+                    .build()
+            val incoming = link.newBuilder().also { it.settings = listOf(channel("Plaza", 1), team, guest) }.build()
+            show(incoming = incoming, calls = Calls())
 
-        onNode(hasText("Shares your precise location")).assertExists()
-        onNode(hasText("Shares your approximate location")).assertDoesNotExist()
+            onNode(hasText("Shares your precise location")).assertExists()
+            onNode(hasText("Shares your approximate location")).assertDoesNotExist()
 
-        onNode(hasText("Plaza")).performClick()
+            onNode(hasText("Plaza")).performClick()
 
-        onNode(hasText("Shares your precise location")).assertExists()
-        onNode(hasText("Shares your approximate location")).assertDoesNotExist()
-    }
+            onNode(hasText("Shares your precise location")).assertExists()
+            onNode(hasText("Shares your approximate location")).assertDoesNotExist()
+        }
 }
