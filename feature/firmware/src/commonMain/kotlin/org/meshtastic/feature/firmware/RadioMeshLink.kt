@@ -66,9 +66,11 @@ class RadioMeshLink(
         return AdminResult.Success(Unit)
     }
 
+    override fun endRequest() = firmwareUpdateStatusRepository.finishOtaPreflight()
+
     // "n" is the no-op interface: the service disconnects and does not reconnect.
     // The background collection would otherwise connect to the released device in the middle of the update.
-    // The preflight ends here; a request the radio rejects never reaches this, so the end of the update closes it.
+    // The preflight ends here; a request the radio rejects never reaches this, so [endRequest] closes it.
     override suspend fun release() {
         firmwareUpdateStatusRepository.finishOtaPreflight()
         radioPrefs.devAddr.value?.let { background.hold(it) }

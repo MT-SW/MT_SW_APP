@@ -346,10 +346,13 @@ class SecureDfuHandlerTest {
 
     @Test
     fun `a bootloader seen only while detecting is not reported as not in update mode`() {
-        assertFalse(applicationFailure(bootloaderOnlyDetectionSees()).notInUpdateMode)
+        // A session goes straight to the device detection found, so the connect is what has to fail here.
+        val connection = FakeLinkConnection().apply { connectException = IllegalStateException("gone") }
+
+        assertFalse(applicationFailure(bootloaderOnlyDetectionSees(connection)).notInUpdateMode)
     }
 
-    /** Detection's one Legacy scan finds the bootloader; every later scan, a session's, finds nothing. */
+    /** Detection's one Legacy scan finds the bootloader; every later scan finds nothing. */
     private fun bootloaderOnlyDetectionSees(connection: FakeLinkConnection = FakeLinkConnection()): FakeFirmwareLink {
         var legacyScans = 0
         return scanning(connection) { serviceUuid ->

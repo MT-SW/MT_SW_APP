@@ -241,6 +241,9 @@ class Esp32OtaUpdateHandler(
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             log.e(TAG, e) { "ESP32 OTA: Unexpected error" }
             onEvent(UpdateEvent.Failed(UpdateFailure.Other(e.message.orEmpty()), writeStarted = writeStarted))
+        } finally {
+            // A refused request never releases the link, so the preflight is closed here.
+            activeLink.endRequest()
         }
     }
 
@@ -306,11 +309,11 @@ class Esp32OtaUpdateHandler(
     }
 
     /**
-     * Runs the OTA sequence and, over Bluetooth, tries again with smaller chunks when a transfer fails: the fast
-     * size stays the first and normal choice, the smaller ones come only after a failure, over a fresh connection. A
-     * failure that more attempts cannot change (a rejected hash, a failed verification, a refused command) ends the
-     * run at once. When the last step fails too, or the device cannot be reached again, the first failure is the one
-     * reported, since it is the cause.
+     * Runs the OTA sequence and, over Bluetooth, tries again with smaller chunks when a transfer fails: the fast size
+     * stays the first and normal choice, the smaller ones come only after a failure, over a fresh connection. A failure
+     * that more attempts cannot change (a rejected hash, a failed verification, a refused command) ends the run at
+     * once. When the last step fails too, or the device cannot be reached again, the first failure is the one reported,
+     * since it is the cause.
      */
     @Suppress("LongParameterList", "ThrowsCount", "TooGenericExceptionCaught")
     private suspend fun runOtaWithFallback(

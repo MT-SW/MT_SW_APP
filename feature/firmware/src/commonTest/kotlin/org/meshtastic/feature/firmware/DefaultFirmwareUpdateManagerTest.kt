@@ -411,6 +411,8 @@ class DefaultFirmwareUpdateManagerTest {
                     FakeRadioPrefs(),
                     mock<RadioBackgroundMonitor>(MockMode.autofill),
                 ) {
+                override val nodeNum: Int? = null
+
                 override suspend fun prepare() {
                     atPreflight()
                     error("preflight stopped")
