@@ -1,9 +1,18 @@
 /*
- * Meshtastic — open source mesh radio
- * Copyright © 2026 Meshtastic LLC
+ * Copyright (c) 2026 Meshtastic LLC
  *
- * Licensed under the GPL-3.0-or-later license (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.html)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.meshtastic.sdk.firmwareupdate.dfu
 
@@ -63,6 +72,7 @@ class DfuControlPointSession(
     /** True once a [connect] scan found the device in DFU mode, even if that connect then failed or was cancelled. */
     var deviceFound = false
         private set
+
     private val usableAddresses = mutableSetOf<String>()
 
     /** Connects to the device in DFU mode and subscribes to the Control Point; see [connectToDfuControlPoint]. */
@@ -120,12 +130,7 @@ class DfuControlPointSession(
  * The GATT identity of one DFU protocol. [connectionTag] names the connection; [logTag] prefixes the scan, connect and
  * teardown logs.
  */
-class DfuProtocolIds(
-    val serviceUuid: Uuid,
-    val controlPoint: Uuid,
-    val connectionTag: String,
-    val logTag: String,
-)
+class DfuProtocolIds(val serviceUuid: Uuid, val controlPoint: Uuid, val connectionTag: String, val logTag: String)
 
 /**
  * Finds the bootloader of the radio at [address] and connects to it, subscribing to [controlPoint] in [serviceUuid] and
@@ -238,13 +243,13 @@ private suspend fun LinkConnection.connectAndVerify(
 }
 
 /**
- * The bootloader one run resolved, shared by detection, every upload session and a swap wait, so none of them scans
- * for it again unless a connect to it fails. [rejected] holds the addresses a session found to be the radio's
- * application.
+ * The bootloader one run resolved, shared by detection, every upload session and a swap wait, so none of them scans for
+ * it again unless a connect to it fails. [rejected] holds the addresses a session found to be the radio's application.
  */
 class DfuLocator {
     var peripheral: LinkPeripheral? = null
         private set
+
     private var serviceUuid: Uuid? = null
     private val rejected = mutableSetOf<String>()
 

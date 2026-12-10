@@ -29,6 +29,8 @@ import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.FirmwareDfuPrefs
 import org.meshtastic.feature.firmware.link.createKableFirmwareLink
+import org.meshtastic.sdk.LogLevel
+import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.DefaultEsp32OtaUpdateEnvironment
 import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateEnvironment
 import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateHandler
@@ -37,8 +39,6 @@ import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuLibrary
 import org.meshtastic.sdk.firmwareupdate.dfu.SecureDfuHandler
 import org.meshtastic.sdk.firmwareupdate.dfu.UnavailableNordicDfuLibrary
 import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
-import org.meshtastic.sdk.LogLevel
-import org.meshtastic.sdk.LogSink
 
 /** Marks the [LogSink] the firmware update engine logs through, so it is never taken for the radio link's sink. */
 @Qualifier annotation class FirmwareEngineLog

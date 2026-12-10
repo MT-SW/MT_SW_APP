@@ -1,9 +1,18 @@
 /*
- * Meshtastic — open source mesh radio
- * Copyright © 2026 Meshtastic LLC
+ * Copyright (c) 2026 Meshtastic LLC
  *
- * Licensed under the GPL-3.0-or-later license (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.html)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.meshtastic.sdk.firmwareupdate
 
@@ -103,27 +112,22 @@ suspend fun scanForCandidates(
                 var collector: Job? = null
                 var settle: Job? = null
                 val scope = this
-                collector =
-                    launch {
-                        link.scan(timeout = timings.timeout, serviceUuid = serviceUuid).collect { d ->
-                            if (accept(d) &&
-                                hits.none { normalizeAddress(it.address) == normalizeAddress(d.address) }
-                            ) {
-                                hits += d
-                                when {
-                                    // Nothing outranks a bootloader-shaped hit that has a signal strength.
-                                    preferred(d) && d.rssi != Int.MIN_VALUE -> collector?.cancel()
+                collector = launch {
+                    link.scan(timeout = timings.timeout, serviceUuid = serviceUuid).collect { d ->
+                        if (accept(d) && hits.none { normalizeAddress(it.address) == normalizeAddress(d.address) }) {
+                            hits += d
+                            when {
+                                // Nothing outranks a bootloader-shaped hit that has a signal strength.
+                                preferred(d) && d.rssi != Int.MIN_VALUE -> collector?.cancel()
 
-                                    hits.size == 1 ->
-                                        settle =
-                                            scope.launch {
-                                                delay(timings.candidateSettle)
-                                                collector?.cancel()
-                                            }
+                                hits.size == 1 -> settle = scope.launch {
+                                    delay(timings.candidateSettle)
+                                    collector?.cancel()
                                 }
                             }
                         }
                     }
+                }
                 // The settle timer is the collector's sibling, so a scan that ends on its own does not wait it out.
                 collector.join()
                 settle?.cancel()
@@ -143,8 +147,7 @@ suspend fun scanForCandidates(
 /**
  * Scan for a BLE device matching [predicate] with retry logic.
  *
- * Shared by both [BleOtaTransport] and
- * [SecureDfuTransport][org.meshtastic.sdk.firmwareupdate.dfu.SecureDfuTransport].
+ * Shared by both [BleOtaTransport] and [SecureDfuTransport][org.meshtastic.sdk.firmwareupdate.dfu.SecureDfuTransport].
  */
 suspend fun scanForBleDevice(
     link: FirmwareLink,

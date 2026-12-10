@@ -63,7 +63,14 @@ class RadioMeshLinkTest {
         val hash = byteArrayOf(1, 2, 3).toByteString()
 
         val result =
-            RadioMeshLink(radio, nodes, FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)).requestOta(otaEvent(OTAMode.OTA_WIFI, hash))
+            RadioMeshLink(
+                radio,
+                nodes,
+                FirmwareUpdateStatusRepository(),
+                FakeRadioPrefs(),
+                mock<RadioBackgroundMonitor>(MockMode.autofill),
+            )
+                .requestOta(otaEvent(OTAMode.OTA_WIFI, hash))
 
         assertEquals(
             listOf<Triple<Int, Int, List<Byte>?>>(Triple(42, OTAMode.OTA_WIFI.value, listOf<Byte>(1, 2, 3))),
@@ -74,7 +81,13 @@ class RadioMeshLinkTest {
 
     @Test
     fun `an unknown node number sends no OTA request`() = runTest {
-        RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+        RadioMeshLink(
+            radio,
+            FakeNodeRepository(),
+            FirmwareUpdateStatusRepository(),
+            FakeRadioPrefs(),
+            mock<RadioBackgroundMonitor>(MockMode.autofill),
+        )
             .requestOta(otaEvent(OTAMode.OTA_BLE))
 
         assertTrue(requests.isEmpty())
@@ -83,7 +96,14 @@ class RadioMeshLinkTest {
     @Test
     fun `an OTA request starts the preflight and releasing the radio ends it`() = runTest {
         val status = FirmwareUpdateStatusRepository()
-        val link = RadioMeshLink(radio, FakeNodeRepository(), status, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+        val link =
+            RadioMeshLink(
+                radio,
+                FakeNodeRepository(),
+                status,
+                FakeRadioPrefs(),
+                mock<RadioBackgroundMonitor>(MockMode.autofill),
+            )
 
         link.requestOta(otaEvent(OTAMode.OTA_BLE))
         val whileAwaiting = status.status.value
@@ -99,7 +119,14 @@ class RadioMeshLinkTest {
     fun `a retry sees an answer identical to the one the previous attempt received`() =
         runTest(UnconfinedTestDispatcher()) {
             val answer = ClientNotification.Builder().also { it.message = "Rebooting to BLE OTA" }.build()
-            val link = RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+            val link =
+                RadioMeshLink(
+                    radio,
+                    FakeNodeRepository(),
+                    FirmwareUpdateStatusRepository(),
+                    FakeRadioPrefs(),
+                    mock<RadioBackgroundMonitor>(MockMode.autofill),
+                )
             radio.setClientNotification(answer)
             val received = mutableListOf<ClientNotification>()
 
@@ -114,7 +141,14 @@ class RadioMeshLinkTest {
     @Test
     fun `an OTA status notification is cleared from the radio once it is delivered`() =
         runTest(UnconfinedTestDispatcher()) {
-            val link = RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill))
+            val link =
+                RadioMeshLink(
+                    radio,
+                    FakeNodeRepository(),
+                    FirmwareUpdateStatusRepository(),
+                    FakeRadioPrefs(),
+                    mock<RadioBackgroundMonitor>(MockMode.autofill),
+                )
             val received = mutableListOf<ClientNotification>()
             val collecting = launch { link.notifications.collect { received += it } }
 

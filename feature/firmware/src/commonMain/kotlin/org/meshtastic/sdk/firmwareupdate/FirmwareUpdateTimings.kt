@@ -1,9 +1,18 @@
 /*
- * Meshtastic — open source mesh radio
- * Copyright © 2026 Meshtastic LLC
+ * Copyright (c) 2026 Meshtastic LLC
  *
- * Licensed under the GPL-3.0-or-later license (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.html)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.meshtastic.sdk.firmwareupdate
 
@@ -48,14 +57,16 @@ class DfuTransportTimings(
     val streamTimeout: Duration = 15.minutes,
     /**
      * Connects the buttonless trigger tries before giving up. BlueZ refuses a connect for several seconds after the
-     * mesh link is released (HCI 0x3e), so the attempts and [triggerConnectRetryDelay] together span about 10 s. Only
-     * a fast refusal, one that fails in under half of [connectTimeout], is retried; a timeout ends the retries.
+     * mesh link is released (HCI 0x3e), so the attempts and [triggerConnectRetryDelay] together span about 10 s. Only a
+     * fast refusal, one that fails in under half of [connectTimeout], is retried; a timeout ends the retries.
      */
     val triggerConnectAttempts: Int = 5,
     val triggerConnectRetryDelay: Duration = 2500.milliseconds,
     /** Cap on the time the trigger spends on connect retries, whatever the attempts and delay allow. */
     val triggerConnectBudget: Duration = 15.seconds,
-    /** Bound on one GATT write. A platform stack can leave a write suspended forever, which no link-state event ends. */
+    /**
+     * Bound on one GATT write. A platform stack can leave a write suspended forever, which no link-state event ends.
+     */
     val writeTimeout: Duration = 5.seconds,
 )
 

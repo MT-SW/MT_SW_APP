@@ -1,9 +1,18 @@
 /*
- * Meshtastic — open source mesh radio
- * Copyright © 2026 Meshtastic LLC
+ * Copyright (c) 2026 Meshtastic LLC
  *
- * Licensed under the GPL-3.0-or-later license (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.html)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.meshtastic.sdk.firmwareupdate.dfu
 
@@ -150,10 +159,11 @@ internal class SecureDfuTransportTest {
         // the Kable link's own direct-then-autoConnect attempts.
         val link = FakeFirmwareLink()
         val timings = FirmwareUpdateTimings()
-        val connection = link.connection.apply {
-            failNextN = Int.MAX_VALUE
-            failureDelay = timings.dfu.connectTimeout
-        }
+        val connection =
+            link.connection.apply {
+                failNextN = Int.MAX_VALUE
+                failureDelay = timings.dfu.connectTimeout
+            }
         val transport =
             SecureDfuTransport(
                 link,
@@ -201,12 +211,17 @@ internal class SecureDfuTransportTest {
     fun `triggerButtonlessDfu resolves a raw MAC through the scan where the platform needs a scanned peripheral`() =
         runTest {
             // Regression: connecting by a raw MAC failed instantly on BlueZ, which names a device by its object path.
-            val link = FakeFirmwareLink().apply {
-                connectsOnlyToScannedPeripherals = true
-                scanHandler = { uuid ->
-                    if (uuid == BleConstants.MESH_SERVICE_UUID) flowOf(FakeLinkPeripheral(bluezPath)) else emptyFlow()
+            val link =
+                FakeFirmwareLink().apply {
+                    connectsOnlyToScannedPeripherals = true
+                    scanHandler = { uuid ->
+                        if (uuid == BleConstants.MESH_SERVICE_UUID) {
+                            flowOf(FakeLinkPeripheral(bluezPath))
+                        } else {
+                            emptyFlow()
+                        }
+                    }
                 }
-            }
             val transport =
                 SecureDfuTransport(link, appRawMac, kotlinx.coroutines.Dispatchers.Unconfined, LogSink.Silent)
 
@@ -219,10 +234,11 @@ internal class SecureDfuTransportTest {
 
     @Test
     fun `triggerButtonlessDfu fails without connecting when the scan cannot find the raw MAC`() = runTest {
-        val link = FakeFirmwareLink().apply {
-            connectsOnlyToScannedPeripherals = true
-            scanHandler = { emptyFlow() }
-        }
+        val link =
+            FakeFirmwareLink().apply {
+                connectsOnlyToScannedPeripherals = true
+                scanHandler = { emptyFlow() }
+            }
         val transport = SecureDfuTransport(link, appRawMac, kotlinx.coroutines.Dispatchers.Unconfined, LogSink.Silent)
 
         val failure = transport.triggerButtonlessDfu().exceptionOrNull()
@@ -525,7 +541,9 @@ internal class SecureDfuTransportTest {
         assertTrue(result.isSuccess, "transferFirmware failed: ${result.exceptionOrNull()}")
     }
 
-    private fun List<FakeLinkWrite>.prnValues() = filter { it.data[0] == DfuOpcode.SET_PRN }
+    private fun List<FakeLinkWrite>.prnValues() = filter {
+        it.data[0] == DfuOpcode.SET_PRN
+    }
         .map { (it.data[1].toInt() and 0xFF) or ((it.data[2].toInt() and 0xFF) shl 8) }
 
     @Test

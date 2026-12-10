@@ -45,12 +45,12 @@ import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.FakeUiPrefs
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
+import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.DefaultEsp32OtaUpdateEnvironment
 import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateHandler
 import org.meshtastic.sdk.firmwareupdate.MeshLink
 import org.meshtastic.sdk.firmwareupdate.dfu.SecureDfuHandler
 import org.meshtastic.sdk.firmwareupdate.link.FakeFirmwareLink
-import org.meshtastic.sdk.LogSink
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -90,7 +90,14 @@ class DefaultFirmwareUpdateManagerTest {
 
     private val secureDfuHandler =
         SecureDfuHandler(
-            meshLink = RadioMeshLink(radioController, nodeRepository, firmwareUpdateStatusRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+            meshLink =
+            RadioMeshLink(
+                radioController,
+                nodeRepository,
+                firmwareUpdateStatusRepository,
+                FakeRadioPrefs(),
+                mock<RadioBackgroundMonitor>(MockMode.autofill),
+            ),
             link = FakeFirmwareLink(),
             ioDispatcher = Dispatchers.Default,
             defaultDispatcher = dispatchers.default,
@@ -106,7 +113,14 @@ class DefaultFirmwareUpdateManagerTest {
 
     private val esp32OtaHandler =
         Esp32OtaUpdateHandler(
-            meshLink = RadioMeshLink(radioController, nodeRepository, firmwareUpdateStatusRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+            meshLink =
+            RadioMeshLink(
+                radioController,
+                nodeRepository,
+                firmwareUpdateStatusRepository,
+                FakeRadioPrefs(),
+                mock<RadioBackgroundMonitor>(MockMode.autofill),
+            ),
             environment = DefaultEsp32OtaUpdateEnvironment(LogSink.Silent, Dispatchers.Default),
             link = FakeFirmwareLink(),
             ioDispatcher = Dispatchers.Default,
@@ -122,7 +136,7 @@ class DefaultFirmwareUpdateManagerTest {
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = esp32OtaHandler,
             esp32UsbUpdateHandler =
-                Esp32UsbUpdateHandler(
+            Esp32UsbUpdateHandler(
                 NoEsp32Usb(),
                 RadioMeshLink(
                     radioController,
@@ -389,7 +403,14 @@ class DefaultFirmwareUpdateManagerTest {
         atPreflight: suspend () -> Unit,
     ): DefaultFirmwareUpdateManager {
         val link =
-            object : MeshLink by RadioMeshLink(radioController, nodeRepository, status, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)) {
+            object :
+                MeshLink by RadioMeshLink(
+                    radioController,
+                    nodeRepository,
+                    status,
+                    FakeRadioPrefs(),
+                    mock<RadioBackgroundMonitor>(MockMode.autofill),
+                ) {
                 override suspend fun prepare() {
                     atPreflight()
                     error("preflight stopped")
@@ -412,7 +433,7 @@ class DefaultFirmwareUpdateManagerTest {
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = handler,
             esp32UsbUpdateHandler =
-                Esp32UsbUpdateHandler(
+            Esp32UsbUpdateHandler(
                 NoEsp32Usb(),
                 link,
                 fileHandler,

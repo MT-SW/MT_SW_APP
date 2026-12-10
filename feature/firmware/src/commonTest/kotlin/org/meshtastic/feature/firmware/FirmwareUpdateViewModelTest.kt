@@ -75,13 +75,13 @@ import org.meshtastic.core.testing.FakeRadioConfigRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeUiPrefs
 import org.meshtastic.core.testing.TestDataFactory
-import org.meshtastic.sdk.firmwareupdate.UpdateEvent
-import org.meshtastic.sdk.firmwareupdate.UpdateFailure
-import org.meshtastic.sdk.firmwareupdate.dfu.DfuException
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.DeviceMetadata
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.sdk.ConnectionState
+import org.meshtastic.sdk.firmwareupdate.UpdateEvent
+import org.meshtastic.sdk.firmwareupdate.UpdateFailure
+import org.meshtastic.sdk.firmwareupdate.dfu.DfuException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

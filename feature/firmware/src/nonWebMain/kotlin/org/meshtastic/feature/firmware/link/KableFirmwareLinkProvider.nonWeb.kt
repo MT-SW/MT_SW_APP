@@ -23,11 +23,11 @@ import kotlinx.coroutines.CoroutineDispatcher
 import org.meshtastic.core.ble.BleLoggingConfig
 import org.meshtastic.core.ble.BleScanStartFailureReason
 import org.meshtastic.core.ble.KableAppSetup
+import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
 import org.meshtastic.sdk.firmwareupdate.link.kable.KableFirmwareLink
 import org.meshtastic.sdk.firmwareupdate.link.kable.KableLinkSetup
 import org.meshtastic.sdk.firmwareupdate.link.kable.ScanStartReason
-import org.meshtastic.sdk.LogSink
 import kotlin.time.Duration.Companion.milliseconds
 
 internal actual fun createKableFirmwareLink(

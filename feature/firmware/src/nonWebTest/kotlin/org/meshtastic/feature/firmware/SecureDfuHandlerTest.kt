@@ -35,6 +35,7 @@ import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeRadioPrefs
+import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.BleScanTimings
 import org.meshtastic.sdk.firmwareupdate.DfuSessionTimings
 import org.meshtastic.sdk.firmwareupdate.FirmwareUpdateTimings
@@ -57,7 +58,6 @@ import org.meshtastic.sdk.firmwareupdate.link.FakeFirmwareLink
 import org.meshtastic.sdk.firmwareupdate.link.FakeLinkConnection
 import org.meshtastic.sdk.firmwareupdate.link.FakeLinkPeripheral
 import org.meshtastic.sdk.firmwareupdate.link.LinkPeripheral
-import org.meshtastic.sdk.LogSink
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -125,7 +125,14 @@ class SecureDfuHandlerTest {
             }
         val handler =
             SecureDfuHandler(
-                meshLink = RadioMeshLink(radio, FakeNodeRepository(), FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+                meshLink =
+                RadioMeshLink(
+                    radio,
+                    FakeNodeRepository(),
+                    FirmwareUpdateStatusRepository(),
+                    FakeRadioPrefs(),
+                    mock<RadioBackgroundMonitor>(MockMode.autofill),
+                ),
                 link = link,
                 ioDispatcher = Dispatchers.Default,
                 defaultDispatcher = dispatchers.default,
@@ -245,7 +252,14 @@ class SecureDfuHandlerTest {
     ) = FakeFirmwareLink(connection).also { it.scanHandler = scan }
 
     private fun legacyHandler(link: FakeFirmwareLink, timings: FirmwareUpdateTimings = fastTimings) = SecureDfuHandler(
-        meshLink = RadioMeshLink(FakeRadioController(), FakeNodeRepository(), FirmwareUpdateStatusRepository(), FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+        meshLink =
+        RadioMeshLink(
+            FakeRadioController(),
+            FakeNodeRepository(),
+            FirmwareUpdateStatusRepository(),
+            FakeRadioPrefs(),
+            mock<RadioBackgroundMonitor>(MockMode.autofill),
+        ),
         link = link,
         ioDispatcher = Dispatchers.Default,
         defaultDispatcher = dispatchers.default,
@@ -309,7 +323,11 @@ class SecureDfuHandlerTest {
         val states = mutableListOf<FirmwareUpdateState>()
         runBlocking {
             legacyHandler(link, timings)
-                .update(DfuJob.Application(images.application), target, onEvent = UpdateStateMapper(states::add)::onEvent)
+                .update(
+                    DfuJob.Application(images.application),
+                    target,
+                    onEvent = UpdateStateMapper(states::add)::onEvent,
+                )
         }
         return states.filterIsInstance<FirmwareUpdateState.Error>().single()
     }

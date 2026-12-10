@@ -1,9 +1,18 @@
 /*
- * Meshtastic — open source mesh radio
- * Copyright © 2026 Meshtastic LLC
+ * Copyright (c) 2026 Meshtastic LLC
  *
- * Licensed under the GPL-3.0-or-later license (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.html)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.meshtastic.sdk.firmwareupdate.dfu
 
@@ -176,16 +185,17 @@ class SecureDfuTransport(
 
     /**
      * Where the platform opens a device only from a scanned peripheral (BlueZ), finds the radio by its MAC, as the
-     * ESP32 OTA transport does. Elsewhere, or for an address that already is a platform identifier, returns null and the
-     * connect uses the address as given, so Android connects exactly as before.
+     * ESP32 OTA transport does. Elsewhere, or for an address that already is a platform identifier, returns null and
+     * the connect uses the address as given, so Android connects exactly as before.
      */
     private suspend fun resolveScannedPeripheral(): LinkPeripheral? {
         if (!link.connectsOnlyToScannedPeripherals || !isColonMac(address)) return null
         val wanted = setOf(normalizeAddress(address))
         log.i(TAG) { "DFU: Scanning for ${address.redacted()} to connect to it" }
-        val found = scanForBleDevice(link, log, "DFU trigger", BleConstants.MESH_SERVICE_UUID, scanTimings) {
-            it.isAtAny(wanted)
-        }
+        val found =
+            scanForBleDevice(link, log, "DFU trigger", BleConstants.MESH_SERVICE_UUID, scanTimings) {
+                it.isAtAny(wanted)
+            }
         if (found == null) {
             throw DfuException.ConnectionFailed("Could not find ${address.redacted()} advertising to trigger DFU")
         }
@@ -635,12 +645,13 @@ class SecureDfuTransport(
                     if (prnInterval > 0 && packetsSincePrn >= prnInterval) {
                         val response = awaitNotification(dfuTimings.commandTimeout)
                         if (response is DfuResponse.ChecksumResult) {
-                            val expectedCrc = DfuCrc32.calculate(
-                                data,
-                                offset = crcPos,
-                                length = pos - crcPos,
-                                seed = runningCrc,
-                            )
+                            val expectedCrc =
+                                DfuCrc32.calculate(
+                                    data,
+                                    offset = crcPos,
+                                    length = pos - crcPos,
+                                    seed = runningCrc,
+                                )
                             runningCrc = expectedCrc
                             crcPos = pos
                             if (response.offset != pos || response.crc32 != expectedCrc) {

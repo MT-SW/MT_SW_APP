@@ -1,9 +1,18 @@
 /*
- * Meshtastic — open source mesh radio
- * Copyright © 2026 Meshtastic LLC
+ * Copyright (c) 2026 Meshtastic LLC
  *
- * Licensed under the GPL-3.0-or-later license (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.html)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.meshtastic.sdk.firmwareupdate
 
@@ -46,11 +55,8 @@ public sealed interface UpdateEvent {
     public data object PreparingFlash : Phase
 
     /** Streaming of [image] begins at zero. [lowSpeed] is a bootloader that only negotiated small packets. */
-    public class Streaming(
-        public val image: UploadImage,
-        public val lowSpeed: Boolean,
-        public val rssi: Int? = null,
-    ) : UpdateEvent {
+    public class Streaming(public val image: UploadImage, public val lowSpeed: Boolean, public val rssi: Int? = null) :
+        UpdateEvent {
         override fun equals(other: Any?): Boolean =
             other is Streaming && image == other.image && lowSpeed == other.lowSpeed && rssi == other.rssi
 
@@ -107,11 +113,10 @@ public sealed interface UpdateEvent {
      *   seen or connected, so it most likely restarted straight back into its firmware.
      * @property leftInLoader True when a Nordic bootloader was seen or connected, or the restart request was accepted
      *   and the radio is not [notInUpdateMode], and the run ended without a confirmed return to its application, so it
-     *   may still sit in the bootloader. A request that failed to reach the radio leaves it in its firmware, so it
-     *   is false. It is independent of
-     *   [writeStarted]: a connection that fails before the transfer starts leaves the radio in its loader with
-     *   nothing written. It is also false for a radio that refused an ESP32 OTA request (it never left its
-     *   firmware) and after a confirmed bootloader reset.
+     *   may still sit in the bootloader. A request that failed to reach the radio leaves it in its firmware, so it is
+     *   false. It is independent of [writeStarted]: a connection that fails before the transfer starts leaves the radio
+     *   in its loader with nothing written. It is also false for a radio that refused an ESP32 OTA request (it never
+     *   left its firmware) and after a confirmed bootloader reset.
      */
     public class Failed(
         public val failure: UpdateFailure,
@@ -171,9 +176,8 @@ public sealed interface UpdateFailure {
     /** The running bootloader is not the one this package replaces: [reportedModel] against [expectedModel]. */
     public class BootloaderMismatch(public val reportedModel: String?, public val expectedModel: String) :
         UpdateFailure {
-        override fun equals(other: Any?): Boolean = other is BootloaderMismatch &&
-            reportedModel == other.reportedModel &&
-            expectedModel == other.expectedModel
+        override fun equals(other: Any?): Boolean =
+            other is BootloaderMismatch && reportedModel == other.reportedModel && expectedModel == other.expectedModel
 
         override fun hashCode(): Int = 31 * (reportedModel?.hashCode() ?: 0) + expectedModel.hashCode()
 

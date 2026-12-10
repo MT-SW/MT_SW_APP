@@ -1,9 +1,18 @@
 /*
- * Meshtastic — open source mesh radio
- * Copyright © 2026 Meshtastic LLC
+ * Copyright (c) 2026 Meshtastic LLC
  *
- * Licensed under the GPL-3.0-or-later license (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.html)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 package org.meshtastic.sdk.firmwareupdate
 
@@ -49,8 +58,7 @@ private const val OTA_CONFIRM_PREFIX = "Rebooting to"
 private val MAC_ADDRESS_REGEX = Regex("([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}")
 
 // An Apple BLE identifier is a CoreBluetooth UUID, never a MAC or an IP address.
-private val BLE_UUID_REGEX =
-    Regex("[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}")
+private val BLE_UUID_REGEX = Regex("[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}")
 
 private data class TransportFactoryResolution(
     val factory: () -> UnifiedOtaProtocol,
@@ -124,7 +132,10 @@ class Esp32OtaUpdateHandler(
 
     private var wifiTarget: Pair<String, Int?> = "" to null
 
-    /** Set once a firmware write may have reached the radio, so any later failure reports [UpdateEvent.Failed.writeStarted]. */
+    /**
+     * Set once a firmware write may have reached the radio, so any later failure reports
+     * [UpdateEvent.Failed.writeStarted].
+     */
     private var writeStarted = false
 
     /** Sends [firmware] to [target]: over BLE when it is a MAC address, otherwise over WiFi. */
@@ -581,7 +592,9 @@ class Esp32OtaUpdateHandler(
                 }
                 match
             }
-        refused?.let { return OtaPreflightResult.Rejected("The radio did not accept the OTA request ($it)") }
+        refused?.let {
+            return OtaPreflightResult.Rejected("The radio did not accept the OTA request ($it)")
+        }
         matched ?: return OtaPreflightResult.LegacyFallback
 
         return when {

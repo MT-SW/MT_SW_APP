@@ -1,9 +1,18 @@
 /*
- * Meshtastic — open source mesh radio
- * Copyright © 2026 Meshtastic LLC
+ * Copyright (c) 2026 Meshtastic LLC
  *
- * Licensed under the GPL-3.0-or-later license (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.html)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 @file:Suppress("TooManyFunctions")
 
@@ -307,14 +316,13 @@ private fun DfuProtocolKind.serviceUuid(): Uuid = when (this) {
  * The event for a [DfuUploadPhase] reported by the transport during the firmware transfer. PREPARING is a silent wait
  * the user would otherwise read as a hang, so it is its own phase rather than an "Uploading 0%" that never moves.
  */
-fun dfuUploadPhaseEvent(phase: DfuUploadPhase, image: UploadImage, lowSpeed: Boolean): UpdateEvent =
-    when (phase) {
-        DfuUploadPhase.PREPARING -> UpdateEvent.PreparingFlash
+fun dfuUploadPhaseEvent(phase: DfuUploadPhase, image: UploadImage, lowSpeed: Boolean): UpdateEvent = when (phase) {
+    DfuUploadPhase.PREPARING -> UpdateEvent.PreparingFlash
 
-        DfuUploadPhase.STARTED,
-        DfuUploadPhase.STREAMING,
-        -> UpdateEvent.Streaming(image, lowSpeed)
-    }
+    DfuUploadPhase.STARTED,
+    DfuUploadPhase.STREAMING,
+    -> UpdateEvent.Streaming(image, lowSpeed)
+}
 
 /** A failure after which cleanup sends no RESET: the session is stale or the link already dropped. */
 private val Throwable?.skipsAbort: Boolean
@@ -506,15 +514,16 @@ private class DfuRun {
             (
                 (detection == BootloaderDetection.LegacyObserved || detection == BootloaderDetection.SecureObserved) &&
                     !applicationSeen
-                ) ||
-                sessionFoundBootloader ||
-                bootloaderConnected
+                ) || sessionFoundBootloader || bootloaderConnected
 
     /** No bootloader was ever seen: the trigger landed with none showing, or the radio's own application answered. */
     val notInUpdateMode: Boolean
         get() = neverInUpdateMode || (applicationSeen && !bootloaderSeen)
 
-    /** The radio may be waiting in its bootloader: one was seen, or the trigger landed and it is not known to be missing. */
+    /**
+     * The radio may be waiting in its bootloader: one was seen, or the trigger landed and it is not known to be
+     * missing.
+     */
     fun maybeInLoader(notInUpdateMode: Boolean): Boolean = bootloaderSeen || (triggerAccepted && !notInUpdateMode)
 
     /** Took the trigger, but no bootloader was seen in detection or by any session. */
@@ -763,7 +772,11 @@ class SecureDfuHandler(
     }
 
     /** Scans again and again, for at most [WAIT_FOR_DEVICE], until the device shows up in update mode. */
-    private suspend fun waitForBootloader(target: String, run: DfuRun, onEvent: (UpdateEvent) -> Unit): BootloaderDetection {
+    private suspend fun waitForBootloader(
+        target: String,
+        run: DfuRun,
+        onEvent: (UpdateEvent) -> Unit,
+    ): BootloaderDetection {
         Logger.i { "DFU: waiting for the device to show up, up to $WAIT_FOR_DEVICE" }
         val deadline = TimeSource.Monotonic.markNow() + WAIT_FOR_DEVICE
         var detection: BootloaderDetection = BootloaderDetection.Unknown
@@ -948,7 +961,9 @@ class SecureDfuHandler(
             .throwOnFailure()
 
         onEvent(UpdateEvent.Erasing)
-        if (!awaitBootloaderAfterSwap(target, run.locator)) throw DfuException.TransferFailed("No update mode after the erase")
+        if (!awaitBootloaderAfterSwap(target, run.locator)) {
+            throw DfuException.TransferFailed("No update mode after the erase")
+        }
         Logger.i { "Erase: the device is back in its update mode" }
 
         val application = job.application
@@ -1208,8 +1223,7 @@ class SecureDfuHandler(
         var resetSent = false
         log.i(TAG) { "DFU: reset-priming stale bootloader before retry" }
         preStart.bounded {
-            resetSent =
-                sendBootloaderReset(log, createTransport(protocol, target, locator = run?.locator), protocol)
+            resetSent = sendBootloaderReset(log, createTransport(protocol, target, locator = run?.locator), protocol)
         }
         if (resetSent) run?.resetOwed = false
         delay(sessionTimings.resetPrimeRebootWait)
@@ -1228,7 +1242,8 @@ class SecureDfuHandler(
         onEvent: (UpdateEvent) -> Unit,
         session: UploadSessionOptions = UploadSessionOptions(),
     ): DfuUploadResult {
-        val transport: DfuUploadTransport = createTransport(protocol, target, legacyProfile, pkg.image, locator = run.locator)
+        val transport: DfuUploadTransport =
+            createTransport(protocol, target, legacyProfile, pkg.image, locator = run.locator)
         var completed = false
         var protocolEngaged = false
         var sessionFailure: Throwable? = null

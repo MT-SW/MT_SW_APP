@@ -30,6 +30,8 @@ import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.TestDataFactory
+import org.meshtastic.proto.ClientNotification
+import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.BleOtaTransport
 import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateEnvironment
 import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateHandler
@@ -39,8 +41,6 @@ import org.meshtastic.sdk.firmwareupdate.UnifiedOtaProtocol
 import org.meshtastic.sdk.firmwareupdate.WifiOtaTransport
 import org.meshtastic.sdk.firmwareupdate.link.FakeFirmwareLink
 import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
-import org.meshtastic.proto.ClientNotification
-import org.meshtastic.sdk.LogSink
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -82,7 +82,14 @@ class Esp32OtaUpdateHandlerTest {
         firmwareUpdateStatusRepository: FirmwareUpdateStatusRepository,
         environment: TestEsp32OtaUpdateEnvironment,
     ): Esp32OtaUpdateHandler = Esp32OtaUpdateHandler(
-        meshLink = RadioMeshLink(radioController, nodeRepository, firmwareUpdateStatusRepository, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)),
+        meshLink =
+        RadioMeshLink(
+            radioController,
+            nodeRepository,
+            firmwareUpdateStatusRepository,
+            FakeRadioPrefs(),
+            mock<RadioBackgroundMonitor>(MockMode.autofill),
+        ),
         environment = environment,
         link = FakeFirmwareLink(),
         ioDispatcher = Dispatchers.Default,

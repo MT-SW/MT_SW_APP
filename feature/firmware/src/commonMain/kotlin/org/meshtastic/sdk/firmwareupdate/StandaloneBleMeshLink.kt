@@ -73,6 +73,7 @@ class StandaloneBleMeshLink(
     private val connection = connectionFactory.create(scope, "Standalone OTA")
     private val toRadio = BleCharacteristic(TO_RADIO)
     private val fromRadio = BleCharacteristic(FROM_RADIO)
+
     // No replay: a collector sees only the notifications that arrive after it starts, as MeshLink asks.
     private val received = MutableSharedFlow<ClientNotification>(extraBufferCapacity = NOTIFICATION_BUFFER)
 
