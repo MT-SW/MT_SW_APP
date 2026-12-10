@@ -62,9 +62,9 @@ fun LinkPeripheral.isBootloaderOf(target: String): Boolean {
     return if (isColonMac(own)) {
         seen == calculateMacPlusOne(own) || (seen == own && hasDfuName())
     } else {
-        // A platform that identifies peripherals by a per-host id (CoreBluetooth) gives the bootloader a new id, so
-        // only its name tells it from the application.
-        hasDfuName()
+        // A platform that identifies peripherals by a per-host id (CoreBluetooth) gives the bootloader a new id, and
+        // its name may be cached or custom. The scan is already limited to the update service, so every result counts.
+        true
     }
 }
 
@@ -72,7 +72,7 @@ private fun LinkPeripheral.hasDfuName(): Boolean = name?.endsWith("DFU", ignoreC
 
 /**
  * True when this device may be the update-mode device of the radio at [target]: at one of [addresses] for a MAC target,
- * and for a platform-identifier target, which the bootloader does not keep, one whose name marks it a bootloader.
+ * and any device the filtered scan found for a platform-identifier target, which the bootloader does not keep.
  */
 fun LinkPeripheral.isUpdateModeCandidateOf(target: String, addresses: Set<String>): Boolean =
     if (isColonMac(target)) isAtAny(addresses) else isBootloaderOf(target)
