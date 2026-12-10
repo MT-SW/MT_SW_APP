@@ -6,7 +6,7 @@ The `:feature:firmware` module provides a unified interface for updating Meshtas
 
 ### Supported Platforms & Methods
 
-`DefaultFirmwareUpdateManager` picks the flow from the active connection and the device architecture: BLE reaches the SDK's `FirmwareUpdater` with an ESP32 or Nordic image, TCP reaches it with an ESP32 image (ESP32 only), and USB serial reaches `UsbUpdateHandler` (not ESP32). Five flows result:
+`DefaultFirmwareUpdateManager` picks the flow from the active connection and the device architecture: BLE reaches the update engine (`SecureDfuHandler` for a Nordic image, `Esp32OtaUpdateHandler` for an ESP32 image), TCP reaches `Esp32OtaUpdateHandler` with an ESP32 image (ESP32 only), and USB serial reaches `UsbUpdateHandler` (not ESP32). Five flows result:
 
 #### 1. ESP32 Unified OTA (Wi-Fi & BLE)
 Used for ESP32 devices (for example Heltec V3, T-Beam S3). This method uses the **Unified OTA Protocol** over TCP (port 3232) or BLE. The BLE transport uses the **Kable** multiplatform library.
@@ -43,7 +43,7 @@ sequenceDiagram
 ```
 
 #### 2. nRF52 BLE DFU
-The standard update method for nRF52-based devices (for example RAK4631). Uses a **pure KMP Nordic DFU implementation** built on Kable, with no dependency on the Nordic DFU library. The SDK's `:firmware-update` module (`org.meshtastic:sdk-firmware-update`) runs the transfer; its Secure DFU stack handles DFU ZIP parsing, init packet validation, firmware streaming with CRC verification, and PRN-based flow control. Bootloaders that advertise the Legacy DFU service (`1530`) get Legacy DFU instead. When the scan sees neither `1530` nor Secure DFU's `FE59`, the updater tries Legacy first and falls back to Secure if Legacy fails before the bootloader engages.
+The standard update method for nRF52-based devices (for example RAK4631). Uses a **pure KMP Nordic DFU implementation** built on Kable, with no dependency on the Nordic DFU library. The update engine in `org.meshtastic.sdk.firmwareupdate` (laid out like the Meshtastic SDK 0.8.0 `firmware-update` module, but kept in this repository under GPL-3.0, not added as a binary library) runs the transfer; its Secure DFU stack handles DFU ZIP parsing, init packet validation, firmware streaming with CRC verification, and PRN-based flow control. Bootloaders that advertise the Legacy DFU service (`1530`) get Legacy DFU instead. When the scan sees neither `1530` nor Secure DFU's `FE59`, the updater tries Legacy first and falls back to Secure if Legacy fails before the bootloader engages.
 
 ```mermaid
 sequenceDiagram
@@ -131,7 +131,7 @@ Whatever stops the run, the radio is sent back to its firmware when it can be: a
 - `UpdateStateMapper.kt`: Maps the SDK's `UpdateEvent`s to the screen's `FirmwareUpdateState`; `ThroughputTracker.kt` feeds its transfer rate.
 - `FirmwareImageObtainer.kt`: Builds the SDK `FirmwareImage` (Nordic application, bootloader upgrade or ESP32) from a downloaded or imported file.
 - `RadioMeshLink.kt`: The app's `MeshLink` for the SDK updater: sends the OTA request over the radio connection, routes the radio's answer to the update, and releases the connection.
-- `di/FirmwareEngineBindings.kt` / `link/`: Build the SDK `FirmwareUpdater` over `:core:ble`'s Kable setup (the browser gets one whose updates fail).
+- `di/FirmwareEngineBindings.kt` / `link/`: Bind the update engine (`SecureDfuHandler`, `Esp32OtaUpdateHandler`) to its own Kable link (`link/`, `FirmwareLink`) over `:core:ble`'s Kable setup (the browser gets one whose updates fail).
 - `UsbUpdateHandler.kt`: Handles USB/UF2 firmware updates across platforms.
 - `MaintenanceUf2.kt`: Pinned erase/OTAFIX image resolution, `INFO_UF2.TXT` parsing (bootloader version, Board-ID, SoftDevice, Factory-Erase family), the drive-vs-catalog SoftDevice resolution used to pick a safe erase sketch, and the bootloader-driven erase resolver that pre-empts it.
 - `Uf2Header.kt`: UF2 block-header readers (first target address, family ID) that `FirmwareRetriever` checks a downloaded maintenance image against before it can be written.

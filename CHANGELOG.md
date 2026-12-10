@@ -37,6 +37,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Aktualizacja firmware: dokładniejsze logi i uporządkowany wybór urządzenia (wszystkie wersje, 10 grudnia 2026).** W logu łączenia jest wielkość zapisu po połączeniu oraz przyczyna niepowodzenia lub braku odpowiedzi, a w trybie aktualizacji lista znalezionych urządzeń (adres skrócony, siła sygnału). Reguły wyboru urządzenia w trybie aktualizacji są rozdzielone osobno dla adresu MAC (Android, komputer) i dla identyfikatora systemowego (iPhone/iPad); zachowanie się nie zmienia. Niesprawdzone na urządzeniu.
 * **Zmiany z oryginału (10 grudnia 2026).** Adres Bluetooth na liście urządzeń i przy łączeniu pokazywany jest jako zwykły adres MAC (wszystkie wersje). Po aktualizacji oprogramowania aplikacja czeka do 2 minut na powrót urządzenia, zamiast 1 minuty (wszystkie wersje). Elecrow ThinkNode M8 oznaczony jako obsługiwany. Aktualizacja przez bibliotekę Nordic (Android) w wersji 2.12.1.
 * **Silnik aktualizacji firmware (wszystkie wersje, 10 grudnia 2026).** Uporządkowany tak jak w module aktualizacji Meshtastic SDK 0.8.0 (nowe wersje oryginału), z zachowaniem naszych funkcji. Niesprawdzone na urządzeniu.
 * **Dane z oryginału (9 grudnia 2026, po południu).** Nowe rosyjskie tłumaczenia, wtyczka Develocity 4.6.2 i Vercel 68.9.0 (tylko budowanie).
@@ -1124,6 +1125,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Firmware update: more detailed logs and a tidier choice of device (all versions, 10 December 2026).** The connection log shows the write length after connecting and the reason for a failure or no answer, and in update mode a list of the devices found (shortened address, signal strength). The rules for choosing the device in update mode are split by address kind: MAC (Android, desktop) and platform identifier (iPhone/iPad); behaviour does not change. Not tried on a device.
 * **Changes from the original (10 December 2026).** The Bluetooth address in the device list and while connecting is shown as a plain MAC address (all versions). After a firmware update the app waits up to 2 minutes for the device to come back, instead of 1 minute (all versions). Elecrow ThinkNode M8 is marked as supported. Updates through the Nordic library (Android) use version 2.12.1.
 * **Firmware update engine (all versions, 10 December 2026).** Reorganised like the firmware-update module of Meshtastic SDK 0.8.0 (used by newer versions of the original), keeping our features. Not tried on a device.
 * **Data from the original (9 December 2026, afternoon).** New Russian translations, the Develocity 4.6.2 plugin and Vercel 68.9.0 (build only).

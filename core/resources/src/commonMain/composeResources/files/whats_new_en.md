@@ -16,6 +16,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- Firmware update: more detailed logs of the connection and of the choice of device in update mode (all versions).
 - **Data from the original (9 December 2026, afternoon).** New Russian translations, the Develocity 4.6.2 plugin and Vercel 68.9.0 (build only).
 - **Libraries from the original (9 December 2026).** The Kermit 2.2.1 logging library (all versions) and new startup profiles (Android).
 - **Choosing the kind of unknown hardware.** When the app cannot tell what the hardware is (a home-made board / PRIVATE_HW, or a port or device picked without a connection), the update screen shows **ESP32**, **nRF52** and **RP2040** buttons. The choice decides which installer is used; then you pick your own file. A kind that cannot be flashed over the current connection is greyed out. All versions (cable where the system supports it). Without a connection the buttons appear only after choosing **Not on the list (DIY or other)** at the end of the model list. The question and that entry appear only with the local file, as there is nothing to download for such a board.
