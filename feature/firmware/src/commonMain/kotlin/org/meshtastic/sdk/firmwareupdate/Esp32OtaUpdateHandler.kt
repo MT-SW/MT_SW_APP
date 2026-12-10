@@ -51,6 +51,12 @@ private const val TAG = "Esp32OtaUpdateHandler"
 private const val REBOOT_MODE_BLE = 1
 private const val REBOOT_MODE_WIFI = 2
 
+/** Chunk sizes over Bluetooth: the fast one (capped by the link's write length) first, smaller ones after a failure. */
+private const val BLE_MEDIUM_CHUNK_SIZE = 128
+private const val BLE_SMALL_CHUNK_SIZE = 20
+private val BLE_CHUNK_SIZE_STEPS =
+    listOf(BleOtaTransport.RECOMMENDED_CHUNK_SIZE, BLE_MEDIUM_CHUNK_SIZE, BLE_SMALL_CHUNK_SIZE)
+
 // Firmware emits one of these human-readable messages via meshtastic.ClientNotification before rebooting.
 // "Rebooting to BLE OTA" / "Rebooting to WiFi OTA" -> success. Any other OTA status message -> rejection.
 private const val OTA_CONFIRM_PREFIX = "Rebooting to"
@@ -288,12 +294,76 @@ class Esp32OtaUpdateHandler(
                 onEvent = onEvent,
             )
 
+        runOtaWithFallback(
+            firstTransport = transport,
+            transportFactory = transportFactory,
+            firmwareData = firmwareBytes,
+            sha256Hash = sha256Hash,
+            rebootMode = rebootMode,
+            connectionAttempts = connectionAttempts,
+            onEvent = onEvent,
+        )
+    }
+
+    /**
+     * Runs the OTA sequence and, over Bluetooth, tries again with smaller chunks when a transfer fails: the fast
+     * size stays the first and normal choice, the smaller ones come only after a failure, over a fresh connection. A
+     * failure that more attempts cannot change (a rejected hash, a failed verification, a refused command) ends the
+     * run at once. When the last step fails too, or the device cannot be reached again, the first failure is the one
+     * reported, since it is the cause.
+     */
+    @Suppress("LongParameterList", "ThrowsCount", "TooGenericExceptionCaught")
+    private suspend fun runOtaWithFallback(
+        firstTransport: UnifiedOtaProtocol,
+        transportFactory: () -> UnifiedOtaProtocol,
+        firmwareData: ByteArray,
+        sha256Hash: String,
+        rebootMode: Int,
+        connectionAttempts: Int,
+        onEvent: (UpdateEvent) -> Unit,
+    ) {
+        val steps = chunkSizeSteps(rebootMode)
+        var current = firstTransport
+        var open = true
+        var firstFailure: OtaProtocolException? = null
         try {
-            executeOtaSequence(transport, firmwareBytes, sha256Hash, rebootMode, onEvent)
+            for ((step, chunkSize) in steps.withIndex()) {
+                try {
+                    executeOtaSequence(current, firmwareData, sha256Hash, chunkSize, onEvent)
+                    return
+                } catch (e: OtaProtocolException) {
+                    val first = firstFailure ?: e.also { firstFailure = it }
+                    if (step == steps.lastIndex || !e.isWorthTryingSmaller()) throw first
+                    log.w(TAG, e) {
+                        "ESP32 OTA: transfer failed with chunk size $chunkSize, trying again with ${steps[step + 1]}"
+                    }
+                    open = false
+                    closeFailedTransport(current)
+                    current =
+                        try {
+                            runTransportConnectRetries(transportFactory, connectionAttempts, rebootMode, onEvent)
+                        } catch (reconnect: CancellationException) {
+                            throw reconnect
+                        } catch (reconnect: Exception) {
+                            log.w(TAG, reconnect) { "ESP32 OTA: no connection for the smaller chunk size" }
+                            throw first
+                        }
+                    open = true
+                }
+            }
         } finally {
-            transport.close()
+            if (open) current.close()
         }
     }
+
+    /** A transport-level failure may be cured by a slower attempt; a refusal or a bad image may not. */
+    private fun OtaProtocolException.isWorthTryingSmaller(): Boolean = this is OtaProtocolException.Timeout ||
+        this is OtaProtocolException.TransferFailed ||
+        this is OtaProtocolException.ConnectionFailed
+
+    /** The chunk sizes to try in turn: over Bluetooth the fast one first, then smaller ones; one size otherwise. */
+    private fun chunkSizeSteps(rebootMode: Int): List<Int> =
+        if (rebootMode == REBOOT_MODE_BLE) BLE_CHUNK_SIZE_STEPS else listOf(WIFI_OTA_CHUNK_SIZE)
 
     /**
      * Sends the OTA request without waiting for its result, so the confirmation wait starts at once. A result that is
@@ -464,7 +534,7 @@ class Esp32OtaUpdateHandler(
         transport: UnifiedOtaProtocol,
         firmwareData: ByteArray,
         sha256Hash: String,
-        rebootMode: Int,
+        chunkSize: Int,
         onEvent: (UpdateEvent) -> Unit,
     ) {
         val fileSize = firmwareData.size.toLong()
@@ -484,13 +554,6 @@ class Esp32OtaUpdateHandler(
         onEvent(UpdateEvent.Streaming(UploadImage.Application, lowSpeed = false))
         // Set before the first write: a chunk can reach the radio even when its acknowledgment is lost.
         writeStarted = true
-        val chunkSize =
-            if (rebootMode == REBOOT_MODE_BLE) {
-                BleOtaTransport.RECOMMENDED_CHUNK_SIZE
-            } else {
-                WIFI_OTA_CHUNK_SIZE
-            }
-
         transport
             .streamFirmware(
                 data = firmwareData,

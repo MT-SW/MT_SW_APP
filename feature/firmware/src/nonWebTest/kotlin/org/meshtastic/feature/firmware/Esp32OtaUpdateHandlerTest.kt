@@ -200,6 +200,36 @@ class Esp32OtaUpdateHandlerTest {
     }
 
     @Test
+    fun `A failed BLE transfer is tried again over a fresh connection with a smaller chunk`() {
+        val events = mutableListOf<String>()
+        val transports =
+            ArrayDeque<FakeOtaTransport>().apply {
+                add(
+                    FakeOtaTransport(
+                        name = "first",
+                        events = events,
+                        streamResult = Result.failure(OtaProtocolException.Timeout("no ACK")),
+                    ),
+                )
+                add(FakeOtaTransport(name = "second", events = events))
+            }
+        runPreflightTest(
+            target = BLE_TARGET,
+            confirmationMessage = BLE_CONFIRMATION,
+            configure = {
+                gattReleaseDelayMs = 0L
+                otaTransportRetryDelayMs = 0L
+                bleTransportFactory = { transports.removeFirst() }
+            },
+        ) {
+            assertTrue(events.contains("chunk:first:512"), "The first try uses the fast chunk size")
+            assertTrue(events.contains("chunk:second:128"), "The next try uses a smaller chunk size")
+            assertTrue(events.indexOf("close:first") < events.indexOf("connect:second"))
+            assertTrue(states.any { it is FirmwareUpdateState.Success }, "The smaller chunk size completes the update")
+        }
+    }
+
+    @Test
     fun `Confirmed WiFi preflight waits for OTA service readiness before connecting`() {
         val events = mutableListOf<String>()
         runPreflightTest(
@@ -498,6 +528,7 @@ private class FakeOtaTransport(
     private val name: String,
     private val events: MutableList<String>,
     private val connectResult: Result<Unit> = Result.success(Unit),
+    private val streamResult: Result<Unit> = Result.success(Unit),
 ) : UnifiedOtaProtocol {
     override suspend fun connect(): Result<Unit> {
         events += "connect:$name"
@@ -519,6 +550,8 @@ private class FakeOtaTransport(
         onProgress: suspend (Float) -> Unit,
     ): Result<Unit> {
         events += "stream:$name"
+        events += "chunk:$name:$chunkSize"
+        if (streamResult.isFailure) return streamResult
         onProgress(1f)
         return Result.success(Unit)
     }
