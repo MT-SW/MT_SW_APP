@@ -42,6 +42,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.d
+import org.meshtastic.sdk.firmwareupdate.i
 import org.meshtastic.sdk.firmwareupdate.link.LinkConnection
 import org.meshtastic.sdk.firmwareupdate.link.LinkFailureKind
 import org.meshtastic.sdk.firmwareupdate.link.LinkPeripheral
@@ -175,6 +176,11 @@ class KableLinkConnection(
             if (!connected) setup.connectionFailed(p, address, reachedServices)
         }
         writeLengthAtConnect = p.queryMaxWriteLength(log)?.coerceAtMost(MAX_ATTRIBUTE_LENGTH)
+        // The packet size of an update follows from this value, so it belongs in the log of every connection.
+        log.i(KABLE_LINK_TAG) {
+            "[$shortAddress] Connected, write length at connect=${writeLengthAtConnect ?: "unknown"} B " +
+                "(autoConnect=$autoConnect)"
+        }
     }
 
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
@@ -189,12 +195,15 @@ class KableLinkConnection(
         }
     } catch (_: TimeoutCancellationException) {
         // Our own timeout expired: treat as a failed attempt so callers can retry.
+        log.w(KABLE_LINK_TAG) { "[${address.redacted()}] connect gave no answer within $timeout" }
         LinkState.Disconnected(DisconnectReasons.TIMEOUT)
     } catch (e: CancellationException) {
         // External cancellation (scope closed) must propagate.
         throw e
     } catch (e: Exception) {
-        log.w(KABLE_LINK_TAG, e) { "[${address.redacted()}] connect failed" }
+        log.w(KABLE_LINK_TAG, e) {
+            "[${address.redacted()}] connect failed: ${e::class.simpleName}: ${e.message}"
+        }
         LinkState.Disconnected(DisconnectReasons.CONNECTION_FAILED)
     }
 
