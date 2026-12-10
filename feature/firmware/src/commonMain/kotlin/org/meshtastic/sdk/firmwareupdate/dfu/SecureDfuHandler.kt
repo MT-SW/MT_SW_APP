@@ -22,6 +22,7 @@ import org.meshtastic.core.repository.DfuReport
 import org.meshtastic.core.repository.DfuTuning
 import org.meshtastic.core.repository.FirmwareDfuPrefs
 import org.meshtastic.core.repository.InMemoryFirmwareDfuPrefs
+import org.meshtastic.feature.firmware.parsePlainBootloaderVersion
 import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.BleScanTimings
 import org.meshtastic.sdk.firmwareupdate.DfuSessionTimings
@@ -376,7 +377,7 @@ data class UploadSessionOptions(
 fun requireBootloaderMatches(identity: BootloaderIdentity, asset: BootloaderTarget) {
     val expectedSoftDevice = asset.softDevice
     if (asset.forced) {
-        log.w { "Bootloader chosen by hand: package for ${asset.bleModel}, the board reports ${identity.model}" }
+        Logger.w { "Bootloader chosen by hand: package for ${asset.bleModel}, the board reports ${identity.model}" }
         // A different SoftDevice still refuses, whenever the board says which one it has.
         if (identity.softDevice == null || identity.softDevice == expectedSoftDevice) return
     }
@@ -947,7 +948,7 @@ class SecureDfuHandler(
             .throwOnFailure()
 
         onEvent(UpdateEvent.Erasing)
-        if (!awaitBootloaderAfterSwap(target)) throw DfuException.TransferFailed("No update mode after the erase")
+        if (!awaitBootloaderAfterSwap(target, run.locator)) throw DfuException.TransferFailed("No update mode after the erase")
         Logger.i { "Erase: the device is back in its update mode" }
 
         val application = job.application
@@ -1149,7 +1150,9 @@ class SecureDfuHandler(
         target: String,
         legacyProfile: LegacyDfuStreamProfile = LegacyDfuStreamProfile.NORMAL,
         image: DfuImage = DfuImage.Application,
-    ): DfuUploadTransport = createTransport(protocol, target, legacyProfile, image, tuning.slowedDown(slowLevel))
+        locator: DfuLocator? = null,
+    ): DfuUploadTransport =
+        createTransport(protocol, target, legacyProfile, image, tuning.slowedDown(slowLevel), locator)
 
     private fun createTransport(
         protocol: DfuProtocolKind,
@@ -1225,7 +1228,7 @@ class SecureDfuHandler(
         onEvent: (UpdateEvent) -> Unit,
         session: UploadSessionOptions = UploadSessionOptions(),
     ): DfuUploadResult {
-        val transport: DfuUploadTransport = createTransport(protocol, target, legacyProfile, pkg.image, run.locator)
+        val transport: DfuUploadTransport = createTransport(protocol, target, legacyProfile, pkg.image, locator = run.locator)
         var completed = false
         var protocolEngaged = false
         var sessionFailure: Throwable? = null

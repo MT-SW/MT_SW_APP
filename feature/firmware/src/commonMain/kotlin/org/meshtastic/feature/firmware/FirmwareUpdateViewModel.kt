@@ -111,10 +111,11 @@ import org.meshtastic.core.resources.firmware_update_unsupported_update_method
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.feature.firmware.backup.DeviceSettingsBackup
-import org.meshtastic.sdk.firmwareupdate.dfu.parseDfuZipEntries
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState
+import org.meshtastic.sdk.LogSink
+import org.meshtastic.sdk.firmwareupdate.dfu.parseDfuZipEntries
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -2300,7 +2301,7 @@ class FirmwareUpdateViewModel(
     /** True when [uri] is a Nordic DFU package: a zip with a `manifest.json` that declares an application image. */
     private suspend fun isNordicDfuPackage(uri: CommonUri, fileName: String): Boolean = safeCatching {
         val entries = fileHandler.extractZipEntries(FirmwareArtifact(uri, fileName))
-        parseDfuZipEntries(entries)
+        parseDfuZipEntries(entries, LogSink.Silent)
         true
     }
         .onFailure { e -> Logger.i { "Firmware update: the chosen zip is not a DFU package (${e::class.simpleName})" } }

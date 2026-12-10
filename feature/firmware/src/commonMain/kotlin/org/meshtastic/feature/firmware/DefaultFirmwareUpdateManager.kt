@@ -167,7 +167,12 @@ class DefaultFirmwareUpdateManager(
         Logger.i { "Update: start, route=Esp32Ota (device picked over Bluetooth, no app connection)" }
         val obtained = imageObtainer.esp32(release, hardware, firmwareUri, updateState)
         obtained.image?.let { image ->
-            esp32OtaUpdateHandler.startStandaloneUpdate(image, address, UpdateStateMapper(updateState)::onEvent)
+            firmwareUpdateStatusRepository.beginOtaUpdate()
+            try {
+                esp32OtaUpdateHandler.startStandaloneUpdate(image, address, UpdateStateMapper(updateState)::onEvent)
+            } finally {
+                firmwareUpdateStatusRepository.endOtaUpdate()
+            }
         }
         return obtained.artifact
     }

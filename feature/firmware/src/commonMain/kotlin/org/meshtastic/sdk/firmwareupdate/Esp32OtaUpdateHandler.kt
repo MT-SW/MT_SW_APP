@@ -22,18 +22,18 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import okio.ByteString
+import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.ble.BleConnectionFactory
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.util.isOtaStatusNotification
-import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
-import okio.ByteString
-import okio.ByteString.Companion.toByteString
 import org.meshtastic.proto.AdminMessage
 import org.meshtastic.proto.ClientNotification
 import org.meshtastic.proto.OTAMode
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
+import kotlin.concurrent.Volatile
 
 private const val TAG = "Esp32OtaUpdateHandler"
 
@@ -200,7 +200,6 @@ class Esp32OtaUpdateHandler(
         // Read before the link is released, to recognise this radio's discovery broadcast later.
         val nodeNum = activeLink.nodeNum
         wifiTarget = wifiIp to nodeNum
-        firmwareUpdateStatusRepository.beginOtaUpdate()
         try {
             withContext(ioDispatcher) {
                 performUpdateFlow(
