@@ -401,7 +401,8 @@ class ScannedQrCodeDialogUiTest {
     }
 
     @Test
-    fun deselecting_the_primary_keeps_the_location_sharing_of_a_channel_that_inherits_its_key() = runComposeUiTest(testConfig) {
+    fun deselecting_the_primary_keeps_the_location_sharing_of_a_channel_that_inherits_its_key() =
+        runComposeUiTest(testConfig) {
         // MT_SW: the position precision is never capped, so "Guest" (no key of its own) keeps the precision it was
         // shared with whichever channel is chosen as the primary.
         val team = channel("Team", 0).newBuilder().also { it.psk = ByteArray(32) { 3 }.toByteString() }.build()
