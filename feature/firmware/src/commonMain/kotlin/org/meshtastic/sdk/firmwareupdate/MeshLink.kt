@@ -46,9 +46,7 @@ public interface MeshLink {
      */
     public suspend fun requestOta(event: AdminMessage.OTAEvent): AdminResult<Unit>
 
-    /**
-     * The update that asked with [requestOta] has ended, however it ended: confirmed, refused, failed or cancelled.
-     */
+    /** The update that asked with [requestOta] has ended, however it ended: confirmed, refused, failed or cancelled. */
     public fun endRequest(): Unit = Unit
 
     /** Drops the mesh connection without reconnecting, freeing the radio's BLE link for the update. */
