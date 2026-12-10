@@ -34,11 +34,11 @@ import org.meshtastic.core.repository.isTcp
 import org.meshtastic.core.resources.Res
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbOptions
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
-import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
-import org.meshtastic.feature.firmware.ota.UpdateEvent
-import org.meshtastic.feature.firmware.ota.dfu.DfuJob
-import org.meshtastic.feature.firmware.ota.dfu.DfuZipPackage
-import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
+import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateHandler
+import org.meshtastic.sdk.firmwareupdate.UpdateEvent
+import org.meshtastic.sdk.firmwareupdate.dfu.DfuJob
+import org.meshtastic.sdk.firmwareupdate.dfu.DfuZipPackage
+import org.meshtastic.sdk.firmwareupdate.dfu.SecureDfuHandler
 
 /** Which update path a connection and device architecture take. */
 internal enum class FirmwareUpdateRoute {

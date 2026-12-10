@@ -23,9 +23,9 @@ import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import org.meshtastic.feature.firmware.ota.dfu.NordicDfuEvent
-import org.meshtastic.feature.firmware.ota.dfu.NordicDfuLibrary
-import org.meshtastic.feature.firmware.ota.dfu.NordicDfuRequest
+import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuEvent
+import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuLibrary
+import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuRequest
 import platform.Foundation.NSNotification
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue

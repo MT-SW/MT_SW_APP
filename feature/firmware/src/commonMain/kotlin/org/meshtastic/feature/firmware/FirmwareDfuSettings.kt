@@ -123,8 +123,8 @@ import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.icon.Speed
 import org.meshtastic.core.ui.icon.Tune
-import org.meshtastic.feature.firmware.ota.dfu.NordicDfuLibrary
-import org.meshtastic.feature.firmware.ota.dfu.UnavailableNordicDfuLibrary
+import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuLibrary
+import org.meshtastic.sdk.firmwareupdate.dfu.UnavailableNordicDfuLibrary
 
 private const val INFO_YELLOW = 0xFFF5C839
 

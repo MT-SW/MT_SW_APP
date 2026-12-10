@@ -21,9 +21,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import org.meshtastic.core.ble.BleLoggingConfig
-import org.meshtastic.feature.firmware.ota.link.FirmwareLink
-import org.meshtastic.feature.firmware.ota.link.LinkConnection
-import org.meshtastic.feature.firmware.ota.link.LinkPeripheral
+import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
+import org.meshtastic.sdk.firmwareupdate.link.LinkConnection
+import org.meshtastic.sdk.firmwareupdate.link.LinkPeripheral
 import org.meshtastic.sdk.LogSink
 import kotlin.time.Duration
 import kotlin.uuid.Uuid

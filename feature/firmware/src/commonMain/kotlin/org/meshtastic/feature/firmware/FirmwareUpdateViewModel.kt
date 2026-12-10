@@ -111,8 +111,7 @@ import org.meshtastic.core.resources.firmware_update_unsupported_update_method
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.feature.firmware.backup.DeviceSettingsBackup
-import org.meshtastic.feature.firmware.ota.dfu.parseDfuZipEntries
-import org.meshtastic.feature.firmware.ota.downloadWithProgress
+import org.meshtastic.sdk.firmwareupdate.dfu.parseDfuZipEntries
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState

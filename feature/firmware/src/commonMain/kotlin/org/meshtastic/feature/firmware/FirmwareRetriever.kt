@@ -29,7 +29,7 @@ import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
 import org.meshtastic.core.network.HttpClientDefaults
-import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
+import org.meshtastic.sdk.firmwareupdate.FirmwareHashUtil
 
 private val KNOWN_ARCHS = setOf("esp32-s3", "esp32-c3", "esp32-c6", "nrf52840", "rp2040", "stm32", "esp32")
 

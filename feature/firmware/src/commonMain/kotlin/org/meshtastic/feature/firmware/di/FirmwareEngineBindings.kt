@@ -29,14 +29,14 @@ import org.meshtastic.core.common.util.ioDispatcher
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.FirmwareDfuPrefs
 import org.meshtastic.feature.firmware.link.createKableFirmwareLink
-import org.meshtastic.feature.firmware.ota.DefaultEsp32OtaUpdateEnvironment
-import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateEnvironment
-import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
-import org.meshtastic.feature.firmware.ota.MeshLink
-import org.meshtastic.feature.firmware.ota.dfu.NordicDfuLibrary
-import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
-import org.meshtastic.feature.firmware.ota.dfu.UnavailableNordicDfuLibrary
-import org.meshtastic.feature.firmware.ota.link.FirmwareLink
+import org.meshtastic.sdk.firmwareupdate.DefaultEsp32OtaUpdateEnvironment
+import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateEnvironment
+import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateHandler
+import org.meshtastic.sdk.firmwareupdate.MeshLink
+import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuLibrary
+import org.meshtastic.sdk.firmwareupdate.dfu.SecureDfuHandler
+import org.meshtastic.sdk.firmwareupdate.dfu.UnavailableNordicDfuLibrary
+import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
 import org.meshtastic.sdk.LogLevel
 import org.meshtastic.sdk.LogSink
 

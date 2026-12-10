@@ -32,9 +32,9 @@ import no.nordicsemi.android.dfu.DfuBaseService
 import no.nordicsemi.android.dfu.DfuProgressListenerAdapter
 import no.nordicsemi.android.dfu.DfuServiceInitiator
 import no.nordicsemi.android.dfu.DfuServiceListenerHelper
-import org.meshtastic.feature.firmware.ota.dfu.NordicDfuEvent
-import org.meshtastic.feature.firmware.ota.dfu.NordicDfuLibrary
-import org.meshtastic.feature.firmware.ota.dfu.NordicDfuRequest
+import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuEvent
+import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuLibrary
+import org.meshtastic.sdk.firmwareupdate.dfu.NordicDfuRequest
 
 private const val BYTES_PER_MILLI_TO_SECOND = 1000
 

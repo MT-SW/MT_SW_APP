@@ -49,11 +49,10 @@ import org.meshtastic.core.resources.firmware_update_uploading_after_erase
 import org.meshtastic.core.resources.firmware_update_uploading_eraser
 import org.meshtastic.core.resources.firmware_update_validating
 import org.meshtastic.core.resources.firmware_update_waiting_reboot
-import org.meshtastic.feature.firmware.ota.ThroughputTracker
-import org.meshtastic.feature.firmware.ota.UpdateEvent
-import org.meshtastic.feature.firmware.ota.UpdateFailure
-import org.meshtastic.feature.firmware.ota.UploadImage
-import org.meshtastic.feature.firmware.ota.toFailedEvent
+import org.meshtastic.sdk.firmwareupdate.UpdateEvent
+import org.meshtastic.sdk.firmwareupdate.UpdateFailure
+import org.meshtastic.sdk.firmwareupdate.UploadImage
+import org.meshtastic.sdk.firmwareupdate.toFailedEvent
 
 /**
  * Turns one update run's [UpdateEvent]s into the screen's [FirmwareUpdateState]s. It holds the run's upload text, slow

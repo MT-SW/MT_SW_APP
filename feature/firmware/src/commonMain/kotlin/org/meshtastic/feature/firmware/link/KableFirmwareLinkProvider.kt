@@ -18,7 +18,7 @@ package org.meshtastic.feature.firmware.link
 
 import kotlinx.coroutines.CoroutineDispatcher
 import org.meshtastic.core.ble.BleLoggingConfig
-import org.meshtastic.feature.firmware.ota.link.FirmwareLink
+import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
 import org.meshtastic.sdk.LogSink
 
 /**

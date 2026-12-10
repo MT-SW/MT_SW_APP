@@ -23,12 +23,12 @@ import kotlinx.coroutines.CoroutineDispatcher
 import org.meshtastic.core.ble.BleLoggingConfig
 import org.meshtastic.core.ble.BleScanStartFailureReason
 import org.meshtastic.core.ble.KableAppSetup
-import org.meshtastic.feature.firmware.ota.link.FirmwareLink
-import org.meshtastic.feature.firmware.ota.link.kable.KableFirmwareLink
-import org.meshtastic.feature.firmware.ota.link.kable.KableLinkSetup
-import org.meshtastic.feature.firmware.ota.link.kable.ScanStartReason
+import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
+import org.meshtastic.sdk.firmwareupdate.link.kable.KableFirmwareLink
+import org.meshtastic.sdk.firmwareupdate.link.kable.KableLinkSetup
+import org.meshtastic.sdk.firmwareupdate.link.kable.ScanStartReason
 import org.meshtastic.sdk.LogSink
-import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 
 internal actual fun createKableFirmwareLink(
     bleLogging: BleLoggingConfig,
@@ -56,8 +56,8 @@ internal class AppKableLinkSetup(private val app: KableAppSetup) : KableLinkSetu
 
     override fun connectionClosed(peripheral: Peripheral) = app.connectionClosed(peripheral)
 
-    override fun scanStartCause(reason: ScanStartReason, cause: Throwable, retryAfter: Duration?): Throwable =
-        app.scanStartFailure(reason.toBleReason(), cause, retryAfter)
+    override fun scanStartCause(reason: ScanStartReason, cause: Throwable, retryAfterMillis: Long?): Throwable =
+        app.scanStartFailure(reason.toBleReason(), cause, retryAfterMillis?.milliseconds)
 
     override fun bluetoothUnsupported(error: IllegalStateException): Throwable? = app.bluetoothUnsupported(error)
 }

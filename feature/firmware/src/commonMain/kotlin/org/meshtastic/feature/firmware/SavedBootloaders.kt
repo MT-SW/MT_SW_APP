@@ -23,7 +23,7 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.MaintenanceUf2Manifest
 import org.meshtastic.core.model.SoftDeviceVariant
-import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
+import org.meshtastic.sdk.firmwareupdate.FirmwareHashUtil
 
 /** How many models can have a bootloader saved for use without internet. */
 internal const val MAX_SAVED_BOOTLOADERS = 5

@@ -40,7 +40,7 @@ import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.repository.selectedDevice
 import org.meshtastic.feature.firmware.FirmwareFileHandler
 import org.meshtastic.feature.firmware.FirmwareUsbManager
-import org.meshtastic.feature.firmware.ota.MeshLink
+import org.meshtastic.sdk.firmwareupdate.MeshLink
 import kotlin.time.Clock
 
 private const val PORT_RELEASE_MS = 1_500L

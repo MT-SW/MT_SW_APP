@@ -45,11 +45,11 @@ import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.FakeUiPrefs
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
-import org.meshtastic.feature.firmware.ota.DefaultEsp32OtaUpdateEnvironment
-import org.meshtastic.feature.firmware.ota.Esp32OtaUpdateHandler
-import org.meshtastic.feature.firmware.ota.MeshLink
-import org.meshtastic.feature.firmware.ota.dfu.SecureDfuHandler
-import org.meshtastic.feature.firmware.ota.link.FakeFirmwareLink
+import org.meshtastic.sdk.firmwareupdate.DefaultEsp32OtaUpdateEnvironment
+import org.meshtastic.sdk.firmwareupdate.Esp32OtaUpdateHandler
+import org.meshtastic.sdk.firmwareupdate.MeshLink
+import org.meshtastic.sdk.firmwareupdate.dfu.SecureDfuHandler
+import org.meshtastic.sdk.firmwareupdate.link.FakeFirmwareLink
 import org.meshtastic.sdk.LogSink
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -122,11 +122,12 @@ class DefaultFirmwareUpdateManagerTest {
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = esp32OtaHandler,
             esp32UsbUpdateHandler =
-            Esp32UsbUpdateHandler(
+                Esp32UsbUpdateHandler(
                 NoEsp32Usb(),
                 RadioMeshLink(
                     radioController,
                     nodeRepository,
+                    firmwareUpdateStatusRepository,
                     FakeRadioPrefs(),
                     mock<RadioBackgroundMonitor>(MockMode.autofill),
                 ),
@@ -389,7 +390,7 @@ class DefaultFirmwareUpdateManagerTest {
     ): DefaultFirmwareUpdateManager {
         val link =
             object : MeshLink by RadioMeshLink(radioController, nodeRepository, status, FakeRadioPrefs(), mock<RadioBackgroundMonitor>(MockMode.autofill)) {
-                override suspend fun <T> withOtaPreflight(block: suspend () -> T): T {
+                override suspend fun prepare() {
                     atPreflight()
                     error("preflight stopped")
                 }
@@ -410,6 +411,13 @@ class DefaultFirmwareUpdateManagerTest {
             secureDfuHandler = secureDfuHandler,
             usbUpdateHandler = usbUpdateHandler,
             esp32OtaUpdateHandler = handler,
+            esp32UsbUpdateHandler =
+                Esp32UsbUpdateHandler(
+                NoEsp32Usb(),
+                link,
+                fileHandler,
+                FakeUiPrefs(),
+            ),
             imageObtainer = FirmwareImageObtainer(firmwareRetriever, fileHandler, LogSink.Silent),
             radioOperationLock = RadioOperationLock(),
             firmwareUpdateStatusRepository = status,

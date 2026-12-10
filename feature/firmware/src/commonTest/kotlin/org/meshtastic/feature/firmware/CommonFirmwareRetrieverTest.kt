@@ -22,7 +22,7 @@ import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
-import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
+import org.meshtastic.sdk.firmwareupdate.FirmwareHashUtil
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

@@ -41,10 +41,10 @@ import org.meshtastic.core.resources.firmware_esp_usb_unknown_file
 import org.meshtastic.feature.firmware.FirmwareFileHandler
 import org.meshtastic.feature.firmware.FirmwareUpdateState
 import org.meshtastic.feature.firmware.FirmwareUsbManager
-import org.meshtastic.feature.firmware.ota.FirmwareHashUtil
-import org.meshtastic.feature.firmware.ota.MeshLink
-import org.meshtastic.feature.firmware.ota.UpdateEvent
-import org.meshtastic.feature.firmware.ota.UploadImage
+import org.meshtastic.sdk.firmwareupdate.FirmwareHashUtil
+import org.meshtastic.sdk.firmwareupdate.MeshLink
+import org.meshtastic.sdk.firmwareupdate.UpdateEvent
+import org.meshtastic.sdk.firmwareupdate.UploadImage
 import kotlin.time.Clock
 
 /** Start of the first application partition in the standard ESP32 layouts. */

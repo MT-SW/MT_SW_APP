@@ -16,9 +16,9 @@
  */
 package org.meshtastic.feature.firmware
 
-import org.meshtastic.feature.firmware.ota.dfu.BootloaderIdentity
-import org.meshtastic.feature.firmware.ota.dfu.DfuException
-import org.meshtastic.feature.firmware.ota.toFailedEvent
+import org.meshtastic.sdk.firmwareupdate.dfu.BootloaderIdentity
+import org.meshtastic.sdk.firmwareupdate.dfu.DfuException
+import org.meshtastic.sdk.firmwareupdate.toFailedEvent
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
