@@ -91,6 +91,26 @@ internal class BleScanSupportTest {
         assertEquals(updateModeAddresses(path), updateModeAddresses("""{"object_path":"$path"}"""))
     }
 
+    // ── isBootloaderOf: one rule per kind of platform ───────────────────────
+
+    @Test
+    fun `with a MAC target the bootloader is at MAC plus one, or at the same MAC with a DFU name`() {
+        val target = "34:B7:DA:62:18:C5"
+
+        assertTrue(FakeLinkPeripheral("34:B7:DA:62:18:C6", "Nrf52").isBootloaderOf(target))
+        assertTrue(FakeLinkPeripheral("34:B7:DA:62:18:C5", "AdaDFU").isBootloaderOf(target))
+        assertFalse(FakeLinkPeripheral("34:B7:DA:62:18:C5", "Meshtastic_18c5").isBootloaderOf(target))
+        assertFalse(FakeLinkPeripheral("34:B7:DA:62:18:C9", "AdaDFU").isBootloaderOf(target))
+    }
+
+    @Test
+    fun `with a platform identifier target every device the update scan found counts, whatever its name`() {
+        val target = "5B1D3C9E-0000-4A11-9F00-112233445566"
+
+        assertTrue(FakeLinkPeripheral("5B1D3C9E-0000-4A11-9F00-112233445567", "cached name").isBootloaderOf(target))
+        assertTrue(FakeLinkPeripheral("5B1D3C9E-0000-4A11-9F00-112233445568", null).isBootloaderOf(target))
+    }
+
     // ── scanForBleDevice ────────────────────────────────────────────────────
 
     private val testServiceUuid = Uuid.parse("00001801-0000-1000-8000-00805f9b34fb")

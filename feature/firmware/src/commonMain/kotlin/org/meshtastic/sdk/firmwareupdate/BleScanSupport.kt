@@ -67,14 +67,31 @@ fun LinkPeripheral.isAtAny(addresses: Set<String>): Boolean = normalizeAddress(a
  */
 fun LinkPeripheral.isBootloaderOf(target: String): Boolean {
     val own = normalizeAddress(target)
+    return if (isColonMac(own)) isBootloaderOfMacTarget(own) else isBootloaderOfPlatformIdTarget()
+}
+
+/**
+ * Android, desktop: the radio's MAC is known, so the bootloader is the device at MAC+1, or at the same MAC when it took
+ * the bond and its name ends in `DFU`.
+ */
+private fun LinkPeripheral.isBootloaderOfMacTarget(own: String): Boolean {
     val seen = normalizeAddress(address)
-    return if (isColonMac(own)) {
-        seen == calculateMacPlusOne(own) || (seen == own && hasDfuName())
-    } else {
-        // A platform that identifies peripherals by a per-host id (CoreBluetooth) gives the bootloader a new id, and
-        // its name may be cached or custom. The scan is already limited to the update service, so every result counts.
-        true
-    }
+    return seen == calculateMacPlusOne(own) || (seen == own && hasDfuName())
+}
+
+/**
+ * iPhone/iPad: a platform that identifies peripherals by a per-host id (CoreBluetooth) gives the bootloader a new id,
+ * and its name may be cached or custom, so nothing tells it from another device in update mode. The scan is already
+ * limited to the update service, so every result counts; with several in reach, the ranking by signal strength in
+ * [scanForCandidates] decides, and the log lists them all.
+ */
+@Suppress("FunctionOnlyReturningConstant") // Kept as its own rule so the two platforms' rules read side by side.
+private fun LinkPeripheral.isBootloaderOfPlatformIdTarget(): Boolean = true
+
+/** One scan result for the log: a shortened address and signal strength only, no name. */
+private fun LinkPeripheral.describeForLog(bootloaderShaped: Boolean): String {
+    val signal = rssi.takeIf { it != Int.MIN_VALUE }?.toString() ?: "?"
+    return "${address.redacted()} rssi=$signal${if (bootloaderShaped) " (bootloader-shaped)" else ""}"
 }
 
 private fun LinkPeripheral.hasDfuName(): Boolean = name?.endsWith("DFU", ignoreCase = true) == true
@@ -134,7 +151,10 @@ suspend fun scanForCandidates(
             }
         }
         if (hits.isNotEmpty()) {
-            log.i(TAG) { "$tag: ${hits.size} candidate(s), ${hits.count(preferred)} bootloader-shaped" }
+            log.i(TAG) {
+                "$tag: ${hits.size} candidate(s), ${hits.count(preferred)} bootloader-shaped: " +
+                    hits.joinToString { it.describeForLog(preferred(it)) }
+            }
             return hits.sortedWith(
                 compareByDescending<LinkPeripheral> { preferred(it) }.thenByDescending { it.rssi != Int.MIN_VALUE },
             )
