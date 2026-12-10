@@ -38,6 +38,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 ##### Ulepszenia
 
 * **Zmiany z oryginału (10 grudnia 2026).** Adres Bluetooth na liście urządzeń i przy łączeniu pokazywany jest jako zwykły adres MAC (wszystkie wersje). Po aktualizacji oprogramowania aplikacja czeka do 2 minut na powrót urządzenia, zamiast 1 minuty (wszystkie wersje). Elecrow ThinkNode M8 oznaczony jako obsługiwany. Aktualizacja przez bibliotekę Nordic (Android) w wersji 2.12.1.
+* **Silnik aktualizacji firmware (wszystkie wersje, 10 grudnia 2026).** Uporządkowany tak jak w module aktualizacji Meshtastic SDK 0.8.0 (nowe wersje oryginału), z zachowaniem naszych funkcji. Na iPhonie/iPadzie urządzenie nRF52 w trybie aktualizacji jest rozpoznawane po nazwie kończącej się na „DFU”. Niesprawdzone na urządzeniu.
 * **Dane z oryginału (9 grudnia 2026, po południu).** Nowe rosyjskie tłumaczenia, wtyczka Develocity 4.6.2 i Vercel 68.9.0 (tylko budowanie).
 * **Biblioteki z oryginału (9 grudnia 2026).** Biblioteka logów Kermit 2.2.1 (wszystkie wersje) i nowe profile przyspieszające start (Android).
 * **Dane i biblioteki z oryginału (wszystkie wersje, 8 grudnia 2026).** Linki do producentów dla T-Echo-Card i T-Impulse Plus, biblioteka zdjęć Coil 3.7.0, nowe profile przyspieszające start (Android) i rosyjskie tłumaczenia.
@@ -1124,6 +1125,7 @@ The main things of every version, split by kind of change (the "What's new in th
 ##### Improvements
 
 * **Changes from the original (10 December 2026).** The Bluetooth address in the device list and while connecting is shown as a plain MAC address (all versions). After a firmware update the app waits up to 2 minutes for the device to come back, instead of 1 minute (all versions). Elecrow ThinkNode M8 is marked as supported. Updates through the Nordic library (Android) use version 2.12.1.
+* **Firmware update engine (all versions, 10 December 2026).** Reorganised like the firmware-update module of Meshtastic SDK 0.8.0 (used by newer versions of the original), keeping our features. On iPhone/iPad an nRF52 device in update mode is recognised by a name ending in "DFU". Not tried on a device.
 * **Data from the original (9 December 2026, afternoon).** New Russian translations, the Develocity 4.6.2 plugin and Vercel 68.9.0 (build only).
 * **Libraries from the original (9 December 2026).** The Kermit 2.2.1 logging library (all versions) and new startup profiles (Android).
 * **Data and libraries from the original (all versions, 8 December 2026).** Vendor links for T-Echo-Card and T-Impulse Plus, the Coil 3.7.0 image library, new startup profiles (Android) and Russian translations.
