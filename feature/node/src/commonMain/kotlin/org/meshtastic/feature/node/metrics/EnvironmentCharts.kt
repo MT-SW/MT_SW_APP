@@ -21,10 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.patrykandpatrick.vico.compose.cartesian.VicoScrollState
@@ -204,6 +201,8 @@ fun EnvironmentMetricsChart(
     vicoScrollState: VicoScrollState,
     selectedX: Double?,
     onPointSelected: (Double) -> Unit,
+    seriesChoices: Map<String, Boolean> = emptyMap(),
+    onSeriesChoice: (Environment, Boolean) -> Unit = { _, _ -> },
 ) {
     Column(modifier = modifier) {
         if (telemetries.isEmpty()) {
@@ -219,8 +218,12 @@ fun EnvironmentMetricsChart(
                 graphData.shouldPlot[(it.metricKey as? Environment)?.ordinal ?: 0]
             }
 
-        // Track hidden metrics by key (not index) so toggling survives changes in allLegendData ordering.
-        var hiddenMetrics by remember { mutableStateOf(emptySet<Environment>()) }
+        // Every series shows unless the user hid it; tracked by key, not index, so a choice survives legend changes.
+        val legendMetrics = allLegendData.mapNotNull { it.metricKey as? Environment }
+        val hiddenMetrics =
+            remember(legendMetrics, seriesChoices) {
+                legendMetrics.toSet() - shownSeries(legendMetrics, legendMetrics.toSet(), seriesChoices) { it.name }
+            }
         val hiddenIndices =
             remember(hiddenMetrics, allLegendData) {
                 allLegendData.indices.filter { (allLegendData[it].metricKey as? Environment) in hiddenMetrics }.toSet()
@@ -396,7 +399,7 @@ fun EnvironmentMetricsChart(
             hiddenSet = hiddenIndices,
             onToggle = { index ->
                 val metric = allLegendData.getOrNull(index)?.metricKey as? Environment ?: return@Legend
-                hiddenMetrics = if (metric in hiddenMetrics) hiddenMetrics - metric else hiddenMetrics + metric
+                onSeriesChoice(metric, metric in hiddenMetrics)
             },
         )
     }

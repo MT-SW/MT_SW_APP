@@ -5230,7 +5230,11 @@
     <string name="firmware_saved_firmware">Zapisane oprogramowanie</string>
     <string name="firmware_saved_firmware_add">Dodaj oprogramowanie (%1$d/%2$d)</string>
     <string name="firmware_saved_firmware_info">Można zapisać do 5 oryginalnych wydań do użycia bez internetu: przy internecie wybierz model i wersję. Zapisują się pliki na kabel i na Bluetooth. Na ekranie aktualizacji tego modelu zapisane wersje pojawiają się do wyboru. Własne oprogramowanie wskazujesz jako plik.</string>
+    <string name="voc">VOC</string>
+    <string name="voc_elevated">Podwyższony</string>
+    <string name="voc_high">Wysoki</string>
     <string name="voc_index">Indeks VOC</string>
+    <string name="voc_normal">Normalny</string>
     <string name="nox_index">Indeks NOx</string>
     <string name="firmware_nrf_tools_ble_steps">Aplikacja zrobi to przez Bluetooth: wyśle mały program czyszczący, urządzenie usunie dane i wróci do trybu aktualizacji, a potem zostanie wysłane oprogramowanie. Trzymaj telefon blisko i niczego nie wyłączaj.</string>
     <string name="firmware_nrf_tools_erased_only">Wyczyszczono. Urządzenie nie ma teraz oprogramowania i czeka w trybie aktualizacji: wgraj oprogramowanie.</string>
@@ -5246,4 +5250,7 @@
     <string name="firmware_hardware_kind_hint">Wybierz rodzaj sprzętu, żeby przejść dalej.</string>
     <string name="firmware_hardware_diy">Nie ma na liście (DIY lub inny)</string>
     <string name="firmware_hardware_kind_own_file_only">Ta płytka jest nieznana, więc nie ma dla niej nic do pobrania. Wybierz plik lokalny.</string>
+    <string name="air_quality_index_aqi">Indeks jakości powietrza (AQI)</string>
+    <string name="widget_telemetry_raw_readings">Surowe odczyty</string>
+    <string name="widget_telemetry_raw_readings_hint">Pokazuj też PM i rezystancję gazu, gdy widać wyliczone z nich AQI lub IAQ.</string>
 </resources>

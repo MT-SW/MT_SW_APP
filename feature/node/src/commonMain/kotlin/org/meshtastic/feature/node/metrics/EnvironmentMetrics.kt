@@ -119,6 +119,9 @@ fun EnvironmentMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Un
     val filteredTelemetries = remember(rawTelemetries, invertCurrent) { rawTelemetries.withCurrentSign(invertCurrent) }
     val timeFrame by viewModel.timeFrame.collectAsStateWithLifecycle()
     val availableTimeFrames by viewModel.availableTimeFrames.collectAsStateWithLifecycle()
+    val seriesChoices by
+        remember(viewModel) { viewModel.chartSeriesChoices(MetricsChart.Environment) }
+            .collectAsStateWithLifecycle(emptyMap())
 
     val exportLauncher = rememberSaveFileLauncher { uri ->
         viewModel.saveEnvironmentMetricsCSV(uri, filteredTelemetries)
@@ -184,6 +187,10 @@ fun EnvironmentMetricsScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Un
                     vicoScrollState = vicoScrollState,
                     selectedX = selectedX,
                     onPointSelected = onPointSelected,
+                    seriesChoices = seriesChoices,
+                    onSeriesChoice = { metric, shown ->
+                        viewModel.setChartSeriesChoice(MetricsChart.Environment, metric.name, shown)
+                    },
                 )
             }
         },

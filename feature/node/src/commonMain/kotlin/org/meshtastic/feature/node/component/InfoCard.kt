@@ -59,6 +59,9 @@ fun InfoCard(
     iconRes: DrawableResource? = null,
     rotateIcon: Float = 0f,
     valueColor: Color = MaterialTheme.colorScheme.onSurface,
+    onClickLabel: String? = null,
+    onClick: () -> Unit = {},
+    footer: (@Composable () -> Unit)? = null,
 ) {
     val clipboard: Clipboard = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
@@ -74,7 +77,8 @@ fun InfoCard(
             .combinedClickable(
                 onLongClick = { coroutineScope.launch { clipboard.setClipEntry(createClipEntry(value, text)) } },
                 onLongClickLabel = copyLabel,
-                onClick = {},
+                onClickLabel = onClickLabel,
+                onClick = onClick,
             )
             .semantics(mergeDescendants = true) { contentDescription = contentDescriptionText },
         shape = shape,
@@ -105,6 +109,7 @@ fun InfoCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(value, style = MaterialTheme.typography.labelLarge, color = valueColor)
+                footer?.invoke()
             }
         }
     }

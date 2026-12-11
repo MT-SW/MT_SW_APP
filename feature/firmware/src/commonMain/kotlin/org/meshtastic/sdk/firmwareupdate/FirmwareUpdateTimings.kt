@@ -68,6 +68,8 @@ class DfuTransportTimings(
      * Bound on one GATT write. A platform stack can leave a write suspended forever, which no link-state event ends.
      */
     val writeTimeout: Duration = 5.seconds,
+    /** Wait between clearing the service cache of a bootloader at the radio's own address and connecting again. */
+    val cacheRefreshReconnectDelay: Duration = 1.seconds,
 )
 
 class SecureDfuTimings(

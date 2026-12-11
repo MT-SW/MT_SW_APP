@@ -16,6 +16,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Jakość powietrza: kolorowe paski VOC i AQI, zapamiętany wybór linii wykresów (wszystkie wersje, 11 grudnia 2026).** Z oryginału: kafelki AQI i VOC mają pasek ze skalą, wskaźniki są na początku listy, a ukryte lub włączone linie wykresów otoczenia i powietrza zostają po ponownym otwarciu. Dodatkowo meshtastic-sdk 0.9.0 i poprawka aktualizacji nRF52: gdy bootloader ma ten sam adres Bluetooth co urządzenie, Android czyści pamięć usług i łączy ponownie.
 - **Samoczynne zwalnianie przy aktualizacji firmware (wszystkie wersje).** Szybkie ustawienie zostaje zawsze pierwsze; wolniejsze kroki włączają się dopiero po nieudanej próbie. nRF52 ma teraz trzy stopnie zwalniania (potwierdzenie co 8, co 4, co 2 paczki, małe paczki), a ESP32 przez Bluetooth po nieudanym wgrywaniu łączy się od nowa i próbuje z mniejszymi paczkami (512, 128, 20 B). Każdy krok trafia do logu. Niesprawdzone jeszcze na urządzeniu.
 - Aktualizacja firmware: dokładniejsze logi łączenia i wyboru urządzenia w trybie aktualizacji (wszystkie wersje).
 - **Dane z oryginału (9 grudnia 2026, po południu).** Nowe rosyjskie tłumaczenia, wtyczka Develocity 4.6.2 i Vercel 68.9.0 (tylko budowanie).
