@@ -122,7 +122,7 @@
     <string name="config_device_tripleClickAsAdHocPing_summary">Envía la posición al canal primario cuando el botón de usuario se presiona tres veces.</string>
     <string name="config_device_tzdef_summary">Zona horaria para fechas en la pantalla del dispositivo y registro.</string>
     <string name="config_device_use_phone_tz">Utilizar zona horaria del teléfono</string>
-    <string name="config_lora_modem_preset_summary">Configuraciones de modem disponibles, por defecto es Long Fast.</string>
+    <string name="config_lora_modem_preset_summary">Presets de modem disponibles. El preset predeterminado para MT_SW_FIRMWARE es Narrow Fast.</string>
     <string name="config_lora_region_summary">La región donde utilizará su radio.</string>
     <string name="config_network_udp_enabled_summary">Habilitar paquetes de difusión vía UDP en la red local.</string>
     <string name="config_security_private_key">Utilizado para crear una clave compartida con un dispositivo remoto.</string>
@@ -180,14 +180,14 @@
     <string name="desc_node_filter_clear">quitar filtro de nodo</string>
     <string name="description">Descripción</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="details">Detalles</string>
     <string name="detection_sensor">Sensor de Presencia</string>
     <string name="detection_sensor_config">Configuración del sensor detector</string>
     <!-- DEVICE -->
     <string name="device">Dispositivo</string>
     <string name="device_configuration">Configuración del dispositivo</string>
-    <string name="device_db_cache_limit">Límite de caché DB del dispositivo</string>
+    <string name="device_db_cache_limit">Cuántas bases de datos de dispositivos conservar</string>
     <string name="device_gps">Dispositivo GPS</string>
     <string name="device_metrics_log">Métricas de Dispositivo</string>
     <string name="device_sleeping">Dispositivo en reposo</string>
@@ -209,7 +209,7 @@
     <string name="distance_filters">Filtros de distancia</string>
     <string name="distance_filters_description">Filtra la lista de nodos y el mapa de mallas basándose en la proximidad a tu teléfono.</string>
     <string name="distance_measurements">Mediciones de Distancia</string>
-    <string name="distance_measurements_description">Muestra la distancia entre tu teléfono y otros nodos Meshtastic posicionados.</string>
+    <string name="distance_measurements_description">Muestra la distancia entre su teléfono y otros nodos compatibles con mt que tengan posición.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Borrar búsqueda</string>
     <string name="doc_title_connections">Conexiones</string>
@@ -243,7 +243,7 @@
     <string name="external_notification_config">Configuración de las notificaciones externas</string>
     <string name="factory_reset">Restablecer los valores de fábrica</string>
     <string name="fair">Aceptable</string>
-    <string name="fallback_node_name">(No se ha podido obtener el nombre) Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">Favorito</string>
     <string name="favorite_add">¿Añadir '%1$s' como un nodo favorito?</string>
     <string name="favorite_remove">¿Eliminar '%1$s' como un nodo favorito?</string>
@@ -253,7 +253,7 @@
     <string name="firmware">Software</string>
     <string name="firmware_edition">Edición de firmware</string>
     <string name="firmware_gate_title">Es necesario actualizar el firmware</string>
-    <string name="firmware_old">El firmware de radio es demasiado viejo para comunicar con esta aplicación. Para obtener más información sobre esto consulte <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">nuestra guía de instalación de Firmware</a>.</string>
+    <string name="firmware_old">El firmware del dispositivo es demasiado antiguo para comunicarse con esta aplicación. Para más información, consulte &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;nuestra guía de instalación del firmware&lt;/a&gt;.</string>
     <string name="firmware_too_old">El software es demasiado antiguo, por favor actualícelo.</string>
     <string name="firmware_update_checking">Buscando actualizaciones...</string>
     <string name="firmware_update_details">Detalles</string>
@@ -329,7 +329,7 @@ Rango de Valores 0 - 500.</string>
     <string name="learn_more">Saber más</string>
     <string name="legacy_admin_channel">Canal de administración antiguo</string>
     <!-- LICENSED -->
-    <string name="licensed_amateur_radio_text">Activando esta opción se desactiva la encriptación y deja de ser compatible con la red de Meshtastic normal.</string>
+    <string name="licensed_amateur_radio_text">Activar esta opción desactiva el cifrado y no es compatible con la malla predeterminada.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Directo</string>
     <!-- LOAD -->
@@ -407,9 +407,9 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="mesh_beacon_target_frequency_slot">Canal de Frecuencia</string>
     <string name="mesh_map_location_description">Habilita el punto de posición azul para tu teléfono en el mapa de la malla.</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notificaciones de alerta</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">Notificaciones de mensaje de difusión</string>
     <string name="meshtastic_low_battery_notifications">Notificaciones de batería baja</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Notificaciones de batería baja (nodos favoritos)</string>
@@ -437,7 +437,7 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="mqtt_status_disconnected">Desconectado</string>
     <string name="mqtt_topic_finder_level_region">Región</string>
     <string name="must_set_region">¡Debe establecer una región!</string>
-    <string name="must_update">Debe actualizar esta aplicación en la tienda de aplicaciones (o en Github). Es demasiado vieja para comunicarse con este firmware de radio. Por favor, lea nuestra <a href="https://meshtastic.org/docs/software/android/installation">documentación</a> sobre este tema.</string>
+    <string name="must_update">Debe actualizar esta aplicación en la tienda de aplicaciones (o en GitHub). Es demasiado antigua para comunicarse con el firmware de este dispositivo. Consulte nuestra &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;documentación&lt;/a&gt; sobre este tema.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 semana</string>
     <string name="mute_8_hours">8 horas</string>
@@ -464,7 +464,7 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <!-- NODE -->
     <string name="node_count_template">(%1$d en línea / %2$d mostrado / %3$d total)</string>
     <string name="node_filter_exclude_infrastructure">Excluir infraestructura</string>
-    <string name="node_filter_ignored">Estás viendo nodos ignorados, Prensa para volver a la lista de nodos.</string>
+    <string name="node_filter_ignored">Está viendo los nodos ignorados,\nPulse para volver a la lista de nodos.</string>
     <string name="node_filter_include_unknown">Incluir desconocidos</string>
     <string name="node_filter_only_direct">Mostrar sólo nodos directos</string>
     <string name="node_filter_only_online">Ocultar nodos desconectados</string>
@@ -498,7 +498,7 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="not_connected">No está conectado</string>
     <string name="notes">Notas</string>
     <!-- NOTIFICATION -->
-    <string name="notification_permissions_description">Meshtastic utiliza las notificaciones para mantenerte actualizado sobre nuevos mensajes y otros eventos importantes. Puedes actualizar tus permisos de notificación en cualquier momento desde la configuración.</string>
+    <string name="notification_permissions_description">MT_SW_APP usa las notificaciones para mantenerle informado de nuevos mensajes y otros eventos importantes. Puede actualizar los permisos de notificaciones en cualquier momento desde los ajustes.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_newly_discovered_nodes">Notificaciones para nodos recién descubiertos.</string>
     <string name="notifications_on_alert_bell_receipt">Notificaciones al recibir una alerta/campana</string>
@@ -523,10 +523,10 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="paxcounter_config">Configuración del Contador de Paquetes</string>
     <string name="periodic_position_broadcast">Transmisión periódica de posición</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">Meshtastic necesita activar los permisos "Dispositivos cercanos" para encontrar y conectarse a dispositivos mediante Bluetooth. Puede desactivar cuando no esté en uso.</string>
+    <string name="permission_missing_31">MT_SW_APP necesita tener activado el permiso «Dispositivos cercanos» para encontrar y conectarse a dispositivos por Bluetooth. Puede desactivarlo cuando no lo use.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Ubicación del teléfono</string>
-    <string name="phone_location_description">Meshtastic utiliza la ubicación de tu teléfono para habilitar varias características. Puedes actualizar los permisos de ubicación en cualquier momento desde la configuración.</string>
+    <string name="phone_location_description">MT_SW_APP usa la ubicación de su teléfono para activar varias funciones. Puede actualizar los permisos de ubicación en cualquier momento desde los ajustes.</string>
     <string name="pin_selected">Pin</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d hora</item>
@@ -650,12 +650,12 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="security">Seguridad</string>
     <string name="security_icon_description">Estado de seguridad</string>
     <string name="security_icon_help_dismiss">Descartar</string>
-    <string name="security_icon_help_green_lock">Un candado verde significa que el canal está cifrado de forma segura con una clave AES de 128 o 256 bits.</string>
-    <string name="security_icon_help_red_open_lock">Un candado rojo abierto significa que el canal no está cifrado de forma segura, se usa para datos de ubicación precisos y no usa ninguna clave o una clave conocida de 1 byte.</string>
+    <string name="security_icon_help_green_lock">Un candado dorado indica que el canal está cifrado de forma segura con una clave AES de 128 o 256 bits.</string>
+    <string name="security_icon_help_red_open_lock">Un candado morado abierto indica que el canal no está cifrado de forma segura, se usa para datos de ubicación precisos y no utiliza ninguna clave o usa una clave conocida de 1 byte.</string>
     <string name="security_icon_help_show_less">Mostrar estado actual</string>
     <string name="security_icon_help_title">Seguridad del canal</string>
-    <string name="security_icon_help_warning_precise_mqtt">Un candado rojo abierto con una advertencia significa que el canal no está cifrado de forma segura, se utiliza para datos de ubicación precisos que se están subiendo a Internet a través de MQTT, y no usa ninguna clave o una clave conocida de 1 byte.</string>
-    <string name="security_icon_help_yellow_open_lock">Un candado abierto amarillo significa que el canal no está cifrado de forma segura, no se usa para datos precisos de ubicación, y no usa ninguna clave o una clave conocida de 1 byte.</string>
+    <string name="security_icon_help_warning_precise_mqtt">Un candado morado abierto con advertencia indica que el canal no está cifrado de forma segura, se usa para datos de ubicación precisos que se envían a internet mediante MQTT, y no utiliza ninguna clave o usa una clave conocida de 1 byte.</string>
+    <string name="security_icon_help_yellow_open_lock">Un candado rojo abierto indica que el canal no está cifrado de forma segura, no se usa para datos de ubicación precisos y no utiliza ninguna clave o usa una clave conocida de 1 byte.</string>
     <string name="security_icon_insecure_precise_only">Canal inseguro, ubicación precisa</string>
     <string name="security_icon_secure">Seguro</string>
     <string name="security_icon_warning_precise_mqtt">Advertencia: insegura, ubicación precisa &amp; MQTT Uplink</string>
@@ -704,8 +704,8 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="telemetry">Telemetría</string>
     <string name="telemetry_config">Configuración de la telemetría</string>
     <string name="theme">Tema</string>
-    <string name="theme_dark">Oscuro</string>
-    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Estándar</string>
+    <string name="theme_light">Estándar</string>
     <string name="theme_system">Predeterminado del sistema</string>
     <string name="time">Tiempo</string>
     <string name="timeout">Tiempo agotado</string>
@@ -718,7 +718,7 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="traceroute_direct">Directo</string>
     <plurals name="traceroute_hops">
         <item quantity="one">1 salto</item>
-        <item quantity="other">%d saltos</item>
+        <item quantity="other">%1$d saltos</item>
     </plurals>
     <string name="traceroute_log">Traceroute</string>
     <string name="traceroute_outgoing_route">Ruta de envío</string>
