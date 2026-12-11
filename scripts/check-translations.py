@@ -250,7 +250,11 @@ def check(lang, commit):
                 absent += 1
                 errors.append(f"{base.relative_to(ROOT)}: {name}: missing")
             else:
-                errors += [f"{base.relative_to(ROOT)}: {name}: {p}" for p in problems_of(value, german[name][1])]
+                found = problems_of(value, german[name][1])
+                # "1 hop" may need the number in other languages (Russian "one" also covers 21, 31...)
+                if name.endswith("#one") and not PLACEHOLDER.findall(value):
+                    found = [p for p in found if p != "placeholders differ"]
+                errors += [f"{base.relative_to(ROOT)}: {name}: {p}" for p in found]
     # names in strings_mtsw.xml that no base file next to it knows any more
     for folder in {b.parent for b in base_files()}:
         path = folder.with_name(f"values-{lang}") / MTSW_FILE
