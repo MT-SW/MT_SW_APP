@@ -925,4 +925,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Limpar</string>
     <string name="you">Você</string>
+    <string name="translation_notice_body">Esta versão no seu idioma foi traduzida em grande parte automaticamente e pode conter erros. Alguns textos podem ainda estar em inglês. Se a tradução causar dificuldades, pode mudar para inglês ou polaco, que são fiáveis. Se notar um erro, comunique-o: diga que frase está errada e como deveria ser, e iremos corrigir.</string>
+    <string name="translation_notice_report">Comunicar um erro</string>
+    <string name="translation_notice_title">Tradução automática</string>
 </resources>

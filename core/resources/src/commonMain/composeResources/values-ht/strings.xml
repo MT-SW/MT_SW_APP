@@ -301,4 +301,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Netwaye</string>
     <string name="you">Ou</string>
+    <string name="translation_notice_body">Pifò nan vèsyon lang sa a se yon machin ki tradui li, li ka gen erè ladan l. Kèk tèks ka toujou an anglè. Si tradiksyon an ba ou pwoblèm, ou ka pase an anglè oswa an polonè, ki fyab. Si ou wè yon erè, siyale li: di ki fraz ki mal ak kijan li ta dwe ye, n ap korije li.</string>
+    <string name="translation_notice_report">Siyale yon erè</string>
+    <string name="translation_notice_title">Tradiksyon otomatik</string>
 </resources>

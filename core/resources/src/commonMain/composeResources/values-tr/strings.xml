@@ -553,4 +553,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Temizle</string>
     <string name="you">Siz</string>
+    <string name="translation_notice_body">Bu dil sürümü büyük ölçüde makine tarafından çevrildi ve hatalar içerebilir. Bazı metinler hâlâ İngilizce olabilir. Çeviri sorun çıkarırsa güvenilir olan İngilizce veya Lehçeye geçebilirsiniz. Bir hata görürseniz bildirin: hangi cümlenin yanlış olduğunu ve nasıl olması gerektiğini yazın, düzeltelim.</string>
+    <string name="translation_notice_report">Hata bildir</string>
+    <string name="translation_notice_title">Makine çevirisi</string>
 </resources>

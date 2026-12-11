@@ -233,4 +233,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Hreinsa</string>
     <string name="you">Þú</string>
+    <string name="translation_notice_body">Þessi tungumálaútgáfa var að mestu vélþýdd og gæti innihaldið villur. Sumir textar gætu enn verið á ensku. Ef þýðingin veldur vandræðum geturðu skipt yfir í ensku eða pólsku, sem eru áreiðanlegar. Ef þú tekur eftir villu, tilkynntu hana: segðu hvaða setning er röng og hvernig hún ætti að vera, og við lögum hana.</string>
+    <string name="translation_notice_report">Tilkynna villu</string>
+    <string name="translation_notice_title">Vélþýðing</string>
 </resources>

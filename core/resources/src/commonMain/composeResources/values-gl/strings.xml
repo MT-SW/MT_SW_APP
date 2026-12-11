@@ -268,4 +268,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Limpar</string>
     <string name="you">Ti</string>
+    <string name="translation_notice_body">Esta versión lingüística traduciuse en gran parte de forma automática e pode conter erros. Algúns textos poden estar aínda en inglés. Se a tradución lle causa problemas, pode cambiar ao inglés ou ao polaco, que son fiables. Se ve un erro, comuníqueo: indique que frase está mal e como debería ser, e corrixirémola.</string>
+    <string name="translation_notice_report">Informar dun erro</string>
+    <string name="translation_notice_title">Tradución automática</string>
 </resources>

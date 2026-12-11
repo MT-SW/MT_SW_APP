@@ -1834,4 +1834,7 @@
     <string name="you">Sinä</string>
     <string name="zoom_in">Suurenna</string>
     <string name="zoom_out">Pienennä</string>
+    <string name="translation_notice_body">Tämä kieliversio on suurelta osin konekäännetty, ja siinä voi olla virheitä. Osa teksteistä voi olla vielä englanniksi. Jos käännös tuottaa ongelmia, voit vaihtaa englantiin tai puolaan, jotka ovat luotettavia. Jos huomaat virheen, ilmoita siitä: kerro, mikä lause on väärin ja miten sen pitäisi kuulua, niin korjaamme sen.</string>
+    <string name="translation_notice_report">Ilmoita virheestä</string>
+    <string name="translation_notice_title">Konekäännös</string>
 </resources>

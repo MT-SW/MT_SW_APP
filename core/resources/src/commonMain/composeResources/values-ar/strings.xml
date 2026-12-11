@@ -281,4 +281,7 @@
     <!-- XR -->
     <string name="xr_link_clear">مسح</string>
     <string name="you">أنت</string>
+    <string name="translation_notice_body">تُرجمت هذه النسخة اللغوية في معظمها آليًا وقد تحتوي على أخطاء. وقد تبقى بعض النصوص بالإنجليزية. إذا سببت لك الترجمة صعوبة فيمكنك التبديل إلى الإنجليزية أو البولندية، فهما موثوقتان. وإذا لاحظت خطأً فأبلغ عنه: اذكر الجملة الخاطئة وكيف يجب أن تكون، وسنصححها.</string>
+    <string name="translation_notice_report">الإبلاغ عن خطأ</string>
+    <string name="translation_notice_title">ترجمة آلية</string>
 </resources>

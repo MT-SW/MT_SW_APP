@@ -585,6 +585,11 @@ class UIViewModel(
         uiPrefs.setAppIntroCompleted(true)
     }
 
+    /** Prefs behind the one-time notice about machine translation. */
+    val translationNoticeShown: StateFlow<Boolean?> = uiPrefs.translationNoticeShown
+
+    fun onTranslationNoticeShown() = uiPrefs.setTranslationNoticeShown()
+
     /** Prefs behind the "what's new" list. */
     val whatsNewSeenBuild: StateFlow<String?> = uiPrefs.whatsNewSeenBuild
     val whatsNewSeenStable: StateFlow<Int> = uiPrefs.whatsNewSeenStable

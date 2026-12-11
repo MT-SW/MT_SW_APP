@@ -5253,4 +5253,7 @@
     <string name="air_quality_index_aqi">Indeks jakości powietrza (AQI)</string>
     <string name="widget_telemetry_raw_readings">Surowe odczyty</string>
     <string name="widget_telemetry_raw_readings_hint">Pokazuj też PM i rezystancję gazu, gdy widać wyliczone z nich AQI lub IAQ.</string>
+    <string name="translation_notice_body">Ta wersja językowa została w dużej części przetłumaczona maszynowo i może zawierać błędy. Część tekstów może być jeszcze po angielsku. Jeśli masz kłopot z tłumaczeniem, możesz przełączyć się na angielski albo polski, które są sprawdzone. Jeśli zauważysz błąd, zgłoś go: podaj, które zdanie jest złe i jak powinno brzmieć, a my je poprawimy.</string>
+    <string name="translation_notice_report">Zgłoś błąd</string>
+    <string name="translation_notice_title">Tłumaczenie maszynowe</string>
 </resources>

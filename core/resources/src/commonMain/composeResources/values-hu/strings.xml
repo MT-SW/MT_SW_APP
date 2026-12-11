@@ -787,4 +787,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Töröl</string>
     <string name="you">Te</string>
+    <string name="translation_notice_body">Ez a nyelvi változat nagyrészt gépi fordítással készült, és hibákat tartalmazhat. Egyes szövegek még angolul lehetnek. Ha a fordítás gondot okoz, átválthat angolra vagy lengyelre, ezek megbízhatók. Ha hibát lát, jelezze: írja meg, melyik mondat rossz és hogyan kellene hangzania, és kijavítjuk.</string>
+    <string name="translation_notice_report">Hiba jelentése</string>
+    <string name="translation_notice_title">Gépi fordítás</string>
 </resources>

@@ -1387,4 +1387,7 @@
     <string name="you">Vous</string>
     <string name="zoom_in">Zoom +</string>
     <string name="zoom_out">Zoom -</string>
+    <string name="translation_notice_body">Cette version linguistique a été en grande partie traduite par une machine et peut contenir des erreurs. Certains textes peuvent encore être en anglais. Si la traduction vous gêne, vous pouvez passer à l’anglais ou au polonais, qui sont fiables. Si vous remarquez une erreur, signalez-la : indiquez la phrase fautive et ce qu’elle devrait dire, et nous la corrigerons.</string>
+    <string name="translation_notice_report">Signaler une erreur</string>
+    <string name="translation_notice_title">Traduction automatique</string>
 </resources>

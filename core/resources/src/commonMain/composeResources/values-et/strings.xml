@@ -1770,4 +1770,7 @@
     <string name="you">Sina</string>
     <string name="zoom_in">Zoomi sisse</string>
     <string name="zoom_out">Zoomi välja</string>
+    <string name="translation_notice_body">See keeleversioon on suures osas masintõlgitud ja võib sisaldada vigu. Mõned tekstid võivad olla veel inglise keeles. Kui tõlge tekitab raskusi, saate lülituda inglise või poola keelele, mis on usaldusväärsed. Kui märkate viga, teatage sellest: kirjutage, milline lause on vale ja kuidas see peaks kõlama, ning parandame selle.</string>
+    <string name="translation_notice_report">Teata veast</string>
+    <string name="translation_notice_title">Masintõlge</string>
 </resources>

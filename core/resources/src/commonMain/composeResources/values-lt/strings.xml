@@ -321,4 +321,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Išvalyti</string>
     <string name="you">Tu</string>
+    <string name="translation_notice_body">Ši kalbos versija didele dalimi išversta mašininiu būdu ir joje gali būti klaidų. Kai kurie tekstai dar gali būti anglų kalba. Jei vertimas kelia sunkumų, galite perjungti į anglų arba lenkų kalbą, jos patikimos. Pastebėję klaidą praneškite: nurodykite, kuris sakinys blogas ir kaip jis turėtų skambėti, ir mes jį pataisysime.</string>
+    <string name="translation_notice_report">Pranešti apie klaidą</string>
+    <string name="translation_notice_title">Mašininis vertimas</string>
 </resources>

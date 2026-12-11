@@ -1599,4 +1599,7 @@
     <string name="you">Tu</string>
     <string name="zoom_in">Aumenta zoom</string>
     <string name="zoom_out">Riduci zoom</string>
+    <string name="translation_notice_body">Questa versione linguistica è stata tradotta in gran parte automaticamente e può contenere errori. Alcuni testi possono essere ancora in inglese. Se la traduzione crea difficoltà, puoi passare all’inglese o al polacco, che sono affidabili. Se noti un errore, segnalalo: indica quale frase è sbagliata e come dovrebbe essere, e la correggeremo.</string>
+    <string name="translation_notice_report">Segnala un errore</string>
+    <string name="translation_notice_title">Traduzione automatica</string>
 </resources>

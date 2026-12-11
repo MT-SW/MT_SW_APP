@@ -124,6 +124,11 @@ interface UiPrefs {
 
     fun setWhatsNewFull(pending: Boolean)
 
+    /** Whether the machine translation notice was already shown on this installation; null while not read yet. */
+    val translationNoticeShown: StateFlow<Boolean?>
+
+    fun setTranslationNoticeShown()
+
     /** Whether the device's settings partitions are saved to a file before an ESP32 is flashed over USB. */
     val esp32AutoBackup: StateFlow<Boolean>
 

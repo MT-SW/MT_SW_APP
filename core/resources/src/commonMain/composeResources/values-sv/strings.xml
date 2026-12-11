@@ -1224,4 +1224,7 @@
     <string name="you">Du</string>
     <string name="zoom_in">Zooma in</string>
     <string name="zoom_out">Zooma ut</string>
+    <string name="translation_notice_body">Den här språkversionen är till stor del maskinöversatt och kan innehålla fel. Vissa texter kan fortfarande vara på engelska. Om översättningen ställer till problem kan du byta till engelska eller polska, som är pålitliga. Om du ser ett fel, rapportera det: ange vilken mening som är fel och hur den bör lyda, så rättar vi den.</string>
+    <string name="translation_notice_report">Rapportera ett fel</string>
+    <string name="translation_notice_title">Maskinöversättning</string>
 </resources>

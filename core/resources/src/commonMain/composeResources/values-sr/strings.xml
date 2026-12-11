@@ -510,4 +510,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Очисти</string>
     <string name="you">Ти</string>
+    <string name="translation_notice_body">Ова језичка верзија је већим делом машински преведена и може садржати грешке. Неки текстови су можда још на енглеском. Ако вам превод прави тешкоће, можете прећи на енглески или пољски, који су поуздани. Ако приметите грешку, пријавите је: наведите која је реченица погрешна и како треба да гласи, па ћемо је исправити.</string>
+    <string name="translation_notice_report">Пријави грешку</string>
+    <string name="translation_notice_title">Машински превод</string>
 </resources>

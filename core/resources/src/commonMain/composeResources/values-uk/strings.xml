@@ -1141,4 +1141,7 @@
     <string name="you">Ви</string>
     <string name="zoom_in">Приблизити</string>
     <string name="zoom_out">Віддалити</string>
+    <string name="translation_notice_body">Цю мовну версію значною мірою перекладено машиною, і вона може містити помилки. Деякі тексти можуть бути ще англійською. Якщо переклад викликає труднощі, перемкніться на англійську або польську — вони перевірені. Якщо помітите помилку, повідомте про неї: напишіть, яке речення хибне і як воно має звучати, і ми виправимо.</string>
+    <string name="translation_notice_report">Повідомити про помилку</string>
+    <string name="translation_notice_title">Машинний переклад</string>
 </resources>

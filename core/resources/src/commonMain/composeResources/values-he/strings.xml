@@ -251,4 +251,7 @@
     <!-- XR -->
     <string name="xr_link_clear">נקה</string>
     <string name="you">אתה</string>
+    <string name="translation_notice_body">גרסת השפה הזו תורגמה ברובה באופן אוטומטי ועלולות להיות בה שגיאות. ייתכן שחלק מהטקסטים עדיין באנגלית. אם התרגום מקשה עליכם, אפשר לעבור לאנגלית או לפולנית, שהן אמינות. אם מצאתם שגיאה, דווחו עליה: ציינו איזה משפט שגוי ואיך הוא צריך להיות, ונתקן.</string>
+    <string name="translation_notice_report">דיווח על שגיאה</string>
+    <string name="translation_notice_title">תרגום מכונה</string>
 </resources>

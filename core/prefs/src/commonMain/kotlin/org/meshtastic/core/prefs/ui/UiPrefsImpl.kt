@@ -82,6 +82,13 @@ class UiPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDisp
         scope.launch { dataStore.edit { it[KEY_WHATS_NEW_FULL] = pending } }
     }
 
+    override val translationNoticeShown: StateFlow<Boolean?> =
+        dataStore.data.map { it[KEY_TRANSLATION_NOTICE] ?: false }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    override fun setTranslationNoticeShown() {
+        scope.launch { dataStore.edit { it[KEY_TRANSLATION_NOTICE] = true } }
+    }
+
     override val esp32AutoBackup: StateFlow<Boolean> =
         dataStore.data.map { it[KEY_ESP32_AUTO_BACKUP] ?: true }.stateIn(scope, SharingStarted.Eagerly, true)
 
@@ -1032,6 +1039,7 @@ class UiPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDisp
         val KEY_WHATS_NEW_BUILD = stringPrefsKey("whats_new_seen_build")
         val KEY_WHATS_NEW_STABLE = intPrefsKey("whats_new_seen_stable")
         val KEY_ESP32_AUTO_BACKUP = booleanPrefsKey("esp32_auto_backup")
+        val KEY_TRANSLATION_NOTICE = booleanPrefsKey("translation_notice_shown")
         val KEY_WHATS_NEW_FULL = booleanPrefsKey("whats_new_full_pending")
         val KEY_DATA_NOTICE_ACCEPTED_AT = longPrefsKey("data_notice_accepted_at")
         val KEY_DATA_NOTICE_VERSION = intPrefsKey("data_notice_version")

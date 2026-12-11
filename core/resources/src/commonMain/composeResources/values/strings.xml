@@ -4780,6 +4780,9 @@
     <string name="translation_failed">Unable to translate message</string>
     <string name="translation_model_download_failed">Translation model download failed</string>
     <string name="translation_not_required">Message is already in your language</string>
+    <string name="translation_notice_body">This language version was largely translated by a machine and may contain mistakes. Some texts may still be in English. If the translation gives you trouble, you can switch to English or Polish, which are reliable. If you notice a mistake, report it: say which sentence is wrong and how it should read, and we will fix it.</string>
+    <string name="translation_notice_report">Report a mistake</string>
+    <string name="translation_notice_title">Machine translation</string>
     <!-- TRANSLATOR -->
     <string name="translator_action">Translate</string>
     <string name="translator_auto">Detect automatically</string>

@@ -277,4 +277,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Netejar</string>
     <string name="you">Tu</string>
+    <string name="translation_notice_body">Aquesta versió lingüística s’ha traduït en gran part automàticament i pot contenir errors. Alguns textos poden estar encara en anglès. Si la traducció us causa problemes, podeu canviar a l’anglès o al polonès, que són fiables. Si veieu un error, informeu-ne: indiqueu quina frase està malament i com hauria de ser, i la corregirem.</string>
+    <string name="translation_notice_report">Informa d’un error</string>
+    <string name="translation_notice_title">Traducció automàtica</string>
 </resources>

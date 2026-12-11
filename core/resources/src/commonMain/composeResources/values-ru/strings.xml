@@ -2558,4 +2558,7 @@
     <string name="you">Вы</string>
     <string name="zoom_in">Увеличить</string>
     <string name="zoom_out">Уменьшить</string>
+    <string name="translation_notice_body">Эта языковая версия в значительной части переведена машиной и может содержать ошибки. Некоторые тексты могут быть ещё на английском. Если перевод вызывает трудности, переключитесь на английский или польский — они проверены. Если заметите ошибку, сообщите о ней: напишите, какое предложение неверно и как оно должно звучать, и мы исправим.</string>
+    <string name="translation_notice_report">Сообщить об ошибке</string>
+    <string name="translation_notice_title">Машинный перевод</string>
 </resources>

@@ -314,4 +314,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Glan</string>
     <string name="you">Tú</string>
+    <string name="translation_notice_body">Is aistriúchán meaisín formhór an leagain teanga seo agus d’fhéadfadh earráidí a bheith ann. D’fhéadfadh roinnt téacsanna a bheith i mBéarla fós. Má chruthaíonn an t-aistriúchán deacrachtaí, is féidir leat athrú go Béarla nó Polainnis, atá iontaofa. Má fheiceann tú earráid, tuairiscigh í: abair cén abairt atá mícheart agus conas ba cheart di a bheith, agus ceartóimid í.</string>
+    <string name="translation_notice_report">Tuairiscigh earráid</string>
+    <string name="translation_notice_title">Aistriúchán meaisín</string>
 </resources>

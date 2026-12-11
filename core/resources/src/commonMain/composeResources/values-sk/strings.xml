@@ -490,4 +490,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Zmazať</string>
     <string name="you">Vy</string>
+    <string name="translation_notice_body">Táto jazyková verzia bola z veľkej časti preložená strojovo a môže obsahovať chyby. Niektoré texty môžu byť ešte po anglicky. Ak vám preklad robí problémy, môžete prepnúť na angličtinu alebo poľštinu, ktoré sú spoľahlivé. Ak si všimnete chybu, nahláste ju: napíšte, ktorá veta je zlá a ako má znieť, a my ju opravíme.</string>
+    <string name="translation_notice_report">Nahlásiť chybu</string>
+    <string name="translation_notice_title">Strojový preklad</string>
 </resources>

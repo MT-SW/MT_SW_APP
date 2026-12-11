@@ -1427,4 +1427,7 @@
     <string name="you">Вие</string>
     <string name="zoom_in">Увеличаване</string>
     <string name="zoom_out">Намаляване</string>
+    <string name="translation_notice_body">Тази езикова версия е преведена до голяма степен машинно и може да съдържа грешки. Някои текстове може още да са на английски. Ако преводът ви затруднява, можете да превключите на английски или полски, които са надеждни. Ако забележите грешка, съобщете за нея: напишете кое изречение е грешно и как трябва да звучи, и ще го поправим.</string>
+    <string name="translation_notice_report">Докладвай грешка</string>
+    <string name="translation_notice_title">Машинен превод</string>
 </resources>

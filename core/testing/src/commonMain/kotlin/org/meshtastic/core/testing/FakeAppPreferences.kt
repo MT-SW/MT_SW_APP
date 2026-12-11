@@ -106,6 +106,12 @@ class FakeUiPrefs : UiPrefs {
         whatsNewSeenStable.value = release
     }
 
+    override val translationNoticeShown = MutableStateFlow<Boolean?>(false)
+
+    override fun setTranslationNoticeShown() {
+        translationNoticeShown.value = true
+    }
+
     override val whatsNewFull = MutableStateFlow(false)
     override val esp32AutoBackup = MutableStateFlow(true)
 

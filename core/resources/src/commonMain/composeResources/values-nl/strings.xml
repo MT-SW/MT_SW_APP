@@ -456,4 +456,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Wis</string>
     <string name="you">Jij</string>
+    <string name="translation_notice_body">Deze taalversie is grotendeels machinaal vertaald en kan fouten bevatten. Sommige teksten zijn mogelijk nog in het Engels. Als de vertaling problemen geeft, kunt u overschakelen op Engels of Pools; die zijn betrouwbaar. Ziet u een fout, meld die dan: geef aan welke zin fout is en hoe hij moet luiden, dan passen we hem aan.</string>
+    <string name="translation_notice_report">Fout melden</string>
+    <string name="translation_notice_title">Machinevertaling</string>
 </resources>

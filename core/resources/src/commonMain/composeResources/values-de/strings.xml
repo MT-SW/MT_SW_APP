@@ -1499,4 +1499,7 @@
     <string name="you">Du</string>
     <string name="zoom_in">Vergrößern</string>
     <string name="zoom_out">Verkleinern</string>
+    <string name="translation_notice_body">Diese Sprachversion wurde zum großen Teil maschinell übersetzt und kann Fehler enthalten. Manche Texte sind vielleicht noch auf Englisch. Wenn die Übersetzung Probleme macht, können Sie zu Englisch oder Polnisch wechseln; diese sind zuverlässig. Wenn Sie einen Fehler bemerken, melden Sie ihn: Nennen Sie den falschen Satz und wie er lauten sollte, dann korrigieren wir ihn.</string>
+    <string name="translation_notice_report">Fehler melden</string>
+    <string name="translation_notice_title">Maschinelle Übersetzung</string>
 </resources>

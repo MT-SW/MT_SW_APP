@@ -320,4 +320,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Tøm</string>
     <string name="you">Deg</string>
+    <string name="translation_notice_body">Denne språkversjonen er i stor grad maskinoversatt og kan inneholde feil. Noen tekster kan fortsatt være på engelsk. Hvis oversettelsen skaper problemer, kan du bytte til engelsk eller polsk, som er pålitelige. Ser du en feil, meld den: skriv hvilken setning som er feil og hvordan den bør lyde, så retter vi den.</string>
+    <string name="translation_notice_report">Meld en feil</string>
+    <string name="translation_notice_title">Maskinoversettelse</string>
 </resources>

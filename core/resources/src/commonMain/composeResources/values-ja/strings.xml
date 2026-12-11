@@ -1585,4 +1585,7 @@
     <!-- XR -->
     <string name="xr_link_clear">削除</string>
     <string name="you">あなた</string>
+    <string name="translation_notice_body">この言語版の多くは機械翻訳されたもので、誤りが含まれる場合があります。一部の文章は英語のままのことがあります。翻訳で困る場合は、信頼できる英語またはポーランド語に切り替えられます。誤りに気づいたら報告してください。どの文が誤りで、どうあるべきかを教えていただければ修正します。</string>
+    <string name="translation_notice_report">誤りを報告</string>
+    <string name="translation_notice_title">機械翻訳</string>
 </resources>

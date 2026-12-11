@@ -273,4 +273,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Očisti</string>
     <string name="you">Vi</string>
+    <string name="translation_notice_body">Ova je jezična inačica velikim dijelom strojno prevedena i može sadržavati pogreške. Neki tekstovi možda su još na engleskom. Ako vam prijevod stvara poteškoće, možete prijeći na engleski ili poljski, koji su pouzdani. Ako primijetite pogrešku, prijavite je: navedite koja je rečenica pogrešna i kako bi trebala glasiti, pa ćemo je ispraviti.</string>
+    <string name="translation_notice_report">Prijavi pogrešku</string>
+    <string name="translation_notice_title">Strojni prijevod</string>
 </resources>

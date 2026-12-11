@@ -1010,4 +1010,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Șterge</string>
     <string name="you">Tu</string>
+    <string name="translation_notice_body">Această versiune lingvistică a fost tradusă în mare parte automat și poate conține greșeli. Unele texte pot fi încă în engleză. Dacă traducerea vă creează probleme, puteți trece la engleză sau poloneză, care sunt de încredere. Dacă observați o greșeală, raportați-o: spuneți ce propoziție este greșită și cum ar trebui să sune, iar noi o vom corecta.</string>
+    <string name="translation_notice_report">Raportează o greșeală</string>
+    <string name="translation_notice_title">Traducere automată</string>
 </resources>

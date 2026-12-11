@@ -324,4 +324,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Počisti</string>
     <string name="you">Jaz</string>
+    <string name="translation_notice_body">Ta jezikovna različica je v veliki meri strojno prevedena in lahko vsebuje napake. Nekatera besedila so morda še v angleščini. Če vam prevod povzroča težave, lahko preklopite na angleščino ali poljščino, ki sta zanesljivi. Če opazite napako, jo sporočite: napišite, kateri stavek je napačen in kako bi se moral glasiti, in popravili ga bomo.</string>
+    <string name="translation_notice_report">Prijavi napako</string>
+    <string name="translation_notice_title">Strojni prevod</string>
 </resources>

@@ -1873,4 +1873,7 @@
     <string name="you">Vy</string>
     <string name="zoom_in">Přiblížit</string>
     <string name="zoom_out">Oddálit</string>
+    <string name="translation_notice_body">Tato jazyková verze byla z velké části přeložena strojově a může obsahovat chyby. Některé texty mohou být ještě anglicky. Pokud vám překlad dělá potíže, můžete přepnout na angličtinu nebo polštinu, které jsou spolehlivé. Když si všimnete chyby, nahlaste ji: napište, která věta je špatně a jak má znít, a my ji opravíme.</string>
+    <string name="translation_notice_report">Nahlásit chybu</string>
+    <string name="translation_notice_title">Strojový překlad</string>
 </resources>

@@ -545,4 +545,7 @@
     <string name="you">나</string>
     <string name="zoom_in">확대</string>
     <string name="zoom_out">축소</string>
+    <string name="translation_notice_body">이 언어 버전은 대부분 기계 번역되어 오류가 있을 수 있습니다. 일부 문구는 아직 영어일 수 있습니다. 번역 때문에 불편하면 믿을 수 있는 영어나 폴란드어로 바꿀 수 있습니다. 오류를 발견하면 알려 주세요. 어떤 문장이 틀렸고 어떻게 되어야 하는지 적어 주시면 고치겠습니다.</string>
+    <string name="translation_notice_report">오류 신고</string>
+    <string name="translation_notice_title">기계 번역</string>
 </resources>

@@ -4681,6 +4681,9 @@ translation_downloading
 translation_failed
 translation_model_download_failed
 translation_not_required
+translation_notice_body
+translation_notice_report
+translation_notice_title
 ### TRANSLATOR ###
 translator_action
 translator_auto

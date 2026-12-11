@@ -308,4 +308,7 @@
     <!-- XR -->
     <string name="xr_link_clear">Pastro</string>
     <string name="you">Ju</string>
+    <string name="translation_notice_body">Ky version gjuhësor është përkthyer kryesisht me makinë dhe mund të ketë gabime. Disa tekste mund të jenë ende në anglisht. Nëse përkthimi ju krijon vështirësi, mund të kaloni në anglisht ose polonisht, të cilat janë të besueshme. Nëse vini re një gabim, raportojeni: tregoni cila fjali është gabim dhe si duhet të jetë, dhe ne do ta ndreqim.</string>
+    <string name="translation_notice_report">Raporto një gabim</string>
+    <string name="translation_notice_title">Përkthim automatik</string>
 </resources>

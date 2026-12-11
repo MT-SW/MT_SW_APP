@@ -111,6 +111,8 @@ private fun releaseLabel(): String =
 @Composable
 fun WhatsNewHost(uiViewModel: UIViewModel) {
     if (remember { graphAccessor<CoreUiCommonMainMtswAccessors>().launchOptions }.skipOnboarding) return
+    // The notice about machine translation goes first, so the two windows never sit on top of each other.
+    if (translationNoticeBlocks(uiViewModel)) return
     val radioConfig = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().radioConfigRepository }
     val configured by
         remember(radioConfig) {

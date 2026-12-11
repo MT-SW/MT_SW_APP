@@ -1610,4 +1610,7 @@
     <string name="you">你</string>
     <string name="zoom_in">放大</string>
     <string name="zoom_out">缩小</string>
+    <string name="translation_notice_body">本语言版本大部分由机器翻译，可能存在错误。部分文字可能仍为英文。如果翻译影响使用，您可以切换到可靠的英语或波兰语。如果发现错误，请反馈：说明哪句话有误、应该怎样表述，我们会改正。</string>
+    <string name="translation_notice_report">报告错误</string>
+    <string name="translation_notice_title">机器翻译</string>
 </resources>

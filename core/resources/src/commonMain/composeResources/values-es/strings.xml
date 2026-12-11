@@ -790,4 +790,7 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <!-- XR -->
     <string name="xr_link_clear">Limpiar</string>
     <string name="you">Usted</string>
+    <string name="translation_notice_body">Esta versión en su idioma se ha traducido en gran parte de forma automática y puede contener errores. Algunos textos pueden seguir en inglés. Si la traducción le causa problemas, puede cambiar a inglés o polaco, que son fiables. Si ve un error, comuníquelo: indique qué frase está mal y cómo debería decir, y la corregiremos.</string>
+    <string name="translation_notice_report">Informar de un error</string>
+    <string name="translation_notice_title">Traducción automática</string>
 </resources>
