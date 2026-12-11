@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">Les mêmes statistiques que la notification permanente : état du réseau ou un nœud suivi</string>
+    <string name="widget_mesh_status_label">Statistiques MT_SW</string>
+    <string name="widget_sos_description">Touchez-le rapidement plusieurs fois de suite pour envoyer l\'alarme (le numéro se règle dans SOS)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">Envoyé</string>
+</resources>

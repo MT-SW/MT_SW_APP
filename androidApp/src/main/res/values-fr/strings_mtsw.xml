@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="app_description">Réseau maillé hors réseau pour des communications sécurisées à longue portée via la radio LoRa.</string>
+    <string name="app_name">MT_SW_APP</string>
+    <string name="nfc_tag_emulation_service">Partage de contacts et de canaux MT_SW</string>
+</resources>
