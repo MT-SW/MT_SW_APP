@@ -130,7 +130,7 @@
     <string name="bluetooth_feature_config">Configurazione</string>
     <string name="bluetooth_feature_config_description">Gestisci le impostazioni e i canali del dispositivo senza usare cavi.</string>
     <string name="bluetooth_feature_discovery">Ricerca</string>
-    <string name="bluetooth_feature_discovery_description">Trova e identifica dispositivi Meshtastic vicino a te.</string>
+    <string name="bluetooth_feature_discovery_description">Trova e identifica i dispositivi mt compatibili vicino a te.</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_scan_missing_permission">La scansione Bluetooth richiede autorizzazione. Concedi il permesso di cercare dispositivi vicini (o Posizione) per trovare i dispositivi.</string>
     <string name="bluetooth_scan_start_failed">La scansione Bluetooth non può essere avviata. Riprova o disattiva e riattiva il Bluetooth se il problema persiste.</string>
@@ -187,9 +187,9 @@
     <string name="chirpy_error_unknown">Oops! Abbiamo riscontrato alcune pesanti perdite di pacchetti o interferenze di segnale! 📡 Trasmettiamo nuovamente quella interrogazione e vediamo se possiamo passare.</string>
     <string name="chirpy_error_unsupported_flavor">Sto operando su una frequenza limitata su questa edizione dell'app! 🔌 Prova a usare una versione con integrazione completa AI Core.</string>
     <string name="chirpy_error_unsupported_platform">Oh no! La mia antenna non riesce a stabilire una connessione su questa piattaforma. 📡 Si prega di ricontrollare la compatibilità hardware!</string>
-    <string name="chirpy_intro">Ehi ciao! 📡 Sono Chirpy, il tuo assistente Meshtastic sul dispositivo! Posso aiutarti con impostazione iniziale, configurazione, risoluzione dei problemi e suggerimenti di rete mesh. Come posso aiutarti?</string>
+    <string name="chirpy_intro">Ciao! 📡 Sono Chirpy, il tuo assistente MT_SW_APP integrato nel telefono! Posso aiutarti con la configurazione, le impostazioni, la risoluzione dei problemi e consigli sulla rete mesh. In cosa posso aiutarti?</string>
     <string name="chirpy_ready">Chiedi a Chirpy</string>
-    <string name="chirpy_search_placeholder">Chiedi informazioni su Meshtastic…</string>
+    <string name="chirpy_search_placeholder">Chiedi di MT_SW_APP…</string>
     <string name="chirpy_suggested_pages_help">Ecco alcune pagine di documentazione che potrebbero aiutare:</string>
     <string name="chirpy_thinking">Chirpy sta instradando attraverso la mesh…📡</string>
     <string name="choose_contrast">Livello contrasto</string>
@@ -235,7 +235,7 @@
     <string name="config_device_tzdef_summary">Fuso orario per le date sullo schermo del dispositivo e nei log.</string>
     <string name="config_device_use_phone_tz">Usa fuso orario del telefono</string>
     <string name="config_lora_modem_preset_licensed_summary">I preset di questa regione sono solo per gli operatori con licenza (radioamatori). Abilita Radioamatore con licenza (Ham) nella configurazione utente per selezionarli.</string>
-    <string name="config_lora_modem_preset_summary">Le preimpostazioni del modem disponibili, la predefinita è Long Fast.</string>
+    <string name="config_lora_modem_preset_summary">Preset del modem disponibili. Il preset predefinito per MT_SW_FIRMWARE è Narrow Fast.</string>
     <string name="config_lora_region_summary">La regione in cui utilizzerai le radio.</string>
     <string name="config_network_udp_enabled_summary">Abilita la trasmissione di pacchetti tramite UDP sulla rete locale.</string>
     <string name="config_saved_restarting">Il nodo si sta riavviando e sarà irraggiungibile per qualche secondo.</string>
@@ -328,11 +328,11 @@
     <string name="desc_node_filter_clear">elimina filtro nodi</string>
     <string name="description">Descrizione</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Esci</string>
-    <string name="desktop_tray_show">Mostra Meshtastic</string>
-    <string name="desktop_tray_tooltip">Meshtastic Desktop</string>
-    <string name="desktop_update_available_message">Meshtastic Desktop %1$s è pronto per il download.</string>
+    <string name="desktop_tray_show">Mostra MT_SW_APP</string>
+    <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
+    <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s è pronto per il download.</string>
     <string name="desktop_update_available_title">Aggiornamento dell'app disponibile</string>
     <string name="desktop_update_download">Scarica l'aggiornamento %1$s</string>
     <string name="details">Dettagli</string>
@@ -341,8 +341,8 @@
     <!-- DEVICE -->
     <string name="device">Dispositivo</string>
     <string name="device_configuration">Configurazione dispositivo</string>
-    <string name="device_db_cache_limit">Limite cache DB del dispositivo</string>
-    <string name="device_db_cache_limit_summary">Numero massimo di database di nodi da mantenere in questo telefono</string>
+    <string name="device_db_cache_limit">Quanti database dei dispositivi conservare</string>
+    <string name="device_db_cache_limit_summary">Quanti database dei dispositivi l'app conserva contemporaneamente (uno separato per ogni dispositivo, sia che ti colleghi via Bluetooth, Wi-Fi o USB). Il minimo è 3, perché possono essere collegati fino a 3 dispositivi insieme; i database dei dispositivi salvati non vengono mai cancellati. Quando ne viene aggiunto un altro, viene cancellato il database dell'altro dispositivo usato meno di recente.</string>
     <string name="device_gps">GPS Del Dispositivo</string>
     <string name="device_links">Link dispositivi</string>
     <string name="device_links_i_want_one">Ne voglio uno</string>
@@ -366,7 +366,7 @@
     <!-- DISCOVERY -->
     <string name="discovery_analysing_results">Analisi dei risultati</string>
     <string name="discovery_cancelling_scan">Annullamento della scansione</string>
-    <string name="discovery_connection_warning">Non connesso. Connettiti a un dispositivo Meshtastic per iniziare la scansione.</string>
+    <string name="discovery_connection_warning">Non connesso. Collegati a un dispositivo compatibile con mt per avviare la scansione.</string>
     <string name="discovery_delete_session">Elimina sessione</string>
     <string name="discovery_delete_session_confirm">Vuoi davvero eliminare questa sessione di discovery? L'azione non può essere annullata.</string>
     <string name="discovery_dwell_minutes">%1$d min</string>
@@ -384,7 +384,7 @@
     <string name="discovery_lora_presets_description">Seleziona uno o più preset da scansionare</string>
     <string name="discovery_map">Mappa discovery</string>
     <string name="discovery_not_connected">Non connesso</string>
-    <string name="discovery_not_connected_description">Connettiti a un dispositivo Meshtastic per iniziare la scansione.</string>
+    <string name="discovery_not_connected_description">Collegati a un dispositivo compatibile con mt per avviare la scansione.</string>
     <string name="discovery_preparing">Preparazione della scansione</string>
     <string name="discovery_preset_home_label">%1$s (Home)</string>
     <string name="discovery_reconnecting">Riconnessione su %1$s</string>
@@ -441,7 +441,7 @@
     <string name="distance_filters">Filtri distanza</string>
     <string name="distance_filters_description">Filtra l'elenco dei nodi e la mappa mesh in base alla prossimità al tuo telefono.</string>
     <string name="distance_measurements">Misure di distanza</string>
-    <string name="distance_measurements_description">Visualizza la distanza tra il telefono e gli altri nodi Meshtastic con posizione attiva.</string>
+    <string name="distance_measurements_description">Mostra la distanza tra il tuo telefono e gli altri nodi compatibili con mt che hanno una posizione.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Azzera ricerca</string>
     <string name="doc_keywords_app_functions">system ai,gemini,assistente,funzioni,automazione,voce</string>
@@ -530,7 +530,7 @@
     <string name="external_notification_config">Configurazione Notifiche Esterne</string>
     <string name="factory_reset">Ripristina impostazioni di fabbrica</string>
     <string name="fair">Discreto</string>
-    <string name="fallback_node_name">Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">Preferito</string>
     <string name="favorite_add">Aggiungere '%1$s' ai nodi preferiti?</string>
     <string name="favorite_remove">Rimuovere '%1$s' dai nodi preferiti?</string>
@@ -551,11 +551,11 @@
     <!-- FIRMWARE -->
     <string name="firmware">Firmware</string>
     <string name="firmware_edition">Edizione Firmware</string>
-    <string name="firmware_event_ended_banner">%1$s è terminato. Torna al firmware Meshtastic standard per ripristinare le funzioni normali.</string>
+    <string name="firmware_event_ended_banner">%1$s è terminato. Torna al firmware standard MT_SW per ripristinare le funzioni normali.</string>
     <string name="firmware_event_ended_button">Aggiorna il firmware</string>
     <string name="firmware_gate_title">Aggiornamento del firmware necessario</string>
     <string name="firmware_gate_update">Aggiorna il firmware</string>
-    <string name="firmware_old">Il firmware radio è troppo vecchio per parlare con questa applicazione. Per ulteriori informazioni su questo vedi <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">la nostra guida all'installazione del firmware</a>.</string>
+    <string name="firmware_old">Il firmware del dispositivo è troppo vecchio per comunicare con questa applicazione. Per maggiori informazioni consulta &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;la nostra guida all'installazione del firmware&lt;/a&gt;.</string>
     <string name="firmware_recovery_banner">Completa l'aggiornamento di %1$s</string>
     <string name="firmware_recovery_button">Riprendi l'aggiornamento del firmware</string>
     <string name="firmware_recovery_dismiss">Ignora il ripristino del firmware</string>
@@ -590,8 +590,8 @@
     <string name="firmware_update_no_device">Nessun dispositivo connesso</string>
     <string name="firmware_update_node_info_missing">Mancano le informazioni utente del nodo.</string>
     <string name="firmware_update_not_found_in_release">Impossibile trovare il firmware per %1$s nelle release.</string>
-    <string name="firmware_update_notification_flasher">%1$s è installato. È disponibile la versione stabile %2$s. Apri Meshtastic Flasher per aggiornare questo hardware.</string>
-    <string name="firmware_update_open_flasher">Apri Meshtastic Flasher</string>
+    <string name="firmware_update_notification_flasher">%1$s è installato. È disponibile la versione stabile %2$s. Apri MT_SW_APP Flasher per aggiornare questo hardware.</string>
+    <string name="firmware_update_open_flasher">Apri MT_SW_APP Flasher</string>
     <string name="firmware_update_ota_failed">Aggiornamento OTA non riuscito: %1$s</string>
     <string name="firmware_update_ota_unsupported_reason">Il loader OTA di questo dispositivo ha rifiutato il metodo di aggiornamento richiesto: %1$s</string>
     <string name="firmware_update_release_notes">Note di rilascio</string>
@@ -728,7 +728,7 @@
     <string name="library_count">%1$d librerie</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Radioamatore con licenza (Ham)</string>
-    <string name="licensed_amateur_radio_text">Abilitare questa opzione disabilita la crittografia e non è compatibile con la rete Meshtastic predefinita.</string>
+    <string name="licensed_amateur_radio_text">Attivare questa opzione disattiva la crittografia ed è incompatibile con la rete mesh predefinita.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Diretto</string>
     <string name="live_update_distance">distante %1$s</string>
@@ -748,7 +748,7 @@
     <string name="local_stats_battery">Batteria: %1$d%</string>
     <string name="local_stats_diagnostics_prefix">Diagnostica: %1$s</string>
     <string name="local_stats_dropped">Persi %1$d</string>
-    <string name="local_stats_heap">Heap</string>
+    <string name="local_stats_heap">RAM</string>
     <string name="local_stats_heap_value">%1$d / %2$d</string>
     <string name="local_stats_nodes">Nodi: %1$d online / %2$d totali</string>
     <string name="local_stats_noise">Rumore %1$d dBm</string>
@@ -791,12 +791,12 @@
     <string name="lockdown_submit">Invia</string>
     <string name="locked">Bloccato</string>
     <!-- LOG -->
-    <string name="log_retention_days">Periodo di conservazione MeshLog</string>
+    <string name="log_retention_days">Per quanto tempo conservare i pacchetti ricevuti</string>
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d giorno</item>
         <item quantity="other">%1$d giorni</item>
     </plurals>
-    <string name="log_retention_days_summary">Scegli per quanto tempo conservare i log. Seleziona Mai per conservarli tutti.</string>
+    <string name="log_retention_days_summary">Per quanti giorni l'app conserva i pacchetti ricevuti, dai quali si calcolano statistiche e grafici. Quelli più vecchi vengono cancellati.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d ora</item>
         <item quantity="other">%1$d ore</item>
@@ -893,9 +893,9 @@
     <string name="mesh_map_location">Posizione sulla mappa della Mesh</string>
     <string name="mesh_map_location_description">Abilita l'indicatore blu per il tuo telefono sulla mappa della mesh.</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notifiche di allarme</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">Notifiche di messaggi broadcast</string>
     <string name="meshtastic_low_battery_notifications">Notifica di batteria scarica</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Notifiche batteria scarica (nodi preferiti)</string>
@@ -922,7 +922,7 @@
     <string name="message_status_sfpp_confirmed">Confermato sulla catena SF++</string>
     <string name="message_status_sfpp_routing">Percorso tramite catena SF++…</string>
     <string name="message_status_unknown">Sconosciuto</string>
-    <string name="message_translated_label">Tradotto</string>
+    <string name="message_translated_label">Tradotto (IA)</string>
     <string name="messages">Messaggi</string>
     <string name="micrograms_per_cubic_meter">µg/m³</string>
     <string name="min">Min</string>
@@ -958,7 +958,7 @@
     <string name="mqtt_topic_finder_level_country">Paese</string>
     <string name="mqtt_topic_finder_level_region">Regione</string>
     <string name="must_set_region">Devi impostare una regione!</string>
-    <string name="must_update">È necessario aggiornare questa applicazione nell'app store (o Github). È troppo vecchio per parlare con questo firmware radio. Per favore leggi i nostri <a href="https://meshtastic.org/docs/software/android/installation">documenti</a> su questo argomento.</string>
+    <string name="must_update">Devi aggiornare questa applicazione dallo store delle app (o da Github). È troppo vecchia per comunicare con il firmware di questo dispositivo. Leggi la nostra &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;documentazione&lt;/a&gt; su questo argomento.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 settimana</string>
     <string name="mute_8_hours">8 ore</string>
@@ -1056,7 +1056,7 @@
     <string name="nodes_empty_searching_title">Ricerca dei nodi</string>
     <string name="nodes_queued_for_deletion">%1$d nodi in coda per l'eliminazione:</string>
     <string name="nodes_unheard_remove">Elimina</string>
-    <string name="noise_floor_definition">Il rumore RF di fondo misurato dal ricevitore radio. Valori più bassi indicano di solito un ambiente di ricezione più silenzioso; −85 dBm è un riferimento di ambiente trafficato, non una soglia di guasto.</string>
+    <string name="noise_floor_definition">Il rumore RF di fondo misurato dal ricevitore radio. Valori più bassi indicano di solito un ambiente del ricevitore più silenzioso; -90 dBm è un punto di riferimento per un traffico intenso, non una soglia di guasto rigida.</string>
     <string name="noise_floor_no_reading">Rumore di fondo: nessuna lettura</string>
     <string name="none">Nessuno (disattiva)</string>
     <string name="none_quality">Nessuno</string>
@@ -1065,7 +1065,7 @@
     <string name="notes">Note</string>
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Mesh</string>
-    <string name="notification_permissions_description">Meshtastic utilizza le notifiche per tenerti aggiornato su nuovi messaggi e altri eventi importanti. È possibile aggiornare i permessi di notifica in qualsiasi momento dalle impostazioni.</string>
+    <string name="notification_permissions_description">MT_SW_APP usa le notifiche per tenerti aggiornato su nuovi messaggi e altri eventi importanti. Puoi modificare i permessi delle notifiche in qualsiasi momento dalle impostazioni.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Notifiche per i canali e i messaggi diretti.</string>
     <string name="notifications_for_low_battery_alerts">Notifiche per gli avvisi di batteria scarica per il dispositivo collegato.</string>
@@ -1087,7 +1087,7 @@
     <string name="open_bluetooth_settings">Apri le impostazioni Bluetooth</string>
     <string name="open_compass">Apri bussola</string>
     <string name="open_settings">Apri impostazioni</string>
-    <string name="open_source_description">Meshtastic è costruito con le seguenti librerie open source. Tocca una libreria per visualizzare la sua licenza.</string>
+    <string name="open_source_description">MT_SW_APP è compilato con le seguenti librerie open source. Tocca una libreria per vederne la licenza.</string>
     <string name="open_source_libraries">Librerie Open Source</string>
     <string name="open_wifi_settings">Apri le impostazioni Wi-Fi</string>
     <string name="options">Opzioni</string>
@@ -1117,10 +1117,10 @@
     <string name="paxcounter_config">Configurazione Paxcounter</string>
     <string name="periodic_position_broadcast">Trasmissione periodica della posizione</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">Meshtastic ha bisogno dei permessi "Dispositivi nelle vicinanze" abilitati per trovare e connettersi ai dispositivi tramite Bluetooth. È possibile disabilitare quando non è in uso.</string>
+    <string name="permission_missing_31">MT_SW_APP ha bisogno del permesso "Dispositivi nelle vicinanze" per trovare e collegarsi ai dispositivi via Bluetooth. Puoi disattivarlo quando non lo usi.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Posizione del telefono</string>
-    <string name="phone_location_description">Meshtastic utilizza la posizione del telefono per abilitare molte funzionalità. È possibile aggiornare i permessi riguardo la posizione in qualsiasi momento dalle impostazioni.</string>
+    <string name="phone_location_description">MT_SW_APP usa la posizione del tuo telefono per attivare diverse funzioni. Puoi aggiornare i permessi di posizione in qualsiasi momento dalle impostazioni.</string>
     <string name="pin_selected">Pin</string>
     <string name="play">Riproduci</string>
     <plurals name="plurals_hours">
@@ -1128,8 +1128,8 @@
         <item quantity="other">%1$d ore</item>
     </plurals>
     <plurals name="plurals_minutes">
-        <item quantity="one">%1$d minuto</item>
-        <item quantity="other">%1$d minuti</item>
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d secondo</item>
@@ -1310,14 +1310,14 @@
     <string name="security_icon_badge_warning_description">Badge di attenzione</string>
     <string name="security_icon_description">Stato di sicurezza</string>
     <string name="security_icon_help_dismiss">Ignora</string>
-    <string name="security_icon_help_green_lock">L'icona di un lucchetto verde chiuso indica che il canale è cifrato in modo sicuro con una chiave AES a 128 o 256 bit.</string>
-    <string name="security_icon_help_red_open_lock">L'icona di un lucchetto rosso aperto indica che il canale non è cifrato in modo sicuro, viene utilizzato per dati di posizione precisa e non utilizza una chiave oppure ne usa una da 1 byte conosciuta.</string>
+    <string name="security_icon_help_green_lock">Un lucchetto dorato indica che il canale è cifrato in modo sicuro con una chiave AES a 128 o 256 bit.</string>
+    <string name="security_icon_help_red_open_lock">Un lucchetto aperto viola indica che il canale non è cifrato in modo sicuro, serve per dati di posizione precisi e non usa alcuna chiave oppure usa una chiave nota di 1 byte.</string>
     <string name="security_icon_help_show_all">Mostra tutti i significati</string>
     <string name="security_icon_help_show_less">Mostra lo stato attuale</string>
     <string name="security_icon_help_title">Sicurezza del canale</string>
     <string name="security_icon_help_title_all">Significato di sicurezza del canale</string>
-    <string name="security_icon_help_warning_precise_mqtt">L'icona di un lucchetto rosso aperto con un avvertimento indica che il canale non è cifrato in modo sicuro, viene usato per dati di posizione precisa di cui viene fatto l'uplink su internet tramite MQTT, e non utilizza una chiave oppure ne usa una da 1 byte conosciuta.</string>
-    <string name="security_icon_help_yellow_open_lock">L'icona di un lucchetto giallo aperto indica che il canale non è cifrato in modo sicuro, non viene utilizzato per dati di posizione precisa e non utilizza una chiave oppure ne usa una da 1 byte conosciuta.</string>
+    <string name="security_icon_help_warning_precise_mqtt">Un lucchetto aperto viola con avviso indica che il canale non è cifrato in modo sicuro, serve per dati di posizione precisi che vengono inviati a internet tramite MQTT, e non usa alcuna chiave oppure usa una chiave nota di 1 byte.</string>
+    <string name="security_icon_help_yellow_open_lock">Un lucchetto aperto rosso indica che il canale non è cifrato in modo sicuro, non serve per dati di posizione precisi e non usa alcuna chiave oppure usa una chiave nota di 1 byte.</string>
     <string name="security_icon_insecure_no_precise">Canale non sicuro, non preciso</string>
     <string name="security_icon_insecure_precise_only">Canale non sicuro, posizione precisa</string>
     <string name="security_icon_secure">Sicuro</string>
@@ -1427,8 +1427,8 @@
     <string name="telemetry_config">Configurazione Telemetria</string>
     <string name="temperature">Temperatura</string>
     <string name="theme">Tema</string>
-    <string name="theme_dark">Scuro</string>
-    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Standard</string>
+    <string name="theme_light">Standard</string>
     <string name="theme_system">Predefinito di sistema</string>
     <string name="time">Ora</string>
     <string name="timeout">Timeout</string>
@@ -1439,7 +1439,7 @@
     <string name="traceroute">Traceroute</string>
     <string name="traceroute_diff">Hop di andata %1$d, hop di ritorno %2$d</string>
     <string name="traceroute_direct">Diretto</string>
-    <string name="traceroute_duration">Durata: %1$s s</string>
+    <string name="traceroute_duration">Tempo del percorso: %1$s s</string>
     <string name="traceroute_endpoint_missing">Impossibile mostrare la mappa del traceroute perché il nodo di partenza o destinazione non ha informazioni sulla posizione.</string>
     <string name="traceroute_forward_hops">Hop di andata</string>
     <plurals name="traceroute_hops">
