@@ -139,7 +139,7 @@
     <string name="bluetooth_feature_config">Nastavení</string>
     <string name="bluetooth_feature_config_description">Bezdrátová správa nastavení a kanálů zařízení.</string>
     <string name="bluetooth_feature_discovery">Objevujte</string>
-    <string name="bluetooth_feature_discovery_description">Najděte a identifikujte zařízení Meshtastic ve svém okolí.</string>
+    <string name="bluetooth_feature_discovery_description">Najděte a identifikujte mt kompatibilní zařízení v okolí.</string>
     <string name="bluetooth_fixed_pin_range">Šestimístné číslo 100000 až 999999</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_permission_blocked_notice">Přístup k zařízením v okolí je vypnutý a Android se už nezeptá. Zapněte ho v nastavení aplikace pro připojení přes Bluetooth, nebo použijte Wi-Fi či USB.</string>
@@ -221,9 +221,9 @@
     <string name="chirpy_error_unknown">Ups! Došlo k výrazné ztrátě paketů nebo rušení signálu! 📡 Zkusme tento požadavek odeslat znovu a uvidíme, jestli se nám podaří projít.</string>
     <string name="chirpy_error_unsupported_flavor">V této variantě aplikace mám omezené možnosti! 🔌 Zkuste použít verzi s plnou integrací AI Core.</string>
     <string name="chirpy_error_unsupported_platform">Ach ne! Moje anténa se na této platformě zřejmě nedokáže připojit. 📡 Zkontrolujte prosím kompatibilitu svého hardwaru!</string>
-    <string name="chirpy_intro">Ahoj! 📡 Jsem Chirpy, váš asistent Meshtastic přímo v zařízení! Mohu vám pomoci s nastavením, konfigurací, řešením problémů a tipy pro mesh sítě. S čím vám mohu pomoci?</string>
+    <string name="chirpy_intro">Dobrý den! 📡 Jsem Chirpy, váš asistent MT_SW_APP běžící přímo na zařízení! Mohu pomoci s nastavením, konfigurací, řešením problémů a tipy k síti mesh. S čím vám mohu pomoci?</string>
     <string name="chirpy_ready">Zeptat se Chirpyho</string>
-    <string name="chirpy_search_placeholder">Zeptejte se na Meshtastic…</string>
+    <string name="chirpy_search_placeholder">Zeptejte se na MT_SW_APP…</string>
     <string name="chirpy_suggested_pages_help">Zde jsou některé stránky dokumentace, které by vám mohly pomoci:</string>
     <string name="chirpy_thinking">Chirpy směruje komunikaci přes mesh síť…📡</string>
     <string name="choose_contrast">Úroveň kontrastu</string>
@@ -276,7 +276,7 @@
     <string name="config_lora_coding_rate_override_summary">Přidává korekci chyb nad rámec zvoleného profilu. Vyšší kódovací poměr prodlužuje dobu vysílání každého paketu a více zatěžuje povolený vysílací čas a kapacitu kanálu.</string>
     <string name="config_lora_coding_rate_preset_default">Výchozí profil (%1$s)</string>
     <string name="config_lora_modem_preset_licensed_summary">Předvolby pro tento region jsou určeny pouze licencovaným radioamatérům. Chcete-li je používat, povolte v konfiguraci uživatele režim Licencovaný radioamatér (Ham).</string>
-    <string name="config_lora_modem_preset_summary">Dostupné předvolby modemu, výchozí je Long Fast.</string>
+    <string name="config_lora_modem_preset_summary">Dostupné předvolby modemu. Výchozí předvolba pro MT_SW_FIRMWARE je Narrow Fast.</string>
     <string name="config_lora_region_summary">Oblast, ve které budete svá rádia používat.</string>
     <string name="config_network_udp_enabled_summary">Povolit vysílání paketů přes UDP v místní síti.</string>
     <string name="config_saved_restarting">Uzel se restartuje a bude krátce nedostupný.</string>
@@ -357,9 +357,9 @@
     <string name="delete_key_backup_confirmation">Odstraní zálohu šifrovaného klíče uloženou na tomto zařízení. Tuto akci nelze vrátit zpět.</string>
     <plurals name="delete_messages">
         <item quantity="one">Smazat zprávu?</item>
-        <item quantity="few">Smazat zprávy?</item>
-        <item quantity="many">Smazat %1$s zpráv?</item>
-        <item quantity="other">Smazat zprávy?</item>
+        <item quantity="few">Smazat %1$s zprávy?</item>
+        <item quantity="many">Smazat %1$s zprávy?</item>
+        <item quantity="other">Smazat %1$s zpráv?</item>
     </plurals>
     <string name="delete_messages_title">Smazat zprávu?</string>
     <string name="delete_selection">Smazat vybrané</string>
@@ -370,7 +370,7 @@
     <string name="desc_node_filter_clear">vyčistit filtr uzlů</string>
     <string name="description">Popis</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Ukončit</string>
     <string name="desktop_update_available_title">Je k dispozici aktualizace aplikace</string>
     <string name="desktop_update_download">Stáhnout aktualizaci %1$s</string>
@@ -380,8 +380,8 @@
     <!-- DEVICE -->
     <string name="device">Zařízení</string>
     <string name="device_configuration">Nastavení zařízení</string>
-    <string name="device_db_cache_limit">Limit mezipaměti databáze zařízení</string>
-    <string name="device_db_cache_limit_summary">Maximální počet databází zařízení uchovávaných v tomto telefonu</string>
+    <string name="device_db_cache_limit">Kolik databází zařízení uchovávat</string>
+    <string name="device_db_cache_limit_summary">Kolik databází zařízení tato aplikace uchovává současně (samostatnou pro každé zařízení, ať se připojujete přes Bluetooth, Wi-Fi nebo USB). Minimum je 3, protože najednou mohou být připojena až 3 zařízení; databáze vašich uložených zařízení se nikdy nemažou. Když se přidá další, smaže se databáze nejdéle nepoužívaného jiného zařízení.</string>
     <string name="device_gps">GPS zařízení</string>
     <string name="device_links">Odkazy na zařízení</string>
     <string name="device_links_affiliate_disclosure">Odkazy na produkty mohou být partnerské odkazy – z nákupů může Meshtastic získat provizi.</string>
@@ -419,7 +419,7 @@
     <string name="disconnected">Odpojeno</string>
     <string name="discovered_network_devices">Nalezená síťová zařízení</string>
     <!-- DISCOVERY -->
-    <string name="discovery_connection_warning">Nejste připojeni. Připojte se k zařízení Meshtastic a spusťte vyhledávání.</string>
+    <string name="discovery_connection_warning">Nepřipojeno. Připojte se k zařízení mesh, abyste mohli zahájit skenování.</string>
     <string name="discovery_delete_session">Smazat relaci</string>
     <string name="discovery_delete_session_confirm">Opravdu chcete tuto relaci vyhledávání odstranit? Tuto akci nelze vrátit zpět.</string>
     <string name="discovery_dwell_minutes">%1$d min</string>
@@ -435,7 +435,7 @@
     <string name="discovery_lora_presets_description">Vyberte jednu nebo více předvoleb ke skenování</string>
     <string name="discovery_map">Mapa vyhledávání</string>
     <string name="discovery_not_connected">Nepřipojeno</string>
-    <string name="discovery_not_connected_description">Připojte se k zařízení Meshtastic a spusťte skenování.</string>
+    <string name="discovery_not_connected_description">Připojte se k zařízení mesh, abyste mohli zahájit skenování.</string>
     <string name="discovery_preparing">Příprava skenování</string>
     <string name="discovery_reconnecting">Obnovuji připojení k %1$s</string>
     <string name="discovery_rerun_analysis">Spustit analýzu znovu</string>
@@ -495,7 +495,7 @@
     <string name="distance_filters">Filtry vzdálenosti</string>
     <string name="distance_filters_description">Filtrovat seznam uzlů a mesh mapu podle vzdálenosti od vašeho telefonu.</string>
     <string name="distance_measurements">Měření vzdálenosti</string>
-    <string name="distance_measurements_description">Zobrazí vzdálenost mezi vaším telefonem a ostatními uzly Meshtastic s určenou polohou.</string>
+    <string name="distance_measurements_description">Zobrazovat vzdálenost mezi vaším zařízením a dalšími uzly mesh s pozicí.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Vymazat hledání</string>
     <string name="doc_loading">Načítání dokumentace…</string>
@@ -576,7 +576,7 @@
     <string name="external_notification_config">Nastavení externího oznámení</string>
     <string name="factory_reset">Obnovení továrního nastavení</string>
     <string name="fair">Slabý</string>
-    <string name="fallback_node_name">Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">Oblíbené</string>
     <string name="favorite_add">Přidat '%1$s' jako oblíbený uzel?</string>
     <string name="favorite_remove">Odstranit '%1$s' z oblíbených uzlů?</string>
@@ -622,7 +622,7 @@
     <string name="firmware_maintenance_upgrade_confirm_text">Nainstaluje do zařízení %1$s rychlejší bootloader a poté znovu nainstaluje firmware. Nechte zařízení připojené, dokud se celý proces nedokončí.</string>
     <string name="firmware_maintenance_upgrade_confirm_title">Aktualizovat bootloader?</string>
     <string name="firmware_maintenance_wrong_destination">Toto umístění není aktualizační disk zařízení, takže do zařízení nebylo nic zapsáno. Vyberte vyměnitelný disk, který se zobrazí, když je zařízení v režimu aktualizace.</string>
-    <string name="firmware_old">Firmware rádia je příliš starý na to, aby mohl komunikovat s touto aplikací. Více informací o tomto naleznete v <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">naší firmware instalační příručce</a>.</string>
+    <string name="firmware_old">Firmware zařízení je příliš starý na komunikaci s touto aplikací. Více informací najdete v &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;průvodci instalací firmwaru&lt;/a&gt;.</string>
     <string name="firmware_recovery_banner">Dokončit aktualizaci %1$s</string>
     <string name="firmware_recovery_button">Pokračovat v aktualizaci firmware</string>
     <string name="firmware_recovery_dismiss">Zrušit obnovení firmwaru</string>
@@ -634,11 +634,11 @@
     <string name="firmware_update_battery_low">Baterie je příliš vybitá (%1$d%). Před aktualizací zařízení nabijte.</string>
     <string name="firmware_update_bootloader_downloading">Stahování bootloaderu…</string>
     <string name="firmware_update_bootloader_installed">Bootloader: %1$s</string>
-    <string name="firmware_update_bootloader_installing">Instalace bootloaderu. Může to trvat několik minut.</string>
+    <string name="firmware_update_bootloader_installing">Instaluje se bootloader. Trvá to několik minut. Pokud se dlouho nevrací, odpojte kabel USB a napájejte ho z baterie.</string>
     <string name="firmware_update_bootloader_latest">Nejnovější bootloader: %1$s</string>
     <string name="firmware_update_bootloader_mismatch">Bootloader hlásí %1$s, ale tento balíček je pro %2$s. Nic nebylo napsáno.</string>
     <string name="firmware_update_bootloader_model_unknown">Bootloader neoznámil model zařízení, proto nebyl balíček určený pro %1$s nahrán.</string>
-    <string name="firmware_update_bootloader_not_back">Zařízení se znovu nepřipojilo přes Bluetooth. Po připojení přes USB se zobrazí jako disk, na který můžete nahrát firmware. Případně zařízení odpojte, restartujte a použijte režim obnovení.</string>
+    <string name="firmware_update_bootloader_not_back">Zařízení se nevrátilo přes Bluetooth. Na USB čeká jako disk: nainstalujte tam firmware, nebo ho odpojte, resetujte a použijte obnovení. Pokud se dlouho nevrací, odpojte kabel USB a napájejte ho z baterie.</string>
     <string name="firmware_update_bootloader_not_upgraded">Firmware byl znovu nainstalován, ale bootloader hlásí %1$s místo %2$s.</string>
     <string name="firmware_update_bootloader_older_than">Bootloader: starší než %1$s</string>
     <string name="firmware_update_bootloader_unverified">Ověření balíčku bootloaderu %1$s se nezdařilo. Nic nebylo zapsáno.</string>
@@ -667,8 +667,8 @@
     <string name="firmware_update_no_device">Není připojeno žádné zařízení</string>
     <string name="firmware_update_node_info_missing">Chybí informace o uživateli uzlu.</string>
     <string name="firmware_update_not_found_in_release">Firmware pro %1$s nebyl ve vydání nalezen.</string>
-    <string name="firmware_update_notification_flasher">Je nainstalována verze %1$s. K dispozici je stabilní verze %2$s. Pro aktualizaci tohoto zařízení otevřete Meshtastic Flasher.</string>
-    <string name="firmware_update_open_flasher">Otevřít Meshtastic Flasher</string>
+    <string name="firmware_update_notification_flasher">Nainstalováno: %1$s. K dispozici je stabilní verze %2$s. Otevřete MT_SW_APP Flasher a aktualizujte tento hardware.</string>
+    <string name="firmware_update_open_flasher">Otevřít MT_SW_APP Flasher</string>
     <string name="firmware_update_ota_failed">Aktualizace OTA selhala: %1$s</string>
     <string name="firmware_update_ota_unsupported_reason">OTA zavaděč tohoto zařízení odmítl požadovaný způsob aktualizace: %1$s</string>
     <string name="firmware_update_preparing_flash">Příprava zařízení: mazání flash paměti. Může trvat až minutu...</string>
@@ -680,7 +680,7 @@
     <string name="firmware_update_retrying_upload">Zařízení neodpovědělo. Nahrávání se opakuje (pokus %1$d/%2$d)...</string>
     <string name="firmware_update_searching_device">Vyhledávám zařízení podporující OTA v síti...</string>
     <string name="firmware_update_select_file">Vybrat soubor</string>
-    <string name="firmware_update_slow_bootloader_hint">Aktualizace jsou s tímto bootloaderem pomalé. Bootloader Meshtastic nRF52 výrazně zrychluje aktualizace přes Bluetooth.</string>
+    <string name="firmware_update_slow_bootloader_hint">Aktualizace jsou na tomto bootloaderu pomalé. MT nRF52 Bootloader výrazně zrychlí aktualizace přes Bluetooth.</string>
     <string name="firmware_update_source_local">Zdroj: lokální soubor</string>
     <string name="firmware_update_stable">Stabilní</string>
     <string name="firmware_update_starting_dfu">Spouštění DFU...</string>
@@ -825,7 +825,7 @@
     <string name="license_notice">Svobodný software licencovaný pod GNU General Public License v3, bez záruky. Můžete jej dále šířit za stejných licenčních podmínek.</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Licencované amatérské rádio (Ham)</string>
-    <string name="licensed_amateur_radio_text">Povolení této možnosti zruší šifrování a není kompatibilní se základním nastavením Meshtastic sítě.</string>
+    <string name="licensed_amateur_radio_text">Zapnutím této volby se vypne šifrování a není kompatibilní s výchozí sítí MT_SW.</string>
     <string name="licensed_mode_enable_confirm">Povolit licencovaný režim</string>
     <string name="licensed_mode_enable_title">Povolit licencovaný režim (Ham)?</string>
     <string name="licensed_mode_enable_warning">Licencovaný režim odstraní šifrovací klíče kanálů a deaktivuje administrátorský kanál, takže veškerý provoz bude odesílán v otevřeném textu, který může kdokoli číst. Tento firmware jej navíc nemůže podepisovat, takže ostatní uzly nemohou ověřit, že pochází od vás. Tento režim není kompatibilní s výchozí sítí Meshtastic a nadále odpovídáte za dodržování podmínek své radioamatérské licence a místních předpisů.</string>
@@ -837,19 +837,19 @@
     <string name="live_update_mesh_status">Stav mesh sítě</string>
     <string name="live_update_mesh_status_shown">Stav mesh sítě ve stavové řádku a panelu oznámení</string>
     <string name="live_update_mesh_status_shown_shade">Stav mesh sítě v panelu oznámení</string>
-    <string name="live_update_mesh_status_summary">Připojení, počet uzlů online, nepřečtené zprávy a baterie rádia</string>
+    <string name="live_update_mesh_status_summary">Vše o vašem uzlu: připojení, uzly online, nepřečtené zprávy, baterie, doba provozu, zatížení kanálu, provoz, CPU, RAM, flash, PSRAM a Wi‑Fi</string>
     <string name="live_update_no_nodes">Žádné uzly ke sledování</string>
     <string name="live_update_off_summary">Zobrazit mesh síť nebo jeden uzel ve stavovém řádku a panelu oznámení</string>
-    <string name="live_update_promotion_off">Živé aktualizace Meshtasticj sou vypnuté v nastavení systému</string>
+    <string name="live_update_promotion_off">Adaptivní oznámení jsou pro MT_SW_APP v nastavení systému vypnutá</string>
     <string name="live_update_search_nodes">Vyhledat uzly</string>
     <string name="live_update_signal">SNR %1$s, RSSI %2$s</string>
     <string name="live_update_start">Spustit</string>
     <string name="live_update_stop">Zastavit</string>
     <string name="live_update_stop_action">Zastavit živé aktualizace</string>
     <string name="live_update_switch">Přepnout</string>
-    <string name="live_update_track_in">Sledovat v živém režimu</string>
+    <string name="live_update_track_in">Sledovat v adaptivních oznámeních</string>
     <string name="live_update_track_node">Sledovat uzel</string>
-    <string name="live_update_track_node_summary">Baterie, signál, poslední příjem, skoky a vzdálenost jednoho uzlu</string>
+    <string name="live_update_track_node_summary">Baterie jednoho uzlu, signál, role, zatížení kanálu, provoz, CPU a paměť, naposledy slyšen, skoky a vzdálenost</string>
     <string name="live_update_tracking_shown">Sledování uzlu %1$s ve stavovém řádku a panelu oznámení</string>
     <string name="live_update_tracking_shown_shade">Sledování uzlu %1$s v panelu oznámení</string>
     <string name="live_update_unread">%1$d nepřečtených</string>
@@ -864,7 +864,7 @@
     <string name="local_stats_battery">Baterie: %1$d%</string>
     <string name="local_stats_diagnostics_prefix">Diagnostika: %1$s</string>
     <string name="local_stats_dropped">Zahozené %1$d</string>
-    <string name="local_stats_heap">Halda</string>
+    <string name="local_stats_heap">RAM</string>
     <string name="local_stats_heap_value">%1$d/%2$d</string>
     <string name="local_stats_nodes">Uzly: %1$d online / %2$d celkem</string>
     <string name="local_stats_noise">Šum %1$d dBm</string>
@@ -912,14 +912,14 @@
     <string name="lockdown_submit">Odeslat</string>
     <string name="locked">Uzamknout</string>
     <!-- LOG -->
-    <string name="log_retention_days">Doba ukládání mesh logů</string>
+    <string name="log_retention_days">Jak dlouho uchovávat přijaté rámce</string>
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d den</item>
         <item quantity="few">%1$d dnů</item>
         <item quantity="many">%1$d dní</item>
         <item quantity="other">%1$d dní</item>
     </plurals>
-    <string name="log_retention_days_summary">Zvolte, jak dlouho chcete uchovávat záznamy. Chcete-li zanechat všechny logy, vyberte Nikdy pro jejich zachování.</string>
+    <string name="log_retention_days_summary">Po kolik dní aplikace uchovává přijaté rámce, ze kterých se počítají statistiky a grafy. Starší se mažou.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d hodina</item>
         <item quantity="few">%1$d hodin</item>
@@ -1041,9 +1041,9 @@
     <string name="mesh_map_location">Poloha v mesh mapě</string>
     <string name="mesh_map_location_description">Zobrazí modrou tečku polohy vašeho telefonu v mesh mapě.</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Upozornění na varování</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">Upozornění na hromadné zprávy</string>
     <string name="meshtastic_low_battery_notifications">Upozornění na nízký stav baterie</string>
     <string name="meshtastic_low_battery_notifications_description">Baterie rádia je téměř vybitá.</string>
@@ -1096,7 +1096,7 @@
     <string name="message_status_recipient_delivered">Doručeno příjemci</string>
     <string name="message_status_relayed_not_confirmed">Přeposláno, nepotvrzeno příjemcem</string>
     <string name="message_status_unknown">Neznámé</string>
-    <string name="message_translated_label">Překlad</string>
+    <string name="message_translated_label">Přeloženo (AI)</string>
     <string name="messages">Zprávy</string>
     <string name="metric_channel_label">%1$s %2$d</string>
     <string name="micrograms_per_cubic_meter">μg/m3</string>
@@ -1132,7 +1132,7 @@
     <string name="mqtt_topic_finder_level_region">Region</string>
     <string name="mqtt_topic_finder_only_above">Během sledování byly aktivní pouze výše uvedená témata.</string>
     <string name="must_set_region">Musíte nastavit region!</string>
-    <string name="must_update">Musíte aktualizovat aplikaci v obchodu Google Play (nebo z Githubu). Je příliš stará pro komunikaci s touto verzí firmware vysílače. Přečtěte si prosím naše <a href="https://meshtastic.org/docs/software/android/installation">dokumenty</a> na toto téma.</string>
+    <string name="must_update">Musíte tuto aplikaci aktualizovat v obchodě s aplikacemi (nebo na GitHubu). Je příliš stará na komunikaci s tímto firmwarem zařízení. Přečtěte si prosím naši &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;dokumentaci&lt;/a&gt; k tomuto tématu.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 týden</string>
     <string name="mute_8_hours">8 hodin</string>
@@ -1149,7 +1149,7 @@
     <string name="navigate_back">Přejít zpět</string>
     <string name="nearby_devices_permission">Oprávnění k zařízením v okolí</string>
     <string name="need_hardware">Potřebujete zařízení?</string>
-    <string name="need_hardware_description">Pro používání Meshtastic potřebujete kompatibilní zařízení. Naši podporovatelé a partneři nabízejí zařízení připravená k použití. Zde jsou některé z nejoblíbenějších možností.</string>
+    <string name="need_hardware_description">MT_SW funguje se zařízeními LoRa, na kterých běží firmware mesh (originální nebo MT_SW_FIRMWARE). Jak vybrat hardware a jak ho nastavit, vysvětluje dokumentace a webové stránky projektu.</string>
     <!-- NEIGHBOR -->
     <string name="neighbor_info">Informace o sousedech</string>
     <string name="neighbor_info_config">Nastavení informace o sousedech</string>
@@ -1201,11 +1201,11 @@
     <string name="node_layout_complete_description">Kompletní rozložení zobrazuje všechna dostupná data uzlu. Pole bez dat jsou automaticky skryta.</string>
     <string name="node_layout_device_role">Zařízení a Role</string>
     <string name="node_layout_distance_and_bearing">Vzdálenost a směr</string>
-    <string name="node_layout_help_signal_bad">Signál je špatný. SNR je 5,5 až 7,5 dB pod limitem SNR nastaveným vaším modemem.</string>
-    <string name="node_layout_help_signal_fair">Signál je slabý. SNR je méně než 5,5 dB pod limitem SNR nastaveným vaším modemem.</string>
-    <string name="node_layout_help_signal_good">Signál je silný. SNR je nad limitem SNR nastaveným vaším modemem.</string>
-    <string name="node_layout_help_signal_indicator">Hodnotí SNR podle limitu SNR zvoleného modemového profilu a výsledek zobrazuje pomocí barevné ikony s popiskem. RSSI se zobrazuje, ale do hodnocení se nezapočítává.</string>
-    <string name="node_layout_help_signal_none">Signál není použitelný. SNR je o více než 7,5 dB pod limitem SNR nastaveným vaším modemem.</string>
+    <string name="node_layout_help_signal_bad">Signál je slabý. SNR od %1$s do %2$s dB, RSSI nad %3$s až do %4$s dBm.</string>
+    <string name="node_layout_help_signal_fair">Signál je dostatečný. SNR nad %1$s až do %2$s dB, RSSI nad %3$s až do %4$s dBm.</string>
+    <string name="node_layout_help_signal_good">Signál je dobrý. SNR nad %1$s dB, RSSI nad %2$s dBm.</string>
+    <string name="node_layout_help_signal_indicator">Prahové hodnoty SNR se mění podle zvoleného modemového presetu, prahové hodnoty RSSI jsou stejné pro všechny presety. SNR a RSSI jsou obarveny podle vlastní hodnoty (RSSI po korekci LNA). Ikona a štítek jsou souhrnné hodnocení: když jsou známy RSSI a šum, může je snížit odstup RSSI nad šumem.</string>
+    <string name="node_layout_help_signal_none">Žádný použitelný signál. SNR pod %1$s dB, RSSI %2$s dBm nebo méně.</string>
     <string name="node_layout_hops_away">Počet skoků</string>
     <string name="node_layout_last_heard_time">Čas posledního zachycení</string>
     <string name="node_layout_log_icons">Metriky prostředí</string>
@@ -1247,7 +1247,7 @@
     <string name="nodes_unheard_keep">Ponechat</string>
     <string name="nodes_unheard_remove">Odstranit</string>
     <string name="noise_floor">Úroveň šumu</string>
-    <string name="noise_floor_definition">Úroveň okolního rádiového šumu naměřená přijímačem. Nižší hodnoty obvykle znamenají klidnější rádiové prostředí; −85 dBm je orientační hodnota pro silné rušení, nikoli pevná hranice.</string>
+    <string name="noise_floor_definition">Šum pozadí v RF měřený přijímačem zařízení. Nižší hodnoty obvykle znamenají tišší prostředí přijímače; -90 dBm je orientační bod pro velký provoz, nikoli pevná hranice chyby.</string>
     <string name="noise_floor_no_reading">Úroveň šumu: bez měření</string>
     <string name="none">Žádný (zakázat)</string>
     <string name="none_quality">Žádný</string>
@@ -1258,9 +1258,9 @@
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Mesh</string>
     <string name="notification_permission_blocked_notice">Oznámení jsou vypnutá a Android se už nezeptá. Zapněte je v nastavení aplikace, abyste dostávali upozornění na nové zprávy a další události.</string>
-    <string name="notification_permission_denied_notice">Bez oznámení vás Meshtastic nemůže upozornit na nové zprávy, nové uzly ani nízký stav baterie, když aplikace běží na pozadí.</string>
-    <string name="notification_permission_rationale">Oznámení vás upozorní, když aplikace Meshtastic není otevřená: na nové zprávy, nově nalezené uzly a nízký stav baterie rádia. Pokud je zamítnete, nic dalšího se nezmění.</string>
-    <string name="notification_permissions_description">Meshtastic vás pomocí oznámení upozorní na nové zprávy a důležité události. Nastavení oznámení si můžete kdykoli upravit.</string>
+    <string name="notification_permission_denied_notice">Bez oznámení nemůže MT_SW_APP upozornit na nové zprávy, nové uzly ani na nízkou baterii, když aplikace běží na pozadí.</string>
+    <string name="notification_permission_rationale">Oznámení jsou způsob, jak se MT_SW_APP ozve, když aplikace není otevřená: nové zprávy, nově objevené uzly a zařízení s nízkou baterií. Pokud je odmítnete, nic jiného se nezmění.</string>
+    <string name="notification_permissions_description">MT_SW_APP používá oznámení, aby vás informoval o nových zprávách a dalších důležitých událostech. Oprávnění k oznámením můžete kdykoli změnit v nastavení.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Oznámení z kanálů a přímých zpráv.</string>
     <string name="notifications_for_low_battery_alerts">Oznámení o nízké úrovni baterie připojeného zařízení.</string>
@@ -1288,7 +1288,7 @@
     <string name="open_compass">Otevřít kompas</string>
     <string name="open_location_settings">Otevřít nastavení polohy</string>
     <string name="open_settings">Otevřít nastavení</string>
-    <string name="open_source_description">Meshtastic používá následující open-source knihovny. Klepnutím zobrazíte jejich licence.</string>
+    <string name="open_source_description">MT_SW_APP je sestaven s těmito knihovnami s otevřeným zdrojovým kódem. Klepnutím na libovolnou knihovnu zobrazíte její licenci.</string>
     <string name="open_source_libraries">Open source knihovny</string>
     <string name="open_wifi_settings">Otevřít nastavení Wi-Fi</string>
     <string name="options">Nastavení</string>
@@ -1321,7 +1321,7 @@
     <string name="permission_local_network_summary">Vyhledat rádia v síti Wi-Fi</string>
     <string name="permission_location_summary">Zobrazit svou polohu na mapě a sdílet ji přes mesh síť</string>
     <string name="permission_location_summary_pre31">Najít vaše rádio přes Bluetooth, zobrazit vaši polohu na mapě a sdílet ji v mesh síti</string>
-    <string name="permission_missing_31">Meshtastic potřebuje mít povoleno oprávnění ‚Blízká zařízení‘, aby mohl vyhledávat a připojovat zařízení přes Bluetooth. Když jej nepoužíváte, můžete jej vypnout.</string>
+    <string name="permission_missing_31">MT_SW_APP potřebuje povolené oprávnění „Zařízení v okolí“, aby mohl najít zařízení a připojit se k nim přes Bluetooth. Když se nepoužívá, můžete ho vypnout.</string>
     <string name="permission_missing_pre31">V této verzi Androidu jedno oprávnění k poloze zajišťuje dvě věci: umožňuje skenování Bluetooth a zobrazuje vaši polohu na mapě mesh sítě. Sdílení vaší polohy v mesh síti zůstává vypnuté, dokud ho sami nezapnete.</string>
     <string name="permission_nearby_devices_summary">Najít a připojit se k vašemu rádiu přes Bluetooth</string>
     <string name="permission_notifications_summary">Upozorňovat na zprávy, nové uzly a vybitou baterii</string>
@@ -1342,7 +1342,7 @@
     <string name="permissions_nothing_needed">Nic nevyžaduje vaši pozornost</string>
     <string name="permissions_show">Zobrazit oprávnění</string>
     <string name="phone_location">Poloha telefonu</string>
-    <string name="phone_location_description">Meshtastic využívá polohu telefonu pro některé funkce. Oprávnění k poloze si můžete kdykoli upravit v nastavení.</string>
+    <string name="phone_location_description">MT_SW_APP používá polohu vašeho telefonu k zpřístupnění řady funkcí. Oprávnění k poloze můžete kdykoli změnit v nastavení.</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d hodina</item>
         <item quantity="few">%1$d hodin</item>
@@ -1350,10 +1350,10 @@
         <item quantity="other">%1$d hodin</item>
     </plurals>
     <plurals name="plurals_minutes">
-        <item quantity="one">%1$d minuta</item>
+        <item quantity="one">%1$d min</item>
         <item quantity="few">%1$d minut</item>
         <item quantity="many">%1$d minut</item>
-        <item quantity="other">%1$d minut</item>
+        <item quantity="other">%1$d min</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d sekunda</item>
@@ -1538,14 +1538,14 @@
     <string name="security">Zabezpečení</string>
     <string name="security_icon_description">Stav zabezpečení</string>
     <string name="security_icon_help_dismiss">Zavřít</string>
-    <string name="security_icon_help_green_lock">Zelený zámek znamená, že kanál je bezpečně šifrován buď pomocí AES klíče 128 nebo 256 bitů.</string>
-    <string name="security_icon_help_red_open_lock">Červený otevřený zámek znamená, že kanál není bezpečně šifrován, používá se pro přesná lokalizační data a používá buď vůbec žádný klíč, nebo pouze 1bajtový známý klíč.</string>
+    <string name="security_icon_help_green_lock">Zlatý zámek znamená, že kanál je bezpečně šifrován klíčem AES o délce 128 nebo 256 bitů.</string>
+    <string name="security_icon_help_red_open_lock">Fialový otevřený zámek znamená, že kanál není bezpečně šifrován, slouží k přenosu přesných údajů o poloze a nepoužívá žádný klíč nebo používá známý klíč o délce 1 bajt.</string>
     <string name="security_icon_help_show_all">Zobrazit všechny vysvětlivky</string>
     <string name="security_icon_help_show_less">Zobrazit aktuální stav</string>
     <string name="security_icon_help_title">Zabezpečení kanálu</string>
     <string name="security_icon_help_title_all">Stav zabezpečení kanálu</string>
-    <string name="security_icon_help_warning_precise_mqtt">Červený otevřený zámek s varováním znamená, že kanál není bezpečně šifrován, používá se pro přesná lokalizační data, která jsou odesílána na internet přes MQTT, a používá buď vůbec žádný klíč, nebo pouze 1bajtový známý klíč.</string>
-    <string name="security_icon_help_yellow_open_lock">Žlutý otevřený zámek znamená, že kanál není bezpečně šifrován, nepoužívá se pro přesná lokalizační data a používá buď vůbec žádný klíč, nebo pouze 1bajtový známý klíč.</string>
+    <string name="security_icon_help_warning_precise_mqtt">Fialový otevřený zámek s výstrahou znamená, že kanál není bezpečně šifrován, slouží k přenosu přesných údajů o poloze, které se přes MQTT odesílají na internet, a nepoužívá žádný klíč nebo používá známý klíč o délce 1 bajt.</string>
+    <string name="security_icon_help_yellow_open_lock">Červený otevřený zámek znamená, že kanál není bezpečně šifrován, neslouží k přenosu přesných údajů o poloze a nepoužívá žádný klíč nebo používá známý klíč o délce 1 bajt.</string>
     <string name="security_icon_insecure_no_precise">Nezabezpečený kanál, nepřesný</string>
     <string name="security_icon_insecure_precise_only">Nezabezpečený kanál, přesná poloha</string>
     <string name="security_icon_secure">Bezpečný</string>
@@ -1583,7 +1583,7 @@
     <string name="share_contact">Sdílet kontakt</string>
     <string name="share_location">Sdílet polohu</string>
     <string name="share_location_description">Použijte GPS telefonu k odesílání polohy do svého uzlu namísto použití hardwarového GPS přímo na uzlu.</string>
-    <string name="share_qr_subtext">Naskenujte tento kód pomocí aplikace Meshtastic na jiném zařízení a přidejte jej tam.</string>
+    <string name="share_qr_subtext">Naskenujte tento kód v MT_SW_APP na jiném zařízení, aby se tam přidal.</string>
     <string name="share_to">Sdílet do…</string>
     <string name="share_your_location_in_real_time">Sdílejte svou polohu v reálném čase a udržujte svou skupinu koordinovanou díky integrovaným funkcím GPS.</string>
     <string name="shared_contact_no_public_key">Tento kontakt nemá žádný veřejný klíč, takže jej nelze importovat. Kontakt bez něj vymaže všechny klíče, které vaše rádio již pro daný uzel drží. Požádejte odesílatele, aby jej znovu sdílel, jakmile si jeho uzel vymění klíče.</string>
@@ -1657,7 +1657,7 @@
     <string name="tak_server_export_data_package_desc">Vygenerovat soubor .zip pro připojení ATAK k tomuto serveru</string>
     <string name="tak_server_loading">…</string>
     <string name="tak_server_mesh_to_cot">Převodník Mesh na CoT</string>
-    <string name="tak_server_mesh_to_cot_desc">Zobrazovat uzly Meshtastic na mapě ATAK jako kontakty</string>
+    <string name="tak_server_mesh_to_cot_desc">Zobrazovat uzly MT_SW na mapě ATAK jako kontakty</string>
     <string name="tak_server_permission_blocked">Server TAK potřebuje pro přijímání připojení přístup k místní síti a Android se už nezeptá. Funkce byla prozatím vypnuta – povolte přístup v nastavení aplikace a znovu ji zapněte.</string>
     <string name="tak_server_section">Server</string>
     <string name="tak_server_status">Stav</string>
@@ -1665,7 +1665,7 @@
     <string name="tak_server_status_not_running">TAK server není spuštěn</string>
     <string name="tak_server_status_off">Vypnuto</string>
     <string name="tak_server_status_starting">Spouštění serveru TAK</string>
-    <string name="tak_server_status_unavailable">Místní TAK server je k dispozici v aplikaci Meshtastic pro Android</string>
+    <string name="tak_server_status_unavailable">Místní server TAK je v MT_SW_APP pro Android dostupný</string>
     <string name="tak_server_status_waiting">Server naslouchá na 127.0.0.1:8089 — čeká na ATAK</string>
     <string name="tak_server_test_card_title">Test TAK mesh sítě (ladění)</string>
     <string name="tak_server_test_protocol_v1_label">V1 (starší firmware &lt; 2.8.0 – PLI + pouze chat)</string>
@@ -1678,8 +1678,8 @@
     <string name="telemetry_config">Nastavení telemetrie</string>
     <string name="temperature">Teplota</string>
     <string name="theme">Vzhled</string>
-    <string name="theme_dark">Tmavý</string>
-    <string name="theme_light">Světlý</string>
+    <string name="theme_dark">Standardní</string>
+    <string name="theme_light">Standardní</string>
     <string name="theme_system">Podle systému</string>
     <string name="time">Čas</string>
     <string name="timeout">Vypršel čas spojení</string>
@@ -1689,14 +1689,14 @@
     <string name="traceroute">Traceroute</string>
     <string name="traceroute_diff">Skok směrem k %1$d Skok zpět do %2$d</string>
     <string name="traceroute_direct">Přímý</string>
-    <string name="traceroute_duration">Doba trvání: %1$s s</string>
+    <string name="traceroute_duration">Čas trasy: %1$s s</string>
     <string name="traceroute_endpoint_missing">Nelze zobrazit mapu traceroute, protože počáteční nebo cílový uzel nemá informace o poloze.</string>
     <string name="traceroute_forward_hops">Skoky k cíli</string>
     <plurals name="traceroute_hops">
         <item quantity="one">1 skok</item>
-        <item quantity="few">%d skoky</item>
-        <item quantity="many">%d hopů</item>
-        <item quantity="other">%d skoků</item>
+        <item quantity="few">%1$d skoky</item>
+        <item quantity="many">%1$d skoku</item>
+        <item quantity="other">%1$d skoků</item>
     </plurals>
     <string name="traceroute_log">Traceroute</string>
     <string name="traceroute_map_no_data">V tomto traceroute zatím nejsou žádné uzly, které lze zobrazit na mapě.</string>
@@ -1797,8 +1797,8 @@
     <string name="website">Webová stránka</string>
     <!-- WEBSOCKET -->
     <string name="weight">Hmotnost</string>
-    <string name="what_is_meshtastic">Co je Meshtastic?</string>
-    <string name="what_is_meshtastic_description">Open source, decentralizovaná mesh síť fungující bez běžné infrastruktury, která využívá cenově dostupná rádiová zařízení s nízkou spotřebou.</string>
+    <string name="what_is_meshtastic">Čím je MT_SW?</string>
+    <string name="what_is_meshtastic_description">MT_SW je aplikace a komunita kolem otevřené sítě LoRa mesh, která funguje bez internetu a základnových stanic: zařízení předávají zprávy od uzlu k uzlu. Aplikace rozšiřuje originál o plánovač spojení, panorama terénu, offline asistenta a překladatel, dodatečné statistiky, bohatší seznam uzlů a mnoho dalších nastavení. Vytváříme ji společně s místní komunitou regionu Świętokrzyskie a připojit se může kdokoli.</string>
     <!-- WIDGET -->
     <string name="widget_node_tracker_choose">Vyberte uzel ke sledování</string>
     <string name="widget_node_tracker_not_found">Uzel nenalezen. Klepnutím vyberte uzel.</string>

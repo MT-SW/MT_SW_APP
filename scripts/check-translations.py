@@ -258,7 +258,9 @@ def check(lang, commit):
             known = set()
             for base in folder.glob("*.xml"):
                 known |= set(entries(base))
-            errors += [f"{path.relative_to(ROOT)}: {n}: not in English any more" for n in entries(path) if n not in known]
+            # a language may need more plural forms than English (Czech: few, many), so compare plurals by name
+            keys = {k.split("#")[0] for k in known}
+            errors += [f"{path.relative_to(ROOT)}: {n}: not in English any more" for n in entries(path) if n.split("#")[0] not in keys]
     errors = sorted(set(errors))
     print(f"{lang}: {total} texts, {absent} missing, {len(errors)} problems")
     for line in errors[:80]:
