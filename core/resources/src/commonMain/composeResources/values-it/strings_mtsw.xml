@@ -3355,7 +3355,7 @@
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected">Traceroute al broadcast rifiutato</string>
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected_description">Il traceroute multi-hop verso l'indirizzo di broadcast non è consentito.</string>
     <string name="schema_clientnotification_notificationtype_traceroute_rate_limited">Limite di frequenza del traceroute</string>
-    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Si può inviare un solo traceroute ogni 30 secondi.</string>
+    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Si può inviare un solo traceroute ogni 10 secondi.</string>
     <string name="schema_clientnotification_notificationtype_unset">Notifica</string>
     <string name="schema_clientnotification_notificationtype_unset_description">Una notifica dal dispositivo.</string>
     <string name="schema_clientnotification_notificationtype_unsigned_identity_update_ignored">Aggiornamento non firmato ignorato</string>

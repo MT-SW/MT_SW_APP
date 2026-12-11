@@ -49,7 +49,7 @@ class SchemaStringsSync(private val rootDir: File) {
     /** The English file the registry implies. The header is borrowed from `strings.xml`, so the licence is one text. */
     fun expectedEnglish(): String = StringsXml.render(
         header = StringsXml.header(englishStrings.readText()),
-        bodies = SchemaCatalog.all().mapValues { (_, text) -> StringsXml.escape(text) },
+        bodies = SchemaCatalog.all().mapValues { (key, text) -> StringsXml.escape(OUR_WORDING[key] ?: text) },
         notice = notice(catalogPin),
     )
 
@@ -88,6 +88,13 @@ class SchemaStringsSync(private val rootDir: File) {
     private fun schemaKeys(names: Set<String>): Set<String> = names.filterTo(HashSet()) { it.startsWith("schema_") }
 
     companion object {
+        /** Texts where MT_SW behaves differently from what the schema says; they survive every sync. */
+        private val OUR_WORDING =
+            mapOf(
+                "schema_clientnotification_notificationtype_traceroute_rate_limited_description" to
+                    "Only one traceroute can be sent every 10 seconds.",
+            )
+
         const val HAND_WRITTEN = "strings.xml"
         const val GENERATED = "schema_strings.xml"
         const val GENERATED_KT = "org/meshtastic/core/model/SchemaEnumLabels.kt"

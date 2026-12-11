@@ -3437,7 +3437,7 @@
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected">Traceroute an Broadcast-Adresse abgelehnt</string>
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected_description">Ein Mehrsprünge-Traceroute an die Broadcast-Adresse ist nicht erlaubt.</string>
     <string name="schema_clientnotification_notificationtype_traceroute_rate_limited">Traceroute-Ratenbegrenzung</string>
-    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Es kann nur ein Traceroute alle 30 Sekunden gesendet werden.</string>
+    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Es kann nur ein Traceroute alle 10 Sekunden gesendet werden.</string>
     <string name="schema_clientnotification_notificationtype_unset">Benachrichtigung</string>
     <string name="schema_clientnotification_notificationtype_unset_description">Eine Benachrichtigung vom Gerät.</string>
     <string name="schema_clientnotification_notificationtype_unsigned_identity_update_ignored">Unsignierte Aktualisierung ignoriert</string>

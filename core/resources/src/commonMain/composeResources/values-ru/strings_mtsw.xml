@@ -2566,7 +2566,7 @@
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected">Трассировка на широковещательный адрес отклонена</string>
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected_description">Трассировка (traceroute) на несколько хопов на широковещательный адрес не разрешена.</string>
     <string name="schema_clientnotification_notificationtype_traceroute_rate_limited">Ограничение частоты трассировки</string>
-    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Трассировку (traceroute) можно отправлять только раз в 30 секунд.</string>
+    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Трассировку (traceroute) можно отправлять только раз в 10 секунд.</string>
     <string name="schema_clientnotification_notificationtype_unset">Уведомление</string>
     <string name="schema_clientnotification_notificationtype_unset_description">Уведомление от устройства.</string>
     <string name="schema_clientnotification_notificationtype_unsigned_identity_update_ignored">Неподписанное обновление проигнорировано</string>

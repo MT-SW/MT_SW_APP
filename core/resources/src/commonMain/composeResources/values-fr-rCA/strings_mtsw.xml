@@ -3481,7 +3481,7 @@
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected">Trace de routage vers diffusion rejetée</string>
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected_description">Une trace de routage (traceroute) multi-sauts vers l'adresse de diffusion n'est pas autorisée.</string>
     <string name="schema_clientnotification_notificationtype_traceroute_rate_limited">Limite de fréquence des traces</string>
-    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Une seule trace de routage peut être envoyée toutes les 30 secondes.</string>
+    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Une seule trace de routage peut être envoyée toutes les 10 secondes.</string>
     <string name="schema_clientnotification_notificationtype_unset">Notification</string>
     <string name="schema_clientnotification_notificationtype_unset_description">Une notification de l'appareil.</string>
     <string name="schema_clientnotification_notificationtype_unsigned_identity_update_ignored">Mise à jour non signée ignorée</string>

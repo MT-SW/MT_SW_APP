@@ -4013,7 +4013,7 @@
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected">Traceroute a dirección de difusión rechazado</string>
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected_description">No se permite el traceroute de varios saltos a la dirección de difusión.</string>
     <string name="schema_clientnotification_notificationtype_traceroute_rate_limited">Límite de frecuencia de traceroute</string>
-    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Solo se puede enviar un traceroute cada 30 segundos.</string>
+    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Solo se puede enviar un traceroute cada 10 segundos.</string>
     <string name="schema_clientnotification_notificationtype_unset">Notificación</string>
     <string name="schema_clientnotification_notificationtype_unset_description">Una notificación del dispositivo.</string>
     <string name="schema_clientnotification_notificationtype_unsigned_identity_update_ignored">Actualización sin firma ignorada</string>

@@ -3168,7 +3168,7 @@
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected">Trasa na vysílací adresu odmítnuta</string>
     <string name="schema_clientnotification_notificationtype_traceroute_broadcast_rejected_description">Vícenásobná trasa (traceroute) na vysílací adresu není povolena.</string>
     <string name="schema_clientnotification_notificationtype_traceroute_rate_limited">Omezení rychlosti trasy</string>
-    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Trasu (traceroute) lze odeslat jen jednou za 30 sekund.</string>
+    <string name="schema_clientnotification_notificationtype_traceroute_rate_limited_description">Trasu (traceroute) lze odeslat jen jednou za 10 sekund.</string>
     <string name="schema_clientnotification_notificationtype_unset">Oznámení</string>
     <string name="schema_clientnotification_notificationtype_unset_description">Oznámení ze zařízení.</string>
     <string name="schema_clientnotification_notificationtype_unsigned_identity_update_ignored">Nepodepsaná aktualizace ignorována</string>
