@@ -24,6 +24,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import co.touchlab.kermit.Logger
+import kotlinx.cinterop.ExperimentalForeignApi
 import org.meshtastic.core.repository.UiPrefs
 import platform.Foundation.NSLocale
 import platform.Foundation.NSUserDefaults
