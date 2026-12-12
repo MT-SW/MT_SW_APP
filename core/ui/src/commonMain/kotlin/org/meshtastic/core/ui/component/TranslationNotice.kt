@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -54,18 +55,24 @@ internal fun noticeLanguage(tag: String): String =
 internal fun needsTranslationNotice(language: String): Boolean = language.lowercase() in MACHINE_TRANSLATED
 
 /**
- * Shows, once for every language, that the language in use was largely translated by a machine. It reaches a new
- * installation (after the introduction), a person who updates and a person who switches to another such language.
- * Returns true while it is on screen or may still come, so other start-up windows wait.
+ * Shows, after every change of the language to one of these, that the language in use was largely translated by a
+ * machine. It reaches a new installation (after the introduction), a person who updates and a person who switches the
+ * language again. Returns true while it is on screen or may still come, so other start-up windows wait.
  */
 @Composable
 internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
     val chosen by uiViewModel.chosenLanguage.collectAsStateWithLifecycle()
     val language = noticeLanguage(chosen.ifEmpty { Locale.current.toLanguageTag() })
-    if (!needsTranslationNotice(language)) return false
-    val shownLanguages by uiViewModel.translationNoticeLanguages.collectAsStateWithLifecycle()
-    // Null while the saved choice is still being read; the notice comes once for every language.
-    val shown: Boolean? = shownLanguages?.let { language in it.split(",") }
+    val lastLanguage by uiViewModel.translationNoticeLanguage.collectAsStateWithLifecycle()
+    if (!needsTranslationNotice(language)) {
+        // A language without the notice is remembered too, so coming back to a machine translated one shows it again.
+        LaunchedEffect(language, lastLanguage) {
+            if (lastLanguage != null && lastLanguage != language) uiViewModel.onTranslationNoticeLanguage(language)
+        }
+        return false
+    }
+    // Null while the saved language is still being read; the notice comes after every change of the language.
+    val shown: Boolean? = lastLanguage?.let { it == language }
     val introDone by uiViewModel.appIntroCompleted.collectAsStateWithLifecycle()
     var reporting by rememberSaveable { mutableStateOf(false) }
     if (reporting) ReportIssuesDialog(onDismiss = { reporting = false })
@@ -88,13 +95,13 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
             confirmText = stringResource(Res.string.okay),
             onConfirm = {
                 Logger.withTag("TranslationNotice").i { "Closed" }
-                uiViewModel.onTranslationNoticeShown(language)
+                uiViewModel.onTranslationNoticeLanguage(language)
             },
             dismissText = stringResource(Res.string.translation_notice_report),
             onDismiss = {
                 Logger.withTag("TranslationNotice").i { "Report chosen" }
                 reporting = true
-                uiViewModel.onTranslationNoticeShown(language)
+                uiViewModel.onTranslationNoticeLanguage(language)
             },
             dismissable = false,
         )

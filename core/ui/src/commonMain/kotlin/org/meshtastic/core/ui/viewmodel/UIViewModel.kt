@@ -586,12 +586,12 @@ class UIViewModel(
     }
 
     /** Prefs behind the one-time notice about machine translation. */
-    val translationNoticeLanguages: StateFlow<String?> = uiPrefs.translationNoticeLanguages
+    val translationNoticeLanguage: StateFlow<String?> = uiPrefs.translationNoticeLanguage
 
     /** The language chosen in the app settings (empty: the language of the system). */
     val chosenLanguage: StateFlow<String> = uiPrefs.locale
 
-    fun onTranslationNoticeShown(language: String) = uiPrefs.addTranslationNoticeLanguage(language)
+    fun onTranslationNoticeLanguage(language: String) = uiPrefs.setTranslationNoticeLanguage(language)
 
     /** Prefs behind the "what's new" list. */
     val whatsNewSeenBuild: StateFlow<String?> = uiPrefs.whatsNewSeenBuild
