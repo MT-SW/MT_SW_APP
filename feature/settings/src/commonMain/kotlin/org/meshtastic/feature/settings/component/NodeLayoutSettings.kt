@@ -71,6 +71,17 @@ import org.meshtastic.core.resources.node_layout_preview
 import org.meshtastic.core.resources.node_layout_relative_last_heard
 import org.meshtastic.core.resources.node_layout_section_title
 import org.meshtastic.core.resources.node_layout_signal_direct_only
+import org.meshtastic.core.resources.nx_set_all
+import org.meshtastic.core.resources.nx_set_desc
+import org.meshtastic.core.resources.nx_set_display
+import org.meshtastic.core.resources.nx_set_ether
+import org.meshtastic.core.resources.nx_set_hardware
+import org.meshtastic.core.resources.nx_set_icons_only
+import org.meshtastic.core.resources.nx_set_legend
+import org.meshtastic.core.resources.nx_set_packets
+import org.meshtastic.core.resources.nx_set_paged
+import org.meshtastic.core.resources.nx_set_paged_hint
+import org.meshtastic.core.resources.nx_set_title
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.LocalNodeExtraConfig
@@ -422,42 +433,42 @@ private fun NodeExtraSettings(
     var showLegend by remember { mutableStateOf(false) }
     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
     Text(
-        text = "Dodatkowe statystyki",
+        text = stringResource(Res.string.nx_set_title),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp),
     )
     Text(
-        text = "Dane z ostatniego pakietu węzła. Metryki środowiskowe pokazują napięcie, prąd i pogodę.",
+        text = stringResource(Res.string.nx_set_desc),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
     )
     SwitchPreference(
-        title = "Pakiety (TX, RX, błędne, duplikaty)",
+        title = stringResource(Res.string.nx_set_packets),
         checked = packets,
         enabled = true,
         onCheckedChange = onPacketsChange,
     )
     SwitchPreference(
-        title = "Eter (zajętość kanału, czas nadawania, szum — w linii ze skokami)",
+        title = stringResource(Res.string.nx_set_ether),
         checked = ether,
         enabled = true,
         onCheckedChange = onEtherChange,
     )
     SwitchPreference(
-        title = "Sprzęt (procesor, pamięć, Wi-Fi)",
+        title = stringResource(Res.string.nx_set_hardware),
         checked = hardware,
         enabled = true,
         onCheckedChange = onHardwareChange,
     )
     Text(
-        text = "Sposób pokazywania",
+        text = stringResource(Res.string.nx_set_display),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp),
     )
-    val modes = listOf(NodeExtraMode.PAGED to "Strony", NodeExtraMode.ALL to "Wszystko naraz")
+    val modes = listOf(NodeExtraMode.PAGED to stringResource(Res.string.nx_set_paged), NodeExtraMode.ALL to stringResource(Res.string.nx_set_all))
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         modes.forEachIndexed { index, (option, label) ->
             SegmentedButton(
@@ -470,7 +481,7 @@ private fun NodeExtraSettings(
     }
     if (mode == NodeExtraMode.PAGED) {
         Text(
-            text = "Strony zmieniają się same. Możesz je też przesuwać palcem w lewo i w prawo.",
+            text = stringResource(Res.string.nx_set_paged_hint),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
@@ -479,18 +490,18 @@ private fun NodeExtraSettings(
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.weight(1f)) {
             SwitchPreference(
-                title = "Same ikony (bez podpisów)",
+                title = stringResource(Res.string.nx_set_icons_only),
                 checked = iconsOnly,
                 enabled = true,
                 onCheckedChange = onIconsOnlyChange,
             )
         }
         IconButton(onClick = { showLegend = true }) {
-            Icon(imageVector = MeshtasticIcons.Info, contentDescription = "Znaczenie ikon")
+            Icon(imageVector = MeshtasticIcons.Info, contentDescription = stringResource(Res.string.nx_set_legend))
         }
     }
     if (showLegend) {
-        InfoWindow(title = "Znaczenie ikon", onDismiss = { showLegend = false }) {
+        InfoWindow(title = stringResource(Res.string.nx_set_legend), onDismiss = { showLegend = false }) {
             Column {
                 nodeExtraLegend.forEach { (icon, meaning) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {

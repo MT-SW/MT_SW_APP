@@ -53,11 +53,75 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeExtraMode
 import org.meshtastic.core.model.NodeExtraStats
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.nx_chip_airutil
+import org.meshtastic.core.resources.nx_chip_bad
+import org.meshtastic.core.resources.nx_chip_baro
+import org.meshtastic.core.resources.nx_chip_ble
+import org.meshtastic.core.resources.nx_chip_channel
+import org.meshtastic.core.resources.nx_chip_chutil
+import org.meshtastic.core.resources.nx_chip_cpu
+import org.meshtastic.core.resources.nx_chip_current
+import org.meshtastic.core.resources.nx_chip_distance
+import org.meshtastic.core.resources.nx_chip_dupe
+import org.meshtastic.core.resources.nx_chip_flash
+import org.meshtastic.core.resources.nx_chip_gust
+import org.meshtastic.core.resources.nx_chip_hum
+import org.meshtastic.core.resources.nx_chip_iaq
+import org.meshtastic.core.resources.nx_chip_light
+import org.meshtastic.core.resources.nx_chip_noise
+import org.meshtastic.core.resources.nx_chip_pax
+import org.meshtastic.core.resources.nx_chip_psram
+import org.meshtastic.core.resources.nx_chip_radiation
+import org.meshtastic.core.resources.nx_chip_rain
+import org.meshtastic.core.resources.nx_chip_ram
+import org.meshtastic.core.resources.nx_chip_relay
+import org.meshtastic.core.resources.nx_chip_rx
+import org.meshtastic.core.resources.nx_chip_soil
+import org.meshtastic.core.resources.nx_chip_soil_hum
+import org.meshtastic.core.resources.nx_chip_temp
+import org.meshtastic.core.resources.nx_chip_tx
+import org.meshtastic.core.resources.nx_chip_uv
+import org.meshtastic.core.resources.nx_chip_voltage
+import org.meshtastic.core.resources.nx_chip_weight
+import org.meshtastic.core.resources.nx_chip_wifi
+import org.meshtastic.core.resources.nx_chip_wind
+import org.meshtastic.core.resources.nx_legend_01
+import org.meshtastic.core.resources.nx_legend_02
+import org.meshtastic.core.resources.nx_legend_03
+import org.meshtastic.core.resources.nx_legend_04
+import org.meshtastic.core.resources.nx_legend_05
+import org.meshtastic.core.resources.nx_legend_06
+import org.meshtastic.core.resources.nx_legend_07
+import org.meshtastic.core.resources.nx_legend_08
+import org.meshtastic.core.resources.nx_legend_09
+import org.meshtastic.core.resources.nx_legend_10
+import org.meshtastic.core.resources.nx_legend_11
+import org.meshtastic.core.resources.nx_legend_12
+import org.meshtastic.core.resources.nx_legend_13
+import org.meshtastic.core.resources.nx_legend_14
+import org.meshtastic.core.resources.nx_legend_15
+import org.meshtastic.core.resources.nx_legend_16
+import org.meshtastic.core.resources.nx_legend_17
+import org.meshtastic.core.resources.nx_legend_18
+import org.meshtastic.core.resources.nx_legend_19
+import org.meshtastic.core.resources.nx_legend_20
+import org.meshtastic.core.resources.nx_legend_21
+import org.meshtastic.core.resources.nx_legend_22
+import org.meshtastic.core.resources.nx_legend_23
+import org.meshtastic.core.resources.nx_legend_24
+import org.meshtastic.core.resources.nx_legend_25
+import org.meshtastic.core.resources.nx_legend_26
+import org.meshtastic.core.resources.nx_legend_27
+import org.meshtastic.core.resources.nx_legend_28
+import org.meshtastic.core.resources.nx_legend_29
 import org.meshtastic.core.ui.icon.AirQuality
 import org.meshtastic.core.ui.icon.AirUtilization
 import org.meshtastic.core.ui.icon.Bluetooth
@@ -119,47 +183,52 @@ const val NODE_EXTRA_PAGE_MILLIS = 4_000L
 private const val MANUAL_PAUSE_TICKS = 3
 
 /** One reading: an icon in the app's own grey style, a short label (hidden when icons only) and the value. */
-data class ExtraChip(val icon: (@Composable () -> ImageVector)?, val label: String, val value: String)
+data class ExtraChip(
+    val icon: (@Composable () -> ImageVector)?,
+    val label: StringResource,
+    val value: String,
+    val labelArg: String? = null,
+)
 
 /** A themed run of readings; packet and hardware groups are pushed to the right edge of the card. */
 private data class ExtraGroup(val chips: List<ExtraChip>, val rightAligned: Boolean)
 
 private data class ExtraPage(val chips: List<ExtraChip>, val rightAligned: Boolean)
 
-private fun legend(icon: (@Composable () -> ImageVector)?, text: String) = icon to text
+private fun legend(icon: (@Composable () -> ImageVector)?, text: StringResource) = icon to text
 
 /** Icon -> meaning, for the (i) legend in the settings. */
-val nodeExtraLegend: List<Pair<(@Composable () -> ImageVector)?, String>> =
+val nodeExtraLegend: List<Pair<(@Composable () -> ImageVector)?, StringResource>> =
     listOf(
-        legend({ MeshtasticIcons.Temperature }, "Temperatura"),
-        legend({ MeshtasticIcons.Humidity }, "Wilgotność"),
-        legend({ MeshtasticIcons.Pressure }, "Ciśnienie"),
-        legend({ MeshtasticIcons.WindDirection }, "Wiatr (prędkość, kierunek)"),
-        legend({ MeshtasticIcons.Speed }, "Poryw wiatru"),
-        legend({ MeshtasticIcons.Tsunami }, "Deszcz (1 godz. / 24 godz.)"),
-        legend({ MeshtasticIcons.LightMode }, "Światło / promieniowanie UV"),
-        legend({ MeshtasticIcons.DetectionSensor }, "Promieniowanie"),
-        legend({ MeshtasticIcons.Distance }, "Odległość / poziom"),
-        legend({ MeshtasticIcons.Weight }, "Waga"),
-        legend({ MeshtasticIcons.SoilTemperature }, "Gleba (temperatura)"),
-        legend({ MeshtasticIcons.SoilMoisture }, "Gleba (wilgotność)"),
-        legend({ MeshtasticIcons.AirQuality }, "Jakość powietrza"),
-        legend({ MeshtasticIcons.PeopleCount }, "Licznik osób (BLE / Wi-Fi)"),
-        legend({ MeshtasticIcons.Voltage }, "Napięcie"),
-        legend({ MeshtasticIcons.ElectricPower }, "Prąd / kanały zasilania"),
-        legend({ MeshtasticIcons.ChannelUtilization }, "Zajętość kanału"),
-        legend({ MeshtasticIcons.AirUtilization }, "Czas nadawania"),
-        legend({ MeshtasticIcons.Snr }, "Szum tła (poziom szumu na kanale)"),
-        legend(null, "TX: pakiety wysłane"),
-        legend(null, "RX: pakiety odebrane"),
-        legend(null, "B: pakiety błędne (uszkodzone)"),
-        legend(null, "D: duplikaty"),
-        legend(null, "Przek.: pakiety przekazane dalej"),
-        legend({ MeshtasticIcons.Wifi }, "Siła sygnału Wi-Fi węzła (z jego pakietu)"),
-        legend({ MeshtasticIcons.Bluetooth }, "Siła sygnału Bluetooth telefonu połączonego z węzłem (z jego pakietu)"),
-        legend({ MeshtasticIcons.Memory }, "Procesor (CPU)"),
-        legend({ MeshtasticIcons.DataUsage }, "Wolna pamięć"),
-        legend({ MeshtasticIcons.Storage }, "Zajęta pamięć flash / PSRAM"),
+        legend({ MeshtasticIcons.Temperature }, Res.string.nx_legend_01),
+        legend({ MeshtasticIcons.Humidity }, Res.string.nx_legend_02),
+        legend({ MeshtasticIcons.Pressure }, Res.string.nx_legend_03),
+        legend({ MeshtasticIcons.WindDirection }, Res.string.nx_legend_04),
+        legend({ MeshtasticIcons.Speed }, Res.string.nx_legend_05),
+        legend({ MeshtasticIcons.Tsunami }, Res.string.nx_legend_06),
+        legend({ MeshtasticIcons.LightMode }, Res.string.nx_legend_07),
+        legend({ MeshtasticIcons.DetectionSensor }, Res.string.nx_legend_08),
+        legend({ MeshtasticIcons.Distance }, Res.string.nx_legend_09),
+        legend({ MeshtasticIcons.Weight }, Res.string.nx_legend_10),
+        legend({ MeshtasticIcons.SoilTemperature }, Res.string.nx_legend_11),
+        legend({ MeshtasticIcons.SoilMoisture }, Res.string.nx_legend_12),
+        legend({ MeshtasticIcons.AirQuality }, Res.string.nx_legend_13),
+        legend({ MeshtasticIcons.PeopleCount }, Res.string.nx_legend_14),
+        legend({ MeshtasticIcons.Voltage }, Res.string.nx_legend_15),
+        legend({ MeshtasticIcons.ElectricPower }, Res.string.nx_legend_16),
+        legend({ MeshtasticIcons.ChannelUtilization }, Res.string.nx_legend_17),
+        legend({ MeshtasticIcons.AirUtilization }, Res.string.nx_legend_18),
+        legend({ MeshtasticIcons.Snr }, Res.string.nx_legend_19),
+        legend(null, Res.string.nx_legend_20),
+        legend(null, Res.string.nx_legend_21),
+        legend(null, Res.string.nx_legend_22),
+        legend(null, Res.string.nx_legend_23),
+        legend(null, Res.string.nx_legend_24),
+        legend({ MeshtasticIcons.Wifi }, Res.string.nx_legend_25),
+        legend({ MeshtasticIcons.Bluetooth }, Res.string.nx_legend_26),
+        legend({ MeshtasticIcons.Memory }, Res.string.nx_legend_27),
+        legend({ MeshtasticIcons.DataUsage }, Res.string.nx_legend_28),
+        legend({ MeshtasticIcons.Storage }, Res.string.nx_legend_29),
     )
 
 private fun Float?.ok(): Float? = this?.takeIf { !it.isNaN() && !it.isInfinite() }
@@ -172,27 +241,27 @@ private fun weatherChips(node: Node, tempF: Boolean, imperial: Boolean): List<Ex
     val aq = node.airQualityMetrics
     val pax = node.paxcounter
     (env.temperature ?: aq.co2_temperature).ok()?.let {
-        add(ExtraChip({ MeshtasticIcons.Temperature }, "Temp.", MetricFormatter.temperature(it, tempF)))
+        add(ExtraChip({ MeshtasticIcons.Temperature }, Res.string.nx_chip_temp, MetricFormatter.temperature(it, tempF)))
     }
     // A reported 0% is a reading: only a missing or NaN value hides the chip (same rule as the node tiles).
     reportedHumidity(env.relative_humidity.ok(), aq.co2_humidity.ok())?.let {
-        add(ExtraChip({ MeshtasticIcons.Humidity }, "Wilg.", MetricFormatter.humidity(it)))
+        add(ExtraChip({ MeshtasticIcons.Humidity }, Res.string.nx_chip_hum, MetricFormatter.humidity(it)))
     }
     env.barometric_pressure
         .ok()
         ?.takeIf { it != 0f }
         ?.let {
-            add(ExtraChip({ MeshtasticIcons.Pressure }, "Baro", MetricFormatter.pressure(it)))
+            add(ExtraChip({ MeshtasticIcons.Pressure }, Res.string.nx_chip_baro, MetricFormatter.pressure(it)))
         }
     env.wind_speed.ok()?.let { speed ->
         val dir = env.wind_direction?.let { " $it°" } ?: ""
-        add(ExtraChip({ MeshtasticIcons.WindDirection }, "Wiatr", MetricFormatter.windSpeed(speed, imperial) + dir))
+        add(ExtraChip({ MeshtasticIcons.WindDirection }, Res.string.nx_chip_wind, MetricFormatter.windSpeed(speed, imperial) + dir))
     }
     env.wind_gust
         .ok()
         ?.takeIf { it != 0f }
         ?.let {
-            add(ExtraChip({ MeshtasticIcons.Speed }, "Poryw", MetricFormatter.windSpeed(it, imperial)))
+            add(ExtraChip({ MeshtasticIcons.Speed }, Res.string.nx_chip_gust, MetricFormatter.windSpeed(it, imperial)))
         }
     val rain1 = env.rainfall_1h.ok()
     val rain24 = env.rainfall_24h.ok()
@@ -203,24 +272,24 @@ private fun weatherChips(node: Node, tempF: Boolean, imperial: Boolean): List<Ex
                 rain24?.let { MetricFormatter.rainfall(it, imperial) },
             )
                 .joinToString(" / ")
-        add(ExtraChip({ MeshtasticIcons.Tsunami }, "Deszcz", text))
+        add(ExtraChip({ MeshtasticIcons.Tsunami }, Res.string.nx_chip_rain, text))
     }
-    env.lux.ok()?.let { add(ExtraChip({ MeshtasticIcons.LightMode }, "Światło", "${fmt(it, 0)} lx")) }
-    env.uv_lux.ok()?.let { add(ExtraChip({ MeshtasticIcons.LightMode }, "UV", fmt(it, 1))) }
-    env.radiation.ok()?.let { add(ExtraChip({ MeshtasticIcons.DetectionSensor }, "Promien.", "${fmt(it, 1)} µR/h")) }
-    env.distance.ok()?.let { add(ExtraChip({ MeshtasticIcons.Distance }, "Odl.", "${fmt(it, 0)} mm")) }
-    env.weight.ok()?.let { add(ExtraChip({ MeshtasticIcons.Weight }, "Waga", MetricFormatter.weight(it, imperial))) }
+    env.lux.ok()?.let { add(ExtraChip({ MeshtasticIcons.LightMode }, Res.string.nx_chip_light, "${fmt(it, 0)} lx")) }
+    env.uv_lux.ok()?.let { add(ExtraChip({ MeshtasticIcons.LightMode }, Res.string.nx_chip_uv, fmt(it, 1))) }
+    env.radiation.ok()?.let { add(ExtraChip({ MeshtasticIcons.DetectionSensor }, Res.string.nx_chip_radiation, "${fmt(it, 1)} µR/h")) }
+    env.distance.ok()?.let { add(ExtraChip({ MeshtasticIcons.Distance }, Res.string.nx_chip_distance, "${fmt(it, 0)} mm")) }
+    env.weight.ok()?.let { add(ExtraChip({ MeshtasticIcons.Weight }, Res.string.nx_chip_weight, MetricFormatter.weight(it, imperial))) }
     env.soil_temperature.ok()?.let {
-        add(ExtraChip({ MeshtasticIcons.SoilTemperature }, "Gleba", MetricFormatter.temperature(it, tempF)))
+        add(ExtraChip({ MeshtasticIcons.SoilTemperature }, Res.string.nx_chip_soil, MetricFormatter.temperature(it, tempF)))
     }
     env.soil_moisture
         ?.takeIf { it in 0..100 }
         ?.let {
-            add(ExtraChip({ MeshtasticIcons.SoilMoisture }, "Wilg. gl.", MetricFormatter.percent(it)))
+            add(ExtraChip({ MeshtasticIcons.SoilMoisture }, Res.string.nx_chip_soil_hum, MetricFormatter.percent(it)))
         }
-    env.iaq?.takeIf { it != 0 }?.let { add(ExtraChip({ MeshtasticIcons.AirQuality }, "IAQ", "$it")) }
+    env.iaq?.takeIf { it != 0 }?.let { add(ExtraChip({ MeshtasticIcons.AirQuality }, Res.string.nx_chip_iaq, "$it")) }
     if (pax.ble != 0 || pax.wifi != 0) {
-        add(ExtraChip({ MeshtasticIcons.PeopleCount }, "Osoby", "B:${pax.ble} W:${pax.wifi}"))
+        add(ExtraChip({ MeshtasticIcons.PeopleCount }, Res.string.nx_chip_pax, "B:${pax.ble} W:${pax.wifi}"))
     }
 }
 
@@ -235,11 +304,11 @@ private fun powerChips(node: Node, lna: LnaCorrection): List<ExtraChip> = buildL
         .ok()
         ?.takeIf { it != 0f }
         ?.let {
-            add(ExtraChip({ MeshtasticIcons.Voltage }, "Nap.", MetricFormatter.voltage(it)))
+            add(ExtraChip({ MeshtasticIcons.Voltage }, Res.string.nx_chip_voltage, MetricFormatter.voltage(it)))
         }
     // The current is shown with the sign switch of its node (sensor wired backwards), like everywhere else in the app.
     env.current.ok()?.let {
-        add(ExtraChip({ MeshtasticIcons.ElectricPower }, "Prąd", MetricFormatter.current(lna.current(node.num, it))))
+        add(ExtraChip({ MeshtasticIcons.ElectricPower }, Res.string.nx_chip_current, MetricFormatter.current(lna.current(node.num, it))))
     }
     listOf(
         Triple(1, power.ch1_voltage.ok(), power.ch1_current.ok()),
@@ -254,7 +323,7 @@ private fun powerChips(node: Node, lna: LnaCorrection): List<ExtraChip> = buildL
                         c?.let { MetricFormatter.current(lna.current(node.num, it)) },
                     )
                         .joinToString(" ")
-                add(ExtraChip({ MeshtasticIcons.ElectricPower }, "Kan. $ch", text))
+                add(ExtraChip({ MeshtasticIcons.ElectricPower }, Res.string.nx_chip_channel, text, "$ch"))
             }
         }
 }
@@ -264,38 +333,38 @@ private fun etherChips(node: Node, noiseFloor: Int?, showUtilization: Boolean): 
     if (showUtilization) {
         val dm = node.deviceMetrics
         dm.channel_utilization.ok()?.let {
-            add(ExtraChip({ MeshtasticIcons.ChannelUtilization }, "ChUtil", MetricFormatter.percent(it)))
+            add(ExtraChip({ MeshtasticIcons.ChannelUtilization }, Res.string.nx_chip_chutil, MetricFormatter.percent(it)))
         }
         dm.air_util_tx.ok()?.let {
-            add(ExtraChip({ MeshtasticIcons.AirUtilization }, "AirUtil", MetricFormatter.percent(it)))
+            add(ExtraChip({ MeshtasticIcons.AirUtilization }, Res.string.nx_chip_airutil, MetricFormatter.percent(it)))
         }
     }
-    noiseFloor?.let { add(ExtraChip({ MeshtasticIcons.Snr }, "Szum", "$it dBm")) }
+    noiseFloor?.let { add(ExtraChip({ MeshtasticIcons.Snr }, Res.string.nx_chip_noise, "$it dBm")) }
 }
 
 private fun trafficChips(stats: NodeExtraStats?): List<ExtraChip> = buildList {
-    stats?.packetsTx?.let { add(ExtraChip(null, "TX", "$it")) }
-    stats?.packetsRx?.let { add(ExtraChip(null, "RX", "$it")) }
-    stats?.packetsRxBad?.let { add(ExtraChip(null, "B", "$it")) }
-    stats?.rxDupe?.let { add(ExtraChip(null, "D", "$it")) }
-    stats?.txRelay?.let { add(ExtraChip(null, "Przek.", "$it")) }
+    stats?.packetsTx?.let { add(ExtraChip(null, Res.string.nx_chip_tx, "$it")) }
+    stats?.packetsRx?.let { add(ExtraChip(null, Res.string.nx_chip_rx, "$it")) }
+    stats?.packetsRxBad?.let { add(ExtraChip(null, Res.string.nx_chip_bad, "$it")) }
+    stats?.rxDupe?.let { add(ExtraChip(null, Res.string.nx_chip_dupe, "$it")) }
+    stats?.txRelay?.let { add(ExtraChip(null, Res.string.nx_chip_relay, "$it")) }
 }
 
 private fun resourceChips(stats: NodeExtraStats?): List<ExtraChip> = buildList {
-    stats?.cpuPercent?.let { add(ExtraChip({ MeshtasticIcons.Memory }, "CPU", "$it%")) }
+    stats?.cpuPercent?.let { add(ExtraChip({ MeshtasticIcons.Memory }, Res.string.nx_chip_cpu, "$it%")) }
     stats?.heapUsedPercent?.ok()?.let {
-        add(ExtraChip({ MeshtasticIcons.DataUsage }, "RAM", MetricFormatter.percent(it, 0)))
+        add(ExtraChip({ MeshtasticIcons.DataUsage }, Res.string.nx_chip_ram, MetricFormatter.percent(it, 0)))
     }
     stats?.flashUsedPercent?.ok()?.let {
-        add(ExtraChip({ MeshtasticIcons.Storage }, "Flash", MetricFormatter.percent(it, 0)))
+        add(ExtraChip({ MeshtasticIcons.Storage }, Res.string.nx_chip_flash, MetricFormatter.percent(it, 0)))
     }
     stats?.psramUsedPercent?.ok()?.let {
-        add(ExtraChip({ MeshtasticIcons.Storage }, "PSRAM", MetricFormatter.percent(it, 0)))
+        add(ExtraChip({ MeshtasticIcons.Storage }, Res.string.nx_chip_psram, MetricFormatter.percent(it, 0)))
     }
     // Shown exactly as the node sent it in its last packet.
-    stats?.wifiRssi?.let { add(ExtraChip({ MeshtasticIcons.Wifi }, "Wi-Fi", "$it dBm")) }
+    stats?.wifiRssi?.let { add(ExtraChip({ MeshtasticIcons.Wifi }, Res.string.nx_chip_wifi, "$it dBm")) }
     // The Bluetooth link to the phone, as the node hears it; present only while a phone is connected.
-    stats?.bleRssi?.let { add(ExtraChip({ MeshtasticIcons.Bluetooth }, "BLE", "$it dBm")) }
+    stats?.bleRssi?.let { add(ExtraChip({ MeshtasticIcons.Bluetooth }, Res.string.nx_chip_ble, "$it dBm")) }
 }
 
 /**
@@ -442,19 +511,20 @@ private fun PagedRow(pages: List<ExtraPage>, iconsOnly: Boolean) {
 
 @Composable
 private fun ExtraChipView(chip: ExtraChip, iconsOnly: Boolean) {
+    val label = if (chip.labelArg != null) stringResource(chip.label, chip.labelArg) else stringResource(chip.label)
     if (chip.icon != null) {
         // The same grey icon + small label + value as the rest of the card.
         IconInfo(
             icon = chip.icon.invoke(),
-            contentDescription = chip.label,
-            label = if (iconsOnly) null else chip.label,
+            contentDescription = label,
+            label = if (iconsOnly) null else label,
             text = chip.value,
         )
     } else {
         // Counters have no icon: a short "RX:" in front of the number, in the same style.
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
-                text = "${chip.label}:",
+                text = "$label:",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                 maxLines = 1,
