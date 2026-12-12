@@ -40,7 +40,7 @@ class WindowsNotificationSenderTest {
         val notification = Notification(title = "Quiet", message = "Shhh", isSilent = true)
         val cmd = sender.buildCommand(notification)
         val script = cmd[cmd.indexOf("-Command") + 1]
-        assertTrue(script.contains("silent='true'"), "Expected silent audio in: $script")
+        assertTrue(script.contains("silent=''true''"), "Expected silent audio in: $script")
     }
 
     @Test
@@ -52,25 +52,26 @@ class WindowsNotificationSenderTest {
     }
 
     @Test
-    fun `title and message passed as positional args`() {
+    fun `title and message are passed in the environment`() {
         val notification = Notification(title = "My Title", message = "My Message")
-        val cmd = sender.buildCommand(notification)
-        // Last two args should be the title and message
-        assertEquals("My Message", cmd.last())
-        assertEquals("My Title", cmd[cmd.size - 2])
+        val environment = sender.environmentOf(notification)
+        assertEquals(setOf("My Title", "My Message"), environment.values.toSet())
     }
 
     @Test
-    fun `user content is not interpolated into script template`() {
+    fun `user content never reaches the command line`() {
         val notification = Notification(title = "'; Drop-Database", message = "<script>alert(1)</script>")
         val cmd = sender.buildCommand(notification)
-        val script = cmd[cmd.indexOf("-Command") + 1]
-        // Script should use $args[0] and $args[1], not raw user content
-        assertFalse(script.contains("Drop-Database"), "User title leaked into script: $script")
-        assertFalse(script.contains("<script>"), "User message leaked into script: $script")
-        // But the positional args should carry the raw content
-        assertEquals("<script>alert(1)</script>", cmd.last())
-        assertEquals("'; Drop-Database", cmd[cmd.size - 2])
+        // The script is the last argument: whatever followed it would be run as code.
+        assertEquals(cmd.indexOf("-Command") + 1, cmd.lastIndex)
+        assertFalse(cmd.any { "Drop-Database" in it }, "User title on the command line: $cmd")
+        assertFalse(cmd.any { "<script>" in it }, "User message on the command line: $cmd")
+    }
+
+    @Test
+    fun `script has no double quotes for Windows to drop`() {
+        val cmd = sender.buildCommand(Notification(title = "Test", message = "Test"), waitForClick = true)
+        assertFalse(cmd.last().contains('"'), "Double quote in: ${cmd.last()}")
     }
 
     @Test

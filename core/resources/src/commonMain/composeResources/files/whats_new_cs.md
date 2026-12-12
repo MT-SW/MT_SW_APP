@@ -60,6 +60,7 @@
 - **Aktualizace firmwaru: více pokusů po neúspěchu (všechny verze).** Když se zařízení nRF52 neobjeví v režimu aktualizace, aplikace je o to požádá ještě až osmkrát. „Zkusit znovu“ po neúspěšné aktualizaci ESP32 se nejprve připojí k zařízení. Přes Wi-Fi hledá zařízení déle (10 s místo 3 s). Když aktualizace nRF52 přes Bluetooth nic nezmění, objeví se tlačítko „Aktualizovat přes USB“ (u vlastního souboru žádá soubor .uf2). Přes Wi-Fi se přijímá jen odpověď od aktualizovaného zařízení.
 - **Novější AI motory (všechny verze).** Asistent, překladač a diktování používají llama.cpp b12774 a whisper.cpp 1.9.6. Aplikace motor stáhne znovu. Aktualizován je i Wire (OnDemand a Sniffer) na 7.2.2.
 ## fix | Opravené chyby
+- Windows: oznámení o zprávách se zobrazují jako systémová a jméno odesílatele ani text se už nepřidávají do příkazu PowerShellu (bezpečnostní chyba).
 - Počítač: názvy upozornění (např. jméno odesílatele nebo nového uzlu) se už nezapisují do protokolu.
 - Odpojení a přepnutí zařízení už nečeká na synchronizaci statistik (mohlo to trvat i přes deset sekund).
 - **Aktualizace z vlastního souboru zip (všechny verze).** Soubor DFU sestavený pro vlastní zařízení (ne z vydání, s libovolným názvem) je přijat i při vybraném modelu ze seznamu. Dříve ho aplikace odmítla hned, bez pokusu o připojení.

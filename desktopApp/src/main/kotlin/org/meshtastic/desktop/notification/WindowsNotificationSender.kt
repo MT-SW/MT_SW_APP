@@ -30,13 +30,15 @@ private const val CLICK_WAIT_SECONDS = 180
 private const val MAX_CLICK_WAITERS = 5
 private const val SHOWN_MARK = "SHOWN"
 private const val ACTIVATED_MARK = "ACTIVATED"
+private const val TITLE_VARIABLE = "MTSW_TOAST_TITLE"
+private const val MESSAGE_VARIABLE = "MTSW_TOAST_MESSAGE"
 
 /**
  * Sends toast notifications on Windows via PowerShell and the WinRT ToastNotificationManager API.
  *
- * Uses a self-contained PowerShell script passed via `-Command`. All user content is injected through `[xml]` escaping
- * performed by PowerShell's XML parser — never through string interpolation in the script source. Title and message are
- * passed as PowerShell `-ArgumentList` parameters.
+ * Uses a self-contained PowerShell script passed via `-Command`. Title and message reach it only through environment
+ * variables: anything written after the script on the command line is read by PowerShell as more code, so a sender's
+ * name or a message put there would break the toast or even be run. In the script they are XML-escaped.
  */
 class WindowsNotificationSender(private val appName: String = "Meshtastic") : NativeNotificationSender {
 
@@ -46,9 +48,9 @@ class WindowsNotificationSender(private val appName: String = "Meshtastic") : Na
         val link = notification.deepLink?.let(NotificationDeepLinks::toUri)
         // Every waiting toast is a PowerShell process kept alive, so only a few at once; the rest are shown plainly.
         if (link != null && clickWaiters.get() < MAX_CLICK_WAITERS) {
-            return runCommandWithClick(buildCommand(notification, waitForClick = true), link)
+            return runCommandWithClick(buildCommand(notification, waitForClick = true), environmentOf(notification), link)
         }
-        return runCommand(buildCommand(notification))
+        return runCommand(buildCommand(notification), environmentOf(notification))
     }
 
     internal fun buildCommand(notification: Notification, waitForClick: Boolean = false): List<String> = buildList {
@@ -57,24 +59,25 @@ class WindowsNotificationSender(private val appName: String = "Meshtastic") : Na
         add("-NonInteractive")
         add("-Command")
 
-        // Build a safe PowerShell script that takes $args[0] (title) and $args[1] (message) from -ArgumentList.
-        // Content is XML-escaped by PowerShell's [xml] cast, so injection-safe.
+        // The script reads title and message from the environment, see [environmentOf]. The XML sits in a PowerShell
+        // single-quoted string, so its own quotes are doubled; the script has no double quotes, which Windows would
+        // drop on the way to PowerShell.
         val silent = notification.isSilent
         val audioElement =
             if (silent) {
-                "<audio silent='true'/>"
+                "<audio silent=''true''/>"
             } else {
-                "<audio src='ms-winsoundevent:Notification.Default'/>"
+                "<audio src=''ms-winsoundevent:Notification.Default''/>"
             }
 
         @Suppress("MaxLineLength")
         val script = buildString {
-            append("\$title = \$args[0]; \$msg = \$args[1]; ")
+            append("\$title = \$env:$TITLE_VARIABLE; \$msg = \$env:$MESSAGE_VARIABLE; ")
             append("[Windows.UI.Notifications.ToastNotificationManager,")
             append(" Windows.UI.Notifications, ContentType = WindowsRuntime] > \$null; ")
             append("[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom, ContentType = WindowsRuntime] > \$null; ")
             append("\$template = '<toast>")
-            append("<visual><binding template=\"ToastGeneric\">")
+            append("<visual><binding template=''ToastGeneric''>")
             append("<text>{0}</text><text>{1}</text>")
             append("</binding></visual>")
             append(audioElement)
@@ -106,15 +109,22 @@ class WindowsNotificationSender(private val appName: String = "Meshtastic") : Na
         }
 
         add(script)
-
-        // Title and message as positional arguments
-        add(notification.title)
-        add(notification.message)
     }
 
+    /** The user content the script reads; never put it on the command line. */
+    internal fun environmentOf(notification: Notification): Map<String, String> =
+        mapOf(TITLE_VARIABLE to notification.title, MESSAGE_VARIABLE to notification.message)
+
+    private fun start(command: List<String>, environment: Map<String, String>): Process =
+        ProcessBuilder(command).redirectErrorStream(true).also { it.environment().putAll(environment) }.start()
+
     /** Starts the script, reports success once the toast is shown, and opens [link] if the toast is tapped later. */
-    private fun runCommandWithClick(command: List<String>, link: String): Boolean = try {
-        val process = ProcessBuilder(command).redirectErrorStream(true).start()
+    private fun runCommandWithClick(
+        command: List<String>,
+        environment: Map<String, String>,
+        link: String,
+    ): Boolean = try {
+        val process = start(command, environment)
         val shown = CompletableFuture<Boolean>()
         clickWaiters.incrementAndGet()
         Thread {
@@ -138,14 +148,16 @@ class WindowsNotificationSender(private val appName: String = "Meshtastic") : Na
                 name = "toast-click-waiter"
             }
             .start()
-        runCatching { shown.get(PROCESS_TIMEOUT_SECONDS, TimeUnit.SECONDS) }.getOrDefault(false)
+        val toastShown = runCatching { shown.get(PROCESS_TIMEOUT_SECONDS, TimeUnit.SECONDS) }.getOrDefault(false)
+        if (!toastShown) Logger.w { "powershell toast waiting for a tap was not shown" }
+        toastShown
     } catch (e: java.io.IOException) {
         Logger.w(e) { "Failed to run powershell toast" }
         false
     }
 
-    private fun runCommand(command: List<String>): Boolean = try {
-        val process = ProcessBuilder(command).redirectErrorStream(true).start()
+    private fun runCommand(command: List<String>, environment: Map<String, String>): Boolean = try {
+        val process = start(command, environment)
         val completed = process.waitFor(PROCESS_TIMEOUT_SECONDS, TimeUnit.SECONDS)
         if (!completed) {
             process.destroyForcibly()
@@ -154,8 +166,15 @@ class WindowsNotificationSender(private val appName: String = "Meshtastic") : Na
         } else {
             val exitCode = process.exitValue()
             if (exitCode != 0) {
-                val stderr = process.inputStream.bufferedReader().readText().take(MAX_STDERR_CHARS)
-                Logger.w { "powershell toast exited $exitCode: $stderr" }
+                // Only the error codes: the rest of PowerShell's text can quote the title or the message.
+                val codes =
+                    process.inputStream
+                        .bufferedReader()
+                        .readLines()
+                        .filter { "FullyQualifiedErrorId" in it }
+                        .joinToString { it.substringAfter(':').trim() }
+                        .take(MAX_STDERR_CHARS)
+                Logger.w { "powershell toast exited $exitCode: $codes" }
             }
             exitCode == 0
         }

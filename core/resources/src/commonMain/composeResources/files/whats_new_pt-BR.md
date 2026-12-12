@@ -60,6 +60,7 @@
 - **Atualização de firmware: mais tentativas após falha (todas as versões).** Quando um dispositivo nRF52 não aparece no modo de atualização, o aplicativo pede que ele entre nesse modo até oito vezes. "Tentar novamente" após uma atualização ESP32 falha primeiro conecta ao dispositivo. Via Wi-Fi, a busca dura mais (10 s em vez de 3 s). Quando a atualização nRF52 via Bluetooth não avança, aparece o botão "Atualizar via USB" (com arquivo próprio, pede o arquivo .uf2). Via Wi-Fi, só é aceita a resposta do dispositivo que está sendo atualizado.
 - **Motores de IA mais recentes (todas as versões).** Assistente, tradutor e ditado usam llama.cpp b12774 e whisper.cpp 1.9.6. O aplicativo baixará o motor novamente. Wire (OnDemand e Sniffer) também foi atualizado para 7.2.2.
 ## fix | Erros corrigidos
+- Windows: as notificações de mensagens aparecem como notificações do sistema, e o nome do remetente e o texto não são mais adicionados ao comando do PowerShell (falha de segurança).
 - Computador: os títulos das notificações (como o nome do remetente ou de um novo nó) não vão mais para o registro.
 - Desconectar e trocar de dispositivo não espera mais a sincronização de estatísticas (podia levar mais de dez segundos).
 - **Atualização a partir de arquivo zip próprio (todas as versões).** Um arquivo DFU criado para o dispositivo próprio (não da versão oficial, com qualquer nome) também é aceito quando o modelo da lista está selecionado. Antes, o aplicativo o recusava imediatamente, sem tentar conectar.
