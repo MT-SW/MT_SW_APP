@@ -417,6 +417,10 @@ class RadioChooserViewModel(
      */
     fun disconnect(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
+        Logger.i {
+            "Disconnect tapped: place ${slot.id}, shown=${slot.address == radioPrefs.devAddr.value}, " +
+                "state=${serviceRepository.connectionState.value::class.simpleName}"
+        }
         viewModelScope.launch {
             slotsPrefs.setOff(slot.id, true)
             if (slot.address == radioPrefs.devAddr.value) {

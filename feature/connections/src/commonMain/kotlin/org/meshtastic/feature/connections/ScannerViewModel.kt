@@ -923,6 +923,7 @@ open class ScannerViewModel(
 
     /** Clears the persisted device name and tells the radio controller to disconnect. */
     fun disconnect() {
+        Logger.i { "Disconnect tapped: device not saved in a place" }
         // A saved device is also switched off, or the background connections would take it up again.
         setSavedDeviceOff(radioPrefs.devAddr.value, off = true)
         radioPrefs.setDevName(null)
