@@ -18,7 +18,6 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -84,11 +83,12 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
             Logger.withTag("TranslationNotice").i { "Shown for language $language" }
             onDispose {}
         }
-        // Same window as the other notices (see NarrowBandWarningDialog): our window, a plain body, buttons below it.
+        // Same window as the other notices (see NarrowBandWarningDialog). Button and OutlinedButton are the ones of
+        // the app (same package), so they follow the button style chosen in the settings, ours by default.
         InfoWindow(title = stringResource(Res.string.translation_notice_title), onDismiss = {}, closeCross = false) {
             Text(text = stringResource(Res.string.translation_notice_body))
             Row(modifier = Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
+                OutlinedButton(
                     onClick = {
                         Logger.withTag("TranslationNotice").i { "Report chosen" }
                         reporting = true
