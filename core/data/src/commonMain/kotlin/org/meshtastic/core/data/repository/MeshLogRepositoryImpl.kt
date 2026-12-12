@@ -19,6 +19,7 @@ package org.meshtastic.core.data.repository
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.conflate
@@ -28,6 +29,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import org.meshtastic.core.common.util.nowMillis
@@ -72,6 +74,16 @@ open class MeshLogRepositoryImpl(
     private val nodeInfoReadDataSource: NodeInfoReadDataSource,
 ) : MeshLogRepository {
 
+    /**
+     * These queries read much of the log, and every received packet asks for them again. The first result comes at once;
+     * the next one is read after a short pause, with everything written in between, so a busy mesh does not keep the
+     * database and the processor working without a break.
+     */
+    private fun <T> Flow<T>.pacedByLogWrites(): Flow<T> = transform {
+        emit(it)
+        delay(LOG_QUERY_PAUSE_MS)
+    }
+
     /** Retrieves all [MeshLog]s in the database, up to [maxItem]. */
     override fun getAllLogs(maxItem: Int): Flow<List<MeshLog>> = dbManager
         .observeCurrentDb("MeshLogRepository.getAllLogs") { it.meshLogDao().getAllLogs(maxItem) }
@@ -107,7 +119,7 @@ open class MeshLogRepositoryImpl(
 
     /** Retrieves all [MeshLog]s for a given [portNum] since [sinceTimestamp], across every sender, uncapped. */
     override fun getLogsByPortNumSince(portNum: Int, sinceTimestamp: Long): Flow<List<MeshLog>> = dbManager.currentDb
-        .flatMapLatest { it.meshLogDao().getLogsByPortNumSince(portNum, sinceTimestamp) }
+        .flatMapLatest { it.meshLogDao().getLogsByPortNumSince(portNum, sinceTimestamp).pacedByLogWrites() }
         .map { list -> list.map { it.asExternalModel() } }
         .flowOn(dispatchers.io)
 
@@ -118,13 +130,13 @@ open class MeshLogRepositoryImpl(
         .flowOn(dispatchers.io)
 
     override fun getAllLogsSinceSlim(sinceTimestamp: Long): Flow<List<MeshLog>> = dbManager.currentDb
-        .flatMapLatest { it.meshLogDao().getAllLogsSinceSlim(sinceTimestamp) }
+        .flatMapLatest { it.meshLogDao().getAllLogsSinceSlim(sinceTimestamp).pacedByLogWrites() }
         .map { list -> list.map { it.asExternalModel() } }
         .flowOn(dispatchers.io)
 
     override fun getLogsByPortNumSinceSlim(portNum: Int, sinceTimestamp: Long): Flow<List<MeshLog>> =
         dbManager.currentDb
-            .flatMapLatest { it.meshLogDao().getLogsByPortNumSinceSlim(portNum, sinceTimestamp) }
+            .flatMapLatest { it.meshLogDao().getLogsByPortNumSinceSlim(portNum, sinceTimestamp).pacedByLogWrites() }
             .map { list -> list.map { it.asExternalModel() } }
             .flowOn(dispatchers.io)
 
@@ -140,13 +152,13 @@ open class MeshLogRepositoryImpl(
 
     /** The newest [MeshLog] of [portNum] from every sender. */
     override fun getLatestLogsByPortNumPerSender(portNum: Int): Flow<List<MeshLog>> = dbManager.currentDb
-        .flatMapLatest { it.meshLogDao().getLatestLogsByPortNumPerSender(portNum) }
+        .flatMapLatest { it.meshLogDao().getLatestLogsByPortNumPerSender(portNum).pacedByLogWrites() }
         .map { list -> list.map { it.asExternalModel() } }
         .flowOn(dispatchers.io)
 
     /** Retrieves all [MeshLog]s across every sender and port since [sinceTimestamp]. */
     override fun getAllLogsSince(sinceTimestamp: Long): Flow<List<MeshLog>> = dbManager.currentDb
-        .flatMapLatest { it.meshLogDao().getAllLogsSince(sinceTimestamp) }
+        .flatMapLatest { it.meshLogDao().getAllLogsSince(sinceTimestamp).pacedByLogWrites() }
         .map { list -> list.map { it.asExternalModel() } }
         .flowOn(dispatchers.io)
 
@@ -394,6 +406,9 @@ open class MeshLogRepositoryImpl(
         internal const val RETENTION_DELETE_BATCH_SIZE = 500
 
         internal const val RECEIVE_ORDER_PAGE_SIZE = 500
+
+        /** Shortest time between two reads of one of the heavy log queries. */
+        private const val LOG_QUERY_PAUSE_MS = 2_000L
     }
 }
 

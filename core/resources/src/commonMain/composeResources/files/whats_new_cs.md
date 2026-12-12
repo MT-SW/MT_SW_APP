@@ -17,6 +17,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Při velkém provozu v síti čte aplikace celou historii paketů méně často (nejvýše každé 2 sekundy), takže méně zatěžuje zařízení.
 - Lehčí a přehlednější protokol: opakovaná upozornění na pomalý zápis do databáze se shromažďují do jednoho řádku za minutu.
 - Stíny v novém vzhledu méně zatěžují zařízení (méně se zahřívá) a vypadají stejně.
 - **Změny z originálu (všechny verze, 12. prosince 2026).** Štítky tiskne také Niimbot B1 (šířka 50 mm: 30 mm, 50 mm kulatý, 80 mm). Indexy VOC a NOx mají nové meze a čtyři úrovně: normální, střední, vysoký, velmi vysoký. Novější knihovna MQTT (MQTTastic 0.10.0) a nová data o hardwaru.

@@ -17,6 +17,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Quand le réseau est très actif, l'application lit moins souvent tout l'historique des paquets (au plus toutes les 2 secondes) et sollicite moins l'appareil.
 - Journal plus léger et plus clair : les avertissements répétés d'écriture lente dans la base sont réunis en une ligne par minute.
 - Les ombres du nouveau style sollicitent moins l’appareil (moins de chauffe) sans changer d’aspect.
 - **Changements de l’original (toutes les versions, 12 décembre 2026).** Les étiquettes s’impriment aussi sur la Niimbot B1 (50 mm de large : 30 mm, 50 mm ronde, 80 mm). Les indices VOC et NOx ont de nouveaux seuils et quatre niveaux : normal, modéré, élevé, très élevé. Bibliothèque MQTT plus récente (MQTTastic 0.10.0) et nouvelles données matérielles.

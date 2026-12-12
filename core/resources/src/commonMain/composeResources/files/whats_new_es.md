@@ -17,6 +17,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- Con mucho tráfico en la red, la app lee todo el historial de paquetes con menos frecuencia (como máximo cada 2 segundos) y carga menos el dispositivo.
 - Registro más ligero y claro: los avisos repetidos de escritura lenta en la base de datos se reúnen en una línea por minuto.
 - Las sombras del nuevo aspecto cargan menos el equipo (menos calor) y se ven igual.
 - **Cambios del original (todas las versiones, 12 de diciembre de 2026).** Las etiquetas también se imprimen en la Niimbot B1 (50 mm de ancho: 30 mm, 50 mm redonda, 80 mm). Los índices VOC y NOx tienen nuevos límites y cuatro niveles: normal, moderado, alto, muy alto. Biblioteca MQTT más nueva (MQTTastic 0.10.0) y nuevos datos de hardware.
