@@ -133,7 +133,7 @@
     <string name="chirpy_downloading">Chirpy завантажується…</string>
     <string name="chirpy_error_unsupported_platform">О ні! Здається, моя антена не може встановити з'єднання на цій платформі. 📡 Будь ласка, уважно перевірте сумісність з апаратурою!</string>
     <string name="chirpy_ready">Запитати Chirpy</string>
-    <string name="chirpy_search_placeholder">Запитати про Meshtastic…</string>
+    <string name="chirpy_search_placeholder">Запитайте про MT_SW_APP</string>
     <string name="choose_contrast">Рівень контрасту</string>
     <string name="choose_theme">Оберіть тему</string>
     <!-- CLEAN -->
@@ -166,7 +166,7 @@
     <string name="config_device_tripleClickAsAdHocPing_summary">Надсилати геопозицію в основний канал при потрійному натисканні кнопки.</string>
     <string name="config_device_tzdef_summary">Часовий пояс для дати на екрані та журналі пристрою.</string>
     <string name="config_device_use_phone_tz">Використовувати часовий пояс телефону</string>
-    <string name="config_lora_modem_preset_summary">Доступні пресети для модема, за замовчуванням — Long Fast.</string>
+    <string name="config_lora_modem_preset_summary">Доступні пресети модему. Пресет за замовчуванням для MT_SW_FIRMWARE — Narrow Fast (Вузький швидкий).</string>
     <string name="config_lora_region_summary">Регіон, де ви будете використовувати радіо.</string>
     <string name="config_network_udp_enabled_summary">Увімкнути трансляцію пакетів через UDP через локальну мережу.</string>
     <string name="config_security_private_key">Використовується для створення спільного ключа з віддаленим пристроєм.</string>
@@ -243,17 +243,17 @@
     <string name="desc_node_filter_clear">очистити фільтр вузлів</string>
     <string name="description">Опис</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Вийти</string>
-    <string name="desktop_tray_show">Показати Meshtastic</string>
+    <string name="desktop_tray_show">Показати MT_SW_APP</string>
     <string name="details">Подробиці</string>
     <string name="detection_sensor">Датчик виявлення</string>
     <string name="detection_sensor_config">Налаштування датчика виявлення</string>
     <!-- DEVICE -->
     <string name="device">Пристрій</string>
     <string name="device_configuration">Налаштування пристрою</string>
-    <string name="device_db_cache_limit">Обмеження кешу списку вузлів</string>
-    <string name="device_db_cache_limit_summary">Макс. кількість баз даних, що зберігаються на цьому телефоні</string>
+    <string name="device_db_cache_limit">Скільки баз даних пристроїв зберігати</string>
+    <string name="device_db_cache_limit_summary">Скільки баз даних пристроїв застосунок зберігає одночасно (окрема для кожного пристрою, незалежно від того, підключаєтеся ви по Bluetooth, Wi-Fi чи USB). Мінімум 3, адже можна одночасно підключити до 3 пристроїв; бази збережених пристроїв ніколи не видаляються. Коли додається ще один, видаляється база найдавніше використаного іншого пристрою.</string>
     <string name="device_gps">GPS пристрій</string>
     <string name="device_links_open_in_browser">Відкрити в браузері</string>
     <string name="device_metrics_label_value">%1$s: %2$s</string>
@@ -350,7 +350,7 @@
     <string name="external_notification_config">Налаштування зовнішніх сповіщень</string>
     <string name="factory_reset">Скинути до заводських налаштувань</string>
     <string name="fair">Задовільний</string>
-    <string name="fallback_node_name">Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">Обране</string>
     <string name="favorite_add">Додати '%1$s' як обраний вузол?</string>
     <string name="favorite_remove">Видалити '%1$s' з обраних вузлів?</string>
@@ -367,7 +367,7 @@
     <string name="firmware">Прошивка</string>
     <string name="firmware_edition">Тип прошивки</string>
     <string name="firmware_gate_title">Потрібне оновлення прошивки</string>
-    <string name="firmware_old">Прошивка радіо застаріла для зв’язку з цією програмою. Для отримання додаткової інформації дивіться <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">наш посібник із встановлення мікропрограми</a>.</string>
+    <string name="firmware_old">Прошивка радіопристрою занадто стара, щоб взаємодіяти з цим застосунком. Докладніше дивіться в <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">нашому посібнику зі встановлення прошивки</a>.</string>
     <string name="firmware_too_old">Потрібне оновлення прошивки.</string>
     <string name="firmware_update_alpha">Альфа</string>
     <string name="firmware_update_checking">Перевірка наявності оновлень...</string>
@@ -482,7 +482,7 @@
     <string name="library_count">%1$d Бібліотеки</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Ліцензований радіоаматор (Ham)</string>
-    <string name="licensed_amateur_radio_text">Включення цієї опції вимикає шифрування і не сумісне зі стандартною мережею Meshtastic.</string>
+    <string name="licensed_amateur_radio_text">Увімкнення цієї опції вимикає шифрування і несумісне зі стандартною мережею MT_SW.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Прямий</string>
     <string name="live_update_distance">%1$s від вас</string>
@@ -515,14 +515,14 @@
     <string name="lockdown_submit">Надіслати</string>
     <string name="locked">Блоковано</string>
     <!-- LOG -->
-    <string name="log_retention_days">Термін зберігання логів мережі</string>
+    <string name="log_retention_days">Як довго зберігати отримані кадри</string>
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d день</item>
         <item quantity="few">%1$d дні</item>
         <item quantity="many">%1$d дні</item>
         <item quantity="other">%1$d днів</item>
     </plurals>
-    <string name="log_retention_days_summary">Оберіть термін зберігання логів. Виберіть «Ніколи», щоб зберігати всі записи.</string>
+    <string name="log_retention_days_summary">Скільки днів застосунок зберігає отримані кадри, з яких рахуються статистика та графіки. Старіші видаляються.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d година</item>
         <item quantity="few">%1$d години</item>
@@ -587,9 +587,9 @@
     <string name="mesh_beacon_target_default">За замовчуванням</string>
     <string name="mesh_beacon_target_frequency_slot">Слот</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Сповіщення про тривоги</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">Сповіщення загального каналу</string>
     <string name="meshtastic_low_battery_notifications">Сповіщення про низький рівень заряду</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Сповіщення про низький рівень заряду акумулятора (улюблені вузли)</string>
@@ -640,7 +640,7 @@
     <string name="mqtt_topic_finder_connecting">З'єднання…</string>
     <string name="mqtt_topic_finder_level_region">Регіон</string>
     <string name="must_set_region">Ви повинні встановити регіон!</string>
-    <string name="must_update">Ви повинні оновити цю програму в App Store (або Github). Він занадто старий, щоб спілкуватися з цією прошивкою радіо. Будь ласка, прочитайте нашу <a href="https://meshtastic.org/docs/software/android/installation">документацію</a> у вказаній темі.</string>
+    <string name="must_update">Ви маєте оновити цей застосунок у магазині застосунків (або на GitHub). Він занадто старий, щоб взаємодіяти з прошивкою цього пристрою.  Прочитайте наші &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;документацію&lt;/a&gt; з цього питання.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 тиждень</string>
     <string name="mute_8_hours">8 годин</string>
@@ -747,7 +747,7 @@
     <!-- OPEN -->
     <string name="open_compass">Відкрити компас</string>
     <string name="open_settings">Відкрити налаштування</string>
-    <string name="open_source_description">Meshtastic побудований на бібліотеках з відкритим вихідним кодом. Натисніть на будь-яку бібліотеку, щоб побачити її ліцензію.</string>
+    <string name="open_source_description">MT_SW_APP створено з використанням таких бібліотек з відкритим кодом. Торкніться будь-якої бібліотеки, щоб переглянути її ліцензію.</string>
     <string name="open_source_libraries">Бібліотеки з відкритим вихідним кодом</string>
     <string name="options">Налаштування</string>
     <string name="orient_north">Орієнтація північ</string>
@@ -765,10 +765,10 @@
     <string name="paxcounter">Лічильник пристроїв</string>
     <string name="paxcounter_config">Конфігурація лічильника пристроїв</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">Для пошуку та підключення до пристроїв через Bluetooth програмі Meshtastic потрібен дозвіл «Пристрої поблизу». Ви можете вимкнути його, коли не користуєтеся програмою.</string>
+    <string name="permission_missing_31">MT_SW_APP потребує дозволу «Пристрої поблизу», щоб знаходити пристрої та під’єднуватися до них через Bluetooth. Можна вимкнути, коли не використовується.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Геопозиція телефона</string>
-    <string name="phone_location_description">Meshtastic використовує геопозицію вашого телефона для роботи низки функцій. Ви можете змінити дозволи на доступ до місцезнаходження в будь-який час у налаштуваннях.</string>
+    <string name="phone_location_description">MT_SW_APP використовує геолокацію вашого телефону, щоб забезпечити низку функцій. Дозволи на геолокацію можна змінити будь-коли в налаштуваннях.</string>
     <string name="pin_selected">Контакт</string>
     <string name="play">Відтворити</string>
     <plurals name="plurals_hours">
@@ -778,10 +778,10 @@
         <item quantity="other">%1$d годин</item>
     </plurals>
     <plurals name="plurals_minutes">
-        <item quantity="one">%1$d хвилина</item>
+        <item quantity="one">%1$d хв</item>
         <item quantity="few">%1$d хвилин</item>
         <item quantity="many">%1$d хвилин</item>
-        <item quantity="other">%1$d хвилин</item>
+        <item quantity="other">%1$d хв</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d секунда</item>
@@ -944,14 +944,14 @@
     <string name="security_icon_badge_warning_description">Значок попередження</string>
     <string name="security_icon_description">Статус безпеки</string>
     <string name="security_icon_help_dismiss">Відхилити</string>
-    <string name="security_icon_help_green_lock">Зелений замочок означає, що канал надійно зашифрований 128-бітним або 256-бітним ключем AES.</string>
-    <string name="security_icon_help_red_open_lock">Червоний відкритий замочок означає, що канал не має надійного шифрування, передає точні координати та не має ключа або використовує загальновідомий 1-байтний ключ.</string>
+    <string name="security_icon_help_green_lock">Золотий замок означає, що канал надійно зашифровано ключем AES 128 або 256 біт.</string>
+    <string name="security_icon_help_red_open_lock">Фіолетовий відкритий замок означає, що канал не зашифровано надійно, його використовують для точних даних про місцезнаходження, і він не має жодного ключа або використовує відомий ключ довжиною 1 байт.</string>
     <string name="security_icon_help_show_all">Показати всі значення</string>
     <string name="security_icon_help_show_less">Показати поточний статус</string>
     <string name="security_icon_help_title">Безпека каналу</string>
     <string name="security_icon_help_title_all">Пояснення рівнів безпеки</string>
-    <string name="security_icon_help_warning_precise_mqtt">Червоний відкритий замочок із попередженням означає, що канал не має надійного шифрування, передає точні координати в інтернет через MQTT і не має ключа або використовує загальновідомий 1-байтний ключ.</string>
-    <string name="security_icon_help_yellow_open_lock">Жовтий відкритий замочок означає, що канал не має надійного шифрування, не використовується для передачі точних координат і не має ключа або використовує загальновідомий 1-байтний ключ.</string>
+    <string name="security_icon_help_warning_precise_mqtt">Фіолетовий відкритий замок із попередженням означає, що канал не зашифровано надійно, його використовують для точних даних про місцезнаходження, які передаються в інтернет через MQTT, і він не має жодного ключа або використовує відомий ключ довжиною 1 байт.</string>
+    <string name="security_icon_help_yellow_open_lock">Червоний відкритий замок означає, що канал не зашифровано надійно, його не використовують для точних даних про місцезнаходження, і він не має жодного ключа або використовує відомий ключ довжиною 1 байт.</string>
     <string name="security_icon_insecure_no_precise">Незахищений канал, низька точність</string>
     <string name="security_icon_insecure_precise_only">Незахищений канал, висока точність</string>
     <string name="security_icon_secure">Безпека</string>
@@ -1015,8 +1015,8 @@
     <string name="telemetry_config">Налаштування телеметрії</string>
     <string name="temperature">Температура</string>
     <string name="theme">Тема</string>
-    <string name="theme_dark">Темна</string>
-    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Стандартна</string>
+    <string name="theme_light">Стандартна</string>
     <string name="theme_system">Системна</string>
     <string name="time">Час</string>
     <string name="timeout">Таймаут</string>
@@ -1026,7 +1026,7 @@
     <string name="traceroute">Маршрут</string>
     <string name="traceroute_diff">Стрибків вперед %1$d Стрибків назад %2$d</string>
     <string name="traceroute_direct">Прямий</string>
-    <string name="traceroute_duration">Тривалість: %1$s сек</string>
+    <string name="traceroute_duration">Час маршруту: %1$s с</string>
     <string name="traceroute_endpoint_missing">Неможливо показати мапу трасування, оскільки початковий або кінцевий вузол не мають даних про позицію.</string>
     <string name="traceroute_forward_hops">Прямі стрибки</string>
     <plurals name="traceroute_hops">
