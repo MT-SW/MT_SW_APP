@@ -57,6 +57,7 @@
 - **Firmware-update: meer pogingen na een fout (alle versies).** Wanneer een nRF52-apparaat niet in updatemodus verschijnt, vraagt de app het tot acht keer extra. „Opnieuw” na een mislukte ESP32-update maakt eerst opnieuw verbinding met het apparaat. Via Wi-Fi zoekt de app langer naar het apparaat (10 s in plaats van 3 s). Wanneer een nRF52-Bluetooth-update niet start, verschijnt de knop „Bijwerken via USB” (met uw eigen bestand vraagt hij om een .uf2). Via Wi-Fi wordt alleen een antwoord van het bijgewerkte apparaat geaccepteerd.
 - **Nieuwere AI-engines (alle versies).** De assistent, vertaler en dictatie gebruiken llama.cpp b12774 en whisper.cpp 1.9.6. De app downloadt de engine opnieuw. Wire (OnDemand en Sniffer) is bijgewerkt naar 7.2.2.
 ## fix | Opgeloste fouten
+- Verbreken en wisselen van apparaat wacht niet meer op de synchronisatie van statistieken (dat kon meer dan tien seconden duren).
 - **Update vanuit uw eigen zipbestand (alle versies).** Een DFU-pakket dat voor uw eigen apparaat is gebouwd (niet uit een release, welke naam ook) wordt ook geaccepteerd wanneer een model uit de lijst is gekozen. Voorheen weigerde de app het meteen, zonder verbinding te proberen.
 - **iPhone/iPad: snellere Bluetooth-updates.** De app stuurde de kleinst mogelijke pakketten, ook wanneer het apparaat grotere accepteerde, en toonde ten onrechte de tip over de trage bootloader.
 - Desktop: een Bluetooth-hulpprogramma dat van een eerdere run was overgebleven, wordt gesloten zodra de app start (voorheen alleen wanneer delen aanstond).

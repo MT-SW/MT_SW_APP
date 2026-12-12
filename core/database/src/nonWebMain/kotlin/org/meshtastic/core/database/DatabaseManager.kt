@@ -116,6 +116,9 @@ internal const val MAX_WEDGE_POOL_RECOVERIES_PER_WINDOW = 3
 /** Quiet time before the optional statistics sync, so a connection settles and several events make one sync. */
 private const val STATS_SYNC_DELAY_MS = 30_000L
 
+// A database switch slower than this is written to the log.
+private const val SLOW_SWITCH_MS = 500L
+
 /** Returns database names that form either side of an unfinished, crash-recoverable association route. */
 internal fun pendingRouteDbNames(preferences: Preferences): Set<String> = preferences
     .asMap()
@@ -322,10 +325,23 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
             mutex.withLock {
                 val databases = deviceDbNamesLocked().map { getOrOpenDatabase(it) }
                 var written = 0
+                // A device switch (or a disconnect) waits for this lock, so the sync gives way to it at once.
+                val giveWay = { switchesWaiting.value > 0 }
                 for (i in databases.indices) {
                     for (j in i + 1 until databases.size) {
-                        written += DatabaseStatsSync.sync(databases[i], databases[j], requireSameRadioSettings = true)
+                        if (giveWay()) break
+                        written +=
+                            DatabaseStatsSync.sync(
+                                databases[i],
+                                databases[j],
+                                requireSameRadioSettings = true,
+                                stop = giveWay,
+                            )
                     }
+                }
+                if (giveWay()) {
+                    Logger.i { "Statistics sync: stopped for a device switch, the rest follows later" }
+                    requestStatsSync("continued after a device switch")
                 }
                 written
             }
@@ -927,8 +943,23 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     protected open suspend fun verifyMergeMarker(destination: MeshtasticDatabase, sourceName: String): Boolean =
         destination.mergeMarkerDao().isMerged(sourceName)
 
+    /** Device switches waiting for the manager lock; a running statistics sync gives way to them. */
+    private val switchesWaiting = atomic(0)
+
     /** Switch active database to the one associated with [address]. Serialized via mutex. */
-    override suspend fun switchActiveDatabase(address: String?) = withManagerOperation {
+    override suspend fun switchActiveDatabase(address: String?) {
+        val asked = TimeSource.Monotonic.markNow()
+        switchesWaiting.incrementAndGet()
+        try {
+            switchActiveDatabaseLocked(address)
+        } finally {
+            switchesWaiting.decrementAndGet()
+            val took = asked.elapsedNow().inWholeMilliseconds
+            if (took > SLOW_SWITCH_MS) Logger.w { "Switching the database took $took ms" }
+        }
+    }
+
+    private suspend fun switchActiveDatabaseLocked(address: String?) = withManagerOperation {
         mutex.withLock {
             checkOpen()
             cleanupPersistedRetirementsAtStartup()

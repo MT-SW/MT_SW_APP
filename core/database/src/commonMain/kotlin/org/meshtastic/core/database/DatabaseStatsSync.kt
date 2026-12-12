@@ -36,25 +36,33 @@ object DatabaseStatsSync {
     // Position, paxcounter, telemetry, traceroute, neighbour info and map report (PortNum values): everything the
     // other nodes report about themselves, so the map, the neighbours and the charts match on every radio.
     private val PORTS = listOf(3, 34, 67, 70, 71, 73)
-    private const val CHUNK = 400
+    private const val CHUNK = 50
+    private const val WRITE_CHUNK = 500
 
     /**
      * Synchronizes [a] and [b] both ways; returns how many rows were written (nodes + history entries). With
      * [requireSameRadioSettings] it only runs when both radios are known to be on the same radio settings (region,
      * preset, frequency): radios on different settings hear different things, so their data must not be mixed.
+     * [stop] is asked between the portions of work: when it says true the sync ends early and the next one completes
+     * what is left, so a device switch or a disconnect never waits for a long sync.
      */
-    suspend fun sync(a: MeshtasticDatabase, b: MeshtasticDatabase, requireSameRadioSettings: Boolean = false): Int {
+    suspend fun sync(
+        a: MeshtasticDatabase,
+        b: MeshtasticDatabase,
+        requireSameRadioSettings: Boolean = false,
+        stop: () -> Boolean = { false },
+    ): Int {
         if (requireSameRadioSettings && !sameRadioSettings(a, b)) {
             Logger.d { "Statistics sync paused: the two devices are not (known to be) on the same radio settings" }
             return 0
         }
-        val written = syncCommonNodes(a, b)
+        val written = syncCommonNodes(a, b, stop)
         if (written > 0) Logger.i { "Statistics sync between two device databases: $written entries" }
         return written
     }
 
     /** Copies what is missing between the nodes both databases know, and their history. Returns the rows written. */
-    private suspend fun syncCommonNodes(a: MeshtasticDatabase, b: MeshtasticDatabase): Int {
+    private suspend fun syncCommonNodes(a: MeshtasticDatabase, b: MeshtasticDatabase, stop: () -> Boolean): Int {
         val nodesA = a.nodeInfoDao().getAllNodesSnapshot().associateBy { it.num }
         val nodesB = b.nodeInfoDao().getAllNodesSnapshot().associateBy { it.num }
         val common = nodesA.keys.intersect(nodesB.keys).toList()
@@ -76,15 +84,23 @@ object DatabaseStatsSync {
             Logger.i { "Statistics sync: ${toA.size + toB.size} node rows changed, $readings newer reading(s) taken" }
         }
         for (part in common.chunked(CHUNK)) {
+            if (stop()) break
             val logsA = a.meshLogDao().getLogsFromNodesOnPorts(part, PORTS)
             val logsB = b.meshLogDao().getLogsFromNodesOnPorts(part, PORTS)
             val keysA = logsA.mapTo(HashSet()) { key(it) }
             val keysB = logsB.mapTo(HashSet()) { key(it) }
             val missingInA = logsB.filter { key(it) !in keysA }
             val missingInB = logsA.filter { key(it) !in keysB }
-            if (missingInA.isNotEmpty()) a.meshLogDao().insertIgnore(missingInA.map(::withoutReception))
-            if (missingInB.isNotEmpty()) b.meshLogDao().insertIgnore(missingInB.map(::withoutReception))
-            written += missingInA.size + missingInB.size
+            for (rows in missingInA.chunked(WRITE_CHUNK)) {
+                if (stop()) return written
+                a.meshLogDao().insertIgnore(rows.map(::withoutReception))
+                written += rows.size
+            }
+            for (rows in missingInB.chunked(WRITE_CHUNK)) {
+                if (stop()) return written
+                b.meshLogDao().insertIgnore(rows.map(::withoutReception))
+                written += rows.size
+            }
         }
         return written
     }

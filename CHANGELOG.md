@@ -263,6 +263,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Rozłączanie i przełączanie urządzeń bez czekania (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła zablokować przełączenie bazy na kilkanaście sekund: ekran wyglądał, jakby przycisk nie działał. Teraz synchronizacja ustępuje od razu i kończy się później. Dodane logi przy przyciskach „Połącz” i przy wolnym przełączeniu.
 * **Zmiany z oryginału (wszystkie wersje, 12 grudnia 2026).** Etykiety drukuje też Niimbot B1 (szerokość 50 mm: 30 mm, 50 mm okrągła, 80 mm). Wskaźniki VOC i NOx mają nowe progi i cztery poziomy: normalny, umiarkowany, wysoki, bardzo wysoki. Nowsza biblioteka MQTT (MQTTastic 0.10.0) i nowe dane sprzętu.
 * **Powiadomienie o tłumaczeniu maszynowym (wszystkie wersje).** W językach innych niż polski i angielski aplikacja raz informuje, że tłumaczenie jest w dużej części maszynowe, i pozwala zgłosić błąd.
 * **Niemieckie tłumaczenie (wszystkie wersje).** Brakujące teksty po niemiecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
@@ -1375,6 +1376,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Disconnect and device switching without waiting (all versions).** The statistics sync between device databases could block the database switch for over ten seconds, so the button looked dead. The sync now gives way at once and finishes later. Added logs for the connect buttons and for slow switches.
 * **Changes from the original (all versions, 12 December 2026).** Labels also print on the Niimbot B1 (50 mm wide: 30 mm, 50 mm round, 80 mm). The VOC and NOx indexes have new limits and four levels: normal, moderate, high, very high. Newer MQTT library (MQTTastic 0.10.0) and new hardware data.
 * **Notice about machine translation (all versions).** In languages other than Polish and English the app says once that the translation is largely machine-made, and offers to report a mistake.
 * **German translation (all versions).** The missing German texts, including those of our own features, were translated by machine and may contain mistakes.
