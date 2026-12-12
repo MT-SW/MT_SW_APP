@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazePerformanceMode
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.HazeColorEffect
@@ -364,6 +365,8 @@ private object ShadowTiles {
     }
 }
 
+private const val LIGHT_BLUR_FROM_DP = 8
+
 private const val SHADOW_LAYERS = 24
 private const val CONTACT_REACH = 0.3f
 private const val CONTACT_DROP = 0.4f
@@ -558,7 +561,13 @@ fun StyledSurface(
                 modifier
                     .softShadow(shadowDp, shape, dark)
                     .clip(shape)
-                    .hazeBlur(input = HazeInput.Sources(hazeState), style = blur)
+                    .hazeBlur(
+                        input = HazeInput.Sources(hazeState),
+                        style = blur,
+                        // A strong blur looks the same when worked out on fewer pixels, and costs much less.
+                        performanceMode =
+                        HazePerformanceMode.Performance.takeIf { style.blur >= LIGHT_BLUR_FROM_DP },
+                    )
                     .glassEdge(shape, rimWidth, flatBottom, boost),
             ) {
                 content()
