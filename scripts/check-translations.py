@@ -277,7 +277,7 @@ def main():
     parser.add_argument("lang")
     parser.add_argument("--export", type=Path)
     parser.add_argument("--import", dest="load", type=Path)
-    parser.add_argument("--base", default="7b6c3dd16b", help="last merged commit of the original app")
+    parser.add_argument("--base", default="289d65ea08", help="last merged commit of the original app")
     args = parser.parse_args()
     if args.export:
         export(collect(args.lang, args.base), args.export)
