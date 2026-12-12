@@ -16,7 +16,9 @@
  */
 package org.meshtastic.core.ui.component
 
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -25,8 +27,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
@@ -80,32 +84,29 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
             Logger.withTag("TranslationNotice").i { "Shown for language $language" }
             onDispose {}
         }
-        // The dialog of the app (with the look chosen for dialogs) and its filled buttons; only a button closes it.
-        val reportText = stringResource(Res.string.translation_notice_report)
-        MeshtasticDialog(
-            title = stringResource(Res.string.translation_notice_title),
-            // The dialog scrolls its body itself when it has buttons to choose from; a second scroll inside it crashes.
-            text = {
-                Text(
-                    text = stringResource(Res.string.translation_notice_body),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            },
-            choices =
-            linkedMapOf(
-                stringResource(Res.string.okay) to {
-                    Logger.withTag("TranslationNotice").i { "Closed" }
-                    uiViewModel.onTranslationNoticeLanguage(language)
-                },
-                reportText to {
-                    Logger.withTag("TranslationNotice").i { "Report chosen" }
-                    reporting = true
-                    uiViewModel.onTranslationNoticeLanguage(language)
-                },
-            ),
-            onDismiss = {},
-            dismissable = false,
-        )
+        // Same window as the other notices (see NarrowBandWarningDialog): our window, a plain body, buttons below it.
+        InfoWindow(title = stringResource(Res.string.translation_notice_title), onDismiss = {}, closeCross = false) {
+            Text(text = stringResource(Res.string.translation_notice_body))
+            Row(modifier = Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = {
+                        Logger.withTag("TranslationNotice").i { "Report chosen" }
+                        reporting = true
+                        uiViewModel.onTranslationNoticeLanguage(language)
+                    },
+                ) {
+                    Text(stringResource(Res.string.translation_notice_report))
+                }
+                Button(
+                    onClick = {
+                        Logger.withTag("TranslationNotice").i { "Closed" }
+                        uiViewModel.onTranslationNoticeLanguage(language)
+                    },
+                ) {
+                    Text(stringResource(Res.string.okay))
+                }
+            }
+        }
     }
     return shown != true || reporting
 }
