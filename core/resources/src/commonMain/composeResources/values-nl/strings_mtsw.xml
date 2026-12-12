@@ -5686,6 +5686,7 @@
     <string name="background_refresh_info">De iPhone of iPad wekt de app kort, zodat die opnieuw met het apparaat kan verbinden, gegevens kan ontvangen en de widget kan verversen. Het systeem bepaalt wanneer: dat kan om de paar minuten zijn of eens in de paar uur, dus het is geen vaste verbinding (daarvoor is er „Op de achtergrond blijven draaien”). Het werkt niet als u de app in de appkiezer wegveegt, als „Ververs op achtergrond” in de systeeminstellingen uit staat of als de energiebesparingsmodus aan staat.</string>
     <string name="background_refresh_summary">Het systeem wekt de app af en toe even. Zonder locatie.</string>
     <string name="background_refresh_title">Verversen op de achtergrond</string>
+    <string name="own_interval_summary">Hoe vaak metingen van het verbonden apparaat worden getoond en opgeslagen. Andere nodes blijven ongewijzigd.</string>
     <string name="own_interval_title">Gegevensinterval</string>
     <string name="own_interval_chart">Metingen in grafieken van mijn apparaat</string>
     <string name="own_interval_save">Gegevens van mijn apparaat opslaan</string>

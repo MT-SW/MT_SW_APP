@@ -4566,6 +4566,7 @@
     <string name="gas_index_very_high">Très élevé</string>
     <string name="label_print_length_round">%1$d mm ronde</string>
     <string name="label_print_stock_hint_b1">Pour les étiquettes découpées de 50 mm de large sur une Niimbot B1.</string>
+    <string name="own_interval_summary">À quelle fréquence afficher et enregistrer les mesures de l’appareil connecté. Les autres nœuds ne changent pas.</string>
     <string name="own_interval_title">Fréquence des données</string>
     <string name="own_interval_chart">Mesures sur les graphiques de mon appareil</string>
     <string name="own_interval_save">Enregistrement des données de mon appareil</string>

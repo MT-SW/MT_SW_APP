@@ -4355,6 +4355,7 @@
     <string name="background_refresh_info">iPhone 或 iPad 会短暂唤醒应用，让它重新连接设备、接收数据并刷新小组件。时间由系统决定：可能每十几分钟一次，也可能几小时一次，因此这不是持续连接（持续连接请使用“在后台保持运行”）。如果您在应用切换器中划掉应用、在系统设置中关闭了“后台App刷新”或开启了低电量模式，此功能不起作用。</string>
     <string name="background_refresh_summary">系统会不时短暂唤醒应用。无需定位。</string>
     <string name="background_refresh_title">后台刷新</string>
+    <string name="own_interval_summary">已连接设备读数的显示和保存间隔。其他节点保持不变。</string>
     <string name="own_interval_title">数据间隔</string>
     <string name="own_interval_chart">我的设备图表上的读数</string>
     <string name="own_interval_save">保存我的设备数据</string>

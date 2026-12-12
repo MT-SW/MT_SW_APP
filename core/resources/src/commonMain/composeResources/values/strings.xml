@@ -3540,6 +3540,7 @@
     <string name="own_interval_info_title">Data interval</string>
     <string name="own_interval_one">Every minute (all)</string>
     <string name="own_interval_save">Saving data of my device</string>
+    <string name="own_interval_summary">How often to show and save readings of the connected device. Other nodes are unchanged.</string>
     <string name="own_interval_title">Data interval</string>
     <!-- PACKET -->
     <string name="packet_authenticity">Packet authenticity</string>

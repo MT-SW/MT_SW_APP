@@ -5269,6 +5269,7 @@
     <string name="background_refresh_info">iPhone lub iPad budzi aplikację na krótko, żeby mogła połączyć się ponownie z urządzeniem, odebrać dane i odświeżyć widżet. O porze decyduje system: może to być co kilkanaście minut albo raz na kilka godzin, więc to nie jest stałe połączenie (do tego służy „Działaj w tle”). Nie działa po zamknięciu aplikacji gestem w przełączniku aplikacji ani gdy w ustawieniach systemu wyłączone jest „Odświeżanie w tle” lub włączony jest tryb niskiego zużycia energii.</string>
     <string name="background_refresh_summary">System co jakiś czas budzi aplikację na chwilę. Bez lokalizacji.</string>
     <string name="background_refresh_title">Odświeżanie w tle</string>
+    <string name="own_interval_summary">Co ile pokazywać i zapisywać odczyty podłączonego urządzenia. Inne węzły bez zmian.</string>
     <string name="own_interval_title">Częstość danych</string>
     <string name="own_interval_chart">Odczyty na wykresach mojego urządzenia</string>
     <string name="own_interval_save">Zapis danych mojego urządzenia</string>

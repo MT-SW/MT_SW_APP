@@ -3477,6 +3477,7 @@ own_interval_info_2
 own_interval_info_title
 own_interval_one
 own_interval_save
+own_interval_summary
 own_interval_title
 ### PACKET ###
 packet_authenticity

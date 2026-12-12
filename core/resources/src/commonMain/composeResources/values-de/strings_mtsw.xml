@@ -4453,6 +4453,7 @@
     <string name="background_refresh_info">iPhone oder iPad wecken die App kurz auf, damit sie sich wieder mit dem Gerät verbinden, Daten empfangen und das Widget aktualisieren kann. Den Zeitpunkt bestimmt das System: alle paar Minuten oder nur alle paar Stunden, es ist also keine dauerhafte Verbindung (dafür gibt es „Im Hintergrund weiterlaufen“). Es funktioniert nicht, wenn du die App im App-Umschalter weggewischt hast, wenn „Hintergrundaktualisierung“ in den Systemeinstellungen aus ist oder der Stromsparmodus an ist.</string>
     <string name="background_refresh_summary">Das System weckt die App ab und zu kurz auf. Ohne Standort.</string>
     <string name="background_refresh_title">Hintergrundaktualisierung</string>
+    <string name="own_interval_summary">Wie oft Messwerte des verbundenen Geräts angezeigt und gespeichert werden. Andere Knoten bleiben unverändert.</string>
     <string name="own_interval_title">Datenintervall</string>
     <string name="own_interval_chart">Messwerte in Diagrammen meines Geräts</string>
     <string name="own_interval_save">Speichern der Daten meines Geräts</string>
