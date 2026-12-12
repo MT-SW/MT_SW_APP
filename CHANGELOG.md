@@ -37,6 +37,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Zgoda i Nowości w kolejnych językach (wszystkie wersje).** Warunki korzystania i zgoda oraz lista Nowości są teraz po niemiecku, czesku, rosyjsku, hiszpańsku, francusku, włosku i ukraińsku (tłumaczenie maszynowe, mogą zawierać błędy).
 * **Powiadomienie o tłumaczeniu maszynowym (wszystkie wersje).** W językach innych niż polski i angielski aplikacja raz informuje, że tłumaczenie jest w dużej części maszynowe, i pozwala zgłosić błąd.
 * **Niemieckie tłumaczenie (wszystkie wersje).** Brakujące teksty po niemiecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Czeskie tłumaczenie (wszystkie wersje).** Brakujące teksty po czesku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
@@ -1145,6 +1146,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Terms and Whats New in more languages (all versions).** The terms and consent and the Whats New list are now in German, Czech, Russian, Spanish, French, Italian and Ukrainian (machine translation, may contain mistakes).
 * **Notice about machine translation (all versions).** In languages other than Polish and English the app says once that the translation is largely machine-made, and offers to report a mistake.
 * **German translation (all versions).** The missing German texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Czech translation (all versions).** The missing Czech texts, including those of our own features, were translated by machine and may contain mistakes.

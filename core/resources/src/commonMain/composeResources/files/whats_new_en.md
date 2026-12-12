@@ -17,13 +17,14 @@
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
 - **Notice about machine translation (all versions).** In languages other than Polish and English the app says once that the translation is largely machine-made, and offers to report a mistake.
-* **German translation (all versions).** The missing German texts, including those of our own features, were translated by machine and may contain mistakes.
-* **Czech translation (all versions).** The missing Czech texts, including those of our own features, were translated by machine and may contain mistakes.
-* **Russian translation (all versions).** The missing Russian texts, including those of our own features, were translated by machine and may contain mistakes.
-* **Spanish translation (all versions).** The missing Spanish texts, including those of our own features, were translated by machine and may contain mistakes.
-* **French translation (all versions).** The missing French texts (also for Canada), including those of our own features, were translated by machine and may contain mistakes.
-* **Italian translation (all versions).** The missing Italian texts, including those of our own features, were translated by machine and may contain mistakes.
-* **Ukrainian translation (all versions).** The missing Ukrainian texts, including those of our own features, were translated by machine and may contain mistakes.
+- **Terms and Whats New in more languages (all versions).** The terms and consent and the Whats New list are now in German, Czech, Russian, Spanish, French, Italian and Ukrainian (machine translation, may contain mistakes).
+- **German translation (all versions).** The missing German texts, including those of our own features, were translated by machine and may contain mistakes.
+- **Czech translation (all versions).** The missing Czech texts, including those of our own features, were translated by machine and may contain mistakes.
+- **Russian translation (all versions).** The missing Russian texts, including those of our own features, were translated by machine and may contain mistakes.
+- **Spanish translation (all versions).** The missing Spanish texts, including those of our own features, were translated by machine and may contain mistakes.
+- **French translation (all versions).** The missing French texts (also for Canada), including those of our own features, were translated by machine and may contain mistakes.
+- **Italian translation (all versions).** The missing Italian texts, including those of our own features, were translated by machine and may contain mistakes.
+- **Ukrainian translation (all versions).** The missing Ukrainian texts, including those of our own features, were translated by machine and may contain mistakes.
 - **Air quality: colour bars for VOC and AQI, remembered chart lines (all versions, 11 December 2026).** From the original: the AQI and VOC tiles have a scale bar, the indexes come first, and lines hidden or shown on the environment and air charts stay that way. Also meshtastic-sdk 0.9.0 and an nRF52 update fix: when the bootloader has the same Bluetooth address as the device, Android clears the service cache and reconnects.
 - **Automatic slowing down in firmware updates (all versions).** The fast setting always stays first; slower steps start only after a failed try. nRF52 now has three slowing steps (receipt every 8, 4, 2 packets, small packets), and ESP32 over Bluetooth reconnects after a failed upload and tries again with smaller chunks (512, 128, 20 B). Every step goes to the log. Not yet checked on a device.
 - Firmware update: more detailed logs of the connection and of the choice of device in update mode (all versions).
