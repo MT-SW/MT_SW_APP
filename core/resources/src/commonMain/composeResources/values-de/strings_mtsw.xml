@@ -4454,12 +4454,12 @@
     <string name="background_refresh_summary">Das System weckt die App ab und zu kurz auf. Ohne Standort.</string>
     <string name="background_refresh_title">Hintergrundaktualisierung</string>
     <string name="own_interval_summary">Wie oft Messwerte des verbundenen Geräts angezeigt und gespeichert werden. Andere Knoten bleiben unverändert.</string>
-    <string name="own_interval_title">Datenintervall</string>
+    <string name="own_interval_title">Häufigkeit des Speicherns und Anzeigens der Statistiken unseres Geräts</string>
     <string name="own_interval_chart">Messwerte in Diagrammen meines Geräts</string>
     <string name="own_interval_save">Speichern der Daten meines Geräts</string>
     <string name="own_interval_one">Jede Minute (alles)</string>
     <string name="own_interval_every">Alle %1$d Min.</string>
-    <string name="own_interval_info_title">Datenintervall</string>
+    <string name="own_interval_info_title">Häufigkeit des Speicherns und Anzeigens der Statistiken unseres Geräts</string>
     <string name="own_interval_info_1">Beide Einstellungen gelten nur für das verbundene Gerät. Daten anderer Knoten werden wie bisher empfangen, gespeichert und angezeigt. In Diagrammen und den Listen darunter erscheint je Abschnitt ein Messwert, der letzte. Nichts wird gelöscht: Mit „jede Minute“ sehen Sie wieder alles.</string>
     <string name="own_interval_info_2">Selteneres Speichern hält den Verlauf Ihres Geräts kleiner. Ausgelassene Messwerte lassen sich nicht zurückholen. Aktuelle Werte werden weiter jede Minute aktualisiert, Antworten auf Ihre Anfragen immer gespeichert.</string>
 </resources>

@@ -5231,12 +5231,12 @@
     <string name="background_refresh_summary">El sistema despierta la app de vez en cuando durante un momento. Sin ubicación.</string>
     <string name="background_refresh_title">Actualización en segundo plano</string>
     <string name="own_interval_summary">Cada cuánto mostrar y guardar las lecturas del dispositivo conectado. Los demás nodos no cambian.</string>
-    <string name="own_interval_title">Frecuencia de datos</string>
+    <string name="own_interval_title">Frecuencia de guardado y muestra de estadísticas de nuestro dispositivo</string>
     <string name="own_interval_chart">Lecturas en los gráficos de mi dispositivo</string>
     <string name="own_interval_save">Guardar datos de mi dispositivo</string>
     <string name="own_interval_one">Cada minuto (todo)</string>
     <string name="own_interval_every">Cada %1$d min</string>
-    <string name="own_interval_info_title">Frecuencia de datos</string>
+    <string name="own_interval_info_title">Frecuencia de guardado y muestra de estadísticas de nuestro dispositivo</string>
     <string name="own_interval_info_1">Ambos ajustes afectan solo al dispositivo conectado. Los datos de otros nodos se reciben, guardan y muestran como antes. En los gráficos y en las listas bajo ellos se ve una lectura de cada tramo, la última. No se borra nada: elija cada minuto para ver todo de nuevo.</string>
     <string name="own_interval_info_2">Guardar con menos frecuencia reduce el historial de su dispositivo. Las lecturas omitidas no se pueden recuperar. Los valores actuales se siguen actualizando cada minuto y las respuestas a sus peticiones se guardan siempre.</string>
 </resources>

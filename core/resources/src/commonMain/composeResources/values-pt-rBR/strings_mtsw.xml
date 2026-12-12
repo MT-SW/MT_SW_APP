@@ -5420,12 +5420,12 @@
     <string name="background_refresh_summary">O sistema acorda o app de vez em quando por pouco tempo. Sem localização.</string>
     <string name="background_refresh_title">Atualização em segundo plano</string>
     <string name="own_interval_summary">De quanto em quanto tempo mostrar e gravar as leituras do dispositivo conectado. Os outros nós não mudam.</string>
-    <string name="own_interval_title">Intervalo dos dados</string>
+    <string name="own_interval_title">Frequência de gravação e exibição das estatísticas do nosso dispositivo</string>
     <string name="own_interval_chart">Leituras nos gráficos do meu dispositivo</string>
     <string name="own_interval_save">Gravação dos dados do meu dispositivo</string>
     <string name="own_interval_one">A cada minuto (tudo)</string>
     <string name="own_interval_every">A cada %1$d min</string>
-    <string name="own_interval_info_title">Intervalo dos dados</string>
+    <string name="own_interval_info_title">Frequência de gravação e exibição das estatísticas do nosso dispositivo</string>
     <string name="own_interval_info_1">As duas opções valem apenas para o dispositivo conectado. Os dados de outros nós são recebidos, gravados e mostrados como antes. Nos gráficos e nas listas abaixo aparece uma leitura de cada trecho, a última. Nada é apagado: escolha a cada minuto para ver tudo de novo.</string>
     <string name="own_interval_info_2">Gravar com menos frequência reduz o histórico do seu dispositivo. Leituras omitidas não podem ser recuperadas. Os valores atuais continuam sendo atualizados a cada minuto e as respostas aos seus pedidos são sempre gravadas.</string>
 </resources>

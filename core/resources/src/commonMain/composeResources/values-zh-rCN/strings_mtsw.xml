@@ -4356,12 +4356,12 @@
     <string name="background_refresh_summary">系统会不时短暂唤醒应用。无需定位。</string>
     <string name="background_refresh_title">后台刷新</string>
     <string name="own_interval_summary">已连接设备读数的显示和保存间隔。其他节点保持不变。</string>
-    <string name="own_interval_title">数据间隔</string>
+    <string name="own_interval_title">本机设备统计数据的保存和显示频率</string>
     <string name="own_interval_chart">我的设备图表上的读数</string>
     <string name="own_interval_save">保存我的设备数据</string>
     <string name="own_interval_one">每分钟（全部）</string>
     <string name="own_interval_every">每 %1$d 分钟</string>
-    <string name="own_interval_info_title">数据间隔</string>
+    <string name="own_interval_info_title">本机设备统计数据的保存和显示频率</string>
     <string name="own_interval_info_1">这两项设置仅针对已连接的设备。其他节点的数据照常接收、保存和显示。图表及其下方的列表中，每个时间段只显示一个读数，即最后一个。不会删除任何数据：选择每分钟即可再次查看全部。</string>
     <string name="own_interval_info_2">降低保存频率可让您设备的历史记录更小。略过的读数无法找回。当前数值仍每分钟刷新，对您请求的回复始终保存。</string>
 </resources>

@@ -1,6 +1,6 @@
 # 6 | Versión v6 (2.8.6)
 ## new | Nuevas funciones
-- Frecuencia de datos en «Datos, registros y diagnóstico»: lecturas en gráficos y guardado de datos propios cada 1, 5, 15, 30 o 60 minutos. Solo para el dispositivo conectado.
+- Frecuencia de guardado y muestra de estadísticas de nuestro dispositivo en «Datos, registros y diagnóstico»: lecturas en gráficos y guardado de datos propios cada 1, 5, 15, 30 o 60 minutos. Solo para el dispositivo conectado.
 - **Actualización en segundo plano (iPhone y iPad).** Funciones MT_SW: el sistema despierta la app de vez en cuando, sin permiso de ubicación. Activada de forma predeterminada; el sistema elige cuándo.
 - **Más opciones de ESP32 por USB.** Bajo el icono del engranaje de ESP32 se añadieron: compresión al cargar (activada por defecto), velocidad de hasta 921600, direcciones preparadas para archivos adicionales y borrado de memoria con confirmación. El tamaño de memoria se lee del chip. Sin probar en el dispositivo.
 - **Actualización de ESP32 por USB (Android y ordenador).** Un archivo normal solo carga la aplicación. Los archivos factory y full se usan al activar la instalación completa; en modo avanzado, dirección propia, varios archivos, borrado de memoria y carga más rápida. Si la carga rápida falla, vuelve a la velocidad normal, y cuando el dispositivo no entra en modo de carga, la aplicación indica los botones BOOT y RESET.

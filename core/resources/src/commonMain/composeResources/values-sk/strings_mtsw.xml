@@ -5694,12 +5694,12 @@
     <string name="background_refresh_summary">Systém aplikáciu občas na chvíľu prebudí. Bez polohy.</string>
     <string name="background_refresh_title">Obnovovanie na pozadí</string>
     <string name="own_interval_summary">Ako často zobrazovať a ukladať odčítania pripojeného zariadenia. Ostatné uzly bez zmeny.</string>
-    <string name="own_interval_title">Častosť údajov</string>
+    <string name="own_interval_title">Častosť ukladania a zobrazovania štatistík nášho zariadenia</string>
     <string name="own_interval_chart">Odčítania v grafoch môjho zariadenia</string>
     <string name="own_interval_save">Ukladanie údajov môjho zariadenia</string>
     <string name="own_interval_one">Každú minútu (všetko)</string>
     <string name="own_interval_every">Každých %1$d min</string>
-    <string name="own_interval_info_title">Častosť údajov</string>
+    <string name="own_interval_info_title">Častosť ukladania a zobrazovania štatistík nášho zariadenia</string>
     <string name="own_interval_info_1">Obe nastavenia sa týkajú len pripojeného zariadenia. Údaje ostatných uzlov sa prijímajú, ukladajú a zobrazujú ako doteraz. V grafoch a zoznamoch pod nimi je z každého úseku jedno odčítanie, to posledné. Nič sa nemaže: zvoľte každú minútu a znova uvidíte všetko.</string>
     <string name="own_interval_info_2">Menej časté ukladanie zmenšuje históriu vášho zariadenia. Vynechané odčítania sa nedajú obnoviť. Aktuálne hodnoty sa naďalej obnovujú každú minútu a odpovede na vaše žiadosti sa ukladajú vždy.</string>
 </resources>
