@@ -30,6 +30,9 @@ import io.ktor.http.contentType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.msg_save_photo
 import java.io.File
 import javax.swing.JFileChooser
 
@@ -50,6 +53,7 @@ actual suspend fun downloadImageBytes(url: String): DownloadedImage? {
 @Composable
 actual fun rememberImageSaver(): ImageSaverLauncher {
     val scope = rememberCoroutineScope()
+    val saveTitle = stringResource(Res.string.msg_save_photo)
     return ImageSaverLauncher { bytes, fileName, _ ->
         scope.launch {
             withContext(Dispatchers.IO) {
@@ -57,7 +61,7 @@ actual fun rememberImageSaver(): ImageSaverLauncher {
                 try {
                     val chooser =
                         JFileChooser().apply {
-                            dialogTitle = "Zapisz zdjęcie"
+                            dialogTitle = saveTitle
                             selectedFile = File(fileName)
                         }
                     if (chooser.showSaveDialog(null) == JFileChooser.APPROVE_OPTION) {

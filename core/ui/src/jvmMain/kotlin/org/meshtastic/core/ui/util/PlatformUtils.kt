@@ -22,7 +22,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.file_open_title
+import org.meshtastic.core.resources.file_save_title
 import java.awt.Desktop
 import java.awt.FileDialog
 import java.awt.Frame
@@ -62,30 +66,36 @@ actual fun rememberOpenUrl(): (url: String) -> Unit = { url ->
 @Composable
 actual fun rememberSaveFileLauncher(
     onUriReceived: (CommonUri) -> Unit,
-): (defaultFilename: String, mimeType: String) -> Unit = { defaultFilename, _ ->
-    val dialog = FileDialog(null as Frame?, if (polishUi()) "Zapisz plik" else "Save File", FileDialog.SAVE)
-    dialog.file = defaultFilename
-    dialog.isVisible = true
-    val file = dialog.file
-    val dir = dialog.directory
-    if (file != null && dir != null) {
-        val path = File(dir, file)
-        onUriReceived(CommonUri.parse(path.toURI().toString()))
+): (defaultFilename: String, mimeType: String) -> Unit {
+    val saveTitle = stringResource(Res.string.file_save_title)
+    return { defaultFilename, _ ->
+        val dialog = FileDialog(null as Frame?, saveTitle, FileDialog.SAVE)
+        dialog.file = defaultFilename
+        dialog.isVisible = true
+        val file = dialog.file
+        val dir = dialog.directory
+        if (file != null && dir != null) {
+            val path = File(dir, file)
+            onUriReceived(CommonUri.parse(path.toURI().toString()))
+        }
     }
 }
 
 /** JVM — Opens a native file dialog to pick a file. */
 @Composable
-actual fun rememberOpenFileLauncher(onUriReceived: (CommonUri?) -> Unit): (mimeType: String) -> Unit = { _ ->
-    // Explicit Frame? local disambiguates the FileDialog(Frame, ...) overload from FileDialog(Dialog, ...)
-    val parentFrame: Frame? = null
-    val dialog = FileDialog(parentFrame, if (polishUi()) "Otwórz plik" else "Open File", FileDialog.LOAD)
-    dialog.isVisible = true
-    val file = dialog.file
-    val dir = dialog.directory
-    if (file != null && dir != null) {
-        val path = File(dir, file)
-        onUriReceived(CommonUri.parse(path.toURI().toString()))
+actual fun rememberOpenFileLauncher(onUriReceived: (CommonUri?) -> Unit): (mimeType: String) -> Unit {
+    val openTitle = stringResource(Res.string.file_open_title)
+    return { _ ->
+        // Explicit Frame? local disambiguates the FileDialog(Frame, ...) overload from FileDialog(Dialog, ...)
+        val parentFrame: Frame? = null
+        val dialog = FileDialog(parentFrame, openTitle, FileDialog.LOAD)
+        dialog.isVisible = true
+        val file = dialog.file
+        val dir = dialog.directory
+        if (file != null && dir != null) {
+            val path = File(dir, file)
+            onUriReceived(CommonUri.parse(path.toURI().toString()))
+        }
     }
 }
 
@@ -161,4 +171,3 @@ actual fun rememberOpenAppSettings(): () -> Unit = { Logger.w { "App settings no
 @Composable actual fun rememberCameraPermissionState(): PermissionUiState = grantedPermissionUiState()
 
 /** True when the app (and the system) language is Polish, so the titles of the file dialogs match it. */
-private fun polishUi(): Boolean = java.util.Locale.getDefault().language == "pl"

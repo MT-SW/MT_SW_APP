@@ -27,8 +27,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.intl.Locale
 import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.close
+import org.meshtastic.core.resources.mt_sw_close_countdown
+import org.meshtastic.core.resources.rad_body
+import org.meshtastic.core.resources.rad_title
 
 private const val REMOTE_ADMIN_DIALOG_CLOSE_DELAY_SECONDS = 10
 
@@ -49,35 +54,14 @@ fun RemoteAdminRegionDialog(onClose: () -> Unit) {
         }
     }
 
-    val isEnglish = Locale.current.language == "en"
-
     // Not closable until the countdown ends: the cross is hidden and a swipe or back does nothing.
     InfoWindow(
-        title =
-        if (isEnglish) {
-            "You are changing settings in the Świętokrzyskie region"
-        } else {
-            "Zmieniasz ustawienia na terenie woj. świętokrzyskiego"
-        },
+        title = stringResource(Res.string.rad_title),
         onDismiss = { if (secondsRemaining <= 0) onClose() },
         closeCross = false,
     ) {
         Text(
-            text =
-            if (isEnglish) {
-                "You are either in the Świętokrzyskie voivodeship or the device you are configuring is. " +
-                    "The local network works on the Narrow Fast preset (a 62.5 kHz channel), and this " +
-                    "radio is still on a wide one.\n\nBefore you save anything, consider switching it to " +
-                    "Narrow Fast: it copes better with interference and reflections, and it lets you " +
-                    "hear the whole local network and be heard by it.\n\nDetails: https://mt-sw.pl"
-            } else {
-                "Jesteś na terenie woj. świętokrzyskiego albo urządzenie, które konfigurujesz, jest na " +
-                    "jego terenie. Nasza sieć pracuje na presecie Wąski szybki (Narrow Fast), czyli na " +
-                    "wąskim kanale 62,5 kHz, a to radio nadal ma szeroki kanał.\n\nZanim zapiszesz " +
-                    "zmiany, rozważ przełączenie go na Wąski szybki (Narrow Fast): lepiej radzi sobie z " +
-                    "zakłóceniami i odbiciami sygnału, a Ty usłyszysz całą lokalną sieć i będziesz przez " +
-                    "nią słyszany.\n\nSzczegóły: https://mt-sw.pl"
-            },
+            text = stringResource(Res.string.rad_body),
         )
         Button(
             onClick = onClose,
@@ -86,11 +70,10 @@ fun RemoteAdminRegionDialog(onClose: () -> Unit) {
         ) {
             Text(
                 text =
-                when {
-                    secondsRemaining > 0 && isEnglish -> "Close (${secondsRemaining}s)"
-                    secondsRemaining > 0 -> "Zamknij (${secondsRemaining}s)"
-                    isEnglish -> "Close"
-                    else -> "Zamknij"
+                if (secondsRemaining > 0) {
+                    stringResource(Res.string.mt_sw_close_countdown, secondsRemaining)
+                } else {
+                    stringResource(Res.string.close)
                 },
             )
         }

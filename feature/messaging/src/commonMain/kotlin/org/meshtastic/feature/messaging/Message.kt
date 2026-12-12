@@ -133,6 +133,8 @@ import org.meshtastic.core.resources.image_upload_failed
 import org.meshtastic.core.resources.image_upload_retry
 import org.meshtastic.core.resources.image_upload_sending
 import org.meshtastic.core.resources.message_split_pending
+import org.meshtastic.core.resources.msg_send_photo
+import org.meshtastic.core.resources.msg_take_photo
 import org.meshtastic.core.resources.send
 import org.meshtastic.core.resources.transparent_mode_send_blocked
 import org.meshtastic.core.resources.type_a_message
@@ -1251,11 +1253,11 @@ internal fun MessageInput(
             leadingIcon = {
                 Row {
                     IconButton(onClick = launchImagePicker, enabled = isEnabled) {
-                        Icon(imageVector = addIcon, contentDescription = "Wyślij zdjęcie")
+                        Icon(imageVector = addIcon, contentDescription = stringResource(Res.string.msg_send_photo))
                     }
                     launchCamera?.let { camera ->
                         IconButton(onClick = camera, enabled = isEnabled) {
-                            Icon(imageVector = MeshtasticIcons.PhotoCamera, contentDescription = "Zrób zdjęcie")
+                            Icon(imageVector = MeshtasticIcons.PhotoCamera, contentDescription = stringResource(Res.string.msg_take_photo))
                         }
                     }
                 }

@@ -27,8 +27,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.intl.Locale
 import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.close
+import org.meshtastic.core.resources.mt_sw_close_countdown
+import org.meshtastic.core.resources.rgw_body
+import org.meshtastic.core.resources.rgw_title
 
 private const val REGION_DIALOG_CLOSE_DELAY_SECONDS = 10
 
@@ -47,27 +52,14 @@ fun RegionWarningDialog(onClose: () -> Unit) {
         }
     }
 
-    val isEnglish = Locale.current.language == "en"
-
     // Not closable until the countdown ends: the cross is hidden and a swipe or back does nothing.
     InfoWindow(
-        title = if (isEnglish) "Welcome to the Świętokrzyskie region!" else "Witamy w woj. świętokrzyskim!",
+        title = stringResource(Res.string.rgw_title),
         onDismiss = { if (secondsRemaining <= 0) onClose() },
         closeCross = false,
     ) {
         Text(
-            text =
-            if (isEnglish) {
-                "The local network works here on the Narrow Fast preset or on Custom settings " +
-                    "(62.5 kHz, SF7, CR6). Your radio currently has a wide channel, so it may not " +
-                    "hear part of the local network and may not be heard by it.\n\n" +
-                    "Details and ready-made settings: https://mt-sw.pl"
-            } else {
-                "Lokalna sieć pracuje tu na presecie Wąski szybki (Narrow Fast) albo na " +
-                    "ustawieniach Custom (62,5 kHz, SF7, CR6). Twoje radio ma teraz szeroki kanał, " +
-                    "więc może nie słyszeć części lokalnej sieci i nie być przez nią słyszane.\n\n" +
-                    "Szczegóły i gotowe ustawienia: https://mt-sw.pl"
-            },
+            text = stringResource(Res.string.rgw_body),
         )
         Button(
             onClick = onClose,
@@ -76,11 +68,10 @@ fun RegionWarningDialog(onClose: () -> Unit) {
         ) {
             Text(
                 text =
-                when {
-                    secondsRemaining > 0 && isEnglish -> "Close (${secondsRemaining}s)"
-                    secondsRemaining > 0 -> "Zamknij (${secondsRemaining}s)"
-                    isEnglish -> "Close"
-                    else -> "Zamknij"
+                if (secondsRemaining > 0) {
+                    stringResource(Res.string.mt_sw_close_countdown, secondsRemaining)
+                } else {
+                    stringResource(Res.string.close)
                 },
             )
         }

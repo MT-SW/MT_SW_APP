@@ -39,7 +39,7 @@ internal fun prepareDataFolder() {
         AppDataRoot.prepare()
         return
     }
-    val polish = Locale.getDefault().language == "pl"
+    val message = movingMessage(Locale.getDefault().language)
     var frame: JFrame? = null
     var bar: JProgressBar? = null
     runCatching {
@@ -48,14 +48,7 @@ internal fun prepareDataFolder() {
             val window =
                 JFrame("MT_SW").apply {
                     defaultCloseOperation = WindowConstants.DO_NOTHING_ON_CLOSE
-                    val label =
-                        JLabel(
-                            if (polish) {
-                                "Przenoszenie danych aplikacji do nowego folderu. Nie zamykaj aplikacji."
-                            } else {
-                                "Moving the app's data to the new folder. Do not close the app."
-                            },
-                        )
+                    val label = JLabel(message)
                     val panel = javax.swing.JPanel(BorderLayout(0, 12))
                     panel.border = BorderFactory.createEmptyBorder(20, 24, 20, 24)
                     panel.add(label, BorderLayout.NORTH)
@@ -81,3 +74,16 @@ internal fun prepareDataFolder() {
 private const val PERCENT = 100
 private const val WIDTH = 460
 private const val HEIGHT = 140
+
+/** Text of the window shown while the data folder is moved; it appears before the app's own texts are loaded. */
+private fun movingMessage(language: String): String = when (language) {
+    "pl" -> "Przenoszenie danych aplikacji do nowego folderu. Nie zamykaj aplikacji."
+    "de" -> "Die App-Daten werden in den neuen Ordner verschoben. Schließen Sie die App nicht."
+    "cs" -> "Data aplikace se přesouvají do nové složky. Aplikaci nezavírejte."
+    "ru" -> "Данные приложения переносятся в новую папку. Не закрывайте приложение."
+    "es" -> "Se están moviendo los datos de la aplicación a la nueva carpeta. No cierre la aplicación."
+    "fr" -> "Les données de l'application sont déplacées vers le nouveau dossier. Ne fermez pas l'application."
+    "it" -> "I dati dell'app vengono spostati nella nuova cartella. Non chiudere l'app."
+    "uk" -> "Дані застосунку переносяться до нової папки. Не закривайте застосунок."
+    else -> "Moving the app's data to the new folder. Do not close the app."
+}

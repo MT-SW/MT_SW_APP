@@ -117,10 +117,12 @@ import org.meshtastic.core.resources.a11y_message_from
 import org.meshtastic.core.resources.action_react_with_emoji
 import org.meshtastic.core.resources.action_select_message
 import org.meshtastic.core.resources.action_show_message_status
+import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.filter_message_label
 import org.meshtastic.core.resources.image_preview_failed
 import org.meshtastic.core.resources.image_preview_loading
 import org.meshtastic.core.resources.message_translated_label
+import org.meshtastic.core.resources.msg_save_photo
 import org.meshtastic.core.resources.mute_1_hour
 import org.meshtastic.core.resources.mute_1_month
 import org.meshtastic.core.resources.mute_1_week
@@ -131,6 +133,7 @@ import org.meshtastic.core.resources.mute_always
 import org.meshtastic.core.resources.mute_sender_info
 import org.meshtastic.core.resources.mute_sender_marker
 import org.meshtastic.core.resources.mute_sender_title
+import org.meshtastic.core.resources.relayed_by
 import org.meshtastic.core.resources.reply
 import org.meshtastic.core.resources.security_channel_key_message
 import org.meshtastic.core.resources.security_signed_verified
@@ -814,7 +817,7 @@ fun MessageItem(
                                     )
                                     if (relayNodeName != null) {
                                         Text(
-                                            text = "via $relayNodeName",
+                                            text = stringResource(Res.string.relayed_by, relayNodeName),
                                             style = metadataStyle,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
@@ -1067,7 +1070,7 @@ private fun FullScreenImageViewer(imageUrl: String, onDismiss: () -> Unit) {
             )
             SaveImageButton(imageUrl = imageUrl, modifier = Modifier.align(Alignment.TopStart).padding(16.dp))
             IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(16.dp)) {
-                Icon(imageVector = MeshtasticIcons.Close, contentDescription = "Zamknij", tint = Color.White)
+                Icon(imageVector = MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close), tint = Color.White)
             }
         }
     }
@@ -1100,7 +1103,7 @@ private fun SaveImageButton(imageUrl: String, modifier: Modifier = Modifier) {
         if (isSaving) {
             ProgressSpinner(size = 20.dp, color = Color.White)
         } else {
-            Icon(imageVector = MeshtasticIcons.Save, contentDescription = "Zapisz zdjęcie", tint = Color.White)
+            Icon(imageVector = MeshtasticIcons.Save, contentDescription = stringResource(Res.string.msg_save_photo), tint = Color.White)
         }
     }
 }

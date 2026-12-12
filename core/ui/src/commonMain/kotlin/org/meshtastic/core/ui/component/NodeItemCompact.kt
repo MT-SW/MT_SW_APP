@@ -69,7 +69,9 @@ import org.meshtastic.core.resources.node_incomplete
 import org.meshtastic.core.resources.node_list_click_label
 import org.meshtastic.core.resources.node_list_long_click_label
 import org.meshtastic.core.resources.pressure
+import org.meshtastic.core.resources.relayed_by
 import org.meshtastic.core.resources.unknown_username
+import org.meshtastic.core.resources.uptime
 import org.meshtastic.core.ui.icon.Channel
 import org.meshtastic.core.ui.icon.Counter0
 import org.meshtastic.core.ui.icon.Counter1
@@ -391,7 +393,7 @@ private fun CompactHealthRow(
                     @Composable {
                         IconInfo(
                             icon = rememberRefreshIcon(),
-                            contentDescription = "Uptime",
+                            contentDescription = stringResource(Res.string.uptime),
                             contentColor = contentColor,
                             text = formatDuration(uptime.toLong()),
                         )
@@ -502,7 +504,7 @@ private fun CompactFooterRow(
                     )
                 }
                 relayNodeName?.let { name ->
-                    add { Text(text = "via $name", style = MaterialTheme.typography.labelSmall, color = tertiaryColor) }
+                    add { Text(text = stringResource(Res.string.relayed_by, name), style = MaterialTheme.typography.labelSmall, color = tertiaryColor) }
                 }
             }
             addAll(etherItems)

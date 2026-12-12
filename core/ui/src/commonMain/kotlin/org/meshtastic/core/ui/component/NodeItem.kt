@@ -75,6 +75,7 @@ import org.meshtastic.core.resources.formatDuration
 import org.meshtastic.core.resources.node_list_click_label
 import org.meshtastic.core.resources.node_list_long_click_label
 import org.meshtastic.core.resources.node_not_heard_on_current_lora
+import org.meshtastic.core.resources.relayed_by
 import org.meshtastic.core.resources.signal_quality
 import org.meshtastic.core.resources.unknown_username
 import org.meshtastic.core.resources.voltage
@@ -394,7 +395,7 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
                     add { HopsInfo(hops = thatNode.hopsAway, contentColor = contentColor) }
                     relayNodeName?.let { name ->
                         add {
-                            Text(text = "via $name", style = MaterialTheme.typography.labelSmall, color = contentColor)
+                            Text(text = stringResource(Res.string.relayed_by, name), style = MaterialTheme.typography.labelSmall, color = contentColor)
                         }
                     }
                 } else if (thatNode.hopsAway == 0 && !thatNode.viaMqtt) {
