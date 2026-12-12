@@ -226,11 +226,11 @@ internal fun AiSettings() {
     SwitchPreference(
         title = stringResource(Res.string.ai_assistant_title),
         summary =
-            if (assistantPossible) {
-                stringResource(Res.string.ai_assistant_summary)
-            } else {
-                stringResource(Res.string.ai_assistant_unavailable)
-            },
+        if (assistantPossible) {
+            stringResource(Res.string.ai_assistant_summary)
+        } else {
+            stringResource(Res.string.ai_assistant_unavailable)
+        },
         checked = assistantOn && assistantPossible,
         enabled = assistantPossible,
         onCheckedChange = { uiPrefs.setAssistantEnabled(it) },
@@ -283,7 +283,7 @@ internal fun AiSettings() {
                     onClick = {
                         askInternet = false
                         uiPrefs.setAssistantInternetEnabled(true)
-                    }
+                    },
                 ) {
                     Text(stringResource(Res.string.ai_internet_enable))
                 }
@@ -301,18 +301,18 @@ internal fun AiSettings() {
     // Title on top, grey description below (the shared row component puts them side by side, which squeezed the title).
     Column(
         modifier =
-            Modifier.fillMaxWidth()
-                .clickable(enabled = loaded.isNotEmpty()) { appScope.launch { store.unloadModels() } }
-                .padding(horizontal = 16.dp, vertical = 12.dp)
+        Modifier.fillMaxWidth()
+            .clickable(enabled = loaded.isNotEmpty()) { appScope.launch { store.unloadModels() } }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Text(text = stringResource(Res.string.ai_unload_title), style = MaterialTheme.typography.bodyLarge)
         Text(
             text =
-                if (loaded.isEmpty()) {
-                    stringResource(Res.string.ai_unload_none)
-                } else {
-                    stringResource(Res.string.ai_unload_loaded, loadedNames)
-                },
+            if (loaded.isEmpty()) {
+                stringResource(Res.string.ai_unload_none)
+            } else {
+                stringResource(Res.string.ai_unload_loaded, loadedNames)
+            },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -330,19 +330,19 @@ internal fun AiSettings() {
         )
         Column(
             modifier =
-                Modifier.fillMaxWidth()
-                    .clickable {
-                        appScope.launch { store.clearFailedAttempts() }
-                        clearedNotice = true
-                    }
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+            Modifier.fillMaxWidth()
+                .clickable {
+                    appScope.launch { store.clearFailedAttempts() }
+                    clearedNotice = true
+                }
+                .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             Text(text = stringResource(Res.string.ai_clear_attempts_title), style = MaterialTheme.typography.bodyLarge)
             Text(
                 text =
-                    stringResource(
-                        if (clearedNotice) Res.string.ai_clear_attempts_done else Res.string.ai_clear_attempts_summary
-                    ),
+                stringResource(
+                    if (clearedNotice) Res.string.ai_clear_attempts_done else Res.string.ai_clear_attempts_summary,
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -499,7 +499,7 @@ internal fun AiSettings() {
 private fun ChooseModelHint(downloading: Boolean, onClick: () -> Unit) {
     Text(
         text =
-            stringResource(if (downloading) Res.string.ai_model_choose_downloading else Res.string.ai_model_choose_red),
+        stringResource(if (downloading) Res.string.ai_model_choose_downloading else Res.string.ai_model_choose_red),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.error,
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 2.dp),
@@ -583,18 +583,18 @@ private fun ModelRow(
                 Text(text = model.name, style = MaterialTheme.typography.bodyLarge)
                 Text(
                     text =
-                        stringResource(
-                            if (role in model.recommendedFor) {
-                                Res.string.ai_model_recommended
-                            } else {
-                                Res.string.ai_model_alternative
-                            }
-                        ) +
-                            if (model.hearing && role == AiRole.DICTATION) {
-                                " · " + stringResource(Res.string.ai_model_hearing)
-                            } else {
-                                ""
-                            },
+                    stringResource(
+                        if (role in model.recommendedFor) {
+                            Res.string.ai_model_recommended
+                        } else {
+                            Res.string.ai_model_alternative
+                        },
+                    ) +
+                        if (model.hearing && role == AiRole.DICTATION) {
+                            " · " + stringResource(Res.string.ai_model_hearing)
+                        } else {
+                            ""
+                        },
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
