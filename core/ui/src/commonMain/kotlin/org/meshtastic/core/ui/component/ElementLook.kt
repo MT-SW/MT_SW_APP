@@ -717,14 +717,17 @@ internal fun Modifier.glassEdge(
                 end = Offset(size.width, size.height),
             )
         drawOutline(outline = outline, brush = edge, style = Stroke(width = width))
-        inset(width) {
-            val inner = shape.createOutline(this.size, layoutDirection, this)
-            drawOutline(
-                outline = inner,
-                brush = edge,
-                alpha = EDGE_INNER_SHARE,
-                style = Stroke(width = width * EDGE_INNER_SHARE),
-            )
+        // A window that is not laid out yet has no size: an inset larger than half of it would throw.
+        if (size.minDimension > width * 2f) {
+            inset(width) {
+                val inner = shape.createOutline(this.size, layoutDirection, this)
+                drawOutline(
+                    outline = inner,
+                    brush = edge,
+                    alpha = EDGE_INNER_SHARE,
+                    style = Stroke(width = width * EDGE_INNER_SHARE),
+                )
+            }
         }
     }
 }
