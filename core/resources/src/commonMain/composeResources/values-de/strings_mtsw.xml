@@ -4601,8 +4601,8 @@
     <string name="hl_018">Mittleres Rauschen</string>
     <string name="hl_019">Bestes Signal</string>
     <string name="hl_020">Äther</string>
-    <string name="hl_021">Mittlere Kanalauslastung</string>
-    <string name="hl_022">Höchste Kanalauslastung</string>
+    <string name="hl_021">Ø Kanalausl.</string>
+    <string name="hl_022">Max. Kanalausl.</string>
     <string name="hl_023">Mittlere Sendezeit</string>
     <string name="hl_024">Verkehr</string>
     <string name="hl_025">Gesendete Pakete (TX)</string>
@@ -4630,7 +4630,7 @@
     <string name="hl_047">Mittel</string>
     <string name="hl_048">Schlecht</string>
     <string name="hl_049">Sehr schlecht</string>
-    <string name="hl_050">Kanalauslastung</string>
+    <string name="hl_050">Kanalausl.</string>
     <string name="hl_051">Rauschen (Mittel)</string>
     <string name="hl_052">Nachrichten heute</string>
     <string name="hl_053">Von %1$s Knoten melden %2$s ihren Aktivitätsstatus.</string>

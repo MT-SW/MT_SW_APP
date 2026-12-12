@@ -2288,8 +2288,8 @@
     <string name="hl_018">Average noise</string>
     <string name="hl_019">Best signal</string>
     <string name="hl_020">Airtime</string>
-    <string name="hl_021">Average channel utilization</string>
-    <string name="hl_022">Highest channel utilization</string>
+    <string name="hl_021">Avg. channel util.</string>
+    <string name="hl_022">Max. channel util.</string>
     <string name="hl_023">Average airtime</string>
     <string name="hl_024">Traffic</string>
     <string name="hl_025">Packets sent (TX)</string>
@@ -2317,7 +2317,7 @@
     <string name="hl_047">Average</string>
     <string name="hl_048">Poor</string>
     <string name="hl_049">Very poor</string>
-    <string name="hl_050">Channel utilization</string>
+    <string name="hl_050">Channel util.</string>
     <string name="hl_051">Noise (average)</string>
     <string name="hl_052">Messages today</string>
     <string name="hl_053">Of %1$s nodes, %2$s report their activity status.</string>

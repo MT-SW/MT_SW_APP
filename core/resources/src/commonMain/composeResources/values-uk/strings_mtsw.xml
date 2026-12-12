@@ -5054,8 +5054,8 @@
     <string name="hl_018">Середній шум</string>
     <string name="hl_019">Найкращий сигнал</string>
     <string name="hl_020">Ефір</string>
-    <string name="hl_021">Середнє зайняття каналу</string>
-    <string name="hl_022">Найбільше зайняття каналу</string>
+    <string name="hl_021">Сер. завант. каналу</string>
+    <string name="hl_022">Макс. завант. каналу</string>
     <string name="hl_023">Середній час передавання</string>
     <string name="hl_024">Трафік</string>
     <string name="hl_025">Надіслані пакети (TX)</string>
@@ -5083,7 +5083,7 @@
     <string name="hl_047">Середньо</string>
     <string name="hl_048">Погано</string>
     <string name="hl_049">Дуже погано</string>
-    <string name="hl_050">Зайняття каналу</string>
+    <string name="hl_050">Завант. каналу</string>
     <string name="hl_051">Шум (середній)</string>
     <string name="hl_052">Повідомлення сьогодні</string>
     <string name="hl_053">Зі %1$s вузлів стан активності повідомляє %2$s.</string>

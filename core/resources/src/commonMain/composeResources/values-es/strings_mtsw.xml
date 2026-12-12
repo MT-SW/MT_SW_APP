@@ -5378,8 +5378,8 @@
     <string name="hl_018">Ruido medio</string>
     <string name="hl_019">Mejor señal</string>
     <string name="hl_020">Éter</string>
-    <string name="hl_021">Ocupación media del canal</string>
-    <string name="hl_022">Mayor ocupación del canal</string>
+    <string name="hl_021">Uso prom. canal</string>
+    <string name="hl_022">Uso máx. canal</string>
     <string name="hl_023">Tiempo medio de transmisión</string>
     <string name="hl_024">Tráfico</string>
     <string name="hl_025">Paquetes enviados (TX)</string>
@@ -5407,7 +5407,7 @@
     <string name="hl_047">Media</string>
     <string name="hl_048">Mal</string>
     <string name="hl_049">Muy mal</string>
-    <string name="hl_050">Ocupación del canal</string>
+    <string name="hl_050">Uso del canal</string>
     <string name="hl_051">Ruido (medio)</string>
     <string name="hl_052">Mensajes hoy</string>
     <string name="hl_053">De %1$s nodos, %2$s informan su estado de actividad.</string>

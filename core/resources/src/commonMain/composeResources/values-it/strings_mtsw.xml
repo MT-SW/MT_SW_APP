@@ -4534,8 +4534,8 @@
     <string name="hl_018">Rumore medio</string>
     <string name="hl_019">Segnale migliore</string>
     <string name="hl_020">Etere</string>
-    <string name="hl_021">Occupazione media del canale</string>
-    <string name="hl_022">Massima occupazione del canale</string>
+    <string name="hl_021">Uso medio can.</string>
+    <string name="hl_022">Uso max. can.</string>
     <string name="hl_023">Tempo medio di trasmissione</string>
     <string name="hl_024">Traffico</string>
     <string name="hl_025">Pacchetti inviati (TX)</string>
@@ -4563,7 +4563,7 @@
     <string name="hl_047">Media</string>
     <string name="hl_048">Male</string>
     <string name="hl_049">Molto male</string>
-    <string name="hl_050">Occupazione canale</string>
+    <string name="hl_050">Uso canale</string>
     <string name="hl_051">Rumore (medio)</string>
     <string name="hl_052">Messaggi oggi</string>
     <string name="hl_053">Su %1$s nodi, lo stato di attività è riportato da %2$s.</string>

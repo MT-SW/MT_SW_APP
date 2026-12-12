@@ -3528,8 +3528,8 @@
     <string name="hl_018">Средний шум</string>
     <string name="hl_019">Лучший сигнал</string>
     <string name="hl_020">Эфир</string>
-    <string name="hl_021">Средняя загрузка канала</string>
-    <string name="hl_022">Наибольшая загрузка канала</string>
+    <string name="hl_021">Ср. загр. канала</string>
+    <string name="hl_022">Макс. загр. канала</string>
     <string name="hl_023">Среднее время передачи</string>
     <string name="hl_024">Трафик</string>
     <string name="hl_025">Отправленные пакеты (TX)</string>
@@ -3557,7 +3557,7 @@
     <string name="hl_047">Средне</string>
     <string name="hl_048">Плохо</string>
     <string name="hl_049">Очень плохо</string>
-    <string name="hl_050">Загрузка канала</string>
+    <string name="hl_050">Загр. канала</string>
     <string name="hl_051">Шум (средний)</string>
     <string name="hl_052">Сообщения сегодня</string>
     <string name="hl_053">Состояние активности сообщают %2$s из %1$s узлов.</string>

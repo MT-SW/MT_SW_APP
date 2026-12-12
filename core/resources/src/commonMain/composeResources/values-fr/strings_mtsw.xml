@@ -4715,8 +4715,8 @@
     <string name="hl_018">Bruit moyen</string>
     <string name="hl_019">Meilleur signal</string>
     <string name="hl_020">Éther</string>
-    <string name="hl_021">Utilisation moyenne du canal</string>
-    <string name="hl_022">Utilisation maximale du canal</string>
+    <string name="hl_021">Util. moy. canal</string>
+    <string name="hl_022">Util. max. canal</string>
     <string name="hl_023">Temps d’émission moyen</string>
     <string name="hl_024">Trafic</string>
     <string name="hl_025">Paquets envoyés (TX)</string>
@@ -4744,7 +4744,7 @@
     <string name="hl_047">Moyen</string>
     <string name="hl_048">Mauvais</string>
     <string name="hl_049">Très mauvais</string>
-    <string name="hl_050">Utilisation du canal</string>
+    <string name="hl_050">Util. du canal</string>
     <string name="hl_051">Bruit (moyen)</string>
     <string name="hl_052">Messages aujourd’hui</string>
     <string name="hl_053">Sur %1$s nœuds, %2$s signale son état d’activité.</string>

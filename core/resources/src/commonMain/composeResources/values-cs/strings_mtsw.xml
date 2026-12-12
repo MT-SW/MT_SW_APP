@@ -4358,8 +4358,8 @@
     <string name="hl_018">Střední šum</string>
     <string name="hl_019">Nejlepší signál</string>
     <string name="hl_020">Éter</string>
-    <string name="hl_021">Průměrné vytížení kanálu</string>
-    <string name="hl_022">Největší vytížení kanálu</string>
+    <string name="hl_021">Prům. vytíž. kanálu</string>
+    <string name="hl_022">Max. vytíž. kanálu</string>
     <string name="hl_023">Průměrný čas vysílání</string>
     <string name="hl_024">Provoz</string>
     <string name="hl_025">Odeslané pakety (TX)</string>
@@ -4387,7 +4387,7 @@
     <string name="hl_047">Průměrně</string>
     <string name="hl_048">Špatně</string>
     <string name="hl_049">Velmi špatně</string>
-    <string name="hl_050">Vytížení kanálu</string>
+    <string name="hl_050">Vytíž. kanálu</string>
     <string name="hl_051">Šum (průměr)</string>
     <string name="hl_052">Zprávy dnes</string>
     <string name="hl_053">Z %1$s uzlů hlásí stav aktivity %2$s.</string>
