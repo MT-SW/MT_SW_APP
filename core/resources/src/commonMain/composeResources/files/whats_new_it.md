@@ -17,6 +17,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- Le ombre del nuovo aspetto pesano meno sul dispositivo (meno calore) e appaiono uguali.
 - **Modifiche dall’originale (tutte le versioni, 12 dicembre 2026).** Le etichette si stampano anche con la Niimbot B1 (larghezza 50 mm: 30 mm, 50 mm rotonda, 80 mm). Gli indici VOC e NOx hanno nuove soglie e quattro livelli: normale, moderato, alto, molto alto. Libreria MQTT più recente (MQTTastic 0.10.0) e nuovi dati hardware.
 - **Avviso di traduzione automatica (tutte le versioni).** Nelle lingue diverse dal polacco e dall'inglese l'app informa una volta che la traduzione è in gran parte automatica e permette di segnalare un errore.
 - **Consenso e novità in altre lingue (tutte le versioni).** Le condizioni d’uso, il consenso e l’elenco delle novità sono ora in tedesco, ceco, russo, spagnolo, francese, italiano e ucraino (traduzione automatica, può contenere errori).

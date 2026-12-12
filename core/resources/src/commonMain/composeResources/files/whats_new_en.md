@@ -17,6 +17,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- Shadows in the new look put much less load on the device (less heat) and look the same.
 - **Changes from the original (all versions, 12 December 2026).** Labels also print on the Niimbot B1 (50 mm wide: 30 mm, 50 mm round, 80 mm). The VOC and NOx indexes have new limits and four levels: normal, moderate, high, very high. Newer MQTT library (MQTTastic 0.10.0) and new hardware data.
 - **Notice about machine translation (all versions).** In languages other than Polish and English the app says once that the translation is largely machine-made, and offers to report a mistake.
 - **Terms and Whats New in more languages (all versions).** The terms and consent and the Whats New list are now in German, Czech, Russian, Spanish, French, Italian and Ukrainian (machine translation, may contain mistakes).

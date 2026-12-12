@@ -17,6 +17,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Die Schatten im neuen Design belasten das Gerät weniger (weniger Wärme) und sehen gleich aus.
 - **Änderungen aus dem Original (alle Versionen, 12. Dezember 2026).** Etiketten lassen sich auch mit dem Niimbot B1 drucken (50 mm breit: 30 mm, 50 mm rund, 80 mm). Die VOC- und NOx-Indizes haben neue Grenzwerte und vier Stufen: normal, mäßig, hoch, sehr hoch. Neuere MQTT-Bibliothek (MQTTastic 0.10.0) und neue Hardwaredaten.
 - **Hinweis zur maschinellen Übersetzung (alle Versionen).** In anderen Sprachen als Polnisch und Englisch informiert die App einmal, dass die Übersetzung großenteils maschinell ist, und erlaubt, einen Fehler zu melden.
 - **Zustimmung und Neuigkeiten in weiteren Sprachen (alle Versionen).** Nutzungsbedingungen, Zustimmung und die Liste der Neuigkeiten gibt es jetzt auf Deutsch, Tschechisch, Russisch, Spanisch, Französisch, Italienisch und Ukrainisch (maschinelle Übersetzung, kann Fehler enthalten).

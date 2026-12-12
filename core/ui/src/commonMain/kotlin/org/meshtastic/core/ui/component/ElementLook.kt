@@ -24,6 +24,7 @@
 
 package org.meshtastic.core.ui.component
 
+import co.touchlab.kermit.Logger
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
@@ -41,6 +42,7 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
@@ -48,20 +50,29 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.inset
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
@@ -72,6 +83,7 @@ import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.ElementStyle
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
+import kotlin.math.ceil
 
 private const val PERCENT = 100f
 private const val MIN_ALPHA = 0.12f
@@ -198,7 +210,8 @@ internal fun Modifier.softShadow(dp: Float, shape: Shape, dark: Boolean): Modifi
 internal fun Modifier.cardShadow(dp: Float, shape: Shape, dark: Boolean): Modifier = if (dp <= 0f) {
     this
 } else {
-    // The outlines are worked out once for a size and kept; a redraw only paints them again.
+    // The shadow is painted once into a small picture (see [ShadowTiles]); a redraw only pastes that picture, instead
+    // of painting dozens of see-through outlines again for every card on every frame.
     drawWithCache {
         val outline = shape.createOutline(size, layoutDirection, this)
         // The shadow follows every corner of the shape (a message bubble has corners of different sizes).
@@ -209,15 +222,100 @@ internal fun Modifier.cardShadow(dp: Float, shape: Shape, dark: Boolean): Modifi
                 is Outline.Generic -> RoundRect(outline.path.getBounds())
             }
         val reach = dp.dp.toPx() * CARD_SHADOW_REACH * (if (dark) DARK_GLOW_REACH else 1f)
-        val tint = if (dark) Color.White else Color.Black
-        val hole =
-            Path().apply {
-                when (outline) {
-                    is Outline.Rectangle -> addRect(outline.rect)
-                    is Outline.Rounded -> addRoundRect(outline.roundRect)
-                    is Outline.Generic -> addPath(outline.path)
-                }
+        val tile = ShadowTiles.get(this, box, reach, dark)
+        onDrawBehind { tile.paste(this) }
+    }
+}
+
+/**
+ * The picture of one shadow. [corner] is what never stretches at each side; the one pixel between the corners is
+ * stretched to the size of the element, where the shadow is the same all along the edge.
+ */
+private class ShadowTile(
+    private val image: ImageBitmap,
+    private val pad: Int,
+    private val width: Int,
+    private val height: Int,
+    private val corner: Int,
+) {
+    fun paste(scope: DrawScope) {
+        val columns = slices(image.width, width + 2 * pad)
+        val rows = slices(image.height, height + 2 * pad)
+        for (row in rows) {
+            for (column in columns) {
+                scope.drawImage(
+                    image = image,
+                    srcOffset = IntOffset(column.from, row.from),
+                    srcSize = IntSize(column.fromSize, row.fromSize),
+                    dstOffset = IntOffset(column.to - pad, row.to - pad),
+                    dstSize = IntSize(column.toSize, row.toSize),
+                    filterQuality = FilterQuality.None,
+                )
             }
+        }
+    }
+
+    private class Slice(val from: Int, val fromSize: Int, val to: Int, val toSize: Int)
+
+    private fun slices(source: Int, target: Int): List<Slice> {
+        if (source >= target) return listOf(Slice(0, source, 0, target))
+        val side = pad + corner
+        return listOf(
+            Slice(0, side, 0, side),
+            Slice(side, source - 2 * side, side, target - 2 * side),
+            Slice(source - side, side, target - side, side),
+        )
+    }
+}
+
+/** The shadow pictures already painted: cards of the same corners and depth share one. Used by the UI thread only. */
+private object ShadowTiles {
+    private data class Key(
+        val width: Int,
+        val height: Int,
+        val corners: List<Float>,
+        val reach: Float,
+        val dark: Boolean,
+    )
+
+    private const val LIMIT = 48
+    private val images = LinkedHashMap<Key, ImageBitmap>()
+
+    fun get(scope: CacheDrawScope, box: RoundRect, reach: Float, dark: Boolean): ShadowTile {
+        val corners =
+            listOf(box.topLeftCornerRadius, box.topRightCornerRadius, box.bottomRightCornerRadius, box.bottomLeftCornerRadius)
+                .flatMap { listOf(it.x, it.y) }
+        val pad = ceil(reach * (1f + SHADOW_DROP + CONTACT_DROP)).toInt() + 1
+        val corner = ceil(corners.maxOrNull() ?: 0f).toInt() + pad
+        val width = ceil(box.width).toInt().coerceAtLeast(1)
+        val height = ceil(box.height).toInt().coerceAtLeast(1)
+        // An element smaller than its two corners is painted at its own size, without stretching.
+        val tileWidth = minOf(width, 2 * corner + 1)
+        val tileHeight = minOf(height, 2 * corner + 1)
+        val key = Key(tileWidth, tileHeight, corners, reach, dark)
+        val image =
+            images[key]
+                ?: paint(scope, box, tileWidth, tileHeight, pad, reach, dark).also {
+                    if (images.size >= LIMIT) images.remove(images.keys.first())
+                    images[key] = it
+                    Logger.d { "Shadow picture painted: ${it.width}x${it.height}, kept ${images.size}" }
+                }
+        return ShadowTile(image, pad, width, height, corner)
+    }
+
+    private fun paint(
+        scope: CacheDrawScope,
+        box: RoundRect,
+        width: Int,
+        height: Int,
+        pad: Int,
+        reach: Float,
+        dark: Boolean,
+    ): ImageBitmap {
+        val image = ImageBitmap(width + 2 * pad, height + 2 * pad)
+        val body = box.copy(left = 0f, top = 0f, right = width.toFloat(), bottom = height.toFloat())
+        val tint = if (dark) Color.White else Color.Black
+        val hole = Path().apply { addRoundRect(body) }
 
         // Two shadows make it look three-dimensional: a wide soft one, and a tight one right at the edge.
         // On a dark theme the glow is lighter than the background, so it is pushed down: it reads as a shadow
@@ -234,14 +332,14 @@ internal fun Modifier.cardShadow(dp: Float, shape: Shape, dark: Boolean): Modifi
                     if (r.x > 0f || r.y > 0f) CornerRadius(r.x + grow, r.y + grow) else CornerRadius.Zero
                 val layer =
                     RoundRect(
-                        left = box.left - grow,
-                        top = box.top - grow * topShare + shift,
-                        right = box.right + grow,
-                        bottom = box.bottom + grow + shift,
-                        topLeftCornerRadius = widen(box.topLeftCornerRadius),
-                        topRightCornerRadius = widen(box.topRightCornerRadius),
-                        bottomRightCornerRadius = widen(box.bottomRightCornerRadius),
-                        bottomLeftCornerRadius = widen(box.bottomLeftCornerRadius),
+                        left = body.left - grow,
+                        top = body.top - grow * topShare + shift,
+                        right = body.right + grow,
+                        bottom = body.bottom + grow + shift,
+                        topLeftCornerRadius = widen(body.topLeftCornerRadius),
+                        topRightCornerRadius = widen(body.topRightCornerRadius),
+                        bottomRightCornerRadius = widen(body.bottomRightCornerRadius),
+                        bottomLeftCornerRadius = widen(body.bottomLeftCornerRadius),
                     )
                 add(Path().apply { addRoundRect(layer) } to tint.copy(alpha = alpha))
             }
@@ -254,9 +352,15 @@ internal fun Modifier.cardShadow(dp: Float, shape: Shape, dark: Boolean): Modifi
                 layers(reach, SHADOW_DROP, 1f, SHADOW_ALPHA) +
                     layers(reach * CONTACT_REACH, CONTACT_DROP, CONTACT_TOP_SHARE, SHADOW_CONTACT_ALPHA)
             }
-        onDrawBehind {
-            clipPath(hole, ClipOp.Difference) { painted.forEach { (path, color) -> drawPath(path, color = color) } }
-        }
+        CanvasDrawScope()
+            .draw(scope, scope.layoutDirection, Canvas(image), Size(image.width.toFloat(), image.height.toFloat())) {
+                translate(pad.toFloat(), pad.toFloat()) {
+                    clipPath(hole, ClipOp.Difference) {
+                        painted.forEach { (path, color) -> drawPath(path, color = color) }
+                    }
+                }
+            }
+        return image
     }
 }
 

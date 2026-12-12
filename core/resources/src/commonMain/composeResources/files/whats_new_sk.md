@@ -17,6 +17,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- Tiene v novom vzhľade menej zaťažujú zariadenie (menej sa zahrieva) a vyzerajú rovnako.
 - **Zmeny z originálu (všetky verzie, 12. decembra 2026).** Štítky tlačí aj Niimbot B1 (šírka 50 mm: 30 mm, 50 mm okrúhla, 80 mm). Indikátory VOC a NOx majú nové prahy a štyri úrovne: normálna, mierna, vysoká a veľmi vysoká. Novšia knižnica MQTT (MQTTastic 0.10.0) a nové údaje zariadenia.
 - **Upozornenie na strojový preklad (všetky verzie).** V jazykoch iných ako poľský a anglický aplikácia raz upozorní, že preklad je z veľkej časti strojový, a umožní potvrdiť jeho zobrazenie.
 - **Súhlas a Novinky v ďalších jazykoch (všetky verzie).** Podmienky používania, súhlas aj zoznam noviniek sú teraz po nemecky, česky, rusky, španielsky, francúzsky, taliansky a ukrajinsky (strojový preklad, môže obsahovať chyby).
