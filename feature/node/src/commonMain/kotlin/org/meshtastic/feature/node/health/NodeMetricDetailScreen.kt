@@ -87,6 +87,7 @@ import org.meshtastic.core.ui.theme.GraphColors.Orange
 import org.meshtastic.core.ui.theme.GraphColors.Red
 import org.meshtastic.core.ui.util.LnaCorrection
 import org.meshtastic.core.ui.util.LocalLnaCorrection
+import org.meshtastic.core.ui.util.tr
 
 private val SERIES_COLORS = listOf(Green, Blue, Gold, Orange, Red)
 
@@ -96,6 +97,7 @@ fun NodeMetricDetailScreen(
     onNavigateUp: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    ProvideHealthTexts()
     val rawState by viewModel.uiState.collectAsStateWithLifecycle()
     // LNA gain correction (display-only): RSSI by our own gain, noise floor by the viewed node's gain.
     val lna = LocalLnaCorrection.current
@@ -111,7 +113,7 @@ fun NodeMetricDetailScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("${uiState.metric.label} — ${uiState.nodeName}") },
+                title = { Text("${tr(uiState.metric.label)} — ${uiState.nodeName}") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
                         Icon(imageVector = MeshtasticIcons.ArrowBack, contentDescription = null)
@@ -144,7 +146,7 @@ fun NodeMetricDetailScreen(
                         FilterChip(
                             selected = uiState.range == range,
                             onClick = { viewModel.setRange(range) },
-                            label = { Text(range.label) },
+                            label = { Text(tr(range.label)) },
                         )
                     }
                 }
@@ -158,7 +160,7 @@ fun NodeMetricDetailScreen(
                         FilterChip(
                             selected = DetailViewModeState.value == mode,
                             onClick = { DetailViewModeState.value = mode },
-                            label = { Text(mode.label) },
+                            label = { Text(tr(mode.label)) },
                         )
                     }
                 }
@@ -193,7 +195,7 @@ fun NodeMetricDetailScreen(
 
                         if (shown.isEmpty()) {
                             Text(
-                                text = "Brak danych w tym zakresie — wróć za jakiś czas.",
+                                text = tr("Brak danych w tym zakresie — wróć za jakiś czas."),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -246,7 +248,7 @@ private fun SeriesCard(series: MetricSeries, color: Color, rx: MetricSeries?, sc
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(color))
                 Text(
-                    text = series.label,
+                    text = tr(series.label),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
@@ -277,7 +279,7 @@ private fun SeriesCard(series: MetricSeries, color: Color, rx: MetricSeries?, sc
 
                 !enoughPoints ->
                     Text(
-                        text = "Za mało pomiarów do wykresu — wróć za jakiś czas.",
+                        text = tr("Za mało pomiarów do wykresu — wróć za jakiś czas."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -316,7 +318,7 @@ private fun SeriesCard(series: MetricSeries, color: Color, rx: MetricSeries?, sc
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp), modifier = Modifier.fillMaxWidth()) {
                 StatLabel("min", series.minValue, series.label, color, rx?.minValue)
                 StatLabel("max", series.maxValue, series.label, color, rx?.maxValue)
-                StatLabel("ostatnia", series.latestValue, series.label, color, rx?.latestValue)
+                StatLabel(tr("ostatnia"), series.latestValue, series.label, color, rx?.latestValue)
             }
         }
     }
@@ -502,7 +504,7 @@ private fun NodeMetricHero(uiState: NodeMetricDetailUiState) {
                     maxLines = 1,
                 )
                 Text(
-                    text = uiState.metric.label,
+                    text = tr(uiState.metric.label),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

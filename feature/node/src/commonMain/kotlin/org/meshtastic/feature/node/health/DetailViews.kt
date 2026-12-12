@@ -75,6 +75,7 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.KeyboardArrowDown
 import org.meshtastic.core.ui.icon.KeyboardArrowUp
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.util.tr
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.min
@@ -178,7 +179,7 @@ internal fun TimeInStateStrip(
     if (total <= 0f) return
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
-            text = "Czas w każdym stanie",
+            text = tr("Czas w każdym stanie"),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -216,7 +217,7 @@ internal fun TimeInStateStrip(
                     ) {
                         HealthDot(color = palette[level] ?: Color.Gray)
                         Text(
-                            text = "${(weights[i] / total * PERCENT).roundToInt()}% ${LEVEL_WORDS[i]}",
+                            text = "${(weights[i] / total * PERCENT).roundToInt()}% ${tr(LEVEL_WORDS[i])}",
                             style = MaterialTheme.typography.labelMedium,
                         )
                     }
@@ -313,7 +314,7 @@ internal fun GaugeView(
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             GaugeStat("min", format(minV))
-            GaugeStat("średnio", format(average))
+            GaugeStat(tr("średnio"), format(average))
             GaugeStat("max", format(maxV))
             TrendStat(delta = delta, limit = range * TREND_LIMIT, format = format)
         }

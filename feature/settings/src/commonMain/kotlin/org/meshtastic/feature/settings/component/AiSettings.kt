@@ -44,6 +44,7 @@ import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.AiModelInfo
@@ -57,6 +58,26 @@ import org.meshtastic.core.resources.ai_assistant_unavailable
 import org.meshtastic.core.resources.ai_clear_attempts_done
 import org.meshtastic.core.resources.ai_clear_attempts_summary
 import org.meshtastic.core.resources.ai_clear_attempts_title
+import org.meshtastic.core.resources.ai_desc_01
+import org.meshtastic.core.resources.ai_desc_02
+import org.meshtastic.core.resources.ai_desc_03
+import org.meshtastic.core.resources.ai_desc_04
+import org.meshtastic.core.resources.ai_desc_05
+import org.meshtastic.core.resources.ai_desc_06
+import org.meshtastic.core.resources.ai_desc_07
+import org.meshtastic.core.resources.ai_desc_08
+import org.meshtastic.core.resources.ai_desc_09
+import org.meshtastic.core.resources.ai_desc_10
+import org.meshtastic.core.resources.ai_desc_11
+import org.meshtastic.core.resources.ai_desc_12
+import org.meshtastic.core.resources.ai_desc_13
+import org.meshtastic.core.resources.ai_desc_14
+import org.meshtastic.core.resources.ai_desc_15
+import org.meshtastic.core.resources.ai_desc_16
+import org.meshtastic.core.resources.ai_desc_17
+import org.meshtastic.core.resources.ai_desc_18
+import org.meshtastic.core.resources.ai_desc_19
+import org.meshtastic.core.resources.ai_desc_20
 import org.meshtastic.core.resources.ai_dictation_note
 import org.meshtastic.core.resources.ai_experimental_body
 import org.meshtastic.core.resources.ai_experimental_report
@@ -495,6 +516,31 @@ private fun SectionLabel(text: String) {
     )
 }
 
+/** Descriptions of the models in every language of the app, found by the Polish text of the model. */
+private val aiDescriptions: Map<String, StringResource> =
+    mapOf(
+        "Mały model Google (wersja QAT od Google): tłumaczy, odpowiada i rozumie mowę. Szybki, nawet na samym procesorze." to Res.string.ai_desc_01,
+        "Dobry początek: lepsze odpowiedzi niż E2B, rozumie mowę. Na komputery od 8 GB RAM." to Res.string.ai_desc_02,
+        "Mocniejszy model Google. Zmieści się częściowo na karcie graficznej, resztę weźmie procesor." to Res.string.ai_desc_03,
+        "Bardzo duży model, ale w trakcie pracy używa tylko części (4 mld parametrów), więc jest szybszy niż wielkość sugeruje. Wymaga dużo RAM." to Res.string.ai_desc_04,
+        "Najmniejszy i najszybszy model: do bardzo prostych pytań i najsłabszych telefonów. Odpowiada krótko, polski prosty." to Res.string.ai_desc_05,
+        "Bardzo mały model do prostych zadań i do słabszych komputerów." to Res.string.ai_desc_06,
+        "Mały model dobrze radzący sobie z narzędziami i rozumowaniem; polski słabszy niż w modelach Google i Bielik." to Res.string.ai_desc_07,
+        "Średni model z dobrym korzystaniem z narzędzi aplikacji." to Res.string.ai_desc_08,
+        "Bardzo duży model, który w trakcie pracy używa tylko części (3 mld parametrów). Tylko dla komputerów z dużą ilością RAM." to Res.string.ai_desc_09,
+        "Największy i najnowszy Qwen w tej liście. Wymaga dużo pamięci (około 20 GB)." to Res.string.ai_desc_10,
+        "Najmniejszy polski model od SpeakLeash: lekki, dobrze radzi sobie z polskim w prostych rozmowach." to Res.string.ai_desc_11,
+        "Polski model od SpeakLeash, mały; bardzo dobra polszczyzna." to Res.string.ai_desc_12,
+        "Polski model od SpeakLeash, odchudzona wersja 11B: dobra polszczyzna, mniejsze wymagania." to Res.string.ai_desc_13,
+        "Polski model od SpeakLeash, najlepsza polszczyzna w tej liście." to Res.string.ai_desc_14,
+        "Polski model (polskie ministerstwo cyfryzacji i uczelnie): dobry język urzędowy i ogólny. Plik pochodzi od osoby trzeciej (mradermacher)." to Res.string.ai_desc_15,
+        "Otwarty model od OpenAI. Ciekawostka do własnych testów: zajmuje dużo pamięci i długo myśli przed odpowiedzią." to Res.string.ai_desc_16,
+        "Model od IBM. Ciekawostka do własnych testów: słabszy po polsku niż Gemma." to Res.string.ai_desc_17,
+        "Mały model od Microsoftu. Ciekawostka do własnych testów: szybki, ale słaby po polsku." to Res.string.ai_desc_18,
+        "Duży model od Mistral AI. Ciekawostka do własnych testów: wymaga dużo pamięci." to Res.string.ai_desc_19,
+        "Model od Allen AI, który w trakcie pracy używa tylko części siebie (1 mld z 7 mld parametrów). Ciekawostka do własnych testów: sprawdzony na NPU Snapdragona, słaby po polsku." to Res.string.ai_desc_20,
+    )
+
 @Composable
 private fun ModelRow(
     model: AiModelInfo,
@@ -508,14 +554,15 @@ private fun ModelRow(
 ) {
     val uriHandler = LocalUriHandler.current
     val polish = Locale.current.language == "pl"
+    val translated = aiDescriptions[model.descriptionPl]
     val description =
-        (
-            if (polish) {
-                model.descriptionPl.ifBlank { model.descriptionEn }
-            } else {
-                model.descriptionEn.ifBlank { model.descriptionPl }
-            }
-            )
+        if (translated != null) {
+            stringResource(translated)
+        } else if (polish) {
+            model.descriptionPl.ifBlank { model.descriptionEn }
+        } else {
+            model.descriptionEn.ifBlank { model.descriptionPl }
+        }
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (state == TranslatorModelState.Ready) RadioButton(selected = inUse, onClick = onUse)

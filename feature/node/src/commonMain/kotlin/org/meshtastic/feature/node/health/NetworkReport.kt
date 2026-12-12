@@ -21,6 +21,7 @@ package org.meshtastic.feature.node.health
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.ui.util.tr
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.min
@@ -59,74 +60,74 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
         }
         add(
             ReportSection(
-                title = "Ogólne",
+                title = tr("Ogólne"),
                 lines = listOf(ReportLine("Online", "$onlineCount / $totalCount")),
                 bars = quietestNodes.map { ReportBar(it.nodeName, it.hoursSilent.toFloat(), "${it.hoursSilent} h") },
             ),
         )
         add(
             ReportSection(
-                title = "Zasilanie",
+                title = tr("Zasilanie"),
                 lines =
                 listOf(
-                    ReportLine("Średnia bateria", averageBatteryLevel?.let { "$it%" } ?: UNKNOWN),
-                    ReportLine("Słaba bateria", "$lowBatteryCount"),
-                    ReportLine("Zasilanie zewnętrzne", "$mainsPoweredCount"),
+                    ReportLine(tr("Średnia bateria"), averageBatteryLevel?.let { "$it%" } ?: UNKNOWN),
+                    ReportLine(tr("Słaba bateria"), "$lowBatteryCount"),
+                    ReportLine(tr("Zasilanie zewnętrzne"), "$mainsPoweredCount"),
                 ),
                 bars = distributionBars(batteryDistribution),
             ),
         )
         add(
             ReportSection(
-                title = "Sygnał",
+                title = tr("Sygnał"),
                 lines =
                 listOf(
-                    ReportLine("Słaby sygnał (węzły)", "$weakSignalCount"),
-                    ReportLine("Średni szum", averageNoiseFloor?.let { "$it dB" } ?: UNKNOWN),
+                    ReportLine(tr("Słaby sygnał (węzły)"), "$weakSignalCount"),
+                    ReportLine(tr("Średni szum"), averageNoiseFloor?.let { "$it dB" } ?: UNKNOWN),
                 ),
                 bars = distributionBars(snrDistribution),
             ),
         )
         add(
             ReportSection(
-                title = "Najlepszy sygnał",
+                title = tr("Najlepszy sygnał"),
                 bars = topSignalNodes.map { ReportBar(it.nodeName, it.snr + SNR_OFFSET, MetricFormatter.snr(it.snr)) },
             ),
         )
         add(
             ReportSection(
-                title = "Eter",
+                title = tr("Eter"),
                 bars =
                 listOfNotNull(
-                    averageChannelUtilization?.let { percentBar("Średnie zajęcie kanału", it) },
-                    maxChannelUtilization?.let { percentBar("Największe zajęcie kanału", it) },
-                    averageAirUtilTx?.let { percentBar("Średni czas nadawania", it) },
+                    averageChannelUtilization?.let { percentBar(tr("Średnie zajęcie kanału"), it) },
+                    maxChannelUtilization?.let { percentBar(tr("Największe zajęcie kanału"), it) },
+                    averageAirUtilTx?.let { percentBar(tr("Średni czas nadawania"), it) },
                 ),
             ),
         )
         add(
             ReportSection(
-                title = "Ruch",
+                title = tr("Ruch"),
                 lines =
                 listOfNotNull(
-                    ReportLine("Pakiety wysłane (TX)", "$totalPacketsTx"),
+                    ReportLine(tr("Pakiety wysłane (TX)"), "$totalPacketsTx"),
                     ReportLine("Pakiety odebrane (RX)", "$totalPacketsRx"),
                     ReportLine("Duplikaty", "$totalDupes"),
                     ReportLine("Uszkodzone", "$totalBad"),
-                    topRelayNodeName?.let { ReportLine("Najwięcej przekazał", "$it ($topRelayCount)") },
+                    topRelayNodeName?.let { ReportLine(tr("Najwięcej przekazał"), "$it ($topRelayCount)") },
                 ),
             ),
         )
         if (presenceActiveCount + presenceAwayCount > 0) {
             add(
                 ReportSection(
-                    title = "Aktywność",
+                    title = tr("Aktywność"),
                     lines =
                     listOf(
                         ReportLine("Aktywne", "$presenceActiveCount"),
                         ReportLine("Nieobecne", "$presenceAwayCount"),
                         ReportLine(
-                            "Podają stan aktywności",
+                            tr("Podają stan aktywności"),
                             "${presenceActiveCount + presenceAwayCount} z $totalCount",
                         ),
                     ),
@@ -136,7 +137,7 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
         if (presenceHistory.isNotEmpty()) {
             add(
                 ReportSection(
-                    title = "Historia aktywności (ostatnie zmiany)",
+                    title = tr("Historia aktywności (ostatnie zmiany)"),
                     lines =
                     presenceHistory.map {
                         ReportLine(
@@ -151,12 +152,12 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
         }
         add(
             ReportSection(
-                title = "Sąsiedzi",
+                title = tr("Sąsiedzi"),
                 lines =
                 listOf(
-                    ReportLine("Węzły z raportem", "$neighborReportingCount"),
+                    ReportLine(tr("Węzły z raportem"), "$neighborReportingCount"),
                     ReportLine(
-                        "Średnio sąsiadów",
+                        tr("Średnio sąsiadów"),
                         averageNeighborCount?.let { ((it * TENTHS).roundToInt() / TENTHS).toString() } ?: UNKNOWN,
                     ),
                 ),
@@ -164,53 +165,53 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
         )
         if (nodeRows.isNotEmpty()) {
             val nowSeconds = (nowMillis / MILLIS_PER_SECOND).toInt()
-            add(ReportSection("Lista węzłów (od ostatnio słyszanych)", lines = nodeRows.map { it.toLine(nowSeconds) }))
+            add(ReportSection(tr("Lista węzłów (od ostatnio słyszanych)"), lines = nodeRows.map { it.toLine(nowSeconds) }))
         }
         if (mapPoints.isNotEmpty()) {
             add(
                 ReportSection(
-                    title = "Położenie węzłów (schemat, północ u góry)",
+                    title = tr("Położenie węzłów (schemat, północ u góry)"),
                     points = mapPoints.map { ReportPoint(it.nodeName, it.latitude, it.longitude, it.isMe) },
                 ),
             )
         }
         addRanking(
-            "Najdłużej działające węzły",
+            tr("Najdłużej działające węzły"),
             uptimeLeaders.map { ReportBar(it.nodeName, it.uptimeSeconds.toFloat(), uptimeText(it.uptimeSeconds)) },
         )
         addRanking(
-            "Najwięcej pozycji",
+            tr("Najwięcej pozycji"),
             topPositionSenders.map { ReportBar(it.nodeName, it.positionCount.toFloat(), "${it.positionCount}") },
         )
         addRanking(
-            "Najbliżej",
+            tr("Najbliżej"),
             closestNodes.map { ReportBar(it.nodeName, it.distanceMeters.toFloat(), distanceText(it.distanceMeters)) },
         )
         addRanking(
-            "Najwięcej danych (telemetria)",
+            tr("Najwięcej danych (telemetria)"),
             topTelemetryVolumeSenders.map { ReportBar(it.nodeName, it.packetCount.toFloat(), "${it.packetCount}") },
         )
         addRanking(
-            "Najwięcej danych (wszystkie pakiety)",
+            tr("Najwięcej danych (wszystkie pakiety)"),
             topAllPacketVolumeSenders.map { ReportBar(it.nodeName, it.packetCount.toFloat(), "${it.packetCount}") },
         )
         add(
             ReportSection(
-                title = "Wiadomości",
-                lines = listOf(ReportLine("Tydzień", "$totalMessagesWeek"), ReportLine("Dziś", "$totalMessagesToday")),
+                title = tr("Wiadomości"),
+                lines = listOf(ReportLine(tr("Tydzień"), "$totalMessagesWeek"), ReportLine(tr("Dziś"), "$totalMessagesToday")),
                 bars =
                 messagesPerDay.mapIndexed { index, count ->
                     val daysAgo = messagesPerDay.size - 1 - index
-                    ReportBar(if (daysAgo == 0) "Dziś" else "$daysAgo d temu", count.toFloat(), "$count")
+                    ReportBar(if (daysAgo == 0) tr("Dziś") else "$daysAgo d temu", count.toFloat(), "$count")
                 },
             ),
         )
         addRanking(
-            "Najaktywniejsi (tydzień)",
+            tr("Najaktywniejsi (tydzień)"),
             topMessageSendersWeek.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
         )
         addRanking(
-            "Najaktywniejsi (dziś)",
+            tr("Najaktywniejsi (dziś)"),
             topMessageSendersToday.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
         )
     }
@@ -224,9 +225,9 @@ private const val MAINS_LEVEL = 100
 private fun NodeRow.toLine(nowSeconds: Int): ReportLine {
     val parts =
         listOfNotNull(
-            snr?.let { "sygnał ${MetricFormatter.snr(it)}" },
+            snr?.let { tr("sygnał %1\$s", MetricFormatter.snr(it)) },
             batteryPercent?.let { if (it > MAINS_LEVEL) "zasilanie zewn." else "bateria $it%" },
-            if (lastHeardSeconds == 0) "nie słyszany" else ageText(nowSeconds - lastHeardSeconds),
+            if (lastHeardSeconds == 0) tr("nie słyszany") else ageText(nowSeconds - lastHeardSeconds),
             distanceMeters?.let { distanceText(it) },
         )
     return ReportLine(nodeName, parts.joinToString(" · "))
@@ -299,7 +300,7 @@ private fun percentBar(label: String, value: Float) =
 
 private fun distributionBars(counts: List<Int>): List<ReportBar> {
     val names = listOf("Dobrze", "Średnio", "Źle", "Bardzo źle", "Brak danych")
-    return counts.mapIndexed { i, c -> ReportBar(names.getOrElse(i) { "?" }, c.toFloat(), "$c") }
+    return counts.mapIndexed { i, c -> ReportBar(tr(names.getOrElse(i) { "?" }), c.toFloat(), "$c") }
 }
 
 internal fun uptimeText(seconds: Int): String {

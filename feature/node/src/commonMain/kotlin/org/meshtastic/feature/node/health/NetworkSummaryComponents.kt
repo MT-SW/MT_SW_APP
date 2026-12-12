@@ -63,6 +63,7 @@ import org.meshtastic.core.ui.component.rememberChartStyle
 import org.meshtastic.core.ui.component.rememberThinRings
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
+import org.meshtastic.core.ui.util.tr
 
 private const val GROW_MILLIS = 800
 private const val BAR_CORNER_PX = 12f
@@ -202,9 +203,9 @@ internal fun DistributionBar(counts: List<Int>, modifier: Modifier = Modifier) {
 
 private fun levelWord(level: HealthLevel): String = when (level) {
     HealthLevel.GOOD -> "dobrze"
-    HealthLevel.MEDIUM -> "średnio"
-    HealthLevel.BAD -> "źle"
-    HealthLevel.CRITICAL -> "bardzo źle"
+    HealthLevel.MEDIUM -> tr("średnio")
+    HealthLevel.BAD -> tr("źle")
+    HealthLevel.CRITICAL -> tr("bardzo źle")
     HealthLevel.UNKNOWN -> "brak danych"
 }
 

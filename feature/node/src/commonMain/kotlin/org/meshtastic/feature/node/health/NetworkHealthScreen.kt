@@ -70,6 +70,7 @@ import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.List
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.util.TabRepress
+import org.meshtastic.core.ui.util.tr
 
 private const val FOLD_MILLIS = 250
 private const val FOLD_DRAG_SLOP_PX = 1f
@@ -85,6 +86,7 @@ fun NetworkHealthScreen(
     modifier: Modifier = Modifier,
     onClickNodeChip: (Int) -> Unit = {},
 ) {
+    ProvideHealthTexts()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     var showInfo by remember { mutableStateOf(false) }
@@ -253,7 +255,7 @@ fun NetworkHealthScreen(
                     searchText = it
                     viewModel.setSearchText(it)
                 },
-                placeholder = "Szukaj węzła…",
+                placeholder = tr("Szukaj węzła…"),
                 resetKey = searchReset,
                 inline = true,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),

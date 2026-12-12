@@ -46,6 +46,7 @@ import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.repository.nodePresenceFlow
 import org.meshtastic.core.ui.util.toPosition
+import org.meshtastic.core.ui.util.tr
 import org.meshtastic.core.ui.viewmodel.stateInWhileSubscribed
 import org.meshtastic.feature.node.domain.usecase.positionSnrByTime
 import org.meshtastic.feature.node.metrics.CoverageTrack
@@ -53,7 +54,11 @@ import org.meshtastic.feature.node.metrics.buildNetworkCoverageKml
 import org.meshtastic.proto.NeighborInfo
 import org.meshtastic.proto.PortNum
 
-data class AttentionItem(val nodeName: String, val reason: String)
+/** A node that needs attention; [template] and [args] are turned into the sentence only when it is shown. */
+data class AttentionItem(val nodeName: String, val template: String, val args: List<String> = emptyList()) {
+    val reason: String
+        get() = tr(template, *args.toTypedArray())
+}
 
 data class UptimeLeader(val nodeName: String, val uptimeSeconds: Int)
 
@@ -408,10 +413,10 @@ class NetworkSummaryViewModel(
 
             val attentionItems = buildList {
                 lowBatteryNodes.forEach {
-                    add(AttentionItem(nameByNum[it.num] ?: "?", "Bateria ${shownBattery(it)}%"))
+                    add(AttentionItem(nameByNum[it.num] ?: "?", "Bateria %1\$s%", listOf(shownBattery(it).toString())))
                 }
                 weakSignalNodes.forEach {
-                    add(AttentionItem(nameByNum[it.num] ?: "?", "Słaby sygnał: ${MetricFormatter.snr(it.snr)}"))
+                    add(AttentionItem(nameByNum[it.num] ?: "?", "Słaby sygnał: %1\$s", listOf(MetricFormatter.snr(it.snr))))
                 }
                 latestPerNode.entries
                     .filter { (it.value?.channelUtilization ?: 0f) > HIGH_CHANNEL_UTIL_THRESHOLD }
@@ -419,9 +424,8 @@ class NetworkSummaryViewModel(
                         add(
                             AttentionItem(
                                 nameByNum[num] ?: "?",
-                                "Wysokie zajęcie kanału: ${MetricFormatter.percent(
-                                    entry?.channelUtilization ?: 0f,
-                                )}",
+                                "Wysokie zajęcie kanału: %1\$s",
+                                listOf(MetricFormatter.percent(entry?.channelUtilization ?: 0f)),
                             ),
                         )
                     }

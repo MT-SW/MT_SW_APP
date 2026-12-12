@@ -114,6 +114,7 @@ import org.meshtastic.core.ui.icon.SignalCellular4Bar
 import org.meshtastic.core.ui.icon.Temperature
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
+import org.meshtastic.core.ui.util.tr
 
 private const val THIN_BAR_HEIGHT_DP = 8
 private const val RING_SIZE_DP = 96
@@ -174,7 +175,7 @@ internal fun NetworkHealthTabLabel(metric: NetworkHealthMetric, worst: HealthLev
             modifier = Modifier.size(18.dp),
             tint = worst.color(),
         )
-        Text(text = metric.label)
+        Text(text = tr(metric.label))
     }
 }
 
@@ -394,12 +395,12 @@ internal fun NetworkHealthControls(
         FilterChip(
             selected = uiState.sortField == NetworkHealthSortField.METRIC_VALUE,
             onClick = { onSortFieldChange(NetworkHealthSortField.METRIC_VALUE) },
-            label = { Text("Wg wartości") },
+            label = { Text(tr("Wg wartości")) },
         )
         FilterChip(
             selected = uiState.sortField == NetworkHealthSortField.LAST_HEARD,
             onClick = { onSortFieldChange(NetworkHealthSortField.LAST_HEARD) },
-            label = { Text("Wg aktywności") },
+            label = { Text(tr("Wg aktywności")) },
         )
         FilterChip(
             selected = uiState.problemsOnly,

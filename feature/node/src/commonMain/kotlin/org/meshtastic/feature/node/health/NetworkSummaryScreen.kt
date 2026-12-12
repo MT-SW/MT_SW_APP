@@ -82,6 +82,7 @@ import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
 import org.meshtastic.core.ui.util.rememberFileExporter
 import org.meshtastic.core.ui.util.rememberShareText
+import org.meshtastic.core.ui.util.tr
 import kotlin.math.round
 import kotlin.time.Instant
 
@@ -127,6 +128,7 @@ private const val MIME_KML = "application/vnd.google-earth.kml+xml"
 @Suppress("LongMethod")
 @Composable
 fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () -> Unit, modifier: Modifier = Modifier) {
+    ProvideHealthTexts()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val share = rememberShareText()
     var menuOpen by remember { mutableStateOf(false) }
@@ -262,7 +264,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         val battery = uiState.averageBatteryLevel
                         StatTile(
-                            label = "Średnia bateria",
+                            label = tr("Średnia bateria"),
                             value = battery?.let { "$it%" } ?: "—",
                             icon = MeshtasticIcons.BatteryEmpty,
                             color = battery?.let { batteryLevelOf(it).color() } ?: gold,
@@ -270,7 +272,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                         )
                         val ether = uiState.averageChannelUtilization
                         StatTile(
-                            label = "Zajęcie kanału",
+                            label = tr("Zajęcie kanału"),
                             value = ether?.let { MetricFormatter.percent(it, decimalPlaces = 1) } ?: "—",
                             icon = MeshtasticIcons.ChannelUtilization,
                             color = ether?.let { etherLevelOf(it).color() } ?: gold,
@@ -279,7 +281,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         StatTile(
-                            label = "Szum (średnio)",
+                            label = tr("Szum (średnio)"),
                             value = uiState.averageNoiseFloor?.let { "$it dB" } ?: "—",
                             icon = MeshtasticIcons.SignalCellular4Bar,
                             // Same limits and colours as the signal tab (the average is already after LNA).
@@ -287,7 +289,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                             modifier = Modifier.weight(1f),
                         )
                         StatTile(
-                            label = "Wiadomości dziś",
+                            label = tr("Wiadomości dziś"),
                             value = "${uiState.totalMessagesToday}",
                             icon = MeshtasticIcons.Message,
                             color = gold,
@@ -299,15 +301,14 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
 
             if (uiState.presenceActiveCount + uiState.presenceAwayCount > 0) {
                 item {
-                    SummarySection(title = "Aktywność", icon = MeshtasticIcons.Person) {
+                    SummarySection(title = tr("Aktywność"), icon = MeshtasticIcons.Person) {
                         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                             BigNumber("${uiState.presenceActiveCount}", "aktywnych")
                             BigNumber("${uiState.presenceAwayCount}", "nieobecnych")
                         }
                         Text(
                             text =
-                            "Z ${uiState.totalCount} węzłów stan aktywności podaje " +
-                                "${uiState.presenceActiveCount + uiState.presenceAwayCount}.",
+                            tr("Z %1\$s węzłów stan aktywności podaje %2\$s.", uiState.totalCount, uiState.presenceActiveCount + uiState.presenceAwayCount),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -316,11 +317,11 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
             }
 
             item {
-                SummarySection(title = "Zasilanie", icon = MeshtasticIcons.BatteryEmpty) {
+                SummarySection(title = tr("Zasilanie"), icon = MeshtasticIcons.BatteryEmpty) {
                     DistributionBar(counts = uiState.batteryDistribution)
                     Text(
                         text =
-                        "Słaba bateria: ${uiState.lowBatteryCount}, zasilanie zewnętrzne: ${uiState.mainsPoweredCount}",
+                        tr("Słaba bateria: %1\$s, zasilanie zewnętrzne: %2\$s", uiState.lowBatteryCount, uiState.mainsPoweredCount),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -328,10 +329,10 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
             }
 
             item {
-                SummarySection(title = "Sygnał", icon = MeshtasticIcons.SignalCellular4Bar) {
+                SummarySection(title = tr("Sygnał"), icon = MeshtasticIcons.SignalCellular4Bar) {
                     DistributionBar(counts = uiState.snrDistribution)
                     if (uiState.topSignalNodes.isNotEmpty()) {
-                        Text("Najlepszy sygnał", style = MaterialTheme.typography.labelLarge)
+                        Text(tr("Najlepszy sygnał"), style = MaterialTheme.typography.labelLarge)
                         BarList(
                             bars =
                             uiState.topSignalNodes.map {
@@ -341,7 +342,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                         )
                     }
                     Text(
-                        text = "Węzły ze słabym sygnałem: ${uiState.weakSignalCount}",
+                        text = tr("Węzły ze słabym sygnałem: %1\$s", uiState.weakSignalCount),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -349,47 +350,47 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
             }
 
             item {
-                SummarySection(title = "Eter", icon = MeshtasticIcons.ChannelUtilization) {
+                SummarySection(title = tr("Eter"), icon = MeshtasticIcons.ChannelUtilization) {
                     EtherGauges(uiState)
                 }
             }
 
             item {
-                SummarySection(title = "Ruch", icon = MeshtasticIcons.DataUsage) {
+                SummarySection(title = tr("Ruch"), icon = MeshtasticIcons.DataUsage) {
                     TrafficBlock(uiState)
                 }
             }
 
             item {
-                SummarySection(title = "Sąsiedzi", icon = MeshtasticIcons.MeshHub) {
+                SummarySection(title = tr("Sąsiedzi"), icon = MeshtasticIcons.MeshHub) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                        BigNumber("${uiState.neighborReportingCount}", "węzłów z raportem")
+                        BigNumber("${uiState.neighborReportingCount}", tr("węzłów z raportem"))
                         BigNumber(
                             uiState.averageNeighborCount?.let { oneDecimal(it) } ?: "—",
-                            "średnio sąsiadów",
+                            tr("średnio sąsiadów"),
                         )
                     }
                 }
             }
 
             item {
-                SummarySection(title = "Wiadomości", icon = MeshtasticIcons.Message) {
+                SummarySection(title = tr("Wiadomości"), icon = MeshtasticIcons.Message) {
                     Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                         BigNumber("${uiState.totalMessagesWeek}", "w tygodniu")
-                        BigNumber("${uiState.totalMessagesToday}", "dziś")
+                        BigNumber("${uiState.totalMessagesToday}", tr("dziś"))
                     }
                     val days = uiState.messagesPerDay
                     ColumnChart(
                         values = days,
-                        labels = days.indices.map { if (it == days.lastIndex) "dziś" else "-${days.lastIndex - it}d" },
+                        labels = days.indices.map { if (it == days.lastIndex) tr("dziś") else "-${days.lastIndex - it}d" },
                         color = gold,
                     )
                     if (uiState.channelMessageCounts.isNotEmpty()) {
-                        Text("Według kanałów (tydzień)", style = MaterialTheme.typography.labelLarge)
+                        Text(tr("Według kanałów (tydzień)"), style = MaterialTheme.typography.labelLarge)
                         BarList(
                             bars =
                             uiState.channelMessageCounts.map {
-                                ReportBar("Kanał ${it.channelIndex}", it.weekCount.toFloat(), "${it.weekCount}")
+                                ReportBar(tr("Kanał %1\$s", it.channelIndex), it.weekCount.toFloat(), "${it.weekCount}")
                             },
                             color = red,
                         )
@@ -398,19 +399,19 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
             }
 
             rankingItem(
-                "Najaktywniejsi (tydzień)",
+                tr("Najaktywniejsi (tydzień)"),
                 iconMessage,
                 uiState.topMessageSendersWeek.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
                 gold,
             )
             rankingItem(
-                "Najaktywniejsi (dziś)",
+                tr("Najaktywniejsi (dziś)"),
                 iconMessage,
                 uiState.topMessageSendersToday.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
                 gold,
             )
             rankingItem(
-                "Najdłużej działające węzły",
+                tr("Najdłużej działające węzły"),
                 iconSpeed,
                 uiState.uptimeLeaders.map {
                     ReportBar(it.nodeName, it.uptimeSeconds.toFloat(), uptimeText(it.uptimeSeconds))
@@ -418,7 +419,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                 gold,
             )
             rankingItem(
-                "Najwięcej pozycji",
+                tr("Najwięcej pozycji"),
                 iconDistance,
                 uiState.topPositionSenders.map {
                     ReportBar(it.nodeName, it.positionCount.toFloat(), "${it.positionCount}")
@@ -426,7 +427,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                 gold,
             )
             rankingItem(
-                "Najbliżej",
+                tr("Najbliżej"),
                 iconDistance,
                 uiState.closestNodes.map {
                     ReportBar(it.nodeName, it.distanceMeters.toFloat(), distanceText(it.distanceMeters))
@@ -434,7 +435,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                 purple,
             )
             rankingItem(
-                "Najwięcej danych (telemetria)",
+                tr("Najwięcej danych (telemetria)"),
                 iconDataUsage,
                 uiState.topTelemetryVolumeSenders.map {
                     ReportBar(it.nodeName, it.packetCount.toFloat(), "${it.packetCount}")
@@ -442,7 +443,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                 red,
             )
             rankingItem(
-                "Najwięcej danych (wszystkie pakiety)",
+                tr("Najwięcej danych (wszystkie pakiety)"),
                 iconDataUsage,
                 uiState.topAllPacketVolumeSenders.map {
                     ReportBar(it.nodeName, it.packetCount.toFloat(), "${it.packetCount}")
@@ -450,7 +451,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                 red,
             )
             rankingItem(
-                "Najdłużej milczą",
+                tr("Najdłużej milczą"),
                 iconNodes,
                 uiState.quietestNodes.map { ReportBar(it.nodeName, it.hoursSilent.toFloat(), "${it.hoursSilent} h") },
                 purple,
@@ -495,9 +496,9 @@ private fun SummaryHero(uiState: NetworkSummaryUiState) {
                 sizeDp = HERO_DONUT_DP,
             )
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Sieć w liczbach", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(tr("Sieć w liczbach"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
-                    text = "Online: ${uiState.onlineCount} z ${uiState.totalCount} węzłów",
+                    text = tr("Online: %1\$s z %2\$s węzłów", uiState.onlineCount, uiState.totalCount),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 FlowRow(
@@ -505,7 +506,7 @@ private fun SummaryHero(uiState: NetworkSummaryUiState) {
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     LegendCount(HealthLevel.BAD.color(), "${uiState.attentionItems.size} do uwagi")
-                    LegendCount(HealthLevel.MEDIUM.color(), "${uiState.lowBatteryCount} słaba bateria")
+                    LegendCount(HealthLevel.MEDIUM.color(), tr("%1\$s słaba bateria", uiState.lowBatteryCount))
                     LegendCount(gold, "${uiState.mainsPoweredCount} z zasilania")
                 }
             }
@@ -544,9 +545,9 @@ private fun BigNumber(value: String, caption: String) {
 private fun EtherGauges(uiState: NetworkSummaryUiState) {
     val values =
         listOf(
-            "Średnie zajęcie kanału" to uiState.averageChannelUtilization,
-            "Największe zajęcie kanału" to uiState.maxChannelUtilization,
-            "Średni czas nadawania" to uiState.averageAirUtilTx,
+            tr("Średnie zajęcie kanału") to uiState.averageChannelUtilization,
+            tr("Największe zajęcie kanału") to uiState.maxChannelUtilization,
+            tr("Średni czas nadawania") to uiState.averageAirUtilTx,
         )
     if (values.all { it.second == null }) Text("Brak danych", style = MaterialTheme.typography.bodyMedium)
     values.forEach { (label, value) ->
@@ -582,7 +583,7 @@ private fun TrafficBlock(uiState: NetworkSummaryUiState) {
             LegendCount(HealthLevel.MEDIUM.color(), "${uiState.totalDupes} duplikaty")
             LegendCount(HealthLevel.BAD.color(), "${uiState.totalBad} uszkodzone")
             Text(
-                text = "Wysłane: ${uiState.totalPacketsTx}",
+                text = tr("Wysłane: %1\$s", uiState.totalPacketsTx),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -590,7 +591,7 @@ private fun TrafficBlock(uiState: NetworkSummaryUiState) {
     }
     uiState.topRelayNodeName?.let {
         Text(
-            text = "Najwięcej przekazał: $it (${uiState.topRelayCount})",
+            text = tr("Najwięcej przekazał: %1\$s (%2\$s)", it, uiState.topRelayCount),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
