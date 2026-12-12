@@ -1913,7 +1913,8 @@
     <string name="phone_location">Lokalizacja telefonu</string>
     <string name="phone_location_description">MT_SW_APP używa lokalizacji Twojego telefonu, aby udostępnić szereg funkcji. Możesz zaktualizować uprawnienia lokalizacji w każdej chwili w ustawieniach.</string>
     <string name="phosphorus">Fosfor</string>
-    <string name="pin_selected">Pin&lt;/string&gt;    &lt;string name="play"&gt;Odtwórz</string>
+    <string name="pin_selected">Pin</string>
+    <string name="play">Odtwórz</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d godzina</item>
         <item quantity="few">%1$d godzin</item>
@@ -5260,4 +5261,9 @@
     <string name="gas_index_very_high">Bardzo wysoki</string>
     <string name="label_print_length_round">%1$d mm okrągła</string>
     <string name="label_print_stock_hint_b1">Do etykiet wycinanych o szerokości 50 mm na drukarce Niimbot B1.</string>
+    <string name="action_view_original_message">Przejdź do oryginalnej wiadomości</string>
+    <string name="mirror_key_ok_long_press">Wyślij długie naciśnięcie</string>
+    <string name="remote_shell_show_keyboard">Pokaż klawiaturę</string>
+    <string name="request_neighbor_info">Poproś o listę sąsiadów</string>
+    <string name="request_traceroute">Poproś o trasę (traceroute)</string>
 </resources>
