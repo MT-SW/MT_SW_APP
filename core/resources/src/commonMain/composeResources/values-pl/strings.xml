@@ -1400,7 +1400,7 @@
     <string name="mesh_beacon_broadcast_summary">Okresowo ogłaszaj tę sieć mesh pobliskim węzłom</string>
     <string name="mesh_beacon_channels_title">Kanały meshbeacon</string>
     <string name="mesh_beacon_interval">Interwał nadawania (sekundy)</string>
-    <string name="mesh_beacon_interval_error">Minimum %1$d sekund</string>
+    <string name="mesh_beacon_interval_error">Wybierz odstęp co najmniej jednej godziny</string>
     <string name="mesh_beacon_invitations_title">Zaproszenia do sieci mesh</string>
     <string name="mesh_beacon_legacy_split">Starsza wiadomość tekstowa</string>
     <string name="mesh_beacon_legacy_split_summary">Wysyłaj wiadomość beacona też jako zwykłą wiadomość tekstową, dla starszego firmware</string>
