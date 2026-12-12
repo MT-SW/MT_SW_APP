@@ -17,6 +17,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- El registro de diagnóstico anota el tamaño de la base de datos, el calentamiento del teléfono (Android) y el uso del procesador (ordenador).
 - Con mucho tráfico en la red, la app lee todo el historial de paquetes con menos frecuencia (como máximo cada 2 segundos) y carga menos el dispositivo.
 - Registro más ligero y claro: los avisos repetidos de escritura lenta en la base de datos se reúnen en una línea por minuto.
 - Las sombras del nuevo aspecto cargan menos el equipo (menos calor) y se ven igual.

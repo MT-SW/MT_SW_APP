@@ -17,6 +17,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- Il registro di diagnostica annota la dimensione del database, il riscaldamento del telefono (Android) e l’uso del processore (computer).
 - Con molto traffico nella rete l'app legge meno spesso tutta la cronologia dei pacchetti (al massimo ogni 2 secondi), caricando meno il dispositivo.
 - Registro più leggero e chiaro: gli avvisi ripetuti di scrittura lenta nel database sono raccolti in una riga al minuto.
 - Le ombre del nuovo aspetto pesano meno sul dispositivo (meno calore) e appaiono uguali.

@@ -17,6 +17,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- Diagnostický záznam zapisuje veľkosť databázy, zahriatie telefónu (Android) a využitie procesora (počítač).
 - Pri veľkej prevádzke v sieti číta aplikácia celú históriu paketov menej často (najviac každé 2 sekundy), takže menej zaťažuje zariadenie.
 - Ľahší a prehľadnejší záznam: opakované upozornenia na pomalý zápis do databázy sa zhromažďujú do jedného riadka za minútu.
 - Tiene v novom vzhľade menej zaťažujú zariadenie (menej sa zahrieva) a vyzerajú rovnako.

@@ -17,6 +17,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- Het diagnoselogboek noteert de grootte van de database, de opwarming van de telefoon (Android) en het processorgebruik (computer).
 - Bij druk netwerkverkeer leest de app de hele pakketgeschiedenis minder vaak (hooguit elke 2 seconden), zodat het apparaat minder belast wordt.
 - Lichter en overzichtelijker logboek: herhaalde waarschuwingen over traag schrijven naar de database worden samengevoegd tot één regel per minuut.
 - Schaduwen in het nieuwe uiterlijk belasten het apparaat minder (minder warmte) en zien er hetzelfde uit.

@@ -17,6 +17,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Das Diagnoseprotokoll erfasst die Größe der Datenbank, die Erwärmung des Telefons (Android) und die Prozessorlast (Computer).
 - Bei viel Verkehr im Netz liest die App den gesamten Paketverlauf seltener (höchstens alle 2 Sekunden) und belastet das Gerät weniger.
 - Schlankeres, übersichtlicheres Protokoll: Wiederholte Warnungen über langsames Schreiben in die Datenbank werden zu einer Zeile pro Minute zusammengefasst.
 - Die Schatten im neuen Design belasten das Gerät weniger (weniger Wärme) und sehen gleich aus.

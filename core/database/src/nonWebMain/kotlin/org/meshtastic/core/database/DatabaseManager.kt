@@ -75,6 +75,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okio.IOException
 import okio.Path
+import okio.Path.Companion.toPath
 import org.meshtastic.core.common.util.Exceptions
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
@@ -1047,6 +1048,25 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     }
 
     protected open fun schedulePostSwitchMaintenance(dbName: String, db: MeshtasticDatabase) {
+        // How big the database is, so slow writes in a log can be set against it. Late, so the start is not slowed.
+        launchManagerWork(dispatchers.io) {
+            delay(SIZE_REPORT_DELAY_MS)
+            runCatching {
+                if (currentDbName == dbName) {
+                    val path = databaseFileFor(dbName)
+                    val files = getFileSystem()
+                    val size = files.metadataOrNull(path)?.size ?: 0L
+                    val wal = files.metadataOrNull("$path-wal".toPath())?.size ?: 0L
+                    val rows = withDb { it.meshLogDao().countLogs() }
+                    Logger.i {
+                        "Database ${anonymizeDbName(dbName)}: ${size / BYTES_IN_KB} kB, write-ahead file " +
+                            "${wal / BYTES_IN_KB} kB, packet history rows $rows"
+                    }
+                }
+            }
+                .onFailure { Logger.d { "Database size not read (${it::class.simpleName})" } }
+        }
+
         // Defer LRU eviction so switch is not blocked by filesystem work
         launchManagerWork(dispatchers.io) { enforceCacheLimit() }
 
@@ -2087,6 +2107,10 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
         private const val WITH_DB_SLOW_OPERATION_MS = 1_000L
 
         private const val SLOW_WRITE_REPORT_MS = 60_000L
+
+        private const val SIZE_REPORT_DELAY_MS = 30_000L
+
+        private const val BYTES_IN_KB = 1024L
 
         /**
          * Upper bound on the lane wait plus the callback itself. Writer admission is bounded separately by

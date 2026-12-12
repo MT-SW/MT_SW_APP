@@ -40,6 +40,10 @@ interface MeshLogDao {
             """
     }
 
+    /** How many rows the packet history holds, for the log only. */
+    @Query("SELECT COUNT(*) FROM log")
+    suspend fun countLogs(): Int
+
     @Query("SELECT * FROM log ORDER BY received_date DESC LIMIT :maxItem")
     fun getAllLogs(maxItem: Int): Flow<List<MeshLog>>
 

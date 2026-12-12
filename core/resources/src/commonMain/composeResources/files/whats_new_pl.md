@@ -17,6 +17,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Log diagnostyczny zapisuje rozmiar bazy, a także nagrzanie telefonu (Android) i zużycie procesora (komputer).
 - Przy dużym ruchu w sieci aplikacja rzadziej czyta całą historię pakietów (najwyżej co 2 sekundy), więc mniej obciąża sprzęt.
 - Lżejszy i czytelniejszy log: powtarzające się ostrzeżenia o wolnym zapisie bazy są zbierane w jedną linijkę na minutę.
 - Cienie w nowym wyglądzie mniej obciążają sprzęt (mniej grzania), a wyglądają tak samo.

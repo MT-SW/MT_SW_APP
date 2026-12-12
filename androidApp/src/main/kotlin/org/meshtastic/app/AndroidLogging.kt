@@ -36,6 +36,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.Looper
+import android.os.PowerManager
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import androidx.core.content.FileProvider
@@ -180,8 +181,20 @@ internal object AndroidLogging {
             am.getMemoryInfo(info)
             parts += "system free ${info.availMem / MB} MB${if (info.lowMemory) " LOW" else ""}"
         }
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val power = app.getSystemService(Context.POWER_SERVICE) as PowerManager
+                parts +=
+                    "thermal state ${thermalName(power.currentThermalStatus)}, " +
+                        "low power mode ${power.isPowerSaveMode}"
+            }
+        }
         return parts.joinToString(", ")
     }
+
+    /** The system's heating level in words; 0 is none, higher numbers are hotter. */
+    private fun thermalName(status: Int): String =
+        listOf("none", "light", "moderate", "severe", "critical", "emergency", "shutdown").getOrElse(status) { "$status" }
 
     private fun registerCallbacks(app: Application, control: AndroidLogControl, scope: CoroutineScope) {
         app.registerActivityLifecycleCallbacks(

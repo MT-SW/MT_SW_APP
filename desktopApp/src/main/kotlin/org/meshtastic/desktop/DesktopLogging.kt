@@ -60,7 +60,7 @@ internal fun installDesktopLogging(isDebug: Boolean) {
             LogInsights.writer,
         ),
     )
-    MtSwLogging.init(logDir, headerText = ::desktopHeader) { level ->
+    MtSwLogging.init(logDir, headerText = ::desktopHeader, sample = CpuSample()::read) { level ->
         Logger.setMinSeverity(MtSwLogging.minSeverityFor(Severity.Info, level))
     }
     MtSwLogging.screenProvider = { windowExtras(withPicture = true) }
@@ -279,3 +279,18 @@ private fun windowExtras(withPicture: Boolean): List<Pair<String, ByteArray>> = 
     result
 }
     .getOrDefault(emptyList())
+
+/** How much processor time this app used since the last reading, as a share of one core: what heats a computer. */
+private class CpuSample {
+    private var lastCpuMs = 0L
+    private var lastAtMs = 0L
+
+    fun read(): String {
+        val cpu = ProcessHandle.current().info().totalCpuDuration().orElse(null)?.toMillis() ?: return ""
+        val now = System.currentTimeMillis()
+        val text = if (lastAtMs == 0L || now <= lastAtMs) "" else "app cpu ${(cpu - lastCpuMs) * 100 / (now - lastAtMs)}%"
+        lastCpuMs = cpu
+        lastAtMs = now
+        return text
+    }
+}

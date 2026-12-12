@@ -17,6 +17,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Le journal de diagnostic note la taille de la base, l'échauffement du téléphone (Android) et l'usage du processeur (ordinateur).
 - Quand le réseau est très actif, l'application lit moins souvent tout l'historique des paquets (au plus toutes les 2 secondes) et sollicite moins l'appareil.
 - Journal plus léger et plus clair : les avertissements répétés d'écriture lente dans la base sont réunis en une ligne par minute.
 - Les ombres du nouveau style sollicitent moins l’appareil (moins de chauffe) sans changer d’aspect.
