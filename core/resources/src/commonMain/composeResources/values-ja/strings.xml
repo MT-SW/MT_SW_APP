@@ -133,7 +133,7 @@
     <string name="bluetooth_feature_config">設定</string>
     <string name="bluetooth_feature_config_description">デバイスの設定とチャンネルをワイヤレスで管理します。</string>
     <string name="bluetooth_feature_discovery">探索</string>
-    <string name="bluetooth_feature_discovery_description">あなたの近くにあるMeshtasticデバイスを見つけて識別します。</string>
+    <string name="bluetooth_feature_discovery_description">近くにあるMT互換デバイスを探して識別します。</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_scan_location_services_disabled">位置情報サービスがオフです。近くのデバイスをスキャンするには、オンにしてください。</string>
     <string name="bluetooth_scan_missing_permission">Bluetooth のスキャンには権限が必要です。「近くのデバイス」（または位置情報）の権限を許可してください。</string>
@@ -187,9 +187,9 @@
     <string name="chirpy_error_unknown">おっと！ひどいパケット損失か信号干渉が発生しました！📡 そのクエリを再送信して、通るか試してみましょう。</string>
     <string name="chirpy_error_unsupported_flavor">このアプリのフレーバーでは限られた周波数で動作しています！🔌 AI Core が完全に統合されたバージョンをお試しください。</string>
     <string name="chirpy_error_unsupported_platform">しまった！このプラットフォームではアンテナが接続を確立できないようです。📡 ハードウェアの互換性を再確認してください！</string>
-    <string name="chirpy_intro">こんにちは！📡 私は Chirpy、あなたのデバイス上で動く Meshtastic アシスタントです！セットアップ、設定、トラブルシューティング、メッシュネットワークのヒントをお手伝いできます。何かお手伝いしましょうか？</string>
+    <string name="chirpy_intro">こんにちは！📡 Chirpy です。デバイス上で動く MT_SW_APP アシスタントです！セットアップ、設定、トラブルシューティング、メッシュネットワークのヒントについてお手伝いできます。何をお手伝いしましょうか？</string>
     <string name="chirpy_ready">Chirpy に質問</string>
-    <string name="chirpy_search_placeholder">Meshtastic について質問…</string>
+    <string name="chirpy_search_placeholder">MT_SW_APP について質問</string>
     <string name="chirpy_suggested_pages_help">お役に立ちそうなドキュメントページはこちらです：</string>
     <string name="chirpy_thinking">Chirpy がメッシュ経由でルーティングしています… 📡</string>
     <string name="choose_contrast">コントラストレベル</string>
@@ -239,7 +239,7 @@
     <string name="config_device_tzdef_summary">デバイスの画面とログ上の日付のタイムゾーン。</string>
     <string name="config_device_use_phone_tz">デバイスのタイムゾーンを使用</string>
     <string name="config_lora_modem_preset_licensed_summary">このリージョンのプリセットは、免許を持つ（アマチュア無線）運用者専用です。選択するには、ユーザー設定で「免許制アマチュア無線（Ham）」を有効にしてください。</string>
-    <string name="config_lora_modem_preset_summary">使用可能なモデムプリセット、デフォルトはロングファーストです。</string>
+    <string name="config_lora_modem_preset_summary">使用できるモデムのプリセットです。MT_SW_FIRMWARE の初期設定のプリセットは Narrow Fast（ナロー・ファスト）です。</string>
     <string name="config_lora_region_summary">無線デバイスを使用される地域を指定してくだい。</string>
     <string name="config_network_udp_enabled_summary">UDP 経由でローカルネットワーク上のパケットのブロードキャスト通信を有効にする。</string>
     <string name="config_saved_restarting">ノードが再起動しており、しばらく接続できなくなります。</string>
@@ -254,7 +254,7 @@
     <string name="connect_radio_for_remote_admin">リモートノードを管理するには、無線機に接続してください。</string>
     <string name="connected">接続済</string>
     <string name="connected_device">接続中のデバイス</string>
-    <string name="connected_sleeping">接続しましたが、Meshtasticデバイスはスリープ状態です。</string>
+    <string name="connected_sleeping">デバイスに接続していますが、スリープ状態です。</string>
     <string name="connecting">接続中</string>
     <!-- CONNECTION -->
     <string name="connection_failed">接続に失敗しました</string>
@@ -326,11 +326,11 @@
     <string name="desc_node_filter_clear">ノードフィルターをクリアします</string>
     <string name="description">説明</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">終了</string>
-    <string name="desktop_tray_show">Meshtastic を表示</string>
-    <string name="desktop_tray_tooltip">Meshtastic デスクトップ</string>
-    <string name="desktop_update_available_message">Meshtastic デスクトップ %1$s をダウンロードできます。</string>
+    <string name="desktop_tray_show">MT_SW_APP を表示</string>
+    <string name="desktop_tray_tooltip">MT_SW_APP デスクトップ</string>
+    <string name="desktop_update_available_message">MT_SW_APP デスクトップ %1$s をダウンロードできます。</string>
     <string name="desktop_update_available_title">アプリの更新があります</string>
     <string name="desktop_update_download">更新 %1$s をダウンロード</string>
     <string name="details">詳細</string>
@@ -339,8 +339,8 @@
     <!-- DEVICE -->
     <string name="device">デバイス</string>
     <string name="device_configuration">デバイス設定</string>
-    <string name="device_db_cache_limit">デバイス DB キャッシュの上限</string>
-    <string name="device_db_cache_limit_summary">このスマートフォンに保持するデバイスデータベースの最大数</string>
+    <string name="device_db_cache_limit">保存するデバイスデータベースの数</string>
+    <string name="device_db_cache_limit_summary">このアプリが同時に保持するデバイスのデータベースの数です（デバイスごとに別々で、Bluetooth、Wi-Fi、USB のどれで接続しても同じです）。最小は 3 です。同時に最大 3 台のデバイスを接続できるためです。保存済みのデバイスのデータベースは決して削除されません。別のデバイスが追加されると、最も長く使われていない他のデバイスのデータベースが削除されます。</string>
     <string name="device_gps">デバイスの GPS</string>
     <string name="device_links">デバイスのリンク</string>
     <string name="device_links_i_want_one">購入はこちら</string>
@@ -365,7 +365,7 @@
     <!-- DISCOVERY -->
     <string name="discovery_analysing_results">結果を分析しています</string>
     <string name="discovery_cancelling_scan">スキャンをキャンセルしています</string>
-    <string name="discovery_connection_warning">接続されていません。スキャンを開始するには Meshtastic デバイスに接続してください。</string>
+    <string name="discovery_connection_warning">接続されていません。スキャンを開始するには mt 互換デバイスに接続してください。</string>
     <string name="discovery_delete_session">セッションを削除</string>
     <string name="discovery_delete_session_confirm">この探索セッションを削除してもよろしいですか？この操作は取り消せません。</string>
     <string name="discovery_dwell_minutes">%1$d 分</string>
@@ -383,7 +383,7 @@
     <string name="discovery_lora_presets_description">スキャンするプリセットを1つ以上選択してください</string>
     <string name="discovery_map">探索マップ</string>
     <string name="discovery_not_connected">未接続</string>
-    <string name="discovery_not_connected_description">スキャンを開始するには Meshtastic デバイスに接続してください。</string>
+    <string name="discovery_not_connected_description">スキャンを開始するには mt 互換デバイスに接続してください。</string>
     <string name="discovery_preparing">スキャンを準備しています</string>
     <string name="discovery_preset_home_label">%1$s（ホーム）</string>
     <string name="discovery_reconnecting">%1$s で再接続しています</string>
@@ -443,7 +443,7 @@
     <string name="distance_filters">距離フィルター</string>
     <string name="distance_filters_description">スマートフォンからの距離に基づいて、ノードリストとメッシュマップをフィルタリングします。</string>
     <string name="distance_measurements">距離の計測</string>
-    <string name="distance_measurements_description">位置情報を持つ他の Meshtastic ノードとスマートフォンの間の距離を表示します。</string>
+    <string name="distance_measurements_description">位置情報のあるほかの互換ノードと、あなたのデバイスとの距離を表示します。</string>
     <!-- DOC -->
     <string name="doc_clear_search">検索をクリア</string>
     <string name="doc_keywords_app_functions">システムAI,Gemini,アシスタント,機能,自動化,音声,system ai,gemini,assistant,functions,automation,voice</string>
@@ -531,7 +531,7 @@
     <string name="external_notification_config">外部通知設定</string>
     <string name="factory_reset">出荷時にリセット</string>
     <string name="fair">普通</string>
-    <string name="fallback_node_name">Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">お気に入り</string>
     <string name="favorite_add">お気に入りのノードとして「%1$s」を追加しますか？</string>
     <string name="favorite_remove">お気に入りのノードとして「%1$s」を削除しますか？</string>
@@ -552,11 +552,11 @@
     <!-- FIRMWARE -->
     <string name="firmware">ファームウェア</string>
     <string name="firmware_edition">ファームウェアエディション</string>
-    <string name="firmware_event_ended_banner">%1$s は終了しました。通常の機能に戻すには、標準の Meshtastic ファームウェアに戻してください。</string>
+    <string name="firmware_event_ended_banner">%1$s は終了しました。通常の機能を復元するには、標準の MT_SW ファームウェアに戻してください。</string>
     <string name="firmware_event_ended_button">ファームウェアを更新</string>
     <string name="firmware_gate_title">ファームウェアの更新が必要です。</string>
     <string name="firmware_gate_update">ファームウェアを更新</string>
-    <string name="firmware_old">デバイスのファームウェアが古く、アプリと通信ができません。詳細は<a href="https://meshtastic.org/docs/getting-started/flashing-firmware">Firmware Installation guide</a> に記載されています。</string>
+    <string name="firmware_old">無線機のファームウェアが古すぎて、このアプリと通信できません。詳しくは、&lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;ファームウェアのインストールガイド&lt;/a&gt;をご覧ください。</string>
     <string name="firmware_recovery_banner">%1$s の更新を完了</string>
     <string name="firmware_recovery_button">ファームウェア更新を再開</string>
     <string name="firmware_recovery_dismiss">ファームウェアの復旧を閉じる</string>
@@ -591,8 +591,8 @@
     <string name="firmware_update_no_device">デバイスが接続されていません</string>
     <string name="firmware_update_node_info_missing">ノードのユーザー情報がありません。</string>
     <string name="firmware_update_not_found_in_release">リリース内で %1$s のファームウェアが見つかりませんでした。</string>
-    <string name="firmware_update_notification_flasher">%1$s がインストールされています。安定版 %2$s が利用可能です。このハードウェアを更新するには Meshtastic Flasher を開いてください。</string>
-    <string name="firmware_update_open_flasher">Meshtastic Flasher を開く</string>
+    <string name="firmware_update_notification_flasher">%1$s がインストールされています。安定版 %2$s が利用可能です。このハードウェアを更新するには、MT_SW_APP Flasher を開いてください。</string>
+    <string name="firmware_update_open_flasher">MT_SW_APP Flasher を開く</string>
     <string name="firmware_update_ota_failed">OTA 更新に失敗しました：%1$s</string>
     <string name="firmware_update_ota_unsupported_reason">このデバイスの OTA ローダーが、要求された更新方法を拒否しました：%1$s</string>
     <string name="firmware_update_release_notes">リリースノート</string>
@@ -727,7 +727,7 @@
     <string name="library_count">%1$d 個のライブラリ</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">アマチュア無線従事者 (ハム/HAM)</string>
-    <string name="licensed_amateur_radio_text">このオプションを有効にすると、暗号化が無効になりデフォルトのMeshtasticネットワークと互換性が無くなります。</string>
+    <string name="licensed_amateur_radio_text">このオプションを有効にすると暗号化が無効になり、デフォルトのメッシュネットワークとは互換性がありません。</string>
     <!-- LIVE -->
     <string name="live_update_direct">直接</string>
     <string name="live_update_distance">%1$s 先</string>
@@ -747,7 +747,7 @@
     <string name="local_stats_battery">バッテリー：%1$d%</string>
     <string name="local_stats_diagnostics_prefix">診断： %1$s</string>
     <string name="local_stats_dropped">ドロップされた %1$d</string>
-    <string name="local_stats_heap">ヒープ</string>
+    <string name="local_stats_heap">RAM</string>
     <string name="local_stats_heap_value">%1$d / %2$d</string>
     <string name="local_stats_nodes">ノード：%1$d オンライン / %2$d 合計</string>
     <string name="local_stats_noise">ノイズ %1$d dBm</string>
@@ -790,11 +790,11 @@
     <string name="lockdown_submit">送信</string>
     <string name="locked">ロック済み</string>
     <!-- LOG -->
-    <string name="log_retention_days">MeshLog の保持期間</string>
+    <string name="log_retention_days">受信パケットを保存する期間</string>
     <plurals name="log_retention_days_quantity">
         <item quantity="other">%1$d 日</item>
     </plurals>
-    <string name="log_retention_days_summary">ログを保持する期間を選択します。すべてのログを保持するには「ログを削除しない」を選択してください。</string>
+    <string name="log_retention_days_summary">統計やグラフの元になる受信パケットを何日間保存するかを設定します。それより古いものは削除されます。</string>
     <plurals name="log_retention_hours">
         <item quantity="other">%1$d 時間</item>
     </plurals>
@@ -886,9 +886,9 @@
     <string name="mesh_map_location">メッシュマップの位置情報</string>
     <string name="mesh_map_location_description">メッシュマップ上にスマートフォンの青い位置ドットを表示します。</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">アラート通知</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">ブロードキャストメッセージの通知</string>
     <string name="meshtastic_low_battery_notifications">バッテリー残量低下通知</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">バッテリー残量低下通知 (お気に入りノード)</string>
@@ -915,7 +915,7 @@
     <string name="message_status_sfpp_confirmed">SF++ チェーンで確認済み</string>
     <string name="message_status_sfpp_routing">SF++ チェーン経由でルーティング中…</string>
     <string name="message_status_unknown">不明</string>
-    <string name="message_translated_label">翻訳済み</string>
+    <string name="message_translated_label">翻訳済み（AI）</string>
     <string name="messages">メッセージ</string>
     <string name="micrograms_per_cubic_meter">µg/m³</string>
     <string name="min">最小</string>
@@ -954,7 +954,7 @@
     <string name="mqtt_topic_finder_connecting">接続しています…</string>
     <string name="mqtt_topic_finder_level_region">リージョン</string>
     <string name="must_set_region">リージョンを指定する必要があります。</string>
-    <string name="must_update">アプリが古く、デバイスと通信ができません。アプリストアまたはGithubでアプリを更新してください。詳細は<a href="https://meshtastic.org/docs/software/android/installation">こちら</a> に記載されています。</string>
+    <string name="must_update">このアプリは、アプリストア（またはGithub）で更新してください。このデバイスのファームウェアと通信するには古すぎます。こちらの&lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;ドキュメント&lt;/a&gt;をお読みください。</string>
     <!-- MUTE -->
     <string name="mute_1_week">1週間</string>
     <string name="mute_8_hours">8時間</string>
@@ -1052,7 +1052,7 @@
     <string name="nodes_empty_searching_title">ノードを検索中</string>
     <string name="nodes_queued_for_deletion">%1$d 件のノードが削除待ちです：</string>
     <string name="nodes_unheard_remove">削除</string>
-    <string name="noise_floor_definition">無線受信機が測定した背景の RF ノイズです。値が低いほど、通常は受信環境が静かであることを示します。-85 dBm は混雑の目安であり、明確な失敗のしきい値ではありません。</string>
+    <string name="noise_floor_definition">無線受信機が測定する背景の無線ノイズです。値が低いほど、受信機の周囲は静かです。-90 dBm は混雑時の目安であり、故障の判定基準ではありません。</string>
     <string name="noise_floor_no_reading">ノイズフロア：測定値なし</string>
     <string name="none">なし（無効）</string>
     <string name="none_quality">なし</string>
@@ -1061,7 +1061,7 @@
     <string name="notes">メモ</string>
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">メッシュ</string>
-    <string name="notification_permissions_description">Meshtastic は、新着メッセージやその他の重要なイベントをお知らせするために通知を使用します。通知の権限は、設定からいつでも更新できます。</string>
+    <string name="notification_permissions_description">MT_SW_APPは、新しいメッセージやその他の重要なできごとをお知らせするために通知を使います。通知の許可は、設定からいつでも変更できます。</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">チャンネルメッセージとダイレクトメッセージの通知。</string>
     <string name="notifications_for_low_battery_alerts">接続中のデバイスのバッテリー残量低下アラートの通知。</string>
@@ -1083,7 +1083,7 @@
     <string name="open_bluetooth_settings">Bluetooth 設定を開く</string>
     <string name="open_compass">コンパスを開く</string>
     <string name="open_settings">設定を開く</string>
-    <string name="open_source_description">Meshtastic は以下のオープンソースライブラリを使用して構築されています。ライブラリをタップするとライセンスを表示できます。</string>
+    <string name="open_source_description">MT_SW_APPは、以下のオープンソースライブラリを使ってビルドされています。ライブラリをタップすると、そのライセンスを表示できます。</string>
     <string name="open_source_libraries">オープンソースライブラリ</string>
     <string name="open_wifi_settings">Wi-Fi 設定を開く</string>
     <string name="options">オプション</string>
@@ -1113,11 +1113,11 @@
     <string name="paxcounter_config">Paxcounter 設定</string>
     <string name="periodic_position_broadcast">定期的な位置情報ブロードキャスト</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">Meshtastic が Bluetooth でデバイスを検出して接続するには、「付近のデバイス」の権限を有効にする必要があります。使用しないときは無効にできます。</string>
+    <string name="permission_missing_31">MT_SW_APPがBluetoothでデバイスを見つけて接続するには、「近くのデバイス」の権限を有効にする必要があります。使っていないときはオフにできます。</string>
     <!-- PERMISSIONS -->
     <string name="permissions">権限</string>
     <string name="phone_location">スマートフォンの位置情報</string>
-    <string name="phone_location_description">Meshtastic は、さまざまな機能を有効にするためにスマートフォンの位置情報を使用します。位置情報の権限は、設定からいつでも更新できます。</string>
+    <string name="phone_location_description">MT_SW_APPは、多くの機能を使えるようにするためにスマートフォンの位置情報を使います。位置情報の権限は、設定からいつでも変更できます。</string>
     <string name="play">再生</string>
     <plurals name="plurals_hours">
         <item quantity="other">%1$d 時間</item>
@@ -1303,14 +1303,14 @@
     <string name="security_icon_badge_warning_description">警告バッジ</string>
     <string name="security_icon_description">セキュリティ状態</string>
     <string name="security_icon_help_dismiss">閉じる</string>
-    <string name="security_icon_help_green_lock">緑のロックは、チャンネルが 128 ビットまたは 256 ビットの AES 鍵で安全に暗号化されていることを示します。</string>
-    <string name="security_icon_help_red_open_lock">赤い開いたロックは、チャンネルが安全に暗号化されておらず、正確な位置データに使用され、鍵が全くないか既知の 1 バイト鍵を使用していることを示します。</string>
+    <string name="security_icon_help_green_lock">金色の鍵のマークは、そのチャンネルが 128 ビットまたは 256 ビットの AES 鍵で安全に暗号化されていることを意味します。</string>
+    <string name="security_icon_help_red_open_lock">紫色の開いた鍵のマークは、そのチャンネルが安全に暗号化されておらず、正確な位置情報のデータに使われ、鍵を使わないか、1 バイトの既知の鍵を使っていることを意味します。</string>
     <string name="security_icon_help_show_all">すべての意味を表示</string>
     <string name="security_icon_help_show_less">現在の状態を表示</string>
     <string name="security_icon_help_title">チャンネルのセキュリティ</string>
     <string name="security_icon_help_title_all">チャンネルセキュリティの意味</string>
-    <string name="security_icon_help_warning_precise_mqtt">警告付きの赤い開いたロックは、チャンネルが安全に暗号化されておらず、MQTT 経由でインターネットにアップリンクされている正確な位置データに使用され、鍵が全くないか既知の 1 バイト鍵を使用していることを示します。</string>
-    <string name="security_icon_help_yellow_open_lock">黄色い開いたロックは、チャンネルが安全に暗号化されておらず、正確な位置データには使用されず、鍵が全くないか既知の 1 バイト鍵を使用していることを示します。</string>
+    <string name="security_icon_help_warning_precise_mqtt">警告付きの紫色の開いた鍵のマークは、そのチャンネルが安全に暗号化されておらず、MQTT 経由でインターネットに正確な位置情報のデータを送信しており、鍵を使わないか、1 バイトの既知の鍵を使っていることを意味します。</string>
+    <string name="security_icon_help_yellow_open_lock">赤色の開いた鍵のマークは、そのチャンネルが安全に暗号化されておらず、正確な位置情報のデータには使われず、鍵を使わないか、1 バイトの既知の鍵を使っていることを意味します。</string>
     <string name="security_icon_insecure_no_precise">安全でないチャンネル、正確な位置情報なし</string>
     <string name="security_icon_insecure_precise_only">安全でないチャンネル、正確な位置情報あり</string>
     <string name="security_icon_secure">安全</string>
@@ -1420,8 +1420,8 @@
     <string name="telemetry_config">テレメトリ設定</string>
     <string name="temperature">温度</string>
     <string name="theme">テーマ</string>
-    <string name="theme_dark">ダーク</string>
-    <string name="theme_light">ライト</string>
+    <string name="theme_dark">標準</string>
+    <string name="theme_light">標準</string>
     <string name="theme_system">システムのデフォルト</string>
     <string name="time">時刻</string>
     <string name="timeout">タイムアウト</string>
@@ -1432,7 +1432,7 @@
     <string name="traceroute">ルート追跡</string>
     <string name="traceroute_diff">ホップ数 行き %1$d 帰り %2$d</string>
     <string name="traceroute_direct">直接</string>
-    <string name="traceroute_duration">所要時間：%1$s 秒</string>
+    <string name="traceroute_duration">経路時間: %1$s 秒</string>
     <string name="traceroute_endpoint_missing">開始ノードまたは宛先ノードに位置情報がないため、traceroute マップを表示できません。</string>
     <string name="traceroute_forward_hops">往路のホップ</string>
     <plurals name="traceroute_hops">

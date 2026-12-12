@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">常駐通知と同じ統計: ネットワークの状態、または追跡中の1つのノード</string>
+    <string name="widget_mesh_status_label">MT_SW統計</string>
+    <string name="widget_sos_description">アラームを送信するには、続けて数回すばやくタップしてください（回数はSOSで設定します）</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">送信済み</string>
+</resources>
