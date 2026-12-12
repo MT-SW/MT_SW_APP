@@ -512,7 +512,7 @@ private fun NodeExtraSettings(
                                 modifier = Modifier.size(18.dp).padding(end = 6.dp),
                             )
                         }
-                        Text(meaning, style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(meaning), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
