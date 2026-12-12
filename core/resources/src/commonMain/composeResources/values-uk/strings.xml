@@ -56,7 +56,7 @@
     <string name="air_quality">Якість повітря</string>
     <string name="air_quality_icon">Іконка якості повітря</string>
     <string name="air_util_definition">Відсоток ефірного часу, використаного для передачі за останню годину.</string>
-    <string name="air_utilization">Завантаженість ефіру</string>
+    <string name="air_utilization">AirUtil</string>
     <string name="alert_bell_text">Символ звукового сповіщення!</string>
     <string name="all_time">Усі</string>
     <string name="allow_input_source">Дозволити джерело введення</string>
@@ -125,7 +125,7 @@
     <string name="channel_invalid">URL-адреса цього каналу недійсна та не може бути використана</string>
     <string name="channel_name">Ім'я каналу</string>
     <string name="channel_url">URL каналу</string>
-    <string name="channel_utilization">Завантаженість каналу</string>
+    <string name="channel_utilization">ChUtil</string>
     <string name="channels">Канали</string>
     <!-- CHIRPY -->
     <string name="chirpy">Chirpy</string>

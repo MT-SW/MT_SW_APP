@@ -66,7 +66,7 @@
     <string name="air_quality_icon">Symbol für Luftqualität</string>
     <string name="air_quality_metrics_log"> Datenprotokoll Luftqualität</string>
     <string name="air_util_definition">Prozentuale Sendezeit für die Übertragung innerhalb der letzten Stunde.</string>
-    <string name="air_utilization">Sendezeit</string>
+    <string name="air_utilization">AirUtil</string>
     <string name="alert_bell_text">Warnklingelzeichen!</string>
     <string name="all_time">Alle</string>
     <string name="allow_input_source">Eingabequelle zulassen</string>
@@ -172,7 +172,7 @@
     <string name="channel_invalid">Diese Kanal-URL ist ungültig und kann nicht verwendet werden</string>
     <string name="channel_name">Kanalname</string>
     <string name="channel_url">Kanal URL</string>
-    <string name="channel_utilization">Kanalauslastung</string>
+    <string name="channel_utilization">ChUtil</string>
     <string name="channels">Kanäle</string>
     <!-- CHIRPY -->
     <string name="chirpy">Chirpy</string>
