@@ -477,8 +477,14 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                             modifier = Modifier.padding(top = 16.dp),
                             horizontalArrangement = Arrangement.spacedBy(24.dp),
                         ) {
-                            ColorPreview(label = stringResource(Res.string.vanity_chosen), color = Color(0xFF000000.toInt() or selectedColor))
-                            ColorPreview(label = stringResource(Res.string.vanity_result), color = Color(current.result.nodeColor))
+                            ColorPreview(
+                                label = stringResource(Res.string.vanity_chosen),
+                                color = Color(0xFF000000.toInt() or selectedColor),
+                            )
+                            ColorPreview(
+                                label = stringResource(Res.string.vanity_result),
+                                color = Color(current.result.nodeColor),
+                            )
                         }
                         ThemeChipSamples(current.result.nodeColor and 0xFFFFFF)
                         Row(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {

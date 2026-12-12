@@ -211,7 +211,9 @@ fun WifiNetworkPickerDialog(scanner: PhoneWifiScanner, onPick: (PhoneWifiNetwork
                 }
             }
         },
-        dismissButton = { TextButton(onClick = { round++ }, enabled = !loading) { Text(stringResource(Res.string.wifi_pick_again)) } },
+        dismissButton = {
+            TextButton(onClick = { round++ }, enabled = !loading) { Text(stringResource(Res.string.wifi_pick_again)) }
+        },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.close)) } },
     )
 }
@@ -242,7 +244,8 @@ fun WifiPasswordDialog(ssid: String, onConnect: (String) -> Unit, onDismiss: () 
                             Icon(
                                 imageVector =
                                 if (visible) MeshtasticIcons.VisibilityOff else MeshtasticIcons.Visibility,
-                                contentDescription = stringResource(if (visible) Res.string.hide_password else Res.string.show_password),
+                                contentDescription =
+                                stringResource(if (visible) Res.string.hide_password else Res.string.show_password),
                             )
                         }
                     },

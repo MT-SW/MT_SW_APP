@@ -21,18 +21,18 @@ package org.meshtastic.core.ui.util
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import co.touchlab.kermit.Logger
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.file_open_title
-import org.meshtastic.core.resources.file_save_title
 import java.awt.Desktop
 import java.awt.FileDialog
 import java.awt.Frame
 import java.io.File
 import java.net.URI
 import javax.swing.JFileChooser
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.file_open_title
+import org.meshtastic.core.resources.file_save_title
 
 @Composable
 actual fun rememberShareText(): (text: String, subject: String) -> Unit {
@@ -65,7 +65,7 @@ actual fun rememberOpenUrl(): (url: String) -> Unit = { url ->
 /** JVM — Opens a native file dialog to save a file. */
 @Composable
 actual fun rememberSaveFileLauncher(
-    onUriReceived: (CommonUri) -> Unit,
+    onUriReceived: (CommonUri) -> Unit
 ): (defaultFilename: String, mimeType: String) -> Unit {
     val saveTitle = stringResource(Res.string.file_save_title)
     return { defaultFilename, _ ->
@@ -169,5 +169,3 @@ actual fun rememberOpenAppSettings(): () -> Unit = { Logger.w { "App settings no
 
 /** JVM — Desktop does not gate the camera behind a runtime permission. */
 @Composable actual fun rememberCameraPermissionState(): PermissionUiState = grantedPermissionUiState()
-
-/** True when the app (and the system) language is Polish, so the titles of the file dialogs match it. */

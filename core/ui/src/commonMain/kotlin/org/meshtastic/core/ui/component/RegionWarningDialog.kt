@@ -58,9 +58,7 @@ fun RegionWarningDialog(onClose: () -> Unit) {
         onDismiss = { if (secondsRemaining <= 0) onClose() },
         closeCross = false,
     ) {
-        Text(
-            text = stringResource(Res.string.rgw_body),
-        )
+        Text(text = stringResource(Res.string.rgw_body))
         Button(
             onClick = onClose,
             enabled = secondsRemaining <= 0,

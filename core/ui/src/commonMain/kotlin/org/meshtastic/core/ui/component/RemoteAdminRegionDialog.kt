@@ -60,9 +60,7 @@ fun RemoteAdminRegionDialog(onClose: () -> Unit) {
         onDismiss = { if (secondsRemaining <= 0) onClose() },
         closeCross = false,
     ) {
-        Text(
-            text = stringResource(Res.string.rad_body),
-        )
+        Text(text = stringResource(Res.string.rad_body))
         Button(
             onClick = onClose,
             enabled = secondsRemaining <= 0,

@@ -1257,7 +1257,10 @@ internal fun MessageInput(
                     }
                     launchCamera?.let { camera ->
                         IconButton(onClick = camera, enabled = isEnabled) {
-                            Icon(imageVector = MeshtasticIcons.PhotoCamera, contentDescription = stringResource(Res.string.msg_take_photo))
+                            Icon(
+                                imageVector = MeshtasticIcons.PhotoCamera,
+                                contentDescription = stringResource(Res.string.msg_take_photo),
+                            )
                         }
                     }
                 }

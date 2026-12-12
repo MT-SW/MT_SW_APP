@@ -308,7 +308,11 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                         }
                         Text(
                             text =
-                            tr("Z %1\$s węzłów stan aktywności podaje %2\$s.", uiState.totalCount, uiState.presenceActiveCount + uiState.presenceAwayCount),
+                            tr(
+                                "Z %1\$s węzłów stan aktywności podaje %2\$s.",
+                                uiState.totalCount,
+                                uiState.presenceActiveCount + uiState.presenceAwayCount,
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -321,7 +325,11 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                     DistributionBar(counts = uiState.batteryDistribution)
                     Text(
                         text =
-                        tr("Słaba bateria: %1\$s, zasilanie zewnętrzne: %2\$s", uiState.lowBatteryCount, uiState.mainsPoweredCount),
+                        tr(
+                            "Słaba bateria: %1\$s, zasilanie zewnętrzne: %2\$s",
+                            uiState.lowBatteryCount,
+                            uiState.mainsPoweredCount,
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -382,7 +390,8 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                     val days = uiState.messagesPerDay
                     ColumnChart(
                         values = days,
-                        labels = days.indices.map { if (it == days.lastIndex) tr("dziś") else "-${days.lastIndex - it}d" },
+                        labels =
+                        days.indices.map { if (it == days.lastIndex) tr("dziś") else "-${days.lastIndex - it}d" },
                         color = gold,
                     )
                     if (uiState.channelMessageCounts.isNotEmpty()) {
@@ -390,7 +399,11 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                         BarList(
                             bars =
                             uiState.channelMessageCounts.map {
-                                ReportBar(tr("Kanał %1\$s", it.channelIndex), it.weekCount.toFloat(), "${it.weekCount}")
+                                ReportBar(
+                                    tr("Kanał %1\$s", it.channelIndex),
+                                    it.weekCount.toFloat(),
+                                    "${it.weekCount}",
+                                )
                             },
                             color = red,
                         )

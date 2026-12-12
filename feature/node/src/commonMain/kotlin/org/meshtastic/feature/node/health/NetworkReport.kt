@@ -165,7 +165,12 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
         )
         if (nodeRows.isNotEmpty()) {
             val nowSeconds = (nowMillis / MILLIS_PER_SECOND).toInt()
-            add(ReportSection(tr("Lista węzłów (od ostatnio słyszanych)"), lines = nodeRows.map { it.toLine(nowSeconds) }))
+            add(
+                ReportSection(
+                    tr("Lista węzłów (od ostatnio słyszanych)"),
+                    lines = nodeRows.map { it.toLine(nowSeconds) },
+                ),
+            )
         }
         if (mapPoints.isNotEmpty()) {
             add(
@@ -198,7 +203,11 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
         add(
             ReportSection(
                 title = tr("Wiadomości"),
-                lines = listOf(ReportLine(tr("Tydzień"), "$totalMessagesWeek"), ReportLine(tr("Dziś"), "$totalMessagesToday")),
+                lines =
+                listOf(
+                    ReportLine(tr("Tydzień"), "$totalMessagesWeek"),
+                    ReportLine(tr("Dziś"), "$totalMessagesToday"),
+                ),
                 bars =
                 messagesPerDay.mapIndexed { index, count ->
                     val daysAgo = messagesPerDay.size - 1 - index

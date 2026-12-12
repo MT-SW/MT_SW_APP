@@ -57,6 +57,7 @@ import org.meshtastic.proto.PortNum
 /** A node that needs attention; [template] and [args] are turned into the sentence only when it is shown. */
 data class AttentionItem(val nodeName: String, val template: String, val args: List<String> = emptyList()) {
     val reason: String
+        @Suppress("SpreadOperator")
         get() = tr(template, *args.toTypedArray())
 }
 
@@ -413,10 +414,22 @@ class NetworkSummaryViewModel(
 
             val attentionItems = buildList {
                 lowBatteryNodes.forEach {
-                    add(AttentionItem(nameByNum[it.num] ?: "?", "Bateria %1\$s%", listOf(shownBattery(it).toString())))
+                    add(
+                        AttentionItem(
+                            nameByNum[it.num] ?: "?",
+                            "Bateria %1\$s%",
+                            listOf(shownBattery(it).toString()),
+                        ),
+                    )
                 }
                 weakSignalNodes.forEach {
-                    add(AttentionItem(nameByNum[it.num] ?: "?", "Słaby sygnał: %1\$s", listOf(MetricFormatter.snr(it.snr))))
+                    add(
+                        AttentionItem(
+                            nameByNum[it.num] ?: "?",
+                            "Słaby sygnał: %1\$s",
+                            listOf(MetricFormatter.snr(it.snr)),
+                        ),
+                    )
                 }
                 latestPerNode.entries
                     .filter { (it.value?.channelUtilization ?: 0f) > HIGH_CHANNEL_UTIL_THRESHOLD }

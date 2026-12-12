@@ -236,6 +236,7 @@ private fun Float?.ok(): Float? = this?.takeIf { !it.isNaN() && !it.isInfinite()
 private fun fmt(value: Float, decimals: Int = 1): String =
     org.meshtastic.core.common.util.NumberFormatter.format(value, decimals)
 
+@Suppress("LongMethod")
 private fun weatherChips(node: Node, tempF: Boolean, imperial: Boolean): List<ExtraChip> = buildList {
     val env = node.environmentMetrics
     val aq = node.airQualityMetrics
@@ -255,7 +256,13 @@ private fun weatherChips(node: Node, tempF: Boolean, imperial: Boolean): List<Ex
         }
     env.wind_speed.ok()?.let { speed ->
         val dir = env.wind_direction?.let { " $it°" } ?: ""
-        add(ExtraChip({ MeshtasticIcons.WindDirection }, Res.string.nx_chip_wind, MetricFormatter.windSpeed(speed, imperial) + dir))
+        add(
+            ExtraChip(
+                { MeshtasticIcons.WindDirection },
+                Res.string.nx_chip_wind,
+                MetricFormatter.windSpeed(speed, imperial) + dir,
+            ),
+        )
     }
     env.wind_gust
         .ok()
@@ -276,11 +283,23 @@ private fun weatherChips(node: Node, tempF: Boolean, imperial: Boolean): List<Ex
     }
     env.lux.ok()?.let { add(ExtraChip({ MeshtasticIcons.LightMode }, Res.string.nx_chip_light, "${fmt(it, 0)} lx")) }
     env.uv_lux.ok()?.let { add(ExtraChip({ MeshtasticIcons.LightMode }, Res.string.nx_chip_uv, fmt(it, 1))) }
-    env.radiation.ok()?.let { add(ExtraChip({ MeshtasticIcons.DetectionSensor }, Res.string.nx_chip_radiation, "${fmt(it, 1)} µR/h")) }
-    env.distance.ok()?.let { add(ExtraChip({ MeshtasticIcons.Distance }, Res.string.nx_chip_distance, "${fmt(it, 0)} mm")) }
-    env.weight.ok()?.let { add(ExtraChip({ MeshtasticIcons.Weight }, Res.string.nx_chip_weight, MetricFormatter.weight(it, imperial))) }
+    env.radiation.ok()?.let {
+        add(ExtraChip({ MeshtasticIcons.DetectionSensor }, Res.string.nx_chip_radiation, "${fmt(it, 1)} µR/h"))
+    }
+    env.distance.ok()?.let {
+        add(ExtraChip({ MeshtasticIcons.Distance }, Res.string.nx_chip_distance, "${fmt(it, 0)} mm"))
+    }
+    env.weight.ok()?.let {
+        add(ExtraChip({ MeshtasticIcons.Weight }, Res.string.nx_chip_weight, MetricFormatter.weight(it, imperial)))
+    }
     env.soil_temperature.ok()?.let {
-        add(ExtraChip({ MeshtasticIcons.SoilTemperature }, Res.string.nx_chip_soil, MetricFormatter.temperature(it, tempF)))
+        add(
+            ExtraChip(
+                { MeshtasticIcons.SoilTemperature },
+                Res.string.nx_chip_soil,
+                MetricFormatter.temperature(it, tempF),
+            ),
+        )
     }
     env.soil_moisture
         ?.takeIf { it in 0..100 }
@@ -308,7 +327,13 @@ private fun powerChips(node: Node, lna: LnaCorrection): List<ExtraChip> = buildL
         }
     // The current is shown with the sign switch of its node (sensor wired backwards), like everywhere else in the app.
     env.current.ok()?.let {
-        add(ExtraChip({ MeshtasticIcons.ElectricPower }, Res.string.nx_chip_current, MetricFormatter.current(lna.current(node.num, it))))
+        add(
+            ExtraChip(
+                { MeshtasticIcons.ElectricPower },
+                Res.string.nx_chip_current,
+                MetricFormatter.current(lna.current(node.num, it)),
+            ),
+        )
     }
     listOf(
         Triple(1, power.ch1_voltage.ok(), power.ch1_current.ok()),
@@ -333,7 +358,13 @@ private fun etherChips(node: Node, noiseFloor: Int?, showUtilization: Boolean): 
     if (showUtilization) {
         val dm = node.deviceMetrics
         dm.channel_utilization.ok()?.let {
-            add(ExtraChip({ MeshtasticIcons.ChannelUtilization }, Res.string.nx_chip_chutil, MetricFormatter.percent(it)))
+            add(
+                ExtraChip(
+                    { MeshtasticIcons.ChannelUtilization },
+                    Res.string.nx_chip_chutil,
+                    MetricFormatter.percent(it),
+                ),
+            )
         }
         dm.air_util_tx.ok()?.let {
             add(ExtraChip({ MeshtasticIcons.AirUtilization }, Res.string.nx_chip_airutil, MetricFormatter.percent(it)))

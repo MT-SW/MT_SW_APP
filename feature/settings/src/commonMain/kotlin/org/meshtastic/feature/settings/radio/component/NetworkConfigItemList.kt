@@ -291,7 +291,10 @@ fun NetworkConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, onO
                             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).height(mediumHeight),
                             enabled = state.connected,
                         ) {
-                            Text(text = stringResource(Res.string.wifi_pick_from_list), style = ButtonDefaults.textStyleFor(mediumHeight))
+                            Text(
+                                text = stringResource(Res.string.wifi_pick_from_list),
+                                style = ButtonDefaults.textStyleFor(mediumHeight),
+                            )
                         }
                         if (showWifiPicker) {
                             WifiNetworkPickerDialog(

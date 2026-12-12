@@ -1070,7 +1070,11 @@ private fun FullScreenImageViewer(imageUrl: String, onDismiss: () -> Unit) {
             )
             SaveImageButton(imageUrl = imageUrl, modifier = Modifier.align(Alignment.TopStart).padding(16.dp))
             IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(16.dp)) {
-                Icon(imageVector = MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close), tint = Color.White)
+                Icon(
+                    imageVector = MeshtasticIcons.Close,
+                    contentDescription = stringResource(Res.string.close),
+                    tint = Color.White,
+                )
             }
         }
     }
@@ -1103,7 +1107,11 @@ private fun SaveImageButton(imageUrl: String, modifier: Modifier = Modifier) {
         if (isSaving) {
             ProgressSpinner(size = 20.dp, color = Color.White)
         } else {
-            Icon(imageVector = MeshtasticIcons.Save, contentDescription = stringResource(Res.string.msg_save_photo), tint = Color.White)
+            Icon(
+                imageVector = MeshtasticIcons.Save,
+                contentDescription = stringResource(Res.string.msg_save_photo),
+                tint = Color.White,
+            )
         }
     }
 }

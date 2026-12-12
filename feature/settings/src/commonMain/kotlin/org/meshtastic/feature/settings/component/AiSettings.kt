@@ -226,11 +226,11 @@ internal fun AiSettings() {
     SwitchPreference(
         title = stringResource(Res.string.ai_assistant_title),
         summary =
-        if (assistantPossible) {
-            stringResource(Res.string.ai_assistant_summary)
-        } else {
-            stringResource(Res.string.ai_assistant_unavailable)
-        },
+            if (assistantPossible) {
+                stringResource(Res.string.ai_assistant_summary)
+            } else {
+                stringResource(Res.string.ai_assistant_unavailable)
+            },
         checked = assistantOn && assistantPossible,
         enabled = assistantPossible,
         onCheckedChange = { uiPrefs.setAssistantEnabled(it) },
@@ -283,7 +283,7 @@ internal fun AiSettings() {
                     onClick = {
                         askInternet = false
                         uiPrefs.setAssistantInternetEnabled(true)
-                    },
+                    }
                 ) {
                     Text(stringResource(Res.string.ai_internet_enable))
                 }
@@ -301,18 +301,18 @@ internal fun AiSettings() {
     // Title on top, grey description below (the shared row component puts them side by side, which squeezed the title).
     Column(
         modifier =
-        Modifier.fillMaxWidth()
-            .clickable(enabled = loaded.isNotEmpty()) { appScope.launch { store.unloadModels() } }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth()
+                .clickable(enabled = loaded.isNotEmpty()) { appScope.launch { store.unloadModels() } }
+                .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         Text(text = stringResource(Res.string.ai_unload_title), style = MaterialTheme.typography.bodyLarge)
         Text(
             text =
-            if (loaded.isEmpty()) {
-                stringResource(Res.string.ai_unload_none)
-            } else {
-                stringResource(Res.string.ai_unload_loaded, loadedNames)
-            },
+                if (loaded.isEmpty()) {
+                    stringResource(Res.string.ai_unload_none)
+                } else {
+                    stringResource(Res.string.ai_unload_loaded, loadedNames)
+                },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -330,19 +330,19 @@ internal fun AiSettings() {
         )
         Column(
             modifier =
-            Modifier.fillMaxWidth()
-                .clickable {
-                    appScope.launch { store.clearFailedAttempts() }
-                    clearedNotice = true
-                }
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier.fillMaxWidth()
+                    .clickable {
+                        appScope.launch { store.clearFailedAttempts() }
+                        clearedNotice = true
+                    }
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
             Text(text = stringResource(Res.string.ai_clear_attempts_title), style = MaterialTheme.typography.bodyLarge)
             Text(
                 text =
-                stringResource(
-                    if (clearedNotice) Res.string.ai_clear_attempts_done else Res.string.ai_clear_attempts_summary,
-                ),
+                    stringResource(
+                        if (clearedNotice) Res.string.ai_clear_attempts_done else Res.string.ai_clear_attempts_summary
+                    ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -499,7 +499,7 @@ internal fun AiSettings() {
 private fun ChooseModelHint(downloading: Boolean, onClick: () -> Unit) {
     Text(
         text =
-        stringResource(if (downloading) Res.string.ai_model_choose_downloading else Res.string.ai_model_choose_red),
+            stringResource(if (downloading) Res.string.ai_model_choose_downloading else Res.string.ai_model_choose_red),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.error,
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 2.dp),
@@ -517,28 +517,41 @@ private fun SectionLabel(text: String) {
 }
 
 /** Descriptions of the models in every language of the app, found by the Polish text of the model. */
+@Suppress("MaxLineLength", "ktlint:standard:max-line-length")
 private val aiDescriptions: Map<String, StringResource> =
     mapOf(
-        "Mały model Google (wersja QAT od Google): tłumaczy, odpowiada i rozumie mowę. Szybki, nawet na samym procesorze." to Res.string.ai_desc_01,
+        "Mały model Google (wersja QAT od Google): tłumaczy, odpowiada i rozumie mowę. Szybki, nawet na samym procesorze." to
+            Res.string.ai_desc_01,
         "Dobry początek: lepsze odpowiedzi niż E2B, rozumie mowę. Na komputery od 8 GB RAM." to Res.string.ai_desc_02,
-        "Mocniejszy model Google. Zmieści się częściowo na karcie graficznej, resztę weźmie procesor." to Res.string.ai_desc_03,
-        "Bardzo duży model, ale w trakcie pracy używa tylko części (4 mld parametrów), więc jest szybszy niż wielkość sugeruje. Wymaga dużo RAM." to Res.string.ai_desc_04,
-        "Najmniejszy i najszybszy model: do bardzo prostych pytań i najsłabszych telefonów. Odpowiada krótko, polski prosty." to Res.string.ai_desc_05,
+        "Mocniejszy model Google. Zmieści się częściowo na karcie graficznej, resztę weźmie procesor." to
+            Res.string.ai_desc_03,
+        "Bardzo duży model, ale w trakcie pracy używa tylko części (4 mld parametrów), więc jest szybszy niż wielkość sugeruje. Wymaga dużo RAM." to
+            Res.string.ai_desc_04,
+        "Najmniejszy i najszybszy model: do bardzo prostych pytań i najsłabszych telefonów. Odpowiada krótko, polski prosty." to
+            Res.string.ai_desc_05,
         "Bardzo mały model do prostych zadań i do słabszych komputerów." to Res.string.ai_desc_06,
-        "Mały model dobrze radzący sobie z narzędziami i rozumowaniem; polski słabszy niż w modelach Google i Bielik." to Res.string.ai_desc_07,
+        "Mały model dobrze radzący sobie z narzędziami i rozumowaniem; polski słabszy niż w modelach Google i Bielik." to
+            Res.string.ai_desc_07,
         "Średni model z dobrym korzystaniem z narzędzi aplikacji." to Res.string.ai_desc_08,
-        "Bardzo duży model, który w trakcie pracy używa tylko części (3 mld parametrów). Tylko dla komputerów z dużą ilością RAM." to Res.string.ai_desc_09,
+        "Bardzo duży model, który w trakcie pracy używa tylko części (3 mld parametrów). Tylko dla komputerów z dużą ilością RAM." to
+            Res.string.ai_desc_09,
         "Największy i najnowszy Qwen w tej liście. Wymaga dużo pamięci (około 20 GB)." to Res.string.ai_desc_10,
-        "Najmniejszy polski model od SpeakLeash: lekki, dobrze radzi sobie z polskim w prostych rozmowach." to Res.string.ai_desc_11,
+        "Najmniejszy polski model od SpeakLeash: lekki, dobrze radzi sobie z polskim w prostych rozmowach." to
+            Res.string.ai_desc_11,
         "Polski model od SpeakLeash, mały; bardzo dobra polszczyzna." to Res.string.ai_desc_12,
-        "Polski model od SpeakLeash, odchudzona wersja 11B: dobra polszczyzna, mniejsze wymagania." to Res.string.ai_desc_13,
+        "Polski model od SpeakLeash, odchudzona wersja 11B: dobra polszczyzna, mniejsze wymagania." to
+            Res.string.ai_desc_13,
         "Polski model od SpeakLeash, najlepsza polszczyzna w tej liście." to Res.string.ai_desc_14,
-        "Polski model (polskie ministerstwo cyfryzacji i uczelnie): dobry język urzędowy i ogólny. Plik pochodzi od osoby trzeciej (mradermacher)." to Res.string.ai_desc_15,
-        "Otwarty model od OpenAI. Ciekawostka do własnych testów: zajmuje dużo pamięci i długo myśli przed odpowiedzią." to Res.string.ai_desc_16,
+        "Polski model (polskie ministerstwo cyfryzacji i uczelnie): dobry język urzędowy i ogólny. Plik pochodzi od osoby trzeciej (mradermacher)." to
+            Res.string.ai_desc_15,
+        "Otwarty model od OpenAI. Ciekawostka do własnych testów: zajmuje dużo pamięci i długo myśli przed odpowiedzią." to
+            Res.string.ai_desc_16,
         "Model od IBM. Ciekawostka do własnych testów: słabszy po polsku niż Gemma." to Res.string.ai_desc_17,
-        "Mały model od Microsoftu. Ciekawostka do własnych testów: szybki, ale słaby po polsku." to Res.string.ai_desc_18,
+        "Mały model od Microsoftu. Ciekawostka do własnych testów: szybki, ale słaby po polsku." to
+            Res.string.ai_desc_18,
         "Duży model od Mistral AI. Ciekawostka do własnych testów: wymaga dużo pamięci." to Res.string.ai_desc_19,
-        "Model od Allen AI, który w trakcie pracy używa tylko części siebie (1 mld z 7 mld parametrów). Ciekawostka do własnych testów: sprawdzony na NPU Snapdragona, słaby po polsku." to Res.string.ai_desc_20,
+        "Model od Allen AI, który w trakcie pracy używa tylko części siebie (1 mld z 7 mld parametrów). Ciekawostka do własnych testów: sprawdzony na NPU Snapdragona, słaby po polsku." to
+            Res.string.ai_desc_20,
     )
 
 @Composable
@@ -570,18 +583,18 @@ private fun ModelRow(
                 Text(text = model.name, style = MaterialTheme.typography.bodyLarge)
                 Text(
                     text =
-                    stringResource(
-                        if (role in model.recommendedFor) {
-                            Res.string.ai_model_recommended
-                        } else {
-                            Res.string.ai_model_alternative
-                        },
-                    ) +
-                        if (model.hearing && role == AiRole.DICTATION) {
-                            " · " + stringResource(Res.string.ai_model_hearing)
-                        } else {
-                            ""
-                        },
+                        stringResource(
+                            if (role in model.recommendedFor) {
+                                Res.string.ai_model_recommended
+                            } else {
+                                Res.string.ai_model_alternative
+                            }
+                        ) +
+                            if (model.hearing && role == AiRole.DICTATION) {
+                                " · " + stringResource(Res.string.ai_model_hearing)
+                            } else {
+                                ""
+                            },
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )

@@ -395,7 +395,11 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
                     add { HopsInfo(hops = thatNode.hopsAway, contentColor = contentColor) }
                     relayNodeName?.let { name ->
                         add {
-                            Text(text = stringResource(Res.string.relayed_by, name), style = MaterialTheme.typography.labelSmall, color = contentColor)
+                            Text(
+                                text = stringResource(Res.string.relayed_by, name),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = contentColor,
+                            )
                         }
                     }
                 } else if (thatNode.hopsAway == 0 && !thatNode.viaMqtt) {

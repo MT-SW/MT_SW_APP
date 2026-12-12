@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -67,7 +67,7 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
     val lastLanguage by uiViewModel.translationNoticeLanguage.collectAsStateWithLifecycle()
     if (!needsTranslationNotice(language)) {
         // A language without the notice is remembered too, so coming back to a machine translated one shows it again.
-        LaunchedEffect(language, lastLanguage) {
+        SideEffect {
             if (lastLanguage != null && lastLanguage != language) uiViewModel.onTranslationNoticeLanguage(language)
         }
         return false

@@ -504,7 +504,13 @@ private fun CompactFooterRow(
                     )
                 }
                 relayNodeName?.let { name ->
-                    add { Text(text = stringResource(Res.string.relayed_by, name), style = MaterialTheme.typography.labelSmall, color = tertiaryColor) }
+                    add {
+                        Text(
+                            text = stringResource(Res.string.relayed_by, name),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = tertiaryColor,
+                        )
+                    }
                 }
             }
             addAll(etherItems)

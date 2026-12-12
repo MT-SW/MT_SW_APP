@@ -468,7 +468,11 @@ private fun NodeExtraSettings(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp),
     )
-    val modes = listOf(NodeExtraMode.PAGED to stringResource(Res.string.nx_set_paged), NodeExtraMode.ALL to stringResource(Res.string.nx_set_all))
+    val modes =
+        listOf(
+            NodeExtraMode.PAGED to stringResource(Res.string.nx_set_paged),
+            NodeExtraMode.ALL to stringResource(Res.string.nx_set_all),
+        )
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         modes.forEachIndexed { index, (option, label) ->
             SegmentedButton(
