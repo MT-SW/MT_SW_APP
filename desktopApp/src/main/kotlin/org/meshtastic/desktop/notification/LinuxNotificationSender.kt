@@ -170,7 +170,7 @@ class LinuxNotificationSender(
             val shown = libnotify.notify_notification_show(ptr, errorRef)
             if (!shown) {
                 val errMsg = errorRef.value?.let { GErrorStruct(it).errorMessage } ?: "unknown"
-                Logger.w { "notify_notification_show failed for '${notification.title}': $errMsg" }
+                Logger.w { "notify_notification_show failed for category=${notification.category}: $errMsg" }
             }
             shown
         } finally {

@@ -84,13 +84,13 @@ class DesktopNotificationManager(
                 } catch (e: Exception) {
                     // Native senders shell out to OS tools / JNA; guard against any unexpected throw so fire-and-forget
                     // callers still get the tray fallback instead of silently swallowing the failure.
-                    Logger.e(e) { "Native notification send threw: ${notification.title}" }
+                    Logger.e(e) { "Native notification send threw: category=${notification.category}" }
                     false
                 }
             if (success) {
                 true
             } else {
-                Logger.w { "Native notification failed, falling back to tray: ${notification.title}" }
+                Logger.w { "Native notification failed, falling back to tray: category=${notification.category}" }
                 emitFallback(notification)
             }
         }
