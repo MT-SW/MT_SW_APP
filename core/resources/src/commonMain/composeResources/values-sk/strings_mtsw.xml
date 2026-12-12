@@ -5690,4 +5690,7 @@
     <string name="xr_terrain_zoom">Priblíženie</string>
     <string name="zoom_in">Priblížiť</string>
     <string name="zoom_out">Oddialiť</string>
+    <string name="background_refresh_info">iPhone alebo iPad aplikáciu nakrátko prebudí, aby sa mohla znova pripojiť k zariadeniu, prijať údaje a obnoviť widget. Čas určuje systém: môže to byť po niekoľkých desiatkach minút aj raz za pár hodín, nejde teda o trvalé spojenie (na to slúži „Bežať na pozadí“). Nefunguje, ak aplikáciu zatvoríte v prepínači aplikácií, ak je v nastaveniach systému vypnuté obnovovanie na pozadí alebo je zapnutý režim nízkej spotreby.</string>
+    <string name="background_refresh_summary">Systém aplikáciu občas na chvíľu prebudí. Bez polohy.</string>
+    <string name="background_refresh_title">Obnovovanie na pozadí</string>
 </resources>

@@ -1,5 +1,6 @@
 # 6 | Verzia v6 (2.8.6)
 ## new | Nové funkcie
+- **Obnovovanie na pozadí (iPhone a iPad).** Funkcie MT_SW: systém aplikáciu občas na chvíľu prebudí, bez povolenia polohy. Predvolene zapnuté; čas určuje systém.
 - **Podpora možností ESP32 cez USB.** Pri ESP32 pribudli: kompresia pri nahrávaní (predvolene zapnutá), zrýchlenie až na 921600, pripravené adresy pre ďalšie súbory a čistenie pamäte s potvrdením. Veľkosť pamäte sa číta z čipu. Neoverené na zariadení.
 - **Aktualizácia ESP32 cez USB (Android a počítač).** Bežne sa nahráva iba aplikácia. Súbory factory a full sa nahrávajú po vymazaní celej inštalácie; v pokročilom režime možno zadať adresu, viac súborov, vymazanie pamäte a rýchlejšie nahrávanie. Ak rýchle nahrávanie zlyhá, vráti sa k bežnej rýchlosti; ak sa zariadenie nedostane do režimu nahrávania, aplikácia zobrazí pokyny na tlačidlá BOOT a RESET.
 - **Nástroje ESP32 (Android a počítač).** Automatická záloha nastavení pred nahratím (možno vypnúť), kontrola, či súbor vojde do oddielu, záloha celej pamäte do súboru, informácie o čipe a monitor portu. Neoverené na zariadení.

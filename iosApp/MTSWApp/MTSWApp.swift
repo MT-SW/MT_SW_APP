@@ -15,6 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import BackgroundTasks
 import SwiftUI
 import MTSWShared
 import WidgetKit
@@ -46,13 +47,47 @@ struct MTSWApp: App {
                     }
                 }
                 .onChange(of: scenePhase) { _, phase in
+                    if phase == .background {
+                        scheduleBackgroundRefresh()
+                    }
                     if phase == .active {
                         saveWidgetSizes()
                         openPendingLink()
                     }
                 }
         }
+        // System sam wybiera chwilę i daje krótki czas; usługa radia ruszyła już w init().
+        .backgroundTask(.appRefresh(backgroundRefreshId)) {
+            await runBackgroundRefresh()
+        }
     }
+}
+
+private let backgroundRefreshId = "pl.sw.mt.refresh"
+
+/// Prosi system o następne obudzenie (najwcześniej za 15 minut) albo odwołuje prośbę, gdy przełącznik jest wyłączony.
+private func scheduleBackgroundRefresh() {
+    guard UserDefaults.standard.object(forKey: "mtsw.background.refresh") as? Bool ?? true else {
+        BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: backgroundRefreshId)
+        return
+    }
+    let request = BGAppRefreshTaskRequest(identifier: backgroundRefreshId)
+    request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
+    do {
+        try BGTaskScheduler.shared.submit(request)
+        MainViewControllerKt.logIosBackgroundRefresh(message: "next wake asked for, not earlier than in 15 min")
+    } catch {
+        MainViewControllerKt.logIosBackgroundRefresh(message: "request refused: \(error.localizedDescription)")
+    }
+}
+
+private func runBackgroundRefresh() async {
+    scheduleBackgroundRefresh()
+    MainViewControllerKt.logIosBackgroundRefresh(message: "woken by the system")
+    // Czas na ponowne połączenie i odebranie danych; system może przerwać wcześniej.
+    try? await Task.sleep(for: .seconds(25))
+    MainViewControllerKt.logIosBackgroundRefresh(message: Task.isCancelled ? "cut short by the system" : "finished")
+    WidgetCenter.shared.reloadAllTimelines()
 }
 
 /// Ostatnie dotknięcie widżetu SOS: alarm wysyła się tylko wtedy, gdy widżet przed chwilą zapisał „uzbrojenie” (przedostatnie

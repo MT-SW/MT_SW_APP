@@ -32,6 +32,11 @@ interface AppBackgroundControl {
 
     /** Turns the background work on or off; on the first turn-on the system asks for the "Always" permission. */
     fun setEnabled(on: Boolean)
+
+    /** True when the app asks the system to wake it now and then (on by default; needs no permission). */
+    val refreshEnabled: StateFlow<Boolean>
+
+    fun setRefreshEnabled(on: Boolean)
 }
 
 /** Holder of the platform's [AppBackgroundControl]; null until the platform code installs it. */

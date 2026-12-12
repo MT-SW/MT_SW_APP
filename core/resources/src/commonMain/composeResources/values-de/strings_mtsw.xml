@@ -4450,4 +4450,7 @@
     <string name="gas_index_very_high">Sehr hoch</string>
     <string name="label_print_length_round">%1$d mm rund</string>
     <string name="label_print_stock_hint_b1">Für 50 mm breite Stanzetiketten auf einem Niimbot B1.</string>
+    <string name="background_refresh_info">iPhone oder iPad wecken die App kurz auf, damit sie sich wieder mit dem Gerät verbinden, Daten empfangen und das Widget aktualisieren kann. Den Zeitpunkt bestimmt das System: alle paar Minuten oder nur alle paar Stunden, es ist also keine dauerhafte Verbindung (dafür gibt es „Im Hintergrund weiterlaufen“). Es funktioniert nicht, wenn du die App im App-Umschalter weggewischt hast, wenn „Hintergrundaktualisierung“ in den Systemeinstellungen aus ist oder der Stromsparmodus an ist.</string>
+    <string name="background_refresh_summary">Das System weckt die App ab und zu kurz auf. Ohne Standort.</string>
+    <string name="background_refresh_title">Hintergrundaktualisierung</string>
 </resources>

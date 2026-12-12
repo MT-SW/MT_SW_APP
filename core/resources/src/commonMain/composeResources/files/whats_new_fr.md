@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Nouvelles fonctionnalités
+- **Actualisation en arrière-plan (iPhone et iPad).** Fonctions MT_SW : le système réveille brièvement l'application de temps en temps, sans autorisation de localisation. Activée par défaut ; le système choisit le moment.
 - **Plus d'options ESP32 par USB.** Sous la roue dentée ESP32 sont apparus : compression lors du téléversement (activée par défaut), vitesse jusqu'à 921600, adresses prêtes pour les fichiers supplémentaires et effacement de la mémoire avec confirmation. La taille de la mémoire est lue depuis la puce. Non vérifié sur l'appareil.
 - **Mise à jour ESP32 par USB (Android et ordinateur).** Un fichier ordinaire ne téléverse que l'application. Les fichiers factory et full après activation de l'installation complète ; en mode avancé, une adresse propre, plusieurs fichiers, effacement de la mémoire et téléversement plus rapide. Un téléversement rapide raté revient à la vitesse normale, et lorsque l'appareil n'entre pas en mode de téléversement, l'application indique les boutons BOOT et RESET.
 - **Outils ESP32 (Android et ordinateur).** Copie automatique des réglages avant le téléversement (désactivable), contrôle que le fichier tient dans la partition, copie de toute la mémoire dans un fichier, informations sur la puce et moniteur de port. Non vérifié sur l'appareil.

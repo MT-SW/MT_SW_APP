@@ -5266,4 +5266,7 @@
     <string name="remote_shell_show_keyboard">Pokaż klawiaturę</string>
     <string name="request_neighbor_info">Poproś o listę sąsiadów</string>
     <string name="request_traceroute">Poproś o trasę (traceroute)</string>
+    <string name="background_refresh_info">iPhone lub iPad budzi aplikację na krótko, żeby mogła połączyć się ponownie z urządzeniem, odebrać dane i odświeżyć widżet. O porze decyduje system: może to być co kilkanaście minut albo raz na kilka godzin, więc to nie jest stałe połączenie (do tego służy „Działaj w tle”). Nie działa po zamknięciu aplikacji gestem w przełączniku aplikacji ani gdy w ustawieniach systemu wyłączone jest „Odświeżanie w tle” lub włączony jest tryb niskiego zużycia energii.</string>
+    <string name="background_refresh_summary">System co jakiś czas budzi aplikację na chwilę. Bez lokalizacji.</string>
+    <string name="background_refresh_title">Odświeżanie w tle</string>
 </resources>

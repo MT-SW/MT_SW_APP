@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | New features
+- **Background refresh (iPhone and iPad).** MT_SW features → Work in the background: the system wakes the app now and then for a short while, without the location permission. On by default; the system chooses when.
 - **More ESP32 USB options.** Behind the ESP32 gear: compressed upload (on by default), speed up to 921600, ready addresses for extra files and memory erase with confirmation. The flash size is read from the chip. Not tried on a device.
 - **ESP32 update over USB (Android and desktop).** A plain file writes only the application. Factory and full files need full install; advanced mode adds your own address, several files, flash erase and faster writing. A failed faster speed falls back to the normal one, and when the device does not enter flashing mode the app suggests the BOOT and RESET buttons.
 - **ESP32 tools (Android and desktop).** Automatic settings backup before flashing (can be turned off), check that the file fits the partition, full memory backup to a file, chip information and a serial monitor. Not tried on a device.

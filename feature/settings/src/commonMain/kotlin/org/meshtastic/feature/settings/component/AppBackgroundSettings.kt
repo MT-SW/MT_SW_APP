@@ -18,12 +18,15 @@
 
 package org.meshtastic.feature.settings.component
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
@@ -32,7 +35,13 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.background_keepalive_permission
 import org.meshtastic.core.resources.background_keepalive_summary
 import org.meshtastic.core.resources.background_keepalive_title
+import org.meshtastic.core.resources.background_refresh_info
+import org.meshtastic.core.resources.background_refresh_summary
+import org.meshtastic.core.resources.background_refresh_title
+import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.Refresh
 
 /**
  * The fork's "keep running in the background" switch for iPhone and iPad: off by default. Shown only where the platform
@@ -60,4 +69,20 @@ fun AppBackgroundSettings() {
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
         )
     }
+
+    val refresh by control.refreshEnabled.collectAsStateWithLifecycle()
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        SwitchPreference(
+            modifier = Modifier.weight(1f),
+            title = stringResource(Res.string.background_refresh_title),
+            summary = stringResource(Res.string.background_refresh_summary),
+            checked = refresh,
+            enabled = true,
+            onCheckedChange = { control.setRefreshEnabled(it) },
+            icon = MeshtasticIcons.Refresh,
+        )
+        InfoButton(Res.string.background_refresh_title, Res.string.background_refresh_info, tint = Color(INFO_YELLOW))
+    }
 }
+
+private const val INFO_YELLOW = 0xFFF5C839

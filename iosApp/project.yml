@@ -111,6 +111,9 @@ targets:
           - bluetooth-peripheral
           - location
           - audio
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - pl.sw.mt.refresh
         NSBluetoothAlwaysUsageDescription: "MT_SW łączy się przez Bluetooth z radiem LoRa (mesh)."
         NSMicrophoneUsageDescription: "MT_SW używa mikrofonu do dyktowania wiadomości."
         NSLocationAlwaysAndWhenInUseUsageDescription: "MT_SW pokazuje Twoją pozycję na mapie i w kompasie, może ją wysłać do sieci mesh, a po włączeniu „Praca w tle” utrzymuje połączenie z radiem i zbieranie danych, gdy aplikacja nie jest na wierzchu."

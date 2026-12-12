@@ -40,6 +40,9 @@ import platform.darwin.NSObject
  */
 internal object IosBackgroundKeepAlive : AppBackgroundControl {
     private const val KEY = "mtsw.background.keepalive"
+
+    // Also read by MTSWApp.swift, which asks the system for the wake-ups.
+    private const val REFRESH_KEY = "mtsw.background.refresh"
     private const val DISTANCE_FILTER_M = 3000.0
 
     private val defaults = NSUserDefaults.standardUserDefaults
@@ -63,6 +66,16 @@ internal object IosBackgroundKeepAlive : AppBackgroundControl {
 
     override val enabled: StateFlow<Boolean> = enabledState
     override val permissionGranted: StateFlow<Boolean> = permissionState
+
+    private val refreshState =
+        MutableStateFlow(defaults.objectForKey(REFRESH_KEY) == null || defaults.boolForKey(REFRESH_KEY))
+    override val refreshEnabled: StateFlow<Boolean> = refreshState
+
+    override fun setRefreshEnabled(on: Boolean) {
+        defaults.setBool(on, REFRESH_KEY)
+        refreshState.value = on
+        Logger.i { "iOS background refresh: switched ${if (on) "on" else "off"}" }
+    }
 
     /** Called once at start; brings the saved choice back (also after iOS started the app only in the background). */
     fun restore() {

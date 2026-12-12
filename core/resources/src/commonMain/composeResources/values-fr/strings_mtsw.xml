@@ -4564,4 +4564,7 @@
     <string name="gas_index_very_high">Très élevé</string>
     <string name="label_print_length_round">%1$d mm ronde</string>
     <string name="label_print_stock_hint_b1">Pour les étiquettes découpées de 50 mm de large sur une Niimbot B1.</string>
+    <string name="background_refresh_info">L'iPhone ou l'iPad réveille brièvement l'application pour qu'elle puisse se reconnecter à l'appareil, recevoir des données et actualiser le widget. Le système choisit le moment : cela peut être toutes les quelques minutes ou une fois en plusieurs heures, ce n'est donc pas une connexion permanente (pour cela, il y a « Continuer de fonctionner en arrière-plan »). Cela ne fonctionne pas si vous fermez l'application dans le sélecteur d'apps, si « Actualiser en arrière-plan » est désactivé dans les réglages du système ou si le mode économie d'énergie est activé.</string>
+    <string name="background_refresh_summary">Le système réveille l'application de temps en temps, brièvement. Sans localisation.</string>
+    <string name="background_refresh_title">Actualisation en arrière-plan</string>
 </resources>

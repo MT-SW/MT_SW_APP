@@ -4207,4 +4207,7 @@
     <string name="gas_index_very_high">Velmi vysoký</string>
     <string name="label_print_length_round">%1$d mm kulatý</string>
     <string name="label_print_stock_hint_b1">Pro vyřezávané štítky o šířce 50 mm na tiskárně Niimbot B1.</string>
+    <string name="background_refresh_info">iPhone nebo iPad aplikaci na krátkou dobu probudí, aby se mohla znovu připojit k zařízení, přijmout data a obnovit widget. Čas určuje systém: může to být po několika desítkách minut i jednou za pár hodin, nejde tedy o trvalé spojení (k tomu slouží „Zůstat aktivní na pozadí“). Nefunguje, pokud aplikaci zavřete v přepínači aplikací, pokud je v nastavení systému vypnutá „Aktualizace na pozadí“ nebo je zapnutý režim nízké spotřeby.</string>
+    <string name="background_refresh_summary">Systém aplikaci občas na chvíli probudí. Bez polohy.</string>
+    <string name="background_refresh_title">Aktualizace na pozadí</string>
 </resources>

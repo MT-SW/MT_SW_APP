@@ -4439,4 +4439,7 @@
     <string name="xr_terrain_zoom">ズーム</string>
     <string name="zoom_in">拡大</string>
     <string name="zoom_out">縮小</string>
+    <string name="background_refresh_info">iPhoneやiPadがアプリを短時間起こし、デバイスへの再接続、データの受信、ウィジェットの更新を行います。タイミングはシステムが決めるため、十数分ごとのこともあれば数時間に一度のこともあり、常時接続ではありません(常時接続には「バックグラウンドで動作を続ける」を使います)。アプリスイッチャーでアプリを終了した場合、システム設定で「Appのバックグラウンド更新」がオフの場合、低電力モードの場合は動作しません。</string>
+    <string name="background_refresh_summary">システムがときどき短時間だけアプリを起こします。位置情報は不要です。</string>
+    <string name="background_refresh_title">バックグラウンド更新</string>
 </resources>

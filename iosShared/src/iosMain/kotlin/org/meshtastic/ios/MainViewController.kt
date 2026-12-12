@@ -116,6 +116,11 @@ private val sharedUiViewModel: UIViewModel by lazy {
     graph.viewModelProviders.getValue(UIViewModel::class).invoke() as UIViewModel
 }
 
+/** A line about the background refresh, written from Swift into the app log. */
+fun logIosBackgroundRefresh(message: String) {
+    Logger.i { "iOS background refresh: $message" }
+}
+
 /**
  * Called from the iPhone app at every launch, also when the system starts it in the background (a saved Bluetooth
  * device came back) and no screen is ever drawn: the radio service must run then too. Starting it again later does

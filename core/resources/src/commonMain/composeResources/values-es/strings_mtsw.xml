@@ -5227,4 +5227,7 @@
     <string name="gas_index_very_high">Muy alto</string>
     <string name="label_print_length_round">%1$d mm redonda</string>
     <string name="label_print_stock_hint_b1">Para etiquetas troqueladas de 50 mm de ancho en una Niimbot B1.</string>
+    <string name="background_refresh_info">El iPhone o iPad despierta la app un momento para que pueda volver a conectarse al dispositivo, recibir datos y actualizar el widget. El sistema decide cuándo: puede ser cada pocos minutos o una vez cada varias horas, así que no es una conexión permanente (para eso está «Seguir funcionando en segundo plano»). No funciona si cierras la app en el selector de apps, si «Actualización en segundo plano» está desactivada en los ajustes del sistema o si está activado el modo de bajo consumo.</string>
+    <string name="background_refresh_summary">El sistema despierta la app de vez en cuando durante un momento. Sin ubicación.</string>
+    <string name="background_refresh_title">Actualización en segundo plano</string>
 </resources>

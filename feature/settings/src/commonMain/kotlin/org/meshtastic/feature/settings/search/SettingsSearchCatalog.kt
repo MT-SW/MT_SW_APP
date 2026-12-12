@@ -43,6 +43,7 @@ import org.meshtastic.core.resources.auto_load_chat_images
 import org.meshtastic.core.resources.autostart_title
 import org.meshtastic.core.resources.availability_title
 import org.meshtastic.core.resources.background_keepalive_title
+import org.meshtastic.core.resources.background_refresh_title
 import org.meshtastic.core.resources.backup_app_settings
 import org.meshtastic.core.resources.backup_look
 import org.meshtastic.core.resources.brightness_buttons
@@ -461,6 +462,7 @@ object SettingsSearchCatalog {
             Res.string.debug_panel to SettingsRoute.DebugPanel,
             Res.string.log_retention_days to SettingsRoute.DataAndLogs,
             Res.string.background_keepalive_title to SettingsRoute.MtSwFeatures,
+            Res.string.background_refresh_title to SettingsRoute.MtSwFeatures,
             Res.string.autostart_title to SettingsRoute.MtSwFeatures,
             Res.string.single_instance_title to SettingsRoute.MtSwFeatures,
             Res.string.app_icon_title to SettingsRoute.ElementLook,

@@ -1,5 +1,6 @@
 # 6 | Versão v6 (2.8.6)
 ## new | Novos recursos
+- **Atualização em segundo plano (iPhone e iPad).** Recursos MT_SW: o sistema acorda o app de vez em quando por pouco tempo, sem permissão de localização. Ativada por padrão; o sistema escolhe quando.
 - **Mais opções ESP32 via USB.** Sob a engrenagem do ESP32 foram adicionados: compressão no envio (ativada por padrão), velocidade até 921600, endereços prontos para arquivos extras e limpeza da memória com confirmação. O tamanho da memória é lido do chip. Não testado no dispositivo.
 - **Atualização ESP32 via USB (Android e computador).** Um arquivo comum envia apenas o aplicativo. Arquivos factory e full ficam disponíveis com a instalação completa ativada; no modo avançado: endereço próprio, vários arquivos, limpeza da memória e envio mais rápido. Se o envio rápido falhar, volta à velocidade normal, e quando o dispositivo não entra no modo de envio, o aplicativo mostra os botões BOOT e RESET.
 - **Ferramentas ESP32 (Android e computador).** Cópia automática das configurações antes do envio (pode ser desligada), verificação se o arquivo cabe na partição, cópia de toda a memória para um arquivo, informações sobre o chip e monitor da porta. Não testado no dispositivo.

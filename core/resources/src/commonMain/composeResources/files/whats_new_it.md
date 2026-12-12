@@ -1,5 +1,6 @@
 # 6 | Versione v6 (2.8.6)
 ## new | Nuove funzioni
+- **Aggiornamento in background (iPhone e iPad).** Funzioni MT_SW: il sistema risveglia l'app ogni tanto per poco tempo, senza permesso di posizione. Attivo per impostazione predefinita; il momento lo sceglie il sistema.
 - **Più opzioni ESP32 tramite USB.** Sotto l'ingranaggio ESP32 sono arrivate: compressione durante il caricamento (attiva per impostazione predefinita), velocità fino a 921600, indirizzi predefiniti per file aggiuntivi e cancellazione della memoria con conferma. La dimensione della memoria viene letta dal chip. Non verificato sul dispositivo.
 - **Aggiornamento ESP32 tramite USB (Android e computer).** Il file normale carica solo l'app. I file factory e full dopo aver attivato l'installazione completa; in modalità avanzata un indirizzo proprio, più file, cancellazione della memoria e caricamento più veloce. Se il caricamento veloce non riesce, torna alla velocità normale, e quando il dispositivo non entra in modalità di caricamento, l'app suggerisce i pulsanti BOOT e RESET.
 - **Strumenti ESP32 (Android e computer).** Copia automatica delle impostazioni prima del caricamento (disattivabile), controllo che il file stia nella partizione, copia dell'intera memoria in un file, informazioni sul chip e monitor della porta. Non verificato sul dispositivo.

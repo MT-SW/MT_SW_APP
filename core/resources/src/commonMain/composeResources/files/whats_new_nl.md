@@ -1,5 +1,6 @@
 # 6 | Versie v6 (2.8.6)
 ## new | Nieuwe functies
+- **Verversen op de achtergrond (iPhone en iPad).** MT_SW-functies: het systeem wekt de app af en toe even, zonder locatietoestemming. Standaard aan; het systeem kiest het moment.
 - **Meer ESP32-USB-opties.** Achter het tandwiel bij de ESP32: gecomprimeerd uploaden (standaard aan), snelheid tot 921600, vaste adressen voor extra bestanden en het wissen van het geheugen met bevestiging. De flashgrootte wordt van de chip gelezen. Nog niet op een apparaat getest.
 - **ESP32-update via USB (Android en desktop).** Een gewoon bestand schrijft alleen de applicatie. Fabrieks- en volledige bestanden vereisen een volledige installatie; de geavanceerde modus voegt een eigen adres, meerdere bestanden, het wissen van de flash en sneller schrijven toe. Lukt een snellere snelheid niet, dan valt de app terug op de normale snelheid. Gaat het apparaat niet in de flashmodus, dan adviseert de app de knoppen BOOT en RESET te gebruiken.
 - **ESP32-gereedschap (Android en desktop).** Automatische back-up van de instellingen vóór het flashen (uit te schakelen), controle of het bestand in de partitie past, volledige back-up van het geheugen naar een bestand, chipinformatie en een seriële monitor. Nog niet op een apparaat getest.

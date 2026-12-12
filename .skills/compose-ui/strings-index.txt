@@ -659,9 +659,13 @@ availability_summary
 availability_title
 available_pins
 back
+### BACKGROUND ###
 background_keepalive_permission
 background_keepalive_summary
 background_keepalive_title
+background_refresh_info
+background_refresh_summary
+background_refresh_title
 background_section_title
 ### BACKUP ###
 backup_app_database

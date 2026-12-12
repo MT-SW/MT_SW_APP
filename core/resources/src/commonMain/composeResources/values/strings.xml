@@ -680,9 +680,13 @@
     <string name="availability_title">Node availability</string>
     <string name="available_pins">Available pins</string>
     <string name="back">Back</string>
+    <!-- BACKGROUND -->
     <string name="background_keepalive_permission">The "Always" location permission is missing. Allow it in the system settings of this app (Location → Always).</string>
     <string name="background_keepalive_summary">Off by default. An iPhone or iPad suspends an app that is not on the screen, which cuts the Wi-Fi/TCP link to the radio (also over Tailscale) and stops collecting data. When on, the app keeps running in the background with the system's background location, the same way the original Meshtastic app for Apple does. The position is read rarely and only to keep the app alive; it is not sent anywhere. Needs the "Always" location permission. Uses more battery, and the system shows the location arrow.</string>
     <string name="background_keepalive_title">Keep running in the background</string>
+    <string name="background_refresh_info">The iPhone or iPad wakes the app for a short while so that it can reconnect to the device, take in data and refresh the widget. The system decides when: it may be every dozen minutes or once every few hours, so this is not a permanent connection (for that use "Keep running in the background"). It does not work after you swipe the app away in the app switcher, or when "Background App Refresh" is off in the system settings or Low Power Mode is on.</string>
+    <string name="background_refresh_summary">The system wakes the app now and then for a short while. No location needed.</string>
+    <string name="background_refresh_title">Background refresh</string>
     <string name="background_section_title">Work in the background</string>
     <!-- BACKUP -->
     <string name="backup_app_database">Back up app data</string>

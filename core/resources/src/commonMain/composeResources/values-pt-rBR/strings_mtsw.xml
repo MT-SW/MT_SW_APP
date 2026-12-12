@@ -5416,4 +5416,7 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Aumentar zoom</string>
     <string name="zoom_out">Diminuir zoom</string>
+    <string name="background_refresh_info">O iPhone ou iPad acorda o app por pouco tempo para que ele possa reconectar ao dispositivo, receber dados e atualizar o widget. O sistema decide quando: pode ser a cada poucos minutos ou uma vez em várias horas, então não é uma conexão permanente (para isso existe “Continuar rodando em segundo plano”). Não funciona se você fechar o app no seletor de apps, se “Atualização em 2º Plano” estiver desativada nos ajustes do sistema ou se o Modo Pouca Energia estiver ligado.</string>
+    <string name="background_refresh_summary">O sistema acorda o app de vez em quando por pouco tempo. Sem localização.</string>
+    <string name="background_refresh_title">Atualização em segundo plano</string>
 </resources>
