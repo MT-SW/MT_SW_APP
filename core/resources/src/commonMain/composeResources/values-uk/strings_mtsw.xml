@@ -1931,7 +1931,7 @@
     <string name="label_print_error_wrong_roll">Принтер відхилив цей рулон етикеток.</string>
     <string name="label_print_ethernet">Ethernet</string>
     <string name="label_print_include_pin">Додати PIN для сполучення</string>
-    <string name="label_print_info">Друкує етикетки з QR-кодом на принтері Niimbot D110 через Bluetooth: мітку з іменем, контакт, канали або підключення. Принтер має власне з’єднання і не перериває зв’язок вашого пристрою.</string>
+    <string name="label_print_info">Друкує етикетки з QR-кодом на принтері Niimbot D110 / B1 через Bluetooth: мітку з іменем, контакт, канали або підключення. Принтер має власне з’єднання і не перериває зв’язок вашого пристрою.</string>
     <string name="label_print_length">Довжина етикетки</string>
     <string name="label_print_length_mm">%1$d мм</string>
     <string name="label_print_name_tag_title">Друкувати мітку з іменем</string>
@@ -1945,9 +1945,9 @@
     <string name="label_print_print_another">Друкувати ще одну</string>
     <string name="label_print_printer">Принтер</string>
     <string name="label_print_printing">Друк…</string>
-    <string name="label_print_qr_too_dense_channels">Ці канали роблять QR-код занадто щільним для етикетки 12 мм. Поділіться меншою кількістю каналів, щоб надрукувати.</string>
-    <string name="label_print_qr_too_dense_connect">Це з’єднання робить QR-код занадто щільним для етикетки 12 мм.</string>
-    <string name="label_print_qr_too_dense_contact">Цей контакт робить QR-код занадто щільним для етикетки 12 мм.</string>
+    <string name="label_print_qr_too_dense_channels">Ці канали роблять QR-код занадто щільним для цієї етикетки. Поділіться меншою кількістю каналів.</string>
+    <string name="label_print_qr_too_dense_connect">Це з’єднання робить QR-код занадто щільним для цієї етикетки.</string>
+    <string name="label_print_qr_too_dense_contact">Цей контакт робить QR-код занадто щільним для цієї етикетки.</string>
     <string name="label_print_replaces_channels">Замінює канали</string>
     <string name="label_print_search_again">Шукати знову</string>
     <string name="label_print_searching">Пошук… Увімкніть пристрій-принтер і закрийте застосунок Niimbot.</string>
@@ -4721,10 +4721,7 @@
     <string name="view_style_standard">Стандартний (суцільні кольори з тонким контуром)</string>
     <string name="view_style_summary">Як виглядають панорама рельєфу (хребти та будівлі), графік антени та кнопки вибору.</string>
     <string name="voc">ЛОС</string>
-    <string name="voc_elevated">Підвищений</string>
-    <string name="voc_high">Високий</string>
     <string name="voc_index">Індекс ЛОС</string>
-    <string name="voc_normal">Нормальний</string>
     <string name="water_ph">pH води</string>
     <string name="web_bluetooth_unsupported">Цей браузер не має доступу до Bluetooth. Bluetooth працює в Chrome, Edge і Opera у Windows, macOS, ChromeOS та Android, а в Linux — з увімкненим у Chrome прапорцем експериментальних функцій веб-платформи.</string>
     <string name="web_database_asking_other_tab">Прошу іншу вкладку відпустити доступ…</string>
@@ -4899,4 +4896,11 @@
     <string name="xr_terrain_on_desk">Переглянути на столі</string>
     <string name="xr_terrain_unavailable">Не вдалося завантажити рельєф. Перевірте з’єднання та спробуйте ще раз.</string>
     <string name="xr_terrain_zoom">Масштаб</string>
+    <string name="nox">NOx</string>
+    <string name="gas_index_normal">Нормальний</string>
+    <string name="gas_index_moderate">Помірний</string>
+    <string name="gas_index_high">Високий</string>
+    <string name="gas_index_very_high">Дуже високий</string>
+    <string name="label_print_length_round">%1$d мм кругла</string>
+    <string name="label_print_stock_hint_b1">Для етикеток із вирубкою шириною 50 мм на принтері Niimbot B1.</string>
 </resources>

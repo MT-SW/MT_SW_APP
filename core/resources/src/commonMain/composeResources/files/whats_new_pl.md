@@ -12,10 +12,11 @@
 - **Multiplexer TCP/BT (dawniej „Mostek TCP”).** Urządzenie można teraz udostępnić także przez Bluetooth (wszystkie wersje, jedno urządzenie naraz). Każdego nowego klienta trzeba zatwierdzić. Udostępnianie włączasz ręcznie i tylko przy połączonym urządzeniu; wyłącza się samo przy rozłączeniu i zamknięciu aplikacji.
 - **Google TV (Android).** Aplikacją można sterować pilotem na telewizorze: zwykły pasek nawigacji i przycisk wysyłania pod polem wiadomości. Nie sprawdzone na telewizorze.
 - **Odczyt zdalnych ulubionych i ignorowanych.** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.
-- **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
+- **Etykiety na drukarce Niimbot D110 i B1 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Zmiany z oryginału (wszystkie wersje, 12 grudnia 2026).** Etykiety drukuje też Niimbot B1 (szerokość 50 mm: 30 mm, 50 mm okrągła, 80 mm). Wskaźniki VOC i NOx mają nowe progi i cztery poziomy: normalny, umiarkowany, wysoki, bardzo wysoki. Nowsza biblioteka MQTT (MQTTastic 0.10.0) i nowe dane sprzętu.
 - **Powiadomienie o tłumaczeniu maszynowym (wszystkie wersje).** W językach innych niż polski i angielski aplikacja raz informuje, że tłumaczenie jest w dużej części maszynowe, i pozwala zgłosić błąd.
 - **Zgoda i Nowości w kolejnych językach (wszystkie wersje).** Warunki korzystania i zgoda oraz lista Nowości są teraz po niemiecku, czesku, rosyjsku, hiszpańsku, francusku, włosku i ukraińsku (tłumaczenie maszynowe, mogą zawierać błędy).
 - **Niemieckie tłumaczenie (wszystkie wersje).** Brakujące teksty po niemiecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.

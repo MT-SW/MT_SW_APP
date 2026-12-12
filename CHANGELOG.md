@@ -31,12 +31,13 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * Przy wyborze pliku lokalnego dla nRF52 aplikacja podpowiada, jaki plik wybrać (Bluetooth: OTA .zip, USB: .uf2), a żółte „i” opisuje oba rodzaje.
 * Kopia ustawień urządzenia przed aktualizacją firmware (nazwy, konfiguracja, moduły, kanały, klucze): domyślnie włączona, z przyciskiem przywracania i opcją samoczynnego przywrócenia po wyczyszczeniu (domyślnie wyłączona).
 * **Odczyt zdalnych ulubionych i ignorowanych (wszystkie wersje).** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.
-* **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
+* **Etykiety na drukarce Niimbot D110 i B1 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
 * **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 * **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 
 ##### Ulepszenia
 
+* **Zmiany z oryginału (wszystkie wersje, 12 grudnia 2026).** Etykiety drukuje też Niimbot B1 (szerokość 50 mm: 30 mm, 50 mm okrągła, 80 mm). Wskaźniki VOC i NOx mają nowe progi i cztery poziomy: normalny, umiarkowany, wysoki, bardzo wysoki. Nowsza biblioteka MQTT (MQTTastic 0.10.0) i nowe dane sprzętu.
 * **Zgoda i Nowości w kolejnych językach (wszystkie wersje).** Warunki korzystania i zgoda oraz lista Nowości są teraz po niemiecku, czesku, rosyjsku, hiszpańsku, francusku, włosku i ukraińsku (tłumaczenie maszynowe, mogą zawierać błędy).
 * **Powiadomienie o tłumaczeniu maszynowym (wszystkie wersje).** W językach innych niż polski i angielski aplikacja raz informuje, że tłumaczenie jest w dużej części maszynowe, i pozwala zgłosić błąd.
 * **Niemieckie tłumaczenie (wszystkie wersje).** Brakujące teksty po niemiecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
@@ -261,6 +262,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Zmiany z oryginału (wszystkie wersje, 12 grudnia 2026).** Etykiety drukuje też Niimbot B1 (szerokość 50 mm: 30 mm, 50 mm okrągła, 80 mm). Wskaźniki VOC i NOx mają nowe progi i cztery poziomy: normalny, umiarkowany, wysoki, bardzo wysoki. Nowsza biblioteka MQTT (MQTTastic 0.10.0) i nowe dane sprzętu.
 * **Powiadomienie o tłumaczeniu maszynowym (wszystkie wersje).** W językach innych niż polski i angielski aplikacja raz informuje, że tłumaczenie jest w dużej części maszynowe, i pozwala zgłosić błąd.
 * **Niemieckie tłumaczenie (wszystkie wersje).** Brakujące teksty po niemiecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Czeskie tłumaczenie (wszystkie wersje).** Brakujące teksty po czesku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
@@ -307,7 +309,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * **Statystyki obcych węzłów nie wracają już do starych wartości (wszystkie wersje).** Synchronizacja statystyk między bazami urządzeń potrafiła co 15 minut nadpisać świeższe dane (bateria, napięcie, czas pracy i inne) starszymi z bazy drugiego urządzenia. Teraz każdy odczyt ma swój czas i starszy nie zastępuje nowszego.
 * **Logi bez treści wiadomości i pozycji (wszystkie wersje).** Do logu trafiały teksty wiadomości, dokładne pozycje węzłów i miejsce dotknięcia mapy. Teraz zapisywany jest tylko rodzaj zdarzenia.
 * **Synchronizacja statystyk tylko przy łączeniu i rozłączaniu (wszystkie wersje).** Zamiast co 15 minut działa, gdy urządzenie się łączy lub rozłącza, oraz po zmianie pokazywanego. Mniej pracy w tle.
-* **Etykiety na drukarce Niimbot D110 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
+* **Etykiety na drukarce Niimbot D110 i B1 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
 * **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 * **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 * **Bluetooth: nowsza biblioteka Kable 0.46.0 (wszystkie wersje).** Gdy łączenie na Androidzie nie uda się na ustalaniu rozmiaru pakietu, następna próba idzie bez tej prośby. Komputer odczytuje rozmiar pakietu z urządzenia. Do sprawdzenia na urządzeniach.
@@ -1140,12 +1142,13 @@ The main things of every version, split by kind of change (the "What's new in th
 * When picking a local file for nRF52, the app says which file to choose (Bluetooth: OTA .zip, USB: .uf2), and a yellow "i" describes both types.
 * Copy of the device settings before a firmware update (names, configuration, modules, channels, keys): on by default, with a restore button and an optional automatic restore after a wipe (off by default).
 * **Reading remote favorites and ignored (all versions).** The "Remote contacts and lists" window shows who is on the lists of a device with MT_SW_FIRMWARE v3, and marked nodes can be removed right there.
-* **Labels on a Niimbot D110 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
+* **Labels on Niimbot D110 and B1 printers (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
 * **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 * **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 
 ##### Improvements
 
+* **Changes from the original (all versions, 12 December 2026).** Labels also print on the Niimbot B1 (50 mm wide: 30 mm, 50 mm round, 80 mm). The VOC and NOx indexes have new limits and four levels: normal, moderate, high, very high. Newer MQTT library (MQTTastic 0.10.0) and new hardware data.
 * **Terms and Whats New in more languages (all versions).** The terms and consent and the Whats New list are now in German, Czech, Russian, Spanish, French, Italian and Ukrainian (machine translation, may contain mistakes).
 * **Notice about machine translation (all versions).** In languages other than Polish and English the app says once that the translation is largely machine-made, and offers to report a mistake.
 * **German translation (all versions).** The missing German texts, including those of our own features, were translated by machine and may contain mistakes.
@@ -1370,6 +1373,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Changes from the original (all versions, 12 December 2026).** Labels also print on the Niimbot B1 (50 mm wide: 30 mm, 50 mm round, 80 mm). The VOC and NOx indexes have new limits and four levels: normal, moderate, high, very high. Newer MQTT library (MQTTastic 0.10.0) and new hardware data.
 * **Notice about machine translation (all versions).** In languages other than Polish and English the app says once that the translation is largely machine-made, and offers to report a mistake.
 * **German translation (all versions).** The missing German texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Czech translation (all versions).** The missing Czech texts, including those of our own features, were translated by machine and may contain mistakes.
@@ -1416,7 +1420,7 @@ Every new change goes under the heading of the current version.
 * **Statistics of other nodes no longer fall back to old values (all versions).** The statistics sync between device databases could, every 15 minutes, overwrite fresher data (battery, voltage, uptime and more) with older data from the other device's database. Every reading now carries its time and an older one never replaces a newer one.
 * **Logs without message texts and positions (all versions).** The log held message texts, exact node positions and the tapped place on the map. Only the kind of event is written now.
 * **Statistics sync only on connect and disconnect (all versions).** Instead of every 15 minutes it runs when a device connects or disconnects, and after switching the shown one. Less background work.
-* **Labels on a Niimbot D110 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
+* **Labels on Niimbot D110 and B1 printers (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
 * **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 * **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 * **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.

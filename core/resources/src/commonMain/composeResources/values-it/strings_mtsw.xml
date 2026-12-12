@@ -1666,7 +1666,7 @@
     <string name="label_print_error_wrong_roll">La stampante ha rifiutato questo rotolo di etichette.</string>
     <string name="label_print_ethernet">Ethernet</string>
     <string name="label_print_include_pin">Includi il PIN di accoppiamento</string>
-    <string name="label_print_info">Stampa etichette con codice QR su una Niimbot D110 via Bluetooth: identificativo, contatto, canali o etichetta di connessione. La stampante ha una connessione propria e non interrompe il collegamento con il tuo dispositivo.</string>
+    <string name="label_print_info">Stampa etichette con codice QR su una Niimbot D110 / B1 via Bluetooth: identificativo, contatto, canali o etichetta di connessione. La stampante ha una connessione propria e non interrompe il collegamento con il tuo dispositivo.</string>
     <string name="label_print_length">Lunghezza etichetta</string>
     <string name="label_print_length_mm">%1$d mm</string>
     <string name="label_print_name_tag_title">Stampa identificativo</string>
@@ -1680,9 +1680,9 @@
     <string name="label_print_print_another">Stampa un'altra</string>
     <string name="label_print_printer">Stampante</string>
     <string name="label_print_printing">Stampa in corso…</string>
-    <string name="label_print_qr_too_dense_channels">Questi canali rendono il codice QR troppo fitto per un'etichetta da 12 mm. Condividine meno per stamparne una.</string>
-    <string name="label_print_qr_too_dense_connect">Questa connessione rende il codice QR troppo fitto per un'etichetta da 12 mm.</string>
-    <string name="label_print_qr_too_dense_contact">Questo contatto rende il codice QR troppo fitto per un'etichetta da 12 mm.</string>
+    <string name="label_print_qr_too_dense_channels">Questi canali rendono il codice QR troppo fitto per questa etichetta. Condividi meno canali.</string>
+    <string name="label_print_qr_too_dense_connect">Questa connessione rende il codice QR troppo fitto per questa etichetta.</string>
+    <string name="label_print_qr_too_dense_contact">Questo contatto rende il codice QR troppo fitto per questa etichetta.</string>
     <string name="label_print_replaces_channels">Sostituisce i canali</string>
     <string name="label_print_search_again">Cerca di nuovo</string>
     <string name="label_print_searching">Ricerca in corso… Accendi la stampante e chiudi l'app Niimbot.</string>
@@ -4219,10 +4219,7 @@
     <string name="view_style_standard">Standard (colori pieni con contorno sottile)</string>
     <string name="view_style_summary">Come appaiono il pannello del terreno (creste ed edifici), il grafico dell'antenna e i pulsanti di scelta.</string>
     <string name="voc">VOC</string>
-    <string name="voc_elevated">Elevato</string>
-    <string name="voc_high">Alto</string>
     <string name="voc_index">Indice VOC</string>
-    <string name="voc_normal">Normale</string>
     <string name="water_ph">pH dell'acqua</string>
     <string name="web_bluetooth_unsupported">Questo browser non ha accesso al Bluetooth. Il Bluetooth funziona in Chrome, Edge e Opera su Windows, macOS, ChromeOS e Android, e su Linux con il flag delle funzioni sperimentali di Chrome attivo.</string>
     <string name="web_database_asking_other_tab">Chiedo all'altra scheda di cedere il controllo…</string>
@@ -4379,4 +4376,11 @@
     <string name="xr_terrain_on_desk">Guarda sulla scrivania</string>
     <string name="xr_terrain_unavailable">Impossibile caricare il terreno. Controlla la connessione e riprova.</string>
     <string name="xr_terrain_zoom">Zoom</string>
+    <string name="nox">NOx</string>
+    <string name="gas_index_normal">Normale</string>
+    <string name="gas_index_moderate">Moderato</string>
+    <string name="gas_index_high">Alto</string>
+    <string name="gas_index_very_high">Molto alto</string>
+    <string name="label_print_length_round">%1$d mm rotonda</string>
+    <string name="label_print_stock_hint_b1">Per etichette fustellate larghe 50 mm su una Niimbot B1.</string>
 </resources>

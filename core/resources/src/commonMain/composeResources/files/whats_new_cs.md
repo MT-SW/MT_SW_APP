@@ -12,10 +12,11 @@
 - **Multiplexer TCP/BT (dříve „Most TCP“).** Zařízení lze nyní sdílet i přes Bluetooth (všechny verze, jedno zařízení najednou). Každého nového klienta je třeba schválit. Sdílení zapínáte ručně a jen při připojeném zařízení; vypne se samo při odpojení a zavření aplikace.
 - **Google TV (Android).** Aplikaci lze ovládat dálkovým ovladačem televize: běžný navigační pruh a tlačítko odeslání pod polem zprávy. Na televizi neověřeno.
 - **Čtení vzdálených oblíbených a ignorovaných.** V okně „Vzdálené kontakty a seznamy“ je vidět, kdo je na seznamech zařízení s MT_SW_FIRMWARE v3, a označené uzly lze rovnou odebrat.
-- **Štítky na tiskárně Niimbot D110 (Android, počítač, iPhone/iPad).** Při sdílení kontaktu a kanálů a na kartě připojeného zařízení je „Vytisknout štítek“ (QR kód). V originále jen na Androidu. Na počítači a iPhonu zatím neověřeno s tiskárnou.
+- **Štítky na tiskárně Niimbot D110 a B1 (Android, počítač, iPhone/iPad).** Při sdílení kontaktu a kanálů a na kartě připojeného zařízení je „Vytisknout štítek“ (QR kód). V originále jen na Androidu. Na počítači a iPhonu zatím neověřeno s tiskárnou.
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **Změny z originálu (všechny verze, 12. prosince 2026).** Štítky tiskne také Niimbot B1 (šířka 50 mm: 30 mm, 50 mm kulatý, 80 mm). Indexy VOC a NOx mají nové meze a čtyři úrovně: normální, střední, vysoký, velmi vysoký. Novější knihovna MQTT (MQTTastic 0.10.0) a nová data o hardwaru.
 - **Upozornění na strojový překlad (všechny verze).** V jazycích jiných než polština a angličtina aplikace jednou upozorní, že překlad je z velké části strojový, a umožní nahlásit chybu.
 - **Souhlas a novinky v dalších jazycích (všechny verze).** Podmínky používání, souhlas a seznam novinek jsou nyní v němčině, češtině, ruštině, španělštině, francouzštině, italštině a ukrajinštině (strojový překlad, může obsahovat chyby).
 - **Německý překlad (všechny verze).** Chybějící texty v němčině, včetně našich funkcí, jsou přeloženy strojově a mohou obsahovat chyby.

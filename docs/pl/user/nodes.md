@@ -190,7 +190,7 @@ Aby dodać cudzy kontakt, użyj przycisku importu na liście węzłów i wybierz
 
 ### Drukowanie plakietki z nazwą
 
-W tym samym oknie **Drukuj etykietę** drukuje kontakt jako plakietkę na drukarce Niimbot D110 z etykietami 12 mm (Android, komputer, iPhone/iPad). Na plakietce są kod QR, krótka i długa nazwa oraz identyfikator węzła. Przed drukiem widać podgląd; wybierz długość etykiety 30 mm albo 40 mm, włącz drukarkę, zamknij aplikację Niimbot i wybierz drukarkę z listy. Zbyt długa nazwa jest przycinana.
+W tym samym oknie **Drukuj etykietę** drukuje kontakt jako plakietkę na drukarce Niimbot D110 (etykiety 12 mm) albo B1 (etykiety o szerokości 50 mm) (Android, komputer, iPhone/iPad). Na plakietce są kod QR, krótka i długa nazwa oraz identyfikator węzła. Przed drukiem widać podgląd; wybierz długość etykiety (D110: 30 albo 40 mm; B1: 30 mm, 50 mm okrągła albo 80 mm; układ dla B1 pojawia się po pierwszym połączeniu z tą drukarką), włącz drukarkę, zamknij aplikację Niimbot i wybierz drukarkę z listy. Zbyt długa nazwa jest przycinana.
 
 ## Filtrowanie i sortowanie
 

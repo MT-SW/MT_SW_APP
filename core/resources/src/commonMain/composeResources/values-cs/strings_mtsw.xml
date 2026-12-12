@@ -1591,7 +1591,7 @@
     <string name="label_print_error_wrong_roll">Tiskárna odmítla tuto rolku štítků.</string>
     <string name="label_print_ethernet">Ethernet</string>
     <string name="label_print_include_pin">Zahrnout PIN párování</string>
-    <string name="label_print_info">Tiskne štítky s QR kódem na tiskárně Niimbot D110 přes Bluetooth: jmenovku, kontakt, kanály nebo připojení. Tiskárna má vlastní spojení a nepřerušuje spojení s vaším zařízením.</string>
+    <string name="label_print_info">Tiskne štítky s QR kódem na tiskárně Niimbot D110 / B1 přes Bluetooth: jmenovku, kontakt, kanály nebo připojení. Tiskárna má vlastní spojení a nepřerušuje spojení s vaším zařízením.</string>
     <string name="label_print_length">Délka štítku</string>
     <string name="label_print_length_mm">%1$d mm</string>
     <string name="label_print_name_tag_title">Tisknout jmenovku</string>
@@ -1606,9 +1606,9 @@
     <string name="label_print_print_another">Vytisknout další</string>
     <string name="label_print_printer">Tiskárna</string>
     <string name="label_print_printing">Tisknu…</string>
-    <string name="label_print_qr_too_dense_channels">Tyto kanály dělají QR kód příliš hustý pro štítek 12 mm. Sdílejte méně kanálů, abyste mohli tisknout.</string>
-    <string name="label_print_qr_too_dense_connect">Toto připojení dělá QR kód příliš hustý pro štítek 12 mm.</string>
-    <string name="label_print_qr_too_dense_contact">Tento kontakt dělá QR kód příliš hustý pro štítek 12 mm.</string>
+    <string name="label_print_qr_too_dense_channels">Tyto kanály dělají QR kód příliš hustý pro tento štítek. Sdílejte méně kanálů.</string>
+    <string name="label_print_qr_too_dense_connect">Toto připojení dělá QR kód příliš hustý pro tento štítek.</string>
+    <string name="label_print_qr_too_dense_contact">Tento kontakt dělá QR kód příliš hustý pro tento štítek.</string>
     <string name="label_print_replaces_channels">Nahrazuje kanály</string>
     <string name="label_print_search_again">Hledat znovu</string>
     <string name="label_print_searching">Hledání… Zapněte tiskárnu a zavřete aplikaci Niimbot.</string>
@@ -4072,10 +4072,7 @@
     <string name="view_style_standard">Standardní (jednolité barvy s tenkým obrysem)</string>
     <string name="view_style_summary">Jak vypadá panorama terénu (hřbety a budovy), graf antény a volicí tlačítka.</string>
     <string name="voc">VOC</string>
-    <string name="voc_elevated">Zvýšený</string>
-    <string name="voc_high">Vysoký</string>
     <string name="voc_index">Index VOC</string>
-    <string name="voc_normal">Normální</string>
     <string name="water_ph">pH vody</string>
     <string name="web_bluetooth_unsupported">Tento prohlížeč nemá přístup k Bluetooth. Bluetooth funguje v Chrome, Edge a Opeře ve Windows, macOS, ChromeOS a Androidu a v Linuxu s příznakem experimentálních funkcí webu v Chrome.</string>
     <string name="web_database_asking_other_tab">Žádám druhou kartu, aby uvolnila připojení…</string>
@@ -4203,4 +4200,11 @@
     <string name="xr_terrain_on_desk">Zobrazit na stole</string>
     <string name="xr_terrain_unavailable">Terén se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="xr_terrain_zoom">Přiblížení</string>
+    <string name="nox">NOx</string>
+    <string name="gas_index_normal">Normální</string>
+    <string name="gas_index_moderate">Střední</string>
+    <string name="gas_index_high">Vysoký</string>
+    <string name="gas_index_very_high">Velmi vysoký</string>
+    <string name="label_print_length_round">%1$d mm kulatý</string>
+    <string name="label_print_stock_hint_b1">Pro vyřezávané štítky o šířce 50 mm na tiskárně Niimbot B1.</string>
 </resources>

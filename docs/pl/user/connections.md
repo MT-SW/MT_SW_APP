@@ -57,7 +57,7 @@ Ekran nazywa wszystko, co po stronie aplikacji blokuje skanowanie, i podaje spos
 
 Wyjaśnienie znajduje się na tej karcie, a nie w kontrolce skanowania: dotknięcie **Skanuj w poszukiwaniu urządzeń Bluetooth** po jednokrotnym odmówieniu ponownie pyta Androida bezpośrednio.
 
-Kod połączenia dla urządzenia, z którym jesteś połączony, możesz wydrukować: na karcie połączenia dotknij **Drukuj etykietę**. Drukarka etykiet Niimbot D110 wydrukuje nazwy i identyfikator urządzenia obok kodu. Działa na Androidzie, komputerze i iPhonie/iPadzie dla urządzenia połączonego przez Bluetooth lub sieć; połączenie USB nie ma kodu do udostępnienia.
+Kod połączenia dla urządzenia, z którym jesteś połączony, możesz wydrukować: na karcie połączenia dotknij **Drukuj etykietę**. Drukarka etykiet Niimbot D110 lub B1 wydrukuje nazwy i identyfikator urządzenia obok kodu. Działa na Androidzie, komputerze i iPhonie/iPadzie dla urządzenia połączonego przez Bluetooth lub sieć; połączenie USB nie ma kodu do udostępnienia.
 
 > 🔒 **Bezpieczeństwo:** jeśli urządzenie jest połączone przez Bluetooth i paruje się stałym PIN-em od 100000 do 999999, kod zawiera ten PIN i każdy, kto zeskanuje etykietę, może się sparować. Wyłącz **Dołącz PIN parowania**, aby wydrukować sam adres. PIN nigdy nie jest drukowany jako tekst, a aplikacja go nie ustawia ani nie zmienia.
 

@@ -230,7 +230,7 @@ Tryb pokazujący ruch w eterze, który normalnie by zniknął — wszystkie paki
 
 ## Etykiety, tryb przezroczysty, kłódka klucza kanału (v6)
 
-- Druk etykiet z kodem QR na Niimbot D110: Android, komputer, iPhone/iPad (w oryginale tylko Android).
+- Druk etykiet z kodem QR na Niimbot D110 i B1: Android, komputer, iPhone/iPad (w oryginale tylko Android).
 - Ostrzeżenie o trybie przezroczystym i wstrzymanie wysyłania.
 - Czerwona otwarta kłódka przy odpowiedzi zaszyfrowanej kluczem kanału.
 
@@ -315,7 +315,7 @@ Work in progress — this repo is mainly for personal use and testing with a sma
 
 ## Labels, transparent mode, channel key lock (v6)
 
-- QR code labels on a Niimbot D110: Android, desktop, iPhone/iPad (Android only in the original).
+- QR code labels on a Niimbot D110 and B1: Android, desktop, iPhone/iPad (Android only in the original).
 - Transparent mode warning, with sending held.
 - Red open lock on a reply encrypted with a channel key.
 

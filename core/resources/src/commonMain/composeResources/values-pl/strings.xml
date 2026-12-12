@@ -4926,9 +4926,9 @@
     <string name="label_print_print_another">Drukuj kolejną</string>
     <string name="label_print_printer">Drukarka</string>
     <string name="label_print_printing">Drukowanie…</string>
-    <string name="label_print_qr_too_dense_channels">Te kanały dają zbyt gęsty kod QR dla etykiety 12 mm. Udostępnij mniej kanałów.</string>
-    <string name="label_print_qr_too_dense_connect">To połączenie daje zbyt gęsty kod QR dla etykiety 12 mm.</string>
-    <string name="label_print_qr_too_dense_contact">Ten kontakt daje zbyt gęsty kod QR dla etykiety 12 mm.</string>
+    <string name="label_print_qr_too_dense_channels">Te kanały dają zbyt gęsty kod QR dla tej etykiety. Udostępnij mniej kanałów.</string>
+    <string name="label_print_qr_too_dense_connect">To połączenie daje zbyt gęsty kod QR dla tej etykiety.</string>
+    <string name="label_print_qr_too_dense_contact">Ten kontakt daje zbyt gęsty kod QR dla tej etykiety.</string>
     <string name="label_print_replaces_channels">Zastępuje kanały</string>
     <string name="label_print_search_again">Szukaj ponownie</string>
     <string name="label_print_searching">Wyszukiwanie… Włącz drukarkę i zamknij aplikację Niimbot.</string>
@@ -4952,7 +4952,7 @@
     <string name="transparent_mode_turning_off">Wyłączanie trybu przezroczystego…</string>
     <string name="transparent_mode_unconfirmed">Urządzenie nie potwierdziło zmiany. Tryb przezroczysty może być nadal włączony.</string>
     <string name="transparent_mode_unsupported">Firmware tego urządzenia nie obsługuje trybu przezroczystego. Ustawienie nie zostało zastosowane.</string>
-    <string name="label_print_info">Drukuje etykiety z kodem QR na drukarce Niimbot D110 przez Bluetooth: identyfikator, kontakt, kanały lub połączenie z urządzeniem. Drukarka ma osobne połączenie i nie przerywa łączności z urządzeniem.</string>
+    <string name="label_print_info">Drukuje etykiety z kodem QR na drukarce Niimbot D110 / B1 przez Bluetooth: identyfikator, kontakt, kanały lub połączenie z urządzeniem. Drukarka ma osobne połączenie i nie przerywa łączności z urządzeniem.</string>
     <plurals name="label_print_adds_channels">
         <item quantity="one">Dodaje %1$d kanał</item>
         <item quantity="few">Dodaje %1$d kanały</item>
@@ -5231,10 +5231,7 @@
     <string name="firmware_saved_firmware_add">Dodaj oprogramowanie (%1$d/%2$d)</string>
     <string name="firmware_saved_firmware_info">Można zapisać do 5 oryginalnych wydań do użycia bez internetu: przy internecie wybierz model i wersję. Zapisują się pliki na kabel i na Bluetooth. Na ekranie aktualizacji tego modelu zapisane wersje pojawiają się do wyboru. Własne oprogramowanie wskazujesz jako plik.</string>
     <string name="voc">VOC</string>
-    <string name="voc_elevated">Podwyższony</string>
-    <string name="voc_high">Wysoki</string>
     <string name="voc_index">Indeks VOC</string>
-    <string name="voc_normal">Normalny</string>
     <string name="nox_index">Indeks NOx</string>
     <string name="firmware_nrf_tools_ble_steps">Aplikacja zrobi to przez Bluetooth: wyśle mały program czyszczący, urządzenie usunie dane i wróci do trybu aktualizacji, a potem zostanie wysłane oprogramowanie. Trzymaj telefon blisko i niczego nie wyłączaj.</string>
     <string name="firmware_nrf_tools_erased_only">Wyczyszczono. Urządzenie nie ma teraz oprogramowania i czeka w trybie aktualizacji: wgraj oprogramowanie.</string>
@@ -5256,4 +5253,11 @@
     <string name="translation_notice_body">Ta wersja językowa została w dużej części przetłumaczona maszynowo i może zawierać błędy. Część tekstów może być jeszcze po angielsku. Jeśli masz kłopot z tłumaczeniem, możesz przełączyć się na angielski albo polski, które są sprawdzone. Jeśli zauważysz błąd, zgłoś go: podaj, które zdanie jest złe i jak powinno brzmieć, a my je poprawimy.</string>
     <string name="translation_notice_report">Zgłoś błąd</string>
     <string name="translation_notice_title">Tłumaczenie maszynowe</string>
+    <string name="nox">NOx</string>
+    <string name="gas_index_normal">Normalny</string>
+    <string name="gas_index_moderate">Umiarkowany</string>
+    <string name="gas_index_high">Wysoki</string>
+    <string name="gas_index_very_high">Bardzo wysoki</string>
+    <string name="label_print_length_round">%1$d mm okrągła</string>
+    <string name="label_print_stock_hint_b1">Do etykiet wycinanych o szerokości 50 mm na drukarce Niimbot B1.</string>
 </resources>

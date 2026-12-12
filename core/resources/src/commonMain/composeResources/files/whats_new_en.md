@@ -12,10 +12,11 @@
 - **Multiplexer TCP/BT (formerly the "TCP bridge").** A device can now also be shared over Bluetooth (all versions, one device at a time). Every new client has to be allowed. Sharing is turned on by hand and only while the device is connected; it turns off by itself when the device disconnects or the app closes.
 - **Google TV (Android).** The app can be driven with a TV remote: the ordinary navigation bar and a Send button under the message field. Not yet tried on a TV.
 - **Reading remote favorites and ignored.** The "Remote contacts and lists" window shows who is on the lists of a device with MT_SW_FIRMWARE v3, and marked nodes can be removed right there.
-- **Labels on a Niimbot D110 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
+- **Labels on a Niimbot D110 and B1 printer (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Changes from the original (all versions, 12 December 2026).** Labels also print on the Niimbot B1 (50 mm wide: 30 mm, 50 mm round, 80 mm). The VOC and NOx indexes have new limits and four levels: normal, moderate, high, very high. Newer MQTT library (MQTTastic 0.10.0) and new hardware data.
 - **Notice about machine translation (all versions).** In languages other than Polish and English the app says once that the translation is largely machine-made, and offers to report a mistake.
 - **Terms and Whats New in more languages (all versions).** The terms and consent and the Whats New list are now in German, Czech, Russian, Spanish, French, Italian and Ukrainian (machine translation, may contain mistakes).
 - **German translation (all versions).** The missing German texts, including those of our own features, were translated by machine and may contain mistakes.

@@ -2168,6 +2168,11 @@
     <string name="free_memory_description">Available system memory in bytes</string>
     <string name="freq">Freq</string>
     <string name="frequency_value_mhz">%1$s MHz</string>
+    <!-- GAS -->
+    <string name="gas_index_high">High</string>
+    <string name="gas_index_moderate">Moderate</string>
+    <string name="gas_index_normal">Normal</string>
+    <string name="gas_index_very_high">Very High</string>
     <string name="gas_resistance">Gas Resistance</string>
     <string name="generate_qr_code">Generate QR Code</string>
     <!-- GEOFENCE -->
@@ -2405,9 +2410,10 @@
     <string name="label_print_error_wrong_roll">The printer rejected this label roll.</string>
     <string name="label_print_ethernet">Ethernet</string>
     <string name="label_print_include_pin">Include the pairing PIN</string>
-    <string name="label_print_info">Prints QR code labels on a Niimbot D110 over Bluetooth: name tag, contact, channels or a connect label. The printer has its own connection and does not interrupt the link to your device.</string>
+    <string name="label_print_info">Prints QR code labels on a Niimbot D110 / B1 over Bluetooth: name tag, contact, channels or a connect label. The printer has its own connection and does not interrupt the link to your device.</string>
     <string name="label_print_length">Label length</string>
     <string name="label_print_length_mm">%1$d mm</string>
+    <string name="label_print_length_round">%1$d mm round</string>
     <string name="label_print_name_tag_title">Print name tag</string>
     <string name="label_print_none_found">No printer found. Turn the printer on and search again.</string>
     <string name="label_print_permission">MT_SW needs Bluetooth permission to find the printer.</string>
@@ -2420,13 +2426,14 @@
     <string name="label_print_print_another">Print another</string>
     <string name="label_print_printer">Printer</string>
     <string name="label_print_printing">Printing…</string>
-    <string name="label_print_qr_too_dense_channels">These channels make a QR code too dense for a 12 mm label. Share fewer channels to print one.</string>
-    <string name="label_print_qr_too_dense_connect">This connection makes a QR code too dense for a 12 mm label.</string>
-    <string name="label_print_qr_too_dense_contact">This contact makes a QR code too dense for a 12 mm label.</string>
+    <string name="label_print_qr_too_dense_channels">These channels make a QR code too dense to print on this label. Share fewer channels to print one.</string>
+    <string name="label_print_qr_too_dense_connect">This connection makes a QR code too dense to print on this label.</string>
+    <string name="label_print_qr_too_dense_contact">This contact makes a QR code too dense to print on this label.</string>
     <string name="label_print_replaces_channels">Replaces channels</string>
     <string name="label_print_search_again">Search again</string>
     <string name="label_print_searching">Searching… Turn the printer on and close the Niimbot app.</string>
     <string name="label_print_stock_hint">For 12 mm die-cut labels on a Niimbot D110.</string>
+    <string name="label_print_stock_hint_b1">For 50 mm wide die-cut labels on a Niimbot B1.</string>
     <string name="label_print_wifi">Wi-Fi</string>
     <string name="label_short_fast">Short Fast</string>
     <string name="label_short_slow">Short Slow</string>
@@ -3399,6 +3406,7 @@
     <string name="notifications_turn_on_summary">The browser asks once. Without it, nothing below can alert you.</string>
     <string name="notifications_updates">Update notifications</string>
     <string name="now">Now</string>
+    <string name="nox">NOx</string>
     <string name="nox_index">NOx index</string>
     <!-- OFFLINE -->
     <string name="offline_area_hint">Around the centre of the map</string>
@@ -5022,12 +5030,8 @@
     <string name="view_style_glass">Glass (gradient, sheen and outline)</string>
     <string name="view_style_standard">Standard (plain colours with a thin outline)</string>
     <string name="view_style_summary">How the terrain panorama (ridges and buildings), the antenna plot and the choice buttons look.</string>
-    <!-- VOC -->
     <string name="voc">VOC</string>
-    <string name="voc_elevated">Elevated</string>
-    <string name="voc_high">High</string>
     <string name="voc_index">VOC index</string>
-    <string name="voc_normal">Normal</string>
     <string name="voltage">Voltage</string>
     <string name="warning">Warning</string>
     <string name="water_ph">Water pH</string>

@@ -2117,6 +2117,11 @@ free_memory
 free_memory_description
 freq
 frequency_value_mhz
+### GAS ###
+gas_index_high
+gas_index_moderate
+gas_index_normal
+gas_index_very_high
 gas_resistance
 generate_qr_code
 ### GEOFENCE ###
@@ -2354,6 +2359,7 @@ label_print_include_pin
 label_print_info
 label_print_length
 label_print_length_mm
+label_print_length_round
 label_print_name_tag_title
 label_print_none_found
 label_print_permission
@@ -2373,6 +2379,7 @@ label_print_replaces_channels
 label_print_search_again
 label_print_searching
 label_print_stock_hint
+label_print_stock_hint_b1
 label_print_wifi
 label_short_fast
 label_short_slow
@@ -3336,6 +3343,7 @@ notifications_turn_on
 notifications_turn_on_summary
 notifications_updates
 now
+nox
 nox_index
 ### OFFLINE ###
 offline_area_hint
@@ -4923,12 +4931,8 @@ view_style_flat
 view_style_glass
 view_style_standard
 view_style_summary
-### VOC ###
 voc
-voc_elevated
-voc_high
 voc_index
-voc_normal
 voltage
 warning
 water_ph

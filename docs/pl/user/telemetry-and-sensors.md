@@ -47,7 +47,7 @@ Obsługiwane czujniki środowiskowe:
 |--------|--------|-------|
 | BME680 | Rezystancja gazu / IAQ | Lotne związki organiczne |
 | PMSA003I | PM1.0, PM2.5, PM10 | Zobacz [Metryki jakości powietrza](#air-quality-metrics) |
-| SEN55 | PM, temp., wilgotność | Czujnik wielofunkcyjny. Jego wskaźniki NOx i VOC są zapisywane i dołączane do eksportu CSV, ale nie są pokazywane jako karty ani wykresy |
+| SEN55 | PM, temp., wilgotność | Czujnik wielofunkcyjny. Wskaźniki VOC i NOx są pokazywane jako karty i linie wykresu |
 | SEN6x | PM, CO₂, temp., wilgotność | Jego rejestr statusu jest zawsze eksportowany; gdy zgłasza usterkę (wentylator, RH&T, gaz, CO₂, HCHO lub PM), nazwy usterek pojawiają się na karcie Status czujnika oraz przy każdym wpisie dziennika jakości powietrza |
 
 ### Gleba
@@ -126,6 +126,8 @@ Węzły z czujnikami pyłów lub CO₂ raportują dane o jakości powietrza:
 | PM1.0 | µg/m³ | Pył ultradrobny |
 | PM2.5 | µg/m³ | Pył drobny |
 | PM10 | µg/m³ | Pył gruby |
+| Indeks VOC | 1–500 | Lotne związki organiczne (Sensirion SGP40, SGP41, SEN5x) |
+| Indeks NOx | 1–500 | Tlenki azotu (Sensirion SGP41, SEN5x) |
 | CO₂ | ppm | Stężenie dwutlenku węgla |
 
 Czujniki CO₂, takie jak SCD4x, raportują też własną temperaturę i wilgotność, które pojawiają się obok powyższych odczytów. Z historii PM2.5 aplikacja dodatkowo wylicza wartość **EPA NowCast AQI**.

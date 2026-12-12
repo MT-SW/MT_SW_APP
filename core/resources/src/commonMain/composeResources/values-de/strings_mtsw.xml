@@ -1734,7 +1734,7 @@
     <string name="label_print_error_unsupported">Dieser Drucker unterstützt das Drucken aus MT_SW nicht.</string>
     <string name="label_print_error_wrong_roll">Der Drucker hat diese Etikettenrolle abgelehnt.</string>
     <string name="label_print_include_pin">PIN zur Kopplung einschließen</string>
-    <string name="label_print_info">Druckt QR-Code-Etiketten auf einem Niimbot D110 über Bluetooth: Namensschild, Kontakt, Kanäle oder ein Verbindungs-Etikett. Der Drucker hat eine eigene Verbindung und unterbricht nicht die Verbindung zu Ihrem Gerät.</string>
+    <string name="label_print_info">Druckt QR-Code-Etiketten auf einem Niimbot D110 / B1 über Bluetooth: Namensschild, Kontakt, Kanäle oder ein Verbindungs-Etikett. Der Drucker hat eine eigene Verbindung und unterbricht nicht die Verbindung zu Ihrem Gerät.</string>
     <string name="label_print_length">Etikettenlänge</string>
     <string name="label_print_length_mm">%1$d mm</string>
     <string name="label_print_name_tag_title">Namensschild drucken</string>
@@ -1748,9 +1748,9 @@
     <string name="label_print_print_another">Weiteres drucken</string>
     <string name="label_print_printer">Drucker</string>
     <string name="label_print_printing">Wird gedruckt…</string>
-    <string name="label_print_qr_too_dense_channels">Diese Kanäle ergeben einen zu dichten QR-Code für ein 12-mm-Etikett. Teilen Sie weniger Kanäle, um es zu drucken.</string>
-    <string name="label_print_qr_too_dense_connect">Diese Verbindung ergibt einen zu dichten QR-Code für ein 12-mm-Etikett.</string>
-    <string name="label_print_qr_too_dense_contact">Dieser Kontakt ergibt einen zu dichten QR-Code für ein 12-mm-Etikett.</string>
+    <string name="label_print_qr_too_dense_channels">Diese Kanäle ergeben einen zu dichten QR-Code für dieses Etikett. Teilen Sie weniger Kanäle, um es zu drucken.</string>
+    <string name="label_print_qr_too_dense_connect">Diese Verbindung ergibt einen zu dichten QR-Code für dieses Etikett.</string>
+    <string name="label_print_qr_too_dense_contact">Dieser Kontakt ergibt einen zu dichten QR-Code für dieses Etikett.</string>
     <string name="label_print_replaces_channels">Ersetzt Kanäle</string>
     <string name="label_print_search_again">Erneut suchen</string>
     <string name="label_print_searching">Suche läuft… Schalten Sie den Drucker ein und schließen Sie die Niimbot-App.</string>
@@ -4288,10 +4288,7 @@
     <string name="view_style_standard">Standard (einfarbige Farben mit dünnem Umriss)</string>
     <string name="view_style_summary">So sehen das Geländepanorama (Höhenzüge und Gebäude), das Antennendiagramm und die Auswahltasten aus.</string>
     <string name="voc">VOC</string>
-    <string name="voc_elevated">Erhöht</string>
-    <string name="voc_high">Hoch</string>
     <string name="voc_index">VOC-Index</string>
-    <string name="voc_normal">Normal</string>
     <string name="water_ph">pH-Wert des Wassers</string>
     <string name="web_bluetooth_unsupported">Dieser Browser hat keinen Zugriff auf Bluetooth. Bluetooth funktioniert in Chrome, Edge und Opera unter Windows, macOS, ChromeOS und Android sowie unter Linux mit aktiviertem Flag für experimentelle Webplattform-Funktionen in Chrome.</string>
     <string name="web_database_asking_other_tab">Die andere Registerkarte wird gebeten, loszulassen…</string>
@@ -4446,4 +4443,11 @@
     <string name="xr_terrain_on_desk">Auf dem Schreibtisch ansehen</string>
     <string name="xr_terrain_unavailable">Das Gelände konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.</string>
     <string name="xr_terrain_zoom">Zoom</string>
+    <string name="nox">NOx</string>
+    <string name="gas_index_normal">Normal</string>
+    <string name="gas_index_moderate">Mäßig</string>
+    <string name="gas_index_high">Hoch</string>
+    <string name="gas_index_very_high">Sehr hoch</string>
+    <string name="label_print_length_round">%1$d mm rund</string>
+    <string name="label_print_stock_hint_b1">Für 50 mm breite Stanzetiketten auf einem Niimbot B1.</string>
 </resources>
