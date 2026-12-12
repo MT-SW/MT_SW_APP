@@ -16,8 +16,6 @@
  */
 package org.meshtastic.core.ui.component
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -86,13 +84,12 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
         val reportText = stringResource(Res.string.translation_notice_report)
         MeshtasticDialog(
             title = stringResource(Res.string.translation_notice_title),
+            // The dialog scrolls its body itself when it has buttons to choose from; a second scroll inside it crashes.
             text = {
-                Column(modifier = Modifier.verticalScrollWithBar(rememberScrollState())) {
-                    Text(
-                        text = stringResource(Res.string.translation_notice_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+                Text(
+                    text = stringResource(Res.string.translation_notice_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             },
             choices =
             linkedMapOf(
