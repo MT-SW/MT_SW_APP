@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">Dezelfde statistieken als de permanente melding: netwerkstatus of één gevolgde node</string>
+    <string name="widget_mesh_status_label">MT_SW-statistieken</string>
+    <string name="widget_sos_description">Tik meerdere keren snel achter elkaar om het alarm te verzenden (het aantal stelt u in bij SOS)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">Verzonden</string>
+</resources>
