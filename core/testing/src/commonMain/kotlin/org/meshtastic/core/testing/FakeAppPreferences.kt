@@ -106,10 +106,10 @@ class FakeUiPrefs : UiPrefs {
         whatsNewSeenStable.value = release
     }
 
-    override val translationNoticeShown = MutableStateFlow<Boolean?>(false)
+    override val translationNoticeLanguages = MutableStateFlow<String?>("")
 
-    override fun setTranslationNoticeShown() {
-        translationNoticeShown.value = true
+    override fun addTranslationNoticeLanguage(language: String) {
+        translationNoticeLanguages.value = ((translationNoticeLanguages.value ?: "") + "," + language)
     }
 
     override val whatsNewFull = MutableStateFlow(false)

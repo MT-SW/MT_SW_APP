@@ -47,18 +47,25 @@ private val MACHINE_TRANSLATED =
         .split(" ")
         .toSet()
 
+/** The bare language of a tag such as "zh-CN" or "b+sr+Latn" ("iw" is the old code of Hebrew). */
+internal fun noticeLanguage(tag: String): String =
+    tag.removePrefix("b+").split('-', '+', '_').first().lowercase().let { if (it == "iw") "he" else it }
+
 internal fun needsTranslationNotice(language: String): Boolean = language.lowercase() in MACHINE_TRANSLATED
 
 /**
- * Shows, once per installation, that the language in use was largely translated by a machine. It reaches both a new
- * installation (after the introduction) and a person who updates. Returns true while it is on screen or may still come,
- * so other start-up windows wait.
+ * Shows, once for every language, that the language in use was largely translated by a machine. It reaches a new
+ * installation (after the introduction), a person who updates and a person who switches to another such language.
+ * Returns true while it is on screen or may still come, so other start-up windows wait.
  */
 @Composable
 internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
-    val language = Locale.current.language
+    val chosen by uiViewModel.chosenLanguage.collectAsStateWithLifecycle()
+    val language = noticeLanguage(chosen.ifEmpty { Locale.current.toLanguageTag() })
     if (!needsTranslationNotice(language)) return false
-    val shown by uiViewModel.translationNoticeShown.collectAsStateWithLifecycle()
+    val shownLanguages by uiViewModel.translationNoticeLanguages.collectAsStateWithLifecycle()
+    // Null while the saved choice is still being read; the notice comes once for every language.
+    val shown: Boolean? = shownLanguages?.let { language in it.split(",") }
     val introDone by uiViewModel.appIntroCompleted.collectAsStateWithLifecycle()
     var reporting by rememberSaveable { mutableStateOf(false) }
     if (reporting) ReportIssuesDialog(onDismiss = { reporting = false })
@@ -81,13 +88,13 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
             confirmText = stringResource(Res.string.okay),
             onConfirm = {
                 Logger.withTag("TranslationNotice").i { "Closed" }
-                uiViewModel.onTranslationNoticeShown()
+                uiViewModel.onTranslationNoticeShown(language)
             },
             dismissText = stringResource(Res.string.translation_notice_report),
             onDismiss = {
                 Logger.withTag("TranslationNotice").i { "Report chosen" }
                 reporting = true
-                uiViewModel.onTranslationNoticeShown()
+                uiViewModel.onTranslationNoticeShown(language)
             },
             dismissable = false,
         )
