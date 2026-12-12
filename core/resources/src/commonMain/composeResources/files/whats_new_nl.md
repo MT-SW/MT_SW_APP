@@ -60,6 +60,7 @@
 - **Firmware-update: meer pogingen na een fout (alle versies).** Wanneer een nRF52-apparaat niet in updatemodus verschijnt, vraagt de app het tot acht keer extra. „Opnieuw” na een mislukte ESP32-update maakt eerst opnieuw verbinding met het apparaat. Via Wi-Fi zoekt de app langer naar het apparaat (10 s in plaats van 3 s). Wanneer een nRF52-Bluetooth-update niet start, verschijnt de knop „Bijwerken via USB” (met uw eigen bestand vraagt hij om een .uf2). Via Wi-Fi wordt alleen een antwoord van het bijgewerkte apparaat geaccepteerd.
 - **Nieuwere AI-engines (alle versies).** De assistent, vertaler en dictatie gebruiken llama.cpp b12774 en whisper.cpp 1.9.6. De app downloadt de engine opnieuw. Wire (OnDemand en Sniffer) is bijgewerkt naar 7.2.2.
 ## fix | Opgeloste fouten
+- Logboek: een tik op de kaart bewaart de plek op het scherm, niet op de kaart, en korte meldingen zonder hun tekst.
 - Windows: berichtmeldingen verschijnen als systeemmeldingen en de naam van de afzender en de tekst worden niet meer aan de PowerShell-opdracht toegevoegd (beveiligingsfout).
 - Computer: titels van meldingen (zoals de naam van een afzender of nieuwe node) komen niet meer in het logboek.
 - Verbreken en wisselen van apparaat wacht niet meer op de synchronisatie van statistieken (dat kon meer dan tien seconden duren).

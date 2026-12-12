@@ -39,7 +39,8 @@ internal fun rememberSnackbarToast(): suspend (String) -> Unit {
             if (snackbarManager != null) {
                 snackbarManager.showSnackbar(message)
             } else {
-                Logger.i { "Toast with no snackbar host: $message" }
+                // The length only: a toast can carry names.
+                Logger.i { "Toast with no snackbar host, ${message.length} characters" }
             }
         }
     }

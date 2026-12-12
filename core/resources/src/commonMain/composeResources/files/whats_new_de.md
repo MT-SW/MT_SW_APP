@@ -60,6 +60,7 @@
 - **Firmware-Aktualisierung: mehr Versuche nach einem Fehlschlag (alle Versionen).** Erscheint ein nRF52-Gerät nicht im Aktualisierungsmodus, bittet die App es bis zu achtmal darum. „Erneut versuchen” nach einer fehlgeschlagenen ESP32-Aktualisierung verbindet sich zuerst mit dem Gerät. Über Wi-Fi sucht es das Gerät länger (10 s statt 3 s). Kommt die nRF52-Aktualisierung über Bluetooth nicht voran, erscheint die Schaltfläche „Über USB aktualisieren” (bei einer eigenen Datei fragt sie nach einer .uf2-Datei). Über Wi-Fi wird nur die Antwort des aktualisierten Geräts angenommen.
 - **Neuere KI-Engines (alle Versionen).** Assistent, Übersetzer und Diktieren verwenden llama.cpp b12774 und whisper.cpp 1.9.6. Die App lädt die Engine neu herunter. Außerdem wurde Wire (OnDemand und Sniffer) auf 7.2.2 aktualisiert.
 ## fix | Behobene Fehler
+- Protokoll: Ein Tippen auf die Karte speichert die Stelle auf dem Bildschirm, nicht auf der Karte; kurze Hinweise ohne ihren Text.
 - Windows: Nachrichtenhinweise erscheinen als Systembenachrichtigungen; Absendername und Text werden nicht mehr an den PowerShell-Befehl angehängt (Sicherheitsfehler).
 - Computer: Titel von Benachrichtigungen (z. B. Name des Absenders oder eines neuen Knotens) landen nicht mehr im Protokoll.
 - Trennen und Wechseln von Geräten wartet nicht mehr auf den Statistikabgleich (das konnte über zehn Sekunden dauern).

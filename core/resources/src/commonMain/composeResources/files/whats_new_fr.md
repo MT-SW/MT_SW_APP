@@ -60,6 +60,7 @@
 - **Mise à jour du firmware : plus d'essais après un échec (toutes les versions).** Lorsqu'un appareil nRF52 n'apparaît pas en mode de mise à jour, l'application le lui demande jusqu'à huit fois. Le bouton « Réessayer » après une mise à jour ESP32 ratée commence par se connecter à l'appareil. Par Wi-Fi, la recherche de l'appareil dure plus longtemps (10 s au lieu de 3 s). Lorsque la mise à jour nRF52 par Bluetooth ne démarre pas, un bouton « Mettre à jour par USB » apparaît (avec un fichier propre, il demande un fichier .uf2). Par Wi-Fi, seule la réponse de l'appareil en cours de mise à jour est acceptée.
 - **Moteurs IA plus récents (toutes les versions).** L'assistant, le traducteur et la dictée utilisent llama.cpp b12774 et whisper.cpp 1.9.6. L'application téléchargera de nouveau le moteur. Wire (OnDemand et Sniffer) a aussi été mis à jour vers 7.2.2.
 ## fix | Bogues corrigés
+- Journal : un appui sur la carte enregistre l'endroit à l'écran, pas sur la carte, et les messages brefs sans leur texte.
 - Windows : les notifications de messages s'affichent comme notifications système ; le nom de l'expéditeur et le texte ne sont plus ajoutés à la commande PowerShell (faille de sécurité).
 - Ordinateur : les titres des notifications (nom de l'expéditeur ou d'un nouveau nœud) ne sont plus écrits dans le journal.
 - La déconnexion et le changement d’appareil n’attendent plus la synchronisation des statistiques (cela pouvait durer plus de dix secondes).

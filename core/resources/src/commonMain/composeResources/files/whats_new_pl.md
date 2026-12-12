@@ -60,6 +60,7 @@
 - **Aktualizacja firmware: więcej prób po niepowodzeniu (wszystkie wersje).** Gdy urządzenie nRF52 nie pokaże się w trybie aktualizacji, aplikacja prosi je o to jeszcze do ośmiu razy. „Ponów próbę” po nieudanej aktualizacji ESP32 najpierw łączy się z urządzeniem. Przez Wi-Fi dłużej szuka urządzenia (10 s zamiast 3 s). Gdy aktualizacja nRF52 przez Bluetooth nie ruszy, pojawia się przycisk „Zaktualizuj przez USB” (przy własnym pliku prosi o plik .uf2). Przez Wi-Fi przyjmowana jest tylko odpowiedź od aktualizowanego urządzenia.
 - **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b12774 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
 ## fix | Naprawione błędy
+- Log: dotknięcie mapy zapisuje miejsce na ekranie, a nie na mapie, a krótkie komunikaty bez treści.
 - Windows: powiadomienia o wiadomościach wyświetlają się jako powiadomienia systemu, a nazwa nadawcy i treść nie są już doklejane do polecenia PowerShell (błąd bezpieczeństwa).
 - Komputer: tytuły powiadomień (np. nazwa nadawcy lub nowego węzła) nie trafiają już do logu.
 - Rozłączanie i przełączanie urządzeń nie czeka już na synchronizację statystyk (potrafiło to trwać kilkanaście sekund).

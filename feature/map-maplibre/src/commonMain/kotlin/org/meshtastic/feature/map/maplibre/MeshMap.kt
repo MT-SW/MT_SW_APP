@@ -352,7 +352,7 @@ private fun ReportMapDrawn(mapState: MapState) {
 private fun logTap(event: ClickEvent, tap: Position?, shown: DpSize, mapState: MapState, scale: Float) {
     Logger.i {
         // Screen points only; the place on the map is not written down.
-        "Mapa: dotknięcie ekranu w ${event.position}, trafiło w mapę ${tap != null}, " +
+        "Mapa: dotknięcie ekranu w ${event.screenOffset}, trafiło w mapę ${tap != null}, " +
             "widok ${shown.text()}, mapa ${mapState.viewport?.size?.text()}, skala wyświetlania $scale"
     }
 }
