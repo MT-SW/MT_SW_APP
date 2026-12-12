@@ -329,14 +329,13 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
         withContext(dispatchers.io) {
             statsSyncRun.withLock {
                 // The databases are registered as being read, so the cache limit does not close them under the sync.
-                val databases =
-                    mutex.withLock {
-                        val opened = deviceDbNamesLocked().map { getOrOpenDatabase(it) }
-                        writerTrackerMutex.withLock {
-                            opened.forEach { activeReaders[it] = (activeReaders[it] ?: 0) + 1 }
-                        }
-                        opened
+                val databases = mutex.withLock {
+                    val opened = deviceDbNamesLocked().map { getOrOpenDatabase(it) }
+                    writerTrackerMutex.withLock {
+                        opened.forEach { activeReaders[it] = (activeReaders[it] ?: 0) + 1 }
                     }
+                    opened
+                }
                 try {
                     syncEveryPair(databases)
                 } finally {
