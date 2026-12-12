@@ -1642,10 +1642,7 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
             val finished = timing.finished
             val waited = started?.let { it - timing.queued } ?: elapsed
             val held = if (started != null && finished != null) finished - started else Duration.ZERO
-            Logger.w {
-                "withDb took ${elapsed.inWholeMilliseconds}ms (waited ${waited.inWholeMilliseconds}ms, held " +
-                    "${held.inWholeMilliseconds}ms) in ${callerOf(block)}"
-            }
+            noteSlowWrite(callerOf(block), elapsed.inWholeMilliseconds, waited, held)
         }
         val failure = execution.getCompletionExceptionOrNull() ?: return execution.getCompleted()
         handleDbBlockFailure(admission, failure)
@@ -1655,6 +1652,46 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
      * Names the code that passed [block], from its compiled lambda class (`Owner$method$N`). R8 keeps these names (see
      * `proguard-rules.pro`); a platform without class names reports `unnamed`.
      */
+    /** Slow writes of one caller since the last line written about them. */
+    private class SlowWrites(var since: TimeSource.Monotonic.ValueTimeMark) {
+        var count = 0
+        var totalMs = 0L
+        var maxMs = 0L
+    }
+
+    private val slowWrites = mutableMapOf<String, SlowWrites>()
+    private val slowWritesLock = SynchronizedObject()
+
+    /**
+     * The first slow write of a caller is logged at once; the following ones are gathered into one line a minute with
+     * their number, average and longest time. A slow disk otherwise fills a third of the log with the same warning.
+     */
+    private fun noteSlowWrite(caller: String, elapsedMs: Long, waited: Duration, held: Duration) {
+        val line =
+            synchronized(slowWritesLock) {
+                val known = slowWrites[caller]
+                if (known == null) {
+                    slowWrites[caller] = SlowWrites(TimeSource.Monotonic.markNow())
+                    "withDb took ${elapsedMs}ms (waited ${waited.inWholeMilliseconds}ms, held " +
+                        "${held.inWholeMilliseconds}ms) in $caller"
+                } else {
+                    known.count++
+                    known.totalMs += elapsedMs
+                    known.maxMs = maxOf(known.maxMs, elapsedMs)
+                    if (known.since.elapsedNow().inWholeMilliseconds < SLOW_WRITE_REPORT_MS) {
+                        null
+                    } else {
+                        val summary =
+                            "withDb slow ${known.count} times since the last line (average " +
+                                "${known.totalMs / known.count}ms, longest ${known.maxMs}ms) in $caller"
+                        slowWrites[caller] = SlowWrites(TimeSource.Monotonic.markNow())
+                        summary
+                    }
+                }
+            }
+        if (line != null) Logger.w { line }
+    }
+
     private fun callerOf(block: Any): String =
         block::class.toString().removePrefix("class ").takeUnless { it.isBlank() || it == "null" } ?: "unnamed"
 
@@ -2048,6 +2085,8 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     internal companion object {
         private const val BACKFILL_COLD_START_DELAY_MS = 2_000L
         private const val WITH_DB_SLOW_OPERATION_MS = 1_000L
+
+        private const val SLOW_WRITE_REPORT_MS = 60_000L
 
         /**
          * Upper bound on the lane wait plus the callback itself. Writer admission is bounded separately by

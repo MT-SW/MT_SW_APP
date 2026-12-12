@@ -17,6 +17,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- Registro mais leve e claro: avisos repetidos de gravação lenta no banco de dados são reunidos em uma linha por minuto.
 - As sombras do novo visual exigem menos do aparelho (menos calor) e têm a mesma aparência.
 - **Mudanças do original (todas as versões, 12 de dezembro de 2026).** Etiquetas também são impressas pela Niimbot B1 (largura de 50 mm: 30 mm, 50 mm redonda, 80 mm). Os indicadores VOC e NOx têm novos limites e quatro níveis: normal, moderado, alto, muito alto. Biblioteca MQTT mais recente (MQTTastic 0.10.0) e novos dados de hardware.
 - **Aviso de tradução automática (todas as versões).** Em idiomas diferentes do polonês e do inglês, o aplicativo informa uma vez que a tradução é em grande parte automática e permite relatar erros.

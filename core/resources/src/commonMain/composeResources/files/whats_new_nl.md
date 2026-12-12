@@ -17,6 +17,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- Lichter en overzichtelijker logboek: herhaalde waarschuwingen over traag schrijven naar de database worden samengevoegd tot één regel per minuut.
 - Schaduwen in het nieuwe uiterlijk belasten het apparaat minder (minder warmte) en zien er hetzelfde uit.
 - **Wijzigingen ten opzichte van het origineel (alle versies, 12 december 2026).** Labels printen nu ook op de Niimbot B1 (50 mm breed: 30 mm, 50 mm rond, 80 mm). De VOC- en NOx-indexen hebben nieuwe grenzen en vier niveaus: normaal, matig, hoog, zeer hoog. Nieuwere MQTT-bibliotheek (MQTTastic 0.10.0) en nieuwe hardwaregegevens.
 - **Melding over machinevertaling (alle versies).** In talen anders dan Pools en Engels meldt de app één keer dat de vertaling grotendeels door een machine is gemaakt, en biedt zij aan een fout te melden.

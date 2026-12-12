@@ -17,6 +17,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- Lżejszy i czytelniejszy log: powtarzające się ostrzeżenia o wolnym zapisie bazy są zbierane w jedną linijkę na minutę.
 - Cienie w nowym wyglądzie mniej obciążają sprzęt (mniej grzania), a wyglądają tak samo.
 - **Zmiany z oryginału (wszystkie wersje, 12 grudnia 2026).** Etykiety drukuje też Niimbot B1 (szerokość 50 mm: 30 mm, 50 mm okrągła, 80 mm). Wskaźniki VOC i NOx mają nowe progi i cztery poziomy: normalny, umiarkowany, wysoki, bardzo wysoki. Nowsza biblioteka MQTT (MQTTastic 0.10.0) i nowe dane sprzętu.
 - **Powiadomienie o tłumaczeniu maszynowym (wszystkie wersje).** W językach innych niż polski i angielski aplikacja raz informuje, że tłumaczenie jest w dużej części maszynowe, i pozwala zgłosić błąd.
