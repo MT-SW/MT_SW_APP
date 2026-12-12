@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="app_description">Mesh sieť nezávislá od infraštruktúry pre bezpečnú komunikáciu na veľké vzdialenosti prostredníctvom rádia LoRa.</string>
+    <string name="app_name">MT_SW_APP</string>
+    <string name="nfc_tag_emulation_service">Zdieľanie kontaktov a kanálov MT_SW</string>
+</resources>

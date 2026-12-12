@@ -114,13 +114,13 @@
         <item quantity="one">Vymazať správu?</item>
         <item quantity="few">Vymazať %1$s správy?</item>
         <item quantity="many">Vymazať %1$s správ?</item>
-        <item quantity="other">Vymazať správy?</item>
+        <item quantity="other">Vymazať %1$s správ?</item>
     </plurals>
     <string name="delivery_confirmed">Doručenie potvrdené</string>
     <string name="desc_node_filter_clear">vymazať filter uzlov</string>
     <string name="description">Popis</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="details">Detaily</string>
     <string name="detection_sensor">Detekčný senzor</string>
     <!-- DEVICE -->
@@ -162,7 +162,7 @@
     <string name="filter_icon">Filter</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Nutná aktualizácia firmvéru</string>
-    <string name="firmware_old">Firmvér vysielača je príliš zastaralý, aby dokázal komunikovať s aplikáciou. Viac informácií nájdete na <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">našom sprievodcovi inštaláciou firmvéru</a>.</string>
+    <string name="firmware_old">Firmvér zariadenia je príliš starý na komunikáciu s touto aplikáciou. Viac informácií nájdete v <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">našom sprievodcovi inštaláciou firmvéru</a>.</string>
     <string name="firmware_too_old">Nutná aktualizácia firmvéru.</string>
     <string name="firmware_update_details">Detaily</string>
     <string name="firmware_update_failed">Aktualizácia zlyhala</string>
@@ -251,9 +251,9 @@
     <string name="mesh_beacon_target_channel_index">Kanál</string>
     <string name="mesh_beacon_target_default">Predvolené</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notifikácie upozornení</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_low_battery_notifications">Upozornenia o slabej batérii</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Upozornenia o slabej batérii (obľúbene uzle)</string>
     <string name="meshtastic_new_nodes_notifications">Notifikácie nových uzlov</string>
@@ -272,7 +272,7 @@
     <string name="mqtt_status_disconnected">Odpojené</string>
     <string name="mqtt_topic_finder_level_region">Región</string>
     <string name="must_set_region">Musíte nastaviť región!</string>
-    <string name="must_update">Musíte aktualizovať aplikáciu na Google Play store (alebo z Github). Je príliš stará pre komunikáciu s touto verziou firmvéru vysielača. Viac informácií k tejto téme nájdete na <a href="https://meshtastic.org/docs/software/android/installation">Meshtastic docs</a>.</string>
+    <string name="must_update">Musíte aktualizovať túto aplikáciu v obchode s aplikáciami (alebo na Githube). Je príliš stará na komunikáciu s týmto firmvérom zariadenia. Prečítajte si naše &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;dokumentáciu&lt;/a&gt; k tejto téme.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 týždeň</string>
     <string name="mute_8_hours">8 hodín</string>
@@ -430,8 +430,8 @@
     <!-- TAK -->
     <string name="telemetry">Telemetria</string>
     <string name="theme">Téma</string>
-    <string name="theme_dark">Tmavá</string>
-    <string name="theme_light">Svetlá</string>
+    <string name="theme_dark">Štandardný</string>
+    <string name="theme_light">Štandardný</string>
     <string name="theme_system">Predvolená systémom</string>
     <string name="timeout">Časový limit</string>
     <string name="timestamp">Časová značka</string>
@@ -442,9 +442,9 @@
     <string name="traceroute_direct">Priamo</string>
     <plurals name="traceroute_hops">
         <item quantity="one">1 skok</item>
-        <item quantity="few">%d skoky</item>
-        <item quantity="many">%d skokov</item>
-        <item quantity="other">%d skokov</item>
+        <item quantity="few">%1$d skoky</item>
+        <item quantity="many">%1$d skokov</item>
+        <item quantity="other">%1$d skokov</item>
     </plurals>
     <string name="traceroute_log">Trasovanie</string>
     <!-- TRAFFIC -->
