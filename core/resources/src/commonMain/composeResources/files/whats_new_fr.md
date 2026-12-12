@@ -1,6 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Nouvelles fonctionnalités
-- Fréquence des données dans « Apparence » : mesures sur les graphiques et enregistrement de votre appareil toutes les 1, 5, 15, 30 ou 60 minutes. Uniquement pour l’appareil connecté.
+- Fréquence des données dans « Données, journaux et diagnostic » : mesures sur les graphiques et enregistrement de votre appareil toutes les 1, 5, 15, 30 ou 60 minutes. Uniquement pour l’appareil connecté.
 - **Actualisation en arrière-plan (iPhone et iPad).** Fonctions MT_SW : le système réveille brièvement l'application de temps en temps, sans autorisation de localisation. Activée par défaut ; le système choisit le moment.
 - **Plus d'options ESP32 par USB.** Sous la roue dentée ESP32 sont apparus : compression lors du téléversement (activée par défaut), vitesse jusqu'à 921600, adresses prêtes pour les fichiers supplémentaires et effacement de la mémoire avec confirmation. La taille de la mémoire est lue depuis la puce. Non vérifié sur l'appareil.
 - **Mise à jour ESP32 par USB (Android et ordinateur).** Un fichier ordinaire ne téléverse que l'application. Les fichiers factory et full après activation de l'installation complète ; en mode avancé, une adresse propre, plusieurs fichiers, effacement de la mémoire et téléversement plus rapide. Un téléversement rapide raté revient à la vitesse normale, et lorsque l'appareil n'entre pas en mode de téléversement, l'application indique les boutons BOOT et RESET.

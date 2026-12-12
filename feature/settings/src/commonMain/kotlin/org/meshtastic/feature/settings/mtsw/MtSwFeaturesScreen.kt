@@ -140,6 +140,7 @@ import org.meshtastic.core.resources.node_color_pick
 import org.meshtastic.core.resources.node_color_summary
 import org.meshtastic.core.resources.node_color_title
 import org.meshtastic.core.resources.node_layout_section_title
+import org.meshtastic.core.resources.own_interval_title
 import org.meshtastic.core.resources.presence_device_switch
 import org.meshtastic.core.resources.presence_more_summary
 import org.meshtastic.core.resources.presence_more_title
@@ -206,6 +207,7 @@ import org.meshtastic.feature.settings.component.AppIconSettingsItem
 import org.meshtastic.feature.settings.component.AppLogSettings
 import org.meshtastic.feature.settings.component.AppUpdateSettings
 import org.meshtastic.feature.settings.component.AutostartSettings
+import org.meshtastic.feature.settings.component.DataIntervalSettings
 import org.meshtastic.feature.settings.component.DatabaseSyncSettingItems
 import org.meshtastic.feature.settings.component.ElementAdvancedSettings
 import org.meshtastic.feature.settings.component.ElementBasicSettings
@@ -757,6 +759,7 @@ fun ElementLookScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit, 
 @Composable
 fun DataAndLogsScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit, onNavigate: (Route) -> Unit) {
     val retentionDays by settingsViewModel.meshLogRetentionDays.collectAsStateWithLifecycle()
+    val uiOptionsMap by settingsViewModel.uiOptions.collectAsStateWithLifecycle()
     FloatingBarUnderlap()
     Scaffold(
         topBar = {
@@ -786,6 +789,10 @@ fun DataAndLogsScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit, 
                     retentionDays = retentionDays,
                     onSelected = { settingsViewModel.setMeshLogRetentionDays(it) },
                 )
+            }
+
+            ExpressiveSection(title = stringResource(Res.string.own_interval_title)) {
+                DataIntervalSettings(options = UiOptions(uiOptionsMap), onChange = settingsViewModel::setUiOption)
             }
 
             // All the folders in one place: the app's data, the pictures taken in the app and the logs.

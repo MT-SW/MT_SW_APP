@@ -1,6 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
-- Częstość danych w „Wygląd”: odczyty na wykresach i zapis danych własnego urządzenia co 1, 5, 15, 30 lub 60 minut. Tylko dla urządzenia, z którym jesteś połączony.
+- Częstość danych w „Dane, logi i diagnostyka”: odczyty na wykresach i zapis danych własnego urządzenia co 1, 5, 15, 30 lub 60 minut. Tylko dla urządzenia, z którym jesteś połączony.
 - **Odświeżanie w tle (iPhone i iPad).** Funkcje MT_SW → Praca w tle: system co jakiś czas budzi aplikację na chwilę, bez zgody na lokalizację. Domyślnie włączone; porę wybiera system.
 - **Więcej opcji ESP32 przez USB.** Pod zębatką ESP32 doszły: kompresja przy wgrywaniu (domyślnie włączona), prędkość do 921600, gotowe adresy dla dodatkowych plików i czyszczenie pamięci z potwierdzeniem. Rozmiar pamięci jest odczytywany z układu. Niesprawdzone na urządzeniu.
 - **Aktualizacja ESP32 przez USB (Android i komputer).** Zwykły plik wgrywa tylko aplikację. Pliki factory i full po włączeniu pełnej instalacji; w trybie zaawansowanym własny adres, kilka plików, czyszczenie pamięci i szybsze wgrywanie. Nieudane szybkie wgrywanie wraca do zwykłej prędkości, a gdy urządzenie nie wejdzie w tryb wgrywania, aplikacja podpowiada przyciski BOOT i RESET.
