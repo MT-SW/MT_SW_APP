@@ -320,32 +320,48 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
         launchManagerWork { datastore.edit { it[statsSyncKey] = enabled } }
     }
 
+    /** One statistics sync at a time. It does not hold [mutex] while it runs, so switching never waits for it. */
+    private val statsSyncRun = Mutex()
+
     override suspend fun syncSharedNodeStats(): Int = withManagerOperation {
         withContext(dispatchers.io) {
-            mutex.withLock {
-                val databases = deviceDbNamesLocked().map { getOrOpenDatabase(it) }
-                var written = 0
-                // A device switch (or a disconnect) waits for this lock, so the sync gives way to it at once.
-                val giveWay = { switchesWaiting.value > 0 }
-                for (i in databases.indices) {
-                    for (j in i + 1 until databases.size) {
-                        if (giveWay()) break
-                        written +=
-                            DatabaseStatsSync.sync(
-                                databases[i],
-                                databases[j],
-                                requireSameRadioSettings = true,
-                                stop = giveWay,
-                            )
+            statsSyncRun.withLock {
+                // The databases are registered as being read, so the cache limit does not close them under the sync.
+                val databases =
+                    mutex.withLock {
+                        val opened = deviceDbNamesLocked().map { getOrOpenDatabase(it) }
+                        writerTrackerMutex.withLock {
+                            opened.forEach { activeReaders[it] = (activeReaders[it] ?: 0) + 1 }
+                        }
+                        opened
                     }
+                try {
+                    syncEveryPair(databases)
+                } finally {
+                    withContext(NonCancellable) { databases.forEach { endRead(it) } }
                 }
-                if (giveWay()) {
-                    Logger.i { "Statistics sync: stopped for a device switch, the rest follows later" }
-                    requestStatsSync("continued after a device switch")
-                }
-                written
             }
         }
+    }
+
+    private suspend fun syncEveryPair(databases: List<MeshtasticDatabase>): Int {
+        var written = 0
+        // Only closing the app ends a started sync; a device switch or a disconnect goes on beside it.
+        val closing = { lifecycleState != LifecycleState.OPEN }
+        for (i in databases.indices) {
+            for (j in i + 1 until databases.size) {
+                if (closing()) return written
+                written +=
+                    DatabaseStatsSync.sync(
+                        databases[i],
+                        databases[j],
+                        requireSameRadioSettings = true,
+                        stop = closing,
+                        exclusive = { block -> mutex.withLock { block() } },
+                    )
+            }
+        }
+        return written
     }
 
     /**
@@ -943,20 +959,12 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     protected open suspend fun verifyMergeMarker(destination: MeshtasticDatabase, sourceName: String): Boolean =
         destination.mergeMarkerDao().isMerged(sourceName)
 
-    /** Device switches waiting for the manager lock; a running statistics sync gives way to them. */
-    private val switchesWaiting = atomic(0)
-
     /** Switch active database to the one associated with [address]. Serialized via mutex. */
     override suspend fun switchActiveDatabase(address: String?) {
         val asked = TimeSource.Monotonic.markNow()
-        switchesWaiting.incrementAndGet()
-        try {
-            switchActiveDatabaseLocked(address)
-        } finally {
-            switchesWaiting.decrementAndGet()
-            val took = asked.elapsedNow().inWholeMilliseconds
-            if (took > SLOW_SWITCH_MS) Logger.w { "Switching the database took $took ms" }
-        }
+        switchActiveDatabaseLocked(address)
+        val took = asked.elapsedNow().inWholeMilliseconds
+        if (took > SLOW_SWITCH_MS) Logger.w { "Switching the database took $took ms" }
     }
 
     private suspend fun switchActiveDatabaseLocked(address: String?) = withManagerOperation {
@@ -1039,8 +1047,6 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     }
 
     protected open fun schedulePostSwitchMaintenance(dbName: String, db: MeshtasticDatabase) {
-        // Bring the statistics of nodes shared with the other device databases up to date for the one now shown.
-        requestStatsSync("device switched")
         // Defer LRU eviction so switch is not blocked by filesystem work
         launchManagerWork(dispatchers.io) { enforceCacheLimit() }
 

@@ -43,45 +43,39 @@ object DatabaseStatsSync {
      * Synchronizes [a] and [b] both ways; returns how many rows were written (nodes + history entries). With
      * [requireSameRadioSettings] it only runs when both radios are known to be on the same radio settings (region,
      * preset, frequency): radios on different settings hear different things, so their data must not be mixed.
-     * [stop] is asked between the portions of work: when it says true the sync ends early and the next one completes
-     * what is left, so a device switch or a disconnect never waits for a long sync.
+     * The node rows are read and written inside [exclusive] (the caller keeps other writers out for that short part);
+     * the long history part runs outside it. [stop] is asked between the portions of work: true ends the sync early
+     * (the app is closing).
      */
     suspend fun sync(
         a: MeshtasticDatabase,
         b: MeshtasticDatabase,
         requireSameRadioSettings: Boolean = false,
         stop: () -> Boolean = { false },
+        exclusive: suspend (suspend () -> Unit) -> Unit = { it() },
     ): Int {
         if (requireSameRadioSettings && !sameRadioSettings(a, b)) {
             Logger.d { "Statistics sync paused: the two devices are not (known to be) on the same radio settings" }
             return 0
         }
-        val written = syncCommonNodes(a, b, stop)
+        val written = syncCommonNodes(a, b, stop, exclusive)
         if (written > 0) Logger.i { "Statistics sync between two device databases: $written entries" }
         return written
     }
 
     /** Copies what is missing between the nodes both databases know, and their history. Returns the rows written. */
-    private suspend fun syncCommonNodes(a: MeshtasticDatabase, b: MeshtasticDatabase, stop: () -> Boolean): Int {
-        val nodesA = a.nodeInfoDao().getAllNodesSnapshot().associateBy { it.num }
-        val nodesB = b.nodeInfoDao().getAllNodesSnapshot().associateBy { it.num }
-        val common = nodesA.keys.intersect(nodesB.keys).toList()
+    private suspend fun syncCommonNodes(
+        a: MeshtasticDatabase,
+        b: MeshtasticDatabase,
+        stop: () -> Boolean,
+        exclusive: suspend (suspend () -> Unit) -> Unit,
+    ): Int {
+        var common = emptyList<Int>()
         var written = 0
-        val toA = ArrayList<NodeEntity>()
-        val toB = ArrayList<NodeEntity>()
-        for (num in common) {
-            val na = nodesA.getValue(num)
-            val nb = nodesB.getValue(num)
-            // Only a row that really changes is written, so a repeated sync does not rewrite the same nodes again.
-            merged(own = na, other = nb).takeIf { it != na }?.let(toA::add)
-            merged(own = nb, other = na).takeIf { it != nb }?.let(toB::add)
-        }
-        if (toA.isNotEmpty()) a.nodeInfoDao().putAll(toA)
-        if (toB.isNotEmpty()) b.nodeInfoDao().putAll(toB)
-        written += toA.size + toB.size
-        if (toA.isNotEmpty() || toB.isNotEmpty()) {
-            val readings = readingsTaken(nodesA, toA) + readingsTaken(nodesB, toB)
-            Logger.i { "Statistics sync: ${toA.size + toB.size} node rows changed, $readings newer reading(s) taken" }
+        exclusive {
+            val (nodes, rows) = syncNodeRows(a, b)
+            common = nodes
+            written = rows
         }
         for (part in common.chunked(CHUNK)) {
             if (stop()) break
@@ -103,6 +97,29 @@ object DatabaseStatsSync {
             }
         }
         return written
+    }
+
+    /** Brings the node rows both databases know up to date; returns their numbers and how many rows were written. */
+    private suspend fun syncNodeRows(a: MeshtasticDatabase, b: MeshtasticDatabase): Pair<List<Int>, Int> {
+        val nodesA = a.nodeInfoDao().getAllNodesSnapshot().associateBy { it.num }
+        val nodesB = b.nodeInfoDao().getAllNodesSnapshot().associateBy { it.num }
+        val common = nodesA.keys.intersect(nodesB.keys).toList()
+        val toA = ArrayList<NodeEntity>()
+        val toB = ArrayList<NodeEntity>()
+        for (num in common) {
+            val na = nodesA.getValue(num)
+            val nb = nodesB.getValue(num)
+            // Only a row that really changes is written, so a repeated sync does not rewrite the same nodes again.
+            merged(own = na, other = nb).takeIf { it != na }?.let(toA::add)
+            merged(own = nb, other = na).takeIf { it != nb }?.let(toB::add)
+        }
+        if (toA.isNotEmpty()) a.nodeInfoDao().putAll(toA)
+        if (toB.isNotEmpty()) b.nodeInfoDao().putAll(toB)
+        if (toA.isNotEmpty() || toB.isNotEmpty()) {
+            val readings = readingsTaken(nodesA, toA) + readingsTaken(nodesB, toB)
+            Logger.i { "Statistics sync: ${toA.size + toB.size} node rows changed, $readings newer reading(s) taken" }
+        }
+        return common to toA.size + toB.size
     }
 
     private fun readingsTaken(before: Map<Int, NodeEntity>, after: List<NodeEntity>): Int = after.sumOf { node ->
