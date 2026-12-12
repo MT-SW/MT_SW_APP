@@ -20,6 +20,7 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import kotlin.uuid.Uuid
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.Job
 import okio.ByteString.Companion.toByteString
@@ -29,6 +30,7 @@ import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.Node
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.util.decodeOrNull
 import org.meshtastic.core.model.util.effectivePortNum
 import org.meshtastic.core.model.util.isLora
@@ -47,6 +49,7 @@ import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.ServiceStateWriter
+import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.proto.AdminMessage
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.DisplayPalette
@@ -55,13 +58,13 @@ import org.meshtastic.proto.LogRecord
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.NodeInfo
 import org.meshtastic.proto.PortNum
+import org.meshtastic.proto.Telemetry
 import org.meshtastic.sdk.ConfigBundle
 import org.meshtastic.sdk.DisplayImage
 import org.meshtastic.sdk.MeshEvent
 import org.meshtastic.sdk.NodeChange
 import org.meshtastic.sdk.RadioSessionEvent
 import org.meshtastic.sdk.redacted
-import kotlin.uuid.Uuid
 
 /**
  * Writes one app radio session's typed SDK session events into Room, the repositories and the app's packet consumers.
@@ -82,6 +85,7 @@ class RadioSessionProjection(
     private val displayMirrorManager: Lazy<DisplayMirrorManager>,
     private val radioInterfaceService: RadioInterfaceService,
     private val scope: ServiceScope,
+    private val uiPrefs: UiPrefs,
 ) {
     private data class LocalRefresh(val generation: Long, val atMillis: Long)
 
@@ -296,7 +300,8 @@ class RadioSessionProjection(
                 portNum = decoded.effectivePortNum(),
                 fromRadio = FromRadio.Builder().also { wb -> wb.packet = loggedPacket }.build(),
             )
-        val logJob = insertMeshLog(log, session)
+        val logJob =
+            if (isOwnTelemetryTooSoon(packet, myNodeNum)) Job().apply { complete() } else insertMeshLog(log, session)
         radioInterfaceService.launchSessionWork(scope, session) { serviceStateWriter.emitMeshPacket(packet) }
 
         if (packet.from != myNodeNum) refreshLocalNodeLastHeard(session, myNodeNum)
@@ -453,12 +458,53 @@ class RadioSessionProjection(
         withHandlerTimeout("SDK $label", block)
     }
 
+    /** When each kind of our own telemetry was last written; the key holds the node, so devices do not mix. */
+    private val ownTelemetrySaved = mutableMapOf<Pair<Int, Int>, Long>()
+
+    /**
+     * Whether this is telemetry our own device sends by itself and one of its kind was written less than the chosen
+     * interval ago. Only the history is thinned: the values shown now come from every packet. Answers to a request
+     * are always written. Called only for received packets, which are handled one at a time.
+     */
+    private fun isOwnTelemetryTooSoon(packet: MeshPacket, myNodeNum: Int): Boolean {
+        val decoded = packet.decoded ?: return false
+        if (packet.from != myNodeNum || decoded.portnum != PortNum.TELEMETRY_APP || decoded.request_id != 0) {
+            return false
+        }
+        val minutes = UiOptions(uiPrefs.uiOptions.value)[UiOptions.OWN_SAVE_INTERVAL]
+        if (minutes <= 1) return false
+        val telemetry = Telemetry.ADAPTER.decodeOrNull(decoded.payload, Logger) ?: return false
+        val kind =
+            listOf(
+                telemetry.device_metrics,
+                telemetry.local_stats,
+                telemetry.environment_metrics,
+                telemetry.air_quality_metrics,
+                telemetry.power_metrics,
+                telemetry.health_metrics,
+                telemetry.host_metrics,
+            )
+                .indexOfFirst { it != null }
+        val key = myNodeNum to kind
+        val now = nowMillis
+        val last = ownTelemetrySaved[key]
+        if (last != null && now - last < minutes * MINUTE_MS - INTERVAL_SLACK_MS) return true
+        ownTelemetrySaved[key] = now
+        Logger.d { "Own telemetry written to the history (kind $kind), next one in $minutes min" }
+        return false
+    }
+
     private fun insertMeshLog(log: MeshLog, session: RadioSessionContext): Job =
         radioInterfaceService.launchSessionWork(scope, session) { meshLogRepository.value.insert(log) }
 
     private companion object {
         /** One local-node write per SDK heartbeat interval keeps the node fresh without database churn. */
         const val LOCAL_NODE_REFRESH_INTERVAL_MS = 30_000L
+
+        const val MINUTE_MS = 60_000L
+
+        /** Readings arrive a little early or late; without this every other one would miss its turn. */
+        const val INTERVAL_SLACK_MS = 10_000L
 
         const val TYPE_PACKET = "Packet"
         const val TYPE_LOG_RECORD = "LogRecord"

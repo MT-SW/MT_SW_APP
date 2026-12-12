@@ -5686,4 +5686,12 @@
     <string name="background_refresh_info">De iPhone of iPad wekt de app kort, zodat die opnieuw met het apparaat kan verbinden, gegevens kan ontvangen en de widget kan verversen. Het systeem bepaalt wanneer: dat kan om de paar minuten zijn of eens in de paar uur, dus het is geen vaste verbinding (daarvoor is er „Op de achtergrond blijven draaien”). Het werkt niet als u de app in de appkiezer wegveegt, als „Ververs op achtergrond” in de systeeminstellingen uit staat of als de energiebesparingsmodus aan staat.</string>
     <string name="background_refresh_summary">Het systeem wekt de app af en toe even. Zonder locatie.</string>
     <string name="background_refresh_title">Verversen op de achtergrond</string>
+    <string name="own_interval_title">Gegevensinterval</string>
+    <string name="own_interval_chart">Metingen in grafieken van mijn apparaat</string>
+    <string name="own_interval_save">Gegevens van mijn apparaat opslaan</string>
+    <string name="own_interval_one">Elke minuut (alles)</string>
+    <string name="own_interval_every">Elke %1$d min</string>
+    <string name="own_interval_info_title">Gegevensinterval</string>
+    <string name="own_interval_info_1">Beide instellingen gelden alleen voor het verbonden apparaat. Gegevens van andere nodes worden als voorheen ontvangen, opgeslagen en getoond. In grafieken en de lijsten eronder staat per periode één meting, de laatste. Er wordt niets gewist: kies elke minuut om weer alles te zien.</string>
+    <string name="own_interval_info_2">Minder vaak opslaan houdt de geschiedenis van uw apparaat kleiner. Overgeslagen metingen zijn niet terug te halen. De huidige waarden worden nog elke minuut ververst en antwoorden op uw verzoeken worden altijd opgeslagen.</string>
 </resources>

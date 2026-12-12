@@ -4210,4 +4210,12 @@
     <string name="background_refresh_info">iPhone nebo iPad aplikaci na krátkou dobu probudí, aby se mohla znovu připojit k zařízení, přijmout data a obnovit widget. Čas určuje systém: může to být po několika desítkách minut i jednou za pár hodin, nejde tedy o trvalé spojení (k tomu slouží „Zůstat aktivní na pozadí“). Nefunguje, pokud aplikaci zavřete v přepínači aplikací, pokud je v nastavení systému vypnutá „Aktualizace na pozadí“ nebo je zapnutý režim nízké spotřeby.</string>
     <string name="background_refresh_summary">Systém aplikaci občas na chvíli probudí. Bez polohy.</string>
     <string name="background_refresh_title">Aktualizace na pozadí</string>
+    <string name="own_interval_title">Četnost dat</string>
+    <string name="own_interval_chart">Odečty v grafech mého zařízení</string>
+    <string name="own_interval_save">Ukládání dat mého zařízení</string>
+    <string name="own_interval_one">Každou minutu (vše)</string>
+    <string name="own_interval_every">Každých %1$d min</string>
+    <string name="own_interval_info_title">Četnost dat</string>
+    <string name="own_interval_info_1">Obě nastavení se týkají jen připojeného zařízení. Data ostatních uzlů se přijímají, ukládají a zobrazují jako dosud. V grafech a seznamech pod nimi je z každého úseku jeden odečet, ten poslední. Nic se nemaže: zvolte každou minutu a uvidíte znovu vše.</string>
+    <string name="own_interval_info_2">Méně časté ukládání zmenšuje historii vašeho zařízení. Vynechané odečty nelze obnovit. Aktuální hodnoty se dál obnovují každou minutu a odpovědi na vaše dotazy se ukládají vždy.</string>
 </resources>

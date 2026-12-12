@@ -3532,6 +3532,15 @@
     <string name="orient_north">Orient north</string>
     <string name="orp">ORP</string>
     <string name="overflow_menu">Overflow menu</string>
+    <!-- OWN -->
+    <string name="own_interval_chart">Readings on charts of my device</string>
+    <string name="own_interval_every">Every %1$d min</string>
+    <string name="own_interval_info_1">Both settings apply only to the device you are connected to. Data of other nodes is received, saved and shown as before. On charts and in the lists under them one reading of every stretch is shown, the last one. Nothing is deleted: choose every minute to see all again.</string>
+    <string name="own_interval_info_2">Saving less often keeps the history of your own device smaller. Readings left out cannot be brought back. The values shown now still refresh every minute, and answers to your requests are always saved.</string>
+    <string name="own_interval_info_title">Data interval</string>
+    <string name="own_interval_one">Every minute (all)</string>
+    <string name="own_interval_save">Saving data of my device</string>
+    <string name="own_interval_title">Data interval</string>
     <!-- PACKET -->
     <string name="packet_authenticity">Packet authenticity</string>
     <string name="packet_authenticity_balanced">Balanced — Prefer authenticated</string>

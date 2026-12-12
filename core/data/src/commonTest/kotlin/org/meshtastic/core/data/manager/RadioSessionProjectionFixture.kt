@@ -27,10 +27,12 @@ import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.ServiceStateWriter
+import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.testing.FakeDisplayMirrorManager
 import org.meshtastic.core.testing.FakeMeshLogRepository
 import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeServiceRepository
+import org.meshtastic.core.testing.FakeUiPrefs
 
 /** A [RadioSessionProjection] over in-repo fakes; collaborators a test does not exercise fail loudly if reached. */
 @Suppress("LongParameterList")
@@ -45,6 +47,7 @@ internal fun radioSessionProjection(
     configFlowManager: Lazy<MeshConfigFlowManagerImpl> = lazy { error("config install is not under test") },
     eventHandler: Lazy<RadioSessionEventHandler> = lazy { error("session events are not under test") },
     displayMirrorManager: DisplayMirrorManager = FakeDisplayMirrorManager(),
+    uiPrefs: UiPrefs = FakeUiPrefs(),
 ): RadioSessionProjection = RadioSessionProjection(
     nodeManager = nodeManager,
     nodeRepository = nodeRepository,
@@ -56,4 +59,5 @@ internal fun radioSessionProjection(
     displayMirrorManager = lazy { displayMirrorManager },
     radioInterfaceService = radio,
     scope = scope.asServiceScope(),
+    uiPrefs = uiPrefs,
 )

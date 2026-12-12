@@ -39,6 +39,7 @@ import dev.zacsweers.metro.AssistedInject
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
+import kotlin.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,6 +52,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -65,6 +67,7 @@ import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.TelemetryType
 import org.meshtastic.core.model.TracerouteOverlay
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.evaluateTracerouteMapAvailability
 import org.meshtastic.core.model.fixOrNull
@@ -73,6 +76,7 @@ import org.meshtastic.core.model.util.GeoConstants
 import org.meshtastic.core.model.util.TELEMETRY_CHANNEL_COUNT
 import org.meshtastic.core.model.util.UnitConversions
 import org.meshtastic.core.model.util.adcVoltage
+import org.meshtastic.core.model.util.onePerInterval
 import org.meshtastic.core.model.util.oneWireTemperature
 import org.meshtastic.core.model.util.rxTimeOrNull
 import org.meshtastic.core.model.util.snrOrNull
@@ -103,11 +107,10 @@ import org.meshtastic.feature.node.domain.usecase.NodeLogSource
 import org.meshtastic.feature.node.model.MetricsState
 import org.meshtastic.feature.node.model.TimeFrame
 import org.meshtastic.proto.MeshPacket
+import org.meshtastic.proto.Paxcount as ProtoPaxcount
 import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.RouteDiscovery
 import org.meshtastic.proto.Telemetry
-import org.meshtastic.proto.Paxcount as ProtoPaxcount
-import kotlin.time.Instant
 
 /**
  * ViewModel responsible for managing and graphing metrics (telemetry, signal strength, paxcount) for a specific node.
@@ -189,14 +192,33 @@ open class MetricsViewModel(
     /** True until the node's history has been read -- the statistics screens show a loading indicator meanwhile. */
     val isLoading: StateFlow<Boolean> = nodeDetails.map { it == null }.stateInWhileSubscribed(initialValue = true)
 
+    /** MT_SW: how often the charts (and the lists under them) of our own device show a reading, in minutes. */
+    private val chartInterval =
+        uiPrefs.uiOptions
+            .map { UiOptions(it)[UiOptions.CHART_INTERVAL] }
+            .distinctUntilChanged()
+            .onEach { Logger.i { "Metric charts of our own device: one reading every $it min" } }
+
     val state: StateFlow<MetricsState> =
-        nodeDetails
-            .map { it?.metricsState ?: MetricsState.Empty }
+        combine(nodeDetails, chartInterval) { details, minutes ->
+            val all = details?.metricsState ?: MetricsState.Empty
+            // Only our own device sends this often; other nodes' charts stay as they are.
+            if (!all.isLocal) return@combine all
+            all.copy(
+                deviceMetrics = all.deviceMetrics.onePerInterval(minutes) { it.time.toLong() },
+                powerMetrics = all.powerMetrics.onePerInterval(minutes) { it.time.toLong() },
+                airQualityMetrics = all.airQualityMetrics.onePerInterval(minutes) { it.time.toLong() },
+            )
+        }
             .stateInWhileSubscribed(initialValue = MetricsState.Empty)
 
     private val environmentState: StateFlow<EnvironmentMetricsState> =
-        nodeDetails
-            .map { it?.environmentState ?: EnvironmentMetricsState() }
+        combine(nodeDetails, chartInterval) { details, minutes ->
+            val all = details?.environmentState ?: EnvironmentMetricsState()
+            val own = details?.metricsState?.isLocal == true
+            val interval = if (own) minutes else 1
+            all.copy(environmentMetrics = all.environmentMetrics.onePerInterval(interval) { it.time.toLong() })
+        }
             .stateInWhileSubscribed(initialValue = EnvironmentMetricsState())
 
     private val _timeFrame = MutableStateFlow(TimeFrame.TWENTY_FOUR_HOURS)

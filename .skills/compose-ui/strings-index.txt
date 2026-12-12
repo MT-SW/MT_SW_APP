@@ -3469,6 +3469,15 @@ options
 orient_north
 orp
 overflow_menu
+### OWN ###
+own_interval_chart
+own_interval_every
+own_interval_info_1
+own_interval_info_2
+own_interval_info_title
+own_interval_one
+own_interval_save
+own_interval_title
 ### PACKET ###
 packet_authenticity
 packet_authenticity_balanced

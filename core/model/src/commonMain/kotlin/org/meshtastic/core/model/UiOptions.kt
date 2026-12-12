@@ -229,6 +229,15 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
          * card and drops under line charts), [CHART_STYLE_GRADIENT], [CHART_STYLE_OUTLINE] or [CHART_STYLE_GLOW].
          */
         const val CHART_STYLE = "charts.style"
+
+        /** How often a metric chart shows a point, in minutes; 1 (default) shows every reading. */
+        const val CHART_INTERVAL = "charts.interval"
+
+        /** How often the telemetry of our own device is written to the history, in minutes; 1 (default) keeps all. */
+        const val OWN_SAVE_INTERVAL = "own.saveInterval"
+
+        /** The choices of both intervals, in minutes. */
+        val INTERVAL_MINUTES = listOf(1, 5, 15, 30, 60)
         const val CHART_STYLE_FLAT = 0
         const val CHART_STYLE_GLASS = 1
         const val CHART_STYLE_GRADIENT = 2
@@ -325,6 +334,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         private const val DEFAULT_BLUR = 28
 
         val DEFAULTS: Map<String, Int> = buildMap {
+            put(CHART_INTERVAL, 1)
+            put(OWN_SAVE_INTERVAL, 1)
             put(NAV_HIDE, 0)
             put(NAV_SHOW, 0)
             put(NAV_ICONS, 1)

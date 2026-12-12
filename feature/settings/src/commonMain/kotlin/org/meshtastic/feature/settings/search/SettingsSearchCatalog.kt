@@ -146,6 +146,8 @@ import org.meshtastic.core.resources.node_layout_neighbors
 import org.meshtastic.core.resources.node_layout_section_title
 import org.meshtastic.core.resources.node_silence_alert
 import org.meshtastic.core.resources.notification_test_title
+import org.meshtastic.core.resources.own_interval_chart
+import org.meshtastic.core.resources.own_interval_save
 import org.meshtastic.core.resources.photo_folder_title
 import org.meshtastic.core.resources.presence_ask_now_favorites
 import org.meshtastic.core.resources.presence_ask_title
@@ -440,6 +442,8 @@ object SettingsSearchCatalog {
             Res.string.chart_style to SettingsRoute.ElementLook,
             Res.string.chart_style_health to SettingsRoute.ElementLook,
             Res.string.chart_style_node to SettingsRoute.ElementLook,
+            Res.string.own_interval_chart to SettingsRoute.ElementLook,
+            Res.string.own_interval_save to SettingsRoute.ElementLook,
             Res.string.look_presets_title to SettingsRoute.ElementLook,
             Res.string.look_backup_title to SettingsRoute.ElementLook,
             Res.string.backup_look to SettingsRoute.ElementLook,
