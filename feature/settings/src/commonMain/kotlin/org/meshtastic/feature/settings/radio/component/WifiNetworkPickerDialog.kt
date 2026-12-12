@@ -44,6 +44,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.cancel
+import org.meshtastic.core.resources.close
+import org.meshtastic.core.resources.connect
+import org.meshtastic.core.resources.hide_password
+import org.meshtastic.core.resources.password
+import org.meshtastic.core.resources.show_password
+import org.meshtastic.core.resources.wifi_pick_24ghz
+import org.meshtastic.core.resources.wifi_pick_again
+import org.meshtastic.core.resources.wifi_pick_confirm_hint
+import org.meshtastic.core.resources.wifi_pick_current
+import org.meshtastic.core.resources.wifi_pick_none
+import org.meshtastic.core.resources.wifi_pick_searching
+import org.meshtastic.core.resources.wifi_pick_secured
+import org.meshtastic.core.resources.wifi_pick_signal_fair
+import org.meshtastic.core.resources.wifi_pick_signal_good
+import org.meshtastic.core.resources.wifi_pick_signal_very_good
+import org.meshtastic.core.resources.wifi_pick_signal_weak
+import org.meshtastic.core.resources.wifi_pick_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.SecretTextField
@@ -74,12 +94,13 @@ private fun strengthIcon(rssi: Int?): ImageVector = when {
     else -> MeshtasticIcons.SignalCellular1Bar
 }
 
+@Composable
 private fun strengthText(rssi: Int?): String? = when {
     rssi == null -> null
-    rssi >= GOOD_DBM -> "Sygnał bardzo dobry"
-    rssi >= OK_DBM -> "Sygnał dobry"
-    rssi >= FAIR_DBM -> "Sygnał średni"
-    else -> "Sygnał słaby"
+    rssi >= GOOD_DBM -> stringResource(Res.string.wifi_pick_signal_very_good)
+    rssi >= OK_DBM -> stringResource(Res.string.wifi_pick_signal_good)
+    rssi >= FAIR_DBM -> stringResource(Res.string.wifi_pick_signal_fair)
+    else -> stringResource(Res.string.wifi_pick_signal_weak)
 }
 
 /**
@@ -112,20 +133,20 @@ fun WifiNetworkPickerDialog(scanner: PhoneWifiScanner, onPick: (PhoneWifiNetwork
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Wybierz sieć Wi-Fi") },
+        title = { Text(stringResource(Res.string.wifi_pick_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Radio łączy się tylko z sieciami 2,4 GHz.",
+                    text = stringResource(Res.string.wifi_pick_24ghz),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (loading) {
                     IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
-                    Text("Szukam sieci…", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(Res.string.wifi_pick_searching), style = MaterialTheme.typography.bodyMedium)
                 } else if (rows.isEmpty()) {
                     Text(
-                        text = "Nie znaleziono sieci. Sprawdź, czy Wi-Fi i lokalizacja są włączone.",
+                        text = stringResource(Res.string.wifi_pick_none),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
@@ -165,7 +186,7 @@ fun WifiNetworkPickerDialog(scanner: PhoneWifiScanner, onPick: (PhoneWifiNetwork
                                     )
                                     val info =
                                         listOfNotNull(
-                                            if (isCurrent) "Obecna sieć" else null,
+                                            if (isCurrent) stringResource(Res.string.wifi_pick_current) else null,
                                             strengthText(network.rssi),
                                         )
                                     if (info.isNotEmpty()) {
@@ -179,7 +200,7 @@ fun WifiNetworkPickerDialog(scanner: PhoneWifiScanner, onPick: (PhoneWifiNetwork
                                 if (network.secured == true) {
                                     Icon(
                                         imageVector = MeshtasticIcons.Lock,
-                                        contentDescription = "Wymaga hasła",
+                                        contentDescription = stringResource(Res.string.wifi_pick_secured),
                                         modifier = Modifier.size(18.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -190,8 +211,8 @@ fun WifiNetworkPickerDialog(scanner: PhoneWifiScanner, onPick: (PhoneWifiNetwork
                 }
             }
         },
-        dismissButton = { TextButton(onClick = { round++ }, enabled = !loading) { Text("Szukaj ponownie") } },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Zamknij") } },
+        dismissButton = { TextButton(onClick = { round++ }, enabled = !loading) { Text(stringResource(Res.string.wifi_pick_again)) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.close)) } },
     )
 }
 
@@ -215,29 +236,29 @@ fun WifiPasswordDialog(ssid: String, onConnect: (String) -> Unit, onDismiss: () 
                     onValueChange = { password = it },
                     revealed = visible,
                     inputTransformation = InputTransformation.maxLengthTrim(MAX_PASSWORD_LENGTH),
-                    label = { Text("Hasło") },
+                    label = { Text(stringResource(Res.string.password)) },
                     trailingIcon = {
                         IconButton(onClick = { visible = !visible }) {
                             Icon(
                                 imageVector =
                                 if (visible) MeshtasticIcons.VisibilityOff else MeshtasticIcons.Visibility,
-                                contentDescription = if (visible) "Ukryj hasło" else "Pokaż hasło",
+                                contentDescription = stringResource(if (visible) Res.string.hide_password else Res.string.show_password),
                             )
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(
-                    text = "Po zatwierdzeniu radio dostanie sieć i hasło i połączy się z nią (uruchomi się ponownie).",
+                    text = stringResource(Res.string.wifi_pick_confirm_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Anuluj") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
         confirmButton = {
             TextButton(onClick = { onConnect(password) }, enabled = password.length >= MIN_PASSWORD_LENGTH) {
-                Text("Połącz")
+                Text(stringResource(Res.string.connect))
             }
         },
     )

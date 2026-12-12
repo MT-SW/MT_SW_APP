@@ -74,6 +74,7 @@ import org.meshtastic.core.resources.schema_network_wifi_ssid_description
 import org.meshtastic.core.resources.udp_enabled
 import org.meshtastic.core.resources.wifi_config
 import org.meshtastic.core.resources.wifi_ip
+import org.meshtastic.core.resources.wifi_pick_from_list
 import org.meshtastic.core.resources.wifi_qr_code_error
 import org.meshtastic.core.resources.wifi_qr_code_scan
 import org.meshtastic.core.ui.component.Button
@@ -290,7 +291,7 @@ fun NetworkConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, onO
                             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).height(mediumHeight),
                             enabled = state.connected,
                         ) {
-                            Text(text = "Wybierz sieć Wi-Fi z listy", style = ButtonDefaults.textStyleFor(mediumHeight))
+                            Text(text = stringResource(Res.string.wifi_pick_from_list), style = ButtonDefaults.textStyleFor(mediumHeight))
                         }
                         if (showWifiPicker) {
                             WifiNetworkPickerDialog(

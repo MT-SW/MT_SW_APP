@@ -66,14 +66,38 @@ import org.meshtastic.core.domain.usecase.settings.GenerateVanityKeyUseCase
 import org.meshtastic.core.domain.usecase.settings.VanityKeyResult
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.cancel
+import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.node_chip_style_flat
 import org.meshtastic.core.resources.node_chip_style_glass_3d
 import org.meshtastic.core.resources.node_chip_style_standard
 import org.meshtastic.core.resources.theme_very_vivid
 import org.meshtastic.core.resources.theme_vivid
+import org.meshtastic.core.resources.vanity_any_color
+import org.meshtastic.core.resources.vanity_apply
+import org.meshtastic.core.resources.vanity_brightness
 import org.meshtastic.core.resources.vanity_chip_preview
 import org.meshtastic.core.resources.vanity_chip_preview_hint
+import org.meshtastic.core.resources.vanity_chosen
+import org.meshtastic.core.resources.vanity_color_code
+import org.meshtastic.core.resources.vanity_confirm
+import org.meshtastic.core.resources.vanity_fast_hint
+import org.meshtastic.core.resources.vanity_hue
+import org.meshtastic.core.resources.vanity_mode
+import org.meshtastic.core.resources.vanity_mode_fast
+import org.meshtastic.core.resources.vanity_mode_precise
+import org.meshtastic.core.resources.vanity_precise_hint
+import org.meshtastic.core.resources.vanity_recent
+import org.meshtastic.core.resources.vanity_result
+import org.meshtastic.core.resources.vanity_saturation
+import org.meshtastic.core.resources.vanity_searching
+import org.meshtastic.core.resources.vanity_stop
 import org.meshtastic.core.resources.vanity_theme_standard
+import org.meshtastic.core.resources.vanity_timeout
+import org.meshtastic.core.resources.vanity_title
+import org.meshtastic.core.resources.vanity_update_message
+import org.meshtastic.core.resources.vanity_update_title
+import org.meshtastic.core.resources.wifi_pick_again
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
@@ -288,17 +312,17 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
 
     if (status is VanityGrindStatus.FirmwareTooOld) {
         MeshtasticDialog(
-            title = "Wymagana aktualizacja",
-            message = "Aby użyć tej funkcji, zaktualizuj oprogramowanie urządzenia do wersji 2.8.0 lub wyższej.",
-            dismissText = "Zamknij",
+            title = stringResource(Res.string.vanity_update_title),
+            message = stringResource(Res.string.vanity_update_message),
+            dismissText = stringResource(Res.string.close),
             onDismiss = onDismiss,
         )
         return
     }
 
     MeshtasticDialog(
-        title = "Wybierz kolor",
-        dismissText = "Anuluj",
+        title = stringResource(Res.string.vanity_title),
+        dismissText = stringResource(Res.string.cancel),
         dismissable = status !is VanityGrindStatus.Grinding,
         onDismiss = {
             grindJob?.cancel()
@@ -336,7 +360,7 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
 
                 val editable = status !is VanityGrindStatus.Grinding
                 val hsv = rgbToHsv(selectedColor)
-                Text(text = "Dowolny kolor", modifier = Modifier.padding(top = 16.dp))
+                Text(text = stringResource(Res.string.vanity_any_color), modifier = Modifier.padding(top = 16.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -360,27 +384,27 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                                 }
                             }
                         },
-                        label = { Text("Kod koloru (np. FF8800)") },
+                        label = { Text(stringResource(Res.string.vanity_color_code)) },
                         singleLine = true,
                         enabled = editable,
                         modifier = Modifier.weight(1f),
                     )
                 }
-                Text(text = "Odcień")
+                Text(text = stringResource(Res.string.vanity_hue))
                 Slider(
                     value = hsv[0],
                     onValueChange = { choose(hsvToRgb(it, hsv[1], hsv[2])) },
                     enabled = editable,
                     valueRange = 0f..359f,
                 )
-                Text(text = "Nasycenie")
+                Text(text = stringResource(Res.string.vanity_saturation))
                 Slider(
                     value = hsv[1],
                     onValueChange = { choose(hsvToRgb(hsv[0], it, hsv[2])) },
                     enabled = editable,
                     valueRange = 0f..1f,
                 )
-                Text(text = "Jasność")
+                Text(text = stringResource(Res.string.vanity_brightness))
                 Slider(
                     value = hsv[2],
                     onValueChange = { choose(hsvToRgb(hsv[0], hsv[1], it)) },
@@ -389,7 +413,7 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                 )
 
                 if (recentColors.isNotEmpty()) {
-                    Text(text = "Ostatnio użyte", modifier = Modifier.padding(top = 8.dp))
+                    Text(text = stringResource(Res.string.vanity_recent), modifier = Modifier.padding(top = 8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         recentColors.forEach { rgb ->
                             Box(
@@ -404,27 +428,27 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                     }
                 }
 
-                Text(text = "Tryb szukania", modifier = Modifier.padding(top = 16.dp))
+                Text(text = stringResource(Res.string.vanity_mode), modifier = Modifier.padding(top = 16.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = !precise,
                         onClick = { precise = false },
                         enabled = editable,
-                        label = { Text("Szybko (do 20 s)") },
+                        label = { Text(stringResource(Res.string.vanity_mode_fast)) },
                     )
                     FilterChip(
                         selected = precise,
                         onClick = { precise = true },
                         enabled = editable,
-                        label = { Text("Dokładnie (do 3 min)") },
+                        label = { Text(stringResource(Res.string.vanity_mode_precise)) },
                     )
                 }
                 Text(
                     text =
                     if (precise) {
-                        "Kolor wyjdzie bardzo blisko wybranego, ale szukanie może trwać kilka minut."
+                        stringResource(Res.string.vanity_precise_hint)
                     } else {
-                        "Kolor będzie podobny do wybranego, szukanie zwykle trwa kilka sekund."
+                        stringResource(Res.string.vanity_fast_hint)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 4.dp),
@@ -435,7 +459,7 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                         Row(modifier = Modifier.padding(top = 16.dp)) {
                             ProgressSpinner(size = 20.dp)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(text = "Szukam klucza... $seconds s")
+                            Text(text = stringResource(Res.string.vanity_searching, seconds))
                         }
                         TextButton(
                             onClick = {
@@ -444,7 +468,7 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text(text = "Przerwij szukanie")
+                            Text(text = stringResource(Res.string.vanity_stop))
                         }
                     }
 
@@ -453,26 +477,26 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                             modifier = Modifier.padding(top = 16.dp),
                             horizontalArrangement = Arrangement.spacedBy(24.dp),
                         ) {
-                            ColorPreview(label = "Wybrany", color = Color(0xFF000000.toInt() or selectedColor))
-                            ColorPreview(label = "Wynik", color = Color(current.result.nodeColor))
+                            ColorPreview(label = stringResource(Res.string.vanity_chosen), color = Color(0xFF000000.toInt() or selectedColor))
+                            ColorPreview(label = stringResource(Res.string.vanity_result), color = Color(current.result.nodeColor))
                         }
                         ThemeChipSamples(current.result.nodeColor and 0xFFFFFF)
                         Row(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
                             TextButton(onClick = { status = VanityGrindStatus.Idle }, modifier = Modifier.weight(1f)) {
-                                Text(text = "Szukaj ponownie")
+                                Text(text = stringResource(Res.string.wifi_pick_again))
                             }
                             TextButton(
                                 onClick = { onKeyFound(current.result.privateKey) },
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Text(text = "Zastosuj")
+                                Text(text = stringResource(Res.string.vanity_apply))
                             }
                         }
                     }
 
                     is VanityGrindStatus.TimedOut -> {
                         Text(
-                            text = "Nie znaleziono w tym czasie — spróbuj trybu „Szybko” albo innego koloru.",
+                            text = stringResource(Res.string.vanity_timeout),
                             color = MaterialTheme.colorScheme.error,
                             modifier = Modifier.padding(top = 16.dp),
                         )
@@ -520,7 +544,7 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                         },
                         modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                     ) {
-                        Text(text = "Zatwierdź")
+                        Text(text = stringResource(Res.string.vanity_confirm))
                     }
                 }
             }
