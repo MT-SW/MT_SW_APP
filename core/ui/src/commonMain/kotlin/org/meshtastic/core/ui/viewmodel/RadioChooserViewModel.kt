@@ -382,6 +382,7 @@ class RadioChooserViewModel(
     /** Makes the saved radio [id] the one in use. The radio that was in use stays connected in the background. */
     fun choose(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
+        Logger.i { "Connect or use tapped: place ${slot.id}, shown=${slot.address == radioPrefs.devAddr.value}" }
         viewModelScope.launch {
             slotsPrefs.setOff(slot.id, false)
             slotsPrefs.select(slot.id)
@@ -406,6 +407,7 @@ class RadioChooserViewModel(
             choose(id)
             return
         }
+        Logger.i { "Connect tapped: place ${slot.id}, in the background" }
         viewModelScope.launch { slotsPrefs.setOff(slot.id, false) }
     }
 
