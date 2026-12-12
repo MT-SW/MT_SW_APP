@@ -16,12 +16,9 @@
  */
 package org.meshtastic.core.ui.component
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -30,10 +27,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.intl.Locale
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
@@ -87,32 +82,33 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
             Logger.withTag("TranslationNotice").i { "Shown for language $language" }
             onDispose {}
         }
-        // A window of our own style; it closes only with one of its two buttons.
-        InfoWindow(title = stringResource(Res.string.translation_notice_title), onDismiss = {}, closeCross = false) {
-            Text(text = stringResource(Res.string.translation_notice_body), style = MaterialTheme.typography.bodyMedium)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        Logger.withTag("TranslationNotice").i { "Report chosen" }
-                        reporting = true
-                        uiViewModel.onTranslationNoticeLanguage(language)
-                    },
-                ) {
-                    Text(stringResource(Res.string.translation_notice_report))
+        // The dialog of the app (with the look chosen for dialogs) and its filled buttons; only a button closes it.
+        val reportText = stringResource(Res.string.translation_notice_report)
+        MeshtasticDialog(
+            title = stringResource(Res.string.translation_notice_title),
+            text = {
+                Column(modifier = Modifier.verticalScrollWithBar(rememberScrollState())) {
+                    Text(
+                        text = stringResource(Res.string.translation_notice_body),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                 }
-                Button(
-                    onClick = {
-                        Logger.withTag("TranslationNotice").i { "Closed" }
-                        uiViewModel.onTranslationNoticeLanguage(language)
-                    },
-                ) {
-                    Text(stringResource(Res.string.okay))
-                }
-            }
-        }
+            },
+            choices =
+            linkedMapOf(
+                stringResource(Res.string.okay) to {
+                    Logger.withTag("TranslationNotice").i { "Closed" }
+                    uiViewModel.onTranslationNoticeLanguage(language)
+                },
+                reportText to {
+                    Logger.withTag("TranslationNotice").i { "Report chosen" }
+                    reporting = true
+                    uiViewModel.onTranslationNoticeLanguage(language)
+                },
+            ),
+            onDismiss = {},
+            dismissable = false,
+        )
     }
     return shown != true || reporting
 }
