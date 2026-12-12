@@ -211,8 +211,8 @@ internal fun Modifier.softShadow(dp: Float, shape: Shape, dark: Boolean): Modifi
 internal fun Modifier.cardShadow(dp: Float, shape: Shape, dark: Boolean): Modifier = if (dp <= 0f) {
     this
 } else {
-    // The shadow is painted once into a small picture (see [ShadowTiles]); a redraw only pastes that picture, instead
-    // of painting dozens of see-through outlines again for every card on every frame.
+    // The shadow is painted once into a small picture (see [ShadowTiles]); a redraw only pastes that picture,
+    // instead of painting dozens of see-through outlines again for every card on every frame.
     drawWithCache {
         val outline = shape.createOutline(size, layoutDirection, this)
         // The shadow follows every corner of the shape (a message bubble has corners of different sizes).
@@ -284,7 +284,12 @@ private object ShadowTiles {
 
     fun get(scope: CacheDrawScope, box: RoundRect, reach: Float, dark: Boolean): ShadowTile {
         val corners =
-            listOf(box.topLeftCornerRadius, box.topRightCornerRadius, box.bottomRightCornerRadius, box.bottomLeftCornerRadius)
+            listOf(
+                box.topLeftCornerRadius,
+                box.topRightCornerRadius,
+                box.bottomRightCornerRadius,
+                box.bottomLeftCornerRadius,
+            )
                 .flatMap { listOf(it.x, it.y) }
         val pad = ceil(reach * (1f + SHADOW_DROP + CONTACT_DROP)).toInt() + 1
         val corner = ceil(corners.maxOrNull() ?: 0f).toInt() + pad
@@ -353,14 +358,18 @@ private object ShadowTiles {
                 layers(reach, SHADOW_DROP, 1f, SHADOW_ALPHA) +
                     layers(reach * CONTACT_REACH, CONTACT_DROP, CONTACT_TOP_SHARE, SHADOW_CONTACT_ALPHA)
             }
-        CanvasDrawScope()
-            .draw(scope, scope.layoutDirection, Canvas(image), Size(image.width.toFloat(), image.height.toFloat())) {
-                translate(pad.toFloat(), pad.toFloat()) {
-                    clipPath(hole, ClipOp.Difference) {
-                        painted.forEach { (path, color) -> drawPath(path, color = color) }
-                    }
+        CanvasDrawScope().draw(
+            scope,
+            scope.layoutDirection,
+            Canvas(image),
+            Size(image.width.toFloat(), image.height.toFloat()),
+        ) {
+            translate(pad.toFloat(), pad.toFloat()) {
+                clipPath(hole, ClipOp.Difference) {
+                    painted.forEach { (path, color) -> drawPath(path, color = color) }
                 }
             }
+        }
         return image
     }
 }

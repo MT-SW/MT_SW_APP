@@ -20,7 +20,6 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import kotlin.uuid.Uuid
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.Job
 import okio.ByteString.Companion.toByteString
@@ -65,6 +64,7 @@ import org.meshtastic.sdk.MeshEvent
 import org.meshtastic.sdk.NodeChange
 import org.meshtastic.sdk.RadioSessionEvent
 import org.meshtastic.sdk.redacted
+import kotlin.uuid.Uuid
 
 /**
  * Writes one app radio session's typed SDK session events into Room, the repositories and the app's packet consumers.
@@ -463,9 +463,10 @@ class RadioSessionProjection(
 
     /**
      * Whether this is telemetry our own device sends by itself and one of its kind was written less than the chosen
-     * interval ago. Only the history is thinned: the values shown now come from every packet. Answers to a request
-     * are always written. Called only for received packets, which are handled one at a time.
+     * interval ago. Only the history is thinned: the values shown now come from every packet. Answers to a request are
+     * always written. Called only for received packets, which are handled one at a time.
      */
+    @Suppress("ReturnCount")
     private fun isOwnTelemetryTooSoon(packet: MeshPacket, myNodeNum: Int): Boolean {
         val decoded = packet.decoded ?: return false
         if (packet.from != myNodeNum || decoded.portnum != PortNum.TELEMETRY_APP || decoded.request_id != 0) {

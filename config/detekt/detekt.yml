@@ -277,6 +277,12 @@ ktlint:
     active: false
   ChainWrapping:
     active: true
+  # Signatures are checked by Spotless (ktlint with a 120-column limit); the detekt wrapper does not see that limit
+  # and asks for one long line.
+  ClassSignature:
+    active: false
+  FunctionSignature:
+    active: false
   CommentSpacing:
     active: true
   EnumEntryNameCase:

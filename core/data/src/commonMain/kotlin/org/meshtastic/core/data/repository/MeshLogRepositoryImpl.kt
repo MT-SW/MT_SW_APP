@@ -75,9 +75,9 @@ open class MeshLogRepositoryImpl(
 ) : MeshLogRepository {
 
     /**
-     * These queries read much of the log, and every received packet asks for them again. The first result comes at once;
-     * the next one is read after a short pause, with everything written in between, so a busy mesh does not keep the
-     * database and the processor working without a break.
+     * These queries read much of the log, and every received packet asks for them again. The first result comes at
+     * once; the next one is read after a short pause, with everything written in between, so a busy mesh does not keep
+     * the database and the processor working without a break.
      */
     private fun <T> Flow<T>.pacedByLogWrites(): Flow<T> = transform {
         emit(it)

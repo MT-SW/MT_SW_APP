@@ -79,6 +79,7 @@ import okio.Path.Companion.toPath
 import org.meshtastic.core.common.util.Exceptions
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.database.di.DatabaseDataStore
 import org.meshtastic.core.di.CoroutineDispatchers
 import kotlin.concurrent.Volatile
@@ -1051,7 +1052,7 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
         // How big the database is, so slow writes in a log can be set against it. Late, so the start is not slowed.
         launchManagerWork(dispatchers.io) {
             delay(SIZE_REPORT_DELAY_MS)
-            runCatching {
+            safeCatching {
                 if (currentDbName == dbName) {
                     val path = databaseFileFor(dbName)
                     val files = getFileSystem()
@@ -1668,10 +1669,6 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
         handleDbBlockFailure(admission, failure)
     }
 
-    /**
-     * Names the code that passed [block], from its compiled lambda class (`Owner$method$N`). R8 keeps these names (see
-     * `proguard-rules.pro`); a platform without class names reports `unnamed`.
-     */
     /** Slow writes of one caller since the last line written about them. */
     private class SlowWrites(var since: TimeSource.Monotonic.ValueTimeMark) {
         var count = 0
@@ -1712,6 +1709,10 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
         if (line != null) Logger.w { line }
     }
 
+    /**
+     * Names the code that passed [block], from its compiled lambda class (`Owner$method$N`). R8 keeps these names (see
+     * `proguard-rules.pro`); a platform without class names reports `unnamed`.
+     */
     private fun callerOf(block: Any): String =
         block::class.toString().removePrefix("class ").takeUnless { it.isBlank() || it == "null" } ?: "unnamed"
 

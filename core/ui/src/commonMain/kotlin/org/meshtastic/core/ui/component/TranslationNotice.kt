@@ -21,7 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -43,10 +43,7 @@ import org.meshtastic.core.ui.viewmodel.UIViewModel
  * other language sees the app in English, so it gets no notice.
  */
 private val MACHINE_TRANSLATED =
-    (
-        "ar be bg ca cs de el es et fi fr ga gl he iw hr ht hu is it ja ko lt nb nl pt ro ru sk sl sq sr sv tr " +
-            "uk zh"
-        )
+    ("ar be bg ca cs de el es et fi fr ga gl he iw hr ht hu is it ja ko lt nb nl pt ro ru sk sl sq sr sv tr " + "uk zh")
         .split(" ")
         .toSet()
 
@@ -67,7 +64,10 @@ internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
     if (reporting) ReportIssuesDialog(onDismiss = { reporting = false })
     val visible = shown == false && introDone
     if (visible) {
-        LaunchedEffect(Unit) { Logger.withTag("TranslationNotice").i { "Shown for language $language" } }
+        DisposableEffect(Unit) {
+            Logger.withTag("TranslationNotice").i { "Shown for language $language" }
+            onDispose {}
+        }
         MeshtasticDialog(
             title = stringResource(Res.string.translation_notice_title),
             text = {

@@ -76,8 +76,8 @@ import org.meshtastic.core.resources.ppm
 import org.meshtastic.core.resources.voc_index
 import org.meshtastic.core.ui.component.Co2Severity
 import org.meshtastic.core.ui.component.FilterChip
-import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.GasIndex
+import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.PmAqiSeverity
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.theme.AppTheme

@@ -48,7 +48,11 @@ class WindowsNotificationSender(private val appName: String = "Meshtastic") : Na
         val link = notification.deepLink?.let(NotificationDeepLinks::toUri)
         // Every waiting toast is a PowerShell process kept alive, so only a few at once; the rest are shown plainly.
         if (link != null && clickWaiters.get() < MAX_CLICK_WAITERS) {
-            return runCommandWithClick(buildCommand(notification, waitForClick = true), environmentOf(notification), link)
+            return runCommandWithClick(
+                buildCommand(notification, waitForClick = true),
+                environmentOf(notification),
+                link,
+            )
         }
         return runCommand(buildCommand(notification), environmentOf(notification))
     }
@@ -119,42 +123,39 @@ class WindowsNotificationSender(private val appName: String = "Meshtastic") : Na
         ProcessBuilder(command).redirectErrorStream(true).also { it.environment().putAll(environment) }.start()
 
     /** Starts the script, reports success once the toast is shown, and opens [link] if the toast is tapped later. */
-    private fun runCommandWithClick(
-        command: List<String>,
-        environment: Map<String, String>,
-        link: String,
-    ): Boolean = try {
-        val process = start(command, environment)
-        val shown = CompletableFuture<Boolean>()
-        clickWaiters.incrementAndGet()
-        Thread {
-            try {
-                process.inputStream.bufferedReader().useLines { lines ->
-                    lines.forEach { line ->
-                        when (line.trim()) {
-                            SHOWN_MARK -> shown.complete(true)
-                            ACTIVATED_MARK -> NotificationClicks.clicked(link)
+    private fun runCommandWithClick(command: List<String>, environment: Map<String, String>, link: String): Boolean =
+        try {
+            val process = start(command, environment)
+            val shown = CompletableFuture<Boolean>()
+            clickWaiters.incrementAndGet()
+            Thread {
+                try {
+                    process.inputStream.bufferedReader().useLines { lines ->
+                        lines.forEach { line ->
+                            when (line.trim()) {
+                                SHOWN_MARK -> shown.complete(true)
+                                ACTIVATED_MARK -> NotificationClicks.clicked(link)
+                            }
                         }
                     }
+                } finally {
+                    clickWaiters.decrementAndGet()
+                    shown.complete(false)
+                    process.destroyForcibly()
                 }
-            } finally {
-                clickWaiters.decrementAndGet()
-                shown.complete(false)
-                process.destroyForcibly()
             }
+                .apply {
+                    isDaemon = true
+                    name = "toast-click-waiter"
+                }
+                .start()
+            val toastShown = runCatching { shown.get(PROCESS_TIMEOUT_SECONDS, TimeUnit.SECONDS) }.getOrDefault(false)
+            if (!toastShown) Logger.w { "powershell toast waiting for a tap was not shown" }
+            toastShown
+        } catch (e: java.io.IOException) {
+            Logger.w(e) { "Failed to run powershell toast" }
+            false
         }
-            .apply {
-                isDaemon = true
-                name = "toast-click-waiter"
-            }
-            .start()
-        val toastShown = runCatching { shown.get(PROCESS_TIMEOUT_SECONDS, TimeUnit.SECONDS) }.getOrDefault(false)
-        if (!toastShown) Logger.w { "powershell toast waiting for a tap was not shown" }
-        toastShown
-    } catch (e: java.io.IOException) {
-        Logger.w(e) { "Failed to run powershell toast" }
-        false
-    }
 
     private fun runCommand(command: List<String>, environment: Map<String, String>): Boolean = try {
         val process = start(command, environment)

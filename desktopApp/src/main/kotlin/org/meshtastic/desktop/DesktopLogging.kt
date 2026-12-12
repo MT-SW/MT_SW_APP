@@ -288,7 +288,8 @@ private class CpuSample {
     fun read(): String {
         val cpu = ProcessHandle.current().info().totalCpuDuration().orElse(null)?.toMillis() ?: return ""
         val now = System.currentTimeMillis()
-        val text = if (lastAtMs == 0L || now <= lastAtMs) "" else "app cpu ${(cpu - lastCpuMs) * 100 / (now - lastAtMs)}%"
+        val text =
+            if (lastAtMs == 0L || now <= lastAtMs) "" else "app cpu ${(cpu - lastCpuMs) * 100 / (now - lastAtMs)}%"
         lastCpuMs = cpu
         lastAtMs = now
         return text

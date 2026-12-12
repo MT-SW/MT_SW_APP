@@ -186,7 +186,7 @@ internal object AndroidLogging {
                 val power = app.getSystemService(Context.POWER_SERVICE) as PowerManager
                 parts +=
                     "thermal state ${thermalName(power.currentThermalStatus)}, " +
-                        "low power mode ${power.isPowerSaveMode}"
+                    "low power mode ${power.isPowerSaveMode}"
             }
         }
         return parts.joinToString(", ")
@@ -194,7 +194,9 @@ internal object AndroidLogging {
 
     /** The system's heating level in words; 0 is none, higher numbers are hotter. */
     private fun thermalName(status: Int): String =
-        listOf("none", "light", "moderate", "severe", "critical", "emergency", "shutdown").getOrElse(status) { "$status" }
+        listOf("none", "light", "moderate", "severe", "critical", "emergency", "shutdown").getOrElse(status) {
+            "$status"
+        }
 
     private fun registerCallbacks(app: Application, control: AndroidLogControl, scope: CoroutineScope) {
         app.registerActivityLifecycleCallbacks(

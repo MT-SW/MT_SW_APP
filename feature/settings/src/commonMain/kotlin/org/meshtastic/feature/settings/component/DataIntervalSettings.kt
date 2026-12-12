@@ -49,7 +49,7 @@ import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 
 /** MT_SW: how often readings are shown on charts and how often those of our own device are written down. */
 @Composable
-fun DataIntervalSettings(options: UiOptions, onChange: (String, Int) -> Unit) {
+fun DataIntervalSettings(options: UiOptions, onChange: (String, Int) -> Unit, modifier: Modifier = Modifier) {
     val items =
         UiOptions.INTERVAL_MINUTES.map { minutes ->
             minutes to
@@ -59,7 +59,7 @@ fun DataIntervalSettings(options: UiOptions, onChange: (String, Int) -> Unit) {
                     stringResource(Res.string.own_interval_every, minutes)
                 }
         }
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = modifier.fillMaxWidth()) {
         Row(modifier = Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(Res.string.own_interval_summary),

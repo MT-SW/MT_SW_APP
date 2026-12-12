@@ -42,10 +42,10 @@ object DatabaseStatsSync {
     /**
      * Synchronizes [a] and [b] both ways; returns how many rows were written (nodes + history entries). With
      * [requireSameRadioSettings] it only runs when both radios are known to be on the same radio settings (region,
-     * preset, frequency): radios on different settings hear different things, so their data must not be mixed.
-     * The node rows are read and written inside [exclusive] (the caller keeps other writers out for that short part);
-     * the long history part runs outside it. [stop] is asked between the portions of work: true ends the sync early
-     * (the app is closing).
+     * preset, frequency): radios on different settings hear different things, so their data must not be mixed. The node
+     * rows are read and written inside [exclusive] (the caller keeps other writers out for that short part); the long
+     * history part runs outside it. [stop] is asked between the portions of work: true ends the sync early (the app is
+     * closing).
      */
     suspend fun sync(
         a: MeshtasticDatabase,
@@ -64,6 +64,7 @@ object DatabaseStatsSync {
     }
 
     /** Copies what is missing between the nodes both databases know, and their history. Returns the rows written. */
+    @Suppress("ReturnCount")
     private suspend fun syncCommonNodes(
         a: MeshtasticDatabase,
         b: MeshtasticDatabase,
