@@ -22,9 +22,6 @@
     <string name="a11y_message_from">%1$s からのメッセージ：%2$s</string>
     <string name="a11y_node_distance_away">%1$s 先</string>
     <string name="a11y_node_favorite">お気に入り</string>
-    <plurals name="a11y_node_hops_count">
-        <item quantity="other">%1$d ホップ先</item>
-    </plurals>
     <string name="a11y_node_last_heard">最終受信 %1$s</string>
     <string name="a11y_node_offline">オフライン</string>
     <string name="a11y_node_online">オンライン</string>
@@ -138,9 +135,6 @@
     <string name="bluetooth_scan_location_services_disabled">位置情報サービスがオフです。近くのデバイスをスキャンするには、オンにしてください。</string>
     <string name="bluetooth_scan_missing_permission">Bluetooth のスキャンには権限が必要です。「近くのデバイス」（または位置情報）の権限を許可してください。</string>
     <string name="bluetooth_scan_start_failed">Bluetooth スキャンを開始できませんでした。もう一度お試しください。問題が続く場合は Bluetooth をオフ/オンしてください。</string>
-    <plurals name="bluetooth_scan_too_frequent">
-        <item quantity="other">Bluetooth スキャンの上限に達しました。%1$d 秒後にもう一度お試しください。</item>
-    </plurals>
     <string name="bonding_failed_permissions">ペアリングに失敗しました。付近のデバイスの権限を許可して、もう一度お試しください。</string>
     <string name="bonding_failed_retry">ペアリングが完了しませんでした。もう一度ペアリングしてください。</string>
     <string name="bottom_nav_settings">設定</string>
@@ -314,9 +308,6 @@
     <string name="delete_for_me">自分のデバイスから削除</string>
     <string name="delete_key_backup">鍵のバックアップを削除</string>
     <string name="delete_key_backup_confirmation">このデバイスに保存されている暗号化された鍵のバックアップを削除します。この操作は取り消せません。</string>
-    <plurals name="delete_messages">
-        <item quantity="other">%1$s 件のメッセージを削除しますか？</item>
-    </plurals>
     <string name="delete_messages_title">メッセージを削除しますか？</string>
     <string name="delete_selection">選択項目を削除</string>
     <string name="delivery_confirmed">受信を確認しました</string>
@@ -431,9 +422,6 @@
     <string name="discovery_stop_scan">スキャン停止</string>
     <string name="discovery_summary_not_available">AI 分析は利用できません</string>
     <string name="discovery_time_remaining">残り %1$s</string>
-    <plurals name="discovery_unique_nodes_count">
-        <item quantity="other">%1$d 個のユニークノード</item>
-    </plurals>
     <string name="discovery_view_map">マップを表示</string>
     <string name="disk_free_indexed">空きディスク %1$d</string>
     <string name="display">表示</string>
@@ -630,6 +618,7 @@
     <string name="format_strikethrough">取り消し線</string>
     <string name="free_memory_description">利用可能なシステムメモリ（バイト単位）</string>
     <string name="freq">周波数</string>
+    <!-- GAS -->
     <string name="gas_resistance">ガス抵抗</string>
     <string name="generate_qr_code">QRコード生成</string>
     <!-- GEOFENCE -->
@@ -791,13 +780,7 @@
     <string name="locked">ロック済み</string>
     <!-- LOG -->
     <string name="log_retention_days">受信パケットを保存する期間</string>
-    <plurals name="log_retention_days_quantity">
-        <item quantity="other">%1$d 日</item>
-    </plurals>
     <string name="log_retention_days_summary">統計やグラフの元になる受信パケットを何日間保存するかを設定します。それより古いものは削除されます。</string>
-    <plurals name="log_retention_hours">
-        <item quantity="other">%1$d 時間</item>
-    </plurals>
     <string name="log_retention_never">ログを削除しない</string>
     <string name="logs">ログ</string>
     <string name="long_name">正式名称</string>
@@ -1119,15 +1102,6 @@
     <string name="phone_location">スマートフォンの位置情報</string>
     <string name="phone_location_description">MT_SW_APPは、多くの機能を使えるようにするためにスマートフォンの位置情報を使います。位置情報の権限は、設定からいつでも変更できます。</string>
     <string name="play">再生</string>
-    <plurals name="plurals_hours">
-        <item quantity="other">%1$d 時間</item>
-    </plurals>
-    <plurals name="plurals_minutes">
-        <item quantity="other">%1$d 分</item>
-    </plurals>
-    <plurals name="plurals_seconds">
-        <item quantity="other">%1$d 秒</item>
-    </plurals>
     <!-- PM -->
     <string name="pm1_0">PM1.0</string>
     <string name="pm10">PM10</string>
@@ -1193,9 +1167,6 @@
     <string name="refresh_metadata">メタデータを更新</string>
     <string name="regenerate_keys_confirmation">秘密鍵を再生成してもよろしいですか？\n\n以前にこのノードと鍵を交換したことのあるノードは、安全な通信を再開するために、そのノードを削除して鍵を再交換する必要があります。</string>
     <string name="regenerate_private_key">秘密鍵を再生成</string>
-    <plurals name="relays">
-        <item quantity="other">%1$d 件のリレーを受信</item>
-    </plurals>
     <string name="reload">再読込</string>
     <!-- REMOTE -->
     <string name="remote">リモート</string>
@@ -1435,9 +1406,6 @@
     <string name="traceroute_duration">経路時間: %1$s 秒</string>
     <string name="traceroute_endpoint_missing">開始ノードまたは宛先ノードに位置情報がないため、traceroute マップを表示できません。</string>
     <string name="traceroute_forward_hops">往路のホップ</string>
-    <plurals name="traceroute_hops">
-        <item quantity="other">%1$d ホップ</item>
-    </plurals>
     <string name="traceroute_log">ルート追跡</string>
     <string name="traceroute_map_no_data">この traceroute には、まだマップ表示できるノードがありません。</string>
     <string name="traceroute_no_response">応答なし</string>
@@ -1531,9 +1499,6 @@
     <string name="via_udp">UDP 経由</string>
     <string name="view_on_map">マップで表示</string>
     <string name="view_release">リリースを表示</string>
-    <!-- VOC -->
-    <string name="voc_high">高</string>
-    <string name="voc_normal">標準</string>
     <string name="voltage">電圧</string>
     <string name="warning">警告</string>
     <string name="waypoint_delete">ウェイポイントを削除しますか？</string>

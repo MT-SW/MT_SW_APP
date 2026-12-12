@@ -87,7 +87,7 @@ Jakość powietrza to osobny widok metryk dla węzłów wyposażonych w czujnik 
 | PM1.0 | µg/m³ | Pył zawieszony do 1,0 mikrona |
 | PM2.5 | µg/m³ | Pył zawieszony do 2,5 mikrona |
 | PM10 | µg/m³ | Pył zawieszony do 10 mikronów |
-| AQI | indeks EPA | AQI EPA **NowCast** wyliczany z niedawnej historii PM2.5 węzła, z kolorową etykietą dotkliwości. Pokazywany obok PM2.5, gdy zbierze się wystarczająco dużo odczytów. |
+| AQI | indeks EPA | AQI EPA **NowCast** wyliczany z niedawnej historii PM2.5 węzła, z kolorową etykietą dotkliwości. Odczyty są uśredniane dla każdej godziny zegarowej, jak robi to EPA, a AQI pokazuje się, gdy 2 z 3 ostatnich godzin zegarowych mają odczyt. |
 | Indeks VOC | 1–500 | Sensirion: **Normalny** do 100, **Umiarkowany** do 250, **Wysoki** do 400, powyżej **Bardzo wysoki** |
 | Indeks NOx | 1–500 | Sensirion: **Normalny** do 20, **Umiarkowany** do 150, **Wysoki** do 300, powyżej **Bardzo wysoki** |
 | CO₂ | ppm | Stężenie dwutlenku węgla |
