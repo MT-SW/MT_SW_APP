@@ -161,6 +161,7 @@ fun MainViewController() = ComposeUIViewController(
         BackgroundCleanup()
         WidgetPublishing()
         NotificationSettingsSync()
+        IosLanguageSync(accessors.uiPrefs)
         AppUpdateLifecycle()
         ThemedApp(uiViewModel)
     }
