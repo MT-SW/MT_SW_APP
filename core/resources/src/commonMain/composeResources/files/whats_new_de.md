@@ -1,6 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Neue Funktionen
-- Häufigkeit des Speicherns und Anzeigens der Statistiken unseres Geräts unter „Daten, Logs und Diagnose“: Messwerte in Diagrammen und Speichern der eigenen Gerätedaten alle 1, 5, 15, 30 oder 60 Minuten. Nur für das verbundene Gerät.
+- Datenintervall unter „Daten, Logs und Diagnose“: Messwerte in Diagrammen und Speichern der eigenen Gerätedaten alle 1, 5, 15, 30 oder 60 Minuten. Nur für das verbundene Gerät.
 - **Hintergrundaktualisierung (iPhone und iPad).** MT_SW-Funktionen: Das System weckt die App ab und zu kurz auf, ohne Standortfreigabe. Standardmäßig an; den Zeitpunkt wählt das System.
 - **Mehr Optionen für ESP32 über USB.** Unter dem Zahnrad des ESP32 sind hinzugekommen: Komprimierung beim Hochladen (standardmäßig aktiviert), Geschwindigkeit bis 921600, fertige Adressen für zusätzliche Dateien und Speicherlöschen mit Bestätigung. Die Speichergröße wird vom Chip ausgelesen. Auf dem Gerät nicht geprüft.
 - **ESP32-Aktualisierung über USB (Android und Computer).** Eine normale Datei spielt nur die Anwendung auf. Die Dateien factory und full werden nach Aktivierung der vollständigen Installation verwendet; im erweiterten Modus eine eigene Adresse, mehrere Dateien, Speicherlöschung und schnelleres Hochladen. Schlägt das schnelle Hochladen fehl, kehrt es zur normalen Geschwindigkeit zurück, und wenn das Gerät nicht in den Upload-Modus wechselt, weist die App auf die Tasten BOOT und RESET hin.

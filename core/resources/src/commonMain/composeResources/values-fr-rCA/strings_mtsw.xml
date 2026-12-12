@@ -4566,13 +4566,13 @@
     <string name="gas_index_very_high">Très élevé</string>
     <string name="label_print_length_round">%1$d mm ronde</string>
     <string name="label_print_stock_hint_b1">Pour les étiquettes découpées de 50 mm de large sur une Niimbot B1.</string>
-    <string name="own_interval_summary">À quelle fréquence afficher et enregistrer les mesures de l’appareil connecté. Les autres nœuds ne changent pas.</string>
-    <string name="own_interval_title">Fréquence d’enregistrement et d’affichage des statistiques de notre appareil</string>
+    <string name="own_interval_summary">Fréquence d’enregistrement et d’affichage des statistiques de notre appareil</string>
+    <string name="own_interval_title">Fréquence des données</string>
     <string name="own_interval_chart">Mesures sur les graphiques de mon appareil</string>
     <string name="own_interval_save">Enregistrement des données de mon appareil</string>
     <string name="own_interval_one">Chaque minute (tout)</string>
     <string name="own_interval_every">Toutes les %1$d min</string>
-    <string name="own_interval_info_title">Fréquence d’enregistrement et d’affichage des statistiques de notre appareil</string>
+    <string name="own_interval_info_title">Fréquence des données</string>
     <string name="own_interval_info_1">Les deux réglages ne concernent que l’appareil connecté. Les données des autres nœuds sont reçues, enregistrées et affichées comme avant. Les graphiques et les listes en dessous montrent une mesure par tranche, la dernière. Rien n’est effacé : choisissez chaque minute pour tout revoir.</string>
     <string name="own_interval_info_2">Enregistrer moins souvent réduit l’historique de votre appareil. Les mesures omises ne peuvent pas être récupérées. Les valeurs actuelles se rafraîchissent toujours chaque minute et les réponses à vos demandes sont toujours enregistrées.</string>
 </resources>

@@ -5269,13 +5269,13 @@
     <string name="background_refresh_info">iPhone lub iPad budzi aplikację na krótko, żeby mogła połączyć się ponownie z urządzeniem, odebrać dane i odświeżyć widżet. O porze decyduje system: może to być co kilkanaście minut albo raz na kilka godzin, więc to nie jest stałe połączenie (do tego służy „Działaj w tle”). Nie działa po zamknięciu aplikacji gestem w przełączniku aplikacji ani gdy w ustawieniach systemu wyłączone jest „Odświeżanie w tle” lub włączony jest tryb niskiego zużycia energii.</string>
     <string name="background_refresh_summary">System co jakiś czas budzi aplikację na chwilę. Bez lokalizacji.</string>
     <string name="background_refresh_title">Odświeżanie w tle</string>
-    <string name="own_interval_summary">Co ile pokazywać i zapisywać odczyty podłączonego urządzenia. Inne węzły bez zmian.</string>
-    <string name="own_interval_title">Częstotliwość zapisu i wyświetlania statystyk naszego urządzenia</string>
+    <string name="own_interval_summary">Częstotliwość zapisu i wyświetlania statystyk naszego urządzenia</string>
+    <string name="own_interval_title">Częstość danych</string>
     <string name="own_interval_chart">Odczyty na wykresach mojego urządzenia</string>
     <string name="own_interval_save">Zapis danych mojego urządzenia</string>
     <string name="own_interval_one">Co minutę (wszystko)</string>
     <string name="own_interval_every">Co %1$d min</string>
-    <string name="own_interval_info_title">Częstotliwość zapisu i wyświetlania statystyk naszego urządzenia</string>
+    <string name="own_interval_info_title">Częstość danych</string>
     <string name="own_interval_info_1">Oba ustawienia dotyczą tylko urządzenia, z którym jesteś połączony. Dane innych węzłów są odbierane, zapisywane i pokazywane jak dotąd. Na wykresach i listach pod nimi widać jeden odczyt z każdego odcinka, ostatni. Nic nie jest kasowane: wybierz co minutę, aby znów zobaczyć wszystko.</string>
     <string name="own_interval_info_2">Rzadszy zapis zmniejsza historię Twojego urządzenia. Pominiętych odczytów nie da się odzyskać. Bieżące wartości nadal odświeżają się co minutę, a odpowiedzi na Twoje zapytania są zapisywane zawsze.</string>
 </resources>

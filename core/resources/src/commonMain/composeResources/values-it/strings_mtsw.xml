@@ -4386,13 +4386,13 @@
     <string name="background_refresh_info">L'iPhone o iPad risveglia brevemente l'app perché possa ricollegarsi al dispositivo, ricevere dati e aggiornare il widget. Il momento lo decide il sistema: può essere ogni pochi minuti o una volta ogni diverse ore, quindi non è una connessione permanente (per quella c'è «Continua a funzionare in background»). Non funziona se chiudi l'app dal selettore delle app, se «Aggiorna app in background» è disattivato nelle impostazioni di sistema o se è attivo il risparmio energetico.</string>
     <string name="background_refresh_summary">Il sistema risveglia l'app ogni tanto per poco tempo. Senza posizione.</string>
     <string name="background_refresh_title">Aggiornamento in background</string>
-    <string name="own_interval_summary">Ogni quanto mostrare e salvare le letture del dispositivo connesso. Gli altri nodi restano invariati.</string>
-    <string name="own_interval_title">Frequenza di salvataggio e visualizzazione delle statistiche del nostro dispositivo</string>
+    <string name="own_interval_summary">Frequenza di salvataggio e visualizzazione delle statistiche del nostro dispositivo</string>
+    <string name="own_interval_title">Frequenza dei dati</string>
     <string name="own_interval_chart">Letture nei grafici del mio dispositivo</string>
     <string name="own_interval_save">Salvataggio dei dati del mio dispositivo</string>
     <string name="own_interval_one">Ogni minuto (tutto)</string>
     <string name="own_interval_every">Ogni %1$d min</string>
-    <string name="own_interval_info_title">Frequenza di salvataggio e visualizzazione delle statistiche del nostro dispositivo</string>
+    <string name="own_interval_info_title">Frequenza dei dati</string>
     <string name="own_interval_info_1">Entrambe le impostazioni riguardano solo il dispositivo connesso. I dati degli altri nodi vengono ricevuti, salvati e mostrati come prima. Nei grafici e negli elenchi sotto si vede una lettura per ogni intervallo, l’ultima. Nulla viene cancellato: scegli ogni minuto per rivedere tutto.</string>
     <string name="own_interval_info_2">Salvare meno spesso riduce la cronologia del tuo dispositivo. Le letture saltate non si possono recuperare. I valori attuali si aggiornano ancora ogni minuto e le risposte alle tue richieste vengono sempre salvate.</string>
 </resources>
