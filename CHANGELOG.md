@@ -73,6 +73,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Przycisk Mapy zawsze wraca do widoku całej sieci, także po przesunięciu mapy i po powrocie do aplikacji z tła.
 * Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
 * **Aktualizacja z własnego pliku zip (wszystkie wersje).** Plik DFU zbudowany dla własnego urządzenia (nie z wydania, z dowolną nazwą) jest przyjmowany także przy wybranym modelu z listy. Wcześniej aplikacja odrzucała go od razu, bez próby połączenia.
 * **iPhone/iPad: szybsza aktualizacja przez Bluetooth.** Aplikacja nie odczytywała, jak duże paczki przyjmuje urządzenie, więc wysyłała najmniejsze (20 bajtów) i pokazywała podpowiedź o wolnym bootloaderze także po jego aktualizacji.
@@ -264,6 +265,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* Przycisk Mapy zawsze wraca do widoku całej sieci, także po przesunięciu mapy i po powrocie do aplikacji z tła.
 * Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
 * **Mniejsze obciążenie sprzętu przez cienie (wszystkie wersje).** Cień pod kartami, dymkami i oknami był malowany z 48 półprzezroczystych obrysów przy każdym odświeżeniu ekranu. Teraz maluje się raz i jest wklejany jako gotowy obrazek; wygląd bez zmian. Rozmycie pod szklanym paskiem jest liczone na mniejszej liczbie pikseli.
 * **Rzadsze czytanie historii pakietów (wszystkie wersje).** Każdy odebrany pakiet kazał czytać od nowa dużą część historii. Teraz pierwszy odczyt jest od razu, a następne najwyżej co 2 sekundy, z wszystkim, co w tym czasie przyszło.
@@ -1196,6 +1198,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 * Tapping the nodes tab again also clears the text in the search field, not only the list.
 * **Update from your own zip file (all versions).** A DFU package built for your own device (not from a release, any name) is also accepted when a model is chosen from the list. Before, the app refused it at once, without trying to connect.
 * **iPhone/iPad: faster Bluetooth updates.** The app did not read how large packets the device accepts, so it sent the smallest ones (20 bytes) and showed the slow bootloader hint even after the bootloader was updated.
@@ -1387,6 +1390,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 * Tapping the nodes tab again also clears the text in the search field, not only the list.
 * **Shadows put less load on the device (all versions).** The shadow under cards, bubbles and windows was painted from 48 see-through outlines on every screen refresh. It is now painted once and pasted as a ready picture; the look is unchanged. The blur under the glass bar is worked out on fewer pixels.
 * **The packet history is read less often (all versions).** Every received packet asked for a large part of the history to be read again. Now the first read is immediate and the following ones at most every 2 seconds, with everything that arrived meanwhile.

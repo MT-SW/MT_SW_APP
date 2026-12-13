@@ -19,29 +19,17 @@ package org.meshtastic.feature.map.maplibre
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.map.MapState
 
-/**
- * The view the map had before it flew in on a node or a cluster, so a tap on the empty map can take the user back to it
- * (the view they had on entering the map). Only the first view is kept while zooming in step by step.
- */
+/** The view each map opened with, for the Map tab to go back to when there is no node to frame. */
 internal object ReturnView {
-    private val saved = mutableMapOf<MapState, CameraPosition>()
-
-    fun remember(state: MapState) {
-        if (state !in saved) saved[state] = state.cameraPosition
-    }
-
-    /** The view the map settled on when it opened: where the Map tab goes back to after zooming out or panning. */
     private val home = mutableMapOf<MapState, CameraPosition>()
 
     fun setHome(state: MapState) {
         if (state !in home) home[state] = state.cameraPosition
     }
 
-    /** The view before the last fly-in, or else the opening view; the opening view stays for the next press. */
-    fun take(state: MapState): CameraPosition? = saved.remove(state) ?: home[state]
+    fun home(state: MapState): CameraPosition? = home[state]
 
     fun forget(state: MapState) {
-        saved.remove(state)
         home.remove(state)
     }
 }

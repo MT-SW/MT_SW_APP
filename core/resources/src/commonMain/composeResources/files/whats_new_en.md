@@ -62,6 +62,7 @@
 - **Firmware update: more tries after a failure (all versions).** When an nRF52 radio does not show up in update mode, the app asks it up to eight more times. “Retry” after a failed ESP32 update reconnects to the radio first. Over Wi-Fi the app looks for the radio longer (10 s instead of 3 s). When an nRF52 Bluetooth update does not start, an “Update over USB instead” button is shown (with your own file it asks for a .uf2). Over Wi-Fi only an answer from the radio being updated is accepted.
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
 ## fix | Fixed bugs
+- The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 - Tapping the nodes tab again also clears the text in the search field, not only the list.
 - Log: a tap on the map records the place on the screen, not on the map, and short messages are logged without their text.
 - Windows: message notifications show as system notifications, and the sender name and text are no longer added to the PowerShell command (a security fault).

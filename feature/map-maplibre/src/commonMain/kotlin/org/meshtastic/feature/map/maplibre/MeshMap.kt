@@ -47,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.filterNotNull
@@ -324,6 +325,7 @@ fun rememberMeshMapState(
     LaunchedEffect(coverage.enabled) { if (coverage.enabled) coverageController.refresh() }
     FrameOnce(enabled = frameOnNodes, nodes = visibleNodes, mapState = mapState)
     FlyToFocusedNode(focusNodeNum = focusNodeNum, focusedNode = focusedNode, mapState = mapState)
+    ResetViewOnTabPress(nodes = visibleNodes, mapState = mapState)
 
     // Follows position whenever tracking is on; touches bearing only when the caller asks for it, so a user who
     // has rotated the map is not straightened out behind their back.
@@ -390,12 +392,6 @@ fun MeshMap(
 
     val scope = rememberCoroutineScope()
     DisposableEffect(mapState) { onDispose { ReturnView.forget(mapState) } }
-    // Pressing the Map tab while the map is open goes back to the view the map had on entering.
-    LaunchedEffect(mapState) {
-        MapViewReset.events.collect { _ ->
-            ReturnView.take(mapState)?.let { first -> mapState.animateCamera(first.toCameraUpdate()) }
-        }
-    }
     MapFrameStats(mapState)
     RoutePlaybackCamera(mapState)
     PauseGrayscaleLayer()
@@ -576,7 +572,6 @@ private fun MeshMapNodeLayers(
                 val current = mapState.cameraPosition
                 // A cluster that cannot report an expansion zoom answers with a sentinel (0 on
                 // Android and desktop, -1 on iOS), so clamp — never zoom out on a tap.
-                ReturnView.remember(mapState)
                 mapState.animateCamera(
                     CameraUpdate(center = centre, zoom = maxOf(expansionZoom, current.zoom)),
                     CameraAnimation.Ease.Standard,
@@ -619,6 +614,31 @@ private fun FrameOnce(enabled: Boolean, nodes: List<Node>, mapState: MapState) {
 }
 
 /**
+ * Pressing the Map tab while the map is open brings back the whole mesh, north up and flat, wherever the camera was
+ * moved to. It is worked out again on every press: a view remembered while the tiles were still loading could already
+ * have been panned. With no node to frame it goes back to the view the map opened with.
+ */
+@Composable
+private fun ResetViewOnTabPress(nodes: List<Node>, mapState: MapState) {
+    val currentNodes by rememberUpdatedState(nodes)
+    val fitPadding by rememberUpdatedState(MeshMapFitPadding.toDpPadding(LocalLayoutDirection.current))
+    LaunchedEffect(mapState) {
+        // collectLatest runs every press on its own: an animation broken off by a finger, or one left hanging while
+        // the app was in the background, would otherwise stop or block the collector until the map is rebuilt.
+        MapViewReset.events.collectLatest {
+            val box = nodesBoundingBox(currentNodes)
+            Logger.i { "Map: tab pressed again, back to the starting view (framing nodes: ${box != null})" }
+            if (box != null) {
+                mapState.frameBounds(box, padding = fitPadding)
+            } else {
+                ReturnView.home(mapState)?.let { mapState.animateCamera(it.toCameraUpdate()) }
+            }
+            Logger.i { "Map: starting view restored" }
+        }
+    }
+}
+
+/**
  * Flies to the node "Show on map" asked for, once per request.
  *
  * Waits for the map to report a viewport and for the node to be in the list (a node list still filling in has none
@@ -634,7 +654,6 @@ private fun FlyToFocusedNode(focusNodeNum: Int?, focusedNode: Node?, mapState: M
     LaunchedEffect(focusNodeNum, hasViewport) {
         if (!hasViewport) return@LaunchedEffect
         val node = snapshotFlow { currentNode }.filterNotNull().first()
-        ReturnView.remember(mapState)
         mapState.animateCamera(
             CameraUpdate(center = Position(longitude = node.longitude, latitude = node.latitude), zoom = FOCUS_ZOOM),
             CameraAnimation.Ease.Standard,
