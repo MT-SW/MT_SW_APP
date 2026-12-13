@@ -18,6 +18,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- Computer: when the graphics card cannot draw the map, a message says what happened and what usually helps, instead of an empty window.
 - The diagnostic log records the database size, the phone heating level (Android) and processor use (computer).
 - On a busy mesh the app reads the whole packet history less often (at most every 2 seconds), so it puts less load on the device.
 - A lighter, clearer log: repeated warnings about slow database writes are gathered into one line a minute.

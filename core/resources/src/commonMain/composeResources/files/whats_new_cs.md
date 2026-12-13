@@ -18,6 +18,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- Počítač: když grafická karta nedokáže vykreslit mapu, místo prázdného okna se zobrazí, co se stalo a co obvykle pomůže.
 - Diagnostický protokol zapisuje velikost databáze, zahřátí telefonu (Android) a využití procesoru (počítač).
 - Při velkém provozu v síti čte aplikace celou historii paketů méně často (nejvýše každé 2 sekundy), takže méně zatěžuje zařízení.
 - Lehčí a přehlednější protokol: opakovaná upozornění na pomalý zápis do databáze se shromažďují do jednoho řádku za minutu.
