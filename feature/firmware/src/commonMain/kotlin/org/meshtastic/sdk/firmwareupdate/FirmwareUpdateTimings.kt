@@ -81,7 +81,9 @@ class SecureDfuTimings(
      * and write overhead.
      */
     val triggerTimeout: Duration = 5.seconds,
-    /** How long a failed trigger write waits for the link to drop, which marks it as the reboot rather than a refusal. */
+    /**
+     * How long a failed trigger write waits for the link to drop, which marks it as the reboot rather than a refusal.
+     */
     val triggerLinkLossWait: Duration = 2.seconds,
     val retryDelay: Duration = 2.seconds,
     val firstChunkDelay: Duration = 400.milliseconds,

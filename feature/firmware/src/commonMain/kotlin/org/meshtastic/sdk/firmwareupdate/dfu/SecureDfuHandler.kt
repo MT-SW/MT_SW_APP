@@ -461,7 +461,8 @@ private suspend fun enterDfuMode(
             .onSuccess {
                 run.triggerAccepted = true
                 run.triggerFailure = triggerTransport.triggerWriteFailure
-            }.onFailure { e ->
+            }
+            .onFailure { e ->
                 run.triggerFailure = e
                 log.w(TAG, e) { "DFU: buttonless trigger failed; device may already be in DFU mode" }
             }

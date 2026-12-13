@@ -629,7 +629,7 @@ private fun ResetViewOnTabPress(nodes: List<Node>, mapState: MapState) {
     LaunchedEffect(mapState) {
         // collectLatest runs every press on its own: an animation broken off by a finger, or one left hanging while
         // the app was in the background, would otherwise stop or block the collector until the map is rebuilt.
-        MapViewReset.events.collectLatest {
+        MapViewReset.events.collectLatest { _ ->
             val box = nodesBoundingBox(currentNodes)
             Logger.i { "Map: tab pressed again, back to the starting view (framing nodes: ${box != null})" }
             if (box != null) {

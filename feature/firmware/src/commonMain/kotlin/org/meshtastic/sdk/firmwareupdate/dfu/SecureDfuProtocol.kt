@@ -333,8 +333,7 @@ sealed class DfuException(message: String, cause: Throwable? = null) : FirmwareU
             addSuppressed(writeError)
         }
 
-        override val nothingWritten: Boolean =
-            (sessionError as? FirmwareUpdateException)?.nothingWritten == true
+        override val nothingWritten: Boolean = (sessionError as? FirmwareUpdateException)?.nothingWritten == true
     }
 
     /**

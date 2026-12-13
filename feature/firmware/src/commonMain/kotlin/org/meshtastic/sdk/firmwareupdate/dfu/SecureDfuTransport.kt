@@ -203,8 +203,8 @@ class SecureDfuTransport(
         if (!link.connectsOnlyToScannedPeripherals || !isColonMac(address)) return null
         val wanted = setOf(normalizeAddress(address))
         log.i(TAG) { "DFU: Scanning for ${address.redacted()} to connect to it" }
-        // Matched by MAC, unfiltered: after a bootloader that took the bond at this address, BlueZ lists the bootloader's
-        // services for it until the next connect, and a scan filtered on the mesh service misses it.
+        // Matched by MAC, unfiltered: after a bootloader that took the bond at this address, BlueZ lists the
+        // bootloader's services for it until the next connect, and a scan filtered on the mesh service misses it.
         val found =
             scanForBleDevice(link, log, "DFU trigger", serviceUuid = null, timings = scanTimings) {
                 it.isAtAny(wanted)
