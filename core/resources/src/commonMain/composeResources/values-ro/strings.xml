@@ -147,7 +147,7 @@
     <string name="config_device_tripleClickAsAdHocPing_summary">Trimite o poziție pe canalul principal când butonul utilizatorului este apăsat de trei ori.</string>
     <string name="config_device_tzdef_summary">Fus orar pentru datele de pe ecranul dispozitivului și jurnal.</string>
     <string name="config_device_use_phone_tz">Utilizați fusul orar al telefonului</string>
-    <string name="config_lora_modem_preset_summary">Presetările modemului disponibile, implicit este Long Fast (Rază lungă - rapid).</string>
+    <string name="config_lora_modem_preset_summary">Presetele modemului disponibile. Presetul implicit pentru MT_SW_FIRMWARE este Îngust rapid (Narrow Fast).</string>
     <string name="config_lora_region_summary">Regiunea în care veți folosi radioul.</string>
     <string name="config_network_udp_enabled_summary">Activați transmisiunea pachetelor prin UDP în rețeaua locală.</string>
     <string name="config_security_private_key">Utilizat pentru a crea o cheie partajată cu un dispozitiv la distanță.</string>
@@ -219,15 +219,15 @@
     <string name="desc_node_filter_clear">ștergeți filtrul nodurilor</string>
     <string name="description">Descriere</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="details">Detalii</string>
     <string name="detection_sensor">Senzor de detecție</string>
     <string name="detection_sensor_config">Configurare senzor detectare</string>
     <!-- DEVICE -->
     <string name="device">Dispozitiv</string>
     <string name="device_configuration">Configurare dispozitiv</string>
-    <string name="device_db_cache_limit">Limita de cache DB dispozitiv</string>
-    <string name="device_db_cache_limit_summary">Numărul maxim de baze de date ale dispozitivelor păstrate pe acest telefon</string>
+    <string name="device_db_cache_limit">Câte baze de date ale dispozitivelor să se păstreze</string>
+    <string name="device_db_cache_limit_summary">Câte baze de date ale dispozitivelor păstrează aplicația simultan (câte una pentru fiecare dispozitiv, indiferent dacă vă conectați prin Bluetooth, Wi-Fi sau USB). Minimumul este 3, deoarece pot fi conectate simultan până la 3 dispozitive; bazele de date ale dispozitivelor salvate nu se șterg niciodată. Când se adaugă una nouă, se șterge baza de date a altui dispozitiv utilizat cel mai rar recent.</string>
     <string name="device_gps">GPS dispozitiv</string>
     <string name="device_metrics_label_value">%1$s:%2$s</string>
     <string name="device_metrics_log">Valori dispozitiv</string>
@@ -256,7 +256,7 @@
     <string name="distance_filters">Filtre distanță</string>
     <string name="distance_filters_description">Filtrează lista de noduri și harta plasei în funcție de proximitatea telefonului tău.</string>
     <string name="distance_measurements">Măsurătorile distanței</string>
-    <string name="distance_measurements_description">Afișează distanța dintre telefonul dvs. și alte noduri Meshtastice cu poziții.</string>
+    <string name="distance_measurements_description">Afișați distanța dintre telefonul dvs. și alte noduri mesh cu poziție stabilită.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Ștergeți căutarea</string>
     <string name="doc_title_mqtt">MQTT</string>
@@ -313,7 +313,7 @@
     <string name="firmware">Firmware</string>
     <string name="firmware_edition">Ediţie firmware</string>
     <string name="firmware_gate_title">Este necesară actualizarea firmware-ului</string>
-    <string name="firmware_old">Firmware-ul radioului este prea vechi pentru a putea comunica cu această aplicație. Pentru mai multe informații despre acest proces, consultați <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">Ghidul nostru de instalare pentru firmware</a>.</string>
+    <string name="firmware_old">Firmware-ul dispozitivului este prea vechi pentru a comunica cu această aplicație. Pentru mai multe informații, consultați &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;ghidul nostru de instalare a firmware-ului&lt;/a&gt;.</string>
     <string name="firmware_too_old">Este necesară actualizarea firmware-ului.</string>
     <string name="firmware_update_battery_low">Baterie prea mică (%1$d%). Vă rugăm să încărcați dispozitivul înainte de actualizare.</string>
     <string name="firmware_update_checking">Căutare actualizări...</string>
@@ -419,7 +419,7 @@
     <string name="library_count">Librării %1$d</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Radioamator autorizat</string>
-    <string name="licensed_amateur_radio_text">Activarea acestei opțiuni dezactivează criptarea și nu este compatibilă cu rețeaua implicită de Meshtastic.</string>
+    <string name="licensed_amateur_radio_text">Activarea acestei opțiuni dezactivează criptarea și nu este compatibilă cu rețeaua MT_SW implicită.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Direct</string>
     <!-- LOAD -->
@@ -437,7 +437,7 @@
     <string name="local_stats_battery">Baterie: %1$d%%</string>
     <string name="local_stats_diagnostics_prefix">Diagnosticuri: %1$s</string>
     <string name="local_stats_dropped">A pierdut %1$d</string>
-    <string name="local_stats_heap">Titlu</string>
+    <string name="local_stats_heap">RAM</string>
     <string name="local_stats_heap_value">%1$d / %2$d</string>
     <string name="local_stats_nodes">Noduri: %1$d online / %2$d total</string>
     <string name="local_stats_noise">Zgomotul %1$d dBm</string>
@@ -452,13 +452,13 @@
     <!-- LOCKDOWN -->
     <string name="locked">Blocat</string>
     <!-- LOG -->
-    <string name="log_retention_days">Perioadă de retenție MeshLog</string>
+    <string name="log_retention_days">Cât timp să se păstreze ramele primite</string>
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d zi</item>
         <item quantity="few">%1$d zile</item>
         <item quantity="other">%1$d de zile</item>
     </plurals>
-    <string name="log_retention_days_summary">Alegeți durata de păstrare a jurnalelor. Selectați Niciodată pentru a păstra toate jurnalele.</string>
+    <string name="log_retention_days_summary">Pentru câte zile aplicația păstrează ramele primite, din care se calculează statisticile și graficele. Cele mai vechi sunt șterse.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d oră</item>
         <item quantity="few">%1$d ore</item>
@@ -521,9 +521,9 @@
     <string name="mesh_map_location">Locație hartă plasa</string>
     <string name="mesh_map_location_description">Activează punctul albastru pentru telefon în harta plasei.</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notificări alerte</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">Notificări mesaje difuzate</string>
     <string name="meshtastic_low_battery_notifications">Notificări pentru baterii descărcate</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Notificări pentru baterii descărcate (noduri favorite)</string>
@@ -557,7 +557,7 @@
     <string name="mqtt_status_disconnected">Deconectat</string>
     <string name="mqtt_topic_finder_level_region">Regiune</string>
     <string name="must_set_region">Trebuie să alegeți o regiune!</string>
-    <string name="must_update">Trebuie să updatezi această aplicație de pe Google Play  (sau Github). Aplicația este prea veche pentru a comunica cu dispozitivul.</string>
+    <string name="must_update">Trebuie să actualizați această aplicație din magazinul de aplicații (sau de pe Github). Este prea veche pentru a comunica cu acest firmware de dispozitiv. Vă rugăm să citiți &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;documentația&lt;/a&gt; noastră despre acest subiect.</string>
     <!-- MUTE -->
     <string name="mute_1_week">O săptămână</string>
     <string name="mute_8_hours">8 ore</string>
@@ -630,7 +630,7 @@
     <string name="note">Notiță</string>
     <string name="notes">Notițe</string>
     <!-- NOTIFICATION -->
-    <string name="notification_permissions_description">Meshtastic folosește notificări pentru a te ține la curent cu mesaje noi și alte evenimente importante. Puteți actualiza permisiunile de notificare în orice moment din setări.</string>
+    <string name="notification_permissions_description">MT_SW_APP folosește notificările ca să vă țină la curent cu mesajele noi și cu alte evenimente importante. Puteți modifica permisiunile pentru notificări oricând din setări.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Notificări pentru canal și mesaje directe.</string>
     <string name="notifications_for_low_battery_alerts">Notificări pentru alerte de baterie scăzută pentru dispozitivul conectat.</string>
@@ -648,7 +648,7 @@
     <!-- OPEN -->
     <string name="open_compass">Deschide busola</string>
     <string name="open_settings">Deschideți setările</string>
-    <string name="open_source_description">Meshtastic este construit cu următoarele biblioteci open source. Atingeți orice bibliotecă pentru a vedea licența.</string>
+    <string name="open_source_description">MT_SW_APP este construit cu următoarele biblioteci open source. Atingeți orice bibliotecă pentru a vedea licența ei.</string>
     <string name="open_source_libraries">Biblioteci open source</string>
     <string name="options">Opțiuni</string>
     <string name="orient_north">Orientare spre nord</string>
@@ -667,10 +667,10 @@
     <string name="paxcounter_config">Configurație Paxcounter</string>
     <string name="periodic_position_broadcast">Pozitie periodica</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">Meshtastic necesită permisiunea „Dispozitive din apropiere” pentru a găsi și conecta dispozitive prin Bluetooth. Puteți dezactiva această funcție când nu o utilizați.</string>
+    <string name="permission_missing_31">MT_SW_APP are nevoie de permisiunea „Dispozitive din apropiere” activată pentru a găsi și conecta dispozitive prin Bluetooth. Puteți să o dezactivați când nu este folosită.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Locaţia telefonului</string>
-    <string name="phone_location_description">Meshtastic folosește locația telefonului tău pentru a activa o serie de caracteristici. Poți actualiza permisiunile de locație în orice moment din setări.</string>
+    <string name="phone_location_description">MT_SW_APP folosește localizarea telefonului dumneavoastră pentru a activa mai multe funcții. Puteți actualiza permisiunile de localizare oricând din setări.</string>
     <string name="play">Redare</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d oră</item>
@@ -818,14 +818,14 @@
     <string name="security_icon_badge_warning_description">Insigna de avertizare</string>
     <string name="security_icon_description">Stare de securitate</string>
     <string name="security_icon_help_dismiss">Renunțați</string>
-    <string name="security_icon_help_green_lock">O blocare verde înseamnă că canalul este criptat în siguranță cu o cheie de 128 sau 256 bit AES.</string>
-    <string name="security_icon_help_red_open_lock">Blocarea roşie înseamnă că canalul nu este criptat în siguranţă, se utilizează pentru date precise privind localizarea și nu se utilizează nici o cheie sau o cheie citată.</string>
+    <string name="security_icon_help_green_lock">Un lacăt auriu înseamnă că un canal este criptat în siguranță cu o cheie AES de 128 sau 256 de biți.</string>
+    <string name="security_icon_help_red_open_lock">Un lacăt mov deschis înseamnă că un canal nu este criptat în siguranță, este folosit pentru date de localizare precise și nu folosește nicio cheie sau folosește o cheie cunoscută de 1 octet.</string>
     <string name="security_icon_help_show_all">Afișați toate mijloacele</string>
     <string name="security_icon_help_show_less">Arată statusul actual</string>
     <string name="security_icon_help_title">Securitate canal</string>
     <string name="security_icon_help_title_all">Mijloace de securitate canale</string>
-    <string name="security_icon_help_warning_precise_mqtt">Un lacăt roșu deschis cu un avertisment înseamnă că canalul nu este criptat în siguranță este utilizat pentru date precise privind localizarea care sunt conectate la internet prin intermediul MQTT, şi nu foloseşte nici o cheie sau o cheie cunoscută.</string>
-    <string name="security_icon_help_yellow_open_lock">Blocare deschisă galbenă înseamnă că canalul nu este criptat în siguranţă, nu este utilizat pentru date precise privind localizarea și nu utilizează nicio cheie sau o cheie cunoscută de 1 octet.</string>
+    <string name="security_icon_help_warning_precise_mqtt">Un lacăt mov deschis cu avertisment înseamnă că un canal nu este criptat în siguranță, este folosit pentru date de localizare precise care sunt trimise pe internet prin MQTT și nu folosește nicio cheie sau folosește o cheie cunoscută de 1 octet.</string>
+    <string name="security_icon_help_yellow_open_lock">Un lacăt roșu deschis înseamnă că un canal nu este criptat în siguranță, nu este folosit pentru date de localizare precise și nu folosește nicio cheie sau folosește o cheie cunoscută de 1 octet.</string>
     <string name="security_icon_insecure_no_precise">Canalul nesigur, nu este exact</string>
     <string name="security_icon_insecure_precise_only">Canal nesigur, precizie locație</string>
     <string name="security_icon_secure">Securizare</string>
@@ -883,8 +883,8 @@
     <string name="telemetry_config">Configurare telemetrie</string>
     <string name="temperature">Temp</string>
     <string name="theme">Temă</string>
-    <string name="theme_dark">Întunecat</string>
-    <string name="theme_light">Luminos</string>
+    <string name="theme_dark">Standard</string>
+    <string name="theme_light">Standard</string>
     <string name="theme_system">Setarea telefonului</string>
     <string name="time">Timp</string>
     <string name="timeout">Expirat</string>
@@ -894,7 +894,7 @@
     <string name="traceroute">Trasare traseu</string>
     <string name="traceroute_diff">Salturi către %1$d Salturi înapoi %2$d</string>
     <string name="traceroute_direct">Direct</string>
-    <string name="traceroute_duration">Durată: %1$s s</string>
+    <string name="traceroute_duration">Durata rutei: %1$s s</string>
     <string name="traceroute_endpoint_missing">Nu se poate afișa harta traceroute deoarece nodul de pornire sau de destinație nu are informații despre poziție.</string>
     <string name="traceroute_forward_hops">Redirecționare Hops</string>
     <plurals name="traceroute_hops">

@@ -132,7 +132,7 @@
     <string name="desc_node_filter_clear">düğüm filtresini kaldır</string>
     <string name="description">Açıklaması</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="details">Detaylar</string>
     <string name="detection_sensor">Algılama Sensörü</string>
     <string name="detection_sensor_config">Algılama Sensörü Ayarları</string>
@@ -187,7 +187,7 @@
     <!-- FIRMWARE -->
     <string name="firmware">Yazılım</string>
     <string name="firmware_gate_title">Yazılım güncellemesi gerekli</string>
-    <string name="firmware_old">Radyo yazılımı bu uygulamayla iletişim kurmak için çok eski. Bu konuda daha fazla bilgi için: <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">Yazılım yükleme kılavuzumuza</a> bakın.</string>
+    <string name="firmware_old">Cihaz firmware'i bu uygulamayla iletişim kurmak için çok eski. Bu konuda daha fazla bilgi için &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;Firmware yükleme kılavuzumuza&lt;/a&gt; bakın.</string>
     <string name="firmware_too_old">Yazılım güncellemesi gerekiyor.</string>
     <string name="firmware_update_details">Detaylar</string>
     <string name="firmware_update_failed">Güncelleme başarısız</string>
@@ -236,7 +236,7 @@
     <!-- LAYER -->
     <string name="legacy_admin_channel">Eski Yönetici kanalı</string>
     <!-- LICENSED -->
-    <string name="licensed_amateur_radio_text">Bu seçeneği aktif etmek şifrelemeyi devre dışı bırakır ve bu varsayılan Meshtastic ağı ile uyumsuzdur.</string>
+    <string name="licensed_amateur_radio_text">Bu seçeneği etkinleştirmek şifrelemeyi kapatır ve varsayılan MT_SW ağıyla uyumlu değildir.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Doğrudan</string>
     <!-- LOAD -->
@@ -292,9 +292,9 @@
     <string name="mesh_map_location">Mesh Harita Konumu</string>
     <string name="mesh_map_location_description">Telefonunuz için mesh haritasında mavi konum noktasını etkinleştirir.</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Uyarı bildirimleri</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_low_battery_notifications">Düşük pil bildirimleri</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Düşük pil bildirimleri (favori düğümler)</string>
     <string name="meshtastic_new_nodes_notifications">Yeni düğüm bildirimleri</string>
@@ -316,7 +316,7 @@
     <string name="mqtt_status_disconnected">Bağlantı kesildi</string>
     <string name="mqtt_topic_finder_level_region">Bölge</string>
     <string name="must_set_region">Bölge seçmelisin!</string>
-    <string name="must_update">Uygulamayı Google Play store (ya da GitHub)'dan güncelleyin. Bu cihaz ile haberleşmek için uygulama çok eski. İlgili <a href="https://meshtastic.org/docs/software/android/installation"> Dokümantasyon</a>.</string>
+    <string name="must_update">Bu uygulamayı uygulama mağazasında (veya Github'da) güncellemelisiniz. Bu cihazın firmware'i ile konuşamayacak kadar eski. Bu konudaki &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;belgeleri&lt;/a&gt; okuyun.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 hafta</string>
     <string name="mute_8_hours">8 saat</string>
@@ -355,7 +355,7 @@
     <string name="not_connected">Bağlı değil</string>
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Amatör Telsiz</string>
-    <string name="notification_permissions_description">Meshtastic, yeni mesajlar ve diğer önemli etkinlikler hakkında sizi bilgilendirmek için bildirimleri kullanır. Bildirim izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
+    <string name="notification_permissions_description">MT_SW_APP, yeni mesajlar ve diğer önemli olaylar hakkında sizi bilgilendirmek için bildirimleri kullanır. Bildirim izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_on_alert_bell_receipt">Uyarı/çan alındığında bildirimler</string>
     <string name="notifications_on_message_receipt">Mesaj alındığında bildirimler</string>
@@ -484,8 +484,8 @@
     <string name="telemetry">Telemetri</string>
     <string name="telemetry_config">Telemetri Ayarı</string>
     <string name="theme">Tema</string>
-    <string name="theme_dark">Koyu</string>
-    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Standart</string>
+    <string name="theme_light">Standart</string>
     <string name="theme_system">Sistem varsayılanı</string>
     <string name="time">Zaman</string>
     <string name="timeout">Zaman Aşımı</string>
