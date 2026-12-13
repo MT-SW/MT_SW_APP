@@ -35,6 +35,7 @@
 - **Französische Übersetzung (alle Versionen).** Fehlende französische Texte (auch für Kanada), einschließlich unserer Funktionen, wurden maschinell übersetzt und können Fehler enthalten.
 - **Italienische Übersetzung (alle Versionen).** Fehlende italienische Texte, einschließlich unserer Funktionen, wurden maschinell übersetzt und können Fehler enthalten.
 - **Ukrainische Übersetzung (alle Versionen).** Fehlende ukrainische Texte, einschließlich unserer Funktionen, wurden maschinell übersetzt und können Fehler enthalten.
+- **Ungarische Übersetzung (alle Versionen).** Die fehlenden ungarischen Texte, auch die unserer eigenen Funktionen, wurden maschinell übersetzt und können Fehler enthalten.
 - **Türkische Übersetzung (alle Versionen).** Die fehlenden türkischen Texte, auch die unserer eigenen Funktionen, wurden maschinell übersetzt und können Fehler enthalten.
 - **Rumänische Übersetzung (alle Versionen).** Die fehlenden rumänischen Texte, auch die unserer eigenen Funktionen, wurden maschinell übersetzt und können Fehler enthalten.
 - Der Name MT_SW_APP in allen Sprachen (alle Versionen): Die Übersetzungen verwenden nicht mehr den Namen der ursprünglichen App.

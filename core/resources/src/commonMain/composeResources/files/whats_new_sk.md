@@ -35,6 +35,7 @@
 - **Francúzsky preklad (všetky verzie).** Chýbajúce texty po francúzsky (aj pre Kanadu) vrátane našich funkcií boli preložené strojovo a môžu obsahovať chyby.
 - **Taliansky preklad (všetky verzie).** Chýbajúce texty po taliansky vrátane našich funkcií boli preložené strojovo a môžu obsahovať chyby.
 - **Ukrajinský preklad (všetky verzie).** Chýbajúce texty po ukrajinsky vrátane našich funkcií boli preložené strojovo a môžu obsahovať chyby.
+- **Maďarský preklad (všetky verzie).** Chýbajúce maďarské texty vrátane textov našich funkcií boli preložené strojovo a môžu obsahovať chyby.
 - **Turecký preklad (všetky verzie).** Chýbajúce turecké texty vrátane textov našich funkcií boli preložené strojovo a môžu obsahovať chyby.
 - **Rumunský preklad (všetky verzie).** Chýbajúce rumunské texty vrátane textov našich vlastných funkcií boli preložené strojovo a môžu obsahovať chyby.
 - Názov MT_SW_APP vo všetkých jazykoch (všetky verzie): v prekladoch už nezostáva názov pôvodnej aplikácie.

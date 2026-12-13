@@ -123,7 +123,7 @@
     <string name="config_device_tripleClickAsAdHocPing_summary">Elsődleges csatornán pozíció küldése a gomb háromszori megnyomásakor.</string>
     <string name="config_device_tzdef_summary">Időzóna a kijelzőn és a naplóban megjelenő dátumokhoz.</string>
     <string name="config_device_use_phone_tz">A telefon időzónájának használata</string>
-    <string name="config_lora_modem_preset_summary">Elérhető modem-előbeállítások, alapértelmezés: Nagy hatótáv – Gyors.</string>
+    <string name="config_lora_modem_preset_summary">Elérhető modemprofilok. A MT_SW_FIRMWARE alapértelmezett presetje a Keskeny gyors (Narrow Fast).</string>
     <string name="config_lora_region_summary">A régió, ahol a rádiókat használni fogja.</string>
     <string name="config_network_udp_enabled_summary">Csomagok sugárzásának engedélyezése UDP-n a helyi hálózaton.</string>
     <string name="config_security_private_key">Távoli eszközzel közös kulcs létrehozására használatos.</string>
@@ -190,8 +190,8 @@
     <!-- DEVICE -->
     <string name="device">Eszköz</string>
     <string name="device_configuration">Eszközkonfiguráció</string>
-    <string name="device_db_cache_limit">Eszköz-adatbázis gyorsítótárának korlátja</string>
-    <string name="device_db_cache_limit_summary">Az ezen a telefonon megtartandó eszköz-adatbázisok maximális száma</string>
+    <string name="device_db_cache_limit">Hány eszközadatbázist tároljon</string>
+    <string name="device_db_cache_limit_summary">Hány eszközadatbázist tároljon az alkalmazás egyszerre (eszközönként külön, akár Bluetooth-on, Wi-Fi-n vagy USB-n csatlakozol). A minimum 3, mert egyszerre legfeljebb 3 eszköz csatlakozhat; a mentett eszközeid adatbázisai soha nem törlődnek. Ha újat adsz hozzá, a legrégebben használt másik eszköz adatbázisa törlődik.</string>
     <string name="device_gps">Eszköz GPS-e</string>
     <string name="device_metrics_log">Eszközmetrikák</string>
     <string name="device_sleeping">Az eszköz alszik</string>
@@ -213,7 +213,7 @@
     <string name="distance_filters">Távolságszűrők</string>
     <string name="distance_filters_description">Szűrd a csomópont-listát és a mesh térképet a telefon közelsége alapján.</string>
     <string name="distance_measurements">Távolságmérés</string>
-    <string name="distance_measurements_description">Megjeleníti a távolságot a telefonod és más, pozícióval rendelkező mesh csomópontok között.</string>
+    <string name="distance_measurements_description">Jelenítse meg a telefonod és a pozícióval rendelkező többi mesh-csomópont közötti távolságot.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Keresés törlése</string>
     <string name="doc_title_mqtt">MQTT</string>
@@ -256,7 +256,7 @@
     <string name="firmware">Firmware</string>
     <string name="firmware_edition">Firmware kiadás</string>
     <string name="firmware_gate_title">Firmware frissítés szükséges</string>
-    <string name="firmware_old">A rádió firmware túl régi ahhoz, hogy a programmal kommunikálni tudjon. További tudnivalókat a <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">firmware frissítés leírásában</a> talál, a Github-on.</string>
+    <string name="firmware_old">Az eszköz firmware-je túl régi ahhoz, hogy együttműködjön ezzel az alkalmazással. További információért lásd: <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">a firmware-telepítési útmutatónkat</a>.</string>
     <string name="firmware_too_old">Firmware frissítés szükséges.</string>
     <string name="firmware_update_details">Részletek</string>
     <string name="firmware_update_failed">A frissítés sikertelen</string>
@@ -319,7 +319,7 @@
     <!-- LAYER -->
     <string name="legacy_admin_channel">Régi admin csatorna</string>
     <!-- LICENSED -->
-    <string name="licensed_amateur_radio_text">Ennek az opciónak az engedélyezése letiltja a titkosítást, és nem kompatibilis az alapértelmezett mesh hálózattal.</string>
+    <string name="licensed_amateur_radio_text">Ennek az opciónak a bekapcsolása letiltja a titkosítást, és nem kompatibilis az alapértelmezett MT_SW-hálózattal.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Közvetlen</string>
     <!-- LOAD -->
@@ -333,12 +333,12 @@
     <string name="lockdown_submit">Mentés</string>
     <string name="locked">Zárolt</string>
     <!-- LOG -->
-    <string name="log_retention_days">MeshLog megőrzési idő</string>
+    <string name="log_retention_days">Meddig őrizzük a fogadott kereteket</string>
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d nap</item>
         <item quantity="other">%1$d nap</item>
     </plurals>
-    <string name="log_retention_days_summary">Válaszd ki, meddig tartsuk meg a naplókat. A „Soha” választásával minden napló megmarad.</string>
+    <string name="log_retention_days_summary">Hány napig őrizze az alkalmazás a fogadott kereteket, amelyekből a statisztikák és diagramok készülnek. A régebbiek törlődnek.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d óra</item>
         <item quantity="other">%1$d óra</item>
@@ -430,7 +430,7 @@
     <string name="mqtt_status_disconnected">Szétkapcsolva</string>
     <string name="mqtt_topic_finder_level_region">Régió</string>
     <string name="must_set_region">Be kell állítania egy régiót</string>
-    <string name="must_update">Frissítenie kell ezt az alkalmazást a Google Play áruházban (vagy a GitHub-ról), mert túl régi, hogy kommunikálni tudjob ezzel a rádió firmware-rel. Kérem olvassa el a tudnivalókat ebből a <a href="https://meshtastic.org/docs/software/android/installation">docs</a>-ből.</string>
+    <string name="must_update">Frissítsd ezt az alkalmazást az alkalmazásboltban (vagy a GitHubon). Túl régi ahhoz, hogy kommunikáljon ezzel az eszköz-firmware-rel. Ezzel kapcsolatban olvasd el a &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;dokumentációt&lt;/a&gt;.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 hét</string>
     <string name="mute_8_hours">8 óra</string>
@@ -490,7 +490,7 @@
     <string name="not_connected">Nincs kapcsolat</string>
     <string name="notes">Jegyzetek</string>
     <!-- NOTIFICATION -->
-    <string name="notification_permissions_description">A MT_SW_APP értesítésekkel tájékoztat az új üzenetekről és más fontos eseményekről. Az értesítési engedélyeket bármikor módosíthatod a beállításokban.</string>
+    <string name="notification_permissions_description">Az MT_SW_APP értesítésekkel tart naprakészen az új üzenetekről és más fontos eseményekről. Az értesítési engedélyeket bármikor módosíthatod a beállításokban.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Értesítések a csatorna- és közvetlen üzenetekről.</string>
     <string name="notifications_for_low_battery_alerts">Értesítések az alacsony akkumulátorszintű riasztásokról a csatlakoztatott eszköznél.</string>
@@ -518,10 +518,10 @@
     <string name="paxcounter_config">Paxcounter beállításai</string>
     <string name="periodic_position_broadcast">Időszakos pozíció-sugárzás</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">A MT_SW_APP-nek engedélyezni kell a „Közeli eszközök” hozzáférést, hogy Bluetooth-on keresztül eszközöket találjon és csatlakozzon. Használaton kívül kikapcsolható.</string>
+    <string name="permission_missing_31">Az MT_SW_APP-nak engedélyezett "Közeli eszközök" jogosultságra van szüksége, hogy Bluetoothon eszközöket találjon és csatlakozzon hozzájuk. Nem használat esetén kikapcsolhatod.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Telefon helyzete</string>
-    <string name="phone_location_description">A MT_SW_APP a telefonod helyzetét használja több funkció engedélyezéséhez. A helyhozzáférést bármikor módosíthatod a beállításokban.</string>
+    <string name="phone_location_description">Az MT_SW_APP a telefon helyadatait használja számos funkcióhoz. A helyhozzáférési jogosultságokat bármikor módosíthatod a beállításokban.</string>
     <string name="play">Lejátszás</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d óra</item>
@@ -644,14 +644,14 @@
     <string name="security_icon_badge_warning_description">Figyelmeztető jelvény</string>
     <string name="security_icon_description">Biztonsági állapot</string>
     <string name="security_icon_help_dismiss">Bezárás</string>
-    <string name="security_icon_help_green_lock">A zöld lakat azt jelzi, hogy a csatorna biztonságosan titkosított 128 vagy 256 bites AES kulccsal.</string>
-    <string name="security_icon_help_red_open_lock">A piros nyitott lakat azt jelzi, hogy a csatorna nincs biztonságosan titkosítva, pontos helyadatokat használ, és nincs kulcsa vagy csak 1 bájtos ismert kulcsot használ.</string>
+    <string name="security_icon_help_green_lock">Az arany lakat azt jelenti, hogy a csatorna biztonságosan, 128 vagy 256 bites AES-kulccsal van titkosítva.</string>
+    <string name="security_icon_help_red_open_lock">A lila nyitott lakat azt jelenti, hogy a csatorna nincs biztonságosan titkosítva, pontos helyadatok továbbítására szolgál, és nincs kulcsa, vagy 1 bájtos ismert kulcsot használ.</string>
     <string name="security_icon_help_show_all">Összes jelentés megjelenítése</string>
     <string name="security_icon_help_show_less">Jelenlegi állapot megjelenítése</string>
     <string name="security_icon_help_title">Csatorna biztonság</string>
     <string name="security_icon_help_title_all">Csatornabiztonság jelentései</string>
-    <string name="security_icon_help_warning_precise_mqtt">A piros nyitott lakat figyelmeztetéssel azt jelzi, hogy a csatorna nincs biztonságosan titkosítva, pontos helyadatokat használ, és az adatokat MQTT-n keresztül továbbítja az internetre, kulcs nélkül vagy 1 bájtos ismert kulccsal.</string>
-    <string name="security_icon_help_yellow_open_lock">A sárga nyitott lakat azt jelzi, hogy a csatorna nincs biztonságosan titkosítva, nem pontos helyadatokra szolgál, és nincs kulcsa vagy csak 1 bájtos ismert kulcsot használ.</string>
+    <string name="security_icon_help_warning_precise_mqtt">A figyelmeztetéssel ellátott lila nyitott lakat azt jelenti, hogy a csatorna nincs biztonságosan titkosítva, pontos helyadatokat továbbít, amelyeket MQTT-n keresztül küldenek fel az internetre, és nincs kulcsa, vagy 1 bájtos ismert kulcsot használ.</string>
+    <string name="security_icon_help_yellow_open_lock">A piros nyitott lakat azt jelenti, hogy a csatorna nincs biztonságosan titkosítva, nem pontos helyadatok továbbítására szolgál, és nincs kulcsa, vagy 1 bájtos ismert kulcsot használ.</string>
     <string name="security_icon_insecure_no_precise">Nem biztonságos csatorna, nem pontos</string>
     <string name="security_icon_insecure_precise_only">Nem biztonságos csatorna, pontos helyadatokkal</string>
     <string name="security_icon_secure">Biztonságos</string>
@@ -687,11 +687,11 @@
     <string name="skip">Kihagyás</string>
     <string name="slot">Sávhely</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Jel–zaj arány (SNR): a kommunikációban a kívánt jel szintjének és a háttérzaj szintjének aránya. A Meshtastic és más vezeték nélküli rendszerek esetében a magasabb SNR tisztább jelet jelent, ami javítja az adatátvitel megbízhatóságát és minőségét.</string>
+    <string name="snr_definition">Jel–zaj arány (SNR): a kommunikációban a kívánt jel szintjének és a háttérzaj szintjének aránya. Az MT_SW és más vezeték nélküli rendszerek esetében a magasabb SNR tisztább jelet jelent, ami javítja az adatátvitel megbízhatóságát és minőségét.</string>
     <string name="speed">Sebesség</string>
     <string name="stay_connected_anywhere">Maradj kapcsolatban bárhol</string>
     <string name="supported">Támogatott</string>
-    <string name="supported_by_community">Meshtastic közösség által támogatott</string>
+    <string name="supported_by_community">Közösség által támogatott</string>
     <string name="swipe_action_delete">Törlés</string>
     <string name="swipe_action_mute">Némítás</string>
     <string name="swipe_action_unmute">Némítás feloldása</string>
@@ -702,8 +702,8 @@
     <string name="telemetry">Telemetria</string>
     <string name="telemetry_config">Telemetria beállítások</string>
     <string name="theme">Téma</string>
-    <string name="theme_dark">Sötét</string>
-    <string name="theme_light">Világos</string>
+    <string name="theme_dark">Alapértelmezett</string>
+    <string name="theme_light">Alapértelmezett</string>
     <string name="theme_system">Rendszer alapértelmezett</string>
     <string name="time">Idő</string>
     <string name="timeout">Időtúllépés</string>
@@ -717,7 +717,7 @@
     <string name="traceroute_endpoint_missing">Nem jeleníthető meg az útvonal-követési (traceroute) térkép, mert a kiinduló vagy a cél csomópontnak nincs pozícióadata.</string>
     <plurals name="traceroute_hops">
         <item quantity="one">1 ugrás</item>
-        <item quantity="other">%d ugrások</item>
+        <item quantity="other">%1$d ugrás</item>
     </plurals>
     <string name="traceroute_log">Traceroute</string>
     <string name="traceroute_map_no_data">Ehhez a traceroute-hoz még nincs térképre tehető csomópont.</string>

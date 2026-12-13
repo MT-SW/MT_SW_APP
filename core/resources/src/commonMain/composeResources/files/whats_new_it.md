@@ -35,6 +35,7 @@
 - **Traduzione francese (tutte le versioni).** I testi francesi mancanti (anche per il Canada), incluse le nostre funzioni, sono stati tradotti automaticamente e possono contenere errori.
 - **Traduzione italiana (tutte le versioni).** I testi italiani mancanti, incluse le nostre funzioni, sono stati tradotti automaticamente e possono contenere errori.
 - **Traduzione ucraina (tutte le versioni).** I testi ucraini mancanti, incluse le nostre funzioni, sono stati tradotti automaticamente e possono contenere errori.
+- **Traduzione ungherese (tutte le versioni).** I testi mancanti in ungherese, compresi quelli delle nostre funzioni, sono stati tradotti automaticamente e possono contenere errori.
 - **Traduzione turca (tutte le versioni).** I testi mancanti in turco, compresi quelli delle nostre funzioni, sono stati tradotti automaticamente e possono contenere errori.
 - **Traduzione rumena (tutte le versioni).** I testi rumeni mancanti, compresi quelli delle nostre funzioni, sono stati tradotti automaticamente e possono contenere errori.
 - Il nome MT_SW_APP in tutte le lingue (tutte le versioni): le traduzioni non usano più il nome dell’app originale.

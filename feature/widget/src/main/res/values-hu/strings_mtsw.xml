@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">Ugyanazok a statisztikák, mint az állandó értesítésben: mesh-állapot vagy egy követett csomópont</string>
+    <string name="widget_mesh_status_label">MT_SW statisztikák</string>
+    <string name="widget_sos_description">Koppints rá gyorsan, egymás után többször az riasztás elküldéséhez (a számot az SOS-ban állítod be)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">Elküldve</string>
+</resources>

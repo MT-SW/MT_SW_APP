@@ -35,6 +35,7 @@
 - **Traducere în franceză (toate versiunile).** Textele lipsă în franceză (și pentru Canada), inclusiv ale funcțiilor noastre, au fost traduse automat și pot conține erori.
 - **Traducere în italiană (toate versiunile).** Textele lipsă în italiană, inclusiv ale funcțiilor noastre, au fost traduse automat și pot conține erori.
 - **Traducere în ucraineană (toate versiunile).** Textele lipsă în ucraineană, inclusiv ale funcțiilor noastre, au fost traduse automat și pot conține erori.
+- **Traducerea în maghiară (toate versiunile).** Textele lipsă în maghiară, inclusiv cele ale funcțiilor noastre, au fost traduse automat și pot conține greșeli.
 - **Traducere în turcă (toate versiunile).** Textele lipsă în turcă, inclusiv ale funcțiilor noastre, au fost traduse automat și pot conține erori.
 - **Traducere în română (toate versiunile).** Textele care lipseau în română, inclusiv cele ale funcțiilor noastre, au fost traduse automat și pot conține greșeli.
 - Numele MT_SW_APP în toate limbile (toate versiunile): traducerile nu mai folosesc numele aplicației originale.
