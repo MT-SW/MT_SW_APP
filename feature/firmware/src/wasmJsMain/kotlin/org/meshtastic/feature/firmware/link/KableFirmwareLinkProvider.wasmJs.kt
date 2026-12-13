@@ -35,7 +35,7 @@ internal actual fun createKableFirmwareLink(
     ioDispatcher: CoroutineDispatcher,
     log: LogSink,
 ): FirmwareLink = object : FirmwareLink {
-    override fun scan(serviceUuid: Uuid, timeout: Duration): Flow<LinkPeripheral> = flow {
+    override fun scan(serviceUuid: Uuid?, timeout: Duration): Flow<LinkPeripheral> = flow {
         error("Bluetooth firmware update is not available in the browser")
     }
 

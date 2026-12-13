@@ -75,7 +75,6 @@ import coil3.util.DebugLogger
 import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -215,6 +214,7 @@ fun main(args: Array<String>) {
     // Resolving the data directory restricts the default location before any store writes into it.
     desktopDataDir()
     installQuitHandler()
+    val forcedWindowSize = if (DesktopBuildConfig.IS_DEBUG) windowSizeArg(args) else null
     DesktopWheelTail.install()
     AutostartControls.current = DesktopAutostart.create()
     SosAlarmSounds.current = DesktopSosAlarmSound()
@@ -246,7 +246,9 @@ fun main(args: Array<String>) {
         val appViewModelStoreOwner = remember { AppViewModelStoreOwner() }
         DisposableEffect(appViewModelStoreOwner) { onDispose(appViewModelStoreOwner::clear) }
         CompositionLocalProvider(LocalViewModelStoreOwner provides appViewModelStoreOwner) {
-            MeshtasticDiRoot(appGraph.metroViewModelFactory) { DesktopShell(args, accessors) }
+            MeshtasticDiRoot(appGraph.metroViewModelFactory) {
+                DesktopShell(args, forcedWindowSize, accessors)
+            }
         }
     }
 
@@ -275,6 +277,7 @@ private class AppViewModelStoreOwner : ViewModelStoreOwner {
 @Composable
 private fun ApplicationScope.DesktopShell(
     args: Array<String>,
+    forcedWindowSize: DpSize?,
     accessors: DesktopAppAccessors,
     uiViewModel: UIViewModel = metroViewModel(),
 ) {
@@ -285,7 +288,7 @@ private fun ApplicationScope.DesktopShell(
     DesktopMcpLifecycle()
     // Desktop has no WorkManager, so the hourly mesh log cleanup lives as long as the application composition.
     LaunchedEffect(Unit) { withContext(ioDispatcher) { accessors.meshLogCleanup.runHourly() } }
-    ThemeAndLocaleProvider(uiViewModel, accessors)
+    ThemeAndLocaleProvider(uiViewModel, forcedWindowSize, accessors)
 }
 
 // ----- Deep link handling -----
@@ -398,7 +401,11 @@ private fun NodeCleanupLifecycle() {
 @Suppress("ViewModelForwarding")
 @Composable
 @OptIn(ExperimentalCoilApi::class)
-private fun ApplicationScope.ThemeAndLocaleProvider(uiViewModel: UIViewModel, accessors: DesktopAppAccessors) {
+private fun ApplicationScope.ThemeAndLocaleProvider(
+    uiViewModel: UIViewModel,
+    forcedWindowSize: DpSize?,
+    accessors: DesktopAppAccessors,
+) {
     val systemLocale = remember { Locale.getDefault() }
     val uiPrefs = remember { graphAccessor<DesktopAppAccessors>().uiPrefs }
     val themePref by uiPrefs.theme.collectAsState(initial = UiPrefsDefaults.theme)
@@ -418,7 +425,14 @@ private fun ApplicationScope.ThemeAndLocaleProvider(uiViewModel: UIViewModel, ac
             else -> isVividDark(themePref) || (!isVividLight(themePref) && isSystemInDarkTheme())
         }
 
-    MeshtasticDesktopApp(uiViewModel, isDarkTheme, isMonochromeMode(themePref), saturationFor(themePref), accessors)
+    MeshtasticDesktopApp(
+        uiViewModel = uiViewModel,
+        isDarkTheme = isDarkTheme,
+        monochrome = isMonochromeMode(themePref),
+        saturation = saturationFor(themePref),
+        forcedWindowSize = forcedWindowSize,
+        accessors = accessors,
+    )
 }
 
 // ----- Application chrome (tray, window, navigation) -----
@@ -432,6 +446,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
     isDarkTheme: Boolean,
     monochrome: Boolean,
     saturation: Int,
+    forcedWindowSize: DpSize?,
     accessors: DesktopAppAccessors,
 ) {
     var isAppVisible by remember { mutableStateOf(!startedMinimized) }
@@ -471,7 +486,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
         notificationManager.fallbackNotifications.collect { notification -> trayState.sendNotification(notification) }
     }
 
-    WindowBoundsManager(desktopPrefs, windowState) { isWindowReady = true }
+    WindowBoundsManager(desktopPrefs, windowState, forcedWindowSize) { isWindowReady = true }
 
     // Window changes go to the log (shown only when the file log is on), so a crash after a minimise or a resize can be
     // traced.
@@ -593,29 +608,33 @@ private fun AppUpdateLifecycle() {
 
 // ----- Window bounds persistence -----
 
-/** Restores window geometry from preferences and persists changes via [snapshotFlow]. */
+/**
+ * Restores window geometry from preferences and persists changes via [snapshotFlow]. A [forcedSize] replaces the
+ * restored size for this launch only, so nothing is persisted while it is set.
+ */
 @Composable
 private fun WindowBoundsManager(
     desktopPrefs: DesktopPreferencesDataSource,
     windowState: WindowState,
+    forcedSize: DpSize?,
     onReady: () -> Unit,
 ) {
     val currentOnReady by rememberUpdatedState(onReady)
     LaunchedEffect(Unit) {
-        val initialWidth = desktopPrefs.windowWidth.first()
-        val initialHeight = desktopPrefs.windowHeight.first()
-        val initialX = desktopPrefs.windowX.first()
-        val initialY = desktopPrefs.windowY.first()
+        val saved = desktopPrefs.savedWindowBounds()
 
-        windowState.size = DpSize(initialWidth.dp, initialHeight.dp)
+        windowState.size = forcedSize ?: DpSize(saved.width.dp, saved.height.dp)
         windowState.position =
-            if (!initialX.isNaN() && !initialY.isNaN()) {
-                WindowPosition(initialX.dp, initialY.dp)
+            if (!saved.x.isNaN() && !saved.y.isNaN()) {
+                WindowPosition(saved.x.dp, saved.y.dp)
             } else {
                 WindowPosition(Alignment.Center)
             }
 
         currentOnReady()
+
+        // snapshotFlow emits its first value at once, so collecting here would save the forced size straight away.
+        if (forcedSize != null) return@LaunchedEffect
 
         snapshotFlow {
             val x = if (windowState.position.isSpecified) windowState.position.x.value else Float.NaN
