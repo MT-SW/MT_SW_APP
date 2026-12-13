@@ -18,6 +18,8 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- Počítač: po spustení sa okno vráti na uloženú veľkosť a polohu.
+- Aktualizácia firmvéru nRF52 cez Bluetooth: opravy z novej komunikačnej knižnice pre prípad, keď sa zariadenie reštartuje bez potvrdenia (hlavne Linux), a presnejší dôvod chyby.
 - Počítač: keď grafická karta nedokáže vykresliť mapu, namiesto prázdneho okna sa zobrazí, čo sa stalo a čo zvyčajne pomôže.
 - Diagnostický záznam zapisuje veľkosť databázy, zahriatie telefónu (Android) a využitie procesora (počítač).
 - Pri veľkej prevádzke v sieti číta aplikácia celú históriu paketov menej často (najviac každé 2 sekundy), takže menej zaťažuje zariadenie.

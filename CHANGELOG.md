@@ -38,6 +38,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* Komputer: po uruchomieniu okno wraca do zapisanego rozmiaru i położenia.
+* Aktualizacja firmware nRF52 przez Bluetooth: poprawki z nowej biblioteki łączności, gdy urządzenie restartuje się bez potwierdzenia (głównie Linux), oraz dokładniejszy powód błędu.
 * Komputer: gdy karta graficzna nie może narysować mapy, zamiast pustego okna pojawia się informacja, co się stało i co zwykle pomaga.
 * **Zmiany z oryginału (wszystkie wersje, 12 grudnia 2026).** Etykiety drukuje też Niimbot B1 (szerokość 50 mm: 30 mm, 50 mm okrągła, 80 mm). Wskaźniki VOC i NOx mają nowe progi i cztery poziomy: normalny, umiarkowany, wysoki, bardzo wysoki. Nowsza biblioteka MQTT (MQTTastic 0.10.0) i nowe dane sprzętu.
 * **Zgoda i Nowości w kolejnych językach (wszystkie wersje).** Warunki korzystania i zgoda oraz lista Nowości są teraz po niemiecku, czesku, rosyjsku, hiszpańsku, francusku, włosku i ukraińsku (tłumaczenie maszynowe, mogą zawierać błędy).
@@ -266,6 +268,8 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* Komputer: po uruchomieniu okno wraca do zapisanego rozmiaru i położenia.
+* Aktualizacja firmware nRF52 przez Bluetooth: poprawki z nowej biblioteki łączności, gdy urządzenie restartuje się bez potwierdzenia (głównie Linux), oraz dokładniejszy powód błędu.
 * Komputer: gdy karta graficzna nie może narysować mapy, zamiast pustego okna pojawia się informacja, co się stało i co zwykle pomaga.
 * Przycisk Mapy zawsze wraca do widoku całej sieci, także po przesunięciu mapy i po powrocie do aplikacji z tła.
 * Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
@@ -1165,6 +1169,8 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* Computer: after a start the window returns to the saved size and position.
+* nRF52 firmware update over Bluetooth: fixes from the new connectivity library for a device that restarts without confirming (mostly Linux), and a more precise reason for a failure.
 * Computer: when the graphics card cannot draw the map, a message says what happened and what usually helps, instead of an empty window.
 * **Changes from the original (all versions, 12 December 2026).** Labels also print on the Niimbot B1 (50 mm wide: 30 mm, 50 mm round, 80 mm). The VOC and NOx indexes have new limits and four levels: normal, moderate, high, very high. Newer MQTT library (MQTTastic 0.10.0) and new hardware data.
 * **Terms and Whats New in more languages (all versions).** The terms and consent and the Whats New list are now in German, Czech, Russian, Spanish, French, Italian and Ukrainian (machine translation, may contain mistakes).
@@ -1393,6 +1399,8 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* Computer: after a start the window returns to the saved size and position.
+* nRF52 firmware update over Bluetooth: fixes from the new connectivity library for a device that restarts without confirming (mostly Linux), and a more precise reason for a failure.
 * Computer: when the graphics card cannot draw the map, a message says what happened and what usually helps, instead of an empty window.
 * The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 * Tapping the nodes tab again also clears the text in the search field, not only the list.

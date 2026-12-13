@@ -18,6 +18,8 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- Computador: ao iniciar, a janela volta ao tamanho e à posição salvos.
+- Atualização do firmware nRF52 por Bluetooth: correções da nova biblioteca de conexão para um dispositivo que reinicia sem confirmar (principalmente no Linux) e um motivo de falha mais preciso.
 - Computador: quando a placa de vídeo não consegue desenhar o mapa, em vez de uma janela vazia aparece o que aconteceu e o que costuma ajudar.
 - O registro de diagnóstico anota o tamanho do banco de dados, o aquecimento do telefone (Android) e o uso do processador (computador).
 - Com muito tráfego na rede, o app lê todo o histórico de pacotes com menos frequência (no máximo a cada 2 segundos) e exige menos do aparelho.

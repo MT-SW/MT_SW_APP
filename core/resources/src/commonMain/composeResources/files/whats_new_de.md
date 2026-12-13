@@ -18,6 +18,8 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- Computer: Nach dem Start erhält das Fenster wieder die gespeicherte Größe und Position.
+- nRF52-Firmwareupdate über Bluetooth: Korrekturen aus der neuen Verbindungsbibliothek für Geräte, die ohne Bestätigung neu starten (vor allem Linux), und ein genauerer Fehlergrund.
 - Computer: Kann die Grafikkarte die Karte nicht zeichnen, erscheint statt eines leeren Fensters ein Hinweis, was passiert ist und was meist hilft.
 - Das Diagnoseprotokoll erfasst die Größe der Datenbank, die Erwärmung des Telefons (Android) und die Prozessorlast (Computer).
 - Bei viel Verkehr im Netz liest die App den gesamten Paketverlauf seltener (höchstens alle 2 Sekunden) und belastet das Gerät weniger.

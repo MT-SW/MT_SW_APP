@@ -18,6 +18,8 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Ordinateur : au démarrage, la fenêtre reprend la taille et la position enregistrées.
+- Mise à jour du firmware nRF52 par Bluetooth : correctifs de la nouvelle bibliothèque de connexion pour un appareil qui redémarre sans confirmer (surtout sous Linux) et une cause d’échec plus précise.
 - Ordinateur : quand la carte graphique ne peut pas dessiner la carte, un message explique ce qui s'est passé et ce qui aide généralement, au lieu d'une fenêtre vide.
 - Le journal de diagnostic note la taille de la base, l'échauffement du téléphone (Android) et l'usage du processeur (ordinateur).
 - Quand le réseau est très actif, l'application lit moins souvent tout l'historique des paquets (au plus toutes les 2 secondes) et sollicite moins l'appareil.

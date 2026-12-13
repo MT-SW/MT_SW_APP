@@ -18,6 +18,8 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- Computer: all’avvio la finestra torna alla dimensione e alla posizione salvate.
+- Aggiornamento del firmware nRF52 via Bluetooth: correzioni dalla nuova libreria di connessione per un dispositivo che si riavvia senza conferma (soprattutto Linux) e un motivo dell’errore più preciso.
 - Computer: quando la scheda grafica non riesce a disegnare la mappa, al posto di una finestra vuota compare cosa è successo e cosa di solito aiuta.
 - Il registro di diagnostica annota la dimensione del database, il riscaldamento del telefono (Android) e l’uso del processore (computer).
 - Con molto traffico nella rete l'app legge meno spesso tutta la cronologia dei pacchetti (al massimo ogni 2 secondi), caricando meno il dispositivo.

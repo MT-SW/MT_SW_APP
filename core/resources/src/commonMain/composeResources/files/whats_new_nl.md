@@ -18,6 +18,8 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- Computer: na het starten krijgt het venster weer de opgeslagen grootte en positie.
+- nRF52-firmware-update via Bluetooth: oplossingen uit de nieuwe verbindingsbibliotheek voor een apparaat dat herstart zonder te bevestigen (vooral Linux), en een preciezere reden bij een fout.
 - Computer: als de grafische kaart de kaart niet kan tekenen, verschijnt in plaats van een leeg venster wat er gebeurde en wat meestal helpt.
 - Het diagnoselogboek noteert de grootte van de database, de opwarming van de telefoon (Android) en het processorgebruik (computer).
 - Bij druk netwerkverkeer leest de app de hele pakketgeschiedenis minder vaak (hooguit elke 2 seconden), zodat het apparaat minder belast wordt.
