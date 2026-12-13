@@ -96,6 +96,7 @@ fun NodeFilterSearchBar(
     toggles: NodeFilterToggles,
     modifier: Modifier = Modifier,
     searchBarState: SearchBarState = rememberMeshtasticSearchBarState(),
+    resetKey: Any? = Unit,
 ) {
     Column(modifier = modifier) {
         MeshtasticSearchBar(
@@ -103,6 +104,7 @@ fun NodeFilterSearchBar(
             onQueryChange = onTextChange,
             placeholder = stringResource(Res.string.node_filter_placeholder),
             searchBarState = searchBarState,
+            resetKey = resetKey,
             inputFieldTag = NODE_FILTER_SEARCH_BAR_INPUT_FIELD_TAG,
             trailingActions = {
                 NodeSortButton(currentSortOption = currentSortOption, onSortSelect = onSortSelect, toggles = toggles)

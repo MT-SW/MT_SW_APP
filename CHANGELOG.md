@@ -73,6 +73,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
 * **Aktualizacja z własnego pliku zip (wszystkie wersje).** Plik DFU zbudowany dla własnego urządzenia (nie z wydania, z dowolną nazwą) jest przyjmowany także przy wybranym modelu z listy. Wcześniej aplikacja odrzucała go od razu, bez próby połączenia.
 * **iPhone/iPad: szybsza aktualizacja przez Bluetooth.** Aplikacja nie odczytywała, jak duże paczki przyjmuje urządzenie, więc wysyłała najmniejsze (20 bajtów) i pokazywała podpowiedź o wolnym bootloaderze także po jego aktualizacji.
 * Komputer: pomocniczy program Bluetooth, który został po wcześniejszym uruchomieniu, jest zamykany już przy starcie aplikacji (wcześniej dopiero po włączeniu udostępniania).
@@ -263,6 +264,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
 * **Mniejsze obciążenie sprzętu przez cienie (wszystkie wersje).** Cień pod kartami, dymkami i oknami był malowany z 48 półprzezroczystych obrysów przy każdym odświeżeniu ekranu. Teraz maluje się raz i jest wklejany jako gotowy obrazek; wygląd bez zmian. Rozmycie pod szklanym paskiem jest liczone na mniejszej liczbie pikseli.
 * **Rzadsze czytanie historii pakietów (wszystkie wersje).** Każdy odebrany pakiet kazał czytać od nowa dużą część historii. Teraz pierwszy odczyt jest od razu, a następne najwyżej co 2 sekundy, z wszystkim, co w tym czasie przyszło.
 * **Lżejszy log (wszystkie wersje).** Przy wolnym dysku ostrzeżenie o wolnym zapisie bazy potrafiło zająć jedną trzecią logu. Pierwsze jest zapisywane od razu, a kolejne w jednej linijce na minutę: ile razy, średni i najdłuższy czas, skąd.
@@ -1194,6 +1196,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* Tapping the nodes tab again also clears the text in the search field, not only the list.
 * **Update from your own zip file (all versions).** A DFU package built for your own device (not from a release, any name) is also accepted when a model is chosen from the list. Before, the app refused it at once, without trying to connect.
 * **iPhone/iPad: faster Bluetooth updates.** The app did not read how large packets the device accepts, so it sent the smallest ones (20 bytes) and showed the slow bootloader hint even after the bootloader was updated.
 * Desktop: a Bluetooth helper program left from an earlier run is closed as soon as the app starts (before, only when sharing was switched on).
@@ -1384,6 +1387,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* Tapping the nodes tab again also clears the text in the search field, not only the list.
 * **Shadows put less load on the device (all versions).** The shadow under cards, bubbles and windows was painted from 48 see-through outlines on every screen refresh. It is now painted once and pasted as a ready picture; the look is unchanged. The blur under the glass bar is worked out on fewer pixels.
 * **The packet history is read less often (all versions).** Every received packet asked for a large part of the history to be read again. Now the first read is immediate and the following ones at most every 2 seconds, with everything that arrived meanwhile.
 * **A lighter log (all versions).** On a slow drive the warning about a slow database write could take a third of the log. The first one is written at once, the following ones as one line a minute: how many, average and longest time, and where from.

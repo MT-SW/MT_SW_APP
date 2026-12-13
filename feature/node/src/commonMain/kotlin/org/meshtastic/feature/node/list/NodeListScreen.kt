@@ -54,6 +54,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -281,10 +282,17 @@ fun NodeListScreen(
     val listState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
 
+    // The search field owns its text, so it is told when to take it again (see MeshtasticSearchBar's resetKey).
+    var searchText by rememberSaveable { mutableStateOf(viewModel.nodeFilterText) }
+    var searchReset by remember { mutableIntStateOf(0) }
+
     LaunchedEffect(scrollToTopEvents) {
         scrollToTopEvents?.collectLatest { event ->
             if (event == ScrollToTopEvent.NodesTabPressed) {
                 // The bottom button brings the list back to how it first looked: no search text, top of the list.
+                Logger.i { "Node list: tab pressed again, clearing the search (had text: ${searchText.isNotEmpty()})" }
+                searchText = ""
+                searchReset++
                 viewModel.nodeFilterText = ""
                 listState.smartScrollToTop(coroutineScope)
             }
@@ -462,8 +470,12 @@ fun NodeListScreen(
                             )
                             val filterPrefs = viewModel.nodeFilterPreferences
                             NodeFilterSearchBar(
-                                filterText = state.filter.filterText,
-                                onTextChange = { viewModel.nodeFilterText = it },
+                                filterText = searchText,
+                                onTextChange = {
+                                    searchText = it
+                                    viewModel.nodeFilterText = it
+                                },
+                                resetKey = searchReset,
                                 currentSortOption = state.sort,
                                 onSortSelect = viewModel::setSortOption,
                                 modifier = Modifier.fillMaxWidth(),
