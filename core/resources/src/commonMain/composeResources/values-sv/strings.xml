@@ -105,7 +105,7 @@
     <string name="bluetooth_feature_config">Konfiguration</string>
     <string name="bluetooth_feature_config_description">Hantera enhetsinställningarna och kanalerna trådlöst.</string>
     <string name="bluetooth_feature_discovery">Upptäckt</string>
-    <string name="bluetooth_feature_discovery_description">Hitta och identifiera Meshtastic-enheter nära dig.</string>
+    <string name="bluetooth_feature_discovery_description">Hitta och identifiera mesh-enheter nära dig.</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bottom_nav_settings">Inställningar</string>
     <string name="calculating">Beräknar…</string>
@@ -259,10 +259,10 @@
     <string name="desc_node_filter_clear">rensa filtrering av noder</string>
     <string name="description">Beskrivning</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Avsluta</string>
-    <string name="desktop_tray_show">Visa Meshtastic</string>
-    <string name="desktop_update_available_message">Meshtastic Desktop %1$s är redo att hämtas.</string>
+    <string name="desktop_tray_show">Visa MT_SW_APP</string>
+    <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s är redo att hämtas.</string>
     <string name="desktop_update_available_title">App-uppdatering tillgänglig</string>
     <string name="desktop_update_download">Hämtar uppdatering %1$s</string>
     <string name="details">Detaljer</string>
@@ -327,7 +327,7 @@
     <string name="distance_filters">Filtrera på avstånd</string>
     <string name="distance_filters_description">Filtrera nodlistan och mesh-kartan baserat på närheten till din telefon.</string>
     <string name="distance_measurements">Avståndsmätning</string>
-    <string name="distance_measurements_description">Visa avståndet mellan din telefon och andra Meshtastic noder med kända positioner.</string>
+    <string name="distance_measurements_description">Visa avståndet mellan din telefon och andra mesh noder med kända positioner.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Rensa sökning</string>
     <string name="doc_search_placeholder">Sök dokumentation…</string>
@@ -386,7 +386,7 @@
     <string name="external_notification_config">Inställningar för extern avisering</string>
     <string name="factory_reset">Återställ till standardinställningar</string>
     <string name="fair">Ok</string>
-    <string name="fallback_node_name">Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">Favorit</string>
     <string name="favorite_add">Lägg till '%1$s' som en favoritnod?</string>
     <string name="favorite_remove">Ta bort '%1$s' som en favoritnod?</string>
@@ -528,7 +528,7 @@
     <string name="library_count">%1$d bibliotek</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Licensierad radioamatör (ham)</string>
-    <string name="licensed_amateur_radio_text">Aktivering detta alternativ inaktiverar kryptering och är inte kompatibelt med standard Meshtastic-nätverk.</string>
+    <string name="licensed_amateur_radio_text">Aktivering detta alternativ inaktiverar kryptering och är inte kompatibelt med standard mesh-nätverk.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Direkt</string>
     <string name="live_update_distance">%1$s bort</string>
@@ -635,9 +635,9 @@
     <string name="mesh_map_location">Mesh Map plats</string>
     <string name="mesh_map_location_description">Aktiverar den blå platspunkten för telefonen i mesh-kartan.</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Larmmeddelanden</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">Meddelandeaviseringar</string>
     <string name="meshtastic_low_battery_notifications">Avisering vid låg batterinivå</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Meddelanden om lågt batteri (favoritnoder)</string>
@@ -768,7 +768,7 @@
     <string name="notes">Anteckningar</string>
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Meshnätverk</string>
-    <string name="notification_permissions_description">Meshtastic använder aviseringar för att hålla dig uppdaterad om nya meddelanden och andra viktiga händelser. Du kan uppdatera dina aviseringsbehörigheter när som helst från inställningar.</string>
+    <string name="notification_permissions_description">MT_SW_APP använder aviseringar för att hålla dig uppdaterad om nya meddelanden och andra viktiga händelser. Du kan uppdatera dina aviseringsbehörigheter när som helst från inställningar.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Aviseringar för kanal och direktmeddelanden.</string>
     <string name="notifications_for_low_battery_alerts">Aviseringar för låg batterinivå för den anslutna enheten.</string>
@@ -816,10 +816,10 @@
     <string name="paxcounter_config">Konfiguration av PAX-räknare</string>
     <string name="periodic_position_broadcast">Periodisk positionssändning</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">Meshtastic behöver "Närliggande enheter"-behörigheter aktiverade för att hitta och ansluta till enheter via Bluetooth. Du kan inaktivera när den inte används.</string>
+    <string name="permission_missing_31">MT_SW_APP behöver "Närliggande enheter"-behörigheter aktiverade för att hitta och ansluta till enheter via Bluetooth. Du kan inaktivera när den inte används.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Telefonens plats</string>
-    <string name="phone_location_description">Meshtastic använder telefonens plats för att aktivera ett antal funktioner. Du kan uppdatera dina platsbehörigheter när som helst från inställningar.</string>
+    <string name="phone_location_description">MT_SW_APP använder telefonens plats för att aktivera ett antal funktioner. Du kan uppdatera dina platsbehörigheter när som helst från inställningar.</string>
     <string name="pin_selected">Pinkod</string>
     <string name="play">Spela upp</string>
     <plurals name="plurals_hours">

@@ -65,7 +65,7 @@
     <string name="desc_node_filter_clear">netejar filtre de node</string>
     <string name="description">Descripció</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <!-- DEVICE -->
     <string name="device_sleeping">Dispositiu hivernant</string>
     <string name="direct_message">Missatge directe</string>
@@ -82,7 +82,7 @@
     <string name="error_duty_cycle">Límit del cicle de treball assolit. No es podran enviar més missatges, intenta-ho més tard.</string>
     <!-- EXPORT -->
     <string name="factory_reset">Restauració dels paràmetres de fàbrica</string>
-    <string name="fallback_node_name">Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <!-- FILTER -->
     <string name="filter_icon">Filtre</string>
     <!-- FIRMWARE -->
@@ -134,8 +134,8 @@
     <string name="mesh_beacon_region_label">Regió</string>
     <string name="mesh_beacon_target_channel_index">Canal</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_service_notifications">Notificacions de servei</string>
     <!-- MESSAGE -->
     <string name="message">Missatge</string>

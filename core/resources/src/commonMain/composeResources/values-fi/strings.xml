@@ -140,7 +140,7 @@
     <string name="bluetooth_feature_config">Asetukset</string>
     <string name="bluetooth_feature_config_description">Hallitse laitteesi asetuksia ja kanavia langattomasti.</string>
     <string name="bluetooth_feature_discovery">Haku</string>
-    <string name="bluetooth_feature_discovery_description">Etsi ja tunnista lähelläsi olevia Meshtastic-laitteita.</string>
+    <string name="bluetooth_feature_discovery_description">Etsi ja tunnista lähelläsi olevia mesh-laitteita.</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_permission_blocked_notice">Lähistön laitteet -käyttöoikeus on poistettu käytöstä, eikä Android enää pyydä sitä. Ota se käyttöön sovelluksen asetuksissa, jotta voit muodostaa Bluetooth-yhteyden, tai käytä sen sijaan Wi-Fi- tai USB-yhteyttä.</string>
     <string name="bluetooth_permission_blocked_notice_pre31">Sijaintikäyttöoikeus on poistettu käytöstä, eikä Android enää pyydä sitä. Ota se käyttöön sovelluksen asetuksissa, jotta voit etsiä Bluetooth-laitteita, tai käytä sen sijaan Wi-Fi- tai USB-yhteyttä.</string>
@@ -211,9 +211,9 @@
     <string name="chirpy_error_unknown">Hups! Signaalissa on häiriöitä tai paketteja katoaa matkalla. 📡 Yritetään lähettää pyyntö uudelleen ja katsotaan, meneekö se tällä kertaa läpi.</string>
     <string name="chirpy_error_unsupported_flavor">Toimin tässä sovellusversiossa hieman rajoitetuilla tehoilla! 🔌 Kokeile versiota, jossa on täysi AI Core -integraatio käytössä.</string>
     <string name="chirpy_error_unsupported_platform">Voi ei! Antennini ei näytä saavan yhteyttä tällä alustalla. 📡 Tarkista, että laitteistosi on yhteensopiva.</string>
-    <string name="chirpy_intro">Terve! 📡 Olen Chirpy, Meshtastic-laitteesi oma avustaja! Autan käyttöönotossa, asetuksissa, ongelmatilanteiden ratkaisemisessa ja mesh-verkkoihin liittyvissä vinkeissä. Miten voin auttaa?</string>
+    <string name="chirpy_intro">Terve! 📡 Olen Chirpy, MT_SW_APP-laitteesi oma avustaja! Autan käyttöönotossa, asetuksissa, ongelmatilanteiden ratkaisemisessa ja mesh-verkkoihin liittyvissä vinkeissä. Miten voin auttaa?</string>
     <string name="chirpy_ready">Kysy Crirpyltä</string>
-    <string name="chirpy_search_placeholder">Kysy Meshtasticista…</string>
+    <string name="chirpy_search_placeholder">Kysy MT_SW_APP-ista…</string>
     <string name="chirpy_suggested_pages_help">Tässä on muutamia dokumentaatiosivuja, joista voi olla apua:</string>
     <string name="chirpy_thinking">Chirpy reitittää viestiä mesh-verkon kautta… 📡</string>
     <string name="choose_contrast">Kontrastin taso</string>
@@ -364,11 +364,11 @@
     <string name="desc_node_filter_clear">tyhjennä suodatukset</string>
     <string name="description">Kuvaus</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Lopeta</string>
-    <string name="desktop_tray_show">Näytä Meshtastic</string>
-    <string name="desktop_tray_tooltip">Meshtastic työpöytä</string>
-    <string name="desktop_update_available_message">Meshtastic työpöytä %1$s on valmis ladattavaksi.</string>
+    <string name="desktop_tray_show">Näytä MT_SW_APP</string>
+    <string name="desktop_tray_tooltip">MT_SW_APP työpöytä</string>
+    <string name="desktop_update_available_message">MT_SW_APP työpöytä %1$s on valmis ladattavaksi.</string>
     <string name="desktop_update_available_title">Sovelluksen päivitys on saatavilla</string>
     <string name="desktop_update_download">Lataa päivitys %1$s</string>
     <string name="details">Tiedot</string>
@@ -403,7 +403,7 @@
     <!-- DISCOVERY -->
     <string name="discovery_analysing_results">Analysoidaan tuloksia</string>
     <string name="discovery_cancelling_scan">Skannaus peruutetaan</string>
-    <string name="discovery_connection_warning">Ei yhteyttä. Yhdistä Meshtastic-radioon aloittaaksesi skannauksen.</string>
+    <string name="discovery_connection_warning">Ei yhteyttä. Yhdistä mesh-radioon aloittaaksesi skannauksen.</string>
     <string name="discovery_delete_session">Poista istunto</string>
     <string name="discovery_delete_session_confirm">Haluatko varmasti poistaa tämän skannaussession? Toimintoa ei voi perua.</string>
     <string name="discovery_dwell_minutes">%1$d minuutti</string>
@@ -421,7 +421,7 @@
     <string name="discovery_lora_presets_description">Valitse yksi tai useampi skannattava esiasetus</string>
     <string name="discovery_map">Löydettyjen radioiden kartta</string>
     <string name="discovery_not_connected">Ei yhdistetty</string>
-    <string name="discovery_not_connected_description">Yhdistä Meshtastic-radioon aloittaaksesi skannauksen.</string>
+    <string name="discovery_not_connected_description">Yhdistä mesh-radioon aloittaaksesi skannauksen.</string>
     <string name="discovery_preparing">Valmistellaan skannausta</string>
     <string name="discovery_preset_home_label">%1$s (koti)</string>
     <string name="discovery_reconnecting">Yhdistetään uudelleen laitteeseen %1$s</string>
@@ -476,9 +476,9 @@
     <!-- DISTANCE -->
     <string name="distance">Etäisyys</string>
     <string name="distance_filters">Etäisyyden suodattimet</string>
-    <string name="distance_filters_description">Suodata laitelista ja meshtastic kartta puhelimesi läheisyyden perusteella.</string>
+    <string name="distance_filters_description">Suodata laitelista ja mesh kartta puhelimesi läheisyyden perusteella.</string>
     <string name="distance_measurements">Etäisyyden mittaukset</string>
-    <string name="distance_measurements_description">Näytä etäisyys puhelimen ja muiden sijainnin jakavien Meshtastic laitteiden välillä.</string>
+    <string name="distance_measurements_description">Näytä etäisyys puhelimen ja muiden sijainnin jakavien mesh laitteiden välillä.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Tyhjennä haku</string>
     <string name="doc_keywords_app_functions">järjestelmätekoäly, gemini, avustaja, toiminnot, automaatio, ääni</string>
@@ -539,7 +539,7 @@
     <string name="duration_value_label_milliseconds">Millisekuntia</string>
     <string name="duration_value_label_seconds">Sekuntia</string>
     <string name="dynamic">Dynaaminen</string>
-    <string name="easily_set_up_private_mesh_networks">Luo vaivattomasti yksityisiä meshtastic verkkoja turvalliseen ja luotettavaan viestintään kaukana asutuista paikoista.</string>
+    <string name="easily_set_up_private_mesh_networks">Luo vaivattomasti yksityisiä mesh verkkoja turvalliseen ja luotettavaan viestintään kaukana asutuista paikoista.</string>
     <string name="edit">Muokkaa</string>
     <string name="edit_custom_tile_source">Muokkaa karttatiilien verkkolähteen asetuksia</string>
     <string name="eight_hours">8 tuntia</string>
@@ -585,7 +585,7 @@
     <string name="external_notification_config">Ulkoisten ilmoituksien asetukset</string>
     <string name="factory_reset">Palauta tehdasasetukset</string>
     <string name="fair">Kohtalainen</string>
-    <string name="fallback_node_name">Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">Suosikki</string>
     <string name="favorite_add">Lisää '%1$s' radio suosikkeihin?</string>
     <string name="favorite_remove">Poista '%1$s' radio suosikeista?</string>
@@ -606,7 +606,7 @@
     <!-- FIRMWARE -->
     <string name="firmware">Laiteohjelmisto</string>
     <string name="firmware_edition">Laiteohjelmistoversio</string>
-    <string name="firmware_event_ended_banner">%1$s on päättynyt. Palaa tavalliseen Meshtastic-laiteohjelmistoon palauttaaksesi normaalit ominaisuudet.</string>
+    <string name="firmware_event_ended_banner">%1$s on päättynyt. Palaa tavalliseen MT_SW-laiteohjelmistoon palauttaaksesi normaalit ominaisuudet.</string>
     <string name="firmware_event_ended_button">Päivitä laiteohjelmisto</string>
     <string name="firmware_gate_title">Laiteohjelmistopäivitys vaaditaan</string>
     <string name="firmware_gate_update">Päivitä laiteohjelmisto</string>
@@ -658,8 +658,8 @@
     <string name="firmware_update_no_device">Ei laitetta kytkettynä</string>
     <string name="firmware_update_node_info_missing">Laitteen käyttäjätiedot puuttuvat.</string>
     <string name="firmware_update_not_found_in_release">Ei löytynyt firmwarea kohteelle %1$s julkaisusta.</string>
-    <string name="firmware_update_notification_flasher">%1$s on asennettu. Vakaa versio %2$s on saatavilla. Avaa Meshtastic Flasher päivittääksesi tämän laitteen laiteohjelmiston.</string>
-    <string name="firmware_update_open_flasher">Avaa Meshtastic Flasher</string>
+    <string name="firmware_update_notification_flasher">%1$s on asennettu. Vakaa versio %2$s on saatavilla. Avaa MT_SW_APP Flasher päivittääksesi tämän laitteen laiteohjelmiston.</string>
+    <string name="firmware_update_open_flasher">Avaa MT_SW_APP Flasher</string>
     <string name="firmware_update_ota_failed">OTA-päivitys epäonnistui: %1$s</string>
     <string name="firmware_update_ota_unsupported_reason">Tämän laitteen OTA-käynnistyslatain ei tue pyydettyä päivitystapaa: %1$s</string>
     <string name="firmware_update_preparing_flash">Valmistellaan laitetta: flash-muistia tyhjennetään. Tämä voi kestää jopa minuutin...</string>
@@ -816,7 +816,7 @@
     <string name="library_count">%1$d kirjastot</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Lisensoitu radioamatööri (HAM)</string>
-    <string name="licensed_amateur_radio_text">Jos otat tämän asetuksen käyttöön, salaus poistetaan käytöstä, eikä laite ole enää yhteensopiva oletusasetuksilla toimivan Meshtastic-verkon kanssa.</string>
+    <string name="licensed_amateur_radio_text">Jos otat tämän asetuksen käyttöön, salaus poistetaan käytöstä, eikä laite ole enää yhteensopiva oletusasetuksilla toimivan mesh-verkon kanssa.</string>
     <string name="licensed_mode_enable_confirm">Ota lisensoitu tila käyttöön</string>
     <string name="licensed_mode_enable_title">Otetaanko lisensoitu (HAM) tila käyttöön?</string>
     <string name="licensed_mode_enable_warning">Lisensoitu tila poistaa kanavien salausavaimet ja poistaa ylläpitokanavan käytöstä, jolloin kaikki liikenne lähetetään selväkielisenä ja on kaikkien luettavissa. Koska laiteohjelmisto ei voi allekirjoittaa liikennettä, muut radiot eivät voi varmistaa sen olevan peräisin sinulta. Tämä tila ei ole yhteensopiva oletusarvoisen Meshtastic-verkon kanssa, ja vastaat itse radioamatöörilupasi vaatimusten sekä paikallisten määräysten noudattamisesta.</string>
@@ -1005,12 +1005,12 @@
     <string name="mesh_beacon_target_frequency_slot">Taajuuspaikka</string>
     <string name="mesh_beacon_target_remove">Poista kohde</string>
     <string name="mesh_beacon_targets">Lähetyksen kohteet</string>
-    <string name="mesh_map_location">Meshtastic kartan sijainti</string>
-    <string name="mesh_map_location_description">Ottaa käyttöön puhelimen sijainnin sinisenä pisteenä meshtastic kartalla.</string>
+    <string name="mesh_map_location">mesh kartan sijainti</string>
+    <string name="mesh_map_location_description">Ottaa käyttöön puhelimen sijainnin sinisenä pisteenä mesh kartalla.</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Hälytysilmoitukset</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">Yleislähetysviestien ilmoitukset</string>
     <string name="meshtastic_low_battery_notifications">Akun vähäisen varauksen ilmoitukset</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Akun vähäisen varauksen ilmoitukset (suosikkilaitteet)</string>
@@ -1122,7 +1122,7 @@
     <string name="navigate_into_label">Siirry kohtaan</string>
     <string name="nearby_devices_permission">Lähistön laitteet -käyttöoikeus</string>
     <string name="need_hardware">Tarvitsetko laitteiston?</string>
-    <string name="need_hardware_description">Meshtastic vaatii yhteensopivan laitteen. Tukijamme ja yhteistyökumppanimme tarjoavat käyttövalmiita laitteita. Tässä on muutamia suosituimmista vaihtoehdoista.</string>
+    <string name="need_hardware_description">MT_SW vaatii yhteensopivan laitteen. Tukijamme ja yhteistyökumppanimme tarjoavat käyttövalmiita laitteita. Tässä on muutamia suosituimmista vaihtoehdoista.</string>
     <!-- NEIGHBOR -->
     <string name="neighbor_info">Naapuritieto</string>
     <string name="neighbor_info_config">Naapuritietojen asetukset</string>
@@ -1219,9 +1219,9 @@
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Verkko</string>
     <string name="notification_permission_blocked_notice">Ilmoitukset on poistettu käytöstä, eikä Android enää pyydä käyttöoikeutta. Ota se käyttöön sovelluksen asetuksissa, jotta saat tiedon uusista viesteistä ja ilmoituksista.</string>
-    <string name="notification_permission_denied_notice">Ilman ilmoituksia Meshtastic ei voi ilmoittaa uusista viesteistä, uusista radioista tai akun alhaisesta varaustasosta, kun sovellus on taustalla.</string>
-    <string name="notification_permission_rationale">Ilmoitusten avulla Meshtastic voi tavoittaa sinut, kun sovellus ei ole avoinna: uusista viesteistä, uusista löydetyistä radioista ja radion alhaisesta varaustasosta. Jos et myönnä käyttöoikeutta, mikään muu ei muutu.</string>
-    <string name="notification_permissions_description">Meshtastic käyttää ilmoituksia tiedottaakseen uusista viesteistä ja muista tärkeistä tapahtumista. Voit muuttaa ilmoitusasetuksia milloin tahansa.</string>
+    <string name="notification_permission_denied_notice">Ilman ilmoituksia MT_SW_APP ei voi ilmoittaa uusista viesteistä, uusista radioista tai akun alhaisesta varaustasosta, kun sovellus on taustalla.</string>
+    <string name="notification_permission_rationale">Ilmoitusten avulla MT_SW_APP voi tavoittaa sinut, kun sovellus ei ole avoinna: uusista viesteistä, uusista löydetyistä radioista ja radion alhaisesta varaustasosta. Jos et myönnä käyttöoikeutta, mikään muu ei muutu.</string>
+    <string name="notification_permissions_description">MT_SW_APP käyttää ilmoituksia tiedottaakseen uusista viesteistä ja muista tärkeistä tapahtumista. Voit muuttaa ilmoitusasetuksia milloin tahansa.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Kanavailmoitukset ja yksityisviestit.</string>
     <string name="notifications_for_low_battery_alerts">Ilmoitukset yhdistetyn laitteen vähäisestä akun varauksesta.</string>
@@ -1246,7 +1246,7 @@
     <string name="open_compass">Avaa kompassi</string>
     <string name="open_location_settings">Avaa sijaintiasetukset</string>
     <string name="open_settings">Avaa asetukset</string>
-    <string name="open_source_description">Meshtastic on rakennettu seuraavilla avoimen lähdekoodin kirjastoilla. Napauta mitä tahansa kirjastoa nähdäksesi sen lisenssin.</string>
+    <string name="open_source_description">MT_SW_APP on rakennettu seuraavilla avoimen lähdekoodin kirjastoilla. Napauta mitä tahansa kirjastoa nähdäksesi sen lisenssin.</string>
     <string name="open_source_libraries">Avoimen lähteen kirjastot</string>
     <string name="open_wifi_settings">Avaa Wi-Fi-asetukset</string>
     <string name="options">Valinnat</string>
@@ -1281,7 +1281,7 @@
     <string name="permission_local_network_summary">Etsi radiot Wi-Fi-verkostasi</string>
     <string name="permission_location_summary">Näytä sijaintisi kartalla ja jaa se mesh-verkon kanssa</string>
     <string name="permission_location_summary_pre31">Etsi radiosi Bluetoothin kautta, näytä sijaintisi kartalla ja jaa sijaintisi mesh-verkon kanssa</string>
-    <string name="permission_missing_31">Meshtastic tarvitsee "lähistön laitteet" -oikeudet, jotta se voi löytää ja yhdistää laitteisiin Bluetoothin kautta. Voit poistaa oikeuden käytöstä, kun et käytä sovellusta.</string>
+    <string name="permission_missing_31">MT_SW_APP tarvitsee "lähistön laitteet" -oikeudet, jotta se voi löytää ja yhdistää laitteisiin Bluetoothin kautta. Voit poistaa oikeuden käytöstä, kun et käytä sovellusta.</string>
     <string name="permission_missing_pre31">Tässä Android-versiossa yksi sijaintikäyttöoikeus kattaa kaksi asiaa: se mahdollistaa Bluetooth-laitteiden haun ja näyttää sijaintisi mesh-kartalla. Sijainnin jakaminen mesh-verkkoon pysyy pois käytöstä, kunnes otat sen itse käyttöön.</string>
     <string name="permission_nearby_devices_summary">Etsi radio ja muodosta siihen Bluetooth-yhteys</string>
     <string name="permission_notifications_summary">Ilmoita viesteistä, uusista radioista ja akun alhaisesta varaustasosta</string>
@@ -1301,7 +1301,7 @@
     <string name="permissions_nothing_needed">Mikään ei vaadi huomiotasi</string>
     <string name="permissions_show">Näytä käyttöoikeudet</string>
     <string name="phone_location">Puhelimen sijainti</string>
-    <string name="phone_location_description">Meshtastic hyödyntää puhelimen sijaintia tarjotakseen erilaisia toimintoja. Voit muuttaa sijaintioikeuksia koska tahansa asetuksista.</string>
+    <string name="phone_location_description">MT_SW_APP hyödyntää puhelimen sijaintia tarjotakseen erilaisia toimintoja. Voit muuttaa sijaintioikeuksia koska tahansa asetuksista.</string>
     <string name="pin_selected">PIN</string>
     <string name="play">Aloita</string>
     <plurals name="plurals_hours">
@@ -1616,7 +1616,7 @@
     <string name="tak_server_export_data_package_desc">Luo ATAKille .zip-paketti tätä palvelinta varten</string>
     <string name="tak_server_loading">…</string>
     <string name="tak_server_mesh_to_cot">Mesh to CoT -muunnin</string>
-    <string name="tak_server_mesh_to_cot_desc">Näytä Meshtastic-radiot ATAK-kartalla yhteystietoina</string>
+    <string name="tak_server_mesh_to_cot_desc">Näytä MT_SW-radiot ATAK-kartalla yhteystietoina</string>
     <string name="tak_server_permission_blocked">TAK-palvelin tarvitsee paikallisverkon käyttöoikeuden yhteyksien vastaanottamiseen, eikä Android enää pyydä sitä. Käyttöoikeus on nyt poistettu käytöstä – ota se käyttöön sovelluksen asetuksissa ja ota TAK-palvelin uudelleen käyttöön.</string>
     <string name="tak_server_regenerate_certs_confirm">Luo uudelleen</string>
     <string name="tak_server_section">Palvelin</string>
@@ -1629,7 +1629,7 @@
     <string name="tak_server_status_not_running">TAK-palvelin ei ole käynnissä</string>
     <string name="tak_server_status_off">Pois</string>
     <string name="tak_server_status_starting">Käynnistetään TAK-palvelinta</string>
-    <string name="tak_server_status_unavailable">Paikallinen TAK-palvelin on käytettävissä Meshtastic for Androidissa</string>
+    <string name="tak_server_status_unavailable">Paikallinen TAK-palvelin on käytettävissä MT_SW_APP for Androidissa</string>
     <string name="tak_server_status_waiting">Kuunnellaan osoitteessa 127.0.0.1:8089 – odotetaan ATAK-yhteyttä</string>
     <string name="tak_server_test_card_title">TAK Mesh -testitila (debug)</string>
     <string name="tak_server_test_idle">Lähetä kaikki %1$d testisanomat mesh-verkkoon</string>
@@ -1778,7 +1778,7 @@
     <string name="website">Verkkosivusto</string>
     <!-- WEBSOCKET -->
     <string name="weight">Paino</string>
-    <string name="what_is_meshtastic">Mikä on Meshtastic?</string>
+    <string name="what_is_meshtastic">Mikä on MT_SW?</string>
     <string name="what_is_meshtastic_description">Avoimen lähdekoodin, internetistä riippumaton ja hajautettu mesh-verkko, joka toimii edullisilla ja vähän virtaa kuluttavilla radioilla.</string>
     <!-- WIDGET -->
     <string name="widget_packets_bad">Huono</string>

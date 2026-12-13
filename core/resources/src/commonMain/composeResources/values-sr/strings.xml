@@ -498,7 +498,7 @@
     <!-- WEB -->
     <string name="website">Вебсајт</string>
     <!-- WEBSOCKET -->
-    <string name="what_is_meshtastic">Шта је Мештастик?</string>
+    <string name="what_is_meshtastic">Шта је MT_SW?</string>
     <string name="what_is_meshtastic_description">Отворена, off-grid, децентрализована, меш мрежа која ради на приступачним радио уређајима мале снаге.</string>
     <!-- WIDGET -->
     <string name="widget_packets_bad">Лош</string>

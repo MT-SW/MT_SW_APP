@@ -120,7 +120,7 @@
     <string name="bluetooth_feature_config">Конфигурация</string>
     <string name="bluetooth_feature_config_description">Управлявайте безжично настройките и каналите на вашето устройство.</string>
     <string name="bluetooth_feature_discovery">Откриване</string>
-    <string name="bluetooth_feature_discovery_description">Намерете и идентифицирайте устройства Meshtastic близо до вас.</string>
+    <string name="bluetooth_feature_discovery_description">Намерете и идентифицирайте устройства mesh близо до вас.</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_scan_location_services_disabled">Услугите за местоположение са изключени. Включете ги, за сканиране за устройства наблизо.</string>
     <string name="bluetooth_scan_missing_permission">Bluetooth сканирането изисква разрешение. Предоставете разрешение на "Устройства наблизо" (или "Местоположение"), за намиране на устройства.</string>
@@ -171,7 +171,7 @@
     <string name="chirpy_hop_update_complete">Актуализацията е завършена</string>
     <string name="chirpy_hop_update_interrupted">Актуализацията е прекъсната</string>
     <string name="chirpy_ready">Попитайте Chirpy</string>
-    <string name="chirpy_search_placeholder">Попитайте за Meshtastic…</string>
+    <string name="chirpy_search_placeholder">Попитайте за MT_SW_APP…</string>
     <string name="chirpy_suggested_pages_help">Ето някои страници с документация, които биха могли да помогнат:</string>
     <string name="choose_contrast">Ниво на контраста</string>
     <string name="choose_theme">Избор на тема</string>
@@ -291,10 +291,10 @@
     <string name="desc_node_filter_clear">изчистване на филтъра за възли</string>
     <string name="description">Описание</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Изход</string>
-    <string name="desktop_tray_tooltip">Meshtastic Desktop</string>
-    <string name="desktop_update_available_message">Meshtastic Desktop %1$s е готов за изтегляне.</string>
+    <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
+    <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s е готов за изтегляне.</string>
     <string name="desktop_update_available_title">Налична е актуализация на приложението</string>
     <string name="desktop_update_download">Изтегляне на актуализация %1$s</string>
     <string name="details">Подробности</string>
@@ -325,12 +325,12 @@
     <string name="disconnected">Прекъсната връзка</string>
     <string name="discovered_network_devices">Открити мрежови устройства</string>
     <!-- DISCOVERY -->
-    <string name="discovery_connection_warning">Не е свързано. Свържете се с устройство Meshtastic, за да започнете сканирането.</string>
+    <string name="discovery_connection_warning">Не е свързано. Свържете се с устройство mesh, за да започнете сканирането.</string>
     <string name="discovery_delete_session">Изтриване на сесията</string>
     <string name="discovery_dwell_minutes">%1$d мин</string>
     <string name="discovery_keep_screen_awake">Поддържане на екрана активен</string>
     <string name="discovery_not_connected">Не е свързано</string>
-    <string name="discovery_not_connected_description">Свързване с устройство Meshtastic, за започване на сканирането.</string>
+    <string name="discovery_not_connected_description">Свързване с устройство mesh, за започване на сканирането.</string>
     <string name="discovery_scan_complete">Сесията е завършена</string>
     <string name="discovery_scan_failed">Сканирането не е успешно: %1$s</string>
     <string name="discovery_scan_history">История на сканирането</string>
@@ -363,7 +363,7 @@
     <!-- DISTANCE -->
     <string name="distance">Разстояние</string>
     <string name="distance_measurements">Измервания на разстояния</string>
-    <string name="distance_measurements_description">Показване на разстоянието между вашия телефон и други възли на Meshtastic с позиции.</string>
+    <string name="distance_measurements_description">Показване на разстоянието между вашия телефон и други възли на mesh с позиции.</string>
     <!-- DOC -->
     <string name="doc_auto_translated">Автоматично преведено</string>
     <string name="doc_clear_search">Изчистване на търсенето</string>
@@ -453,7 +453,7 @@
     <string name="external_notification_config">Конфигуриране на външни известия</string>
     <string name="factory_reset">Фабрично нулиране</string>
     <string name="fair">Задоволителен</string>
-    <string name="fallback_node_name">Meshtastic %1$s </string>
+    <string name="fallback_node_name">MT_SW_APP %1$s </string>
     <string name="favorite">Любим</string>
     <string name="favorite_add">Добавяне на '%1$s' като любим възел?</string>
     <string name="favorite_remove">Премахване на '%1$s' като любим възел?</string>
@@ -468,7 +468,7 @@
     <!-- FIRMWARE -->
     <string name="firmware">Фърмуер</string>
     <string name="firmware_edition">Версия на фърмуера</string>
-    <string name="firmware_event_ended_banner">%1$s приключи. Върнете се към стандартния фърмуер на Meshtastic, за да възстановите нормалните функции.</string>
+    <string name="firmware_event_ended_banner">%1$s приключи. Върнете се към стандартния фърмуер на MT_SW, за да възстановите нормалните функции.</string>
     <string name="firmware_event_ended_button">Актуализиране на фърмуера</string>
     <string name="firmware_gate_title">Изисква се актуализация на фърмуера</string>
     <string name="firmware_gate_update">Актуализиране на фърмуера</string>
@@ -631,7 +631,7 @@
     <string name="license_notice">Свободен софтуер, разпространяван под лиценза GNU General Public License v3, без гаранция. Можете да го разпространявате повторно при условията на същия лиценз.</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Лицензиран радиолюбител (Ham)</string>
-    <string name="licensed_amateur_radio_text">Активирането на тази опция дезактивира криптирането и не е съвместимо с мрежата Meshtastic по подразбиране.</string>
+    <string name="licensed_amateur_radio_text">Активирането на тази опция дезактивира криптирането и не е съвместимо с мрежата mesh по подразбиране.</string>
     <string name="licensed_mode_enable_confirm">Активиране на лицензиран режим</string>
     <string name="licensed_mode_enable_title">Да се ​​активира лицензиран (Радиолюбителски) режим?</string>
     <!-- LIVE -->
@@ -788,9 +788,9 @@
     <string name="mesh_map_location">Местоположение на mesh карта</string>
     <string name="mesh_map_location_description">Активира синята точка за местоположение на телефона ви в mesh карта.</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Известия за предупреждения</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">Известия за излъчвани съобщения</string>
     <string name="meshtastic_low_battery_notifications">Известия за изтощена батерия</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Известия за изтощена батерия (любими възли)</string>
@@ -956,7 +956,7 @@
     <string name="notes">Бележки</string>
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Mesh</string>
-    <string name="notification_permissions_description">Meshtastic използва известия, за да ви държи в течение за нови съобщения и други важни събития. Можете да актуализирате разрешенията си за известия по всяко време от настройките.</string>
+    <string name="notification_permissions_description">MT_SW_APP използва известия, за да ви държи в течение за нови съобщения и други важни събития. Можете да актуализирате разрешенията си за известия по всяко време от настройките.</string>
     <string name="notification_reaction_to">%1$s към “%2$s”</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Известия за канал и директни съобщения.</string>
@@ -984,7 +984,7 @@
     <string name="open_bluetooth_settings">Отваряне на настройките на Bluetooth</string>
     <string name="open_compass">Отваряне на компас</string>
     <string name="open_settings">Отваряне на настройките</string>
-    <string name="open_source_description">Meshtastic е изграден със следните библиотеки с отворен код. Докоснете която и да е библиотека, за да видите нейния лиценз.</string>
+    <string name="open_source_description">MT_SW_APP е изграден със следните библиотеки с отворен код. Докоснете която и да е библиотека, за да видите нейния лиценз.</string>
     <string name="open_source_libraries">Библиотеки с отворен код</string>
     <string name="open_wifi_settings">Отваряне на настройките на Wi-Fi</string>
     <string name="options">Опции</string>
@@ -1006,7 +1006,7 @@
     <string name="periodic_position_broadcast">Периодично излъчване на позиция</string>
     <!-- PERMISSION -->
     <string name="permission_location_summary">Покажете местоположението си на картата и го споделете с mesh</string>
-    <string name="permission_missing_31">Meshtastic се нуждае от активирани разрешения за "Устройства наблизо", за да намира и да се свързва с устройства чрез Bluetooth. Можете да ги дезактивирате, когато не се използват.</string>
+    <string name="permission_missing_31">MT_SW_APP се нуждае от активирани разрешения за "Устройства наблизо", за да намира и да се свързва с устройства чрез Bluetooth. Можете да ги дезактивирате, когато не се използват.</string>
     <string name="permission_state_not_applicable">Не се изисква в тази версия на Android</string>
     <!-- PERMISSIONS -->
     <string name="permissions">Разрешения</string>
@@ -1014,7 +1014,7 @@
     <string name="permissions_hide">Скриване на разрешенията</string>
     <string name="permissions_show">Показване на разрешенията</string>
     <string name="phone_location">Местоположение на телефона</string>
-    <string name="phone_location_description">Meshtastic използва местоположението на телефона ви, за да активира редица функции. Можете да актуализирате разрешенията си за местоположение по всяко време от настройките.</string>
+    <string name="phone_location_description">MT_SW_APP използва местоположението на телефона ви, за да активира редица функции. Можете да актуализирате разрешенията си за местоположение по всяко време от настройките.</string>
     <string name="pin_selected">ПИН</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d час</item>
@@ -1385,7 +1385,7 @@
     <string name="website">Уебсайт</string>
     <!-- WEBSOCKET -->
     <string name="weight">Тегло</string>
-    <string name="what_is_meshtastic">Какво е Meshtastic?</string>
+    <string name="what_is_meshtastic">Какво е MT_SW?</string>
     <string name="what_is_meshtastic_description">Мрежа с отворен код, работеща независимо от централизирана инфраструктура (off-grid), децентрализирана и изградена на принципа на мрежовата топология (mesh), която функционира чрез достъпни радиоустройства с ниска консумация на енергия.</string>
     <!-- WIDGET -->
     <string name="widget_packets_bad">Лош</string>

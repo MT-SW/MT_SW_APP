@@ -123,7 +123,7 @@
     <string name="desc_node_filter_clear">노드 필터 지우기</string>
     <string name="description">설명</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="details">세부 정보</string>
     <string name="detection_sensor">감지 센서</string>
     <string name="detection_sensor_config">감지 센서 설정</string>
@@ -165,7 +165,7 @@
     <string name="external_notification_config">외부 알림 설정</string>
     <string name="factory_reset">공장초기화</string>
     <string name="fair">보통</string>
-    <string name="fallback_node_name">Meshtastic %1$s</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">즐겨찾기</string>
     <string name="favorite_add">'%1$s'를 즐겨찾기 하시겠습니까?</string>
     <string name="favorite_remove">'%1$s'를 즐겨찾기 취소하시겠습니까?</string>
@@ -221,7 +221,7 @@
     <string name="latitude">위도</string>
     <!-- LAYER -->
     <!-- LICENSED -->
-    <string name="licensed_amateur_radio_text">이 옵션을 활성화하면 암호화가 비활성화되며 기본 Meshtastic 네트워크와 호환되지 않습니다.</string>
+    <string name="licensed_amateur_radio_text">이 옵션을 활성화하면 암호화가 비활성화되며 기본 mesh 네트워크와 호환되지 않습니다.</string>
     <!-- LIVE -->
     <string name="live_update_direct">직접 연결</string>
     <!-- LOAD -->
@@ -278,9 +278,9 @@
     <string name="mesh_beacon_target_default">기본값</string>
     <string name="mesh_beacon_target_frequency_slot">주파수 슬롯</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">경고 알림</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_broadcast_notifications">메시지 발송 알림</string>
     <string name="meshtastic_low_battery_notifications">배터리 부족 알림</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">배터리 부족 알림 (즐겨찾기 노드)</string>

@@ -140,7 +140,7 @@
     <string name="bluetooth_disabled">O Bluetooth está desativado. Ative-o para procurar dispositivos próximos.</string>
     <string name="bluetooth_feature_config">Configuração</string>
     <string name="bluetooth_feature_config_description">Faça a gestão das definições e dos canais do seu dispositivo sem fios.</string>
-    <string name="bluetooth_feature_discovery_description">Encontre e identifique dispositivos Meshtastic perto de si.</string>
+    <string name="bluetooth_feature_discovery_description">Encontre e identifique dispositivos mesh perto de si.</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_permission_blocked_notice">O acesso a dispositivos próximos está desativado e o Android não voltará a pedir autorização. Ative-o nas definições da aplicação para estabelecer ligação por Bluetooth ou, em alternativa, ligue-se por Wi-Fi ou USB.</string>
     <string name="bluetooth_permission_blocked_notice_pre31">A permissão de localização está desativada e o Android não voltará a pedir autorização. Ative-a nas definições da aplicação para procurar dispositivos Bluetooth ou, em alternativa, ligue-se por Wi-Fi ou USB.</string>
@@ -213,9 +213,9 @@
     <string name="chirpy_hop_tap_to_start">TOQUE PARA INICIAR</string>
     <string name="chirpy_hop_update_complete">Atualização concluída</string>
     <string name="chirpy_hop_update_interrupted">Atualização interrompida</string>
-    <string name="chirpy_intro">Olá! 📡 Sou o Chirpy, o seu assistente Meshtastic integrado no dispositivo! Posso ajudar com a instalação, configuração, resolução de problemas e dicas sobre redes mesh. Em que posso ajudar?</string>
+    <string name="chirpy_intro">Olá! 📡 Sou o Chirpy, o seu assistente MT_SW_APP integrado no dispositivo! Posso ajudar com a instalação, configuração, resolução de problemas e dicas sobre redes mesh. Em que posso ajudar?</string>
     <string name="chirpy_ready">Perguntar ao Chirpy</string>
-    <string name="chirpy_search_placeholder">Perguntar sobre o Meshtastic…</string>
+    <string name="chirpy_search_placeholder">Perguntar sobre o MT_SW_APP…</string>
     <string name="chirpy_suggested_pages_help">Eis algumas páginas da documentação que podem ajudar:</string>
     <string name="chirpy_thinking">O Chirpy está a encaminhar pela rede mesh… 📡</string>
     <string name="choose_contrast">Nível de contraste</string>
@@ -347,9 +347,9 @@
     <!-- DESKTOP -->
     <string name="desktop_notification_title">Nome do nó de alternativo</string>
     <string name="desktop_tray_quit">Sair</string>
-    <string name="desktop_tray_show">Mostrar Meshtastic</string>
-    <string name="desktop_tray_tooltip">Meshtastic Desktop</string>
-    <string name="desktop_update_available_message">O Meshtastic Desktop %1$s está disponível para transferência.</string>
+    <string name="desktop_tray_show">Mostrar MT_SW_APP</string>
+    <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
+    <string name="desktop_update_available_message">O MT_SW_APP Desktop %1$s está disponível para transferência.</string>
     <string name="desktop_update_available_title">Atualização da aplicação disponível</string>
     <string name="desktop_update_download">Transferir atualização %1$s</string>
     <string name="details">Detalhes</string>
@@ -397,7 +397,7 @@
     <!-- DISCOVERY -->
     <string name="discovery_analysing_results">A analisar os resultados</string>
     <string name="discovery_cancelling_scan">A cancelar a pesquisa</string>
-    <string name="discovery_connection_warning">Sem ligação. Ligue-se a um dispositivo Meshtastic para iniciar a pesquisa.</string>
+    <string name="discovery_connection_warning">Sem ligação. Ligue-se a um dispositivo mesh para iniciar a pesquisa.</string>
     <string name="discovery_delete_session">Eliminar sessão</string>
     <string name="discovery_delete_session_confirm">Tem a certeza de que pretende eliminar esta sessão de descoberta? Não é possível anular esta ação.</string>
     <string name="discovery_dwell_minutes">%1$d min</string>
@@ -437,7 +437,7 @@
     <string name="distance_filters">Filtros de distância</string>
     <string name="distance_filters_description">Filtrar a lista de nós e o mapa da rede mesh com base na proximidade ao seu telemóvel.</string>
     <string name="distance_measurements">Medições de distância</string>
-    <string name="distance_measurements_description">Mostrar a distância entre o seu telemóvel e outros nós Meshtastic com posição conhecida.</string>
+    <string name="distance_measurements_description">Mostrar a distância entre o seu telemóvel e outros nós mesh com posição conhecida.</string>
     <!-- DOC -->
     <string name="doc_auto_translated">Traduzido automaticamente</string>
     <string name="doc_clear_search">Limpar pesquisa</string>
@@ -514,7 +514,7 @@
     <string name="filter_message_label">Filtrado</string>
     <!-- FIRMWARE -->
     <string name="firmware">Firmware</string>
-    <string name="firmware_event_ended_banner">%1$s terminou. Volte ao firmware padrão do Meshtastic para repor as funcionalidades normais.</string>
+    <string name="firmware_event_ended_banner">%1$s terminou. Volte ao firmware padrão do MT_SW para repor as funcionalidades normais.</string>
     <string name="firmware_event_ended_button">Atualizar Firmware</string>
     <string name="firmware_gate_message">O firmware deste rádio (%1$s) é anterior à versão mínima suportada por esta aplicação (%2$s). Atualize o firmware para continuar a utilizar a aplicação. Versão estável mais recente do firmware: %3$s</string>
     <string name="firmware_gate_title">Atualização do firmware necessária</string>
@@ -554,7 +554,7 @@
     <string name="firmware_update_no_device">Nenhum dispositivo ligado</string>
     <string name="firmware_update_node_info_missing">As informações do utilizador do nó estão em falta.</string>
     <string name="firmware_update_not_found_in_release">Não foi possível encontrar firmware para %1$s nesta versão.</string>
-    <string name="firmware_update_open_flasher">Abrir Flasher Meshtastic</string>
+    <string name="firmware_update_open_flasher">Abrir Flasher MT_SW_APP</string>
     <string name="firmware_update_ota_failed">A atualização OTA falhou: %1$s</string>
     <string name="firmware_update_ota_unsupported_reason">O carregador OTA deste dispositivo rejeitou o método de atualização solicitado: %1$s</string>
     <string name="firmware_update_preparing_flash">A preparar o dispositivo: a apagar a memória flash. Este processo pode demorar até um minuto...</string>
@@ -624,7 +624,7 @@
     <!-- LAYER -->
     <string name="legacy_admin_channel">Canal de administração antigo</string>
     <!-- LICENSED -->
-    <string name="licensed_amateur_radio_text">Ativar esta opção desativa a encriptação e não é compatível com a rede Meshtastic normal.</string>
+    <string name="licensed_amateur_radio_text">Ativar esta opção desativa a encriptação e não é compatível com a rede mesh normal.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Direto</string>
     <!-- LOAD -->
