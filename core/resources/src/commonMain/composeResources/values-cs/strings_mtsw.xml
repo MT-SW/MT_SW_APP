@@ -4439,4 +4439,9 @@
     <string name="vanity_chosen">Vybraná</string>
     <string name="vanity_result">Výsledek</string>
     <string name="vanity_apply">Použít</string>
+    <string name="map_render_failed">Mapu nelze vykreslit</string>
+    <string name="map_render_failed_no_vulkan_device">Grafická karta, která zobrazuje toto okno, nemá ovladač Vulkan, který by mapa mohla použít. Aktualizujte grafický ovladač nebo spusťte aplikaci na samostatné grafické kartě, pokud má počítač dvě.</string>
+    <string name="map_render_failed_other">Vykreslování mapy se zastavilo s chybou uvedenou níže. Přiložte ji k hlášení.</string>
+    <string name="map_render_failed_renderer">Okno aplikace používá vykreslovač, do kterého mapa nemůže kreslit. Pokud grafický ovladač nedokázal spustit ten potřebný, obvykle pomůže jeho aktualizace.</string>
+    <string name="map_render_failed_vulkan_import">Ovladač Vulkan nemůže sdílet svůj obraz s oknem aplikace. Obvykle pomůže aktualizace grafického ovladače.</string>
 </resources>

@@ -4615,4 +4615,9 @@
     <string name="vanity_chosen">Scelto</string>
     <string name="vanity_result">Risultato</string>
     <string name="vanity_apply">Applica</string>
+    <string name="map_render_failed">Impossibile disegnare la mappa</string>
+    <string name="map_render_failed_no_vulkan_device">La scheda grafica che mostra questa finestra non ha un driver Vulkan utilizzabile dalla mappa. Aggiorna il driver grafico o avvia l’app sulla scheda dedicata se il computer ne ha due.</string>
+    <string name="map_render_failed_other">Il disegno della mappa si è interrotto con l’errore qui sotto. Allegalo alla segnalazione.</string>
+    <string name="map_render_failed_renderer">La finestra dell’app usa un motore grafico in cui la mappa non può disegnare. Se il driver non è riuscito ad avviare quello necessario, di solito basta aggiornarlo.</string>
+    <string name="map_render_failed_vulkan_import">Il driver Vulkan non può condividere la sua immagine con la finestra dell’app. Di solito basta aggiornare il driver grafico.</string>
 </resources>

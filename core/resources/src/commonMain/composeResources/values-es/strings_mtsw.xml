@@ -5459,4 +5459,9 @@
     <string name="vanity_chosen">Elegido</string>
     <string name="vanity_result">Resultado</string>
     <string name="vanity_apply">Aplicar</string>
+    <string name="map_render_failed">No se puede dibujar el mapa</string>
+    <string name="map_render_failed_no_vulkan_device">La tarjeta gráfica que muestra esta ventana no tiene un controlador Vulkan que el mapa pueda usar. Actualiza el controlador gráfico o ejecuta la aplicación en la tarjeta dedicada si el equipo tiene dos.</string>
+    <string name="map_render_failed_other">El dibujo del mapa se detuvo con el error siguiente. Inclúyelo al informar del problema.</string>
+    <string name="map_render_failed_renderer">La ventana de la aplicación usa un motor de dibujo en el que el mapa no puede dibujar. Si el controlador no pudo iniciar el necesario, suele bastar con actualizarlo.</string>
+    <string name="map_render_failed_vulkan_import">El controlador Vulkan no puede compartir su imagen con la ventana de la aplicación. Actualizar el controlador gráfico suele solucionarlo.</string>
 </resources>

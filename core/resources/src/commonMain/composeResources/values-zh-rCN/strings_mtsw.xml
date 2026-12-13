@@ -4364,4 +4364,9 @@
     <string name="own_interval_info_title">数据间隔</string>
     <string name="own_interval_info_1">这两项设置仅针对已连接的设备。其他节点的数据照常接收、保存和显示。图表及其下方的列表中，每个时间段只显示一个读数，即最后一个。不会删除任何数据：选择每分钟即可再次查看全部。</string>
     <string name="own_interval_info_2">降低保存频率可让您设备的历史记录更小。略过的读数无法找回。当前数值仍每分钟刷新，对您请求的回复始终保存。</string>
+    <string name="map_render_failed">无法绘制地图</string>
+    <string name="map_render_failed_no_vulkan_device">显示此窗口的显卡没有地图可用的 Vulkan 驱动程序。请更新显卡驱动；如果电脑有两块显卡，请用独立显卡运行应用。</string>
+    <string name="map_render_failed_other">地图渲染器因下面的错误停止。反馈问题时请附上该错误。</string>
+    <string name="map_render_failed_renderer">应用窗口使用的渲染器无法供地图绘制。如果显卡驱动无法启动所需的渲染器，通常更新驱动即可解决。</string>
+    <string name="map_render_failed_vulkan_import">Vulkan 驱动无法与应用窗口共享图像。通常更新显卡驱动即可解决。</string>
 </resources>

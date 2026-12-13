@@ -161,15 +161,16 @@ import org.meshtastic.feature.map.maplibre.MapLibreInlineMap
 import org.meshtastic.feature.map.maplibre.MapLibreNeighborMap
 import org.meshtastic.feature.map.maplibre.MapLibreNodeTrackMap
 import org.meshtastic.feature.map.maplibre.MapLibreTracerouteMapSlot
+import org.meshtastic.feature.map.maplibre.ProvideMapRendererCheck
 import org.meshtastic.feature.settings.component.StorageFolderFirstRunDialog
 import org.meshtastic.feature.settings.mtsw.BridgePairingDialog
+import coil3.util.Logger as CoilLogger
 import java.awt.Desktop
 import java.io.File
 import java.util.Locale
 import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
-import coil3.util.Logger as CoilLogger
 
 /** Meshtastic Desktop — the first non-Android target for the shared KMP module graph. */
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L // 64 MiB
@@ -657,84 +658,87 @@ private fun ApplicationScope.MeshtasticWindow(
         val eventEdition by uiViewModel.eventEdition.collectAsStateWithLifecycle()
 
         CoilImageLoaderSetup(accessors)
-        // Each window hands MapLibre its own GPU context; the map composites into Compose from there.
-        ProvideMapPresentationHost(host = rememberAwtComposeMapPresentationHost(window)) {
-            CompositionLocalProvider(
-                LocalEventBranding provides eventEdition,
-                LocalTerminateApplication provides { exitApplication() },
-                LocalWipeApplicationData provides
-                    {
-                        runCatching { File(desktopDataDir()).deleteRecursively() }
-                        exitProcess(0)
-                    },
-                LocalMapViewProvider provides desktopMapViewProvider(),
-                LocalPlannerAvailable provides true,
-                // mapGraph renders the Map tab through this seam, not through LocalMapViewProvider
-                // directly; without it the tab falls back to the "Map" placeholder.
-                LocalMapMainScreenProvider provides
-                    { onClickNodeChip, navigateToNodeDetails, waypointId, plannerNodeNum, focusNodeNum, onOpenMeshHud ->
-                        MapScreen(
-                            viewModel = metroViewModel<SharedMapViewModel>(),
-                            onClickNodeChip = onClickNodeChip,
-                            navigateToNodeDetails = navigateToNodeDetails,
-                            waypointId = waypointId,
-                            plannerNodeNum = plannerNodeNum,
-                            focusNodeNum = focusNodeNum,
-                            onOpenMeshHud = onOpenMeshHud,
-                        )
-                    },
-                LocalInlineMapProvider provides { node, modifier -> MapLibreInlineMap(node, modifier) },
-                LocalNodeTrackMapProvider provides
-                    { destNum, positions, modifier, selectedPositionTime, onPositionSelect, showAttribution ->
-                        MapLibreNodeTrackMap(
-                            destNum = destNum,
-                            positions = positions,
-                            modifier = modifier,
-                            selectedPositionTime = selectedPositionTime,
-                            onPositionSelect = onPositionSelect,
-                            showAttribution = showAttribution,
-                        )
-                    },
-                LocalNeighborMapProvider provides
-                    { centerNum, neighbors, nodeLookup, modifier ->
-                        MapLibreNeighborMap(centerNum, neighbors, nodeLookup, modifier)
-                    },
-                LocalHorizonPickMapProvider provides
-                    { lat, lon, radiusKm, nodes, onCenterChanged, modifier ->
-                        MapLibreHorizonPickMap(lat, lon, radiusKm, nodes, onCenterChanged, modifier)
-                    },
-                LocalDiscoveryMapProvider provides
-                    { userLatitude, userLongitude, nodes, modifier ->
-                        MapLibreDiscoveryMap(userLatitude, userLongitude, nodes, modifier)
-                    },
-                LocalTracerouteMapProvider provides
-                    { overlay, nodePositions, onMappableCountChanged, modifier ->
-                        MapLibreTracerouteMapSlot(overlay, nodePositions, onMappableCountChanged, modifier)
-                    },
-                // Clear of the MapLibre logo and attribution row along the bottom edge.
-                LocalTracerouteMapOverlayInsetsProvider provides
-                    TracerouteMapOverlayInsets(overlayPadding = PaddingValues(bottom = 48.dp)),
-            ) {
-                val uiScale by uiViewModel.uiScale.collectAsState()
-                CompositionLocalProvider(LocalDensity provides rememberScaledDensity(percent = uiScale)) {
-                    AppTheme(darkTheme = isDarkTheme, monochrome = monochrome, saturation = saturation) {
-                        // First start: show the welcome screen once, then the app.
-                        val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
-                        val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
-                        if (dataNoticeAcceptedAt == null) {
-                            // Still reading the stored consent: show nothing rather than flash the notice.
-                        } else if (dataNoticeAcceptedAt == 0L) {
-                            DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
-                        } else if (logFolderMissing(AppLogControls.current)) {
-                            // The folder for the logs must be chosen first (every system).
-                            AppLogControls.current?.let { LogFolderScreen(it) }
-                        } else if (introCompleted) {
-                            DesktopMainScreen(uiViewModel, multiBackstack)
-                            AppUpdateDialog()
-                            BridgePairingDialog()
-                            StorageFolderFirstRunDialog()
-                        } else {
-                            DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
+        // Provided ahead of any map, so no map attaches to a renderer its host can't use.
+        ProvideMapRendererCheck(window) {
+            // Each window hands MapLibre its own GPU context; the map composites into Compose from there.
+            ProvideMapPresentationHost(host = rememberAwtComposeMapPresentationHost(window)) {
+                CompositionLocalProvider(
+                    LocalEventBranding provides eventEdition,
+                    LocalTerminateApplication provides { exitApplication() },
+                    LocalWipeApplicationData provides
+                        {
+                            runCatching { File(desktopDataDir()).deleteRecursively() }
+                            exitProcess(0)
+                        },
+                    LocalMapViewProvider provides desktopMapViewProvider(),
+                    LocalPlannerAvailable provides true,
+                    // mapGraph renders the Map tab through this seam, not through LocalMapViewProvider
+                    // directly; without it the tab falls back to the "Map" placeholder.
+                    LocalMapMainScreenProvider provides
+                        { onClickNodeChip, navigateToNodeDetails, waypointId, plannerNodeNum, focusNodeNum, onOpenMeshHud ->
+                            MapScreen(
+                                viewModel = metroViewModel<SharedMapViewModel>(),
+                                onClickNodeChip = onClickNodeChip,
+                                navigateToNodeDetails = navigateToNodeDetails,
+                                waypointId = waypointId,
+                                plannerNodeNum = plannerNodeNum,
+                                focusNodeNum = focusNodeNum,
+                                onOpenMeshHud = onOpenMeshHud,
+                            )
+                        },
+                    LocalInlineMapProvider provides { node, modifier -> MapLibreInlineMap(node, modifier) },
+                    LocalNodeTrackMapProvider provides
+                        { destNum, positions, modifier, selectedPositionTime, onPositionSelect, showAttribution ->
+                            MapLibreNodeTrackMap(
+                                destNum = destNum,
+                                positions = positions,
+                                modifier = modifier,
+                                selectedPositionTime = selectedPositionTime,
+                                onPositionSelect = onPositionSelect,
+                                showAttribution = showAttribution,
+                            )
+                        },
+                    LocalNeighborMapProvider provides
+                        { centerNum, neighbors, nodeLookup, modifier ->
+                            MapLibreNeighborMap(centerNum, neighbors, nodeLookup, modifier)
+                        },
+                    LocalHorizonPickMapProvider provides
+                        { lat, lon, radiusKm, nodes, onCenterChanged, modifier ->
+                            MapLibreHorizonPickMap(lat, lon, radiusKm, nodes, onCenterChanged, modifier)
+                        },
+                    LocalDiscoveryMapProvider provides
+                        { userLatitude, userLongitude, nodes, modifier ->
+                            MapLibreDiscoveryMap(userLatitude, userLongitude, nodes, modifier)
+                        },
+                    LocalTracerouteMapProvider provides
+                        { overlay, nodePositions, onMappableCountChanged, modifier ->
+                            MapLibreTracerouteMapSlot(overlay, nodePositions, onMappableCountChanged, modifier)
+                        },
+                    // Clear of the MapLibre logo and attribution row along the bottom edge.
+                    LocalTracerouteMapOverlayInsetsProvider provides
+                        TracerouteMapOverlayInsets(overlayPadding = PaddingValues(bottom = 48.dp)),
+                ) {
+                    val uiScale by uiViewModel.uiScale.collectAsState()
+                    CompositionLocalProvider(LocalDensity provides rememberScaledDensity(percent = uiScale)) {
+                        AppTheme(darkTheme = isDarkTheme, monochrome = monochrome, saturation = saturation) {
+                            // First start: show the welcome screen once, then the app.
+                            val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
+                            val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
+                            if (dataNoticeAcceptedAt == null) {
+                                // Still reading the stored consent: show nothing rather than flash the notice.
+                            } else if (dataNoticeAcceptedAt == 0L) {
+                                DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
+                            } else if (logFolderMissing(AppLogControls.current)) {
+                                // The folder for the logs must be chosen first (every system).
+                                AppLogControls.current?.let { LogFolderScreen(it) }
+                            } else if (introCompleted) {
+                                DesktopMainScreen(uiViewModel, multiBackstack)
+                                AppUpdateDialog()
+                                BridgePairingDialog()
+                                StorageFolderFirstRunDialog()
+                            } else {
+                                DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
+                            }
                         }
                     }
                 }

@@ -5428,4 +5428,9 @@
     <string name="own_interval_info_title">Intervalo dos dados</string>
     <string name="own_interval_info_1">As duas opções valem apenas para o dispositivo conectado. Os dados de outros nós são recebidos, gravados e mostrados como antes. Nos gráficos e nas listas abaixo aparece uma leitura de cada trecho, a última. Nada é apagado: escolha a cada minuto para ver tudo de novo.</string>
     <string name="own_interval_info_2">Gravar com menos frequência reduz o histórico do seu dispositivo. Leituras omitidas não podem ser recuperadas. Os valores atuais continuam sendo atualizados a cada minuto e as respostas aos seus pedidos são sempre gravadas.</string>
+    <string name="map_render_failed">Não é possível desenhar o mapa</string>
+    <string name="map_render_failed_no_vulkan_device">A placa de vídeo que mostra esta janela não tem um driver Vulkan que o mapa possa usar. Atualize o driver de vídeo ou execute o aplicativo na placa dedicada, se o computador tiver duas.</string>
+    <string name="map_render_failed_other">O desenho do mapa parou com o erro abaixo. Inclua-o ao relatar o problema.</string>
+    <string name="map_render_failed_renderer">A janela do aplicativo usa um renderizador no qual o mapa não consegue desenhar. Se o driver não conseguiu iniciar o necessário, atualizá-lo geralmente resolve.</string>
+    <string name="map_render_failed_vulkan_import">O driver Vulkan não consegue compartilhar a imagem com a janela do aplicativo. Atualizar o driver de vídeo geralmente resolve.</string>
 </resources>

@@ -97,11 +97,12 @@ import org.meshtastic.core.ui.util.MapViewReset
 import org.meshtastic.feature.map.BaseMapViewModel
 import org.meshtastic.feature.map.MapLink
 import org.meshtastic.feature.map.MapNodePolicy
-import org.meshtastic.feature.map.component.MapEngineUnavailable
 import org.meshtastic.feature.map.component.MeshMapFitPadding
 import org.meshtastic.feature.map.coverage.CoverageController
 import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.maplibre.component.HikeHealthAuto
+import org.meshtastic.feature.map.maplibre.component.MapCannotDraw
+import org.meshtastic.feature.map.maplibre.component.MapRenderFailureOverlay
 import org.meshtastic.feature.map.maplibre.component.PropagationOverlay
 import org.meshtastic.feature.map.maplibre.component.RoutePlaybackControls
 import org.meshtastic.feature.map.maplibre.component.TripViewHost
@@ -386,7 +387,9 @@ fun MeshMap(
     // No engine on this device means presenting a map is the UnsatisfiedLinkError crash in #7001. Covers the view
     // only: `rememberMapState` builds the native runtime itself, so a runtime that cannot come up at all has already
     // thrown by the time this is reached.
-    if (!LocalMapLibreRuntimeProbe.current()) return MapEngineUnavailable(modifier)
+    val engineAvailable = LocalMapLibreRuntimeProbe.current()
+    val rendererMismatch = LocalMapRendererMismatch.current()
+    if (!engineAvailable || rendererMismatch != null) return MapCannotDraw(engineAvailable, rendererMismatch, modifier)
 
     ReportMapDrawn(mapState)
 
@@ -454,6 +457,7 @@ fun MeshMap(
                 overlay = { WithFloatingBarInset { include(ornaments) } },
             )
         }
+        MapRenderFailureOverlay(mapState)
         TripsHost()
         TripViewHost()
         HikeHealthAuto()

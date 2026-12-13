@@ -5135,4 +5135,9 @@
     <string name="vanity_chosen">Вибраний</string>
     <string name="vanity_result">Результат</string>
     <string name="vanity_apply">Застосувати</string>
+    <string name="map_render_failed">Не вдається намалювати карту</string>
+    <string name="map_render_failed_no_vulkan_device">Відеокарта, що показує це вікно, не має драйвера Vulkan, який могла б використати карта. Оновіть графічний драйвер або запустіть застосунок на дискретній відеокарті, якщо їх у комп’ютері дві.</string>
+    <string name="map_render_failed_other">Малювання карти зупинилося з помилкою нижче. Додайте її до повідомлення про проблему.</string>
+    <string name="map_render_failed_renderer">Вікно застосунку використовує засіб малювання, у який карта не може малювати. Якщо драйвер не зміг запустити потрібний, зазвичай допомагає його оновлення.</string>
+    <string name="map_render_failed_vulkan_import">Драйвер Vulkan не може передати зображення у вікно застосунку. Зазвичай допомагає оновлення графічного драйвера.</string>
 </resources>

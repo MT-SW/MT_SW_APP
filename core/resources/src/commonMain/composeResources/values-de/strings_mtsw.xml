@@ -4682,4 +4682,9 @@
     <string name="vanity_chosen">Gewählt</string>
     <string name="vanity_result">Ergebnis</string>
     <string name="vanity_apply">Anwenden</string>
+    <string name="map_render_failed">Die Karte kann nicht gezeichnet werden</string>
+    <string name="map_render_failed_no_vulkan_device">Die Grafikkarte, die dieses Fenster anzeigt, hat keinen Vulkan-Treiber, den die Karte nutzen kann. Aktualisiere den Grafiktreiber oder starte die App auf der dedizierten Grafikkarte, falls der Computer zwei hat.</string>
+    <string name="map_render_failed_other">Der Kartenrenderer wurde mit dem folgenden Fehler beendet. Füge ihn deiner Fehlermeldung bei.</string>
+    <string name="map_render_failed_renderer">Das App-Fenster verwendet einen Renderer, in den die Karte nicht zeichnen kann. Wenn der Grafiktreiber den benötigten nicht starten konnte, hilft meist ein Treiberupdate.</string>
+    <string name="map_render_failed_vulkan_import">Der Vulkan-Treiber kann sein Bild nicht mit dem App-Fenster teilen. Meist hilft ein Update des Grafiktreibers.</string>
 </resources>

@@ -4796,4 +4796,9 @@
     <string name="vanity_chosen">Choisi</string>
     <string name="vanity_result">Résultat</string>
     <string name="vanity_apply">Appliquer</string>
+    <string name="map_render_failed">Impossible de dessiner la carte</string>
+    <string name="map_render_failed_no_vulkan_device">La carte graphique qui affiche cette fenêtre n\'a pas de pilote Vulkan utilisable par la carte. Mettez à jour le pilote graphique, ou lancez l\'application sur la carte graphique dédiée si l\'ordinateur en a deux.</string>
+    <string name="map_render_failed_other">Le rendu de la carte s\'est arrêté avec l\'erreur ci-dessous. Joignez-la à votre signalement.</string>
+    <string name="map_render_failed_renderer">La fenêtre de l\'application utilise un moteur de rendu dans lequel la carte ne peut pas dessiner. Si le pilote n\'a pas pu démarrer celui qui est nécessaire, sa mise à jour règle généralement le problème.</string>
+    <string name="map_render_failed_vulkan_import">Le pilote Vulkan ne peut pas partager son image avec la fenêtre de l\'application. La mise à jour du pilote graphique règle généralement le problème.</string>
 </resources>

@@ -3609,4 +3609,9 @@
     <string name="vanity_chosen">Выбранный</string>
     <string name="vanity_result">Результат</string>
     <string name="vanity_apply">Применить</string>
+    <string name="map_render_failed">Не удаётся отрисовать карту</string>
+    <string name="map_render_failed_no_vulkan_device">У видеокарты, отображающей это окно, нет драйвера Vulkan, который могла бы использовать карта. Обновите графический драйвер или запустите приложение на дискретной видеокарте, если их в компьютере две.</string>
+    <string name="map_render_failed_other">Отрисовка карты остановилась с ошибкой ниже. Приложите её к сообщению о проблеме.</string>
+    <string name="map_render_failed_renderer">Окно приложения использует отрисовщик, в который карта не может рисовать. Если драйвер не смог запустить нужный, обычно помогает его обновление.</string>
+    <string name="map_render_failed_vulkan_import">Драйвер Vulkan не может передать изображение в окно приложения. Обычно помогает обновление графического драйвера.</string>
 </resources>

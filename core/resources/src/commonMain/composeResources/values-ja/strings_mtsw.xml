@@ -4451,4 +4451,9 @@
     <string name="own_interval_info_title">データの間隔</string>
     <string name="own_interval_info_1">どちらの設定も接続中のデバイスだけが対象です。他のノードのデータはこれまでどおり受信・保存・表示されます。グラフとその下の一覧には、区間ごとに最後の測定値を1つ表示します。削除はされません。1分ごとを選ぶと再びすべて表示されます。</string>
     <string name="own_interval_info_2">保存の間隔を長くすると、自分のデバイスの履歴が小さくなります。省いた測定値は元に戻せません。現在の値は引き続き毎分更新され、リクエストへの応答は常に保存されます。</string>
+    <string name="map_render_failed">地図を描画できません</string>
+    <string name="map_render_failed_no_vulkan_device">このウィンドウを表示しているグラフィックスカードには、地図で使える Vulkan ドライバーがありません。グラフィックスドライバーを更新するか、パソコンに2枚ある場合は専用グラフィックスカードでアプリを実行してください。</string>
+    <string name="map_render_failed_other">地図の描画が次のエラーで停止しました。不具合を報告するときは添付してください。</string>
+    <string name="map_render_failed_renderer">アプリのウィンドウは、地図が描画できないレンダラーを使っています。必要なレンダラーをドライバーが起動できなかった場合は、通常ドライバーの更新で直ります。</string>
+    <string name="map_render_failed_vulkan_import">Vulkan ドライバーが画像をアプリのウィンドウと共有できません。通常はグラフィックスドライバーの更新で直ります。</string>
 </resources>

@@ -5695,4 +5695,9 @@
     <string name="own_interval_info_title">Gegevensinterval</string>
     <string name="own_interval_info_1">Beide instellingen gelden alleen voor het verbonden apparaat. Gegevens van andere nodes worden als voorheen ontvangen, opgeslagen en getoond. In grafieken en de lijsten eronder staat per periode één meting, de laatste. Er wordt niets gewist: kies elke minuut om weer alles te zien.</string>
     <string name="own_interval_info_2">Minder vaak opslaan houdt de geschiedenis van uw apparaat kleiner. Overgeslagen metingen zijn niet terug te halen. De huidige waarden worden nog elke minuut ververst en antwoorden op uw verzoeken worden altijd opgeslagen.</string>
+    <string name="map_render_failed">De kaart kan niet worden getekend</string>
+    <string name="map_render_failed_no_vulkan_device">De grafische kaart die dit venster toont, heeft geen Vulkan-stuurprogramma dat de kaart kan gebruiken. Werk het grafische stuurprogramma bij of start de app op de aparte grafische kaart als de computer er twee heeft.</string>
+    <string name="map_render_failed_other">Het tekenen van de kaart is gestopt met de onderstaande fout. Voeg die toe aan uw melding.</string>
+    <string name="map_render_failed_renderer">Het app-venster gebruikt een renderer waarin de kaart niet kan tekenen. Kon het stuurprogramma de benodigde niet starten, dan helpt bijwerken meestal.</string>
+    <string name="map_render_failed_vulkan_import">Het Vulkan-stuurprogramma kan zijn beeld niet delen met het app-venster. Het grafische stuurprogramma bijwerken lost dit meestal op.</string>
 </resources>

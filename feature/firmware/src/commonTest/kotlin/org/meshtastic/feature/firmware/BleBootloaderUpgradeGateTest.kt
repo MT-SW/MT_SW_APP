@@ -39,6 +39,8 @@ import kotlin.test.assertTrue
 
 class BleBootloaderUpgradeGateTest {
 
+    private val lenientJson = Json { ignoreUnknownKeys = true }
+
     private val manifest =
         MaintenanceUf2Manifest(
             otafixReleaseTag = "2.6.0",
@@ -57,6 +59,7 @@ class BleBootloaderUpgradeGateTest {
                         otafixBoardSlug = "wismesh_tag",
                         softDevice = "6.1.1",
                         bleModel = "WisMesh Tag",
+                        stockBleModels = listOf("WisBlock RAK4631"),
                         sha256 = "fc6f41b43bf46cadcc69c6a98986e289b56d128e72bffea9dd6c11c240c8d3f4",
                     ),
                 "seeed_solar_node" to
@@ -64,6 +67,7 @@ class BleBootloaderUpgradeGateTest {
                         otafixBoardSlug = "sensecap_solar_p1",
                         softDevice = "7.3.0",
                         bleModel = "SenseCAP Solar Node P1",
+                        stockBleModels = listOf("XIAO nRF52840"),
                         sha256 = "69836631226dfd494304834b46ae737520f240b03872faaa3b8e3eb7ed4906d7",
                     ),
             ),
@@ -201,6 +205,26 @@ class BleBootloaderUpgradeGateTest {
         assertFailsWith<DfuException.BootloaderMismatch> {
             requireBootloaderMatches(BootloaderIdentity("T-Echo v1.0", "2.6.2 s140 6.1.1"), tag.toBootloaderTarget())
         }
+    }
+
+    @Test
+    fun stockModelsComeFromTheManifestRow() {
+        // Shape served by meshtastic/api `data/maintenanceUf2.json`.
+        val served =
+            lenientJson.decodeFromString<MaintenanceUf2Manifest>(
+                """
+                {"otafixReleaseTag":"2.6.0",
+                "otafixBase":"https://github.com/meshtastic/nRF52_Bootloader/releases/download/2.6.0",
+                "otafixBleDfuByTarget":{"rak_wismeshtag":{"otafixBoardSlug":"wismesh_tag","softDevice":"6.1.1",
+                "bleModel":"WisMesh Tag","stockBleModels":[" WisBlock RAK4631 ",""],
+                "sha256":"fc6f41b43bf46cadcc69c6a98986e289b56d128e72bffea9dd6c11c240c8d3f4"}}}
+                """
+                    .trimIndent(),
+            )
+
+        val tag = assertNotNull(bootloaderDfuZipFor(served, "rak_wismeshtag", null)).toBootloaderTarget()
+
+        assertEquals(setOf("WisBlock RAK4631", "WisMesh Tag"), tag.acceptedModels)
     }
 
     @Test

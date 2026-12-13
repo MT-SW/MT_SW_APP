@@ -4575,4 +4575,9 @@
     <string name="own_interval_info_title">Fréquence des données</string>
     <string name="own_interval_info_1">Les deux réglages ne concernent que l’appareil connecté. Les données des autres nœuds sont reçues, enregistrées et affichées comme avant. Les graphiques et les listes en dessous montrent une mesure par tranche, la dernière. Rien n’est effacé : choisissez chaque minute pour tout revoir.</string>
     <string name="own_interval_info_2">Enregistrer moins souvent réduit l’historique de votre appareil. Les mesures omises ne peuvent pas être récupérées. Les valeurs actuelles se rafraîchissent toujours chaque minute et les réponses à vos demandes sont toujours enregistrées.</string>
+    <string name="map_render_failed">Impossible de dessiner la carte</string>
+    <string name="map_render_failed_no_vulkan_device">La carte graphique qui affiche cette fenêtre n\'a pas de pilote Vulkan utilisable par la carte. Mettez à jour le pilote graphique, ou lancez l\'application sur la carte graphique dédiée si l\'ordinateur en a deux.</string>
+    <string name="map_render_failed_other">Le rendu de la carte s\'est arrêté avec l\'erreur ci-dessous. Joignez-la à votre signalement.</string>
+    <string name="map_render_failed_renderer">La fenêtre de l\'application utilise un moteur de rendu dans lequel la carte ne peut pas dessiner. Si le pilote n\'a pas pu démarrer celui qui est nécessaire, sa mise à jour règle généralement le problème.</string>
+    <string name="map_render_failed_vulkan_import">Le pilote Vulkan ne peut pas partager son image avec la fenêtre de l\'application. La mise à jour du pilote graphique règle généralement le problème.</string>
 </resources>

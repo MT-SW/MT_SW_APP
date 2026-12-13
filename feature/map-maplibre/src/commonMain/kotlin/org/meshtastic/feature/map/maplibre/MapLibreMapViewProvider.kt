@@ -62,7 +62,6 @@ import org.meshtastic.feature.map.component.ClusterMemberEntry
 import org.meshtastic.feature.map.component.ClusterMembersDialog
 import org.meshtastic.feature.map.component.EditWaypointDialog
 import org.meshtastic.feature.map.component.MapControlsOverlay
-import org.meshtastic.feature.map.component.MapEngineUnavailable
 import org.meshtastic.feature.map.component.MapFilterSheet
 import org.meshtastic.feature.map.component.OfflineStatusBanner
 import org.meshtastic.feature.map.component.mapFilterActions
@@ -74,6 +73,7 @@ import org.meshtastic.feature.map.maplibre.component.BasemapSelection
 import org.meshtastic.feature.map.maplibre.component.BoxAuthoringBar
 import org.meshtastic.feature.map.maplibre.component.CustomTileSourcesMenuItem
 import org.meshtastic.feature.map.maplibre.component.HikesMapButton
+import org.meshtastic.feature.map.maplibre.component.MapCannotDraw
 import org.meshtastic.feature.map.maplibre.component.MapLayersButton
 import org.meshtastic.feature.map.maplibre.component.MapZoom
 import org.meshtastic.feature.map.maplibre.component.OfflineMapTarget
@@ -148,7 +148,11 @@ class MapLibreMapViewProvider(
         focusNodeNum: Int?,
     ) {
         // Guarded here too, or the toolbar and zoom controls float over an empty screen driving a missing map.
-        if (!LocalMapLibreRuntimeProbe.current()) return MapEngineUnavailable(modifier)
+        val engineAvailable = LocalMapLibreRuntimeProbe.current()
+        val rendererMismatch = LocalMapRendererMismatch.current()
+        if (!engineAvailable || rendererMismatch != null) {
+            return MapCannotDraw(engineAvailable, rendererMismatch, modifier)
+        }
 
         val viewModel: SharedMapViewModel = metroViewModel()
         // Both are null for the one frame before their stored value has been read from disk: the basemap preference

@@ -5514,4 +5514,9 @@
     <string name="hl_096">Duplikaty</string>
     <string name="hl_097">Przekazane</string>
     <string name="hl_098">Uszkodzone</string>
+    <string name="map_render_failed">Nie można narysować mapy</string>
+    <string name="map_render_failed_no_vulkan_device">Karta graficzna wyświetlająca to okno nie ma sterownika Vulkan, z którego mapa mogłaby korzystać. Zaktualizuj sterownik graficzny albo uruchom aplikację na osobnej karcie graficznej, jeśli komputer ma dwie.</string>
+    <string name="map_render_failed_other">Rysowanie mapy zatrzymało się z poniższym błędem. Dołącz go do zgłoszenia.</string>
+    <string name="map_render_failed_renderer">Okno aplikacji używa sposobu rysowania, w którym mapa nie może rysować. Jeśli sterownik graficzny nie mógł uruchomić tego, którego mapa potrzebuje, zwykle pomaga aktualizacja sterownika.</string>
+    <string name="map_render_failed_vulkan_import">Sterownik Vulkan nie może przekazać swojego obrazu do okna aplikacji. Zwykle pomaga aktualizacja sterownika graficznego.</string>
 </resources>
