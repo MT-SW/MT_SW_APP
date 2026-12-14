@@ -36,11 +36,10 @@ class DatabaseStatsSyncTest {
 
     @Before
     fun create() {
-        fun open() = Room.inMemoryDatabaseBuilder<MeshtasticDatabase>(
-            factory = { MeshtasticDatabaseConstructor.initialize() },
-        )
-            .setDriver(BundledSQLiteDriver())
-            .build()
+        fun open() =
+            Room.inMemoryDatabaseBuilder<MeshtasticDatabase>(factory = { MeshtasticDatabaseConstructor.initialize() })
+                .setDriver(BundledSQLiteDriver())
+                .build()
         a = open()
         b = open()
     }
