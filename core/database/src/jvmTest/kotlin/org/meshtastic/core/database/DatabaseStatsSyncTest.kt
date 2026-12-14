@@ -18,33 +18,25 @@ package org.meshtastic.core.database
 
 import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
-import androidx.test.core.app.ApplicationProvider
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.database.entity.NodeEntity
 import org.meshtastic.proto.DeviceMetrics
 import org.meshtastic.proto.FromRadio
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.Telemetry
-import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 
-@RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
 class DatabaseStatsSyncTest {
     private lateinit var a: MeshtasticDatabase
     private lateinit var b: MeshtasticDatabase
 
     @Before
     fun create() {
-        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         fun open() = Room.inMemoryDatabaseBuilder<MeshtasticDatabase>(
-            context = context,
             factory = { MeshtasticDatabaseConstructor.initialize() },
         )
             .setDriver(BundledSQLiteDriver())
