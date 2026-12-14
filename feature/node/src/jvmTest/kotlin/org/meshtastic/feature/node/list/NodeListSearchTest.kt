@@ -89,8 +89,6 @@ class NodeListSearchTest {
         val accessors = mock<FeatureNodeCommonMainMtswAccessors>(MockMode.autofill)
         every { accessors.uiPrefs } returns FakeUiPrefs()
         AppGraphHolder.setTestOverride(FeatureNodeCommonMainMtswAccessors::class, accessors)
-        val radioConfigRepository: RadioConfigRepository = mock(MockMode.autofill)
-        every { radioConfigRepository.localConfigFlow } returns MutableStateFlow(LocalConfig.Builder().build())
         val connectionStateProvider: ConnectionStateProvider = mock(MockMode.autofill)
         every { connectionStateProvider.connectionState } returns MutableStateFlow(ConnectionState.Connected)
         val nodeManager: NodeManager = mock(MockMode.autofill)
