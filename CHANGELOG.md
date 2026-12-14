@@ -38,6 +38,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Zmiany z oryginału (14 grudnia 2026).** Przy niezgodnym kluczu publicznym widać oba klucze. Udostępniany link kontaktu i kanałów ma dołączony obrazek kodu QR (Android, iPhone/iPad). Tryb licencjonowany dokładniej opisuje podpisy.
 * Komputer: po uruchomieniu okno wraca do zapisanego rozmiaru i położenia.
 * Aktualizacja firmware nRF52 przez Bluetooth: poprawki z nowej biblioteki łączności, gdy urządzenie restartuje się bez potwierdzenia (głównie Linux), oraz dokładniejszy powód błędu.
 * Komputer: gdy karta graficzna nie może narysować mapy, zamiast pustego okna pojawia się informacja, co się stało i co zwykle pomaga.
@@ -1177,6 +1178,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Changes from the original app (14 December 2026).** A public key mismatch now shows both keys. A shared contact or channel link carries the QR code picture (Android, iPhone/iPad). Licensed mode explains signing in more detail.
 * Computer: after a start the window returns to the saved size and position.
 * nRF52 firmware update over Bluetooth: fixes from the new connectivity library for a device that restarts without confirming (mostly Linux), and a more precise reason for a failure.
 * Computer: when the graphics card cannot draw the map, a message says what happened and what usually helps, instead of an empty window.

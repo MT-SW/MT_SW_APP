@@ -18,6 +18,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- **Mudanças do aplicativo original (14 de dezembro de 2026).** Quando a chave pública não confere, as duas chaves aparecem. O link compartilhado de contato ou canais leva a imagem do código QR (Android, iPhone/iPad). O modo licenciado explica melhor as assinaturas.
 - Computador: ao iniciar, a janela volta ao tamanho e à posição salvos.
 - Atualização do firmware nRF52 por Bluetooth: correções da nova biblioteca de conexão para um dispositivo que reinicia sem confirmar (principalmente no Linux) e um motivo de falha mais preciso.
 - Computador: quando a placa de vídeo não consegue desenhar o mapa, em vez de uma janela vazia aparece o que aconteceu e o que costuma ajudar.

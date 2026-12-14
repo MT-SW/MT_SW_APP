@@ -18,6 +18,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Zmiany z oryginału (14 grudnia 2026).** Przy niezgodnym kluczu publicznym widać oba klucze. Udostępniany link kontaktu i kanałów ma dołączony obrazek kodu QR (Android, iPhone/iPad). Tryb licencjonowany dokładniej opisuje podpisy.
 - Komputer: po uruchomieniu okno wraca do zapisanego rozmiaru i położenia.
 - Aktualizacja firmware nRF52 przez Bluetooth: poprawki z nowej biblioteki łączności, gdy urządzenie restartuje się bez potwierdzenia (głównie Linux), oraz dokładniejszy powód błędu.
 - Komputer: gdy karta graficzna nie może narysować mapy, zamiast pustego okna pojawia się informacja, co się stało i co zwykle pomaga.

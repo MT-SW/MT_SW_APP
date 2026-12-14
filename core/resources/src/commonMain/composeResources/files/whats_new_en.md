@@ -18,6 +18,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Changes from the original app (14 December 2026).** A public key mismatch now shows both keys. A shared contact or channel link carries the QR code picture (Android, iPhone/iPad). Licensed mode explains signing in more detail.
 - Computer: after a start the window returns to the saved size and position.
 - nRF52 firmware update over Bluetooth: fixes from the new connectivity library for a device that restarts without confirming (mostly Linux), and a more precise reason for a failure.
 - Computer: when the graphics card cannot draw the map, a message says what happened and what usually helps, instead of an empty window.

@@ -18,6 +18,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- **Changements de l’application d’origine (14 décembre 2026).** En cas de clé publique différente, les deux clés sont affichées. Un lien de contact ou de canaux partagé contient l’image du code QR (Android, iPhone/iPad). Le mode licencié décrit mieux les signatures.
 - Ordinateur : au démarrage, la fenêtre reprend la taille et la position enregistrées.
 - Mise à jour du firmware nRF52 par Bluetooth : correctifs de la nouvelle bibliothèque de connexion pour un appareil qui redémarre sans confirmer (surtout sous Linux) et une cause d’échec plus précise.
 - Ordinateur : quand la carte graphique ne peut pas dessiner la carte, un message explique ce qui s'est passé et ce qui aide généralement, au lieu d'une fenêtre vide.

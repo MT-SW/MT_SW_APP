@@ -18,6 +18,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **Wijzigingen uit de oorspronkelijke app (14 december 2026).** Bij een afwijkende openbare sleutel ziet u beide sleutels. Een gedeelde contact- of kanaallink bevat de QR-code als afbeelding (Android, iPhone/iPad). De licentiemodus legt de ondertekening beter uit.
 - Computer: na het starten krijgt het venster weer de opgeslagen grootte en positie.
 - nRF52-firmware-update via Bluetooth: oplossingen uit de nieuwe verbindingsbibliotheek voor een apparaat dat herstart zonder te bevestigen (vooral Linux), en een preciezere reden bij een fout.
 - Computer: als de grafische kaart de kaart niet kan tekenen, verschijnt in plaats van een leeg venster wat er gebeurde en wat meestal helpt.

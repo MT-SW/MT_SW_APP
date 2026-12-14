@@ -18,6 +18,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- **Cambios de la aplicación original (14 de diciembre de 2026).** Si la clave pública no coincide, se ven las dos claves. El enlace compartido de contacto o canales incluye la imagen del código QR (Android, iPhone/iPad). El modo con licencia explica mejor las firmas.
 - Ordenador: al iniciar, la ventana recupera el tamaño y la posición guardados.
 - Actualización del firmware nRF52 por Bluetooth: correcciones de la nueva biblioteca de conexión para un dispositivo que se reinicia sin confirmar (sobre todo en Linux) y un motivo del error más preciso.
 - Ordenador: cuando la tarjeta gráfica no puede dibujar el mapa, en lugar de una ventana vacía aparece qué ha pasado y qué suele ayudar.
