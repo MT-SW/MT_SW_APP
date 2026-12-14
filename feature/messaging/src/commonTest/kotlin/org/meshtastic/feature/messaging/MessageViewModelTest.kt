@@ -464,11 +464,11 @@ class MessageViewModelTest {
 
         advanceUntilIdle()
 
-        eventually {
-            verifySuspend { packetRepository.clearUnreadCount(contact, 1000L) }
-            verifySuspend { packetRepository.updateLastReadMessage(contact, 1L, 1000L) }
-            assertEquals(listOf(contact), meshNotificationManager.cancelledMessages)
-        }
+        // Wait for the last step first: a mock call verified once is not found again, so retrying the verifications
+        // fails for good when the cancel has not landed yet.
+        eventually { assertEquals(listOf(contact), meshNotificationManager.cancelledMessages) }
+        verifySuspend { packetRepository.clearUnreadCount(contact, 1000L) }
+        verifySuspend { packetRepository.updateLastReadMessage(contact, 1L, 1000L) }
     }
 
     @Test
