@@ -1542,7 +1542,6 @@
     <string name="emoji_load_error">Emoji yüklenemedi</string>
     <string name="emoji_no_results">Emoji bulunamadı</string>
     <string name="emoji_recently_used">Son kullanılanlar</string>
-    <string name="encryption_error_text">Genel anahtar, kayıtlı anahtarla eşleşmiyor. Düğümü kaldırıp anahtarların yeniden değiş tokuş edilmesine izin verebilirsiniz, ancak bu daha ciddi bir güvenlik sorununa işaret edebilir. Anahtarın değişmesinin fabrika ayarlarına sıfırlama ya da başka bir bilinçli işlemden kaynaklanıp kaynaklanmadığını anlamak için kullanıcıyla başka güvenilir bir kanaldan iletişime geçin.</string>
     <string name="encryption_pkc_text">Doğrudan mesajlar, şifreleme için yeni genel anahtar altyapısını kullanır.</string>
     <string name="env_metrics_log">Ortam metrikleri</string>
     <string name="environment_view_power">Güç</string>
@@ -2327,7 +2326,7 @@
     <string name="licensed_mode_enable_confirm">Lisanslı modu etkinleştir</string>
     <string name="licensed_mode_enable_title">Lisanslı (Ham) mod etkinleştirilsin mi?</string>
     <string name="licensed_mode_enable_warning">Lisanslı mod, kanal şifreleme anahtarlarını kaldırır ve yönetici kanalını devre dışı bırakır; bu nedenle tüm trafik, herkesin okuyabileceği düz metin olarak gönderilir. Ayrıca bu yazılım trafiği imzalayamaz, dolayısıyla diğer düğümler verinin sizden geldiğini doğrulayamaz. Bu, varsayılan MT_SW ağıyla uyumlu değildir ve amatör telsiz lisansınızın ve yerel düzenlemelerin gerekliliklerini yerine getirmekten siz sorumlusunuz.</string>
-    <string name="licensed_mode_enable_warning_signed">Lisanslı mod, kanal şifreleme anahtarlarını kaldırır ve yönetici kanalını devre dışı bırakır; bu nedenle tüm trafik, herkesin okuyabileceği düz metin olarak gönderilir. Ancak trafik dijital olarak imzalanır, böylece diğer düğümler verinin sizden geldiğini doğrulayabilir. Düğüm numaranız kimlik anahtarınızla eşleşmek için bir kez değişebilir; bu yüzden favoriler, mesaj geçmişi, uzaktan yönetim ve diğer düğümler başlangıçta onu yeni olarak görebilir. Amatör telsiz lisansınızın ve yerel düzenlemelerin gerekliliklerini yerine getirmekten siz sorumlusunuz.</string>
+    <string name="licensed_mode_enable_warning_signed">Lisanslı mod kanal şifreleme anahtarlarını kaldırır ve yönetim kanalını kapatır; bu nedenle tüm trafik herkesin okuyabileceği düz metin olarak gönderilir. İmza kuralına bağlı olarak cihaz yazılımı yalnızca imzanın sığdığı paketleri imzalar ve diğer düğümler bunların sizden geldiğini doğrulayabilir. Düğüm numaranız kimlik anahtarınıza uyması için bir kez değişebilir; bu yüzden favoriler, mesaj geçmişi, uzaktan yönetim ve diğer düğümler onu başlangıçta yeni sayabilir. Amatör telsiz lisansınızın koşullarına ve yerel düzenlemelere uymaktan siz sorumlusunuz.</string>
     <string name="lightning_distance">Fırtına mesafesi</string>
     <string name="lightning_strikes_1h">Yıldırım (1sa)</string>
     <string name="link_quality_item">Zaman aşımları: %1$d · tekrarlanan zaman aşımından sonra kapatılan: %2$d · hatalar: %3$d</string>
@@ -5796,4 +5795,10 @@
     <string name="xr_terrain_zoom">Yakınlaştırma</string>
     <string name="zoom_in">Yakınlaştır</string>
     <string name="zoom_out">Uzaklaştır</string>
+    <string name="key_mismatch_collision_text">İki farklı anahtar aynı düğüm numarasını veriyor. Birine güvenmeden önce iki anahtarı da sahibiyle karşılaştırın.</string>
+    <string name="key_mismatch_help">Bu düğümden kayıtlı olanla eşleşmeyen bir genel anahtar alındı. Ayrıntı sayfası iki anahtarı da gösterir: sahibiyle karşılaştırın.</string>
+    <string name="key_mismatch_text">Bu düğümden kayıtlı olanla eşleşmeyen bir genel anahtar alındı. Birine güvenmeden önce iki anahtarı da sahibiyle karşılaştırın.</string>
+    <string name="licensed_amateur_radio_signed_text">Bu seçeneği açmak şifrelemeyi kapatır ve varsayılan mesh ağıyla uyumlu değildir. İmza kuralına bağlı olarak cihaz yazılımı yalnızca imzanın sığdığı paketleri imzalar, bu yüzden tüm trafik imzalı değildir. İmzalı bir NodeInfo çağrı işaretinizi düğüm anahtarınıza bağlar, ancak lisansınız olduğunu kanıtlamaz. İmza bir mesajı kimin gönderdiğini kanıtlar ve değişiklikleri saptar. Trafiği gizli yapmaz ve yeniden gönderilmesini engellemez.</string>
+    <string name="public_key_new">Yeni genel anahtar</string>
+    <string name="public_key_on_file">Kayıtlı genel anahtar</string>
 </resources>

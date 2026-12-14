@@ -72,7 +72,7 @@ docs/
 └── ...
 ```
 
-Teksty aplikacji i strony dokumentacji używają tych samych nazw języków, więc `values-de` i `docs/de` zawierają ten sam język. Większość nazw to sam kod języka, który obejmuje wszystkie regiony tego języka. Kilka nazw wskazuje region lub pismo, gdy język tego wymaga: `pt-rBR` (portugalski, Brazylia), `fr-rCA` (francuski, Kanada), `zh-rCN` i `zh-rTW` (chiński) oraz `b+sr+Latn` dla serbskiego w piśmie łacińskim, gdzie zwykłe `sr` to cyrylica. Norweski bokmål to `nb`.
+Teksty aplikacji i strony dokumentacji używają tych samych nazw języków, więc `values-de` i `docs/de` zawierają ten sam język. Większość nazw to sam kod języka, który obejmuje wszystkie regiony tego języka. Kilka nazw wskazuje region lub pismo, gdy język tego wymaga: `pt-rBR` (portugalski, Brazylia), `zh` i `zh-rTW` (chiński) oraz `b+sr+Latn` dla serbskiego w piśmie łacińskim, gdzie zwykłe `sr` to cyrylica. Norweski bokmål to `nb`.
 
 Aplikacja podąża za językiem telefonu, chyba że wybierzesz inny w **Język** w ustawieniach aplikacji.
 

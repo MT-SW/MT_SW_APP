@@ -1561,7 +1561,6 @@
     <string name="emoji_no_results">Nenašli sa žiadne emodži</string>
     <string name="emoji_recently_used">Naposledy použité</string>
     <string name="enabled">Zapnuté</string>
-    <string name="encryption_error_text">Verejný kľúč sa nezhoduje so zaznamenaným kľúčom. Uzol môžete odstrániť a nechať ho znovu vymeniť kľúče, ale môže to znamenať bezpečnostný problém. Overte to s používateľom cez iný dôveryhodný kanál, aby ste zistili, či zmena kľúča nebola spôsobená obnovením továrenských nastavení alebo iným zámerným krokom.</string>
     <string name="encryption_pkc_text">Pre tento uzol je uložený verejný kľúč, takže komunikácia s ním používa šifrovanie verejným kľúčom.</string>
     <string name="env_metrics_log">Metriky prostredia</string>
     <string name="environment_view_power">Napájanie</string>
@@ -2265,7 +2264,7 @@
     <string name="licensed_mode_enable_confirm">Zapnúť licencovaný režim</string>
     <string name="licensed_mode_enable_title">Zapnúť licencovaný režim (Ham)?</string>
     <string name="licensed_mode_enable_warning">Licencovaný režim odstráni kľúče na šifrovanie kanálov a vypne administračný kanál, takže všetka komunikácia sa odosiela ako čitateľný text, ktorý môže prečítať ktokoľvek. Tento firmvér ju nemôže podpísať, takže ostatné uzly nemôžu overiť, že pochádza od vás. Nie je kompatibilný s predvolenou sieťou MT_SW a za splnenie podmienok vašej licencie na rádioamatérsku činnosť a miestnych predpisov zodpovedáte vy.</string>
-    <string name="licensed_mode_enable_warning_signed">Licencovaný režim odstráni kľúče na šifrovanie kanálov a vypne administračný kanál, takže všetka komunikácia sa odosiela ako čitateľný text, ktorý môže prečítať ktokoľvek. Je však digitálne podpísaná, takže ostatné uzly môžu overiť, že pochádza od vás. Číslo vášho uzla sa môže raz zmeniť, aby zodpovedalo vášmu identifikačnému kľúču, a obľúbené položky, história správ, vzdialená správa a ostatné uzly ho preto môžu spočiatku považovať za nový. Za splnenie podmienok vašej licencie na rádioamatérsku činnosť a miestnych predpisov zodpovedáte vy.</string>
+    <string name="licensed_mode_enable_warning_signed">Licencovaný režim odstráni šifrovacie kľúče kanálov a vypne správcovský kanál, takže celá prevádzka sa posiela ako obyčajný text, ktorý si môže prečítať ktokoľvek. Podľa pravidiel podpisovania firmvér podpisuje len pakety, do ktorých sa podpis zmestí, a ostatné uzly môžu overiť, že pochádzajú od vás. Číslo vášho uzla sa môže raz zmeniť, aby zodpovedalo kľúču identity, takže obľúbené, história správ, vzdialená správa a ostatné uzly ho môžu spočiatku považovať za nový. Za splnenie podmienok svojej rádioamatérskej licencie a miestnych predpisov naďalej zodpovedáte vy.</string>
     <string name="lightning_distance">Vzdialenosť od búrky</string>
     <string name="lightning_strikes_1h">Blesky (1 h)</string>
     <string name="link_quality_item">Časové limity: %1$d · uzavreté po opakovaných limitoch: %2$d · chyby: %3$d</string>
@@ -5707,4 +5706,10 @@
     <string name="map_render_failed_other">Vykresľovanie mapy sa zastavilo s chybou uvedenou nižšie. Priložte ju k hláseniu.</string>
     <string name="map_render_failed_renderer">Okno aplikácie používa vykresľovač, do ktorého mapa nemôže kresliť. Ak grafický ovládač nedokázal spustiť ten potrebný, zvyčajne pomôže jeho aktualizácia.</string>
     <string name="map_render_failed_vulkan_import">Ovládač Vulkan nemôže zdieľať svoj obraz s oknom aplikácie. Zvyčajne pomôže aktualizácia grafického ovládača.</string>
+    <string name="key_mismatch_collision_text">Dva rôzne kľúče dávajú rovnaké číslo uzla. Skôr než niektorému začnete dôverovať, porovnajte oba kľúče s majiteľom.</string>
+    <string name="key_mismatch_help">Od tohto uzla bol prijatý verejný kľúč, ktorý sa nezhoduje s uloženým. Stránka s podrobnosťami ukazuje oba kľúče: porovnajte ich s majiteľom.</string>
+    <string name="key_mismatch_text">Od tohto uzla bol prijatý verejný kľúč, ktorý sa nezhoduje s uloženým. Skôr než niektorému začnete dôverovať, porovnajte oba kľúče s majiteľom.</string>
+    <string name="licensed_amateur_radio_signed_text">Zapnutím tejto možnosti sa vypne šifrovanie a zariadenie nebude kompatibilné s predvolenou sieťou mesh. Podľa pravidiel podpisovania firmvér podpisuje len pakety, do ktorých sa podpis zmestí, takže nie celá prevádzka je podpísaná. Podpísané NodeInfo spája vašu volaciu značku s kľúčom uzla, ale nedokazuje, že máte licenciu. Podpis dokazuje, kto správu odoslal, a odhalí zmeny. Nerobí prevádzku súkromnou ani nebráni jej opätovnému vyslaniu.</string>
+    <string name="public_key_new">Nový verejný kľúč</string>
+    <string name="public_key_on_file">Uložený verejný kľúč</string>
 </resources>

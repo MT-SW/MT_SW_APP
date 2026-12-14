@@ -24,8 +24,6 @@ import dev.mokkery.every
 import dev.mokkery.everySuspend
 import dev.mokkery.matcher.any
 import dev.mokkery.mock
-import dev.mokkery.verify.VerifyMode
-import dev.mokkery.verifySuspend
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,9 +36,7 @@ import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.SoftDeviceVariant
 import org.meshtastic.core.repository.FirmwareUpdateStatus
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
-import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioBackgroundMonitor
-import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.FakeUiPrefs
@@ -77,8 +73,8 @@ class DefaultFirmwareUpdateManagerTest {
 
     // Real handler instances — their internal deps are mocked interfaces but never invoked by these tests.
     private val fileHandler: FirmwareFileHandler = mock(MockMode.autofill)
-    private val radioController: RadioController = mock(MockMode.autofill)
-    private val nodeRepository: NodeRepository = mock(MockMode.autofill)
+    private val radioController = FakeRadioController()
+    private val nodeRepository = FakeNodeRepository()
     private val firmwareRetriever = FirmwareRetriever(fileHandler)
     private val firmwareUpdateStatusRepository = FirmwareUpdateStatusRepository()
     private val dispatchers =
@@ -288,7 +284,7 @@ class DefaultFirmwareUpdateManagerTest {
 
         assertNull(artifact)
         assertIs<FirmwareUpdateState.Error>(states.last())
-        verifySuspend(mode = VerifyMode.not) { radioController.setDeviceAddress(any()) }
+        assertNull(radioController.lastSetDeviceAddress)
     }
 
     // ── An unreadable package ───────────────────────────────────────────────
@@ -311,14 +307,14 @@ class DefaultFirmwareUpdateManagerTest {
     fun `an extraction that rejects the archive wrote nothing`() = runTest {
         val states = startWithUnreadablePackage(IllegalArgumentException("entry too large"))
         assertTrue(states.filterIsInstance<FirmwareUpdateState.Error>().single().nothingWritten)
-        verifySuspend(mode = VerifyMode.not) { radioController.setDeviceAddress(any()) }
+        assertNull(radioController.lastSetDeviceAddress)
     }
 
     @Test
     fun `an extraction that fails on a corrupt archive wrote nothing`() = runTest {
         val states = startWithUnreadablePackage(Exception("invalid entry"))
         assertTrue(states.filterIsInstance<FirmwareUpdateState.Error>().single().nothingWritten)
-        verifySuspend(mode = VerifyMode.not) { radioController.setDeviceAddress(any()) }
+        assertNull(radioController.lastSetDeviceAddress)
     }
 
     @Test
@@ -335,7 +331,7 @@ class DefaultFirmwareUpdateManagerTest {
             )
 
         assertTrue(states.filterIsInstance<FirmwareUpdateState.Error>().single().nothingWritten)
-        verifySuspend(mode = VerifyMode.not) { radioController.setDeviceAddress(any()) }
+        assertNull(radioController.lastSetDeviceAddress)
     }
 
     @Test

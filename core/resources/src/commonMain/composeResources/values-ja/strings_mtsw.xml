@@ -1720,7 +1720,7 @@
     <string name="licensed_mode_enable_confirm">ライセンスモードを有効化</string>
     <string name="licensed_mode_enable_title">ライセンスモード（Ham）を有効にしますか？</string>
     <string name="licensed_mode_enable_warning">ライセンスモードではチャンネルの暗号化キーが削除され、管理チャンネルが無効になるため、すべての通信は誰でも読める平文で送信されます。さらに、このファームウェアは署名できないため、他のノードはそれがあなたから送られたものかを検証できません。これはデフォルトのMeshtasticネットワークとは互換性がなく、アマチュア無線の免許要件と地域の規制を満たす責任はあなたにあります。</string>
-    <string name="licensed_mode_enable_warning_signed">ライセンスモードではチャンネルの暗号化キーが削除され、管理チャンネルが無効になるため、すべての通信は誰でも読める平文で送信されます。ただし、デジタル署名されるため、他のノードはそれがあなたから送られたものかを検証できます。ノード番号はIDキーに合わせて一度変わる場合があり、お気に入り、メッセージ履歴、リモート管理、他のノードは、最初はそれを新しいものとして扱う可能性があります。アマチュア無線の免許要件と地域の規制を満たす責任はあなたにあります。</string>
+    <string name="licensed_mode_enable_warning_signed">免許モードではチャンネルの暗号鍵が削除され、管理チャンネルが無効になるため、すべての通信は誰でも読める平文で送信されます。署名ポリシーに応じて、ファームウェアは署名が収まるパケットにだけ署名し、他のノードはそれがあなたからのものだと確認できます。ノード番号は識別鍵に合わせて一度変わることがあり、お気に入り、メッセージ履歴、リモート管理、他のノードは当初それを新しいノードとして扱う場合があります。アマチュア無線免許の条件と地域の法規を守る責任は引き続きあなたにあります。</string>
     <string name="lightning_distance">ストーム距離</string>
     <string name="lightning_strikes_1h">雷（1時間）</string>
     <string name="link_quality_item">タイムアウト: %1$d · 繰り返しのタイムアウトで閉じた回数: %2$d · エラー: %3$d</string>
@@ -4456,4 +4456,10 @@
     <string name="map_render_failed_other">地図の描画が次のエラーで停止しました。不具合を報告するときは添付してください。</string>
     <string name="map_render_failed_renderer">アプリのウィンドウは、地図が描画できないレンダラーを使っています。必要なレンダラーをドライバーが起動できなかった場合は、通常ドライバーの更新で直ります。</string>
     <string name="map_render_failed_vulkan_import">Vulkan ドライバーが画像をアプリのウィンドウと共有できません。通常はグラフィックスドライバーの更新で直ります。</string>
+    <string name="key_mismatch_collision_text">2つの異なる鍵が同じノード番号になります。どちらかを信頼する前に、両方の鍵を所有者と照合してください。</string>
+    <string name="key_mismatch_help">このノードから、保存されている鍵と一致しない公開鍵を受信しました。詳細ページに両方の鍵が表示されます。所有者と照合してください。</string>
+    <string name="key_mismatch_text">このノードから、保存されている鍵と一致しない公開鍵を受信しました。どちらかを信頼する前に、両方の鍵を所有者と照合してください。</string>
+    <string name="licensed_amateur_radio_signed_text">このオプションを有効にすると暗号化が無効になり、既定のメッシュネットワークとは互換性がなくなります。署名ポリシーに応じて、ファームウェアは署名が収まるパケットにだけ署名するため、すべての通信が署名されるわけではありません。署名付きの NodeInfo はコールサインをノードの鍵に結び付けますが、免許を持っている証明にはなりません。署名は誰がメッセージを送ったかを示し、改ざんを検出します。通信を秘匿したり、再送を防いだりするものではありません。</string>
+    <string name="public_key_new">新しい公開鍵</string>
+    <string name="public_key_on_file">保存されている公開鍵</string>
 </resources>

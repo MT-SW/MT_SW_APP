@@ -23,7 +23,6 @@ import android.app.PendingIntent
 import android.app.TaskStackBuilder
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.hardware.usb.UsbManager
 import android.net.Uri
 import android.nfc.NdefMessage
 import android.nfc.NfcAdapter
@@ -268,7 +267,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // A recreated activity gets its launch intent back; acting on it again would re-import or re-open it.
-        if (savedInstanceState == null) handleIntent(intent)
+        handleIntent(intent, recreated = savedInstanceState != null)
     }
 
     override fun onStart() {
@@ -427,27 +426,15 @@ class MainActivity : AppCompatActivity() {
         if (!cleared) terminateApplication()
     }
 
-    private fun handleIntent(intent: Intent) {
-        val appLinkAction = intent.action
-        val appLinkData: Uri? = intent.data
+    private fun handleIntent(intent: Intent, recreated: Boolean = false) {
+        when (val action = routeLaunchIntent(intent.toLaunchSpec(), recreated)) {
+            is LaunchAction.ImportMapFile -> importMapFile(action.uri.toUri())
 
-        when (appLinkAction) {
-            Intent.ACTION_VIEW -> handleViewIntent(appLinkData)
+            is LaunchAction.OpenMeshtasticUri -> handleMeshtasticUri(action.uri.toUri())
 
-            NfcAdapter.ACTION_NDEF_DISCOVERED -> {
-                val rawMessages =
-                    IntentCompat.getParcelableArrayExtra(
-                        intent,
-                        NfcAdapter.EXTRA_NDEF_MESSAGES,
-                        NdefMessage::class.java,
-                    )
-                // Android matched the intent filter on the first record only, so a later record on the same tag must
-                // not be routed too.
-                val firstUri = rawMessages?.firstOrNull()?.let { it as NdefMessage }?.records?.firstOrNull()?.toUri()
-                (appLinkData ?: firstUri)?.let { handleMeshtasticUri(it) }
-            }
+            is LaunchAction.ComposeMessage -> createShareIntent(action.text).send()
 
-            UsbManager.ACTION_USB_DEVICE_ATTACHED -> {
+            LaunchAction.UsbAttached -> {
                 Logger.d { "USB device attached" }
                 // Android 12+ delivers ACTION_USB_DEVICE_ATTACHED only to manifest-declared
                 // receivers, so the runtime-registered UsbBroadcastReceiver inside UsbRepository
@@ -457,36 +444,9 @@ class MainActivity : AppCompatActivity() {
                 showConnectionsPageIfNoDeviceSelected()
             }
 
-            Intent.ACTION_MAIN -> {}
+            is LaunchAction.Unexpected -> Logger.w { "Unexpected action ${action.action}" }
 
-            Intent.ACTION_SEND -> handleSendIntent(intent)
-
-            else -> {
-                Logger.w { "Unexpected action $appLinkAction" }
-            }
-        }
-    }
-
-    private fun handleViewIntent(uri: Uri?) {
-        when {
-            uri == null -> {}
-
-            // A file handed to us via "Open in Meshtastic" (Files, Share Sheet, drag-and-drop) rather than a
-            // meshtastic:// / https deep link — import it as a map overlay.
-            uri.scheme == "content" || uri.scheme == "file" -> importMapFile(uri)
-
-            else -> handleMeshtasticUri(uri)
-        }
-    }
-
-    private fun handleSendIntent(intent: Intent) {
-        val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
-        val text = intent.getStringExtra(Intent.EXTRA_TEXT)
-        when {
-            stream != null -> importMapFile(stream)
-
-            // shared .geojson/.kml file (e.g. from an external planner)
-            text != null -> sharedChannelUrl(text)?.let(::handleMeshtasticUri) ?: createShareIntent(text).send()
+            LaunchAction.None -> {}
         }
     }
 
@@ -538,10 +498,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun createShareIntent(message: String): PendingIntent {
+        val spec = shareCallbackSpec(message)
         val startActivityIntent =
-            Intent(Intent.ACTION_VIEW, createShareMessageDeepLink(message), this, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
-            }
+            Intent(spec.action, spec.data.toUri(), this, MainActivity::class.java).apply { flags = spec.flags }
 
         val resultPendingIntent: PendingIntent? =
             TaskStackBuilder.create(this).run {
@@ -567,6 +526,30 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
+private fun Intent.toLaunchSpec(): LaunchIntentSpec = LaunchIntentSpec(
+    action = action,
+    data = data?.toString(),
+    streamUri =
+    if (action == Intent.ACTION_SEND) {
+        IntentCompat.getParcelableExtra(this, Intent.EXTRA_STREAM, Uri::class.java)?.toString()
+    } else {
+        null
+    },
+    text = if (action == Intent.ACTION_SEND) getStringExtra(Intent.EXTRA_TEXT) else null,
+    ndefFirstRecordUri =
+    if (action == NfcAdapter.ACTION_NDEF_DISCOVERED) {
+        IntentCompat.getParcelableArrayExtra(this, NfcAdapter.EXTRA_NDEF_MESSAGES, NdefMessage::class.java)
+            ?.firstOrNull()
+            ?.let { it as NdefMessage }
+            ?.records
+            ?.firstOrNull()
+            ?.toUri()
+            ?.toString()
+    } else {
+        null
+    },
+)
+
 /** The DUMP-guarded alias in the debug manifest. */
 private const val AUTOMATION_LAUNCHER = "org.meshtastic.app.AutomationLauncher"
 
@@ -578,13 +561,10 @@ private fun Intent.automationSwitch(extra: String): Boolean =
  * Shared text that is a channel link, and nothing else, goes to the channel import like a tapped link; any other text,
  * including a channel link inside a sentence, stays a message to send.
  */
-internal fun sharedChannelUrl(text: String): Uri? {
+internal fun sharedChannelUrl(text: String): CommonUri? {
     val candidate = text.trim()
     // The URI parser accepts leading words before a channel link, so whitespace is checked here.
-    val isChannelLink =
-        candidate.none { it.isWhitespace() } && runCatching { CommonUri.parse(candidate).toChannelSet() }.isSuccess
-    return if (isChannelLink) candidate.toUri() else null
+    if (candidate.any { it.isWhitespace() }) return null
+    val uri = CommonUri.parse(candidate)
+    return uri.takeIf { runCatching { it.toChannelSet() }.isSuccess }
 }
-
-internal fun createShareMessageDeepLink(message: String): Uri =
-    "$DEEP_LINK_BASE_URI/share".toUri().buildUpon().appendQueryParameter("message", message).build()

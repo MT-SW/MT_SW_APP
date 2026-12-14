@@ -16,8 +16,6 @@
  */
 package org.meshtastic.feature.connections
 
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
 import dev.mokkery.MockMode
 import dev.mokkery.answering.returns
 import dev.mokkery.every
@@ -29,21 +27,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import org.jetbrains.compose.resources.getString
-import org.junit.runner.RunWith
-import org.meshtastic.core.network.repository.UsbRepository
 import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.bonding_failed_retry
 import org.meshtastic.core.testing.FakeBleDevice
+import org.meshtastic.core.testing.FakeStringResolver
 import org.meshtastic.core.testing.failBondAfterRecording
 import org.meshtastic.core.testing.failBondWith
 import org.meshtastic.core.testing.failBondWithSecurityException
 import org.meshtastic.core.testing.runUntilSettled
 import org.meshtastic.feature.connections.model.DeviceListEntry
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
-import org.robolectric.annotation.Config
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -56,13 +49,11 @@ import kotlin.test.assertTrue
  * surface a warning and wait for an explicit retry so the Android pairing flow does not immediately re-enter through
  * transport-side bonding.
  *
- * Robolectric is used only because the class under test lives in `androidMain`; the bonding outcomes themselves are
- * injected via [org.meshtastic.core.testing.FakeBluetoothRepository], keeping each assertion deterministic. The real
- * `AndroidBluetoothRepository.bond()` branches are covered separately by `AndroidBluetoothRepositoryBondTest`.
+ * The bonding outcomes are injected via [org.meshtastic.core.testing.FakeBluetoothRepository], keeping each assertion
+ * deterministic. The real `AndroidBluetoothRepository.bond()` branches are covered separately by
+ * `AndroidBluetoothRepositoryBondTest`.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
 class AndroidScannerViewModelBondingTest {
 
     private val mac = "AA:BB:CC:DD:EE:FF"
@@ -88,13 +79,14 @@ class AndroidScannerViewModelBondingTest {
                 networkRepository = harness.networkRepository,
                 dispatchers = harness.dispatchers,
                 bluetoothRepository = harness.bluetoothRepository,
-                usbRepository = inertUsbRepository(),
+                usbRepository = FakeUsbRepository(),
                 uiPrefs = harness.uiPrefs,
                 firmwareRecoveryDataSource = harness.firmwareRecoveryDataSource,
                 launchOptions = harness.launchOptions,
                 bleScanner = harness.bleScanner,
                 slotsPrefs =
                 mock<RadioSlotsPrefs>(MockMode.autofill) { every { slots } returns MutableStateFlow(emptyList()) },
+                stringResolver = FakeStringResolver(),
             )
     }
 
@@ -103,28 +95,6 @@ class AndroidScannerViewModelBondingTest {
         // Order matters: the ViewModel's coroutines must be gone before Main is unset.
         harness.clearViewModel(viewModel)
         Dispatchers.resetMain()
-    }
-
-    /**
-     * A real [UsbRepository] (it is `final` and cross-module, so Mokkery can't mock it) made inert for this test: a
-     * DESTROYED [Lifecycle] means its `init` launch and eager `stateIn` never run, so its (cyclic) lazies are never
-     * evaluated. The USB path is irrelevant to bonding — the ViewModel only stores this collaborator.
-     */
-    private fun inertUsbRepository(): UsbRepository = UsbRepository(
-        application = RuntimeEnvironment.getApplication(),
-        dispatchers = harness.dispatchers,
-        processLifecycle = DestroyedLifecycle,
-        usbBroadcastReceiverLazy = lazy { error("UsbBroadcastReceiver must not be used in this test") },
-        usbManagerLazy = lazy { null },
-        usbSerialProberLazy = lazy { error("UsbSerialProber must not be used in this test") },
-    )
-
-    private object DestroyedLifecycle : Lifecycle() {
-        override val currentState: State = State.DESTROYED
-
-        override fun addObserver(observer: LifecycleObserver) = Unit
-
-        override fun removeObserver(observer: LifecycleObserver) = Unit
     }
 
     @Test
@@ -196,7 +166,7 @@ class AndroidScannerViewModelBondingTest {
         assertEquals(1, harness.bluetoothRepository.bondCalls.size)
         assertNull(harness.radioController.lastSetDeviceAddress)
         runUntilSettled { harness.serviceRepository.errorMessage.value != null }
-        assertEquals(getString(Res.string.bonding_failed_retry), harness.serviceRepository.errorMessage.value)
+        assertEquals(Res.string.bonding_failed_retry.key, harness.serviceRepository.errorMessage.value)
     }
 
     @Test

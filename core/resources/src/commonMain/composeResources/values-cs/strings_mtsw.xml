@@ -4444,4 +4444,11 @@
     <string name="map_render_failed_other">Vykreslování mapy se zastavilo s chybou uvedenou níže. Přiložte ji k hlášení.</string>
     <string name="map_render_failed_renderer">Okno aplikace používá vykreslovač, do kterého mapa nemůže kreslit. Pokud grafický ovladač nedokázal spustit ten potřebný, obvykle pomůže jeho aktualizace.</string>
     <string name="map_render_failed_vulkan_import">Ovladač Vulkan nemůže sdílet svůj obraz s oknem aplikace. Obvykle pomůže aktualizace grafického ovladače.</string>
+    <string name="key_mismatch_collision_text">Dva různé klíče dávají stejné číslo uzlu. Než některému začnete důvěřovat, porovnejte oba klíče s majitelem.</string>
+    <string name="key_mismatch_help">Od tohoto uzlu byl přijat veřejný klíč, který neodpovídá uloženému. Stránka s podrobnostmi ukazuje oba klíče: porovnejte je s majitelem.</string>
+    <string name="key_mismatch_text">Od tohoto uzlu byl přijat veřejný klíč, který neodpovídá uloženému. Než některému začnete důvěřovat, porovnejte oba klíče s majitelem.</string>
+    <string name="licensed_amateur_radio_signed_text">Zapnutím této možnosti se vypne šifrování a zařízení nebude kompatibilní s výchozí sítí mesh. Podle pravidel podepisování podepisuje firmware jen pakety, do kterých se podpis vejde, takže ne veškerý provoz je podepsaný. Podepsané NodeInfo spojuje vaši volací značku s klíčem uzlu, ale nedokazuje, že máte licenci. Podpis dokazuje, kdo zprávu odeslal, a odhalí změny. Nečiní provoz soukromým ani nebrání jeho opětovnému vyslání.</string>
+    <string name="licensed_mode_enable_warning_signed">Licencovaný režim odstraní šifrovací klíče kanálů a vypne správcovský kanál, takže veškerý provoz se posílá jako prostý text, který si může přečíst kdokoli. Podle pravidel podepisování podepisuje firmware jen pakety, do kterých se podpis vejde, a ostatní uzly mohou ověřit, že pocházejí od vás. Číslo vašeho uzlu se může jednou změnit, aby odpovídalo klíči identity, takže oblíbené, historie zpráv, vzdálená správa a ostatní uzly ho mohou zpočátku považovat za nový. Za splnění podmínek své radioamatérské licence a místních předpisů odpovídáte i nadále vy.</string>
+    <string name="public_key_new">Nový veřejný klíč</string>
+    <string name="public_key_on_file">Uložený veřejný klíč</string>
 </resources>

@@ -2157,7 +2157,7 @@
     <string name="licensed_mode_enable_confirm">Activați modul licențiat</string>
     <string name="licensed_mode_enable_title">Activați modul licențiat (Ham)?</string>
     <string name="licensed_mode_enable_warning">Modul licențiat elimină cheile de criptare ale canalelor și dezactivează canalul de administrare, astfel că tot traficul este trimis ca text simplu, pe care îl poate citi oricine — iar acest firmware nu îl poate semna, deci celelalte noduri nu pot verifica dacă provine de la dvs. Acest mod nu este compatibil cu rețeaua Meshtastic implicită, iar dvs. rămâneți responsabil de respectarea cerințelor licenței de radioamator și a reglementărilor locale.</string>
-    <string name="licensed_mode_enable_warning_signed">Modul licențiat elimină cheile de criptare ale canalelor și dezactivează canalul de administrare, astfel că tot traficul este trimis ca text simplu, pe care îl poate citi oricine — dar este semnat digital, ceea ce permite altor noduri să verifice că provine de la dvs. Numărul nodului dvs. se poate schimba o dată, pentru a se potrivi cu cheia dvs. de identitate, așa că favoritele, istoricul mesajelor, administrarea de la distanță și alte noduri ar putea să vă trateze inițial ca pe unul nou; dvs. rămâneți responsabil de respectarea cerințelor licenței de radioamator și a reglementărilor locale.</string>
+    <string name="licensed_mode_enable_warning_signed">Modul cu licență elimină cheile de criptare ale canalelor și dezactivează canalul de administrare, astfel că tot traficul este trimis ca text clar, pe care îl poate citi oricine. În funcție de regula de semnare, firmware-ul semnează doar pachetele în care încape o semnătură, iar alte noduri pot verifica faptul că provin de la dvs. Numărul nodului dvs. se poate schimba o dată pentru a corespunde cheii de identitate, așa că favoritele, istoricul mesajelor, administrarea de la distanță și alte noduri îl pot trata la început ca nou. Rămâneți responsabil pentru respectarea cerințelor licenței de radioamator și a reglementărilor locale.</string>
     <string name="lightning_distance">Distanța până la furtună</string>
     <string name="lightning_strikes_1h">Fulgere (1 h)</string>
     <string name="link_quality_item">Expirări: %1$d · închise după expirări repetate: %2$d · erori: %3$d</string>
@@ -5269,4 +5269,10 @@
     <string name="zoom_in">Mărire</string>
     <string name="zoom_out">Micșorare</string>
     <string name="firmware_maintenance_upgrade_confirm_text">Instalează un bootloader mai rapid pe %1$s, apoi reinstalează firmware-ul. Țineți dispozitivul conectat până la final.</string>
+    <string name="key_mismatch_collision_text">Două chei diferite produc același număr de nod. Comparați ambele chei cu proprietarul înainte de a avea încredere în una.</string>
+    <string name="key_mismatch_help">Pentru acest nod s-a primit o cheie publică diferită de cea salvată. Pagina de detalii arată ambele chei: comparați-le cu proprietarul.</string>
+    <string name="key_mismatch_text">Pentru acest nod s-a primit o cheie publică diferită de cea salvată. Comparați ambele chei cu proprietarul înainte de a avea încredere în una.</string>
+    <string name="licensed_amateur_radio_signed_text">Activarea acestei opțiuni dezactivează criptarea și nu este compatibilă cu rețeaua mesh implicită. În funcție de regula de semnare, firmware-ul semnează doar pachetele în care încape o semnătură, deci nu tot traficul este semnat. Un NodeInfo semnat leagă indicativul dvs. de cheia nodului, dar nu dovedește că aveți licență. Semnătura dovedește cine a trimis un mesaj și detectează modificările. Nu face traficul privat și nu împiedică retransmiterea lui.</string>
+    <string name="public_key_new">Cheie publică nouă</string>
+    <string name="public_key_on_file">Cheie publică salvată</string>
 </resources>

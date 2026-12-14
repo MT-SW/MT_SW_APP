@@ -20,6 +20,8 @@ package org.meshtastic.core.ui.util
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asSkiaBitmap
 import co.touchlab.kermit.Logger
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -27,6 +29,8 @@ import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.useContents
 import kotlinx.cinterop.usePinned
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.skia.EncodedImageFormat
+import org.jetbrains.skia.Image
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.resources.getStringSuspend
 import platform.CoreGraphics.CGRectMake
@@ -47,6 +51,7 @@ import platform.UIKit.UIColor
 import platform.UIKit.UIDocumentPickerDelegateProtocol
 import platform.UIKit.UIDocumentPickerViewController
 import platform.UIKit.UIFont
+import platform.UIKit.UIImage
 import platform.UIKit.UILabel
 import platform.UIKit.UIView
 import platform.UIKit.UIViewController
@@ -94,6 +99,22 @@ actual fun rememberShareText(): (text: String, subject: String) -> Unit = { text
             completion = null,
         )
 }
+
+@Composable
+actual fun rememberShareTextWithImage(): (text: String, subject: String, image: ImageBitmap) -> Unit =
+    { text, _, image ->
+        val bytes = Image.makeFromBitmap(image.asSkiaBitmap()).encodeToData(EncodedImageFormat.PNG)?.bytes
+        val picture = bytes?.let { data ->
+            data.usePinned { UIImage.imageWithData(NSData.create(bytes = it.addressOf(0), length = data.size.toULong())) }
+        }
+        Logger.d { "Share: link ${if (picture != null) "with the QR picture" else "without a picture"}" }
+        topViewController()
+            ?.presentViewController(
+                UIActivityViewController(activityItems = listOfNotNull(text, picture), applicationActivities = null),
+                animated = true,
+                completion = null,
+            )
+    }
 
 @Composable
 actual fun rememberOpenMap(): (latitude: Double, longitude: Double, label: String) -> Unit = { lat, lon, label ->

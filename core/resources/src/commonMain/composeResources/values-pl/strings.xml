@@ -823,7 +823,6 @@
     <string name="emoji_recently_used">Ostatnio używane</string>
     <string name="enabled">Włączony</string>
     <string name="encryption_error">Niezgodność klucza publicznego</string>
-    <string name="encryption_error_text">Klucz publiczny nie pasuje do zapisanego klucza. Możesz usunąć węzeł i pozwolić mu na ponowną wymianę kluczy, ale może to oznaczać poważniejszy problem z bezpieczeństwem. Skontaktuj się z użytkownikiem przez inny zaufany kanał, żeby sprawdzić, czy zmiana klucza była spowodowana przywróceniem ustawień fabrycznych lub innym celowym działaniem.</string>
     <string name="encryption_pkc">Szyfrowanie klucza publicznego</string>
     <string name="encryption_pkc_text">Bezpośrednie wiadomości wykorzystują nową infrastrukturę klucza publicznego do szyfrowania.</string>
     <string name="env_metrics_log">Metryki środowiskowe</string>
@@ -1206,7 +1205,7 @@
     <string name="licensed_mode_enable_confirm">Włącz tryb licencjonowany</string>
     <string name="licensed_mode_enable_title">Włączyć tryb licencjonowany (Ham)?</string>
     <string name="licensed_mode_enable_warning">Tryb licencjonowany usuwa klucze szyfrowania kanałów i wyłącza kanał administracyjny, więc cały ruch jest wysyłany jako czysty tekst, który każdy może odczytać — a to firmware nie może go podpisać, więc inne węzły nie mogą zweryfikować, że pochodzi od Ciebie. Nie jest to zgodne z domyślną siecią Meshtastic, a Ty pozostajesz odpowiedzialny za spełnienie wymagań swojej licencji radioamatorskiej i lokalnych przepisów.</string>
-    <string name="licensed_mode_enable_warning_signed">Tryb licencjonowany usuwa klucze szyfrowania kanałów i wyłącza kanał administracyjny, więc cały ruch jest wysyłany jako czysty tekst, który każdy może odczytać — ale jest cyfrowo podpisany, co pozwala innym węzłom zweryfikować, że pochodzi od Ciebie. Numer Twojego węzła może się raz zmienić, aby dopasować się do klucza tożsamości, więc ulubione, historia wiadomości, zdalne zarządzanie i inne węzły mogą początkowo traktować go jako nowy; pozostajesz odpowiedzialny za spełnienie wymagań swojej licencji radioamatorskiej i lokalnych przepisów.</string>
+    <string name="licensed_mode_enable_warning_signed">Tryb licencjonowany usuwa klucze szyfrowania kanałów i wyłącza kanał administracyjny, więc cały ruch jest wysyłany jako czysty tekst, który każdy może odczytać. Zależnie od zasady podpisów firmware podpisuje tylko te pakiety, w których mieści się podpis, a inne węzły mogą sprawdzić, że pochodzą od Ciebie. Numer Twojego węzła może się raz zmienić, aby dopasować się do klucza tożsamości, więc ulubione, historia wiadomości, zdalne zarządzanie i inne węzły mogą początkowo traktować go jako nowy. Nadal odpowiadasz za spełnienie wymagań swojej licencji radioamatorskiej i lokalnych przepisów.</string>
     <string name="lightning_distance">Odległość do burzy</string>
     <string name="lightning_strikes_1h">Wyładowania (1h)</string>
     <!-- LIVE -->
@@ -5519,4 +5518,10 @@
     <string name="map_render_failed_other">Rysowanie mapy zatrzymało się z poniższym błędem. Dołącz go do zgłoszenia.</string>
     <string name="map_render_failed_renderer">Okno aplikacji używa sposobu rysowania, w którym mapa nie może rysować. Jeśli sterownik graficzny nie mógł uruchomić tego, którego mapa potrzebuje, zwykle pomaga aktualizacja sterownika.</string>
     <string name="map_render_failed_vulkan_import">Sterownik Vulkan nie może przekazać swojego obrazu do okna aplikacji. Zwykle pomaga aktualizacja sterownika graficznego.</string>
+    <string name="key_mismatch_collision_text">Dwa różne klucze dają ten sam numer węzła. Zanim zaufasz któremuś, porównaj oba klucze z właścicielem.</string>
+    <string name="key_mismatch_help">Od tego węzła odebrano klucz publiczny niezgodny z zapisanym. Strona szczegółów pokazuje oba klucze: porównaj je z właścicielem.</string>
+    <string name="key_mismatch_text">Od tego węzła odebrano klucz publiczny niezgodny z zapisanym. Zanim zaufasz któremuś, porównaj oba klucze z właścicielem.</string>
+    <string name="licensed_amateur_radio_signed_text">Włączenie tej opcji wyłącza szyfrowanie i jest niezgodne z domyślną siecią MT_SW. Zależnie od ustawionej zasady podpisów firmware podpisuje tylko te pakiety, w których mieści się podpis, więc nie cały ruch jest podpisany. Podpisany NodeInfo łączy Twój znak wywoławczy z kluczem węzła, ale nie dowodzi, że masz licencję. Podpis potwierdza, kto wysłał wiadomość, i wykrywa zmiany. Nie utajnia ruchu i nie chroni przed jego ponownym wysłaniem.</string>
+    <string name="public_key_new">Nowy klucz publiczny</string>
+    <string name="public_key_on_file">Zapisany klucz publiczny</string>
 </resources>

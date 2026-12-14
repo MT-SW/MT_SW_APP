@@ -27,7 +27,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.data.datasource.SignalSurveyLocalDataSource
@@ -44,6 +43,7 @@ import org.meshtastic.core.testing.FakeNodeRepository
 import org.meshtastic.core.testing.FakeRadioConfigRepository
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.FakeServiceRepository
+import org.meshtastic.core.testing.runRealTimeTest
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.MeshPacket
@@ -62,7 +62,7 @@ import kotlin.time.Instant
 
 class SignalSurveyRepositoryImplTest {
 
-    // Real dispatchers and runBlocking, like the other Room-backed repository tests here.
+    // Real dispatchers via runRealTimeTest, like the other Room-backed repository tests here.
     private val unconfined = Dispatchers.Unconfined
     private val dispatchers = CoroutineDispatchers(main = unconfined, io = unconfined, default = unconfined)
     private val scope = CoroutineScope(SupervisorJob() + unconfined)
@@ -165,7 +165,7 @@ class SignalSurveyRepositoryImplTest {
     private suspend fun allSamples() = repository.sessions.first().flatMap { repository.samplesOnce(it.id) }
 
     @Test
-    fun `a reception is stored in the open session with the phone position and the packet signal`() = runBlocking {
+    fun `a reception is stored in the open session with the phone position and the packet signal`() = runRealTimeTest {
         startSettled()
 
         service.emitMeshPacket(heardNow())
@@ -182,7 +182,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `nothing is stored until recording starts or after it stops`() = runBlocking {
+    fun `nothing is stored until recording starts or after it stops`() = runRealTimeTest {
         service.setConnectionState(ConnectionState.Connected)
         fixNow()
         service.emitMeshPacket(heardNow())
@@ -200,7 +200,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `each start opens its own session and stop closes it`() = runBlocking {
+    fun `each start opens its own session and stop closes it`() = runRealTimeTest {
         startSettled()
         service.emitMeshPacket(heardNow())
         awaitReadings(1)
@@ -221,7 +221,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a session that logged nothing leaves no history`() = runBlocking {
+    fun `a session that logged nothing leaves no history`() = runRealTimeTest {
         startSettled()
         repository.stop()
 
@@ -229,7 +229,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a session remembers the preset it was recorded on`() = runBlocking {
+    fun `a session remembers the preset it was recorded on`() = runRealTimeTest {
         val lora =
             Config.LoRaConfig.Builder()
                 .also { wb ->
@@ -245,7 +245,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a session on custom lora settings records no preset`() = runBlocking {
+    fun `a session on custom lora settings records no preset`() = runRealTimeTest {
         startSettled()
         service.emitMeshPacket(heardNow())
 
@@ -253,7 +253,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `deleting a session removes it and its readings`() = runBlocking {
+    fun `deleting a session removes it and its readings`() = runRealTimeTest {
         startSettled()
         service.emitMeshPacket(heardNow())
         val session = awaitReadings(1).single()
@@ -266,7 +266,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `the readings of a session are re-emitted as it grows`() = runBlocking {
+    fun `the readings of a session are re-emitted as it grows`() = runRealTimeTest {
         startSettled()
         service.emitMeshPacket(heardNow())
         val session = awaitReadings(1).single()
@@ -277,7 +277,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `packets handed over right after connecting are skipped`() = runBlocking {
+    fun `packets handed over right after connecting are skipped`() = runRealTimeTest {
         service.setConnectionState(ConnectionState.Connected)
         startRecording()
         fixNow()
@@ -289,7 +289,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a radio reached over the network is placed by its own gps`() = runBlocking {
+    fun `a radio reached over the network is placed by its own gps`() = runRealTimeTest {
         radioPrefs.setDevAddr("${InterfaceId.TCP.id}192.168.1.5")
         startSettled()
         nodes.setOurNode(Node(num = 1, position = radioPosition(31.0, Position.LocSource.LOC_INTERNAL)))
@@ -301,7 +301,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a radio reached over the network with no position of its own is placed by the phone`() = runBlocking {
+    fun `a radio reached over the network with no position of its own is placed by the phone`() = runRealTimeTest {
         radioPrefs.setDevAddr("${InterfaceId.TCP.id}192.168.1.5")
         startSettled()
 
@@ -311,7 +311,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a radio that reports its own position needs no phone location`() = runBlocking {
+    fun `a radio that reports its own position needs no phone location`() = runRealTimeTest {
         service.setConnectionState(ConnectionState.Connected)
         location.value = PhoneLocationState(permissionGranted = false, providerEnabled = true)
         startRecording()
@@ -360,7 +360,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `switching to another radio's database ends the survey without writing into it`() = runBlocking {
+    fun `switching to another radio's database ends the survey without writing into it`() = runRealTimeTest {
         startSettled()
         service.emitMeshPacket(heardNow())
         awaitReadings(1)
@@ -373,7 +373,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a location provider that fails ends the survey so it can be started again`() = runBlocking {
+    fun `a location provider that fails ends the survey so it can be started again`() = runRealTimeTest {
         locationFlow = { flow { throw IllegalStateException("location request failed") } }
         service.setConnectionState(ConnectionState.Connected)
         repository.start()
@@ -385,7 +385,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `the blocker names the missing location piece and clears on stop`() = runBlocking {
+    fun `the blocker names the missing location piece and clears on stop`() = runRealTimeTest {
         service.setConnectionState(ConnectionState.Connected)
         location.value = PhoneLocationState(permissionGranted = false, providerEnabled = true)
         startRecording()
@@ -406,7 +406,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a device with no location of its own waits for the radio's position`() = runBlocking {
+    fun `a device with no location of its own waits for the radio's position`() = runRealTimeTest {
         phoneHasLocation = false
         service.setConnectionState(ConnectionState.Connected)
         location.value = PhoneLocationState(permissionGranted = false, providerEnabled = false)
@@ -418,7 +418,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a survey with no radio connected says so`() = runBlocking {
+    fun `a survey with no radio connected says so`() = runRealTimeTest {
         fixNow()
         startRecording()
 
@@ -429,7 +429,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a survey started before location access begins logging once it is granted`() = runBlocking {
+    fun `a survey started before location access begins logging once it is granted`() = runRealTimeTest {
         var granted = false
         locationFlow = {
             if (granted) location else flowOf(PhoneLocationState(permissionGranted = false, providerEnabled = false))
@@ -445,7 +445,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a second start on a running survey keeps its session`() = runBlocking {
+    fun `a second start on a running survey keeps its session`() = runRealTimeTest {
         startSettled()
         val session = repository.activeSessionId.value
 
@@ -481,7 +481,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a start while a failed survey is closing opens a new session`() = runBlocking {
+    fun `a start while a failed survey is closing opens a new session`() = runRealTimeTest {
         val (failed, closeGate) = failSurveyHoldingCleanup()
 
         locationFlow = { location }
@@ -494,7 +494,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a stop while a failed survey is closing leaves it off`() = runBlocking {
+    fun `a stop while a failed survey is closing leaves it off`() = runRealTimeTest {
         val (_, closeGate) = failSurveyHoldingCleanup()
 
         repository.stop()
@@ -506,7 +506,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `a start right after a stop opens a new session`() = runBlocking {
+    fun `a start right after a stop opens a new session`() = runRealTimeTest {
         startSettled()
         val first = repository.activeSessionId.value
 
@@ -518,7 +518,7 @@ class SignalSurveyRepositoryImplTest {
     }
 
     @Test
-    fun `starting twice and stopping once leaves the survey off`() = runBlocking {
+    fun `starting twice and stopping once leaves the survey off`() = runRealTimeTest {
         startSettled()
         val session = repository.activeSessionId.value
         startRecording()

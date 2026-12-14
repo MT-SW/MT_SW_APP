@@ -120,7 +120,7 @@ open class MeshUtilApplication :
         SosAlarmSounds.current = AndroidSosAlarmFeedback(this)
         configureFlavorApplication(BuildConfig.APPLICATION_ID)
 
-        isSupportedDevice = bundledSqliteLoads(::loadBundledSqlite)
+        isSupportedDevice = bundledSqliteLoads(load = ::loadBundledSqlite)
         if (!isSupportedDevice) {
             disableAppEntryPoints()
             return

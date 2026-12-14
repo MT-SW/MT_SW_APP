@@ -1480,7 +1480,6 @@
     <string name="emoji_load_error">Az emoji nem tölthető be</string>
     <string name="emoji_no_results">Nem található emoji</string>
     <string name="emoji_recently_used">Nemrég használt</string>
-    <string name="encryption_error_text">A nyilvános kulcs nem egyezik a rögzített kulccsal. Eltávolíthatod a csomópontot, hogy újra kicserélje a kulcsait, de ez komolyabb biztonsági problémára utalhat. Egy másik megbízható csatornán vedd fel a kapcsolatot a felhasználóval, hogy kiderítsd, a kulcs változása gyári visszaállítás vagy más szándékos művelet miatt történt-e.</string>
     <string name="encryption_pkc_text">A közvetlen üzenetek titkosításához az új nyilvános kulcsú infrastruktúra szolgál.</string>
     <string name="environment_view_power">Tápellátás</string>
     <string name="environment_view_weather">Időjárás</string>
@@ -2244,7 +2243,7 @@
     <string name="licensed_mode_enable_confirm">Licencelt mód bekapcsolása</string>
     <string name="licensed_mode_enable_title">Bekapcsolod a licencelt (Ham) módot?</string>
     <string name="licensed_mode_enable_warning">A licencelt mód eltávolítja a csatornatitkosítási kulcsokat és letiltja az adminisztrációs csatornát, így minden forgalom nyílt szövegként megy, amelyet bárki olvashat — és ez a firmware nem tudja aláírni, így a többi csomópont nem tudja ellenőrizni, hogy tőled származik-e. Ez nem kompatibilis az alapértelmezett MT_SW-hálózattal, és te felelsz azért, hogy megfelelj a saját amatőr rádiós engedélyed előírásainak és a helyi szabályozásnak.</string>
-    <string name="licensed_mode_enable_warning_signed">A licencelt mód eltávolítja a csatornatitkosítási kulcsokat és kikapcsolja az adminisztrátori csatornát, ezért minden forgalom titkosítatlan szövegként megy, amelyet bárki elolvashat — viszont digitálisan alá van írva, így a többi csomópont ellenőrizheti, hogy tőled származik. A csomópontszámod egyszer megváltozhat, hogy illeszkedjen az identitáskulcsodhoz, ezért a kedvencek, az üzenetelőzmények, a távoli adminisztráció és más csomópontok kezdetben újnak tekinthetik. Te felelsz az amatőr rádiós engedélyed követelményeinek és a helyi szabályozásnak való megfelelésért.</string>
+    <string name="licensed_mode_enable_warning_signed">Az engedélyes mód törli a csatornák titkosítási kulcsait és letiltja az adminisztrációs csatornát, ezért minden forgalom bárki által olvasható nyílt szövegként megy ki. Az aláírási szabálytól függően a firmware csak azokat a csomagokat írja alá, amelyekbe belefér az aláírás, és a többi csomópont ellenőrizni tudja, hogy tőled származnak. A csomópontod száma egyszer megváltozhat, hogy illeszkedjen az azonosító kulcsodhoz, ezért a kedvencek, az üzenetelőzmények, a távoli kezelés és a többi csomópont eleinte újként kezelheti. A rádióamatőr engedély feltételeinek és a helyi előírásoknak a betartásáért továbbra is te felelsz.</string>
     <string name="lightning_distance">Vihar távolsága</string>
     <string name="lightning_strikes_1h">Villámlás (1 óra)</string>
     <string name="link_quality_item">Időtúllépések: %1$d · ismételt időtúllépés után lezárva: %2$d · hibák: %3$d</string>
@@ -5482,4 +5481,10 @@
     <string name="xr_terrain_zoom">Nagyítás</string>
     <string name="zoom_in">Nagyítás</string>
     <string name="zoom_out">Kicsinyítés</string>
+    <string name="key_mismatch_collision_text">Két különböző kulcs ugyanazt a csomópontszámot adja. Mielőtt bármelyikben megbíznál, hasonlítsd össze mindkét kulcsot a tulajdonossal.</string>
+    <string name="key_mismatch_help">Ettől a csomóponttól a mentettől eltérő nyilvános kulcs érkezett. A részletek oldala mindkét kulcsot mutatja: hasonlítsd össze őket a tulajdonossal.</string>
+    <string name="key_mismatch_text">Ettől a csomóponttól a mentettől eltérő nyilvános kulcs érkezett. Mielőtt bármelyikben megbíznál, hasonlítsd össze mindkét kulcsot a tulajdonossal.</string>
+    <string name="licensed_amateur_radio_signed_text">Ennek a beállításnak a bekapcsolása kikapcsolja a titkosítást, és nem kompatibilis az alapértelmezett mesh hálózattal. Az aláírási szabálytól függően a firmware csak azokat a csomagokat írja alá, amelyekbe belefér az aláírás, ezért nem minden forgalom aláírt. Az aláírt NodeInfo a hívójeledet a csomópont kulcsához köti, de nem bizonyítja, hogy van engedélyed. Az aláírás igazolja, ki küldte az üzenetet, és észleli a módosításokat. Nem teszi titkossá a forgalmat, és nem akadályozza meg az újraküldését.</string>
+    <string name="public_key_new">Új nyilvános kulcs</string>
+    <string name="public_key_on_file">Mentett nyilvános kulcs</string>
 </resources>

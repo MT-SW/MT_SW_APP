@@ -1463,7 +1463,6 @@
     <string name="emoji_no_results">Nenhum emoji encontrado</string>
     <string name="emoji_recently_used">Usados recentemente</string>
     <string name="enabled">Ativado</string>
-    <string name="encryption_error_text">A chave pública não corresponde à chave registrada. Você pode remover o nó e deixar que ele troque chaves novamente, mas isso pode indicar um problema de segurança maior. Entre em contato com o usuário por outro canal confiável para verificar se a troca de chave foi causada por uma redefinição de fábrica ou outra ação intencional.</string>
     <string name="encryption_pkc_text">Há uma chave pública registrada para este nó, então as interações com ele usam criptografia de chave pública.</string>
     <string name="env_metrics_log">Métricas ambientais</string>
     <string name="environment_view_power">Energia</string>
@@ -2136,7 +2135,7 @@
     <string name="licensed_mode_enable_confirm">Ativar modo licenciado</string>
     <string name="licensed_mode_enable_title">Ativar o modo licenciado (Ham)?</string>
     <string name="licensed_mode_enable_warning">O modo licenciado remove as chaves de criptografia dos canais e desativa o canal de administração, então todo o tráfego é enviado em texto simples que qualquer pessoa pode ler — e este firmware não pode assiná-lo, então os outros nós não podem verificar se ele veio de você. Isto não é compatível com a rede padrão Meshtastic, e você continua responsável por cumprir os requisitos da sua licença de radioamador e as regulamentações locais.</string>
-    <string name="licensed_mode_enable_warning_signed">O modo licenciado remove as chaves de criptografia dos canais e desativa o canal de administração, então todo o tráfego é enviado em texto simples que qualquer pessoa pode ler — mas ele é assinado digitalmente, permitindo que os outros nós verifiquem que veio de você. O número do seu nó pode mudar uma vez para corresponder à sua chave de identidade, então favoritos, histórico de mensagens, administração remota e outros nós podem tratá-lo como novo no início; você continua responsável por cumprir os requisitos da sua licença de radioamador e as regulamentações locais.</string>
+    <string name="licensed_mode_enable_warning_signed">O modo licenciado remove as chaves de criptografia dos canais e desativa o canal de administração, portanto todo o tráfego é enviado em texto aberto, que qualquer pessoa pode ler. Conforme a regra de assinatura, o firmware assina apenas os pacotes em que a assinatura cabe, e outros nós podem verificar que vieram de você. O número do seu nó pode mudar uma vez para corresponder à chave de identidade, então favoritos, histórico de mensagens, administração remota e outros nós podem tratá-lo como novo no início. Você continua responsável por cumprir os requisitos da sua licença de radioamador e as normas locais.</string>
     <string name="lightning_distance">Distância da tempestade</string>
     <string name="lightning_strikes_1h">Raios (1h)</string>
     <string name="link_quality_item">Tempos limite: %1$d · fechados após tempos limite repetidos: %2$d · erros: %3$d</string>
@@ -5433,4 +5432,10 @@
     <string name="map_render_failed_other">O desenho do mapa parou com o erro abaixo. Inclua-o ao relatar o problema.</string>
     <string name="map_render_failed_renderer">A janela do aplicativo usa um renderizador no qual o mapa não consegue desenhar. Se o driver não conseguiu iniciar o necessário, atualizá-lo geralmente resolve.</string>
     <string name="map_render_failed_vulkan_import">O driver Vulkan não consegue compartilhar a imagem com a janela do aplicativo. Atualizar o driver de vídeo geralmente resolve.</string>
+    <string name="key_mismatch_collision_text">Duas chaves diferentes geram este mesmo número de nó. Compare as duas chaves com o dono antes de confiar em uma delas.</string>
+    <string name="key_mismatch_help">Foi recebida deste nó uma chave pública diferente da salva. A página de detalhes mostra as duas chaves: compare-as com o dono.</string>
+    <string name="key_mismatch_text">Foi recebida deste nó uma chave pública diferente da salva. Compare as duas chaves com o dono antes de confiar em uma delas.</string>
+    <string name="licensed_amateur_radio_signed_text">Ativar esta opção desativa a criptografia e não é compatível com a rede mesh padrão. Conforme a regra de assinatura, o firmware assina apenas os pacotes em que a assinatura cabe, portanto nem todo o tráfego é assinado. Um NodeInfo assinado liga seu indicativo à chave do nó, mas não prova que você tem a licença. A assinatura prova quem enviou uma mensagem e detecta alterações. Ela não torna o tráfego privado nem impede que seja retransmitido.</string>
+    <string name="public_key_new">Nova chave pública</string>
+    <string name="public_key_on_file">Chave pública salva</string>
 </resources>

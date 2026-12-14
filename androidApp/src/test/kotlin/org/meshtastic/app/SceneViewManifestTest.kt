@@ -16,14 +16,7 @@
  */
 package org.meshtastic.app
 
-import android.app.Application
-import android.content.Context
-import android.content.pm.FeatureInfo
-import android.content.pm.PackageManager
-import androidx.test.core.app.ApplicationProvider
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
+import org.meshtastic.app.manifest.MergedManifest
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -36,30 +29,20 @@ import kotlin.test.assertTrue
  * MT_SW: the app itself requests VIBRATE (the SOS and send buttons buzz while held), so the merged manifest must keep
  * it. Upstream removes it; Android 16 then throws a SecurityException on the first buzz.
  */
-@RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, sdk = [34])
 class SceneViewManifestTest {
 
-    private val context: Context = ApplicationProvider.getApplicationContext()
+    private val manifest = MergedManifest.load()
 
     @Test
     fun `gles 3 is declared but not required`() {
-        val features =
-            context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_CONFIGURATIONS).reqFeatures
-        val gles = assertNotNull(features?.firstOrNull { it.reqGlEsVersion == GLES_3_0 }, "no GLES 3.0 uses-feature")
-        assertFalse(
-            gles.flags and FeatureInfo.FLAG_REQUIRED != 0,
-            "GLES 3.0 is required; the viewer must stay optional",
-        )
+        val gles =
+            assertNotNull(manifest.features.firstOrNull { it.glEsVersion == GLES_3_0 }, "no GLES 3.0 uses-feature")
+        assertFalse(gles.required, "GLES 3.0 is required; the viewer must stay optional")
     }
 
     @Test
     fun `vibrate is requested for the held buttons`() {
-        val permissions =
-            context.packageManager
-                .getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
-                .requestedPermissions
-        assertTrue(permissions.orEmpty().contains(android.Manifest.permission.VIBRATE))
+        assertTrue(manifest.permissions.contains("android.permission.VIBRATE"))
     }
 
     private companion object {

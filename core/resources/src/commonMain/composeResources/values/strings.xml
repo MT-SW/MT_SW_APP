@@ -1728,7 +1728,6 @@
     <string name="emoji_recently_used">Recently Used</string>
     <string name="enabled">Enabled</string>
     <string name="encryption_error">Public key mismatch</string>
-    <string name="encryption_error_text">The public key does not match the recorded key. You may remove the node and let it exchange keys again, but this may indicate a more security problem. Contact the user through another trusted channel, to determine if the key change was due to a factory reset or other intentional action.</string>
     <string name="encryption_pkc">Public Key Encryption</string>
     <string name="encryption_pkc_text">A public key is on file for this node, so interactions with it use public key encryption.</string>
     <string name="env_metrics_log">Environment Metrics</string>
@@ -2492,6 +2491,9 @@
     <string name="key_backup_restore_failed">Failed to restore keys from backup</string>
     <string name="key_backup_restored">Keys restored — saving to device</string>
     <string name="key_backup_saved">Keys backed up securely</string>
+    <string name="key_mismatch_collision_text">Two different keys both produce this node number. Compare both keys with the owner before trusting either.</string>
+    <string name="key_mismatch_help">A public key that doesn't match the one on file was received for this node. Its details page shows both keys: compare them with the owner.</string>
+    <string name="key_mismatch_text">A public key that doesn't match the one on file was received for this node. Compare both keys with the owner before trusting either.</string>
     <string name="key_verification_final_title">Key Verification Complete</string>
     <string name="key_verification_request_title">Key Verification Request</string>
     <string name="key_verification_title">Key Verification</string>
@@ -2591,11 +2593,12 @@
     <string name="license_notice">Free software under the GNU General Public License v3, with no warranty. You may redistribute it under the same license.</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Licensed amateur radio (Ham)</string>
+    <string name="licensed_amateur_radio_signed_text">Enabling this option disables encryption and is not compatible with the default mesh network. Depending on its signature policy, the firmware signs only the packets that fit a signature, so not all traffic is signed. A signed NodeInfo ties your callsign to your node key, but that is not proof you hold the license. Signing proves who sent a message and detects changes. It does not make traffic private or stop it being replayed.</string>
     <string name="licensed_amateur_radio_text">Enabling this option disables encryption and is not compatible with the default mesh network.</string>
     <string name="licensed_mode_enable_confirm">Enable licensed mode</string>
     <string name="licensed_mode_enable_title">Enable licensed (Ham) mode?</string>
     <string name="licensed_mode_enable_warning">Licensed mode removes channel encryption keys and disables the admin channel, so all traffic is sent as plaintext that anyone can read — and this firmware cannot sign it, so other nodes cannot verify it came from you. This is not compatible with the default Meshtastic network, and you remain responsible for meeting your amateur radio license requirements and local regulations.</string>
-    <string name="licensed_mode_enable_warning_signed">Licensed mode removes channel encryption keys and disables the admin channel, so all traffic is sent as plaintext that anyone can read — but it is digitally signed, letting other nodes verify it came from you. Your node number may change once to match your identity key, so favorites, message history, remote admin, and other nodes may initially treat it as new; you remain responsible for meeting your amateur radio license requirements and local regulations.</string>
+    <string name="licensed_mode_enable_warning_signed">Licensed mode removes channel encryption keys and disables the admin channel, so all traffic is sent as plaintext that anyone can read. Depending on the signature policy, the firmware signs only packets that fit a signature, and other nodes can verify those came from you. Your node number may change once to match your identity key, so favorites, message history, remote admin, and other nodes may initially treat it as new; you remain responsible for meeting your amateur radio license requirements and local regulations.</string>
     <string name="lightning_distance">Storm Distance</string>
     <string name="lightning_strikes_1h">Lightning (1h)</string>
     <string name="link_quality_item">Timeouts: %1$d · closed after repeated timeouts: %2$d · errors: %3$d</string>
@@ -4033,6 +4036,8 @@
     <string name="ptt_pin">PTT pin</string>
     <string name="public_key">Public Key</string>
     <string name="public_key_changed">Public Key Changed</string>
+    <string name="public_key_new">New Public Key</string>
+    <string name="public_key_on_file">Public Key on File</string>
     <string name="qr_code">QR code</string>
     <string name="qr_code_not_found">No QR code found in that image.</string>
     <!-- QUICK -->

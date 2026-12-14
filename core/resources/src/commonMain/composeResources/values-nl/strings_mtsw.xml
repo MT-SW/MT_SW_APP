@@ -1556,7 +1556,6 @@
     <string name="emoji_no_results">Geen emoji gevonden</string>
     <string name="emoji_recently_used">Recent gebruikt</string>
     <string name="enabled">Ingeschakeld</string>
-    <string name="encryption_error_text">De publieke sleutel komt niet overeen met de opgeslagen sleutel. U kunt de node verwijderen en laten opnieuw sleutels uitwisselen, maar dit kan wijzen op een groter beveiligingsprobleem. Neem via een ander vertrouwd kanaal contact op met de gebruiker om vast te stellen of de sleutelwijziging het gevolg was van een fabrieksreset of een andere bewuste handeling.</string>
     <string name="encryption_pkc_text">Voor deze node is een publieke sleutel opgeslagen, dus berichten naar deze node worden versleuteld met een publieke sleutel.</string>
     <string name="env_metrics_log">Omgevingsmetrieken</string>
     <string name="environment_view_power">Voeding</string>
@@ -2251,7 +2250,7 @@
     <string name="licensed_mode_enable_confirm">Licentiemodus inschakelen</string>
     <string name="licensed_mode_enable_title">Licentiemodus (Ham) inschakelen?</string>
     <string name="licensed_mode_enable_warning">De licentiemodus verwijdert de versleutelingssleutels van de kanalen en schakelt het beheerkanaal uit, zodat al het verkeer als platte tekst wordt verzonden die iedereen kan lezen. Deze firmware kan het verkeer ook niet ondertekenen, dus andere nodes kunnen niet controleren of het van u komt. Dit is niet compatibel met het standaard MT_SW-netwerk. U blijft verantwoordelijk voor het voldoen aan de eisen van uw amateurradiolicentie en de lokale regelgeving.</string>
-    <string name="licensed_mode_enable_warning_signed">De licentiemodus verwijdert de versleutelingssleutels van de kanalen en schakelt het beheerkanaal uit, zodat al het verkeer als platte tekst wordt verzonden die iedereen kan lezen. Het verkeer wordt wel digitaal ondertekend, zodat andere nodes kunnen controleren dat het van u komt. Uw nodenummer kan eenmalig veranderen om overeen te komen met uw identiteitssleutel, waardoor favorieten, berichtgeschiedenis, beheer op afstand en andere nodes het aanvankelijk als nieuw kunnen zien. U blijft verantwoordelijk voor het voldoen aan de eisen van uw amateurradiolicentie en de lokale regelgeving.</string>
+    <string name="licensed_mode_enable_warning_signed">De licentiemodus verwijdert de versleutelingssleutels van de kanalen en schakelt het beheerkanaal uit, zodat al het verkeer als leesbare tekst wordt verzonden die iedereen kan lezen. Afhankelijk van de ondertekeningsregel ondertekent de firmware alleen pakketten waarin een handtekening past, en andere nodes kunnen controleren dat die van u komen. Uw nodenummer kan eenmaal veranderen om bij uw identiteitssleutel te passen; favorieten, berichtgeschiedenis, beheer op afstand en andere nodes kunnen het daarom eerst als nieuw behandelen. U blijft zelf verantwoordelijk voor de eisen van uw zendamateurlicentie en de lokale regels.</string>
     <string name="lightning_distance">Afstand tot onweer</string>
     <string name="lightning_strikes_1h">Bliksem (1u)</string>
     <string name="link_quality_item">Time-outs: %1$d · na herhaalde time-outs gesloten: %2$d · fouten: %3$d</string>
@@ -5700,4 +5699,10 @@
     <string name="map_render_failed_other">Het tekenen van de kaart is gestopt met de onderstaande fout. Voeg die toe aan uw melding.</string>
     <string name="map_render_failed_renderer">Het app-venster gebruikt een renderer waarin de kaart niet kan tekenen. Kon het stuurprogramma de benodigde niet starten, dan helpt bijwerken meestal.</string>
     <string name="map_render_failed_vulkan_import">Het Vulkan-stuurprogramma kan zijn beeld niet delen met het app-venster. Het grafische stuurprogramma bijwerken lost dit meestal op.</string>
+    <string name="key_mismatch_collision_text">Twee verschillende sleutels leveren hetzelfde nodenummer op. Vergelijk beide sleutels met de eigenaar voordat u er een vertrouwt.</string>
+    <string name="key_mismatch_help">Voor deze node is een openbare sleutel ontvangen die niet overeenkomt met de opgeslagen sleutel. De detailpagina toont beide sleutels: vergelijk ze met de eigenaar.</string>
+    <string name="key_mismatch_text">Voor deze node is een openbare sleutel ontvangen die niet overeenkomt met de opgeslagen sleutel. Vergelijk beide sleutels met de eigenaar voordat u er een vertrouwt.</string>
+    <string name="licensed_amateur_radio_signed_text">Als u deze optie inschakelt, wordt de versleuteling uitgeschakeld en is er geen compatibiliteit met het standaard mesh-netwerk. Afhankelijk van de ondertekeningsregel ondertekent de firmware alleen pakketten waarin een handtekening past, dus niet al het verkeer is ondertekend. Een ondertekende NodeInfo koppelt uw roepnaam aan de sleutel van uw node, maar bewijst niet dat u de licentie hebt. De handtekening bewijst wie een bericht heeft verzonden en ontdekt wijzigingen. Ze maakt het verkeer niet privé en voorkomt niet dat het opnieuw wordt verzonden.</string>
+    <string name="public_key_new">Nieuwe openbare sleutel</string>
+    <string name="public_key_on_file">Opgeslagen openbare sleutel</string>
 </resources>

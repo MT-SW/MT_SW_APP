@@ -1460,7 +1460,6 @@
     <string name="emoji_load_error">No se pudo cargar el emoji</string>
     <string name="emoji_no_results">No se encontró ningún emoji</string>
     <string name="emoji_recently_used">Usados recientemente</string>
-    <string name="encryption_error_text">La clave pública no coincide con la clave registrada. Puede eliminar el nodo y dejar que vuelva a intercambiar claves, pero esto podría indicar un problema de seguridad mayor. Contacte con el usuario por otro canal de confianza para determinar si el cambio de clave se debió a un restablecimiento de fábrica u otra acción intencionada.</string>
     <string name="encryption_pkc_text">Hay una clave pública registrada para este nodo, así que las interacciones con él usan cifrado de clave pública.</string>
     <string name="environment_view_power">Energía</string>
     <string name="environment_view_weather">Meteorología</string>
@@ -2105,7 +2104,7 @@
     <string name="licensed_mode_enable_confirm">Activar modo con licencia</string>
     <string name="licensed_mode_enable_title">¿Activar el modo con licencia (Ham)?</string>
     <string name="licensed_mode_enable_warning">El modo con licencia elimina las claves de cifrado de los canales y desactiva el canal de administración, de modo que todo el tráfico se envía como texto plano que cualquiera puede leer; además, este firmware no puede firmarlo, así que otros nodos no pueden verificar que procede de usted. No es compatible con la red predeterminada de Meshtastic, y usted sigue siendo responsable de cumplir los requisitos de su licencia de radioaficionado y la normativa local.</string>
-    <string name="licensed_mode_enable_warning_signed">El modo con licencia elimina las claves de cifrado de los canales y desactiva el canal de administración, de modo que todo el tráfico se envía como texto plano que cualquiera puede leer; sin embargo, está firmado digitalmente, lo que permite a otros nodos verificar que procede de usted. El número de su nodo puede cambiar una vez para coincidir con su clave de identidad, por lo que los favoritos, el historial de mensajes, la administración remota y otros nodos pueden tratarlo al principio como nuevo; usted sigue siendo responsable de cumplir los requisitos de su licencia de radioaficionado y la normativa local.</string>
+    <string name="licensed_mode_enable_warning_signed">El modo con licencia elimina las claves de cifrado de los canales y desactiva el canal de administración, así que todo el tráfico se envía en texto claro que cualquiera puede leer. Según la política de firmas, el firmware solo firma los paquetes en los que cabe una firma, y otros nodos pueden comprobar que proceden de usted. El número de su nodo puede cambiar una vez para coincidir con su clave de identidad, por lo que favoritos, historial de mensajes, administración remota y otros nodos pueden tratarlo al principio como nuevo. Usted sigue siendo responsable de cumplir los requisitos de su licencia de radioaficionado y la normativa local.</string>
     <string name="lightning_distance">Distancia a la tormenta</string>
     <string name="lightning_strikes_1h">Rayos (1 h)</string>
     <string name="link_quality_item">Tiempos agotados: %1$d · cerrados tras repetidos tiempos agotados: %2$d · errores: %3$d</string>
@@ -5464,4 +5463,10 @@
     <string name="map_render_failed_other">El dibujo del mapa se detuvo con el error siguiente. Inclúyelo al informar del problema.</string>
     <string name="map_render_failed_renderer">La ventana de la aplicación usa un motor de dibujo en el que el mapa no puede dibujar. Si el controlador no pudo iniciar el necesario, suele bastar con actualizarlo.</string>
     <string name="map_render_failed_vulkan_import">El controlador Vulkan no puede compartir su imagen con la ventana de la aplicación. Actualizar el controlador gráfico suele solucionarlo.</string>
+    <string name="key_mismatch_collision_text">Dos claves distintas dan este mismo número de nodo. Compare ambas claves con el propietario antes de confiar en alguna.</string>
+    <string name="key_mismatch_help">Se recibió de este nodo una clave pública que no coincide con la guardada. Su página de detalles muestra las dos claves: compárelas con el propietario.</string>
+    <string name="key_mismatch_text">Se recibió de este nodo una clave pública que no coincide con la guardada. Compare ambas claves con el propietario antes de confiar en alguna.</string>
+    <string name="licensed_amateur_radio_signed_text">Al activar esta opción se desactiva el cifrado y no es compatible con la red mesh predeterminada. Según la política de firmas, el firmware solo firma los paquetes en los que cabe una firma, así que no todo el tráfico va firmado. Un NodeInfo firmado vincula su indicativo con la clave del nodo, pero no demuestra que tenga licencia. La firma prueba quién envió un mensaje y detecta cambios. No hace privado el tráfico ni impide que se retransmita.</string>
+    <string name="public_key_new">Nueva clave pública</string>
+    <string name="public_key_on_file">Clave pública guardada</string>
 </resources>

@@ -25,7 +25,6 @@ plugins {
 
 kotlin {
     android {
-        withHostTest { isIncludeAndroidResources = true }
         withDeviceTest { instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     }
 
@@ -63,14 +62,6 @@ kotlin {
         // room-testing publishes no wasmJs variant.
         getByName("nonWebTest").dependencies { implementation(libs.androidx.room.testing) }
 
-        getByName("androidHostTest") {
-            dependencies {
-                implementation(libs.androidx.sqlite.bundled)
-                runtimeOnly(libs.androidx.sqlite.bundled.jvm)
-                implementation(libs.androidx.room.testing)
-                implementation(libs.junit)
-            }
-        }
         getByName("androidDeviceTest") {
             dependencies {
                 implementation(libs.androidx.room.testing)
@@ -90,7 +81,6 @@ dependencies {
     // iPhone: Room generates the database constructor (MeshtasticDatabaseConstructor) here too.
     "kspIosArm64"(libs.androidx.room.compiler)
     "kspIosSimulatorArm64"(libs.androidx.room.compiler)
-    "kspAndroidHostTest"(libs.androidx.room.compiler)
     "kspAndroidDeviceTest"(libs.androidx.room.compiler)
 }
 
