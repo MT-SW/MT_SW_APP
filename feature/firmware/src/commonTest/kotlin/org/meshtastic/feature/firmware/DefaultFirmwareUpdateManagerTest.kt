@@ -38,6 +38,8 @@ import org.meshtastic.core.repository.FirmwareUpdateStatus
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioPrefs
+import org.meshtastic.core.testing.FakeNodeRepository
+import org.meshtastic.core.testing.FakeRadioController
 import org.meshtastic.core.testing.FakeRadioPrefs
 import org.meshtastic.core.testing.FakeUiPrefs
 import org.meshtastic.feature.firmware.esp32usb.Esp32UsbUpdateHandler
