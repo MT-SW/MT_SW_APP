@@ -100,12 +100,15 @@ actual fun rememberShareText(): (text: String, subject: String) -> Unit = { text
         )
 }
 
+@OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 @Composable
 actual fun rememberShareTextWithImage(): (text: String, subject: String, image: ImageBitmap) -> Unit =
     { text, _, image ->
         val bytes = Image.makeFromBitmap(image.asSkiaBitmap()).encodeToData(EncodedImageFormat.PNG)?.bytes
         val picture = bytes?.let { data ->
-            data.usePinned { UIImage.imageWithData(NSData.create(bytes = it.addressOf(0), length = data.size.toULong())) }
+            data.usePinned {
+                UIImage.imageWithData(NSData.create(bytes = it.addressOf(0), length = data.size.toULong()))
+            }
         }
         Logger.d { "Share: link ${if (picture != null) "with the QR picture" else "without a picture"}" }
         topViewController()
