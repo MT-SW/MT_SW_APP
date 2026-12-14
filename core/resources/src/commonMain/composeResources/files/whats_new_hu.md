@@ -37,6 +37,7 @@
 - **Olasz fordítás (minden verzió).** A hiányzó olasz szövegek, köztük a mi funkcióink, gépi fordítással készültek, és hibát tartalmazhatnak.
 - **Ukrán fordítás (minden verzió).** A hiányzó ukrán szövegek, köztük a mi funkcióink, gépi fordítással készültek, és hibát tartalmazhatnak.
 - **Magyar fordítás (minden verzió).** A hiányzó magyar szövegek, köztük a mi funkcióink, gépi fordítással készültek, és hibát tartalmazhatnak.
+- **Svéd fordítás (minden verzió).** A hiányzó svéd szövegek, köztük a saját funkcióink szövegei, gépi fordítással készültek, és hibákat tartalmazhatnak.
 - **Török fordítás (minden verzió).** A hiányzó török szövegek, köztük a mi funkcióink, gépi fordítással készültek, és hibát tartalmazhatnak.
 - **Román fordítás (minden verzió).** A hiányzó román szövegek, köztük a mi funkcióink, gépi fordítással készültek, és hibát tartalmazhatnak.
 - Az MT_SW_APP név minden nyelven (minden verzió): a fordításokban nem marad meg az eredeti alkalmazás neve.

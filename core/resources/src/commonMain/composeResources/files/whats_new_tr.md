@@ -37,6 +37,7 @@
 - **İtalyanca çeviri (tüm sürümler).** Eksik İtalyanca metinler, bizim işlevlerimiz dahil, makine çevirisiyle çevrildi ve hatalar içerebilir.
 - **Ukraynaca çeviri (tüm sürümler).** Eksik Ukraynaca metinler, bizim işlevlerimiz dahil, makine çevirisiyle çevrildi ve hatalar içerebilir.
 - **Macarca çeviri (tüm sürümler).** Kendi özelliklerimizinkiler dahil eksik Macarca metinler makine çevirisiyle çevrildi ve hata içerebilir.
+- **İsveççe çeviri (tüm sürümler).** Kendi özelliklerimiz dahil eksik İsveççe metinler makine ile çevrildi ve hata içerebilir.
 - **Türkçe çeviri (tüm sürümler).** Eksik Türkçe metinler, bizim işlevlerimiz dahil, makine çevirisiyle çevrildi ve hatalar içerebilir.
 - **Romence çeviri (tüm sürümler).** Kendi özelliklerimiz dahil eksik Romence metinler makine çevirisiyle çevrildi ve hata içerebilir.
 - Tüm dillerde MT_SW_APP adı (tüm sürümler): çevirilerde artık özgün uygulamanın adı kullanılmıyor.

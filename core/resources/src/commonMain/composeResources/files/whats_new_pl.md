@@ -37,6 +37,7 @@
 - **Włoskie tłumaczenie (wszystkie wersje).** Brakujące teksty po włosku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 - **Ukraińskie tłumaczenie (wszystkie wersje).** Brakujące teksty po ukraińsku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 - **Węgierskie tłumaczenie (wszystkie wersje).** Brakujące teksty po węgiersku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
+- **Szwedzkie tłumaczenie (wszystkie wersje).** Brakujące teksty po szwedzku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 - **Tureckie tłumaczenie (wszystkie wersje).** Brakujące teksty po turecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 - **Rumuńskie tłumaczenie (wszystkie wersje).** Brakujące teksty po rumuńsku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 - Nazwa MT_SW_APP we wszystkich językach (wszystkie wersje): w tłumaczeniach nie zostaje nazwa oryginalnej aplikacji.

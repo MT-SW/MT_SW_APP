@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">Samma statistik som i den permanenta notisen: nätstatus eller en spårad nod</string>
+    <string name="widget_mesh_status_label">MT_SW-statistik</string>
+    <string name="widget_sos_description">Tryck snabbt flera gånger i rad för att skicka larmet (numret ställs in under SOS)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">Skickad</string>
+</resources>

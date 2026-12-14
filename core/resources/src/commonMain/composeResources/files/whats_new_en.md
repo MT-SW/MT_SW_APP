@@ -37,6 +37,7 @@
 - **Italian translation (all versions).** The missing Italian texts, including those of our own features, were translated by machine and may contain mistakes.
 - **Ukrainian translation (all versions).** The missing Ukrainian texts, including those of our own features, were translated by machine and may contain mistakes.
 - **Hungarian translation (all versions).** The missing Hungarian texts, including those of our own features, were translated by machine and may contain mistakes.
+- **Swedish translation (all versions).** The missing Swedish texts, including those of our own features, were translated by machine and may contain mistakes.
 - **Turkish translation (all versions).** The missing Turkish texts, including those of our own features, were translated by machine and may contain mistakes.
 - **Romanian translation (all versions).** The missing Romanian texts, including those of our own features, were translated by machine and may contain mistakes.
 - The MT_SW_APP name in every language (all versions): the translations no longer use the name of the original app.

@@ -174,7 +174,7 @@
     <string name="config_device_tripleClickAsAdHocPing_summary">Skicka en position på den primära kanalen när användarknappen är trippelklickad.</string>
     <string name="config_device_tzdef_summary">Tidszon för datum på enhetens skärm och logg.</string>
     <string name="config_device_use_phone_tz">Använd telefonens tidszon</string>
-    <string name="config_lora_modem_preset_summary">Tillgängliga modemförinställningar, standard är Long Fast.</string>
+    <string name="config_lora_modem_preset_summary">Tillgängliga modempresetar. Standardpresetten för MT_SW_FIRMWARE är Smal snabb (Narrow Fast).</string>
     <string name="config_lora_region_summary">Regionen där du kommer att använda din radio.</string>
     <string name="config_network_udp_enabled_summary">Aktivera UDP-sändning över det lokala nätverket.</string>
     <string name="config_security_private_key">Används för att skapa en delad nyckel med en fjärrnod.</string>
@@ -262,7 +262,7 @@
     <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Avsluta</string>
     <string name="desktop_tray_show">Visa MT_SW_APP</string>
-    <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s är redo att hämtas.</string>
+    <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s är redo att laddas ner.</string>
     <string name="desktop_update_available_title">App-uppdatering tillgänglig</string>
     <string name="desktop_update_download">Hämtar uppdatering %1$s</string>
     <string name="details">Detaljer</string>
@@ -271,7 +271,7 @@
     <!-- DEVICE -->
     <string name="device">Enhet</string>
     <string name="device_configuration">Konfiguration av enhet</string>
-    <string name="device_db_cache_limit">Gräns för enhetens DB-cache</string>
+    <string name="device_db_cache_limit">Hur många enhetsdatabaser som ska sparas</string>
     <string name="device_gps">Enhetens GPS</string>
     <string name="device_links_open_in_browser">Öppna i webbläsaren</string>
     <string name="device_metrics_label_value">%1$s: %2$s</string>
@@ -327,7 +327,7 @@
     <string name="distance_filters">Filtrera på avstånd</string>
     <string name="distance_filters_description">Filtrera nodlistan och mesh-kartan baserat på närheten till din telefon.</string>
     <string name="distance_measurements">Avståndsmätning</string>
-    <string name="distance_measurements_description">Visa avståndet mellan din telefon och andra mesh noder med kända positioner.</string>
+    <string name="distance_measurements_description">Visa avståndet mellan din telefon och andra mesh-kompatibla noder med position.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Rensa sökning</string>
     <string name="doc_search_placeholder">Sök dokumentation…</string>
@@ -408,7 +408,7 @@
     <string name="firmware">Firmware</string>
     <string name="firmware_edition">Fast programvaruversion</string>
     <string name="firmware_gate_title">Uppdatering av firmware krävs</string>
-    <string name="firmware_old">Radiomodulens firmware är för gammal för att prata med denna applikation. För mer information om detta se <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">vår installationsguide för Firmware</a>.</string>
+    <string name="firmware_old">Radiofirmwaren är för gammal för att kommunicera med den här appen. Mer information om detta finns i &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;vår guide för installation av firmware&lt;/a&gt;.</string>
     <string name="firmware_recovery_banner">Uppdatering slutförd %1$s</string>
     <string name="firmware_too_old">Uppdatering av fast programvara krävs.</string>
     <string name="firmware_update_alpha">Alfa</string>
@@ -528,7 +528,7 @@
     <string name="library_count">%1$d bibliotek</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Licensierad radioamatör (ham)</string>
-    <string name="licensed_amateur_radio_text">Aktivering detta alternativ inaktiverar kryptering och är inte kompatibelt med standard mesh-nätverk.</string>
+    <string name="licensed_amateur_radio_text">Om du slår på det här alternativet stängs krypteringen av och det är inte kompatibelt med standardnätverket för MT_SW.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Direkt</string>
     <string name="live_update_distance">%1$s bort</string>
@@ -654,7 +654,7 @@
     <string name="message_status_queued">Kvittens köad</string>
     <string name="message_status_recipient_delivered">Levereras till mottagaren</string>
     <string name="message_status_unknown">Okänd</string>
-    <string name="message_translated_label">Översatt</string>
+    <string name="message_translated_label">Översatt (AI)</string>
     <string name="messages">Meddelanden</string>
     <string name="micrograms_per_cubic_meter">µg/m³</string>
     <string name="min">Min</string>
@@ -683,7 +683,7 @@
     <string name="mqtt_topic_finder_connecting">Ansluter…</string>
     <string name="mqtt_topic_finder_level_region">Region</string>
     <string name="must_set_region">Du måste ställa in en region!</string>
-    <string name="must_update">Du måste uppdatera detta program i app-butiken (eller Github). Det är för gammalt för att prata med denna radioenhet. Läs vår <a href="https://meshtastic.org/docs/software/android/installation">dokumentation</a> i detta ämne.</string>
+    <string name="must_update">Du måste uppdatera den här appen i appbutiken (eller på GitHub). Den är för gammal för att kommunicera med den här enhetens firmware. Läs våra <a href="https://meshtastic.org/docs/software/android/installation">dokument</a> om detta.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 vecka</string>
     <string name="mute_8_hours">8 timmar</string>
@@ -768,7 +768,7 @@
     <string name="notes">Anteckningar</string>
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Meshnätverk</string>
-    <string name="notification_permissions_description">MT_SW_APP använder aviseringar för att hålla dig uppdaterad om nya meddelanden och andra viktiga händelser. Du kan uppdatera dina aviseringsbehörigheter när som helst från inställningar.</string>
+    <string name="notification_permissions_description">MT_SW_APP använder aviseringar för att hålla dig uppdaterad om nya meddelanden och andra viktiga händelser. Du kan ändra dina aviseringsbehörigheter när som helst i inställningarna.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Aviseringar för kanal och direktmeddelanden.</string>
     <string name="notifications_for_low_battery_alerts">Aviseringar för låg batterinivå för den anslutna enheten.</string>
@@ -816,10 +816,10 @@
     <string name="paxcounter_config">Konfiguration av PAX-räknare</string>
     <string name="periodic_position_broadcast">Periodisk positionssändning</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">MT_SW_APP behöver "Närliggande enheter"-behörigheter aktiverade för att hitta och ansluta till enheter via Bluetooth. Du kan inaktivera när den inte används.</string>
+    <string name="permission_missing_31">MT_SW_APP behöver behörigheten "Enheter i närheten" för att hitta och ansluta till enheter via Bluetooth. Du kan stänga av den när den inte används.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Telefonens plats</string>
-    <string name="phone_location_description">MT_SW_APP använder telefonens plats för att aktivera ett antal funktioner. Du kan uppdatera dina platsbehörigheter när som helst från inställningar.</string>
+    <string name="phone_location_description">MT_SW_APP använder telefonens plats för att möjliggöra flera funktioner. Du kan ändra platsbehörigheterna när som helst i inställningarna.</string>
     <string name="pin_selected">Pinkod</string>
     <string name="play">Spela upp</string>
     <plurals name="plurals_hours">
@@ -827,8 +827,8 @@
         <item quantity="other">%1$d timmar</item>
     </plurals>
     <plurals name="plurals_minutes">
-        <item quantity="one">%1$d minut</item>
-        <item quantity="other">%1$d minuter</item>
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d sekund</item>
@@ -992,14 +992,14 @@
     <string name="security_icon_badge_warning_description">Varningsemblem</string>
     <string name="security_icon_description">Säkerhetsstatus</string>
     <string name="security_icon_help_dismiss">Stäng</string>
-    <string name="security_icon_help_green_lock">Ett grönt lås innebär att kanalen är säkert krypterad med antingen en 128 eller 256 bitars AES-nyckel.</string>
-    <string name="security_icon_help_red_open_lock">Ett gult öppet lås innebär att kanalen inte är säkert krypterad, används för exakta platsdata och använder antingen ingen nyckel alls eller en 1 byte känd nyckel.</string>
+    <string name="security_icon_help_green_lock">En gyllene hänglås betyder att kanalen är säkert krypterad med antingen en 128- eller 256-bitars AES-nyckel.</string>
+    <string name="security_icon_help_red_open_lock">En lila öppen hänglås betyder att kanalen inte är säkert krypterad, används för exakta positionsdata och antingen inte använder någon nyckel alls eller en känd 1-bytes nyckel.</string>
     <string name="security_icon_help_show_all">Visa alla betydelser</string>
     <string name="security_icon_help_show_less">Visa aktuell status</string>
     <string name="security_icon_help_title">Kanalsäkerhet</string>
     <string name="security_icon_help_title_all">Betydelser för kanalsäkerhet</string>
-    <string name="security_icon_help_warning_precise_mqtt">Ett rött öppet lås med varning innebär att kanalen inte är säkert krypterad, används för exakta platsdata som är uppkopplade till internet via MQTT och använder antingen ingen nyckel alls eller en 1 byte känd nyckel.</string>
-    <string name="security_icon_help_yellow_open_lock">Ett gult öppet lås innebär att kanalen inte är säkert krypterad, används inte för exakta platsdata, och använder antingen ingen nyckel alls eller en 1 byte känd nyckel.</string>
+    <string name="security_icon_help_warning_precise_mqtt">En lila öppen hänglås med varning betyder att kanalen inte är säkert krypterad, används för exakta positionsdata som skickas upp till internet via MQTT och antingen inte använder någon nyckel alls eller en känd 1-bytes nyckel.</string>
+    <string name="security_icon_help_yellow_open_lock">En röd öppen hänglås betyder att kanalen inte är säkert krypterad, inte används för exakta positionsdata och antingen inte använder någon nyckel alls eller en känd 1-bytes nyckel.</string>
     <string name="security_icon_insecure_no_precise">Osäker kanal. Inte exakt.</string>
     <string name="security_icon_insecure_precise_only">Osäker kanal. Exakt plats.</string>
     <string name="security_icon_secure">Säker</string>
@@ -1063,7 +1063,7 @@
     <string name="skip">Hoppa över</string>
     <string name="slot">Lucka</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Signal-to-Noise Ratio, är ett mått som används inom kommunikation för att kvantifiera nivån av en önskad signal mot nivån av bakgrundsbrus. I Meshtastic och andra trådlösa system indikerar en högre SNR en tydligare signal som kan förbättra tillförlitligheten och kvaliteten på dataöverföringen.</string>
+    <string name="snr_definition">Signal-to-Noise Ratio, är ett mått som används inom kommunikation för att kvantifiera nivån av en önskad signal mot nivån av bakgrundsbrus. I MT_SW och andra trådlösa system indikerar en högre SNR en tydligare signal som kan förbättra tillförlitligheten och kvaliteten på dataöverföringen.</string>
     <string name="soil_moisture">Fukthalt i jord</string>
     <string name="soil_temperature">Markens temperatur</string>
     <string name="speed">Hastighet</string>
@@ -1075,7 +1075,7 @@
     <string name="store_forward_config">Lagra &amp; Vidarebefordra konfiguration</string>
     <string name="success">Lyckades</string>
     <string name="supported">Stöds</string>
-    <string name="supported_by_community">Stöds av Meshtastic Community</string>
+    <string name="supported_by_community">Stöds av communityn</string>
     <string name="swipe_action_delete">Radera</string>
     <string name="swipe_action_mute">Tysta</string>
     <string name="swipe_action_unmute">Ljud på</string>
@@ -1098,8 +1098,8 @@
     <string name="telemetry_config">Telemetri konfiguration</string>
     <string name="temperature">Temp</string>
     <string name="theme">Tema</string>
-    <string name="theme_dark">Mörkt</string>
-    <string name="theme_light">Ljust</string>
+    <string name="theme_dark">Standard</string>
+    <string name="theme_light">Standard</string>
     <string name="theme_system">Systemets standard</string>
     <string name="time">Tid</string>
     <string name="timeout">Timeout</string>
@@ -1110,11 +1110,11 @@
     <string name="traceroute">Traceroute (spåra rutt)</string>
     <string name="traceroute_diff">Hopp mot %1$d Hopp tillbaka %2$d</string>
     <string name="traceroute_direct">Direkt</string>
-    <string name="traceroute_duration">Varaktighet: %1$s s</string>
+    <string name="traceroute_duration">Rutttid: %1$s s</string>
     <string name="traceroute_endpoint_missing">Kan inte visa trafikspårningskarta eftersom start- eller målnoden inte har någon positionsinformation.</string>
     <plurals name="traceroute_hops">
         <item quantity="one">1 hopp</item>
-        <item quantity="other">%d hopp</item>
+        <item quantity="other">%1$d hopp</item>
     </plurals>
     <string name="traceroute_log">Traceroute (spåra rutt)</string>
     <string name="traceroute_map_no_data">Denna trafikspårning har inte några mappbara noder ännu.</string>
