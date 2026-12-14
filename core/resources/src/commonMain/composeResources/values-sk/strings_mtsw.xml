@@ -5299,7 +5299,7 @@
     <string name="support_project_description">Aplikácia MT_SW je zadarmo a vytvára ju komunita vo voľnom čase. Ak chcete pomôcť, môžete dobrovoľne podporiť údržbu a vývoj aplikácie, MT_SW_FIRMWARE a integrácie Home Assistant. Dary idú na účet vývojára aplikácie (spontanicznemajsterkowanie), ktorý ich rozdeľuje medzi potreby celého tímu: cheaterenator (MT_SW_FIRMWARE) a kamkom21 (lokálny bot). Aplikácia zostane vždy zadarmo.</string>
     <string name="support_project_summary">Dobrovoľný príspevok vývojárovi na údržbu a rozvoj aplikácie</string>
     <string name="support_project_title">Podporte projekt</string>
-    <string name="supported_by_community">Podporuje komunita Meshtastic</string>
+    <string name="supported_by_community">Podporované komunitou</string>
     <string name="supported_by_maker">Hardvér nezávislého tvorcu</string>
     <string name="swipe_action_unmute">Zrušiť stíšenie</string>
     <string name="system_settings">Systémové nastavenia</string>

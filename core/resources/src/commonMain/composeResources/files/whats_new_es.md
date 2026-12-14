@@ -38,6 +38,7 @@
 - **Traducción al ucraniano (todas las versiones).** Los textos que faltaban en ucraniano, incluidas nuestras funciones, se han traducido automáticamente y pueden contener errores.
 - **Traducción al húngaro (todas las versiones).** Los textos que faltaban en húngaro, incluidos los de nuestras funciones, se han traducido automáticamente y pueden contener errores.
 - **Traducción al sueco (todas las versiones).** Los textos que faltaban en sueco, incluidos los de nuestras funciones, se han traducido automáticamente y pueden contener errores.
+- **Correcciones de traducción.** Se han añadido los textos que faltaban y el nombre MT_SW donde quedaba el nombre original.
 - **Traducción al turco (todas las versiones).** Los textos que faltaban en turco, incluidos los de nuestras funciones, se han traducido automáticamente y pueden contener errores.
 - **Traducción al rumano (todas las versiones).** Los textos que faltaban en rumano, incluidos los de nuestras funciones, se han traducido automáticamente y pueden contener errores.
 - El nombre MT_SW_APP en todos los idiomas (todas las versiones): las traducciones ya no usan el nombre de la aplicación original.

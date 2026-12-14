@@ -53,7 +53,7 @@
     <string name="ai_desc_05">Il modello più piccolo e veloce: per domande molto semplici e per i telefoni più deboli. Risponde in modo breve, con un polacco semplice.</string>
     <string name="ai_desc_06">Modello molto piccolo per compiti semplici e per computer meno potenti.</string>
     <string name="ai_desc_07">Piccolo modello che gestisce bene strumenti e ragionamento; il suo polacco è più debole dei modelli Google e Bielik.</string>
-    <string name="ai_desc_08">Modello di medie dimensioni che utilizza bene gli strumenti dell\'app.</string>
+    <string name="ai_desc_08">Modello di medie dimensioni che utilizza bene gli strumenti dell'app.</string>
     <string name="ai_desc_09">Modello molto grande che durante il lavoro usa solo una parte di sé (3 miliardi di parametri). Solo per computer con molta RAM.</string>
     <string name="ai_desc_10">Il Qwen più grande e più recente di questo elenco. Richiede molta memoria (circa 20 GB).</string>
     <string name="ai_desc_11">Il più piccolo modello polacco di SpeakLeash: leggero, gestisce bene il polacco nelle conversazioni semplici.</string>
@@ -2290,8 +2290,8 @@
     <string name="nav_select_both">Evidenziazione e linea</string>
     <string name="nav_select_bubble">Evidenziazione arrotondata</string>
     <string name="nav_select_line">Linea sotto il nome</string>
-    <string name="nbw_body">Finora la rete mesh ha funzionato principalmente sui preset Long Fast, Medium Fast e Short Fast. Ognuno occupa 250 kHz di banda sulla frequenza 869,525 MHz. Offrono una comunicazione veloce, ma tutti lavorano sulla stessa frequenza e il segnale viene facilmente disturbato da altri dispositivi e dai riflessi del terreno.\n\nI nuovi preset Narrow Fast e Narrow Slow occupano solo 62,5 kHz. In quella stessa banda entrano 3 canali di questo tipo, quindi più reti possono funzionare una accanto all\'altra, ognuna sul proprio canale. Il canale stretto è anche meno sensibile ai disturbi e ai riflessi del segnale.\n\nSe hai un segnale debole o problemi di portata, puoi provare il preset Narrow Fast. Se non vuoi ancora installare il nuovo firmware, usa le impostazioni Custom. Un esempio di configurazione lo trovi su https://mt-sw.pl.\n\nSe nei dintorni operano anche altre reti, ad esempio MeshCore o Reticulum, il canale stretto aiuta a evitare interferenze reciproche.\n\nSono solo informazioni. La decisione di cambiare spetta a te.</string>
-    <string name="nbw_title">Canale stretto: cos\'è e cosa offre</string>
+    <string name="nbw_body">Finora la rete mesh ha funzionato principalmente sui preset Long Fast, Medium Fast e Short Fast. Ognuno occupa 250 kHz di banda sulla frequenza 869,525 MHz. Offrono una comunicazione veloce, ma tutti lavorano sulla stessa frequenza e il segnale viene facilmente disturbato da altri dispositivi e dai riflessi del terreno.\n\nI nuovi preset Narrow Fast e Narrow Slow occupano solo 62,5 kHz. In quella stessa banda entrano 3 canali di questo tipo, quindi più reti possono funzionare una accanto all'altra, ognuna sul proprio canale. Il canale stretto è anche meno sensibile ai disturbi e ai riflessi del segnale.\n\nSe hai un segnale debole o problemi di portata, puoi provare il preset Narrow Fast. Se non vuoi ancora installare il nuovo firmware, usa le impostazioni Custom. Un esempio di configurazione lo trovi su https://mt-sw.pl.\n\nSe nei dintorni operano anche altre reti, ad esempio MeshCore o Reticulum, il canale stretto aiuta a evitare interferenze reciproche.\n\nSono solo informazioni. La decisione di cambiare spetta a te.</string>
+    <string name="nbw_title">Canale stretto: cos'è e cosa offre</string>
     <string name="nearby_devices_permission">Autorizzazione dispositivi nelle vicinanze</string>
     <string name="need_hardware">Ti serve hardware?</string>
     <string name="need_hardware_description">MT_SW funziona con dispositivi LoRa che eseguono firmware mesh (quello originale o MT_SW_FIRMWARE). La documentazione e il sito del progetto spiegano come scegliere l'hardware e configurarlo.</string>
@@ -2479,7 +2479,7 @@
     <string name="nx_legend_10">Peso</string>
     <string name="nx_legend_11">Terreno (temperatura)</string>
     <string name="nx_legend_12">Terreno (umidità)</string>
-    <string name="nx_legend_13">Qualità dell\'aria</string>
+    <string name="nx_legend_13">Qualità dell'aria</string>
     <string name="nx_legend_14">Contatore persone (BLE / Wi-Fi)</string>
     <string name="nx_legend_15">Tensione</string>
     <string name="nx_legend_16">Corrente / canali di alimentazione</string>
@@ -2497,7 +2497,7 @@
     <string name="nx_legend_28">Memoria libera</string>
     <string name="nx_legend_29">Memoria flash / PSRAM in uso</string>
     <string name="nx_set_all">Tutto insieme</string>
-    <string name="nx_set_desc">Dati dall\'ultimo pacchetto del nodo. Le metriche ambientali mostrano tensione, corrente e meteo.</string>
+    <string name="nx_set_desc">Dati dall'ultimo pacchetto del nodo. Le metriche ambientali mostrano tensione, corrente e meteo.</string>
     <string name="nx_set_display">Modalità visualizzazione</string>
     <string name="nx_set_ether">Etere (occupazione canale, tempo di trasmissione, rumore — nella riga dei salti)</string>
     <string name="nx_set_hardware">Hardware (processore, memoria, Wi-Fi)</string>
@@ -4582,7 +4582,7 @@
     <string name="wifi_pick_again">Cerca di nuovo</string>
     <string name="wifi_pick_confirm_hint">Dopo la conferma, il dispositivo riceverà rete e password, si collegherà ad essa e si riavvierà.</string>
     <string name="wifi_pick_current">Rete attuale</string>
-    <string name="wifi_pick_from_list">Scegli una rete Wi-Fi dall\'elenco</string>
+    <string name="wifi_pick_from_list">Scegli una rete Wi-Fi dall'elenco</string>
     <string name="wifi_pick_none">Nessuna rete trovata. Verifica che Wi-Fi e localizzazione siano attivi.</string>
     <string name="wifi_pick_searching">Ricerca delle reti…</string>
     <string name="wifi_pick_secured">Richiede password</string>

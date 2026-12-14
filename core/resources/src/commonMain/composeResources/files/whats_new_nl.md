@@ -38,6 +38,7 @@
 - **Oekraïense vertaling (alle versies).** De ontbrekende Oekraïense teksten, ook die van onze eigen functies, zijn door een machine vertaald en kunnen fouten bevatten.
 - **Hongaarse vertaling (alle versies).** De ontbrekende Hongaarse teksten, ook die van onze eigen functies, zijn machinaal vertaald en kunnen fouten bevatten.
 - **Zweedse vertaling (alle versies).** De ontbrekende Zweedse teksten, ook die van onze eigen functies, zijn machinaal vertaald en kunnen fouten bevatten.
+- **Vertaalcorrecties.** Ontbrekende teksten aangevuld en de naam MT_SW waar de oorspronkelijke naam was blijven staan.
 - **Turkse vertaling (alle versies).** De ontbrekende Turkse teksten, ook die van onze eigen functies, zijn machinaal vertaald en kunnen fouten bevatten.
 - **Roemeense vertaling (alle versies).** De ontbrekende Roemeense teksten, ook die van onze eigen functies, zijn machinaal vertaald en kunnen fouten bevatten.
 - De naam MT_SW_APP in alle talen (alle versies): de vertalingen gebruiken de naam van de oorspronkelijke app niet meer.

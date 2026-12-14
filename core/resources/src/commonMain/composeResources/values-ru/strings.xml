@@ -2234,7 +2234,7 @@
     <string name="slot">Слот</string>
     <string name="slot_auto">Авто</string>
     <string name="snr">Сигнал/шум</string>
-    <string name="snr_definition">Соотношение сигнал/шум, мера, используемая в коммуникациях для количественной оценки уровня желаемого сигнала по отношению к уровню фонового шума. В Meshtastic и других беспроводных системах более высокий SNR указывает на более четкий сигнал, который может повысить надежность и качество передачи данных.</string>
+    <string name="snr_definition">Соотношение сигнал/шум, мера, используемая в коммуникациях для количественной оценки уровня желаемого сигнала по отношению к уровню фонового шума. В MT_SW и других беспроводных системах более высокий SNR указывает на более четкий сигнал, который может повысить надежность и качество передачи данных.</string>
     <string name="soil_moisture">Влажн почвы</string>
     <string name="soil_ph">pH почвы</string>
     <string name="soil_temperature">Темп почвы</string>
@@ -2251,7 +2251,7 @@
     <string name="store_forward_config">Настройка Store &amp; Forward</string>
     <string name="success">Успешно</string>
     <string name="supported">Поддерживается</string>
-    <string name="supported_by_community">Поддерживается Meshtastic Community</string>
+    <string name="supported_by_community">Поддерживается сообществом</string>
     <string name="supported_by_maker">Оборудование независимых производителей</string>
     <string name="swipe_action_delete">Удалить</string>
     <string name="swipe_action_mute">Заглушить</string>

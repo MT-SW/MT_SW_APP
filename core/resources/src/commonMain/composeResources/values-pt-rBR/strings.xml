@@ -603,11 +603,11 @@
     <string name="skip">Pular</string>
     <string name="slot">Slot</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Relação sinal-para-ruído, uma medida utilizada nas comunicações para quantificar o nível de um sinal desejado para o nível de ruído de fundo. Na Meshtastic e outros sistemas sem fios, uma SNR maior indica um sinal mais claro que pode melhorar a confiabilidade e a qualidade da transmissão de dados.</string>
+    <string name="snr_definition">Relação sinal-para-ruído, uma medida utilizada nas comunicações para quantificar o nível de um sinal desejado para o nível de ruído de fundo. No MT_SW e outros sistemas sem fios, uma SNR maior indica um sinal mais claro que pode melhorar a confiabilidade e a qualidade da transmissão de dados.</string>
     <string name="speed">Velocidade</string>
     <string name="stay_connected_anywhere">Fique Conectado em Qualquer Lugar</string>
     <string name="supported">Suportado</string>
-    <string name="supported_by_community">Apoiado pela Comunidade Meshtastic</string>
+    <string name="supported_by_community">Apoiado pela comunidade</string>
     <string name="swipe_action_delete">Excluir</string>
     <string name="swipe_action_mute">Silenciar</string>
     <string name="swipe_action_unmute">Desmutar</string>

@@ -1290,7 +1290,7 @@
     <string name="skip">Überspringen</string>
     <string name="slot">Position</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Signal-Rausch-Verhältnis, ein in der Kommunikation verwendetes Maß, um den Pegel eines gewünschten Signals im Verhältnis zum Pegel des Hintergrundrauschens zu quantifizieren. Bei Meshtastic und anderen drahtlosen Systemen weist ein höheres SNR auf ein klareres Signal hin, das die Zuverlässigkeit und Qualität der Datenübertragung verbessern kann.</string>
+    <string name="snr_definition">Signal-Rausch-Verhältnis, ein in der Kommunikation verwendetes Maß, um den Pegel eines gewünschten Signals im Verhältnis zum Pegel des Hintergrundrauschens zu quantifizieren. Bei MT_SW und anderen drahtlosen Systemen weist ein höheres SNR auf ein klareres Signal hin, das die Zuverlässigkeit und Qualität der Datenübertragung verbessern kann.</string>
     <string name="soil_moisture">Bodenfeuchte</string>
     <string name="soil_temperature">Bodentemperatur</string>
     <string name="speed">Geschwindigkeit</string>
@@ -1303,7 +1303,7 @@
     <string name="store_forward_config">Speichern &amp; Weiterleiten Einstellungen</string>
     <string name="success">Erfolgreich</string>
     <string name="supported">Unterstützt</string>
-    <string name="supported_by_community">Unterstützt von der Meshtastic Gemeinschaft</string>
+    <string name="supported_by_community">Von der Community unterstützt</string>
     <string name="swipe_action_delete">Löschen</string>
     <string name="swipe_action_mute">Stummschalten</string>
     <string name="swipe_action_unmute">Stummschaltung aufheben</string>

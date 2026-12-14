@@ -473,7 +473,7 @@
     <string name="skip">Atla</string>
     <string name="slot">Yuva</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Sinyal-Gürültü Oranı, iletişimde istenen bir sinyalin seviyesini arka plan gürültüsü seviyesine mukayese ölçmek için kullanılan bir ölçüdür. Meshtastic ve diğer kablosuz sistemlerde, daha yüksek bir SNR, veri iletiminin güvenilirliğini ve kalitesini artırabilecek daha net bir sinyale işaret eder.</string>
+    <string name="snr_definition">Sinyal-Gürültü Oranı, iletişimde istenen bir sinyalin seviyesini arka plan gürültüsü seviyesine mukayese ölçmek için kullanılan bir ölçüdür. MT_SW ve diğer kablosuz sistemlerde, daha yüksek bir SNR, veri iletiminin güvenilirliğini ve kalitesini artırabilecek daha net bir sinyale işaret eder.</string>
     <string name="supported">Desteklenen</string>
     <string name="swipe_action_delete">Sil</string>
     <string name="swipe_action_mute">Sessiz</string>
@@ -498,7 +498,7 @@
     <string name="traceroute_direct">Doğrudan</string>
     <plurals name="traceroute_hops">
         <item quantity="one">1 atlama</item>
-        <item quantity="other">%d atlama</item>
+        <item quantity="other">%1$d atlama</item>
     </plurals>
     <string name="traceroute_log">Yol izle</string>
     <!-- TRAFFIC -->

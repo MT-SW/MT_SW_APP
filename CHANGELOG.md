@@ -54,6 +54,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Ukraińskie tłumaczenie (wszystkie wersje).** Brakujące teksty po ukraińsku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Węgierskie tłumaczenie (wszystkie wersje).** Brakujące teksty po węgiersku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Szwedzkie tłumaczenie (wszystkie wersje).** Brakujące teksty po szwedzku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
+* **Poprawki tłumaczeń (wszystkie wersje).** Uzupełnione brakujące teksty i nazwa MT_SW tam, gdzie została nazwa oryginału.
 * **Tureckie tłumaczenie (wszystkie wersje).** Brakujące teksty po turecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Rumuńskie tłumaczenie (wszystkie wersje).** Brakujące teksty po rumuńsku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * Nazwa MT_SW_APP we wszystkich językach (wszystkie wersje): w tłumaczeniach nie zostaje nazwa oryginalnej aplikacji.
@@ -299,6 +300,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * **Ukraińskie tłumaczenie (wszystkie wersje).** Brakujące teksty po ukraińsku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Węgierskie tłumaczenie (wszystkie wersje).** Brakujące teksty po węgiersku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Szwedzkie tłumaczenie (wszystkie wersje).** Brakujące teksty po szwedzku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
+* **Poprawki tłumaczeń (wszystkie wersje).** Uzupełnione brakujące teksty i nazwa MT_SW tam, gdzie została nazwa oryginału.
 * **Tureckie tłumaczenie (wszystkie wersje).** Brakujące teksty po turecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Rumuńskie tłumaczenie (wszystkie wersje).** Brakujące teksty po rumuńsku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * Nazwa MT_SW_APP we wszystkich językach (wszystkie wersje): w tłumaczeniach nie zostaje nazwa oryginalnej aplikacji.
@@ -1196,6 +1198,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Ukrainian translation (all versions).** The missing Ukrainian texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Hungarian translation (all versions).** The missing Hungarian texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Swedish translation (all versions).** The missing Swedish texts, including those of our own features, were translated by machine and may contain mistakes.
+* **Translation fixes (all versions).** Missing texts filled in, and the MT_SW name where the original name was left.
 * **Turkish translation (all versions).** The missing Turkish texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Romanian translation (all versions).** The missing Romanian texts, including those of our own features, were translated by machine and may contain mistakes.
 * The MT_SW_APP name in every language (all versions): the translations no longer use the name of the original app.
@@ -1441,6 +1444,7 @@ Every new change goes under the heading of the current version.
 * **Ukrainian translation (all versions).** The missing Ukrainian texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Hungarian translation (all versions).** The missing Hungarian texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Swedish translation (all versions).** The missing Swedish texts, including those of our own features, were translated by machine and may contain mistakes.
+* **Translation fixes (all versions).** Missing texts filled in, and the MT_SW name where the original name was left.
 * **Turkish translation (all versions).** The missing Turkish texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Romanian translation (all versions).** The missing Romanian texts, including those of our own features, were translated by machine and may contain mistakes.
 * The MT_SW_APP name in every language (all versions): the translations no longer use the name of the original app.

@@ -38,6 +38,7 @@
 - **Ukrainsk översättning (alla versioner).** Saknade texter på ukrainska, även våra funktioner, har översatts maskinellt och kan innehålla fel.
 - **Ungersk översättning (alla versioner).** Saknade texter på ungerska, även våra funktioner, har översatts maskinellt och kan innehålla fel.
 - **Svensk översättning (alla versioner).** De svenska texter som saknades, även för våra egna funktioner, har maskinöversatts och kan innehålla fel.
+- **Rättningar av översättningar.** Texter som saknades har lagts till, och namnet MT_SW där det ursprungliga namnet fanns kvar.
 - **Turkisk översättning (alla versioner).** Saknade texter på turkiska, även våra funktioner, har översatts maskinellt och kan innehålla fel.
 - **Rumänsk översättning (alla versioner).** Saknade texter på rumänska, även våra funktioner, har översatts maskinellt och kan innehålla fel.
 - Namnet MT_SW_APP på alla språk (alla versioner): i översättningarna finns inte längre originalappens namn kvar.

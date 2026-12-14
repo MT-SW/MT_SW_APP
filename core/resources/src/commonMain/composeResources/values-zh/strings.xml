@@ -1407,7 +1407,7 @@
     <string name="skip">跳过</string>
     <string name="slot">槽位</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">信噪比（Signal-to-Noise Ratio, SNR）是一种用于通信领域的测量指标，用于量化目标信号与背景噪声的比例。在 Meshtastic 及其他无线系统中，较高的信噪比表示信号更加清晰，从而能够提升数据传输的可靠性和质量。</string>
+    <string name="snr_definition">信噪比（Signal-to-Noise Ratio, SNR）是一种用于通信领域的测量指标，用于量化目标信号与背景噪声的比例。在 MT_SW 及其他无线系统中，较高的信噪比表示信号更加清晰，从而能够提升数据传输的可靠性和质量。</string>
     <string name="soil_moisture">土壤湿度</string>
     <string name="soil_temperature">土壤温度</string>
     <string name="speed">速度</string>
@@ -1420,7 +1420,7 @@
     <string name="store_forward_config">存储 &amp; 转发配置</string>
     <string name="success">成功</string>
     <string name="supported">已支持</string>
-    <string name="supported_by_community">由 Meshtastic 社区支持</string>
+    <string name="supported_by_community">由社区支持</string>
     <string name="swipe_action_delete">删除</string>
     <string name="swipe_action_mute">静音</string>
     <string name="swipe_action_unmute">取消静音</string>

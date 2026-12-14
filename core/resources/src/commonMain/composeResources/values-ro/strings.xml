@@ -433,7 +433,7 @@
     <!-- LOCAL -->
     <string name="local_mbtiles_file">Fișier local MBTiles</string>
     <string name="local_stats_bad">Greșit %1$d</string>
-    <string name="local_stats_battery">Baterie: %1$d%%</string>
+    <string name="local_stats_battery">Baterie: %1$d%</string>
     <string name="local_stats_diagnostics_prefix">Diagnosticuri: %1$s</string>
     <string name="local_stats_dropped">A pierdut %1$d</string>
     <string name="local_stats_heap">RAM</string>
@@ -861,7 +861,7 @@
     <string name="skip">Treci peste</string>
     <string name="slot">Slot</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Raportul semnal-zgomot (Signal-to-Noise Ratio), o măsură utilizată în comunicații pentru a cuantifica nivelul unui semnal dorit în raport cu nivelul zgomotului de fond. În Meshtastic și în alte sisteme wireless, un SNR mai mare indică un semnal mai clar, care poate îmbunătăți fiabilitatea și calitatea transmiterii datelor.</string>
+    <string name="snr_definition">Raportul semnal-zgomot (Signal-to-Noise Ratio), o măsură utilizată în comunicații pentru a cuantifica nivelul unui semnal dorit în raport cu nivelul zgomotului de fond. În MT_SW și în alte sisteme wireless, un SNR mai mare indică un semnal mai clar, care poate îmbunătăți fiabilitatea și calitatea transmiterii datelor.</string>
     <string name="soil_moisture">Umid sol</string>
     <string name="soil_temperature">Temp sol</string>
     <string name="speed">Viteza</string>
@@ -869,7 +869,7 @@
     <string name="status_message">Mesaj de stare:</string>
     <string name="stay_connected_anywhere">Rămâneţi conectat oriunde</string>
     <string name="supported">Suportate</string>
-    <string name="supported_by_community">Sprijinită de comunitatea Meshtastic</string>
+    <string name="supported_by_community">Sprijinită de comunitate</string>
     <string name="swipe_action_delete">Șterge</string>
     <string name="swipe_action_unmute">Activare sunet</string>
     <string name="system_settings">Setări ale sistemului</string>

@@ -1625,7 +1625,7 @@
     <string name="site_planner_use_node_location">Použít aktuální polohu uzlu</string>
     <string name="skip">Přeskočit</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Poměr signálu k šumu (SNR) je veličina používaná k vyjádření poměru mezi úrovní požadovaného signálu a úrovní šumu na pozadí. V Meshtastic a dalších bezdrátových systémech vyšší hodnota SNR značí čistší signál, což může zvýšit spolehlivost a kvalitu přenosu dat.</string>
+    <string name="snr_definition">Poměr signálu k šumu (SNR) je veličina používaná k vyjádření poměru mezi úrovní požadovaného signálu a úrovní šumu na pozadí. V MT_SW a dalších bezdrátových systémech vyšší hodnota SNR značí čistší signál, což může zvýšit spolehlivost a kvalitu přenosu dat.</string>
     <string name="soil_moisture">Vlhkost půdy</string>
     <string name="soil_temperature">Teplota půdy</string>
     <string name="speed">Rychlost</string>
@@ -1638,7 +1638,7 @@
     <string name="store_forward">Ukládání a předávání</string>
     <string name="store_forward_config">Nastavení ukládání a předávání</string>
     <string name="supported">Podporované</string>
-    <string name="supported_by_community">Podporováno komunitou Meshtastic</string>
+    <string name="supported_by_community">Podporováno komunitou</string>
     <string name="supported_by_maker">Hardware nezávislého výrobce</string>
     <string name="swipe_action_delete">Smazat</string>
     <string name="swipe_action_mute">Ztlumit</string>

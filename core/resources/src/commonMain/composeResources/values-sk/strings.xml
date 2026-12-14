@@ -423,7 +423,7 @@
     <string name="signal_quality">Kvalita signálu</string>
     <!-- SITE -->
     <string name="snr">SNR</string>
-    <string name="snr_definition">Pomer signálu od šumu (SNR), miera používaná v komunikácii na kvantifikáciu úrovne požadovaného signálu k úrovni hluku pozadia. V Meshtastic a iných bezdrôtových systémoch znamená vyšší SNR jasnejší signál, ktorý môže zvýšiť spoľahlivosť a kvalitu prenosu údajov.</string>
+    <string name="snr_definition">Pomer signálu od šumu (SNR), miera používaná v komunikácii na kvantifikáciu úrovne požadovaného signálu k úrovni hluku pozadia. V MT_SW a iných bezdrôtových systémoch znamená vyšší SNR jasnejší signál, ktorý môže zvýšiť spoľahlivosť a kvalitu prenosu údajov.</string>
     <string name="speed">Rýchlosť</string>
     <string name="supported">Podporované</string>
     <string name="swipe_action_delete">Vymazať</string>

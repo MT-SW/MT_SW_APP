@@ -1353,7 +1353,7 @@
     <string name="skip">スキップ</string>
     <string name="slot">スロット</string>
     <string name="snr">SN比</string>
-    <string name="snr_definition">信号対ノイズ比（SN比）は、通信において、目的の信号のレベルを背景ノイズのレベルに対して定量化するために使用される尺度です。Meshtasticや他の無線システムでは、SN比が高いほど信号が鮮明であることを示し、データ伝送の信頼性と品質を向上させることができます。</string>
+    <string name="snr_definition">信号対ノイズ比（SN比）は、通信において、目的の信号のレベルを背景ノイズのレベルに対して定量化するために使用される尺度です。MT_SWや他の無線システムでは、SN比が高いほど信号が鮮明であることを示し、データ伝送の信頼性と品質を向上させることができます。</string>
     <string name="soil_moisture">土壌水分</string>
     <string name="soil_temperature">土壌温度</string>
     <string name="speed">速度</string>
@@ -1366,7 +1366,7 @@
     <string name="store_forward_config">ストアアンドフォワード設定</string>
     <string name="success">成功</string>
     <string name="supported">対応済み</string>
-    <string name="supported_by_community">Meshtastic コミュニティによるサポート</string>
+    <string name="supported_by_community">コミュニティによるサポート</string>
     <string name="swipe_action_delete">削除</string>
     <string name="swipe_action_mute">ミュート</string>
     <string name="swipe_action_unmute">ミュート解除</string>

@@ -1193,7 +1193,7 @@
     <string name="skip">Ignorer</string>
     <string name="slot">Emplacement</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Signal-to-Noise Ratio, une mesure utilisée dans les communications pour quantifier le niveau du signal par rapport au niveau du bruit de fond. Dans les systèmes Meshtastic et autres systèmes sans fil, un SNR plus élevé indique un signal plus clair qui peut améliorer la fiabilité et la qualité de la transmission de données.</string>
+    <string name="snr_definition">Signal-to-Noise Ratio, une mesure utilisée dans les communications pour quantifier le niveau du signal par rapport au niveau du bruit de fond. Dans MT_SW et les autres systèmes sans fil, un SNR plus élevé indique un signal plus clair qui peut améliorer la fiabilité et la qualité de la transmission de données.</string>
     <string name="soil_moisture">Hum sol</string>
     <string name="soil_temperature">Temp sol</string>
     <string name="speed">Vitesse</string>
@@ -1203,7 +1203,7 @@
     <string name="store_forward">Stocker &amp; Transférer</string>
     <string name="store_forward_config">Stocker &amp; Transférer la configuration</string>
     <string name="supported">Pris en charge</string>
-    <string name="supported_by_community">Soutenu par la communauté Meshtastic</string>
+    <string name="supported_by_community">Soutenu par la communauté</string>
     <string name="swipe_action_delete">Effacer</string>
     <string name="swipe_action_mute">Mode Muet</string>
     <string name="swipe_action_unmute">Désactiver Muet</string>
