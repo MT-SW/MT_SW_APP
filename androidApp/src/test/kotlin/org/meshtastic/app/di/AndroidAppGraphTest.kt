@@ -18,6 +18,7 @@ package org.meshtastic.app.di
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import androidx.work.testing.WorkManagerTestInitHelper
 import dev.zacsweers.metro.createGraphFactory
 import org.junit.runner.RunWith
 import org.meshtastic.app.map.MapViewModel
@@ -59,6 +60,8 @@ class AndroidAppGraphTest {
         val app = ApplicationProvider.getApplicationContext<Application>()
         // MeshUtilApplication.onCreate sets this before building the graph; some providers read it at construction.
         ContextServices.app = app
+        // The app configures WorkManager on its Application, which this test replaces with a plain one.
+        WorkManagerTestInitHelper.initializeTestWorkManager(app)
         createGraphFactory<AndroidAppGraph.Factory>().create(app)
     }
 
