@@ -26,7 +26,7 @@ import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.repository.SenderMutePrefs
 import org.meshtastic.core.repository.TranslatorModelManager
 import org.meshtastic.core.repository.TranslatorModelState
-import org.meshtastic.core.testing.FakeUiPrefs
+import org.meshtastic.core.testing.prefs.FakeUiPrefs
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.translation.DictationService
 import org.meshtastic.feature.messaging.translation.MessageTranslationService

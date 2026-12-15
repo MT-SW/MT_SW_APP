@@ -58,10 +58,10 @@ import org.meshtastic.core.repository.TracerouteResponseProvider
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getString
 import org.meshtastic.core.resources.traceroute_showing_nodes
-import org.meshtastic.core.testing.FakeMeshLogRepository
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeTracerouteSnapshotRepository
-import org.meshtastic.core.testing.FakeUiPrefs
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.node.FakeTracerouteSnapshotRepository
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.prefs.FakeUiPrefs
 import org.meshtastic.core.ui.component.MeshtasticNavDisplay
 import org.meshtastic.core.ui.util.AlertManager
 import org.meshtastic.core.ui.util.LocalTracerouteMapProvider

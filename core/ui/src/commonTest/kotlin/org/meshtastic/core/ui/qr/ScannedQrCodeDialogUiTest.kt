@@ -35,11 +35,17 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.test.runTest
 import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.model.Channel
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeRadioController
+import org.meshtastic.core.model.util.withOnWirePrecision
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeRadioController
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.util.importChannelSet
 import org.meshtastic.proto.ChannelSet
@@ -47,11 +53,6 @@ import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.Config.LoRaConfig
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.ModuleSettings
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
-import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalTestApi::class)
 class ScannedQrCodeDialogUiTest {

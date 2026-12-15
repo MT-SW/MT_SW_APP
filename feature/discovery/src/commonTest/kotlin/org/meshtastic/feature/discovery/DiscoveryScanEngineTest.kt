@@ -46,10 +46,10 @@ import org.meshtastic.core.repository.DiscoveryPacketCollector
 import org.meshtastic.core.repository.DiscoveryPacketCollectorRegistry
 import org.meshtastic.core.repository.LocalNodeUnavailableException
 import org.meshtastic.core.repository.RadioRequestRejectedException
-import org.meshtastic.core.testing.FakeMeshPrefs
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeServiceRepository
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.prefs.FakeMeshPrefs
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import org.meshtastic.feature.discovery.ai.DiscoverySummaryAiProvider
 import org.meshtastic.proto.Channel
 import org.meshtastic.proto.ChannelSet
@@ -459,8 +459,7 @@ class DiscoveryScanEngineTest {
      * ([DiscoveryDao.insertDwellIfSessionExists]) rather than a check followed by an insert.
      *
      * Real-database coverage of the transaction itself lives in `SwitchingDiscoveryDaoTest`, which can switch two Room
-     * instances deterministically; this module's tests share an in-memory fake and its Robolectric source set has no
-     * bundled-SQLite native library.
+     * instances deterministically; this module's tests share an in-memory fake.
      */
     @Test
     fun dwellPersistenceIsSkippedWhenTheSessionLeavesTheActiveDatabase() = runTest {

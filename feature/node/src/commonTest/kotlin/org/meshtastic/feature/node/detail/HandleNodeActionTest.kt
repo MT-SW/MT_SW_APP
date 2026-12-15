@@ -37,8 +37,8 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.LocationService
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.QueryController
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeRadioController
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeRadioController
 import org.meshtastic.core.ui.util.SnackbarManager
 import org.meshtastic.feature.node.component.NodeMenuAction
 import org.meshtastic.feature.node.domain.usecase.GetNodeDetailsUseCase

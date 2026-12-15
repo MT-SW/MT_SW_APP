@@ -22,7 +22,7 @@ plugins {
 }
 
 kotlin {
-    android { withHostTest { isIncludeAndroidResources = true } }
+    android { withHostTest {} }
 
     sourceSets {
         commonMain.dependencies {
@@ -59,7 +59,6 @@ kotlin {
             dependencies {
                 implementation(projects.core.prefs)
                 implementation(libs.androidx.datastore.preferences)
-                implementation(libs.androidx.work.testing)
             }
         }
 

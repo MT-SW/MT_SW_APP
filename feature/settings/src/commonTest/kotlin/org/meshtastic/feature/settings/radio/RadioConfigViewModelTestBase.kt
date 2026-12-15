@@ -65,11 +65,11 @@ import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.timeout
-import org.meshtastic.core.testing.FakeLockdownCoordinator
-import org.meshtastic.core.testing.FakeMeshBeaconPrefs
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeServiceRepository
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.prefs.FakeMeshBeaconPrefs
+import org.meshtastic.core.testing.radio.FakeLockdownCoordinator
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import org.meshtastic.core.ui.util.SnackbarManager
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.proto.ChannelSettings

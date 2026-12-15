@@ -17,8 +17,6 @@
 package org.meshtastic.core.data.manager
 
 import dev.mokkery.MockMode
-import dev.mokkery.answering.returns
-import dev.mokkery.every
 import dev.mokkery.mock
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -53,7 +51,6 @@ import org.meshtastic.core.model.util.MeshDataMapper
 import org.meshtastic.core.repository.ActiveConversationTracker
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.GpioReplies
-import org.meshtastic.core.repository.MeshBeaconPrefs
 import org.meshtastic.core.repository.MeshBeaconRepository
 import org.meshtastic.core.repository.MeshDataHandler
 import org.meshtastic.core.repository.MeshNotificationManager
@@ -61,12 +58,23 @@ import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.RadioSessionContext
-import org.meshtastic.core.testing.FakeMeshLogPrefs
-import org.meshtastic.core.testing.FakeMeshNotificationManager
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeNotificationPrefs
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeRadioInterfaceService
+import org.meshtastic.core.testing.message.FakeMessageFilter
+import org.meshtastic.core.testing.mqtt.FakeMqttManager
+import org.meshtastic.core.testing.node.FakeNeighborInfoHandler
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.node.FakeTracerouteHandler
+import org.meshtastic.core.testing.packet.FakeRemoteShellHandler
+import org.meshtastic.core.testing.packet.FakeStoreForwardPacketHandler
+import org.meshtastic.core.testing.packet.FakeTelemetryPacketHandler
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
+import org.meshtastic.core.testing.platform.FakePlatformAnalytics
+import org.meshtastic.core.testing.prefs.FakeMeshBeaconPrefs
+import org.meshtastic.core.testing.prefs.FakeMeshLogPrefs
+import org.meshtastic.core.testing.prefs.FakeNotificationPrefs
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
+import org.meshtastic.core.testing.radio.FakeServiceRepository
+import org.meshtastic.proto.Channel as ProtoChannel
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.Data
@@ -94,7 +102,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import org.meshtastic.proto.Channel as ProtoChannel
 
 /** Local consumer proof using the real session projection, repositories, and Room. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -268,14 +275,14 @@ class SdkRoomReplayTest {
                     nodeManager = nodeManager,
                     nodeRepository = FakeNodeRepository(),
                     radioConfigRepository = config,
-                    analytics = mock(MockMode.autofill),
+                    analytics = FakePlatformAnalytics(),
                     notificationPrefs = FakeNotificationPrefs(),
                     radioInterfaceService = radio,
                 )
             val eventHandler =
                 RadioSessionEventHandler(
-                    serviceStateWriter = mock(MockMode.autofill),
-                    mqttManager = mock(MockMode.autofill),
+                    serviceStateWriter = FakeServiceRepository(),
+                    mqttManager = FakeMqttManager(),
                     nodeManager = nodeManager,
                     serviceNotifications = notificationManager,
                     firmwareUpdateStatusRepository = FirmwareUpdateStatusRepository(),
@@ -531,8 +538,7 @@ internal fun createRoomReplayProjection(
     val packetRepository = PacketRepositoryImpl(db, dispatchers)
     val logPrefs = FakeMeshLogPrefs()
     val logs = MeshLogRepositoryImpl(db, dispatchers, logPrefs, SwitchingNodeInfoReadDataSource(db))
-    val beaconPrefs = mock<MeshBeaconPrefs>(MockMode.autofill)
-    every { beaconPrefs.storedBeacons } returns MutableStateFlow(emptyList())
+    val beaconPrefs = FakeMeshBeaconPrefs()
     val serviceScope = scope.asServiceScope()
     val data =
         MeshDataHandlerImpl(
@@ -540,18 +546,18 @@ internal fun createRoomReplayProjection(
             sosAlarm = mock(MockMode.autofill),
             senderMutePrefs = FakeSenderMutePrefs(),
             nodeManager = nodeManager,
-            serviceStateWriter = mock(MockMode.autofill),
+            serviceStateWriter = FakeServiceRepository(),
             packetRepository = lazy { packetRepository },
             serviceNotifications = notificationManager,
-            analytics = mock(MockMode.autofill),
+            analytics = FakePlatformAnalytics(),
             dataMapper = MeshDataMapper(nodeManager),
-            tracerouteHandler = mock(MockMode.autofill),
-            neighborInfoHandler = mock(MockMode.autofill),
+            tracerouteHandler = FakeTracerouteHandler(),
+            neighborInfoHandler = FakeNeighborInfoHandler(),
             radioConfigRepository = config,
-            messageFilter = mock(MockMode.autofill),
-            storeForwardHandler = mock(MockMode.autofill),
-            telemetryHandler = mock(MockMode.autofill),
-            remoteShellHandler = mock(MockMode.autofill),
+            messageFilter = FakeMessageFilter(),
+            storeForwardHandler = FakeStoreForwardPacketHandler(),
+            telemetryHandler = FakeTelemetryPacketHandler(),
+            remoteShellHandler = FakeRemoteShellHandler(),
             collectorRegistry = DiscoveryPacketCollectorRegistryImpl(),
             geofenceMonitor =
             GeofenceMonitor(
@@ -587,7 +593,7 @@ internal fun createRoomReplayProjection(
         scope,
         dataHandler = recordingData,
         meshLogRepository = logs,
-        serviceStateWriter = mock(MockMode.autofill),
+        serviceStateWriter = FakeServiceRepository(),
         configFlowManager = configFlowManager,
         eventHandler = eventHandler,
     )

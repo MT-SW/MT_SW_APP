@@ -22,60 +22,16 @@ The `:core:testing` module is a dedicated **Kotlin Multiplatform (KMP)** library
 
 By centralizing fakes and mocking utilities here, we prevent duplication of test setups and enforce a standard approach to testing ViewModels, Repositories, and pure domain logic.
 
-## Handling Platform-Specific Setup (Robolectric)
+## Android framework code in tests
 
-Some KMP modules interact with Android framework components (e.g., `android.net.Uri`, `androidx.room`, `DataStore`) that require Robolectric to run on the JVM. To maintain a unified test suite while providing platform-specific initialization, follow the **Subclassing Pattern**:
-
-### 1. Create an Abstract Base Test in `commonTest`
-Place your test logic in an abstract class in `src/commonTest`. Do NOT use `@BeforeTest` for setup that requires platform-specific context.
-
-```kotlin
-abstract class CommonMyViewModelTest {
-    protected lateinit var viewModel: MyViewModel
-    
-    // Call this from subclasses
-    fun setupRepo() {
-        // ... common setup logic
-    }
-    
-    @Test
-    fun testLogic() { /* ... */ }
-}
-```
-
-### 2. Implement the JVM Subclass in `jvmTest`
-A simple subclass is usually enough for pure JVM targets.
-
-```kotlin
-class MyViewModelTest : CommonMyViewModelTest() {
-    @BeforeTest
-    fun setup() {
-        setupRepo()
-    }
-}
-```
-
-### 3. Implement the Android Subclass in `androidHostTest`
-Use `@RunWith(RobolectricTestRunner::class)` and call `setupTestContext()` to initialize `ContextServices.app`. `setupTestContext()` is an `expect fun` and a no-op on the JVM, so shared setup in `commonTest` can also call it directly.
-
-```kotlin
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
-class MyViewModelTest : CommonMyViewModelTest() {
-    @BeforeTest
-    fun setup() {
-        setupTestContext() // From :core:testing, initializes Robolectric context
-        setupRepo()
-    }
-}
-```
+Host tests run against the plain `android.jar` stubs, which throw for any framework method, and the project has no Robolectric. Code that needs the framework (`Context`, `NotificationManager`, `PackageManager`, receivers) reaches it through an interface with a real Android implementation and a fake here, so the logic is tested on the JVM. A test that only proves the framework call itself works is not written. Room tests run on `BundledSQLiteDriver`.
 
 ## Key Components
 
 - **Test Doubles / Fakes**: Provides in-memory implementations of core contracts (e.g., `FakeNodeRepository`, `FakeMeshLogRepository`, `FakeRadioController`, `FakeServiceRepository`, `FakeRadioInterfaceService`) and a fake BLE stack (`FakeBleConnection`, `FakeBleScanner`, `FakeBluetoothRepository`) to isolate components under test. Many extend `BaseFake`.
+- **Packages**: fakes sit under `org.meshtastic.core.testing.<domain>`: `admin`, `ble`, `database`, `device`, `location`, `message`, `mqtt`, `network`, `node`, `packet`, `platform`, `prefs`, `radio`, and `support` (`BaseFake`, `TestDataFactory`, `TestScopes`, `CapturingLogWriter`). A fake of a `core:*` interface that a second module needs belongs in the domain package of its siblings; a fake of a feature-internal type, or of a type from `core:ui` (which would pull Compose into every module's tests), stays in its own module's test source set.
 - **Test data and logs**: `TestDataFactory` builds nodes and packets; `CapturingLogWriter` records Kermit output for assertions.
 - **Coroutines Testing**: `runWithRenderScope` runs a test with a child scope on the test scheduler, and `runUntilSettled` drains the scheduler until a condition holds, for state that Compose resources load off the scheduler. The module also `api`-exports kotlinx-coroutines-test and Turbine.
-- **Mokkery**: The `meshtastic.kmp.library` convention plugin applies the Mokkery compiler plugin to every KMP module, so `commonTest` can mock without depending on this module for it.
 
 ## Usage
 Add this module to your `commonTest` source set dependencies in your KMP module's `build.gradle.kts`:
@@ -98,9 +54,13 @@ graph TB
   :core:testing[testing]:::kmp-library
   :core:testing --> :core:model
   :core:testing --> :core:repository
+  :core:testing -.-> :core:common
   :core:testing -.-> :core:database
+  :core:testing -.-> :core:domain
   :core:testing -.-> :core:ble
   :core:testing -.-> :core:datastore
+  :core:testing -.-> :core:network
+  :core:testing -.-> :core:resources
 
 classDef android-application fill:#CAFFBF,stroke:#000,stroke-width:2px,color:#000;
 classDef android-application-compose fill:#CAFFBF,stroke:#000,stroke-width:2px,color:#000;

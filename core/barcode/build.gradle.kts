@@ -26,8 +26,6 @@ configure<LibraryExtension> {
     namespace = "org.meshtastic.core.barcode"
 
     sourceSets.getByName("google") { kotlin.directories.add("src/fdroid/kotlin") }
-
-    testOptions { unitTests { isIncludeAndroidResources = true } }
 }
 
 dependencies {
@@ -48,9 +46,5 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.compose)
 
-    testImplementation(libs.junit)
-    testRuntimeOnly(libs.junit.vintage.engine)
-    testImplementation(libs.robolectric)
-    testImplementation(libs.compose.multiplatform.ui.test)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(kotlin("test-junit5"))
 }

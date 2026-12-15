@@ -16,14 +16,7 @@
  */
 package org.meshtastic.core.service
 
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationChannelGroup
 import android.app.NotificationManager
-import android.content.Context
-import android.media.AudioAttributes
-import android.media.RingtoneManager
-import android.net.Uri
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.device
@@ -120,42 +113,12 @@ internal enum class NotificationChannelSpec(
         NotificationChannelGroupSpec.Messages,
         NotificationManager.IMPORTANCE_HIGH,
     ),
-    SosAlarm(
-        NotificationChannels.SOS_ALARM,
-        Res.string.sos_alarm_notifications,
-        Res.string.sos_alarm_notifications_description,
-        NotificationChannelGroupSpec.Messages,
-        NotificationManager.IMPORTANCE_HIGH,
-    ),
-    SosAlarmBell(
-        NotificationChannels.SOS_ALARM_BELL,
-        Res.string.sos_alarm_bell_notifications,
-        Res.string.sos_alarm_bell_notifications_description,
-        NotificationChannelGroupSpec.Messages,
-        NotificationManager.IMPORTANCE_HIGH,
-    ),
     NewNodes(
         NotificationChannels.NEW_NODES,
         Res.string.meshtastic_new_nodes_notifications,
         Res.string.meshtastic_new_nodes_notifications_description,
         NotificationChannelGroupSpec.Mesh,
         NotificationManager.IMPORTANCE_DEFAULT,
-    ),
-    NodeSilence(
-        NotificationChannels.NODE_SILENCE,
-        Res.string.node_silence_notifications,
-        Res.string.node_silence_notifications_description,
-        NotificationChannelGroupSpec.Mesh,
-        NotificationManager.IMPORTANCE_HIGH,
-    ),
-
-    // MT_SW: created switched off (IMPORTANCE_NONE); the person turns it on in the system settings of the app.
-    NodeActive(
-        NotificationChannels.NODE_ACTIVE,
-        Res.string.node_active_notifications,
-        Res.string.node_active_notifications_description,
-        NotificationChannelGroupSpec.Mesh,
-        NotificationManager.IMPORTANCE_NONE,
     ),
     MeshBeacon(
         NotificationChannels.MESH_BEACON,
@@ -192,84 +155,40 @@ internal enum class NotificationChannelSpec(
         NotificationChannelGroupSpec.Device,
         NotificationManager.IMPORTANCE_DEFAULT,
     ),
-    ;
+    SosAlarm(
+        NotificationChannels.SOS_ALARM,
+        Res.string.sos_alarm_notifications,
+        Res.string.sos_alarm_notifications_description,
+        NotificationChannelGroupSpec.Messages,
+        NotificationManager.IMPORTANCE_HIGH,
+    ),
+    SosAlarmBell(
+        NotificationChannels.SOS_ALARM_BELL,
+        Res.string.sos_alarm_bell_notifications,
+        Res.string.sos_alarm_bell_notifications_description,
+        NotificationChannelGroupSpec.Messages,
+        NotificationManager.IMPORTANCE_HIGH,
+    ),
+    NodeSilence(
+        NotificationChannels.NODE_SILENCE,
+        Res.string.node_silence_notifications,
+        Res.string.node_silence_notifications_description,
+        NotificationChannelGroupSpec.Mesh,
+        NotificationManager.IMPORTANCE_HIGH,
+    ),
 
-    @Suppress("UNUSED_PARAMETER") // kept so the Alerts channel can take a custom sound resource again
-    fun toChannel(context: Context, name: String, description: String): NotificationChannel =
-        NotificationChannel(id, name, importance).also { channel ->
-            channel.description = description
-            channel.group = group.id
-            channel.lightColor = NOTIFICATION_COLOR
-            channel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-            channel.setShowBadge(true)
-            when (this) {
-                Service -> {
-                    channel.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
-                    channel.setShowBadge(false)
-                }
-
-                Alerts -> {
-                    channel.enableLights(true)
-                    channel.enableVibration(true)
-                    channel.setSound(defaultSound, soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
-                }
-
-                // The alarm of a received SOS: the alarm sound (not the notification one), strong vibration, and it
-                // asks to break through Do Not Disturb (it does so once allowed in the system settings).
-                SosAlarm -> {
-                    channel.enableLights(true)
-                    channel.enableVibration(true)
-                    channel.vibrationPattern = SOS_VIBRATION
-                    channel.setBypassDnd(true)
-                    channel.setSound(alarmSound, soundAttributes(AudioAttributes.USAGE_ALARM))
-                }
-
-                // The gentler alarm: the ordinary notification sound (rung again and again by the insistent flag) and
-                // the strong vibration, without breaking through Do Not Disturb.
-                SosAlarmBell -> {
-                    channel.enableLights(true)
-                    channel.enableVibration(true)
-                    channel.vibrationPattern = SOS_VIBRATION
-                    channel.setSound(defaultSound, soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
-                }
-
-                LowBatteryRemote -> {
-                    channel.enableVibration(true)
-                    channel.setSound(defaultSound, soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
-                }
-
-                DirectMessages,
-                Broadcasts,
-                Waypoints,
-                Reactions,
-                NewNodes,
-                NodeSilence,
-                NodeActive,
-                LowBattery,
-                DeviceStatus,
-                -> channel.setSound(defaultSound, soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
-
-                MeshBeacon,
-                Client,
-                -> Unit
-            }
-        }
-
-    private companion object {
-        val defaultSound: Uri? = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-        val alarmSound: Uri? = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) ?: defaultSound
-        val SOS_VIBRATION = longArrayOf(0, 800, 300, 800, 300, 800)
-
-        fun soundAttributes(usage: Int): AudioAttributes =
-            AudioAttributes.Builder().setUsage(usage).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
-    }
+    // MT_SW: created switched off (IMPORTANCE_NONE); the person turns it on in the system settings of the app.
+    NodeActive(
+        NotificationChannels.NODE_ACTIVE,
+        Res.string.node_active_notifications,
+        Res.string.node_active_notifications_description,
+        NotificationChannelGroupSpec.Mesh,
+        NotificationManager.IMPORTANCE_NONE,
+    ),
 }
 
 internal enum class NotificationChannelGroupSpec(val id: String, val nameRes: StringResource) {
     Messages("group_messages", Res.string.messages),
     Mesh("group_mesh", Res.string.notification_group_mesh),
     Device("group_device", Res.string.device),
-    ;
-
-    fun toGroup(name: String): NotificationChannelGroup = NotificationChannelGroup(id, name)
 }

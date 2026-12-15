@@ -82,8 +82,8 @@ class AndroidScannerViewModel(
     firmwareRecoveryDataSource,
     launchOptions,
     bleScanner,
-    bluetoothSupported = bluetoothRepository.isSupported,
-    usbSupported = usbRepository.isSupported,
+    bluetoothSupportedProvider = { bluetoothRepository.isSupported },
+    usbSupportedProvider = { usbRepository.isSupported },
     slotsPrefs = slotsPrefs,
 ) {
     override fun requestBonding(entry: DeviceListEntry.Ble, pin: String?) {

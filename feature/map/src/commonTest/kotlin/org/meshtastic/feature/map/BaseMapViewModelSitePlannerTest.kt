@@ -17,26 +17,22 @@
 package org.meshtastic.feature.map
 
 import app.cash.turbine.test
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.mock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.meshtastic.core.model.Node
-import org.meshtastic.core.network.repository.NetworkRepository
-import org.meshtastic.core.repository.PacketRepository
-import org.meshtastic.core.testing.FakeLocaleUnitsProvider
-import org.meshtastic.core.testing.FakeMapPrefs
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeNotificationPrefs
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeRadioController
+import org.meshtastic.core.testing.network.FakeNetworkRepository
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.packet.FakePacketRepository
+import org.meshtastic.core.testing.platform.FakeLocaleUnitsProvider
+import org.meshtastic.core.testing.prefs.FakeMapPrefs
+import org.meshtastic.core.testing.prefs.FakeNotificationPrefs
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeRadioController
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -48,8 +44,8 @@ class BaseMapViewModelSitePlannerTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private val nodeRepository = FakeNodeRepository()
-    private val packetRepository: PacketRepository = mock()
-    private val networkRepository: NetworkRepository = mock()
+    private val packetRepository = FakePacketRepository()
+    private val networkRepository = FakeNetworkRepository()
     private val firstNode = Node(num = 11)
     private val secondNode = Node(num = 22)
     private lateinit var viewModel: BaseMapViewModel
@@ -57,8 +53,6 @@ class BaseMapViewModelSitePlannerTest {
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        every { packetRepository.getWaypoints() } returns flowOf(emptyList())
-        every { networkRepository.networkAvailable } returns flowOf(true)
         nodeRepository.setNodes(listOf(firstNode, secondNode))
         viewModel =
             BaseMapViewModel(

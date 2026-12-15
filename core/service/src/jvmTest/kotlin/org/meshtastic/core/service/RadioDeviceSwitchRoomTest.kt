@@ -21,8 +21,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import dev.mokkery.MockMode
-import dev.mokkery.answering.returns
-import dev.mokkery.every
 import dev.mokkery.mock
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
@@ -33,7 +31,6 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -53,16 +50,26 @@ import org.meshtastic.core.database.di.asDatabaseDataStore
 import org.meshtastic.core.database.entity.NodeEntity
 import org.meshtastic.core.database.getInMemoryDatabaseBuilder
 import org.meshtastic.core.di.CoroutineDispatchers
-import org.meshtastic.core.network.repository.NetworkRepository
 import org.meshtastic.core.network.repository.SerialDevicePresence
 import org.meshtastic.core.repository.GpioReplies
-import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.runInSession
-import org.meshtastic.core.testing.FakeBluetoothRepository
-import org.meshtastic.core.testing.FakeMeshPrefs
-import org.meshtastic.core.testing.FakeRadioPrefs
-import org.meshtastic.core.testing.FakeServiceRepository
-import org.meshtastic.core.testing.FakeUiPrefs
+import org.meshtastic.core.testing.ble.FakeBluetoothRepository
+import org.meshtastic.core.testing.location.FakeMeshLocationManager
+import org.meshtastic.core.testing.network.FakeNetworkRepository
+import org.meshtastic.core.testing.node.FakeNeighborInfoHandler
+import org.meshtastic.core.testing.node.FakeNodeManager
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.node.FakeTracerouteHandler
+import org.meshtastic.core.testing.packet.FakeMeshDataHandler
+import org.meshtastic.core.testing.packet.FakePacketHandler
+import org.meshtastic.core.testing.packet.FakePacketRepository
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
+import org.meshtastic.core.testing.platform.FakePlatformAnalytics
+import org.meshtastic.core.testing.prefs.FakeMeshPrefs
+import org.meshtastic.core.testing.prefs.FakeRadioPrefs
+import org.meshtastic.core.testing.prefs.FakeUiPrefs
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -166,9 +173,7 @@ class RadioDeviceSwitchRoomTest {
     }
 
     private fun createRadio(dispatchers: CoroutineDispatchers, lifecycle: Lifecycle): SharedRadioInterfaceService {
-        val network = mock<NetworkRepository>(MockMode.autofill)
-        every { network.networkAvailable } returns MutableStateFlow(true)
-        every { network.resolvedList } returns MutableSharedFlow()
+        val network = FakeNetworkRepository()
         val lock = RadioOperationLock()
         return SharedRadioInterfaceService(
             dispatchers = dispatchers,
@@ -186,7 +191,7 @@ class RadioDeviceSwitchRoomTest {
             processLifecycle = lifecycle,
             radioPrefs = FakeRadioPrefs().apply { setDevAddr(FIRST_ADDRESS) },
             links = links,
-            analytics = mock(MockMode.autofill),
+            analytics = FakePlatformAnalytics(),
             radioOperationLock = lock,
             serviceStateWriter = FakeServiceRepository(),
         )
@@ -196,29 +201,28 @@ class RadioDeviceSwitchRoomTest {
         radio: SharedRadioInterfaceService,
         databaseManager: DatabaseManager,
     ): RadioControllerImpl {
-        val nodeManager = mock<NodeManager>(MockMode.autofill)
-        every { nodeManager.connectionIdentity } returns MutableStateFlow(null)
+        val nodeManager = FakeNodeManager()
         return RadioControllerImpl(
             mtswCommands =
             MtswCommands(radio, nodeManager, mock(MockMode.autofill), mock(MockMode.autofill), GpioReplies()),
             serviceRepository = ServiceRepositoryImpl(),
-            nodeRepository = mock(MockMode.autofill),
-            tracerouteHandler = mock(MockMode.autofill),
-            neighborInfoHandler = mock(MockMode.autofill),
-            packetHandler = mock(MockMode.autofill),
+            nodeRepository = FakeNodeRepository(),
+            tracerouteHandler = FakeTracerouteHandler(),
+            neighborInfoHandler = FakeNeighborInfoHandler(),
+            packetHandler = FakePacketHandler(),
             nodeManager = nodeManager,
             radioInterfaceService = radio,
             sessionAdmin = SessionAdmin(radio, backgroundScope.asServiceScope()),
-            locationManager = mock(MockMode.autofill),
-            packetRepository = lazy { mock(MockMode.autofill) },
-            dataHandler = lazy { mock(MockMode.autofill) },
-            analytics = mock(MockMode.autofill),
+            locationManager = FakeMeshLocationManager(),
+            packetRepository = lazy { FakePacketRepository() },
+            dataHandler = lazy { FakeMeshDataHandler() },
+            analytics = FakePlatformAnalytics(),
             meshPrefs = FakeMeshPrefs().apply { setDeviceAddress(FIRST_ADDRESS) },
             uiPrefs = FakeUiPrefs(),
             databaseManager = databaseManager,
-            serviceNotifications = mock(MockMode.autofill),
+            serviceNotifications = FakeMeshNotificationManager(),
             radioOperationLock = RadioOperationLock(),
-            radioConfigRepository = mock(MockMode.autofill),
+            radioConfigRepository = FakeRadioConfigRepository(),
             scope = backgroundScope.asServiceScope(),
             deviceAddressChangeHook = DeviceAddressChangeHook {},
         )

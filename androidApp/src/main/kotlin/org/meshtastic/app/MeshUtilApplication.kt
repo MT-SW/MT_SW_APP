@@ -97,7 +97,7 @@ open class MeshUtilApplication :
 
     /** Null until [onCreate] builds it, and always null on an unsupported device. */
     var graph: AndroidAppGraph? = null
-        private set
+        internal set
 
     private val accessors: AndroidAppMainAccessors
         get() = checkNotNull(graph) { "The app graph is not created" }
@@ -120,17 +120,20 @@ open class MeshUtilApplication :
         SosAlarmSounds.current = AndroidSosAlarmFeedback(this)
         configureFlavorApplication(BuildConfig.APPLICATION_ID)
 
-        isSupportedDevice = bundledSqliteLoads(load = ::loadBundledSqlite)
-        if (!isSupportedDevice) {
-            disableAppEntryPoints()
-            return
-        }
-
-        val appGraph = createAppGraph()
-        graph = appGraph
-        AppGraphHolder.graph = appGraph
-        // A test may have installed its own WorkManager before the Application runs.
-        if (!WorkManager.isInitialized()) WorkManager.initialize(this, workManagerConfiguration)
+        val started =
+            startGraph(
+                sqliteLoads = { bundledSqliteLoads(load = ::loadBundledSqlite) },
+                disableEntryPoints = { disableAppEntryPoints() },
+                createGraph = ::createAppGraph,
+                publish = {
+                    graph = it
+                    AppGraphHolder.graph = it
+                    // A test may have installed its own WorkManager before the Application runs.
+                    if (!WorkManager.isInitialized()) WorkManager.initialize(this, workManagerConfiguration)
+                },
+            )
+        isSupportedDevice = started != null
+        if (!isSupportedDevice) return
 
         startBackgroundInit()
     }

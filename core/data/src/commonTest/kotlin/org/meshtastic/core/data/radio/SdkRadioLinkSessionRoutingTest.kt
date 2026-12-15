@@ -16,11 +16,6 @@
  */
 package org.meshtastic.core.data.radio
 
-import dev.mokkery.MockMode
-import dev.mokkery.answering.calls
-import dev.mokkery.every
-import dev.mokkery.everySuspend
-import dev.mokkery.mock
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,17 +30,18 @@ import org.meshtastic.core.data.manager.MeshConfigFlowManagerImpl
 import org.meshtastic.core.data.manager.NodeManagerImpl
 import org.meshtastic.core.data.manager.radioSessionProjection
 import org.meshtastic.core.repository.DisplayMirrorManager
-import org.meshtastic.core.repository.MeshConnectionManager
 import org.meshtastic.core.repository.RadioSessionAuthority
 import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.RadioSessionHost
-import org.meshtastic.core.testing.FakeLockdownCoordinator
-import org.meshtastic.core.testing.FakeMeshLogRepository
-import org.meshtastic.core.testing.FakeMeshNotificationManager
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeNotificationPrefs
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeRadioInterfaceService
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
+import org.meshtastic.core.testing.platform.FakePlatformAnalytics
+import org.meshtastic.core.testing.prefs.FakeNotificationPrefs
+import org.meshtastic.core.testing.radio.FakeLockdownCoordinator
+import org.meshtastic.core.testing.radio.FakeMeshConnectionManager
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.DisplayFrame
 import org.meshtastic.proto.DisplayPalette
@@ -133,10 +129,7 @@ class SdkRadioLinkSessionRoutingTest {
 
                 override fun reset() = Unit
             }
-        val connections =
-            mock<MeshConnectionManager>(MockMode.autofill).also {
-                everySuspend { it.onNodeDbReady() } calls { log += "node-db-ready" }
-            }
+        val connections = FakeMeshConnectionManager().also { it.onNodeDbReadyHook = { log += "node-db-ready" } }
         val nodeRepository = FakeNodeRepository()
         val nodeManager =
             NodeManagerImpl(
@@ -155,7 +148,7 @@ class SdkRadioLinkSessionRoutingTest {
                 nodeManager = nodeManager,
                 nodeRepository = nodeRepository,
                 radioConfigRepository = FakeRadioConfigRepository(),
-                analytics = mock(MockMode.autofill),
+                analytics = FakePlatformAnalytics(),
                 notificationPrefs = FakeNotificationPrefs(),
                 radioInterfaceService = radio,
             )
@@ -454,7 +447,7 @@ class SdkRadioLinkSessionRoutingTest {
     @Test
     fun `a throwing onRadioConfigLoaded still calls onNodeDbReady`() = runTest {
         val rig = Rig(this)
-        every { rig.connections.onRadioConfigLoaded() } calls { error("config callback failed") }
+        rig.connections.onRadioConfigLoadedHook = { error("config callback failed") }
         val events = MutableSharedFlow<RadioSessionEvent>()
         pump(rig, rig.link(), events)
         val myInfo = MyNodeInfo.Builder().also { it.my_node_num = 1 }.build()

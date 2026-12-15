@@ -268,16 +268,7 @@ internal fun Project.configureKmpTestDependencies() {
             matching { it.name == "androidHostTest" }
                 .configureEach {
                     dependencies {
-                        // kotlin.test auto-selects kotlin-test-junit because testAndroidHostTest
-                        // does NOT use useJUnitPlatform() (see configureTestOptions).
-                        // No explicit kotlin("test") or kotlin("test-junit") override needed —
-                        // adding them would conflict with auto-selection and break resource merging.
-                        implementation(libs.library("kotest-assertions"))
-                        implementation(libs.library("kotest-property"))
                         implementation(libs.library("turbine"))
-                        implementation(libs.library("robolectric"))
-                        implementation(libs.library("androidx-test-core"))
-                        implementation(libs.library("androidx-test-ext-junit"))
                     }
                 }
         }

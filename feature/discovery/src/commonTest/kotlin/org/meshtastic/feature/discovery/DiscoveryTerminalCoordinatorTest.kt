@@ -25,8 +25,9 @@ import kotlinx.coroutines.test.runTest
 import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.database.entity.DiscoverySessionEntity
 import org.meshtastic.core.database.entity.DiscoverySessionStatus
-import org.meshtastic.core.testing.FakeMeshPrefs
-import org.meshtastic.core.testing.FakeServiceRepository
+import org.meshtastic.core.testing.database.FakeDiscoveryDao
+import org.meshtastic.core.testing.prefs.FakeMeshPrefs
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.ConnectionState
 import kotlin.test.Test
@@ -44,7 +45,7 @@ class DiscoveryTerminalCoordinatorTest {
     @Suppress("LongMethod")
     fun joinedRestoreFailurePublishesTheDowngradedOutcome() = runTest {
         val device = "x:DEVICE"
-        val discoveryDao = SharedInMemoryDiscoveryDao()
+        val discoveryDao = FakeDiscoveryDao()
         val sessionId =
             discoveryDao.insertSession(
                 DiscoverySessionEntity(
@@ -124,7 +125,7 @@ class DiscoveryTerminalCoordinatorTest {
     @Test
     @Suppress("LongMethod")
     fun joinedOutcomeDoesNotOverwriteStateAfterTerminalReset() = runTest {
-        val discoveryDao = SharedInMemoryDiscoveryDao()
+        val discoveryDao = FakeDiscoveryDao()
         val appScope = applicationScope(this)
         val sessionId =
             discoveryDao.insertSession(

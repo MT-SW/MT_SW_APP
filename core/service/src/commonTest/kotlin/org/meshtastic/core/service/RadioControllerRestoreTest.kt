@@ -16,44 +16,39 @@
  */
 package org.meshtastic.core.service
 
-import dev.mokkery.MockMode
-import dev.mokkery.answering.calls
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.everySuspend
-import dev.mokkery.matcher.any
-import dev.mokkery.mock
-import dev.mokkery.verify
-import dev.mokkery.verify.VerifyMode.Companion.exactly
-import dev.mokkery.verifySuspend
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.common.state.RadioOperationLock
+import org.meshtastic.core.model.Position
 import org.meshtastic.core.repository.AdminEditScope
 import org.meshtastic.core.repository.GpioReplies
-import org.meshtastic.core.repository.MeshDataHandler
-import org.meshtastic.core.repository.MeshLocationManager
-import org.meshtastic.core.repository.MeshNotificationManager
-import org.meshtastic.core.repository.MeshPrefs
-import org.meshtastic.core.repository.NodeManager
-import org.meshtastic.core.repository.NodeRepository
-import org.meshtastic.core.repository.PacketHandler
-import org.meshtastic.core.repository.PacketRepository
-import org.meshtastic.core.repository.PlatformAnalytics
-import org.meshtastic.core.repository.RadioConfigRepository
-import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.ServiceRepository
-import org.meshtastic.core.repository.UiPrefs
+import org.meshtastic.core.testing.database.FakeDatabaseManager
+import org.meshtastic.core.testing.location.FakeMeshLocationManager
+import org.meshtastic.core.testing.node.FakeNeighborInfoHandler
+import org.meshtastic.core.testing.node.FakeNodeManager
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.node.FakeTracerouteHandler
+import org.meshtastic.core.testing.packet.FakeMeshDataHandler
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.packet.FakePacketHandler
+import org.meshtastic.core.testing.packet.FakePacketRepository
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
+import org.meshtastic.core.testing.platform.FakePlatformAnalytics
+import org.meshtastic.core.testing.prefs.FakeMeshPrefs
+import org.meshtastic.core.testing.prefs.FakeUiPrefs
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.proto.Channel
 import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.Config
+import org.meshtastic.proto.ModuleConfig
+import org.meshtastic.proto.User
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -61,47 +56,31 @@ import kotlin.test.assertTrue
 
 class RadioControllerRestoreTest {
     private class Fixture {
-        val packetHandler: PacketHandler = mock(MockMode.autofill)
-        val nodeManager: NodeManager = mock(MockMode.autofill)
-        val radioInterfaceService: RadioInterfaceService = mock(MockMode.autofill)
-        val meshPrefs: MeshPrefs = mock(MockMode.autofill)
-        val databaseManager: DatabaseManager = mock(MockMode.autofill)
+        val packetHandler = FakePacketHandler()
+        val nodeManager = FakeNodeManager()
+        val radioInterfaceService = FakeRadioInterfaceService()
+        val meshPrefs = FakeMeshPrefs()
+        val databaseManager = FakeDatabaseManager()
 
         private val serviceRepository: ServiceRepository = ServiceRepositoryImpl()
-        private val nodeRepository: NodeRepository = mock(MockMode.autofill)
-        private val locationManager: MeshLocationManager = mock(MockMode.autofill)
-        private val packetRepository: PacketRepository = mock(MockMode.autofill)
-        private val dataHandler: MeshDataHandler = mock(MockMode.autofill)
-        private val analytics: PlatformAnalytics = mock(MockMode.autofill)
-        private val uiPrefs: UiPrefs = mock(MockMode.autofill)
-        private val serviceNotifications: MeshNotificationManager = mock(MockMode.autofill)
-        private val radioConfigRepository: RadioConfigRepository = mock(MockMode.autofill)
+        private val nodeRepository = FakeNodeRepository()
+        private val locationManager = FakeMeshLocationManager()
+        private val packetRepository = FakePacketRepository()
+        private val dataHandler = FakeMeshDataHandler()
+        private val analytics = FakePlatformAnalytics()
+        private val uiPrefs = FakeUiPrefs()
+        private val serviceNotifications = FakeMeshNotificationManager()
+        private val radioConfigRepository = FakeRadioConfigRepository()
 
-        fun create(
-            scope: CoroutineScope,
-            deviceAddress: MutableStateFlow<String?> = MutableStateFlow(null),
-        ): RadioControllerImpl {
-            every { nodeManager.myNodeNum } returns MutableStateFlow(1234)
-            every { nodeManager.myDeviceId } returns MutableStateFlow(null)
-            every { nodeManager.reportsHeardOnCurrentLora } returns MutableStateFlow(false)
-            every { nodeManager.connectionIdentity } returns MutableStateFlow(null)
-            every { radioInterfaceService.sessionGeneration } returns MutableStateFlow(0L)
-            every { radioInterfaceService.activeSession } returns MutableStateFlow(null)
-            every { meshPrefs.deviceAddress } returns deviceAddress
-            every { radioInterfaceService.getDeviceAddress() } calls { deviceAddress.value }
+        fun create(scope: CoroutineScope, deviceAddress: String? = null): RadioControllerImpl {
+            nodeManager.myNodeNum.value = 1234
+            meshPrefs.deviceAddress.value = deviceAddress
+            selectTransportAddress(deviceAddress)
             return RadioControllerImpl(
-                mtswCommands =
-                MtswCommands(
-                    radioInterfaceService,
-                    nodeManager,
-                    radioConfigRepository,
-                    mock(MockMode.autofill),
-                    GpioReplies(),
-                ),
                 serviceRepository = serviceRepository,
                 nodeRepository = nodeRepository,
-                tracerouteHandler = mock(MockMode.autofill),
-                neighborInfoHandler = mock(MockMode.autofill),
+                tracerouteHandler = FakeTracerouteHandler(),
+                neighborInfoHandler = FakeNeighborInfoHandler(),
                 packetHandler = packetHandler,
                 nodeManager = nodeManager,
                 radioInterfaceService = radioInterfaceService,
@@ -116,17 +95,49 @@ class RadioControllerRestoreTest {
                 serviceNotifications = serviceNotifications,
                 radioOperationLock = RadioOperationLock(),
                 radioConfigRepository = radioConfigRepository,
+                mtswCommands =
+                MtswCommands(radioInterfaceService, nodeManager, radioConfigRepository, FakeMeshLogRepository(), GpioReplies()),
                 scope = scope.asServiceScope(),
                 deviceAddressChangeHook = {},
             )
         }
+
+        fun selectTransportAddress(address: String?) {
+            val accept = radioInterfaceService.setDeviceAddressResult
+            radioInterfaceService.setDeviceAddressResult = { true }
+            radioInterfaceService.setDeviceAddress(address)
+            radioInterfaceService.deviceAddressRequests.clear()
+            radioInterfaceService.setDeviceAddressResult = accept
+        }
+    }
+
+    private class RecordingEditScope : AdminEditScope {
+        val operations = mutableListOf<String>()
+        val channels = mutableListOf<Channel>()
+        val configs = mutableListOf<Config>()
+
+        override suspend fun setChannel(channel: Channel) {
+            operations += "channel"
+            channels += channel
+        }
+
+        override suspend fun setConfig(config: Config) {
+            operations += "config"
+            configs += config
+        }
+
+        override suspend fun setOwner(user: User) = error("restore never writes the owner")
+
+        override suspend fun setModuleConfig(config: ModuleConfig) = error("restore never writes module config")
+
+        override suspend fun setFixedPosition(position: Position) = error("restore never writes a fixed position")
     }
 
     @Test
     fun restoreLocalConfigurationRejectsStaleDeviceOwnershipBeforeWriting() = runTest {
         val fixture = Fixture()
         val controller = fixture.create(backgroundScope)
-        every { fixture.radioInterfaceService.getDeviceAddress() } returns "x:CURRENT"
+        fixture.selectTransportAddress("x:CURRENT")
 
         val restored =
             controller.restoreLocalConfiguration(
@@ -140,7 +151,7 @@ class RadioControllerRestoreTest {
             )
 
         assertFalse(restored)
-        verify(exactly(0)) { fixture.radioInterfaceService.adminForSession(any()) }
+        assertTrue(fixture.radioInterfaceService.adminRequestedSessions.isEmpty())
     }
 
     @Test
@@ -160,7 +171,7 @@ class RadioControllerRestoreTest {
             )
 
         assertFalse(restored)
-        verify(exactly(0)) { fixture.radioInterfaceService.adminForSession(any()) }
+        assertTrue(fixture.radioInterfaceService.adminRequestedSessions.isEmpty())
     }
 
     @Test
@@ -177,10 +188,7 @@ class RadioControllerRestoreTest {
             Config.Builder()
                 .also { wb -> wb.lora = Config.LoRaConfig.Builder().also { wb -> wb.use_preset = true }.build() }
                 .build()
-        val operations = mutableListOf<String>()
-        val editScope = mock<AdminEditScope>(MockMode.autofill)
-        everySuspend { editScope.setChannel(any()) } calls { operations += "channel" }
-        everySuspend { editScope.setConfig(any()) } calls { operations += "config" }
+        val editScope = RecordingEditScope()
         var transactions = 0
 
         val restored =
@@ -197,29 +205,24 @@ class RadioControllerRestoreTest {
 
         assertTrue(restored)
         assertEquals(1, transactions)
-        assertEquals(listOf("channel", "config"), operations)
-        verifySuspend(exactly(1)) { editScope.setChannel(primaryChannel) }
-        verifySuspend(exactly(1)) { editScope.setConfig(config) }
+        assertEquals(listOf("channel", "config"), editScope.operations)
+        assertEquals(listOf(primaryChannel), editScope.channels)
+        assertEquals(listOf(config), editScope.configs)
     }
 
     @Test
     fun restoreLocalConfigurationWaitsForDeviceSelectionAndRejectsThePreviousDevice() = runTest {
         val fixture = Fixture()
-        val selectedAddress = MutableStateFlow<String?>("x:OLD")
-        val controller = fixture.create(backgroundScope, selectedAddress)
+        val controller = fixture.create(backgroundScope, "x:OLD")
         val switchStarted = CompletableDeferred<Unit>()
         val releaseSwitch = CompletableDeferred<Unit>()
-        everySuspend { fixture.databaseManager.switchActiveDatabase("x:NEW") } calls
-            {
+        fixture.databaseManager.onSwitchActiveDatabase = { address ->
+            if (address == "x:NEW") {
                 switchStarted.complete(Unit)
                 releaseSwitch.await()
             }
-        every { fixture.meshPrefs.setDeviceAddress("x:NEW") } calls { selectedAddress.value = "x:NEW" }
-        every { fixture.radioInterfaceService.setDeviceAddress("x:NEW") } calls
-            {
-                selectedAddress.value = "x:NEW"
-                true
-            }
+        }
+        fixture.radioInterfaceService.setDeviceAddressResult = { it == "x:NEW" }
 
         val selection = launch { controller.setDeviceAddress("x:NEW") }
         switchStarted.await()
@@ -237,12 +240,12 @@ class RadioControllerRestoreTest {
         runCurrent()
 
         assertFalse(restore.isCompleted, "restore must wait behind the in-flight device selection")
-        verify(exactly(0)) { fixture.radioInterfaceService.adminForSession(any()) }
+        assertTrue(fixture.radioInterfaceService.adminRequestedSessions.isEmpty())
 
         releaseSwitch.complete(Unit)
         selection.join()
 
         assertFalse(restore.await())
-        verify(exactly(0)) { fixture.radioInterfaceService.adminForSession(any()) }
+        assertTrue(fixture.radioInterfaceService.adminRequestedSessions.isEmpty())
     }
 }

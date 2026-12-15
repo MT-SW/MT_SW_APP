@@ -145,10 +145,8 @@ androidx-datastore = { module = "androidx.datastore:datastore", version.ref = "d
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
 androidx-glance-appwidget-preview = { module = "androidx.glance:glance-appwidget-preview", version.ref = "glance" }
-androidx-glance-appwidget-testing = { module = "androidx.glance:glance-appwidget-testing", version.ref = "glance" }
 androidx-glance-preview = { module = "androidx.glance:glance-preview", version.ref = "glance" }
 androidx-glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glance" }
-androidx-glance-testing = { module = "androidx.glance:glance-testing", version.ref = "glance" }
 androidx-xr-compose = { module = "androidx.xr.compose:compose", version.ref = "xr-compose" }
 androidx-xr-runtime = { module = "androidx.xr.runtime:runtime", version.ref = "xr" }
 androidx-xr-scenecore = { module = "androidx.xr.scenecore:scenecore", version.ref = "xr" }
@@ -174,7 +172,7 @@ androidx-room-testing = { module = "androidx.room3:room3-testing", version.ref =
 # Suspend SQLiteConnection calls for common code, where androidx.sqlite blocks off web and suspends on web
 androidx-sqlite-async = { module = "androidx.sqlite:sqlite-async", version.ref = "androidx-sqlite-bundled" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "androidx-sqlite-bundled" }
-# JVM variant provides the host-platform native library for BundledSQLiteDriver in host/Robolectric tests
+# JVM variant provides the host-platform native library for BundledSQLiteDriver in host tests
 androidx-sqlite-bundled-jvm = { module = "androidx.sqlite:sqlite-bundled-jvm", version.ref = "androidx-sqlite-bundled" }
 # Web-only WebWorkerSQLiteDriver, on the same release train as sqlite-bundled
 androidx-sqlite-web = { module = "androidx.sqlite:sqlite-web", version.ref = "androidx-sqlite-bundled" }
@@ -188,7 +186,6 @@ androidx-uiautomator = { module = "androidx.test.uiautomator:uiautomator", versi
 
 # AndroidX Compose (explicit versions — BOM removed; CMP is the sole version authority)
 androidx-compose-runtime-tracing = { module = "androidx.compose.runtime:runtime-tracing", version.ref = "androidx-compose-bom-aligned" }
-androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "androidx-compose-bom-aligned" } # Required by Robolectric Compose tests (registers ComponentActivity)
 # M2 `material` rides the same AndroidX train as the bom-aligned compose artifacts, so it shares
 # that ref (stays aligned; Renovate bumps it with the compose group). Requested version-less by
 # maps-compose-widgets (google), declared explicitly so the version propagates to consumers of the
@@ -272,18 +269,14 @@ ktor-server-cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktor" }
 mcp-kotlin-sdk-server = { module = "io.modelcontextprotocol:kotlin-sdk-server", version.ref = "mcp-kotlin-sdk" }
 
 # Testing
-androidx-test-core = { module = "androidx.test:core", version = "1.8.0-alpha04" }
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version = "1.4.0-alpha04" }
 androidx-test-runner = { module = "androidx.test:runner", version = "1.8.0-alpha04" }
 androidx-test-espresso-core = { module = "androidx.test.espresso:espresso-core", version = "3.8.0-alpha04" }
-junit = { module = "junit:junit", version = "4.13.2" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit5" }
-junit-vintage-engine = { module = "org.junit.vintage:junit-vintage-engine", version.ref = "junit5" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform" }
 kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest" }
 konsist = { module = "com.lemonappdev:konsist", version.ref = "konsist" }
-robolectric = { module = "org.robolectric:robolectric", version = "4.18.1" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 
 # Other

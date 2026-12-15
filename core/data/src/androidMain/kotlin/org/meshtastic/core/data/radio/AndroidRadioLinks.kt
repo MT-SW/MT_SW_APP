@@ -89,7 +89,8 @@ class AndroidRadioLinks(
         runCatching { application.assets.open(REPLAY_ASSET_NAME).use { it.read() != -1 } }.getOrDefault(false)
     }
 
-    override val isSerialSupported: Boolean = usbRepository.isSupported
+    override val isSerialSupported: Boolean
+        get() = usbRepository.isSupported
 
     override fun createTransport(address: String): RadioTransport? {
         val rest = address.drop(1)

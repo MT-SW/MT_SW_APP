@@ -19,22 +19,22 @@ package org.meshtastic.core.database
 import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import kotlinx.coroutines.test.runTest
-import org.junit.After
-import org.junit.Before
-import org.junit.Test
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.database.entity.NodeEntity
 import org.meshtastic.proto.DeviceMetrics
 import org.meshtastic.proto.FromRadio
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.Telemetry
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class DatabaseStatsSyncTest {
     private lateinit var a: MeshtasticDatabase
     private lateinit var b: MeshtasticDatabase
 
-    @Before
+    @BeforeTest
     fun create() {
         fun open() =
             Room.inMemoryDatabaseBuilder<MeshtasticDatabase>(factory = { MeshtasticDatabaseConstructor.initialize() })
@@ -44,7 +44,7 @@ class DatabaseStatsSyncTest {
         b = open()
     }
 
-    @After
+    @AfterTest
     fun close() {
         a.close()
         b.close()

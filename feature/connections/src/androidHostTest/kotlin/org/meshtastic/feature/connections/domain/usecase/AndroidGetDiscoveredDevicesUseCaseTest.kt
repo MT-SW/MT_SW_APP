@@ -17,10 +17,6 @@
 package org.meshtastic.feature.connections.domain.usecase
 
 import app.cash.turbine.test
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.mock
-import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,17 +24,18 @@ import kotlinx.coroutines.test.runTest
 import org.meshtastic.core.datastore.model.RecentAddress
 import org.meshtastic.core.network.repository.DiscoveredService
 import org.meshtastic.core.repository.ConnectionIdentity
-import org.meshtastic.core.repository.NodeManager
-import org.meshtastic.core.testing.FakeBleDevice
-import org.meshtastic.core.testing.FakeBluetoothRepository
-import org.meshtastic.core.testing.FakeDatabaseManager
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioInterfaceService
-import org.meshtastic.core.testing.FakeStringResolver
-import org.meshtastic.core.testing.TestDataFactory
+import org.meshtastic.core.testing.ble.FakeBleDevice
+import org.meshtastic.core.testing.ble.FakeBluetoothRepository
+import org.meshtastic.core.testing.database.FakeDatabaseManager
+import org.meshtastic.core.testing.node.FakeNodeManager
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.platform.FakeStringResolver
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
+import org.meshtastic.core.testing.support.TestDataFactory
 import org.meshtastic.feature.connections.FakeUsbRepository
 import org.meshtastic.feature.connections.data.RecentAddressesSource
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 /**
  * Drives [AndroidGetDiscoveredDevicesUseCase] through its real flow combination. Bonded radios come from
@@ -55,8 +52,8 @@ class AndroidGetDiscoveredDevicesUseCaseTest {
     private val bluetoothRepository = FakeBluetoothRepository()
     private val nodeRepository = FakeNodeRepository().apply { setNodes(listOf(sd7t, ptzm)) }
     private val databaseManager = FakeDatabaseManager()
-    private val identityFlow = MutableStateFlow<ConnectionIdentity?>(null)
-    private val nodeManager: NodeManager = mock { every { connectionIdentity } returns identityFlow }
+    private val nodeManager = FakeNodeManager()
+    private val identityFlow = nodeManager.connectionIdentity
     private val recentAddresses =
         object : RecentAddressesSource {
             override val recentAddresses = MutableStateFlow(emptyList<RecentAddress>())
@@ -88,7 +85,7 @@ class AndroidGetDiscoveredDevicesUseCaseTest {
         databaseManager.associateDevice(sd7tAddress, sd7t.num, deviceId = null) { true }
 
         useCase.invoke(showMock = false, showReplay = false, resolvedList = resolved).test {
-            awaitItem().bleDevices.single().node shouldBe sd7t
+            assertEquals(sd7t, awaitItem().bleDevices.single().node)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -99,7 +96,7 @@ class AndroidGetDiscoveredDevicesUseCaseTest {
             bluetoothRepository.setBondedDevices(listOf(sd7tRadio))
 
             useCase.invoke(showMock = false, showReplay = false, resolvedList = resolved).test {
-                awaitItem().bleDevices.single().node shouldBe null
+                assertEquals(null, awaitItem().bleDevices.single().node)
                 cancelAndIgnoreRemainingEvents()
             }
         }
@@ -115,7 +112,7 @@ class AndroidGetDiscoveredDevicesUseCaseTest {
         )
 
         useCase.invoke(showMock = false, showReplay = false, resolvedList = resolved).test {
-            awaitItem().bleDevices.map { it.name } shouldBe listOf("Alpha_0002", "SD7T_964e", "Zulu_0001")
+            assertEquals(listOf("Alpha_0002", "SD7T_964e", "Zulu_0001"), awaitItem().bleDevices.map { it.name })
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -129,7 +126,7 @@ class AndroidGetDiscoveredDevicesUseCaseTest {
         resolved.value = listOf(DiscoveredService("ptzm", "192.168.1.50", 4403, mapOf("id" to "!5e6f964e")))
 
         useCase.invoke(showMock = false, showReplay = false, resolvedList = resolved).test {
-            expectMostRecentItem().discoveredTcpDevices.single().node shouldBe null
+            assertEquals(null, expectMostRecentItem().discoveredTcpDevices.single().node)
             cancelAndIgnoreRemainingEvents()
         }
     }

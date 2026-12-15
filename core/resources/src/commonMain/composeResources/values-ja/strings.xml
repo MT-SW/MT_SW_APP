@@ -56,7 +56,7 @@
     <string name="add_network_device_manually">手動でデバイスを追加…</string>
     <string name="add_network_layer">ネットワークレイヤーを追加</string>
     <string name="address">アドレス</string>
-    <string name="admin_keys">管理者キー</string>
+    <string name="admin_keys">管理者鍵</string>
     <string name="administration">管理</string>
     <string name="advanced">詳細設定</string>
     <string name="advanced_device_gps">高度なデバイス GPS</string>
@@ -89,7 +89,7 @@
     <string name="app_functions_get_recent_messages">最近のメッセージを取得</string>
     <string name="app_functions_get_unread_summary">未読の概要を取得</string>
     <string name="app_functions_master_summary">システムの AI アシスタント（例：Gemini）がメッシュ機能を検出して使用できるようにします</string>
-    <string name="app_functions_master_toggle">AIへのアクセスを許可</string>
+    <string name="app_functions_master_toggle">AI へのアクセスを許可</string>
     <string name="app_functions_read_section">読み取り機能</string>
     <string name="app_functions_send_message">メッセージを送信</string>
     <string name="app_functions_settings">システム AI</string>
@@ -231,7 +231,7 @@
     <string name="config_device_ledHeartbeatEnabled_summary">デバイスの点滅するLEDを制御します。ほとんどのデバイスでは、最大4つあるLEDのうちの1つを制御します。充電用LEDとGPS用LEDは制御できません。</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">ユーザーボタンをトリプルクリックすると、プライマリチャンネルに位置情報を送信します。</string>
     <string name="config_device_tzdef_summary">デバイスの画面とログ上の日付のタイムゾーン。</string>
-    <string name="config_device_use_phone_tz">デバイスのタイムゾーンを使用</string>
+    <string name="config_device_use_phone_tz">スマートフォンのタイムゾーンを使用</string>
     <string name="config_lora_modem_preset_licensed_summary">このリージョンのプリセットは、免許を持つ（アマチュア無線）運用者専用です。選択するには、ユーザー設定で「免許制アマチュア無線（Ham）」を有効にしてください。</string>
     <string name="config_lora_modem_preset_summary">使用できるモデムのプリセットです。MT_SW_FIRMWARE の初期設定のプリセットは Narrow Fast（ナロー・ファスト）です。</string>
     <string name="config_lora_region_summary">無線デバイスを使用される地域を指定してくだい。</string>
@@ -541,7 +541,7 @@
     <string name="firmware_edition">ファームウェアエディション</string>
     <string name="firmware_event_ended_banner">%1$s は終了しました。通常の機能を復元するには、標準の MT_SW ファームウェアに戻してください。</string>
     <string name="firmware_event_ended_button">ファームウェアを更新</string>
-    <string name="firmware_gate_title">ファームウェアの更新が必要です。</string>
+    <string name="firmware_gate_title">ファームウェアの更新が必要です</string>
     <string name="firmware_gate_update">ファームウェアを更新</string>
     <string name="firmware_old">無線機のファームウェアが古すぎて、このアプリと通信できません。詳しくは、&lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;ファームウェアのインストールガイド&lt;/a&gt;をご覧ください。</string>
     <string name="firmware_recovery_banner">%1$s の更新を完了</string>
@@ -562,7 +562,7 @@
     <string name="firmware_update_details">詳細</string>
     <string name="firmware_update_device">デバイス：%1$s</string>
     <string name="firmware_update_done">完了</string>
-    <string name="firmware_update_downloading_percent">ファームウェアをダウンロードしています... %1$d%</string>
+    <string name="firmware_update_downloading_percent">ファームウェアをダウンロードしています… %1$d%</string>
     <string name="firmware_update_enabling_dfu">DFU モードを有効にしています…</string>
     <string name="firmware_update_erasing">消去しています…</string>
     <string name="firmware_update_extracting">ファームウェアを展開しています…</string>
@@ -599,7 +599,7 @@
     <string name="firmware_update_unknown_hardware">不明なハードウェアモデル：%1$d</string>
     <string name="firmware_update_unsupported_transport">このデバイスでは、この接続方法でのファームウェア更新はサポートされていません。更新するには別の方法（例：Bluetooth）で接続してください。</string>
     <string name="firmware_update_unsupported_update_method">この更新方法では、ローカルのファームウェアファイルはサポートされていません。</string>
-    <string name="firmware_update_update">アップデート</string>
+    <string name="firmware_update_update">更新</string>
     <string name="firmware_update_uploading">ファームウェアをアップロードしています…</string>
     <string name="firmware_update_usb_failed">USB 更新に失敗しました</string>
     <string name="firmware_update_validating">ファームウェアを検証しています…</string>
@@ -679,7 +679,7 @@
     <string name="indoor_air_quality_iaq">屋内空気品質 (IAQ)</string>
     <string name="info">情報</string>
     <string name="input_channel_url">共有チャンネルの URL を入力</string>
-    <string name="input_shared_contact_url">共有連絡先のURLを入力</string>
+    <string name="input_shared_contact_url">共有連絡先の URL を入力</string>
     <string name="insert">挿入</string>
     <string name="insert_link_message">選択したテキストの URL を入力してください</string>
     <string name="insert_link_title">リンクを挿入</string>
@@ -807,7 +807,7 @@
     <string name="map_download_complete">ダウンロード完了！</string>
     <string name="map_download_errors">ダウンロード完了、%1$dのエラーがあります。</string>
     <string name="map_download_region">エリアをダウンロードする</string>
-    <string name="map_download_status_complete">詳細</string>
+    <string name="map_download_status_complete">完了</string>
     <string name="map_filter">マップフィルター\n</string>
     <string name="map_filter_all_roles">すべて</string>
     <string name="map_filter_display_title">表示</string>
@@ -847,7 +847,7 @@
     <string name="mesh_beacon_offer_add">チャンネルを追加</string>
     <string name="mesh_beacon_offer_channel">チャンネル：%1$s</string>
     <string name="mesh_beacon_offer_discover">探索</string>
-    <string name="mesh_beacon_offer_dismiss">中止</string>
+    <string name="mesh_beacon_offer_dismiss">閉じる</string>
     <string name="mesh_beacon_offer_from_unknown">不明なノードから</string>
     <string name="mesh_beacon_offer_join">参加</string>
     <string name="mesh_beacon_offer_preset">プリセット：%1$s</string>
@@ -1117,6 +1117,7 @@
     <string name="powered">給電</string>
     <string name="ppm">ppm</string>
     <string name="precise_location">正確な位置情報</string>
+    <string name="precise_location_insecure_channel">安全に暗号化されていないチャンネルでは利用できません</string>
     <string name="preferences_language">言語設定</string>
     <string name="preferences_system_default">システムのデフォルト</string>
     <string name="preserve_favorites">お気に入りを保持しますか？</string>
@@ -1171,12 +1172,31 @@
     <string name="remote">リモート</string>
     <string name="remote_admin">リモート管理</string>
     <string name="remote_admin_unreachable">ノードに到達できませんでした。もう一度試すか、近づいてください。</string>
+    <string name="remote_contacts">連絡先とお気に入り</string>
+    <string name="remote_contacts_add_needs_key">あなたの無線機には、このノードの信頼できる公開鍵がないため、連絡先として送信できません。</string>
+    <string name="remote_contacts_explainer">メッシュ経由で、あなたの無線機ではなく %1$s のノードデータベースを変更します。</string>
+    <string name="remote_contacts_explainer_client_base">メッシュ経由で、あなたの無線機ではなく %1$s のノードデータベースを変更します。%1$s はクライアント・ベースのため、お気に入りによって再ブロードキャストする内容が変わります。</string>
+    <string name="remote_contacts_failed">%1$s から確認応答がありません。変更が届いている可能性もありますが、もう一度送信しても問題ありません。</string>
     <string name="remote_contacts_ignore">無視</string>
+    <string name="remote_contacts_ignore_confirm">%2$s で %1$s を無視しますか？ %2$s はそのパケットを破棄し、保存していたメッセージとテレメトリを削除します。無視を解除するとブロックは解けますが、削除したデータは戻りません。</string>
+    <string name="remote_contacts_invalid_url">MT_SW_APP の連絡先 URL ではありません。</string>
+    <string name="remote_contacts_no_public_key">この連絡先には公開鍵がありません。送信すると、%1$s がそのノードについて保持している鍵が消去されます。</string>
+    <string name="remote_contacts_not_sent">%1$s との管理セッションを開けませんでした。何も送信されていません。</string>
+    <string name="remote_contacts_pick">あなたの無線機が知っているノード</string>
     <string name="remote_contacts_remove">削除</string>
-    <string name="remote_hardware">遠隔ハードウェア</string>
+    <string name="remote_contacts_remove_confirm">%2$s のノードデータベースから %1$s を削除しますか？ %2$s は、再び %1$s を受信するまで、その公開鍵とお気に入りを忘れます。</string>
+    <string name="remote_contacts_self">その連絡先は %1$s 自身です。</string>
+    <string name="remote_contacts_send_contact">連絡先とお気に入りを送信</string>
+    <string name="remote_contacts_sending">%1$s に送信しています…</string>
+    <string name="remote_contacts_sent">%1$s が確認しました</string>
+    <string name="remote_contacts_target">送信先：%1$s</string>
+    <string name="remote_contacts_unfavorite">お気に入りを解除</string>
+    <string name="remote_contacts_unignore">無視を解除</string>
+    <string name="remote_contacts_url">%1$s に追加する連絡先 URL</string>
+    <string name="remote_hardware">リモートハードウェア</string>
     <string name="remote_hardware_config">リモートハードウェア設定</string>
     <string name="remote_hardware_enabled">リモートハードウェアを有効化</string>
-    <string name="remote_shell_key_alt">高度</string>
+    <string name="remote_shell_key_alt">Alt</string>
     <string name="remote_shell_key_ctrl">コントロール</string>
     <string name="remote_shell_key_home">ホーム</string>
     <string name="remote_shell_modifier_locked">ロック済み</string>
@@ -1259,7 +1279,7 @@
     <string name="scan_nfc">NFCをスキャンする</string>
     <string name="scan_nfc_text">NFCタグにデバイスを近づけてスキャンしてください。</string>
     <string name="scan_shared_contact_nfc">共有連絡先の NFC をスキャン</string>
-    <string name="scan_shared_contact_qr">共有連絡先のQRコードをスキャン</string>
+    <string name="scan_shared_contact_qr">共有連絡先の QR コードをスキャン</string>
     <string name="scanning_bluetooth">スキャンしています…</string>
     <string name="scanning_network">スキャンしています…</string>
     <string name="scroll_to_bottom">一番下までスクロール</string>
@@ -1300,7 +1320,7 @@
     <string name="session_refresh_required">更新が必要</string>
     <string name="set_time">時刻を設定</string>
     <string name="set_up_connection">接続をセットアップ</string>
-    <string name="set_your_region">地域を設定</string>
+    <string name="set_your_region">リージョンを設定</string>
     <string name="settings">設定</string>
     <!-- SHARE -->
     <string name="share">シェア</string>
@@ -1333,9 +1353,12 @@
     <string name="site_planner_color_scale">カラーパレット</string>
     <string name="site_planner_estimate">カバレッジを推定</string>
     <string name="site_planner_estimating">カバレッジを推定中…</string>
+    <string name="site_planner_failed">カバレッジを推定できませんでした。地形がダウンロードされていない可能性があるので、接続を確認して、もう一度お試しください。</string>
     <string name="site_planner_frequency_mhz">周波数（MHz）</string>
+    <string name="site_planner_invalid_frequency">30〜6000 MHz を入力してください</string>
     <string name="site_planner_invalid_latitude">−90〜90 を入力してください</string>
     <string name="site_planner_invalid_longitude">−180〜180 を入力してください</string>
+    <string name="site_planner_invalid_max_range">1〜150 km を入力してください</string>
     <string name="site_planner_invalid_positive">0 より大きい値にしてください</string>
     <string name="site_planner_invalid_rx_sensitivity">−150〜−30 dBm を入力してください</string>
     <string name="site_planner_max_range_km">最大範囲（km）</string>
@@ -1346,6 +1369,7 @@
     <string name="site_planner_section_simulation">シミュレーションのオプション</string>
     <string name="site_planner_section_transmitter">サイト／送信機</string>
     <string name="site_planner_subtitle">送信機の RF カバレッジを推定します</string>
+    <string name="site_planner_terrain_credit">地形データ © Mapterhorn</string>
     <string name="site_planner_tx_power_watts">送信出力（W）</string>
     <string name="site_planner_use_current_location">現在地を使用</string>
     <string name="site_planner_use_map_center">マップの中心を使用</string>
@@ -1397,16 +1421,16 @@
     <string name="timeout">タイムアウト</string>
     <string name="timestamp">タイムスタンプ</string>
     <string name="toggle_my_position">自分の位置を切り替え</string>
-    <string name="trace_route">トレースルート</string>
+    <string name="trace_route">ルート追跡</string>
     <!-- TRACEROUTE -->
     <string name="traceroute">ルート追跡</string>
     <string name="traceroute_diff">ホップ数 行き %1$d 帰り %2$d</string>
     <string name="traceroute_direct">直接</string>
     <string name="traceroute_duration">経路時間: %1$s 秒</string>
-    <string name="traceroute_endpoint_missing">開始ノードまたは宛先ノードに位置情報がないため、traceroute マップを表示できません。</string>
+    <string name="traceroute_endpoint_missing">開始ノードまたは宛先ノードに位置情報がないため、ルート追跡のマップを表示できません。</string>
     <string name="traceroute_forward_hops">往路のホップ</string>
     <string name="traceroute_log">ルート追跡</string>
-    <string name="traceroute_map_no_data">この traceroute には、まだマップ表示できるノードがありません。</string>
+    <string name="traceroute_map_no_data">このルート追跡には、まだマップ表示できるノードがありません。</string>
     <string name="traceroute_no_response">応答なし</string>
     <string name="traceroute_outgoing_route">往路</string>
     <string name="traceroute_return_hops">復路のホップ</string>

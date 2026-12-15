@@ -16,17 +16,7 @@
  */
 package org.meshtastic.core.data.manager
 
-import dev.mokkery.MockMode
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.matcher.any
-import dev.mokkery.matcher.capture.capture
-import dev.mokkery.mock
-import dev.mokkery.verify
-import dev.mokkery.verify.VerifyMode
-import dev.mokkery.verifySuspend
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -36,12 +26,12 @@ import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.NodeAddress
-import org.meshtastic.core.repository.HistoryManager
-import org.meshtastic.core.repository.MeshDataHandler
-import org.meshtastic.core.repository.NodeManager
-import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.RadioSessionContext
-import org.meshtastic.core.testing.FakeRadioInterfaceService
+import org.meshtastic.core.testing.node.FakeNodeManager
+import org.meshtastic.core.testing.packet.FakeMeshDataHandler
+import org.meshtastic.core.testing.packet.FakePacketRepository
+import org.meshtastic.core.testing.radio.FakeHistoryManager
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.PortNum
@@ -50,14 +40,15 @@ import org.meshtastic.proto.StoreForwardPlusPlus
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class StoreForwardPacketHandlerImplTest {
 
-    private val nodeManager = mock<NodeManager>(MockMode.autofill)
-    private val packetRepository = mock<PacketRepository>(MockMode.autofill)
-    private val historyManager = mock<HistoryManager>(MockMode.autofill)
-    private val dataHandler = mock<MeshDataHandler>(MockMode.autofill)
+    private val nodeManager = FakeNodeManager()
+    private val packetRepository = FakePacketRepository()
+    private val historyManager = FakeHistoryManager()
+    private val dataHandler = FakeMeshDataHandler()
     private val radioInterfaceService = FakeRadioInterfaceService()
 
     private val testDispatcher = StandardTestDispatcher()
@@ -69,7 +60,7 @@ class StoreForwardPacketHandlerImplTest {
 
     @BeforeTest
     fun setUp() {
-        every { nodeManager.myNodeNum } returns MutableStateFlow<Int?>(myNodeNum)
+        nodeManager.setMyNodeNum(myNodeNum)
 
         handler =
             StoreForwardPacketHandlerImpl(
@@ -146,7 +137,11 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreAndForward(packet, dataPacket, myNodeNum)
         advanceUntilIdle()
 
-        verify { dataHandler.rememberDataPacket(any(), myNodeNum) }
+        assertTrue(
+            dataHandler.rememberedPackets.any {
+                it.myNodeNum == myNodeNum && it.updateNotification && it.session == null
+            },
+        )
     }
 
     // ---------- Legacy S&F: history ----------
@@ -172,8 +167,16 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreAndForward(packet, dataPacket, myNodeNum)
         advanceUntilIdle()
 
-        verify { dataHandler.rememberDataPacket(any(), myNodeNum) }
-        verify { historyManager.updateStoreForwardLastRequest("router_history", 1700000000, "Unknown") }
+        assertTrue(
+            dataHandler.rememberedPackets.any {
+                it.myNodeNum == myNodeNum && it.updateNotification && it.session == null
+            },
+        )
+        assertTrue(
+            historyManager.lastRequestUpdates.contains(
+                FakeHistoryManager.LastRequestUpdate("router_history", 1700000000, "Unknown"),
+            ),
+        )
     }
 
     // ---------- Legacy S&F: heartbeat ----------
@@ -217,7 +220,11 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreAndForward(packet, dataPacket, myNodeNum)
         advanceUntilIdle()
 
-        verify { dataHandler.rememberDataPacket(any(), myNodeNum) }
+        assertTrue(
+            dataHandler.rememberedPackets.any {
+                it.myNodeNum == myNodeNum && it.updateNotification && it.session == null
+            },
+        )
     }
 
     @Test
@@ -235,7 +242,11 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreAndForward(packet, dataPacket, myNodeNum)
         advanceUntilIdle()
 
-        verify { dataHandler.rememberDataPacket(any(), myNodeNum) }
+        assertTrue(
+            dataHandler.rememberedPackets.any {
+                it.myNodeNum == myNodeNum && it.updateNotification && it.session == null
+            },
+        )
     }
 
     // ---------- Legacy S&F: null payload ----------
@@ -289,7 +300,7 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreForwardPlusPlus(packet)
         advanceUntilIdle()
 
-        verifySuspend { packetRepository.updateSFPPStatus(any(), any(), any(), any(), any(), any(), any()) }
+        assertEquals(1, packetRepository.sfppStatusUpdates.size)
     }
 
     @Test
@@ -311,9 +322,7 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreForwardPlusPlus(packet, oldSession)
         advanceUntilIdle()
 
-        verifySuspend(mode = VerifyMode.exactly(0)) {
-            packetRepository.updateSFPPStatus(any(), any(), any(), any(), any(), any(), any())
-        }
+        assertEquals(emptyList(), packetRepository.sfppStatusUpdates)
     }
 
     // ---------- SF++: CANON_ANNOUNCE ----------
@@ -333,7 +342,7 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreForwardPlusPlus(packet)
         advanceUntilIdle()
 
-        verifySuspend { packetRepository.updateSFPPStatusByHash(any(), any(), any()) }
+        assertEquals(1, packetRepository.sfppHashStatusUpdates.size)
     }
 
     // ---------- SF++: CHAIN_QUERY ----------
@@ -403,7 +412,7 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreForwardPlusPlus(packet)
         advanceUntilIdle()
 
-        verifySuspend { packetRepository.updateSFPPStatus(any(), any(), any(), any(), any(), any(), any()) }
+        assertEquals(1, packetRepository.sfppStatusUpdates.size)
     }
 
     @Test
@@ -424,7 +433,7 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreForwardPlusPlus(packet)
         advanceUntilIdle()
 
-        verifySuspend { packetRepository.updateSFPPStatus(any(), any(), any(), any(), any(), any(), any()) }
+        assertEquals(1, packetRepository.sfppStatusUpdates.size)
     }
 
     // ---------- SF++: commit_hash present changes status ----------
@@ -447,7 +456,7 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreForwardPlusPlus(packet)
         advanceUntilIdle()
 
-        verifySuspend { packetRepository.updateSFPPStatus(any(), any(), any(), any(), any(), any(), any()) }
+        assertEquals(1, packetRepository.sfppStatusUpdates.size)
     }
 
     // ---------- Legacy S&F: malformed proto ----------
@@ -479,8 +488,6 @@ class StoreForwardPacketHandlerImplTest {
 
     @Test
     fun `handleStoreAndForward text adopts original_id as the packet id`() = testScope.runTest {
-        val captured = mutableListOf<DataPacket>()
-        every { dataHandler.rememberDataPacket(capture(captured), any(), any(), any()) } returns Unit
         val sf =
             StoreAndForward.Builder()
                 .also { wb ->
@@ -495,13 +502,11 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreAndForward(packet, dataPacket, myNodeNum)
         advanceUntilIdle()
 
-        assertEquals(0x4321, captured.single().id)
+        assertEquals(0x4321, dataHandler.rememberedPackets.single().dataPacket.id)
     }
 
     @Test
     fun `handleStoreAndForward text keeps the header id when original_id is absent`() = testScope.runTest {
-        val captured = mutableListOf<DataPacket>()
-        every { dataHandler.rememberDataPacket(capture(captured), any(), any(), any()) } returns Unit
         val sf =
             StoreAndForward.Builder()
                 .also { wb ->
@@ -515,13 +520,11 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreAndForward(packet, dataPacket, myNodeNum)
         advanceUntilIdle()
 
-        assertEquals(dataPacket.id, captured.single().id)
+        assertEquals(dataPacket.id, dataHandler.rememberedPackets.single().dataPacket.id)
     }
 
     @Test
     fun `handleStoreAndForward text ignores original_id for a non-router-text rr`() = testScope.runTest {
-        val captured = mutableListOf<DataPacket>()
-        every { dataHandler.rememberDataPacket(capture(captured), any(), any(), any()) } returns Unit
         val sf =
             StoreAndForward.Builder()
                 .also { wb ->
@@ -536,13 +539,11 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreAndForward(packet, dataPacket, myNodeNum)
         advanceUntilIdle()
 
-        assertEquals(dataPacket.id, captured.single().id)
+        assertEquals(dataPacket.id, dataHandler.rememberedPackets.single().dataPacket.id)
     }
 
     @Test
     fun `handleStoreAndForward stats ignores original_id`() = testScope.runTest {
-        val captured = mutableListOf<DataPacket>()
-        every { dataHandler.rememberDataPacket(capture(captured), any(), any(), any()) } returns Unit
         val sf =
             StoreAndForward.Builder()
                 .also { wb ->
@@ -563,6 +564,6 @@ class StoreForwardPacketHandlerImplTest {
         handler.handleStoreAndForward(packet, dataPacket, myNodeNum)
         advanceUntilIdle()
 
-        assertEquals(dataPacket.id, captured.single().id)
+        assertEquals(dataPacket.id, dataHandler.rememberedPackets.single().dataPacket.id)
     }
 }

@@ -26,10 +26,10 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.RadioBackgroundMonitor
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioController
-import org.meshtastic.core.testing.FakeRadioPrefs
-import org.meshtastic.core.testing.TestDataFactory
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.prefs.FakeRadioPrefs
+import org.meshtastic.core.testing.radio.FakeRadioController
+import org.meshtastic.core.testing.support.TestDataFactory
 import org.meshtastic.proto.ClientNotification
 import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.BleOtaTransport

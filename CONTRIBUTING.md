@@ -47,22 +47,20 @@ Meshtastic-Android uses [Detekt](https://detekt.dev/) for static code analysis a
 
 ### Testing
 
-Meshtastic-Android uses unit tests, Robolectric JVM tests, and instrumented tests to ensure code quality and reliability.
+Meshtastic-Android uses JVM unit tests, and Android host tests to ensure code quality and reliability.
 
 - **KMP module tests** live in `src/commonTest/`, with platform-specific ones in `src/jvmTest/` and `src/androidHostTest/`. `commonTest` runs on the JVM and, in modules that declare `withHostTest`, as Android host tests.
-- **Pure Android/JVM module tests** (`androidApp`, `desktopApp`, `core:barcode`, `feature:widget`, `feature:xr`, `schema-strings`) live in `src/test/`, using **Robolectric** where they need Android.
-- **Compose UI tests** use the Compose Multiplatform `runComposeUiTest` API in `commonTest` or `jvmTest`, and are preferred over instrumented tests for component testing.
-- **Instrumented tests** live in `src/androidDeviceTest/` (`core:database`, `core:model`).
+- **Pure Android/JVM module tests** (`androidApp`, `desktopApp`, `core:barcode`, `feature:widget`, `feature:xr`, `schema-strings`) live in `src/test/` and run against the plain `android.jar` stubs, which throw for any framework method; code reaches the framework through an interface the test fakes. There is no Robolectric.
+- **Compose UI tests** use the Compose Multiplatform `runComposeUiTest` API in `commonTest` or `jvmTest`, and are the way to test components; no emulator or device tests run in CI.
 
 #### Guidelines for Testing
 
 - Add or update tests for any new features or bug fixes.
 - Ensure all tests pass by running:
-  - `./gradlew test` for unit and Robolectric tests (pure-Android modules)
+  - `./gradlew test` for pure-Android and JVM module tests
   - `./gradlew allTests` for KMP module tests (`core:*`, `feature:*`) — neither `test` nor `allTests` alone is sufficient; both must pass.
   - `./gradlew kmpSmokeCompile` when touching any KMP module, to compile the non-Android targets the unit tests don't cover and assemble the device-test APKs
   - `./gradlew wasmJsBrowserTest :webApp:compileProductionExecutableKotlinWasmJs -Pmeshtastic.web=true -Dorg.gradle.isolated-projects=false` when touching `webApp` or a module that applies `meshtastic.kmp.web`; the web target exists only under these flags (`webApp/README.md`)
-  - `./gradlew connectedAndroidTest` for instrumented tests
 - For UI components, write JVM Compose tests where possible for faster execution.
 - If your change is difficult to test, explain why in your pull request.
 

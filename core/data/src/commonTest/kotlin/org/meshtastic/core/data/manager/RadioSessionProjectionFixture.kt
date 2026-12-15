@@ -16,8 +16,6 @@
  */
 package org.meshtastic.core.data.manager
 
-import dev.mokkery.MockMode
-import dev.mokkery.mock
 import kotlinx.coroutines.CoroutineScope
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.repository.DisplayMirrorManager
@@ -28,11 +26,12 @@ import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.ServiceStateWriter
 import org.meshtastic.core.repository.UiPrefs
-import org.meshtastic.core.testing.FakeDisplayMirrorManager
-import org.meshtastic.core.testing.FakeMeshLogRepository
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeServiceRepository
-import org.meshtastic.core.testing.FakeUiPrefs
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.packet.FakeMeshDataHandler
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.prefs.FakeUiPrefs
+import org.meshtastic.core.testing.radio.FakeDisplayMirrorManager
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 
 /** A [RadioSessionProjection] over in-repo fakes; collaborators a test does not exercise fail loudly if reached. */
 @Suppress("LongParameterList")
@@ -40,7 +39,7 @@ internal fun radioSessionProjection(
     nodeManager: NodeManager,
     radio: RadioInterfaceService,
     scope: CoroutineScope,
-    dataHandler: MeshDataHandler = mock(MockMode.autofill),
+    dataHandler: MeshDataHandler = FakeMeshDataHandler(),
     meshLogRepository: MeshLogRepository = FakeMeshLogRepository(),
     nodeRepository: NodeRepository = FakeNodeRepository(),
     serviceStateWriter: ServiceStateWriter = FakeServiceRepository(),

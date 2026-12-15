@@ -32,8 +32,8 @@ import org.meshtastic.core.repository.RadioTransportSource
 import org.meshtastic.core.repository.SharedForegroundTransport
 import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.core.repository.TransportDisconnectReason
-import org.meshtastic.core.testing.FakeBluetoothRepository
-import org.meshtastic.core.testing.runRealTimeTest
+import org.meshtastic.core.testing.ble.FakeBluetoothRepository
+import org.meshtastic.core.testing.support.runRealTimeTest
 import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.sdk.RadioTransport
 import org.meshtastic.sdk.TransportIdentity

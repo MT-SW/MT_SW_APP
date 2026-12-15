@@ -17,51 +17,40 @@
 package org.meshtastic.feature.settings.radio
 
 import dev.mokkery.MockMode
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.matcher.any
 import dev.mokkery.mock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import okio.Buffer
-import okio.BufferedSink
-import okio.BufferedSource
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
 import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.domain.usecase.settings.AdminActionsUseCase
 import org.meshtastic.core.domain.usecase.settings.ExportProfileUseCase
 import org.meshtastic.core.domain.usecase.settings.ImportProfileUseCase
-import org.meshtastic.core.domain.usecase.settings.ImportSecurityConfigUseCase
-import org.meshtastic.core.domain.usecase.settings.InstallProfileUseCase
-import org.meshtastic.core.repository.AdminController
-import org.meshtastic.core.repository.AnalyticsPrefs
-import org.meshtastic.core.repository.DeviceHardwareRepository
-import org.meshtastic.core.repository.FileService
-import org.meshtastic.core.repository.HomoglyphPrefs
-import org.meshtastic.core.repository.LocationRepository
-import org.meshtastic.core.repository.LocationService
-import org.meshtastic.core.repository.MapConsentPrefs
 import org.meshtastic.core.repository.MeshBeaconRepository
-import org.meshtastic.core.repository.MqttManager
-import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.NodeRestartTracker
-import org.meshtastic.core.repository.SecurityKeyBackupStore
-import org.meshtastic.core.testing.FakeLockdownCoordinator
-import org.meshtastic.core.testing.FakeMeshBeaconPrefs
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeServiceRepository
-import org.meshtastic.core.ui.util.SnackbarManager
+import org.meshtastic.core.testing.admin.FakeAdminController
+import org.meshtastic.core.testing.device.FakeDeviceHardwareRepository
+import org.meshtastic.core.testing.location.FakeLocationRepository
+import org.meshtastic.core.testing.location.FakeLocationService
+import org.meshtastic.core.testing.mqtt.FakeMqttManager
+import org.meshtastic.core.testing.node.FakeNodeManager
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.platform.FakeFileService
+import org.meshtastic.core.testing.platform.FakePlatformAnalytics
+import org.meshtastic.core.testing.prefs.FakeAnalyticsPrefs
+import org.meshtastic.core.testing.prefs.FakeHomoglyphPrefs
+import org.meshtastic.core.testing.prefs.FakeMapConsentPrefs
+import org.meshtastic.core.testing.prefs.FakeMeshBeaconPrefs
+import org.meshtastic.core.testing.prefs.FakeSecurityKeyBackupStore
+import org.meshtastic.core.testing.radio.FakeLockdownCoordinator
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.DeviceProfile
 import org.meshtastic.proto.LocalConfig
@@ -83,37 +72,31 @@ class ProfileRoundTripTest {
     private val radioConfigRepository = FakeRadioConfigRepository()
     private val serviceRepository = FakeServiceRepository().apply { setConnectionState(ConnectionState.Connected) }
     private val nodeRepository = FakeNodeRepository()
-    private val locationRepository: LocationRepository = mock(MockMode.autofill)
-    private val mapConsentPrefs: MapConsentPrefs = mock(MockMode.autofill)
-    private val analyticsPrefs: AnalyticsPrefs = mock(MockMode.autofill)
-    private val homoglyphEncodingPrefs: HomoglyphPrefs = mock(MockMode.autofill)
-    private val importSecurityConfigUseCase: ImportSecurityConfigUseCase = mock(MockMode.autofill)
-    private val securityKeyBackupStore: SecurityKeyBackupStore = mock(MockMode.autofill)
-    private val snackbarManager: SnackbarManager = mock(MockMode.autofill)
-    private val deviceHardwareRepository: DeviceHardwareRepository = mock(MockMode.autofill)
+    private val locationRepository = FakeLocationRepository()
+    private val mapConsentPrefs = FakeMapConsentPrefs()
+    private val analyticsPrefs = FakeAnalyticsPrefs()
+    private val homoglyphEncodingPrefs = FakeHomoglyphPrefs()
+    private val importSecurityConfigUseCase = FakeImportSecurityConfigUseCase()
+    private val securityKeyBackupStore = FakeSecurityKeyBackupStore()
+    private val snackbarManager = RecordingSnackbarManager()
+    private val deviceHardwareRepository = FakeDeviceHardwareRepository()
     private val nodeRestartTracker = NodeRestartTracker(CoroutineScope(SupervisorJob()))
-    private val installProfileUseCase: InstallProfileUseCase = mock(MockMode.autofill)
-    private val adminController: AdminController = mock(MockMode.autofill)
-    private val adminActionsUseCase: AdminActionsUseCase = mock(MockMode.autofill)
-    private val locationService: LocationService = mock(MockMode.autofill)
-    private val mqttManager: MqttManager = mock(MockMode.autofill)
-    private val nodeManager: NodeManager = mock(MockMode.autofill)
+    private val installProfileUseCase = FakeInstallProfileUseCase()
+    private val adminController = FakeAdminController()
+    private val adminActionsUseCase = FakeAdminActionsUseCase()
+    private val locationService = FakeLocationService()
+    private val mqttManager = FakeMqttManager()
+    private val nodeManager = FakeNodeManager()
     private val meshBeaconRepository = MeshBeaconRepository(FakeMeshBeaconPrefs(), CoroutineScope(SupervisorJob()))
-    private lateinit var fileService: InMemoryFileService
+    private lateinit var fileService: FakeFileService
     private lateinit var viewModel: RadioConfigViewModel
 
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        fileService = InMemoryFileService()
+        fileService = FakeFileService()
 
-        every { nodeManager.connectionIdentity } returns MutableStateFlow(null)
-        every { analyticsPrefs.analyticsAllowed } returns MutableStateFlow(false)
-        every { homoglyphEncodingPrefs.homoglyphEncodingEnabled } returns MutableStateFlow(false)
-
-        every { deviceHardwareRepository.observeDeviceHardware(any(), any()) } returns flowOf(null)
-        every { mqttManager.mqttConnectionState } returns
-            MutableStateFlow(org.meshtastic.core.model.MqttConnectionState.Inactive)
+        analyticsPrefs.analyticsAllowed.value = false
 
         viewModel =
             RadioConfigViewModel(
@@ -137,7 +120,7 @@ class ProfileRoundTripTest {
                 fileService = fileService,
                 mqttManager = mqttManager,
                 lockdownCoordinator = FakeLockdownCoordinator(),
-                analytics = mock(MockMode.autofill),
+                analytics = FakePlatformAnalytics(),
                 securityKeyBackupStore = securityKeyBackupStore,
                 snackbarManager = snackbarManager,
                 nodeRestartTracker = nodeRestartTracker,
@@ -290,24 +273,5 @@ class ProfileRoundTripTest {
         runCurrent()
 
         assertContentEquals(fileService.readBytes(exportUri), fileService.readBytes(reExportUri))
-    }
-
-    private class InMemoryFileService : FileService {
-        private val files = mutableMapOf<String, ByteArray>()
-
-        override suspend fun write(uri: CommonUri, block: suspend (BufferedSink) -> Unit): Boolean {
-            val buffer = Buffer()
-            block(buffer)
-            files[uri.toString()] = buffer.readByteArray()
-            return true
-        }
-
-        override suspend fun read(uri: CommonUri, block: suspend (BufferedSource) -> Unit): Boolean {
-            val bytes = files[uri.toString()] ?: return false
-            block(Buffer().write(bytes))
-            return true
-        }
-
-        fun readBytes(uri: CommonUri): ByteArray = files[uri.toString()] ?: error("Missing file for $uri")
     }
 }

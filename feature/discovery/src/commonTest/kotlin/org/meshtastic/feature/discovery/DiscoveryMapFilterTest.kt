@@ -17,20 +17,17 @@
 package org.meshtastic.feature.discovery
 
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
 import org.meshtastic.core.data.repository.DiscoveryRepositoryImpl
 import org.meshtastic.core.database.entity.DiscoveredNodeEntity
 import org.meshtastic.core.database.entity.DiscoveryPresetResultEntity
 import org.meshtastic.core.database.entity.DiscoverySessionEntity
 import org.meshtastic.core.database.entity.DiscoverySessionStatus
-import kotlin.test.AfterTest
-import kotlin.test.BeforeTest
+import org.meshtastic.core.di.CoroutineDispatchers
+import org.meshtastic.core.testing.database.FakeDiscoveryDao
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -44,15 +41,7 @@ import kotlin.test.assertTrue
  */
 class DiscoveryMapFilterTest {
 
-    @BeforeTest
-    fun setUp() {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
-    }
-
-    @AfterTest
-    fun tearDown() {
-        Dispatchers.resetMain()
-    }
+    private val dispatcher = UnconfinedTestDispatcher()
 
     // region Preset filter selection
 
@@ -128,7 +117,7 @@ class DiscoveryMapFilterTest {
 
     @Test
     fun sharedDaoFlowsObserveWritesAfterSubscription() = runTest {
-        val dao = SharedInMemoryDiscoveryDao()
+        val dao = FakeDiscoveryDao()
         val sessionId = dao.insertSession(testSession())
         val observedResults =
             async(start = CoroutineStart.UNDISPATCHED) { dao.getPresetResultsFlow(sessionId).first { it.size == 2 } }
@@ -151,7 +140,7 @@ class DiscoveryMapFilterTest {
 
     @Test
     fun allPresetsDedupKeepsMeasuredSnrOverUnheardSighting() = runTest {
-        val dao = SharedInMemoryDiscoveryDao()
+        val dao = FakeDiscoveryDao()
         val sessionId = dao.insertSession(testSession())
         val unheardPreset =
             dao.insertPresetResult(DiscoveryPresetResultEntity(sessionId = sessionId, presetName = "LONG_FAST"))
@@ -169,7 +158,7 @@ class DiscoveryMapFilterTest {
 
     @Test
     fun allPresetsDedupKeepsZeroDbReadingOverNegativeReading() = runTest {
-        val dao = SharedInMemoryDiscoveryDao()
+        val dao = FakeDiscoveryDao()
         val sessionId = dao.insertSession(testSession())
         val zeroPreset =
             dao.insertPresetResult(DiscoveryPresetResultEntity(sessionId = sessionId, presetName = "LONG_FAST"))
@@ -188,10 +177,13 @@ class DiscoveryMapFilterTest {
 
     // region Helpers
 
-    private fun createViewModel(): DiscoveryMapViewModel = mapViewModel(sessionId = 1L, SharedInMemoryDiscoveryDao())
+    private fun createViewModel(): DiscoveryMapViewModel = mapViewModel(sessionId = 1L, FakeDiscoveryDao())
 
-    private fun mapViewModel(sessionId: Long, dao: SharedInMemoryDiscoveryDao) =
-        DiscoveryMapViewModel(sessionId = sessionId, discoveryRepository = DiscoveryRepositoryImpl(dao))
+    private fun mapViewModel(sessionId: Long, dao: FakeDiscoveryDao) = DiscoveryMapViewModel(
+        sessionId = sessionId,
+        discoveryRepository = DiscoveryRepositoryImpl(dao),
+        dispatchers = CoroutineDispatchers(io = dispatcher, main = dispatcher, default = dispatcher),
+    )
 
     private fun testSession() = DiscoverySessionEntity(
         timestamp = 1_000_000L,

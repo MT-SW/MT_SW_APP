@@ -17,7 +17,6 @@
 package org.meshtastic.core.ble
 
 import app.cash.turbine.test
-import com.juul.kable.Advertisement
 import dev.mokkery.MockMode
 import dev.mokkery.answering.returns
 import dev.mokkery.every
@@ -50,7 +49,7 @@ class KableBleConnectionTest {
 
     @Test
     fun `scan emits ble device for discovered advertisement`() = runTest {
-        val advertisement: Advertisement = mock(MockMode.autofill)
+        val advertisement = FakeAdvertisement()
         val scanner =
             TestKableBleScanner(
                 scanResults =
@@ -73,7 +72,7 @@ class KableBleConnectionTest {
 
     @Test
     fun `scan by MAC matches a BlueZ object path identifier`() = runTest {
-        val advertisement: Advertisement = mock(MockMode.autofill)
+        val advertisement = FakeAdvertisement()
         val objectPath = "/org/bluez/hci0/dev_34_B7_DA_62_18_C5"
         val scanner =
             TestKableBleScanner(
@@ -126,6 +125,19 @@ class KableBleConnectionTest {
         assertEquals(7.seconds, failure.retryAfter)
         assertSame(refusal, failure.cause)
         assertFalse(collected)
+    }
+
+    @Test
+    fun `the scan quota sees a Kable permission failure unmapped so it can skip recording that scan`() = runTest {
+        val kableFailure = IllegalStateException("Missing required android.permission.BLUETOOTH_SCAN for scanning")
+        var seenByQuota: Throwable? = null
+        val scanner =
+            TestKableBleScanner(scanResults = flow { throw kableFailure }, onQuotaFailure = { seenByQuota = it })
+
+        val failure = assertFailsWith<BleScanStartException> { scanner.scan(timeout = 1.seconds).toList() }
+
+        assertEquals(BleScanStartFailureReason.MissingScanPermission, failure.reason)
+        assertSame(kableFailure, seenByQuota)
     }
 
     @Test
@@ -342,13 +354,14 @@ class KableBleConnectionTest {
         private val scanResults: Flow<KableScanResult>,
         private val onQuotaAdmit: () -> Unit = {},
         private val onQuotaRecord: () -> Unit = {},
+        private val onQuotaFailure: (Throwable) -> Unit = {},
     ) : KableBleScanner(BleLoggingConfig.Release) {
         var lastFilter: KableScanFilter? = null
             private set
 
         override suspend fun <T> withScanQuota(scan: suspend () -> T): T {
             onQuotaAdmit()
-            return scan().also { onQuotaRecord() }
+            return runCatching { scan() }.onFailure(onQuotaFailure).getOrThrow().also { onQuotaRecord() }
         }
 
         override fun advertisements(filter: KableScanFilter): Flow<KableScanResult> {

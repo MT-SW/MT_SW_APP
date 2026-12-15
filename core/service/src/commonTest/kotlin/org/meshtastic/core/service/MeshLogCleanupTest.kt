@@ -22,8 +22,8 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.meshtastic.core.repository.MeshLogRetention
-import org.meshtastic.core.testing.FakeMeshLogPrefs
-import org.meshtastic.core.testing.FakeMeshLogRepository
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.prefs.FakeMeshLogPrefs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -53,6 +53,19 @@ class MeshLogCleanupTest {
         assertEquals(1, repository.deleteLogsOlderThanCalls)
         advance(1.milliseconds)
         assertEquals(2, repository.deleteLogsOlderThanCalls)
+    }
+
+    @Test
+    fun runAsWorkReportsSuccessAfterAPass() = runTest {
+        assertEquals(WorkOutcome.Success, cleanup.runAsWork())
+        assertEquals(7, repository.lastDeletedOlderThan)
+    }
+
+    @Test
+    fun runAsWorkReportsFailureWhenThePruneThrows() = runTest {
+        repository.beforeDeleteLogsOlderThan = { error("disk I/O error") }
+
+        assertEquals(WorkOutcome.Failure, cleanup.runAsWork())
     }
 
     @Test

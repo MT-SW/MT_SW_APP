@@ -16,15 +16,13 @@
  */
 package org.meshtastic.core.data.manager
 
-import dev.mokkery.MockMode
-import dev.mokkery.answering.calls
-import dev.mokkery.every
-import dev.mokkery.matcher.any
-import dev.mokkery.mock
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.joinAll
@@ -38,23 +36,18 @@ import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.Node
-import org.meshtastic.core.repository.MeshDataHandler
-import org.meshtastic.core.repository.RadioSessionContext
-import org.meshtastic.core.testing.FakeMeshLogRepository
-import org.meshtastic.core.testing.FakeMeshNotificationManager
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioInterfaceService
-import org.meshtastic.core.testing.FakeServiceRepository
-import org.meshtastic.core.testing.FakeTracerouteSnapshotRepository
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.node.FakeTracerouteSnapshotRepository
+import org.meshtastic.core.testing.packet.FakeMeshDataHandler
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.RouteDiscovery
 import org.meshtastic.sdk.RadioSessionEvent
-import kotlin.test.AfterTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 /**
  * A traceroute response names every relay on its route, but only its sender was heard. Drives a real
@@ -139,18 +132,17 @@ class TracerouteFreshnessTest {
                 scope = handlerScope.asServiceScope(),
             )
                 .apply { renderResponse = { _, _ -> "route" } }
-        val dataHandler = mock<MeshDataHandler>(MockMode.autofill)
+        val dataHandler = FakeMeshDataHandler()
         var routed = false
-        every { dataHandler.handleReceivedData(any(), any(), any(), any(), any()) } calls
-            { args ->
-                routed = true
-                tracerouteHandler.handleTraceroute(
-                    packet = args.arg<MeshPacket>(0),
-                    logUuid = args.arg<String?>(3),
-                    logInsertJob = args.arg<Job?>(4),
-                    session = args.arg<RadioSessionContext>(2),
-                )
-            }
+        dataHandler.onReceivedData = { call ->
+            routed = true
+            tracerouteHandler.handleTraceroute(
+                packet = call.packet,
+                logUuid = call.logUuid,
+                logInsertJob = call.logInsertJob,
+                session = call.session,
+            )
+        }
         val projection =
             radioSessionProjection(nodeManager, radio, backgroundScope, dataHandler, nodeRepository = nodeRepository)
 

@@ -16,16 +16,15 @@
  */
 package org.meshtastic.core.data.manager
 
-import dev.mokkery.MockMode
-import dev.mokkery.mock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.runTest
 import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.repository.DisplayMirrorManager
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioInterfaceService
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.proto.DisplayFrame
 import org.meshtastic.proto.DisplayPalette
 import org.meshtastic.sdk.DisplayImage
@@ -105,7 +104,8 @@ class RadioSessionProjectionDisplayTest {
 
     private fun projection(radio: FakeRadioInterfaceService, mirror: DisplayMirrorManager): RadioSessionProjection {
         val scope = radio.serviceScope
-        val nodeManager = NodeManagerImpl(FakeNodeRepository(), mock(MockMode.autofill), radio, scope.asServiceScope())
+        val nodeManager =
+            NodeManagerImpl(FakeNodeRepository(), FakeMeshNotificationManager(), radio, scope.asServiceScope())
         return radioSessionProjection(
             nodeManager = nodeManager,
             radio = radio,

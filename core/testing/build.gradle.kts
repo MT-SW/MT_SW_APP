@@ -27,28 +27,25 @@ kotlin {
         commonMain.dependencies {
             // Core KMP models and contracts for creating test fakes
             // NOTE: Only api() core:model and core:repository to keep dependency graph clean.
-            // Heavy modules (database, data, domain) should depend on core:testing, not vice versa.
+            // Heavy modules (data) should depend on core:testing, not vice versa.
             api(projects.core.model)
             api(projects.core.repository)
+            implementation(projects.core.common)
             implementation(projects.core.database)
+            implementation(projects.core.domain)
             implementation(projects.core.ble)
             implementation(projects.core.datastore)
+            implementation(projects.core.network)
             implementation(projects.core.resources)
             implementation(libs.kotlinx.atomicfu)
             implementation(libs.androidx.room.runtime)
+            implementation(libs.androidx.paging.common)
             api(libs.kermit)
 
             // Testing libraries - these are public API for all test consumers
             api(kotlin("test"))
             api(libs.kotlinx.coroutines.test)
             api(libs.turbine)
-        }
-        // junit publishes no wasmJs or native variant.
-        jvmMain.dependencies { api(libs.junit) }
-        androidMain.dependencies {
-            api(libs.junit)
-            api(libs.androidx.test.core)
-            api(libs.robolectric)
         }
     }
 }

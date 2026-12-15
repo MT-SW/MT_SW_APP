@@ -28,7 +28,7 @@ kotlin {
     // numbers; the file is rewritten at every build, so the warning is switched off here instead of in the file.
     compilerOptions { freeCompilerArgs.add("-Xwarning-level=UNNECESSARY_NOT_NULL_ASSERTION:disabled") }
     android {
-        withHostTest { isIncludeAndroidResources = true }
+        withHostTest {}
         withDeviceTest { instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     }
 

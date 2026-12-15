@@ -16,9 +16,6 @@
  */
 package org.meshtastic.feature.map.hud
 
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.mock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,22 +32,21 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.di.CoroutineDispatchers
-import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.service.TracerouteResponse
 import org.meshtastic.core.repository.MagneticFieldProvider
 import org.meshtastic.core.repository.MapFilterPrefs
-import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.PhoneLocation
 import org.meshtastic.core.repository.PhoneLocationProvider
 import org.meshtastic.core.repository.PhoneLocationState
 import org.meshtastic.core.repository.TracerouteResponseProvider
-import org.meshtastic.core.testing.FakeLocaleUnitsProvider
-import org.meshtastic.core.testing.FakeMapPrefs
-import org.meshtastic.core.testing.FakeMeshLogRepository
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeNotificationPrefs
-import org.meshtastic.core.testing.FakeTracerouteSnapshotRepository
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.node.FakeTracerouteSnapshotRepository
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.packet.FakePacketRepository
+import org.meshtastic.core.testing.platform.FakeLocaleUnitsProvider
+import org.meshtastic.core.testing.prefs.FakeMapPrefs
+import org.meshtastic.core.testing.prefs.FakeNotificationPrefs
 import org.meshtastic.feature.map.survey.FakeSignalSurveyRepository
 import org.meshtastic.feature.map.survey.SignalSurveyCellSource
 import org.meshtastic.feature.map.survey.SignalSurveyVisibility
@@ -126,7 +122,7 @@ class MeshHudViewModelTest {
     private val mapPrefs = FakeMapPrefs()
     private val traceroutes = FakeTracerouteResponses()
     private val snapshots = FakeTracerouteSnapshotRepository()
-    private val packetRepository: PacketRepository = mock()
+    private val packetRepository = FakePacketRepository()
     private val survey = FakeSignalSurveyRepository()
     private val surveyVisibility =
         SignalSurveyVisibility(survey, CoroutineScope(Dispatchers.Unconfined).asServiceScope())
@@ -135,7 +131,6 @@ class MeshHudViewModelTest {
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        every { packetRepository.getWaypoints() } returns MutableStateFlow(emptyList<DataPacket>())
         viewModel =
             MeshHudViewModel(
                 poseProvider = FakePoseProvider(),

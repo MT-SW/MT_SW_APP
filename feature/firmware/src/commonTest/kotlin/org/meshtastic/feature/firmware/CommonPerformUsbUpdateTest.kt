@@ -23,9 +23,9 @@ import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.firmware_update_transfer_percent
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioController
-import org.meshtastic.core.testing.TestDataFactory
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.radio.FakeRadioController
+import org.meshtastic.core.testing.support.TestDataFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -37,8 +37,8 @@ import kotlin.test.assertTrue
  * Tests for [performUsbUpdate] — the top-level internal function that handles USB/UF2 firmware updates.
  *
  * This class is `abstract` because it creates [CommonUri] instances via [CommonUri.parse], which on Android delegates
- * to `android.net.Uri` and therefore requires Robolectric. Platform subclasses in `androidHostTest` and `jvmTest` apply
- * the necessary runner configuration.
+ * to `android.net.Uri`, unavailable on the host-test target's stub android.jar. The concrete subclass lives in
+ * `jvmTest`.
  */
 abstract class CommonPerformUsbUpdateTest {
 

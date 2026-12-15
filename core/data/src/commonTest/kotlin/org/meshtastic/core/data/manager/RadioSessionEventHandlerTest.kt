@@ -16,8 +16,6 @@
  */
 package org.meshtastic.core.data.manager
 
-import dev.mokkery.MockMode
-import dev.mokkery.mock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -28,11 +26,12 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.FirmwareUpdateStatusRepository
 import org.meshtastic.core.repository.Notification
 import org.meshtastic.core.repository.RadioSessionContext
-import org.meshtastic.core.testing.FakeMeshNotificationManager
-import org.meshtastic.core.testing.FakeMeshNotificationManager.ClientPost
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioInterfaceService
-import org.meshtastic.core.testing.FakeServiceRepository
+import org.meshtastic.core.testing.mqtt.FakeMqttManager
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager.ClientPost
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import org.meshtastic.proto.ClientNotification
 import org.meshtastic.proto.DuplicatedPublicKey
 import org.meshtastic.proto.KeyVerificationNumberRequest
@@ -62,7 +61,7 @@ class RadioSessionEventHandlerTest {
         val handler =
             RadioSessionEventHandler(
                 serviceStateWriter = serviceRepository,
-                mqttManager = mock(MockMode.autofill),
+                mqttManager = FakeMqttManager(),
                 nodeManager = nodeManager,
                 serviceNotifications = notifications,
                 firmwareUpdateStatusRepository = firmwareUpdates,

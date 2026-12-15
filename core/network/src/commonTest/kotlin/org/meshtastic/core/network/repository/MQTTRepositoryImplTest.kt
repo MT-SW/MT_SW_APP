@@ -16,10 +16,6 @@
  */
 package org.meshtastic.core.network.repository
 
-import dev.mokkery.MockMode
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.mock
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -40,8 +36,9 @@ import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.MqttJsonPayload
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioConfigRepository
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.platform.FakeBuildConfigProvider
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
 import org.meshtastic.mqtt.ConnectionState
 import org.meshtastic.mqtt.MqttEndpoint
 import org.meshtastic.mqtt.MqttException
@@ -61,7 +58,6 @@ import org.meshtastic.proto.MqttClientProxyMessage
 import org.meshtastic.proto.ServiceEnvelope
 import org.meshtastic.proto.ToRadio
 import org.meshtastic.sdk.WireFraming
-import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -74,15 +70,10 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalCoroutinesApi::class)
 class MQTTRepositoryImplTest {
 
-    private val buildConfigProvider: BuildConfigProvider = mock(MockMode.autofill)
+    private val buildConfigProvider: BuildConfigProvider = FakeBuildConfigProvider(isDebug = true)
 
     private companion object {
         const val PROXY_TEST_TOPIC = "msh/2/e/alpha/node"
-    }
-
-    @BeforeTest
-    fun setUp() {
-        every { buildConfigProvider.isDebug } returns true
     }
 
     // region resolveEndpoint — every behavioral branch of address parsing.

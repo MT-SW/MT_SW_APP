@@ -16,14 +16,11 @@
  */
 package org.meshtastic.core.data.manager
 
-import dev.mokkery.MockMode
-import dev.mokkery.answering.calls
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.matcher.any
-import dev.mokkery.mock
-import dev.mokkery.verify
-import dev.mokkery.verify.VerifyMode
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -34,12 +31,12 @@ import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
-import org.meshtastic.core.repository.MeshConnectionManager
-import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.RadioSessionContext
-import org.meshtastic.core.testing.FakeMeshNotificationManager
-import org.meshtastic.core.testing.FakeMeshNotificationManager.LowBatteryPost
-import org.meshtastic.core.testing.FakeRadioInterfaceService
+import org.meshtastic.core.testing.node.FakeNodeManager
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
+import org.meshtastic.core.testing.platform.FakeMeshNotificationManager.LowBatteryPost
+import org.meshtastic.core.testing.radio.FakeMeshConnectionManager
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.DeviceMetrics
 import org.meshtastic.proto.EnvironmentMetrics
@@ -48,17 +45,12 @@ import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.PowerMetrics
 import org.meshtastic.proto.SoilWaterMetrics
 import org.meshtastic.proto.Telemetry
-import kotlin.test.BeforeTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TelemetryPacketHandlerImplTest {
 
-    private val nodeManager = mock<NodeManager>(MockMode.autofill)
-    private val connectionManager = mock<MeshConnectionManager>(MockMode.autofill)
+    private val nodeManager = FakeNodeManager()
+    private val connectionManager = FakeMeshConnectionManager()
     private val serviceNotifications = FakeMeshNotificationManager()
     private val radioInterfaceService = FakeRadioInterfaceService()
 
@@ -73,8 +65,7 @@ class TelemetryPacketHandlerImplTest {
 
     @BeforeTest
     fun setUp() {
-        every { nodeManager.nodeDBbyNodeNum } returns
-            mapOf(myNodeNum to Node(num = myNodeNum), remoteNodeNum to Node(num = remoteNodeNum))
+        nodeManager.setNodes(listOf(Node(num = myNodeNum), Node(num = remoteNodeNum)))
         radioInterfaceService.sessionScopeResolver = { if (it == radioSession) testScope.backgroundScope else null }
         handler =
             TelemetryPacketHandlerImpl(
@@ -135,7 +126,7 @@ class TelemetryPacketHandlerImplTest {
         handler.handleTelemetry(packet, dataPacket, myNodeNum, radioSession)
         advanceUntilIdle()
 
-        verify { connectionManager.updateTelemetry(any()) }
+        assertEquals(1, connectionManager.telemetryUpdates.size)
     }
 
     // ---------- Device metrics from remote node ----------
@@ -161,8 +152,8 @@ class TelemetryPacketHandlerImplTest {
         handler.handleTelemetry(packet, dataPacket, myNodeNum, radioSession)
         advanceUntilIdle()
 
-        verify { nodeManager.updateNodeForSession(remoteNodeNum, any(), any(), any()) }
-        verify(VerifyMode.not) { connectionManager.updateTelemetry(any()) }
+        assertTrue(nodeManager.sessionNodeUpdates.any { it.nodeNum == remoteNodeNum })
+        assertTrue(connectionManager.telemetryUpdates.isEmpty())
     }
 
     // ---------- Environment metrics ----------
@@ -188,7 +179,7 @@ class TelemetryPacketHandlerImplTest {
         handler.handleTelemetry(packet, dataPacket, myNodeNum, radioSession)
         advanceUntilIdle()
 
-        verify { nodeManager.updateNodeForSession(remoteNodeNum, radioSession, any(), any()) }
+        assertTrue(nodeManager.sessionNodeUpdates.any { it.nodeNum == remoteNodeNum && it.session == radioSession })
     }
 
     @Test
@@ -202,17 +193,11 @@ class TelemetryPacketHandlerImplTest {
                 .build()
         val packet = makeTelemetryPacket(remoteNodeNum, telemetry)
         val dataPacket = makeDataPacket(remoteNodeNum)
-        // Run the handler's transform ourselves: the mock would otherwise accept any lambda, including one that
-        // never copies the probe data across.
-        var updated: Node? = null
-        every { nodeManager.updateNodeForSession(remoteNodeNum, radioSession, any(), any()) } calls
-            { args ->
-                updated = args.arg<(Node) -> Node>(3)(Node(num = remoteNodeNum))
-            }
 
         handler.handleTelemetry(packet, dataPacket, myNodeNum, radioSession)
         advanceUntilIdle()
 
+        val updated = nodeManager.nodeDBbyNodeNum[remoteNodeNum]
         assertEquals(6.8f, updated?.soilWaterMetrics?.soil_ph)
         assertNull(updated?.soilWaterMetrics?.nitrogen)
     }
@@ -234,7 +219,7 @@ class TelemetryPacketHandlerImplTest {
         handler.handleTelemetry(packet, dataPacket, myNodeNum, radioSession)
         advanceUntilIdle()
 
-        verify { nodeManager.updateNodeForSession(remoteNodeNum, radioSession, any(), any()) }
+        assertTrue(nodeManager.sessionNodeUpdates.any { it.nodeNum == remoteNodeNum && it.session == radioSession })
     }
 
     // ---------- Telemetry time handling ----------
@@ -260,7 +245,10 @@ class TelemetryPacketHandlerImplTest {
         handler.handleTelemetry(packet, dataPacket, myNodeNum, radioSession)
         advanceUntilIdle()
 
-        verify { connectionManager.updateTelemetry(telemetry.newBuilder().also { it.time = 1700000000 }.build()) }
+        assertEquals(
+            listOf(telemetry.newBuilder().also { it.time = 1700000000 }.build()),
+            connectionManager.telemetryUpdates,
+        )
     }
 
     // ---------- Null payload ----------
@@ -279,7 +267,7 @@ class TelemetryPacketHandlerImplTest {
         handler.handleTelemetry(packet, dataPacket, myNodeNum, radioSession)
         advanceUntilIdle()
 
-        verify(VerifyMode.not) { nodeManager.updateNodeForSession(any(), any(), any(), any()) }
+        assertTrue(nodeManager.sessionNodeUpdates.isEmpty())
     }
 
     @Test
@@ -384,8 +372,7 @@ class TelemetryPacketHandlerImplTest {
 
     @Test
     fun `low battery on a remote node that is not a favorite is ignored`() = testScope.runTest {
-        every { nodeManager.nodeDBbyNodeNum } returns
-            mapOf(myNodeNum to Node(num = myNodeNum), remoteNodeNum to Node(num = remoteNodeNum))
+        nodeManager.setNodes(listOf(Node(num = myNodeNum), Node(num = remoteNodeNum)))
 
         handler.handleTelemetry(
             makeTelemetryPacket(remoteNodeNum, lowBatteryTelemetry()),
@@ -424,8 +411,7 @@ class TelemetryPacketHandlerImplTest {
     @Test
     fun `low battery on a remote favorite posts on the remote low-battery path`() = testScope.runTest {
         val favorite = Node(num = remoteNodeNum, isFavorite = true)
-        every { nodeManager.nodeDBbyNodeNum } returns
-            mapOf(myNodeNum to Node(num = myNodeNum), remoteNodeNum to favorite)
+        nodeManager.setNodes(listOf(Node(num = myNodeNum), favorite))
 
         handler.handleTelemetry(
             makeTelemetryPacket(remoteNodeNum, lowBatteryTelemetry()),

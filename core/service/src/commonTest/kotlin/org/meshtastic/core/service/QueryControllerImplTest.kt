@@ -16,12 +16,7 @@
  */
 package org.meshtastic.core.service
 
-import dev.mokkery.MockMode
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.mock
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -34,13 +29,15 @@ import org.meshtastic.core.model.TelemetryType
 import org.meshtastic.core.repository.GpioReplies
 import org.meshtastic.core.repository.LocalNodeUnavailableException
 import org.meshtastic.core.repository.NeighborInfoHandler
-import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.RadioRequestRejectedException
 import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.TracerouteHandler
-import org.meshtastic.core.testing.FakeRadioInterfaceService
-import org.meshtastic.core.testing.FakeServiceRepository
-import org.meshtastic.core.testing.FakeUiPrefs
+import org.meshtastic.core.testing.node.FakeNodeManager
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.prefs.FakeUiPrefs
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.PortNum
@@ -139,20 +136,16 @@ class QueryControllerImplTest {
                 this.client = client
             }
         val nodeManager =
-            mock<NodeManager>().also {
-                every { it.myNodeNum } returns MutableStateFlow(LOCAL)
-                every { it.nodeDBbyNodeNum } returns
-                    (
-                        ownUser?.let { user ->
-                            mapOf(LOCAL to Node(num = LOCAL, user = user, position = ownStoredPosition))
-                        } ?: emptyMap()
-                        )
+            FakeNodeManager().apply {
+                setMyNodeNum(LOCAL)
+                ownUser?.let { user -> putNode(Node(num = LOCAL, user = user, position = ownStoredPosition)) }
             }
         val uiPrefs = FakeUiPrefs()
         val timers = RecordingRequestTimers()
         val service = FakeServiceRepository()
         if (connect && handshake) service.setConnectionState(SdkConnectionState.Connected)
-        val mtsw = MtswCommands(radio, nodeManager, mock(MockMode.autofill), mock(MockMode.autofill), GpioReplies())
+        val mtsw =
+            MtswCommands(radio, nodeManager, FakeRadioConfigRepository(), FakeMeshLogRepository(), GpioReplies())
         val controller =
             QueryControllerImpl(radio, service, timers, timers, nodeManager, uiPrefs, backgroundScope, mtsw)
         return Fixture(transport, client, radio, service, uiPrefs, timers, controller)

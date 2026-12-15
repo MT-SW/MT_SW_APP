@@ -21,7 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
-import org.meshtastic.core.testing.runRealTimeTest
+import org.meshtastic.core.testing.support.runRealTimeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -47,9 +47,10 @@ class SingleFlightRefresherTest {
         val work = GatedWork()
         val refresher = SingleFlightRefresher(Dispatchers.Unconfined, "test") { work.run() }
 
-        val first = launch { refresher.refresh() }
-        val second = launch { refresher.refresh() }
-        withTimeout(2_000) { while (work.starts == 0) yield() }
+        // Unconfined runs each caller up to its join, so both hold the flight before the gate opens.
+        val first = launch(Dispatchers.Unconfined) { refresher.refresh() }
+        val second = launch(Dispatchers.Unconfined) { refresher.refresh() }
+        assertEquals(1, work.starts)
 
         work.gate.complete(Unit)
         first.join()

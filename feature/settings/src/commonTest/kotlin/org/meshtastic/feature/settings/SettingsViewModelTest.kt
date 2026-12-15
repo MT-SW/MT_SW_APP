@@ -17,16 +17,6 @@
 package org.meshtastic.feature.settings
 
 import app.cash.turbine.test
-import dev.mokkery.MockMode
-import dev.mokkery.answering.calls
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.everySuspend
-import dev.mokkery.matcher.any
-import dev.mokkery.mock
-import dev.mokkery.verifySuspend
-import io.kotest.matchers.ints.shouldBeInRange
-import io.kotest.matchers.shouldBe
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.int
 import io.kotest.property.checkAll
@@ -38,8 +28,6 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import okio.Buffer
-import okio.BufferedSink
 import okio.ByteString.Companion.encodeUtf8
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.state.HiddenFeaturesUnlock
@@ -49,16 +37,17 @@ import org.meshtastic.core.domain.usecase.settings.ExportNodeDatabaseUseCase
 import org.meshtastic.core.domain.usecase.settings.IsOtaCapableUseCase
 import org.meshtastic.core.domain.usecase.settings.SetMeshLogSettingsUseCase
 import org.meshtastic.core.model.MeshLog
-import org.meshtastic.core.repository.FileService
-import org.meshtastic.core.testing.FakeAppPreferences
-import org.meshtastic.core.testing.FakeApplicationCoroutineScope
-import org.meshtastic.core.testing.FakeDatabaseManager
-import org.meshtastic.core.testing.FakeMeshLogRepository
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeNotificationPrefs
-import org.meshtastic.core.testing.FakeRadioConfigRepository
-import org.meshtastic.core.testing.FakeRadioController
-import org.meshtastic.core.testing.TestDataFactory
+import org.meshtastic.core.testing.database.FakeDatabaseManager
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.packet.FakeMeshLogRepository
+import org.meshtastic.core.testing.platform.FakeApplicationCoroutineScope
+import org.meshtastic.core.testing.platform.FakeBuildConfigProvider
+import org.meshtastic.core.testing.platform.FakeFileService
+import org.meshtastic.core.testing.prefs.FakeAppPreferences
+import org.meshtastic.core.testing.prefs.FakeNotificationPrefs
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeRadioController
+import org.meshtastic.core.testing.support.TestDataFactory
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.FromRadio
 import org.meshtastic.proto.MeshPacket
@@ -84,8 +73,8 @@ class SettingsViewModelTest {
     private lateinit var databaseManager: FakeDatabaseManager
     private lateinit var notificationPrefs: FakeNotificationPrefs
     private val radioConfigRepository = FakeRadioConfigRepository()
-    private val buildConfigProvider: BuildConfigProvider = mock(MockMode.autofill)
-    private val fileService: FileService = mock(MockMode.autofill)
+    private val buildConfigProvider: BuildConfigProvider = FakeBuildConfigProvider(versionName = "3.0.0-test")
+    private val fileService = FakeFileService()
 
     @BeforeTest
     fun setUp() {
@@ -97,10 +86,10 @@ class SettingsViewModelTest {
         databaseManager = FakeDatabaseManager()
         notificationPrefs = FakeNotificationPrefs()
 
-        every { buildConfigProvider.versionName } returns "3.0.0-test"
-
-        val isOtaCapableUseCase: IsOtaCapableUseCase = mock(MockMode.autofill)
-        every { isOtaCapableUseCase() } returns flowOf(true)
+        val isOtaCapableUseCase =
+            object : IsOtaCapableUseCase {
+                override fun invoke() = flowOf(true)
+            }
 
         val uiPrefs = appPreferences.ui
         val setMeshLogSettingsUseCase =
@@ -145,15 +134,15 @@ class SettingsViewModelTest {
     @Test
     fun `isConnected flow emits updates using Turbine`() = runTest {
         viewModel.isConnected.test {
-            expectMostRecentItem() shouldBe false // Default in FakeRadioController is Disconnected
+            assertEquals(false, expectMostRecentItem()) // Default in FakeRadioController is Disconnected
 
             radioController.setConnectionState(ConnectionState.Connected)
             runCurrent()
-            expectMostRecentItem() shouldBe true
+            assertEquals(true, expectMostRecentItem())
 
             radioController.setConnectionState(ConnectionState.Disconnected)
             runCurrent()
-            expectMostRecentItem() shouldBe false
+            assertEquals(false, expectMostRecentItem())
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -161,7 +150,7 @@ class SettingsViewModelTest {
     @Test
     fun `isOtaCapable flow works`() = runTest {
         viewModel.isOtaCapable.test {
-            expectMostRecentItem() shouldBe true
+            assertEquals(true, expectMostRecentItem())
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -169,29 +158,29 @@ class SettingsViewModelTest {
     @Test
     fun `notification settings update prefs`() = runTest {
         viewModel.setMessagesEnabled(false)
-        notificationPrefs.messagesEnabled.value shouldBe false
+        assertEquals(false, notificationPrefs.messagesEnabled.value)
 
         viewModel.setNodeEventsEnabled(false)
-        notificationPrefs.nodeEventsEnabled.value shouldBe false
+        assertEquals(false, notificationPrefs.nodeEventsEnabled.value)
 
         viewModel.setLowBatteryEnabled(false)
-        notificationPrefs.lowBatteryEnabled.value shouldBe false
+        assertEquals(false, notificationPrefs.lowBatteryEnabled.value)
     }
 
     @Test
     fun `mesh log logging setting updates prefs`() = runTest {
         viewModel.setMeshLogLoggingEnabled(false)
-        appPreferences.meshLog.loggingEnabled.value shouldBe false
+        assertEquals(false, appPreferences.meshLog.loggingEnabled.value)
 
         viewModel.setMeshLogLoggingEnabled(true)
-        appPreferences.meshLog.loggingEnabled.value shouldBe true
+        assertEquals(true, appPreferences.meshLog.loggingEnabled.value)
     }
 
     @Test
     fun `unlockHiddenFeatures updates state`() = runTest {
-        viewModel.hiddenFeaturesUnlocked.value shouldBe false
+        assertEquals(false, viewModel.hiddenFeaturesUnlocked.value)
         viewModel.unlockHiddenFeatures()
-        viewModel.hiddenFeaturesUnlocked.value shouldBe true
+        assertEquals(true, viewModel.hiddenFeaturesUnlocked.value)
     }
 
     @Test
@@ -201,11 +190,11 @@ class SettingsViewModelTest {
         runCurrent()
 
         viewModel.provideLocation.test {
-            expectMostRecentItem() shouldBe true // Default in FakeUiPrefs is true
+            assertEquals(true, expectMostRecentItem()) // Default in FakeUiPrefs is true
 
             appPreferences.ui.setShouldProvideNodeLocation(myNodeNum, false)
             runCurrent()
-            expectMostRecentItem() shouldBe false
+            assertEquals(false, expectMostRecentItem())
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -213,43 +202,43 @@ class SettingsViewModelTest {
     @Test
     fun `startProvidingLocation and stopProvidingLocation delegate to RadioController`() {
         viewModel.startProvidingLocation()
-        radioController.startProvideLocationCalled shouldBe true
+        assertEquals(true, radioController.startProvideLocationCalled)
 
         viewModel.stopProvidingLocation()
-        radioController.stopProvideLocationCalled shouldBe true
+        assertEquals(true, radioController.stopProvideLocationCalled)
     }
 
     @Test
     fun `test property based bounds for mesh log retention days`() = runTest {
         checkAll(Arb.int(-100, 500)) { input ->
             viewModel.setMeshLogRetentionDays(input)
-            viewModel.meshLogRetentionDays.value shouldBeInRange -1..365
+            assertTrue(viewModel.meshLogRetentionDays.value in -1..365)
         }
     }
 
     @Test
     fun `setTheme updates prefs`() = runTest {
         viewModel.setTheme(2)
-        appPreferences.ui.theme.value shouldBe 2
+        assertEquals(2, appPreferences.ui.theme.value)
     }
 
     @Test
     fun `setShowFullMessageTimestamps updates prefs`() = runTest {
         viewModel.setShowFullMessageTimestamps(true)
 
-        appPreferences.ui.showFullMessageTimestamps.value shouldBe true
+        assertEquals(true, appPreferences.ui.showFullMessageTimestamps.value)
     }
 
     @Test
     fun `setLocale updates prefs`() = runTest {
         viewModel.setLocale("fr")
-        appPreferences.ui.locale.value shouldBe "fr"
+        assertEquals("fr", appPreferences.ui.locale.value)
     }
 
     @Test
     fun `showAppIntro updates prefs`() = runTest {
         viewModel.showAppIntro()
-        appPreferences.ui.appIntroCompleted.value shouldBe false
+        assertEquals(false, appPreferences.ui.appIntroCompleted.value)
     }
 
     @Test
@@ -258,10 +247,10 @@ class SettingsViewModelTest {
         nodeRepository.setMyNodeInfo(TestDataFactory.createMyNodeInfo(myNodeNum = myNodeNum))
 
         viewModel.setProvideLocation(true)
-        appPreferences.ui.shouldProvideNodeLocation(myNodeNum).value shouldBe true
+        assertEquals(true, appPreferences.ui.shouldProvideNodeLocation(myNodeNum).value)
 
         viewModel.setProvideLocation(false)
-        appPreferences.ui.shouldProvideNodeLocation(myNodeNum).value shouldBe false
+        assertEquals(false, appPreferences.ui.shouldProvideNodeLocation(myNodeNum).value)
     }
 
     @Test
@@ -331,21 +320,13 @@ class SettingsViewModelTest {
             ),
         )
 
-        val buffer = Buffer()
-        everySuspend { fileService.write(any(), any()) } calls
-            { args ->
-                val block = args.arg<suspend (BufferedSink) -> Unit>(1)
-                block(buffer)
-                true
-            }
-
         val uri = CommonUri.parse("content://test/export.csv")
         viewModel.saveDataCsv(uri, filterPortnum = PortNum.TEXT_MESSAGE_APP.value)
         runCurrent()
 
-        verifySuspend { fileService.write(uri, any()) }
+        assertTrue(uri in fileService.writtenUris)
 
-        val csvOutput = buffer.readUtf8()
+        val csvOutput = fileService.readText(uri)
         assertTrue(csvOutput.startsWith("\"date\",\"time\",\"from\""))
         assertTrue(csvOutput.contains("\"123\",\"Sender Node\""))
         assertTrue(csvOutput.contains("Hello settings"))
@@ -359,21 +340,13 @@ class SettingsViewModelTest {
             listOf(TestDataFactory.createTestNode(num = 123, longName = "Sender Node", shortName = "SN")),
         )
 
-        val buffer = Buffer()
-        everySuspend { fileService.write(any(), any()) } calls
-            { args ->
-                val block = args.arg<suspend (BufferedSink) -> Unit>(1)
-                block(buffer)
-                true
-            }
-
         val uri = CommonUri.parse("content://test/nodedb.json")
         viewModel.saveNodeDbJson(uri)
         runCurrent()
 
-        verifySuspend { fileService.write(uri, any()) }
+        assertTrue(uri in fileService.writtenUris)
 
-        val jsonOutput = buffer.readUtf8()
+        val jsonOutput = fileService.readText(uri)
         assertTrue(jsonOutput.contains("\"schemaVersion\": 1"))
         assertTrue(jsonOutput.contains("\"myNodeNum\": 456"))
         assertTrue(jsonOutput.contains("\"num\": 123"))
@@ -383,18 +356,18 @@ class SettingsViewModelTest {
     @Test
     fun `setDbCacheLimit updates manager`() = runTest {
         viewModel.setDbCacheLimit(200)
-        databaseManager.cacheLimit.value shouldBe 10 // Clamped to MAX_CACHE_LIMIT
+        assertEquals(10, databaseManager.cacheLimit.value) // Clamped to MAX_CACHE_LIMIT
     }
 
     @Test
     fun `cachedDeviceCountExceeding is zero when nothing would be evicted`() = runTest {
         databaseManager.existingDatabases.addAll(listOf("a", "b", "c"))
-        viewModel.cachedDeviceCountExceeding(5) shouldBe 0
+        assertEquals(0, viewModel.cachedDeviceCountExceeding(5))
     }
 
     @Test
     fun `cachedDeviceCountExceeding counts devices past the new limit`() = runTest {
         databaseManager.existingDatabases.addAll(listOf("a", "b", "c", "d", "e"))
-        viewModel.cachedDeviceCountExceeding(2) shouldBe 3
+        assertEquals(3, viewModel.cachedDeviceCountExceeding(2))
     }
 }

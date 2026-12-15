@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -92,12 +93,15 @@ class AndroidUsbRepository(
     private val usbManagerLazy: Lazy<UsbManager?>,
     usbSerialProberLazy: Lazy<UsbSerialProber>,
 ) : UsbRepository {
-    override val isSupported: Boolean = application.hasUsbHost()
+    override val isSupported: Boolean by lazy { application.hasUsbHost() }
 
     private val _serialDevices = MutableStateFlow(emptyMap<String, UsbDevice>())
 
     override val serialDevices: StateFlow<Map<String, UsbSerialDriver>> =
         _serialDevices
+            // Runs when the Eagerly collector below starts on the lifecycle's main scope, so a graph built without a
+            // running main loop registers no receiver.
+            .onStart { registerReceiverAndScan() }
             .mapLatest { serialDevices ->
                 val serialProber = usbSerialProberLazy.value
                 // Key by a stable identity, NOT the raw deviceList key (the /dev/bus/usb/BBB/DDD path). Android
@@ -114,7 +118,7 @@ class AndroidUsbRepository(
             }
             .stateIn(processLifecycle.coroutineScope, SharingStarted.Eagerly, emptyMap())
 
-    init {
+    private fun registerReceiverAndScan() {
         processLifecycle.coroutineScope.launch(dispatchers.default) {
             // Register the attach/detach receiver first so that events fired while we are
             // scanning the current device list are not dropped. The receiver resolution must

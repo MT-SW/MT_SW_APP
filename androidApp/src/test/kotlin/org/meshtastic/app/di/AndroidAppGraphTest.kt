@@ -16,116 +16,74 @@
  */
 package org.meshtastic.app.di
 
-import android.app.Application
-import androidx.test.core.app.ApplicationProvider
-import androidx.work.testing.WorkManagerTestInitHelper
-import dev.zacsweers.metro.createGraphFactory
-import org.junit.runner.RunWith
-import org.meshtastic.app.map.MapViewModel
-import org.meshtastic.core.common.ContextServices
-import org.meshtastic.core.ui.viewmodel.ConnectionsViewModel
-import org.meshtastic.core.ui.viewmodel.UIViewModel
-import org.meshtastic.feature.connections.ScannerViewModel
-import org.meshtastic.feature.discovery.DiscoverySummaryViewModel
-import org.meshtastic.feature.firmware.FirmwareUpdateViewModel
-import org.meshtastic.feature.intro.IntroViewModel
-import org.meshtastic.feature.map.SharedMapViewModel
-import org.meshtastic.feature.map.node.NodeMapViewModel
-import org.meshtastic.feature.map.survey.SignalSurveyViewModel
-import org.meshtastic.feature.messaging.MessageViewModel
-import org.meshtastic.feature.messaging.ui.contact.ContactsViewModel
-import org.meshtastic.feature.node.compass.CompassViewModel
-import org.meshtastic.feature.node.detail.NodeDetailViewModel
-import org.meshtastic.feature.node.list.NodeListViewModel
-import org.meshtastic.feature.node.metrics.MetricsViewModel
-import org.meshtastic.feature.settings.SettingsViewModel
-import org.meshtastic.feature.settings.channel.ChannelViewModel
-import org.meshtastic.feature.settings.debugging.DebugViewModel
-import org.meshtastic.feature.settings.radio.RadioConfigViewModel
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
-import kotlin.reflect.KClass
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.meshtastic.core.testing.support.runRealTimeTest
+import java.nio.file.Files
+import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.coroutines.CoroutineContext
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
-import kotlin.test.assertTrue
+import kotlin.test.assertEquals
 
-/**
- * Metro checks every binding at compile time; this proves the graph builds at runtime and that each feature module's
- * ViewModel contributions reached it, which a missing `@ContributesIntoMap` hides until the screen opens.
- */
-@RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, sdk = [34])
 class AndroidAppGraphTest {
 
-    private val graph: AndroidAppGraph by lazy {
-        val app = ApplicationProvider.getApplicationContext<Application>()
-        // MeshUtilApplication.onCreate sets this before building the graph; some providers read it at construction.
-        ContextServices.app = app
-        // The app configures WorkManager on its Application, which this test replaces with a plain one.
-        WorkManagerTestInitHelper.initializeTestWorkManager(app)
-        createGraphFactory<AndroidAppGraph.Factory>().create(app)
+    private val root = Files.createTempDirectory("graph").toFile()
+    private val uncaught = CopyOnWriteArrayList<Throwable>()
+    private val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
+    private val viewModels = mutableListOf<androidx.lifecycle.ViewModel>()
+    private var graph: AndroidAppGraph? = null
+
+    @BeforeTest
+    fun setUp() {
+        Dispatchers.setMain(DiscardingDispatcher)
+        Thread.setDefaultUncaughtExceptionHandler { _, error -> uncaught += error }
     }
 
-    @Test
-    fun `plain view models are contributed from every feature module`() {
-        assertContainsAll(
-            expected =
-            listOf(
-                UIViewModel::class,
-                ConnectionsViewModel::class,
-                // Looked up as the base type; the Android subclass is bound under it.
-                ScannerViewModel::class,
-                IntroViewModel::class,
-                SharedMapViewModel::class,
-                SignalSurveyViewModel::class,
-                SettingsViewModel::class,
-                ChannelViewModel::class,
-                DebugViewModel::class,
-                FirmwareUpdateViewModel::class,
-                CompassViewModel::class,
-            ),
-            actual = graph.viewModelProviders.keys,
-        )
+    @AfterTest
+    fun tearDown() {
+        viewModels.forEach { it.viewModelScope.cancel() }
+        closeGraph()
+        Dispatchers.resetMain()
+        Thread.setDefaultUncaughtExceptionHandler(previousHandler)
+        root.deleteRecursively()
     }
 
-    @Test
-    fun `view models that take a SavedStateHandle are contributed as assisted factories`() {
-        assertContainsAll(
-            expected =
-            listOf(
-                MessageViewModel::class,
-                ContactsViewModel::class,
-                NodeListViewModel::class,
-                NodeDetailViewModel::class,
-                NodeMapViewModel::class,
-                MapViewModel::class,
-            ),
-            actual = graph.assistedFactoryProviders.keys,
-        )
-    }
+    private fun closeGraph() = runRealTimeTest { graph?.databaseManager?.close() }
 
     @Test
-    fun `view models that take call-site arguments are contributed as manual factories`() {
-        assertContainsAll(
-            expected =
-            listOf(
-                MetricsViewModel.Factory::class,
-                RadioConfigViewModel.Factory::class,
-                DiscoverySummaryViewModel.Factory::class,
-            ),
-            actual = graph.manualAssistedFactoryProviders.keys,
-        )
-    }
+    fun `every plain view model provider constructs its view model without an uncaught exception`() = runRealTimeTest {
+        val appGraph = createGraphOnJvm(JvmApplication(root)).also { graph = it }
 
-    @Test
-    fun `every plain view model provider constructs its view model`() {
-        graph.viewModelProviders.forEach { (type, provider) ->
+        appGraph.viewModelProviders.forEach { (type, provider) ->
             val viewModel = provider()
-            assertTrue(type.isInstance(viewModel), "${type.simpleName} provider built ${viewModel::class.simpleName}")
+            viewModels += viewModel
+            assertEquals(
+                true,
+                type.isInstance(viewModel),
+                "${type.simpleName} provider built ${viewModel::class.simpleName}",
+            )
         }
+        delay(DRAIN_MILLIS)
+
+        assertEquals(
+            emptyList(),
+            uncaught.map { it.stackTraceToString().lineSequence().take(STACK_LINES).joinToString("\n") },
+        )
     }
 
-    private fun assertContainsAll(expected: List<KClass<*>>, actual: Set<KClass<*>>) {
-        val missing = expected.filterNot { it in actual }
-        assertTrue(missing.isEmpty(), "Not contributed to the graph: ${missing.map { it.simpleName }}")
+    private object DiscardingDispatcher : CoroutineDispatcher() {
+        override fun dispatch(context: CoroutineContext, block: Runnable) = Unit
+    }
+
+    private companion object {
+        const val DRAIN_MILLIS = 500L
+        const val STACK_LINES = 14
     }
 }

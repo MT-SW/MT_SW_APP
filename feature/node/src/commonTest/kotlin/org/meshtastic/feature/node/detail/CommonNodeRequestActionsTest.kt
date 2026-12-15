@@ -16,8 +16,6 @@
  */
 package org.meshtastic.feature.node.detail
 
-import dev.mokkery.MockMode
-import dev.mokkery.mock
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -28,15 +26,15 @@ import org.meshtastic.core.common.di.asServiceScope
 import org.meshtastic.core.model.getStringResFrom
 import org.meshtastic.core.repository.LocalNodeUnavailableException
 import org.meshtastic.core.repository.NodeRequest
-import org.meshtastic.core.repository.PlatformAnalytics
 import org.meshtastic.core.repository.RadioRequestRejectedException
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.request_failed_from
 import org.meshtastic.core.resources.request_metadata
 import org.meshtastic.core.resources.user_info
-import org.meshtastic.core.testing.FakeRadioController
-import org.meshtastic.core.testing.FakeRadioController.NodeRequestCall
+import org.meshtastic.core.testing.platform.FakePlatformAnalytics
+import org.meshtastic.core.testing.radio.FakeRadioController
+import org.meshtastic.core.testing.radio.FakeRadioController.NodeRequestCall
 import org.meshtastic.proto.Routing
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -53,7 +51,7 @@ class CommonNodeRequestActionsTest {
         CommonNodeRequestActions(
             radioController = radioController,
             snackbarManager = snackbarManager,
-            analytics = mock<PlatformAnalytics>(MockMode.autofill),
+            analytics = FakePlatformAnalytics(),
             serviceScope = backgroundScope.asServiceScope(),
             resolveUiText = resolveUiText,
         )

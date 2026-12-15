@@ -18,14 +18,8 @@ package org.meshtastic.feature.messaging.ui.contact
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
-import dev.mokkery.MockMode
-import dev.mokkery.answering.returns
-import dev.mokkery.every
-import dev.mokkery.everySuspend
-import dev.mokkery.mock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -36,14 +30,13 @@ import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.model.DataPacket
 import org.meshtastic.core.model.MyNodeInfo
 import org.meshtastic.core.model.Node
-import org.meshtastic.core.repository.ConnectionStateProvider
-import org.meshtastic.core.repository.PacketRepository
-import org.meshtastic.core.testing.FakeNodeRepository
-import org.meshtastic.core.testing.FakeRadioConfigRepository
+import org.meshtastic.core.testing.node.FakeNodeRepository
+import org.meshtastic.core.testing.packet.FakePacketRepository
+import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
+import org.meshtastic.core.testing.radio.FakeServiceRepository
 import org.meshtastic.core.ui.util.SnackbarManager
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.User
-import org.meshtastic.sdk.ConnectionState
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -58,16 +51,13 @@ class ContactsViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private lateinit var viewModel: ContactsViewModel
     private val nodeRepository = FakeNodeRepository()
-    private val packetRepository: PacketRepository = mock(MockMode.autofill)
+    private val packetRepository = FakePacketRepository()
     private val radioConfigRepository = FakeRadioConfigRepository()
-    private val connectionStateProvider: ConnectionStateProvider = mock(MockMode.autofill)
+    private val connectionStateProvider = FakeServiceRepository()
 
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-
-        every { connectionStateProvider.connectionState } returns MutableStateFlow(ConnectionState.Disconnected)
-        every { packetRepository.getUnreadCountTotal() } returns MutableStateFlow(0)
 
         viewModel =
             ContactsViewModel(
@@ -92,9 +82,6 @@ class ContactsViewModelTest {
 
     @Test
     fun `unreadCountTotal reflects updates from repository`() = runTest(testDispatcher) {
-        val countFlow = MutableStateFlow(0)
-        every { packetRepository.getUnreadCountTotal() } returns countFlow
-
         // Re-init VM
         viewModel =
             ContactsViewModel(
@@ -108,8 +95,17 @@ class ContactsViewModelTest {
 
         viewModel.unreadCountTotal.test {
             assertEquals(0, awaitItem())
-            countFlow.value = 5
-            assertEquals(5, awaitItem())
+            repeat(5) {
+                packetRepository.insert(
+                    unreadText(it),
+                    myNodeNum = 1,
+                    contactKey = "0!00000002",
+                    receivedTime = it + 1L,
+                    read = false,
+                )
+            }
+            var latest = awaitItem()
+            while (latest != 5) latest = awaitItem()
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -175,10 +171,7 @@ class ContactsViewModelTest {
         )
         nodeRepository.setMyId("!00000001")
         val dm = DataPacket(to = "!00000001", from = "!00000002", bytes = "hi".encodeUtf8(), dataType = 1)
-        every { packetRepository.getContacts() } returns MutableStateFlow(mapOf("0!00000002" to dm))
-        every { packetRepository.getContactSettings() } returns MutableStateFlow(emptyMap())
-        everySuspend { packetRepository.getUnreadCounts() } returns emptyMap()
-        everySuspend { packetRepository.getMessageCounts() } returns emptyMap()
+        packetRepository.insert(dm, myNodeNum = 1, contactKey = "0!00000002", receivedTime = 1L)
         viewModel =
             ContactsViewModel(
                 SavedStateHandle(),
@@ -201,6 +194,9 @@ class ContactsViewModelTest {
             cancelAndIgnoreRemainingEvents()
         }
     }
+
+    private fun unreadText(id: Int) =
+        DataPacket(to = "!00000001", from = "!00000002", bytes = "m$id".encodeUtf8(), dataType = 1, id = id + 1)
 
     private fun myNodeInfo() = MyNodeInfo(
         myNodeNum = 1,
@@ -245,10 +241,7 @@ class ContactsViewModelTest {
         nodeRepository.setMyNodeInfo(myNodeInfo())
         nodeRepository.setMyId("!00000001")
         val dm = DataPacket(to = "!00000001", from = "!00000002", bytes = "hi".encodeUtf8(), dataType = 1)
-        every { packetRepository.getContacts() } returns MutableStateFlow(mapOf("0!00000002" to dm))
-        every { packetRepository.getContactSettings() } returns MutableStateFlow(emptyMap())
-        everySuspend { packetRepository.getUnreadCounts() } returns emptyMap()
-        everySuspend { packetRepository.getMessageCounts() } returns emptyMap()
+        packetRepository.insert(dm, myNodeNum = 1, contactKey = "0!00000002", receivedTime = 1L)
         viewModel =
             ContactsViewModel(
                 SavedStateHandle(),
