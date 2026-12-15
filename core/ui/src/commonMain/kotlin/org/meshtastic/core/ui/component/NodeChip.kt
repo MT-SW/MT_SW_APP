@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -82,10 +83,13 @@ fun NodeChip(
     compact: Boolean = false,
 ) {
     val (textColor, nodeColor) = node.colors
+    // MT_SW: the small plate keeps the same rounded corners as the big chip, scaled to its height (a full radius would
+    // turn its ends into half circles).
+    val shape = if (compact) RoundedCornerShape(COMPACT_CORNER_DP.dp) else MaterialTheme.shapes.small
     // MT_SW: the look of the chip follows the style chosen in "Look" (see GlassChip.kt).
     val labelColor = nodeChipTextColor(rememberNodeChipStyle(), Color(textColor))
     val colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = labelColor)
-    val glass = nodeChipLook(Color(nodeColor), Color(textColor), MaterialTheme.shapes.small)
+    val glass = nodeChipLook(Color(nodeColor), Color(textColor), shape)
 
     val content: @Composable () -> Unit = {
         Box(
@@ -110,17 +114,18 @@ fun NodeChip(
     // A Card with onClick pads itself out to the 48dp touch size, and the glass drawn on its modifier would cover that
     // whole area (big squares); so the card is not clickable itself and the click is added after the glass.
     val clickable =
-        if (onClick == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable { onClick(node) }
-    val blink = if (blinkWithActivity) Modifier.activityBlink(MaterialTheme.shapes.small) else Modifier
+        if (onClick == null) Modifier else Modifier.clip(shape).clickable { onClick(node) }
+    val blink = if (blinkWithActivity) Modifier.activityBlink(shape) else Modifier
     Card(
         modifier = modifier.then(blink).then(glass).then(clickable),
-        shape = MaterialTheme.shapes.small,
+        shape = shape,
         colors = colors,
     ) {
         content()
     }
 }
 
+private const val COMPACT_CORNER_DP = 4
 private const val BLINK_MILLIS = 1000
 private const val BLINK_LAYERS = 6
 private const val BLINK_REACH_DP = 12f
