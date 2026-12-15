@@ -29,7 +29,6 @@ import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.testing.node.FakeNodeManager
 import org.meshtastic.core.testing.platform.FakeMeshNotificationManager
-import org.meshtastic.core.testing.platform.FakeMeshNotificationManager.LowBatteryPost
 import org.meshtastic.core.testing.radio.FakeMeshConnectionManager
 import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.proto.Data
@@ -329,8 +328,12 @@ class TelemetryPacketHandlerImplTest {
         )
         advanceUntilIdle()
 
-        val reported = Node(num = myNodeNum, deviceMetrics = checkNotNull(lowBatteryTelemetry().device_metrics))
-        assertTrue(LowBatteryPost(reported, isRemote = false) in serviceNotifications.lowBatteryPosts)
+        val metrics = checkNotNull(lowBatteryTelemetry().device_metrics)
+        assertTrue(
+            serviceNotifications.lowBatteryPosts.any {
+                !it.isRemote && it.node.num == myNodeNum && it.node.deviceMetrics == metrics
+            },
+        )
     }
 
     @Test
@@ -421,8 +424,12 @@ class TelemetryPacketHandlerImplTest {
         )
         advanceUntilIdle()
 
-        val reported = favorite.copy(deviceMetrics = checkNotNull(lowBatteryTelemetry().device_metrics))
-        assertTrue(LowBatteryPost(reported, isRemote = true) in serviceNotifications.lowBatteryPosts)
+        val metrics = checkNotNull(lowBatteryTelemetry().device_metrics)
+        assertTrue(
+            serviceNotifications.lowBatteryPosts.any {
+                it.isRemote && it.node.num == favorite.num && it.node.deviceMetrics == metrics
+            },
+        )
     }
 
     private fun lowBatteryTelemetry() = Telemetry.Builder()

@@ -30,4 +30,6 @@ class FakeGetNodeDetailsUseCase : GetNodeDetailsUseCase {
         requestedNodes += nodeId
         return flows[nodeId] ?: fallback
     }
+
+    override fun summary(nodeId: Int): Flow<NodeDetailUiState> = invoke(nodeId)
 }

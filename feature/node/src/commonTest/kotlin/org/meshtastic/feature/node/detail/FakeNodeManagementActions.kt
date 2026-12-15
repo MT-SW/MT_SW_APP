@@ -64,8 +64,9 @@ class FakeNodeManagementActions :
         ignoreRequests += node
     }
 
-    override suspend fun setIgnored(nodeNum: Int, ignored: Boolean) {
+    override suspend fun setIgnored(nodeNum: Int, ignored: Boolean, destNum: Int?): Boolean {
         this.ignored += nodeNum to ignored
+        return true
     }
 
     override fun requestMuteNode(scope: CoroutineScope, node: Node) {
@@ -80,8 +81,9 @@ class FakeNodeManagementActions :
         favoriteRequests += node
     }
 
-    override suspend fun setFavorite(nodeNum: Int, favorite: Boolean) {
+    override suspend fun setFavorite(nodeNum: Int, favorite: Boolean, destNum: Int?): Boolean {
         favorited += nodeNum to favorite
+        return true
     }
 
     override suspend fun setNodeNotes(nodeNum: Int, notes: String) {

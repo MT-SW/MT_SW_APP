@@ -17,6 +17,7 @@
 package org.meshtastic.core.ble
 
 import app.cash.turbine.test
+import com.juul.kable.Advertisement
 import dev.mokkery.MockMode
 import dev.mokkery.answering.returns
 import dev.mokkery.every

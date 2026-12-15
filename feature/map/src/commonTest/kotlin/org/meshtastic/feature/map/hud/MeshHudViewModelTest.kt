@@ -140,7 +140,7 @@ class MeshHudViewModelTest {
                 nodeRepository = nodeRepository,
                 packetRepository = packetRepository,
                 meshLogRepository = FakeMeshLogRepository(),
-                uiPrefs = org.meshtastic.core.testing.FakeUiPrefs(),
+                uiPrefs = org.meshtastic.core.testing.prefs.FakeUiPrefs(),
                 tracerouteResponseProvider = traceroutes,
                 tracerouteSnapshotRepository = snapshots,
                 mapPrefs = mapPrefs,

@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.core.model.Position
 import org.meshtastic.core.model.TelemetryType
+import org.meshtastic.proto.OnDemandType
 
 /** Records each request by destination; the state flows are set directly. */
 class FakeNodeRequestActions : NodeRequestActions {
@@ -40,6 +41,11 @@ class FakeNodeRequestActions : NodeRequestActions {
     val telemetryRequests = mutableListOf<TelemetryRequest>()
     val tracerouteRequests = mutableListOf<Request>()
     val metadataRefreshes = mutableListOf<Request>()
+    val onDemandRequests = mutableListOf<Triple<Int, String, OnDemandType>>()
+
+    override suspend fun requestOnDemand(destNum: Int, longName: String, requestType: OnDemandType) {
+        onDemandRequests += Triple(destNum, longName, requestType)
+    }
 
     override suspend fun requestUserInfo(destNum: Int, longName: String) {
         userInfoRequests += Request(destNum, longName)

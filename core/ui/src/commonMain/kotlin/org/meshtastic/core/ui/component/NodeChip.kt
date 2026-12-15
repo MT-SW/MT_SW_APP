@@ -118,14 +118,14 @@ fun NodeChip(
                 modifier = Modifier.fillMaxWidth(),
                 text = node.user.short_name.ifEmpty { "???" },
                 style =
-                    if (compact) {
-                        MaterialTheme.typography.labelSmall.copy(
-                            fontSize = COMPACT_FONT_SP.sp,
-                            lineHeight = COMPACT_FONT_SP.sp,
-                        )
-                    } else {
-                        MaterialTheme.typography.labelLarge
-                    },
+                if (compact) {
+                    MaterialTheme.typography.labelSmall.copy(
+                        fontSize = COMPACT_FONT_SP.sp,
+                        lineHeight = COMPACT_FONT_SP.sp,
+                    )
+                } else {
+                    MaterialTheme.typography.labelLarge
+                },
                 textDecoration = TextDecoration.LineThrough.takeIf { node.isIgnored },
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -233,19 +233,19 @@ fun NodeChipPreview() {
             user = user,
             isIgnored = false,
             paxcounter =
-                Paxcount.Builder()
-                    .also { wb ->
-                        wb.ble = 10
-                        wb.wifi = 5
-                    }
-                    .build(),
+            Paxcount.Builder()
+                .also { wb ->
+                    wb.ble = 10
+                    wb.wifi = 5
+                }
+                .build(),
             environmentMetrics =
-                EnvironmentMetrics.Builder()
-                    .also { wb ->
-                        wb.temperature = 25f
-                        wb.relative_humidity = 60f
-                    }
-                    .build(),
+            EnvironmentMetrics.Builder()
+                .also { wb ->
+                    wb.temperature = 25f
+                    wb.relative_humidity = 60f
+                }
+                .build(),
         )
     AppTheme { NodeChip(node = node) }
 }

@@ -58,6 +58,10 @@ internal class ScriptedPacketRepository : PacketRepository {
 
     override suspend fun getMessageCount(contact: String): Int = error("not used")
 
+    override suspend fun getMessageCounts(): Map<String, Int> = error("not used")
+
+    override suspend fun getUnreadCounts(): Map<String, Int> = error("not used")
+
     override suspend fun getUnreadCount(contact: String): Int = error("not used")
 
     override fun getUnreadCountFlow(contact: String): Flow<Int> = error("not used")

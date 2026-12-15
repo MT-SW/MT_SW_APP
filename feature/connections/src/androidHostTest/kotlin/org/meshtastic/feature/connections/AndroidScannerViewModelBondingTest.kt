@@ -66,8 +66,7 @@ class AndroidScannerViewModelBondingTest {
     fun setUp() {
         harness = ScannerViewModelHarness()
         Dispatchers.setMain(harness.testDispatcher)
-        // No device is shown, so a picked device is connected the usual way, not in the background.
-        every { harness.radioPrefs.devAddr } returns MutableStateFlow(null)
+        // No device is shown (the fake's devAddr is null), so a picked device is connected the usual way.
         viewModel =
             AndroidScannerViewModel(
                 serviceRepository = harness.serviceRepository,
