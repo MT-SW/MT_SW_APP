@@ -89,7 +89,13 @@ fun NodeChip(
     // MT_SW: the look of the chip follows the style chosen in "Look" (see GlassChip.kt).
     val labelColor = nodeChipTextColor(rememberNodeChipStyle(), Color(textColor))
     val colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = labelColor)
-    val glass = nodeChipLook(Color(nodeColor), Color(textColor), shape)
+    val glass =
+        nodeChipLook(
+            Color(nodeColor),
+            Color(textColor),
+            shape,
+            shadowScale = if (compact) COMPACT_SHADOW_SHARE else 1f,
+        )
 
     val content: @Composable () -> Unit = {
         Box(
@@ -126,6 +132,9 @@ fun NodeChip(
 }
 
 private const val COMPACT_CORNER_DP = 4
+
+/** The shadow of the mini plate is this part of the shadow of the full chip. */
+private const val COMPACT_SHADOW_SHARE = 0.35f
 private const val BLINK_MILLIS = 1000
 private const val BLINK_LAYERS = 6
 private const val BLINK_REACH_DP = 12f

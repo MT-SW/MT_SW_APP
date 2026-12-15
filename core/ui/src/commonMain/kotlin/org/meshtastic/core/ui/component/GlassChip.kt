@@ -99,11 +99,18 @@ fun nodeChipRim(style: Int, foreground: Color, base: Color): Color? = when (styl
  * the visible chip only (never to an area with invisible touch padding).
  */
 @Composable
-fun nodeChipLook(base: Color, foreground: Color, shape: Shape, style: Int = rememberNodeChipStyle()): Modifier {
+fun nodeChipLook(
+    base: Color,
+    foreground: Color,
+    shape: Shape,
+    style: Int = rememberNodeChipStyle(),
+    shadowScale: Float = 1f,
+): Modifier {
     val rim = nodeChipRim(style, foreground, base)
     // The standard style casts the shadow of the cards of the node list, the 3D glass the one of the glass inputs.
     val shadowGroup = if (style == UiOptions.NODE_CHIP_GLASS_3D) UiOptions.GROUP_INPUT else UiOptions.GROUP_CARDS
-    val shadow = if (style != UiOptions.NODE_CHIP_FLAT) Modifier.elementLook(shadowGroup, shape) else Modifier
+    val shadow =
+        if (style != UiOptions.NODE_CHIP_FLAT) Modifier.elementLook(shadowGroup, shape, shadowScale) else Modifier
     val rimWidth = if (style == UiOptions.NODE_CHIP_STANDARD) STANDARD_RIM_DP.dp else 1.dp
     val border = if (rim != null) Modifier.border(rimWidth, rim, shape) else Modifier
     val fill = Brush.verticalGradient(nodeChipFillColors(style, base))

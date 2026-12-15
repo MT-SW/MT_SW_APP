@@ -116,40 +116,46 @@ private fun seeThroughAlpha(strength: Int): Float = (1f - strength / PERCENT).co
  * Every other look leaves the element exactly as it is.
  */
 @Composable
-fun Modifier.elementLook(group: String, shape: Shape = RoundedCornerShape(12.dp)): Modifier {
+fun Modifier.elementLook(
+    group: String,
+    shape: Shape = RoundedCornerShape(12.dp),
+    /** MT_SW: below 1 for a small element (a mini plate), so that its shadow keeps in proportion with its size. */
+    shadowScale: Float = 1f,
+): Modifier {
     val options = rememberUiOptions()
     val style = options.element(group)
     return when (style.look) {
-        ElementLook.DEPTH -> depthLook(style.strength, shape, options.rimDp(), isDarkSurface())
+        ElementLook.DEPTH ->
+            depthLook((style.strength * shadowScale).toInt(), shape, options.rimDp(), isDarkSurface())
 
         // MT_SW: glass casts a soft shadow of its own ("Shadow under glass"); on a dark theme a black shadow cannot
         // be seen, so there it is a soft light glow that lifts the element off the background.
         ElementLook.GLASS ->
             when (group) {
-                in CARD_GROUPS -> cardShadow(options.glassShadowDp(), shape, isDarkSurface())
+                in CARD_GROUPS -> cardShadow(options.glassShadowDp() * shadowScale, shape, isDarkSurface())
 
                 UiOptions.GROUP_BUBBLES,
                 UiOptions.GROUP_INPUT,
                 UiOptions.GROUP_SEARCH,
                 ->
-                    cardShadow(options.glassShadowDp() * BUBBLE_SHADOW_SHARE, shape, isDarkSurface())
+                    cardShadow(options.glassShadowDp() * shadowScale * BUBBLE_SHADOW_SHARE, shape, isDarkSurface())
 
-                else -> softShadow(options.glassShadowDp(), shape, isDarkSurface())
+                else -> softShadow(options.glassShadowDp() * shadowScale, shape, isDarkSurface())
             }
 
         // The cards are see-through ("transparent") by default, and glass-looking as well: they cast the same shadow.
         // The message bubbles cast a lighter one.
         ElementLook.TRANSPARENT ->
             when (group) {
-                in CARD_GROUPS -> cardShadow(options.glassShadowDp(), shape, isDarkSurface())
+                in CARD_GROUPS -> cardShadow(options.glassShadowDp() * shadowScale, shape, isDarkSurface())
 
                 UiOptions.GROUP_BUBBLES,
                 UiOptions.GROUP_INPUT,
                 ->
-                    cardShadow(options.glassShadowDp() * BUBBLE_SHADOW_SHARE, shape, isDarkSurface())
+                    cardShadow(options.glassShadowDp() * shadowScale * BUBBLE_SHADOW_SHARE, shape, isDarkSurface())
 
                 // MT_SW: pop-up windows cast a shadow like the cards do.
-                UiOptions.GROUP_DIALOGS -> cardShadow(options.glassShadowDp(), shape, isDarkSurface())
+                UiOptions.GROUP_DIALOGS -> cardShadow(options.glassShadowDp() * shadowScale, shape, isDarkSurface())
 
                 else -> this
             }
