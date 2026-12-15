@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">Τα ίδια στατιστικά με τη μόνιμη ειδοποίηση: κατάσταση δικτύου ή ένας παρακολουθούμενος κόμβος</string>
+    <string name="widget_mesh_status_label">Στατιστικά MT_SW</string>
+    <string name="widget_sos_description">Πατήστε το γρήγορα αρκετές φορές στη σειρά για να στείλετε τον συναγερμό (ο αριθμός ορίζεται στο SOS)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">Εστάλη</string>
+</resources>

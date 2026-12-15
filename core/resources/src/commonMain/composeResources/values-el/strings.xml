@@ -65,7 +65,7 @@
     <!-- CO2 -->
     <!-- COMPASS -->
     <!-- CONFIG -->
-    <string name="connected_sleeping">Συνδεδεμένο στο radio, αλλά βρίσκεται σε ύπνωση</string>
+    <string name="connected_sleeping">Συνδεδεμένο στη συσκευή, αλλά βρίσκεται σε ύπνωση</string>
     <!-- CONNECTION -->
     <string name="copy">Αντιγραφή</string>
     <!-- DEBUG -->
@@ -109,7 +109,7 @@
     <string name="filter_icon">Φίλτρο</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Απαιτείται ενημέρωση υλικολογισμικού</string>
-    <string name="firmware_old">Το λογισμικό του πομποδεκτη είναι πολύ παλιό για να μιλήσει σε αυτήν την εφαρμογή. Για περισσότερες πληροφορίες σχετικά με αυτό ανατρέξτε στον <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">οδηγό εγκατάστασης του Firmware</a>.</string>
+    <string name="firmware_old">Το υλικολογισμικό της συσκευής είναι πολύ παλιό για να επικοινωνεί με αυτή την εφαρμογή. Για περισσότερες πληροφορίες, δείτε &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;τον οδηγό εγκατάστασης υλικολογισμικού μας&lt;/a&gt;.</string>
     <string name="firmware_too_old">Απαιτείται ενημέρωση υλικολογισμικού.</string>
     <string name="firmware_update_details">Λεπτομέρειες</string>
     <string name="firmware_update_failed">Αποτυχία ενημέρωσης</string>
@@ -173,7 +173,7 @@
     <string name="mqtt_status_disconnected">Αποσυνδεδεμένο</string>
     <string name="mqtt_topic_finder_level_region">Περιφέρεια</string>
     <string name="must_set_region">Πρέπει να ορίσετε μια περιοχή!</string>
-    <string name="must_update">Πρέπει να ενημερώσετε την εφαρμογή μέσω Google Play store (ή Github). Είναι πολύ παλαιά ώστε να συνδεθεί με το radio.</string>
+    <string name="must_update">Πρέπει να ενημερώσετε την εφαρμογή από το Google Play ή από το GitHub, επειδή είναι πολύ παλιά για να επικοινωνεί με το λογισμικό αυτής της συσκευής. <a href="https://meshtastic.org/docs/software/android/installation">Περισσότερες πληροφορίες (αγγλικά)</a>.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 εβδομάδα</string>
     <string name="mute_8_hours">8 ώρες</string>
@@ -269,8 +269,8 @@
     <!-- TAK -->
     <string name="telemetry">Τηλεμετρία</string>
     <string name="theme">Θέμα</string>
-    <string name="theme_dark">Σκούρο</string>
-    <string name="theme_light">Φωτεινό</string>
+    <string name="theme_dark">Τυπικό</string>
+    <string name="theme_light">Τυπικό</string>
     <string name="theme_system">Προκαθορισμένο του συστήματος</string>
     <string name="timeout">Λήξη χρονικού ορίου</string>
     <!-- TRACEROUTE -->
