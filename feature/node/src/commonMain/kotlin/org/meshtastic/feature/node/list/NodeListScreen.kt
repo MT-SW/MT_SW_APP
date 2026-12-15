@@ -533,10 +533,11 @@ fun NodeListScreen(
                             val longClick = if (!isThisNode || canEditStatus) openMenu else null
 
                             val isActive = remember(activeNodeId, node.num) { activeNodeId == node.num }
-                            val relayNodeName =
+                            val relayNode =
                                 remember(relayNodeIds[node.num], unfilteredNodes, ourNode) {
                                     relayNodeIds[node.num]?.let { relayId ->
-                                        Node.getRelayNode(relayId, unfilteredNodes, ourNode?.num)?.user?.short_name
+                                        Node.getRelayNode(relayId, unfilteredNodes, ourNode?.num)
+                                            ?.takeIf { it.user.short_name.isNotEmpty() }
                                     }
                                 }
 
@@ -556,7 +557,7 @@ fun NodeListScreen(
                                             isActive = isActive,
                                             showTelemetry = showTelemetry,
                                             deviceImageUrl = deviceImageUrls[node.user.hw_model.value],
-                                            relayNodeName = relayNodeName,
+                                            relayNode = relayNode,
                                             neighborCount = neighborReports[node.num]?.neighbors?.size,
                                         )
 
@@ -580,7 +581,7 @@ fun NodeListScreen(
                                             showTelemetry = showTelemetry,
                                             tempInFahrenheit = state.tempInFahrenheit,
                                             deviceImageUrl = deviceImageUrls[node.user.hw_model.value],
-                                            relayNodeName = relayNodeName,
+                                            relayNode = relayNode,
                                             neighborCount = neighborReports[node.num]?.neighbors?.size,
                                         )
                                 }

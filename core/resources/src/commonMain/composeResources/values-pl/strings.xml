@@ -4231,7 +4231,7 @@
     <string name="presence_ask_now_all">Zapytaj wszystkie słyszane węzły</string>
     <string name="presence_ask_now_progress">Zapytano %1$d z %2$d</string>
     <string name="presence_ask_now_stop">Przerwij pytanie</string>
-    <string name="ack_relayed_by">Potwierdzenie przekazał(a) %1$s</string>
+    <string name="ack_relayed_by">Potwierdzenie przekazał %1$s</string>
     <string name="cardinal_e">Wsch</string>
     <string name="cardinal_n">Pn</string>
     <string name="cardinal_ne">Pn-Wsch</string>
@@ -4246,7 +4246,7 @@
     <string name="co2_level_unsafe">Niebezpieczne</string>
     <string name="pressure_high">Wysokie</string>
     <string name="pressure_low">Niskie</string>
-    <string name="relayed_by">Przekazał(a) %1$s</string>
+    <string name="relayed_by">Przekazał %1$s</string>
     <string name="signal_survey_delete_confirm">Usunąć tę sesję i jej odczyty?</string>
     <string name="signal_survey_description">Tylko nasłuchuje: zapisuje siłę sygnału każdego pakietu, który słyszy radio, razem z lokalizacją (telefonu albo własną pozycją radia z GPS, gdy ją podaje) i rysuje ją na mapie. Nic nie jest wysyłane, a zapis zostaje na tym urządzeniu.</string>
     <string name="signal_survey_export">Eksportuj CSV</string>

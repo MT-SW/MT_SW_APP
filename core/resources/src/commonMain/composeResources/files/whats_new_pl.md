@@ -71,6 +71,7 @@
 - **Bluetooth: nowsza biblioteka Kable 0.46.0 (wszystkie wersje).** Gdy łączenie na Androidzie nie uda się na ustalaniu rozmiaru pakietu, następna próba idzie bez tej prośby. Komputer odczytuje rozmiar pakietu z urządzenia. Do sprawdzenia na urządzeniach.
 - **Aktualizacja firmware: więcej prób po niepowodzeniu (wszystkie wersje).** Gdy urządzenie nRF52 nie pokaże się w trybie aktualizacji, aplikacja prosi je o to jeszcze do ośmiu razy. „Ponów próbę” po nieudanej aktualizacji ESP32 najpierw łączy się z urządzeniem. Przez Wi-Fi dłużej szuka urządzenia (10 s zamiast 3 s). Gdy aktualizacja nRF52 przez Bluetooth nie ruszy, pojawia się przycisk „Zaktualizuj przez USB” (przy własnym pliku prosi o plik .uf2). Przez Wi-Fi przyjmowana jest tylko odpowiedź od aktualizowanego urządzenia.
 - **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b12774 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
+- Lista węzłów: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 ## fix | Naprawione błędy
 - Przycisk Mapy zawsze wraca do widoku całej sieci, także po przesunięciu mapy i po powrocie do aplikacji z tła.
 - Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
@@ -114,6 +115,7 @@
 - **Mysz i płytka dotykowa: okna nie zamykają się przypadkiem przy przewijaniu.** Szybkie przewinięcie kółkiem lub płytką dotykową zatrzymuje się na górze. Okno zamyka dopiero drugie przewinięcie do góry po krótkiej przerwie. Na komputerze reszta tego ruchu nie przybliża już mapy pod oknem.
 - **Test asystenta i /sprzet po polsku (wszystkie wersje).** W polskiej aplikacji pytanie testowe i raport o sprzęcie były po angielsku. Teraz mają język aplikacji, a miejsce działania dyktowania jest opisane po polsku. Po polsku jest też porównanie NPU i karty graficznej. Na iPhonie/iPadzie test dyktowania pokazuje, gdzie ono działa (wcześniej „?”).
 - **Można pominąć wybór folderu na logi (wszystkie wersje).** Przycisk „Zapisuj w folderze aplikacji” przy starcie i w „Dane i logi”. Na iPadzie, gdzie okno wyboru nie przepuszczało dalej, da się teraz wejść do aplikacji. Folder na logi jest w sekcji „Foldery”, obok folderu zdjęć. Część o logach jest uporządkowana, z osobnymi ikonami.
+- „Rozłącz” i „Zatrzymaj łączenie” działają od pierwszego kliknięcia, także gdy łączenie przez USB się nie udaje lub zmienił się adres portu.
 ## orig | Zmiany względem oryginału
 - Zaktualizowano do oryginału w wersji 2.8.6.
 

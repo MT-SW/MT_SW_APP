@@ -147,7 +147,7 @@ fun NodeItem(
     isActive: Boolean = false,
     showTelemetry: Boolean = true,
     deviceImageUrl: String? = null,
-    relayNodeName: String? = null,
+    relayNode: Node? = null,
     neighborCount: Int? = null,
 ) {
     val originalLongName = thatNode.effectiveLongName.ifEmpty { stringResource(Res.string.unknown_username) }
@@ -288,7 +288,7 @@ fun NodeItem(
                 thatNode = thatNode,
                 isThisNode = isThisNode,
                 contentColor = contentColor,
-                relayNodeName = relayNodeName,
+                relayNode = relayNode,
             )
 
             // The extra line carries the sensors (environment metrics switch) and the optional statistics.
@@ -361,7 +361,7 @@ private fun NodeBatteryPositionRow(
 // signalChip is assigned once while the list is built, in the same composition that reads it.
 @Suppress("CyclomaticComplexMethod", "LongMethod", "VarsWithoutStateBacking")
 @Composable
-private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Color, relayNodeName: String? = null) {
+private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Color, relayNode: Node? = null) {
     // The signal pill bundles SNR + RSSI + quality into one row. It's wider than a 1/3 grid cell, so it renders on
     // its own line at natural width; the short metrics flow in the grid.
     var signalChip: (@Composable () -> Unit)? = null
@@ -393,15 +393,7 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
             } else {
                 if (thatNode.hopsAway > 0) {
                     add { HopsInfo(hops = thatNode.hopsAway, contentColor = contentColor) }
-                    relayNodeName?.let { name ->
-                        add {
-                            Text(
-                                text = stringResource(Res.string.relayed_by, name),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = contentColor,
-                            )
-                        }
-                    }
+                    relayNode?.let { relay -> add { RelayedByLabel(relayNode = relay, color = contentColor) } }
                 } else if (thatNode.hopsAway == 0 && !thatNode.viaMqtt) {
                     val snr = thatNode.snrOrNull
                     val rssi = thatNode.rssiOrNull
@@ -761,3 +753,24 @@ private fun NodeItemFooter(thatNode: Node, contentColor: Color, deviceImageUrl: 
 
 private const val CARD_PERCENT = 100f
 private const val MIN_CARD_ALPHA = 0.12f
+
+private const val RELAY_MARK = "\u0001"
+
+/**
+ * MT_SW: "Relayed by" with the relaying device drawn as a small plate in its own colour and with its short name
+ * (instead of plain text that blends into the line). The words around the name come from the same translated text as
+ * before, so every language keeps its own word order.
+ */
+@Composable
+internal fun RelayedByLabel(relayNode: Node, color: Color) {
+    val parts = stringResource(Res.string.relayed_by, RELAY_MARK).split(RELAY_MARK, limit = 2)
+    val before = parts.getOrNull(0).orEmpty().trim()
+    val after = parts.getOrNull(1).orEmpty().trim()
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(RELAY_GAP_DP.dp)) {
+        if (before.isNotEmpty()) Text(text = before, style = MaterialTheme.typography.labelSmall, color = color)
+        NodeChip(node = relayNode, compact = true)
+        if (after.isNotEmpty()) Text(text = after, style = MaterialTheme.typography.labelSmall, color = color)
+    }
+}
+
+private const val RELAY_GAP_DP = 4

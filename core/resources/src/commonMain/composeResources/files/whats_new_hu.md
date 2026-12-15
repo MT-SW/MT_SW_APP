@@ -71,6 +71,7 @@
 - **Bluetooth: újabb Kable 0.46.0 könyvtár (minden verzió).** Ha a csatlakozás Androidon a csomagméret egyeztetésénél nem sikerül, a következő próbálkozás e kérés nélkül megy. A számítógép a csomagméretet az eszköztől olvassa ki. Eszközökön ellenőrizendő.
 - **Firmware-frissítés: több újrapróbálkozás sikertelen után (minden verzió).** Ha az nRF52-eszköz nem jelenik meg frissítési módban, az alkalmazás még legfeljebb nyolcszor kéri ezt tőle. Az ESP32 sikertelen frissítése utáni „Újrapróbálás” előbb csatlakozik az eszközhöz. Wi-Fi-n keresztül tovább keresi az eszközt (10 s 3 s helyett). Ha az nRF52 frissítése Bluetooth-on nem indul el, megjelenik az „Frissítés USB-n keresztül” gomb (saját fájlnál .uf2 fájlt kér). Wi-Fi-n keresztül csak a frissítendő eszköz válaszát fogadjuk el.
 - **Újabb AI-motorok (minden verzió).** Az asszisztens, a fordító és a diktálás a llama.cpp b12774 és a whisper.cpp 1.9.6 verzióját használja. Az alkalmazás újra letölti a motort. A Wire (OnDemand és Sniffer) is 7.2.2-re frissült.
+- Csomópontlista: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 ## fix | Javított hibák
 - A Térkép gomb mindig visszavisz a teljes hálózat nézetére, a térkép eltolása után és a háttérből való visszatérés után is.
 - A csomópontok fülének újbóli érintése a keresőmező szövegét is törli, nem csak a listát.
@@ -114,6 +115,7 @@
 - **Egér és érintőpanel: az ablakok véletlenül nem záródnak görgetéskor.** A gyors görgetés kerékkel vagy érintőpanelen felül áll meg. Az ablak csak akkor záródik, ha rövid szünet után újra felfelé görgetünk. Számítógépen a mozdulat maradéka már nem nagyítja az ablak alatti térképet.
 - **Asszisztens-teszt és /sprzet lengyelül (minden verzió).** A lengyel alkalmazásban a tesztkérdés és az eszköz-jelentés angolul volt. Most az alkalmazás nyelvét használják, a diktálás működési helyét pedig lengyelül írjuk le. Lengyelül van az NPU és a grafikus kártya összehasonlítása is. iPhone/iPaden a diktálásteszt megmutatja, hol működik (korábban „?” jelent meg).
 - **Kihagyható a naplómappa választása (minden verzió).** A „Mentés az alkalmazás mappájába” gomb az indításkor és a „Adatok és naplók” alatt. iPaden, ahol a választóablak nem engedte tovább, most be lehet lépni az alkalmazásba. A naplómappa a „Mappák” szakaszban van, a fotómappa mellett. A naplókról szóló rész rendezett, külön ikonokkal.
+- A „Leválasztás” és a „Csatlakozás leállítása” az első koppintásra működik, akkor is, ha az USB-s csatlakozás nem sikerül, vagy megváltozott a port címe.
 ## orig | Változások az eredetihez képest
 - Frissítve az eredeti 2.8.6-os verziójához.
 

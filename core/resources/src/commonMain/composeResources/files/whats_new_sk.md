@@ -71,6 +71,7 @@
 - **Bluetooth: novšia knižnica Kable 0.46.0 (všetky verzie).** Keď pripojenie na Androide nezvládne zistiť veľkosť paketu, ďalší pokus ide bez tohto kroku. Počítač číta veľkosť paketu zo zariadenia. Treba overiť na zariadeniach.
 - **Aktualizácia firmvéru: viac pokusov po neúspechu (všetky verzie).** Keď sa zariadenie nRF52 neukáže v režime aktualizácie, aplikácia ho požiada o to ešte až osemkrát. Pri pokuse po neúspešnej aktualizácii ESP32 sa najprv pokúsi spojiť so zariadením. Cez Wi-Fi hľadá zariadenie dlhšie (10 s namiesto 3 s). Keď aktualizácia nRF52 cez Bluetooth nerozbehne, objaví sa tlačidlo „Aktualizovať cez USB“ (pri vlastnom súbore žiada súbor .uf2). Cez Wi-Fi sa prijíma len odpoveď od aktualizovaného zariadenia.
 - **Novšie AI motory (všetky verzie).** Asistent, prekladateľ a diktovanie používajú llama.cpp b12774 a whisper.cpp 1.9.6. Aplikácia motor stiahne znova. Aktualizovaný je aj Wire (OnDemand a Sniffer) na verziu 7.2.2.
+- Zoznam uzlov: zariadenie, ktoré paket preposlalo, je zobrazené ako malá plaketa vo svojej farbe s krátkym názvom namiesto obyčajného textu.
 ## fix | Opravené chyby
 - Tlačidlo Mapa sa vždy vráti na pohľad na celú sieť, aj po posunutí mapy a po návrate do aplikácie z pozadia.
 - Opätovné ťuknutie na kartu uzlov vymaže aj text vo vyhľadávacom poli, nielen filter zoznamu.
@@ -114,6 +115,7 @@
 - **Myš a dotykový panel: okná sa nezatvárajú náhodou pri posúvaní.** Rýchle posunutie kolieskom alebo prstom na dotykovej ploche sa zastaví pri okraji. Okno sa zatvorí až pri druhom posunutí k okraju po krátkej prestávke. Na počítači zvyšok tohto pohybu už nepribližuje mapu pod oknom.
 - **Test asistenta a /sprzet po poľsky (všetky verzie).** V poľskej aplikácii mali byť otázka na test a správa o hardvéri v angličtine. Teraz má jazyk aplikácie a miesto diktovania je opísané po poľsky. Po poľsky je aj porovnanie NPU a grafickej karty. Na iPhone/iPad test diktovania ukazuje, kde funguje (predtým „?“).
 - **Možnosť preskočiť výber priečinka na logy (všetky verzie).** Tlačidlo „Ukladať do priečinka aplikácie“ pri štarte a v „Dáta a logy“. Na iPad, kde výber nepustil ďalej, sa dá teraz vstúpiť do aplikácie. Priečinok na logy je v sekcii „Priečinky“, vedľa priečinka fotiek. Časť o logoch je upratovaná, s osobitnými ikonami.
+- „Odpojiť“ a „Zastaviť pripájanie“ fungujú už na prvé ťuknutie, aj keď sa pripojenie cez USB nepodarí alebo sa zmenila adresa portu.
 ## orig | Zmeny oproti originálu
 - Aktualizované na originál vo verzii 2.8.6.
 

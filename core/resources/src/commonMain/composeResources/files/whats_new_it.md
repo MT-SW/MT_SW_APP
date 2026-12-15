@@ -71,6 +71,7 @@
 - **Bluetooth: libreria Kable 0.46.0 più recente (tutte le versioni).** Quando il collegamento su Android non riesce durante la negoziazione della dimensione del pacchetto, il tentativo successivo avviene senza questa richiesta. Il computer legge la dimensione del pacchetto dal dispositivo. Da verificare sui dispositivi.
 - **Aggiornamento firmware: più tentativi dopo un errore (tutte le versioni).** Quando un dispositivo nRF52 non compare in modalità di aggiornamento, l'app glielo chiede fino a otto volte. “Riprova” dopo un aggiornamento ESP32 fallito si collega prima al dispositivo. Via Wi-Fi cerca il dispositivo più a lungo (10 s invece di 3 s). Quando l'aggiornamento nRF52 via Bluetooth non parte, compare il pulsante “Aggiorna via USB” (con file proprio chiede un file .uf2). Via Wi-Fi viene accettata solo la risposta del dispositivo aggiornato.
 - **Motori AI più recenti (tutte le versioni).** Assistente, traduttore e dettatura usano llama.cpp b12774 e whisper.cpp 1.9.6. L'app scaricherà di nuovo il motore. Aggiornato anche Wire (OnDemand e Sniffer) alla 7.2.2.
+- Elenco dei nodi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 ## fix | Errori corretti
 - Il pulsante Mappa torna sempre alla vista di tutta la rete, anche dopo aver spostato la mappa e al ritorno dallo sfondo.
 - Toccando di nuovo la scheda dei nodi si cancella anche il testo del campo di ricerca, non solo il filtro dell’elenco.
@@ -114,6 +115,7 @@
 - **Mouse e trackpad: le finestre non si chiudono per caso durante lo scorrimento.** Uno scorrimento veloce con la rotella o il trackpad si ferma in alto. La finestra si chiude solo con un secondo scorrimento verso l'alto dopo una breve pausa. Sul computer il resto di questo movimento non ingrandisce più la mappa sotto la finestra.
 - **Test dell'assistente e /sprzet in polacco (tutte le versioni).** Nell'app polacca il test e il rapporto sull'hardware erano in inglese. Ora usano la lingua dell'app, e il luogo di funzionamento della dettatura è descritto in polacco. In polacco c'è anche il confronto tra NPU e scheda grafica. Su iPhone/iPad il test della dettatura mostra dove funziona (prima “?”).
 - **Si può saltare la scelta della cartella dei log (tutte le versioni).** Pulsante “Salva nella cartella dell'app” all'avvio e in “Dati e log”. Su iPad, dove la finestra di scelta non lasciava andare avanti, ora si può entrare nell'app. La cartella dei log è nella sezione “Cartelle”, accanto alla cartella delle foto. La parte sui log è riordinata, con icone separate.
+- «Disconnetti» e «Interrompi connessione» funzionano al primo tocco, anche quando la connessione USB fallisce o l’indirizzo della porta è cambiato.
 ## orig | Modifiche rispetto all'originale
 - Aggiornato all'originale nella versione 2.8.6.
 

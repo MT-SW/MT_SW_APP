@@ -69,7 +69,6 @@ import org.meshtastic.core.resources.node_incomplete
 import org.meshtastic.core.resources.node_list_click_label
 import org.meshtastic.core.resources.node_list_long_click_label
 import org.meshtastic.core.resources.pressure
-import org.meshtastic.core.resources.relayed_by
 import org.meshtastic.core.resources.unknown_username
 import org.meshtastic.core.resources.uptime
 import org.meshtastic.core.ui.icon.Channel
@@ -125,7 +124,7 @@ fun NodeItemCompact(
     showTelemetry: Boolean = true,
     tempInFahrenheit: Boolean = false,
     deviceImageUrl: String? = null,
-    relayNodeName: String? = null,
+    relayNode: Node? = null,
     neighborCount: Int? = null,
 ) {
     val longName = thatNode.effectiveLongName.ifEmpty { stringResource(Res.string.unknown_username) }
@@ -263,7 +262,7 @@ fun NodeItemCompact(
                     showChannel = showChannel,
                     showRole = showRole,
                     deviceImageUrl = deviceImageUrl,
-                    relayNodeName = relayNodeName,
+                    relayNode = relayNode,
                 )
             }
         }
@@ -466,7 +465,7 @@ private fun CompactFooterRow(
     showChannel: Boolean,
     showRole: Boolean,
     deviceImageUrl: String?,
-    relayNodeName: String? = null,
+    relayNode: Node? = null,
 ) {
     val tertiaryColor = MaterialTheme.colorScheme.outline
     val etherItems = etherInlineItems(thatNode, isThisNode, forceIconsOnly = true, compactCard = true)
@@ -503,15 +502,7 @@ private fun CompactFooterRow(
                         text = thatNode.hopsAway.toString(),
                     )
                 }
-                relayNodeName?.let { name ->
-                    add {
-                        Text(
-                            text = stringResource(Res.string.relayed_by, name),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = tertiaryColor,
-                        )
-                    }
-                }
+                relayNode?.let { relay -> add { RelayedByLabel(relayNode = relay, color = tertiaryColor) } }
             }
             addAll(etherItems)
             if (showChannel && thatNode.channel > 0) {

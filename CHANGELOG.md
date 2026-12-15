@@ -80,6 +80,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Bluetooth: nowsza biblioteka Kable 0.46.0 (wszystkie wersje).** Gdy łączenie na Androidzie nie uda się na ustalaniu rozmiaru pakietu, następna próba idzie bez tej prośby. Komputer odczytuje rozmiar pakietu z urządzenia. Do sprawdzenia na urządzeniach.
 * **Nowsze silniki AI (wszystkie wersje).** Asystent, tłumacz i dyktowanie używają llama.cpp b12774 i whisper.cpp 1.9.6. Aplikacja pobierze silnik od nowa. Zaktualizowano też Wire (OnDemand i Sniffer) do 7.2.2.
 * **Czerwona plakietka z liczbą nieprzeczytanych wiadomości (wszystkie wersje).** Była różowa i płaska (na dolnym pasku, przy przełączniku urządzeń), a na liście rozmów żółta. Teraz wszędzie jest jedna czerwona plakietka w kolorze aplikacji i w stylu przycisków z „Wygląd” (domyślnie cienki obrys na szkle z delikatną poświatą, do wyboru szkło i klasyczny). Ma pełne tło, więc ikona pod nią nie prześwituje.
+* Lista węzłów: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze (w stylu plakietek węzłów z „Wygląd”) z krótką nazwą, zamiast zwykłego tekstu. Napis „Przekazał(a)” skrócony do „Przekazał”.
 
 ##### Poprawione błędy
 
@@ -1225,6 +1226,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
 * **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
 * **Red badge with the number of unread messages (all versions).** It was pink and flat (on the bottom bar, at the device switcher) and yellow on the conversation list. Now there is one red badge everywhere, in the red of the app and in the style of the buttons chosen in "Look" (by default a thin outline on glass with a soft glow; glass and classic are available). It has a solid background, so the icon below does not shine through.
+* Node list: the device that relayed a packet is shown as a small plate in its own colour (in the style of the node plates from “Look”) with its short name, instead of plain text. The Polish label “Przekazał(a)” is shortened to “Przekazał”.
 
 ##### Fixed bugs
 

@@ -71,6 +71,7 @@
 - **Bluetooth: neuere Bibliothek Kable 0.46.0 (alle Versionen).** Schlägt die Verbindung unter Android bei der Paketgrößen-Aushandlung fehl, geht der nächste Versuch ohne diese Anfrage. Der Computer liest die Paketgröße vom Gerät. Auf Geräten noch zu prüfen.
 - **Firmware-Aktualisierung: mehr Versuche nach einem Fehlschlag (alle Versionen).** Erscheint ein nRF52-Gerät nicht im Aktualisierungsmodus, bittet die App es bis zu achtmal darum. „Erneut versuchen” nach einer fehlgeschlagenen ESP32-Aktualisierung verbindet sich zuerst mit dem Gerät. Über Wi-Fi sucht es das Gerät länger (10 s statt 3 s). Kommt die nRF52-Aktualisierung über Bluetooth nicht voran, erscheint die Schaltfläche „Über USB aktualisieren” (bei einer eigenen Datei fragt sie nach einer .uf2-Datei). Über Wi-Fi wird nur die Antwort des aktualisierten Geräts angenommen.
 - **Neuere KI-Engines (alle Versionen).** Assistent, Übersetzer und Diktieren verwenden llama.cpp b12774 und whisper.cpp 1.9.6. Die App lädt die Engine neu herunter. Außerdem wurde Wire (OnDemand und Sniffer) auf 7.2.2 aktualisiert.
+- Knotenliste: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 ## fix | Behobene Fehler
 - Die Karten-Schaltfläche kehrt immer zur Ansicht des ganzen Netzes zurück, auch nach dem Verschieben der Karte und nach der Rückkehr aus dem Hintergrund.
 - Erneutes Tippen auf den Knoten-Tab löscht auch den Text im Suchfeld, nicht nur den Listenfilter.
@@ -114,6 +115,7 @@
 - **Maus und Touchpad: Fenster schließen sich beim Scrollen nicht versehentlich.** Schnelles Scrollen mit dem Rad oder Touchpad hält oben an. Das Fenster schließt erst ein zweites Scrollen nach oben nach einer kurzen Pause. Auf dem Computer zoomt der Rest dieser Bewegung die Karte unter dem Fenster nicht mehr heran.
 - **Assistenten-Test und /sprzet auf Polnisch (alle Versionen).** In der polnischen App waren die Testfrage und der Gerätebericht auf Englisch. Jetzt haben sie die Sprache der App, und der Ort, an dem das Diktieren arbeitet, wird auf Polnisch beschrieben. Auf Polnisch steht auch der Vergleich von NPU und Grafikkarte. Auf iPhone/iPad zeigt der Diktier-Test, wo er arbeitet (vorher „?”).
 - **Die Wahl des Protokollordners kann übersprungen werden (alle Versionen).** Die Schaltfläche „In den App-Ordner speichern” gibt es beim Start und unter „Daten und Protokolle”. Auf dem iPad, wo das Auswahlfenster nicht weiterließ, kommt man jetzt in die App. Der Protokollordner steht im Abschnitt „Ordner” neben dem Fotoordner. Der Protokollteil ist aufgeräumt und hat eigene Symbole.
+- „Trennen“ und „Verbinden stoppen“ funktionieren schon beim ersten Tippen, auch wenn die USB-Verbindung fehlschlägt oder sich die Port-Adresse geändert hat.
 ## orig | Änderungen gegenüber dem Original
 - Auf den Stand des Originals in Version 2.8.6 aktualisiert.
 

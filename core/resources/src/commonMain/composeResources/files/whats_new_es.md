@@ -71,6 +71,7 @@
 - **Bluetooth: biblioteca Kable 0.46.0 más reciente (todas las versiones).** Si en Android la conexión falla al determinar el tamaño del paquete, el siguiente intento se hace sin esa petición. El ordenador lee el tamaño del paquete desde el dispositivo. Pendiente de comprobar en dispositivos.
 - **Actualización de firmware: más intentos tras un fallo (todas las versiones).** Si el dispositivo nRF52 no aparece en modo de actualización, la aplicación se lo pide hasta ocho veces más. «Reintentar» tras una actualización fallida de ESP32 primero se conecta con el dispositivo. Por Wi-Fi busca el dispositivo más tiempo (10 s en lugar de 3 s). Si la actualización de nRF52 por Bluetooth no avanza, aparece el botón «Actualizar por USB» (con archivo propio pide un archivo .uf2). Por Wi-Fi solo se acepta la respuesta del dispositivo que se actualiza.
 - **Motores de IA más recientes (todas las versiones).** El asistente, el traductor y el dictado usan llama.cpp b12774 y whisper.cpp 1.9.6. La aplicación descargará el motor de nuevo. También se actualizó Wire (OnDemand y Sniffer) a 7.2.2.
+- Lista de nodos: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 ## fix | Errores corregidos
 - El botón Mapa vuelve siempre a la vista de toda la red, también después de mover el mapa y de regresar a la aplicación desde segundo plano.
 - Al tocar de nuevo la pestaña de nodos también se borra el texto del campo de búsqueda, no solo el filtro de la lista.
@@ -114,6 +115,7 @@
 - **Nombre correcto al conectar.** Un dispositivo conectado en segundo plano podía recibir el nombre de otro (p. ej., Bluetooth mostraba una dirección de red). Ahora cada uno conserva el suyo.
 - **Prueba del asistente y /sprzet en polaco (todas las versiones).** En la aplicación en polaco, la pregunta de prueba y el informe del hardware estaban en inglés. Ahora usan el idioma de la aplicación, y el lugar de funcionamiento del dictado se describe en polaco. También la comparación de NPU y tarjeta gráfica está en polaco. En iPhone/iPad, la prueba de dictado muestra dónde funciona (antes «?»).
 - **Se puede omitir la elección de carpeta para registros (todas las versiones).** Botón «Guardar en la carpeta de la aplicación» al arrancar y en «Datos y registros». En iPad, donde la ventana de elección no dejaba seguir, ahora se puede entrar en la aplicación. La carpeta de registros está en la sección «Carpetas», junto a la carpeta de fotos. La parte sobre registros está ordenada, con iconos propios.
+- «Desconectar» y «Detener conexión» funcionan al primer toque, también cuando falla la conexión por USB o cambió la dirección del puerto.
 ## orig | Cambios respecto al original
 - Actualizado al original en la versión 2.8.6.
 

@@ -78,6 +78,8 @@ fun NodeChip(
     onClick: ((Node) -> Unit)? = null,
     /** MT_SW: the shadow blinks with the connection icon when the option in "Look" is on (only our node on the bar). */
     blinkWithActivity: Boolean = false,
+    /** MT_SW: a small plate (for lines of text, e.g. "Relayed by"): lower, narrower, smaller letters. */
+    compact: Boolean = false,
 ) {
     val (textColor, nodeColor) = node.colors
     // MT_SW: the look of the chip follows the style chosen in "Look" (see GlassChip.kt).
@@ -89,15 +91,15 @@ fun NodeChip(
         Box(
             modifier =
             Modifier.width(IntrinsicSize.Min)
-                .defaultMinSize(minWidth = 64.dp, minHeight = 28.dp)
-                .padding(horizontal = 8.dp)
+                .defaultMinSize(minWidth = if (compact) 30.dp else 64.dp, minHeight = if (compact) 18.dp else 28.dp)
+                .padding(horizontal = if (compact) 4.dp else 8.dp)
                 .semantics { contentDescription = node.user.short_name.ifEmpty { "Node" } },
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = node.user.short_name.ifEmpty { "???" },
-                style = MaterialTheme.typography.labelLarge,
+                style = if (compact) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelLarge,
                 textDecoration = TextDecoration.LineThrough.takeIf { node.isIgnored },
                 textAlign = TextAlign.Center,
                 maxLines = 1,

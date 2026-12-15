@@ -71,6 +71,7 @@
 - **Bluetooth: daha yeni Kable 0.46.0 kitaplığı (tüm sürümler).** Android'de bağlantı paket boyutunu belirlerken başarısız olursa, bir sonraki deneme bu istek olmadan yapılır. Bilgisayar paket boyutunu cihazdan okur. Cihazlarda doğrulanacak.
 - **Yazılım güncellemesi: başarısızlıktan sonra daha fazla deneme (tüm sürümler).** nRF52 cihazı güncelleme modunda görünmezse, uygulama cihazdan bunu en fazla sekiz kez daha ister. Başarısız ESP32 güncellemesinden sonra „Yeniden dene” önce cihaza bağlanır. Wi-Fi üzerinden cihazı daha uzun arar (3 sn yerine 10 sn). Bluetooth üzerinden nRF52 güncellemesi çalışmazsa „USB ile güncelle” düğmesi çıkar (kendi dosyada .uf2 ister). Wi-Fi üzerinden yalnızca güncellenen cihazın yanıtı kabul edilir.
 - **Daha yeni yapay zekâ motorları (tüm sürümler).** Asistan, çevirmen ve sesle yazma llama.cpp b12774 ve whisper.cpp 1.9.6 kullanır. Uygulama motoru baştan indirecek. Wire (OnDemand ve Sniffer) de 7.2.2 sürümüne güncellendi.
+- Düğüm listesi: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 ## fix | Düzeltilen hatalar
 - Harita düğmesi, haritayı kaydırdıktan sonra ve uygulamaya arka plandan döndükten sonra da her zaman tüm ağ görünümüne döner.
 - Düğümler sekmesine yeniden dokunulduğunda yalnızca liste değil, arama alanındaki metin de temizlenir.
@@ -114,6 +115,7 @@
 - **Fare ve dokunmatik yüzey: kaydırırken pencereler yanlışlıkla kapanmaz.** Tekerlek veya dokunmatik yüzeyle hızlı kaydırma en üstte durur. Pencere, kısa bir aradan sonra yukarı ikinci kaydırmada kapanır. Bilgisayarda hareketin kalanı artık pencerenin altındaki haritayı yakınlaştırmaz.
 - **Asistan testi ve /sprzet Lehçe (tüm sürümler).** Lehçe uygulamada test sorusu ve donanım raporu İngilizceydi. Artık uygulamanın dilinde; sesle yazmanın nerede çalıştığı da Lehçe açıklanır. NPU ile ekran kartının karşılaştırması da Lehçedir. iPhone/iPad'de sesle yazma testi, işlemin nerede çalıştığını gösterir (önceden „?”).
 - **Günlük klasörü seçimi atlanabilir (tüm sürümler).** Açılışta ve „Veriler ve günlükler” bölümünde „Uygulama klasörüne kaydet” düğmesi vardır. Seçim penceresinin ilerlemesine izin vermediği iPad'de artık uygulamaya girilebilir. Günlük klasörü „Klasörler” bölümünde, fotoğraf klasörünün yanındadır. Günlüklerle ilgili bölüm düzenlendi ve ayrı simgeleri var.
+- “Bağlantıyı kes” ve “Bağlanmayı durdur” ilk dokunuşta çalışır; USB ile bağlanma başarısız olduğunda veya bağlantı noktası adresi değiştiğinde de.
 ## orig | Orijinale göre değişiklikler
 - Orijinal 2.8.6 sürümüne güncellendi.
 

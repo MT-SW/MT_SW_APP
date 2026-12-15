@@ -71,6 +71,7 @@
 - **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
 - **Firmware update: more tries after a failure (all versions).** When an nRF52 radio does not show up in update mode, the app asks it up to eight more times. “Retry” after a failed ESP32 update reconnects to the radio first. Over Wi-Fi the app looks for the radio longer (10 s instead of 3 s). When an nRF52 Bluetooth update does not start, an “Update over USB instead” button is shown (with your own file it asks for a .uf2). Over Wi-Fi only an answer from the radio being updated is accepted.
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
+- Node list: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 ## fix | Fixed bugs
 - The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 - Tapping the nodes tab again also clears the text in the search field, not only the list.
@@ -114,6 +115,7 @@
 - **Mouse and trackpad: windows no longer close by accident while scrolling.** A fast wheel or trackpad scroll stops at the top. Only a second scroll up after a short pause closes the window. On the computer the rest of that scroll no longer zooms the map under the window.
 - **Assistant test and /sprzet in the app's language (all versions).** In the Polish app the test question and the hardware report came out in English. Both now use the app's language, and the place where dictation runs is written in Polish there. The NPU and graphics card comparison follows the app's language too. On iPhone/iPad the dictation test now says where dictation runs (it showed “?”).
 - **The log folder choice can be skipped (all versions).** The “Save in the app folder” button at start and in “Data and logs”. On an iPad where the folder window did not let through, the app can now be entered. The log folder is in the “Folders” section, next to the photo folder. The log section is tidied, with separate icons.
+- “Disconnect” and “Stop connecting” work on the first tap, also when connecting over USB fails or the port address has changed.
 ## orig | Changes against the original
 - Updated to the original app, version 2.8.6.
 

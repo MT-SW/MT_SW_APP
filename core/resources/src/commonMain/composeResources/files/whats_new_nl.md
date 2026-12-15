@@ -71,6 +71,7 @@
 - **Bluetooth: nieuwere Kable-bibliotheek 0.46.0 (alle versies).** Wanneer het verbinden op Android mislukt bij het instellen van de pakketgrootte, slaat de volgende poging dat verzoek over. Desktop leest de pakketgrootte van het apparaat. Nog te controleren op apparaten.
 - **Firmware-update: meer pogingen na een fout (alle versies).** Wanneer een nRF52-apparaat niet in updatemodus verschijnt, vraagt de app het tot acht keer extra. „Opnieuw” na een mislukte ESP32-update maakt eerst opnieuw verbinding met het apparaat. Via Wi-Fi zoekt de app langer naar het apparaat (10 s in plaats van 3 s). Wanneer een nRF52-Bluetooth-update niet start, verschijnt de knop „Bijwerken via USB” (met uw eigen bestand vraagt hij om een .uf2). Via Wi-Fi wordt alleen een antwoord van het bijgewerkte apparaat geaccepteerd.
 - **Nieuwere AI-engines (alle versies).** De assistent, vertaler en dictatie gebruiken llama.cpp b12774 en whisper.cpp 1.9.6. De app downloadt de engine opnieuw. Wire (OnDemand en Sniffer) is bijgewerkt naar 7.2.2.
+- Knooplijst: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 ## fix | Opgeloste fouten
 - De knop Kaart gaat altijd terug naar het overzicht van het hele netwerk, ook na het verschuiven van de kaart en na terugkeer uit de achtergrond.
 - Nogmaals op het tabblad met nodes tikken wist ook de tekst in het zoekveld, niet alleen het filter.
@@ -114,6 +115,7 @@
 - **Muis en trackpad: vensters sluiten niet langer per ongeluk tijdens het scrollen.** Een snelle scroll met het wiel of de trackpad stopt bovenaan. Alleen een tweede scroll omhoog na een korte pauze sluit het venster. Op de computer zoomt de rest van die scroll niet langer de kaart onder het venster.
 - **Assistent-test en /sprzet in de taal van de app (alle versies).** In de Poolse app kwamen de testvraag en het hardwarerapport in het Engels. Beide gebruiken nu de taal van de app, en de plek waar dictatie draait staat daar in het Pools. De vergelijking van NPU en grafische kaart volgt ook de taal van de app. Op iPhone/iPad zegt de dictatietest nu waar dictatie draait (er stond „?”).
 - **De keuze van de logmap kan worden overgeslagen (alle versies).** De knop „Opslaan in de appmap” bij de start en in „Gegevens en logs”. Op een iPad waar het mapvenster niet doorliet, kan de app nu worden geopend. De logmap staat in het gedeelte „Mappen”, naast de fotomap. Het logdeel is opgeruimd, met aparte pictogrammen.
+- “Verbinding verbreken” en “Verbinden stoppen” werken bij de eerste tik, ook als verbinden via USB mislukt of het poortadres is gewijzigd.
 ## orig | Wijzigingen ten opzichte van het origineel
 - Bijgewerkt naar het origineel, versie 2.8.6.
 

@@ -71,6 +71,7 @@
 - **Bluetooth: novější knihovna Kable 0.46.0 (všechny verze).** Když se připojení na Androidu nepovede při zjišťování velikosti paketu, další pokus jde bez této žádosti. Počítač čte velikost paketu ze zařízení. K ověření na zařízeních.
 - **Aktualizace firmwaru: více pokusů po neúspěchu (všechny verze).** Když se zařízení nRF52 neobjeví v režimu aktualizace, aplikace je o to požádá ještě až osmkrát. „Zkusit znovu“ po neúspěšné aktualizaci ESP32 se nejprve připojí k zařízení. Přes Wi-Fi hledá zařízení déle (10 s místo 3 s). Když aktualizace nRF52 přes Bluetooth nic nezmění, objeví se tlačítko „Aktualizovat přes USB“ (u vlastního souboru žádá soubor .uf2). Přes Wi-Fi se přijímá jen odpověď od aktualizovaného zařízení.
 - **Novější AI motory (všechny verze).** Asistent, překladač a diktování používají llama.cpp b12774 a whisper.cpp 1.9.6. Aplikace motor stáhne znovu. Aktualizován je i Wire (OnDemand a Sniffer) na 7.2.2.
+- Seznam uzlů: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 ## fix | Opravené chyby
 - Tlačítko Mapa se vždy vrátí na pohled na celou síť, i po posunutí mapy a po návratu do aplikace z pozadí.
 - Opětovné klepnutí na kartu uzlů vymaže i text ve vyhledávacím poli, nejen seznam.
@@ -114,6 +115,7 @@
 - **Myš a touchpad: okna se při posouvání nezavírají náhodou.** Rychlé posunutí kolečkem nebo touchpadem se zastaví nahoře. Okno se zavře až druhým posunutím nahoru po krátké pauze. Na počítači zbytek tohoto pohybu již nepřibližuje mapu pod oknem.
 - **Test asistenta a /sprzet v polské verzi.** V polské aplikaci byly testovací dotaz a hlášení o hardwaru v angličtině. Nyní používají jazyk aplikace a místo, kde diktování funguje, je popsáno polsky. Polsky je také porovnání NPU a grafické karty. Na iPhonu/iPadu test diktování ukazuje, kde funguje (dříve „?“).
 - **Výběr složky pro logy lze přeskočit (všechny verze).** Tlačítko „Ukládat do složky aplikace“ při startu a v „Data a logy“. Na iPadu, kde okno výběru nepustilo dál, se nyní lze do aplikace dostat. Složka pro logy je v sekci „Složky“ vedle složky fotek. Část o logách je uspořádaná s vlastními ikonami.
+- „Odpojit“ a „Zastavit připojování“ fungují už na první klepnutí, i když se připojení přes USB nepodaří nebo se změnila adresa portu.
 ## orig | Změny oproti originálu
 - Aktualizováno podle originálu ve verzi 2.8.6.
 

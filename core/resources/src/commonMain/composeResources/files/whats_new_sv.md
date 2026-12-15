@@ -71,6 +71,7 @@
 - **Bluetooth: nyare biblioteket Kable 0.46.0 (alla versioner).** När anslutningen på Android inte lyckas vid förhandling om paketstorlek, går nästa försök utan den begäran. Datorn läser paketstorleken från enheten. Att kontrollera på enheterna.
 - **Firmwareuppdatering: fler försök efter misslyckande (alla versioner).** När en nRF52-enhet inte visar sig i uppdateringsläge, ber appen den om det upp till åtta gånger till. "Försök igen" efter en misslyckad uppdatering av ESP32 ansluter först till enheten. Via Wi-Fi söker den längre efter enheten (10 s i stället för 3 s). När uppdateringen av nRF52 via Bluetooth inte kommer igång, dyker knappen "Uppdatera via USB" upp (vid egen fil ber den om en .uf2-fil). Via Wi-Fi accepteras bara svar från den enhet som uppdateras.
 - **Nyare AI-motorer (alla versioner).** Assistenten, översättaren och diktering använder llama.cpp b12774 och whisper.cpp 1.9.6. Appen hämtar motorn på nytt. Wire (OnDemand och Sniffer) är också uppdaterat till 7.2.2.
+- Nodlistan: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 ## fix | Åtgärdade fel
 - Knappen Kartor går alltid tillbaka till vyn över hela nätverket, även efter att kartan flyttats och efter att du återvänt till appen från bakgrunden.
 - Ny tryckning på fliken noder rensar också texten i sökfältet, inte bara listan.
@@ -114,6 +115,7 @@
 - **Mus och styrplatta: fönster stängs inte av misstag vid rullning.** En snabb rullning med hjulet eller styrplattan stannar högst upp. Fönstret stängs först när du rullar uppåt en gång till efter ett kort uppehåll. På datorn förstorar inte resten av rörelsen kartan under fönstret.
 - **Testet av assistenten och /sprzet på polska (alla versioner).** I den polska appen var testfrågan och hårdvarurapporten på engelska. Nu har de appens språk, och platsen där diktering fungerar beskrivs på polska. Jämförelsen av NPU och grafikkort finns också på polska. På iPhone/iPad visar diktertestet var den fungerar (tidigare "?").
 - **Val av loggmapp kan hoppas över (alla versioner).** Knappen "Spara i appens mapp" vid start och under "Data och loggar". På iPad, där valfönstret inte släppte igenom, kommer du nu in i appen. Loggmappen finns under avsnittet "Mappar", bredvid fotomappen. Loggdelen är ordnad, med egna ikoner.
+- ”Koppla från” och ”Stoppa anslutning” fungerar vid första tryckningen, även när USB-anslutningen misslyckas eller portadressen har ändrats.
 ## orig | Ändringar jämfört med originalet
 - Uppdaterat till originalet i version 2.8.6.
 
