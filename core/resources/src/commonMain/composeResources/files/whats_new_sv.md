@@ -71,7 +71,7 @@
 - **Bluetooth: nyare biblioteket Kable 0.46.0 (alla versioner).** När anslutningen på Android inte lyckas vid förhandling om paketstorlek, går nästa försök utan den begäran. Datorn läser paketstorleken från enheten. Att kontrollera på enheterna.
 - **Firmwareuppdatering: fler försök efter misslyckande (alla versioner).** När en nRF52-enhet inte visar sig i uppdateringsläge, ber appen den om det upp till åtta gånger till. "Försök igen" efter en misslyckad uppdatering av ESP32 ansluter först till enheten. Via Wi-Fi söker den längre efter enheten (10 s i stället för 3 s). När uppdateringen av nRF52 via Bluetooth inte kommer igång, dyker knappen "Uppdatera via USB" upp (vid egen fil ber den om en .uf2-fil). Via Wi-Fi accepteras bara svar från den enhet som uppdateras.
 - **Nyare AI-motorer (alla versioner).** Assistenten, översättaren och diktering använder llama.cpp b12774 och whisper.cpp 1.9.6. Appen hämtar motorn på nytt. Wire (OnDemand och Sniffer) är också uppdaterat till 7.2.2.
-- Nodlistan: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
+- Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 ## fix | Åtgärdade fel
 - Knappen Kartor går alltid tillbaka till vyn över hela nätverket, även efter att kartan flyttats och efter att du återvänt till appen från bakgrunden.
 - Ny tryckning på fliken noder rensar också texten i sökfältet, inte bara listan.

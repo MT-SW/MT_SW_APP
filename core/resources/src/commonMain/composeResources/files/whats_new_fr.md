@@ -71,7 +71,7 @@
 - **Bluetooth : bibliothèque Kable 0.46.0 plus récente (toutes les versions).** Lorsque la connexion sous Android échoue lors de la négociation de la taille des paquets, l'essai suivant se fait sans cette demande. L'ordinateur lit la taille des paquets depuis l'appareil. À vérifier sur les appareils.
 - **Mise à jour du firmware : plus d'essais après un échec (toutes les versions).** Lorsqu'un appareil nRF52 n'apparaît pas en mode de mise à jour, l'application le lui demande jusqu'à huit fois. Le bouton « Réessayer » après une mise à jour ESP32 ratée commence par se connecter à l'appareil. Par Wi-Fi, la recherche de l'appareil dure plus longtemps (10 s au lieu de 3 s). Lorsque la mise à jour nRF52 par Bluetooth ne démarre pas, un bouton « Mettre à jour par USB » apparaît (avec un fichier propre, il demande un fichier .uf2). Par Wi-Fi, seule la réponse de l'appareil en cours de mise à jour est acceptée.
 - **Moteurs IA plus récents (toutes les versions).** L'assistant, le traducteur et la dictée utilisent llama.cpp b12774 et whisper.cpp 1.9.6. L'application téléchargera de nouveau le moteur. Wire (OnDemand et Sniffer) a aussi été mis à jour vers 7.2.2.
-- Liste des nœuds : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
+- Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 ## fix | Bogues corrigés
 - Le bouton Carte revient toujours à la vue de tout le réseau, même après avoir déplacé la carte et au retour de l'arrière-plan.
 - Un nouvel appui sur l'onglet des nœuds efface aussi le texte du champ de recherche, pas seulement le filtre de la liste.

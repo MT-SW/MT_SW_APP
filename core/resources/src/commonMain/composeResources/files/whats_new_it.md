@@ -71,7 +71,7 @@
 - **Bluetooth: libreria Kable 0.46.0 più recente (tutte le versioni).** Quando il collegamento su Android non riesce durante la negoziazione della dimensione del pacchetto, il tentativo successivo avviene senza questa richiesta. Il computer legge la dimensione del pacchetto dal dispositivo. Da verificare sui dispositivi.
 - **Aggiornamento firmware: più tentativi dopo un errore (tutte le versioni).** Quando un dispositivo nRF52 non compare in modalità di aggiornamento, l'app glielo chiede fino a otto volte. “Riprova” dopo un aggiornamento ESP32 fallito si collega prima al dispositivo. Via Wi-Fi cerca il dispositivo più a lungo (10 s invece di 3 s). Quando l'aggiornamento nRF52 via Bluetooth non parte, compare il pulsante “Aggiorna via USB” (con file proprio chiede un file .uf2). Via Wi-Fi viene accettata solo la risposta del dispositivo aggiornato.
 - **Motori AI più recenti (tutte le versioni).** Assistente, traduttore e dettatura usano llama.cpp b12774 e whisper.cpp 1.9.6. L'app scaricherà di nuovo il motore. Aggiornato anche Wire (OnDemand e Sniffer) alla 7.2.2.
-- Elenco dei nodi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
+- Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 ## fix | Errori corretti
 - Il pulsante Mappa torna sempre alla vista di tutta la rete, anche dopo aver spostato la mappa e al ritorno dallo sfondo.
 - Toccando di nuovo la scheda dei nodi si cancella anche il testo del campo di ricerca, non solo il filtro dell’elenco.

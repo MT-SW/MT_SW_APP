@@ -133,7 +133,6 @@ import org.meshtastic.core.resources.mute_always
 import org.meshtastic.core.resources.mute_sender_info
 import org.meshtastic.core.resources.mute_sender_marker
 import org.meshtastic.core.resources.mute_sender_title
-import org.meshtastic.core.resources.relayed_by
 import org.meshtastic.core.resources.reply
 import org.meshtastic.core.resources.security_channel_key_message
 import org.meshtastic.core.resources.security_signed_verified
@@ -150,6 +149,7 @@ import org.meshtastic.core.ui.component.NODE_TINT_MUTED
 import org.meshtastic.core.ui.component.NODE_TINT_NORMAL
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.RelayedByLabel
 import org.meshtastic.core.ui.component.Rssi
 import org.meshtastic.core.ui.component.Snr
 import org.meshtastic.core.ui.component.TransportIcon
@@ -250,7 +250,7 @@ fun MessageItem(
     onDelete: () -> Unit = {},
     onClickChip: (Node) -> Unit = {},
     resolveMention: (String) -> Node? = { null },
-    relayNodeName: String? = null,
+    relayNode: Node? = null,
     onNavigateToOriginalMessage: (Int) -> Unit = {},
     onStatusClick: () -> Unit = {},
     hasSamePrev: Boolean = false,
@@ -815,10 +815,9 @@ fun MessageItem(
                                         style = metadataStyle,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
-                                    if (relayNodeName != null) {
-                                        Text(
-                                            text = stringResource(Res.string.relayed_by, relayNodeName),
-                                            style = metadataStyle,
+                                    if (relayNode != null) {
+                                        RelayedByLabel(
+                                            relayNode = relayNode,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                     }

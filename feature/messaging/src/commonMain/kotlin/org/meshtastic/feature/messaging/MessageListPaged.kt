@@ -84,19 +84,18 @@ private const val RELAY_NODE_SUFFIX_MASK = 0xFF
  * than one node shares it, prefer the one fewest hops away. Mirrors Packet.getRelayNode (core/database), reimplemented
  * here since this module doesn't depend on that one. Returns the short name, or null if unresolved.
  */
-private fun resolveRelayNodeName(message: Message, nodeMap: Map<Int, Node>, ourNode: Node?): String? {
+private fun resolveRelayNode(message: Message, nodeMap: Map<Int, Node>, ourNode: Node?): Node? {
     val relayId = message.relayNode
     if (relayId == null || relayId == 0) return null
     val suffix = relayId and RELAY_NODE_SUFFIX_MASK
     return nodeMap.values
         .filter { it.num != ourNode?.num && it.lastHeard != 0 && (it.num and RELAY_NODE_SUFFIX_MASK) == suffix }
         .minByOrNull { it.hopsAway }
-        ?.user
-        ?.short_name
+        ?.takeIf { it.user.short_name.isNotEmpty() }
 }
 
 /**
- * Same suffix-matching logic as [resolveRelayNodeName], applied to every id in [Message.relayNodes] instead of the
+ * Same suffix-matching logic as [resolveRelayNode], applied to every id in [Message.relayNodes] instead of the
  * single legacy [Message.relayNode]. Returns every relay we could resolve; ids we couldn't match (unknown node) are
  * silently dropped from the list.
  */
@@ -497,8 +496,7 @@ private fun RenderPagedChatMessageRow(
     val resolveRelay: (Int?) -> String? =
         remember(state.nodes, ourNode.num) { { relay -> relayNodeLabel(relay, state.nodes, ourNode.num) } }
 
-    val relayNodeName: String? =
-        remember(nodeMap, message.relayNode) { resolveRelayNodeName(message, nodeMap, ourNode) }
+    val relayNode: Node? = remember(nodeMap, message.relayNode) { resolveRelayNode(message, nodeMap, ourNode) }
 
     MessageItem(
         modifier = modifier,
@@ -526,7 +524,7 @@ private fun RenderPagedChatMessageRow(
         onDelete = { handlers.onDeleteMessages(listOf(message.uuid)) },
         onClickChip = handlers.onClickChip,
         resolveMention = resolveMention,
-        relayNodeName = relayNodeName,
+        relayNode = relayNode,
         onStatusClick = { onShowStatusDialog(message) },
         onReply = { handlers.onReply(message) },
         emojis = message.emojis,

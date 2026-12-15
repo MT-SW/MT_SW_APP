@@ -71,7 +71,7 @@
 - **Bluetooth: newer Kable library 0.46.0 (all versions).** When connecting on Android fails while setting the packet size, the next attempt skips that request. Desktop reads the packet size from the device. Still to be checked on devices.
 - **Firmware update: more tries after a failure (all versions).** When an nRF52 radio does not show up in update mode, the app asks it up to eight more times. “Retry” after a failed ESP32 update reconnects to the radio first. Over Wi-Fi the app looks for the radio longer (10 s instead of 3 s). When an nRF52 Bluetooth update does not start, an “Update over USB instead” button is shown (with your own file it asks for a .uf2). Over Wi-Fi only an answer from the radio being updated is accepted.
 - **Newer AI engines (all versions).** The assistant, translator and dictation use llama.cpp b12774 and whisper.cpp 1.9.6. The app downloads the engine again. Wire (OnDemand and Sniffer) updated to 7.2.2.
-- Node list: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
+- Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 ## fix | Fixed bugs
 - The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 - Tapping the nodes tab again also clears the text in the search field, not only the list.

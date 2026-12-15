@@ -71,7 +71,7 @@
 - **Bluetooth: biblioteca Kable 0.46.0 más reciente (todas las versiones).** Si en Android la conexión falla al determinar el tamaño del paquete, el siguiente intento se hace sin esa petición. El ordenador lee el tamaño del paquete desde el dispositivo. Pendiente de comprobar en dispositivos.
 - **Actualización de firmware: más intentos tras un fallo (todas las versiones).** Si el dispositivo nRF52 no aparece en modo de actualización, la aplicación se lo pide hasta ocho veces más. «Reintentar» tras una actualización fallida de ESP32 primero se conecta con el dispositivo. Por Wi-Fi busca el dispositivo más tiempo (10 s en lugar de 3 s). Si la actualización de nRF52 por Bluetooth no avanza, aparece el botón «Actualizar por USB» (con archivo propio pide un archivo .uf2). Por Wi-Fi solo se acepta la respuesta del dispositivo que se actualiza.
 - **Motores de IA más recientes (todas las versiones).** El asistente, el traductor y el dictado usan llama.cpp b12774 y whisper.cpp 1.9.6. La aplicación descargará el motor de nuevo. También se actualizó Wire (OnDemand y Sniffer) a 7.2.2.
-- Lista de nodos: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
+- Lista de nodos y mensajes: el dispositivo que retransmitió un paquete se muestra como una pequeña placa de su color con su nombre corto, en lugar de texto simple.
 ## fix | Errores corregidos
 - El botón Mapa vuelve siempre a la vista de toda la red, también después de mover el mapa y de regresar a la aplicación desde segundo plano.
 - Al tocar de nuevo la pestaña de nodos también se borra el texto del campo de búsqueda, no solo el filtro de la lista.

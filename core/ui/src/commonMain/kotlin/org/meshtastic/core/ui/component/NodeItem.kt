@@ -762,7 +762,7 @@ private const val RELAY_MARK = "\u0001"
  * before, so every language keeps its own word order.
  */
 @Composable
-internal fun RelayedByLabel(relayNode: Node, color: Color) {
+fun RelayedByLabel(relayNode: Node, color: Color) {
     val parts = stringResource(Res.string.relayed_by, RELAY_MARK).split(RELAY_MARK, limit = 2)
     val before = parts.getOrNull(0).orEmpty().trim()
     val after = parts.getOrNull(1).orEmpty().trim()
