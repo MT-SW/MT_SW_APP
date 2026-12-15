@@ -1676,6 +1676,9 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
         var count = 0
         var totalMs = 0L
         var maxMs = 0L
+        var totalWaitedMs = 0L
+        var totalHeldMs = 0L
+        var maxHeldMs = 0L
     }
 
     private val slowWrites = mutableMapOf<String, SlowWrites>()
@@ -1697,12 +1700,17 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
                     known.count++
                     known.totalMs += elapsedMs
                     known.maxMs = maxOf(known.maxMs, elapsedMs)
+                    known.totalWaitedMs += waited.inWholeMilliseconds
+                    known.totalHeldMs += held.inWholeMilliseconds
+                    known.maxHeldMs = maxOf(known.maxHeldMs, held.inWholeMilliseconds)
                     if (known.since.elapsedNow().inWholeMilliseconds < SLOW_WRITE_REPORT_MS) {
                         null
                     } else {
                         val summary =
                             "withDb slow ${known.count} times since the last line (average " +
-                                "${known.totalMs / known.count}ms, longest ${known.maxMs}ms) in $caller"
+                                "${known.totalMs / known.count}ms, longest ${known.maxMs}ms; waiting for the lane " +
+                                "average ${known.totalWaitedMs / known.count}ms, running the write " +
+                                "average ${known.totalHeldMs / known.count}ms, longest ${known.maxHeldMs}ms) in $caller"
                         slowWrites[caller] = SlowWrites(TimeSource.Monotonic.markNow())
                         summary
                     }
