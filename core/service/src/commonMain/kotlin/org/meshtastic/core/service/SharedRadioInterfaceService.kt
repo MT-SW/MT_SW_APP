@@ -58,6 +58,7 @@ import org.meshtastic.core.common.state.RadioOperation
 import org.meshtastic.core.common.state.RadioOperationLock
 import org.meshtastic.core.common.util.handledLaunch
 import org.meshtastic.core.common.util.ignoreExceptionSuspend
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.DeviceType
@@ -420,10 +421,15 @@ class SharedRadioInterfaceService(
     }
 
     override suspend fun disconnect() {
+        val askedAt = nowMillis
         linkMutex.withLock {
+            val gotLockAt = nowMillis
             connectionRequested = false
             gattRefreshPending.value = false
             ignoreExceptionSuspend { closeLinkLocked() }
+            val closedAt = nowMillis
+            val waited = gotLockAt - askedAt
+            Logger.i { "Disconnect: link lock waited $waited ms, closing took ${closedAt - gotLockAt} ms" }
         }
     }
 

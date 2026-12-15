@@ -37,6 +37,7 @@ import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.state.RadioOperationLock
 import org.meshtastic.core.common.util.ignoreExceptionSuspend
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.repository.AdminController
 import org.meshtastic.core.repository.AdminEditScope
 import org.meshtastic.core.repository.ConnectionIdentity
@@ -312,7 +313,10 @@ class RadioControllerImpl(
             Logger.i { "Disconnect asked: the link is closed before the switch lock is taken" }
             ignoreExceptionSuspend { radioInterfaceService.disconnect() }
         }
+        val askedAt = nowMillis
         deviceSwitchMutex.withLock {
+            val target = if (address == NO_DEVICE_ADDRESS || address.isBlank()) "none" else "a device"
+            Logger.i { "Device address request: $target, waited ${nowMillis - askedAt} ms for the switch lock" }
             // The transport service updates its selected-address flow synchronously, while MeshPrefs persists on an
             // asynchronous DataStore scope. Prefer the transport snapshot so back-to-back selections cannot roll back
             // to a stale preference value; fall back to MeshPrefs during startup before the transport has a selection.
@@ -353,6 +357,7 @@ class RadioControllerImpl(
                 }
             }
         }
+        Logger.i { "Device address request done in ${nowMillis - askedAt} ms" }
         // Keep callbacks outside the transition mutex so observers cannot deadlock by scheduling another selection.
         deviceAddressChangeHook.onDeviceAddressChanged()
     }

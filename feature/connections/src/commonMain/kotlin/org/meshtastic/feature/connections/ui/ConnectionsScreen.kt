@@ -317,13 +317,23 @@ fun ConnectionsScreen(
     // The saved radios (the places of the card). The page shown is the place the next picked device is saved in.
     val radios = LocalAppBarExtras.current.radios
     val activeRadioId = radios.state.radios.firstOrNull { it.active }?.id
-    val disconnectActive: () -> Unit = { activeRadioId?.let(radios.onDisconnect) ?: scanModel.disconnect() }
+    val disconnectActive: () -> Unit = {
+        Logger.i {
+            "Disconnect button: shown place=${activeRadioId ?: "none"}, " +
+                "path=${if (activeRadioId != null) "place" else "device not saved in a place"}"
+        }
+        activeRadioId?.let(radios.onDisconnect) ?: scanModel.disconnect()
+    }
     val activePage = ((activeRadioId ?: 1) - 1).coerceIn(0, SLOT_COUNT - 1)
     // The page of the card that is shown. It is plain state with a swipe gesture and a cross-fade (no pager): a pager
     // is a lazy layout that is measured again on every change of the window width, which broke the desktop app when
     // the window was resized.
     var slotPage by rememberSaveable { mutableIntStateOf(activePage) }
-    LaunchedEffect(activeRadioId) { if (activeRadioId != null) slotPage = activePage }
+    LaunchedEffect(activeRadioId) {
+        Logger.d { "Connection card: active place is now ${activeRadioId ?: "none"}, page shown=${slotPage + 1}" }
+        if (activeRadioId != null) slotPage = activePage
+    }
+    LaunchedEffect(slotPage) { Logger.d { "Connection card: page shown is now ${slotPage + 1}" } }
 
     val selectedDevice by scanModel.selectedNotNullFlow.collectAsStateWithLifecycle()
     val persistedDeviceName by scanModel.persistedDeviceName.collectAsStateWithLifecycle()

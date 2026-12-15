@@ -121,6 +121,7 @@ class RadioChooserViewModel(
     // True after a change the user asked for (disconnect, another radio, removal): the disconnection that follows is
     // expected and is not a dropped radio. Cleared when a radio is connected again.
     private var expectedChange = false
+    private var lastLoggedOverview = ""
 
     // True from the moment a connected radio drops by itself until it is connected again, or the list is opened.
     private val dropped = MutableStateFlow(false)
@@ -200,6 +201,14 @@ class RadioChooserViewModel(
                     progress = if (active) null else steps[slot.address],
                     connectionState = if (active) null else statuses[slot.address],
                 )
+            }
+            val overview =
+                choices.joinToString(", ") {
+                    "${it.id}:${it.status.name}${if (it.active) "*" else ""}${if (it.off) "(off)" else ""}"
+                } + " selected=${selectedId ?: "none"} address=${if (isValidDeviceAddress(address)) "set" else "none"}"
+            if (overview != lastLoggedOverview) {
+                lastLoggedOverview = overview
+                Logger.d { "Device list: places $overview" }
             }
             RadioChooserState(
                 radios = choices,
