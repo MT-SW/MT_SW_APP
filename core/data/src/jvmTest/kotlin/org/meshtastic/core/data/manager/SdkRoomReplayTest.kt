@@ -74,7 +74,6 @@ import org.meshtastic.core.testing.prefs.FakeNotificationPrefs
 import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
 import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.core.testing.radio.FakeServiceRepository
-import org.meshtastic.proto.Channel as ProtoChannel
 import org.meshtastic.proto.ChannelSet
 import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.Data
@@ -102,6 +101,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import org.meshtastic.proto.Channel as ProtoChannel
 
 /** Local consumer proof using the real session projection, repositories, and Room. */
 @OptIn(ExperimentalCoroutinesApi::class)

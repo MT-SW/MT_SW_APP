@@ -125,8 +125,7 @@ fun Modifier.elementLook(
     val options = rememberUiOptions()
     val style = options.element(group)
     return when (style.look) {
-        ElementLook.DEPTH ->
-            depthLook((style.strength * shadowScale).toInt(), shape, options.rimDp(), isDarkSurface())
+        ElementLook.DEPTH -> depthLook((style.strength * shadowScale).toInt(), shape, options.rimDp(), isDarkSurface())
 
         // MT_SW: glass casts a soft shadow of its own ("Shadow under glass"); on a dark theme a black shadow cannot
         // be seen, so there it is a soft light glow that lifts the element off the background.

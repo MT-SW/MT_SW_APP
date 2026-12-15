@@ -536,8 +536,9 @@ fun NodeListScreen(
                             val relayNode =
                                 remember(relayNodeIds[node.num], unfilteredNodes, ourNode) {
                                     relayNodeIds[node.num]?.let { relayId ->
-                                        Node.getRelayNode(relayId, unfilteredNodes, ourNode?.num)
-                                            ?.takeIf { it.user.short_name.isNotEmpty() }
+                                        Node.getRelayNode(relayId, unfilteredNodes, ourNode?.num)?.takeIf {
+                                            it.user.short_name.isNotEmpty()
+                                        }
                                     }
                                 }
 

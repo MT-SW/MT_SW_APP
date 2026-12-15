@@ -95,9 +95,9 @@ private fun resolveRelayNode(message: Message, nodeMap: Map<Int, Node>, ourNode:
 }
 
 /**
- * Same suffix-matching logic as [resolveRelayNode], applied to every id in [Message.relayNodes] instead of the
- * single legacy [Message.relayNode]. Returns every relay we could resolve; ids we couldn't match (unknown node) are
- * silently dropped from the list.
+ * Same suffix-matching logic as [resolveRelayNode], applied to every id in [Message.relayNodes] instead of the single
+ * legacy [Message.relayNode]. Returns every relay we could resolve; ids we couldn't match (unknown node) are silently
+ * dropped from the list.
  */
 private fun resolveRelayNodes(message: Message, nodeMap: Map<Int, Node>, ourNode: Node?): List<Node> =
     message.relayNodes.mapNotNull { relayId ->

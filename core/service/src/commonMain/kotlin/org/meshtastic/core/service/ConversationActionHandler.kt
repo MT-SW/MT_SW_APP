@@ -53,7 +53,8 @@ class ConversationActionHandler(
 
             ACTION_REACT -> react(emoji, replyId, contactKey)
 
-            // MT_SW: a button of the SOS alarm notification confirms the alarm and sends the chosen answer to the sender.
+            // MT_SW: a button of the SOS alarm notification confirms the alarm and sends the chosen answer to the
+            // sender.
             ACTION_SOS_REPLY -> SosNotificationActions.reply(sosReply.orEmpty())
 
             else -> Logger.w(tag = TAG) { "Unknown conversation action $action" }

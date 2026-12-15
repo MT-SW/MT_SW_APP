@@ -144,8 +144,7 @@ class QueryControllerImplTest {
         val timers = RecordingRequestTimers()
         val service = FakeServiceRepository()
         if (connect && handshake) service.setConnectionState(SdkConnectionState.Connected)
-        val mtsw =
-            MtswCommands(radio, nodeManager, FakeRadioConfigRepository(), FakeMeshLogRepository(), GpioReplies())
+        val mtsw = MtswCommands(radio, nodeManager, FakeRadioConfigRepository(), FakeMeshLogRepository(), GpioReplies())
         val controller =
             QueryControllerImpl(radio, service, timers, timers, nodeManager, uiPrefs, backgroundScope, mtsw)
         return Fixture(transport, client, radio, service, uiPrefs, timers, controller)

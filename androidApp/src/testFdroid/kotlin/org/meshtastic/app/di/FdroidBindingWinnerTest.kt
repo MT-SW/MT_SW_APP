@@ -16,11 +16,10 @@
  */
 package org.meshtastic.app.di
 
-import kotlin.test.Test
-import kotlin.test.assertIs
 import org.meshtastic.feature.docs.translation.NoOpDocTranslator
 import org.meshtastic.feature.messaging.translation.AiTranslationRouter
-import org.meshtastic.feature.messaging.translation.NoOpMessageTranslator
+import kotlin.test.Test
+import kotlin.test.assertIs
 
 /**
  * Metro rejects a duplicate binding at compile time, so a core-level default can no longer silently take over a flavor

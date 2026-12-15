@@ -96,7 +96,13 @@ class RadioControllerRestoreTest {
                 radioOperationLock = RadioOperationLock(),
                 radioConfigRepository = radioConfigRepository,
                 mtswCommands =
-                MtswCommands(radioInterfaceService, nodeManager, radioConfigRepository, FakeMeshLogRepository(), GpioReplies()),
+                MtswCommands(
+                    radioInterfaceService,
+                    nodeManager,
+                    radioConfigRepository,
+                    FakeMeshLogRepository(),
+                    GpioReplies(),
+                ),
                 scope = scope.asServiceScope(),
                 deviceAddressChangeHook = {},
             )

@@ -1277,9 +1277,7 @@ internal constructor(
                         .map { it.removePrefix(BULLET) },
                 )
             }
-            addAll(
-                extendedLines(reading.extended, ramAlreadyShown = (reading.localStats?.heap_total_bytes ?: 0) > 0),
-            )
+            addAll(extendedLines(reading.extended, ramAlreadyShown = (reading.localStats?.heap_total_bytes ?: 0) > 0))
         }
         val chip =
             battery?.takeIf { it <= MAX_BATTERY_LEVEL }?.let { MetricFormatter.percent(it) }

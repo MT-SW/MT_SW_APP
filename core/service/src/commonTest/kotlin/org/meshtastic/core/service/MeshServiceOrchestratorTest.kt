@@ -103,8 +103,8 @@ class MeshServiceOrchestratorTest {
 
                 override suspend fun sendTest(nodeNum: Int) = Unit
             },
-            nodeActiveMonitor = NodeActiveMonitor { },
-            networkReportMonitor = NetworkReportMonitor { },
+            nodeActiveMonitor = NodeActiveMonitor {},
+            networkReportMonitor = NetworkReportMonitor {},
             messageArchiveMonitor = {},
             radioBridge =
             object : RadioBridgeMonitor {

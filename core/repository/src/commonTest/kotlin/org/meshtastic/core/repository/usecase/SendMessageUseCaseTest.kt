@@ -154,7 +154,10 @@ class SendMessageUseCaseTest {
         useCase("Hello", "0${NodeAddress.ID_BROADCAST}", null)
 
         // Assert
-        assertTrue(("message_send" to mapOf<String, Any>("num_bytes" to 5, "is_reply" to false, "split_parts" to 1)) in analytics.actions)
+        assertTrue(
+            ("message_send" to mapOf<String, Any>("num_bytes" to 5, "is_reply" to false, "split_parts" to 1)) in
+                analytics.actions,
+        )
     }
 
     @Test
