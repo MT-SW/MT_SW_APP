@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -59,6 +60,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.conflate
 import org.meshtastic.core.model.MeshActivity
 import org.meshtastic.core.model.Node
@@ -100,16 +102,31 @@ fun NodeChip(
     val content: @Composable () -> Unit = {
         Box(
             modifier =
-            Modifier.width(IntrinsicSize.Min)
-                .defaultMinSize(minWidth = if (compact) 30.dp else 64.dp, minHeight = if (compact) 18.dp else 28.dp)
-                .padding(horizontal = if (compact) 4.dp else 8.dp)
+            // MT_SW: the mini plate has one fixed size, like the standard chip has (only the name changes in it).
+            (
+                if (compact) {
+                    Modifier.size(COMPACT_WIDTH_DP.dp, COMPACT_HEIGHT_DP.dp).padding(horizontal = 2.dp)
+                } else {
+                    Modifier.width(IntrinsicSize.Min)
+                        .defaultMinSize(minWidth = 64.dp, minHeight = 28.dp)
+                        .padding(horizontal = 8.dp)
+                }
+                )
                 .semantics { contentDescription = node.user.short_name.ifEmpty { "Node" } },
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = node.user.short_name.ifEmpty { "???" },
-                style = if (compact) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelLarge,
+                style =
+                if (compact) {
+                    MaterialTheme.typography.labelSmall.copy(
+                        fontSize = COMPACT_FONT_SP.sp,
+                        lineHeight = COMPACT_FONT_SP.sp,
+                    )
+                } else {
+                    MaterialTheme.typography.labelLarge
+                },
                 textDecoration = TextDecoration.LineThrough.takeIf { node.isIgnored },
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -131,7 +148,10 @@ fun NodeChip(
     }
 }
 
-private const val COMPACT_CORNER_DP = 4
+private const val COMPACT_CORNER_DP = 6
+private const val COMPACT_WIDTH_DP = 40
+private const val COMPACT_HEIGHT_DP = 18
+private const val COMPACT_FONT_SP = 9
 
 /** The shadow of the mini plate is this part of the shadow of the full chip. */
 private const val COMPACT_SHADOW_SHARE = 0.35f
