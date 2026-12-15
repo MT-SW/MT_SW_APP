@@ -340,67 +340,68 @@ internal object ComposeNotificationText : NotificationText {
     override fun relativeTime(epochMillis: Long): String = DateFormatter.formatRelativeTime(epochMillis)
 }
 
-private fun NotificationChannelSpec.toChannel(name: String, description: String): NotificationChannel = NotificationChannel(id, name, importance).also { channel ->
-    channel.description = description
-    channel.group = group.id
-    channel.lightColor = NOTIFICATION_COLOR
-    channel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-    channel.setShowBadge(true)
-    when (this) {
-        NotificationChannelSpec.Service -> {
-            channel.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
-            channel.setShowBadge(false)
+private fun NotificationChannelSpec.toChannel(name: String, description: String): NotificationChannel =
+    NotificationChannel(id, name, importance).also { channel ->
+        channel.description = description
+        channel.group = group.id
+        channel.lightColor = NOTIFICATION_COLOR
+        channel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+        channel.setShowBadge(true)
+        when (this) {
+            NotificationChannelSpec.Service -> {
+                channel.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+                channel.setShowBadge(false)
+            }
+
+            NotificationChannelSpec.Alerts -> {
+                channel.enableLights(true)
+                channel.enableVibration(true)
+                channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
+            }
+
+            // MT_SW: the alarm of a received SOS: the alarm sound, strong vibration, asks to break through Do Not
+            // Disturb
+            // (it does so once allowed in the system settings).
+            NotificationChannelSpec.SosAlarm -> {
+                channel.enableLights(true)
+                channel.enableVibration(true)
+                channel.vibrationPattern = SOS_VIBRATION
+                channel.setBypassDnd(true)
+                channel.setSound(alarmSound(), soundAttributes(AudioAttributes.USAGE_ALARM))
+            }
+
+            // MT_SW: the gentler alarm: the ordinary notification sound (rung again and again by the insistent flag)
+            // and
+            // the strong vibration, without breaking through Do Not Disturb.
+            NotificationChannelSpec.SosAlarmBell -> {
+                channel.enableLights(true)
+                channel.enableVibration(true)
+                channel.vibrationPattern = SOS_VIBRATION
+                channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
+            }
+
+            NotificationChannelSpec.LowBatteryRemote -> {
+                channel.enableVibration(true)
+                channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
+            }
+
+            NotificationChannelSpec.DirectMessages,
+            NotificationChannelSpec.Broadcasts,
+            NotificationChannelSpec.Waypoints,
+            NotificationChannelSpec.Reactions,
+            NotificationChannelSpec.NewNodes,
+            NotificationChannelSpec.LowBattery,
+            NotificationChannelSpec.DeviceStatus,
+            NotificationChannelSpec.NodeSilence,
+            NotificationChannelSpec.NodeActive,
+            ->
+                channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
+
+            NotificationChannelSpec.MeshBeacon,
+            NotificationChannelSpec.Client,
+            -> Unit
         }
-
-        NotificationChannelSpec.Alerts -> {
-            channel.enableLights(true)
-            channel.enableVibration(true)
-            channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
-        }
-
-        // MT_SW: the alarm of a received SOS: the alarm sound, strong vibration, asks to break through Do Not
-        // Disturb
-        // (it does so once allowed in the system settings).
-        NotificationChannelSpec.SosAlarm -> {
-            channel.enableLights(true)
-            channel.enableVibration(true)
-            channel.vibrationPattern = SOS_VIBRATION
-            channel.setBypassDnd(true)
-            channel.setSound(alarmSound(), soundAttributes(AudioAttributes.USAGE_ALARM))
-        }
-
-        // MT_SW: the gentler alarm: the ordinary notification sound (rung again and again by the insistent flag)
-        // and
-        // the strong vibration, without breaking through Do Not Disturb.
-        NotificationChannelSpec.SosAlarmBell -> {
-            channel.enableLights(true)
-            channel.enableVibration(true)
-            channel.vibrationPattern = SOS_VIBRATION
-            channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
-        }
-
-        NotificationChannelSpec.LowBatteryRemote -> {
-            channel.enableVibration(true)
-            channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
-        }
-
-        NotificationChannelSpec.DirectMessages,
-        NotificationChannelSpec.Broadcasts,
-        NotificationChannelSpec.Waypoints,
-        NotificationChannelSpec.Reactions,
-        NotificationChannelSpec.NewNodes,
-        NotificationChannelSpec.LowBattery,
-        NotificationChannelSpec.DeviceStatus,
-        NotificationChannelSpec.NodeSilence,
-        NotificationChannelSpec.NodeActive,
-        ->
-            channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
-
-        NotificationChannelSpec.MeshBeacon,
-        NotificationChannelSpec.Client,
-        -> Unit
     }
-}
 
 private fun defaultSound(): Uri? = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
 

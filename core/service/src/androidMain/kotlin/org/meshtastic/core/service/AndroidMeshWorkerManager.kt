@@ -54,7 +54,11 @@ fun sendMessageWorkSpec(persistedId: PersistedPacketId) = SendMessageWorkSpec(
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
-class AndroidMeshWorkerManager(private val workManager: WorkManager) : MeshWorkerManager {
+class AndroidMeshWorkerManager(private val workManagerProvider: Lazy<WorkManager>) : MeshWorkerManager {
+    /** Resolved on first use: WorkManager exists only once the app has initialised it. */
+    private val workManager: WorkManager
+        get() = workManagerProvider.value
+
     override fun enqueueSendMessage(persistedId: PersistedPacketId) {
         val spec = sendMessageWorkSpec(persistedId)
         val workRequest =
