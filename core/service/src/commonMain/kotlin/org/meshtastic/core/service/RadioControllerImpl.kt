@@ -36,6 +36,7 @@ import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.di.ServiceScope
 import org.meshtastic.core.common.state.RadioOperationLock
+import org.meshtastic.core.common.util.ignoreExceptionSuspend
 import org.meshtastic.core.repository.AdminController
 import org.meshtastic.core.repository.AdminEditScope
 import org.meshtastic.core.repository.ConnectionIdentity
@@ -305,6 +306,12 @@ class RadioControllerImpl(
 
     @Suppress("TooGenericExceptionCaught")
     override suspend fun setDeviceAddress(address: String) {
+        // A stop must not wait behind a slow switch that holds the lock (a database switch took seconds while a device
+        // was connecting): the link is closed first, and the switch to "no device" follows under the lock.
+        if (address == NO_DEVICE_ADDRESS || address.isBlank()) {
+            Logger.i { "Disconnect asked: the link is closed before the switch lock is taken" }
+            ignoreExceptionSuspend { radioInterfaceService.disconnect() }
+        }
         deviceSwitchMutex.withLock {
             // The transport service updates its selected-address flow synchronously, while MeshPrefs persists on an
             // asynchronous DataStore scope. Prefer the transport snapshot so back-to-back selections cannot roll back

@@ -45,6 +45,7 @@ import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioBackgroundMonitor
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.core.repository.RadioPrefs
+import org.meshtastic.core.repository.RadioSlot
 import org.meshtastic.core.repository.RadioSlotsPrefs
 import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.UiPrefs
@@ -419,17 +420,22 @@ class RadioChooserViewModel(
      */
     fun disconnect(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
+        // The place counts as shown exactly as the card draws it (see isShown), so a stop is never ignored.
+        val shown = isShown(slot, radioPrefs.devAddr.value)
+        val tappedAt = nowMillis
         Logger.i {
-            "Disconnect tapped: place ${slot.id}, shown=${slot.address == radioPrefs.devAddr.value}, " +
+            "Disconnect tapped: place ${slot.id}, shown=$shown, " +
+                "sameAddress=${slot.address == radioPrefs.devAddr.value}, " +
                 "state=${serviceRepository.connectionState.value::class.simpleName}"
         }
         viewModelScope.launch {
             slotsPrefs.setOff(slot.id, true)
-            if (slot.address == radioPrefs.devAddr.value) {
+            if (shown) {
                 val wasConnected = serviceRepository.connectionState.value is ConnectionState.Connected
                 expectChange()
                 radioPrefs.setDevName(null)
                 radioController.setDeviceAddress(NO_DEVICE)
+                Logger.i { "Disconnect: place ${slot.id} stopped after ${nowMillis - tappedAt} ms" }
                 val live = background.connectedAddresses.value
                 val off = slotsPrefs.offIds.value
                 val next =
@@ -443,6 +449,17 @@ class RadioChooserViewModel(
                 if (next != null) choose(next.id)
             }
         }
+    }
+
+    /**
+     * True when [slot] is the place that the card shows as the one in use: the place whose address is in use, or, when
+     * the address in use is not saved in any place (a USB port that changed its name), the selected place. The same
+     * rule as the card's "active" mark, so what is drawn as connecting can always be stopped.
+     */
+    private fun isShown(slot: RadioSlot, devAddr: String?): Boolean {
+        if (!isValidDeviceAddress(devAddr)) return false
+        if (slot.address == devAddr) return true
+        return slotsPrefs.slots.value.none { it.address == devAddr } && slotsPrefs.selectedId.value == slot.id
     }
 
     /** Forgets the saved radio [id]; a radio in use is disconnected first. */
