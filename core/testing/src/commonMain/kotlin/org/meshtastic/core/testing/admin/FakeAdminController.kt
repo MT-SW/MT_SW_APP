@@ -26,7 +26,6 @@ import org.meshtastic.proto.DeviceConnectionStatus
 import org.meshtastic.proto.DeviceMetadata
 import org.meshtastic.proto.HamParameters
 import org.meshtastic.proto.ModuleConfig
-import org.meshtastic.proto.SharedContact
 import org.meshtastic.proto.User
 import org.meshtastic.sdk.AdminResult
 import kotlin.reflect.KFunction
@@ -119,26 +118,6 @@ class FakeAdminController : AdminController {
     override suspend fun setTime(destNum: Int): AdminResult<Unit> {
         record("setTime", destNum)
         return AdminResult.Timeout
-    }
-
-    override suspend fun addRemoteContact(destNum: Int, contact: SharedContact): Boolean {
-        record("addRemoteContact", destNum, contact)
-        return false
-    }
-
-    override suspend fun setRemoteFavorite(destNum: Int, nodeNum: Int, favorite: Boolean): Boolean {
-        record("setRemoteFavorite", destNum, nodeNum, favorite)
-        return false
-    }
-
-    override suspend fun setRemoteIgnored(destNum: Int, nodeNum: Int, ignored: Boolean): Boolean {
-        record("setRemoteIgnored", destNum, nodeNum, ignored)
-        return false
-    }
-
-    override suspend fun removeRemoteNode(destNum: Int, nodeNum: Int): Boolean {
-        record("removeRemoteNode", destNum, nodeNum)
-        return false
     }
 
     override suspend fun getDeviceMetadata(destNum: Int): AdminResult<DeviceMetadata> {

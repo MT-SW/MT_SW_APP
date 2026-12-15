@@ -99,34 +99,33 @@ fun NodeChip(
             shadowScale = if (compact) COMPACT_SHADOW_SHARE else 1f,
         )
 
+    // MT_SW: the mini plate has one fixed size, like the standard chip has (only the name changes in it).
+    val sizeModifier =
+        if (compact) {
+            Modifier.size(COMPACT_WIDTH_DP.dp, COMPACT_HEIGHT_DP.dp).padding(horizontal = 2.dp)
+        } else {
+            Modifier.width(IntrinsicSize.Min)
+                .defaultMinSize(minWidth = 64.dp, minHeight = 28.dp)
+                .padding(horizontal = 8.dp)
+        }
+
     val content: @Composable () -> Unit = {
         Box(
-            modifier =
-            // MT_SW: the mini plate has one fixed size, like the standard chip has (only the name changes in it).
-            (
-                if (compact) {
-                    Modifier.size(COMPACT_WIDTH_DP.dp, COMPACT_HEIGHT_DP.dp).padding(horizontal = 2.dp)
-                } else {
-                    Modifier.width(IntrinsicSize.Min)
-                        .defaultMinSize(minWidth = 64.dp, minHeight = 28.dp)
-                        .padding(horizontal = 8.dp)
-                }
-                )
-                .semantics { contentDescription = node.user.short_name.ifEmpty { "Node" } },
+            modifier = sizeModifier.semantics { contentDescription = node.user.short_name.ifEmpty { "Node" } },
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = node.user.short_name.ifEmpty { "???" },
                 style =
-                if (compact) {
-                    MaterialTheme.typography.labelSmall.copy(
-                        fontSize = COMPACT_FONT_SP.sp,
-                        lineHeight = COMPACT_FONT_SP.sp,
-                    )
-                } else {
-                    MaterialTheme.typography.labelLarge
-                },
+                    if (compact) {
+                        MaterialTheme.typography.labelSmall.copy(
+                            fontSize = COMPACT_FONT_SP.sp,
+                            lineHeight = COMPACT_FONT_SP.sp,
+                        )
+                    } else {
+                        MaterialTheme.typography.labelLarge
+                    },
                 textDecoration = TextDecoration.LineThrough.takeIf { node.isIgnored },
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -136,8 +135,7 @@ fun NodeChip(
 
     // A Card with onClick pads itself out to the 48dp touch size, and the glass drawn on its modifier would cover that
     // whole area (big squares); so the card is not clickable itself and the click is added after the glass.
-    val clickable =
-        if (onClick == null) Modifier else Modifier.clip(shape).clickable { onClick(node) }
+    val clickable = if (onClick == null) Modifier else Modifier.clip(shape).clickable { onClick(node) }
     val blink = if (blinkWithActivity) Modifier.activityBlink(shape) else Modifier
     Card(
         modifier = modifier.then(blink).then(glass).then(clickable),
@@ -235,19 +233,19 @@ fun NodeChipPreview() {
             user = user,
             isIgnored = false,
             paxcounter =
-            Paxcount.Builder()
-                .also { wb ->
-                    wb.ble = 10
-                    wb.wifi = 5
-                }
-                .build(),
+                Paxcount.Builder()
+                    .also { wb ->
+                        wb.ble = 10
+                        wb.wifi = 5
+                    }
+                    .build(),
             environmentMetrics =
-            EnvironmentMetrics.Builder()
-                .also { wb ->
-                    wb.temperature = 25f
-                    wb.relative_humidity = 60f
-                }
-                .build(),
+                EnvironmentMetrics.Builder()
+                    .also { wb ->
+                        wb.temperature = 25f
+                        wb.relative_humidity = 60f
+                    }
+                    .build(),
         )
     AppTheme { NodeChip(node = node) }
 }

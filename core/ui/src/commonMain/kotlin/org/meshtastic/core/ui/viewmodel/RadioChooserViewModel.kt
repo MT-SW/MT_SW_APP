@@ -205,7 +205,15 @@ class RadioChooserViewModel(
             val overview =
                 choices.joinToString(", ") {
                     "${it.id}:${it.status.name}${if (it.active) "*" else ""}${if (it.off) "(off)" else ""}"
-                } + " selected=${selectedId ?: "none"} address=${if (isValidDeviceAddress(address)) "set" else "none"}"
+                } +
+                    " selected=${selectedId ?: "none"} address=${if (isValidDeviceAddress(
+                            address,
+                        )
+                    ) {
+                        "set"
+                    } else {
+                        "none"
+                    }}"
             if (overview != lastLoggedOverview) {
                 lastLoggedOverview = overview
                 Logger.d { "Device list: places $overview" }
@@ -430,7 +438,7 @@ class RadioChooserViewModel(
     fun disconnect(id: Int) {
         val slot = slotsPrefs.slots.value.firstOrNull { it.id == id } ?: return
         // The place counts as shown exactly as the card draws it (see isShown), so a stop is never ignored.
-        val shown = isShown(slot, radioPrefs.devAddr.value)
+        val shown = isShown(slot, radioPrefs.devAddr.value, slotsPrefs.slots.value, slotsPrefs.selectedId.value)
         val tappedAt = nowMillis
         Logger.i {
             "Disconnect tapped: place ${slot.id}, shown=$shown, " +
@@ -458,17 +466,6 @@ class RadioChooserViewModel(
                 if (next != null) choose(next.id)
             }
         }
-    }
-
-    /**
-     * True when [slot] is the place that the card shows as the one in use: the place whose address is in use, or, when
-     * the address in use is not saved in any place (a USB port that changed its name), the selected place. The same
-     * rule as the card's "active" mark, so what is drawn as connecting can always be stopped.
-     */
-    private fun isShown(slot: RadioSlot, devAddr: String?): Boolean {
-        if (!isValidDeviceAddress(devAddr)) return false
-        if (slot.address == devAddr) return true
-        return slotsPrefs.slots.value.none { it.address == devAddr } && slotsPrefs.selectedId.value == slot.id
     }
 
     /** Forgets the saved radio [id]; a radio in use is disconnected first. */
@@ -565,3 +562,12 @@ private fun plateOf(
     if (found != null && found.shortName.isNotBlank()) knownPlates[key] = found
     return found
 }
+
+/**
+ * True when [slot] is the place that the card shows as the one in use: the place whose address is in use, or, when the
+ * address in use is not saved in any place (a USB port that changed its name), the selected place. The same rule as the
+ * card's "active" mark, so what is drawn as connecting can always be stopped.
+ */
+private fun isShown(slot: RadioSlot, devAddr: String?, slots: List<RadioSlot>, selectedId: Int?): Boolean =
+    isValidDeviceAddress(devAddr) &&
+        (slot.address == devAddr || (slots.none { it.address == devAddr } && selectedId == slot.id))

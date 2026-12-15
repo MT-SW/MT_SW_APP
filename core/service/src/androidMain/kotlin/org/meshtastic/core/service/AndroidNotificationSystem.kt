@@ -105,7 +105,7 @@ internal class AndroidNotificationSystem(private val context: Context) : Notific
     }
 
     override fun createChannels(channels: List<ChannelLabel>) {
-        manager.createNotificationChannels(channels.map { it.spec.toChannel(context, it.name, it.description) })
+        manager.createNotificationChannels(channels.map { it.spec.toChannel(it.name, it.description) })
     }
 
     @Suppress("LongMethod", "CyclomaticComplexMethod")
@@ -188,7 +188,9 @@ internal class AndroidNotificationSystem(private val context: Context) : Notific
 
     private fun contentIntent(tap: TapTarget): PendingIntent = when (tap) {
         TapTarget.OpenApp -> openAppIntent
+
         is TapTarget.DeepLink -> deepLinkIntent(tap)
+
         is TapTarget.OpenUrl ->
             PendingIntent.getActivity(
                 context,
@@ -277,8 +279,11 @@ internal class AndroidNotificationSystem(private val context: Context) : Notific
         }
         when (spec.kind) {
             ActionKind.Reply -> builder.setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY)
+
             ActionKind.MarkAsRead -> builder.setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
+
             ActionKind.React -> builder.setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_THUMBS_UP)
+
             ActionKind.StopLiveUpdate,
             ActionKind.SosReply,
             -> Unit
@@ -335,11 +340,7 @@ internal object ComposeNotificationText : NotificationText {
     override fun relativeTime(epochMillis: Long): String = DateFormatter.formatRelativeTime(epochMillis)
 }
 
-private fun NotificationChannelSpec.toChannel(
-    context: Context,
-    name: String,
-    description: String,
-): NotificationChannel = NotificationChannel(id, name, importance).also { channel ->
+private fun NotificationChannelSpec.toChannel(name: String, description: String): NotificationChannel = NotificationChannel(id, name, importance).also { channel ->
     channel.description = description
     channel.group = group.id
     channel.lightColor = NOTIFICATION_COLOR
@@ -357,7 +358,8 @@ private fun NotificationChannelSpec.toChannel(
             channel.setSound(defaultSound(), soundAttributes(AudioAttributes.USAGE_NOTIFICATION))
         }
 
-        // MT_SW: the alarm of a received SOS: the alarm sound, strong vibration, asks to break through Do Not Disturb
+        // MT_SW: the alarm of a received SOS: the alarm sound, strong vibration, asks to break through Do Not
+        // Disturb
         // (it does so once allowed in the system settings).
         NotificationChannelSpec.SosAlarm -> {
             channel.enableLights(true)
@@ -367,7 +369,8 @@ private fun NotificationChannelSpec.toChannel(
             channel.setSound(alarmSound(), soundAttributes(AudioAttributes.USAGE_ALARM))
         }
 
-        // MT_SW: the gentler alarm: the ordinary notification sound (rung again and again by the insistent flag) and
+        // MT_SW: the gentler alarm: the ordinary notification sound (rung again and again by the insistent flag)
+        // and
         // the strong vibration, without breaking through Do Not Disturb.
         NotificationChannelSpec.SosAlarmBell -> {
             channel.enableLights(true)
