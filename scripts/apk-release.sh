@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Buduje i podpisuje wydaniowy APK (fdroid). W Android Studio: pozycja „APK wydaniowy” obok zielonej strzałki.
+# użycie: scripts/apk-release.sh [folder z keystore.properties] [plik wynikowy]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+signing=${1:-.}
+out=${2:-build/MT_SW_APP-fdroid-release.apk}
+export ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk}
+studio_java="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+if [ -z "${JAVA_HOME:-}" ] && [ -d "$studio_java" ]; then export JAVA_HOME="$studio_java"; fi
+
+prop() { sed -n "s/^$1=//p" config.properties | tr -d '\r'; }
+label=$(prop VERSION_NAME_BASE)
+code=$(( $(git rev-list --count HEAD) + $(prop VERSION_CODE_OFFSET) ))
+
+# Na czas budowania: identyfikator wydaniowy i numer budowy. Potem pliki wracają do poprzedniego stanu.
+module=apps/android-foss/module.yaml
+template=android-app.module-template.yaml
+backup=$(mktemp -d)
+cp "$module" "$backup/module.yaml"
+cp "$template" "$backup/template.yaml"
+trap 'cp "$backup/module.yaml" "$module"; cp "$backup/template.yaml" "$template"; rm -rf "$backup"' EXIT
+sed -i.bak -E "s|^([[:space:]]+)applicationId: .*|\1applicationId: $(prop APPLICATION_ID)|; s|^([[:space:]]+)versionCode: .*|\1versionCode: $code|" "$module"
+sed -i.bak -E "s|^([[:space:]]+)versionCode: .*|\1versionCode: $code|" "$template"
+rm -f "$module.bak" "$template.bak"
+
+echo "Buduję wersję wydaniową $label ($code)…"
+rm -f build/tasks/_android-foss_buildAndroidRelease/*.apk
+MESHTASTIC_BUILD_LABEL="$label" MESHTASTIC_BUILD_CODE="$code" MESHTASTIC_BUILD_CHANNEL=release \
+  ./kotlin build -m android-foss -v release
+
+apk=$(find build/tasks -maxdepth 2 -path '*android-foss*' -name '*release*.apk' | head -n 1)
+[ -n "$apk" ] || { echo "Nie znaleziono zbudowanego APK w build/tasks" >&2; exit 1; }
+mkdir -p "$(dirname "$out")"
+bash scripts/sign-release.sh "$signing" "$apk" "$out"
+echo "Gotowe: $(pwd)/$out"
+if [ "$(uname)" = Darwin ] && [ $# -eq 0 ]; then open -R "$out"; fi

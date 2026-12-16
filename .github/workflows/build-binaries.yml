@@ -90,12 +90,10 @@ jobs:
       - name: Build and sign fdroid release APK
         if: ${{ env.KEYSTORE != '' }}
         run: |
-          ./kotlin build -m android-foss -v release
           mkdir -p "$RUNNER_TEMP/signing"
           echo "$KEYSTORE" | base64 -di > "$RUNNER_TEMP/signing/$KEYSTORE_FILENAME"
           echo "$KEYSTORE_PROPERTIES" > "$RUNNER_TEMP/signing/keystore.properties"
-          apk=$(find build/tasks -maxdepth 2 -path '*android-foss*' -name '*release*.apk' | head -n 1)
-          scripts/sign-release.sh "$RUNNER_TEMP/signing" "$apk" flat/MT_SW_APP-fdroid-release.apk
+          scripts/apk-release.sh "$RUNNER_TEMP/signing" flat/MT_SW_APP-fdroid-release.apk
           rm -rf "$RUNNER_TEMP/signing"
 
       - uses: actions/upload-artifact@v4

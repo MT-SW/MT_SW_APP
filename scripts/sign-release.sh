@@ -27,7 +27,7 @@ done
 case $store in /*) ks=$store ;; *) ks="$dir/$store" ;; esac
 [ -f "$ks" ] || { echo "::error::keystore $ks not found" >&2; exit 1; }
 
-tools="$ANDROID_HOME/build-tools/$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort -V | tail -1)"
+tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 

@@ -93,7 +93,9 @@ internal fun resolveBuild(
     require(Regex("[1-9][0-9]*").matches(code)) { "$CODE is not a build code: '$code'" }
     require(channel in setOf("dev", "snapshot", "release")) { "$CHANNEL is not a channel: '$channel'" }
     if (channel == "dev") return true
-    check(code == versionCode.toString() && versionName == "$label ($code) $flavor") {
+    // MT_SW keeps its own version name, e.g. v6(2.8.6), so that form is accepted too.
+    val ownName = versionName.startsWith("v") && "($label)" in versionName
+    check(code == versionCode.toString() && (ownName || versionName == "$label ($code) $flavor")) {
         "the module is stamped '$versionName' ($versionCode), not '$label ($code) $flavor': " +
             "run scripts/stamp-build.sh $label $code $channel"
     }
