@@ -36,7 +36,6 @@ class ModuleBoundaryTest {
         mapOf(
             "map-maplibre" to setOf("map", "map-terrain"),
             "map" to setOf("map-terrain"),
-            "xr" to setOf("node", "map-terrain"),
             "settings" to setOf("map"),
         )
 

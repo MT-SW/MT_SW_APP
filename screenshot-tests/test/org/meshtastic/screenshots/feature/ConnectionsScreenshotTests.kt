@@ -39,8 +39,6 @@ import org.meshtastic.feature.connections.component.DemoModeSectionPreview
 import org.meshtastic.feature.connections.component.DeviceListItemPreview
 import org.meshtastic.feature.connections.component.DeviceSectionHeaderPreview
 import org.meshtastic.feature.connections.component.DisconnectButtonPreview
-import org.meshtastic.feature.connections.component.LiveUpdateCardOffPreview
-import org.meshtastic.feature.connections.component.LiveUpdateCardTrackingPreview
 import org.meshtastic.feature.connections.component.TransportSelectorNoBluetoothPreview
 import org.meshtastic.feature.connections.component.TransportSelectorNoUsbPreview
 import org.meshtastic.feature.connections.component.TransportSelectorPreview
@@ -86,14 +84,4 @@ class ConnectionsScreenshotTests {
     @Test
     fun screenshotDemoModeSection() =
         capture("ConnectionsScreenshotTests/ScreenshotDemoModeSection", LightDark) { DemoModeSectionPreview() }
-
-    @Test
-    fun screenshotLiveUpdateCardOff() =
-        capture("ConnectionsScreenshotTests/ScreenshotLiveUpdateCardOff", LightDark) { LiveUpdateCardOffPreview() }
-
-    @Test
-    fun screenshotLiveUpdateCardTracking() =
-        capture("ConnectionsScreenshotTests/ScreenshotLiveUpdateCardTracking", LightDark) {
-            LiveUpdateCardTrackingPreview()
-        }
 }
