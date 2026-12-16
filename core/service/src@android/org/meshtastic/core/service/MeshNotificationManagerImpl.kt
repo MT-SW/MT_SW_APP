@@ -44,6 +44,7 @@ import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.common.di.ServiceScope
@@ -151,6 +152,7 @@ import org.meshtastic.core.resources.transparent_mode_send_blocked
 import org.meshtastic.core.resources.unknown_username
 import org.meshtastic.core.resources.you
 import org.meshtastic.core.service.stats.MeshStatsLines
+import org.meshtastic.core.service.stats.StatsTexts
 import org.meshtastic.proto.ClientNotification
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.DeviceMetrics
@@ -1194,6 +1196,19 @@ internal constructor(
             shortCriticalText = percent?.let { MetricFormatter.percent(it) },
         )
 
+    private val statsTexts =
+        StatsTexts(
+            string = { resource, args ->
+                when (args.size) {
+                    0 -> strings.string(resource)
+                    1 -> strings.string(resource, args[0])
+                    2 -> strings.string(resource, args[0], args[1])
+                    else -> strings.string(resource, args[0], args[1], args[2])
+                }
+            },
+            duration = { strings.duration(it) },
+        )
+
     private suspend fun createMeshStatusLiveUpdate(
         title: String,
         state: ConnectionState,
@@ -1201,16 +1216,18 @@ internal constructor(
     ): NotificationSpec {
         val lnaGain = nodeRepository.value.myNodeInfo.value?.myNodeNum?.let { uiPrefs.value.lnaGains.value[it] } ?: 0
         val lines =
-            MeshStatsLines.meshStatus(
-                nodesOnline = reading.nodesOnline,
-                nodesTotal = reading.nodesTotal,
-                unread = reading.unread,
-                radioBattery = reading.radioBattery,
-                localStats = reading.localStats,
-                extended = reading.extended,
-                lnaGain = lnaGain,
-                nodesActive = reading.nodesActive,
-            )
+            withContext(statsTexts) {
+                MeshStatsLines.meshStatus(
+                    nodesOnline = reading.nodesOnline,
+                    nodesTotal = reading.nodesTotal,
+                    unread = reading.unread,
+                    radioBattery = reading.radioBattery,
+                    localStats = reading.localStats,
+                    extended = reading.extended,
+                    lnaGain = lnaGain,
+                    nodesActive = reading.nodesActive,
+                )
+            }
         val chip = "${reading.nodesOnline}/${reading.nodesTotal}".takeIf { state is ConnectionState.Connected }
         return createLiveUpdateNotification(
             title = title,

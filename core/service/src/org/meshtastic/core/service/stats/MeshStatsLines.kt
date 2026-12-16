@@ -16,13 +16,13 @@
  */
 package org.meshtastic.core.service.stats
 
+import kotlinx.coroutines.currentCoroutineContext
+import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.model.noiseFloorOrNull
 import org.meshtastic.core.model.util.LocalStatsExtended
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.formatDurationSuspend
-import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.live_update_ble
 import org.meshtastic.core.resources.live_update_cpu
 import org.meshtastic.core.resources.live_update_flash
@@ -49,9 +49,30 @@ import org.meshtastic.core.resources.widget_group_node
 import org.meshtastic.core.resources.widget_group_radio
 import org.meshtastic.core.resources.widget_group_resources
 import org.meshtastic.proto.LocalStats
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
+import org.meshtastic.core.resources.formatDurationSuspend as resourceDuration
+import org.meshtastic.core.resources.getStringSuspend as resourceString
 
 private const val MAX_BATTERY_LEVEL = 100
 private const val BYTES_PER_KB = 1024.0
+
+/**
+ * Where the statistics lines take their texts from, when the caller has its own (the notification manager does, and
+ * its tests run without the app's resources). Without it in the coroutine context, the app resources are used.
+ */
+class StatsTexts(
+    val string: suspend (StringResource, List<Any>) -> String,
+    val duration: suspend (Long) -> String,
+) : AbstractCoroutineContextElement(Key) {
+    companion object Key : CoroutineContext.Key<StatsTexts>
+}
+
+private suspend fun getStringSuspend(resource: StringResource, vararg args: Any): String =
+    currentCoroutineContext()[StatsTexts]?.string?.invoke(resource, args.toList()) ?: resourceString(resource, *args)
+
+private suspend fun formatDurationSuspend(seconds: Long): String =
+    currentCoroutineContext()[StatsTexts]?.duration?.invoke(seconds) ?: resourceDuration(seconds)
 
 /**
  * The lines of the "mesh status" statistics: the same text on every system (the Android permanent notification and the
