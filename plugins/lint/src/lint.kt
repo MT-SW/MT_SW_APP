@@ -41,6 +41,7 @@ fun lint(
         .filter { it.isDirectory() && sourceSetOf(it.name) != null }
         .flatMap { dir -> dir.walk().filter { it.isRegularFile() && it.name.endsWith(".kt") }.toList() }
         .filter { it.name !in settings.excludes }
+        .filterNot { isGenerated(it) }
         .sorted()
     report.createParentDirectories()
     if (files.isEmpty()) {
@@ -157,10 +158,15 @@ private fun settleKtfmt(
 
 private const val MAX_SETTLE_STEPS = 10
 
+// Wire output says "do not edit": it is neither formatted nor linted.
+private fun isGenerated(file: Path): Boolean = file.bufferedReader().use { it.readLine()?.startsWith("// Code generated") == true }
+
 private fun checkHeaders(headerFile: Path, files: List<Path>, moduleDir: Path, format: Boolean): List<String> {
     val template = headerFile.readText().trimEnd()
     val pattern = Regex(
-        template.split("\$YEAR").joinToString("""\d{4}(?:-\d{4})?""") { Regex.escape(it) },
+        template.split("\$YEAR").joinToString("""\d{4}(?:-\d{4})?""") { Regex.escape(it) }
+            // MT_SW: files we wrote ourselves carry our own copyright line.
+            .replace("Meshtastic LLC", "\\E(?:Meshtastic LLC|MT_SW)\\Q"),
     ).toPattern()
     val stamped = template.replace("\$YEAR", Year.now().toString())
     return files.mapNotNull { file ->

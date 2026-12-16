@@ -90,6 +90,8 @@ private fun runDetekt(
         add(DETEKT_MAIN_CLASS)
         add("--input")
         add(dirs.joinToString(File.pathSeparator)) // detekt 2 splits --input and --config on the path separator
+        // MT_SW: the Wire output committed under proto/ is not ours to restyle.
+        add("--excludes"); add("**/org/meshtastic/proto/**")
         // detekt reads several configs with the last one winning, so the user's config layers on the defaults.
         val configs = listOfNotNull(defaults?.pathString, settings.configFile?.pathString)
         if (configs.isNotEmpty()) { add("--config"); add(configs.joinToString(File.pathSeparator)) }
