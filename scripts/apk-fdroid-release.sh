@@ -44,4 +44,3 @@ apk=$(find build/tasks -maxdepth 2 -path "*$app*" -name "*.$ext" -ipath "*releas
 mkdir -p "$(dirname "$out")"
 bash scripts/sign-release.sh "$signing" "$apk" "$out"
 echo "Gotowe: $(pwd)/$out"
-if [ "$(uname)" = Darwin ] && [ $# -eq 0 ]; then open -R "$out"; fi
