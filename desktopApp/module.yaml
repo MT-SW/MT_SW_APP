@@ -49,6 +49,13 @@ dependencies:
   - //feature/intro
   - $compose.desktop.currentOs
   - //feature/map-maplibre
+  # The map's native renderer. The Toolchain has no per-host dependencies, so every host's runtime is listed;
+  # MapLibre picks the one matching the machine it runs on.
+  - $libs.maplibre.compose.runtime.metal.macos.arm64: runtime-only
+  - $libs.maplibre.compose.runtime.vulkan.windows.x64: runtime-only
+  - $libs.maplibre.compose.runtime.vulkan.windows.arm64: runtime-only
+  - $libs.maplibre.compose.runtime.vulkan.linux.x64: runtime-only
+  - $libs.maplibre.compose.runtime.vulkan.linux.arm64: runtime-only
   - $libs.compose.multiplatform.animation
   - $libs.compose.multiplatform.material3
   - $libs.compose.multiplatform.runtime
