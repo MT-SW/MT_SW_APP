@@ -9,11 +9,20 @@ xcodegen
 # Always Release (a fast app; there is no Debug version). project.yml sets the iOS compiler memory (_JAVA_OPTIONS).
 CONFIG="Release"
 IPA="$ROOT/build/MT_SW_APP-iOS_$(bash "$ROOT/scripts/release-name.sh").ipa"
-xcodebuild -project module.xcodeproj -scheme MTSWApp -sdk iphoneos -configuration "$CONFIG" \
-  -derivedDataPath "$ROOT/build/xcode-device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MTSW_APP_STORE_BUILD="${IPA_APP_STORE:-NO}" build
-APP="$ROOT/build/xcode-device/Build/Products/${CONFIG}-iphoneos/MTSWApp.app"
+# Ten sam folder roboczy co przy budowaniu w Xcode (bez -derivedDataPath): to, co Xcode już zbudował, nie buduje się drugi raz.
+# Same build folder as Xcode itself (no -derivedDataPath), so what Xcode already built is reused.
+ARGS=(-project module.xcodeproj -scheme MTSWApp -sdk iphoneos -configuration "$CONFIG"
+  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MTSW_APP_STORE_BUILD="${IPA_APP_STORE:-NO}")
+xcodebuild "${ARGS[@]}" build
+SETTINGS="$(xcodebuild "${ARGS[@]}" -showBuildSettings 2>/dev/null)"
+PRODUCTS="$(awk -F' = ' '$1 ~ /^ *BUILD_DIR$/ && !found { print $2; found = 1 }' <<<"$SETTINGS")"
+[ -n "$PRODUCTS" ] || { echo "Nie znalazłem folderu z gotową aplikacją Xcode."; exit 1; }
+APP="$PRODUCTS/${CONFIG}-iphoneos/MTSWApp.app"
 rm -rf "$ROOT/build/ipa" && mkdir -p "$ROOT/build/ipa/Payload"
 cp -R "$APP" "$ROOT/build/ipa/Payload/"
+# Po budowaniu w Xcode w aplikacji mogą zostać dane Twojego podpisu: usuwamy je z kopii, plik ma być bez podpisu.
+# A build from Xcode may leave your signing data inside: strip it from the copy, the .ipa must be unsigned.
+find "$ROOT/build/ipa/Payload" \( -name embedded.mobileprovision -o -name _CodeSignature \) -prune -exec rm -rf {} +
 # Bez podpisu Xcode nie wpisuje uprawnień (większy limit pamięci, App Group widżetu) do plików: jeśli jest ldid, wpisujemy je tu,
 # a narzędzie do wgrywania (AltStore/SideStore) odczyta je i podpisze po swojemu.
 if command -v ldid >/dev/null 2>&1; then
