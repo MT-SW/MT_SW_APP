@@ -31,9 +31,11 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 
 /** What the dictation is doing right now. */
@@ -56,10 +58,20 @@ class MicRecorder(val permission: suspend () -> Boolean, val start: () -> Unit, 
 /** The recorder of this platform, released with the screen. */
 @Composable expect fun rememberMicRecorder(): MicRecorder
 
+/** Where there is no app behind the screen (a preview, a screen test): dictation is simply not offered. */
+private object NoDictation : DictationService {
+    override val available: StateFlow<Boolean> = MutableStateFlow(false)
+    override val translatorAvailable: StateFlow<Boolean> = MutableStateFlow(false)
+
+    override suspend fun transcribe(wav: ByteArray, translator: Boolean): String = ""
+}
+
 /** [onText] receives the recognized text once the user has finished speaking. */
 @Composable
 fun rememberDictation(translator: Boolean = false, onText: (String) -> Unit): Dictation {
-    val service = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().dictationService }
+    val service = remember {
+        graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.dictationService ?: NoDictation
+    }
     val available by (if (translator) service.translatorAvailable else service.available).collectAsState()
     val mic = rememberMicRecorder()
     val scope = rememberCoroutineScope()

@@ -45,7 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.core.common.util.MeasurementSystem
 import org.meshtastic.core.common.util.isDesktopPlatform
 import org.meshtastic.core.model.Node
@@ -164,8 +164,9 @@ internal fun PositionInlineContent(
         }
     }
     // MT_SW: a hike that this node sent to us. The button is grey until the node has sent one.
-    if (ourNode == null || ourNode.num != node.num) {
-        val importer: HikeImporter = remember { graphAccessor<FeatureNodeCommonMainMtswAccessors>().hikeImporter }
+    val importer: HikeImporter? =
+        remember { graphAccessorOrNull<FeatureNodeCommonMainMtswAccessors>()?.hikeImporter }
+    if (importer != null && (ourNode == null || ourNode.num != node.num)) {
         val received by importer.receivedFrom.collectAsStateWithLifecycle()
         val hikeId = received[node.num]
         Spacer(Modifier.height(8.dp))

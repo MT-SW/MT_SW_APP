@@ -53,3 +53,7 @@ inline fun <reified T : Any> graphAccessor(): T {
     val graph = checkNotNull(AppGraphHolder.graph) { "AppGraphHolder.graph is not set; create the graph at startup" }
     return graph as? T ?: error("${graph::class.simpleName} does not implement ${T::class.simpleName}")
 }
+
+/** As [graphAccessor], but null when there is no graph: a preview or a screen test draws the screen without the app. */
+inline fun <reified T : Any> graphAccessorOrNull(): T? =
+    (AppGraphHolder.testOverrides[T::class] ?: AppGraphHolder.graph) as? T

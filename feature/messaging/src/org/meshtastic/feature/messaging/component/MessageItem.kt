@@ -98,9 +98,11 @@ import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.ElementLook
@@ -701,9 +703,9 @@ fun MessageItem(
 
                     val linkUrl = remember(message.text) { firstUrl(message.text) }
                     val autoLoadChatImages by remember {
-                        graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+                        graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.uiPrefs?.autoLoadChatImages
+                            ?: MutableStateFlow(false)
                     }
-                        .autoLoadChatImages
                         .collectAsStateWithLifecycle()
                     var linkImageFailed by remember(linkUrl) { mutableStateOf(false) }
                     var linkImageLoading by remember(linkUrl) { mutableStateOf(true) }
