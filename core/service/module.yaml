@@ -32,7 +32,6 @@ dependencies:
   - $libs.kotlinx.coroutines.core
   - $libs.kermit
   - //core/domain
-  - //core/takserver
   - $libs.ktor.network
 
 dependencies@android:

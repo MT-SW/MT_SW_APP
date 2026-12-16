@@ -42,7 +42,6 @@ dependencies:
   - $libs.androidx.room.runtime
   - $libs.androidx.room.paging
   - //core/prefs
-  - //core/takserver
 
 dependencies@android:
   - $libs.androidx.core.ktx
