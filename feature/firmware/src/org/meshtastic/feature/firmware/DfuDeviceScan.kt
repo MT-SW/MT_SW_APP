@@ -60,7 +60,7 @@ data class DfuScanState(
 class DfuScanViewModel(private val scanner: BleScanner, private val bluetoothRepository: BluetoothRepository) :
     ViewModel() {
     val state: StateFlow<DfuScanState>
-        field = MutableStateFlow(DfuScanState(supported = bluetoothRepository.isSupported))
+        field = MutableStateFlow(DfuScanState(supported = runCatching { bluetoothRepository.isSupported }.getOrDefault(false)))
 
     private var job: Job? = null
 
