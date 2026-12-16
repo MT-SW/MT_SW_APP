@@ -4,8 +4,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# FLAVOR=google buduje wariant google (scripts/apk-google-release.sh).
+flavor=${FLAVOR:-fdroid}
+app=android-foss
+ext=apk
+if [ "$flavor" = google ]; then app=android-google ext=aab; fi # sklep Google przyjmuje .aab
 signing=${1:-.}
-out=${2:-build/MT_SW_APP-fdroid-release_$(bash scripts/release-name.sh).apk}
+out=${2:-build/MT_SW_APP-$flavor-release_$(bash scripts/release-name.sh).$ext}
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk}
 studio_java="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 if [ -z "${JAVA_HOME:-}" ] && [ -d "$studio_java" ]; then export JAVA_HOME="$studio_java"; fi
@@ -15,7 +20,7 @@ label=$(prop VERSION_NAME_BASE)
 code=$(( $(git rev-list --count HEAD) + $(prop VERSION_CODE_OFFSET) ))
 
 # Na czas budowania: identyfikator wydaniowy i numer budowy. Potem pliki wracają do poprzedniego stanu.
-module=apps/android-foss/module.yaml
+module=apps/$app/module.yaml
 template=android-app.module-template.yaml
 backup=$(mktemp -d)
 cp "$module" "$backup/module.yaml"
@@ -26,12 +31,16 @@ sed -i.bak -E "s|^([[:space:]]+)versionCode: .*|\1versionCode: $code|" "$templat
 rm -f "$module.bak" "$template.bak"
 
 echo "Buduję wersję wydaniową $label ($code)…"
-rm -f build/tasks/_android-foss_buildAndroidRelease/*.apk
+rm -f build/tasks/_${app}_*Release/*."$ext"
 MESHTASTIC_BUILD_LABEL="$label" MESHTASTIC_BUILD_CODE="$code" MESHTASTIC_BUILD_CHANNEL=release \
-  ./kotlin build -m android-foss -v release
+  ./kotlin build -m "$app" -v release
+if [ "$ext" = aab ]; then
+  MESHTASTIC_BUILD_LABEL="$label" MESHTASTIC_BUILD_CODE="$code" MESHTASTIC_BUILD_CHANNEL=release \
+    ./kotlin package -m "$app" -p android -v release -f aab
+fi
 
-apk=$(find build/tasks -maxdepth 2 -path '*android-foss*' -name '*release*.apk' | head -n 1)
-[ -n "$apk" ] || { echo "Nie znaleziono zbudowanego APK w build/tasks" >&2; exit 1; }
+apk=$(find build/tasks -maxdepth 2 -path "*$app*" -name "*.$ext" -ipath "*release*" | head -n 1)
+[ -n "$apk" ] || { echo "Nie znaleziono zbudowanego pliku .$ext w build/tasks" >&2; exit 1; }
 mkdir -p "$(dirname "$out")"
 bash scripts/sign-release.sh "$signing" "$apk" "$out"
 echo "Gotowe: $(pwd)/$out"

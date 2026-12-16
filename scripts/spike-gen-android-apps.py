@@ -24,7 +24,7 @@ WIDGET = ROOT / "feature" / "widget" / "src"
 A = "{http://schemas.android.com/apk/res/android}"
 TOOLS = "{http://schemas.android.com/tools}"
 # App module name -> the Gradle flavor its snapshots come from. "foss" is the build without Google services.
-FLAVORS = {"foss": "fdroid"}
+FLAVORS = {"foss": "fdroid", "google": "google"}
 
 
 def link(target: Path, at: Path) -> None:
@@ -153,18 +153,6 @@ def write_locales_config(out: Path) -> None:
                     f"{body}</locale-config>\n")
 
 
-def write_crashlytics_values(out: Path) -> None:
-    """What the Crashlytics Gradle plugin injects for a debug build: no mapping file, no version-control info. A release
-    build gets a fresh mapping_file_id from release.yml, which uploads its mapping under it."""
-    values = out / "res" / "values"
-    (values / "com_google_firebase_crashlytics_mappingfileid.xml").write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
-        '    <string name="com.google.firebase.crashlytics.mapping_file_id" translatable="false">'
-        "00000000000000000000000000000000</string>\n</resources>\n")
-    (values / "com_google_firebase_crashlytics_versioncontrolinfo.xml").write_text(
-        '<resources>\n  <string name="com.google.firebase.crashlytics.version_control_info">""</string>\n</resources>\n')
-
-
 def write_proguard(out: Path, flavor: str) -> None:
     """The one R8 rules file a Toolchain module takes (<module>/proguard-rules.pro): what Gradle's release passes, in
     order, config/proguard/shared-rules.pro, androidApp/proguard-rules.pro and, for fdroid, proguard-rules-fdroid.pro.
@@ -184,10 +172,9 @@ def write_proguard(out: Path, flavor: str) -> None:
 def generate(app: str, flavor: str) -> None:
     out = ROOT / "apps" / f"android-{app}"
     check_ids(out, flavor)
-    write_proguard(out, flavor)
+    # MT_SW: the google variant is the fdroid app under another name, so it takes the same R8 rules.
+    write_proguard(out, "fdroid")
     write_locales_config(out)
-    if flavor == "google":
-        write_crashlytics_values(out)
     for d in ("src", "res", "test", "assets", "testResources"):
         clear_links(out / d)
     # Only what both apps share is linked; the Toolchain follows file links but not directory links (a linked source

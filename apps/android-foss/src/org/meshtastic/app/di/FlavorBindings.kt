@@ -23,6 +23,7 @@ import dev.zacsweers.metro.Named
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.common.di.GOOGLE_SERVICES_AVAILABLE
+import org.meshtastic.core.common.di.SUPPORT_LINK_ALLOWED
 import org.meshtastic.core.data.repository.FusedLocationClient
 import org.meshtastic.core.ui.theme.EventFontResolver
 import org.meshtastic.feature.map.hud.FusedOrientationSource
@@ -30,6 +31,11 @@ import org.meshtastic.feature.map.hud.FusedOrientationSource
 @ContributesTo(AppScope::class)
 @BindingContainer
 object FlavorBindings {
+    @Suppress("FunctionOnlyReturningConstant") // Flavor-dispatched.
+    @Provides
+    @Named(SUPPORT_LINK_ALLOWED)
+    fun supportLinkAllowed(): Boolean = true
+
     @Suppress("FunctionOnlyReturningConstant") // Flavor-dispatched: the google flavor returns a different value.
     @Provides
     @Named(GOOGLE_SERVICES_AVAILABLE)

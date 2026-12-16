@@ -1,0 +1,38 @@
+/*
+ * Copyright (c) 2026 Meshtastic LLC
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.meshtastic.app.di
+
+import org.meshtastic.feature.docs.translation.NoOpDocTranslator
+import org.meshtastic.feature.messaging.translation.AiTranslationRouter
+import kotlin.test.Test
+import kotlin.test.assertIs
+
+/**
+ * Metro rejects a duplicate binding at compile time, so a core-level default can no longer silently take over a flavor
+ * binding. This pins which implementation the fdroid flavor contributes (our AiTranslationRouter and the document
+ * no-op): the Google flavor's MlKitMessageTranslator builds a RemoteModelManager in a field initializer.
+ */
+class FdroidBindingWinnerTest {
+
+    @Test
+    fun `flavor bindings are the fdroid no-ops`() {
+        val graph = createGraphOnJvm()
+
+        assertIs<AiTranslationRouter>((graph as AndroidAppFdroidAccessors).messageTranslationService)
+        assertIs<NoOpDocTranslator>((graph as AndroidAppFdroidAccessors).docTranslationService)
+    }
+}

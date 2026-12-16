@@ -3,6 +3,7 @@ modules:
   - iosShared
   - appShell
   - apps/android-foss
+  - apps/android-google
   - core/barcode
   - core/barcode-zxing
   - core/ble

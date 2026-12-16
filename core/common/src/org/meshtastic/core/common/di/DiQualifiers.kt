@@ -25,3 +25,6 @@ const val PROCESS_LIFECYCLE = "ProcessLifecycle"
 
 /** Whether Google Play services are present — `true` in the google flavor, `false` in fdroid. */
 const val GOOGLE_SERVICES_AVAILABLE = "googleServicesAvailable"
+
+/** MT_SW: false in the variant made for the Google Play store, which does not allow a donation link. */
+const val SUPPORT_LINK_ALLOWED = "supportLinkAllowed"

@@ -1,0 +1,44 @@
+# MT_SW: the google variant, the same sources as android-foss without any Google services (Gradle's googleDebug), with no Gradle build script; trees come from scripts/spike-gen-android-apps.py.
+product: android/app
+
+apply:
+  - //android-app.module-template.yaml
+
+# Maven Central, after CI's mirror of it (kotlin-toolchain-setup), for artifacts newer than the mirror's daily sync.
+repositories:
+  - id: central-direct
+    url: https://repo.maven.apache.org/maven2
+
+dependencies:
+  - //core/barcode-zxing
+  - //feature/map-maplibre
+
+settings:
+  android:
+    applicationId: pl.sw.mt.google.debug
+    versionName: v6(2.8.6).test.1
+
+test-settings:
+  jvm:
+    test:
+      systemProperties:
+        # A region-less default locale (CI's C.UTF-8) sends unit resolution to the unmocked Resources.getSystem.
+        user.language: en
+        user.country: US
+        # sqliteJni for the host tests, extracted by the sqlite-host-test plugin.
+        java.library.path: ../../build/tasks/_android-google_extractSqliteNatives@sqlite-host-test
+        # AGP's debug merged manifest, written by `./kotlin build -m android-google`; the tests that read it fail until that has run.
+        meshtastic.mergedManifest: ../../build/tasks/_android-google_buildAndroidDebug/gradle-project/build/_apps_android-google/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml
+
+plugins:
+  sqlite-host-test: enabled
+  detekt:
+    enabled: true
+    # Both flavors share androidApp's sources, so they share its baseline.
+    baselineFile: ../../androidApp/detekt-baseline.xml
+  android-build-config:
+    enabled: true
+    flavor: google
+    applicationId: pl.sw.mt.google.debug
+    versionCode: 29326334
+    versionName: v6(2.8.6).test.1

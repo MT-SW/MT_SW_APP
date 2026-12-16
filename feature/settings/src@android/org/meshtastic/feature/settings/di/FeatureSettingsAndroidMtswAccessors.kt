@@ -19,15 +19,15 @@ package org.meshtastic.feature.settings.di
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Named
-import org.meshtastic.core.common.di.GOOGLE_SERVICES_AVAILABLE
+import org.meshtastic.core.common.di.SUPPORT_LINK_ALLOWED
 import org.meshtastic.core.common.di.SupportLinkPolicy
 
-/** Android: link do zbiórki jest wyłączony tylko tam, gdzie działają usługi Google (wariant Google Play). */
+/** Android: link do zbiórki jest wyłączony tylko w wariancie do sklepu Google Play. */
 @ContributesTo(AppScope::class)
 interface FeatureSettingsAndroidMtswAccessors : SupportLinkPolicy {
-    @Named(GOOGLE_SERVICES_AVAILABLE)
-    val googleServicesAvailableForSupportLink: Boolean
+    @Named(SUPPORT_LINK_ALLOWED)
+    val supportLinkAllowedForFlavor: Boolean
 
     override val supportLinkAllowed: Boolean
-        get() = !googleServicesAvailableForSupportLink
+        get() = supportLinkAllowedForFlavor
 }
