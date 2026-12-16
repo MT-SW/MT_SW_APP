@@ -22,7 +22,7 @@ import WidgetKit
 
 @main
 struct MTSWApp: App {
-    @Environment(\.scenePhase) private var scenePhase
+    @SwiftUI.Environment(\.scenePhase) private var scenePhase
 
     init() {
         // Usługa radia rusza od razu, także gdy system uruchomił aplikację w tle bez ekranu.
