@@ -92,8 +92,8 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.AnnotationColor
-import org.meshtastic.feature.settings.component.LogRetentionPreference
 import org.meshtastic.core.ui.theme.LocalMonospaceFontFamily
+import org.meshtastic.feature.settings.component.LogRetentionPreference
 import org.meshtastic.feature.settings.debugging.DebugViewModel.UiMeshLog
 
 // No end-of-line anchor: Wire's toString is single-line, so annotations land mid-line

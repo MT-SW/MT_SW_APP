@@ -48,7 +48,6 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.app.R
 
 /** A node's chip as on the map: its colour with its short name on it. Nothing is drawn without a short name. */

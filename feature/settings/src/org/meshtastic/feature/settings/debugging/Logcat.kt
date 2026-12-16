@@ -199,7 +199,9 @@ fun LogcatContent(modifier: Modifier = Modifier) {
                                 text = line,
                                 color = logcatLineColor(line),
                                 style =
-                                MaterialTheme.typography.bodySmall.copy(fontFamily = LocalMonospaceFontFamily.current),
+                                MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalMonospaceFontFamily.current,
+                                ),
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
                             )
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
