@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Buduje i podpisuje wydaniowy APK (fdroid). W Android Studio: pozycja „APK wydaniowy” obok zielonej strzałki.
-# użycie: scripts/apk-release.sh [folder z keystore.properties] [plik wynikowy]
+# Buduje i podpisuje wydaniowy APK (fdroid). W Android Studio: pozycja „fdroidRelease” obok zielonej strzałki.
+# użycie: scripts/apk-fdroid-release.sh [folder z keystore.properties] [plik wynikowy]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

@@ -93,7 +93,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/signing"
           echo "$KEYSTORE" | base64 -di > "$RUNNER_TEMP/signing/$KEYSTORE_FILENAME"
           echo "$KEYSTORE_PROPERTIES" > "$RUNNER_TEMP/signing/keystore.properties"
-          scripts/apk-release.sh "$RUNNER_TEMP/signing" flat/MT_SW_APP-fdroid-release.apk
+          scripts/apk-fdroid-release.sh "$RUNNER_TEMP/signing" flat/MT_SW_APP-fdroid-release.apk
           rm -rf "$RUNNER_TEMP/signing"
 
       - uses: actions/upload-artifact@v4
