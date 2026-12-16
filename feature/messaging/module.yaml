@@ -63,6 +63,8 @@ dependencies@ios:
 settings:
   publishing:
     artifactId: feature-messaging
+  kotlin:
+    serialization: enabled
   android:
     namespace: org.meshtastic.feature.messaging
     minSdk: 26
