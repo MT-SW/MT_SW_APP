@@ -47,7 +47,6 @@ modules:
   - schema-strings
   - screenshot-tests
   - tools/aboutlibraries
-  - tools/appfunctions-v1-ksp
   - webApp
 
 plugins:
