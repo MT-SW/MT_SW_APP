@@ -74,37 +74,29 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      - uses: ./.github/actions/gradle-setup
+      - name: Kotlin Toolchain setup
+        uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
+        with:
+          save: false
 
       - name: Build fdroid debug APK
-        run: ./gradlew :androidApp:assembleFdroidDebug
-
-      # Odpalane tylko jeśli w repo są ustawione sekrety KEYSTORE / KEYSTORE_FILENAME /
-      # KEYSTORE_PROPERTIES (Settings > Secrets and variables > Actions) -- bez nich
-      # ten krok jest po prostu pominięty i build kończy się na APK debug.
-      - name: Decode signing keystore
-        if: ${{ env.KEYSTORE != '' }}
         run: |
-          echo "$KEYSTORE" | base64 -di > "./androidApp/$KEYSTORE_FILENAME"
-          echo "$KEYSTORE_PROPERTIES" > ./keystore.properties
-
-      - name: Build fdroid release APK
-        if: ${{ env.KEYSTORE != '' }}
-        run: ./gradlew :androidApp:assembleFdroidRelease
-
-      # Gołe pliki w jednym folderze: bez tego upload-artifact odtwarza podfoldery z katalogu budowania
-      # (np. msi/, exe/, jars/) i każdy plik ląduje w osobnym folderze w archiwum.
-      - name: Collect the built files into one folder
-        shell: bash
-        run: |
-          shopt -s nullglob
+          ./kotlin build -m android-foss
           mkdir -p flat
-          for f in \
-            androidApp/build/outputs/apk/fdroid/debug/*.apk \
-            androidApp/build/outputs/apk/fdroid/release/*.apk; do
-            cp "$f" flat/
-          done
-          ls -la flat
+          cp build/tasks/_android-foss_buildAndroidDebug/gradle-project-debug.apk flat/MT_SW_APP-fdroid-debug.apk
+
+      # Tylko gdy w repo są sekrety KEYSTORE / KEYSTORE_FILENAME / KEYSTORE_PROPERTIES; bez nich kończy się na APK debug.
+      # Release budowany jest bez podpisu i podpisywany po zbudowaniu (scripts/sign-release.sh).
+      - name: Build and sign fdroid release APK
+        if: ${{ env.KEYSTORE != '' }}
+        run: |
+          ./kotlin build -m android-foss -v release
+          mkdir -p "$RUNNER_TEMP/signing"
+          echo "$KEYSTORE" | base64 -di > "$RUNNER_TEMP/signing/$KEYSTORE_FILENAME"
+          echo "$KEYSTORE_PROPERTIES" > "$RUNNER_TEMP/signing/keystore.properties"
+          apk=$(find build/tasks -maxdepth 2 -path '*android-foss*' -name '*release*.apk' | head -n 1)
+          scripts/sign-release.sh "$RUNNER_TEMP/signing" "$apk" flat/MT_SW_APP-fdroid-release.apk
+          rm -rf "$RUNNER_TEMP/signing"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -120,82 +112,44 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
+      # Dowiązania symboliczne w repozytorium muszą zostać dowiązaniami (inaczej nic się nie zbuduje).
+      - run: git config --global core.symlinks true
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           submodules: recursive
 
-      - uses: ./.github/actions/gradle-setup
+      - name: Kotlin Toolchain setup
+        uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
         with:
-          install_jetbrains_jdk: 'true'
-
-      # Gradle's daemon JVM criteria (gradle/gradle-daemon-jvm.properties) ask for JDK 21. Without a local 21 it tries
-      # to download one from foojay, and that download sometimes fails ("Bad Request"). Installing 21 up front lets
-      # Gradle find it through toolchains.xml; Temurin 25 stays the JVM on PATH.
-      - name: Set up JDK 21 for the Gradle daemon
-        id: jdk21
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          set-default: false
-          token: ${{ github.token }}
-
-      # toolchains.xml alone was not enough for the daemon JVM lookup, so name the JDK 21 folder to Gradle directly
-      # (user-level gradle.properties; gradle-setup has already written that file, so this goes after it).
-      - name: Point Gradle at JDK 21
+          save: false
+      # Release: bez tych zmiennych aplikacja na komputer buduje się jako testowa (debug).
+      - name: Build the desktop installers
         shell: bash
         run: |
-          jdk21="${{ steps.jdk21.outputs.path }}"
-          jdk21="${jdk21//\\//}"
-          echo "org.gradle.java.installations.paths=$jdk21" >> ~/.gradle/gradle.properties
-          echo "Gradle will also look for a JDK in: $jdk21"
+          base=$(sed -n 's/^VERSION_NAME_BASE=//p' config.properties | tr -d '\r')
+          offset=$(sed -n 's/^VERSION_CODE_OFFSET=//p' config.properties | tr -d '\r')
+          export MESHTASTIC_BUILD_LABEL="$base" MESHTASTIC_BUILD_CHANNEL=release
+          export MESHTASTIC_BUILD_CODE=$(( $(git rev-list --count HEAD) + ${offset:-0} ))
+          bash scripts/build-multiplexer.sh
+          if [ "$RUNNER_OS" = Windows ]; then
+            # kotlin.bat must not see Git Bash's tools: its tar reads C:\ as a host, and it has no unzip.
+            winpath=$(printf '%s' "$PATH" | tr ':' '\n' | grep -viE '^(/usr/bin|/bin|/usr/local/bin|/mingw64/bin)$|/git/(usr|mingw64)/bin$' | paste -sd: -)
+            PATH="$winpath" ./kotlin.bat package -m desktopApp -f executable-jar
+          else
+            ./kotlin package -m desktopApp -f executable-jar
+          fi
+          jar=$(find build/tasks -path '*_desktopApp_*' -name '*executable*.jar' | head -n 1)
+          KEEP_JAR=true bash scripts/package-desktop.sh "$base" windows-x64 "$jar" out
 
-      - name: Build selected packages
-        shell: bash
-        env:
-          B_WINDOWS_MSI: ${{ inputs.windows_msi }}
-          B_WINDOWS_EXE: ${{ inputs.windows_exe }}
-          B_WINDOWS_JAR: ${{ inputs.windows_jar }}
-        run: |
-          TASKS=""
-          [ "$B_WINDOWS_MSI" = "true" ] && TASKS="$TASKS :desktopApp:packageMsi"
-          [ "$B_WINDOWS_EXE" = "true" ] && TASKS="$TASKS :desktopApp:packageExe"
-          [ "$B_WINDOWS_JAR" = "true" ] && TASKS="$TASKS :desktopApp:packageUberJarForCurrentOS"
-          echo "Gradle tasks:$TASKS"
-          # --no-daemon jak w release.yml: bez tego Gradle szuka JDK 21 dla demona i próbuje go pobrać z foojay.
-          # Windows: pakowanie MSI/EXE (WiX) czyta Project.layout projektu głównego, czego
-          # Isolated Projects nie dopuszcza -- obie flagi muszą iść razem (tak samo jak w release.yml).
-          ./gradlew $TASKS -Pdesktop.release=true --no-daemon --no-isolated-projects --no-configuration-cache
-
-      # Wewnątrz instalatora numer wersji rośnie przy każdej zmianie kodu (dzięki temu Windows pozwala zainstalować
-      # nową wersję na starą bez odinstalowywania), ale nazwa pliku ma pokazywać zwykłą wersję aplikacji (np. 2.8.3).
-      - name: Show the normal app version in installer file names
-        shell: bash
-        run: |
-          BASE=$(grep '^VERSION_NAME_BASE=' config.properties | cut -d= -f2 | tr -d '\r')
-          VER=$(echo "$BASE" | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+')
-          MM=${VER%.*}
-          for f in desktopApp/build/compose/binaries/main/msi/*.msi desktopApp/build/compose/binaries/main/exe/*.exe; do
-            [ -f "$f" ] || continue
-            NEW=$(echo "$f" | sed -E "s/-${MM//./\\.}\.[0-9]+\./-${VER}./")
-            [ "$f" = "$NEW" ] || mv "$f" "$NEW"
-            echo "$NEW"
-          done
-
-      # Gołe pliki w jednym folderze: bez tego upload-artifact odtwarza podfoldery z katalogu budowania
-      # (np. msi/, exe/, jars/) i każdy plik ląduje w osobnym folderze w archiwum.
+      # Tylko zaznaczone pliki, w jednym folderze.
       - name: Collect the built files into one folder
         shell: bash
         run: |
-          shopt -s nullglob
           mkdir -p flat
-          for f in \
-            desktopApp/build/compose/binaries/main/msi/*.msi \
-            desktopApp/build/compose/binaries/main/exe/*.exe \
-            desktopApp/build/compose/jars/*.jar; do
-            cp "$f" flat/
-          done
+          [ "${{ inputs.windows_msi }}" != "true" ] || cp out/*.msi flat/
+          [ "${{ inputs.windows_exe }}" != "true" ] || cp out/*.exe flat/
+          [ "${{ inputs.windows_jar }}" != "true" ] || cp out/*.jar flat/
           ls -la flat
 
       - uses: actions/upload-artifact@v4
@@ -216,79 +170,42 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      - uses: ./.github/actions/gradle-setup
+      - name: Kotlin Toolchain setup
+        uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
         with:
-          install_jetbrains_jdk: 'true'
+          save: false
+      # rpm: budowanie pakietu .rpm; libglib2.0-dev: program pomocniczy Multiplexera (Bluetooth).
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev rpm
 
-      # Gradle's daemon JVM criteria (gradle/gradle-daemon-jvm.properties) ask for JDK 21. Without a local 21 it tries
-      # to download one from foojay, and that download sometimes fails ("Bad Request"). Installing 21 up front lets
-      # Gradle find it through toolchains.xml; Temurin 25 stays the JVM on PATH.
-      - name: Set up JDK 21 for the Gradle daemon
-        id: jdk21
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          set-default: false
-          token: ${{ github.token }}
-
-      # toolchains.xml alone was not enough for the daemon JVM lookup, so name the JDK 21 folder to Gradle directly
-      # (user-level gradle.properties; gradle-setup has already written that file, so this goes after it).
-      - name: Point Gradle at JDK 21
+      # Release: bez tych zmiennych aplikacja na komputer buduje się jako testowa (debug).
+      - name: Build the desktop installers
         shell: bash
         run: |
-          jdk21="${{ steps.jdk21.outputs.path }}"
-          jdk21="${jdk21//\\//}"
-          echo "org.gradle.java.installations.paths=$jdk21" >> ~/.gradle/gradle.properties
-          echo "Gradle will also look for a JDK in: $jdk21"
+          base=$(sed -n 's/^VERSION_NAME_BASE=//p' config.properties | tr -d '\r')
+          offset=$(sed -n 's/^VERSION_CODE_OFFSET=//p' config.properties | tr -d '\r')
+          export MESHTASTIC_BUILD_LABEL="$base" MESHTASTIC_BUILD_CHANNEL=release
+          export MESHTASTIC_BUILD_CODE=$(( $(git rev-list --count HEAD) + ${offset:-0} ))
+          bash scripts/build-multiplexer.sh
+          if [ "$RUNNER_OS" = Windows ]; then
+            # kotlin.bat must not see Git Bash's tools: its tar reads C:\ as a host, and it has no unzip.
+            winpath=$(printf '%s' "$PATH" | tr ':' '\n' | grep -viE '^(/usr/bin|/bin|/usr/local/bin|/mingw64/bin)$|/git/(usr|mingw64)/bin$' | paste -sd: -)
+            PATH="$winpath" ./kotlin.bat package -m desktopApp -f executable-jar
+          else
+            ./kotlin package -m desktopApp -f executable-jar
+          fi
+          jar=$(find build/tasks -path '*_desktopApp_*' -name '*executable*.jar' | head -n 1)
+          KEEP_JAR=true bash scripts/package-desktop.sh "$base" linux-x64 "$jar" out
 
-      # Program pomocniczy Multiplexera (Bluetooth) na Linuksie.
-      - name: Install Multiplexer build dependency
-        run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev
-
-      # AppImage potrzebuje biblioteki FUSE na Linuksie.
-      - name: Install AppImage runtime dependency
-        if: ${{ inputs.linux_appimage }}
-        run: sudo apt-get update && sudo apt-get install -y libfuse2t64
-
-      - name: Build selected packages
-        shell: bash
-        env:
-          B_LINUX_DEB: ${{ inputs.linux_deb }}
-          B_LINUX_RPM: ${{ inputs.linux_rpm }}
-          B_LINUX_APPIMAGE: ${{ inputs.linux_appimage }}
-          B_LINUX_JAR: ${{ inputs.linux_jar }}
-        run: |
-          TASKS=""
-          [ "$B_LINUX_DEB" = "true" ] && TASKS="$TASKS :desktopApp:packageDeb"
-          [ "$B_LINUX_RPM" = "true" ] && TASKS="$TASKS :desktopApp:packageRpm"
-          [ "$B_LINUX_APPIMAGE" = "true" ] && TASKS="$TASKS :desktopApp:packageAppImage"
-          [ "$B_LINUX_JAR" = "true" ] && TASKS="$TASKS :desktopApp:packageUberJarForCurrentOS"
-          echo "Gradle tasks:$TASKS"
-          ./gradlew $TASKS -Pdesktop.release=true --no-daemon
-
-      # Zamiana jpackage'owego "app-image" (goły katalog) w prawdziwy, jednoplikowy .AppImage.
-      - name: Build real .AppImage
-        if: ${{ inputs.linux_appimage }}
-        env:
-          APP_VERSION_NAME: dev-${{ github.run_number }}
-          BINARIES_DIR: desktopApp/build/compose/binaries/main
-        run: scripts/build-appimage.sh
-
-      # Gołe pliki w jednym folderze: bez tego upload-artifact odtwarza podfoldery z katalogu budowania
-      # (np. msi/, exe/, jars/) i każdy plik ląduje w osobnym folderze w archiwum.
+      # Tylko zaznaczone pliki, w jednym folderze.
       - name: Collect the built files into one folder
         shell: bash
         run: |
-          shopt -s nullglob
           mkdir -p flat
-          for f in \
-            desktopApp/build/compose/binaries/main/deb/*.deb \
-            desktopApp/build/compose/binaries/main/rpm/*.rpm \
-            desktopApp/build/compose/binaries/main/appimage/*.AppImage \
-            desktopApp/build/compose/jars/*.jar; do
-            cp "$f" flat/
-          done
+          [ "${{ inputs.linux_deb }}" != "true" ] || cp out/*.deb flat/
+          [ "${{ inputs.linux_rpm }}" != "true" ] || cp out/*.rpm flat/
+          [ "${{ inputs.linux_appimage }}" != "true" ] || cp out/*.AppImage* flat/
+          [ "${{ inputs.linux_jar }}" != "true" ] || cp out/*.jar flat/
           ls -la flat
 
       - uses: actions/upload-artifact@v4
@@ -309,56 +226,36 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      - uses: ./.github/actions/gradle-setup
+      - name: Kotlin Toolchain setup
+        uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
         with:
-          install_jetbrains_jdk: 'true'
-
-      # Gradle's daemon JVM criteria (gradle/gradle-daemon-jvm.properties) ask for JDK 21. Without a local 21 it tries
-      # to download one from foojay, and that download sometimes fails ("Bad Request"). Installing 21 up front lets
-      # Gradle find it through toolchains.xml; Temurin 25 stays the JVM on PATH.
-      - name: Set up JDK 21 for the Gradle daemon
-        id: jdk21
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          set-default: false
-          token: ${{ github.token }}
-
-      # toolchains.xml alone was not enough for the daemon JVM lookup, so name the JDK 21 folder to Gradle directly
-      # (user-level gradle.properties; gradle-setup has already written that file, so this goes after it).
-      - name: Point Gradle at JDK 21
+          save: false
+      # Release: bez tych zmiennych aplikacja na komputer buduje się jako testowa (debug).
+      - name: Build the desktop installers
         shell: bash
         run: |
-          jdk21="${{ steps.jdk21.outputs.path }}"
-          jdk21="${jdk21//\\//}"
-          echo "org.gradle.java.installations.paths=$jdk21" >> ~/.gradle/gradle.properties
-          echo "Gradle will also look for a JDK in: $jdk21"
+          base=$(sed -n 's/^VERSION_NAME_BASE=//p' config.properties | tr -d '\r')
+          offset=$(sed -n 's/^VERSION_CODE_OFFSET=//p' config.properties | tr -d '\r')
+          export MESHTASTIC_BUILD_LABEL="$base" MESHTASTIC_BUILD_CHANNEL=release
+          export MESHTASTIC_BUILD_CODE=$(( $(git rev-list --count HEAD) + ${offset:-0} ))
+          bash scripts/build-multiplexer.sh
+          if [ "$RUNNER_OS" = Windows ]; then
+            # kotlin.bat must not see Git Bash's tools: its tar reads C:\ as a host, and it has no unzip.
+            winpath=$(printf '%s' "$PATH" | tr ':' '\n' | grep -viE '^(/usr/bin|/bin|/usr/local/bin|/mingw64/bin)$|/git/(usr|mingw64)/bin$' | paste -sd: -)
+            PATH="$winpath" ./kotlin.bat package -m desktopApp -f executable-jar
+          else
+            ./kotlin package -m desktopApp -f executable-jar
+          fi
+          jar=$(find build/tasks -path '*_desktopApp_*' -name '*executable*.jar' | head -n 1)
+          KEEP_JAR=true bash scripts/package-desktop.sh "$base" macos-arm64 "$jar" out
 
-      - name: Build selected packages
-        shell: bash
-        env:
-          B_MACOS_DMG: ${{ inputs.macos_dmg }}
-          B_MACOS_JAR: ${{ inputs.macos_jar }}
-        run: |
-          TASKS=""
-          [ "$B_MACOS_DMG" = "true" ] && TASKS="$TASKS :desktopApp:packageDmg"
-          [ "$B_MACOS_JAR" = "true" ] && TASKS="$TASKS :desktopApp:packageUberJarForCurrentOS"
-          echo "Gradle tasks:$TASKS"
-          ./gradlew $TASKS -Pdesktop.release=true --no-daemon
-
-      # Gołe pliki w jednym folderze: bez tego upload-artifact odtwarza podfoldery z katalogu budowania
-      # (np. msi/, exe/, jars/) i każdy plik ląduje w osobnym folderze w archiwum.
+      # Tylko zaznaczone pliki, w jednym folderze.
       - name: Collect the built files into one folder
         shell: bash
         run: |
-          shopt -s nullglob
           mkdir -p flat
-          for f in \
-            desktopApp/build/compose/binaries/main/dmg/*.dmg \
-            desktopApp/build/compose/jars/*.jar; do
-            cp "$f" flat/
-          done
+          [ "${{ inputs.macos_dmg }}" != "true" ] || cp out/*.dmg flat/
+          [ "${{ inputs.macos_jar }}" != "true" ] || cp out/*.jar flat/
           ls -la flat
 
       - uses: actions/upload-artifact@v4
@@ -379,25 +276,10 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      - uses: ./.github/actions/gradle-setup
+      - name: Kotlin Toolchain setup
+        uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
         with:
-          install_jetbrains_jdk: 'true'
-
-      - name: Set up JDK 21 for the Gradle daemon
-        id: jdk21
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          set-default: false
-          token: ${{ github.token }}
-
-      - name: Point Gradle at JDK 21
-        shell: bash
-        run: |
-          jdk21="${{ steps.jdk21.outputs.path }}"
-          echo "org.gradle.java.installations.paths=$jdk21" >> ~/.gradle/gradle.properties
-          echo "Memory on this machine:"; sysctl -n hw.memsize
+          save: false
 
       # Apple accepts uploads only from Xcode 26 or newer (iOS 26 SDK), so the newest installed Xcode is chosen.
       - name: Newest Xcode
@@ -416,8 +298,6 @@ jobs:
       # One unsigned file for iPhone and iPad; AltStore or Sideloadly signs it with the installer's own Apple ID.
       - name: Build the unsigned .ipa
         # Release needs a lot of memory; the Intel Mac has about 14 GB (the Apple-silicon one only 7 GB).
-        env:
-          IPA_NATIVE_HEAP: 10g
         run: bash ./scripts/build-ios-ipa.sh
 
       - uses: actions/upload-artifact@v4
