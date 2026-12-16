@@ -12,4 +12,8 @@ krok ./kotlin check detekt lint
 krok ./kotlin build -p jvm -p android
 krok ./kotlin test -p jvm -p android
 echo
-if [ ${#bledy[@]} -eq 0 ]; then echo "WSZYSTKO PRZESZŁO"; else echo "BŁĘDY W:"; printf '  %s\n' "${bledy[@]}"; exit 1; fi
+if [ ${#bledy[@]} -eq 0 ]; then echo "WSZYSTKO PRZESZŁO"; else
+  sleep 2 # tee dopisuje log z małym opóźnieniem
+  python3 scripts/lista-bledow.py build/logs/testFull.log
+  echo; echo "BŁĘDY W:"; printf '  %s\n' "${bledy[@]}"; exit 1
+fi

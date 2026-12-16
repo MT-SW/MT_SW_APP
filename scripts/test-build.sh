@@ -10,4 +10,8 @@ krok() { echo; echo "=== $* ==="; "$@" || bledy+=("$*"); }
 krok ./kotlin build -m android-foss -m android-google -m desktopApp
 if [ "$(uname -s)" = Darwin ]; then krok ./kotlin build -m iosShared -p iosSimulatorArm64; else echo "iPhone: pominięty (tylko na Macu)"; fi
 echo
-if [ ${#bledy[@]} -eq 0 ]; then echo "WSZYSTKO PRZESZŁO"; else echo "BŁĘDY W:"; printf '  %s\n' "${bledy[@]}"; exit 1; fi
+if [ ${#bledy[@]} -eq 0 ]; then echo "WSZYSTKO PRZESZŁO"; else
+  sleep 2 # tee dopisuje log z małym opóźnieniem
+  python3 scripts/lista-bledow.py build/logs/testBuild.log
+  echo; echo "BŁĘDY W:"; printf '  %s\n' "${bledy[@]}"; exit 1
+fi
