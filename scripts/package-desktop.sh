@@ -23,7 +23,7 @@ label=$1 id=$2 jar=$3 out=$4
 version="$((10#${BASH_REMATCH[1]})).$((10#${BASH_REMATCH[2]})).$((10#${BASH_REMATCH[3]}))"
 [ -f "$jar" ] || { echo "no jar at $jar" >&2; exit 2; }
 res=$root/desktopApp/src/main/resources
-name="Meshtastic Desktop"
+name="MT_SW_APP"
 bundle_id=org.meshtastic.MeshtasticDesktop
 
 case $id in
@@ -61,7 +61,7 @@ with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED
         if not sig.match(item.filename):
             zout.writestr(item, zin.read(item.filename))
 PY
-if [ "${KEEP_JAR:-}" = true ]; then cp "$work/in/app.jar" "$out/Meshtastic_Desktop-$label-$id.jar"; fi
+if [ "${KEEP_JAR:-}" = true ]; then cp "$work/in/app.jar" "$out/MT_SW_APP-$label-$id.jar"; fi
 
 # What the app loads that jdeps may miss (reflection, JNI): the list the Gradle build pinned, plus what jdeps finds.
 pinned=java.base,java.desktop,java.instrument,java.logging,java.management,java.naming,java.net.http,java.prefs,java.sql,jdk.accessibility,jdk.crypto.ec,jdk.httpserver,jdk.security.auth,jdk.unsupported
@@ -71,6 +71,10 @@ modules=$(printf '%s,%s' "$pinned" "$found" | tr ',' '\n' | grep -E '^[a-z][a-z0
 
 # The JVM arguments the Gradle build set; the bundle id keeps the macOS menu and notifications under one identity.
 jvm_args=(--enable-native-access=ALL-UNNAMED
+  -XX:MaxRAMPercentage=90
+  -XX:+IgnoreUnrecognizedVMOptions
+  -Xms256m
+  -XX:+UseCompactObjectHeaders
   -Dapple.awt.application.appearance=system
   "-Dapple.awt.application.name=$name"
   "-Dcom.apple.mrj.application.apple.menu.about.name=$name"
@@ -84,7 +88,7 @@ case $id in
   windows-*) icon=$res/icon.ico ;;
 esac
 common=(--input "$work/in" --main-jar app.jar --runtime-image "$work/runtime" --name "$name" --app-version "$version"
-  --vendor "Meshtastic LLC" --copyright "Meshtastic LLC" --description "Meshtastic Desktop" --icon "$icon"
+  --vendor "MT-SW" --copyright "GPL-3.0 (based on Meshtastic-Android)" --description "MT_SW_APP Desktop" --icon "$icon"
   "${java_opts[@]}" --dest "$work/dist")
 
 # Pinned by version and SHA-256; bump a version together with both of its hashes.
@@ -147,11 +151,13 @@ build_dmg() {
   [ "${SIGN_MACOS:-}" = true ] && sign=true
   "$jdk/bin/jpackage" --type app-image "${common[@]}" --mac-package-name "$name" --mac-package-identifier "$bundle_id" \
     --mac-app-category public.app-category.utilities
-  "$pb" -c "Add :NSBluetoothAlwaysUsageDescription string Meshtastic uses Bluetooth to communicate with your Meshtastic radio device." "$plist"
-  "$pb" -c "Add :NSLocalNetworkUsageDescription string Meshtastic uses your local network to discover Meshtastic devices connected via WiFi." "$plist"
+  "$pb" -c "Add :NSBluetoothAlwaysUsageDescription string MT_SW uses Bluetooth to communicate with your LoRa mesh device." "$plist"
+  "$pb" -c "Add :NSLocalNetworkUsageDescription string MT_SW uses your local network to discover mesh devices connected via Wi-Fi." "$plist"
+  "$pb" -c "Add :NSMicrophoneUsageDescription string MT_SW uses the microphone to dictate messages." "$plist"
+  "$pb" -c "Add :CFBundleLocalizations array" -c "Add :CFBundleLocalizations:0 string en" -c "Add :CFBundleLocalizations:1 string pl" "$plist" 2>/dev/null || true
   "$pb" -c "Add :NSUserNotificationAlertStyle string alert" "$plist"
   "$pb" -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" \
-    -c "Add :CFBundleURLTypes:0:CFBundleURLName string Meshtastic deep link" \
+    -c "Add :CFBundleURLTypes:0:CFBundleURLName string MT_SW link" \
     -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string meshtastic" "$plist"
   "$pb" -c "Set :LSMinimumSystemVersion 12.0" "$plist" 2>/dev/null || "$pb" -c "Add :LSMinimumSystemVersion string 12.0" "$plist"
   if [ "$sign" = true ]; then
