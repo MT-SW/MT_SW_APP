@@ -27,7 +27,13 @@ done
 case $store in /*) ks=$store ;; *) ks="$dir/$store" ;; esac
 [ -f "$ks" ] || { echo "::error::keystore $ks not found" >&2; exit 1; }
 
-tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+# Tylko foldery z numerem wersji i z narzędziem w środku: w build-tools bywają też inne wpisy (np. pliki pobierania).
+# Only versioned folders that really hold the tool: build-tools may contain other entries too (e.g. download markers).
+tools=""
+for d in $(ls "$ANDROID_HOME/build-tools" | grep -E '^[0-9]+\.' | sort -V); do
+  [ -x "$ANDROID_HOME/build-tools/$d/zipalign" ] && tools="$ANDROID_HOME/build-tools/$d"
+done
+[ -n "$tools" ] || { echo "::error::brak zipalign w $ANDROID_HOME/build-tools" >&2; exit 1; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
