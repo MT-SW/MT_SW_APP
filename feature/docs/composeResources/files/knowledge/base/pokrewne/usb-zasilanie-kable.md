@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/usb-zasilanie-kable.md

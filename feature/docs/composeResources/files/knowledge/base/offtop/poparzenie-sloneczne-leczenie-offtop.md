@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/poparzenie-sloneczne-leczenie-offtop.md

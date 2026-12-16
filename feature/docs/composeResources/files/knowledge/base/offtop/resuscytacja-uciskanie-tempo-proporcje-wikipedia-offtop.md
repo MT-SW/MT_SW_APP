@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/resuscytacja-uciskanie-tempo-proporcje-wikipedia-offtop.md

@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/moduly-telemetria-powiadomienia-serial-gpio.md

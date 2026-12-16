@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/tlumacz-zapis-rozmowy.md

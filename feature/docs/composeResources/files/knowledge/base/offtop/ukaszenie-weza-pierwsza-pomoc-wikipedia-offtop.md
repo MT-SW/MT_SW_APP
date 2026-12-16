@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/ukaszenie-weza-pierwsza-pomoc-wikipedia-offtop.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/mqtt-ha-dostepnosc-availability-tryby.md

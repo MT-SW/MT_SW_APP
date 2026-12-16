@@ -24,7 +24,7 @@ WIDGET = ROOT / "feature" / "widget" / "src"
 A = "{http://schemas.android.com/apk/res/android}"
 TOOLS = "{http://schemas.android.com/tools}"
 # App module name -> the Gradle flavor its snapshots come from. "foss" is the build without Google services.
-FLAVORS = {"foss": "fdroid", "google": "google"}
+FLAVORS = {"foss": "fdroid"}
 
 
 def link(target: Path, at: Path) -> None:
@@ -116,11 +116,13 @@ def check_ids(out: Path, flavor: str) -> None:
         if len(values) != 1:
             sys.exit(f"{out.name}: {key} differs between settings.android and android-build-config: {sorted(values)}")
         found[key] = values.pop()
-    # Gradle's flavor versionName: "<name> (<code>) <flavor>". Release tooling bumps VERSION_NAME_BASE in config.properties;
-    # the static name must follow it.
+    # MT_SW: versionName is the release name from MtswRelease.kt, e.g. v6(2.8.6).test.1.
     base = re.search(r"^VERSION_NAME_BASE=(\S+)$", (ROOT / "config.properties").read_text(), re.M).group(1)
-    if not re.fullmatch(rf"{re.escape(base)} \({re.escape(found['versionCode'])}\) {flavor}", found["versionName"]):
-        sys.exit(f"{out.name}: versionName '{found['versionName']}' is not '{base} ({found['versionCode']}) {flavor}'")
+    src = (ROOT / "core/model/src/org/meshtastic/core/model/MtswRelease.kt").read_text()
+    release, test = (int(re.search(rf"const val {k} = (\d+)", src).group(1)) for k in ("RELEASE", "TEST"))
+    name = f"v{release}({base})" + (f".test.{test}" if test else "")
+    if found["versionName"] != name:
+        sys.exit(f"{out.name}: versionName '{found['versionName']}' is not '{name}'")
 
 
 def clear_links(d: Path) -> None:

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/zatoki-zapalenie-objawy-nhs-offtop.md

@@ -102,6 +102,18 @@
 -keep class * implements io.ktor.serialization.kotlinx.KotlinxSerializationExtensionProvider { *; }
 -keep class io.ktor.serialization.kotlinx.json.** { *; }
 
+# ---- Coil3 (ServiceLoader gap, same shape as the Ktor one above) -----------
+# coil3's ComponentRegistry discovers optional fetchers/decoders (e.g. the Ktor3
+# network fetcher used to load device hardware icons) via ServiceLoader against
+# coil3.util.FetcherServiceLoaderTarget/DecoderServiceLoaderTarget. Nothing calls
+# these implementations directly, so the shrinker drops them while leaving the
+# META-INF/services entry (a plain-text resource ProGuard doesn't touch) pointing
+# at a class that's no longer there, and coil3 crashes every image load with:
+#   ServiceConfigurationError: coil3.util.FetcherServiceLoaderTarget: Provider
+#   coil3.network.ktor3.internal.KtorNetworkFetcherServiceLoaderTarget not found
+-keep class * implements coil3.util.FetcherServiceLoaderTarget { *; }
+-keep class * implements coil3.util.DecoderServiceLoaderTarget { *; }
+
 # ---- androidx.annotation.Keep (inlined from androidx-annotations.pro) -------
 -keep,allowobfuscation @interface androidx.annotation.Keep
 -keep @androidx.annotation.Keep class * {*;}
@@ -134,6 +146,9 @@
 -keep class * implements androidx.room3.RoomDatabaseConstructor { *; }
 -keep class org.meshtastic.core.database.MeshtasticDatabaseConstructor { *; }
 -keep class org.meshtastic.core.database.MeshtasticDatabase { *; }
+
+# ---- Nordic Android-DFU-Library --------------------------------------------
+-keep class no.nordicsemi.android.dfu.** { *; }
 
 # ---- androidApp/proguard-rules.pro ----
 # ============================================================================
@@ -215,6 +230,9 @@
 -dontwarn com.android.extensions.xr.**
 -dontwarn android.extensions.xr.**
 
+# Guava refers to an annotation (j2objc) that is not needed on Android
+-dontwarn com.google.j2objc.annotations.**
+
 # ---- AppSearch / AppFunctions generated document factories ------------------
 # AppSearch's DocumentClassFactoryRegistry loads the generated
 # `$$__AppSearch__*` factory classes by name and instantiates them via their
@@ -234,6 +252,11 @@
 # Compose runtime/ui/animation/foundation/material3 keep rules now live in
 # config/proguard/shared-rules.pro so both Android (R8) and desktop (ProGuard)
 # get the same defence-in-depth coverage against CMP 1.11 optimizer folding.
+
+# The assistant's tools are found through their annotations and parameter names, so they must stay as written.
+-keep class org.meshtastic.feature.messaging.translation.AssistantTools { *; }
+-keepattributes RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,Signature,*Annotation*
+-keep class kotlin.Metadata { *; }
 
 # ---- androidApp/proguard-rules-fdroid.pro ----
 # F-Droid has no crash backend to retrace an obfuscated stack, so its builds keep

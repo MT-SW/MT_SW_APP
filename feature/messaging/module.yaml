@@ -1,13 +1,14 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
+  - //mokkery.module-template.yaml
   - //kmp-feature.module-template.yaml
 
 aliases:
-  - nonAndroid: [jvm, iosSimulatorArm64, wasmJs]
-  - jvmIos: [jvm, iosSimulatorArm64]
+  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64, wasmJs]
+  - jvmIos: [jvm, iosArm64, iosSimulatorArm64]
 
 # Maven Central, after CI's mirror of it (kotlin-toolchain-setup), for artifacts newer than the mirror's daily sync.
 repositories:
@@ -29,6 +30,12 @@ dependencies:
   - $libs.jetbrains.compose.material3.adaptive.layout
   - $libs.jetbrains.compose.material3.adaptive.navigation
   - $libs.jetbrains.compose.material3.adaptive.navigation3
+  - //core/domain
+  - //core/prefs
+  - $libs.coil
+  - $libs.kotlinx.serialization.json
+  - $libs.kotlinx.atomicfu
+  - $libs.okio
 
 test-dependencies:
   - $libs.compose.multiplatform.ui.test
@@ -36,6 +43,21 @@ test-dependencies:
 
 test-dependencies@jvm:
   - $compose.desktop.currentOs
+  - $libs.kotlinx.coroutines.swing
+
+dependencies@android:
+  - $libs.androidx.work.runtime.ktx
+  - $libs.ktor.client.core
+  - $libs.ktor.client.okhttp
+
+dependencies@jvm:
+  - $libs.ktor.client.core
+  - $libs.ktor.client.okhttp
+
+dependencies@ios:
+  - $libs.ktor.client.core
+  - $libs.ktor.client.darwin
+  - $libs.okio
 
 settings:
   publishing:

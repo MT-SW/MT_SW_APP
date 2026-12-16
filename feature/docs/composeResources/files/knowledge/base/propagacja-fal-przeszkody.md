@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/propagacja-fal-przeszkody.md

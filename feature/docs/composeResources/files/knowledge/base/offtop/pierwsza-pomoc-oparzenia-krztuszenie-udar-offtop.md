@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/pierwsza-pomoc-oparzenia-krztuszenie-udar-offtop.md

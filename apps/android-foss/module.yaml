@@ -15,8 +15,8 @@ dependencies:
 
 settings:
   android:
-    applicationId: com.geeksville.mesh.fdroid.debug
-    versionName: 2.8.6 (29323487) fdroid
+    applicationId: pl.sw.mt.fdroid.debug
+    versionName: v6(2.8.6).test.1
 
 test-settings:
   jvm:
@@ -39,6 +39,6 @@ plugins:
   android-build-config:
     enabled: true
     flavor: fdroid
-    applicationId: com.geeksville.mesh.fdroid.debug
-    versionCode: 29323487
-    versionName: 2.8.6 (29323487) fdroid
+    applicationId: pl.sw.mt.fdroid.debug
+    versionCode: 29326334
+    versionName: v6(2.8.6).test.1

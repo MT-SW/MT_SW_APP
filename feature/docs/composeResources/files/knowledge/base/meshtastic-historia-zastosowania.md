@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/meshtastic-historia-zastosowania.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/omdlenie-pierwsza-pomoc-kroki-offtop.md

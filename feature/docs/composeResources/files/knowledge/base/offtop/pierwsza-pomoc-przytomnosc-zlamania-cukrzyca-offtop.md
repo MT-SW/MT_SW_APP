@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/pierwsza-pomoc-przytomnosc-zlamania-cukrzyca-offtop.md

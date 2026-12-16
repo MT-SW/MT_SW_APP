@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/hipotermia-stopnie-wikipedia-offtop.md

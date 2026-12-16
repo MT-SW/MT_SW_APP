@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/systemd-loginctl-blokada-ekranu.md

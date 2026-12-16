@@ -1,6 +1,6 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
   - //kmp-feature.module-template.yaml
@@ -21,6 +21,7 @@ dependencies:
   - //core/resources
   - //core/ui
   - $libs.meshtastic.protobufs
+  - $libs.kotlinx.collections.immutable
 
 test-dependencies:
   - //core/data

@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/oszczedzanie-baterii-wezla.md

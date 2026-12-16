@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/bezpieczenstwo-teren-pierwsza-pomoc.md

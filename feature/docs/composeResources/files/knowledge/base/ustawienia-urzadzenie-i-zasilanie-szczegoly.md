@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/ustawienia-urzadzenie-i-zasilanie-szczegoly.md

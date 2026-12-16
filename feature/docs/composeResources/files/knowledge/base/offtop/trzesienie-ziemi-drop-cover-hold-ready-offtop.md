@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/trzesienie-ziemi-drop-cover-hold-ready-offtop.md

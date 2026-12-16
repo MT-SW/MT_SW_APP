@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/budowa-wlasnych-urzadzen.md

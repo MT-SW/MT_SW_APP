@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/esphome-ota-aktualizacje.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/syncthing-config-folder-id-path.md

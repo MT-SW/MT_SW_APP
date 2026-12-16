@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/imgw-ostrzezenia-offtop.md

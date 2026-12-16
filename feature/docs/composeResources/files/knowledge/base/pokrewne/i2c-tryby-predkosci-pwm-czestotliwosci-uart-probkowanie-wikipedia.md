@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/i2c-tryby-predkosci-pwm-czestotliwosci-uart-probkowanie-wikipedia.md

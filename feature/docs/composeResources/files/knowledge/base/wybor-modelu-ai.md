@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/wybor-modelu-ai.md

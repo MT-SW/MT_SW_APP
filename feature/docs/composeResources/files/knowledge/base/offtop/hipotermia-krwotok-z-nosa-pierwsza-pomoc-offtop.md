@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/hipotermia-krwotok-z-nosa-pierwsza-pomoc-offtop.md

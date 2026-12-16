@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/teren-obudowa-powerbank-alarm.md

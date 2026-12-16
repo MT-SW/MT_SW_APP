@@ -1,0 +1,1 @@
+../../../../../../../docs/es/user/widget.md

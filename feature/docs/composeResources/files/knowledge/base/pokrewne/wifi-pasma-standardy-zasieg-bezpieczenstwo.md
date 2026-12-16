@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/wifi-pasma-standardy-zasieg-bezpieczenstwo.md

@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/anteny.md

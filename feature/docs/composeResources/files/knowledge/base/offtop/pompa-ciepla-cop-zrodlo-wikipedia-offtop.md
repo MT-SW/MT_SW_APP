@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/pompa-ciepla-cop-zrodlo-wikipedia-offtop.md

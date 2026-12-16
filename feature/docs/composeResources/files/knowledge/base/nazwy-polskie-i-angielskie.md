@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/nazwy-polskie-i-angielskie.md

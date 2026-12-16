@@ -121,6 +121,9 @@ ccud = "2.8.0"
 
 
 [libraries]
+mokkery-plugin = { module = "dev.mokkery:mokkery-plugin", version.ref = "mokkery" }
+mokkery-runtime = { module = "dev.mokkery:mokkery-runtime", version.ref = "mokkery" }
+mokkery-core = { module = "dev.mokkery:mokkery-core", version.ref = "mokkery" }
 metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
 xmlutil-core = { module = "io.github.pdvrieze.xmlutil:core", version.ref = "xmlutil" }
 xmlutil-serialization = { module = "io.github.pdvrieze.xmlutil:serialization", version.ref = "xmlutil" }

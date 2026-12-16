@@ -44,7 +44,14 @@ PY
   emit "$root/docs/en" "" user developer -name '*.md'
   emit "$root/docs/assets/screenshots" "assets/screenshots/" . -name '*.png'
   translations
+  # MT_SW: the assistant's knowledge (change list, short READMEs of the other repositories, knowledge base).
+  printf '%s|%s\n' "$res/files/knowledge/CHANGELOG.md" "$root/CHANGELOG.md"
+  (cd "$root/knowledge" && find . -maxdepth 1 -name '*.md' | sort) | while read -r f; do
+    printf '%s|%s\n' "$res/files/knowledge/${f#./}" "$root/knowledge/${f#./}"
+  done
+  emit "$root/knowledge/base" "../knowledge/base/" . -name '*.md'
 } >"$want"
+sed -i.bak "s#/files/docs/\.\./#/files/#" "$want" && rm -f "$want.bak"
 
 rel() { python3 -c 'import os,sys; print(os.path.relpath(sys.argv[1], os.path.dirname(sys.argv[2])))' "$1" "$2"; }
 
@@ -63,3 +70,19 @@ while IFS='|' read -r link src; do
   mkdir -p "$(dirname "$link")"
   ln -s "$(rel "$src" "$link")" "$link"
 done <"$want"
+
+# MT_SW: generated (not linked) files the assistant reads.
+python3 -I - "$root" "$res" <<'PY'
+import os, re, sys
+root, res = sys.argv[1], sys.argv[2]
+base = os.path.join(root, "knowledge", "base")
+names = sorted(os.path.relpath(os.path.join(d, f), base) for d, _, fs in os.walk(base) for f in fs if f.endswith(".md"))
+os.makedirs(os.path.join(res, "files", "knowledge", "base"), exist_ok=True)
+open(os.path.join(res, "files", "knowledge", "base", "index.txt"), "w").write("\n".join(names))
+keep = re.compile(r'name="(ai_[^"]*|assistant_[^"]*|schema_[^"]*|node_color_[^"]*|dictation_[^"]*|bottom_nav_settings|lora|device|display|bluetooth|network|position|power|mqtt|telemetry|mt_sw_features_title|clean_node_database_title|filter_settings|debug_panel|about|help_and_documentation|nodes|map|messages|channels|connections|firmware|discovery_local_mesh|quick_chat|ui_scale|auto_load_chat_images|import_menu_in_top_bar|theme|preferences_language|log_retention_days|translator_title)"')
+os.makedirs(os.path.join(res, "files", "assistant"), exist_ok=True)
+for folder, lang in (("values", "en"), ("values-pl", "pl")):
+    with open(os.path.join(root, "core", "resources", "composeResources", folder, "strings.xml"), encoding="utf-8") as src:
+        lines = [l if keep.search(l) or re.match(r"\s*(<\?xml|</?resources)", l) else "\n" for l in src]
+    open(os.path.join(res, "files", "assistant", f"strings-{lang}.xml"), "w", encoding="utf-8").writelines(lines)
+PY

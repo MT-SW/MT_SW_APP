@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/praca-na-wysokosci-maszt.md

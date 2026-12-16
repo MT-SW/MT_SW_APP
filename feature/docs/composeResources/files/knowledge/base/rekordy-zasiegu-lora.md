@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/rekordy-zasiegu-lora.md

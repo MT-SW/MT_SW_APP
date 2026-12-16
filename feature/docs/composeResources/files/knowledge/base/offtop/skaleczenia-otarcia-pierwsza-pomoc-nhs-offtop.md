@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/skaleczenia-otarcia-pierwsza-pomoc-nhs-offtop.md

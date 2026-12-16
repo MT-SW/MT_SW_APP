@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/influxdb-optymalizacja-zapisu-batch-gzip.md

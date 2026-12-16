@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/wgrywanie-firmware.md

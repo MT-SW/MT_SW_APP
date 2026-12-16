@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/iss-obserwacja-astronomia.md

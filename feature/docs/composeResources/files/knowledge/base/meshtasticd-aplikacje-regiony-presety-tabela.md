@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/meshtasticd-aplikacje-regiony-presety-tabela.md

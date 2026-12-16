@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/ustawienia-mqtt-siec-bluetooth.md

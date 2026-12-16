@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/anafilaksja-wyzwalacze-adrenalina-wikipedia-offtop.md

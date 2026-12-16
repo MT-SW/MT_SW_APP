@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/uklady-ble-esp32-nrf52.md

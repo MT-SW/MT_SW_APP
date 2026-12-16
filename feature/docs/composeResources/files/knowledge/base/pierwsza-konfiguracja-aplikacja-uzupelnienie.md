@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/pierwsza-konfiguracja-aplikacja-uzupelnienie.md

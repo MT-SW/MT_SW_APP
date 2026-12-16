@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/upal-udar-cieplny-objawy-pierwsza-pomoc-ready-offtop.md

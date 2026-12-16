@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/urzadzenia-tdeck-wismesh-pico-mosquitto.md

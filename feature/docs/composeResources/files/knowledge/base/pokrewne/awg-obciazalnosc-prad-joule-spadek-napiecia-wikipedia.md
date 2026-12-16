@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/awg-obciazalnosc-prad-joule-spadek-napiecia-wikipedia.md

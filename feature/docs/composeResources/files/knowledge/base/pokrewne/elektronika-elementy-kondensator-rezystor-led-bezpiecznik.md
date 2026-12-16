@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/elektronika-elementy-kondensator-rezystor-led-bezpiecznik.md

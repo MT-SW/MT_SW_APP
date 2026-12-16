@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/skretka-ethernet-kabel-krosowany-swiatlowod-wikipedia.md

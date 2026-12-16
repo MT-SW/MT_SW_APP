@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/udar-cieplny-chlodzenie-wikipedia-offtop.md

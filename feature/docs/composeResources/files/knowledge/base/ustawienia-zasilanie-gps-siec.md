@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/ustawienia-zasilanie-gps-siec.md

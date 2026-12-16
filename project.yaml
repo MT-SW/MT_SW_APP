@@ -1,9 +1,7 @@
 modules:
   - appShell
   - apps/android-foss
-  - apps/android-google
   - core/barcode
-  - core/barcode-mlkit
   - core/barcode-zxing
   - core/ble
   - core/common
@@ -26,7 +24,6 @@ modules:
   - core/ui
   - desktopApp
   - feature/connections
-  - feature/coverage
   - feature/discovery
   - feature/docs
   - feature/firmware
@@ -38,7 +35,6 @@ modules:
   - feature/node
   - feature/settings
   - feature/wifi-provision
-  - feature/xr
   - plugins/android-build-config
   - plugins/desktop-build-config
   - plugins/detekt

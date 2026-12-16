@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/zasilanie-solar.md

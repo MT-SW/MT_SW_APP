@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/ups-typy-wspolczynnik-mocy-prad-rozruchowy-termistor-wikipedia.md

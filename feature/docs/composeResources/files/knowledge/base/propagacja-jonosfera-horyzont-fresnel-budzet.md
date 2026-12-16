@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/propagacja-jonosfera-horyzont-fresnel-budzet.md

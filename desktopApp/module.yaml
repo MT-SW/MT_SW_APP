@@ -43,7 +43,6 @@ dependencies:
   - //feature/messaging
   - //feature/connections
   - //feature/map
-  - //feature/coverage
   - //feature/discovery
   - //feature/firmware
   - //feature/wifi-provision

@@ -37,7 +37,6 @@ import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.common.util.DateFormatter
-import org.meshtastic.core.resources.R.drawable
 import org.meshtastic.core.common.util.PendingIntents
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.formatDurationSuspend

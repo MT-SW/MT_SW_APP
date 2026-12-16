@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/optoizolator-wzmacniacz-operacyjny-kirchhoff-freertos-wikipedia.md

@@ -1,8 +1,9 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
+  - //mokkery.module-template.yaml
   - //kmp-feature.module-template.yaml
 
 # usb-serial-for-android is published only to JitPack.
@@ -13,7 +14,7 @@ repositories:
     url: https://repo.maven.apache.org/maven2
 
 aliases:
-  - nonWeb: [jvm, android, iosSimulatorArm64]
+  - nonWeb: [jvm, android, iosArm64, iosSimulatorArm64]
 
 dependencies:
   - //core/common
@@ -26,6 +27,7 @@ dependencies:
   - //core/ui
   - //core/ble
   - //core/network
+  - //core/prefs
 
 dependencies@android:
   - $libs.usb.serial.android

@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/lora-parametry-snr-rssi-bluetooth.md

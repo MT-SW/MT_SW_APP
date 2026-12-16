@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/urzadzenia-tbeam-techo-t1000e-szczegoly.md

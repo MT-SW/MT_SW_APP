@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/zdrowie-pierwsza-pomoc-offtop.md

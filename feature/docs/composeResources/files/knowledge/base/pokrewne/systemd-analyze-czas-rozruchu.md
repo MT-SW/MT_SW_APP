@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/systemd-analyze-czas-rozruchu.md

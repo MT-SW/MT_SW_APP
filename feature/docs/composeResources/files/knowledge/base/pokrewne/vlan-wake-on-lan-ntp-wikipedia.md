@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/vlan-wake-on-lan-ntp-wikipedia.md

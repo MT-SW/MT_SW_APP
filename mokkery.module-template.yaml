@@ -1,0 +1,10 @@
+# Mokkery (mocks in tests): compiler plugin and runtime. Our tests use it; upstream removed it.
+settings:
+  kotlin:
+    compilerPlugins:
+      - id: dev.mokkery
+        dependency: $libs.mokkery.plugin
+
+test-dependencies:
+  - $libs.mokkery.runtime
+  - $libs.mokkery.core

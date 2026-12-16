@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/klatka-faradaya-petla-masy-uziemienie-porazenie-wikipedia.md

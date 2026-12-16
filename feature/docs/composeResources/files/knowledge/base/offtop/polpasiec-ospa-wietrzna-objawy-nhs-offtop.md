@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/polpasiec-ospa-wietrzna-objawy-nhs-offtop.md

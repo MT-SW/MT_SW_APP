@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/analizator-widma-strata-odbiciowa-wspolczynnik-szumow-wikipedia.md

@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/gps-usb-vpn-slonce.md

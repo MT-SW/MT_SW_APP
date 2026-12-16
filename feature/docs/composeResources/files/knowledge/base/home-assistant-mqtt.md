@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/home-assistant-mqtt.md

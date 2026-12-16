@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/gasnice-klasy-pozarow-wikipedia-offtop.md

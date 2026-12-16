@@ -1,13 +1,14 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
+  - //mokkery.module-template.yaml
   - //kmp-library.module-template.yaml
   - //metro.module-template.yaml
 
 aliases:
-  - nonWeb: [jvm, android, iosSimulatorArm64]
+  - nonWeb: [jvm, android, iosArm64, iosSimulatorArm64]
 
 # Maven Central, after CI's mirror of it (kotlin-toolchain-setup), for artifacts newer than the mirror's daily sync.
 repositories:
@@ -30,6 +31,9 @@ dependencies:
   - $libs.kotlinx.atomicfu
   - $libs.kotlinx.coroutines.core
   - $libs.kermit
+  - //core/domain
+  - //core/takserver
+  - $libs.ktor.network
 
 dependencies@android:
   - $libs.androidx.core.ktx
@@ -47,6 +51,9 @@ test-dependencies@android:
 
 test-dependencies@jvm:
   - $libs.androidx.datastore.preferences
+
+dependencies@ios:
+  - $libs.okio
 
 settings:
   publishing:

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/zawal-serca-objawy-pierwsza-pomoc-nhs-offtop.md

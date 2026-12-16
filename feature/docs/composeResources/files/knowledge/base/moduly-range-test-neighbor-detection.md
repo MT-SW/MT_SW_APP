@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/moduly-range-test-neighbor-detection.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/syncthing-stignore-skladnia.md

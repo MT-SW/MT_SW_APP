@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/ieee-802-15-4-zigbee-thread-ble-wikipedia.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/smart-home-zigbee-thread-matter.md

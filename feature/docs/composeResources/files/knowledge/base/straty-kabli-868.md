@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/straty-kabli-868.md

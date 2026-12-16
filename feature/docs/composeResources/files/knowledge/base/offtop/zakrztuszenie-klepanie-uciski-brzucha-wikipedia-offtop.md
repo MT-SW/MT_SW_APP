@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/zakrztuszenie-klepanie-uciski-brzucha-wikipedia-offtop.md

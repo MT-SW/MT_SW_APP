@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/jajka-przechowywanie-swiezosc-salmonella-wikipedia-offtop.md

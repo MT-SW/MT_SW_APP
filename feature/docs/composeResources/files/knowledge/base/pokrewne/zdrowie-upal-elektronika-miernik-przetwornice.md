@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/zdrowie-upal-elektronika-miernik-przetwornice.md

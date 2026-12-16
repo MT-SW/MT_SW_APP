@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/dioda-zenera-tranzystor-bipolarny-przekaznik-wikipedia.md

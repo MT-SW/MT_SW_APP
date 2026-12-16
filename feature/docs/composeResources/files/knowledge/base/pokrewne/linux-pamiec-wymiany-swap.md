@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/linux-pamiec-wymiany-swap.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/czujniki-hall-tensometr-termopara-rtd-wikipedia.md

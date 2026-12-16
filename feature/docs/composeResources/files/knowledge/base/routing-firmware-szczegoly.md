@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/routing-firmware-szczegoly.md

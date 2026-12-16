@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/zakupy-cla-vat.md

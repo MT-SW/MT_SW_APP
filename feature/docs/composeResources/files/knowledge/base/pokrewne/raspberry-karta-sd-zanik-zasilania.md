@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/raspberry-karta-sd-zanik-zasilania.md

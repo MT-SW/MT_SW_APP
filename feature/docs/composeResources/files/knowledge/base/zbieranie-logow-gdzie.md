@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/zbieranie-logow-gdzie.md

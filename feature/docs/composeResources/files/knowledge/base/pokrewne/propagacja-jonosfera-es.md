@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/propagacja-jonosfera-es.md

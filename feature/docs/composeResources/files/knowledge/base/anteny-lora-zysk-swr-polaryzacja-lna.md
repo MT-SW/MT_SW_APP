@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/anteny-lora-zysk-swr-polaryzacja-lna.md

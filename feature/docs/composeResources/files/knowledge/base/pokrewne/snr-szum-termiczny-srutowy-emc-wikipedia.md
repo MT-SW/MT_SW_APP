@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/snr-szum-termiczny-srutowy-emc-wikipedia.md

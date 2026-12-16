@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/geotermia-woda-cieplo-wikipedia-offtop.md

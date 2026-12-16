@@ -1,0 +1,1 @@
+../../../../../knowledge/INSTRUKCJA-DLA-MODELU.md

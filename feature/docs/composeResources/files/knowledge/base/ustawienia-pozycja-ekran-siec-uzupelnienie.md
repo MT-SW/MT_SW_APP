@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/ustawienia-pozycja-ekran-siec-uzupelnienie.md

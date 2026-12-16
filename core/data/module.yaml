@@ -1,8 +1,9 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
+  - //mokkery.module-template.yaml
   - //kmp-library.module-template.yaml
   - //metro.module-template.yaml
 
@@ -15,7 +16,7 @@ repositories:
     url: https://repo.maven.apache.org/maven2
 
 aliases:
-  - nonWeb: [jvm, android, iosSimulatorArm64]
+  - nonWeb: [jvm, android, iosArm64, iosSimulatorArm64]
 
 dependencies:
   - $libs.kotlinx.serialization.core
@@ -40,6 +41,8 @@ dependencies:
   - $libs.kotlinx.collections.immutable
   - $libs.androidx.room.runtime
   - $libs.androidx.room.paging
+  - //core/prefs
+  - //core/takserver
 
 dependencies@android:
   - $libs.androidx.core.ktx

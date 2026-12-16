@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/cewka-kondensator-esr-elektrolit-starzenie-wikipedia.md

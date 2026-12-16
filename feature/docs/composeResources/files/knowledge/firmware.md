@@ -1,0 +1,1 @@
+../../../../../knowledge/firmware.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/home-assistant-mqtt-birth-will-status.md

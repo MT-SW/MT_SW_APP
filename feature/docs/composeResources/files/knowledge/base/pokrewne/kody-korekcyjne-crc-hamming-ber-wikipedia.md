@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/kody-korekcyjne-crc-hamming-ber-wikipedia.md

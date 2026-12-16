@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/oparzenia-glebokosc-chlodzenie-wikipedia-offtop.md

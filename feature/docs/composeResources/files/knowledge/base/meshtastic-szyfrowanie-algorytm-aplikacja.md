@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/meshtastic-szyfrowanie-algorytm-aplikacja.md

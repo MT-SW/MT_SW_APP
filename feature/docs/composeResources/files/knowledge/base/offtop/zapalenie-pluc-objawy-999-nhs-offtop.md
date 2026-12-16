@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/zapalenie-pluc-objawy-999-nhs-offtop.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/oparzenia-zimna-woda-20-minut-offtop.md

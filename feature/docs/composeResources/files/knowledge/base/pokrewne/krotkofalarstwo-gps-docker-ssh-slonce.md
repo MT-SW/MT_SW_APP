@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/krotkofalarstwo-gps-docker-ssh-slonce.md

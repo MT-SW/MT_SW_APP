@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/informatyka-diagnostyka-sieci-polecenia.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/node-red-kontekst-zmienne.md

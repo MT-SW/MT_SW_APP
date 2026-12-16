@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/kanaly-kopia-i-powrot-firmware.md

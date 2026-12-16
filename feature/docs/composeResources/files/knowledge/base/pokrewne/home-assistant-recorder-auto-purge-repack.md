@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/home-assistant-recorder-auto-purge-repack.md

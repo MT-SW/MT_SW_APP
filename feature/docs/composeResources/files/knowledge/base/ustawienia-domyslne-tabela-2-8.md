@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/ustawienia-domyslne-tabela-2-8.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/zapora-stanowa-przekierowanie-portu-dmz-wikipedia.md

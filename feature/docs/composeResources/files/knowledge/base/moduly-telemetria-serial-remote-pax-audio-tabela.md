@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/moduly-telemetria-serial-remote-pax-audio-tabela.md

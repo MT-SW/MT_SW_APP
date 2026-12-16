@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/ustawienia-uzytkownik-licencja.md

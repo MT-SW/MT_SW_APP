@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/urzadzenia-szczegoly-modeli.md

@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/superkondensator-peltier-fotodioda-oscyloskop-wikipedia.md

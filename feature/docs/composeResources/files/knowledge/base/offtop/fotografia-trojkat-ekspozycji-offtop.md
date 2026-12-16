@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/fotografia-trojkat-ekspozycji-offtop.md

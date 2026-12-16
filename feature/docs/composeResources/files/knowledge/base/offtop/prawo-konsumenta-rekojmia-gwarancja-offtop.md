@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/offtop/prawo-konsumenta-rekojmia-gwarancja-offtop.md

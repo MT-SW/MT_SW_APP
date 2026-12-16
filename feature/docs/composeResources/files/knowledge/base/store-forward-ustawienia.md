@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/store-forward-ustawienia.md

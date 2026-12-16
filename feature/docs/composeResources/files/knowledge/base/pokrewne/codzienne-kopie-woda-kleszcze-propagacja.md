@@ -1,0 +1,1 @@
+../../../../../../../knowledge/base/pokrewne/codzienne-kopie-woda-kleszcze-propagacja.md

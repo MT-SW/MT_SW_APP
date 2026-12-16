@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/lora-czas-nadawania-obliczenie.md

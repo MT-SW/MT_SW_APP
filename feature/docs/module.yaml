@@ -1,14 +1,14 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
   - //kmp-feature.module-template.yaml
 
 aliases:
-  - nonWeb: [jvm, android, iosSimulatorArm64]
-  - nonAndroid: [jvm, iosSimulatorArm64, wasmJs]
-  - jvmIos: [jvm, iosSimulatorArm64]
+  - nonWeb: [jvm, android, iosArm64, iosSimulatorArm64]
+  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64, wasmJs]
+  - jvmIos: [jvm, iosArm64, iosSimulatorArm64]
 
 # Maven Central, after CI's mirror of it (kotlin-toolchain-setup), for artifacts newer than the mirror's daily sync.
 repositories:
@@ -27,6 +27,8 @@ dependencies:
   - $libs.coil
   - $libs.markdown.renderer
   - $libs.markdown.renderer.m3
+  - //core/repository
+  - //core/model
 
 test-dependencies:
   - $libs.compose.multiplatform.ui.test

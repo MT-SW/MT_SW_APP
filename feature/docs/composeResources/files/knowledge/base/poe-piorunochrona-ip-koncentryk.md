@@ -1,0 +1,1 @@
+../../../../../../knowledge/base/poe-piorunochrona-ip-koncentryk.md
