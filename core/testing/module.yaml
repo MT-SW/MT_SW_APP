@@ -1,6 +1,6 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
 
 apply:
   - //kmp-library-base.module-template.yaml

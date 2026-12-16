@@ -47,7 +47,6 @@ modules:
   - schema-strings
   - screenshot-tests
   - tools/aboutlibraries
-  - webApp
 
 plugins:
   - ./plugins/desktop-build-config

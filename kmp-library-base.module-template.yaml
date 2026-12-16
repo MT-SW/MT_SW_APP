@@ -25,8 +25,3 @@ test-settings:
       freeJvmArgs:
         - --enable-native-access=ALL-UNNAMED
         - --sun-misc-unsafe-memory-access=allow
-
-settings@wasmJs:
-  kotlin:
-    optIns: [kotlinx.coroutines.ExperimentalCoroutinesApi, kotlin.js.ExperimentalWasmJsInterop]
-

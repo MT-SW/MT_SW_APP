@@ -1,6 +1,6 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
 
 apply:
   - //mokkery.module-template.yaml
@@ -9,7 +9,7 @@ apply:
 
 aliases:
   - jvmAndroid: [jvm, android]
-  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64, wasmJs]
+  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64]
 
 # Maven Central, after CI's mirror of it (kotlin-toolchain-setup), for artifacts newer than the mirror's daily sync.
 repositories:
@@ -40,9 +40,6 @@ dependencies@android:
   - $libs.androidx.camera.core
   - $libs.androidx.camera.effects
   - $libs.androidx.camera.lifecycle
-
-dependencies@wasmJs:
-  - $libs.okio.fakefilesystem
 
 test-dependencies:
   - $libs.androidx.paging.common

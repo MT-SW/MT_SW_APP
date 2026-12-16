@@ -1,6 +1,6 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
 
 apply:
   - //mokkery.module-template.yaml
@@ -48,9 +48,6 @@ dependencies@nonWeb:
   - $libs.kable.core
   - $libs.ktor.network
   - $libs.meshtastic.sdk.transport.ble
-
-dependencies@wasmJs:
-  - $libs.kotlinx.browser
 
 test-dependencies@jvm:
   - $compose.desktop.currentOs

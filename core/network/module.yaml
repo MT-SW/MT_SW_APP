@@ -1,6 +1,6 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
 
 apply:
   - //kmp-library.module-template.yaml
@@ -17,7 +17,7 @@ repositories:
 aliases:
   - jvmAndroid: [jvm, android]
   - nonWeb: [jvm, android, iosArm64, iosSimulatorArm64]
-  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64, wasmJs]
+  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64]
 
 dependencies:
   - $libs.kotlinx.serialization.core
@@ -53,10 +53,6 @@ dependencies@jvmAndroid:
 
 dependencies@nonWeb:
   - $libs.meshtastic.mqtt.client.transport.tcp: exported
-
-dependencies@wasmJs:
-  - $libs.kotlinx.browser
-  - $libs.meshtastic.sdk.transport.serial
 
 test-dependencies:
   - //core/testing
