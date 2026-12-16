@@ -23,7 +23,7 @@ import org.meshtastic.proto.LocalModuleConfig
 import org.meshtastic.proto.LocalStats
 
 // One type per store, so the compiler distinguishes them instead of a Koin string qualifier. Each is a transparent
-// `Store` of its payload. `CorePreferencesDataStore` stays in commonMain here (MT_SW code in commonMain reads it).
+// `Store` of its payload. `CorePreferencesDataStore` is in nonWeb, with the MT_SW preference files that read it.
 
 /**
  * Application-lifetime scope shared by every real `DataStore` (android/jvm/iOS only). Per the DataStore docs this must

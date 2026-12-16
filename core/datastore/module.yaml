@@ -1,6 +1,6 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
   - //kmp-library.module-template.yaml
@@ -23,12 +23,13 @@ dependencies:
   - $libs.kotlinx.serialization.json
   - $libs.kermit
   - $libs.okio: exported
-  - $libs.androidx.datastore: exported
-  - $libs.androidx.datastore.preferences: exported
 
 dependencies@nonWeb:
   - $libs.androidx.datastore: exported
   - $libs.androidx.datastore.preferences: exported
+
+dependencies@wasmJs:
+  - $libs.kotlinx.browser
 
 settings:
   publishing:

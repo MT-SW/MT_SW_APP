@@ -1,6 +1,6 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
   - //mokkery.module-template.yaml
@@ -31,6 +31,9 @@ dependencies:
 
 dependencies@android:
   - $libs.usb.serial.android
+
+dependencies@wasmJs:
+  - $libs.kotlinx.browser
 
 test-dependencies:
   - $libs.kable.core

@@ -1,6 +1,6 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
   - //kmp-library.module-template.yaml
@@ -25,6 +25,9 @@ dependencies:
 
 dependencies@android:
   - $libs.androidx.core.ktx: exported
+
+dependencies@wasmJs:
+  - $libs.kotlinx.browser: exported
 
 settings:
   kotlin:

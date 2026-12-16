@@ -1,13 +1,13 @@
 product:
   type: kmp/lib
-  platforms: [jvm, android, iosArm64, iosSimulatorArm64]
+  platforms: [jvm, android, iosArm64, iosSimulatorArm64, wasmJs]
 
 apply:
   - //mokkery.module-template.yaml
   - //kmp-feature.module-template.yaml
 
 aliases:
-  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64]
+  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64, wasmJs]
   - jvmIos: [jvm, iosArm64, iosSimulatorArm64]
 
 # Maven Central, after CI's mirror of it (kotlin-toolchain-setup), for artifacts newer than the mirror's daily sync.
