@@ -5,6 +5,9 @@ test-settings:
     compilerPlugins:
       - id: dev.mokkery
         dependency: $libs.mokkery.plugin
+        options:
+          # As the Gradle build had it: mock a class whose constructor takes another concrete class.
+          stubs.allowConcreteClassInstantiation: "true"
 
 test-dependencies:
   - $libs.mokkery.runtime
