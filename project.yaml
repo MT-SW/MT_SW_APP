@@ -1,4 +1,6 @@
 modules:
+  - iosApp
+  - iosShared
   - appShell
   - apps/android-foss
   - core/barcode

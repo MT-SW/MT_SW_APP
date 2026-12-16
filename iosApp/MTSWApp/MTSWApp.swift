@@ -17,7 +17,7 @@
 
 import BackgroundTasks
 import SwiftUI
-import MTSWShared
+import KotlinModules
 import WidgetKit
 
 @main

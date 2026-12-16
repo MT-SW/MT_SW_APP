@@ -16,7 +16,7 @@
  */
 
 import SwiftUI
-import MTSWShared
+import KotlinModules
 
 /// Cały ekran rysuje Kotlin (Compose Multiplatform); Swift tylko go osadza.
 struct ComposeView: UIViewControllerRepresentable {

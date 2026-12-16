@@ -1,0 +1,61 @@
+# MT_SW: the iPhone/iPad app code (everything it is assembled from, the same modules as the desktop app).
+product:
+  type: kmp/lib
+  platforms: [iosArm64, iosSimulatorArm64]
+
+apply:
+  - //kmp-feature.module-template.yaml
+
+dependencies:
+  - $libs.compose.multiplatform.foundation
+  - $libs.compose.multiplatform.material3
+  - $libs.compose.multiplatform.ui
+  - //core/common
+  - //core/di
+  - //core/model
+  - //core/navigation
+  - //core/repository
+  - //core/domain
+  - //core/data
+  - //core/database
+  - //core/datastore
+  - //core/prefs
+  - //core/network
+  - //core/takserver
+  - //core/resources
+  - //core/service
+  - //core/ui
+  - //core/ble
+  - $libs.meshtastic.sdk.transport.ble
+  - $libs.meshtastic.sdk.transport.tcp
+  - $libs.kable.core
+  - //feature/settings
+  - //feature/docs
+  - //feature/node
+  - //feature/messaging
+  - //feature/connections
+  - //feature/map
+  - //feature/discovery
+  - //feature/firmware
+  - //feature/wifi-provision
+  - //feature/intro
+  - $libs.coil
+  - $libs.coil.network.ktor3
+  - $libs.coil.svg
+  - //feature/map-maplibre
+  - $libs.maplibre.compose
+  - $libs.metrox.viewmodel.compose
+  - $libs.kotlinx.coroutines.core
+  - $libs.kotlinx.serialization.core
+  - $libs.kermit
+  - $libs.okio
+  - $libs.ktor.client.darwin
+  - $libs.ktor.client.content.negotiation
+  - $libs.ktor.serialization.kotlinx.json
+  - $libs.androidx.paging.common
+  - $libs.androidx.datastore.preferences
+  - $libs.androidx.datastore
+  - $libs.androidx.room.runtime
+  - $libs.androidx.sqlite.bundled
+  - $libs.jetbrains.navigation3.ui
+  - $libs.jetbrains.lifecycle.viewmodel.navigation3

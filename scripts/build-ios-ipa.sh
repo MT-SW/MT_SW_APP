@@ -5,17 +5,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/iosApp"
 xcodegen
-# Zawsze Release (szybka aplikacja; nie ma wersji Debug). Kompilator iOS potrzebuje dużo pamięci: IPA_NATIVE_HEAP (domyślnie 12g).
-# Always Release (a fast app; there is no Debug version). The iOS compiler needs a lot of memory: IPA_NATIVE_HEAP (default 12g).
+# Zawsze Release (szybka aplikacja; nie ma wersji Debug). Pamięć kompilatora iOS ustawia project.yml (_JAVA_OPTIONS).
+# Always Release (a fast app; there is no Debug version). project.yml sets the iOS compiler memory (_JAVA_OPTIONS).
 CONFIG="Release"
-# Kompilator iOS (Kotlin/Native) działa w samym Gradle, więc to on dostaje dużo pamięci.
-build() {
-  export MTSW_GRADLE_ARGS="-Dorg.gradle.jvmargs=-Xmx${IPA_NATIVE_HEAP:-12g} -Pkotlin.native.jvmArgs=-Xmx${IPA_NATIVE_HEAP:-12g}"
-  (cd "$ROOT" && ./gradlew --stop) || true
-  xcodebuild -project MTSWApp.xcodeproj -scheme MTSWApp -sdk iphoneos -configuration "$CONFIG" \
-    -derivedDataPath "$ROOT/build/xcode-device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MTSW_APP_STORE_BUILD="${IPA_APP_STORE:-NO}" build
-}
-build
+xcodebuild -project module.xcodeproj -scheme MTSWApp -sdk iphoneos -configuration "$CONFIG" \
+  -derivedDataPath "$ROOT/build/xcode-device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MTSW_APP_STORE_BUILD="${IPA_APP_STORE:-NO}" build
 APP="$ROOT/build/xcode-device/Build/Products/${CONFIG}-iphoneos/MTSWApp.app"
 rm -rf "$ROOT/build/ipa" && mkdir -p "$ROOT/build/ipa/Payload"
 cp -R "$APP" "$ROOT/build/ipa/Payload/"
