@@ -52,13 +52,26 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/in" "$out"
 
 # BouncyCastle ships signed; its signature files make the JVM reject a jar that merges its classes.
-python3 -I - "$jar" "$work/in/app.jar" <<'PY'
+# The jar carries the map's native libraries of every system (desktopApp/module.yaml); an installer keeps its own only.
+python3 -I - "$jar" "$work/in/app.jar" "$id" <<'PY'
 import re, sys, zipfile
-src, dst = sys.argv[1:]
+src, dst, host = sys.argv[1:]
+map_native = re.compile(r"META-INF/maplibre-native-ffi/natives-([a-z]+-[a-z0-9]+)/")
+gl_native = re.compile(r"(?:META-INF/)?(windows|linux|macos)/(x64|arm64)/org/lwjgl/")
+
+
+def foreign(name):
+    m = map_native.match(name)
+    if m:
+        return m.group(1) != host
+    g = gl_native.match(name)
+    return bool(g) and f"{g.group(1)}-{g.group(2)}" != host
+
+
 sig = re.compile(r"META-INF/[^/]+\.(SF|RSA|DSA|EC)$", re.I)
 with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
     for item in zin.infolist():
-        if not sig.match(item.filename):
+        if not sig.match(item.filename) and not foreign(item.filename):
             zout.writestr(item, zin.read(item.filename))
 PY
 if [ "${KEEP_JAR:-}" = true ]; then cp "$work/in/app.jar" "$out/MT_SW_APP-$label-$id.jar"; fi
