@@ -43,7 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.core.repository.TranslatorModelState
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.translate
@@ -82,9 +82,11 @@ internal fun OutgoingTranslateAction(
     onSendMessage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val uiPrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
-    val manager = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().translatorModelManager }
-    val service = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().messageTranslationService }
+    // Brak grafu aplikacji (podgląd, testy zrzutów): przycisku tłumaczenia nie ma.
+    val accessors = remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>() } ?: return
+    val uiPrefs = remember { accessors.uiPrefs }
+    val manager = remember { accessors.translatorModelManager }
+    val service = remember { accessors.messageTranslationService }
     val translatorOn by uiPrefs.translatorEnabled.collectAsStateWithLifecycle()
     val modelState by manager.state.collectAsStateWithLifecycle()
     if (!translatorOn || modelState != TranslatorModelState.Ready) return

@@ -34,7 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CompletableDeferred
-import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import java.util.Locale
 
@@ -277,7 +277,7 @@ private class AndroidMic(
 @Composable
 actual fun rememberMicRecorder(): MicRecorder {
     val context = LocalContext.current.applicationContext
-    val prefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
+    val prefs = remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.uiPrefs }
     val waiting = remember { arrayOfNulls<CompletableDeferred<Boolean>>(1) }
     val launcher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -286,7 +286,7 @@ actual fun rememberMicRecorder(): MicRecorder {
         }
     val mic =
         remember(launcher) {
-            AndroidMic(context, useHeadset = { prefs.dictationExternalMic.value }) {
+            AndroidMic(context, useHeadset = { prefs?.dictationExternalMic?.value == true }) {
                 val answer = CompletableDeferred<Boolean>()
                 waiting[0] = answer
                 launcher.launch(Manifest.permission.RECORD_AUDIO)

@@ -28,7 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import co.touchlab.kermit.Logger
-import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 
 /**
@@ -172,7 +172,7 @@ private class DesktopMic(private val useHeadset: () -> Boolean) {
 
 @Composable
 actual fun rememberMicRecorder(): MicRecorder {
-    val prefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs }
-    val mic = remember { DesktopMic(useHeadset = { prefs.dictationExternalMic.value }) }
+    val prefs = remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.uiPrefs }
+    val mic = remember { DesktopMic(useHeadset = { prefs?.dictationExternalMic?.value == true }) }
     return remember(mic) { MicRecorder(permission = { true }, start = mic::start, stop = mic::stop) }
 }

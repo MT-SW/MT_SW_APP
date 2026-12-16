@@ -59,6 +59,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -92,7 +93,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
@@ -706,7 +706,7 @@ fun MessageItem(
                         graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.uiPrefs?.autoLoadChatImages
                             ?: MutableStateFlow(false)
                     }
-                        .collectAsStateWithLifecycle()
+                        .collectAsState()
                     var linkImageFailed by remember(linkUrl) { mutableStateOf(false) }
                     var linkImageLoading by remember(linkUrl) { mutableStateOf(true) }
                     var linkImageAttempt by remember(linkUrl) { mutableStateOf(0) }
