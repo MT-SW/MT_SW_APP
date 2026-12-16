@@ -192,11 +192,11 @@ internal class AndroidNotificationSystem(private val context: Context) : Notific
         is TapTarget.DeepLink -> deepLinkIntent(tap)
 
         is TapTarget.OpenUrl ->
-            PendingIntent.getActivity(
+            PendingIntents.activity(
                 context,
                 tap.requestCode,
                 Intent(Intent.ACTION_VIEW, tap.url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                updateCurrent = true,
             )
     }
 
