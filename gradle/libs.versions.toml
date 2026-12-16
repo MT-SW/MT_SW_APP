@@ -93,7 +93,6 @@ aboutlibraries = "15.3.0"
 coil = "3.7.0"
 datadog-gradle = "1.32.0"
 detekt = "2.0.0-alpha.8"
-dokka = "2.3.1"
 devtools-ksp = "2.3.15"
 firebase-crashlytics-gradle = "3.0.8"
 google-services-gradle = "4.6.0"
@@ -119,7 +118,6 @@ meshtastic-protobufs = "2.8.3"
 
 # Gradle Plugins
 ccud = "2.8.0"
-develocity = "4.6.2"
 
 
 [libraries]
@@ -212,6 +210,17 @@ jetbrains-compose-material3-adaptive-navigation-suite = { module = "org.jetbrain
 # Google
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 location-services = { module = "com.google.android.gms:play-services-location", version = "21.4.0" }
+metro-compiler = { module = "dev.zacsweers.metro:compiler", version.ref = "metro" }
+metro-runtime = { module = "dev.zacsweers.metro:runtime", version.ref = "metro" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+sceneview = { module = "io.github.sceneview:sceneview", version.ref = "sceneview" }
+sceneview-compose = { module = "io.github.sceneview:sceneview-compose", version.ref = "sceneview" }
+arsceneview = { module = "io.github.sceneview:arsceneview", version.ref = "sceneview" }
+kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
+# The apps ship guava's android flavor. The Toolchain resolves a conflict by version string alone, so this has to sort
+# above the -jre version CameraX brings, or it is overridden.
+guava-android = { module = "com.google.guava:guava", version = "33.3.1-android" }
+android-maps-utils = { module = "com.google.maps.android:android-maps-utils", version.ref = "android-maps-utils" }
 maplibre-compose = { module = "org.maplibre.compose:maplibre-compose", version.ref = "maplibre-compose" }
 maplibre-compose-material3 = { module = "org.maplibre.compose:maplibre-compose-material3", version.ref = "maplibre-compose" }
 # Android native runtime. 0.15.0 moved Android onto the same maplibre-native FFI stack as desktop,
@@ -236,7 +245,6 @@ qrcode-kotlin = { module = "io.github.g0dkar:qrcode-kotlin", version.ref = "qrco
 
 # Jetbrains
 kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
-dokka-gradlePlugin = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
 
 kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version = "0.5.2" }
 kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version = "0.33.0" }
@@ -269,8 +277,6 @@ ktor-server-cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktor" }
 mcp-kotlin-sdk-server = { module = "io.modelcontextprotocol:kotlin-sdk-server", version.ref = "mcp-kotlin-sdk" }
 
 # Testing
-androidx-test-ext-junit = { module = "androidx.test.ext:junit", version = "1.4.0-alpha04" }
-androidx-test-runner = { module = "androidx.test:runner", version = "1.8.0-alpha04" }
 androidx-test-espresso-core = { module = "androidx.test.espresso:espresso-core", version = "3.8.0-alpha04" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit5" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform" }
@@ -287,6 +293,12 @@ coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.r
 coil-svg = { module = "io.coil-kt.coil3:coil-svg", version.ref = "coil" }
 
 dokka-android-documentation-plugin = { module = "org.jetbrains.dokka:android-documentation-plugin", version.ref = "dokka" }
+dd-sdk-android-logs = { module = "com.datadoghq:dd-sdk-android-logs", version.ref = "dd-sdk-android" }
+dd-sdk-android-okhttp = { module = "com.datadoghq:dd-sdk-android-okhttp", version.ref = "dd-sdk-android" }
+dd-sdk-android-rum = { module = "com.datadoghq:dd-sdk-android-rum", version.ref = "dd-sdk-android" }
+dd-sdk-android-session-replay = { module = "com.datadoghq:dd-sdk-android-session-replay", version.ref = "dd-sdk-android" }
+dd-sdk-android-trace = { module = "com.datadoghq:dd-sdk-android-trace", version.ref = "dd-sdk-android" }
+dd-sdk-android-trace-otel = { module = "com.datadoghq:dd-sdk-android-trace-otel", version.ref = "dd-sdk-android" }
 jetbrains-markdown = { module = "org.jetbrains:markdown", version.ref = "markdown" }
 markdown-renderer = { module = "com.mikepenz:multiplatform-markdown-renderer", version.ref = "markdownRenderer" }
 markdown-renderer-m3 = { module = "com.mikepenz:multiplatform-markdown-renderer-m3", version.ref = "markdownRenderer" }
@@ -334,13 +346,13 @@ metro-gradlePlugin = { module = "dev.zacsweers.metro:gradle-plugin", version.ref
 mokkery-gradlePlugin = { module = "dev.mokkery:mokkery-gradle", version.ref = "mokkery" }
 kover-gradlePlugin = { module = "org.jetbrains.kotlinx.kover:org.jetbrains.kotlinx.kover.gradle.plugin", version.ref = "kover" }
 ksp-gradlePlugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "devtools-ksp" }
+ksp-symbol-processing-api = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "devtools-ksp" }
 # KSP resolves this via a detached configuration at task execution time; declared explicitly (core:database)
 # so offline/Flatpak builds can resolve it.
 ksp-symbol-processing-aa-embeddable = { module = "com.google.devtools.ksp:symbol-processing-aa-embeddable", version.ref = "devtools-ksp" }
 serialization-gradlePlugin = { module = "org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin", version.ref = "kotlin" }
 spotless-gradlePlugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
 ccud-gradlePlugin = { module = "com.gradle:common-custom-user-data-gradle-plugin", version.ref = "ccud" }
-develocity-gradlePlugin = { module = "com.gradle:develocity-gradle-plugin", version.ref = "develocity" }
 aboutlibraries-gradlePlugin = { module = "com.mikepenz.aboutlibraries.plugin:aboutlibraries-plugin", version.ref = "aboutlibraries" }
 
 jna = { module = "net.java.dev.jna:jna", version = "5.19.1" }
@@ -430,3 +442,15 @@ meshtastic-kmp-library-compose = { id = "meshtastic.kmp.library.compose" }
 meshtastic-root = { id = "meshtastic.root" }
 meshtastic-spotless = { id = "meshtastic.spotless" }
 meshtastic-aboutlibraries = { id = "meshtastic.aboutlibraries" }
+kp1812 = { module = "org.meshtastic:kp1812", version = "0.2.2" }
+
+[bundles]
+# Datadog RUM/telemetry stack — always consumed together (androidApp google flavor)
+dd-sdk-android = [
+    "dd-sdk-android-logs",
+    "dd-sdk-android-okhttp",
+    "dd-sdk-android-rum",
+    "dd-sdk-android-session-replay",
+    "dd-sdk-android-trace",
+    "dd-sdk-android-trace-otel",
+]

@@ -1,5 +1,6 @@
 ---
 title: Настольное приложение
+parent: Руководство пользователя
 nav_order: 14
 last_updated: 2026-11-15
 description: Установка и использование приложения Meshtastic Desktop на Linux, macOS и Windows — подключения, функционал и сочетания клавиш.
@@ -23,7 +24,7 @@ aliases:
 - `.deb` пакет рекомендует `fonts-noto-color-emoji`. Эмодзи рисуются из системных шрифтов, поэтому на минимальном десктопе без шрифта цветовых эмодзи, таких как Raspberry Pi OS, установи его или эмодзи будут отображаться как коробки. `.rpm` и `.AppImage` не содержат такой рекомендации.
 - AppImage содержит свою собственную информацию об обновлении, так что AppImageUpdate и другие обновляющие серверы могут обновить её до последнего выпуска продукта.
 - Или установи из Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Или соберите из исходного кода с помощью `./gradlew :desktopApp:run`
+- Or build from source using `./kotlin run -m desktopApp`
 
 ### macOS
 
@@ -128,13 +129,12 @@ The browser searches page titles and keywords across all documentation:
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
 cd Meshtastic-Android
-./gradlew :desktopApp:run
+./kotlin run -m desktopApp
 ```
 
 Требования:
 
-- JDK 25 to run Gradle (Gradle can provision it itself via foojay)
-- JetBrains Runtime (JBR) 25 installed where Gradle's toolchain detection finds it. The desktop app compiles against it and bundles it, and foojay does not offer it, so Gradle cannot download it
+- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
 - Для сборки только настольной версии Android SDK не требуется
 
 ## Известные ограничения

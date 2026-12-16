@@ -37,18 +37,18 @@ In code review, weigh each finding against these priorities: how likely the prob
 - **Memory Persistence:** Add a new entry to the TOP of `.agent_memory/session_context.md` at the end of every session or major task. Keep it capped at ~5 entries — move anything older to `session_context.archive.md`.
 - **Bootstrap First:** Run the mandatory bootstrap steps in `.skills/project-overview/SKILL.md` before any build.
 - **Plans:** Plans for complex refactors go in `.agent_plans/` (git-ignored).
-- **Baseline Verification:** Always run: `./gradlew spotlessApply spotlessCheck detekt detektTypeResolved assembleDebug test allTests`
-- **Web Verification:** The wasmJs target is opt-in. When a change touches `webApp` or a module that applies `meshtastic.kmp.web`, also run `./gradlew wasmJsBrowserTest :webApp:compileProductionExecutableKotlinWasmJs -Pmeshtastic.web=true -Dorg.gradle.isolated-projects=false`; the web build needs Isolated Projects off, every other build keeps it on.
+- **Baseline Verification:** Always run: `./kotlin do lintFormat`, then `./kotlin check detekt lint`, `./kotlin build -p jvm -p android` and `./kotlin test -p jvm -p android`. The build is the Kotlin Toolchain (`./kotlin`); there is no Gradle build script.
+- **Web Verification:** When a change touches `webApp` or a module that targets `wasmJs`, also run `./kotlin test -p wasmJs` and `./kotlin build -m webApp`.
 </process_essentials>
 
 <rules>
 - **Token Hygiene:** NEVER read binary files (PNG, MP3, etc.) or large non-code resources unless essential. Use file paths to reason about assets.
 - **Context Discipline:** Limit your context to relevant modules. Do not "vacuum" the entire codebase for localized fixes.
-- **No Framework Bleed:** NEVER import `java.*` or `android.*` in `commonMain`. Use KMP equivalents (Okio, Mutex, atomicfu).
+- **No Framework Bleed:** NEVER import `java.*` or `android.*` in a module's common `src/` (or `test/`) tree. Use KMP equivalents (Okio, Mutex, atomicfu).
 - **CMP Over Android:** Use `compose-multiplatform` constraints. Pre-format floats with `NumberFormatter.format()`. Use `MeshtasticNavDisplay` and `NavigationBackHandler`.
-- **Zero Lint Tolerance:** Task is incomplete if `detekt` or `spotlessCheck` fails.
+- **Zero Lint Tolerance:** Task is incomplete if `./kotlin check detekt lint` fails.
 - **Verify Before Push:** Treat any "push" as verify-then-push. CI has failed repeatedly due to skipped local checks.
-- **Never Touch Protos or Secrets:** Protobuf models come from the upstream `org.meshtastic:protobufs` Maven dependency (pinned in `gradle/libs.versions.toml`) — bump the version upstream, never hand-edit generated proto. Secrets are git-ignored.
+- **Never Touch Protos or Secrets:** Protobuf models come from the upstream `org.meshtastic:protobufs` Maven dependency (pinned in `gradle/libs.versions.toml`, the catalog the module files read as `$libs`) — bump the version upstream, never hand-edit generated proto. Secrets are git-ignored.
 - **Privacy First:** Never log or expose PII, location, or cryptographic keys.
 </rules>
 
@@ -61,7 +61,7 @@ Forking, rebranding, and selling this app are allowed by its GPL-3.0-or-later li
 - **Legal notices in the app:** Keep the About screen's `copyright_notice` and its link to the source, with Meshtastic LLC still named (section 5d). Keep the Acknowledgements screen too — that list is the third-party licenses' own requirement, not ours to waive.
 - **Trademarks:** The GPL grants no trademark rights. The Meshtastic name and logo are trademarks of Meshtastic LLC: not in your app name, icon, store listing title, or domain, and nothing that implies endorsement. Replace `app_name` and the launcher icons under `androidApp/src/main/`. The logo in `.github/` and the M-PWRD mark in `core/resources` are usable only under the policy's own rules: https://meshtastic.org/docs/legal/licensing-and-trademark/
 - **Compatibility claims:** "Works with Meshtastic® nodes" or "a fork of Meshtastic-Android" is fine, with ® on first mention, the line "Meshtastic® is a registered trademark of Meshtastic LLC", a statement that your product is not affiliated with or endorsed by the Meshtastic project, and, as the policy asks, the URL sent to trademark@meshtastic.org within seven days of first use.
-- **Your own identity:** Change `APPLICATION_ID` in `config.properties`, sign with your own key, and use your own Firebase and Datadog projects; the tracked `androidApp/google-services.json` is a placeholder.
+- **Your own identity:** Change the application ID: the debug ID `applicationId` in each `apps/android-*/module.yaml`, under `settings.android` and the `android-build-config` plugin (it must end in `.debug`), the release ID in `release_id` in `scripts/stamp-build.sh`, `APPLICATION_ID` in `config.properties` (the Play promote and rollout workflows read it), and the `com.geeksville.mesh` package checks in `.github/workflows/release.yml`. Sign with your own key, and use your own Firebase and Datadog projects; the tracked `apps/android-google/google-services.json` is a placeholder.
 </forks_and_rebrands>
 
 <mtsw_assistant_knowledge>

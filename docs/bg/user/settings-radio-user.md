@@ -1,5 +1,6 @@
 ---
 title: Settings — Radio & User
+parent: Ръководство за потребители
 nav_order: 7
 last_updated: 2026-11-27
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.

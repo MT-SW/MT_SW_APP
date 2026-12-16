@@ -129,7 +129,7 @@ Poszczególne strony dokumentacji są wyświetlane z pełnym formatowaniem:
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
 cd Meshtastic-Android
-./gradlew :desktopApp:run
+./kotlin run -m desktopApp
 ```
 
 Wymagania:

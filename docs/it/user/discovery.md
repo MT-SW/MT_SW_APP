@@ -1,5 +1,6 @@
 ---
 title: Discovery della mesh locale
+parent: User Guide
 nav_order: 12
 last_updated: 2026-12-03
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.

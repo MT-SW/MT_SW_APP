@@ -7,7 +7,7 @@ The `:feature:widget` module holds the **Android-only Jetpack Glance home-screen
 - `MeshStatusWidget` (MT_SW statistics) shows the same statistics as the permanent notification.
 - `SosWidget` sends the alarm after several quick taps.
 
-**Target: Android only** (not KMP — uses `meshtastic.android.library` + `meshtastic.android.library.compose` convention plugins)
+**Target: Android only.** This is not a module of its own (it has no `module.yaml` and is not in `project.yaml`): a library carries no Android res, so `scripts/spike-gen-android-apps.py` links its `src/main` and `src/test` file by file into both apps, and the Glance and widget dependencies come from `android-app.module-template.yaml`.
 
 ## Key Responsibilities
 
@@ -69,7 +69,7 @@ feature:widget (Android only)
 
 ## Testing
 
-This is a plain Android library, so its unit tests run under `./gradlew :feature:widget:testDebugUnitTest` (or the root `test` task), on the JVM with no Android runtime.
+Its unit tests run as part of each app's tests, `./kotlin test -m android-foss -m android-google -p android`, on the JVM with no Android runtime.
 
 <!--region graph-->
 ```mermaid

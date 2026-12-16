@@ -47,7 +47,7 @@ Jeśli Twojego języka nie ma na Crowdin:
 Aplikacja na Androida używa **zasobów Compose Multiplatform** dla wszystkich tekstów widocznych dla użytkownika:
 
 ```text
-core/resources/src/commonMain/composeResources/
+core/resources/composeResources/
 ├── values/              ← English (default)
 │   └── strings.xml
 ├── values-de/           ← German

@@ -16,6 +16,7 @@
 /app/release
 **/debug/**
 !/androidApp/src/debug/**
+!/apps/android-*/src/debug/**
 **/release/**
 
 # Java KeyStore certificates
@@ -37,9 +38,8 @@ keystore.properties
 /google.properties
 /fastlane/play-store-credentials.json
 **/google-services.json
-
-# Generated library definitions
-**/src/main/resources/aboutlibraries.json
+# Stamped per release build by release.yml.
+/apps/android-google/assets/datadog.buildId
 
 /fastlane/report.xml
 
@@ -49,11 +49,6 @@ keystore.properties
 # Personal build scripts
 build-and-install-android.sh
 wireless-install.sh
-
-# Generated docs artifacts
-docs/_site/
-docs/.jekyll-cache/
-docs/.jekyll-metadata
 
 # Git worktrees
 .worktrees/

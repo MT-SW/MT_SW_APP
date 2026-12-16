@@ -1,0 +1,1298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2025 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <!-- A11Y -->
+    <string name="a11y_humidity">Вологість</string>
+    <string name="a11y_label_value">%1$s: %2$s</string>
+    <string name="a11y_message_from">Повідомлення від %1$s: %2$s</string>
+    <string name="a11y_node_distance_away">%1$s від вас</string>
+    <string name="a11y_node_offline">офлайн</string>
+    <string name="a11y_node_online">онлайн</string>
+    <string name="a11y_node_role">роль %1$s</string>
+    <string name="a11y_node_signal">сигнал %1$s</string>
+    <string name="a11y_temperature">Температура</string>
+    <string name="about">Про</string>
+    <string name="accept">Прийняти</string>
+    <string name="acknowledgements">Подяки</string>
+    <!-- ACTION -->
+    <string name="action_select_device">Оберіть пристрій</string>
+    <string name="action_select_message">Обрати повідомлення</string>
+    <string name="action_select_network">Обрати мережу</string>
+    <string name="action_send_reply">Відповісти</string>
+    <string name="action_show_message_status">Показати статус повідомлення</string>
+    <string name="action_translate_message">Перекласти повідомлення</string>
+    <string name="actions">Дії</string>
+    <string name="adc_multiplier_override">Корекція множника напруги</string>
+    <!-- ADD -->
+    <string name="add">Додати</string>
+    <string name="add_a_note">Додати приватну нотатку…</string>
+    <string name="add_favorite">Додати до обраних</string>
+    <string name="add_layer">Додати шар</string>
+    <string name="add_network_device">Додати</string>
+    <string name="add_network_device_manually">Додати пристрій вручну…</string>
+    <string name="address">Адреса</string>
+    <string name="admin_keys">Ключ адміністратора</string>
+    <string name="administration">Адміністрування</string>
+    <string name="advanced">Розширені</string>
+    <string name="advanced_device_gps">Розширений пристрій GPS</string>
+    <string name="advanced_title">Розширені</string>
+    <!-- AIR -->
+    <string name="air_quality">Якість повітря</string>
+    <string name="air_quality_icon">Іконка якості повітря</string>
+    <string name="air_util_definition">Відсоток ефірного часу, використаного для передачі за останню годину.</string>
+    <string name="air_utilization">AirUtil</string>
+    <string name="alert_bell_text">Символ звукового сповіщення!</string>
+    <string name="all_time">Усі</string>
+    <string name="allow_input_source">Дозволити джерело введення</string>
+    <string name="allow_undefined_pin_access">Дозволити доступ до невизначених пінів</string>
+    <string name="alt">Висота над рівнем моря</string>
+    <string name="altitude">Висота</string>
+    <string name="ambient_lighting">Фонова підсвітка</string>
+    <string name="ambient_lighting_config">Конфігурація фонової підсвітки</string>
+    <string name="ammonium">Амоній</string>
+    <string name="analytics_notice">Аналітика збирається для того, щоб допомогти нам покращити додаток для Android (дякуємо), ми будемо отримувати анонімну інформацію про поведінку користувачів. Це включає звіти про збої, екрани, що використовуються в програмі й тому подібне.</string>
+    <string name="analytics_okay">Дозволити аналітику і звіти про збої</string>
+    <string name="any">Будь-який</string>
+    <!-- APP -->
+    <string name="app_functions_send_message">Надіслати повідомлення</string>
+    <string name="app_functions_write_section">Функції запису</string>
+    <string name="app_notifications">Сповіщення застосунку</string>
+    <string name="app_settings">Застосунок</string>
+    <string name="app_too_old">Потрібне оновлення програми</string>
+    <string name="app_version">Версія</string>
+    <string name="apply">Застосувати</string>
+    <!-- AQI -->
+    <string name="aqi">AQI</string>
+    <string name="aqi_good">Хороший</string>
+    <string name="are_you_sure">Ви впевнені?</string>
+    <string name="are_you_sure_change_default">Ви впевнені, що хочете змінити канал за умовчанням?</string>
+    <string name="audio">Аудіо</string>
+    <string name="audio_config">Налаштування аудіо</string>
+    <string name="available_pins">Доступні піни</string>
+    <string name="back">Назад</string>
+    <string name="backup_keys">Резервне копіювання ключів</string>
+    <string name="bad">Поганий</string>
+    <string name="baro_pressure">Бар</string>
+    <string name="battery">Батарея</string>
+    <string name="ble_devices">Bluetooth пристрої</string>
+    <!-- BLUETOOTH -->
+    <string name="bluetooth">Bluetooth</string>
+    <string name="bluetooth_available_devices">Доступні Bluetooth пристрої</string>
+    <string name="bluetooth_config">Налаштування Bluetooth</string>
+    <string name="bluetooth_feature_config">Налаштування</string>
+    <string name="bluetooth_permission">Bluetooth</string>
+    <string name="bottom_nav_settings">Налаштування</string>
+    <string name="calculating">Обчислюю…</string>
+    <string name="call_sign">Позивний</string>
+    <string name="camera_permission">Дозвіл доступу до камери</string>
+    <string name="camera_unavailable">Не вдалося запустити камеру. Спробуйте ще раз, або закрийте сканер і повторно відкрийте його.</string>
+    <string name="cancel">Скасувати</string>
+    <string name="cancel_reply">Скасувати відповідь</string>
+    <string name="canned_message">Шаблонне повідомлення</string>
+    <string name="canned_message_config">Конфігурація шаблонного повідомлення</string>
+    <string name="canned_message_enabled">Шаблонне повідомлення активоване</string>
+    <string name="cant_change_no_radio">Неможливо змінити канал, тому що радіо поки що не підключені. Будь ласка, спробуйте ще раз.</string>
+    <string name="cant_shutdown">Вимкнення не підтримується на цьому пристрої</string>
+    <!-- CARDINAL -->
+    <string name="ch_util_definition">Загальна завантаженість поточного каналу, включно з коректною передачею TX, прийом RX та помилкові пакети (шум).</string>
+    <!-- CHANNEL -->
+    <string name="channel">Кн</string>
+    <string name="channel_1">Канал 1</string>
+    <string name="channel_2">Канал 2</string>
+    <string name="channel_3">Канал 3</string>
+    <string name="channel_4">Канал 4</string>
+    <string name="channel_5">Канал 5</string>
+    <string name="channel_6">Канал 6</string>
+    <string name="channel_7">Канал 7</string>
+    <string name="channel_8">Канал 8</string>
+    <string name="channel_features">Характеристики каналу</string>
+    <string name="channel_import_confirm_add">Додати канали</string>
+    <string name="channel_import_confirm_replace">Замінити канали</string>
+    <string name="channel_import_mode_label">Режим імпорту</string>
+    <string name="channel_import_title">Імпортувати канали</string>
+    <string name="channel_import_waiting_for_radio">Канали вашого радіопристрою ще не завантажилися. Ви зможете імпортувати, коли вони завантажаться.</string>
+    <string name="channel_invalid">URL-адреса цього каналу недійсна та не може бути використана</string>
+    <string name="channel_name">Ім'я каналу</string>
+    <string name="channel_url">URL каналу</string>
+    <string name="channel_utilization">ChUtil</string>
+    <string name="channels">Канали</string>
+    <!-- CHIRPY -->
+    <string name="chirpy">Chirpy</string>
+    <string name="chirpy_assistant_title">Помічник Chirpy</string>
+    <string name="chirpy_downloading">Chirpy завантажується…</string>
+    <string name="chirpy_error_unsupported_platform">О ні! Здається, моя антена не може встановити з'єднання на цій платформі. 📡 Будь ласка, уважно перевірте сумісність з апаратурою!</string>
+    <string name="chirpy_ready">Запитати Chirpy</string>
+    <string name="chirpy_search_placeholder">Запитайте про MT_SW_APP</string>
+    <string name="choose_contrast">Рівень контрасту</string>
+    <string name="choose_theme">Оберіть тему</string>
+    <!-- CLEAN -->
+    <string name="clean_node_database_confirmation">Це призведе до вилучення %1$d вузлів з вашої бази даних. Цю дію не можна скасувати.</string>
+    <string name="clean_node_database_title">Очистити базу даних вузлів</string>
+    <string name="clean_nodes_older_than">Очистити вузли, які не були онлайн більше %1$d дні(в)</string>
+    <string name="clean_now">Очистити зараз</string>
+    <string name="clean_unknown_nodes">Очистити лише невідомі вузли</string>
+    <!-- CLEAR -->
+    <string name="clear">Очистити</string>
+    <string name="clear_selection">Очистити вибір</string>
+    <string name="client_notification">Клієнтські повідомлення</string>
+    <string name="close">Закрити</string>
+    <string name="close_selection">Закрити вибір</string>
+    <!-- CO2 -->
+    <string name="co2">CO₂</string>
+    <string name="co2_humidity">CO₂ Волог</string>
+    <string name="co2_level_good">Хороший</string>
+    <string name="co2_temperature">CO₂ Темп</string>
+    <string name="collapse_chart">Згорнути графік</string>
+    <string name="communicate_off_the_grid">Спілкуйтеся з друзями та спільнотою поза мережею, навіть без мобільного зв'язку.</string>
+    <!-- COMPASS -->
+    <string name="compass_bearing">Пеленг: %1$s</string>
+    <string name="compass_distance">Відстань: %1$s</string>
+    <string name="compass_north_top">Компас північ зверху</string>
+    <string name="compass_title">Компас</string>
+    <string name="compromised_keys">Виявлено компрометацію ключів. Натисніть «ОК», щоб створити нові.</string>
+    <!-- CONFIG -->
+    <string name="config_device_ledHeartbeatEnabled_summary">Керування миготливим світлодіодом пристрою. На більшості плат можна керувати одним із 4 доступних світлодіодів; індикатори зарядки та GPS не підтримують керування.</string>
+    <string name="config_device_tripleClickAsAdHocPing_summary">Надсилати геопозицію в основний канал при потрійному натисканні кнопки.</string>
+    <string name="config_device_tzdef_summary">Часовий пояс для дати на екрані та журналі пристрою.</string>
+    <string name="config_device_use_phone_tz">Використовувати часовий пояс телефону</string>
+    <string name="config_lora_modem_preset_summary">Доступні пресети модему. Пресет за замовчуванням для MT_SW_FIRMWARE — Narrow Fast (Вузький швидкий).</string>
+    <string name="config_lora_region_summary">Регіон, де ви будете використовувати радіо.</string>
+    <string name="config_network_udp_enabled_summary">Увімкнути трансляцію пакетів через UDP через локальну мережу.</string>
+    <string name="config_security_private_key">Використовується для створення спільного ключа з віддаленим пристроєм.</string>
+    <string name="config_security_public_key">Генерується на основі вашого приватного ключа та надсилається іншим вузлам мережі, щоб вони могли обчислити спільний секретний ключ.</string>
+    <string name="configuration">Налаштування</string>
+    <string name="configure_critical_alerts">Налаштування критичних оповіщень</string>
+    <string name="configure_notification_permissions">Налаштувати дозволи для сповіщень</string>
+    <string name="connect">Під’єднатися</string>
+    <string name="connect_radio_for_remote_admin">Встановіть з'єднання з пристроєм для адміністрування віддалених вузлів.</string>
+    <string name="connected">Під’єднано</string>
+    <string name="connected_device">Під'єднаний пристрій</string>
+    <string name="connected_sleeping">Підключено до радіомодуля, але він в режимі сну</string>
+    <string name="connecting">Під’єднання</string>
+    <!-- CONNECTION -->
+    <string name="connection_failed">З'єднання неможливе</string>
+    <string name="connection_status">Поточні з'єднання:</string>
+    <string name="connections">Підключення</string>
+    <string name="contrast">Контраст</string>
+    <string name="contrast_high">Високий</string>
+    <string name="contrast_medium">Середній</string>
+    <string name="contrast_standard">Стандартний</string>
+    <string name="conversations">Бесіди</string>
+    <string name="copied_to_clipboard">Скопійовано до буфера обміну</string>
+    <string name="copy">Копіювати</string>
+    <string name="copyright_notice">Meshtastic® — авторське право належить Meshtastic LLC</string>
+    <string name="create_your_own_networks">Створюйте власні мережі</string>
+    <string name="critical_alert">Критичне сповіщення!</string>
+    <string name="critical_alerts">Критичні сповіщення</string>
+    <string name="current">Поточний</string>
+    <string name="currently">Наразі:</string>
+    <string name="date">Дата</string>
+    <string name="date_separator_today">Сьогодні</string>
+    <string name="date_separator_yesterday">Вчора</string>
+    <string name="dbm_value">%1$d дБм</string>
+    <!-- DEBUG -->
+    <string name="debug">Debug</string>
+    <string name="debug_active_filters">Активні фільтри</string>
+    <string name="debug_clear">Очистити журнал</string>
+    <string name="debug_clear_logs_confirm">Це видалить усі пакети логів та записи бази даних із вашого пристрою. Це повне скидання, воно є незворотним.</string>
+    <string name="debug_decoded_payload">Розшифровані дані:</string>
+    <string name="debug_default_search">Пошук в журналах…</string>
+    <string name="debug_export_failed">Не вдалося записати файл журналу: %1$s</string>
+    <string name="debug_export_success">%1$d журналів експортовано</string>
+    <string name="debug_filter_add">Додати фільтр</string>
+    <string name="debug_filter_add_custom">Додати свій фільтр</string>
+    <string name="debug_filter_clear">Очистити всі фільтри</string>
+    <string name="debug_filter_preset_title">Готові фільтри</string>
+    <string name="debug_filters">Фільтри</string>
+    <string name="debug_logcat_refresh">Оновити</string>
+    <string name="debug_logs_export">Експортувати журнали</string>
+    <string name="debug_panel">Панель налагодження</string>
+    <string name="debug_search_clear">Очистити пошук</string>
+    <string name="debug_search_next">Наступний збіг</string>
+    <string name="debug_search_prev">Попередій збіг</string>
+    <string name="debug_store_logs_summary">Вимкнути запис логів мережі на диск</string>
+    <string name="debug_store_logs_title">Сховище для логування</string>
+    <string name="debug_tab_app_logs">Журнали програми</string>
+    <string name="debug_tab_packets">Пакетів</string>
+    <!-- DEEP -->
+    <string name="default_">За замовчуванням</string>
+    <!-- DELETE -->
+    <string name="delete">Видалити</string>
+    <string name="delete_for_everyone">Видалити для всіх</string>
+    <string name="delete_for_me">Видалити для мене</string>
+    <plurals name="delete_messages">
+        <item quantity="one">Видалити повідомлення?</item>
+        <item quantity="few">Видалити %1$s повідомлення?</item>
+        <item quantity="many">Видалити %1$s повідомлення?</item>
+        <item quantity="other">Видалити %1$s повідомлення?</item>
+    </plurals>
+    <string name="delete_messages_title">Видалити повідомлення?</string>
+    <string name="delete_selection">Видалити вибране</string>
+    <string name="delivery_confirmed">Доставку підтверджено</string>
+    <string name="delivery_confirmed_reboot_warning">Ваш пристрій буде від'єднано та перезавантажено, поки будуть застосовані налаштування.</string>
+    <string name="demo_mode">Демо режим</string>
+    <string name="desc_node_filter_clear">очистити фільтр вузлів</string>
+    <string name="description">Опис</string>
+    <!-- DESKTOP -->
+    <string name="desktop_notification_title">MT_SW_APP</string>
+    <string name="desktop_tray_quit">Вийти</string>
+    <string name="desktop_tray_show">Показати MT_SW_APP</string>
+    <string name="details">Подробиці</string>
+    <string name="detection_sensor">Датчик виявлення</string>
+    <string name="detection_sensor_config">Налаштування датчика виявлення</string>
+    <!-- DEVICE -->
+    <string name="device">Пристрій</string>
+    <string name="device_configuration">Налаштування пристрою</string>
+    <string name="device_db_cache_limit">Скільки баз даних пристроїв зберігати</string>
+    <string name="device_db_cache_limit_summary">Скільки баз даних пристроїв застосунок зберігає одночасно (окрема для кожного пристрою, незалежно від того, підключаєтеся ви по Bluetooth, Wi-Fi чи USB). Мінімум 3, адже можна одночасно підключити до 3 пристроїв; бази збережених пристроїв ніколи не видаляються. Коли додається ще один, видаляється база найдавніше використаного іншого пристрою.</string>
+    <string name="device_gps">GPS пристрій</string>
+    <string name="device_links_open_in_browser">Відкрити в браузері</string>
+    <string name="device_metrics_label_value">%1$s: %2$s</string>
+    <string name="device_metrics_log">Показники пристрою</string>
+    <string name="device_metrics_numeric_value">%1$s</string>
+    <string name="device_metrics_percent_value">%1$s: %2$s%%</string>
+    <string name="device_metrics_voltage_value">%1$s: %2$s Вольт</string>
+    <string name="device_sleeping">Пристрій в режимі сну</string>
+    <string name="device_theme_language">Тема: %1$s, Мова: %2$s</string>
+    <string name="dew_point">Точка роси</string>
+    <string name="direct_message">Пряме повідомлення</string>
+    <string name="direct_message_key">Ключ для прямого повідомлення</string>
+    <string name="disabled">Вимкнено</string>
+    <string name="discard_changes">Відхилити</string>
+    <string name="disconnect">Від'єднатись</string>
+    <string name="disconnected">Відключено</string>
+    <string name="discovered_network_devices">Виявлені мережеві пристрої</string>
+    <!-- DISCOVERY -->
+    <string name="discovery_delete_session">Видалити сеанс</string>
+    <string name="discovery_dwell_minutes">%1$d хв</string>
+    <string name="discovery_export_report">Експортувати звіт</string>
+    <string name="discovery_lora_presets">Пресети LoRa</string>
+    <string name="discovery_not_connected">Не під'єднано</string>
+    <string name="discovery_scan_history">Історія сканувань</string>
+    <string name="discovery_start_scan">Почати сканування</string>
+    <string name="discovery_start_scan_reason_24ghz_unsupported">апаратне забезпечення радіо не підтримує 2.4 ГГц</string>
+    <string name="discovery_stat_analysis">Аналіз</string>
+    <string name="discovery_stat_channel_utilization">Завантаженість каналу</string>
+    <string name="discovery_stat_date">Дата</string>
+    <string name="discovery_stat_direct">Прямий</string>
+    <string name="discovery_stat_messages">Повідомлення</string>
+    <string name="discovery_stat_online_total_nodes">Онлайн / Всього вузлів</string>
+    <string name="discovery_stat_status">Статус</string>
+    <string name="discovery_stop_scan">Зупинити сканування</string>
+    <string name="discovery_time_remaining">%1$s залишилось</string>
+    <string name="discovery_view_map">Переглянути мапу</string>
+    <string name="disk_free_indexed">Вільне місце %1$d</string>
+    <string name="display">Дисплей</string>
+    <string name="display_config">Дисплей пристрою</string>
+    <!-- DISTANCE -->
+    <string name="distance">Відстань</string>
+    <string name="distance_filters">Фільтри відстані</string>
+    <string name="distance_measurements">Вимірювання відстані</string>
+    <!-- DOC -->
+    <string name="doc_clear_search">Очистити пошук</string>
+    <string name="doc_keywords_app_functions">system ai,gemini,assistant,functions,automation,voice</string>
+    <string name="doc_keywords_connections">bluetooth,usb,tcp,pairing,serial,wifi</string>
+    <string name="doc_keywords_desktop">desktop,linux,macos,windows,serial</string>
+    <string name="doc_keywords_discovery">discovery,topology,network,scan,neighbor</string>
+    <string name="doc_keywords_firmware">firmware,update,ota,flash,version,recovery</string>
+    <string name="doc_keywords_map">map,waypoint,gps,position,location,marker</string>
+    <string name="doc_keywords_measurement">formatter,metric,number,locale,temperature,conversion,api</string>
+    <string name="doc_keywords_messages">message,channel,encryption,direct,broadcast,quick-chat</string>
+    <string name="doc_keywords_mqtt">mqtt,broker,internet,bridge,uplink,downlink</string>
+    <string name="doc_keywords_node_metrics">metrics,telemetry,signal,snr,rssi,battery,traceroute</string>
+    <string name="doc_keywords_onboarding">setup,welcome,permissions,first-launch</string>
+    <string name="doc_keywords_settings_module">module,serial,telemetry,canned,store-forward,administration</string>
+    <string name="doc_keywords_settings_radio">settings,radio,lora,region,modem,device,power,security</string>
+    <string name="doc_keywords_signal_meter">signal,rssi,snr,bars,quality,lora,noise,meter</string>
+    <string name="doc_keywords_tak">tak,atak,cursor-on-target,team-awareness</string>
+    <string name="doc_section_developer">Посібник для розробників</string>
+    <string name="doc_section_user">Посібник користувача</string>
+    <string name="doc_title_connections">З'єднання</string>
+    <string name="doc_title_debug_logs">API журналу відладки увімкнено</string>
+    <string name="doc_title_mqtt">MQTT</string>
+    <string name="doc_title_nodes">Вузли</string>
+    <string name="documentation">Документація</string>
+    <string name="done">Готово</string>
+    <string name="downlink_enabled">Downlink для MQTT увімкнено</string>
+    <string name="downlink_feature_description">Повідомлення з публічного інтернет-шлюзу пересилаються до локальної mesh-мережі. Через політику нульового стрибка (zero-hop) трафік зі стандартного сервера MQTT не поширюватиметься далі цього пристрою.</string>
+    <string name="download">Завантажити</string>
+    <string name="duplicated_public_key_title">Виявлено дублікат публічного ключа</string>
+    <!-- DURATION -->
+    <string name="duration_value_label_milliseconds">Мілісекунди</string>
+    <string name="duration_value_label_seconds">Секунд</string>
+    <string name="dynamic">Динамічна</string>
+    <string name="easily_set_up_private_mesh_networks">Легко налаштовуйте приватні mesh-мережі для безпечного та надійного зв'язку у віддалених районах.</string>
+    <string name="edit">Редагувати</string>
+    <string name="eight_hours">8 Годин</string>
+    <!-- EMOJI -->
+    <string name="emoji_category_activities">Активності</string>
+    <string name="emoji_category_flags">Прапори</string>
+    <string name="emoji_category_objects">Об'єкти</string>
+    <string name="emoji_category_symbols">Символи</string>
+    <string name="emoji_no_results">Емодзі не знайдено</string>
+    <string name="enabled">Увімкнено</string>
+    <string name="encryption_error">Не збігаються відкритий ключ</string>
+    <string name="encryption_pkc">Шифрування з відкритим ключем</string>
+    <string name="env_metrics_log">Показники довкілля</string>
+    <string name="environment">Середовище</string>
+    <string name="error">Помилка</string>
+    <string name="error_duty_cycle">Досягнуто обмеження заповнення каналу. Неможливо надіслати повідомлення зараз, будь ласка, спробуйте ще раз пізніше.</string>
+    <string name="establish_session">Підключення &amp; керування</string>
+    <string name="establishing_session">Встановлюємо віддалений сеанс…</string>
+    <string name="ethernet_config">Налаштування Ethernet</string>
+    <string name="ethernet_ip">IP Ethernet:</string>
+    <string name="exchange_position">Обмін місцеположенням</string>
+    <string name="expand_chart">Розгорнути графік</string>
+    <string name="expires">Діє до</string>
+    <!-- EXPORT -->
+    <string name="export_configuration">Експортувати налаштування</string>
+    <string name="export_data_csv">Експортувати всі пакети</string>
+    <string name="export_gpx">Експортувати GPX</string>
+    <string name="external_notification">Зовнішні сповіщення</string>
+    <string name="external_notification_config">Налаштування зовнішніх сповіщень</string>
+    <string name="factory_reset">Скинути до заводських налаштувань</string>
+    <string name="fair">Задовільний</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
+    <string name="favorite">Обране</string>
+    <string name="favorite_add">Додати '%1$s' як обраний вузол?</string>
+    <string name="favorite_remove">Видалити '%1$s' з обраних вузлів?</string>
+    <!-- FILTER -->
+    <string name="filter_add_placeholder">Додати слово або regex:pattern</string>
+    <string name="filter_enable">Фільтрувати всі бесіди</string>
+    <string name="filter_enable_summary">Приховувати повідомлення зі словами фільтра в кожному каналі та особистих повідомленнях. Можна вимкнути для окремої бесіди в її меню.</string>
+    <string name="filter_icon">Фільтри</string>
+    <string name="filter_message_label">Відфільтровано</string>
+    <string name="filter_no_words">Жодного фільтра не налаштовано</string>
+    <string name="filter_regex_pattern">Шаблон регулярного виразу</string>
+    <string name="filter_settings">Фільтр повідомлень</string>
+    <string name="filter_whole_word">Збіг цілого слова</string>
+    <string name="filter_words">Слова для фільтрації</string>
+    <string name="filter_words_summary">Повідомлення, які містять ці слова, будуть приховані</string>
+    <!-- FIRMWARE -->
+    <string name="firmware">Прошивка</string>
+    <string name="firmware_edition">Тип прошивки</string>
+    <string name="firmware_gate_title">Потрібне оновлення прошивки</string>
+    <string name="firmware_old">Прошивка радіопристрою занадто стара, щоб взаємодіяти з цим застосунком. Докладніше дивіться в <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">нашому посібнику зі встановлення прошивки</a>.</string>
+    <string name="firmware_too_old">Потрібне оновлення прошивки.</string>
+    <string name="firmware_update_alpha">Альфа</string>
+    <string name="firmware_update_available">Доступне оновлення прошивки</string>
+    <string name="firmware_update_checking">Перевірка наявності оновлень...</string>
+    <string name="firmware_update_connecting_attempt">Підключення до пристрою (спроба %1$d/%2$d)...</string>
+    <string name="firmware_update_details">Подробиці</string>
+    <string name="firmware_update_device">Пристрій: %1$s</string>
+    <string name="firmware_update_done">Готово</string>
+    <string name="firmware_update_downloading_percent">Завантаження прошивки... %1$d%</string>
+    <string name="firmware_update_enabling_dfu">Увімкнення режиму DFU...</string>
+    <string name="firmware_update_erasing">Видалення...</string>
+    <string name="firmware_update_extracting">Розпакування прошивки...</string>
+    <string name="firmware_update_failed">Помилка оновлення</string>
+    <string name="firmware_update_local_file">Файл</string>
+    <string name="firmware_update_method_ble">BLE OTA</string>
+    <string name="firmware_update_method_usb">Передача файлів через USB</string>
+    <string name="firmware_update_no_device">Немає під'єднаних пристроїв</string>
+    <string name="firmware_update_not_found_in_release">Не вдалося знайти прошивку %1$s в релізі.</string>
+    <string name="firmware_update_open_flasher">Відкрити Meshtastic Flasher</string>
+    <string name="firmware_update_ota_failed">Помилка оновлення ОТА: %1$s</string>
+    <string name="firmware_update_release_notes">Примітки до релізу</string>
+    <string name="firmware_update_retrieval_failed">Не вдалося отримати файл прошивки.</string>
+    <string name="firmware_update_select_file">Вибрати локальний файл</string>
+    <string name="firmware_update_source_local">Джерело: локальний файл</string>
+    <string name="firmware_update_stable">Стабільна</string>
+    <string name="firmware_update_starting_dfu">Запуск DFU...</string>
+    <string name="firmware_update_starting_ota">Запуск OTA оновлення...</string>
+    <string name="firmware_update_target">Ціль: %1$s</string>
+    <string name="firmware_update_title">Оновити прошивку</string>
+    <string name="firmware_update_try_again">Спробувати ще раз</string>
+    <string name="firmware_update_unknown_error">Невідома помилка</string>
+    <string name="firmware_update_unknown_hardware">Невідома модель обладнання: %1$d</string>
+    <string name="firmware_update_update">Оновити</string>
+    <string name="firmware_update_uploading">Завантаження прошивки...</string>
+    <string name="firmware_update_validating">Перевірка прошивки...</string>
+    <string name="firmware_update_verification_failed">Час очікування підтвердження минув. Пристрій не під'єднався вчасно.</string>
+    <string name="firmware_usb_install_bootloader">Встановити завантажувач</string>
+    <string name="firmware_usb_step_done">Готово</string>
+    <string name="firmware_version">Версія прошивки: %1$s</string>
+    <string name="fixed_position">Фіксована позиція</string>
+    <string name="for_more_information_see_our_privacy_policy">Для додаткової інформації, перегляньте нашу політику конфіденційності.</string>
+    <!-- FORMAT -->
+    <string name="format_bold">Жирний</string>
+    <string name="format_code">Код</string>
+    <string name="format_italic">Курсив</string>
+    <string name="format_link">Посилання</string>
+    <string name="format_strikethrough">Закреслений</string>
+    <string name="free_memory">Вільна пам'ять</string>
+    <string name="free_memory_description">Доступно системної пам'яті в байтах</string>
+    <string name="freq">Част</string>
+    <!-- GAS -->
+    <string name="gas_resistance">Опір газового сенсора</string>
+    <string name="generate_qr_code">Згенерувати QR-код</string>
+    <!-- GEOFENCE -->
+    <string name="geofence_edit_area">Редагувати область</string>
+    <string name="geofence_left_title">Залишилось %1$s</string>
+    <string name="geofence_off">Вимкнено</string>
+    <string name="get_started">З чого почати</string>
+    <string name="good">Хороший</string>
+    <string name="gpio">GPIO</string>
+    <string name="gpio_pin">GPIO контакт</string>
+    <string name="hardware">Апаратне забезпечення</string>
+    <string name="hardware_model">Модель обладнання</string>
+    <string name="heading">Курс/Напрямок</string>
+    <string name="help_and_documentation">Довідка &amp; Документація</string>
+    <string name="hide_layer">Сховати шар</string>
+    <string name="hide_password">Приховати пароль</string>
+    <string name="hops_away">Стрибків</string>
+    <string name="host">Хост</string>
+    <string name="host_metrics_log">Показники хоста</string>
+    <string name="humidity">Вологість</string>
+    <string name="i_agree">Погоджуюся.</string>
+    <string name="i_agree_to_share_my_location">Я прочитав і розумію, текст вище. Я добровільно даю згоду на незашифровану передачу даних мого вузла через MQTT</string>
+    <string name="i_know_what_i_m_doing">Я знаю, що роблю.</string>
+    <!-- IAQ -->
+    <string name="iaq">IAQ</string>
+    <string name="iaq_definition">(Якість повітря в приміщенні) відносна шкала IAQ за вимірюваннями Bosch BME680. Діапазон значень: 0–500.</string>
+    <string name="iaq_level_good">Хороший</string>
+    <string name="icon_meanings">Значення іконок</string>
+    <string name="ignore">Ігнорувати</string>
+    <string name="ignore_add">Додати '%1$s' до чорного списку? Після цієї зміни ваш пристрій перезавантажиться.</string>
+    <string name="ignore_incoming">Ігнорувати вхідні</string>
+    <string name="ignore_remove">Видалити '%1$s' з чорного списку? Після цієї зміни ваш пристрій перезавантажиться.</string>
+    <!-- IMPORT -->
+    <string name="import_configuration">Імпортувати налаштування</string>
+    <string name="import_export_label">Імпорт/Експорт</string>
+    <string name="import_known_shared_contact_text">Увага: Цей контакт уже існує. Імпортування призведе до перезапису попередньої інформації про контакт.</string>
+    <string name="import_label">Імпортувати</string>
+    <string name="import_shared_contact">Імпортувати спільний контакт?</string>
+    <string name="incoming_messages">Вхідні повідомлення</string>
+    <string name="indoor_air_quality_iaq">Якість повітря в приміщенні (IAQ)</string>
+    <string name="info">Інформація</string>
+    <string name="insert_link_url_hint">https://</string>
+    <string name="installed_firmware_version">Наразі встановлено</string>
+    <string name="internal">Внутрішній</string>
+    <string name="interval_always_on">Завжди увімк.</string>
+    <string name="interval_unset">Скинути</string>
+    <string name="intro_show">Показати підказки</string>
+    <string name="intro_welcome">Ласкаво просимо до</string>
+    <string name="ip">IP-адреса</string>
+    <string name="ip_address">IP Адреса:</string>
+    <string name="ip_port">Порт:</string>
+    <string name="jump_to_latest_from">%1$s</string>
+    <!-- KEY -->
+    <string name="key_verification_final_title">Перевірку ключа завершено</string>
+    <string name="key_verification_request_title">Запит ключа верифікації</string>
+    <string name="key_verification_title">Ключ верифікації</string>
+    <!-- LABEL -->
+    <string name="label_print_default_channel">Канал за замовчуванням</string>
+    <string name="label_print_print">Видрукувати</string>
+    <string name="last_heard_filter_label">Фільтрувати за часом останньої активності:%1$s</string>
+    <string name="last_position_update">Останнє оновлення позиції</string>
+    <string name="latest_alpha_firmware">Остання альфа</string>
+    <string name="latest_stable_firmware">Остання стабільна</string>
+    <string name="latitude">Широта</string>
+    <!-- LAYER -->
+    <string name="learn_more">Докладніше</string>
+    <string name="legacy_admin_channel">Застарілий адмін канал</string>
+    <string name="library_count">%1$d Бібліотеки</string>
+    <string name="license">Ліцензія</string>
+    <string name="license_notice">Вільне програмне забезпечення за ліцензією GNU General Public License v3, без жодних гарантій. Ви можете поширювати його за тією самою ліцензією.</string>
+    <!-- LICENSED -->
+    <string name="licensed_amateur_radio">Ліцензований радіоаматор (Ham)</string>
+    <string name="licensed_amateur_radio_text">Увімкнення цієї опції вимикає шифрування і несумісне зі стандартною мережею MT_SW.</string>
+    <!-- LIVE -->
+    <string name="live_update_direct">Прямий</string>
+    <string name="live_update_distance">%1$s від вас</string>
+    <string name="live_update_search_nodes">Пошук вузлів</string>
+    <string name="live_update_start">Почати</string>
+    <string name="live_update_switch">Перемкнутися</string>
+    <!-- LOAD -->
+    <string name="load">Завантажити</string>
+    <string name="load_15_min">Навантаження 15 хвилин</string>
+    <string name="load_15_min_description">Середнє навантаження системи за п'ятнадцять хвилин</string>
+    <string name="load_1_min">Навантаження 1 хвилина</string>
+    <string name="load_1_min_description">Середнє навантаження системи за хвилину</string>
+    <string name="load_5_min">Навантаження 5 хвилин</string>
+    <string name="load_5_min_description">Середнє навантаження системи за п'ять хвилин</string>
+    <string name="load_indexed">Завантаження %1$d</string>
+    <string name="loading">Завантаження</string>
+    <!-- LOCAL -->
+    <string name="local_stats_bad">Поганих %1$d</string>
+    <string name="local_stats_battery">Батарея: %1$d %</string>
+    <string name="local_stats_diagnostics_prefix">Діагностика: %1$s</string>
+    <string name="local_stats_heap_value">%1$d / %2$d</string>
+    <string name="local_stats_nodes">Вузлів: %1$d онлайн / %2$d усього</string>
+    <string name="local_stats_noise">Шум %1$d dBm</string>
+    <string name="local_stats_traffic">Трафік: TX %1$d / RX %2$d (D: %3$d)</string>
+    <string name="local_stats_updated_at">%1$s</string>
+    <!-- LOCATION -->
+    <string name="location_disabled">Доступ до місцезнаходження вимкнено, неможливо транслювати позицію.</string>
+    <string name="location_sharing">Надання даних щодо місця перебування</string>
+    <!-- LOCKDOWN -->
+    <string name="lockdown_confirm_passphrase">Підтвердьте парольну фразу</string>
+    <string name="lockdown_disable">Вимкнути блокування</string>
+    <string name="lockdown_enable_ack">Я розумію</string>
+    <string name="lockdown_hide_passphrase">Сховати</string>
+    <string name="lockdown_lock_reason">Причина: %1$s</string>
+    <string name="lockdown_mode">Режим блокування</string>
+    <string name="lockdown_passphrase">Парольна фраза</string>
+    <string name="lockdown_show_passphrase">Показати</string>
+    <string name="lockdown_submit">Надіслати</string>
+    <string name="locked">Блоковано</string>
+    <!-- LOG -->
+    <string name="log_retention_days">Як довго зберігати отримані кадри</string>
+    <plurals name="log_retention_days_quantity">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дні</item>
+        <item quantity="many">%1$d дні</item>
+        <item quantity="other">%1$d днів</item>
+    </plurals>
+    <string name="log_retention_days_summary">Скільки днів застосунок зберігає отримані кадри, з яких рахуються статистика та графіки. Старіші видаляються.</string>
+    <plurals name="log_retention_hours">
+        <item quantity="one">%1$d година</item>
+        <item quantity="few">%1$d години</item>
+        <item quantity="many">%1$d години</item>
+        <item quantity="other">%1$d годин</item>
+    </plurals>
+    <string name="log_retention_never">Ніколи не видаляти журнали</string>
+    <string name="logs">Журнали подій</string>
+    <string name="long_name">Довга назва</string>
+    <string name="longitude">Довгота</string>
+    <!-- LORA -->
+    <string name="lora">LoRa</string>
+    <string name="lora_config">LoRa</string>
+    <string name="lora_fem_lna_auto">Автоматично</string>
+    <string name="lora_field_frequency_offset">Зсув частоти</string>
+    <string name="lora_field_modem_preset">Пресет модема</string>
+    <string name="lora_value_none">Жоден</string>
+    <string name="low_battery">Низький заряд батареї</string>
+    <string name="low_battery_message">Вузол %1$s має низький заряд батареї (%2$d%)</string>
+    <string name="low_battery_title">Низький заряд батареї: %1$s</string>
+    <string name="low_entropy_key_title">Виявлено слабий ключ шифрування</string>
+    <string name="lux">Люкс</string>
+    <string name="manage_map_layers">Керування шарами мап</string>
+    <string name="manual_position_request">Місцеположення лише за запитом</string>
+    <!-- MAP -->
+    <string name="map">Мапа мережі</string>
+    <string name="map_cache_manager">Керування кешем</string>
+    <string name="map_cache_size">Поточний розмір кешу</string>
+    <string name="map_clear_tiles">Очистити завантажені плитки</string>
+    <string name="map_download_complete">Звантаження завершено!</string>
+    <string name="map_download_region">Завантажити регіон</string>
+    <string name="map_download_status_complete">Повний</string>
+    <string name="map_filter">Фільтр мапи\n</string>
+    <string name="map_filter_all_roles">Усі</string>
+    <string name="map_filter_display_title">Дисплей</string>
+    <string name="map_filter_nodes_title">Вузли</string>
+    <string name="map_offline_manager">Управління в автономному режимі</string>
+    <string name="map_offline_show_on_map">Показати на мапі</string>
+    <string name="map_purge_fail">Помилка очищення кешу SQL, перегляньте logcat для деталей</string>
+    <string name="map_purge_success">SQL кеш очищено для %1$s</string>
+    <string name="map_reporting_consent_header">Згода на поширення незашифрованих даних вузла через MQTT</string>
+    <string name="map_reporting_consent_text">Увімкнувши цю функцію, ви визнаєте і прямо погоджуєтесь з передачею географічного розташування вашого пристрою в режимі реального часу через протокол MQTT без шифрування. Ці дані можуть використовуватися для таких цілей, як відображення розташування на мапах, відстеження пристроїв і пов'язаних з цим функцій телеметрії.</string>
+    <string name="map_select_download_region">Оберіть регіон завантаження</string>
+    <string name="map_start_download">Почати завантаження</string>
+    <string name="map_subDescription">прийом: %1$d° відстань: %2$s</string>
+    <string name="map_tile_download_estimate">Час завантаження фрагментів:</string>
+    <string name="map_tile_source">Джерело плиток</string>
+    <string name="map_type_hybrid">Гібридний</string>
+    <string name="map_type_normal">Нормальний</string>
+    <string name="map_type_satellite">Супутниковий</string>
+    <string name="map_type_terrain">Рельєф</string>
+    <string name="mark_as_read">Позначити як прочитане</string>
+    <string name="match_all">Відповідає всім/будь-якому</string>
+    <string name="match_any">Відповідає будь-якому/всім</string>
+    <string name="max">Макс</string>
+    <!-- MESH -->
+    <string name="mesh_beacon">Маяк mesh-мережі</string>
+    <string name="mesh_beacon_broadcast">Транслювати маяк</string>
+    <string name="mesh_beacon_broadcast_requires_preset">Трансляція маяка оголошує пресет модема, до якого можуть приєднатися інші. Цей радіопристрій використовує користувацькі налаштування LoRa замість стандартного пресета, тому маяк міг би запросити людей на параметри, які вони не чують. Тут можна вимкнути трансляцію, але не ввімкнути її, доки пристрій не використовуватиме стандартний пресет модема.</string>
+    <string name="mesh_beacon_broadcast_summary">Періодично оголошувати цю mesh-мережу сусіднім вузлам</string>
+    <string name="mesh_beacon_interval">Інтервал трансляції</string>
+    <string name="mesh_beacon_listen">Слухати маяки</string>
+    <string name="mesh_beacon_offer_add">Додати канал</string>
+    <string name="mesh_beacon_offer_channel_name">Запропонований канал</string>
+    <string name="mesh_beacon_offer_dismiss">Відхилити</string>
+    <string name="mesh_beacon_offer_join">Приєднатися</string>
+    <string name="mesh_beacon_offer_preset">Пресет: %1$s</string>
+    <string name="mesh_beacon_offer_region">Регіон: %1$s</string>
+    <string name="mesh_beacon_on_preset">Пресет передачі</string>
+    <string name="mesh_beacon_preset_none">Жоден</string>
+    <string name="mesh_beacon_region_label">Регіон</string>
+    <string name="mesh_beacon_target_add">Додати ціль</string>
+    <string name="mesh_beacon_target_channel_index">Канал</string>
+    <string name="mesh_beacon_target_default">За замовчуванням</string>
+    <string name="mesh_beacon_target_frequency_slot">Частотний канал</string>
+    <string name="mesh_beacon_target_remove">Видалити ціль</string>
+    <string name="mesh_beacon_targets">Цілі трансляції</string>
+    <!-- MESHTASTIC -->
+    <string name="meshtastic">MT_SW_APP</string>
+    <string name="meshtastic_alerts_notifications">Сповіщення про тривоги</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
+    <string name="meshtastic_broadcast_notifications">Сповіщення загального каналу</string>
+    <string name="meshtastic_low_battery_notifications">Сповіщення про низький рівень заряду</string>
+    <string name="meshtastic_low_battery_temporary_remote_notifications">Сповіщення про низький рівень заряду акумулятора (улюблені вузли)</string>
+    <string name="meshtastic_messages_notifications">Сповіщення особистих повідомлень</string>
+    <string name="meshtastic_new_nodes_notifications">Сповіщення про нові вузли</string>
+    <string name="meshtastic_service_notifications">Сервісні сповіщення</string>
+    <string name="meshtastic_waypoints_notifications">Сповіщення про точки маршруту</string>
+    <!-- MESSAGE -->
+    <string name="message">Повідомлення</string>
+    <string name="message_delivery_status">Статус доставки повідомлень</string>
+    <string name="message_device_managed">Цей пристрій керований та може бути змінений тільки віддаленим адміністратором.</string>
+    <string name="message_input_label">Повідомлення</string>
+    <string name="message_routing_error_admin_bad_session_key">Сесія адміністратора завершилася</string>
+    <string name="message_routing_error_admin_bad_session_key_detail">Ключ сесії адміністратора відсутній, прострочений або недійсний. Запитайте нову сесію перед повторною спробою.</string>
+    <string name="message_routing_error_admin_public_key_unauthorized">Ключ адміністратора не авторизовано</string>
+    <string name="message_routing_error_admin_public_key_unauthorized_detail">Віддалений вузол не авторизує ваш ключ адміністратора.</string>
+    <string name="message_routing_error_bad_request">Некоректний запит</string>
+    <string name="message_routing_error_bad_request_detail">Адресат відхилив цей запит як некоректний.</string>
+    <string name="message_routing_error_duty_cycle_limit">Перевищено ліміт робочого циклу</string>
+    <string name="message_routing_error_duty_cycle_limit_detail">Локальні обмеження ефірного часу тимчасово блокують надсилання. Зачекайте перед повторною спробою.</string>
+    <string name="message_routing_error_got_nak_detail">Вузол відхилив це повідомлення. Спробуйте ще раз, коли маршрут зміниться.</string>
+    <string name="message_routing_error_max_retransmit">Не вдалося доставити в mesh-мережу</string>
+    <string name="message_routing_error_max_retransmit_detail">Жоден вузол не підтвердив це повідомлення. Спробуйте ще раз, коли сигнал буде кращим або покриття mesh-мережі ширшим.</string>
+    <string name="message_routing_error_no_channel">Невідповідність каналу або ключа</string>
+    <string name="message_routing_error_no_channel_detail">Відправник або отримувач не зміг використати відповідний канал/ключ для цього повідомлення.</string>
+    <string name="message_routing_error_no_interface">Немає радіоінтерфейсу</string>
+    <string name="message_routing_error_no_interface_detail">Відправник не має доступного радіоінтерфейсу для цього повідомлення.</string>
+    <string name="message_routing_error_no_response">Немає відповіді застосунку</string>
+    <string name="message_routing_error_no_response_detail">Адресат отримав запит, але жоден застосунок чи модуль не відповів. Спробуйте ще раз, коли отримувач буде доступний.</string>
+    <string name="message_routing_error_no_route_detail">У mesh-мережі не знайдено маршруту до вузла призначення. Спробуйте ще раз, коли більше вузлів буде в зоні досяжності.</string>
+    <string name="message_routing_error_not_authorized">Не авторизовано</string>
+    <string name="message_routing_error_not_authorized_detail">Адресат відхилив цей запит через відсутність авторизації.</string>
+    <string name="message_routing_error_pki_failed">Не вдалося надіслати зашифроване повідомлення</string>
+    <string name="message_routing_error_pki_failed_detail">Не вдалося використати зашифрований шлях надсилання. Зачекайте на синхронізацію інформації про вузол або ключів і спробуйте знову.</string>
+    <string name="message_routing_error_pki_send_fail_public_key">Ключ отримувача недоступний</string>
+    <string name="message_routing_error_pki_send_fail_public_key_detail">Ваш вузол ще не має публічного ключа отримувача. Зачекайте на синхронізацію інформації про вузол і спробуйте знову.</string>
+    <string name="message_routing_error_pki_unknown_pubkey">Отримувачу потрібен ваш ключ</string>
+    <string name="message_routing_error_pki_unknown_pubkey_detail">Отримувач ще не знає вашого публічного ключа. Ваш вузол може поділитися інформацією автоматично; спробуйте ще раз після синхронізації.</string>
+    <string name="message_routing_error_rate_limit_exceeded">Перевищено ліміт частоти</string>
+    <string name="message_routing_error_rate_limit_exceeded_detail">Повідомлення надсилаються занадто швидко. Зачекайте перед повторною спробою.</string>
+    <string name="message_routing_error_timeout_detail">Підтвердження не надійшло вчасно. Спробуйте ще раз, коли сигнал буде кращим або покриття mesh-мережі ширшим.</string>
+    <string name="message_routing_error_too_large">Повідомлення завелике для надсилання</string>
+    <string name="message_routing_error_too_large_detail">Скоротіть повідомлення та надішліть його знову.</string>
+    <string name="message_status_ack_proof_invalid">Не вдалося підтвердити доставку</string>
+    <string name="message_status_delivered">Доставлено в мережу</string>
+    <string name="message_status_queued">У черзі для надсилання</string>
+    <string name="message_status_recipient_delivered">Доставлено отримувачу</string>
+    <string name="message_status_recipient_delivered_proven">Доставлено отримувачу · підтверджено</string>
+    <string name="message_status_relayed_not_confirmed">Ретрансльовано, не підтверджено отримувачем</string>
+    <string name="message_status_sfpp_confirmed">Підтверджений на ланцюжку SF++</string>
+    <string name="message_status_sfpp_routing">Маршрутизація через SF++ ланцюжок…</string>
+    <string name="message_status_unknown">Невідомий</string>
+    <string name="messages">Повідомлення</string>
+    <string name="micrograms_per_cubic_meter">мкг/м³</string>
+    <string name="min">Мінімум</string>
+    <!-- MIRROR -->
+    <string name="mirror_back">Назад</string>
+    <string name="mirror_key_ok">Гаразд</string>
+    <string name="modem_preset">Пресети</string>
+    <string name="module_settings">Налаштування модуля</string>
+    <string name="modules_already_unlocked">Модулі вже розблоковано</string>
+    <string name="modules_unlocked">Модулі розблоковано</string>
+    <string name="more_reactions">Більше реакцій</string>
+    <!-- MQTT -->
+    <string name="mqtt">MQTT</string>
+    <string name="mqtt_config">Налаштування MQTT</string>
+    <string name="mqtt_probe_dns_failure">Хост не знайдено</string>
+    <string name="mqtt_probe_other_failure">З'єднання неможливе</string>
+    <string name="mqtt_probe_rejected">Брокер відхилений: %1$s</string>
+    <string name="mqtt_probe_running">Перевірка брокеру…</string>
+    <string name="mqtt_probe_success">Доступно. Брокер прийняв облікові дані.</string>
+    <string name="mqtt_probe_success_with_info">Доступно (%1$s)</string>
+    <string name="mqtt_probe_tcp_failure">Неможливо зв'язатися з брокером (TCP)</string>
+    <string name="mqtt_probe_timeout">Тайм-аут після %1$d мілісекунд</string>
+    <string name="mqtt_status_connected">Під’єднано</string>
+    <string name="mqtt_status_connecting">З'єднання…</string>
+    <string name="mqtt_status_disconnected">Відключено</string>
+    <string name="mqtt_status_disconnected_with_reason">Зв'язок розірвано - %1$s</string>
+    <string name="mqtt_status_inactive">Неактивний</string>
+    <string name="mqtt_status_reconnecting">Роз'єднання…</string>
+    <string name="mqtt_status_reconnecting_with_attempt">Роз'єднання (спроба %1$d) - %2$s</string>
+    <string name="mqtt_test_connection">Перевірка зʼєднання</string>
+    <string name="mqtt_topic_finder_connecting">З'єднання…</string>
+    <string name="mqtt_topic_finder_level_region">Регіон</string>
+    <string name="must_set_region">Ви повинні встановити регіон!</string>
+    <string name="must_update">Ви маєте оновити цей застосунок у магазині застосунків (або на GitHub). Він занадто старий, щоб взаємодіяти з прошивкою цього пристрою.  Прочитайте наші &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;документацію&lt;/a&gt; з цього питання.</string>
+    <!-- MUTE -->
+    <string name="mute_1_week">1 тиждень</string>
+    <string name="mute_8_hours">8 годин</string>
+    <string name="mute_add">Виключити сповіщення на '%1$s'?</string>
+    <string name="mute_always">Завжди</string>
+    <string name="mute_notifications">Вимкнути сповіщення</string>
+    <string name="mute_remove">Включити сповіщення на '%1$s'?</string>
+    <string name="mute_status_always">Завжди в безшумному режимі</string>
+    <string name="mute_status_muted_for_days">Режим без звуку %1$d днів, %2$s годин</string>
+    <string name="mute_status_muted_for_hours">Режим без звуку %1$s годин</string>
+    <string name="mute_status_unmuted">Не в безшумному режимі</string>
+    <string name="name">Ім'я</string>
+    <string name="name_cannot_be_empty">Назва не може бути порожньою.</string>
+    <string name="navigate_back">Перейти назад</string>
+    <string name="navigate_into_label">Навігаційна інформація</string>
+    <!-- NEIGHBOR -->
+    <string name="neighbor_info">Інформація про сусідів</string>
+    <string name="neighbor_info_config">Налаштування інформації про сусідів</string>
+    <string name="network">Мережа</string>
+    <string name="new_messages_below">Нові повідомлення нище</string>
+    <string name="new_node_seen">Виявлено новий вузол: %1$s</string>
+    <string name="new_nodes">Нові Вузли</string>
+    <string name="next">Далі</string>
+    <string name="nfc_disabled">NFC вимкнено. Будь ласка, увімкніть його у системних налаштуваннях.</string>
+    <string name="nitrate">Нітрати</string>
+    <string name="nitrogen">Азот</string>
+    <!-- NO -->
+    <string name="no_bluetooth_devices_hint">Переконайтеся, що ви перебуваєте в зоні дії пристрою.</string>
+    <string name="no_bluetooth_devices_seen">Пристроїв Bluetooth не виявлено</string>
+    <string name="no_device_selected">Не вибраний пристрій</string>
+    <string name="no_local_stats">Статистика відсутня</string>
+    <string name="no_network_devices_found">Не знайдений мережевий пристрій</string>
+    <string name="no_network_devices_hint">Переконайтеся, що ви підключені до тієї ж мережі, що й пристрій.</string>
+    <string name="no_network_devices_seen">Мережеві пристрої не знайдені</string>
+    <string name="no_pax_metrics_logs">Немає доступних показників PAX.</string>
+    <string name="no_public_key">Немає публічного ключа</string>
+    <string name="no_usb_devices_found">Не знайдений USB пристрій</string>
+    <!-- NODE -->
+    <string name="node_count_online">%1$d онлайн</string>
+    <string name="node_count_shown">%1$d показано</string>
+    <string name="node_count_template">(%1$d онлайн / %2$d показані / %3$d загалом)</string>
+    <string name="node_count_total">%1$d всього</string>
+    <string name="node_filter_exclude_infrastructure">Виключити інфраструктуру</string>
+    <string name="node_filter_exclude_mqtt">Виключити MQTT</string>
+    <string name="node_filter_ignored">Ви переглядаєте ігноровані вузли,\nНатисніть щоб повернутися до списку вузлів.</string>
+    <string name="node_filter_include_unknown">Включаючи невідомий</string>
+    <string name="node_filter_only_direct">Показувати лише прямі вузли</string>
+    <string name="node_filter_only_online">Сховати вузли не в мережі</string>
+    <string name="node_filter_placeholder">Фільтри</string>
+    <string name="node_filter_show_ignored">Показати лише ігноровані вузли</string>
+    <string name="node_filter_title">Фільтрувати за</string>
+    <string name="node_id">ID вузла</string>
+    <string name="node_layout_channel">Канал</string>
+    <string name="node_layout_compact">Компактний</string>
+    <string name="node_layout_complete">Повний</string>
+    <string name="node_layout_device_role">Пристрій &amp; Роль</string>
+    <string name="node_layout_hops_away">Стрибків</string>
+    <string name="node_layout_log_icons">Показники довкілля</string>
+    <string name="node_layout_power">Живлення</string>
+    <string name="node_layout_preview">Попередній перегляд</string>
+    <string name="node_layout_signal_quality_indicator">Індикатор якості сигналу</string>
+    <string name="node_list_click_label">Відкрити деталі вузла</string>
+    <string name="node_list_help_node_details">Деталі вузла</string>
+    <string name="node_list_help_title">Довідка по списку вузлів</string>
+    <string name="node_number">Номер вузла</string>
+    <string name="node_restarting">Перезапуск…</string>
+    <string name="node_sort_alpha">A-Z</string>
+    <string name="node_sort_button">Опції сортування вузлів</string>
+    <string name="node_sort_channel">Канал</string>
+    <string name="node_sort_distance">Відстань</string>
+    <string name="node_sort_hops_away">Стрибків</string>
+    <string name="node_sort_last_heard">Востаннє в мережі</string>
+    <string name="node_sort_title">Сортувати за</string>
+    <string name="node_sort_via_favorite">через Обране</string>
+    <string name="node_sort_via_mqtt">через MQTT</string>
+    <string name="nodedb_reset">Очищення бази вузлів</string>
+    <!-- NODES -->
+    <string name="nodes">Вузли</string>
+    <string name="nodes_empty_disconnected_hint">Підключіться до пристрою, щоб виявити вузли поруч.</string>
+    <string name="nodes_empty_disconnected_title">Немає під'єднаних пристроїв</string>
+    <string name="nodes_empty_searching_hint">Вузли поруч з'являтимуться тут у міру їх виявлення.</string>
+    <string name="nodes_empty_searching_title">Пошук вузлів</string>
+    <string name="nodes_queued_for_deletion">%1$d вузлів поставлено в чергу до видалення:</string>
+    <string name="nodes_unheard_remove">Видалити</string>
+    <string name="noise_floor">Рівень шуму</string>
+    <string name="none">Відсутнє (вимкнуте)</string>
+    <string name="none_quality">Жоден</string>
+    <string name="not_connected">Не підключено</string>
+    <string name="notes">Нотатки</string>
+    <!-- NOTIFICATION -->
+    <!-- NOTIFICATIONS -->
+    <string name="notifications_for_channel_and_direct_messages">Сповіщення для каналу та особистих повідомлень.</string>
+    <string name="notifications_for_low_battery_alerts">Сповіщення про низький заряд акумулятора підключеного пристрою.</string>
+    <string name="notifications_for_newly_discovered_nodes">Сповіщення про нові виявлені вузли.</string>
+    <string name="notifications_on_alert_bell_receipt">Сповіщення при отриманні сигналу тривоги/дзвінка</string>
+    <string name="notifications_on_message_receipt">Сповіщення про отримання повідомлень</string>
+    <string name="now">Зараз</string>
+    <!-- OFFLINE -->
+    <string name="okay">Гаразд</string>
+    <!-- ONE -->
+    <string name="one_day">24 Годин</string>
+    <string name="one_hour">1 година</string>
+    <string name="one_hour_short">1г</string>
+    <string name="one_month">1м</string>
+    <string name="one_week">1Т</string>
+    <string name="one_wire_temperature">Датчик температури з 1 проводом</string>
+    <string name="only_favorites">Лише обрані</string>
+    <!-- OPEN -->
+    <string name="open_compass">Відкрити компас</string>
+    <string name="open_settings">Відкрити налаштування</string>
+    <string name="open_source_description">MT_SW_APP створено з використанням таких бібліотек з відкритим кодом. Торкніться будь-якої бібліотеки, щоб переглянути її ліцензію.</string>
+    <string name="open_source_libraries">Бібліотеки з відкритим вихідним кодом</string>
+    <string name="options">Налаштування</string>
+    <string name="orient_north">Орієнтація північ</string>
+    <string name="overflow_menu">Додаткове меню</string>
+    <!-- PACKET -->
+    <string name="packet_authenticity">Справжність пакетів</string>
+    <string name="packet_authenticity_balanced">Збалансований — віддавати перевагу автентифікованим</string>
+    <string name="packet_authenticity_balanced_summary">Відхиляє спроби непідписаного зниження рівня захисту від вузлів, про які відомо, що вони підписують пакети.</string>
+    <string name="packet_authenticity_compatible">Сумісний — приймати непідписані</string>
+    <string name="packet_authenticity_compatible_summary">Приймає непідписаний трафік для максимальної сумісності. Підпис, який вдається перевірити і він хибний, усе одно відхиляє пакет.</string>
+    <string name="packet_authenticity_level">Рівень захисту</string>
+    <string name="packet_authenticity_strict">Суворий — вимагати автентифікацію</string>
+    <string name="packet_authenticity_strict_confirm">Увімкнути суворий режим</string>
+    <string name="packet_authenticity_strict_confirmation">Суворий режим ігнорує кожен віддалений пакет mesh-мережі, який не є криптографічно автентифікованим. Старіша прошивка, ліцензовані/радіоаматорські вузли без ключів PKI та завеликі пакети можуть зникнути. Особисті повідомлення з автентифікацією PKI залишаться доступними.</string>
+    <string name="packet_authenticity_strict_summary">Показує та обробляє лише криптографічно автентифіковані пакети mesh-мережі. Старіші вузли та завеликі пакети можуть зникнути.</string>
+    <string name="packet_authenticity_strict_title">Увімкнути сувору автентифікацію?</string>
+    <string name="packet_authenticity_unsupported">Цей під'єднаний пристрій не підтримує перевірку підписів пакетів.</string>
+    <string name="password">Пароль</string>
+    <!-- PAX -->
+    <string name="pax">PAX</string>
+    <string name="pax_ble_format">B:%1$d</string>
+    <string name="pax_ble_marker">BLE: %1$s</string>
+    <string name="pax_metrics_log">Показники PAX</string>
+    <string name="pax_total_format">PAX:%1$d</string>
+    <string name="pax_total_marker">PAX: %1$s</string>
+    <string name="pax_wifi_format">W:%1$d</string>
+    <string name="paxcounter">Лічильник пристроїв</string>
+    <string name="paxcounter_config">Конфігурація лічильника пристроїв</string>
+    <string name="periodic_position_broadcast">Періодична трансляція розташування</string>
+    <!-- PERMISSION -->
+    <string name="permission_missing_31">MT_SW_APP потребує дозволу «Пристрої поблизу», щоб знаходити пристрої та під’єднуватися до них через Bluetooth. Можна вимкнути, коли не використовується.</string>
+    <!-- PERMISSIONS -->
+    <string name="phone_location">Геопозиція телефона</string>
+    <string name="phone_location_description">MT_SW_APP використовує геолокацію вашого телефону, щоб забезпечити низку функцій. Дозволи на геолокацію можна змінити будь-коли в налаштуваннях.</string>
+    <string name="pin_selected">Контакт</string>
+    <string name="play">Відтворити</string>
+    <plurals name="plurals_hours">
+        <item quantity="one">%1$d година</item>
+        <item quantity="few">%1$d години</item>
+        <item quantity="many">%1$d години</item>
+        <item quantity="other">%1$d годин</item>
+    </plurals>
+    <plurals name="plurals_minutes">
+        <item quantity="one">%1$d хв</item>
+        <item quantity="few">%1$d хвилин</item>
+        <item quantity="many">%1$d хвилин</item>
+        <item quantity="other">%1$d хв</item>
+    </plurals>
+    <plurals name="plurals_seconds">
+        <item quantity="one">%1$d секунда</item>
+        <item quantity="few">%1$d секунд</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунд</item>
+    </plurals>
+    <!-- PM -->
+    <!-- POSITION -->
+    <string name="position">Місцезнаходження</string>
+    <string name="position_config_set_fixed_from_phone">Встановити з поточного місцеположення телефону</string>
+    <string name="position_enabled">Місцезнаходження увімкнено</string>
+    <string name="position_log">Місцезнаходження</string>
+    <string name="position_packet">Пакет позиції</string>
+    <string name="potassium">Калій</string>
+    <string name="power">Живлення</string>
+    <string name="power_config">Налаштування живлення</string>
+    <string name="power_metrics_log">Показники живлення</string>
+    <string name="powered">Працює</string>
+    <string name="precise_location">Точна позиція</string>
+    <string name="preferences_language">Мова</string>
+    <string name="preferences_system_default">Системні налаштунки за умовчанням</string>
+    <string name="preserve_favorites">Зберегти улюблені?</string>
+    <string name="press_and_drag">Натисніть і перетягніть, щоб змінити порядок</string>
+    <string name="pressure">Атмосферний тиск</string>
+    <string name="pressure_high">Високий</string>
+    <!-- PREVIEW -->
+    <string name="preview_custom_composable_line_one">Це кастомна комбінація</string>
+    <string name="preview_custom_composable_line_two">З декількома лініями та стилями</string>
+    <string name="preview_dot">Крапка</string>
+    <string name="preview_footer">Підвал</string>
+    <string name="preview_gauge">Шкала</string>
+    <string name="preview_gradient">Градієнт</string>
+    <string name="preview_header">Заголовок</string>
+    <string name="preview_item">Елемент %1$d</string>
+    <string name="preview_pill">Попередній перегляд</string>
+    <string name="preview_text">Текст</string>
+    <string name="primary">Основний</string>
+    <string name="primary_channel_feature">Періодична трансляція координат та телеметрії</string>
+    <string name="provide_location_to_mesh">Укажіть розташування для мережі</string>
+    <string name="psk">PSK</string>
+    <string name="public_key">Відкритий ключ</string>
+    <string name="public_key_changed">Відкритий ключ змінено</string>
+    <string name="qr_code">QR код</string>
+    <!-- QUICK -->
+    <string name="quick_chat">Налаштування швидкого чату</string>
+    <string name="quick_chat_append">Додати до повідомлення</string>
+    <string name="quick_chat_edit">Редагувати швидкий чат</string>
+    <string name="quick_chat_hide">Приховати меню швидкого чату</string>
+    <string name="quick_chat_instant">Миттєво відправити</string>
+    <string name="quick_chat_new">Новий швидкий чат</string>
+    <string name="quick_chat_show">Показати меню швидкого чату</string>
+    <string name="radiation">Радіація</string>
+    <!-- RADIO -->
+    <string name="radio_configuration">Налаштування пристрою</string>
+    <string name="radio_setup_intro_headline">Налаштуйте радіопристрій</string>
+    <string name="radio_setup_name_body">Інші користувачі бачать ці назви у своїх списках вузлів і на мапах.</string>
+    <string name="radio_setup_name_headline">Ім’я</string>
+    <string name="rainfall_1h">Дощ (1 год)</string>
+    <string name="rainfall_24h">Дощ (24 год)</string>
+    <string name="range_test">Тест дальності</string>
+    <string name="range_test_config">Налаштування тесту дальності</string>
+    <string name="react">Реакція</string>
+    <string name="reboot">Перевантажити</string>
+    <string name="reboot_into_dfu">Перезавантажити в режим DFU</string>
+    <string name="recent_network_devices">Нещодавні пристрої в мережі</string>
+    <string name="reconnecting">Роз'єднання…</string>
+    <string name="refresh">Оновити</string>
+    <string name="refresh_metadata">Оновити метаданні</string>
+    <string name="regenerate_keys_confirmation">Ви впевнені, що хочете новий закритий ключ?\n\nВузли, які, можливо, раніше обмінялись ключами з цим вузлом, повинні будуть видалити даний вузол і знову обмінятись ключами щоб відновити безпечний зв'язок.</string>
+    <string name="regenerate_private_key">Згенерувати закритий ключ</string>
+    <plurals name="relays">
+        <item quantity="one">Пройшло через %1$d вузол</item>
+        <item quantity="few">Пройшло через %1$d вузлів</item>
+        <item quantity="many">Пройшло через %1$d вузли</item>
+        <item quantity="other">Пройшло через %1$d вузли</item>
+    </plurals>
+    <string name="reload">Перезавантажити</string>
+    <!-- REMOTE -->
+    <string name="remote">Віддалений</string>
+    <string name="remote_admin">Віддалене керування</string>
+    <string name="remote_admin_unreachable">Не вдалося зв'язатися з вузлом — спробуйте ще раз або підійдіть ближче.</string>
+    <string name="remote_contacts_ignore">Ігнорувати</string>
+    <string name="remote_contacts_remove">Видалити</string>
+    <string name="remote_hardware">Віддалене обладнання</string>
+    <string name="remote_hardware_config">Конфігурація віддаленого пристрою</string>
+    <string name="remote_hardware_enabled">Конфігурація віддаленого пристрою активована</string>
+    <string name="remote_shell_key_alt">Висота над рівнем моря</string>
+    <string name="remote_shell_key_home">Головна</string>
+    <string name="remote_shell_modifier_locked">Блоковано</string>
+    <string name="remote_shell_send">Надіслати</string>
+    <string name="remote_shell_status_not_connected">Не під’єднано</string>
+    <!-- REMOVE -->
+    <string name="remove">Видалити</string>
+    <string name="remove_favorite">Видалити з обраних</string>
+    <string name="remove_ignored">Вилучити з ігнорованих</string>
+    <string name="remove_layer">Видалити шар</string>
+    <string name="remove_node_text">Цей вузол буде видалений зі списку доки ваш вузол не отримає дані з нього знову.</string>
+    <string name="replace">Замінити</string>
+    <string name="reply">Відповісти</string>
+    <string name="replying_to">Переслано до %1$s</string>
+    <string name="report">Звіт</string>
+    <!-- REQUEST -->
+    <string name="request">Запросити</string>
+    <string name="request_air_quality_metrics">Показники якості повітря</string>
+    <string name="request_device_metrics">Показники пристрою</string>
+    <string name="request_environment_metrics">Екологічні показники</string>
+    <string name="request_host_metrics">Показники хоста</string>
+    <string name="request_local_stats">Локальна статистика</string>
+    <string name="request_metadata">Метадані</string>
+    <string name="request_pax_metrics">Показники Pax</string>
+    <string name="request_position">Запитати позицію</string>
+    <string name="request_power_metrics">Показники живлення</string>
+    <string name="request_telemetry">Запросити телеметрію</string>
+    <string name="requesting_from">Запит %1$s з %2$s</string>
+    <string name="resend">Перенадіслати</string>
+    <string name="reset">Скинути</string>
+    <string name="reset_to_defaults">Відновити налаштування за замовчуванням</string>
+    <string name="retry">Повторити</string>
+    <!-- RINGTONE -->
+    <string name="ringtone">Мелодія</string>
+    <string name="ringtone_file_empty">Файл порожній</string>
+    <string name="ringtone_import_error">Помилка імпорту: %1$s</string>
+    <string name="ringtone_imported">Завантажена мелодія</string>
+    <!-- ROLE -->
+    <string name="role">Роль пристрою</string>
+    <string name="role_client">Клієнт</string>
+    <string name="role_client_base">Client Base</string>
+    <string name="role_client_hidden">Client Hidden</string>
+    <string name="role_client_mute">Client Mute</string>
+    <string name="role_lost_and_found">Loast and Found</string>
+    <string name="role_repeater">Repeater</string>
+    <string name="role_router">Router</string>
+    <string name="role_router_client">Router Client</string>
+    <string name="role_router_late">Router Late</string>
+    <string name="role_sensor">Датчик</string>
+    <string name="role_tak">ТАК</string>
+    <string name="role_tak_tracker">TAK Tracker</string>
+    <string name="role_tracker">Трекер</string>
+    <string name="router_role_confirmation_text">Я прочитав(-ла) &lt;a href="https://meshtastic.org/docs/configuration/radio/device/#roles"&gt;Device Role Documentation&lt;/a&gt; і допис у блозі про &lt;a href="http://meshtastic.org/blog/choosing-the-right-device-role"&gt;Choosing The Right Device Role&lt;/a&gt;.</string>
+    <!-- ROUTING -->
+    <string name="routing_error_admin_bad_session_key">Сесія адміністратора завершилася</string>
+    <string name="routing_error_admin_public_key_unauthorized">Ключ адміністратора не авторизовано</string>
+    <string name="routing_error_bad_request">Некоректний запит</string>
+    <string name="routing_error_duty_cycle_limit">Перевищено ліміт робочого циклу</string>
+    <string name="routing_error_got_nak">Отримано негативне підтвердження</string>
+    <string name="routing_error_max_retransmit">Не вдалося доставити в mesh-мережу</string>
+    <string name="routing_error_no_channel">Невідповідність каналу або ключа</string>
+    <string name="routing_error_no_interface">Немає радіоінтерфейсу</string>
+    <string name="routing_error_no_response">Немає відповіді застосунку</string>
+    <string name="routing_error_no_route">Маршрут відсутній</string>
+    <string name="routing_error_none">Доставлено отримувачу</string>
+    <string name="routing_error_not_authorized">Не авторизовано</string>
+    <string name="routing_error_pki_failed">Не вдалося надіслати зашифроване повідомлення</string>
+    <string name="routing_error_pki_send_fail_public_key">Ключ отримувача недоступний</string>
+    <string name="routing_error_pki_unknown_pubkey">Отримувачу потрібен ваш ключ</string>
+    <string name="routing_error_rate_limit_exceeded">Перевищено ліміт частоти</string>
+    <string name="routing_error_timeout">Таймаут</string>
+    <string name="routing_error_too_large">Повідомлення завелике для надсилання</string>
+    <string name="rssi">RSSI</string>
+    <string name="rssi_definition">Показник рівня потужності сигналу — вимірювання, що використовується для визначення рівня потужності, що приймається антеною. Вище значення RSSI зазвичай вказує на міцніше та стабільніше з'єднання.</string>
+    <string name="salinity">Солоність</string>
+    <string name="sats">Супутники</string>
+    <string name="save">Зберегти</string>
+    <string name="save_changes">Зберегти</string>
+    <string name="save_rangetest">Експортувати rangetest пакети</string>
+    <!-- SCAN -->
+    <string name="scan">Сканувати</string>
+    <string name="scan_bluetooth_devices">Пошук пристроїв Bluetooth</string>
+    <string name="scan_network_devices">Пошук мережевих пристроїв</string>
+    <string name="scan_nfc">Сканувати NFC</string>
+    <string name="scanning_bluetooth">Сканування…</string>
+    <string name="scanning_network">Сканування…</string>
+    <string name="scroll_to_bottom">Прокрутити донизу</string>
+    <string name="search_emoji">Пошук смайлів...</string>
+    <string name="secondary">Вторинний</string>
+    <string name="secondary_channel_position_feature">Вимкнення координат на основному каналі дозволяє періодично транслювати координати на першому вторинному каналі з увімкненою передачею координат, інакше потрібен ручний запит координат.</string>
+    <string name="secondary_no_telemetry">Немає періодичної трансляції телеметрії</string>
+    <!-- SECURITY -->
+    <string name="security">Безпека</string>
+    <string name="security_ack_proof_failed">Не вдалося підтвердити доставку</string>
+    <string name="security_ack_proof_failed_info">Щось підтвердило це повідомлення без ключа, яким володіє лише отримувач.</string>
+    <string name="security_ack_proof_no_key">Підтвердження доставки не перевірено</string>
+    <string name="security_ack_proof_no_key_info">Надійшло підтвердження доставки, але не було ключа для його перевірки.</string>
+    <string name="security_ack_proof_verified">Доставку підтверджено</string>
+    <string name="security_ack_proof_verified_info">Вузол, якому ви адресували повідомлення, підтвердив його отримання.</string>
+    <string name="security_icon_badge_warning_description">Значок попередження</string>
+    <string name="security_icon_description">Статус безпеки</string>
+    <string name="security_icon_help_dismiss">Відхилити</string>
+    <string name="security_icon_help_green_lock">Золотий замок означає, що канал надійно зашифровано ключем AES 128 або 256 біт.</string>
+    <string name="security_icon_help_red_open_lock">Фіолетовий відкритий замок означає, що канал не зашифровано надійно, його використовують для точних даних про місцезнаходження, і він не має жодного ключа або використовує відомий ключ довжиною 1 байт.</string>
+    <string name="security_icon_help_show_all">Показати всі значення</string>
+    <string name="security_icon_help_show_less">Показати поточний статус</string>
+    <string name="security_icon_help_title">Безпека каналу</string>
+    <string name="security_icon_help_title_all">Пояснення рівнів безпеки</string>
+    <string name="security_icon_help_warning_precise_mqtt">Фіолетовий відкритий замок із попередженням означає, що канал не зашифровано надійно, його використовують для точних даних про місцезнаходження, які передаються в інтернет через MQTT, і він не має жодного ключа або використовує відомий ключ довжиною 1 байт.</string>
+    <string name="security_icon_help_yellow_open_lock">Червоний відкритий замок означає, що канал не зашифровано надійно, його не використовують для точних даних про місцезнаходження, і він не має жодного ключа або використовує відомий ключ довжиною 1 байт.</string>
+    <string name="security_icon_insecure_no_precise">Незахищений канал, низька точність</string>
+    <string name="security_icon_insecure_precise_only">Незахищений канал, висока точність</string>
+    <string name="security_icon_secure">Безпека</string>
+    <string name="security_icon_warning_precise_mqtt">Увага: Канал незахищений, точна локація&amp; та передача на MQTT</string>
+    <string name="select">Вибрати</string>
+    <string name="select_all">Вибрати все</string>
+    <string name="selected">Вибраний</string>
+    <string name="send">Надіслати</string>
+    <!-- SERIAL -->
+    <string name="serial">Серійний порт</string>
+    <string name="serial_config">Налаштування послідовного порту</string>
+    <string name="session_active">Сесія активна</string>
+    <string name="session_refresh_required">Потрібне оновлення</string>
+    <string name="set_time">Встановити час</string>
+    <string name="set_up_connection">Налаштувати з'єднання</string>
+    <string name="set_your_region">Встановіть ваш регіон</string>
+    <string name="settings">налаштування</string>
+    <string name="settings_search_placeholder">Пошук налаштувань</string>
+    <!-- SHARE -->
+    <string name="share">Поділіться</string>
+    <string name="share_channels_subject">Канали Meshtastic</string>
+    <string name="share_contact">Поділитися контактом</string>
+    <string name="share_location">Поділитися місцезнаходженням</string>
+    <string name="share_to">Поділитися з…</string>
+    <string name="share_your_location_in_real_time">Діліться своїм місцезнаходженням у реальному часі та координуйте групу завдяки вбудованим функціям GPS.</string>
+    <string name="short_name">Коротка назва</string>
+    <!-- SHOW -->
+    <string name="show_all_key_title">Значення ключа шифрування</string>
+    <string name="show_layer">Показати шар</string>
+    <string name="show_password">Показати пароль</string>
+    <string name="show_precision_circle">Показати точне коло</string>
+    <string name="show_waypoints">Показати точки маршруту</string>
+    <string name="shutdown">Вимкнути</string>
+    <string name="shutdown_node_name">Вузол: %1$s</string>
+    <string name="shutdown_warning">⚠️ Це призведе до ВИМКНЕННЯ вузла. Знадобиться фізична взаємодія для його увімкнення.</string>
+    <!-- SIGNAL -->
+    <string name="signal">Сигнал</string>
+    <string name="signal_quality">Якість сигналу</string>
+    <!-- SITE -->
+    <string name="skip">Пропустити</string>
+    <string name="slot">Слот</string>
+    <string name="snr">SNR</string>
+    <string name="soil_moisture">Вологість ґрунту</string>
+    <string name="soil_ph">pH ґрунту</string>
+    <string name="soil_temperature">Температура ґрунту</string>
+    <string name="speed">Швидкість</string>
+    <string name="speed_kmh">%1$d км/год</string>
+    <string name="status_message">Статус повідомлення</string>
+    <string name="stay_connected_anywhere">Залишайтесь на зв'язку будь-де</string>
+    <string name="supported">Підтримується</string>
+    <string name="supported_by_community">Підтримується спільнотою</string>
+    <string name="swipe_action_delete">Видалити</string>
+    <string name="swipe_action_mute">Вимкнути звук</string>
+    <string name="swipe_action_unmute">Увімкнути звук</string>
+    <string name="system_settings">Системі налаштування</string>
+    <!-- TAK -->
+    <string name="tak_server">Сервер TAK</string>
+    <string name="tak_server_regenerate_certs_confirm">Перегенерувати</string>
+    <string name="tak_server_section">Сервер</string>
+    <string name="tak_server_status">Статус</string>
+    <string name="tak_server_status_off">Вимкнено</string>
+    <string name="tak_server_test_result_bytes">%1$dB ✓</string>
+    <string name="tak_server_test_result_unknown_error">✗</string>
+    <string name="telemetry">Телеметрія</string>
+    <string name="telemetry_config">Налаштування телеметрії</string>
+    <string name="temperature">Температура</string>
+    <string name="theme">Тема</string>
+    <string name="theme_dark">Стандартна</string>
+    <string name="theme_light">Стандартна</string>
+    <string name="theme_system">Системна</string>
+    <string name="time">Час</string>
+    <string name="timeout">Таймаут</string>
+    <string name="timestamp">Мітка часу</string>
+    <string name="toggle_my_position">Змінити мою позицію</string>
+    <string name="trace_route">Трасувати маршрут</string>
+    <!-- TRACEROUTE -->
+    <string name="traceroute">Маршрут</string>
+    <string name="traceroute_diff">Стрибків вперед %1$d Стрибків назад %2$d</string>
+    <string name="traceroute_direct">Прямий</string>
+    <string name="traceroute_duration">Час маршруту: %1$s с</string>
+    <string name="traceroute_endpoint_missing">Неможливо показати мапу трасування, оскільки початковий або кінцевий вузол не мають даних про позицію.</string>
+    <string name="traceroute_forward_hops">Прямі стрибки</string>
+    <plurals name="traceroute_hops">
+        <item quantity="one">1 стрибок</item>
+        <item quantity="few">%1$d cтрибків</item>
+        <item quantity="many">%1$d cтрибків</item>
+        <item quantity="other">%1$d стрибків</item>
+    </plurals>
+    <string name="traceroute_log">Маршрут</string>
+    <string name="traceroute_map_no_data">У цьому маршруті поки що немає вузлів із координатами для показу.</string>
+    <string name="traceroute_no_response">Немає відповіді</string>
+    <string name="traceroute_outgoing_route">Вихідний маршрут</string>
+    <string name="traceroute_return_hops">Зворотні стрибки</string>
+    <string name="traceroute_return_route">Відповідь Traceroute тим самим маршрутом</string>
+    <string name="traceroute_round_trip">Тривалість кругового маршруту</string>
+    <string name="traceroute_route_back_to_us">Зворотний маршрут до нас:\n\n</string>
+    <string name="traceroute_route_towards_dest">Маршрут у напрямку призначення:\n\n</string>
+    <string name="traceroute_showing_nodes">Показується %1$d/%2$d вузлів</string>
+    <string name="track_and_share_locations">Відстежуйте та діліться місцезнаходженням</string>
+    <!-- TRAFFIC -->
+    <string name="traffic_management">Керування трафіком</string>
+    <string name="traffic_management_enabled">Модуль екологічних показників увімкнено</string>
+    <string name="translate">Перекласти</string>
+    <!-- TRANSLATION -->
+    <!-- TRANSPARENT -->
+    <!-- TRANSPORT -->
+    <string name="transport_api">API</string>
+    <string name="transport_ble">BLE</string>
+    <string name="transport_lora">LoRa</string>
+    <string name="transport_mqtt">MQTT</string>
+    <string name="transport_tcp">TCP</string>
+    <string name="transport_udp">UDP</string>
+    <string name="transport_usb">USB</string>
+    <string name="triple_click_adhoc_ping">Швидка перевірка зв'язку потрійним натисканням</string>
+    <string name="turbidity">Каламутність</string>
+    <string name="twenty_four_hours">24Г</string>
+    <string name="two_days">48 Годин</string>
+    <string name="two_weeks">2Т</string>
+    <string name="type">Тип</string>
+    <string name="type_a_message">Введіть повідомлення</string>
+    <string name="udp_enabled">Трансляція UDP</string>
+    <string name="unit_dbm">дБм</string>
+    <string name="unit_khz">кГц</string>
+    <string name="unit_meters">м</string>
+    <!-- UNITS -->
+    <string name="units_follow_system">Системна</string>
+    <!-- UNKNOWN -->
+    <string name="unknown">Невідомо</string>
+    <string name="unknown_age">Невідомий вік</string>
+    <string name="unknown_channel">Невідомий канал</string>
+    <string name="unknown_device">Невідомий пристрій</string>
+    <string name="unknown_error">Невідома помилка</string>
+    <string name="unknown_username">Невідомий користувач</string>
+    <string name="unmessageable">Недоступний для повідомлень</string>
+    <string name="unmonitored_or_infrastructure">Автономний або Інфраструктурний</string>
+    <string name="unmute">Увімкнути звук</string>
+    <string name="unrecognized">Невпізнанно</string>
+    <string name="unset">Невстановлене - 0</string>
+    <string name="updated">Оновлено</string>
+    <string name="uplink_enabled">Передача для MQTT увімкнена</string>
+    <string name="uplink_feature_description">Повідомлення з mesh-мережі надсилатимуться до публічного Інтернету через шлюз, налаштований на будь-якому вузлі мережі.</string>
+    <string name="uptime">Час роботи</string>
+    <!-- URL -->
+    <string name="url">URL</string>
+    <string name="url_cannot_be_empty">URL не може бути порожнім.</string>
+    <string name="url_must_contain_placeholders">URL має містити заповнювачі.</string>
+    <string name="url_template">Шаблон URL</string>
+    <string name="usb">USB</string>
+    <string name="use_homoglyph_characters_encoding">Компактне декодування кирилиці</string>
+    <!-- USER -->
+    <string name="user">Користувач</string>
+    <string name="user_config">Налаштування користувача</string>
+    <string name="user_id">ID користувача</string>
+    <string name="user_info">Дані користувача</string>
+    <string name="user_string">Користувацький рядок</string>
+    <string name="userinfo">Дані користувача</string>
+    <string name="uv_lux">УФ Люкс</string>
+    <string name="via_api">через API</string>
+    <string name="via_mqtt">через MQTT</string>
+    <string name="via_udp">через UDP</string>
+    <string name="view_on_map">Переглянути на мапі</string>
+    <string name="view_release">Переглянути реліз</string>
+    <string name="voltage">Напруга</string>
+    <string name="warning">Попередження</string>
+    <string name="waypoint_delete">Видалити мітку?</string>
+    <string name="waypoint_edit">Редагувати точку</string>
+    <string name="waypoint_new">Новий мітка</string>
+    <string name="waypoint_received">Отримано точку маршруту: %1$s</string>
+    <!-- WEB -->
+    <string name="web_database_use_here">Використовувати тут</string>
+    <string name="website">Вебсайт</string>
+    <!-- WEBSOCKET -->
+    <string name="weight">Вага</string>
+    <string name="what_is_meshtastic">Що таке Meshtastic?</string>
+    <!-- WIDGET -->
+    <string name="widget_packets_bad">Поганий</string>
+    <string name="widget_relays_canceled">Скасовано ретрансляцій</string>
+    <string name="widget_telemetry_title">Телеметрія</string>
+    <!-- WIFI -->
+    <string name="wifi_devices">Налаштування Wi-Fi для mPWRD-OS</string>
+    <string name="wifi_provision_hidden_network">Прихована мережа</string>
+    <string name="wifi_provision_mpwrd_disclaimer">Дізнайтесь більше про проєкт mPWRD-OS \nhttps://github.com/mPWRD-OS</string>
+    <string name="wifi_provision_no_devices">Пристрої не знайдено</string>
+    <string name="wifi_provision_no_networks">Не знайдено жодної мережі</string>
+    <string name="wifi_provision_scanning_ble">Пошук пристрою…</string>
+    <string name="wifi_provision_scanning_wifi">Сканування…</string>
+    <string name="wifi_provision_ssid_placeholder">Введіть або оберіть мережу</string>
+    <string name="wifi_provision_success_done">Готово</string>
+    <string name="wifi_provision_success_ip_address">Адреса IP</string>
+    <string name="wifi_provision_success_ssh_command">ssh %1$s@%2$s</string>
+    <string name="wifi_provision_success_username">Користувач</string>
+    <string name="wifi_provisioning">Налаштування Wi-Fi для mPWRD-OS</string>
+    <!-- WIND -->
+    <string name="wind">Вітер</string>
+    <string name="wind_direction">Напрямок вітру</string>
+    <string name="wind_gust">Порив вітру</string>
+    <string name="wind_lull">Затишшя вітру</string>
+    <string name="wind_speed">Швидкість вітру</string>
+    <!-- WRITE -->
+    <!-- XR -->
+    <string name="xr_link_clear">Очистити</string>
+    <string name="xr_terrain_layer_elevation">Висота</string>
+    <string name="you">Ви</string>
+    <string name="zoom_in">Приблизити</string>
+    <string name="zoom_out">Віддалити</string>
+    <string name="translation_notice_body">Цю мовну версію значною мірою перекладено машиною, і вона може містити помилки. Деякі тексти можуть бути ще англійською. Якщо переклад викликає труднощі, перемкніться на англійську або польську — вони перевірені. Якщо помітите помилку, повідомте про неї: напишіть, яке речення хибне і як воно має звучати, і ми виправимо.</string>
+    <string name="translation_notice_report">Повідомити про помилку</string>
+    <string name="translation_notice_title">Машинний переклад</string>
+    <string name="action_delete_message">Видалити повідомлення</string>
+    <string name="analytics_platforms">Аналітичні платформи:</string>
+    <string name="map_cache_tiles">%1$d плиток</string>
+    <string name="map_download_errors">Завантаження завершено з %1$d помилками</string>
+    <string name="wifi_provision_signal_strength">%1$d%</string>
+</resources>

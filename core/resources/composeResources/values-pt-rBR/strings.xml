@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2025 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <!-- A11Y -->
+    <string name="a11y_humidity">Umidade</string>
+    <string name="a11y_label_value">%1$s: %2$s</string>
+    <string name="a11y_message_from">Mensagem de %1$s %2$s</string>
+    <string name="a11y_node_distance_away">%1$s de distância</string>
+    <string name="a11y_node_favorite">favorito</string>
+    <string name="a11y_node_last_heard">Visto pela última vez há %1$s</string>
+    <string name="a11y_node_offline">desconectado</string>
+    <string name="a11y_node_online">conectado</string>
+    <string name="a11y_node_role">função %1$s</string>
+    <string name="a11y_node_signal">sinal %1$s</string>
+    <string name="a11y_nodes_at_hop">Saltar %1$d a %2$d nós</string>
+    <string name="a11y_temperature">Temperatura</string>
+    <string name="about">Sobre</string>
+    <string name="accept">Aceitar</string>
+    <string name="acknowledgements">Agradecimentos</string>
+    <!-- ACTION -->
+    <string name="action_copy_message">Copiar mensagem</string>
+    <string name="action_delete_message">Excluir mensagem</string>
+    <string name="action_react_with_emoji">Reagir com emoji</string>
+    <string name="action_select_device">Selecionar dispositivo</string>
+    <string name="action_select_message">Selecionar mensagem</string>
+    <string name="action_select_network">Selecionar rede</string>
+    <string name="action_send_reply">Responder</string>
+    <string name="action_show_message_status">Mostrar status da mensagem</string>
+    <string name="action_toggle_translation">Alternar entre texto original e traduzido</string>
+    <string name="action_translate_message">Traduzir mensagem</string>
+    <string name="actions">Ações</string>
+    <!-- ADD -->
+    <string name="add">Adicionar</string>
+    <string name="add_a_note">Adicionar uma nota privada…</string>
+    <string name="add_favorite">Adicionar a Favoritos</string>
+    <string name="add_layer">Adicionar Camada</string>
+    <string name="add_network_device">Adicionar</string>
+    <string name="add_network_device_manually">Adicionar dispositivo manualmente…</string>
+    <string name="address">Endereço</string>
+    <string name="admin_keys">Chaves do Administrador</string>
+    <string name="administration">Administração</string>
+    <string name="advanced">Avançado</string>
+    <string name="advanced_title">Avançado</string>
+    <!-- AIR -->
+    <string name="air_quality_icon">Ícone da qualidade do ar</string>
+    <string name="air_util_definition">Percentagem do tempo de ar utilizado na última hora para transmissões.</string>
+    <string name="alert_bell_text">Caractere de Alerta!</string>
+    <string name="all_time">Todos</string>
+    <string name="allow_input_source">Permitir fonte de entrada</string>
+    <string name="allow_undefined_pin_access">Permitir acesso indefinido ao pino</string>
+    <string name="alt">Alt</string>
+    <string name="altitude">Altitude</string>
+    <string name="ambient_lighting">Luz Ambiente</string>
+    <string name="ambient_lighting_config">Configuração de Iluminação Ambiente</string>
+    <string name="analytics_okay">Permitir métricas e relatórios de erros.</string>
+    <string name="analytics_platforms">Plataforma de Métricas:</string>
+    <string name="any">Qualquer um</string>
+    <!-- APP -->
+    <string name="app_functions_get_channel_info">Obter dados do canal</string>
+    <string name="app_functions_get_device_status">Obter status do dispositivo</string>
+    <string name="app_functions_get_mesh_metrics">Obter métricas da malha</string>
+    <string name="app_functions_get_mesh_status">Obter status da malha</string>
+    <string name="app_functions_get_node_details">Obter detalhes do nó</string>
+    <string name="app_notifications">Notificações do Aplicativo</string>
+    <string name="app_too_old">Atualização do aplicativo necessária</string>
+    <string name="apply">Aplicar</string>
+    <!-- AQI -->
+    <string name="aqi_good">Bom</string>
+    <string name="are_you_sure">Você tem certeza?</string>
+    <string name="are_you_sure_change_default">Tem certeza que quer mudar para o canal padrão?</string>
+    <string name="audio">Áudio</string>
+    <string name="audio_config">Configuração de Áudio</string>
+    <string name="available_pins">Pinos disponíveis</string>
+    <string name="back">Voltar</string>
+    <string name="bad">Ruim</string>
+    <string name="battery">Bateria</string>
+    <!-- BLUETOOTH -->
+    <string name="bluetooth">Bluetooth</string>
+    <string name="bluetooth_config">Configuração do Bluetooth</string>
+    <string name="bluetooth_permission">Bluetooth</string>
+    <string name="bottom_nav_settings">Configurações</string>
+    <string name="calculating">Calculando…</string>
+    <string name="camera_permission">Permissão da câmera</string>
+    <string name="cancel">Cancelar</string>
+    <string name="cancel_reply">Cancelar resposta</string>
+    <string name="canned_message">Mensagem Pronta</string>
+    <string name="canned_message_config">Configuração de Mensagens Prontas</string>
+    <string name="canned_message_enabled">Mensagem pronta ativada</string>
+    <string name="cant_change_no_radio">Não foi possível mudar de canal, rádio não conectado. Tente novamente.</string>
+    <string name="cant_shutdown">Desligamento não suportado neste dispositivo</string>
+    <!-- CARDINAL -->
+    <string name="ch_util_definition">Utilização para o canal atual, incluindo TX bem formado, RX e RX mal formado (conhecido como ruído).</string>
+    <!-- CHANNEL -->
+    <string name="channel_1">Canal 1</string>
+    <string name="channel_2">Canal 2</string>
+    <string name="channel_3">Canal 3</string>
+    <string name="channel_invalid">Este link de canal é inválido e não pode ser usado</string>
+    <string name="channel_name">Nome do canal</string>
+    <string name="channels">Canais</string>
+    <!-- CHIRPY -->
+    <string name="choose_theme">Escolher tema</string>
+    <!-- CLEAN -->
+    <string name="clean_node_database_confirmation">Isto irá remover %1$d nós de seu banco de dados. Esta ação não pode ser desfeita.</string>
+    <string name="clean_node_database_description">Cuidado: Isso irá remover nós dos bancos de dados do aplicativo e do dispositivo.\nSeleções são somadas.</string>
+    <string name="clean_node_database_title">Limpar Banco de Dados de Nó</string>
+    <string name="clean_nodes_older_than">Limpar nós vistos há mais de %1$d dias</string>
+    <string name="clean_now">Limpar Agora</string>
+    <string name="clean_unknown_nodes">Limpar somente nós desconhecidos</string>
+    <!-- CLEAR -->
+    <string name="clear">Limpar</string>
+    <string name="clear_selection">Limpar seleção</string>
+    <string name="client_notification">Notificação de cliente</string>
+    <string name="close">Fechar</string>
+    <string name="close_selection">Fechar seleção</string>
+    <!-- CO2 -->
+    <string name="co2_level_good">Bom</string>
+    <string name="communicate_off_the_grid">Comunique-se off-grid com seus amigos e comunidades sem serviço de celular.</string>
+    <!-- COMPASS -->
+    <string name="compass_north_top">Norte da bússola no topo</string>
+    <string name="compromised_keys">Chaves comprometidas foram detectadas, selecione OK para regenerar.</string>
+    <!-- CONFIG -->
+    <string name="config_device_ledHeartbeatEnabled_summary">Controla o LED piscando no dispositivo. Para a maioria dos dispositivos, isto controlará um dos até 4 LEDs, os LEDs do carregador e GPS não são controláveis.</string>
+    <string name="configure_critical_alerts">Configurar Alertas Críticos</string>
+    <string name="configure_location_permissions">Configurar Permissões de Localização</string>
+    <string name="configure_notification_permissions">Configurar permissões de notificação</string>
+    <string name="connected">Conectado</string>
+    <string name="connected_device">Dispositivo Conectado</string>
+    <string name="connected_sleeping">Conectado ao rádio, mas ele está em suspensão (sleep)</string>
+    <!-- CONNECTION -->
+    <string name="connections">Conexão</string>
+    <string name="conversations">Conversas</string>
+    <string name="copy">Copiar</string>
+    <string name="create_your_own_networks">Crie Suas Próprias Redes</string>
+    <string name="critical_alert">Alerta Crítico!</string>
+    <string name="critical_alerts">Alertas críticos</string>
+    <string name="critical_alerts_dnd_request_text">Para garantir que você receba alertas críticos, como mensagens de
+        SOS, mesmo quando o seu dispositivo estiver no modo "Não Perturbe", você precisa conceder
+        permissão especial. Por favor, habilite isso nas configurações de notificação.
+    </string>
+    <string name="current">Atual</string>
+    <string name="date">Data</string>
+    <!-- DEBUG -->
+    <string name="debug_active_filters">Filtros ativos</string>
+    <string name="debug_clear">Limpar Logs</string>
+    <string name="debug_clear_logs_confirm">Isto removerá todos os pacotes de log e entradas de banco de dados do seu dispositivo - É uma redefinição completa e permanente.</string>
+    <string name="debug_decoded_payload">Pacote Decodificado:</string>
+    <string name="debug_default_search">Pesquisar nos logs…</string>
+    <string name="debug_filter_add">Adicionar filtro</string>
+    <string name="debug_filter_clear">Limpar todos os filtros</string>
+    <string name="debug_filters">Filtros</string>
+    <string name="debug_logs_export">Exportar Logs</string>
+    <string name="debug_panel">Painel de depuração</string>
+    <string name="debug_search_clear">Limpar busca</string>
+    <string name="debug_search_next">Próxima correspondência</string>
+    <string name="debug_search_prev">Correspondência anterior</string>
+    <!-- DEEP -->
+    <string name="default_">Padrão</string>
+    <!-- DELETE -->
+    <string name="delete">Excluir</string>
+    <string name="delete_for_everyone">Apagar para todos</string>
+    <string name="delete_for_me">Apagar para mim</string>
+    <plurals name="delete_messages">
+        <item quantity="one">Excluir %1$s mensagem?</item>
+        <item quantity="other">Excluir %1$s mensagens?</item>
+    </plurals>
+    <string name="delete_messages_title">Excluir Mensagens?</string>
+    <string name="delete_selection">Excluir selecionados</string>
+    <string name="delivery_confirmed">Entrega confirmada</string>
+    <string name="desc_node_filter_clear">limpar filtro de dispositivos</string>
+    <string name="description">Descrição</string>
+    <!-- DESKTOP -->
+    <string name="desktop_notification_title">MT_SW_APP</string>
+    <string name="details">Detalhes</string>
+    <string name="detection_sensor">Sensor de Detecção</string>
+    <string name="detection_sensor_config">Configuração do Sensor de Detecção</string>
+    <!-- DEVICE -->
+    <string name="device">Dispositivo</string>
+    <string name="device_metrics_label_value">%1$s: %2$s</string>
+    <string name="device_sleeping">Dispositivo em suspensão (sleep)</string>
+    <string name="dew_point">Ponto de orvalho</string>
+    <string name="direct_message">Mensagem direta</string>
+    <string name="disconnect">Desconectar</string>
+    <string name="disconnected">Desconectado</string>
+    <string name="discovered_network_devices">Dispositivos de Rede Descobertos</string>
+    <!-- DISCOVERY -->
+    <string name="discovery_stat_date">Data</string>
+    <string name="discovery_stat_direct">Direto</string>
+    <string name="discovery_stat_messages">Mensagens</string>
+    <string name="disk_free_indexed">Disco Livre %1$d</string>
+    <string name="display">Tela</string>
+    <!-- DISTANCE -->
+    <string name="distance">Distância</string>
+    <string name="distance_filters">Filtros de Distância</string>
+    <string name="distance_filters_description">Filtre a lista de nós e o mapa da malha baseado na proximidade do seu telefone.</string>
+    <string name="distance_measurements">Medição de Distâncias</string>
+    <string name="distance_measurements_description">Mostrar a distância entre o seu celular e outros nós mt com posição.</string>
+    <!-- DOC -->
+    <string name="doc_clear_search">Limpar busca</string>
+    <string name="doc_title_connections">Conexões</string>
+    <string name="doc_title_debug_logs">API de logs de depuração ativada</string>
+    <string name="doc_title_mqtt">MQTT</string>
+    <string name="doc_title_nodes">Nós</string>
+    <string name="done">Concluído</string>
+    <string name="download">Baixar</string>
+    <!-- DURATION -->
+    <string name="dynamic">Dinâmico</string>
+    <string name="easily_set_up_private_mesh_networks">Configure facilmente redes de malha privada para uma comunicação segura e confiável em áreas remotas.</string>
+    <string name="edit">Editar</string>
+    <string name="eight_hours">8 Horas</string>
+    <!-- EMOJI -->
+    <string name="encryption_error">Chave pública não confere</string>
+    <string name="encryption_pkc">Criptografia de Chave Pública</string>
+    <string name="environment">Ambiente</string>
+    <string name="error">Erro</string>
+    <string name="error_duty_cycle">Limite de capacidade atingido. Não é possível enviar mensagens no momento. Por favor, tente novamente mais tarde.</string>
+    <string name="exchange_position">Trocar posições</string>
+    <string name="expires">Expira em</string>
+    <!-- EXPORT -->
+    <string name="export_configuration">Exportar configurações</string>
+    <string name="external_notification">Notificação Externa</string>
+    <string name="external_notification_config">Configuração de Notificações Externas</string>
+    <string name="factory_reset">Redefinição de fábrica</string>
+    <string name="fair">Média</string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
+    <string name="favorite">Favorito</string>
+    <string name="favorite_add">Adicionar '%1$s' como um nó favorito?</string>
+    <string name="favorite_remove">Remover '%1$s' como um nó favorito?</string>
+    <!-- FILTER -->
+    <string name="filter_icon">Filtro</string>
+    <!-- FIRMWARE -->
+    <string name="firmware">Firmware</string>
+    <string name="firmware_edition">Edição do Firmware</string>
+    <string name="firmware_gate_title">Atualização do firmware necessária</string>
+    <string name="firmware_old">O firmware do dispositivo é antigo demais para se comunicar com este aplicativo. Para mais informações, consulte <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">nosso guia de instalação do firmware</a>.</string>
+    <string name="firmware_too_old">Atualização do firmware necessária.</string>
+    <string name="firmware_update_details">Detalhes</string>
+    <string name="firmware_update_done">Concluído</string>
+    <string name="firmware_update_failed">Atualização falhou</string>
+    <string name="firmware_usb_step_done">Concluído</string>
+    <string name="firmware_version">Versão do firmware: %1$s</string>
+    <!-- FORMAT -->
+    <string name="freq">Freq</string>
+    <!-- GAS -->
+    <string name="gas_resistance">Resistência ao gás</string>
+    <!-- GEOFENCE -->
+    <string name="get_started">Vamos começar</string>
+    <string name="good">Bom</string>
+    <string name="gpio_pin">Pino GPIO</string>
+    <string name="hardware">Hardware</string>
+    <string name="hardware_model">Modelo de hardware</string>
+    <string name="heading">Direção</string>
+    <string name="hide_layer">Ocultar Camada</string>
+    <string name="hide_password">Ocultar senha</string>
+    <string name="hops_away">Qtd de saltos</string>
+    <string name="host">Host</string>
+    <string name="host_metrics_log">Métricas do Host</string>
+    <string name="i_agree">Eu concordo.</string>
+    <string name="i_agree_to_share_my_location">Eu li e entendo o acima. Eu concordo voluntariamente com a transmissão não criptografada dos dados do meu nó via MQTT.</string>
+    <string name="i_know_what_i_m_doing">Eu sei o que estou fazendo.</string>
+    <!-- IAQ -->
+    <string name="iaq">IAQ</string>
+    <string name="iaq_definition">(Qualidade do ar interior) valor relativo da escala IAQ medido pelo Bosch BME680. Intervalo de Valor de 0–500.</string>
+    <string name="iaq_level_good">Bom</string>
+    <string name="ignore">Ignorar</string>
+    <string name="ignore_add">Adicionar '%1$s' na lista de ignorados?</string>
+    <string name="ignore_incoming">Ignorar entrada</string>
+    <string name="ignore_remove">Remover '%1$s' da lista de ignorados?</string>
+    <!-- IMPORT -->
+    <string name="import_configuration">Importar configurações</string>
+    <string name="import_known_shared_contact_text">Aviso: Esse contato é conhecido, importar irá escrever por cima da informação anterior.</string>
+    <string name="import_label">Importar</string>
+    <string name="import_shared_contact">Importar contato compartilhado?</string>
+    <string name="incoming_messages">Mensagens Recebidas</string>
+    <string name="indoor_air_quality_iaq">Qualidade do ar (IAQ)</string>
+    <string name="info">Informação</string>
+    <string name="installed_firmware_version">Instalado Atualmente</string>
+    <string name="interval_unset">Não definido</string>
+    <string name="intro_show">Mostrar Introdução</string>
+    <string name="intro_welcome">Bem-vindo à</string>
+    <string name="ip">IP</string>
+    <string name="ip_address">Endereço IP:</string>
+    <string name="ip_port">Porta:</string>
+    <!-- KEY -->
+    <!-- LABEL -->
+    <string name="last_position_update">Atualização da última posição</string>
+    <string name="latest_alpha_firmware">Último alfa</string>
+    <string name="latest_stable_firmware">Último estável</string>
+    <string name="latitude">Latitude</string>
+    <!-- LAYER -->
+    <string name="legacy_admin_channel">Canal de administração antigo</string>
+    <!-- LICENSED -->
+    <string name="licensed_amateur_radio_text">Ativar esta opção desativa a criptografia e não é compatível com a rede mesh MT_SW padrão.</string>
+    <!-- LIVE -->
+    <string name="live_update_direct">Direto</string>
+    <string name="live_update_distance">%1$s de distância</string>
+    <!-- LOAD -->
+    <string name="load">Carregar</string>
+    <string name="load_indexed">Carga %1$d</string>
+    <!-- LOCAL -->
+    <!-- LOCATION -->
+    <string name="location_disabled">Localização desativada, não será possível informar sua posição.</string>
+    <!-- LOCKDOWN -->
+    <string name="locked">Bloqueado</string>
+    <!-- LOG -->
+    <string name="logs">Logs</string>
+    <string name="longitude">Longitude</string>
+    <!-- LORA -->
+    <string name="lora">LoRa</string>
+    <string name="lora_config">LoRa</string>
+    <string name="lora_field_modem_preset">Predefinição do Modem</string>
+    <string name="lora_value_none">Nenhum</string>
+    <string name="low_battery">Bateria Fraca</string>
+    <string name="low_battery_title">Bateria fraca: %1$s</string>
+    <string name="lux">Lux</string>
+    <string name="manage_custom_tile_sources">Gerenciar Fontes de Bloco Personalizados</string>
+    <string name="manage_map_layers">Gerenciar Camadas do Mapa</string>
+    <string name="manual_position_request">Pedidos de posição obrigatoriamente manual</string>
+    <!-- MAP -->
+    <string name="map">Mapa Mesh</string>
+    <string name="map_cache_manager">Gerenciador de cache</string>
+    <string name="map_cache_size">Tamanho atual do cache</string>
+    <string name="map_cache_tiles">%1$d blocos</string>
+    <string name="map_clear_tiles">Limpar blocos baixados</string>
+    <string name="map_download_complete">Download concluído!</string>
+    <string name="map_download_errors">Download concluído com %1$d erros</string>
+    <string name="map_download_region">Baixar região</string>
+    <string name="map_filter">Filtro de Mapa\n</string>
+    <string name="map_filter_all_roles">Todos</string>
+    <string name="map_filter_display_title">Tela</string>
+    <string name="map_filter_nodes_title">Nós</string>
+    <string name="map_offline_manager">Gerenciador offline</string>
+    <string name="map_purge_fail">Falha na remoção do cache SQL, consulte logcat para obter detalhes</string>
+    <string name="map_purge_success">Cache SQL removido para %1$s</string>
+    <string name="map_reporting_consent_header">Consentir para compartilhar dados de nó não criptografados via MQTT</string>
+    <string name="map_reporting_consent_text">Ao ativar este recurso, você reconhece e concorda expressamente com a transmissão da localização geográfica em tempo real do seu dispositivo pelo protocolo MQTT sem criptografia. Esses dados de localização podem ser usados para propósitos como relatório de mapa ao vivo, rastreamento do dispositivo e funções de telemetria relacionadas.</string>
+    <string name="map_select_download_region">Selecione a região para download</string>
+    <string name="map_start_download">Iniciar download</string>
+    <string name="map_subDescription">direção: %1$d° distância: %2$s</string>
+    <string name="map_tile_download_estimate">Estimativa de download do bloco:</string>
+    <string name="map_tile_source">Fonte dos blocos</string>
+    <string name="map_type_hybrid">Híbrido</string>
+    <string name="map_type_normal">Normal</string>
+    <string name="map_type_satellite">Satélite</string>
+    <string name="map_type_terrain">Terreno</string>
+    <string name="match_all">Corresponda a Todos | Qualquer</string>
+    <string name="match_any">Corresponda a Qualquer | Todos</string>
+    <string name="max">Máx.</string>
+    <!-- MESH -->
+    <string name="mesh_beacon_offer_dismiss">Ignorar</string>
+    <string name="mesh_beacon_preset_none">Nenhum</string>
+    <string name="mesh_beacon_region_label">Região</string>
+    <string name="mesh_beacon_target_channel_index">Canal</string>
+    <string name="mesh_beacon_target_default">Padrão</string>
+    <string name="mesh_beacon_target_frequency_slot">Intervalo de frequência</string>
+    <string name="mesh_map_location">Mapa de Localização da Malha</string>
+    <string name="mesh_map_location_description">Permite o ponto de localização azul para o seu telefone no mapa da malha.</string>
+    <!-- MESHTASTIC -->
+    <string name="meshtastic">MT_SW_APP</string>
+    <string name="meshtastic_alerts_notifications">Notificações de Alerta</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
+    <string name="meshtastic_broadcast_notifications">Notificações de mensagem transmitida</string>
+    <string name="meshtastic_low_battery_notifications">Notificações de bateria fraca</string>
+    <string name="meshtastic_low_battery_temporary_remote_notifications">Notificações de bateria fraca (nós favoritos)</string>
+    <string name="meshtastic_messages_notifications">Notificações de mensagem direta</string>
+    <string name="meshtastic_new_nodes_notifications">Novas notificações de nó</string>
+    <string name="meshtastic_service_notifications">Notificações de serviço</string>
+    <!-- MESSAGE -->
+    <string name="message">Mensagem</string>
+    <string name="message_delivery_status">Status de entrega de mensagem</string>
+    <string name="message_device_managed">Este rádio é gerenciado e só pode ser alterado por um administrador remoto.</string>
+    <string name="message_input_label">Mensagem</string>
+    <string name="message_status_queued">Programado para envio</string>
+    <string name="message_status_unknown">Desconhecido</string>
+    <string name="messages">Mensagens</string>
+    <!-- MIRROR -->
+    <string name="mirror_back">Voltar</string>
+    <string name="mirror_key_ok">Ok</string>
+    <string name="module_settings">Configuração de módulos</string>
+    <string name="modules_unlocked">Módulos desbloqueados</string>
+    <!-- MQTT -->
+    <string name="mqtt">MQTT</string>
+    <string name="mqtt_config">Configurações MQTT</string>
+    <string name="mqtt_status_connected">Conectado</string>
+    <string name="mqtt_status_disconnected">Desconectado</string>
+    <string name="mqtt_topic_finder_level_region">Região</string>
+    <string name="must_set_region">Você deve informar uma região!</string>
+    <string name="must_update">Você precisa atualizar este aplicativo na loja de aplicativos (ou no GitHub). Ele é antigo demais para se comunicar com este firmware do dispositivo.  Leia nossa &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;documentação&lt;/a&gt; sobre este assunto.</string>
+    <!-- MUTE -->
+    <string name="mute_1_week">1 semana</string>
+    <string name="mute_8_hours">8 horas</string>
+    <string name="mute_always">Sempre</string>
+    <string name="mute_notifications">Desativar notificações</string>
+    <string name="name">Nome</string>
+    <string name="name_cannot_be_empty">Nome não pode estar vazio.</string>
+    <string name="navigate_back">Voltar</string>
+    <string name="navigate_into_label">Navegar Em</string>
+    <!-- NEIGHBOR -->
+    <string name="neighbor_info">Informações do Vizinho</string>
+    <string name="neighbor_info_config">Configuração de Inform. do Vizinho</string>
+    <string name="network">Rede</string>
+    <string name="new_node_seen">Novo Nó Visto: %1$s</string>
+    <string name="new_nodes">Novos Nós</string>
+    <string name="next">Avançar</string>
+    <!-- NO -->
+    <!-- NODE -->
+    <string name="node_filter_ignored">Você está vendo nós ignorados,\nPressione para retornar à lista de nós.</string>
+    <string name="node_filter_include_unknown">Incluir desconhecido</string>
+    <string name="node_filter_only_direct">Mostrar apenas nós diretos</string>
+    <string name="node_filter_only_online">Ocultar nós offline</string>
+    <string name="node_filter_placeholder">Filtro</string>
+    <string name="node_id">ID do Nó</string>
+    <string name="node_layout_channel">Canal</string>
+    <string name="node_layout_hops_away">Qtd de saltos</string>
+    <string name="node_layout_power">Energia</string>
+    <string name="node_number">Número do Nó</string>
+    <string name="node_sort_alpha">A-Z</string>
+    <string name="node_sort_button">Opções de ordenação do nó</string>
+    <string name="node_sort_channel">Canal</string>
+    <string name="node_sort_distance">Distância</string>
+    <string name="node_sort_hops_away">Qtd de saltos</string>
+    <string name="node_sort_last_heard">Visto pela última vez</string>
+    <string name="node_sort_via_favorite">via Favorito</string>
+    <string name="node_sort_via_mqtt">via MQTT</string>
+    <string name="nodedb_reset">Redefinir NodeDB</string>
+    <!-- NODES -->
+    <string name="nodes">Nós</string>
+    <string name="nodes_at_this_location">Nós neste local</string>
+    <string name="nodes_queued_for_deletion">%1$d nós na fila para exclusão:</string>
+    <string name="nodes_unheard_remove">Excluir</string>
+    <string name="none">Nenhum (desabilitado)</string>
+    <string name="none_quality">Nenhum</string>
+    <string name="not_connected">Não conectado</string>
+    <!-- NOTIFICATION -->
+    <string name="notification_permissions_description">O MT_SW_APP usa notificações para mantê-lo informado sobre novas mensagens e outros eventos importantes. Você pode alterar as permissões de notificação a qualquer momento nas configurações.</string>
+    <!-- NOTIFICATIONS -->
+    <string name="notifications_for_channel_and_direct_messages">Notificações para canais e mensagens diretas.</string>
+    <string name="notifications_for_low_battery_alerts">Notificações para alertas de bateria fraca para o dispositivo conectado.</string>
+    <string name="notifications_for_newly_discovered_nodes">Notificações para nós recém-descobertos.</string>
+    <string name="notifications_on_alert_bell_receipt">Notificações no recibo de alerta/sino</string>
+    <string name="notifications_on_message_receipt">Notificações no recibo de mensagem</string>
+    <!-- OFFLINE -->
+    <string name="okay">Ok</string>
+    <!-- ONE -->
+    <string name="one_day">24 Horas</string>
+    <string name="one_week">1S</string>
+    <string name="only_favorites">Somente Favoritos</string>
+    <!-- OPEN -->
+    <string name="open_settings">Abrir configurações</string>
+    <string name="overflow_menu">Menu Overflow</string>
+    <!-- PACKET -->
+    <string name="password">Senha</string>
+    <!-- PAX -->
+    <string name="pax">PAX</string>
+    <string name="paxcounter">Medidor de Fluxo de Pessoas</string>
+    <string name="paxcounter_config">Configuração do Contador de Pessoas</string>
+    <!-- PERMISSION -->
+    <string name="permission_missing_31">O MT_SW_APP precisa da permissão "Dispositivos próximos" para encontrar e conectar dispositivos por Bluetooth. Você pode desativá-la quando não estiver em uso.</string>
+    <!-- PERMISSIONS -->
+    <string name="phone_location">Localização do Telefone</string>
+    <string name="phone_location_description">O MT_SW_APP usa a localização do seu celular para habilitar vários recursos. Você pode atualizar as permissões de localização a qualquer momento nas configurações.</string>
+    <!-- PM -->
+    <!-- POSITION -->
+    <string name="position">Posição</string>
+    <string name="position_config_set_fixed_from_phone">Definir a partir da localização atual do telefone</string>
+    <string name="position_enabled">Posição ativada</string>
+    <string name="position_log">Posição</string>
+    <string name="power">Energia</string>
+    <string name="power_config">Configuração de Energia</string>
+    <string name="precise_location">Localização precisa</string>
+    <string name="preferences_language">Idioma</string>
+    <string name="preferences_system_default">Padrão do sistema</string>
+    <string name="press_and_drag">Pressione e arraste para reordenar</string>
+    <string name="pressure">Pressão</string>
+    <!-- PREVIEW -->
+    <string name="primary">Primário</string>
+    <string name="primary_channel_feature">Transmissão periódica da posição e telemetria</string>
+    <string name="provide_location_to_mesh">Fornecer localização para mesh</string>
+    <string name="provider_name_exists">O nome do provedor existe.</string>
+    <string name="psk">PSK</string>
+    <string name="public_key">Chave Publica</string>
+    <string name="public_key_changed">Chave Pública Mudou</string>
+    <string name="qr_code">Código QR</string>
+    <!-- QUICK -->
+    <string name="quick_chat">Opções de chat rápido</string>
+    <string name="quick_chat_append">Anexar à mensagem</string>
+    <string name="quick_chat_edit">Editar chat rápido</string>
+    <string name="quick_chat_hide">Ocultar menu de chat rápido</string>
+    <string name="quick_chat_instant">Enviar imediatamente</string>
+    <string name="quick_chat_new">Novo chat rápido</string>
+    <string name="quick_chat_show">Mostrar menu de chat rápido</string>
+    <string name="radiation">Radiação</string>
+    <!-- RADIO -->
+    <string name="radio_configuration">Configurações do dispositivo</string>
+    <string name="radio_setup_name_headline">Nome amigável</string>
+    <string name="range_test">Teste de Alcance</string>
+    <string name="range_test_config">Configuração de Teste de Distância</string>
+    <string name="react">Reagir</string>
+    <string name="reboot">Reiniciar</string>
+    <string name="recent_network_devices">Dispositivos de Rede Recentes</string>
+    <string name="regenerate_keys_confirmation">Tem certeza de que deseja regenerar sua Chave Privada?\n\nnós que podem ter trocado chaves anteriormente com este nó precisará remover aquele nó e re-trocar chaves a fim de retomar uma comunicação segura.</string>
+    <string name="regenerate_private_key">Regenerar a chave privada</string>
+    <!-- REMOTE -->
+    <string name="remote">Remoto</string>
+    <string name="remote_admin">Administração Remota</string>
+    <string name="remote_contacts_ignore">Ignorar</string>
+    <string name="remote_contacts_remove">Excluir</string>
+    <string name="remote_hardware">Equipamento Remoto</string>
+    <string name="remote_hardware_config">Configuração de Hardware Remoto</string>
+    <string name="remote_hardware_enabled">Hardware Remoto ativado</string>
+    <string name="remote_shell_key_alt">Alt</string>
+    <string name="remote_shell_modifier_locked">Bloqueado</string>
+    <string name="remote_shell_send">Enviar</string>
+    <string name="remote_shell_status_not_connected">Não conectado</string>
+    <!-- REMOVE -->
+    <string name="remove">Excluir</string>
+    <string name="remove_layer">Remover Camada</string>
+    <string name="remove_node_text">Este dispositivo será excluído de sua lista até que seu dispositivo receba dados dele novamente.</string>
+    <string name="replace">Substituir</string>
+    <string name="reply">Responder</string>
+    <string name="replying_to">Respondendo a %1$s</string>
+    <string name="report">Informar</string>
+    <!-- REQUEST -->
+    <string name="request_host_metrics">Métricas do Host</string>
+    <string name="resend">Reenviar</string>
+    <string name="reset">Redefinir</string>
+    <string name="reset_to_defaults">Redefinir para configurações originais</string>
+    <!-- RINGTONE -->
+    <string name="ringtone">Toque</string>
+    <!-- ROLE -->
+    <!-- ROUTING -->
+    <string name="routing_error_got_nak">Recebi uma negativa de reconhecimento</string>
+    <string name="routing_error_no_route">Sem rota</string>
+    <string name="routing_error_timeout">Tempo esgotado</string>
+    <string name="rssi">RSSI</string>
+    <string name="rssi_definition">Indicador de Força de Sinal Recebido, uma medida usada para determinar o nível de potência que está sendo recebida pela antena. Um valor maior de RSSI geralmente indica uma conexão mais forte e mais estável.</string>
+    <string name="sats">Sats</string>
+    <string name="save">Salvar</string>
+    <string name="save_changes">Salvar</string>
+    <!-- SCAN -->
+    <string name="scan">Escanear</string>
+    <string name="scroll_to_bottom">Rolar para o final</string>
+    <string name="secondary">Secundário</string>
+    <string name="secondary_no_telemetry">Sem transmissão periódica da telemetria</string>
+    <!-- SECURITY -->
+    <string name="security">Segurança</string>
+    <string name="security_icon_badge_warning_description">Emblema de aviso</string>
+    <string name="security_icon_description">Status de segurança</string>
+    <string name="security_icon_help_dismiss">Ignorar</string>
+    <string name="security_icon_help_green_lock">Um cadeado dourado significa que o canal está criptografado com segurança, com uma chave AES de 128 ou 256 bits.</string>
+    <string name="security_icon_help_red_open_lock">Um cadeado roxo aberto significa que o canal não está criptografado com segurança, é usado para dados de localização precisos e não usa nenhuma chave ou usa uma chave conhecida de 1 byte.</string>
+    <string name="security_icon_help_show_all">Mostrar Todos os Significados</string>
+    <string name="security_icon_help_show_less">Exibir Status Atual</string>
+    <string name="security_icon_help_title">Segurança do Canal</string>
+    <string name="security_icon_help_title_all">Significados da Segurança do Canal</string>
+    <string name="security_icon_help_warning_precise_mqtt">Um cadeado roxo aberto com aviso significa que o canal não está criptografado com segurança, é usado para dados de localização precisos que são enviados à internet via MQTT e não usa nenhuma chave ou usa uma chave conhecida de 1 byte.</string>
+    <string name="security_icon_help_yellow_open_lock">Um cadeado vermelho aberto significa que o canal não está criptografado com segurança, não é usado para dados de localização precisos e não usa nenhuma chave ou usa uma chave conhecida de 1 byte.</string>
+    <string name="security_icon_insecure_no_precise">Canal Inseguro, Impreciso</string>
+    <string name="security_icon_insecure_precise_only">Canal Inseguro, Localização Precisa</string>
+    <string name="security_icon_secure">Seguro</string>
+    <string name="security_icon_warning_precise_mqtt">Atenção: Inseguro, Localização Precisa &amp; MQTT Uplink</string>
+    <string name="select_all">Selecionar tudo</string>
+    <string name="send">Enviar</string>
+    <!-- SERIAL -->
+    <string name="serial">Serial</string>
+    <string name="serial_config">Configuração Serial</string>
+    <string name="set_your_region">Defina sua região</string>
+    <string name="settings">configurações</string>
+    <!-- SHARE -->
+    <string name="share">Compartilhar</string>
+    <string name="share_contact">Compartilhar Contato</string>
+    <string name="share_location">Compartilhar Localização</string>
+    <string name="share_to">Compartilhar com…</string>
+    <string name="share_your_location_in_real_time">Compartilhe sua localização em tempo real e mantenha seu grupo coordenado com recursos integrados de GPS.</string>
+    <!-- SHOW -->
+    <string name="show_layer">Mostrar Camada</string>
+    <string name="show_password">Mostrar senha</string>
+    <string name="show_precision_circle">Mostrar círculos de precisão</string>
+    <string name="show_waypoints">Mostrar Waypoints</string>
+    <string name="shutdown">Desligar</string>
+    <!-- SIGNAL -->
+    <string name="signal">Sinal</string>
+    <string name="signal_quality">Qualidade do sinal</string>
+    <!-- SITE -->
+    <string name="skip">Pular</string>
+    <string name="slot">Slot</string>
+    <string name="snr">SNR</string>
+    <string name="snr_definition">Relação sinal-para-ruído, uma medida utilizada nas comunicações para quantificar o nível de um sinal desejado para o nível de ruído de fundo. No MT_SW e outros sistemas sem fios, uma SNR maior indica um sinal mais claro que pode melhorar a confiabilidade e a qualidade da transmissão de dados.</string>
+    <string name="speed">Velocidade</string>
+    <string name="stay_connected_anywhere">Fique Conectado em Qualquer Lugar</string>
+    <string name="supported">Suportado</string>
+    <string name="supported_by_community">Apoiado pela comunidade</string>
+    <string name="swipe_action_delete">Excluir</string>
+    <string name="swipe_action_mute">Silenciar</string>
+    <string name="swipe_action_unmute">Desmutar</string>
+    <!-- TAK -->
+    <string name="tak_server_section">Servidor</string>
+    <string name="telemetry">Telemetria</string>
+    <string name="telemetry_config">Configuração de Telemetria</string>
+    <string name="theme">Tema</string>
+    <string name="theme_dark">Padrão</string>
+    <string name="theme_light">Padrão</string>
+    <string name="theme_system">Padrão do sistema</string>
+    <string name="time">Hora</string>
+    <string name="timeout">Tempo esgotado</string>
+    <string name="timestamp">Data e hora</string>
+    <string name="toggle_my_position">Habilitar minha posição</string>
+    <!-- TRACEROUTE -->
+    <string name="traceroute">Traçar rota</string>
+    <string name="traceroute_diff">Salto em direção a %1$d Saltos de volta %2$d</string>
+    <string name="traceroute_direct">Direto</string>
+    <plurals name="traceroute_hops">
+        <item quantity="one">1 salto</item>
+        <item quantity="other">%1$d saltos</item>
+    </plurals>
+    <string name="traceroute_log">Traçar rota</string>
+    <string name="track_and_share_locations">Rastreie e Compartilhe Locais</string>
+    <string name="track_point">ponto de rastreamento</string>
+    <!-- TRAFFIC -->
+    <!-- TRANSLATION -->
+    <!-- TRANSPARENT -->
+    <!-- TRANSPORT -->
+    <string name="transport_lora">LoRa</string>
+    <string name="transport_mqtt">MQTT</string>
+    <string name="twenty_four_hours">24H</string>
+    <string name="two_days">48 Horas</string>
+    <string name="two_weeks">2S</string>
+    <string name="type">Tipo</string>
+    <string name="type_a_message">Digite uma mensagem</string>
+    <!-- UNITS -->
+    <string name="units_follow_system">Padrão do sistema</string>
+    <!-- UNKNOWN -->
+    <string name="unknown">Desconhecido</string>
+    <string name="unknown_age">Idade Desconhecida</string>
+    <string name="unknown_channel">Canal Desconhecido</string>
+    <string name="unknown_username">Nome desconhecido</string>
+    <string name="unmessageable">Impossível enviar mensagens</string>
+    <string name="unmonitored_or_infrastructure">Não monitorizado ou infraestrutura</string>
+    <string name="unmute">Desmutar</string>
+    <string name="unrecognized">Desconhecido</string>
+    <string name="uptime">Uptime</string>
+    <!-- URL -->
+    <string name="url">URL</string>
+    <string name="url_cannot_be_empty">A URL não pode estar vazia.</string>
+    <string name="url_must_contain_placeholders">A URL deve conter espaços reservados.</string>
+    <string name="url_template">Modelo de URL</string>
+    <!-- USER -->
+    <string name="user">Usuário</string>
+    <string name="user_config">Configuração do Usuário</string>
+    <string name="user_id">ID do usuário</string>
+    <string name="user_string">String de Usuário</string>
+    <string name="uv_lux">Luz UV</string>
+    <string name="via_mqtt">via MQTT</string>
+    <string name="view_release">Ver Lançamento</string>
+    <string name="voltage">Voltagem</string>
+    <string name="warning">Atenção</string>
+    <string name="waypoint_delete">Excluir ponto de referência?</string>
+    <string name="waypoint_edit">Editar ponto de referência</string>
+    <string name="waypoint_new">Novo ponto de referência</string>
+    <string name="waypoint_received">Ponto de referência recebido: %1$s</string>
+    <!-- WEB -->
+    <!-- WEBSOCKET -->
+    <string name="weight">Peso</string>
+    <!-- WIDGET -->
+    <string name="widget_packets_bad">Ruim</string>
+    <string name="widget_telemetry_title">Telemetria</string>
+    <!-- WIFI -->
+    <string name="wifi_provision_success_done">Concluído</string>
+    <string name="wifi_provision_success_username">Nome de usuário</string>
+    <!-- WIND -->
+    <string name="wind">Vento</string>
+    <!-- WRITE -->
+    <!-- XR -->
+    <string name="xr_link_clear">Limpar</string>
+    <string name="you">Você</string>
+    <string name="translation_notice_body">Esta versão no seu idioma foi traduzida em grande parte por máquina e pode conter erros. Alguns textos ainda podem estar em inglês. Se a tradução atrapalhar, você pode mudar para inglês ou polonês, que são confiáveis. Se notar um erro, avise: diga qual frase está errada e como deveria ser, e vamos corrigir.</string>
+    <string name="translation_notice_report">Relatar um erro</string>
+    <string name="translation_notice_title">Tradução automática</string>
+    <string name="channel_4">Canal 4</string>
+    <string name="channel_5">Canal 5</string>
+    <string name="channel_6">Canal 6</string>
+    <string name="channel_7">Canal 7</string>
+    <string name="channel_8">Canal 8</string>
+    <string name="low_battery_message">O nó %1$s está com bateria fraca (%2$d%)</string>
+    <string name="wifi_provision_success_ip_address">Endereço IP</string>
+</resources>

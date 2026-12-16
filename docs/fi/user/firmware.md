@@ -1,5 +1,6 @@
 ---
 title: Laiteohjelmiston päivitykset
+parent: Käyttöopas
 nav_order: 13
 last_updated: 2026-12-07
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
