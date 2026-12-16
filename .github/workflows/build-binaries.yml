@@ -83,7 +83,7 @@ jobs:
         run: |
           ./kotlin build -m android-foss
           mkdir -p flat
-          cp build/tasks/_android-foss_buildAndroidDebug/gradle-project-debug.apk flat/MT_SW_APP-fdroid-debug.apk
+          cp build/tasks/_android-foss_buildAndroidDebug/gradle-project-debug.apk "flat/MT_SW_APP-fdroid-debug_$(bash scripts/release-name.sh).apk"
 
       # Tylko gdy w repo są sekrety KEYSTORE / KEYSTORE_FILENAME / KEYSTORE_PROPERTIES; bez nich kończy się na APK debug.
       # Release budowany jest bez podpisu i podpisywany po zbudowaniu (scripts/sign-release.sh).
@@ -93,7 +93,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/signing"
           echo "$KEYSTORE" | base64 -di > "$RUNNER_TEMP/signing/$KEYSTORE_FILENAME"
           echo "$KEYSTORE_PROPERTIES" > "$RUNNER_TEMP/signing/keystore.properties"
-          scripts/apk-fdroid-release.sh "$RUNNER_TEMP/signing" flat/MT_SW_APP-fdroid-release.apk
+          scripts/apk-fdroid-release.sh "$RUNNER_TEMP/signing" "flat/MT_SW_APP-fdroid-release_$(bash scripts/release-name.sh).apk"
           rm -rf "$RUNNER_TEMP/signing"
 
       - uses: actions/upload-artifact@v4
@@ -301,7 +301,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ios-ipa
-          path: build/MT_SW_APP-iOS.ipa
+          path: build/MT_SW_APP-iOS_*.ipa
           if-no-files-found: error
           retention-days: 30
 

@@ -8,6 +8,7 @@ xcodegen
 # Zawsze Release (szybka aplikacja; nie ma wersji Debug). Pamięć kompilatora iOS ustawia project.yml (_JAVA_OPTIONS).
 # Always Release (a fast app; there is no Debug version). project.yml sets the iOS compiler memory (_JAVA_OPTIONS).
 CONFIG="Release"
+IPA="$ROOT/build/MT_SW_APP-iOS_$(bash "$ROOT/scripts/release-name.sh").ipa"
 xcodebuild -project module.xcodeproj -scheme MTSWApp -sdk iphoneos -configuration "$CONFIG" \
   -derivedDataPath "$ROOT/build/xcode-device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MTSW_APP_STORE_BUILD="${IPA_APP_STORE:-NO}" build
 APP="$ROOT/build/xcode-device/Build/Products/${CONFIG}-iphoneos/MTSWApp.app"
@@ -23,5 +24,5 @@ if command -v ldid >/dev/null 2>&1; then
 else
   echo "Uwaga: brak ldid (brew install ldid): plik .ipa nie będzie miał uprawnień (większa pamięć, widżet)."
 fi
-(cd "$ROOT/build/ipa" && zip -qry "$ROOT/build/MT_SW_APP-iOS.ipa" Payload)
-echo "Gotowe: $ROOT/build/MT_SW_APP-iOS.ipa"
+(cd "$ROOT/build/ipa" && zip -qry "$IPA" Payload)
+echo "Gotowe: $IPA"

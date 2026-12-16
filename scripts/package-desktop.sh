@@ -3,12 +3,12 @@
 #
 #   scripts/package-desktop.sh <version> <platform-id> <executable-jar> <out-dir>
 #
-# <platform-id> is linux-x64, linux-arm64, macos-arm64 or windows-x64. Output in <out-dir>:
-#   linux:   meshtastic-desktop_<v>-1_<arch>.deb, meshtastic-desktop-<v>-1.<arch>.rpm (jpackage's names),
-#            MT_SW_APP-<v>-<uname -m>.AppImage and its .zsync (installed AppImages update through the .zsync)
-#   macos:   "MT_SW_APP-<v>.dmg"
-#   windows: "MT_SW_APP-<v>.msi" and "MT_SW_APP-<v>.exe"
-# With KEEP_JAR=true the jar, stripped of dependency signatures, is also written as MT_SW_APP-<v>-<id>.jar.
+# <platform-id> is linux-x64, linux-arm64, macos-arm64 or windows-x64. Output in <out-dir>, <r> being the release name
+# from scripts/release-name.sh:
+#   linux:   MT_SW_APP-linux_<r>.deb and .rpm, MT_SW_APP-linux_<r>-<uname -m>.AppImage and its .zsync
+#   macos:   MT_SW_APP-macos_<r>.dmg
+#   windows: MT_SW_APP-windows_<r>.msi and .exe
+# With KEEP_JAR=true the jar, stripped of dependency signatures, is also written as MT_SW_APP-<system>_<r>.jar.
 # The bundled runtime is a jlinked JetBrains Runtime from the Kotlin Toolchain's cache (run `./kotlin package` first) or
 # $DESKTOP_JDK, a JBR SDK with jlink and jpackage. On macOS, SIGN_MACOS=true signs with APPLE_SIGNING_IDENTITY (hardened
 # runtime, desktopApp/entitlements.plist) and notarizes with APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID;
@@ -24,6 +24,8 @@ version="$((10#${BASH_REMATCH[1]})).$((10#${BASH_REMATCH[2]})).$((10#${BASH_REMA
 [ -f "$jar" ] || { echo "no jar at $jar" >&2; exit 2; }
 res=$root/desktopApp/src/main/resources
 name="MT_SW_APP"
+# File names carry the release name the app shows.
+release=$(bash "$root/scripts/release-name.sh")
 bundle_id=org.meshtastic.MeshtasticDesktop
 
 case $id in
@@ -74,7 +76,7 @@ with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED
         if not sig.match(item.filename) and not foreign(item.filename):
             zout.writestr(item, zin.read(item.filename))
 PY
-if [ "${KEEP_JAR:-}" = true ]; then cp "$work/in/app.jar" "$out/MT_SW_APP-$label-$id.jar"; fi
+if [ "${KEEP_JAR:-}" = true ]; then cp "$work/in/app.jar" "$out/MT_SW_APP-${id%%-*}_$release.jar"; fi
 
 # What the app loads that jdeps may miss (reflection, JNI): the list the Gradle build pinned, plus what jdeps finds.
 pinned=java.base,java.desktop,java.instrument,java.logging,java.management,java.naming,java.net.http,java.prefs,java.sql,jdk.accessibility,jdk.crypto.ec,jdk.httpserver,jdk.security.auth,jdk.unsupported
@@ -146,7 +148,7 @@ Terminal=false
 EOF
   # `latest` skips prereleases, so internal builds also update to the newest production release. appimagetool writes the
   # .zsync into its working directory, so it packs from inside the output directory.
-  local repo=${GITHUB_REPOSITORY:-MT-SW/MT_SW_APP} output="MT_SW_APP-$label-$uname_arch.AppImage"
+  local repo=${GITHUB_REPOSITORY:-MT-SW/MT_SW_APP} output="MT_SW_APP-linux_$release-$uname_arch.AppImage"
   mkdir -p "$work/appimage-out"
   (cd "$work/appimage-out" && ARCH=$uname_arch APPIMAGE_EXTRACT_AND_RUN=1 "$tools/appimagetool" --no-appstream \
     --runtime-file "$tools/runtime" \
@@ -190,8 +192,8 @@ build_dmg() {
       --team-id "${APPLE_TEAM_ID:?}" --wait
     xcrun stapler staple "$dmg"
   fi
-  cp "$dmg" "$out/"
-  echo "packaged $out/$(basename "$dmg")"
+  cp "$dmg" "$out/MT_SW_APP-macos_$release.dmg"
+  echo "packaged $out/MT_SW_APP-macos_$release.dmg"
 }
 
 case $id in
@@ -200,7 +202,8 @@ case $id in
       --linux-menu-group Network --linux-app-category Network --linux-deb-maintainer developers@meshtastic.org
     "$jdk/bin/jpackage" --type rpm "${common[@]}" --linux-package-name mt-sw-app --linux-shortcut \
       --linux-menu-group Network --linux-app-category Network --linux-rpm-license-type GPL-3.0-or-later
-    cp "$work"/dist/*.deb "$work"/dist/*.rpm "$out/"
+    cp "$work"/dist/*.deb "$out/MT_SW_APP-linux_$release.deb"
+    cp "$work"/dist/*.rpm "$out/MT_SW_APP-linux_$release.rpm"
     build_appimage
     ;;
   macos-*) build_dmg ;;
@@ -217,9 +220,8 @@ case $id in
       "$jdk/bin/jpackage" --type "$t" "${common[@]}" --win-menu --win-menu-group MT_SW_APP --win-shortcut --win-dir-chooser \
         --win-upgrade-uuid 4974EA87-98AA-470E-B590-0BD5CF9FAE8E
     done
-    # File names keep the app's own version.
-    cp "$work"/dist/*.msi "$out/$name-$version.msi"
-    cp "$work"/dist/*.exe "$out/$name-$version.exe"
+        cp "$work"/dist/*.msi "$out/MT_SW_APP-windows_$release.msi"
+    cp "$work"/dist/*.exe "$out/MT_SW_APP-windows_$release.exe"
     ;;
 esac
 ls -l "$out"

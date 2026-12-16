@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 signing=${1:-.}
-out=${2:-build/MT_SW_APP-fdroid-release.apk}
+out=${2:-build/MT_SW_APP-fdroid-release_$(bash scripts/release-name.sh).apk}
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk}
 studio_java="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 if [ -z "${JAVA_HOME:-}" ] && [ -d "$studio_java" ]; then export JAVA_HOME="$studio_java"; fi
