@@ -58,13 +58,11 @@ private const val MAX_BATTERY_LEVEL = 100
 private const val BYTES_PER_KB = 1024.0
 
 /**
- * Where the statistics lines take their texts from, when the caller has its own (the notification manager does, and
- * its tests run without the app's resources). Without it in the coroutine context, the app resources are used.
+ * Where the statistics lines take their texts from, when the caller has its own (the notification manager does, and its
+ * tests run without the app's resources). Without it in the coroutine context, the app resources are used.
  */
-class StatsTexts(
-    val string: suspend (StringResource, List<Any>) -> String,
-    val duration: suspend (Long) -> String,
-) : AbstractCoroutineContextElement(Key) {
+class StatsTexts(val string: suspend (StringResource, List<Any>) -> String, val duration: suspend (Long) -> String) :
+    AbstractCoroutineContextElement(Key) {
     companion object Key : CoroutineContext.Key<StatsTexts>
 }
 

@@ -164,8 +164,7 @@ internal fun PositionInlineContent(
         }
     }
     // MT_SW: a hike that this node sent to us. The button is grey until the node has sent one.
-    val importer: HikeImporter? =
-        remember { graphAccessorOrNull<FeatureNodeCommonMainMtswAccessors>()?.hikeImporter }
+    val importer: HikeImporter? = remember { graphAccessorOrNull<FeatureNodeCommonMainMtswAccessors>()?.hikeImporter }
     if (importer != null && (ourNode == null || ourNode.num != node.num)) {
         val received by importer.receivedFrom.collectAsStateWithLifecycle()
         val hikeId = received[node.num]
