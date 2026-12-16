@@ -2,6 +2,9 @@
 /.idea/*
 !/.idea/codeStyles
 !/.idea/runConfigurations/
+# Te dwa pliki Android Studio samo tworzy i usuwa (uruchamianie na iPhonie)
+/.idea/runConfigurations/iosApp.xml
+/.idea/runConfigurations/MTSWApp.xml
 !/.idea/icon.svg
 *.iws
 *.iml
