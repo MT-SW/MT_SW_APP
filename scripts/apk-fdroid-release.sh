@@ -10,7 +10,7 @@ app=android-foss
 ext=apk
 if [ "$flavor" = google ]; then app=android-google ext=aab; fi # sklep Google przyjmuje .aab
 signing=${1:-.}
-out=${2:-build/MT_SW_APP-$flavor-release_$(bash scripts/release-name.sh).$ext}
+out=${2:-build/MT_SW_APP-Android_$(bash scripts/release-name.sh).$ext}
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk}
 studio_java="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 if [ -z "${JAVA_HOME:-}" ] && [ -d "$studio_java" ]; then export JAVA_HOME="$studio_java"; fi
