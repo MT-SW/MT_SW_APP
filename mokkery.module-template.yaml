@@ -1,5 +1,6 @@
 # Mokkery (mocks in tests): compiler plugin and runtime. Our tests use it; upstream removed it.
-settings:
+# The plugin is for test compilations only: the app's own code has no Mokkery runtime to compile against.
+test-settings:
   kotlin:
     compilerPlugins:
       - id: dev.mokkery
