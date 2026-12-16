@@ -159,7 +159,8 @@ private fun settleKtfmt(
 private const val MAX_SETTLE_STEPS = 10
 
 // Wire output says "do not edit": it is neither formatted nor linted.
-private fun isGenerated(file: Path): Boolean = file.bufferedReader().use { it.readLine()?.startsWith("// Code generated") == true }
+private fun isGenerated(file: Path): Boolean =
+    file.toFile().useLines { it.firstOrNull()?.startsWith("// Code generated") == true }
 
 private fun checkHeaders(headerFile: Path, files: List<Path>, moduleDir: Path, format: Boolean): List<String> {
     val template = headerFile.readText().trimEnd()
