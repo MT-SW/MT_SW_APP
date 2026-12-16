@@ -52,6 +52,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import org.meshtastic.app.R
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 
 private const val CORNER_DP = 18
