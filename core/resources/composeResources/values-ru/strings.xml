@@ -1806,6 +1806,10 @@
         <item quantity="other">%1$d миллисекунд</item>
     </plurals>
     <plurals name="plurals_minutes">
+        <item quantity="one">%1$d мин</item>
+        <item quantity="few">%1$d минуты</item>
+        <item quantity="many">%1$d минут</item>
+        <item quantity="other">%1$d мин</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d секунда</item>

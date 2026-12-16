@@ -1451,6 +1451,8 @@
     <string name="traceroute_endpoint_missing">无法显示路由跟踪地图，因为起始节点或目标节点没有位置信息</string>
     <string name="traceroute_forward_hops">转发跳数</string>
     <plurals name="traceroute_hops">
+        <item quantity="one">1 跳</item>
+        <item quantity="other">%1$d 跳</item>
     </plurals>
     <string name="traceroute_log">追踪器</string>
     <string name="traceroute_map_no_data">此轨迹追踪器还没有任何可映射的节点。</string>
