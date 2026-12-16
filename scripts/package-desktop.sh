@@ -5,10 +5,10 @@
 #
 # <platform-id> is linux-x64, linux-arm64, macos-arm64 or windows-x64. Output in <out-dir>:
 #   linux:   meshtastic-desktop_<v>-1_<arch>.deb, meshtastic-desktop-<v>-1.<arch>.rpm (jpackage's names),
-#            Meshtastic_Desktop-<v>-<uname -m>.AppImage and its .zsync (installed AppImages update through the .zsync)
-#   macos:   "Meshtastic Desktop-<v>.dmg"
-#   windows: "Meshtastic Desktop-<v>.msi" and "Meshtastic Desktop-<v>.exe"
-# With KEEP_JAR=true the jar, stripped of dependency signatures, is also written as Meshtastic_Desktop-<v>-<id>.jar.
+#            MT_SW_APP-<v>-<uname -m>.AppImage and its .zsync (installed AppImages update through the .zsync)
+#   macos:   "MT_SW_APP-<v>.dmg"
+#   windows: "MT_SW_APP-<v>.msi" and "MT_SW_APP-<v>.exe"
+# With KEEP_JAR=true the jar, stripped of dependency signatures, is also written as MT_SW_APP-<v>-<id>.jar.
 # The bundled runtime is a jlinked JetBrains Runtime from the Kotlin Toolchain's cache (run `./kotlin package` first) or
 # $DESKTOP_JDK, a JBR SDK with jlink and jpackage. On macOS, SIGN_MACOS=true signs with APPLE_SIGNING_IDENTITY (hardened
 # runtime, desktopApp/entitlements.plist) and notarizes with APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID;
@@ -106,7 +106,7 @@ common=(--input "$work/in" --main-jar app.jar --runtime-image "$work/runtime" --
 
 # Pinned by version and SHA-256; bump a version together with both of its hashes.
 build_appimage() {
-  local tool_sha runtime_sha tools=$work/appimage-tools uname_arch app_dir appdir slug=meshtastic-desktop
+  local tool_sha runtime_sha tools=$work/appimage-tools uname_arch app_dir appdir slug=mt-sw-app
   uname_arch=$(uname -m)
   case $uname_arch in
     x86_64) tool_sha=ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
@@ -140,17 +140,17 @@ Type=Application
 Name=$name
 Exec=AppRun
 Icon=$slug
-Comment=Meshtastic Desktop Application
+Comment=MT_SW_APP Desktop
 Categories=Network;
 Terminal=false
 EOF
   # `latest` skips prereleases, so internal builds also update to the newest production release. appimagetool writes the
   # .zsync into its working directory, so it packs from inside the output directory.
-  local repo=${GITHUB_REPOSITORY:-meshtastic/Meshtastic-Android} output="Meshtastic_Desktop-$label-$uname_arch.AppImage"
+  local repo=${GITHUB_REPOSITORY:-MT-SW/MT_SW_APP} output="MT_SW_APP-$label-$uname_arch.AppImage"
   mkdir -p "$work/appimage-out"
   (cd "$work/appimage-out" && ARCH=$uname_arch APPIMAGE_EXTRACT_AND_RUN=1 "$tools/appimagetool" --no-appstream \
     --runtime-file "$tools/runtime" \
-    -u "gh-releases-zsync|${repo%%/*}|${repo#*/}|latest|Meshtastic_Desktop-*-$uname_arch.AppImage.zsync" \
+    -u "gh-releases-zsync|${repo%%/*}|${repo#*/}|latest|MT_SW_APP-*-$uname_arch.AppImage.zsync" \
     "$appdir" "$output" >&2)
   [ -f "$work/appimage-out/$output.zsync" ] || { echo "appimagetool wrote no .zsync" >&2; return 1; }
   cp "$work/appimage-out/$output" "$work/appimage-out/$output.zsync" "$out/"
@@ -196,21 +196,30 @@ build_dmg() {
 
 case $id in
   linux-*)
-    "$jdk/bin/jpackage" --type deb "${common[@]}" --linux-package-name meshtastic-desktop --linux-shortcut \
+    "$jdk/bin/jpackage" --type deb "${common[@]}" --linux-package-name mt-sw-app --linux-shortcut \
       --linux-menu-group Network --linux-app-category Network --linux-deb-maintainer developers@meshtastic.org
-    "$jdk/bin/jpackage" --type rpm "${common[@]}" --linux-package-name meshtastic-desktop --linux-shortcut \
+    "$jdk/bin/jpackage" --type rpm "${common[@]}" --linux-package-name mt-sw-app --linux-shortcut \
       --linux-menu-group Network --linux-app-category Network --linux-rpm-license-type GPL-3.0-or-later
     cp "$work"/dist/*.deb "$work"/dist/*.rpm "$out/"
     build_appimage
     ;;
   macos-*) build_dmg ;;
   windows-*)
+    # Windows installs over an existing copy only when the number is higher: the third part is the commit count.
+    build=$(git -C "$root" rev-list --count HEAD)
+    if [ "$build" -le 65535 ]; then
+      for i in "${!common[@]}"; do
+        if [ "${common[$i]}" = --app-version ]; then common[$((i + 1))]="${version%.*}.$build"; fi
+      done
+    fi
     # The upgrade UUID makes an MSI replace the previous install instead of sitting beside it: never change it.
     for t in msi exe; do
-      "$jdk/bin/jpackage" --type "$t" "${common[@]}" --win-menu --win-menu-group Meshtastic --win-shortcut --win-dir-chooser \
+      "$jdk/bin/jpackage" --type "$t" "${common[@]}" --win-menu --win-menu-group MT_SW_APP --win-shortcut --win-dir-chooser \
         --win-upgrade-uuid 4974EA87-98AA-470E-B590-0BD5CF9FAE8E
     done
-    cp "$work"/dist/*.msi "$work"/dist/*.exe "$out/"
+    # File names keep the app's own version.
+    cp "$work"/dist/*.msi "$out/$name-$version.msi"
+    cp "$work"/dist/*.exe "$out/$name-$version.exe"
     ;;
 esac
 ls -l "$out"

@@ -11,4 +11,5 @@ for folder in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$H
 done
 echo "Usunięte stare profile podpisu: $usuniete"
 xcodegen generate
-echo "Gotowe. Teraz uruchom aplikację w Xcode na iPhonie, żeby powstał nowy podpis na 7 dni."
+echo "Gotowe. Otwieram module.xcodeproj: uruchom aplikację w Xcode na iPhonie, żeby powstał nowy podpis na 7 dni."
+open module.xcodeproj
