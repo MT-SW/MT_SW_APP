@@ -1891,6 +1891,7 @@ private fun ReadyActionButton(
     if (state.updateMethod is FirmwareUpdateMethod.Unknown) return
     if (selectedReleaseType != FirmwareReleaseType.LOCAL && state.release == null) return
     Column {
+        val largeHeight = ButtonDefaults.LargeContainerHeight
         Button(
             onClick = onClick,
             shapes = ButtonDefaults.shapesFor(largeHeight),
