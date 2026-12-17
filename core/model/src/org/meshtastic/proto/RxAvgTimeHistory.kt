@@ -113,7 +113,7 @@ public class RxAvgTimeHistory(
                   .toInt()
                 rx_avg_history = ArrayList(initialCapacity)
               }
-              ProtoAdapter.UINT32.tryDecode(reader, rx_avg_history!!)
+              ProtoAdapter.UINT32.tryDecode(reader, rx_avg_history)
             }
             else -> reader.readUnknownField(tag)
           }

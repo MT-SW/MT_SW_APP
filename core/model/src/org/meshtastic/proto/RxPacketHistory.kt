@@ -113,7 +113,7 @@ public class RxPacketHistory(
                   .toInt()
                 rx_packet_history = ArrayList(initialCapacity)
               }
-              ProtoAdapter.UINT32.tryDecode(reader, rx_packet_history!!)
+              ProtoAdapter.UINT32.tryDecode(reader, rx_packet_history)
             }
             else -> reader.readUnknownField(tag)
           }
