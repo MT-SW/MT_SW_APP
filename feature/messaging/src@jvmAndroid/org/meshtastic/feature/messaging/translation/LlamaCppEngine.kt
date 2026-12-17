@@ -978,7 +978,9 @@ class LlamaCppEngine(
             startedBefore = true
             freeBeforeStart = freeMb
             // If the system ends the app while the model loads, this note is found at the next start.
-            val _ = runCatching { File(logDir, LOADING_FILE).writeText("$modelId|${attempt.name}|${freeMb ?: -1}|$needMb") }
+            val _ = runCatching {
+                File(logDir, LOADING_FILE).writeText("$modelId|${attempt.name}|${freeMb ?: -1}|$needMb")
+            }
             val noThinking = if (model.quietThinking) emptyList() else listOf("--reasoning-budget", "0")
             val started = startServer(program, file, hearingFile, attemptWindow, attempt.extra + noThinking, attempt)
 

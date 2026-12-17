@@ -52,10 +52,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.jetbrains.compose.resources.StringResource
-import org.meshtastic.core.common.util.currentLocaleCode
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.common.util.MeasurementSystem
+import org.meshtastic.core.common.util.currentLocaleCode
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.EventFirmwareEdition
 import org.meshtastic.core.model.MeshActivity

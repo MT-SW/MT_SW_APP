@@ -65,8 +65,8 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.archived_channel
 import org.meshtastic.core.resources.contact_draft_prefix
 import org.meshtastic.core.resources.contact_pinned
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.resources.muted_on_radio
+import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.SecurityIcon
 import org.meshtastic.core.ui.component.UnreadBadge
 import org.meshtastic.core.ui.component.nodeChipLook

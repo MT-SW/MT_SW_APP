@@ -246,7 +246,9 @@ private constructor(
             env.putAll(extraEnv)
             logFile.parentFile?.mkdirs()
             val process = builder.start()
-            pidOf(process)?.let { val _ = runCatching { pidFile.writeText("$it ${directory.name}") } }
+            pidOf(process)?.let {
+                val _ = runCatching { pidFile.writeText("$it ${directory.name}") }
+            }
             val tail = ArrayDeque<String>()
             val reader = Thread {
                 runCatching {
@@ -275,7 +277,14 @@ private constructor(
             // A program the app started must never outlive the app.
             live.add(process)
             if (hookAdded.compareAndSet(false, true)) {
-                Runtime.getRuntime().addShutdownHook(Thread { live.forEach { val _ = runCatching { it.destroyForcibly() } } })
+                Runtime.getRuntime()
+                    .addShutdownHook(
+                        Thread {
+                            live.forEach {
+                                val _ = runCatching { it.destroyForcibly() }
+                            }
+                        },
+                    )
             }
             return handle
         }

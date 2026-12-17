@@ -213,7 +213,9 @@ object MtSwLogging {
                 File(target, "${name}_powod.txt").writeText("Reason: $reason\nTime: ${stamp()}\n${header()}\n")
                 for ((suffix, bytes) in items) File(target, "${name}_$suffix").writeBytes(bytes)
                 Logger.i(tag = TAG) { "Window picture saved ($reason)" }
-                screenFiles().dropLast(MAX_SCREEN_FILES).forEach { val _ = runCatching { it.delete() } }
+                screenFiles().dropLast(MAX_SCREEN_FILES).forEach {
+                    val _ = runCatching { it.delete() }
+                }
             }
         }
     }
@@ -322,17 +324,18 @@ object MtSwLogging {
             append(message).append('\n')
             throwable?.let { append(it.stackTraceToString()).append('\n') }
         }
-        val _ = synchronized(lock) {
-            runCatching {
-                val w = out ?: openNext()
-                w.write(line)
-                if (severity >= Severity.Warn) w.flush()
-                if ((counter?.count ?: 0L) >= PART_BYTES) {
-                    w.flush()
-                    closeCurrent()
+        val _ =
+            synchronized(lock) {
+                runCatching {
+                    val w = out ?: openNext()
+                    w.write(line)
+                    if (severity >= Severity.Warn) w.flush()
+                    if ((counter?.count ?: 0L) >= PART_BYTES) {
+                        w.flush()
+                        closeCurrent()
+                    }
                 }
             }
-        }
     }
 
     private fun openNext(): BufferedWriter {
@@ -407,13 +410,21 @@ object MtSwLogging {
         var drop = false
         var oldestKeptStart = 0L
         for (i in all.indices.reversed()) {
-            if (drop && all[i].name != currentName) { val _ = runCatching { all[i].delete() } }
+            if (drop && all[i].name != currentName) {
+                val _ = runCatching { all[i].delete() }
+            }
             if (!drop) oldestKeptStart = starts[i]
             kept += spans[i]
             if (kept > FULL_WINDOW_MS) drop = true
         }
         // The window pictures go with the parts they belong to.
-        if (drop) screenFiles().filter { it.lastModified() < oldestKeptStart }.forEach { val _ = runCatching { it.delete() } }
+        if (drop) {
+            screenFiles()
+                .filter { it.lastModified() < oldestKeptStart }
+                .forEach {
+                    val _ = runCatching { it.delete() }
+                }
+        }
     }
 
     private fun pruneOld(folder: File) {
@@ -471,7 +482,13 @@ object MtSwLogging {
             append(error.stackTraceToString())
         }
         File(folder, "crash_${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())}.txt").writeText(text)
-        folder.listFiles()?.sortedBy { it.name }?.dropLast(MAX_CRASH_FILES)?.forEach { val _ = runCatching { it.delete() } }
+        folder
+            .listFiles()
+            ?.sortedBy { it.name }
+            ?.dropLast(MAX_CRASH_FILES)
+            ?.forEach {
+                val _ = runCatching { it.delete() }
+            }
     }
 
     private fun startBackgroundThread() {

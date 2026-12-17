@@ -131,7 +131,9 @@ private class DesktopLogControl(private val dir: File, private val scope: Corout
         val _ = runCatching { appFolderFile.delete() }
         folderName.value = folder.name
         Logger.i { "The log folder was chosen (${folder.name})" }
-        for (marker in listOf("last_export_24h.txt", "last_export_full.txt")) { val _ = runCatching { File(dir, marker).delete() } }
+        for (marker in listOf("last_export_24h.txt", "last_export_full.txt")) {
+            val _ = runCatching { File(dir, marker).delete() }
+        }
         scope.launch { autoExport() }
     }
 
@@ -144,7 +146,9 @@ private class DesktopLogControl(private val dir: File, private val scope: Corout
             .onFailure { Logger.w(it) { "The app folder choice could not be kept" } }
         folderName.value = APP_FOLDER
         Logger.i { "The app's own folder was chosen for the logs" }
-        for (marker in listOf("last_export_24h.txt", "last_export_full.txt")) { val _ = runCatching { File(dir, marker).delete() } }
+        for (marker in listOf("last_export_24h.txt", "last_export_full.txt")) {
+            val _ = runCatching { File(dir, marker).delete() }
+        }
         scope.launch { autoExport() }
     }
 

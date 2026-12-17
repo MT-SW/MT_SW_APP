@@ -181,6 +181,7 @@ class TrackRecorder(
     private var quietJob: Job? = null
     private var signalJob: Job? = null
     private val lastSignal = mutableMapOf<Int, Long>()
+
     @Suppress("DEPRECATION") // RangeTest: stara konfiguracja nadal potrzebna / still needed
     private var savedRangeTest: ModuleConfig.RangeTestConfig? = null
 

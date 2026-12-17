@@ -76,7 +76,9 @@ private class DesktopSpeaker : Speaker {
     }
 
     override fun stop() {
-        process?.let { val _ = runCatching { it.destroy() } }
+        process?.let {
+            val _ = runCatching { it.destroy() }
+        }
         process = null
     }
 }

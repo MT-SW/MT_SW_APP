@@ -390,7 +390,7 @@ fun ActionModeTopBar(selectedCount: Int, onAction: (MessageMenuAction) -> Unit, 
  * @param channelIndex The index of the current channel, if applicable.
  * @param mismatchKey True if there's a key mismatch for the current PKC.
  * @param onNavigateBack Callback for the navigation icon.
- * @param channels The set of all channels, used for the [SecurityIcon].
+ * @param channels The set of all ch
  * @param channelIndexParam The specific channel index for the [SecurityIcon].
  */
 @Composable

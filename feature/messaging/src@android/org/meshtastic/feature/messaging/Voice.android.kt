@@ -239,7 +239,9 @@ private class AndroidMic(
             headset.end()
             error("Microphone is not available")
         }
-        device?.let { val _ = runCatching { recorder.setPreferredDevice(it) } }
+        device?.let {
+            val _ = runCatching { recorder.setPreferredDevice(it) }
+        }
         buffer.reset()
         record = recorder
         running = true

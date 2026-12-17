@@ -321,7 +321,9 @@ internal object AndroidLogging {
             folderName.value = nameOf(tree)
             Logger.i(tag = TAG) { "The log folder was chosen (${folderName.value})" }
             // Fresh zips go to the new folder at once.
-            for (marker in listOf(FINGERPRINT_24H, FINGERPRINT_FULL)) { val _ = runCatching { File(dir, marker).delete() } }
+            for (marker in listOf(FINGERPRINT_24H, FINGERPRINT_FULL)) {
+                val _ = runCatching { File(dir, marker).delete() }
+            }
             scope.launch(Dispatchers.IO) { autoExport() }
         }
 
@@ -334,7 +336,9 @@ internal object AndroidLogging {
                 .onFailure { Logger.w(it, tag = TAG) { "The app folder choice could not be kept" } }
             folderName.value = APP_FOLDER
             Logger.i(tag = TAG) { "The app's own folder was chosen for the logs" }
-            for (marker in listOf(FINGERPRINT_24H, FINGERPRINT_FULL)) { val _ = runCatching { File(dir, marker).delete() } }
+            for (marker in listOf(FINGERPRINT_24H, FINGERPRINT_FULL)) {
+                val _ = runCatching { File(dir, marker).delete() }
+            }
             scope.launch(Dispatchers.IO) { autoExport() }
         }
 
@@ -360,7 +364,9 @@ internal object AndroidLogging {
                 folder
                     .listFiles()
                     ?.filter { it.lastModified() < now - MtSwLogging.RECENT_WINDOW_MS }
-                    ?.forEach { val _ = runCatching { it.delete() } }
+                    ?.forEach {
+                        val _ = runCatching { it.delete() }
+                    }
                 val name =
                     "mt_sw_zgloszenie_" +
                         java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(Date(now)) +
@@ -452,7 +458,9 @@ internal object AndroidLogging {
                 "${files.size}:${files.maxOfOrNull { it.lastModified() } ?: 0L}:${files.sumOf { it.length() }}"
             val marker = File(dir, markerName)
             if (runCatching { marker.readText() }.getOrNull() == fingerprint) return
-            if (export(name, overwrite = true, since = since) != null) { val _ = runCatching { marker.writeText(fingerprint) } }
+            if (export(name, overwrite = true, since = since) != null) {
+                val _ = runCatching { marker.writeText(fingerprint) }
+            }
         }
 
         private suspend fun export(name: String, overwrite: Boolean, since: Long): String? =
