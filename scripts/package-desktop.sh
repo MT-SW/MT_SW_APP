@@ -55,7 +55,7 @@ mkdir -p "$work/in" "$out"
 
 # BouncyCastle ships signed; its signature files make the JVM reject a jar that merges its classes.
 # The jar carries the map's native libraries of every system (desktopApp/module.yaml); an installer keeps its own only.
-python3 -I - "$jar" "$work/in/app.jar" "$id" org.meshtastic.desktop.MainKt <<'PY'
+python3 -I -X utf8 - "$jar" "$work/in/app.jar" "$id" org.meshtastic.desktop.MainKt <<'PY'
 import io, re, sys, zipfile
 src, dst, host, main_class = sys.argv[1:]
 map_native = re.compile(r"META-INF/maplibre-native-ffi/natives-([a-z]+-[a-z0-9]+)/")
@@ -121,7 +121,7 @@ shrink_jar() {
   local version=7.9.1 sha=159a5c81f7a293520496b5896e3a2b8d56dff9d8d168b893188fb1a12525c4bb jmods java_bin before after
   curl -fsSL --retry 5 --retry-delay 10 --connect-timeout 10 --max-time 600 -o "$work/proguard.zip" \
     "https://github.com/Guardsquare/proguard/releases/download/v$version/proguard-$version.zip" || return 1
-  python3 -I - "$work/proguard.zip" "$work/proguard.jar" "proguard-$version/lib/proguard.jar" "$sha" <<'PY' || return 1
+  python3 -I -X utf8 - "$work/proguard.zip" "$work/proguard.jar" "proguard-$version/lib/proguard.jar" "$sha" <<'PY' || return 1
 import hashlib, sys, zipfile
 src, dst, member, sha = sys.argv[1:]
 if hashlib.sha256(open(src, "rb").read()).hexdigest() != sha:
