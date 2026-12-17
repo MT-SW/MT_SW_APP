@@ -3072,6 +3072,12 @@
     <string name="message_routing_error_timeout_detail">No acknowledgment was received in time. Try again when you have better signal or more mesh coverage.</string>
     <string name="message_routing_error_too_large">Message is too large to send</string>
     <string name="message_routing_error_too_large_detail">Shorten the message and send it again.</string>
+    <string name="message_send_error_connection_lost">Connection lost</string>
+    <string name="message_send_error_connection_lost_detail">The connection to your radio ended before the radio confirmed this message. Try again once reconnected.</string>
+    <string name="message_send_error_not_sent">Not sent</string>
+    <string name="message_send_error_not_sent_detail">This message never reached your radio. Try again.</string>
+    <string name="message_send_error_radio_rejected">Radio did not accept message</string>
+    <string name="message_send_error_radio_rejected_detail">Your radio refused to queue this message, so it was not sent. Try again.</string>
     <string name="message_split_incomplete">Incomplete message — missing %1$d of %2$d parts</string>
     <string name="message_split_pending">Will be sent as %1$d messages</string>
     <string name="message_split_receiving">Receiving… (%1$d/%2$d)</string>
@@ -3269,6 +3275,8 @@
     <string name="mute_add">Mute notifications for '%1$s'?</string>
     <string name="mute_always">Always</string>
     <string name="mute_notifications">Mute notifications</string>
+    <string name="mute_on_radio">Mute on radio</string>
+    <string name="mute_on_radio_summary">Silences this channel's buzzer, LED and screen alerts on the radio, and its notifications on every phone connected to it</string>
     <string name="mute_remove">Unmute notifications for '%1$s'?</string>
     <string name="mute_selected">Mute selected</string>
     <string name="mute_sender_action">Mute messages from this device on this channel</string>
@@ -3279,6 +3287,7 @@
     <string name="mute_status_muted_for_days">Muted for %1$d days, %2$s hours</string>
     <string name="mute_status_muted_for_hours">Muted for %1$s hours</string>
     <string name="mute_status_unmuted">Not muted</string>
+    <string name="muted_on_radio">Muted on radio</string>
     <string name="name">Name</string>
     <string name="name_cannot_be_empty">Name cannot be empty.</string>
     <!-- NAV -->

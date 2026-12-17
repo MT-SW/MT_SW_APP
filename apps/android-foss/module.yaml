@@ -1,4 +1,4 @@
-# The app without Google services or analytics (Gradle's fdroidDebug; F-Droid is one of its channels), with no Gradle build script; trees come from scripts/spike-gen-android-apps.py.
+# The app without Google services or analytics, with no Gradle build script; trees come from scripts/spike-gen-android-apps.py.
 product: android/app
 
 apply:
@@ -31,6 +31,12 @@ test-settings:
         meshtastic.mergedManifest: ../../build/tasks/_android-foss_buildAndroidDebug/gradle-project/build/_apps_android-foss/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml
 
 plugins:
+  # The Acknowledgements screen's list; scripts/aboutlibraries.sh runs it.
+  aboutlibraries:
+    enabled: true
+    platform: android
+    configDir: config/aboutlibraries
+    repositories: [https://repo.maven.apache.org/maven2, https://dl.google.com/dl/android/maven2, https://jitpack.io]
   sqlite-host-test: enabled
   detekt:
     enabled: true
@@ -38,7 +44,7 @@ plugins:
     baselineFile: ../../androidApp/detekt-baseline.xml
   android-build-config:
     enabled: true
-    flavor: fdroid
+    flavor: foss
     applicationId: pl.sw.mt.fdroid.debug
     versionCode: 29326334
     versionName: v6(2.8.6).test.1

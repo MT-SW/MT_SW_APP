@@ -6149,4 +6149,13 @@
     <string name="zoom_out">Σμίκρυνση</string>
     <string name="firmware_maintenance_upgrade_confirm_text">Εγκαθιστά ένα ταχύτερο bootloader στο %1$s και στη συνέχεια επανεγκαθιστά το υλικολογισμικό. Κρατήστε τη συσκευή συνδεδεμένη μέχρι να ολοκληρωθεί.</string>
     <string name="schema_mqtt_tls_enabled_description">Σύνδεση στον διακομιστή MQTT μέσω TLS.</string>
+    <string name="message_send_error_connection_lost">Η σύνδεση χάθηκε</string>
+    <string name="message_send_error_connection_lost_detail">Η σύνδεση με τη συσκευή τερματίστηκε πριν επιβεβαιώσει αυτό το μήνυμα. Δοκιμάστε ξανά μετά την επανασύνδεση.</string>
+    <string name="message_send_error_not_sent">Δεν στάλθηκε</string>
+    <string name="message_send_error_not_sent_detail">Αυτό το μήνυμα δεν έφτασε ποτέ στη συσκευή σας. Δοκιμάστε ξανά.</string>
+    <string name="message_send_error_radio_rejected">Η συσκευή δεν δέχτηκε το μήνυμα</string>
+    <string name="message_send_error_radio_rejected_detail">Η συσκευή αρνήθηκε να βάλει το μήνυμα στην ουρά, οπότε δεν στάλθηκε. Δοκιμάστε ξανά.</string>
+    <string name="mute_on_radio">Σίγαση στη συσκευή</string>
+    <string name="mute_on_radio_summary">Σιγάζει τον βομβητή, το LED και τις ειδοποιήσεις οθόνης αυτού του καναλιού στη συσκευή, καθώς και τις ειδοποιήσεις σε κάθε συνδεδεμένο τηλέφωνο</string>
+    <string name="muted_on_radio">Σε σίγαση στη συσκευή</string>
 </resources>

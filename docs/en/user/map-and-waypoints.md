@@ -38,7 +38,7 @@ Each node that reports a position is shown as a **node chip** marker displaying 
 - **Center** — tap the location button to follow your position
 - **Node tap** — tap a node marker to view details
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **F-Droid** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
 
 ![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
 
@@ -50,7 +50,7 @@ A dot on the filter button means at least one filter is hiding nodes — check i
 
 ## AR mesh view
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and F-Droid builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
 
 Tap the mesh view button (**Open mesh view**) among the map's buttons, next to the planner, to see the whole mesh. The view opens first as the **terrain panorama**: the skyline all round as seen from where your node stands (its position and height), with the nodes placed against it. You change the place with the "From" button: your node (the default), this phone, any other node with a position, or a position typed in by hand. The antenna height is by default worked out from the node's altitude ("From node") and can be set by hand (2, 5, 10, 20, 30 m). Nodes are drawn as on the map (a coloured badge with the short name) with a **green** outline when they stand above the ridge in front of them and a **red** one when a ridge hides them. Drag to turn the view, pick the terrain range (2, 5, 15, 25, 40, 80 or 100 km; it only loads terrain) and, separately, "Nodes up to" (25, 50, 100, 200, 500 or 1000 km; 100 km by default; nodes beyond the terrain range are still drawn and hidden only by hills inside the loaded terrain), and tap a node to open its details. "Options" sets the height of the antennas of the nodes shown, the radio-horizon factor (4/3, or 1 for a purely geometric one), the field of view (60°–360°), and showing only the nodes in sight and the names. In the "Options" you can also turn on **Buildings** (off by default): the skyline is raised by the buildings of OpenStreetMap. You download them once ("Download buildings", around your connected radio: every building up to 15 km, only the tall ones - eight floors or 20 m and up - at 25, 50 or 100 km) and they are read from the device, so opening the panorama stays quick; "Delete saved buildings" removes them. It is geometry only: a node in sight can still be out of radio range, which the link profile in the planner decides. The terrain comes from the same source as the planner (the internet is needed) and the method from the Horizon view of MeshRF (GPL-3.0). The camera icon at the top switches to the camera view described below, and back from the camera returns to the panorama. A track or a traceroute opens straight in the camera view. The view is filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from. The panorama turns with the phone (the **Compass** button; touching the view switches the compass off so you can look around by hand). The **Move** button shows the same map as the main one (basemap, zoom, nodes as coloured badges) with a cross in the middle: move it and let go, and the panorama is redrawn from the new place, anywhere in the area (**Back to my node** restores the default place). The **Only favourites** switch in "Options" shows favourite nodes only. Nodes that do not report an exact position get **accuracy circles**: a ground circle on the move map, an oval the size of the doubt in the panorama; switch them off in "Options". The range, antenna heights, radio-horizon factor and node range are remembered. The view uses the same colours as the rest of the app. The "Options" also hold **Offline terrain**: the "Save terrain" button saves on the device the terrain around the place you look from, for every range up to the one picked in "How much terrain to save" (2, 5, 15, 25, 40, 80 or 100 km; 100 km by default) (it takes from about ten to a few tens of MB, and the size is shown). The saved terrain works without the internet and the panorama and the link planner both use it; "Delete saved terrain" removes it. The look of the terrain (smoothed ridges, valley mist, rock texture, forests, warm low-sun light) depends on the **Panorama quality** setting in "More options": _Automatic_ (default: starts at the best and steps down by itself when the picture stutters), _Best_, _Very good_ or _Good_ (light). A manual choice turns the automatic mode off. The ridges have a glass gradient with a light outline; the rock and forest texture (grain and dark forest on the slopes) is turned on separately by the **Rock and forest texture** setting (off by default).
 
@@ -117,7 +117,7 @@ Tap the layers icon on the map to open **Manage Map Layers**. It imports your ow
 
 A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the F-Droid build, and **Desktop**, which shares the same layer store and file picker.
+Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
 
 ### Site Planner
 
@@ -128,7 +128,7 @@ Imported layers are listed with a toggle to show/hide each one and an option to 
 - **Simulation Options**: **Max range (km)**, from 1 to 150.
 - **Display**: **Color palette**.
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, F-Droid, and Desktop alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, and Desktop alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
 
 ### Signal Survey
 
@@ -165,15 +165,15 @@ Configure position behavior in **Settings → Device configuration → Position*
 ## Map Sources
 
 Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **F-Droid** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
+map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
 picker, all three offer the same raster base maps:
 
 | Base map | Notes |
 | --- | --- |
 | Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types |
-| Liberty | Default on F-Droid and Desktop. Vector street map |
-| Positron | F-Droid and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Dark | F-Droid and Desktop only. Vector map suited to dark themes |
+| Liberty | Default on FOSS and Desktop. Vector street map |
+| Positron | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
+| Dark | FOSS and Desktop only. Vector map suited to dark themes |
 | OpenStreetMap | Classic raster street tiles |
 | OpenTopoMap | Raster topographic |
 | USGS Topo / USGS Imagery | US coverage only |
@@ -182,7 +182,7 @@ picker, all three offer the same raster base maps:
 Overlays can be toggled on top of any base map, from the layers sheet:
 
 - **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **F-Droid** and **Desktop** only; Google
+- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
   Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
   fails, since LoRa range is limited by terrain
 
@@ -202,7 +202,7 @@ Tiles are cached on disk, so panning does not re-download what you were just loo
 
 On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
 
-On **F-Droid**, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
+On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
 against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
 screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
 covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
@@ -227,7 +227,7 @@ you to zoom in or pick a smaller region. Once the terrain is downloaded, the but
 and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
 the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
 On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **F-Droid** and **Desktop**, the layers sheet
+gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
 has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
 contours draw automatically from then on, whenever the downloaded area is in view.
 
@@ -236,7 +236,7 @@ contours draw automatically from then on, whenever the downloaded area is in vie
 A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
 builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
 network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **F-Droid**, a downloaded offline area keeps rendering on
+picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
 its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
 packs, so the pill is informational there too.
 

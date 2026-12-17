@@ -35,7 +35,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -80,7 +79,6 @@ fun SwitchPreference(
             .then(padding?.let { Modifier.padding(it) } ?: Modifier)
             .assistantHighlight(title),
         enabled = enabled,
-        shapes = ListItemDefaults.shapes(shape = RectangleShape),
         colors = currentColors,
         leadingContent = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
         trailingContent = {

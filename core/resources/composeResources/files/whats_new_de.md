@@ -18,6 +18,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- **Änderungen aus dem Original (alle Versionen, 17. Dezember 2026).** Ein Kanal lässt sich auf dem Gerät stummschalten (Summer, LED, Bildschirm und Telefonbenachrichtigungen; Firmware 2.7.13 oder neuer). Bei nicht gesendeten Nachrichten wird der Grund angezeigt. Erneutes Senden hat die volle Bestätigungszeit.
 - **Änderungen aus der Original-App (14. Dezember 2026).** Bei einem abweichenden öffentlichen Schlüssel werden beide Schlüssel angezeigt. Ein geteilter Kontakt- oder Kanallink enthält das QR-Code-Bild (Android, iPhone/iPad). Der Lizenzmodus erklärt die Signaturen genauer.
 - Computer: Nach dem Start erhält das Fenster wieder die gespeicherte Größe und Position.
 - nRF52-Firmwareupdate über Bluetooth: Korrekturen aus der neuen Verbindungsbibliothek für Geräte, die ohne Bestätigung neu starten (vor allem Linux), und ein genauerer Fehlergrund.

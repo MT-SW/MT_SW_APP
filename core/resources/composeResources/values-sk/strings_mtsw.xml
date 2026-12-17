@@ -5948,4 +5948,13 @@
     <string name="xr_terrain_zoom">Priblíženie</string>
     <string name="zoom_in">Priblížiť</string>
     <string name="zoom_out">Oddialiť</string>
+    <string name="message_send_error_connection_lost">Spojenie sa stratilo</string>
+    <string name="message_send_error_connection_lost_detail">Spojenie so zariadením sa skončilo skôr, než túto správu potvrdilo. Po opätovnom pripojení to skúste znova.</string>
+    <string name="message_send_error_not_sent">Neodoslané</string>
+    <string name="message_send_error_not_sent_detail">Táto správa sa do zariadenia nedostala. Skúste to znova.</string>
+    <string name="message_send_error_radio_rejected">Zariadenie správu neprijalo</string>
+    <string name="message_send_error_radio_rejected_detail">Zariadenie odmietlo zaradiť správu do frontu, preto nebola odoslaná. Skúste to znova.</string>
+    <string name="mute_on_radio">Stlmiť na zariadení</string>
+    <string name="mute_on_radio_summary">Stlmí bzučiak, LED a upozornenia na displeji pre tento kanál na zariadení aj oznámenia na každom pripojenom telefóne</string>
+    <string name="muted_on_radio">Stlmené na zariadení</string>
 </resources>

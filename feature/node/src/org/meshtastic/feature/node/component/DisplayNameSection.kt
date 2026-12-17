@@ -77,7 +77,6 @@ fun DisplayNameSection(node: Node, onSaveDisplayName: (Int, String) -> Unit, mod
                 singleLine = true,
                 placeholder = { Text(node.user.long_name) },
                 supportingText = { Text(stringResource(Res.string.display_name_hint)) },
-                shape = MaterialTheme.shapes.large,
                 trailingIcon = {
                     IconButton(
                         onClick = {

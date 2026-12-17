@@ -163,6 +163,7 @@ class InstallProfileUseCaseTest {
             )
         }
 
+    @Suppress("DEPRECATION") // a populated profile from older firmware still carries Range Test config
     @Test
     fun `invoke opens an edit session for a populated profile`() = runTest {
         val profile =

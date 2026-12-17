@@ -4709,4 +4709,13 @@
     <string name="xr_terrain_zoom">ズーム</string>
     <string name="zoom_in">拡大</string>
     <string name="zoom_out">縮小</string>
+    <string name="message_send_error_connection_lost">接続が切れました</string>
+    <string name="message_send_error_connection_lost_detail">デバイスがこのメッセージを確認する前に接続が終了しました。再接続してからもう一度お試しください。</string>
+    <string name="message_send_error_not_sent">未送信</string>
+    <string name="message_send_error_not_sent_detail">このメッセージはデバイスに届きませんでした。もう一度お試しください。</string>
+    <string name="message_send_error_radio_rejected">デバイスがメッセージを受け付けませんでした</string>
+    <string name="message_send_error_radio_rejected_detail">デバイスがこのメッセージをキューに入れるのを拒否したため、送信されませんでした。もう一度お試しください。</string>
+    <string name="mute_on_radio">デバイスでミュート</string>
+    <string name="mute_on_radio_summary">このチャンネルのブザー、LED、画面通知をデバイスでミュートし、接続しているすべてのスマートフォンの通知もオフにします</string>
+    <string name="muted_on_radio">デバイスでミュート中</string>
 </resources>

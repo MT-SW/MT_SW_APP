@@ -5801,4 +5801,13 @@
     <string name="licensed_amateur_radio_signed_text">Bu seçeneği açmak şifrelemeyi kapatır ve varsayılan mesh ağıyla uyumlu değildir. İmza kuralına bağlı olarak cihaz yazılımı yalnızca imzanın sığdığı paketleri imzalar, bu yüzden tüm trafik imzalı değildir. İmzalı bir NodeInfo çağrı işaretinizi düğüm anahtarınıza bağlar, ancak lisansınız olduğunu kanıtlamaz. İmza bir mesajı kimin gönderdiğini kanıtlar ve değişiklikleri saptar. Trafiği gizli yapmaz ve yeniden gönderilmesini engellemez.</string>
     <string name="public_key_new">Yeni genel anahtar</string>
     <string name="public_key_on_file">Kayıtlı genel anahtar</string>
+    <string name="message_send_error_connection_lost">Bağlantı kesildi</string>
+    <string name="message_send_error_connection_lost_detail">Cihazınız bu mesajı onaylamadan bağlantı sona erdi. Yeniden bağlandıktan sonra tekrar deneyin.</string>
+    <string name="message_send_error_not_sent">Gönderilmedi</string>
+    <string name="message_send_error_not_sent_detail">Bu mesaj cihazınıza hiç ulaşmadı. Tekrar deneyin.</string>
+    <string name="message_send_error_radio_rejected">Cihaz mesajı kabul etmedi</string>
+    <string name="message_send_error_radio_rejected_detail">Cihazınız bu mesajı kuyruğa almayı reddetti, bu yüzden gönderilmedi. Tekrar deneyin.</string>
+    <string name="mute_on_radio">Cihazda sessize al</string>
+    <string name="mute_on_radio_summary">Bu kanalın cihazdaki sesli uyarısını, LED’ini ve ekran uyarılarını, ayrıca bağlı tüm telefonlardaki bildirimlerini kapatır</string>
+    <string name="muted_on_radio">Cihazda sessize alındı</string>
 </resources>

@@ -43,8 +43,10 @@ import org.meshtastic.core.model.isModifiableBy
 import org.meshtastic.core.model.source
 import org.meshtastic.core.model.textMentionsNode
 import org.meshtastic.core.model.util.MeshDataMapper
+import org.meshtastic.core.model.util.RANGE_TEST_PORT
 import org.meshtastic.core.model.util.decodeOrNull
 import org.meshtastic.core.model.util.isAlreadyJoined
+import org.meshtastic.core.model.util.isRadioMuted
 import org.meshtastic.core.model.util.isValidCodePoint
 import org.meshtastic.core.model.util.snrOrNull
 import org.meshtastic.core.repository.ActiveConversationTracker
@@ -223,7 +225,7 @@ class MeshDataHandlerImpl(
             PortNum.PRIVATE_APP,
             -> {}
 
-            PortNum.RANGE_TEST_APP,
+            RANGE_TEST_PORT,
             PortNum.DETECTION_SENSOR_APP,
             -> {
                 handleRangeTest(dataPacket, myNodeNum, session)
@@ -594,12 +596,14 @@ class MeshDataHandlerImpl(
         val mentionsMe =
             dataPacket.dataType == PortNum.TEXT_MESSAGE_APP.value &&
                 textMentionsNode(dataPacket.text, nodeManager.getMyId())
-        val muted = nodeMuted || (conversationMuted && !mentionsMe)
+        val radioMuted = radioMutes(contactKey)
+        val muted = nodeMuted || ((conversationMuted || radioMuted) && !mentionsMe)
         when {
             // A critical alert is the one category that deliberately breaks through, so it is not suppressed for the
-            // conversation on screen — only mute silences it.
+            // conversation on screen — only mute silences it. The radio lets alerts through its own mute, so only
+            // the phone's mutes silence one here.
             dataPacket.dataType == PortNum.ALERT_APP.value ->
-                if (!muted) {
+                if (!nodeMuted && !conversationMuted) {
                     serviceNotifications.showAlertNotification(
                         contactKey,
                         getSenderName(dataPacket),
@@ -625,6 +629,9 @@ class MeshDataHandlerImpl(
      * The name a channel conversation is titled and read aloud by, as the rest of the app shows it: an unnamed primary
      * is its modem preset ("LongFast"), never an empty title.
      */
+    private suspend fun radioMutes(contactKey: String): Boolean =
+        radioConfigRepository.channelSetFlow.firstOrNull()?.isRadioMuted(contactKey) == true
+
     private suspend fun effectiveChannelName(index: Int): String? {
         val channelSet = radioConfigRepository.channelSetFlow.firstOrNull() ?: return null
         val lora = channelSet.lora_config ?: Channel.default.loraConfig
@@ -736,7 +743,7 @@ class MeshDataHandlerImpl(
                     val nodeMuted =
                         nodeManager.getNodeById(fromId)?.isMuted == true ||
                             senderMutePrefs.mutes.value.isSenderMuted(contactKey, packet.from, nowMillis)
-                    val muted = conversationMuted || nodeMuted
+                    val muted = conversationMuted || nodeMuted || radioMutes(contactKey)
                     val announcement = activeConversationTracker.announcementFor(contactKey)
 
                     if (!muted && announcement != MessageAnnouncement.Suppress) {

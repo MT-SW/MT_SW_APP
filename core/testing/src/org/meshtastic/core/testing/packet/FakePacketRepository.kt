@@ -97,9 +97,6 @@ class FakePacketRepository :
     /** Every [rollbackEnroutePacket] id, in call order. */
     val rollbackEnroutePacketCalls = mutableListOf<PersistedPacketId>()
 
-    /** Every [timeOutEnroutePacket] id with its routing error, in call order. */
-    val timeOutEnroutePacketCalls = mutableListOf<Pair<PersistedPacketId, Int>>()
-
     /** Every [applyOutgoingQueueStatus] packet with its status, in call order. */
     val applyOutgoingQueueStatusCalls = mutableListOf<Pair<MeshPacket, MessageStatus>>()
 
@@ -172,7 +169,6 @@ class FakePacketRepository :
             savePacketFailure = null
             claimQueuedPacketCalls.clear()
             rollbackEnroutePacketCalls.clear()
-            timeOutEnroutePacketCalls.clear()
             applyOutgoingQueueStatusCalls.clear()
             sfppStatusUpdates.clear()
             sfppHashStatusUpdates.clear()
@@ -213,6 +209,9 @@ class FakePacketRepository :
         nextUuid = maxOf(nextUuid, id.uuid + 1)
         rows.update { it + StoredPacket(id, contactKey, packet.copy(), receivedTime, read, filtered) }
     }
+
+    /** The routing error stored on row [id], or null when there is no such row. */
+    fun storedRoutingError(id: PersistedPacketId): Int? = rows.value.firstOrNull { it.id == id }?.routingError
 
     /** Seeds several rows in one update, so a collector sees them arrive together. */
     fun seedPackets(packets: List<Triple<PersistedPacketId, String, DataPacket>>) {
@@ -388,17 +387,16 @@ class FakePacketRepository :
         .filter { it.reaction.status == MessageStatus.ENROUTE }
         .map { PersistedReaction(it.id, it.reaction) }
 
-    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, routingError: Int): Boolean {
-        timeOutEnroutePacketCalls += id to routingError
+    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, packetId: Int, routingError: Int): Boolean {
         val row = rows.value.firstOrNull { it.id == id }
-        if (row?.packet?.status != MessageStatus.ENROUTE) return false
+        if (row?.packet?.status != MessageStatus.ENROUTE || row.packet.id != packetId) return false
         updateRow(id) { it.copy(packet = it.packet.copy(status = MessageStatus.ERROR), routingError = routingError) }
         return true
     }
 
-    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, routingError: Int): Boolean {
+    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, packetId: Int, routingError: Int): Boolean {
         val row = reactions.value.firstOrNull { it.id == id }
-        if (row?.reaction?.status != MessageStatus.ENROUTE) return false
+        if (row?.reaction?.status != MessageStatus.ENROUTE || row.reaction.packetId != packetId) return false
         reactions.update { list ->
             list.map {
                 if (it.id == id) {
@@ -524,23 +522,39 @@ class FakePacketRepository :
     override suspend fun resolveOutgoingPacket(packet: MeshPacket): PersistedPacket? =
         outgoingCandidates(packet).singleOrNull()?.persisted
 
-    override suspend fun applyOutgoingQueueStatus(packet: MeshPacket, status: MessageStatus): PersistedPacket? {
+    override suspend fun applyOutgoingQueueStatus(
+        packet: MeshPacket,
+        status: MessageStatus,
+        routingError: Int?,
+    ): PersistedPacket? {
         applyOutgoingQueueStatusCalls += packet to status
         val match = outgoingCandidates(packet).singleOrNull() ?: return null
         if (shouldApplyOutgoingQueueStatus(match.packet.status, status)) {
-            updateRow(match.id) { it.copy(packet = it.packet.copy(status = status)) }
+            updateRow(match.id) {
+                it.copy(packet = it.packet.copy(status = status), routingError = routingError ?: it.routingError)
+            }
         }
         return match.persisted
     }
 
-    override suspend fun applyOutgoingReactionQueueStatus(packetId: Int, status: MessageStatus): PersistedReaction? {
+    override suspend fun applyOutgoingReactionQueueStatus(
+        packetId: Int,
+        status: MessageStatus,
+        routingError: Int?,
+    ): PersistedReaction? {
         val match =
             reactions.value
                 .filter { it.reaction.packetId == packetId }
                 .singleOrNull { it.reaction.status != MessageStatus.RECEIVED } ?: return null
         if (shouldApplyOutgoingQueueStatus(match.reaction.status, status)) {
             reactions.update { list ->
-                list.map { if (it.id == match.id) it.copy(reaction = it.reaction.copy(status = status)) else it }
+                list.map {
+                    if (it.id != match.id) return@map it
+                    val reaction = it.reaction
+                    it.copy(
+                        reaction = reaction.copy(status = status, routingError = routingError ?: reaction.routingError),
+                    )
+                }
             }
         }
         return PersistedReaction(match.id, match.reaction)

@@ -18,6 +18,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **Wijzigingen uit het origineel (alle versies, 17 december 2026).** Een kanaal kan op het apparaat worden gedempt (zoemer, led, scherm en telefoonmeldingen; firmware 2.7.13 of nieuwer). Bij een niet verzonden bericht zie je de reden. Opnieuw verzenden krijgt de volledige bevestigingstijd.
 - **Wijzigingen uit de oorspronkelijke app (14 december 2026).** Bij een afwijkende openbare sleutel ziet u beide sleutels. Een gedeelde contact- of kanaallink bevat de QR-code als afbeelding (Android, iPhone/iPad). De licentiemodus legt de ondertekening beter uit.
 - Computer: na het starten krijgt het venster weer de opgeslagen grootte en positie.
 - nRF52-firmware-update via Bluetooth: oplossingen uit de nieuwe verbindingsbibliotheek voor een apparaat dat herstart zonder te bevestigen (vooral Linux), en een preciezere reden bij een fout.

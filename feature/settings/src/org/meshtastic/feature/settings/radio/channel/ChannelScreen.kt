@@ -28,7 +28,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -414,7 +414,6 @@ private fun ModemPresetInfo(modemPresetName: String, onClick: () -> Unit) {
         Modifier.padding(top = 12.dp).fillMaxWidth().semantics {
             this.onClick(label = navigateLabel, action = null)
         },
-        shape = RoundedCornerShape(8.dp),
         colors = CardDefaults.outlinedCardColors(containerColor = Color.Transparent),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
     ) {

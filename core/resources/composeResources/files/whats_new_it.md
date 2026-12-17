@@ -18,6 +18,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- **Modifiche dall’originale (tutte le versioni, 17 dicembre 2026).** Un canale può essere silenziato sul dispositivo (cicalino, LED, schermo e notifiche dei telefoni; firmware 2.7.13 o successivo). Un messaggio non inviato mostra il motivo. Il nuovo invio ha tutto il tempo per la conferma.
 - **Modifiche dall’app originale (14 dicembre 2026).** Se la chiave pubblica non corrisponde si vedono entrambe le chiavi. Il link condiviso di contatto o canali include l’immagine del codice QR (Android, iPhone/iPad). La modalità con licenza spiega meglio le firme.
 - Computer: all’avvio la finestra torna alla dimensione e alla posizione salvate.
 - Aggiornamento del firmware nRF52 via Bluetooth: correzioni dalla nuova libreria di connessione per un dispositivo che si riavvia senza conferma (soprattutto Linux) e un motivo dell’errore più preciso.

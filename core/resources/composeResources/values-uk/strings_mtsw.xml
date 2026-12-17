@@ -5162,4 +5162,13 @@
     <string name="xr_terrain_on_desk">Переглянути на столі</string>
     <string name="xr_terrain_unavailable">Не вдалося завантажити рельєф. Перевірте з’єднання та спробуйте ще раз.</string>
     <string name="xr_terrain_zoom">Масштаб</string>
+    <string name="message_send_error_connection_lost">З’єднання втрачено</string>
+    <string name="message_send_error_connection_lost_detail">З’єднання з пристроєм завершилося до того, як він підтвердив це повідомлення. Повторіть після підключення.</string>
+    <string name="message_send_error_not_sent">Не надіслано</string>
+    <string name="message_send_error_not_sent_detail">Це повідомлення не дійшло до пристрою. Спробуйте ще раз.</string>
+    <string name="message_send_error_radio_rejected">Пристрій не прийняв повідомлення</string>
+    <string name="message_send_error_radio_rejected_detail">Пристрій відмовився додати повідомлення в чергу, тому його не надіслано. Спробуйте ще раз.</string>
+    <string name="mute_on_radio">Вимкнути звук на пристрої</string>
+    <string name="mute_on_radio_summary">Вимикає зумер, світлодіод і сповіщення на екрані для цього каналу на пристрої, а також сповіщення на всіх підключених телефонах</string>
+    <string name="muted_on_radio">Звук вимкнено на пристрої</string>
 </resources>

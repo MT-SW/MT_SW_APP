@@ -64,10 +64,10 @@ import org.meshtastic.feature.messaging.translation.UpdatableKnowledge
 import org.meshtastic.feature.messaging.translation.WhisperCppEngine
 import java.io.File
 
-/** Provides keyword-only fallback AI assistant for the F-Droid flavor (no on-device model). */
+/** Provides keyword-only fallback AI assistant for the FOSS flavor (no on-device model). */
 @ContributesTo(AppScope::class)
 @BindingContainer
-object FdroidAiBindings {
+object FossAiBindings {
     @Provides
     @SingleIn(AppScope::class)
     fun docTranslationService(): DocTranslationService = NoOpDocTranslator()
@@ -214,6 +214,6 @@ object FdroidAiBindings {
 /** Asystent dokumentacji bez modelu: wyszukiwanie po słowach kluczowych (wiązanie, które zginęło przy scalaniu). */
 @ContributesTo(AppScope::class)
 @BindingContainer
-interface FdroidAiBinds {
+interface FossAiBinds {
     @Binds val KeywordFallbackAssistant.bindAiDocAssistant: AIDocAssistant
 }

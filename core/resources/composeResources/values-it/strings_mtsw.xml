@@ -4642,4 +4642,13 @@
     <string name="xr_terrain_on_desk">Guarda sulla scrivania</string>
     <string name="xr_terrain_unavailable">Impossibile caricare il terreno. Controlla la connessione e riprova.</string>
     <string name="xr_terrain_zoom">Zoom</string>
+    <string name="message_send_error_connection_lost">Connessione persa</string>
+    <string name="message_send_error_connection_lost_detail">La connessione con il dispositivo è terminata prima che confermasse questo messaggio. Riprova dopo la riconnessione.</string>
+    <string name="message_send_error_not_sent">Non inviato</string>
+    <string name="message_send_error_not_sent_detail">Questo messaggio non è mai arrivato al dispositivo. Riprova.</string>
+    <string name="message_send_error_radio_rejected">Il dispositivo non ha accettato il messaggio</string>
+    <string name="message_send_error_radio_rejected_detail">Il dispositivo ha rifiutato di mettere in coda il messaggio, che quindi non è stato inviato. Riprova.</string>
+    <string name="mute_on_radio">Silenzia sul dispositivo</string>
+    <string name="mute_on_radio_summary">Silenzia cicalino, LED e avvisi sullo schermo di questo canale sul dispositivo, e le notifiche su ogni telefono collegato</string>
+    <string name="muted_on_radio">Silenziato sul dispositivo</string>
 </resources>

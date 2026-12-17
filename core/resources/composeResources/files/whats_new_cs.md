@@ -18,6 +18,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **Změny z originálu (všechny verze, 17. prosince 2026).** Kanál lze ztlumit na zařízení (bzučák, LED, displej a oznámení v telefonech; firmware 2.7.13 nebo novější). U neodeslané zprávy je vidět důvod. Opakované odeslání má plný čas na potvrzení.
 - **Změny z původní aplikace (14. prosince 2026).** Při neshodě veřejného klíče jsou vidět oba klíče. Sdílený odkaz na kontakt nebo kanály obsahuje obrázek QR kódu (Android, iPhone/iPad). Licencovaný režim podrobněji popisuje podpisy.
 - Počítač: po spuštění se okno vrátí na uloženou velikost a polohu.
 - Aktualizace firmwaru nRF52 přes Bluetooth: opravy z nové komunikační knihovny pro případ, kdy se zařízení restartuje bez potvrzení (hlavně Linux), a přesnější důvod chyby.

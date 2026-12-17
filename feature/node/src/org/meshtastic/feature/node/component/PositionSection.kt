@@ -97,7 +97,6 @@ internal fun PositionInlineContent(
     FilledTonalButton(
         onClick = { onAction(NodeDetailAction.OpenCompass(node, displayUnits)) },
         modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
     ) {
         Icon(MeshtasticIcons.Compass, null, Modifier.size(ButtonDefaults.IconSize))
         Spacer(Modifier.width(6.dp))
@@ -112,7 +111,6 @@ internal fun PositionInlineContent(
         FilledTonalButton(
             onClick = { onAction(NodeDetailAction.Navigate(MapRoute.MeshHud(focusNodeNum = node.num))) },
             modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.large,
         ) {
             Icon(MeshtasticIcons.CenterFocusStrong, null, Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(6.dp))
@@ -195,7 +193,6 @@ internal fun PositionInlineContent(
         FilledTonalButton(
             onClick = { onAction(NodeDetailAction.Navigate(MapRoute.Map(plannerNodeNum = node.num))) },
             modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.large,
         ) {
             Icon(MeshtasticIcons.CellTower, null, Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(6.dp))

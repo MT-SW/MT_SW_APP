@@ -39,6 +39,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenuItem
@@ -1812,18 +1814,10 @@ private fun PinPairingRequiredState(onOpenBluetoothSettings: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(24.dp))
-        val largeHeight = ButtonDefaults.LargeContainerHeight
-        Button(
-            onClick = onOpenBluetoothSettings,
-            shapes = ButtonDefaults.shapesFor(largeHeight),
-            modifier = Modifier.fillMaxWidth().height(largeHeight),
-        ) {
+        Button(onClick = onOpenBluetoothSettings, modifier = Modifier.fillMaxWidth()) {
             Icon(MeshtasticIcons.Bluetooth, contentDescription = null)
             Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(Res.string.open_bluetooth_settings),
-                style = ButtonDefaults.textStyleFor(largeHeight),
-            )
+            Text(stringResource(Res.string.open_bluetooth_settings))
         }
     }
 }
@@ -1898,7 +1892,6 @@ private fun ReadyActionButton(
 ) {
     if (state.updateMethod is FirmwareUpdateMethod.Unknown) return
     if (selectedReleaseType != FirmwareReleaseType.LOCAL && state.release == null) return
-    val largeHeight = ButtonDefaults.LargeContainerHeight
     Column {
         Button(
             onClick = onClick,
@@ -1908,10 +1901,7 @@ private fun ReadyActionButton(
             if (selectedReleaseType == FirmwareReleaseType.LOCAL) {
                 Icon(MeshtasticIcons.Folder, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(Res.string.firmware_update_select_file),
-                    style = ButtonDefaults.textStyleFor(largeHeight),
-                )
+                Text(stringResource(Res.string.firmware_update_select_file))
             } else {
                 Icon(
                     imageVector =
@@ -1933,7 +1923,6 @@ private fun ReadyActionButton(
                     } else {
                         stringResource(Res.string.firmware_update_update)
                     },
-                    style = ButtonDefaults.textStyleFor(largeHeight),
                 )
             }
         }

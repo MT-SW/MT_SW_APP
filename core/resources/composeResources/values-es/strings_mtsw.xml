@@ -5485,4 +5485,13 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Acercar</string>
     <string name="zoom_out">Alejar</string>
+    <string name="message_send_error_connection_lost">Conexión perdida</string>
+    <string name="message_send_error_connection_lost_detail">La conexión con tu dispositivo terminó antes de que confirmara este mensaje. Inténtalo de nuevo cuando vuelvas a conectarte.</string>
+    <string name="message_send_error_not_sent">No enviado</string>
+    <string name="message_send_error_not_sent_detail">Este mensaje nunca llegó a tu dispositivo. Inténtalo de nuevo.</string>
+    <string name="message_send_error_radio_rejected">El dispositivo no aceptó el mensaje</string>
+    <string name="message_send_error_radio_rejected_detail">Tu dispositivo se negó a poner el mensaje en cola, así que no se envió. Inténtalo de nuevo.</string>
+    <string name="mute_on_radio">Silenciar en el dispositivo</string>
+    <string name="mute_on_radio_summary">Silencia el zumbador, el LED y los avisos en pantalla de este canal en el dispositivo, y sus notificaciones en todos los teléfonos conectados</string>
+    <string name="muted_on_radio">Silenciado en el dispositivo</string>
 </resources>

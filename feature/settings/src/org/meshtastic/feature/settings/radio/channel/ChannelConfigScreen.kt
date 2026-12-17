@@ -197,6 +197,8 @@ private fun ChannelConfigScreen(
                 val old = settingsListInput.getOrNull(index)?.descriptionKey()
                 pendingDescription = old to text
             },
+            canMuteOnRadio = capabilities.canMuteChannel,
+            legacyPrimary = index == 0 && !capabilities.failsClosedWithoutModuleSettings,
             onAddClick = { settings, pskEditState ->
                 pendingDescription?.let { (old, text) -> onDescriptionSave(old, settings.descriptionKey(), text) }
                 pendingDescription = null

@@ -5040,4 +5040,13 @@
     <string name="xr_terrain_on_desk">Visa på skrivbordet</string>
     <string name="xr_terrain_unavailable">Terrängen kunde inte läsas in. Kontrollera anslutningen och försök igen.</string>
     <string name="xr_terrain_zoom">Zooma</string>
+    <string name="message_send_error_connection_lost">Anslutningen bröts</string>
+    <string name="message_send_error_connection_lost_detail">Anslutningen till din enhet avslutades innan den bekräftade meddelandet. Försök igen när du är återansluten.</string>
+    <string name="message_send_error_not_sent">Inte skickat</string>
+    <string name="message_send_error_not_sent_detail">Meddelandet nådde aldrig din enhet. Försök igen.</string>
+    <string name="message_send_error_radio_rejected">Enheten tog inte emot meddelandet</string>
+    <string name="message_send_error_radio_rejected_detail">Din enhet vägrade köa meddelandet, så det skickades inte. Försök igen.</string>
+    <string name="mute_on_radio">Tysta på enheten</string>
+    <string name="mute_on_radio_summary">Tystar summer, lysdiod och skärmaviseringar för den här kanalen på enheten, och aviseringarna på alla anslutna telefoner</string>
+    <string name="muted_on_radio">Tystad på enheten</string>
 </resources>

@@ -5275,4 +5275,13 @@
     <string name="licensed_amateur_radio_signed_text">Activarea acestei opțiuni dezactivează criptarea și nu este compatibilă cu rețeaua mesh implicită. În funcție de regula de semnare, firmware-ul semnează doar pachetele în care încape o semnătură, deci nu tot traficul este semnat. Un NodeInfo semnat leagă indicativul dvs. de cheia nodului, dar nu dovedește că aveți licență. Semnătura dovedește cine a trimis un mesaj și detectează modificările. Nu face traficul privat și nu împiedică retransmiterea lui.</string>
     <string name="public_key_new">Cheie publică nouă</string>
     <string name="public_key_on_file">Cheie publică salvată</string>
+    <string name="message_send_error_connection_lost">Conexiune pierdută</string>
+    <string name="message_send_error_connection_lost_detail">Conexiunea cu dispozitivul s-a încheiat înainte ca acesta să confirme mesajul. Încercați din nou după reconectare.</string>
+    <string name="message_send_error_not_sent">Netrimis</string>
+    <string name="message_send_error_not_sent_detail">Acest mesaj nu a ajuns la dispozitiv. Încercați din nou.</string>
+    <string name="message_send_error_radio_rejected">Dispozitivul nu a acceptat mesajul</string>
+    <string name="message_send_error_radio_rejected_detail">Dispozitivul a refuzat să pună mesajul în coadă, deci nu a fost trimis. Încercați din nou.</string>
+    <string name="mute_on_radio">Dezactivați sunetul pe dispozitiv</string>
+    <string name="mute_on_radio_summary">Oprește soneria, LED-ul și alertele de pe ecran ale acestui canal pe dispozitiv, precum și notificările pe fiecare telefon conectat</string>
+    <string name="muted_on_radio">Sunet dezactivat pe dispozitiv</string>
 </resources>

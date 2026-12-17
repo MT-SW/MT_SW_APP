@@ -4709,4 +4709,13 @@
     <string name="xr_terrain_on_desk">Auf dem Schreibtisch ansehen</string>
     <string name="xr_terrain_unavailable">Das Gelände konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.</string>
     <string name="xr_terrain_zoom">Zoom</string>
+    <string name="message_send_error_connection_lost">Verbindung verloren</string>
+    <string name="message_send_error_connection_lost_detail">Die Verbindung zu deinem Gerät wurde beendet, bevor es diese Nachricht bestätigt hat. Versuche es nach dem erneuten Verbinden noch einmal.</string>
+    <string name="message_send_error_not_sent">Nicht gesendet</string>
+    <string name="message_send_error_not_sent_detail">Diese Nachricht hat dein Gerät nie erreicht. Versuche es erneut.</string>
+    <string name="message_send_error_radio_rejected">Gerät hat die Nachricht nicht angenommen</string>
+    <string name="message_send_error_radio_rejected_detail">Dein Gerät hat die Nachricht nicht in die Warteschlange aufgenommen, sie wurde nicht gesendet. Versuche es erneut.</string>
+    <string name="mute_on_radio">Auf dem Gerät stummschalten</string>
+    <string name="mute_on_radio_summary">Schaltet Summer, LED und Bildschirmhinweise dieses Kanals auf dem Gerät stumm, ebenso die Benachrichtigungen auf jedem verbundenen Telefon</string>
+    <string name="muted_on_radio">Auf dem Gerät stummgeschaltet</string>
 </resources>

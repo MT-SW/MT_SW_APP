@@ -4467,4 +4467,13 @@
     <string name="xr_terrain_on_desk">Zobrazit na stole</string>
     <string name="xr_terrain_unavailable">Terén se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="xr_terrain_zoom">Přiblížení</string>
+    <string name="message_send_error_connection_lost">Spojení ztraceno</string>
+    <string name="message_send_error_connection_lost_detail">Spojení se zařízením skončilo dříve, než tuto zprávu potvrdilo. Po opětovném připojení to zkuste znovu.</string>
+    <string name="message_send_error_not_sent">Neodesláno</string>
+    <string name="message_send_error_not_sent_detail">Tato zpráva se do zařízení nedostala. Zkuste to znovu.</string>
+    <string name="message_send_error_radio_rejected">Zařízení zprávu nepřijalo</string>
+    <string name="message_send_error_radio_rejected_detail">Zařízení odmítlo zařadit zprávu do fronty, proto nebyla odeslána. Zkuste to znovu.</string>
+    <string name="mute_on_radio">Ztlumit na zařízení</string>
+    <string name="mute_on_radio_summary">Ztlumí bzučák, LED a upozornění na displeji pro tento kanál na zařízení i oznámení na každém připojeném telefonu</string>
+    <string name="muted_on_radio">Ztlumeno na zařízení</string>
 </resources>

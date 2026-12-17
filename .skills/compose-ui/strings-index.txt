@@ -3009,6 +3009,12 @@ message_routing_error_rate_limit_exceeded_detail
 message_routing_error_timeout_detail
 message_routing_error_too_large
 message_routing_error_too_large_detail
+message_send_error_connection_lost
+message_send_error_connection_lost_detail
+message_send_error_not_sent
+message_send_error_not_sent_detail
+message_send_error_radio_rejected
+message_send_error_radio_rejected_detail
 message_split_incomplete
 message_split_pending
 message_split_receiving
@@ -3206,6 +3212,8 @@ mute_8_hours
 mute_add
 mute_always
 mute_notifications
+mute_on_radio
+mute_on_radio_summary
 mute_remove
 mute_selected
 mute_sender_action
@@ -3216,6 +3224,7 @@ mute_status_always
 mute_status_muted_for_days
 mute_status_muted_for_hours
 mute_status_unmuted
+muted_on_radio
 name
 name_cannot_be_empty
 ### NAV ###

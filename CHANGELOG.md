@@ -38,6 +38,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Zmiany z oryginału (wszystkie wersje, 17 grudnia 2026).** Kanał można wyciszyć na urządzeniu (brzęczyk, dioda, ekran i powiadomienia na telefonach; firmware 2.7.13 lub nowszy). Przy niewysłanej wiadomości widać powód. Spóźniony brak potwierdzenia nie oznacza ponownie wysłanej wiadomości jako błędnej, a ponowne wysłanie ma pełny czas na potwierdzenie, także po ponownym połączeniu. Komputer: narzędzie wiadomości dla asystentów (MCP) podaje, dlaczego wysyłanie się nie udało. Nowsze biblioteki: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
 * **Zmiany z oryginału (14 grudnia 2026).** Przy niezgodnym kluczu publicznym widać oba klucze. Udostępniany link kontaktu i kanałów ma dołączony obrazek kodu QR (Android, iPhone/iPad). Tryb licencjonowany dokładniej opisuje podpisy.
 * Komputer: po uruchomieniu okno wraca do zapisanego rozmiaru i położenia.
 * Aktualizacja firmware nRF52 przez Bluetooth: poprawki z nowej biblioteki łączności, gdy urządzenie restartuje się bez potwierdzenia (głównie Linux), oraz dokładniejszy powód błędu.
@@ -278,6 +279,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Zmiany z oryginału (wszystkie wersje, 17 grudnia 2026).** Kanał można wyciszyć na urządzeniu (brzęczyk, dioda, ekran i powiadomienia na telefonach; firmware 2.7.13 lub nowszy). Przy niewysłanej wiadomości widać powód. Spóźniony brak potwierdzenia nie oznacza ponownie wysłanej wiadomości jako błędnej, a ponowne wysłanie ma pełny czas na potwierdzenie, także po ponownym połączeniu. Komputer: narzędzie wiadomości dla asystentów (MCP) podaje, dlaczego wysyłanie się nie udało. Nowsze biblioteki: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
 * Komputer: po uruchomieniu okno wraca do zapisanego rozmiaru i położenia.
 * Aktualizacja firmware nRF52 przez Bluetooth: poprawki z nowej biblioteki łączności, gdy urządzenie restartuje się bez potwierdzenia (głównie Linux), oraz dokładniejszy powód błędu.
 * Komputer: gdy karta graficzna nie może narysować mapy, zamiast pustego okna pojawia się informacja, co się stało i co zwykle pomaga.
@@ -1185,6 +1187,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Changes from the original (all versions, 17 December 2026).** A channel can be muted on the radio (buzzer, LED, screen and phone notifications; firmware 2.7.13 or newer). A message that was not sent shows why. A stale missing confirmation no longer fails a resent message, and a resent message keeps the full time to be confirmed, also across a reconnect. Desktop: the message tool for assistants (MCP) reports why sending failed. Newer libraries: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
 * **Changes from the original app (14 December 2026).** A public key mismatch now shows both keys. A shared contact or channel link carries the QR code picture (Android, iPhone/iPad). Licensed mode explains signing in more detail.
 * Computer: after a start the window returns to the saved size and position.
 * nRF52 firmware update over Bluetooth: fixes from the new connectivity library for a device that restarts without confirming (mostly Linux), and a more precise reason for a failure.
@@ -1425,6 +1428,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Changes from the original (all versions, 17 December 2026).** A channel can be muted on the radio (buzzer, LED, screen and phone notifications; firmware 2.7.13 or newer). A message that was not sent shows why. A stale missing confirmation no longer fails a resent message, and a resent message keeps the full time to be confirmed, also across a reconnect. Desktop: the message tool for assistants (MCP) reports why sending failed. Newer libraries: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
 * Computer: after a start the window returns to the saved size and position.
 * nRF52 firmware update over Bluetooth: fixes from the new connectivity library for a device that restarts without confirming (mostly Linux), and a more precise reason for a failure.
 * Computer: when the graphics card cannot draw the map, a message says what happened and what usually helps, instead of an empty window.

@@ -111,6 +111,7 @@ private fun DownloadingFab(readiness: ModelReadiness.Downloading, onClick: () ->
         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
     ) {
         Box(contentAlignment = Alignment.Center) {
+            // A ring around the FAB edge, which LoadingIndicator can't draw; sized to the FAB container.
             if (targetProgress > 0f) {
                 ProgressRing(
                     progress = animatedProgress,

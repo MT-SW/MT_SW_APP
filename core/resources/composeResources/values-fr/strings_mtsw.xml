@@ -4860,4 +4860,13 @@
     <string name="xr_terrain_on_desk">Voir sur votre bureau</string>
     <string name="xr_terrain_unavailable">Impossible de charger le terrain. Vérifiez la connexion et réessayez.</string>
     <string name="xr_terrain_zoom">Zoom</string>
+    <string name="message_send_error_connection_lost">Connexion perdue</string>
+    <string name="message_send_error_connection_lost_detail">La connexion avec votre appareil s’est terminée avant qu’il confirme ce message. Réessayez une fois reconnecté.</string>
+    <string name="message_send_error_not_sent">Non envoyé</string>
+    <string name="message_send_error_not_sent_detail">Ce message n’est jamais arrivé à votre appareil. Réessayez.</string>
+    <string name="message_send_error_radio_rejected">L’appareil n’a pas accepté le message</string>
+    <string name="message_send_error_radio_rejected_detail">Votre appareil a refusé de mettre ce message en file d’attente, il n’a donc pas été envoyé. Réessayez.</string>
+    <string name="mute_on_radio">Couper le son sur l’appareil</string>
+    <string name="mute_on_radio_summary">Coupe le buzzer, la LED et les alertes à l’écran de ce canal sur l’appareil, ainsi que les notifications sur tous les téléphones connectés</string>
+    <string name="muted_on_radio">Son coupé sur l’appareil</string>
 </resources>

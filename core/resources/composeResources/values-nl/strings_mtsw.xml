@@ -5941,4 +5941,13 @@
     <string name="xr_terrain_zoom">Zoomen</string>
     <string name="zoom_in">Inzoomen</string>
     <string name="zoom_out">Uitzoomen</string>
+    <string name="message_send_error_connection_lost">Verbinding verbroken</string>
+    <string name="message_send_error_connection_lost_detail">De verbinding met je apparaat werd verbroken voordat het dit bericht bevestigde. Probeer het opnieuw na het verbinden.</string>
+    <string name="message_send_error_not_sent">Niet verzonden</string>
+    <string name="message_send_error_not_sent_detail">Dit bericht heeft je apparaat nooit bereikt. Probeer het opnieuw.</string>
+    <string name="message_send_error_radio_rejected">Apparaat accepteerde het bericht niet</string>
+    <string name="message_send_error_radio_rejected_detail">Je apparaat weigerde dit bericht in de wachtrij te zetten, dus het is niet verzonden. Probeer het opnieuw.</string>
+    <string name="mute_on_radio">Dempen op apparaat</string>
+    <string name="mute_on_radio_summary">Dempt de zoemer, led en schermmeldingen van dit kanaal op het apparaat, en de meldingen op elke verbonden telefoon</string>
+    <string name="muted_on_radio">Gedempt op apparaat</string>
 </resources>

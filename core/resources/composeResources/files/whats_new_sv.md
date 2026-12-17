@@ -18,6 +18,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- **Ändringar från originalet (alla versioner, 17 december 2026).** En kanal kan tystas på enheten (summer, lysdiod, skärm och telefonaviseringar; firmware 2.7.13 eller nyare). Ett meddelande som inte skickats visar varför. Omsändning får hela bekräftelsetiden.
 - **Ändringar från originalet (14 december 2026).** Vid en nyckel som inte stämmer syns båda nycklarna. Den delbara länken för kontakt och kanaler har en bifogad QR-kod (Android, iPhone/iPad). Det licensierade läget beskriver signaturerna mer exakt.
 - Dator: efter start återgår fönstret till sin sparade storlek och position.
 - Firmwareuppdatering av nRF52 via Bluetooth: rättningar från det nya kommunikationsbiblioteket när enheten startar om utan bekräftelse (främst Linux), och en exaktare orsak vid fel.

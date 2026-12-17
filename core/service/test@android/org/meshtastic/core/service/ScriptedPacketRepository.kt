@@ -83,9 +83,11 @@ internal class ScriptedPacketRepository : PacketRepository {
 
     override suspend fun getEnrouteReactions(): List<PersistedReaction> = error("not used")
 
-    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, routingError: Int): Boolean = error("not used")
+    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, packetId: Int, routingError: Int): Boolean =
+        error("not used")
 
-    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, routingError: Int): Boolean = error("not used")
+    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, packetId: Int, routingError: Int): Boolean =
+        error("not used")
 
     override suspend fun savePacket(
         myNodeNum: Int,
@@ -120,11 +122,17 @@ internal class ScriptedPacketRepository : PacketRepository {
 
     override suspend fun resolveOutgoingPacket(packet: MeshPacket): PersistedPacket? = error("not used")
 
-    override suspend fun applyOutgoingQueueStatus(packet: MeshPacket, status: MessageStatus): PersistedPacket? =
-        error("not used")
+    override suspend fun applyOutgoingQueueStatus(
+        packet: MeshPacket,
+        status: MessageStatus,
+        routingError: Int?,
+    ): PersistedPacket? = error("not used")
 
-    override suspend fun applyOutgoingReactionQueueStatus(packetId: Int, status: MessageStatus): PersistedReaction? =
-        error("not used")
+    override suspend fun applyOutgoingReactionQueueStatus(
+        packetId: Int,
+        status: MessageStatus,
+        routingError: Int?,
+    ): PersistedReaction? = error("not used")
 
     override suspend fun updateMessageId(d: DataPacket, id: Int) = error("not used")
 

@@ -49,6 +49,7 @@ import org.meshtastic.core.model.isFromLocal
 import org.meshtastic.core.model.isLicensedLocal
 import org.meshtastic.core.model.util.MessageSplitter
 import org.meshtastic.core.model.util.getChannel
+import org.meshtastic.core.model.util.isRadioMuted
 import org.meshtastic.core.repository.ConnectionStateProvider
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.PacketRepository
@@ -212,6 +213,7 @@ class ContactsViewModel(
                         (user.is_unmessagable ?: false) ||
                         (!toBroadcast && !node.hasDirectMessagePath(localIsLicensed)),
                     isRetired = isRetired,
+                    isRadioMuted = channelSet.isRadioMuted(contactKey),
                     nodeColors =
                     if (!toBroadcast) {
                         node.colors

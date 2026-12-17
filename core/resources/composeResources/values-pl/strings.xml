@@ -5524,4 +5524,13 @@
     <string name="map_download_errors">Pobieranie zakończone z %1$d błędami</string>
     <string name="mute_status_muted_for_days">Wyciszono na %1$d dni, %2$s godzin</string>
     <string name="mute_status_muted_for_hours">Wyciszono na %1$s godzin</string>
+    <string name="message_send_error_connection_lost">Utracono połączenie</string>
+    <string name="message_send_error_connection_lost_detail">Połączenie z urządzeniem zakończyło się, zanim potwierdziło ono tę wiadomość. Spróbuj ponownie po połączeniu.</string>
+    <string name="message_send_error_not_sent">Nie wysłano</string>
+    <string name="message_send_error_not_sent_detail">Ta wiadomość nie dotarła do urządzenia. Spróbuj ponownie.</string>
+    <string name="message_send_error_radio_rejected">Urządzenie nie przyjęło wiadomości</string>
+    <string name="message_send_error_radio_rejected_detail">Urządzenie odmówiło dodania tej wiadomości do kolejki, więc nie została wysłana. Spróbuj ponownie.</string>
+    <string name="mute_on_radio">Wycisz na urządzeniu</string>
+    <string name="mute_on_radio_summary">Wycisza brzęczyk, diodę i alerty ekranowe tego kanału na urządzeniu oraz powiadomienia na każdym telefonie, który jest z nim połączony</string>
+    <string name="muted_on_radio">Wyciszony na urządzeniu</string>
 </resources>

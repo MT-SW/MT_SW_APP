@@ -168,13 +168,14 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val 
     }
 
     // A null from withDb means no database was available, so nothing was timed out.
-    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, routingError: Int): Boolean =
+    override suspend fun timeOutEnroutePacket(id: PersistedPacketId, packetId: Int, routingError: Int): Boolean =
         withContext(dispatchers.io + NonCancellable) {
-            dbManager.withDb { it.packetDao().timeOutEnroutePacket(id.myNodeNum, id.uuid, routingError) } ?: false
+            dbManager.withDb { it.packetDao().timeOutEnroutePacket(id.myNodeNum, id.uuid, packetId, routingError) }
+                ?: false
         }
 
     // A null from withDb means no database was available, so nothing was timed out.
-    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, routingError: Int): Boolean =
+    override suspend fun timeOutEnrouteReaction(id: PersistedReactionId, packetId: Int, routingError: Int): Boolean =
         withContext(dispatchers.io + NonCancellable) {
             dbManager.withDb {
                 it.packetDao()
@@ -183,6 +184,7 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val 
                         replyId = id.replyId,
                         userId = id.userId,
                         emoji = id.emoji,
+                        packetId = packetId,
                         routingError = routingError,
                     )
             } ?: false
@@ -333,24 +335,30 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val 
         .withReadDb { it.packetDao().resolveOutgoingPacket(packet) }
         ?.let { stored -> PersistedPacket(PersistedPacketId(stored.myNodeNum, stored.uuid), stored.data) }
 
-    override suspend fun applyOutgoingQueueStatus(packet: MeshPacket, status: MessageStatus): PersistedPacket? =
-        withContext(dispatchers.io + NonCancellable) {
-            dbManager
-                .withDb { it.packetDao().applyOutgoingQueueStatus(packet, status) }
-                ?.let { stored -> PersistedPacket(PersistedPacketId(stored.myNodeNum, stored.uuid), stored.data) }
-        }
+    override suspend fun applyOutgoingQueueStatus(
+        packet: MeshPacket,
+        status: MessageStatus,
+        routingError: Int?,
+    ): PersistedPacket? = withContext(dispatchers.io + NonCancellable) {
+        dbManager
+            .withDb { it.packetDao().applyOutgoingQueueStatus(packet, status, routingError) }
+            ?.let { stored -> PersistedPacket(PersistedPacketId(stored.myNodeNum, stored.uuid), stored.data) }
+    }
 
-    override suspend fun applyOutgoingReactionQueueStatus(packetId: Int, status: MessageStatus): PersistedReaction? =
-        withContext(dispatchers.io + NonCancellable) {
-            dbManager
-                .withDb { it.packetDao().applyOutgoingReactionQueueStatus(packetId, status) }
-                ?.let { entity ->
-                    PersistedReaction(
-                        id = PersistedReactionId(entity.myNodeNum, entity.replyId, entity.userId, entity.emoji),
-                        reaction = entity.toReaction { null },
-                    )
-                }
-        }
+    override suspend fun applyOutgoingReactionQueueStatus(
+        packetId: Int,
+        status: MessageStatus,
+        routingError: Int?,
+    ): PersistedReaction? = withContext(dispatchers.io + NonCancellable) {
+        dbManager
+            .withDb { it.packetDao().applyOutgoingReactionQueueStatus(packetId, status, routingError) }
+            ?.let { entity ->
+                PersistedReaction(
+                    id = PersistedReactionId(entity.myNodeNum, entity.replyId, entity.userId, entity.emoji),
+                    reaction = entity.toReaction { null },
+                )
+            }
+    }
 
     override suspend fun updateMessageId(d: DataPacket, id: Int) {
         withContext(dispatchers.io) { dbManager.withDb { it.packetDao().updateMessageId(d, id) } }

@@ -18,6 +18,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- **Modificări din original (toate versiunile, 17 decembrie 2026).** Un canal poate fi amuțit pe dispozitiv (sonerie, LED, ecran și notificările de pe telefoane; firmware 2.7.13 sau mai nou). La un mesaj netrimis se vede motivul. Retrimiterea are tot timpul de confirmare.
 - **Modificări din aplicația originală (14 decembrie 2026).** Când cheia publică nu corespunde, se văd ambele chei. Linkul partajat de contact sau de canale include imaginea codului QR (Android, iPhone/iPad). Modul cu licență explică mai bine semnăturile.
 - Computer: după pornire, fereastra revine la dimensiunea și poziția salvate.
 - Actualizarea firmware nRF52 prin Bluetooth: corecturi din noua bibliotecă de conectare, pentru cazul în care dispozitivul repornește fără confirmare (mai ales Linux), și motivul erorii, mai precis.

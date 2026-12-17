@@ -5674,4 +5674,13 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Aumentar zoom</string>
     <string name="zoom_out">Diminuir zoom</string>
+    <string name="message_send_error_connection_lost">Conexão perdida</string>
+    <string name="message_send_error_connection_lost_detail">A conexão com seu dispositivo terminou antes de ele confirmar esta mensagem. Tente novamente após reconectar.</string>
+    <string name="message_send_error_not_sent">Não enviada</string>
+    <string name="message_send_error_not_sent_detail">Esta mensagem não chegou ao seu dispositivo. Tente novamente.</string>
+    <string name="message_send_error_radio_rejected">O dispositivo não aceitou a mensagem</string>
+    <string name="message_send_error_radio_rejected_detail">Seu dispositivo se recusou a colocar a mensagem na fila, por isso ela não foi enviada. Tente novamente.</string>
+    <string name="mute_on_radio">Silenciar no dispositivo</string>
+    <string name="mute_on_radio_summary">Silencia a campainha, o LED e os alertas na tela deste canal no dispositivo, e as notificações em todos os telefones conectados</string>
+    <string name="muted_on_radio">Silenciado no dispositivo</string>
 </resources>

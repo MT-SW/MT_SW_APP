@@ -38,6 +38,7 @@ modules:
   - feature/node
   - feature/settings
   - feature/wifi-provision
+  - plugins/aboutlibraries
   - plugins/android-build-config
   - plugins/desktop-build-config
   - plugins/detekt
@@ -47,7 +48,6 @@ modules:
   - plugins/supported-locales
   - schema-strings
   - screenshot-tests
-  - tools/aboutlibraries
   - webApp
 
 plugins:
@@ -58,3 +58,4 @@ plugins:
   - ./plugins/detekt
   - ./plugins/lint
   - ./plugins/flatpak-sources
+  - ./plugins/aboutlibraries

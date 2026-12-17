@@ -3637,4 +3637,13 @@
     <string name="xr_relay_title">Ретранслятор здесь видит %1$d из %2$d</string>
     <string name="xr_table_gestures">Коснитесь поверхности, чтобы разместить. Сведите пальцы, чтобы изменить размер, потяните, чтобы повернуть. Коснитесь двух подписей узлов, чтобы проверить связь; удерживайте рельеф, чтобы спланировать ретранслятор.</string>
     <string name="xr_terrain_on_desk">Посмотреть на столе</string>
+    <string name="message_send_error_connection_lost">Соединение потеряно</string>
+    <string name="message_send_error_connection_lost_detail">Соединение с устройством прервалось до того, как оно подтвердило это сообщение. Повторите после переподключения.</string>
+    <string name="message_send_error_not_sent">Не отправлено</string>
+    <string name="message_send_error_not_sent_detail">Это сообщение не дошло до устройства. Повторите попытку.</string>
+    <string name="message_send_error_radio_rejected">Устройство не приняло сообщение</string>
+    <string name="message_send_error_radio_rejected_detail">Устройство отказалось поставить сообщение в очередь, поэтому оно не отправлено. Повторите попытку.</string>
+    <string name="mute_on_radio">Отключить звук на устройстве</string>
+    <string name="mute_on_radio_summary">Отключает зуммер, светодиод и экранные оповещения этого канала на устройстве, а также уведомления на всех подключённых телефонах</string>
+    <string name="muted_on_radio">Звук отключён на устройстве</string>
 </resources>

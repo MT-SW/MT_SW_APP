@@ -18,6 +18,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Orijinalden gelen değişiklikler (tüm sürümler, 17 Aralık 2026).** Bir kanal cihazda sessize alınabilir (sesli uyarı, LED, ekran ve telefon bildirimleri; donanım yazılımı 2.7.13 veya üstü). Gönderilemeyen mesajda nedeni görünür. Yeniden gönderimde onay süresi tam olarak verilir.
 - **Özgün uygulamadan değişiklikler (14 Aralık 2026).** Genel anahtar uyuşmadığında iki anahtar da görünür. Paylaşılan kişi veya kanal bağlantısına QR kodu resmi eklenir (Android, iPhone/iPad). Lisanslı mod imzaları daha ayrıntılı anlatır.
 - Bilgisayar: başlatıldığında pencere kaydedilen boyut ve konuma geri döner.
 - Bluetooth üzerinden nRF52 yazılım güncellemesi: cihaz onay olmadan yeniden başlarsa yeni bağlantı kitaplığından düzeltmeler (çoğunlukla Linux) ve hatanın daha ayrıntılı nedeni.

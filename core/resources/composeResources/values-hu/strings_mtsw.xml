@@ -5487,4 +5487,13 @@
     <string name="licensed_amateur_radio_signed_text">Ennek a beállításnak a bekapcsolása kikapcsolja a titkosítást, és nem kompatibilis az alapértelmezett mesh hálózattal. Az aláírási szabálytól függően a firmware csak azokat a csomagokat írja alá, amelyekbe belefér az aláírás, ezért nem minden forgalom aláírt. Az aláírt NodeInfo a hívójeledet a csomópont kulcsához köti, de nem bizonyítja, hogy van engedélyed. Az aláírás igazolja, ki küldte az üzenetet, és észleli a módosításokat. Nem teszi titkossá a forgalmat, és nem akadályozza meg az újraküldését.</string>
     <string name="public_key_new">Új nyilvános kulcs</string>
     <string name="public_key_on_file">Mentett nyilvános kulcs</string>
+    <string name="message_send_error_connection_lost">Megszakadt a kapcsolat</string>
+    <string name="message_send_error_connection_lost_detail">A kapcsolat megszakadt, mielőtt az eszköz visszaigazolta volna az üzenetet. Próbáld újra az újracsatlakozás után.</string>
+    <string name="message_send_error_not_sent">Nincs elküldve</string>
+    <string name="message_send_error_not_sent_detail">Ez az üzenet nem jutott el az eszközre. Próbáld újra.</string>
+    <string name="message_send_error_radio_rejected">Az eszköz nem fogadta el az üzenetet</string>
+    <string name="message_send_error_radio_rejected_detail">Az eszköz nem vette fel az üzenetet a sorba, ezért nem lett elküldve. Próbáld újra.</string>
+    <string name="mute_on_radio">Némítás az eszközön</string>
+    <string name="mute_on_radio_summary">Elnémítja a csatorna hangjelzését, LED-jét és képernyőértesítéseit az eszközön, valamint az értesítéseket minden csatlakoztatott telefonon</string>
+    <string name="muted_on_radio">Némítva az eszközön</string>
 </resources>

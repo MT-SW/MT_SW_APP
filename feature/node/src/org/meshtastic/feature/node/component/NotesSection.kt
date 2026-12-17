@@ -74,7 +74,6 @@ fun NotesSection(node: Node, onSaveNotes: (Int, String) -> Unit, modifier: Modif
                     onValueChange = { notes = it },
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = { Text(stringResource(Res.string.add_a_note)) },
-                    shape = MaterialTheme.shapes.large,
                     trailingIcon = {
                         IconButton(
                             onClick = {

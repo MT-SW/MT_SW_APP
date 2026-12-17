@@ -18,6 +18,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **Változások az eredetiből (minden verzió, 2026. december 17.).** Egy csatorna az eszközön is némítható (hangjelzés, LED, kijelző és telefonos értesítések; 2.7.13 vagy újabb firmware). Az el nem küldött üzenetnél látszik az ok. Az újraküldés teljes visszaigazolási időt kap.
 - **Változások az eredeti alkalmazásból (2026. december 14.).** Eltérő nyilvános kulcsnál mindkét kulcs látszik. A megosztott névjegy- vagy csatornahivatkozáshoz csatolva van a QR-kód képe (Android, iPhone/iPad). Az engedélyes mód részletesebben leírja az aláírásokat.
 - Számítógép: indításkor az ablak visszaáll a mentett méretre és helyre.
 - nRF52 firmware-frissítés Bluetooth-on: javítások az új kapcsolati könyvtárból, ha az eszköz megerősítés nélkül indul újra (főleg Linux), és pontosabb hibaok.

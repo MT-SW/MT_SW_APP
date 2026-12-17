@@ -23,16 +23,16 @@ import kotlin.test.assertIs
 
 /**
  * Metro rejects a duplicate binding at compile time, so a core-level default can no longer silently take over a flavor
- * binding. This pins which implementation the fdroid flavor contributes (our AiTranslationRouter and the document
+ * binding. This pins which implementation the foss flavor contributes (our AiTranslationRouter and the document
  * no-op): the Google flavor's MlKitMessageTranslator builds a RemoteModelManager in a field initializer.
  */
-class FdroidBindingWinnerTest {
+class FossBindingWinnerTest {
 
     @Test
-    fun `flavor bindings are the fdroid no-ops`() {
+    fun `flavor bindings are the foss no-ops`() {
         val graph = createGraphOnJvm()
 
-        assertIs<AiTranslationRouter>((graph as AndroidAppFdroidAccessors).messageTranslationService)
-        assertIs<NoOpDocTranslator>((graph as AndroidAppFdroidAccessors).docTranslationService)
+        assertIs<AiTranslationRouter>((graph as AndroidAppFossAccessors).messageTranslationService)
+        assertIs<NoOpDocTranslator>((graph as AndroidAppFossAccessors).docTranslationService)
     }
 }
