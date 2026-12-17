@@ -127,7 +127,7 @@ private constructor(
     }
 
     fun stop() {
-        runCatching {
+        val _ = runCatching {
             process.destroy()
             if (!process.waitFor(STOP_WAIT_SECONDS, TimeUnit.SECONDS)) {
                 process.destroyForcibly().waitFor(STOP_WAIT_SECONDS, TimeUnit.SECONDS)
@@ -168,7 +168,7 @@ private constructor(
          * Linux, macOS and Windows.
          */
         fun stopLeftovers(pidFile: File) {
-            runCatching {
+            val _ = runCatching {
                 if (!pidFile.isFile) return
                 val pid = pidFile.readText().trim().substringBefore(' ').toLongOrNull() ?: return
                 pidFile.delete()
@@ -246,7 +246,7 @@ private constructor(
             env.putAll(extraEnv)
             logFile.parentFile?.mkdirs()
             val process = builder.start()
-            pidOf(process)?.let { runCatching { pidFile.writeText("$it ${directory.name}") } }
+            pidOf(process)?.let { val _ = runCatching { pidFile.writeText("$it ${directory.name}") } }
             val tail = ArrayDeque<String>()
             val reader = Thread {
                 runCatching {
@@ -258,7 +258,7 @@ private constructor(
                                 tail.addLast(line)
                                 if (tail.size > TAIL_LINES) tail.removeFirst()
                             }
-                            runCatching { onLine(line) }
+                            val _ = runCatching { onLine(line) }
                         }
                     }
                 }
@@ -275,7 +275,7 @@ private constructor(
             // A program the app started must never outlive the app.
             live.add(process)
             if (hookAdded.compareAndSet(false, true)) {
-                Runtime.getRuntime().addShutdownHook(Thread { live.forEach { runCatching { it.destroyForcibly() } } })
+                Runtime.getRuntime().addShutdownHook(Thread { live.forEach { val _ = runCatching { it.destroyForcibly() } } })
             }
             return handle
         }

@@ -18,7 +18,6 @@
 
 package org.meshtastic.core.ui.viewmodel
 
-import androidx.compose.ui.text.intl.Locale
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
@@ -53,6 +52,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.jetbrains.compose.resources.StringResource
+import org.meshtastic.core.common.util.currentLocaleCode
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.common.util.MeasurementSystem
@@ -675,7 +675,7 @@ class UIViewModel(
         if (lora.effectiveBandwidthKHz(regionInfo) <= NARROW_BAND_WARNING_THRESHOLD_KHZ) return
         if (!lora.isInPolishWideBand()) return
 
-        val isPolishLanguage = Locale.current.language == "pl"
+        val isPolishLanguage = currentLocaleCode() == "pl"
         val isInPoland =
             isPolishLanguage ||
                 run {

@@ -80,7 +80,7 @@ private class AndroidPhoneWifiScanner(
     @Suppress("DEPRECATION")
     override suspend fun scan(): List<PhoneWifiNetwork> {
         if (!allowed()) return emptyList()
-        runCatching { wifi.startScan() }
+        val _ = runCatching { wifi.startScan() }
         delay(SCAN_WAIT_MILLIS)
         val results = runCatching { wifi.scanResults }.getOrNull().orEmpty()
         return results

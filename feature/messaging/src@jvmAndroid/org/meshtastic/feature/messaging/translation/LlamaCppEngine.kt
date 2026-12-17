@@ -500,7 +500,7 @@ class LlamaCppEngine(
                     val piece = runCatching { deltaText(event) }.getOrNull().orEmpty()
                     if (piece.isEmpty()) continue
                     reply.append(piece)
-                    runCatching { onPiece(piece) }
+                    val _ = runCatching { onPiece(piece) }
                     // Enough written, or a small model stuck in a loop: stop and let the connection close cancel the
                     // rest.
                     if (reply.length >= limit || reply.isLooping()) {
@@ -978,7 +978,7 @@ class LlamaCppEngine(
             startedBefore = true
             freeBeforeStart = freeMb
             // If the system ends the app while the model loads, this note is found at the next start.
-            runCatching { File(logDir, LOADING_FILE).writeText("$modelId|${attempt.name}|${freeMb ?: -1}|$needMb") }
+            val _ = runCatching { File(logDir, LOADING_FILE).writeText("$modelId|${attempt.name}|${freeMb ?: -1}|$needMb") }
             val noThinking = if (model.quietThinking) emptyList() else listOf("--reasoning-budget", "0")
             val started = startServer(program, file, hearingFile, attemptWindow, attempt.extra + noThinking, attempt)
 
@@ -1116,7 +1116,7 @@ class LlamaCppEngine(
             store.reportLoaded(TAG, modelId)
             Logger.i(tag = TAG) { "Model ${model.name} runs: $activeBackend" }
             activeResources = resourceSummary()
-            runCatching {
+            val _ = runCatching {
                 File(logDir, LAST_START_FILE)
                     .writeText("$modelId\n$activeBackend\n$activeResources\n$LAST_START_SEPARATOR\n$startReport")
             }
@@ -1159,7 +1159,7 @@ class LlamaCppEngine(
     @Volatile private var markerSettled = false
 
     private fun clearLoadingMarker() {
-        runCatching { File(logDir, LOADING_FILE).delete() }
+        val _ = runCatching { File(logDir, LOADING_FILE).delete() }
     }
 
     /** True when a program of [modelId] runs now. */
@@ -1176,7 +1176,7 @@ class LlamaCppEngine(
     private fun settleLoadingMarker() {
         if (markerSettled) return
         markerSettled = true
-        runCatching {
+        val _ = runCatching {
             val note = File(logDir, LOADING_FILE)
             if (!note.isFile) return
             val parts = note.readText().trim().split('|')

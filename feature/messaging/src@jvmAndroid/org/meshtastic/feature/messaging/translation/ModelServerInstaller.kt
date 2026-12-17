@@ -58,7 +58,7 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
     init {
         // Older versions remembered even a failed download as "broken" for days. Once per reset number, those marks are
         // cleared so the chips (NPU, graphics card) get a fresh try; raise BROKEN_RESET when that is needed again.
-        runCatching {
+        val _ = runCatching {
             val done = File(root, ".broken-reset-$BROKEN_RESET")
             if (!done.exists()) {
                 root.listFiles { f -> f.name.startsWith(".broken-") }?.forEach { it.delete() }
@@ -69,7 +69,7 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
         // Our own speech programs keep the same file name when they are rebuilt (a fix in the build), so an installed
         // copy is never fetched again by itself. Raise WHISPER_REVISION after such a rebuild: once per number, the
         // installed speech programs are removed and fetched again at the next use.
-        runCatching {
+        val _ = runCatching {
             val done = File(root, ".whisper-revision-$WHISPER_REVISION")
             if (!done.exists()) {
                 root
@@ -175,7 +175,7 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
 
     /** Forgets every remembered failure (NPU and graphics card programs), so the next start tries them all again. */
     fun clearBrokenMarks() {
-        runCatching {
+        val _ = runCatching {
             root
                 .listFiles { f -> f.name.startsWith(".broken-") && !f.name.startsWith(".broken-reset-") }
                 ?.forEach { it.delete() }
@@ -538,7 +538,6 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
     private fun assetFor(engine: AiEngine): Asset? = when (engine) {
         AiEngine.LLAMA_CPP -> llamaAsset()
         AiEngine.WHISPER_CPP -> whisperAsset()
-        else -> null
     }
 
     override fun handles(engine: AiEngine): Boolean = assetFor(engine) != null
@@ -581,7 +580,7 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
                     .filter { it.isFile && (it.name.endsWith(".dylib") || it.name.contains(".so")) }
                     .forEach { it.setExecutable(true) }
                 if (mac) {
-                    runCatching {
+                    val _ = runCatching {
                         ProcessBuilder("xattr", "-dr", "com.apple.quarantine", dir.absolutePath)
                             .start()
                             .waitFor(UNPACK_SECONDS, TimeUnit.SECONDS)
@@ -592,7 +591,7 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
                 Logger.i(tag = TAG) { "Installed ${asset.exeName} from ${asset.url}" }
                 program
             } catch (e: Throwable) {
-                runCatching { dir.deleteRecursively() }
+                val _ = runCatching { dir.deleteRecursively() }
                 throw e
             } finally {
                 archive.delete()

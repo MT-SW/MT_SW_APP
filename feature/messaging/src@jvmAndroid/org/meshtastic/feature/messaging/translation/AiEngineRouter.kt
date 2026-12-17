@@ -240,8 +240,6 @@ class AiEngineRouter(
 
                 AiEngine.WHISPER_CPP ->
                     if (whisper?.isLoaded(modelId) != true && llama.hasLoaded) llama.also { it.unloadNow() } else null
-
-                else -> null
             }
         if (freed != null) {
             Logger.i(tag = TAG) {

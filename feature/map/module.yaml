@@ -26,6 +26,7 @@ dependencies:
   - $libs.meshtastic.protobufs
   - //core/resources
   - //core/ui
+  - $libs.haze
   - //core/di
   - $libs.okio
   - $libs.ktor.client.core

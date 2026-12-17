@@ -108,7 +108,7 @@ class AiStorageLocation(
     fun needsFirstQuestion(): Boolean = askOnFirstRun && !askedMarker.exists() && !pointer.exists()
 
     fun markAsked() {
-        runCatching {
+        val _ = runCatching {
             settingsDir.mkdirs()
             askedMarker.writeText("done")
         }
@@ -133,12 +133,12 @@ class AiStorageLocation(
 
     /** Deletes the AI files left in the folders used before a move, once the new folder holds the files. */
     private fun cleanOld(current: File) {
-        runCatching {
+        val _ = runCatching {
             if (!oldFolders.isFile) return
             val olds = oldFolders.readLines().map { it.trim() }.filter { it.isNotEmpty() }.map(::File)
             val currentPath = current.canonicalPath
             Thread {
-                runCatching {
+                val _ = runCatching {
                     for (old in olds) {
                         if (old.canonicalPath == currentPath) continue
                         // Only the folders the app created, and only when the new place has the models.

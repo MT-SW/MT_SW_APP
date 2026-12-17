@@ -220,7 +220,7 @@ actual fun rememberOpenDocumentTreeLauncher(onTreeUriSelect: (CommonUri?) -> Uni
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
             // Keep the access after a restart, so a folder chosen once (for the message archive) stays usable.
             if (uri != null) {
-                runCatching {
+                val _ = runCatching {
                     context.contentResolver.takePersistableUriPermission(
                         uri,
                         Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,

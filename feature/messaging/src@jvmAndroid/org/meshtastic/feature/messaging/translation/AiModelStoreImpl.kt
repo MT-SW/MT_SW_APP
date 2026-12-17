@@ -157,7 +157,7 @@ class AiModelStoreImpl(
         scope.launch(Dispatchers.IO) {
             cleanLegacyOnce()
             // The NLLB-200 model (CC BY-NC) was removed from the app: delete what an older version downloaded.
-            runCatching { location?.translatorDir?.deleteRecursively() }
+            val _ = runCatching { location?.translatorDir?.deleteRecursively() }
             cleanRetiredModels()
             cleanReplacedFiles()
         }

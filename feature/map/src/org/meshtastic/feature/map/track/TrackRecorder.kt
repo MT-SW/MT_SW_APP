@@ -181,6 +181,7 @@ class TrackRecorder(
     private var quietJob: Job? = null
     private var signalJob: Job? = null
     private val lastSignal = mutableMapOf<Int, Long>()
+    @Suppress("DEPRECATION") // RangeTest: stara konfiguracja nadal potrzebna / still needed
     private var savedRangeTest: ModuleConfig.RangeTestConfig? = null
 
     /**
@@ -188,6 +189,7 @@ class TrackRecorder(
      * by another node counts for the node that passed it on (the signal is that node's), found by the last byte of its
      * number when only one known node ends like that.
      */
+    @Suppress("DEPRECATION") // RangeTest: stara konfiguracja nadal potrzebna / still needed
     private fun rangeTestConfig(config: ModuleConfig.RangeTestConfig): ModuleConfig =
         ModuleConfig.Builder().also { it.range_test = config }.build()
 
@@ -232,6 +234,7 @@ class TrackRecorder(
      * hike and put back as it was when the hike ends. Never on a public primary channel.
      */
     @Suppress("TooGenericExceptionCaught")
+    @Suppress("DEPRECATION") // RangeTest: stara konfiguracja nadal potrzebna / still needed
     private suspend fun startRangeTest() {
         val options = UiOptions(uiPrefs.uiOptions.value)
         if (!hiddenFeatures.unlocked.value || options[UiOptions.HIKE_RANGE_TEST] != 1) return
@@ -265,6 +268,7 @@ class TrackRecorder(
     }
 
     @Suppress("TooGenericExceptionCaught")
+    @Suppress("DEPRECATION") // RangeTest: stara konfiguracja nadal potrzebna / still needed
     private suspend fun stopRangeTest() {
         val old = savedRangeTest ?: return
         savedRangeTest = null

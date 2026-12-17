@@ -63,7 +63,7 @@ private class DesktopSpeaker : Speaker {
                 val started = ProcessBuilder(command).redirectErrorStream(true).start()
                 process = started
                 started.outputStream.use { it.write(clean.toByteArray(Charsets.UTF_8)) }
-                started.inputStream.readBytes()
+                val _ = started.inputStream.readBytes()
                 started.waitFor()
             } catch (e: Exception) {
                 Logger.w(tag = "DesktopSpeaker", throwable = e) { "Reading aloud failed: ${e.message}" }
@@ -76,7 +76,7 @@ private class DesktopSpeaker : Speaker {
     }
 
     override fun stop() {
-        process?.let { runCatching { it.destroy() } }
+        process?.let { val _ = runCatching { it.destroy() } }
         process = null
     }
 }
@@ -120,9 +120,9 @@ private class DesktopMic(private val useHeadset: () -> Boolean) {
 
     fun stop(): ByteArray {
         running = false
-        runCatching { line?.stop() }
-        runCatching { thread?.join(1000) }
-        runCatching { line?.close() }
+        val _ = runCatching { line?.stop() }
+        val _ = runCatching { thread?.join(1000) }
+        val _ = runCatching { line?.close() }
         line = null
         thread = null
         return synchronized(buffer) { buffer.toByteArray() }
@@ -145,7 +145,7 @@ private class DesktopMic(private val useHeadset: () -> Boolean) {
                 inputs.firstOrNull { HEADSET.containsMatchIn(text(it)) }
                     ?: inputs.firstOrNull { !BUILT_IN.containsMatchIn(text(it)) }
             if (pick != null) {
-                runCatching {
+                val _ = runCatching {
                     Logger.i(tag = "DesktopMic") { "Dictation records from ${pick.name}" }
                     return javax.sound.sampled.AudioSystem.getMixer(pick).getLine(info)
                         as javax.sound.sampled.TargetDataLine

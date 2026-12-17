@@ -28,7 +28,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
@@ -63,7 +62,7 @@ internal fun needsTranslationNotice(language: String): Boolean = language.lowerc
 @Composable
 internal fun translationNoticeBlocks(uiViewModel: UIViewModel): Boolean {
     val chosen by uiViewModel.chosenLanguage.collectAsStateWithLifecycle()
-    val language = noticeLanguage(chosen.ifEmpty { Locale.current.toLanguageTag() })
+    val language = noticeLanguage(chosen.ifEmpty { LocalLocale.current.toLanguageTag() })
     val lastLanguage by uiViewModel.translationNoticeLanguage.collectAsStateWithLifecycle()
     if (!needsTranslationNotice(language)) {
         // A language without the notice is remembered too, so coming back to a machine translated one shows it again.
