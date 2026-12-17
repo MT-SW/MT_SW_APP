@@ -204,6 +204,9 @@ private fun ChirpyChatSheet(
 
 private const val PERCENT_MULTIPLIER = 100
 
+// Zaokrąglenie pola pytania asystenta (nasze). / Corner of the assistant's input field (ours).
+private const val INPUT_CORNER_PERCENT = 50f
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ChirpyCheckingSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
