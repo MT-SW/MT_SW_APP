@@ -115,7 +115,7 @@ object AppDataRoot {
 
     /** Allows or forbids a second copy of the program; read at the next start. */
     fun setAllowSeveralInstances(on: Boolean) {
-        runCatching {
+        val _ = runCatching {
             val file = File(defaultDir, SEVERAL)
             if (on) {
                 defaultDir.mkdirs()
@@ -140,7 +140,7 @@ object AppDataRoot {
         ?.takeIf { it.isNotEmpty() }
 
     fun clearMoveError() {
-        runCatching { File(defaultDir, ERROR).delete() }
+        val _ = runCatching { File(defaultDir, ERROR).delete() }
     }
 
     /** True until the first-start question about the folder has been answered. */
@@ -148,7 +148,7 @@ object AppDataRoot {
         !overridden && !File(defaultDir, ASKED).exists() && !File(defaultDir, POINTER).exists()
 
     fun markAsked() {
-        runCatching {
+        val _ = runCatching {
             defaultDir.mkdirs()
             File(defaultDir, ASKED).writeText("done")
         }
@@ -206,7 +206,7 @@ object AppDataRoot {
 
     /** Takes back a requested move that has not been done yet. */
     fun cancelPending() {
-        runCatching { File(defaultDir, PENDING).delete() }
+        val _ = runCatching { File(defaultDir, PENDING).delete() }
     }
 
     /**
@@ -233,9 +233,9 @@ object AppDataRoot {
                 use = target
             } else {
                 Logger.w(tag = TAG) { "Moving the data to ${target.path} failed: $error" }
-                runCatching { File(defaultDir, ERROR).writeText(error) }
+                val _ = runCatching { File(defaultDir, ERROR).writeText(error) }
             }
-            runCatching { File(defaultDir, PENDING).delete() }
+            val _ = runCatching { File(defaultDir, PENDING).delete() }
         }
         current = use
         use.mkdirs()
@@ -310,7 +310,7 @@ object AppDataRoot {
      * Removes the files that were copied from the old folder (not the pointer files, and nothing the app did not make).
      */
     private fun removeOld(source: File, copied: List<File>) {
-        runCatching {
+        val _ = runCatching {
             copied.forEach { it.delete() }
             // Empty folders left behind, deepest first; the old folder itself only when it was a made one.
             source.walkBottomUp().filter { it.isDirectory && it != source }.forEach { it.delete() }

@@ -137,7 +137,7 @@ object MtSwLogging {
         header = headerText
         extraSample = sample
         onLevelChanged = onChange
-        runCatching { logDir.mkdirs() }
+        val _ = runCatching { logDir.mkdirs() }
         val conf = runCatching { File(logDir, CONF_NAME).readLines() }.getOrDefault(emptyList())
         levelFlow.value = AppLogLevel.fromKey(conf.firstOrNull())
         // The automatic log of the last day is always on; an old "recent=off" in the file is ignored.
@@ -145,7 +145,7 @@ object MtSwLogging {
         installCrashRecorder()
         startBackgroundThread()
         installShutdownHook()
-        runCatching { pruneRecent() }
+        val _ = runCatching { pruneRecent() }
         onLevelChanged(effectiveLevel())
     }
 
@@ -174,7 +174,7 @@ object MtSwLogging {
 
     private fun saveConf() {
         val folder = dir ?: return
-        runCatching {
+        val _ = runCatching {
             File(folder, CONF_NAME).writeText(levelFlow.value.key + "\nrecent=on")
         }
     }
@@ -209,11 +209,11 @@ object MtSwLogging {
         if (items.isNotEmpty()) {
             val target = File(folder, SCREEN_DIR).also { it.mkdirs() }
             val name = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date(now))
-            runCatching {
+            val _ = runCatching {
                 File(target, "${name}_powod.txt").writeText("Reason: $reason\nTime: ${stamp()}\n${header()}\n")
                 for ((suffix, bytes) in items) File(target, "${name}_$suffix").writeBytes(bytes)
                 Logger.i(tag = TAG) { "Window picture saved ($reason)" }
-                screenFiles().dropLast(MAX_SCREEN_FILES).forEach { runCatching { it.delete() } }
+                screenFiles().dropLast(MAX_SCREEN_FILES).forEach { val _ = runCatching { it.delete() } }
             }
         }
     }
@@ -264,7 +264,7 @@ object MtSwLogging {
             for ((name, file) in extraFiles) {
                 if (!file.isFile) continue
                 zip.putNextEntry(ZipEntry(name))
-                runCatching { file.inputStream().use { it.copyTo(zip) } }
+                val _ = runCatching { file.inputStream().use { it.copyTo(zip) } }
                 zip.closeEntry()
             }
             for (f in files) {
@@ -276,7 +276,7 @@ object MtSwLogging {
             if (levelFlow.value != AppLogLevel.OFF) {
                 for (f in screenFiles().filter { it.lastModified() >= sinceMillis }) {
                     zip.putNextEntry(ZipEntry("zrzuty/" + f.name))
-                    runCatching { f.inputStream().use { it.copyTo(zip) } }
+                    val _ = runCatching { f.inputStream().use { it.copyTo(zip) } }
                     zip.closeEntry()
                 }
             }
@@ -285,7 +285,7 @@ object MtSwLogging {
 
     /** Pushes buffered text to the disk. */
     fun flush() {
-        synchronized(lock) { runCatching { out?.flush() } }
+        val _ = synchronized(lock) { runCatching { out?.flush() } }
     }
 
     /** Where the logs are written, or null before [init]. */
@@ -296,7 +296,7 @@ object MtSwLogging {
     private fun scan(file: File): Pair<Int, Int> {
         var errors = 0
         var warnings = 0
-        runCatching {
+        val _ = runCatching {
             file.useLines { lines ->
                 for (line in lines) {
                     if (line.length > LEVEL_COLUMN && line[LEVEL_COLUMN - 1] == ' ') {
@@ -322,7 +322,7 @@ object MtSwLogging {
             append(message).append('\n')
             throwable?.let { append(it.stackTraceToString()).append('\n') }
         }
-        synchronized(lock) {
+        val _ = synchronized(lock) {
             runCatching {
                 val w = out ?: openNext()
                 w.write(line)
@@ -352,8 +352,8 @@ object MtSwLogging {
     }
 
     private fun closeCurrent() {
-        runCatching { out?.flush() }
-        runCatching { out?.close() }
+        val _ = runCatching { out?.flush() }
+        val _ = runCatching { out?.close() }
         out = null
         counter = null
     }
@@ -374,7 +374,7 @@ object MtSwLogging {
             if (f.name == currentName) continue
             if (f.lastModified() < cutoff || total > RECENT_MAX_BYTES) {
                 total -= f.length()
-                runCatching { f.delete() }
+                val _ = runCatching { f.delete() }
             }
         }
     }
@@ -407,13 +407,13 @@ object MtSwLogging {
         var drop = false
         var oldestKeptStart = 0L
         for (i in all.indices.reversed()) {
-            if (drop && all[i].name != currentName) runCatching { all[i].delete() }
+            if (drop && all[i].name != currentName) { val _ = runCatching { all[i].delete() } }
             if (!drop) oldestKeptStart = starts[i]
             kept += spans[i]
             if (kept > FULL_WINDOW_MS) drop = true
         }
         // The window pictures go with the parts they belong to.
-        if (drop) screenFiles().filter { it.lastModified() < oldestKeptStart }.forEach { runCatching { it.delete() } }
+        if (drop) screenFiles().filter { it.lastModified() < oldestKeptStart }.forEach { val _ = runCatching { it.delete() } }
     }
 
     private fun pruneOld(folder: File) {
@@ -423,19 +423,19 @@ object MtSwLogging {
             if (total <= MAX_TOTAL_BYTES) break
             if (f.parentFile == folder && f.name.contains(session)) continue
             total -= f.length()
-            runCatching { f.delete() }
+            val _ = runCatching { f.delete() }
         }
     }
 
     private fun installShutdownHook() {
         if (shutdownHookInstalled) return
         shutdownHookInstalled = true
-        runCatching {
+        val _ = runCatching {
             Runtime.getRuntime()
                 .addShutdownHook(
                     Thread(
                         {
-                            runCatching { Logger.i(tag = TAG) { "Process is shutting down" } }
+                            val _ = runCatching { Logger.i(tag = TAG) { "Process is shutting down" } }
                             flush()
                         },
                         "mtsw-log-shutdown",
@@ -449,9 +449,9 @@ object MtSwLogging {
         crashRecorderInstalled = true
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-            runCatching { Logger.e(error, tag = TAG) { "Uncaught exception in thread ${thread.name}" } }
-            runCatching { captureScreen("Uncaught exception: ${error.javaClass.simpleName}") }
-            runCatching { writeCrashRecord(thread, error) }
+            val _ = runCatching { Logger.e(error, tag = TAG) { "Uncaught exception in thread ${thread.name}" } }
+            val _ = runCatching { captureScreen("Uncaught exception: ${error.javaClass.simpleName}") }
+            val _ = runCatching { writeCrashRecord(thread, error) }
             flush()
             previous?.uncaughtException(thread, error)
         }
@@ -471,7 +471,7 @@ object MtSwLogging {
             append(error.stackTraceToString())
         }
         File(folder, "crash_${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())}.txt").writeText(text)
-        folder.listFiles()?.sortedBy { it.name }?.dropLast(MAX_CRASH_FILES)?.forEach { runCatching { it.delete() } }
+        folder.listFiles()?.sortedBy { it.name }?.dropLast(MAX_CRASH_FILES)?.forEach { val _ = runCatching { it.delete() } }
     }
 
     private fun startBackgroundThread() {
@@ -482,18 +482,18 @@ object MtSwLogging {
                 var sinceSample = 0L
                 var sincePrune = 0L
                 while (true) {
-                    runCatching { Thread.sleep(FLUSH_EVERY_MS) }
+                    val _ = runCatching { Thread.sleep(FLUSH_EVERY_MS) }
                     if (effectiveLevel() == AppLogLevel.OFF) continue
                     sincePrune += FLUSH_EVERY_MS
                     if (sincePrune >= PRUNE_EVERY_MS) {
                         sincePrune = 0L
-                        runCatching { pruneRecent() }
+                        val _ = runCatching { pruneRecent() }
                     }
                     flush()
                     sinceSample += FLUSH_EVERY_MS
                     if (sinceSample >= SAMPLE_EVERY_MS) {
                         sinceSample = 0L
-                        runCatching { sampleResources() }
+                        val _ = runCatching { sampleResources() }
                     }
                 }
             },
