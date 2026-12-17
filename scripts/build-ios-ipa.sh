@@ -23,6 +23,12 @@ cp -R "$APP" "$ROOT/build/ipa/Payload/"
 # Po budowaniu w Xcode w aplikacji mogą zostać dane Twojego podpisu: usuwamy je z kopii, plik ma być bez podpisu.
 # A build from Xcode may leave your signing data inside: strip it from the copy, the .ipa must be unsigned.
 find "$ROOT/build/ipa/Payload" \( -name embedded.mobileprovision -o -name _CodeSignature \) -prune -exec rm -rf {} +
+# Usuwamy z kopii symbole debugowania (-S): to kilkadziesiąt MB, a nazwy funkcji w raportach o awariach zostają.
+# Strip debug symbols (-S) from the copy: tens of MB, while function names in crash reports stay.
+BIN="$ROOT/build/ipa/Payload/MTSWApp.app/MTSWApp"
+before=$(stat -f%z "$BIN")
+xcrun strip -S "$BIN"
+echo "Program po usunięciu symboli debugowania: $((before / 1000000)) MB -> $(($(stat -f%z "$BIN") / 1000000)) MB"
 # Bez podpisu Xcode nie wpisuje uprawnień (większy limit pamięci, App Group widżetu) do plików: jeśli jest ldid, wpisujemy je tu,
 # a narzędzie do wgrywania (AltStore/SideStore) odczyta je i podpisze po swojemu.
 if command -v ldid >/dev/null 2>&1; then
