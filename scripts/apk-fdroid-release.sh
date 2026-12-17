@@ -45,21 +45,53 @@ fi
 apk=$(find build/tasks -maxdepth 2 -path "*$app*" -name "*.$ext" -ipath "*release*" | head -n 1)
 [ -n "$apk" ] || { echo "Nie znaleziono zbudowanego pliku .$ext w build/tasks" >&2; exit 1; }
 mkdir -p "$(dirname "$out")"
-# APK: biblioteki natywne pakujemy z kompresją (jak dawne useLegacyPackaging w Gradle), Toolchain nie ma takiej opcji.
-# Działa razem z android:extractNativeLibs="true" w apps/android-foss/AndroidManifest.flavor.xml.
+# APK: biblioteki natywne pakujemy z kompresją (jak dawne useLegacyPackaging w Gradle), Toolchain nie ma takiej opcji,
+# a wpisanego ręcznie extractNativeLibs="true" Gradle nie przyjmuje. Dlatego zmieniamy to w gotowym APK, przed podpisem.
+# Compress the native libraries and set extractNativeLibs=true in the built APK's binary manifest, before signing.
 if [ "$ext" = apk ] && [ "$flavor" = fdroid ]; then
   packed="$backup/packed.apk"
-  python3 -I - "$apk" "$packed" <<'PY'
-import sys, zipfile
-with zipfile.ZipFile(sys.argv[1]) as zin, zipfile.ZipFile(sys.argv[2], "w") as zout:
-    for item in zin.infolist():
-        data = zin.read(item.filename)
-        if item.filename.startswith("lib/") and item.filename.endswith(".so"):
-            item.compress_type = zipfile.ZIP_DEFLATED
-        zout.writestr(item, data, compresslevel=9)
+  if python3 -I - "$apk" "$packed" <<'PY'
+import struct, sys, zipfile
+
+def extract_native_libs(data):
+    """Sets android:extractNativeLibs (resource 0x010104ea) to true; None when the manifest has no such attribute."""
+    out, ids, found, pos = bytearray(data), [], False, 8
+    while pos + 8 <= len(data):
+        kind, head, size = struct.unpack_from("<HHI", data, pos)
+        if size < 8:
+            return None
+        if kind == 0x0180:  # resource id map
+            ids = struct.unpack_from("<%dI" % ((size - head) // 4), data, pos + head)
+        elif kind == 0x0102:  # start of an element
+            start, width, count = struct.unpack_from("<HHH", data, pos + head + 8)
+            for i in range(count):
+                at = pos + head + start + i * width
+                name = struct.unpack_from("<I", data, at + 4)[0]
+                if name < len(ids) and ids[name] == 0x010104EA and data[at + 15] == 0x12:  # a boolean
+                    struct.pack_into("<I", out, at + 16, 0xFFFFFFFF)
+                    found = True
+        pos += size
+    return bytes(out) if found else None
+
+with zipfile.ZipFile(sys.argv[1]) as zin:
+    manifest = extract_native_libs(zin.read("AndroidManifest.xml"))
+    if manifest is None:
+        sys.exit(1)
+    with zipfile.ZipFile(sys.argv[2], "w") as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "AndroidManifest.xml":
+                data = manifest
+            elif item.filename.startswith("lib/") and item.filename.endswith(".so"):
+                item.compress_type = zipfile.ZIP_DEFLATED
+            zout.writestr(item, data, compresslevel=9)
 PY
-  echo "APK po spakowaniu bibliotek: $(($(wc -c < "$apk") / 1000000)) MB -> $(($(wc -c < "$packed") / 1000000)) MB"
-  apk="$packed"
+  then
+    echo "APK po spakowaniu bibliotek: $(($(wc -c < "$apk") / 1000000)) MB -> $(($(wc -c < "$packed") / 1000000)) MB"
+    apk="$packed"
+  else
+    echo "UWAGA: nie udało się spakować bibliotek w APK - plik powstaje większy, ale działa."
+  fi
 fi
 bash scripts/sign-release.sh "$signing" "$apk" "$out"
 echo "Gotowe: $(pwd)/$out"
