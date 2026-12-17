@@ -1,6 +1,4 @@
 modules:
-  - iosApp
-  - iosShared
   - appShell
   - apps/android-foss
   - apps/android-google
@@ -38,6 +36,8 @@ modules:
   - feature/node
   - feature/settings
   - feature/wifi-provision
+  - iosApp
+  - iosShared
   - plugins/aboutlibraries
   - plugins/android-build-config
   - plugins/desktop-build-config
