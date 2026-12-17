@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Sprawdzenie, czy buduje się Android (fdroid i google), komputer i iPhone.
 cd "$(dirname "$0")/.." || exit 1
+# Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
+# The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
+export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
 # Cały wynik trafia też do pliku, żeby dało się go później przeczytać.
 mkdir -p build/logs
 exec > >(tee build/logs/testBuild.log) 2>&1

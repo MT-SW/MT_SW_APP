@@ -3,6 +3,9 @@
 # helper, the jar, then the installers in build/desktop. An installer can only be built on its own system.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
+# The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
+export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64) system=macos-arm64 ;;
   Linux-x86_64) system=linux-x64 ;;

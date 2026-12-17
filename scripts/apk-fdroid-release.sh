@@ -3,6 +3,9 @@
 # użycie: scripts/apk-fdroid-release.sh [folder z keystore.properties] [plik wynikowy]
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
+# The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
+export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
 
 # FLAVOR=google buduje wariant google (scripts/apk-google-release.sh).
 flavor=${FLAVOR:-fdroid}
