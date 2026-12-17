@@ -17,10 +17,6 @@ on:
         description: 'Windows: instalator .exe'
         type: boolean
         default: false
-      windows_jar:
-        description: 'Windows: plik .jar (uber jar)'
-        type: boolean
-        default: false
       linux_deb:
         description: 'Linux: pakiet .deb'
         type: boolean
@@ -33,16 +29,8 @@ on:
         description: 'Linux: plik .AppImage'
         type: boolean
         default: false
-      linux_jar:
-        description: 'Linux: plik .jar (uber jar)'
-        type: boolean
-        default: false
       macos_dmg:
         description: 'macOS: obraz .dmg'
-        type: boolean
-        default: false
-      macos_jar:
-        description: 'macOS: plik .jar (uber jar)'
         type: boolean
         default: false
       ios_ipa:
@@ -106,7 +94,7 @@ jobs:
 
 
   desktop-windows:
-    if: ${{ inputs.windows_msi || inputs.windows_exe || inputs.windows_jar }}
+    if: ${{ inputs.windows_msi || inputs.windows_exe }}
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
@@ -138,7 +126,7 @@ jobs:
             ./kotlin package -m desktopApp -f executable-jar
           fi
           jar=$(find build/tasks -path '*_desktopApp_*' -name '*executable*.jar' | head -n 1)
-          KEEP_JAR=true bash scripts/package-desktop.sh "$base" windows-x64 "$jar" out
+          bash scripts/package-desktop.sh "$base" windows-x64 "$jar" out
 
       # Tylko zaznaczone pliki, w jednym folderze.
       - name: Collect the built files into one folder
@@ -147,7 +135,6 @@ jobs:
           mkdir -p flat
           [ "${{ inputs.windows_msi }}" != "true" ] || cp out/*.msi flat/
           [ "${{ inputs.windows_exe }}" != "true" ] || cp out/*.exe flat/
-          [ "${{ inputs.windows_jar }}" != "true" ] || cp out/*.jar flat/
           ls -la flat
 
       - uses: actions/upload-artifact@v4
@@ -159,7 +146,7 @@ jobs:
           retention-days: 30
 
   desktop-linux:
-    if: ${{ inputs.linux_deb || inputs.linux_rpm || inputs.linux_appimage || inputs.linux_jar }}
+    if: ${{ inputs.linux_deb || inputs.linux_rpm || inputs.linux_appimage }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -193,7 +180,7 @@ jobs:
             ./kotlin package -m desktopApp -f executable-jar
           fi
           jar=$(find build/tasks -path '*_desktopApp_*' -name '*executable*.jar' | head -n 1)
-          KEEP_JAR=true bash scripts/package-desktop.sh "$base" linux-x64 "$jar" out
+          bash scripts/package-desktop.sh "$base" linux-x64 "$jar" out
 
       # Tylko zaznaczone pliki, w jednym folderze.
       - name: Collect the built files into one folder
@@ -203,7 +190,6 @@ jobs:
           [ "${{ inputs.linux_deb }}" != "true" ] || cp out/*.deb flat/
           [ "${{ inputs.linux_rpm }}" != "true" ] || cp out/*.rpm flat/
           [ "${{ inputs.linux_appimage }}" != "true" ] || cp out/*.AppImage* flat/
-          [ "${{ inputs.linux_jar }}" != "true" ] || cp out/*.jar flat/
           ls -la flat
 
       - uses: actions/upload-artifact@v4
@@ -215,7 +201,7 @@ jobs:
           retention-days: 30
 
   desktop-macos:
-    if: ${{ inputs.macos_dmg || inputs.macos_jar }}
+    if: ${{ inputs.macos_dmg }}
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
@@ -245,7 +231,7 @@ jobs:
             ./kotlin package -m desktopApp -f executable-jar
           fi
           jar=$(find build/tasks -path '*_desktopApp_*' -name '*executable*.jar' | head -n 1)
-          KEEP_JAR=true bash scripts/package-desktop.sh "$base" macos-arm64 "$jar" out
+          bash scripts/package-desktop.sh "$base" macos-arm64 "$jar" out
 
       # Tylko zaznaczone pliki, w jednym folderze.
       - name: Collect the built files into one folder
@@ -253,7 +239,6 @@ jobs:
         run: |
           mkdir -p flat
           [ "${{ inputs.macos_dmg }}" != "true" ] || cp out/*.dmg flat/
-          [ "${{ inputs.macos_jar }}" != "true" ] || cp out/*.jar flat/
           ls -la flat
 
       - uses: actions/upload-artifact@v4
