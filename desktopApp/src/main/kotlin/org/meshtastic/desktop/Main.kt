@@ -473,6 +473,7 @@ private fun ApplicationScope.MeshtasticDesktopApp(
     // The window icon follows the style picked in Funkcje MT_SW → Ikona aplikacji; automatic keeps the usual one.
     val iconStyle by remember { graphAccessor<DesktopAppAccessors>().uiPrefs }.appIconStyle.collectAsState()
     val iconFile = appIconFile(iconStyle)
+    @Suppress("DEPRECATION") // painterResource(ścieżka): ikona okna z wybranego pliku / window icon from a chosen file
     val appIcon = if (iconFile == null) svgPainterResource(TRAY_ICON_DARK, density) else painterResource(iconFile)
     LaunchedEffect(iconFile) { setTaskbarIcon(iconFile) }
 
@@ -686,7 +687,7 @@ private fun ApplicationScope.MeshtasticWindow(
                     LocalTerminateApplication provides { exitApplication() },
                     LocalWipeApplicationData provides
                         {
-                            runCatching { File(desktopDataDir()).deleteRecursively() }
+                            val _ = runCatching { File(desktopDataDir()).deleteRecursively() }
                             exitProcess(0)
                         },
                     LocalMapViewProvider provides desktopMapViewProvider(),

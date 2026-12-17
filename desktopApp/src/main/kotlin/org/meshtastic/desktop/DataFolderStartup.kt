@@ -42,7 +42,7 @@ internal fun prepareDataFolder() {
     val message = movingMessage(Locale.getDefault().language)
     var frame: JFrame? = null
     var bar: JProgressBar? = null
-    runCatching {
+    val _ = runCatching {
         SwingUtilities.invokeAndWait {
             val progress = JProgressBar(0, PERCENT).apply { isStringPainted = true }
             val window =

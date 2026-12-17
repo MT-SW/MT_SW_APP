@@ -83,7 +83,7 @@ internal object SingleInstance {
         thread(name = "single-instance", isDaemon = true) {
             while (!socket.isClosed) {
                 val client = runCatching { socket.accept() }.getOrNull() ?: break
-                runCatching {
+                val _ = runCatching {
                     client.soTimeout = TIMEOUT_MS
                     client.use { c ->
                         if (c.getInputStream().bufferedReader().readLine() == SHOW) shows.tryEmit(Unit)

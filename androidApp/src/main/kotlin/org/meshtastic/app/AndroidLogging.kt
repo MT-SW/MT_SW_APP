@@ -171,17 +171,17 @@ internal object AndroidLogging {
 
     private fun sampleExtras(app: Application): String {
         val parts = mutableListOf<String>()
-        runCatching {
+        val _ = runCatching {
             val battery = app.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
             parts += "battery ${battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)}%"
         }
-        runCatching {
+        val _ = runCatching {
             val am = app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             val info = ActivityManager.MemoryInfo()
             am.getMemoryInfo(info)
             parts += "system free ${info.availMem / MB} MB${if (info.lowMemory) " LOW" else ""}"
         }
-        runCatching {
+        val _ = runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val power = app.getSystemService(Context.POWER_SERVICE) as PowerManager
                 parts +=
@@ -257,7 +257,7 @@ internal object AndroidLogging {
     /** Why Android ended the previous runs of this app (killed for memory, crash, user swipe...). */
     private fun logPreviousExits(app: Application) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
-        runCatching {
+        val _ = runCatching {
             val am = app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             am.getHistoricalProcessExitReasons(null, 0, EXIT_REASONS_SHOWN).forEach { exit ->
                 Logger.i(tag = TAG) {
@@ -317,11 +317,11 @@ internal object AndroidLogging {
             val tree = runCatching { Uri.parse(uri) }.getOrNull() ?: return
             runCatching { folderFile.writeText(uri) }
                 .onFailure { Logger.w(it, tag = TAG) { "The log folder choice could not be kept" } }
-            runCatching { appFolderFile.delete() }
+            val _ = runCatching { appFolderFile.delete() }
             folderName.value = nameOf(tree)
             Logger.i(tag = TAG) { "The log folder was chosen (${folderName.value})" }
             // Fresh zips go to the new folder at once.
-            for (marker in listOf(FINGERPRINT_24H, FINGERPRINT_FULL)) runCatching { File(dir, marker).delete() }
+            for (marker in listOf(FINGERPRINT_24H, FINGERPRINT_FULL)) { val _ = runCatching { File(dir, marker).delete() } }
             scope.launch(Dispatchers.IO) { autoExport() }
         }
 
@@ -334,7 +334,7 @@ internal object AndroidLogging {
                 .onFailure { Logger.w(it, tag = TAG) { "The app folder choice could not be kept" } }
             folderName.value = APP_FOLDER
             Logger.i(tag = TAG) { "The app's own folder was chosen for the logs" }
-            for (marker in listOf(FINGERPRINT_24H, FINGERPRINT_FULL)) runCatching { File(dir, marker).delete() }
+            for (marker in listOf(FINGERPRINT_24H, FINGERPRINT_FULL)) { val _ = runCatching { File(dir, marker).delete() } }
             scope.launch(Dispatchers.IO) { autoExport() }
         }
 
@@ -360,7 +360,7 @@ internal object AndroidLogging {
                 folder
                     .listFiles()
                     ?.filter { it.lastModified() < now - MtSwLogging.RECENT_WINDOW_MS }
-                    ?.forEach { runCatching { it.delete() } }
+                    ?.forEach { val _ = runCatching { it.delete() } }
                 val name =
                     "mt_sw_zgloszenie_" +
                         java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(Date(now)) +
@@ -452,7 +452,7 @@ internal object AndroidLogging {
                 "${files.size}:${files.maxOfOrNull { it.lastModified() } ?: 0L}:${files.sumOf { it.length() }}"
             val marker = File(dir, markerName)
             if (runCatching { marker.readText() }.getOrNull() == fingerprint) return
-            if (export(name, overwrite = true, since = since) != null) runCatching { marker.writeText(fingerprint) }
+            if (export(name, overwrite = true, since = since) != null) { val _ = runCatching { marker.writeText(fingerprint) } }
         }
 
         private suspend fun export(name: String, overwrite: Boolean, since: Long): String? =
