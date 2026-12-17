@@ -3,6 +3,12 @@
 # Builds an unsigned .ipa (for AltStore / Sideloadly, which sign it with the tester's own Apple ID).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# Ta sama Java co przy budowaniu w Xcode (narzędzie bierze własną). Android Studio podaje swoją w JAVA_HOME, a po zmianie
+# Javy duża część aplikacji budowała się od nowa.
+# The same Java as an Xcode build (the Toolchain's own): Android Studio passes its own in JAVA_HOME, and a changed Java
+# rebuilt much of the app.
+echo "Java: własna narzędzia budującego (było JAVA_HOME=${JAVA_HOME:-puste})"
+unset JAVA_HOME
 cd "$ROOT/iosApp"
 xcodegen
 # Zawsze Release (szybka aplikacja; nie ma wersji Debug). Pamięć kompilatora iOS ustawia project.yml (_JAVA_OPTIONS).
