@@ -55,9 +55,9 @@ mkdir -p "$work/in" "$out"
 
 # BouncyCastle ships signed; its signature files make the JVM reject a jar that merges its classes.
 # The jar carries the map's native libraries of every system (desktopApp/module.yaml); an installer keeps its own only.
-python3 -I - "$jar" "$work/in/app.jar" "$id" <<'PY'
-import re, sys, zipfile
-src, dst, host = sys.argv[1:]
+python3 -I - "$jar" "$work/in/app.jar" "$id" org.meshtastic.desktop.MainKt <<'PY'
+import io, re, sys, zipfile
+src, dst, host, main_class = sys.argv[1:]
 map_native = re.compile(r"META-INF/maplibre-native-ffi/natives-([a-z]+-[a-z0-9]+)/")
 gl_native = re.compile(r"(?:META-INF/)?(windows|linux|macos)/(x64|arm64)/org/lwjgl/")
 
@@ -71,10 +71,49 @@ def foreign(name):
 
 
 sig = re.compile(r"META-INF/[^/]+\.(SF|RSA|DSA|EC)$", re.I)
+skip = re.compile(r"(^|/)module-info\.class$|^META-INF/(MANIFEST\.MF|INDEX\.LIST)$")
+seen, services, counts = set(), {}, {"jars": 0, "foreign": 0}
+
+
+def add(zout, name, data):
+    if name.endswith("/") or sig.match(name) or skip.search(name):
+        return
+    if foreign(name):
+        counts["foreign"] += len(data)
+    elif name.startswith("META-INF/services/"):
+        services.setdefault(name, []).append(data.rstrip(b"\n"))
+    elif name not in seen:
+        seen.add(name)
+        zout.writestr(name, data, zipfile.ZIP_DEFLATED)
+
+
+# The Toolchain's executable jar is a Spring Boot one: dependencies are whole jars inside BOOT-INF/lib. Unpack it into a
+# plain jar, so the other systems' native libraries can be left out, jdeps sees the real code and classes load directly.
 with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
-    for item in zin.infolist():
-        if not sig.match(item.filename) and not foreign(item.filename):
-            zout.writestr(item, zin.read(item.filename))
+    names = zin.namelist()
+    boot = any(n.startswith("BOOT-INF/") for n in names)
+    zout.writestr("META-INF/MANIFEST.MF", f"Manifest-Version: 1.0\r\nMain-Class: {main_class}\r\nMulti-Release: true\r\n\r\n")
+    if not boot:
+        for n in names:
+            add(zout, n, zin.read(n))
+    else:
+        for n in names:
+            if n.startswith("BOOT-INF/classes/"):
+                add(zout, n[len("BOOT-INF/classes/"):], zin.read(n))
+        libs = [n for n in names if n.startswith("BOOT-INF/lib/") and n.endswith(".jar")]
+        if "BOOT-INF/classpath.idx" in names:
+            order = re.findall(r'"(BOOT-INF/lib/[^"]+)"', zin.read("BOOT-INF/classpath.idx").decode())
+            libs = [n for n in order if n in libs] + [n for n in libs if n not in order]
+        for lib in libs:
+            counts["jars"] += 1
+            with zipfile.ZipFile(io.BytesIO(zin.read(lib))) as jar:
+                for n in jar.namelist():
+                    add(zout, n, jar.read(n))
+    for name, parts in services.items():
+        zout.writestr(name, b"\n".join(parts) + b"\n", zipfile.ZIP_DEFLATED)
+    if main_class.replace(".", "/") + ".class" not in seen:
+        sys.exit(f"main class {main_class} not found in {src}")
+print(f"app.jar: {counts['jars']} bibliotek rozpakowanych, pominięte biblioteki innych systemów: {counts['foreign'] // 1000000} MB")
 PY
 if [ "${KEEP_JAR:-}" = true ]; then cp "$work/in/app.jar" "$out/MT_SW_APP-${id%%-*}_$release.jar"; fi
 

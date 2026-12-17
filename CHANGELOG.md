@@ -279,6 +279,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Mniejsze instalatory na komputer.** Instalator zawierał biblioteki mapy wszystkich systemów, a program ładował klasy z archiwów w archiwum. Teraz ma tylko swoje i zwykły układ plików.
 * **Mniejszy plik APK (Android).** Po przejściu na nowe narzędzie budujące biblioteki natywne leżały w APK bez kompresji. Są znów pakowane.
 * **Zmiany z oryginału (wszystkie wersje, 17 grudnia 2026).** Kanał można wyciszyć na urządzeniu (brzęczyk, dioda, ekran i powiadomienia na telefonach; firmware 2.7.13 lub nowszy). Przy niewysłanej wiadomości widać powód. Spóźniony brak potwierdzenia nie oznacza ponownie wysłanej wiadomości jako błędnej, a ponowne wysłanie ma pełny czas na potwierdzenie, także po ponownym połączeniu. Komputer: narzędzie wiadomości dla asystentów (MCP) podaje, dlaczego wysyłanie się nie udało. Nowsze biblioteki: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
 * Komputer: po uruchomieniu okno wraca do zapisanego rozmiaru i położenia.
@@ -1429,6 +1430,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Smaller desktop installers.** The installer carried the map libraries of every system, and the program loaded classes from archives inside an archive. It now keeps only its own, in a plain layout.
 * **Smaller APK (Android).** After the move to the new build tool the native libraries sat in the APK uncompressed. They are compressed again.
 * **Changes from the original (all versions, 17 December 2026).** A channel can be muted on the radio (buzzer, LED, screen and phone notifications; firmware 2.7.13 or newer). A message that was not sent shows why. A stale missing confirmation no longer fails a resent message, and a resent message keeps the full time to be confirmed, also across a reconnect. Desktop: the message tool for assistants (MCP) reports why sending failed. Newer libraries: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
 * Computer: after a start the window returns to the saved size and position.
