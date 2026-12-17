@@ -382,6 +382,9 @@
             <meta-data android:name="androidx.work.WorkManagerInitializer" android:value="androidx.startup" tools:node="remove" />
         </provider>
 
+        
+        <service android:name="org.meshtastic.feature.firmware.NordicDfuService" android:exported="false" android:foregroundServiceType="connectedDevice" />
+
     </application>
 
 </manifest>

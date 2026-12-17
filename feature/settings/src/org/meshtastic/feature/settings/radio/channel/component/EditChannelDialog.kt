@@ -68,7 +68,6 @@ fun EditChannelDialog(
     /** MT_SW: the private description of this channel (kept on the phone only) and what to do when it is saved. */
     description: String = "",
     onDescriptionSave: (String) -> Unit = {},
-    primarySettings: ChannelSettings? = null,
     canMuteOnRadio: Boolean = false,
     legacyPrimary: Boolean = false,
 ) {

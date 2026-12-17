@@ -642,6 +642,9 @@
                 tools:node="remove" />
         </provider>
 
+        <!-- MT_SW: nRF52 update over Bluetooth. Declared here, as a library's own manifest is not merged in. -->
+        <service android:name="org.meshtastic.feature.firmware.NordicDfuService" android:exported="false" android:foregroundServiceType="connectedDevice" />
+
     </application>
 
 </manifest>
