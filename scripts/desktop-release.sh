@@ -6,6 +6,9 @@ cd "$(dirname "$0")/.."
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
 # The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
 export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
+# Ta sama Java w każdym budowaniu (własna narzędzia budującego, jak w Xcode): po zmianie Javy dużo budowałoby się od nowa.
+# The same Java in every build (the Toolchain's own, as in Xcode): a changed Java rebuilds much of the app.
+unset JAVA_HOME
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64) system=macos-arm64 ;;
   Linux-x86_64) system=linux-x64 ;;

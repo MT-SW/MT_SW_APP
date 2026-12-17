@@ -16,7 +16,13 @@ signing=${1:-.}
 out=${2:-build/MT_SW_APP-Android_$(bash scripts/release-name.sh).$ext}
 export ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk}
 studio_java="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-if [ -z "${JAVA_HOME:-}" ] && [ -d "$studio_java" ]; then export JAVA_HOME="$studio_java"; fi
+# Do samego podpisu (apksigner, jarsigner) potrzebna jest Java z systemu lub z Android Studio.
+# Signing alone needs a Java from the system or Android Studio.
+sign_java=${JAVA_HOME:-}
+if [ -z "$sign_java" ] && [ -d "$studio_java" ]; then sign_java="$studio_java"; fi
+# Ta sama Java w każdym budowaniu (własna narzędzia budującego, jak w Xcode): po zmianie Javy dużo budowałoby się od nowa.
+# The same Java in every build (the Toolchain's own, as in Xcode): a changed Java rebuilds much of the app.
+unset JAVA_HOME
 
 prop() { sed -n "s/^$1=//p" config.properties | tr -d '\r'; }
 label=$(prop VERSION_NAME_BASE)
@@ -93,5 +99,6 @@ PY
     echo "UWAGA: nie udało się spakować bibliotek w APK - plik powstaje większy, ale działa."
   fi
 fi
+if [ -n "$sign_java" ]; then export JAVA_HOME="$sign_java"; fi
 bash scripts/sign-release.sh "$signing" "$apk" "$out"
 echo "Gotowe: $(pwd)/$out"

@@ -4,6 +4,9 @@ cd "$(dirname "$0")/.." || exit 1
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
 # The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
 export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
+# Ta sama Java w każdym budowaniu (własna narzędzia budującego, jak w Xcode): po zmianie Javy dużo budowałoby się od nowa.
+# The same Java in every build (the Toolchain's own, as in Xcode): a changed Java rebuilds much of the app.
+unset JAVA_HOME
 # Cały wynik trafia też do pliku, żeby dało się go później przeczytać.
 mkdir -p build/logs
 exec > >(tee build/logs/testFull.log) 2>&1
