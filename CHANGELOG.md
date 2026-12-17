@@ -279,6 +279,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Mapa na emulatorze (Android).** APK zawiera też biblioteki x86_64, więc emulator nie musi tłumaczyć bibliotek ARM (na takim emulatorze otwarcie mapy zamykało aplikację).
 * **Komputer: program znów zmniejszany przed budową instalatora (ProGuard).** Nieużywany kod nie trafia do instalatora.
 * **iPhone/iPad: płynniejsze rysowanie.** Kompilator iOS znów dostaje listę stabilnych typów Compose, dzięki czemu ekran ma mniej do przerysowywania.
 * **Mniejsza aplikacja na iPhone/iPad.** Z programu w pliku .ipa usuwane są symbole debugowania.
@@ -1433,6 +1434,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Map on an emulator (Android).** The APK also carries x86_64 libraries, so an emulator does not have to translate the ARM ones (opening the map closed the app on such an emulator).
 * **Desktop: the program is shrunk again before the installer is built (ProGuard).** Unused code stays out of the installer.
 * **iPhone/iPad: smoother drawing.** The iOS compiler gets the Compose stability list again, so there is less to redraw.
 * **Smaller iPhone/iPad app.** Debug symbols are removed from the program in the .ipa.
