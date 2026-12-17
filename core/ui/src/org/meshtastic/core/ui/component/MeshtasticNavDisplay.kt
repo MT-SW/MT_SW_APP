@@ -30,6 +30,7 @@ import androidx.compose.material3.VerticalDragHandle
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.layout.PaneExpansionState
 import androidx.compose.material3.adaptive.layout.ThreePaneScaffoldScope
+import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
 import androidx.compose.material3.adaptive.layout.rememberPaneExpansionState
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
@@ -258,6 +259,8 @@ private fun MeshtasticNavDisplayHost(
     }
     val listDetailSceneStrategy =
         rememberListDetailSceneStrategy<NavKey>(
+            // Our safe window info: the library's own default crashes on a minimised desktop window.
+            directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoSafe()),
             paneExpansionState = paneExpansionState,
             paneExpansionDragHandle = { state -> PaneExpansionDragHandle(state) },
         )

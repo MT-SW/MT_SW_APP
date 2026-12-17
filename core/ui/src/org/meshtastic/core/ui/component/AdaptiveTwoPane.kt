@@ -29,7 +29,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDragHandle
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.PaneAdaptedValue
 import androidx.compose.material3.adaptive.layout.PaneExpansionState
@@ -135,7 +134,7 @@ fun AdaptiveTwoPane(
  */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun isAdaptiveTwoPaneSplit(): Boolean = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2()).isSplit
+fun isAdaptiveTwoPaneSplit(): Boolean = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoSafe()).isSplit
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 private val PaneScaffoldDirective.isSplit: Boolean

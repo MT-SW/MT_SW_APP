@@ -85,6 +85,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Komputer: koniec awarii po zmniejszeniu okna.** Po zmniejszeniu okna aplikacja potrafiła się wysypać, bo przez chwilę okno nie miało żadnego rozmiaru.
 * Przycisk Mapy zawsze wraca do widoku całej sieci, także po przesunięciu mapy i po powrocie do aplikacji z tła.
 * Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
 * **Aktualizacja z własnego pliku zip (wszystkie wersje).** Plik DFU zbudowany dla własnego urządzenia (nie z wydania, z dowolną nazwą) jest przyjmowany także przy wybranym modelu z listy. Wcześniej aplikacja odrzucała go od razu, bez próby połączenia.
@@ -1240,6 +1241,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Desktop: no more crash when the window is minimised.** The app could crash on minimising, because for a moment the window had no size at all.
 * The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 * Tapping the nodes tab again also clears the text in the search field, not only the list.
 * **Update from your own zip file (all versions).** A DFU package built for your own device (not from a release, any name) is also accepted when a model is chosen from the list. Before, the app refused it at once, without trying to connect.

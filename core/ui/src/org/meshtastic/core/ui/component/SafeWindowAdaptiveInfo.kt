@@ -21,6 +21,7 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalWindowInfo
+import co.touchlab.kermit.Logger
 
 /** Last good value, kept outside of composition state so a recomposition with a broken window size can reuse it. */
 private class AdaptiveInfoHolder {
@@ -37,6 +38,9 @@ fun currentWindowAdaptiveInfoSafe(): WindowAdaptiveInfo {
     val holder = remember { AdaptiveInfoHolder() }
     val size = LocalWindowInfo.current.containerSize
     val last = holder.last
-    if ((size.width <= 0 || size.height <= 0) && last != null) return last
+    if ((size.width <= 0 || size.height <= 0) && last != null) {
+        Logger.d { "Window: no valid size (${size.width}x${size.height}), keeping the last layout" }
+        return last
+    }
     return currentWindowAdaptiveInfoV2().also { holder.last = it }
 }
