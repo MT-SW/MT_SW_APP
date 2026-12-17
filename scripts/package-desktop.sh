@@ -115,6 +115,46 @@ with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED
         sys.exit(f"main class {main_class} not found in {src}")
 print(f"app.jar: {counts['jars']} bibliotek rozpakowanych, pominięte biblioteki innych systemów: {counts['foreign'] // 1000000} MB")
 PY
+# Shrinking with ProGuard, as the Gradle build did: unused code leaves the jar (smaller installer, faster start, less
+# memory). Same rule files; no obfuscation. MTSW_NO_SHRINK=true skips it (to tell whether a problem comes from it).
+shrink_jar() {
+  local version=7.9.1 sha=159a5c81f7a293520496b5896e3a2b8d56dff9d8d168b893188fb1a12525c4bb jmods java_bin before after
+  curl -fsSL --retry 5 --retry-delay 10 --connect-timeout 10 --max-time 600 -o "$work/proguard.zip" \
+    "https://github.com/Guardsquare/proguard/releases/download/v$version/proguard-$version.zip" || return 1
+  python3 -I - "$work/proguard.zip" "$work/proguard.jar" "proguard-$version/lib/proguard.jar" "$sha" <<'PY' || return 1
+import hashlib, sys, zipfile
+src, dst, member, sha = sys.argv[1:]
+if hashlib.sha256(open(src, "rb").read()).hexdigest() != sha:
+    sys.exit("ProGuard: zła suma kontrolna pobranego pliku")
+open(dst, "wb").write(zipfile.ZipFile(src).read(member))
+PY
+  [ -d "$jdk/jmods" ] || { echo "ProGuard: brak folderu jmods w $jdk" >&2; return 1; }
+  jmods=$jdk/jmods
+  cp "$root/config/proguard/shared-rules.pro" "$work/shared.pro"
+  cp "$root/desktopApp/proguard-rules.pro" "$work/desktop.pro"
+  cp "$root/config/proguard/compose-desktop-rules.pro" "$work/compose.pro"
+  if command -v cygpath >/dev/null 2>&1; then jmods=$(cygpath -m "$jmods"); fi
+  java_bin=$jdk/bin/java
+  {
+    echo "-injars in/app.jar"
+    echo "-outjars shrunk.jar"
+    for m in "$jdk"/jmods/*.jmod; do echo "-libraryjars '$jmods/$(basename "$m")'(!**.jar;!module-info.class)"; done
+    echo "-include shared.pro"
+    echo "-include desktop.pro"
+    echo "-include compose.pro"
+    echo "-dontobfuscate"
+  } >"$work/all.pro"
+  (cd "$work" && "$java_bin" -Xmx4g -jar proguard.jar @all.pro >proguard.log 2>&1) || {
+    grep -E 'Warning|Error|error' "$work/proguard.log" | head -n 40 >&2
+    return 1
+  }
+  before=$(wc -c <"$work/in/app.jar") after=$(wc -c <"$work/shrunk.jar")
+  mv "$work/shrunk.jar" "$work/in/app.jar"
+  echo "ProGuard: app.jar $((before / 1000000)) MB -> $((after / 1000000)) MB"
+}
+if [ "${MTSW_NO_SHRINK:-}" != true ]; then
+  shrink_jar || echo "UWAGA: ProGuard się nie udał (powód wyżej) - instalator powstaje z niezmniejszonym programem." >&2
+fi
 if [ "${KEEP_JAR:-}" = true ]; then cp "$work/in/app.jar" "$out/MT_SW_APP-${id%%-*}_$release.jar"; fi
 
 # What the app loads that jdeps may miss (reflection, JNI): the list the Gradle build pinned, plus what jdeps finds.
