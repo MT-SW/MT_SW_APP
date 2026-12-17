@@ -233,8 +233,8 @@ class TrackRecorder(
      * Only when the extra option is available and on: the range test of the radio is switched on for the time of the
      * hike and put back as it was when the hike ends. Never on a public primary channel.
      */
-    @Suppress("TooGenericExceptionCaught")
-    @Suppress("DEPRECATION") // RangeTest: stara konfiguracja nadal potrzebna / still needed
+    // DEPRECATION: RangeTest, stara konfiguracja nadal potrzebna / the old config is still needed
+    @Suppress("TooGenericExceptionCaught", "DEPRECATION")
     private suspend fun startRangeTest() {
         val options = UiOptions(uiPrefs.uiOptions.value)
         if (!hiddenFeatures.unlocked.value || options[UiOptions.HIKE_RANGE_TEST] != 1) return
@@ -267,8 +267,8 @@ class TrackRecorder(
         }
     }
 
-    @Suppress("TooGenericExceptionCaught")
-    @Suppress("DEPRECATION") // RangeTest: stara konfiguracja nadal potrzebna / still needed
+    // DEPRECATION: RangeTest, stara konfiguracja nadal potrzebna / the old config is still needed
+    @Suppress("TooGenericExceptionCaught", "DEPRECATION")
     private suspend fun stopRangeTest() {
         val old = savedRangeTest ?: return
         savedRangeTest = null
