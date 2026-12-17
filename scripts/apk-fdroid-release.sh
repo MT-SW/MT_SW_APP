@@ -42,5 +42,21 @@ fi
 apk=$(find build/tasks -maxdepth 2 -path "*$app*" -name "*.$ext" -ipath "*release*" | head -n 1)
 [ -n "$apk" ] || { echo "Nie znaleziono zbudowanego pliku .$ext w build/tasks" >&2; exit 1; }
 mkdir -p "$(dirname "$out")"
+# APK: biblioteki natywne pakujemy z kompresją (jak dawne useLegacyPackaging w Gradle), Toolchain nie ma takiej opcji.
+# Działa razem z android:extractNativeLibs="true" w apps/android-foss/AndroidManifest.flavor.xml.
+if [ "$ext" = apk ] && [ "$flavor" = fdroid ]; then
+  packed="$backup/packed.apk"
+  python3 -I - "$apk" "$packed" <<'PY'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as zin, zipfile.ZipFile(sys.argv[2], "w") as zout:
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if item.filename.startswith("lib/") and item.filename.endswith(".so"):
+            item.compress_type = zipfile.ZIP_DEFLATED
+        zout.writestr(item, data, compresslevel=9)
+PY
+  echo "APK po spakowaniu bibliotek: $(($(wc -c < "$apk") / 1000000)) MB -> $(($(wc -c < "$packed") / 1000000)) MB"
+  apk="$packed"
+fi
 bash scripts/sign-release.sh "$signing" "$apk" "$out"
 echo "Gotowe: $(pwd)/$out"

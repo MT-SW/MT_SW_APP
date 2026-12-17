@@ -19,7 +19,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <application>
+    <!-- MT_SW: compressed native libraries in the APK (the release script packs them), so the download is much smaller. -->
+    <application android:extractNativeLibs="true">
         <!--
           Register as an "Open in / Send to Meshtastic" target for GeoJSON/KML map files (e.g. the Meshtastic Site
           Planner's "Send to App" share). The FOSS map renders these as OSMdroid overlays (see #6138). Merged into
