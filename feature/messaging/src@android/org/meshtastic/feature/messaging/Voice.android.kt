@@ -56,7 +56,7 @@ private class AndroidSpeaker(private val context: Context) : Speaker {
                 TextToSpeech(context) { status ->
                     ready = status == TextToSpeech.SUCCESS
                     if (ready) {
-                        runCatching { tts?.language = Locale.getDefault() }
+                        val _ = runCatching { tts?.language = Locale.getDefault() }
                         pending?.let { say(it) }
                     } else {
                         Logger.w(tag = TAG) { "Text-to-speech could not start (status $status)" }
@@ -89,11 +89,11 @@ private class AndroidSpeaker(private val context: Context) : Speaker {
 
     override fun stop() {
         pending = null
-        runCatching { tts?.stop() }
+        val _ = runCatching { tts?.stop() }
     }
 
     fun release() {
-        runCatching {
+        val _ = runCatching {
             tts?.stop()
             tts?.shutdown()
         }
@@ -158,7 +158,7 @@ private class HeadsetMic(context: Context) {
 
     fun end() {
         if (!routed) return
-        runCatching {
+        val _ = runCatching {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
                 audio.clearCommunicationDevice()
             } else {
@@ -239,7 +239,7 @@ private class AndroidMic(
             headset.end()
             error("Microphone is not available")
         }
-        device?.let { runCatching { recorder.setPreferredDevice(it) } }
+        device?.let { val _ = runCatching { recorder.setPreferredDevice(it) } }
         buffer.reset()
         record = recorder
         running = true
@@ -260,9 +260,9 @@ private class AndroidMic(
 
     fun stop(): ByteArray {
         running = false
-        runCatching { thread?.join(1000) }
-        runCatching { record?.stop() }
-        runCatching { record?.release() }
+        val _ = runCatching { thread?.join(1000) }
+        val _ = runCatching { record?.stop() }
+        val _ = runCatching { record?.release() }
         record = null
         thread = null
         headset.end()
