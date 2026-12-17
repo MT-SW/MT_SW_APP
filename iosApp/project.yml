@@ -164,6 +164,11 @@ targets:
         MTSW_APP_STORE_BUILD: NO
         "ARCHS[sdk=iphonesimulator*]": arm64
     preBuildScripts:
+      # MT_SW: kompilator iOS działa w swoim folderze instalacji i nie widział pliku stabilności Compose.
+      # The iOS compiler runs in its install folder and could not see the Compose stability file.
+      - name: Compose stability config
+        basedOnDependencyAnalysis: false
+        script: bash "$SRCROOT/../scripts/ios-stability-config.sh"
       # Nazwa i treść tego kroku są wymagane przez Kotlin Toolchain (nie zmieniać).
       # The Kotlin Toolchain requires this exact name and script.
       - name: Build Kotlin

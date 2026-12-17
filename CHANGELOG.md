@@ -279,6 +279,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **iPhone/iPad: płynniejsze rysowanie.** Kompilator iOS znów dostaje listę stabilnych typów Compose, dzięki czemu ekran ma mniej do przerysowywania.
 * **Mniejsza aplikacja na iPhone/iPad.** Z programu w pliku .ipa usuwane są symbole debugowania.
 * **Mniejsze instalatory na komputer.** Instalator zawierał biblioteki mapy wszystkich systemów, a program ładował klasy z archiwów w archiwum. Teraz ma tylko swoje i zwykły układ plików.
 * **Mniejszy plik APK (Android).** Po przejściu na nowe narzędzie budujące biblioteki natywne leżały w APK bez kompresji. Są znów pakowane.
@@ -1431,6 +1432,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **iPhone/iPad: smoother drawing.** The iOS compiler gets the Compose stability list again, so there is less to redraw.
 * **Smaller iPhone/iPad app.** Debug symbols are removed from the program in the .ipa.
 * **Smaller desktop installers.** The installer carried the map libraries of every system, and the program loaded classes from archives inside an archive. It now keeps only its own, in a plain layout.
 * **Smaller APK (Android).** After the move to the new build tool the native libraries sat in the APK uncompressed. They are compressed again.
