@@ -91,7 +91,7 @@
     <string name="filter_icon">Filtriraj</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Potrebno ažuriranje firmwarea</string>
-    <string name="firmware_old">Firmware radija je prestar za komunikaciju s ovom aplikacijom. Za više informacija posjetite <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">naš vodič za instalaciju firmwarea</a>.</string>
+    <string name="firmware_old">Firmware uređaja je prestar za komunikaciju s ovom aplikacijom. Za više informacija pogledajte &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;naš vodič za instalaciju firmwarea&lt;/a&gt;.</string>
     <string name="firmware_too_old">Potrebno ažuriranje firmwarea.</string>
     <string name="firmware_update_details">Detalji</string>
     <string name="firmware_update_failed">Ažuriranje neuspjelo</string>
@@ -152,7 +152,7 @@
     <string name="mqtt_status_disconnected">Odspojeno</string>
     <string name="mqtt_topic_finder_level_region">Regija</string>
     <string name="must_set_region">Potrebno je postaviti regiju!</string>
-    <string name="must_update">Potrebno je ažurirati ovu aplikaciju putem Play Storea (ili Githuba). Aplikacija je prestara za komunikaciju s ovim firmwerom radija. Pročitajte našu <a href="https://meshtastic.org/docs/software/android/installation">dokumentaciju</a> o ovoj temi.</string>
+    <string name="must_update">Aplikaciju morate ažurirati u trgovini Play ili s GitHuba jer je prestara za komunikaciju s firmwareom ovog uređaja. &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;Više informacija (engl.)&lt;/a&gt;.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 tjedan</string>
     <string name="mute_8_hours">8 sati</string>
@@ -239,8 +239,8 @@
     <string name="swipe_action_mute">Utišaj</string>
     <!-- TAK -->
     <string name="theme">Tema</string>
-    <string name="theme_dark">Tamna</string>
-    <string name="theme_light">Svijetla</string>
+    <string name="theme_dark">Standardna</string>
+    <string name="theme_light">Standardna</string>
     <string name="theme_system">Sistemski zadano</string>
     <!-- TRACEROUTE -->
     <string name="traceroute">Traceroute</string>
