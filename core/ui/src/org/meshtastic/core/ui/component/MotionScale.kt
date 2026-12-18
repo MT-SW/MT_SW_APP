@@ -17,6 +17,8 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -98,11 +100,7 @@ fun Modifier.popIn(key: Any? = Unit): Modifier {
 
 /** A value from 0 to 1 that rises once when the element appears (and again when [key] changes); 1 with no animation. */
 @Composable
-fun rememberReveal(
-    option: String,
-    key: Any? = Unit,
-    baseMs: Int = ROUTE_FADE_MS,
-): Float {
+fun rememberReveal(option: String, key: Any? = Unit, baseMs: Int = ROUTE_FADE_MS): Float {
     val scale = rememberMotionScale(option)
     if (scale <= 0f) return 1f
     val progress = remember(key) { Animatable(0f) }
@@ -120,17 +118,24 @@ fun DrawScope.clipChartReveal(style: Int, progress: Float, block: DrawScope.() -
     val w = size.width
     val h = size.height
     when (style) {
-        UiOptions.CHART_MOTION_RIGHT -> clipRect(left = w * (1f - progress), top = 0f, right = w, bottom = h) { block() }
+        UiOptions.CHART_MOTION_RIGHT ->
+            clipRect(left = w * (1f - progress), top = 0f, right = w, bottom = h) { block() }
+
         UiOptions.CHART_MOTION_CENTER -> {
             val half = w * progress / 2f
             clipRect(left = w / 2f - half, top = 0f, right = w / 2f + half, bottom = h) { block() }
         }
+
         UiOptions.CHART_MOTION_STEPS -> {
             val step = ((progress * CHART_STEPS).toInt() + 1).coerceAtMost(CHART_STEPS) / CHART_STEPS.toFloat()
             clipRect(left = 0f, top = 0f, right = w * step, bottom = h) { block() }
         }
-        UiOptions.CHART_MOTION_BOTTOM -> clipRect(left = 0f, top = h * (1f - progress), right = w, bottom = h) { block() }
+
+        UiOptions.CHART_MOTION_BOTTOM ->
+            clipRect(left = 0f, top = h * (1f - progress), right = w, bottom = h) { block() }
+
         UiOptions.CHART_MOTION_FADE -> block()
+
         else -> clipRect(left = 0f, top = 0f, right = w * progress, bottom = h) { block() }
     }
 }
@@ -140,7 +145,10 @@ fun DrawScope.clipChartReveal(style: Int, progress: Float, block: DrawScope.() -
 fun rememberChartReveal(key: Any? = Unit, baseMs: Int = REVEAL_MS): Float =
     rememberReveal(UiOptions.CHART_MOTION_SCALE, key, baseMs)
 
-/** A chart draws itself as it appears, the way the person chose (from the left, newest first, from the middle, in steps, from the bottom or fading in). */
+/**
+ * A chart draws itself as it appears, the way the person chose (from the left, newest first, from the middle, in steps,
+ * from the bottom or fading in).
+ */
 @Composable
 fun Modifier.revealFromStart(key: Any? = Unit): Modifier {
     val progress = rememberChartReveal(key)
@@ -174,17 +182,15 @@ fun rememberAnimatedFloat(target: Float): Float {
  * scale; at once when that is off. The children are stacked in a column.
  */
 @Composable
-fun ExpandMotion(visible: Boolean, content: @Composable () -> Unit) {
+fun ExpandMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
-    if (scale <= 0f) {
-        if (visible) content()
-        return
-    }
     val ms = (EXPAND_MS * scale).roundToInt().coerceAtLeast(1)
     AnimatedVisibility(
         visible = visible,
-        enter = expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms)),
-        exit = shrinkVertically(tween(ms)) + fadeOut(tween(ms)),
+        modifier = modifier,
+        enter =
+        if (scale <= 0f) EnterTransition.None else expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms)),
+        exit = if (scale <= 0f) ExitTransition.None else shrinkVertically(tween(ms)) + fadeOut(tween(ms)),
     ) {
         Column { content() }
     }
@@ -214,7 +220,9 @@ fun Modifier.arriveIn(isNew: Boolean, key: Any? = Unit): Modifier {
     }
 }
 
-/** A list row that slides to its new place when the list changes, and fades in and out; none with the animations off. */
+/**
+ * A list row that slides to its new place when the list changes, and fades in and out; none with the animations off.
+ */
 @Composable
 fun LazyItemScope.motionItem(): Modifier {
     val scale = rememberMotionScale(UiOptions.LIST_MOTION_SCALE)

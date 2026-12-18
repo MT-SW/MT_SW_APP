@@ -104,6 +104,98 @@ private const val DISTANCE_MAX = 3f
 private val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 private val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
 
+/** The timing and the distances of one transition, from the scale the person chose. */
+private class PageSpecs(val scale: Float, tab: Boolean) {
+    val distance = scale.coerceIn(DISTANCE_MIN, DISTANCE_MAX)
+    private val enterMs = ms(if (tab) TAB_ENTER_MS else ENTER_MS)
+    private val exitMs = ms(if (tab) TAB_EXIT_MS else EXIT_MS)
+    val fadeIn = tween<Float>(enterMs, easing = LinearOutSlowInEasing)
+    val fadeOut = tween<Float>(exitMs, easing = FastOutLinearInEasing)
+    val moveIn = tween<androidx.compose.ui.unit.IntOffset>(enterMs, easing = EmphasizedDecelerate)
+    val moveOut = tween<androidx.compose.ui.unit.IntOffset>(exitMs, easing = EmphasizedAccelerate)
+    val zoomIn = tween<Float>(enterMs, easing = EmphasizedDecelerate)
+    val zoomOut = tween<Float>(exitMs, easing = EmphasizedAccelerate)
+
+    fun ms(base: Int) = (base * scale).roundToInt().coerceAtLeast(1)
+}
+
+/** Only fading (the map, and the crossfade style): the theme's own fade at the normal speed, else scaled. */
+private fun fadeTransition(style: Int, specs: PageSpecs, originalFade: FiniteAnimationSpec<Float>): ContentTransform =
+    if (style == UiOptions.PAGE_MOTION_FADE && specs.scale == 1f) {
+        ContentTransform(fadeIn(originalFade), fadeOut(originalFade))
+    } else {
+        ContentTransform(
+            fadeIn(tween(specs.ms(FADE_ENTER_MS), easing = LinearOutSlowInEasing)),
+            fadeOut(tween(specs.ms(FADE_EXIT_MS), easing = FastOutLinearInEasing)),
+        )
+    }
+
+/** Tabs are equals, so none of them comes from a side: a short rise and fade, shaped by the style. */
+private fun tabTransition(style: Int, d: PageSpecs): ContentTransform =
+    when (style) {
+        UiOptions.PAGE_MOTION_RISE ->
+            ContentTransform(
+                slideInVertically(d.moveIn) { (it * RISE_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
+                fadeOut(d.fadeOut),
+            )
+        UiOptions.PAGE_MOTION_DEPTH ->
+            ContentTransform(
+                scaleIn(d.zoomIn, initialScale = 1f - DEPTH_IN * d.distance) + fadeIn(d.fadeIn),
+                fadeOut(d.fadeOut),
+            )
+        else ->
+            ContentTransform(
+                scaleIn(d.zoomIn, initialScale = 1f - TAB_IN * d.distance) + fadeIn(d.fadeIn),
+                fadeOut(d.fadeOut),
+            )
+    }
+
+private fun slideTransition(back: Boolean, d: PageSpecs): ContentTransform =
+    if (back) {
+        ContentTransform(
+            slideInHorizontally(d.moveIn) { -(it * SLIDE_BACK_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
+            slideOutHorizontally(d.moveOut) { (it * SLIDE_IN_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
+        )
+    } else {
+        ContentTransform(
+            slideInHorizontally(d.moveIn) { (it * SLIDE_IN_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
+            slideOutHorizontally(d.moveOut) { -(it * SLIDE_BACK_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
+        )
+    }
+
+private fun depthTransition(back: Boolean, d: PageSpecs): ContentTransform =
+    if (back) {
+        ContentTransform(
+            scaleIn(d.zoomIn, initialScale = 1f + DEPTH_OUT * d.distance) + fadeIn(d.fadeIn),
+            scaleOut(d.zoomOut, targetScale = 1f - DEPTH_IN * d.distance) + fadeOut(d.fadeOut),
+        )
+    } else {
+        ContentTransform(
+            scaleIn(d.zoomIn, initialScale = 1f - DEPTH_IN * d.distance) + fadeIn(d.fadeIn),
+            scaleOut(d.zoomOut, targetScale = 1f + DEPTH_OUT * d.distance) + fadeOut(d.fadeOut),
+        )
+    }
+
+private fun riseTransition(back: Boolean, d: PageSpecs): ContentTransform =
+    if (back) {
+        ContentTransform(
+            fadeIn(d.fadeIn),
+            slideOutVertically(d.moveOut) { (it * RISE_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
+        )
+    } else {
+        ContentTransform(
+            slideInVertically(d.moveIn) { (it * RISE_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
+            fadeOut(d.fadeOut),
+        )
+    }
+
+/** PAGE_MOTION_SOFT: the new screen grows a little while it fades in, the old one just fades out. */
+private fun softTransition(d: PageSpecs): ContentTransform =
+    ContentTransform(
+        scaleIn(d.zoomIn, initialScale = 1f - SOFT_IN * d.distance) + fadeIn(d.fadeIn),
+        fadeOut(d.fadeOut),
+    )
+
 /**
  * The transition between two screens for the chosen [style] ([UiOptions.PAGE_MOTION_STYLE]) and [scaleIndex] (an index
  * into [UiOptions.PAGE_MOTION_SCALES]: 0 = none, the durations and the distances grow with it). The map only fades.
@@ -117,100 +209,17 @@ internal fun pageTransition(
     originalFade: FiniteAnimationSpec<Float>,
 ): ContentTransform {
     val scale = UiOptions.PAGE_MOTION_SCALES[scaleIndex.coerceIn(0, UiOptions.PAGE_MOTION_SCALES.lastIndex)]
-    if (scale <= 0f) return ContentTransform(EnterTransition.None, ExitTransition.None)
-    val distance = scale.coerceIn(DISTANCE_MIN, DISTANCE_MAX)
-    fun ms(base: Int) = (base * scale).roundToInt().coerceAtLeast(1)
-
-    val plainFade = style == UiOptions.PAGE_MOTION_FADE || touchesMap
-    if (plainFade) {
-        return if (style == UiOptions.PAGE_MOTION_FADE && scale == 1f) {
-            ContentTransform(fadeIn(originalFade), fadeOut(originalFade))
-        } else {
-            ContentTransform(
-                fadeIn(tween(ms(FADE_ENTER_MS), easing = LinearOutSlowInEasing)),
-                fadeOut(tween(ms(FADE_EXIT_MS), easing = FastOutLinearInEasing)),
-            )
-        }
-    }
-
     val tab = kind == NavMotionKind.TAB
-    val enterMs = ms(if (tab) TAB_ENTER_MS else ENTER_MS)
-    val exitMs = ms(if (tab) TAB_EXIT_MS else EXIT_MS)
-    val fadeInSpec = tween<Float>(enterMs, easing = LinearOutSlowInEasing)
-    val fadeOutSpec = tween<Float>(exitMs, easing = FastOutLinearInEasing)
-    val moveIn = tween<androidx.compose.ui.unit.IntOffset>(enterMs, easing = EmphasizedDecelerate)
-    val moveOut = tween<androidx.compose.ui.unit.IntOffset>(exitMs, easing = EmphasizedAccelerate)
-    val zoomIn = tween<Float>(enterMs, easing = EmphasizedDecelerate)
-    val zoomOut = tween<Float>(exitMs, easing = EmphasizedAccelerate)
     val back = kind == NavMotionKind.POP
-
+    val specs = PageSpecs(scale, tab)
     return when {
-        // Tabs are equals, so none of them comes from a side: a short rise and fade, shaped by the style.
-        tab ->
-            when (style) {
-                UiOptions.PAGE_MOTION_RISE ->
-                    ContentTransform(
-                        slideInVertically(moveIn) { (it * RISE_SHARE * distance).toInt() } + fadeIn(fadeInSpec),
-                        fadeOut(fadeOutSpec),
-                    )
-                UiOptions.PAGE_MOTION_DEPTH ->
-                    ContentTransform(
-                        scaleIn(zoomIn, initialScale = 1f - DEPTH_IN * distance) + fadeIn(fadeInSpec),
-                        fadeOut(fadeOutSpec),
-                    )
-                else ->
-                    ContentTransform(
-                        scaleIn(zoomIn, initialScale = 1f - TAB_IN * distance) + fadeIn(fadeInSpec),
-                        fadeOut(fadeOutSpec),
-                    )
-            }
-
-        style == UiOptions.PAGE_MOTION_SLIDE ->
-            if (back) {
-                ContentTransform(
-                    slideInHorizontally(moveIn) { -(it * SLIDE_BACK_SHARE * distance).toInt() } + fadeIn(fadeInSpec),
-                    slideOutHorizontally(moveOut) { (it * SLIDE_IN_SHARE * distance).toInt() } + fadeOut(fadeOutSpec),
-                )
-            } else {
-                ContentTransform(
-                    slideInHorizontally(moveIn) { (it * SLIDE_IN_SHARE * distance).toInt() } + fadeIn(fadeInSpec),
-                    slideOutHorizontally(moveOut) { -(it * SLIDE_BACK_SHARE * distance).toInt() } +
-                        fadeOut(fadeOutSpec),
-                )
-            }
-
-        style == UiOptions.PAGE_MOTION_DEPTH ->
-            if (back) {
-                ContentTransform(
-                    scaleIn(zoomIn, initialScale = 1f + DEPTH_OUT * distance) + fadeIn(fadeInSpec),
-                    scaleOut(zoomOut, targetScale = 1f - DEPTH_IN * distance) + fadeOut(fadeOutSpec),
-                )
-            } else {
-                ContentTransform(
-                    scaleIn(zoomIn, initialScale = 1f - DEPTH_IN * distance) + fadeIn(fadeInSpec),
-                    scaleOut(zoomOut, targetScale = 1f + DEPTH_OUT * distance) + fadeOut(fadeOutSpec),
-                )
-            }
-
-        style == UiOptions.PAGE_MOTION_RISE ->
-            if (back) {
-                ContentTransform(
-                    fadeIn(fadeInSpec),
-                    slideOutVertically(moveOut) { (it * RISE_SHARE * distance).toInt() } + fadeOut(fadeOutSpec),
-                )
-            } else {
-                ContentTransform(
-                    slideInVertically(moveIn) { (it * RISE_SHARE * distance).toInt() } + fadeIn(fadeInSpec),
-                    fadeOut(fadeOutSpec),
-                )
-            }
-
-        // PAGE_MOTION_SOFT: the new screen grows a little while it fades in, the old one just fades out.
-        else ->
-            ContentTransform(
-                scaleIn(zoomIn, initialScale = 1f - SOFT_IN * distance) + fadeIn(fadeInSpec),
-                fadeOut(fadeOutSpec),
-            )
+        scale <= 0f -> ContentTransform(EnterTransition.None, ExitTransition.None)
+        style == UiOptions.PAGE_MOTION_FADE || touchesMap -> fadeTransition(style, specs, originalFade)
+        tab -> tabTransition(style, specs)
+        style == UiOptions.PAGE_MOTION_SLIDE -> slideTransition(back, specs)
+        style == UiOptions.PAGE_MOTION_DEPTH -> depthTransition(back, specs)
+        style == UiOptions.PAGE_MOTION_RISE -> riseTransition(back, specs)
+        else -> softTransition(specs)
     }
 }
 
