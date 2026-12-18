@@ -16,10 +16,17 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,6 +48,8 @@ private const val POP_RISE_DP = 8
 private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
 private const val CHART_STEPS = 8
+private const val NUMBER_MS = 600
+private const val EXPAND_MS = 260
 private const val COLOR_MS = 400
 private const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
@@ -145,6 +154,35 @@ fun rememberAnimatedColor(target: Color): Color {
     val scale = rememberMotionScale(UiOptions.VALUE_MOTION_SCALE)
     val duration = (COLOR_MS * scale).roundToInt()
     return animateColorAsState(target, tween(duration), label = "valueColor").value
+}
+
+/** A number that counts smoothly to [target] (battery level and the like); at once when the animations are off. */
+@Composable
+fun rememberAnimatedFloat(target: Float): Float {
+    val scale = rememberMotionScale(UiOptions.VALUE_MOTION_SCALE)
+    val duration = (NUMBER_MS * scale).roundToInt()
+    return animateFloatAsState(target, tween(duration), label = "valueNumber").value
+}
+
+/**
+ * An expandable part (a section, a card's details) that opens and closes smoothly, by the card and window animation
+ * scale; at once when that is off. The children are stacked in a column.
+ */
+@Composable
+fun ExpandMotion(visible: Boolean, content: @Composable () -> Unit) {
+    val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
+    if (scale <= 0f) {
+        if (visible) content()
+        return
+    }
+    val ms = (EXPAND_MS * scale).roundToInt().coerceAtLeast(1)
+    AnimatedVisibility(
+        visible = visible,
+        enter = expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms)),
+        exit = shrinkVertically(tween(ms)) + fadeOut(tween(ms)),
+    ) {
+        Column { content() }
+    }
 }
 
 /** A list row that slides to its new place when the list changes, and fades in and out; none with the animations off. */

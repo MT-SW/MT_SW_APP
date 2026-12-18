@@ -37,6 +37,7 @@ import org.meshtastic.core.resources.sniffer_packet_metadata_id
 import org.meshtastic.core.resources.sniffer_receipt_direct
 import org.meshtastic.core.resources.sniffer_source_mqtt_chip
 import org.meshtastic.core.resources.sniffer_source_radio_chip
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.feature.settings.sniffer.mqtt.GroupedMqttSniffedPacket
 import org.meshtastic.feature.settings.sniffer.mqtt.copyText
 
@@ -148,7 +149,7 @@ internal fun GroupedRadioPacketCard(
             Text(text = summaryText, style = MaterialTheme.typography.bodyMedium)
         }
         RadioChipsRow(grouped, onClick)
-        if (isExpanded) {
+        ExpandMotion(isExpanded) {
             val directLabel = stringResource(Res.string.sniffer_receipt_direct)
             val metadataLines = buildList {
                 add(stringResource(Res.string.sniffer_packet_metadata_channel, packet.channel))
@@ -197,7 +198,7 @@ internal fun GroupedMqttPacketCard(
                 Text(text = packet.decodedPayload ?: "", style = MaterialTheme.typography.bodyMedium, maxLines = 2)
         }
         MqttChipsRow(grouped, onClick)
-        if (isExpanded) {
+        ExpandMotion(isExpanded) {
             val directLabel = stringResource(Res.string.sniffer_receipt_direct)
             val receipts =
                 grouped.receipts.map {

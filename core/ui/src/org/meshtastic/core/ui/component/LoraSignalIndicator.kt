@@ -18,6 +18,8 @@
 
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,11 +34,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.common.util.MetricFormatter
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.snrLimit
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.bad
@@ -122,6 +126,7 @@ enum class Quality(
 }
 
 private const val SIZE_ICON_DP = 16
+private const val SIGNAL_ICON_FADE_MS = 300
 
 /**
  * Displays a human readable description and icon representing the signal quality.
@@ -142,12 +147,18 @@ fun LoraSignalIndicator(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.fillMaxSize().padding(8.dp),
     ) {
-        Icon(
-            modifier = Modifier.size(SIZE_ICON_DP.dp),
-            imageVector = vectorResource(quality?.icon ?: Res.drawable.ic_signal_cellular_alt),
-            contentDescription = stringResource(Res.string.signal_quality),
-            tint = rememberAnimatedColor(quality?.color?.invoke() ?: MaterialTheme.colorScheme.onSurfaceVariant),
-        )
+        val signalTint = rememberAnimatedColor(quality?.color?.invoke() ?: MaterialTheme.colorScheme.onSurfaceVariant)
+        val signalIcon = quality?.icon ?: Res.drawable.ic_signal_cellular_alt
+        // The old icon fades into the new one when the quality changes (the person's value slider; off = at once).
+        val fadeMs = (SIGNAL_ICON_FADE_MS * rememberMotionScale(UiOptions.VALUE_MOTION_SCALE)).roundToInt()
+        Crossfade(targetState = signalIcon, animationSpec = tween(fadeMs), label = "signalIcon") { icon ->
+            Icon(
+                modifier = Modifier.size(SIZE_ICON_DP.dp),
+                imageVector = vectorResource(icon),
+                contentDescription = stringResource(Res.string.signal_quality),
+                tint = signalTint,
+            )
+        }
         Text(
             text = "${stringResource(Res.string.signal)} " + stringResource(quality?.nameRes ?: Res.string.unknown),
             style = MaterialTheme.typography.labelSmall,

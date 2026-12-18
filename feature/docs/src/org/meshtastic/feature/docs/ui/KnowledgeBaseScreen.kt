@@ -54,6 +54,7 @@ import org.meshtastic.core.resources.kb_tier_offtop
 import org.meshtastic.core.resources.kb_tier_related
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
@@ -161,7 +162,7 @@ fun KnowledgeBaseScreen(onBack: () -> Unit) {
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        if (open) {
+                        ExpandMotion(open) {
                             Text(e.body, style = MaterialTheme.typography.bodyMedium)
                             if (e.source.isNotBlank()) {
                                 Text(

@@ -191,6 +191,7 @@ import org.meshtastic.core.resources.route_motion_style_fade
 import org.meshtastic.core.resources.route_motion_style_thicken
 import org.meshtastic.core.resources.value_motion_scale
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.LookPreview
 import org.meshtastic.core.ui.component.SliderPreference
@@ -358,7 +359,7 @@ fun ElementAdvancedSettings(options: UiOptions, onChange: (String, Int) -> Unit)
     ) {
         expanded = !expanded
     }
-    if (expanded) {
+    ExpandMotion(expanded) {
         ElementGroupSettings(stringResource(Res.string.element_group_navbar), UiOptions.GROUP_NAV, options, onChange)
         ElementGroupSettings(stringResource(Res.string.element_group_topbar), UiOptions.GROUP_TOPBAR, options, onChange)
         ElementGroupSettings(stringResource(Res.string.element_group_cards), UiOptions.GROUP_CARDS, options, onChange)

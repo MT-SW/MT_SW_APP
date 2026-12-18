@@ -34,6 +34,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.resources.Res
@@ -126,12 +127,15 @@ private fun Percents(level: Int?, contentColor: Color, unknownLabel: String, lev
             )
         } else {
             // Same palette as the signal-quality indicator: gold (full), red (half), purple (low).
-            val fillColor =
+            val fillTarget =
                 when (level) {
                     in 0..19 -> MaterialTheme.colorScheme.StatusPurple
                     in 20..49 -> MaterialTheme.colorScheme.StatusDisconnected
                     else -> MaterialTheme.colorScheme.StatusOnline
                 }
+            // The fill, its colour and the percent change smoothly when the level changes (the person's value slider).
+            val fillColor = rememberAnimatedColor(fillTarget)
+            val shownLevel = rememberAnimatedFloat(level.toFloat())
 
             Icon(
                 modifier =
@@ -144,7 +148,7 @@ private fun Percents(level: Int?, contentColor: Color, unknownLabel: String, lev
                     val availableHeight = size.height - (insetVertical * 2)
 
                     // Fill grows from right (flat end) toward left (terminal)
-                    val fillWidth = availableWidth * (level / 100f)
+                    val fillWidth = availableWidth * (shownLevel / 100f)
                     val fillX = insetLeft + availableWidth - fillWidth
 
                     drawRect(
@@ -159,7 +163,7 @@ private fun Percents(level: Int?, contentColor: Color, unknownLabel: String, lev
             )
 
             Text(
-                text = levelString,
+                text = MetricFormatter.percent(shownLevel.roundToInt().coerceIn(0, 100)),
                 color = contentColor,
                 style = MaterialTheme.typography.labelMediumEmphasized,
             )

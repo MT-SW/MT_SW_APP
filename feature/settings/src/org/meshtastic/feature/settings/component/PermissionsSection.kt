@@ -57,6 +57,7 @@ import org.meshtastic.core.resources.permissions
 import org.meshtastic.core.resources.permissions_all_allowed
 import org.meshtastic.core.resources.permissions_need_attention
 import org.meshtastic.core.resources.permissions_nothing_needed
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.PermissionRationaleDialog
 import org.meshtastic.core.ui.icon.AppSettingsAlt
@@ -189,7 +190,7 @@ internal fun ColumnScope.PermissionsSettingsContent(needsPreciseLocation: Boolea
             trailingIcon = if (expanded) MeshtasticIcons.ExpandLess else MeshtasticIcons.ExpandMore,
             onClick = { expanded = !expanded },
         )
-        if (expanded) {
+        ExpandMotion(expanded) {
             rows.forEach { row -> PermissionListItem(row = row, onShowRationale = { pendingRationale = row }) }
         }
     }
