@@ -668,4 +668,13 @@
     <string name="schema_serial_override_console_serial_port_description">Użyj portu szeregowego konsoli dla modułu szeregowego. Działa tylko w trybach wyjścia takich jak NMEA i CalTopo.</string>
     <string name="schema_telemetry_air_quality_screen_enabled">Pokazuj jakość powietrza na ekranie urządzenia</string>
     <string name="schema_telemetry_air_quality_screen_enabled_description">Wyświetlaj pomiary jakości powietrza na urządzeniu.</string>
+    <string name="schema_display_bearings_view_radar">Widok radaru</string>
+    <string name="schema_display_bearings_view_radar_description">Pokazuj pobliskie węzły na minimapie radarowej zamiast listy kierunków i odległości.</string>
+    <string name="schema_display_radar_favorites_only">Radar tylko z ulubionymi</string>
+    <string name="schema_display_radar_favorites_only_description">Ogranicz minimapę radarową do ulubionych węzłów.</string>
+    <string name="schema_power_ocv">Krzywa napięcia baterii</string>
+    <string name="schema_power_ocv_description">Napięcia pojedynczego ogniwa przy 100%, 90% i tak dalej do 0%, używane do szacowania poziomu naładowania. Zostaw puste, aby użyć wbudowanej krzywej płytki.</string>
+    <string name="schema_serial_serial_mode_log_description">Nigdy nie zaimplementowane w firmware. Dane odebrane na porcie szeregowym nadal są wysyłane do sieci mesh, ale wiadomości od innych węzłów nie są na niego zapisywane.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Nigdy nie zaimplementowane w firmware. Dane odebrane na porcie szeregowym nadal są wysyłane do sieci mesh, ale wiadomości od innych węzłów nie są na niego zapisywane.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Nigdy nie zaimplementowane w firmware. Dane odebrane na porcie szeregowym nadal są wysyłane do sieci mesh, ale wiadomości od innych węzłów nie są na niego zapisywane.</string>
 </resources>
