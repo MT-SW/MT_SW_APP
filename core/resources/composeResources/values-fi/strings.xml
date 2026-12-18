@@ -140,16 +140,16 @@
     <string name="bluetooth_feature_config">Asetukset</string>
     <string name="bluetooth_feature_config_description">Hallitse laitteesi asetuksia ja kanavia langattomasti.</string>
     <string name="bluetooth_feature_discovery">Haku</string>
-    <string name="bluetooth_feature_discovery_description">Etsi ja tunnista lähelläsi olevia mesh-laitteita.</string>
+    <string name="bluetooth_feature_discovery_description">Etsi ja tunnista lähellä olevat mesh-yhteensopivat laitteet.</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_permission_blocked_notice">Lähistön laitteet -käyttöoikeus on poistettu käytöstä, eikä Android enää pyydä sitä. Ota se käyttöön sovelluksen asetuksissa, jotta voit muodostaa Bluetooth-yhteyden, tai käytä sen sijaan Wi-Fi- tai USB-yhteyttä.</string>
     <string name="bluetooth_permission_blocked_notice_pre31">Sijaintikäyttöoikeus on poistettu käytöstä, eikä Android enää pyydä sitä. Ota se käyttöön sovelluksen asetuksissa, jotta voit etsiä Bluetooth-laitteita, tai käytä sen sijaan Wi-Fi- tai USB-yhteyttä.</string>
     <string name="bluetooth_permission_blocked_rationale">Lähistön laitteet -käyttöoikeus on poistettu käytöstä, eikä Android enää pyydä sitä. Ota se käyttöön sovelluksen asetuksissa, jotta voit etsiä laitteita ja muodostaa Bluetooth-yhteyden.</string>
     <string name="bluetooth_permission_blocked_rationale_pre31">Sijaintikäyttöoikeus on poistettu käytöstä, eikä Android enää pyydä sitä. Ota se käyttöön sovelluksen asetuksissa, jotta voit etsiä laitteita ja muodostaa Bluetooth-yhteyden.</string>
-    <string name="bluetooth_permission_denied_notice">Ilman Lähistön laitteet -käyttöoikeutta Meshtastic ei voi löytää radiotasi eikä muodostaa siihen Bluetooth-yhteyttä. Voit silti käyttää Wi-Fi- tai USB-yhteyttä.</string>
-    <string name="bluetooth_permission_denied_notice_pre31">Ilman sijaintikäyttöoikeutta Android estää Bluetooth-laitteiden haun, joten Meshtastic ei voi löytää radiotasi. Voit silti käyttää Wi-Fi- tai USB-yhteyttä.</string>
-    <string name="bluetooth_permission_rationale">Meshtastic tarvitsee Lähistön laitteet -käyttöoikeuden löytääkseen radiosi ja muodostaakseen siihen yhteyden. Käyttöoikeutta käytetään vain omien laitteidesi kanssa, eikä sillä selvitetä sijaintiasi. Ilman sitä Bluetooth ei ole käytettävissä, mutta Wi-Fi ja USB toimivat edelleen.</string>
-    <string name="bluetooth_permission_rationale_pre31">Meshtastic tarvitsee sijaintikäyttöoikeuden, koska tässä Android-versiossa Bluetooth-laitteiden haku käsitellään sijaintiominaisuutena. Sijaintiasi ei lueta eikä jaeta tätä varten. Ilman käyttöoikeutta Bluetooth ei ole käytettävissä, mutta Wi-Fi ja USB toimivat edelleen.</string>
+    <string name="bluetooth_permission_denied_notice">Ilman Lähistön laitteet -käyttöoikeutta MT_SW_APP ei voi löytää laitettasi eikä muodostaa siihen Bluetooth-yhteyttä. Voit silti käyttää Wi-Fi- tai USB-yhteyttä.</string>
+    <string name="bluetooth_permission_denied_notice_pre31">Ilman sijaintikäyttöoikeutta Android estää Bluetooth-laitteiden haun, joten MT_SW_APP ei voi löytää laitettasi. Voit silti käyttää Wi-Fi- tai USB-yhteyttä.</string>
+    <string name="bluetooth_permission_rationale">MT_SW_APP tarvitsee Lähistön laitteet -käyttöoikeuden löytääkseen laitteesi ja muodostaakseen siihen yhteyden. Käyttöoikeutta käytetään vain omien laitteidesi kanssa, eikä sillä selvitetä sijaintiasi. Ilman sitä Bluetooth ei ole käytettävissä, mutta Wi-Fi ja USB toimivat edelleen.</string>
+    <string name="bluetooth_permission_rationale_pre31">MT_SW_APP tarvitsee sijaintikäyttöoikeuden, koska tässä Android-versiossa Bluetooth-laitteiden haku käsitellään sijaintiominaisuutena. Sijaintiasi ei lueta eikä jaeta tätä varten. Ilman käyttöoikeutta Bluetooth ei ole käytettävissä, mutta Wi-Fi ja USB toimivat edelleen.</string>
     <string name="bluetooth_scan_location_services_disabled">Sijaintipalvelut ovat pois käytöstä. Ota ne käyttöön etsiäksesi lähistöllä olevia laitteita.</string>
     <string name="bluetooth_scan_missing_permission">Bluetooth-laitteiden haku edellyttää käyttöoikeutta. Myönnä lähistön laitteet (tai sijainti) käyttöoikeus, jotta laitteita voidaan etsiä.</string>
     <string name="bluetooth_scan_start_failed">Bluetooth-skannaus ei onnistunut. Yritä uudelleen tai ota bluetooth-yhteys uudelleen käyttöön jos ongelma jatkuu.</string>
@@ -160,7 +160,7 @@
     <string name="bonding_failed_permissions">Pariliitos epäonnistui. Myönnä lupa lähellä olevien laitteiden käyttöön ja yritä uudelleen.</string>
     <string name="bonding_failed_retry">Paritus ei onnistunut. Yritä uudelleen.</string>
     <string name="boot_reconnect_blocked_message">Lähistön laitteet -käyttöoikeus on poistettu käytöstä, joten radioosi ei voida muodostaa Bluetooth-yhteyttä. Napauta ottaaksesi käyttöoikeuden uudelleen käyttöön.</string>
-    <string name="boot_reconnect_blocked_title">Meshtastic ei voi muodostaa yhteyttä uudelleen</string>
+    <string name="boot_reconnect_blocked_title">MT_SW_APP ei voi muodostaa yhteyttä uudelleen</string>
     <string name="bottom_nav_settings">Asetukset</string>
     <string name="busy_noise_floor">Kanava varattu</string>
     <plurals name="cache_limit_eviction_warning">
@@ -212,9 +212,9 @@
     <string name="chirpy_error_unknown">Hups! Signaalissa on häiriöitä tai paketteja katoaa matkalla. 📡 Yritetään lähettää pyyntö uudelleen ja katsotaan, meneekö se tällä kertaa läpi.</string>
     <string name="chirpy_error_unsupported_flavor">Toimin tässä sovellusversiossa hieman rajoitetuilla tehoilla! 🔌 Kokeile versiota, jossa on täysi AI Core -integraatio käytössä.</string>
     <string name="chirpy_error_unsupported_platform">Voi ei! Antennini ei näytä saavan yhteyttä tällä alustalla. 📡 Tarkista, että laitteistosi on yhteensopiva.</string>
-    <string name="chirpy_intro">Terve! 📡 Olen Chirpy, MT_SW_APP-laitteesi oma avustaja! Autan käyttöönotossa, asetuksissa, ongelmatilanteiden ratkaisemisessa ja mesh-verkkoihin liittyvissä vinkeissä. Miten voin auttaa?</string>
+    <string name="chirpy_intro">Hei! 📡 Olen Chirpy, laitteellasi toimiva MT_SW_APP-avustajasi! Voin auttaa käyttöönotossa, asetuksissa, vianmäärityksessä ja mesh-verkon vinkeissä. Miten voin auttaa?</string>
     <string name="chirpy_ready">Kysy Crirpyltä</string>
-    <string name="chirpy_search_placeholder">Kysy MT_SW_APP-ista…</string>
+    <string name="chirpy_search_placeholder">Kysy MT_SW_APP:stä…</string>
     <string name="chirpy_suggested_pages_help">Tässä on muutamia dokumentaatiosivuja, joista voi olla apua:</string>
     <string name="chirpy_thinking">Chirpy reitittää viestiä mesh-verkon kautta… 📡</string>
     <string name="choose_contrast">Kontrastin taso</string>
@@ -270,7 +270,7 @@
     <string name="config_lora_coding_rate_override_max_summary">Tämä esiasetus käyttää jo suurinta koodausnopeuden arvoa.</string>
     <string name="config_lora_coding_rate_override_summary">Lisää virheenkorjausta valitun esiasetuksen lisäksi. Suurempi koodausnopeuden arvo pidentää jokaisen paketin lähetysaikaa ja kuluttaa enemmän lähetysaika- ja kanavankäyttökiintiötä.</string>
     <string name="config_lora_modem_preset_licensed_summary">Tämän alueen esiasetukset on tarkoitettu vain lisensoiduille (radioamatööri) käyttäjille. Ota käyttöön **Licensed amateur radio (Ham)** käyttäjäasetuksissa -kohdassa, jotta voit valita ne.</string>
-    <string name="config_lora_modem_preset_summary">Saatavilla olevat modeemiesiasetukset, oletus on Long Fast.</string>
+    <string name="config_lora_modem_preset_summary">Käytettävissä olevat modeemin presetit. MT_SW_FIRMWAREn oletuspreset on Narrow Fast.</string>
     <string name="config_lora_region_summary">Alue, jossa aiot käyttää radiolaitteitasi.</string>
     <string name="config_network_udp_enabled_summary">Ota käyttöön pakettien lähettäminen UDP:n kautta paikallisverkossa.</string>
     <string name="config_saved_restarting">Radio käynnistyy uudelleen ja on hetken aikaa tavoittamattomissa.</string>
@@ -371,8 +371,8 @@
     <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Lopeta</string>
     <string name="desktop_tray_show">Näytä MT_SW_APP</string>
-    <string name="desktop_tray_tooltip">MT_SW_APP työpöytä</string>
-    <string name="desktop_update_available_message">MT_SW_APP työpöytä %1$s on valmis ladattavaksi.</string>
+    <string name="desktop_tray_tooltip">MT_SW_APP</string>
+    <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s on valmis ladattavaksi.</string>
     <string name="desktop_update_available_title">Sovelluksen päivitys on saatavilla</string>
     <string name="desktop_update_download">Lataa päivitys %1$s</string>
     <string name="details">Tiedot</string>
@@ -381,8 +381,8 @@
     <!-- DEVICE -->
     <string name="device">Laite</string>
     <string name="device_configuration">Laitteen asetukset</string>
-    <string name="device_db_cache_limit">Laitetietokannan välimuistin enimmäismäärä</string>
-    <string name="device_db_cache_limit_summary">Tallennettavien laitetietokantojen enimmäismäärä tällä puhelimella.</string>
+    <string name="device_db_cache_limit">Kuinka monen laitteen tietokantoja säilytetään</string>
+    <string name="device_db_cache_limit_summary">Kuinka monen laitteen tietokantaa tämä sovellus säilyttää kerrallaan (erillinen jokaiselle laitteelle, riippumatta siitä, yhdistätkö Bluetoothin, Wi-Fi:n vai USB:n kautta). Vähimmäismäärä on 3, koska kerrallaan voi olla yhdistettynä enintään 3 laitetta. Tallennettujen laitteiden tietokantoja ei koskaan poisteta. Kun uusi lisätään, poistetaan sen muun laitteen tietokanta, jota on käytetty pisimmän aikaa sitten.</string>
     <string name="device_gps">Laitteen GPS</string>
     <string name="device_links">Laitteen linkit</string>
     <string name="device_links_i_want_one">Haluan yhden</string>
@@ -407,7 +407,7 @@
     <!-- DISCOVERY -->
     <string name="discovery_analysing_results">Analysoidaan tuloksia</string>
     <string name="discovery_cancelling_scan">Skannaus peruutetaan</string>
-    <string name="discovery_connection_warning">Ei yhteyttä. Yhdistä mesh-radioon aloittaaksesi skannauksen.</string>
+    <string name="discovery_connection_warning">Ei yhteyttä. Yhdistä mesh-yhteensopivaan laitteeseen aloittaaksesi skannauksen.</string>
     <string name="discovery_delete_session">Poista istunto</string>
     <string name="discovery_delete_session_confirm">Haluatko varmasti poistaa tämän skannaussession? Toimintoa ei voi perua.</string>
     <string name="discovery_dwell_minutes">%1$d minuutti</string>
@@ -425,7 +425,7 @@
     <string name="discovery_lora_presets_description">Valitse yksi tai useampi skannattava esiasetus</string>
     <string name="discovery_map">Löydettyjen radioiden kartta</string>
     <string name="discovery_not_connected">Ei yhdistetty</string>
-    <string name="discovery_not_connected_description">Yhdistä mesh-radioon aloittaaksesi skannauksen.</string>
+    <string name="discovery_not_connected_description">Yhdistä mesh-yhteensopivaan laitteeseen aloittaaksesi skannauksen.</string>
     <string name="discovery_preparing">Valmistellaan skannausta</string>
     <string name="discovery_preset_home_label">%1$s (koti)</string>
     <string name="discovery_reconnecting">Yhdistetään uudelleen laitteeseen %1$s</string>
@@ -482,7 +482,7 @@
     <string name="distance_filters">Etäisyyden suodattimet</string>
     <string name="distance_filters_description">Suodata laitelista ja mesh kartta puhelimesi läheisyyden perusteella.</string>
     <string name="distance_measurements">Etäisyyden mittaukset</string>
-    <string name="distance_measurements_description">Näytä etäisyys puhelimen ja muiden sijainnin jakavien mesh laitteiden välillä.</string>
+    <string name="distance_measurements_description">Näytä etäisyys puhelimesi ja muiden mesh-solmujen välillä, joilla on sijainti.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Tyhjennä haku</string>
     <string name="doc_keywords_app_functions">järjestelmätekoäly, gemini, avustaja, toiminnot, automaatio, ääni</string>
@@ -609,7 +609,7 @@
     <!-- FIRMWARE -->
     <string name="firmware">Laiteohjelmisto</string>
     <string name="firmware_edition">Laiteohjelmistoversio</string>
-    <string name="firmware_event_ended_banner">%1$s on päättynyt. Palaa tavalliseen MT_SW-laiteohjelmistoon palauttaaksesi normaalit ominaisuudet.</string>
+    <string name="firmware_event_ended_banner">%1$s on päättynyt. Palaa tavalliseen MT_SW-laiteohjelmistoon, jotta normaalit toiminnot palautuvat.</string>
     <string name="firmware_event_ended_button">Päivitä laiteohjelmisto</string>
     <string name="firmware_gate_title">Laiteohjelmistopäivitys vaaditaan</string>
     <string name="firmware_gate_update">Päivitä laiteohjelmisto</string>
@@ -625,7 +625,7 @@
     <string name="firmware_maintenance_upgrade_bootloader_action">Päivitä käynnistyslatain</string>
     <string name="firmware_maintenance_upgrade_confirm_title">Päivitetäänkö käynnistyslatain?</string>
     <string name="firmware_maintenance_wrong_destination">Valittu sijainti ei ole laitteen päivitysasema, joten laitteelle ei kirjoitettu mitään. Valitse siirrettävä asema, joka tulee näkyviin, kun laite on päivitystilassa.</string>
-    <string name="firmware_old">Radion laiteohjelmisto on liian vanha toimiakseen tämän sovelluksen kanssa. Lisätietoja löydät <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">ohjelmiston asennusoppaasta</a>.</string>
+    <string name="firmware_old">Laitteen laiteohjelmisto on liian vanha, jotta se voi kommunikoida tämän sovelluksen kanssa. Lisätietoja saat &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;laiteohjelmiston asennusoppaastamme&lt;/a&gt;.</string>
     <string name="firmware_recovery_banner">Päivitys valmistuu %1$s kuluttua</string>
     <string name="firmware_recovery_button">Jatka laiteohjelmiston päivitystä</string>
     <string name="firmware_recovery_dismiss">Hylkää laiteohjelmiston palautus</string>
@@ -661,7 +661,7 @@
     <string name="firmware_update_no_device">Ei laitetta kytkettynä</string>
     <string name="firmware_update_node_info_missing">Laitteen käyttäjätiedot puuttuvat.</string>
     <string name="firmware_update_not_found_in_release">Ei löytynyt firmwarea kohteelle %1$s julkaisusta.</string>
-    <string name="firmware_update_notification_flasher">%1$s on asennettu. Vakaa versio %2$s on saatavilla. Avaa MT_SW_APP Flasher päivittääksesi tämän laitteen laiteohjelmiston.</string>
+    <string name="firmware_update_notification_flasher">%1$s on asennettu. Vakaa versio %2$s on saatavilla. Avaa MT_SW_APP Flasher päivittääksesi tämän laitteiston.</string>
     <string name="firmware_update_open_flasher">Avaa MT_SW_APP Flasher</string>
     <string name="firmware_update_ota_failed">OTA-päivitys epäonnistui: %1$s</string>
     <string name="firmware_update_ota_unsupported_reason">Tämän laitteen OTA-käynnistyslatain ei tue pyydettyä päivitystapaa: %1$s</string>
@@ -820,10 +820,10 @@
     <string name="library_count">%1$d kirjastot</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Lisensoitu radioamatööri (HAM)</string>
-    <string name="licensed_amateur_radio_text">Jos otat tämän asetuksen käyttöön, salaus poistetaan käytöstä, eikä laite ole enää yhteensopiva oletusasetuksilla toimivan mesh-verkon kanssa.</string>
+    <string name="licensed_amateur_radio_text">Tämän vaihtoehdon käyttöönotto poistaa salauksen käytöstä, eikä se ole yhteensopiva oletusarvoisen MT_SW-verkon kanssa.</string>
     <string name="licensed_mode_enable_confirm">Ota lisensoitu tila käyttöön</string>
     <string name="licensed_mode_enable_title">Otetaanko lisensoitu (HAM) tila käyttöön?</string>
-    <string name="licensed_mode_enable_warning">Lisensoitu tila poistaa kanavien salausavaimet ja poistaa ylläpitokanavan käytöstä, jolloin kaikki liikenne lähetetään selväkielisenä ja on kaikkien luettavissa. Koska laiteohjelmisto ei voi allekirjoittaa liikennettä, muut radiot eivät voi varmistaa sen olevan peräisin sinulta. Tämä tila ei ole yhteensopiva oletusarvoisen Meshtastic-verkon kanssa, ja vastaat itse radioamatöörilupasi vaatimusten sekä paikallisten määräysten noudattamisesta.</string>
+    <string name="licensed_mode_enable_warning">Lisensoitu tila poistaa kanavien salausavaimet ja poistaa ylläpitokanavan käytöstä, jolloin kaikki liikenne lähetetään selväkielisenä ja on kaikkien luettavissa. Koska laiteohjelmisto ei voi allekirjoittaa liikennettä, muut solmut eivät voi varmistaa sen olevan peräisin sinulta. Tämä tila ei ole yhteensopiva oletusarvoisen mesh-verkon kanssa, ja vastaat itse radioamatöörilupasi vaatimusten sekä paikallisten määräysten noudattamisesta.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Suora</string>
     <string name="live_update_distance">%1$s pois</string>
@@ -845,12 +845,12 @@
     <string name="local_mbtiles_file">Paikallinen MBTiles-karttatiedosto</string>
     <string name="local_network_permission">Paikallisverkon käyttöoikeus</string>
     <string name="local_network_permission_blocked_rationale">Paikallisverkon käyttöoikeus on poistettu käytöstä, eikä Android enää pyydä sitä. Wi-Fi-verkossasi olevaa radiota ei voida löytää eikä siihen voida muodostaa yhteyttä, ennen kuin otat käyttöoikeuden käyttöön sovelluksen asetuksissa. Julkisessa verkossa tai VPN:n kautta oleva radio toimii normaalisti.</string>
-    <string name="local_network_permission_denied_hint">Meshtasticin paikallisverkon käyttöoikeus on poistettu käytöstä. Jos tämä radio on paikallisverkossasi, yhteys epäonnistuu, kunnes sallit paikallisverkon käytön järjestelmän asetuksissa.</string>
+    <string name="local_network_permission_denied_hint">MT_SW_APP:n paikallisverkon käyttöoikeus on poistettu käytöstä. Jos tämä laite on paikallisverkossasi, yhteys epäonnistuu, kunnes sallit paikallisverkon käytön järjestelmän asetuksissa.</string>
     <string name="local_stats_bad">Huonot %1$d</string>
     <string name="local_stats_battery">Akku: %1$d%</string>
     <string name="local_stats_diagnostics_prefix">Vianmääritys: %1$s</string>
     <string name="local_stats_dropped">Hylätyt paketit %1$d</string>
-    <string name="local_stats_heap">Vapaan muistin määrä</string>
+    <string name="local_stats_heap">RAM</string>
     <string name="local_stats_heap_value">%1$d / %2$d</string>
     <string name="local_stats_nodes">Laitteet: %1$d verkossa / %2$d yhteensä</string>
     <string name="local_stats_noise">Kohinataso %1$d dBm</string>
@@ -864,8 +864,8 @@
     <string name="location_permission">Sijaintikäyttöoikeus</string>
     <string name="location_permission_blocked_notice">Sijaintikäyttöoikeus on poistettu käytöstä, eikä Android enää pyydä sitä. Ota se käyttöön sovelluksen asetuksissa aina, kun haluat käyttää karttaa ja sijainnin jakamista.</string>
     <string name="location_permission_blocked_toast">Sijaintikäyttöoikeus on poistettu käytöstä. Ota se käyttöön sovelluksen asetuksissa, jotta voit jakaa sijaintisi.</string>
-    <string name="location_permission_denied_notice">Ilman sijaintikäyttöoikeutta kartta ei näytä sijaintiasi, eikä Meshtastic voi jakaa sijaintiasi mesh-verkkoon. Kaikki muu toimii edelleen, ja voit ottaa käyttöoikeuden käyttöön myöhemmin.</string>
-    <string name="location_permission_rationale">Meshtastic käyttää sijaintiasi näyttääkseen sijaintisi kartalla, mitatakseen etäisyyden radioihin ja – vain jos otat sen käyttöön – jakaakseen sijaintisi mesh-verkkoon. Jos et myönnä käyttöoikeutta, kaikki muu toimii edelleen.</string>
+    <string name="location_permission_denied_notice">Ilman sijaintikäyttöoikeutta kartta ei näytä sijaintiasi, eikä MT_SW_APP voi jakaa sijaintiasi mesh-verkkoon. Kaikki muu toimii edelleen, ja voit ottaa käyttöoikeuden käyttöön myöhemmin.</string>
+    <string name="location_permission_rationale">MT_SW_APP käyttää sijaintiasi näyttääkseen sijaintisi kartalla, mitatakseen etäisyyden solmuihin ja – vain jos otat sen käyttöön – jakaakseen sijaintisi mesh-verkkoon. Jos et myönnä käyttöoikeutta, kaikki muu toimii edelleen.</string>
     <string name="location_sharing">Sijainnin jakaminen</string>
     <!-- LOCKDOWN -->
     <string name="lockdown_backoff">Yritä uudelleen %1$d sekunnin kuluttua.</string>
@@ -898,12 +898,12 @@
     <string name="lockdown_submit">Lähetä</string>
     <string name="locked">Lukittu</string>
     <!-- LOG -->
-    <string name="log_retention_days">MeshLog-lokitietojen säilytysaika</string>
+    <string name="log_retention_days">Kuinka kauan vastaanotetut kehykset säilytetään</string>
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d päivä</item>
         <item quantity="other">%1$d päivää</item>
     </plurals>
-    <string name="log_retention_days_summary">Valitse lokitietojen säilytysaika. Valitse Ei koskaan, jos haluat säilyttää lokitiedot pysyvästi.</string>
+    <string name="log_retention_days_summary">Kuinka monta päivää sovellus säilyttää vastaanotettuja kehyksiä, joista tilastot ja kaaviot lasketaan. Vanhemmat poistetaan.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d tunti</item>
         <item quantity="other">%1$d tuntia</item>
@@ -1067,7 +1067,7 @@
     <string name="message_status_sfpp_confirmed">Vahvistettu SF++-ketjussa</string>
     <string name="message_status_sfpp_routing">Reititetään SF++ ketjun kautta…</string>
     <string name="message_status_unknown">Tuntematon</string>
-    <string name="message_translated_label">Käännetyt</string>
+    <string name="message_translated_label">Käännetty (tekoäly)</string>
     <string name="messages">Viestit</string>
     <string name="metric_channel_label">%1$s%2$d</string>
     <string name="micrograms_per_cubic_meter">µg/m³</string>
@@ -1107,7 +1107,7 @@
     <string name="mqtt_topic_finder_connecting">Yhdistetään…</string>
     <string name="mqtt_topic_finder_level_region">Alue</string>
     <string name="must_set_region">Sinun täytyy määrittää alue!</string>
-    <string name="must_update">Sinun täytyy päivittää tämä sovellus sovelluskaupassa (tai Githubissa). Sovelluksen versio on liian vanha toimimaan tämän radion ohjelmiston kanssa. Ole hyvä ja lue lisää aiheesta <a href="https://meshtastic.org/docs/software/android/installation">dokumenteistamme</a>.</string>
+    <string name="must_update">Päivitä tämä sovellus Play-kaupasta tai GitHubista, koska sovellus on liian vanha kommunikoidakseen tämän laitteen laiteohjelmiston kanssa. &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;Lisätietoja (englanniksi)&lt;/a&gt;.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 viikko</string>
     <string name="mute_8_hours">8 tuntia</string>
@@ -1126,11 +1126,11 @@
     <string name="navigate_into_label">Siirry kohtaan</string>
     <string name="nearby_devices_permission">Lähistön laitteet -käyttöoikeus</string>
     <string name="need_hardware">Tarvitsetko laitteiston?</string>
-    <string name="need_hardware_description">MT_SW vaatii yhteensopivan laitteen. Tukijamme ja yhteistyökumppanimme tarjoavat käyttövalmiita laitteita. Tässä on muutamia suosituimmista vaihtoehdoista.</string>
+    <string name="need_hardware_description">MT_SW toimii LoRa-radioilla, joissa on mesh-laiteohjelmisto (alkuperäinen tai MT_SW_FIRMWARE). Dokumentaatio ja projektin verkkosivusto kertovat, miten laitteisto valitaan ja otetaan käyttöön.</string>
     <!-- NEIGHBOR -->
     <string name="neighbor_info">Naapuritieto</string>
     <string name="neighbor_info_config">Naapuritietojen asetukset</string>
-    <string name="neighbor_info_received">Vastaanotettu</string>
+    <string name="neighbor_info_received">Vastaanotettu automaattisesti</string>
     <string name="network">Verkko</string>
     <string name="new_messages_below">Uudet viestit alla</string>
     <string name="new_node_seen">Uusi laite nähty: %1$s</string>
@@ -1211,7 +1211,7 @@
     <string name="nodes_empty_searching_hint">Lähistön radiot ilmestyvät tähän sitä mukaa kun niitä havaitaan.</string>
     <string name="nodes_empty_searching_title">Etsitään radioita</string>
     <string name="nodes_unheard_remove">Poista</string>
-    <string name="noise_floor_definition">Radion vastaanottimen mittaama taustakohinan taso. Mitä pienempi arvo, sitä vähemmän radiotaustakohinaa ympäristössä yleensä on. Arvoa -85 dBm pidetään vilkkaan radiokanavan viitearvona, mutta se ei tarkoita automaattisesti yhteysongelmaa tai toimintahäiriötä.</string>
+    <string name="noise_floor_definition">Laitteen vastaanottimen mittaama taustan RF-kohina. Matalammat arvot tarkoittavat yleensä hiljaisempaa vastaanotinympäristöä; −90 dBm on vilkkaan liikenteen vertailukohta, ei kovaa virhekynnystä.</string>
     <string name="noise_floor_no_reading">Kohinataso: Ei mittaustulosta</string>
     <string name="none">Ei mitään (ei käytössä)</string>
     <string name="none_quality">ei mitään</string>
@@ -1222,9 +1222,9 @@
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Verkko</string>
     <string name="notification_permission_blocked_notice">Ilmoitukset on poistettu käytöstä, eikä Android enää pyydä käyttöoikeutta. Ota se käyttöön sovelluksen asetuksissa, jotta saat tiedon uusista viesteistä ja ilmoituksista.</string>
-    <string name="notification_permission_denied_notice">Ilman ilmoituksia MT_SW_APP ei voi ilmoittaa uusista viesteistä, uusista radioista tai akun alhaisesta varaustasosta, kun sovellus on taustalla.</string>
-    <string name="notification_permission_rationale">Ilmoitusten avulla MT_SW_APP voi tavoittaa sinut, kun sovellus ei ole avoinna: uusista viesteistä, uusista löydetyistä radioista ja radion alhaisesta varaustasosta. Jos et myönnä käyttöoikeutta, mikään muu ei muutu.</string>
-    <string name="notification_permissions_description">MT_SW_APP käyttää ilmoituksia tiedottaakseen uusista viesteistä ja muista tärkeistä tapahtumista. Voit muuttaa ilmoitusasetuksia milloin tahansa.</string>
+    <string name="notification_permission_denied_notice">Ilman ilmoituksia MT_SW_APP ei voi kertoa sinulle uusista viesteistä, uusista solmuista tai matalasta akkuvarauksesta, kun sovellus on taustalla.</string>
+    <string name="notification_permission_rationale">Ilmoitukset ovat tapa, jolla MT_SW_APP tavoittaa sinut, kun sovellus ei ole auki: uudet viestit, juuri löydetyt solmut ja laite, jonka akku on vähissä. Mikään muu ei muutu, jos kieltäydyt.</string>
+    <string name="notification_permissions_description">MT_SW_APP käyttää ilmoituksia pitääkseen sinut ajan tasalla uusista viesteistä ja muista tärkeistä tapahtumista. Voit muuttaa ilmoitusoikeuksia milloin tahansa asetuksissa.</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Kanavailmoitukset ja yksityisviestit.</string>
     <string name="notifications_for_low_battery_alerts">Ilmoitukset yhdistetyn laitteen vähäisestä akun varauksesta.</string>
@@ -1249,7 +1249,7 @@
     <string name="open_compass">Avaa kompassi</string>
     <string name="open_location_settings">Avaa sijaintiasetukset</string>
     <string name="open_settings">Avaa asetukset</string>
-    <string name="open_source_description">MT_SW_APP on rakennettu seuraavilla avoimen lähdekoodin kirjastoilla. Napauta mitä tahansa kirjastoa nähdäksesi sen lisenssin.</string>
+    <string name="open_source_description">MT_SW_APP on rakennettu seuraavilla avoimen lähdekoodin kirjastoilla. Napauta kirjastoa nähdäksesi sen lisenssin.</string>
     <string name="open_source_libraries">Avoimen lähteen kirjastot</string>
     <string name="open_wifi_settings">Avaa Wi-Fi-asetukset</string>
     <string name="options">Valinnat</string>
@@ -1286,7 +1286,7 @@
     <string name="permission_local_network_summary">Etsi radiot Wi-Fi-verkostasi</string>
     <string name="permission_location_summary">Näytä sijaintisi kartalla ja jaa se mesh-verkon kanssa</string>
     <string name="permission_location_summary_pre31">Etsi radiosi Bluetoothin kautta, näytä sijaintisi kartalla ja jaa sijaintisi mesh-verkon kanssa</string>
-    <string name="permission_missing_31">MT_SW_APP tarvitsee "lähistön laitteet" -oikeudet, jotta se voi löytää ja yhdistää laitteisiin Bluetoothin kautta. Voit poistaa oikeuden käytöstä, kun et käytä sovellusta.</string>
+    <string name="permission_missing_31">MT_SW_APP tarvitsee oikeuden "Lähellä olevat laitteet", jotta se löytää laitteita ja muodostaa yhteyden Bluetoothin kautta. Voit poistaa sen käytöstä, kun sitä ei käytetä.</string>
     <string name="permission_missing_pre31">Tässä Android-versiossa yksi sijaintikäyttöoikeus kattaa kaksi asiaa: se mahdollistaa Bluetooth-laitteiden haun ja näyttää sijaintisi mesh-kartalla. Sijainnin jakaminen mesh-verkkoon pysyy pois käytöstä, kunnes otat sen itse käyttöön.</string>
     <string name="permission_nearby_devices_summary">Etsi radio ja muodosta siihen Bluetooth-yhteys</string>
     <string name="permission_notifications_summary">Ilmoita viesteistä, uusista radioista ja akun alhaisesta varaustasosta</string>
@@ -1306,7 +1306,7 @@
     <string name="permissions_nothing_needed">Mikään ei vaadi huomiotasi</string>
     <string name="permissions_show">Näytä käyttöoikeudet</string>
     <string name="phone_location">Puhelimen sijainti</string>
-    <string name="phone_location_description">MT_SW_APP hyödyntää puhelimen sijaintia tarjotakseen erilaisia toimintoja. Voit muuttaa sijaintioikeuksia koska tahansa asetuksista.</string>
+    <string name="phone_location_description">MT_SW_APP käyttää puhelimesi sijaintia useiden toimintojen mahdollistamiseen. Voit muuttaa sijaintiluvat milloin tahansa asetuksista.</string>
     <string name="pin_selected">PIN</string>
     <string name="play">Aloita</string>
     <plurals name="plurals_hours">
@@ -1314,8 +1314,8 @@
         <item quantity="other">%1$d tuntia</item>
     </plurals>
     <plurals name="plurals_minutes">
-        <item quantity="one">%1$d minuutti</item>
-        <item quantity="other">%1$d minuuttia</item>
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d sekunti</item>
@@ -1508,14 +1508,14 @@
     <string name="security_icon_badge_warning_description">Varoituskuvake</string>
     <string name="security_icon_description">Turvallisuustila</string>
     <string name="security_icon_help_dismiss">Hylkää</string>
-    <string name="security_icon_help_green_lock">Vihreä lukko tarkoittaa, että kanava on suojattu salauksella käyttäen joko 128- tai 256-bittistä AES-avainta.</string>
-    <string name="security_icon_help_red_open_lock">Punainen avoin lukko osoittaa, että yhteys ei ole turvallisesti salattu, vaikka sitä käytetään tarkkojen sijaintitietojen siirtoon. Salaus on joko kokonaan puuttuva tai perustuu tunnettuun yhden tavun avaimen käyttöön.</string>
+    <string name="security_icon_help_green_lock">Kultainen lukko tarkoittaa, että kanava on turvallisesti salattu 128- tai 256-bittisellä AES-avaimella.</string>
+    <string name="security_icon_help_red_open_lock">Violetti avoin lukko tarkoittaa, että kanava ei ole turvallisesti salattu, sitä käytetään tarkkojen sijaintitietojen siirtoon ja se käyttää joko ei lainkaan avainta tai 1 tavun tunnettua avainta.</string>
     <string name="security_icon_help_show_all">Näytä kaikki merkitykset</string>
     <string name="security_icon_help_show_less">Näytä nykyinen tila</string>
     <string name="security_icon_help_title">Kanavan turvallisuus</string>
     <string name="security_icon_help_title_all">Kanavan turvallisuuden merkitykset</string>
-    <string name="security_icon_help_warning_precise_mqtt">Punainen avoin lukko varoituksella tarkoittaa, että kanava ei ole suojattu salauksella, sitä käytetään tarkkoihin sijaintitietoihin, jotka lähetetään internetiin MQTT-protokallalla ja se käyttää joko ei lainkaan salausta tai tunnettua yhden tavun avainta.</string>
-    <string name="security_icon_help_yellow_open_lock">Keltainen avoin lukko osoittaa, että yhteys ei ole salattu turvallisesti. Sitä ei käytetä tarkkaan sijaintitietoon, ja se käyttää joko salaamatonta yhteyttä tai tunnettua yhden tavun avainta.</string>
+    <string name="security_icon_help_warning_precise_mqtt">Violetti avoin lukko varoituksella tarkoittaa, että kanava ei ole turvallisesti salattu, sitä käytetään tarkkojen sijaintitietojen siirtoon, jotka lähetetään internetiin MQTT:n kautta, ja se käyttää joko ei lainkaan avainta tai 1 tavun tunnettua avainta.</string>
+    <string name="security_icon_help_yellow_open_lock">Punainen avoin lukko tarkoittaa, että kanava ei ole turvallisesti salattu, sitä ei käytetä tarkkojen sijaintitietojen siirtoon ja se käyttää joko ei lainkaan avainta tai 1 tavun tunnettua avainta.</string>
     <string name="security_icon_insecure_no_precise">Kanava ei ole suojattu,  sijaintitieto ei ole tarkka</string>
     <string name="security_icon_insecure_precise_only">Kanava ei ole suojattu, sijaintitieto ei ole tarkka</string>
     <string name="security_icon_secure">Suojattu</string>
@@ -1591,7 +1591,7 @@
     <string name="skip">Ohita</string>
     <string name="slot">Paikka</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Signaali-kohinasuhde (SNR) on mittari, jota käytetään viestinnässä halutun signaalin tason ja taustahälyn tason määrittämisessä. Meshtasticissa ja muissa langattomissa järjestelmissä korkeampi SNR tarkoittaa selkeämpää signaalia, joka voi parantaa tiedonsiirron luotettavuutta ja laatua.</string>
+    <string name="snr_definition">Signaali-kohinasuhde (SNR) on mittari, jota käytetään viestinnässä halutun signaalin tason ja taustahälyn tason määrittämisessä. MT_SW:ssä ja muissa langattomissa järjestelmissä korkeampi SNR tarkoittaa selkeämpää signaalia, joka voi parantaa tiedonsiirron luotettavuutta ja laatua.</string>
     <string name="soil_moisture">Maaperän kosteus</string>
     <string name="soil_temperature">Maaperän lämpötila</string>
     <string name="speed">Nopeus</string>
@@ -1605,7 +1605,7 @@
     <string name="store_forward_config">Varastoi &amp; välitä asetukset</string>
     <string name="success">Valmis</string>
     <string name="supported">Tuettu</string>
-    <string name="supported_by_community">Meshtastic-yhteisön tukema</string>
+    <string name="supported_by_community">Yhteisön tukema</string>
     <string name="swipe_action_delete">Poista</string>
     <string name="swipe_action_mute">Mykistä</string>
     <string name="swipe_action_unmute">Poista mykistys</string>
@@ -1615,14 +1615,14 @@
     <string name="tak_config">TAK-asetukset</string>
     <string name="tak_server">TAK palvelin</string>
     <string name="tak_server_channel">TAK-mesh-kanava</string>
-    <string name="tak_server_channel_desc">Lähtevään TAK-liikenteeseen käytettävä Meshtastic-kanava</string>
+    <string name="tak_server_channel_desc">Lähtevään TAK-liikenteeseen käytettävä MT_SW-kanava</string>
     <string name="tak_server_channel_option">%1$d: %2$s</string>
     <string name="tak_server_enabled">Ota paikallinen TAK-palvelin käyttöön</string>
     <string name="tak_server_enabled_desc">Käynnistää paikallisen TLS-palvelimen portissa 8089 ATAK-yhteyksiä varten</string>
     <string name="tak_server_export_data_package_desc">Luo ATAKille .zip-paketti tätä palvelinta varten</string>
     <string name="tak_server_loading">…</string>
     <string name="tak_server_mesh_to_cot">Mesh to CoT -muunnin</string>
-    <string name="tak_server_mesh_to_cot_desc">Näytä MT_SW-radiot ATAK-kartalla yhteystietoina</string>
+    <string name="tak_server_mesh_to_cot_desc">Näytä MT_SW-solmut ATAK-kartalla kontakteina</string>
     <string name="tak_server_permission_blocked">TAK-palvelin tarvitsee paikallisverkon käyttöoikeuden yhteyksien vastaanottamiseen, eikä Android enää pyydä sitä. Käyttöoikeus on nyt poistettu käytöstä – ota se käyttöön sovelluksen asetuksissa ja ota TAK-palvelin uudelleen käyttöön.</string>
     <string name="tak_server_regenerate_certs_confirm">Luo uudelleen</string>
     <string name="tak_server_section">Palvelin</string>
@@ -1635,7 +1635,7 @@
     <string name="tak_server_status_not_running">TAK-palvelin ei ole käynnissä</string>
     <string name="tak_server_status_off">Pois</string>
     <string name="tak_server_status_starting">Käynnistetään TAK-palvelinta</string>
-    <string name="tak_server_status_unavailable">Paikallinen TAK-palvelin on käytettävissä MT_SW_APP for Androidissa</string>
+    <string name="tak_server_status_unavailable">Paikallinen TAK-palvelin on käytettävissä MT_SW_APP:ssa Androidille</string>
     <string name="tak_server_status_waiting">Kuunnellaan osoitteessa 127.0.0.1:8089 – odotetaan ATAK-yhteyttä</string>
     <string name="tak_server_test_card_title">TAK Mesh -testitila (debug)</string>
     <string name="tak_server_test_idle">Lähetä kaikki %1$d testisanomat mesh-verkkoon</string>
@@ -1652,8 +1652,8 @@
     <string name="telemetry_config">Ympäristön asetukset</string>
     <string name="temperature">Lämpötila</string>
     <string name="theme">Teema</string>
-    <string name="theme_dark">Tumma</string>
-    <string name="theme_light">Vaalea</string>
+    <string name="theme_dark">Vakio</string>
+    <string name="theme_light">Vakio</string>
     <string name="theme_system">Järjestelmän oletus</string>
     <string name="time">Aika</string>
     <string name="timeout">Aikakatkaisu</string>
@@ -1664,12 +1664,12 @@
     <string name="traceroute">Reitinselvitys</string>
     <string name="traceroute_diff">Reititettyjä hyppyjä %1$d, joista %2$d hyppyä takaisin</string>
     <string name="traceroute_direct">Suora</string>
-    <string name="traceroute_duration">Kesto: %1$s s</string>
+    <string name="traceroute_duration">Reitin aika: %1$s s</string>
     <string name="traceroute_endpoint_missing">Traceroute-karttaa ei voida näyttää, koska lähtö- tai kohdelaitteella ei ole sijaintitietoja.</string>
     <string name="traceroute_forward_hops">Välityshyppyjen määrä</string>
     <plurals name="traceroute_hops">
         <item quantity="one">1 hyppy</item>
-        <item quantity="other">%d hyppyä</item>
+        <item quantity="other">%1$d hyppyä</item>
     </plurals>
     <string name="traceroute_log">Reitinselvitys</string>
     <string name="traceroute_map_no_data">Tässä traceroutessa ei ole vielä yhtään kartalle sijoitettavaa laitetta.</string>
@@ -1786,7 +1786,7 @@
     <!-- WEBSOCKET -->
     <string name="weight">Paino</string>
     <string name="what_is_meshtastic">Mikä on MT_SW?</string>
-    <string name="what_is_meshtastic_description">Avoimen lähdekoodin, internetistä riippumaton ja hajautettu mesh-verkko, joka toimii edullisilla ja vähän virtaa kuluttavilla radioilla.</string>
+    <string name="what_is_meshtastic_description">MT_SW on sovellus ja yhteisö avoimen LoRa-mesh-verkon ympärillä. Verkko toimii ilman internetiä ja tukiasemia: laitteet välittävät viestit solmulta toiselle. Sovellus laajentaa alkuperäistä linkkisuunnittelijalla, maastopanoraamalla, offline-tekoälyavustajalla ja -kääntäjällä, lisätilastoilla, rikkaammalla solmulistalla ja monilla asetuksilla. Teemme sitä yhdessä Świętokrzyskien alueen paikallisen yhteisön kanssa, ja kuka tahansa voi liittyä mukaan.</string>
     <!-- WIDGET -->
     <string name="widget_packets_bad">Huono</string>
     <string name="widget_packets_received">Vastaanotettu</string>
