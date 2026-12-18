@@ -8,6 +8,13 @@ settings:
     # the file is not found and compiles without it.
     freeCompilerArgs: ["-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=compose_compiler_config.conf"]
 
+# MT_SW: Kotlin/Native (iPhone/iPad) does not find the relative path above, so it builds without the stability list
+# (more redrawing than on Android). It gets the full path as well; on another machine the file is simply not found and
+# iOS builds as before.
+settings@ios:
+  kotlin:
+    freeCompilerArgs: ["-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=/Users/sm/Kodowanie/Repo/App/MT_SW_APP/compose_compiler_config.conf"]
+
 dependencies:
   - $libs.compose.multiplatform.runtime
   - $libs.compose.multiplatform.resources: exported
