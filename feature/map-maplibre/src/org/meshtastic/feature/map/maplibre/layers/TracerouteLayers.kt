@@ -46,8 +46,8 @@ import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.determineSignalQuality
 import org.meshtastic.core.ui.component.rememberReveal
 import org.meshtastic.core.ui.component.rememberViewStyle
-import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.theme.monoSafe
+import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
@@ -108,7 +108,8 @@ private fun DirectionLayers(
     val reveal = rememberReveal(UiOptions.ROUTE_MOTION_SCALE, edges)
     val routeStyle = rememberUiOptions().get(UiOptions.ROUTE_MOTION_STYLE)
     val fade = if (routeStyle == UiOptions.ROUTE_MOTION_THICKEN) 1f else reveal
-    val widthFactor = if (routeStyle == UiOptions.ROUTE_MOTION_FADE) 1f else ROUTE_THIN_SHARE + (1f - ROUTE_THIN_SHARE) * reveal
+    val widthFactor =
+        if (routeStyle == UiOptions.ROUTE_MOTION_FADE) 1f else ROUTE_THIN_SHARE + (1f - ROUTE_THIN_SHARE) * reveal
     LineLayer(
         id = "$id-line",
         source = lines,

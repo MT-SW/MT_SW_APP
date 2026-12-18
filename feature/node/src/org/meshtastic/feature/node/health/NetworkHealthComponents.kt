@@ -646,7 +646,8 @@ private fun NetworkHealthMetric.barFraction(node: NodeHealthInfo): Float? = when
 /** Line chart of recent values with a soft fill below it and a dot on the latest point; nothing under 2 points. */
 @Composable
 internal fun MetricSparkline(values: List<Float>, color: Color, modifier: Modifier = Modifier) {
-    // Drawn in by the person's chart animation scale; fading is not possible for a line here, so it draws from the left.
+    // Drawn in by the person's chart animation scale; fading is not possible for a line here, so it draws from the
+    // left.
     val reveal = rememberChartReveal(baseMs = SPARKLINE_REVEAL_MS)
     val chosen = rememberUiOptions()[UiOptions.CHART_MOTION_STYLE]
     val revealStyle = if (chosen == UiOptions.CHART_MOTION_FADE) UiOptions.CHART_MOTION_LEFT else chosen

@@ -192,7 +192,9 @@ fun GenericMetricChart(
                 ),
                 modelProducer = modelProducer,
                 modifier =
-                Modifier.fillMaxSize().then(if (glassCard) Modifier.padding(CARD_PADDING) else Modifier).then(reveal),
+                Modifier.fillMaxSize()
+                    .then(if (glassCard) Modifier.padding(CARD_PADDING) else Modifier)
+                    .then(reveal),
                 scrollState = vicoScrollState,
                 zoomState = zoomState,
             )

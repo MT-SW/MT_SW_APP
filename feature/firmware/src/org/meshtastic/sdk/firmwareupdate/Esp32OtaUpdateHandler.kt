@@ -146,7 +146,9 @@ class Esp32OtaUpdateHandler(
      */
     private var writeStarted = false
 
-    /** Sends [firmware] to [target]: over BLE when it is a MAC address or an Apple BLE identifier, otherwise over WiFi. */
+    /**
+     * Sends [firmware] to [target]: over BLE when it is a MAC address or an Apple BLE identifier, otherwise over WiFi.
+     */
     suspend fun startUpdate(firmware: ByteArray, target: String, onEvent: (UpdateEvent) -> Unit) {
         writeStarted = false
         if (BLE_UUID_REGEX.matches(target)) {

@@ -122,8 +122,8 @@ private const val PULSE_PEAK_OPACITY = 0.6f
 
 /**
  * A ring that grows around a node on the map that has just sent a message (a text in a channel or a direct one), so a
- * new message can be seen on the map. The scale slider in Look sets its length; at 0 nothing is drawn. Our own
- * messages and the first load of the conversations never ring.
+ * new message can be seen on the map. The scale slider in Look sets its length; at 0 nothing is drawn. Our own messages
+ * and the first load of the conversations never ring.
  */
 @Composable
 internal fun MessagePulseLayer(unclustered: List<Node>) {
@@ -158,7 +158,8 @@ internal fun MessagePulseLayer(unclustered: List<Node>) {
             progress.snapTo(0f)
             progress.animateTo(
                 PULSE_FINISHED,
-                animationSpec = tween((MESSAGE_PULSE_MILLIS * scale).roundToInt().coerceAtLeast(1), easing = LinearEasing),
+                animationSpec =
+                tween((MESSAGE_PULSE_MILLIS * scale).roundToInt().coerceAtLeast(1), easing = LinearEasing),
             )
         }
     }

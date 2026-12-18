@@ -138,19 +138,29 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** The index the animations start at: ×1.5, clearly visible (the person can change every slider). */
         const val PAGE_MOTION_SCALE_DEFAULT = 6
 
-        /** Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES]. */
+        /**
+         * Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES].
+         */
         const val POP_MOTION_SCALE = "motion.popScale"
 
-        /** How they appear: [POP_MOTION_GROW] (grows and rises while fading in), [POP_MOTION_RISE] or [POP_MOTION_FADE]. */
+        /**
+         * How they appear: [POP_MOTION_GROW] (grows and rises while fading in), [POP_MOTION_RISE] or [POP_MOTION_FADE].
+         */
         const val POP_MOTION_STYLE = "motion.popStyle"
         const val POP_MOTION_GROW = 0
         const val POP_MOTION_RISE = 1
         const val POP_MOTION_FADE = 2
 
-        /** Rows of the lists (conversations, nodes, devices) sliding to their new place: an index into [PAGE_MOTION_SCALES]. */
+        /**
+         * Rows of the lists (conversations, nodes, devices) sliding to their new place: an index into
+         * [PAGE_MOTION_SCALES].
+         */
         const val LIST_MOTION_SCALE = "motion.listScale"
 
-        /** How the list rows move: [LIST_MOTION_SLIDE_FADE] (slide to the new place and fade), [LIST_MOTION_SLIDE] or [LIST_MOTION_FADE]. */
+        /**
+         * How the list rows move: [LIST_MOTION_SLIDE_FADE] (slide to the new place and fade), [LIST_MOTION_SLIDE] or
+         * [LIST_MOTION_FADE].
+         */
         const val LIST_MOTION_STYLE = "motion.listStyle"
         const val LIST_MOTION_SLIDE_FADE = 0
         const val LIST_MOTION_SLIDE = 1
@@ -159,7 +169,10 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** The route (traceroute) on the map fading in: an index into [PAGE_MOTION_SCALES]. */
         const val ROUTE_MOTION_SCALE = "motion.routeScale"
 
-        /** How the route appears: [ROUTE_MOTION_FADE], [ROUTE_MOTION_THICKEN] (the lines grow from thin) or [ROUTE_MOTION_BOTH]. */
+        /**
+         * How the route appears: [ROUTE_MOTION_FADE], [ROUTE_MOTION_THICKEN] (the lines grow from thin) or
+         * [ROUTE_MOTION_BOTH].
+         */
         const val ROUTE_MOTION_STYLE = "motion.routeStyle"
         const val ROUTE_MOTION_FADE = 0
         const val ROUTE_MOTION_THICKEN = 1
@@ -168,13 +181,18 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** The charts drawing themselves from left to right: an index into [PAGE_MOTION_SCALES]. */
         const val CHART_MOTION_SCALE = "motion.chartScale"
 
-        /** How a chart draws itself: [CHART_MOTION_LEFT] (left to right), [CHART_MOTION_BOTTOM] (from the bottom) or [CHART_MOTION_FADE]. */
+        /**
+         * How a chart draws itself: [CHART_MOTION_LEFT] (left to right), [CHART_MOTION_BOTTOM] (from the bottom) or
+         * [CHART_MOTION_FADE].
+         */
         const val CHART_MOTION_STYLE = "motion.chartStyle"
         const val CHART_MOTION_LEFT = 0
         const val CHART_MOTION_BOTTOM = 1
         const val CHART_MOTION_FADE = 2
 
-        /** The ring on the map around a node that just sent a message: an index into [PAGE_MOTION_SCALES] (0 = none). */
+        /**
+         * The ring on the map around a node that just sent a message: an index into [PAGE_MOTION_SCALES] (0 = none).
+         */
         const val MESSAGE_PULSE_SCALE = "motion.messagePulseScale"
 
         /** Smooth colour changes (signal quality and the like): an index into [PAGE_MOTION_SCALES]. */

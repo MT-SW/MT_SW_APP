@@ -24,8 +24,8 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -352,7 +352,8 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                             stringResource(Res.string.assistant_suggest_3),
                             stringResource(Res.string.assistant_suggest_4),
                         )
-                    // MT_SW: own tiles instead of the library chip: after the update the chips drew over each other. Each
+                    // MT_SW: own tiles instead of the library chip: after the update the chips drew over each other.
+                    // Each
                     // tile grows with its text and the rows keep a fixed gap.
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
