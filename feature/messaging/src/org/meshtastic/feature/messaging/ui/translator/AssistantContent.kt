@@ -25,6 +25,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,16 +43,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +61,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isShiftPressed
@@ -74,7 +72,6 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
@@ -355,24 +352,21 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                             stringResource(Res.string.assistant_suggest_3),
                             stringResource(Res.string.assistant_suggest_4),
                         )
+                    // MT_SW: own tiles instead of the library chip: after the update the chips drew over each other. Each
+                    // tile grows with its text and the rows keep a fixed gap.
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(0.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        // Without the invisible 48 dp touch box the shadow is drawn right around the visible chip.
-                        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
-                            suggestions.forEach { text ->
-                                SuggestionChip(
-                                    onClick = {
-                                        viewModel.setInput(text)
-                                        viewModel.send()
-                                    },
-                                    label = { Text(text) },
-                                    modifier =
-                                    Modifier.elementLook(UiOptions.GROUP_ASSISTANT, SuggestionChipDefaults.shape),
-                                )
-                            }
+                        suggestions.forEach { text ->
+                            SuggestionTile(
+                                text = text,
+                                onClick = {
+                                    viewModel.setInput(text)
+                                    viewModel.send()
+                                },
+                            )
                         }
                     }
                 }
@@ -639,3 +633,25 @@ private fun TypingDots() {
         }
     }
 }
+
+/** One suggested question: a rounded tile with an outline, as high as its text needs (never a fixed height). */
+@Composable
+private fun SuggestionTile(text: String, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(SUGGESTION_TILE_CORNER_DP.dp)
+    Surface(
+        onClick = onClick,
+        shape = shape,
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.elementLook(UiOptions.GROUP_ASSISTANT, shape),
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+        )
+    }
+}
+
+private const val SUGGESTION_TILE_CORNER_DP = 8
