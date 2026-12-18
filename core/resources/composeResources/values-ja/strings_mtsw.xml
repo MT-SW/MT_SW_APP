@@ -4738,6 +4738,12 @@
     <string name="list_motion_style_slide_fade">新しい位置へスライドしてフェード</string>
     <string name="list_motion_style_slide">新しい位置へのスライドのみ</string>
     <string name="list_motion_style_fade">フェードのみ</string>
+    <string name="message_motion_scale">チャットメッセージのアニメーション倍率</string>
+    <string name="message_motion_style">チャットメッセージのスタイル</string>
+    <string name="message_motion_style_rise">下からせり上がる</string>
+    <string name="message_motion_style_side">送信者側からスライドイン</string>
+    <string name="message_motion_style_grow">拡大しながらフェードイン</string>
+    <string name="message_motion_style_fade">フェードのみ</string>
     <string name="route_motion_scale">ルートのアニメーションの倍率</string>
     <string name="route_motion_style">ルートのスタイル</string>
     <string name="route_motion_style_fade">フェードイン</string>

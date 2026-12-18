@@ -5069,6 +5069,12 @@
     <string name="list_motion_style_slide_fade">Glid till den nya platsen och tona in</string>
     <string name="list_motion_style_slide">Endast glid till den nya platsen</string>
     <string name="list_motion_style_fade">Endast tona</string>
+    <string name="message_motion_scale">Skala för animation av chattmeddelanden</string>
+    <string name="message_motion_style">Stil för chattmeddelanden</string>
+    <string name="message_motion_style_rise">Stiga upp underifrån</string>
+    <string name="message_motion_style_side">Glida in från avsändarens sida</string>
+    <string name="message_motion_style_grow">Växa medan de tonas in</string>
+    <string name="message_motion_style_fade">Endast tona</string>
     <string name="route_motion_scale">Skala för ruttanimation</string>
     <string name="route_motion_style">Ruttstil</string>
     <string name="route_motion_style_fade">Tona in</string>

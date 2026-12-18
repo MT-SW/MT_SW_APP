@@ -5970,6 +5970,12 @@
     <string name="list_motion_style_slide_fade">Naar de nieuwe plek schuiven en invagen</string>
     <string name="list_motion_style_slide">Alleen naar de nieuwe plek schuiven</string>
     <string name="list_motion_style_fade">Alleen vervagen</string>
+    <string name="message_motion_scale">Schaal van chatberichtanimatie</string>
+    <string name="message_motion_style">Stijl van chatberichten</string>
+    <string name="message_motion_style_rise">Omhoog vanaf onderen</string>
+    <string name="message_motion_style_side">Inschuiven vanaf de kant van de afzender</string>
+    <string name="message_motion_style_grow">Vergroten tijdens het vervagen in</string>
+    <string name="message_motion_style_fade">Alleen vervagen</string>
     <string name="route_motion_scale">Schaal van routeanimatie</string>
     <string name="route_motion_style">Routestijl</string>
     <string name="route_motion_style_fade">Invagen</string>

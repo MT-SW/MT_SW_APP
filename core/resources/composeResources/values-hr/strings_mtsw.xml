@@ -6250,6 +6250,12 @@
     <string name="list_motion_style_slide_fade">Klizanje na novo mjesto i nestajanje</string>
     <string name="list_motion_style_slide">Samo klizanje na novo mjesto</string>
     <string name="list_motion_style_fade">Samo nestajanje</string>
+    <string name="message_motion_scale">Mjerilo animacije poruka u chatu</string>
+    <string name="message_motion_style">Stil poruka u chatu</string>
+    <string name="message_motion_style_rise">Podizanje odozdo</string>
+    <string name="message_motion_style_side">Klizanje sa strane pošiljatelja</string>
+    <string name="message_motion_style_grow">Povećavanje uz nestajanje</string>
+    <string name="message_motion_style_fade">Samo nestajanje</string>
     <string name="route_motion_scale">Mjerilo animacije rute</string>
     <string name="route_motion_style">Stil rute</string>
     <string name="route_motion_style_fade">Pojavljivanje</string>

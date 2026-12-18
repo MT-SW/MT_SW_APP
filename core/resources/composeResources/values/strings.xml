@@ -3055,6 +3055,12 @@
     <string name="message_delivery_status">Message delivery status</string>
     <string name="message_device_managed">This radio is managed and can only be changed by a remote admin.</string>
     <string name="message_input_label">Message</string>
+    <string name="message_motion_scale">Chat message animation scale</string>
+    <string name="message_motion_style">Chat message style</string>
+    <string name="message_motion_style_fade">Fade in only</string>
+    <string name="message_motion_style_grow">Grow while fading in</string>
+    <string name="message_motion_style_rise">Rise from below</string>
+    <string name="message_motion_style_side">Slide in from the side of the sender</string>
     <string name="message_pulse_scale">Message ring on the map scale</string>
     <string name="message_routing_error_admin_bad_session_key">Admin session expired</string>
     <string name="message_routing_error_admin_bad_session_key_detail">The admin session key is missing, expired, or invalid. Request a new session before trying again.</string>

@@ -52,6 +52,8 @@ import org.meshtastic.core.resources.button_glow
 import org.meshtastic.core.resources.button_gradient
 import org.meshtastic.core.resources.button_outline
 import org.meshtastic.core.resources.button_style
+import org.meshtastic.core.resources.chart_motion_scale
+import org.meshtastic.core.resources.chart_motion_style
 import org.meshtastic.core.resources.chart_style
 import org.meshtastic.core.resources.chart_style_health
 import org.meshtastic.core.resources.chart_style_node
@@ -124,11 +126,16 @@ import org.meshtastic.core.resources.import_menu_in_top_bar
 import org.meshtastic.core.resources.input_hold_buzz
 import org.meshtastic.core.resources.intro_mtsw_planner_title
 import org.meshtastic.core.resources.kb_title
+import org.meshtastic.core.resources.list_motion_scale
+import org.meshtastic.core.resources.list_motion_style
 import org.meshtastic.core.resources.local_stats_title
 import org.meshtastic.core.resources.log_folder_app_button
 import org.meshtastic.core.resources.log_retention_days
 import org.meshtastic.core.resources.look_backup_title
 import org.meshtastic.core.resources.look_presets_title
+import org.meshtastic.core.resources.message_motion_scale
+import org.meshtastic.core.resources.message_motion_style
+import org.meshtastic.core.resources.message_pulse_scale
 import org.meshtastic.core.resources.mt_sw_features_title
 import org.meshtastic.core.resources.mt_sw_other_title
 import org.meshtastic.core.resources.nav_bar_haptics
@@ -151,6 +158,8 @@ import org.meshtastic.core.resources.own_interval_save
 import org.meshtastic.core.resources.page_motion_scale
 import org.meshtastic.core.resources.page_motion_style
 import org.meshtastic.core.resources.photo_folder_title
+import org.meshtastic.core.resources.pop_motion_scale
+import org.meshtastic.core.resources.pop_motion_style
 import org.meshtastic.core.resources.presence_ask_now_favorites
 import org.meshtastic.core.resources.presence_ask_title
 import org.meshtastic.core.resources.presence_device_switch
@@ -182,6 +191,8 @@ import org.meshtastic.core.resources.report_issues_title
 import org.meshtastic.core.resources.restore_app_settings
 import org.meshtastic.core.resources.restore_look
 import org.meshtastic.core.resources.ring_style_thin
+import org.meshtastic.core.resources.route_motion_scale
+import org.meshtastic.core.resources.route_motion_style
 import org.meshtastic.core.resources.single_instance_title
 import org.meshtastic.core.resources.skip_bad_time_chart_points
 import org.meshtastic.core.resources.smart_features_title
@@ -203,6 +214,7 @@ import org.meshtastic.core.resources.track_export_kml
 import org.meshtastic.core.resources.track_snr_colors
 import org.meshtastic.core.resources.translator_title
 import org.meshtastic.core.resources.trips_title
+import org.meshtastic.core.resources.value_motion_scale
 import org.meshtastic.core.resources.view_style
 import org.meshtastic.core.resources.whats_new_title
 import org.meshtastic.core.resources.widget_others_title
@@ -460,6 +472,18 @@ object SettingsSearchCatalog {
             Res.string.press_spring to SettingsRoute.ElementLook,
             Res.string.page_motion_style to SettingsRoute.ElementLook,
             Res.string.page_motion_scale to SettingsRoute.ElementLook,
+            Res.string.pop_motion_scale to SettingsRoute.ElementLook,
+            Res.string.pop_motion_style to SettingsRoute.ElementLook,
+            Res.string.list_motion_scale to SettingsRoute.ElementLook,
+            Res.string.list_motion_style to SettingsRoute.ElementLook,
+            Res.string.message_motion_scale to SettingsRoute.ElementLook,
+            Res.string.message_motion_style to SettingsRoute.ElementLook,
+            Res.string.route_motion_scale to SettingsRoute.ElementLook,
+            Res.string.route_motion_style to SettingsRoute.ElementLook,
+            Res.string.chart_motion_scale to SettingsRoute.ElementLook,
+            Res.string.chart_motion_style to SettingsRoute.ElementLook,
+            Res.string.value_motion_scale to SettingsRoute.ElementLook,
+            Res.string.message_pulse_scale to SettingsRoute.ElementLook,
             Res.string.app_update_check_title to SettingsRoute.MtSwFeatures,
             Res.string.app_update_tests_title to SettingsRoute.MtSwFeatures,
             Res.string.node_layout_section_title to SettingsRoute.NodeList,

@@ -166,6 +166,22 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val LIST_MOTION_SLIDE = 1
         const val LIST_MOTION_FADE = 2
 
+        /** Chat messages that arrive while the conversation is open: the scale, an index into [PAGE_MOTION_SCALES]. */
+        const val MESSAGE_MOTION_SCALE = "motion.messageScale"
+
+        /**
+         * How a new message appears: [MESSAGE_MOTION_RISE] (from below), [MESSAGE_MOTION_SIDE] (from the sender's side),
+         * [MESSAGE_MOTION_GROW] or [MESSAGE_MOTION_FADE].
+         */
+        const val MESSAGE_MOTION_STYLE = "motion.messageStyle"
+        const val MESSAGE_MOTION_RISE = 0
+        const val MESSAGE_MOTION_SIDE = 1
+        const val MESSAGE_MOTION_GROW = 2
+        const val MESSAGE_MOTION_FADE = 3
+
+        /** [PAGE_MOTION_SCALES] index of ×2, where the messages start. */
+        const val MESSAGE_MOTION_SCALE_DEFAULT = 8
+
         /** The route (traceroute) on the map fading in: an index into [PAGE_MOTION_SCALES]. */
         const val ROUTE_MOTION_SCALE = "motion.routeScale"
 
@@ -454,6 +470,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(ROUTE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
             put(CHART_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
             put(LIST_MOTION_STYLE, LIST_MOTION_SLIDE_FADE)
+            put(MESSAGE_MOTION_SCALE, MESSAGE_MOTION_SCALE_DEFAULT)
+            put(MESSAGE_MOTION_STYLE, MESSAGE_MOTION_RISE)
             put(ROUTE_MOTION_STYLE, ROUTE_MOTION_FADE)
             put(CHART_MOTION_STYLE, CHART_MOTION_LEFT)
             put(VALUE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)

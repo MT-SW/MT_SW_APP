@@ -128,6 +128,12 @@ import org.meshtastic.core.resources.look_preset_glass
 import org.meshtastic.core.resources.look_preset_iphone
 import org.meshtastic.core.resources.look_presets_summary
 import org.meshtastic.core.resources.look_presets_title
+import org.meshtastic.core.resources.message_motion_scale
+import org.meshtastic.core.resources.message_motion_style
+import org.meshtastic.core.resources.message_motion_style_fade
+import org.meshtastic.core.resources.message_motion_style_grow
+import org.meshtastic.core.resources.message_motion_style_rise
+import org.meshtastic.core.resources.message_motion_style_side
 import org.meshtastic.core.resources.message_pulse_scale
 import org.meshtastic.core.resources.nav_bar_haptics
 import org.meshtastic.core.resources.nav_bar_hide
@@ -641,6 +647,19 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
         onChange,
     )
     MotionScaleSlider(Res.string.list_motion_scale, UiOptions.LIST_MOTION_SCALE, options, onChange)
+    MotionStyleDropdown(
+        Res.string.message_motion_style,
+        UiOptions.MESSAGE_MOTION_STYLE,
+        listOf(
+            UiOptions.MESSAGE_MOTION_RISE to Res.string.message_motion_style_rise,
+            UiOptions.MESSAGE_MOTION_SIDE to Res.string.message_motion_style_side,
+            UiOptions.MESSAGE_MOTION_GROW to Res.string.message_motion_style_grow,
+            UiOptions.MESSAGE_MOTION_FADE to Res.string.message_motion_style_fade,
+        ),
+        options,
+        onChange,
+    )
+    MotionScaleSlider(Res.string.message_motion_scale, UiOptions.MESSAGE_MOTION_SCALE, options, onChange)
     MotionStyleDropdown(
         Res.string.route_motion_style,
         UiOptions.ROUTE_MOTION_STYLE,

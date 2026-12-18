@@ -4640,6 +4640,12 @@
     <string name="list_motion_style_slide_fade">滑动到新位置并淡入</string>
     <string name="list_motion_style_slide">仅滑动到新位置</string>
     <string name="list_motion_style_fade">仅淡入淡出</string>
+    <string name="message_motion_scale">聊天消息动画缩放</string>
+    <string name="message_motion_style">聊天消息样式</string>
+    <string name="message_motion_style_rise">从下方升起</string>
+    <string name="message_motion_style_side">从发送者一侧滑入</string>
+    <string name="message_motion_style_grow">放大淡入</string>
+    <string name="message_motion_style_fade">仅淡入</string>
     <string name="route_motion_scale">路线动画缩放</string>
     <string name="route_motion_style">路线样式</string>
     <string name="route_motion_style_fade">淡入</string>

@@ -5191,6 +5191,12 @@
     <string name="list_motion_style_slide_fade">Зсув на нове місце й поява</string>
     <string name="list_motion_style_slide">Лише зсув на нове місце</string>
     <string name="list_motion_style_fade">Лише проявлення</string>
+    <string name="message_motion_scale">Масштаб анімації повідомлень у чаті</string>
+    <string name="message_motion_style">Стиль повідомлень у чаті</string>
+    <string name="message_motion_style_rise">Випливання знизу</string>
+    <string name="message_motion_style_side">Виїзд із боку відправника</string>
+    <string name="message_motion_style_grow">Збільшення з появою</string>
+    <string name="message_motion_style_fade">Лише проявлення</string>
     <string name="route_motion_scale">Масштаб анімації маршруту</string>
     <string name="route_motion_style">Стиль маршруту</string>
     <string name="route_motion_style_fade">Поява</string>

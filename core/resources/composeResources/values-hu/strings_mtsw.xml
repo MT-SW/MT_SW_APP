@@ -5516,6 +5516,12 @@
     <string name="list_motion_style_slide_fade">Csúszás az új helyre és áttűnés</string>
     <string name="list_motion_style_slide">Csúszás csak az új helyre</string>
     <string name="list_motion_style_fade">Csak áttűnés</string>
+    <string name="message_motion_scale">Csevegési üzenet animáció mérete</string>
+    <string name="message_motion_style">Csevegési üzenetek stílusa</string>
+    <string name="message_motion_style_rise">Felemelkedés alulról</string>
+    <string name="message_motion_style_side">Becsúszás a küldő oldaláról</string>
+    <string name="message_motion_style_grow">Növekedés áttűnés közben</string>
+    <string name="message_motion_style_fade">Csak áttűnés</string>
     <string name="route_motion_scale">Útvonalanimáció mérete</string>
     <string name="route_motion_style">Útvonalstílus</string>
     <string name="route_motion_style_fade">Áttűnő megjelenés</string>

@@ -4143,6 +4143,12 @@
     <string name="list_motion_scale">Skala animacji list</string>
     <string name="list_motion_style">Styl list</string>
     <string name="list_motion_style_slide_fade">Przesuwanie na nowe miejsce i przenikanie</string>
+    <string name="message_motion_scale">Skala animacji wiadomości w czacie</string>
+    <string name="message_motion_style">Styl wiadomości w czacie</string>
+    <string name="message_motion_style_rise">Wynurzanie od dołu</string>
+    <string name="message_motion_style_side">Wsuwanie od strony nadawcy</string>
+    <string name="message_motion_style_grow">Powiększanie z przenikaniem</string>
+    <string name="message_motion_style_fade">Samo przenikanie</string>
     <string name="list_motion_style_slide">Samo przesuwanie na nowe miejsce</string>
     <string name="list_motion_style_fade">Samo przenikanie</string>
     <string name="route_motion_scale">Skala animacji trasy</string>

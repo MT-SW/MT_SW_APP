@@ -5977,6 +5977,12 @@
     <string name="list_motion_style_slide_fade">Posun na nové miesto a prelínanie</string>
     <string name="list_motion_style_slide">Iba posun na nové miesto</string>
     <string name="list_motion_style_fade">Iba prelínanie</string>
+    <string name="message_motion_scale">Mierka animácie správ v chate</string>
+    <string name="message_motion_style">Štýl správ v chate</string>
+    <string name="message_motion_style_rise">Vysunutie zdola</string>
+    <string name="message_motion_style_side">Vysunutie zo strany odosielateľa</string>
+    <string name="message_motion_style_grow">Zväčšenie pri prelínaní</string>
+    <string name="message_motion_style_fade">Iba prelínanie</string>
     <string name="route_motion_scale">Mierka animácie trasy</string>
     <string name="route_motion_style">Štýl trasy</string>
     <string name="route_motion_style_fade">Prelínanie</string>

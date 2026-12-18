@@ -4425,6 +4425,12 @@
     <string name="list_motion_style_slide_fade">Liuku uuteen paikkaan ja häivytys</string>
     <string name="list_motion_style_slide">Pelkkä liuku uuteen paikkaan</string>
     <string name="list_motion_style_fade">Pelkkä häivytys</string>
+    <string name="message_motion_scale">Chat-viestien animaation mittakaava</string>
+    <string name="message_motion_style">Chat-viestien tyyli</string>
+    <string name="message_motion_style_rise">Nousu alhaalta</string>
+    <string name="message_motion_style_side">Liuku lähettäjän puolelta</string>
+    <string name="message_motion_style_grow">Kasvaa häivytyksen aikana</string>
+    <string name="message_motion_style_fade">Pelkkä häivytys</string>
     <string name="route_motion_scale">Reitin animaation mittakaava</string>
     <string name="route_motion_style">Reittityyli</string>
     <string name="route_motion_style_fade">Häivytys sisään</string>

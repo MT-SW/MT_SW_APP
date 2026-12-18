@@ -5703,6 +5703,12 @@
     <string name="list_motion_style_slide_fade">Deslizar para o novo lugar e surgir gradualmente</string>
     <string name="list_motion_style_slide">Apenas deslizar para o novo lugar</string>
     <string name="list_motion_style_fade">Apenas esmaecer</string>
+    <string name="message_motion_scale">Escala da animação das mensagens do chat</string>
+    <string name="message_motion_style">Estilo das mensagens do chat</string>
+    <string name="message_motion_style_rise">Subir de baixo</string>
+    <string name="message_motion_style_side">Deslizar do lado do remetente</string>
+    <string name="message_motion_style_grow">Aumentar enquanto esmaece</string>
+    <string name="message_motion_style_fade">Apenas esmaecer</string>
     <string name="route_motion_scale">Escala da animação da rota</string>
     <string name="route_motion_style">Estilo da rota</string>
     <string name="route_motion_style_fade">Surgir gradualmente</string>

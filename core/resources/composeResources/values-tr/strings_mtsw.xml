@@ -5830,6 +5830,12 @@
     <string name="list_motion_style_slide_fade">Yeni yere kayarak belirme</string>
     <string name="list_motion_style_slide">Yalnızca yeni yere kayma</string>
     <string name="list_motion_style_fade">Yalnızca solma</string>
+    <string name="message_motion_scale">Sohbet mesajı animasyon ölçeği</string>
+    <string name="message_motion_style">Sohbet mesajı stili</string>
+    <string name="message_motion_style_rise">Alttan yükselerek gelsin</string>
+    <string name="message_motion_style_side">Gönderenin tarafından kayarak gelsin</string>
+    <string name="message_motion_style_grow">Belirirken büyüsün</string>
+    <string name="message_motion_style_fade">Yalnızca solma</string>
     <string name="route_motion_scale">Rota animasyonunun ölçeği</string>
     <string name="route_motion_style">Rota stili</string>
     <string name="route_motion_style_fade">Belirme</string>

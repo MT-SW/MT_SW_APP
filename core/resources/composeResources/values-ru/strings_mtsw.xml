@@ -3666,6 +3666,12 @@
     <string name="list_motion_style_slide_fade">Сдвиг на новое место и появление</string>
     <string name="list_motion_style_slide">Только сдвиг на новое место</string>
     <string name="list_motion_style_fade">Только проявление</string>
+    <string name="message_motion_scale">Масштаб анимации сообщений в чате</string>
+    <string name="message_motion_style">Стиль сообщений в чате</string>
+    <string name="message_motion_style_rise">Появление снизу</string>
+    <string name="message_motion_style_side">Выезд со стороны отправителя</string>
+    <string name="message_motion_style_grow">Увеличение при проявлении</string>
+    <string name="message_motion_style_fade">Только проявление</string>
     <string name="route_motion_scale">Масштаб анимации маршрута</string>
     <string name="route_motion_style">Стиль маршрута</string>
     <string name="route_motion_style_fade">Появление</string>

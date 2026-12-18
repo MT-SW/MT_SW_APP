@@ -5304,6 +5304,12 @@
     <string name="list_motion_style_slide_fade">Glisare la noul loc și apariție treptată</string>
     <string name="list_motion_style_slide">Doar glisare la noul loc</string>
     <string name="list_motion_style_fade">Doar estompare</string>
+    <string name="message_motion_scale">Scara animației mesajelor din chat</string>
+    <string name="message_motion_style">Stilul mesajelor din chat</string>
+    <string name="message_motion_style_rise">Ridicare de jos</string>
+    <string name="message_motion_style_side">Glisare din partea expeditorului</string>
+    <string name="message_motion_style_grow">Mărire în timp ce apare</string>
+    <string name="message_motion_style_fade">Doar estompare</string>
     <string name="route_motion_scale">Scara animației rutei</string>
     <string name="route_motion_style">Stilul rutei</string>
     <string name="route_motion_style_fade">Apariție treptată</string>

@@ -4805,6 +4805,12 @@
     <string name="list_motion_style_slide_fade">Плъзгане към новото място и появяване</string>
     <string name="list_motion_style_slide">Само плъзгане към новото място</string>
     <string name="list_motion_style_fade">Само появяване</string>
+    <string name="message_motion_scale">Скала на анимацията на съобщенията в чата</string>
+    <string name="message_motion_style">Стил на съобщенията в чата</string>
+    <string name="message_motion_style_rise">Издигане отдолу</string>
+    <string name="message_motion_style_side">Плъзгане от страната на подателя</string>
+    <string name="message_motion_style_grow">Уголемяване с избледняване</string>
+    <string name="message_motion_style_fade">Само появяване</string>
     <string name="route_motion_scale">Мащаб на анимацията на маршрута</string>
     <string name="route_motion_style">Стил на маршрута</string>
     <string name="route_motion_style_fade">Появяване</string>

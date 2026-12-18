@@ -4496,6 +4496,12 @@
     <string name="list_motion_style_slide_fade">Posun na nové místo a prolnutí</string>
     <string name="list_motion_style_slide">Pouze posun na nové místo</string>
     <string name="list_motion_style_fade">Pouze prolnutí</string>
+    <string name="message_motion_scale">Měřítko animace zpráv v chatu</string>
+    <string name="message_motion_style">Styl zpráv v chatu</string>
+    <string name="message_motion_style_rise">Vysunutí zdola</string>
+    <string name="message_motion_style_side">Vysunutí z boku odesílatele</string>
+    <string name="message_motion_style_grow">Zvětšení při prolnutí</string>
+    <string name="message_motion_style_fade">Pouze prolnutí</string>
     <string name="route_motion_scale">Měřítko animace trasy</string>
     <string name="route_motion_style">Styl trasy</string>
     <string name="route_motion_style_fade">Prolnutí</string>

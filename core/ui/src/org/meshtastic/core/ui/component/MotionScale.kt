@@ -57,7 +57,8 @@ private const val COLOR_MS = 400
 private const val ARRIVE_MS = 380
 private const val ARRIVE_RISE_DP = 40
 private const val ARRIVE_MAX_SCALE = 2f
-private const val ARRIVE_FROM_SCALE = 0.9f
+private const val ARRIVE_GROW_FROM = 0.7f
+private const val ARRIVE_SIDE_FACTOR = 3f
 private const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
 
@@ -197,26 +198,34 @@ fun ExpandMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Comp
 }
 
 /**
- * A message that has just arrived rises from below and fades in (the list animation scale); an older message, or one
- * the list already showed, stays as it is. [isNew] is decided by the caller.
+ * A message that has just arrived appears by the chat message style and scale ([UiOptions.MESSAGE_MOTION_STYLE],
+ * [UiOptions.MESSAGE_MOTION_SCALE]); an older message, or one the list already showed, stays as it is. [isNew] is
+ * decided by the caller, [fromLocal] says which side the message belongs to (the own ones are on the right).
  */
 @Composable
-fun Modifier.arriveIn(isNew: Boolean, key: Any? = Unit): Modifier {
-    val scale = rememberMotionScale(UiOptions.LIST_MOTION_SCALE)
+fun Modifier.arriveIn(isNew: Boolean, fromLocal: Boolean, key: Any? = Unit): Modifier {
+    val scale = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
     if (!isNew || scale <= 0f) return this
+    val style = rememberUiOptions()[UiOptions.MESSAGE_MOTION_STYLE]
     val progress = remember(key) { Animatable(0f) }
     LaunchedEffect(key, scale) {
         progress.animateTo(1f, tween((ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = Decelerate))
     }
     val density = LocalDensity.current
-    val risePx = with(density) { (ARRIVE_RISE_DP * scale.coerceAtMost(ARRIVE_MAX_SCALE)).dp.toPx() }
+    val distancePx = with(density) { (ARRIVE_RISE_DP * scale.coerceAtMost(ARRIVE_MAX_SCALE)).dp.toPx() }
+    val side = if (fromLocal) 1f else -1f
     return graphicsLayer {
         val left = 1f - progress.value
         alpha = progress.value
-        translationY = risePx * left
-        val grow = ARRIVE_FROM_SCALE + (1f - ARRIVE_FROM_SCALE) * progress.value
-        scaleX = grow
-        scaleY = grow
+        when (style) {
+            UiOptions.MESSAGE_MOTION_RISE -> translationY = distancePx * left
+            UiOptions.MESSAGE_MOTION_SIDE -> translationX = distancePx * ARRIVE_SIDE_FACTOR * left * side
+            UiOptions.MESSAGE_MOTION_GROW -> {
+                val grow = ARRIVE_GROW_FROM + (1f - ARRIVE_GROW_FROM) * progress.value
+                scaleX = grow
+                scaleY = grow
+            }
+        }
     }
 }
 

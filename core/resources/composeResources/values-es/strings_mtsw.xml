@@ -5514,6 +5514,12 @@
     <string name="list_motion_style_slide_fade">Deslizar a la nueva posición y aparecer</string>
     <string name="list_motion_style_slide">Solo deslizar a la nueva posición</string>
     <string name="list_motion_style_fade">Solo desvanecer</string>
+    <string name="message_motion_scale">Escala de animación de mensajes del chat</string>
+    <string name="message_motion_style">Estilo de mensajes del chat</string>
+    <string name="message_motion_style_rise">Subir desde abajo</string>
+    <string name="message_motion_style_side">Deslizar desde el lado del remitente</string>
+    <string name="message_motion_style_grow">Crecer mientras aparece</string>
+    <string name="message_motion_style_fade">Solo desvanecer</string>
     <string name="route_motion_scale">Escala de animación de la ruta</string>
     <string name="route_motion_style">Estilo de la ruta</string>
     <string name="route_motion_style_fade">Aparecer</string>

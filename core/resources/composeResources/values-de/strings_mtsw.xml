@@ -4738,6 +4738,12 @@
     <string name="list_motion_style_slide_fade">Zur neuen Position gleiten und einblenden</string>
     <string name="list_motion_style_slide">Nur zur neuen Position gleiten</string>
     <string name="list_motion_style_fade">Nur einblenden</string>
+    <string name="message_motion_scale">Skalierung der Chat-Nachrichtenanimation</string>
+    <string name="message_motion_style">Stil der Chat-Nachrichten</string>
+    <string name="message_motion_style_rise">Von unten einblenden</string>
+    <string name="message_motion_style_side">Von der Seite des Absenders hineingleiten</string>
+    <string name="message_motion_style_grow">Beim Einblenden vergrößern</string>
+    <string name="message_motion_style_fade">Nur einblenden</string>
     <string name="route_motion_scale">Skalierung der Routenanimation</string>
     <string name="route_motion_style">Routenstil</string>
     <string name="route_motion_style_fade">Einblenden</string>

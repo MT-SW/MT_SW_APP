@@ -4889,6 +4889,12 @@
     <string name="list_motion_style_slide_fade">Glisser vers la nouvelle place et apparaître en fondu</string>
     <string name="list_motion_style_slide">Glisser vers la nouvelle place uniquement</string>
     <string name="list_motion_style_fade">Fondu uniquement</string>
+    <string name="message_motion_scale">Échelle d'animation des messages du chat</string>
+    <string name="message_motion_style">Style des messages du chat</string>
+    <string name="message_motion_style_rise">Monter depuis le bas</string>
+    <string name="message_motion_style_side">Glisser depuis le côté de l'expéditeur</string>
+    <string name="message_motion_style_grow">Agrandir en apparaissant</string>
+    <string name="message_motion_style_fade">Fondu uniquement</string>
     <string name="route_motion_scale">Échelle d’animation de l’itinéraire</string>
     <string name="route_motion_style">Style de l’itinéraire</string>
     <string name="route_motion_style_fade">Apparition en fondu</string>

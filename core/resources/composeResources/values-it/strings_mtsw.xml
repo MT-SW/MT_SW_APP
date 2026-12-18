@@ -4671,6 +4671,12 @@
     <string name="list_motion_style_slide_fade">Scorrimento alla nuova posizione e dissolvenza</string>
     <string name="list_motion_style_slide">Solo scorrimento alla nuova posizione</string>
     <string name="list_motion_style_fade">Solo dissolvenza</string>
+    <string name="message_motion_scale">Scala animazione messaggi chat</string>
+    <string name="message_motion_style">Stile messaggi chat</string>
+    <string name="message_motion_style_rise">Sale dal basso</string>
+    <string name="message_motion_style_side">Scorre dal lato del mittente</string>
+    <string name="message_motion_style_grow">Ingrandisce mentre appare</string>
+    <string name="message_motion_style_fade">Solo dissolvenza</string>
     <string name="route_motion_scale">Scala animazione percorso</string>
     <string name="route_motion_style">Stile percorso</string>
     <string name="route_motion_style_fade">Dissolvenza in entrata</string>

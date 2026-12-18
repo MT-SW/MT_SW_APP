@@ -6178,6 +6178,12 @@
     <string name="list_motion_style_slide_fade">Ολίσθηση στη νέα θέση και εμφάνιση</string>
     <string name="list_motion_style_slide">Μόνο ολίσθηση στη νέα θέση</string>
     <string name="list_motion_style_fade">Μόνο εμφάνιση</string>
+    <string name="message_motion_scale">Κλίμακα κίνησης μηνυμάτων συνομιλίας</string>
+    <string name="message_motion_style">Στυλ μηνυμάτων συνομιλίας</string>
+    <string name="message_motion_style_rise">Ανάβαση από κάτω</string>
+    <string name="message_motion_style_side">Ολίσθηση από την πλευρά του αποστολέα</string>
+    <string name="message_motion_style_grow">Μεγέθυνση κατά την εμφάνιση</string>
+    <string name="message_motion_style_fade">Μόνο εμφάνιση</string>
     <string name="route_motion_scale">Κλίμακα κίνησης διαδρομής</string>
     <string name="route_motion_style">Στυλ διαδρομής</string>
     <string name="route_motion_style_fade">Εμφάνιση</string>
