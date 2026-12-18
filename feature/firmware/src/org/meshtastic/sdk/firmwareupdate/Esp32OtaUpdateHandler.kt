@@ -65,7 +65,7 @@ private const val OTA_CONFIRM_PREFIX = "Rebooting to"
 // — keeps an IPv6 WiFi target (which also has colons) from being misrouted to the BLE path.
 private val MAC_ADDRESS_REGEX = Regex("([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}")
 
-// An Apple BLE identifier is a CoreBluetooth UUID, never a MAC or an IP address.
+// An Apple BLE identifier is a CoreBluetooth UUID, never a MAC or an IP address; it goes the Bluetooth way.
 private val BLE_UUID_REGEX = Regex("[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}")
 
 private data class TransportFactoryResolution(
@@ -146,20 +146,14 @@ class Esp32OtaUpdateHandler(
      */
     private var writeStarted = false
 
-    /** Sends [firmware] to [target]: over BLE when it is a MAC address, otherwise over WiFi. */
+    /** Sends [firmware] to [target]: over BLE when it is a MAC address or an Apple BLE identifier, otherwise over WiFi. */
     suspend fun startUpdate(firmware: ByteArray, target: String, onEvent: (UpdateEvent) -> Unit) {
         writeStarted = false
         if (BLE_UUID_REGEX.matches(target)) {
-            // Reported before any reboot request: reading it as a Wi-Fi address would reboot the radio into a loader
-            // this target can never reach.
-            onEvent(
-                UpdateEvent.Failed(
-                    UpdateFailure.Other(
-                        "ESP32 BLE OTA needs the radio's MAC address; '$target' is an Apple BLE identifier",
-                    ),
-                    nothingWritten = true,
-                ),
-            )
+            // iPhone/iPad: CoreBluetooth gives only its own id, not the MAC. The BLE transport then finds the loader by
+            // the OTA service in its scan, so this goes the Bluetooth way, never the Wi-Fi one.
+            Logger.i { "ESP32 OTA: Apple Bluetooth identifier, no MAC; the loader is found by its OTA service" }
+            startBleUpdate(firmware, target, onEvent)
             return
         }
         if (isBleMacAddress(target)) {

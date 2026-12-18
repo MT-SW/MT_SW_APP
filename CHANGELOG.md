@@ -88,6 +88,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **iPhone i iPad: aktualizacja ESP32 przez Bluetooth (OTA).** Aktualizacja urządzenia ESP32 po Bluetooth kończyła się błędem „potrzebny adres MAC”, bo system Apple podaje tylko własny identyfikator. Teraz aplikacja szuka urządzenia w trybie aktualizacji po usłudze OTA i wgrywa plik. Niesprawdzone na urządzeniu.
 * **Komputer: koniec awarii po zmniejszeniu okna.** Po zmniejszeniu okna aplikacja potrafiła się wysypać, bo przez chwilę okno nie miało żadnego rozmiaru.
 * Przycisk Mapy zawsze wraca do widoku całej sieci, także po przesunięciu mapy i po powrocie do aplikacji z tła.
 * Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
@@ -1250,6 +1251,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **iPhone and iPad: ESP32 update over Bluetooth (OTA).** Updating an ESP32 over Bluetooth failed with "needs the MAC address", because Apple systems give only their own identifier. The app now finds the device in update mode by its OTA service and sends the file. Not checked on a device.
 * **Desktop: no more crash when the window is minimised.** The app could crash on minimising, because for a moment the window had no size at all.
 * The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 * Tapping the nodes tab again also clears the text in the search field, not only the list.
