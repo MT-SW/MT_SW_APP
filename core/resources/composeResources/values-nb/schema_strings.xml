@@ -36,4 +36,13 @@
     <string name="schema_security_private_key">Privat nøkkel</string>
     <string name="schema_security_public_key">Offentlig nøkkel</string>
     <string name="schema_serial_timeout">Tidsavbrudd</string>
+    <string name="schema_display_bearings_view_radar">Radarvisning</string>
+    <string name="schema_display_bearings_view_radar_description">Viser noder i nærheten på et radar-minikart i stedet for listen over retninger og avstand.</string>
+    <string name="schema_display_radar_favorites_only">Radar kun favoritter</string>
+    <string name="schema_display_radar_favorites_only_description">Begrenser radar-minikartet til favorittnoder.</string>
+    <string name="schema_power_ocv">Batterispenningskurve</string>
+    <string name="schema_power_ocv_description">Cellespenninger ved 100 %, 90 % og så videre ned til 0 %, brukes til å anslå ladenivået. La stå tomt for å bruke brettets innebygde kurve.</string>
+    <string name="schema_serial_serial_mode_log_description">Aldri implementert i fastvaren. Data som mottas på serieporten sendes fortsatt til nettet, men meldinger fra andre noder skrives ikke til den.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Aldri implementert i fastvaren. Data som mottas på serieporten sendes fortsatt til nettet, men meldinger fra andre noder skrives ikke til den.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Aldri implementert i fastvaren. Data som mottas på serieporten sendes fortsatt til nettet, men meldinger fra andre noder skrives ikke til den.</string>
 </resources>

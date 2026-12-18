@@ -387,4 +387,13 @@
     <string name="schema_telemetry_power_screen_enabled">Включить метрики питания на экране</string>
     <string name="schema_telemetry_power_update_interval">Интервал обновления метрик электропитания</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">Порог передач неизвестных пакетов</string>
+    <string name="schema_display_bearings_view_radar">Вид радара</string>
+    <string name="schema_display_bearings_view_radar_description">Показывает ближайшие узлы на мини-карте радара вместо списка направлений и расстояний.</string>
+    <string name="schema_display_radar_favorites_only">Радар только избранные</string>
+    <string name="schema_display_radar_favorites_only_description">Ограничивает мини-карту радара избранными узлами.</string>
+    <string name="schema_power_ocv">Кривая напряжения батареи</string>
+    <string name="schema_power_ocv_description">Напряжения одного элемента при 100%, 90% и так далее до 0%, которые используются для оценки уровня заряда. Оставьте пустым, чтобы использовать встроенную кривую платы.</string>
+    <string name="schema_serial_serial_mode_log_description">Никогда не реализовывалось в прошивке. Данные, полученные через последовательный порт, по-прежнему отправляются в mesh, но сообщения от других узлов в него не записываются.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Никогда не реализовывалось в прошивке. Данные, полученные через последовательный порт, по-прежнему отправляются в mesh, но сообщения от других узлов в него не записываются.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Никогда не реализовывалось в прошивке. Данные, полученные через последовательный порт, по-прежнему отправляются в mesh, но сообщения от других узлов в него не записываются.</string>
 </resources>

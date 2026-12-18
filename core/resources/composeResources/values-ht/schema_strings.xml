@@ -33,4 +33,13 @@
     <string name="schema_network_protocolflags_no_broadcast">Pa gen</string>
     <string name="schema_rangetest_save">Sove</string>
     <string name="schema_serial_timeout">Tan pase</string>
+    <string name="schema_display_bearings_view_radar">Vi radar</string>
+    <string name="schema_display_bearings_view_radar_description">Montre nœud ki pre yo sou yon mini kat radar olye lis direksyon ak distans lan.</string>
+    <string name="schema_display_radar_favorites_only">Radar sèlman favori yo</string>
+    <string name="schema_display_radar_favorites_only_description">Limite mini kat radar la ak nœud favori yo sèlman.</string>
+    <string name="schema_power_ocv">Kourb tansyon batri a</string>
+    <string name="schema_power_ocv_description">Tansyon pou chak selil nan 100%, 90% e konsa jiska 0%, yo itilize pou estime nivo chaj la. Kite vid pou itilize kourb entegre kat la.</string>
+    <string name="schema_serial_serial_mode_log_description">Yo pa janm aplike sa nan firmware a. Done ki resevwa sou pò seri a toujou voye nan rezo mesh la, men mesaj ki soti nan lòt nœud yo pa ekri la.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Yo pa janm aplike sa nan firmware a. Done ki resevwa sou pò seri a toujou voye nan rezo mesh la, men mesaj ki soti nan lòt nœud yo pa ekri la.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Yo pa janm aplike sa nan firmware a. Done ki resevwa sou pò seri a toujou voye nan rezo mesh la, men mesaj ki soti nan lòt nœud yo pa ekri la.</string>
 </resources>

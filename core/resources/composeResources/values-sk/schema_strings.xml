@@ -105,4 +105,13 @@
     <string name="schema_team_blue">Modrá</string>
     <string name="schema_team_green">Zelená</string>
     <string name="schema_team_red">Červená</string>
+    <string name="schema_display_bearings_view_radar">Zobrazenie radaru</string>
+    <string name="schema_display_bearings_view_radar_description">Zobrazí blízke uzly na minimape radaru namiesto zoznamu smerov a vzdialeností.</string>
+    <string name="schema_display_radar_favorites_only">Radar iba obľúbené</string>
+    <string name="schema_display_radar_favorites_only_description">Obmedzí minimapu radaru na obľúbené uzly.</string>
+    <string name="schema_power_ocv">Krivka napätia batérie</string>
+    <string name="schema_power_ocv_description">Napätia článku pri 100 %, 90 % a ďalej až po 0 %, použité na odhad úrovne nabitia. Ak necháte prázdne, použije sa vstavaná krivka dosky.</string>
+    <string name="schema_serial_serial_mode_log_description">Vo firmvéri nikdy neimplementované. Dáta prijaté cez sériový port sa stále odosielajú do siete mesh, ale správy od iných uzlov sa doň nezapisujú.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Vo firmvéri nikdy neimplementované. Dáta prijaté cez sériový port sa stále odosielajú do siete mesh, ale správy od iných uzlov sa doň nezapisujú.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Vo firmvéri nikdy neimplementované. Dáta prijaté cez sériový port sa stále odosielajú do siete mesh, ale správy od iných uzlov sa doň nezapisujú.</string>
 </resources>

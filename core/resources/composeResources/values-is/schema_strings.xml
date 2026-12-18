@@ -22,4 +22,13 @@
     <string name="schema_lora_region">Svæði</string>
     <string name="schema_meshbeacon_broadcast_message">Skilaboð</string>
     <string name="schema_rangetest_save">Vista</string>
+    <string name="schema_display_bearings_view_radar">Ratsjársýn</string>
+    <string name="schema_display_bearings_view_radar_description">Sýnir nálæga hnúta á smákorti ratsjár í stað lista yfir stefnur og fjarlægðir.</string>
+    <string name="schema_display_radar_favorites_only">Ratsjá aðeins eftirlæti</string>
+    <string name="schema_display_radar_favorites_only_description">Takmarkar smákort ratsjárinnar við eftirlætishnúta.</string>
+    <string name="schema_power_ocv">Spennuferill rafhlöðu</string>
+    <string name="schema_power_ocv_description">Spenna á hverja rafhlöðufrumu við 100%, 90% og svo framvegis niður í 0%, notað til að áætla hleðslustig. Skildu eftir autt til að nota innbyggðan feril borðsins.</string>
+    <string name="schema_serial_serial_mode_log_description">Aldrei innleitt í fastbúnaði. Gögn sem berast um raðtengið eru enn send á mesh-netið, en skilaboð frá öðrum hnútum eru ekki skrifuð þangað.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Aldrei innleitt í fastbúnaði. Gögn sem berast um raðtengið eru enn send á mesh-netið, en skilaboð frá öðrum hnútum eru ekki skrifuð þangað.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Aldrei innleitt í fastbúnaði. Gögn sem berast um raðtengið eru enn send á mesh-netið, en skilaboð frá öðrum hnútum eru ekki skrifuð þangað.</string>
 </resources>

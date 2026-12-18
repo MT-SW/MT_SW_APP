@@ -98,4 +98,13 @@
     <string name="schema_team_blue">Blauw</string>
     <string name="schema_team_green">Groen</string>
     <string name="schema_team_red">Rood</string>
+    <string name="schema_display_bearings_view_radar">Radarweergave</string>
+    <string name="schema_display_bearings_view_radar_description">Toont nabije knooppunten op een radar-minimap in plaats van de lijst met peilingen en afstanden.</string>
+    <string name="schema_display_radar_favorites_only">Radar alleen favorieten</string>
+    <string name="schema_display_radar_favorites_only_description">Beperkt de radar-minimap tot favoriete knooppunten.</string>
+    <string name="schema_power_ocv">Batterijspanningscurve</string>
+    <string name="schema_power_ocv_description">Celspanningen bij 100%, 90% en zo verder tot 0%, gebruikt om het laadniveau te schatten. Leeg laten om de ingebouwde curve van het bord te gebruiken.</string>
+    <string name="schema_serial_serial_mode_log_description">Nooit geïmplementeerd in de firmware. Gegevens die via de seriële poort binnenkomen, worden nog steeds naar het mesh-netwerk verzonden, maar berichten van andere knooppunten worden er niet naartoe geschreven.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Nooit geïmplementeerd in de firmware. Gegevens die via de seriële poort binnenkomen, worden nog steeds naar het mesh-netwerk verzonden, maar berichten van andere knooppunten worden er niet naartoe geschreven.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Nooit geïmplementeerd in de firmware. Gegevens die via de seriële poort binnenkomen, worden nog steeds naar het mesh-netwerk verzonden, maar berichten van andere knooppunten worden er niet naartoe geschreven.</string>
 </resources>

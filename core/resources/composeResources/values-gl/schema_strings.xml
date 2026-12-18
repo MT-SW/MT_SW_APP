@@ -24,4 +24,13 @@
     <string name="schema_lora_region">Rexión</string>
     <string name="schema_meshbeacon_broadcast_message">Mensaxe</string>
     <string name="schema_rangetest_save">Gardar</string>
+    <string name="schema_display_bearings_view_radar">Vista de radar</string>
+    <string name="schema_display_bearings_view_radar_description">Amosa os nodos próximos nun minimapa de radar en lugar da lista de rumbos e distancias.</string>
+    <string name="schema_display_radar_favorites_only">Radar só favoritos</string>
+    <string name="schema_display_radar_favorites_only_description">Limita o minimapa de radar aos nodos favoritos.</string>
+    <string name="schema_power_ocv">Curva de tensión da batería</string>
+    <string name="schema_power_ocv_description">Tensións por célula ao 100 %, 90 % e así ata o 0 %, usadas para estimar o nivel de carga. Deixe baleiro para usar a curva integrada da placa.</string>
+    <string name="schema_serial_serial_mode_log_description">Nunca implementado no firmware. Os datos recibidos polo porto serie seguen enviándose á malla, pero as mensaxes doutros nodos non se escriben nel.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Nunca implementado no firmware. Os datos recibidos polo porto serie seguen enviándose á malla, pero as mensaxes doutros nodos non se escriben nel.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Nunca implementado no firmware. Os datos recibidos polo porto serie seguen enviándose á malla, pero as mensaxes doutros nodos non se escriben nel.</string>
 </resources>

@@ -281,4 +281,13 @@
     <string name="schema_telemetry_power_screen_enabled">Metriche di alimentazione visualizzate su schermo</string>
     <string name="schema_telemetry_power_update_interval">Intervallo aggiornamento metriche alimentazione</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">Soglia pacchetti sconosciuti</string>
+    <string name="schema_display_bearings_view_radar">Vista radar</string>
+    <string name="schema_display_bearings_view_radar_description">Mostra i nodi vicini su una mini mappa radar invece dell’elenco di direzioni e distanze.</string>
+    <string name="schema_display_radar_favorites_only">Radar solo preferiti</string>
+    <string name="schema_display_radar_favorites_only_description">Limita la mini mappa radar ai nodi preferiti.</string>
+    <string name="schema_power_ocv">Curva di tensione della batteria</string>
+    <string name="schema_power_ocv_description">Tensioni per cella al 100%, 90% e così via fino allo 0%, usate per stimare il livello di carica. Lasciare vuoto per usare la curva integrata della scheda.</string>
+    <string name="schema_serial_serial_mode_log_description">Mai implementato nel firmware. I dati ricevuti sulla porta seriale vengono comunque inviati alla rete mesh, ma i messaggi di altri nodi non vi vengono scritti.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Mai implementato nel firmware. I dati ricevuti sulla porta seriale vengono comunque inviati alla rete mesh, ma i messaggi di altri nodi non vi vengono scritti.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Mai implementato nel firmware. I dati ricevuti sulla porta seriale vengono comunque inviati alla rete mesh, ma i messaggi di altri nodi non vi vengono scritti.</string>
 </resources>

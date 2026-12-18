@@ -30,4 +30,13 @@
     <string name="schema_meshbeacon_broadcast_message">Missatge</string>
     <string name="schema_rangetest_save">Desar</string>
     <string name="schema_serial_timeout">Temps esgotat</string>
+    <string name="schema_display_bearings_view_radar">Vista de radar</string>
+    <string name="schema_display_bearings_view_radar_description">Mostra els nodes propers en un minimapa de radar en lloc de la llista de direccions i distàncies.</string>
+    <string name="schema_display_radar_favorites_only">Radar només favorits</string>
+    <string name="schema_display_radar_favorites_only_description">Limita el minimapa de radar als nodes favorits.</string>
+    <string name="schema_power_ocv">Corba de tensió de la bateria</string>
+    <string name="schema_power_ocv_description">Tensions per cel·la al 100%, 90% i així successivament fins al 0%, utilitzades per estimar el nivell de càrrega. Deixeu-ho buit per usar la corba integrada de la placa.</string>
+    <string name="schema_serial_serial_mode_log_description">Mai implementat al firmware. Les dades rebudes pel port sèrie continuen enviant-se a la xarxa mesh, però els missatges d’altres nodes no s’hi escriuen.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Mai implementat al firmware. Les dades rebudes pel port sèrie continuen enviant-se a la xarxa mesh, però els missatges d’altres nodes no s’hi escriuen.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Mai implementat al firmware. Les dades rebudes pel port sèrie continuen enviant-se a la xarxa mesh, però els missatges d’altres nodes no s’hi escriuen.</string>
 </resources>

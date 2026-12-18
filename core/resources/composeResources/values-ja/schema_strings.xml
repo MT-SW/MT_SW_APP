@@ -258,4 +258,13 @@
     <string name="schema_telemetry_power_screen_enabled">電力画面</string>
     <string name="schema_telemetry_power_update_interval">電力メトリクスの間隔</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">不明なパケットのしきい値</string>
+    <string name="schema_display_bearings_view_radar">レーダー表示</string>
+    <string name="schema_display_bearings_view_radar_description">方位と距離の一覧ではなく、近くのノードをレーダーのミニマップに表示します。</string>
+    <string name="schema_display_radar_favorites_only">レーダーはお気に入りのみ</string>
+    <string name="schema_display_radar_favorites_only_description">レーダーのミニマップをお気に入りのノードに限定します。</string>
+    <string name="schema_power_ocv">バッテリー電圧カーブ</string>
+    <string name="schema_power_ocv_description">100%、90%… と 0% までのセルごとの電圧。充電残量の推定に使われます。空欄にすると、ボードに組み込まれたカーブを使用します。</string>
+    <string name="schema_serial_serial_mode_log_description">ファームウェアでは未実装です。シリアルポートで受信したデータは引き続きメッシュに送信されますが、他のノードからのメッセージはシリアルポートに書き込まれません。</string>
+    <string name="schema_serial_serial_mode_logtext_description">ファームウェアでは未実装です。シリアルポートで受信したデータは引き続きメッシュに送信されますが、他のノードからのメッセージはシリアルポートに書き込まれません。</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">ファームウェアでは未実装です。シリアルポートで受信したデータは引き続きメッシュに送信されますが、他のノードからのメッセージはシリアルポートに書き込まれません。</string>
 </resources>

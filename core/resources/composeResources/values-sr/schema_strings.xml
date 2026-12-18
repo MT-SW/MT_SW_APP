@@ -217,4 +217,13 @@
     <string name="schema_tak_role">Улога</string>
     <string name="schema_telemetry_environment_display_fahrenheit">Приказ фаренхајта</string>
     <string name="schema_telemetry_power_screen_enabled">Снага екрана</string>
+    <string name="schema_display_bearings_view_radar">Приказ радара</string>
+    <string name="schema_display_bearings_view_radar_description">Приказује оближње чворове на мини мапи радара уместо списка праваца и удаљености.</string>
+    <string name="schema_display_radar_favorites_only">Радар само омиљени</string>
+    <string name="schema_display_radar_favorites_only_description">Ограничава мини мапу радара на омиљене чворове.</string>
+    <string name="schema_power_ocv">Крива напона батерије</string>
+    <string name="schema_power_ocv_description">Напони ћелије на 100%, 90% и тако даље до 0%, користе се за процену нивоа пуњења. Оставите празно да бисте користили уграђену криву плоче.</string>
+    <string name="schema_serial_serial_mode_log_description">Никад није имплементирано у фирмверу. Подаци примљени преко серијског порта и даље се шаљу у мрежу mesh, али поруке са других чворова се у њега не уписују.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Никад није имплементирано у фирмверу. Подаци примљени преко серијског порта и даље се шаљу у мрежу mesh, али поруке са других чворова се у њега не уписују.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Никад није имплементирано у фирмверу. Подаци примљени преко серијског порта и даље се шаљу у мрежу mesh, али поруке са других чворова се у њега не уписују.</string>
 </resources>

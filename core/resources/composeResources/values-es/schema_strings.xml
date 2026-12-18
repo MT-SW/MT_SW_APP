@@ -222,4 +222,13 @@
     <string name="schema_telemetry_power_measurement_enabled">Módulo de medidas eléctricas activado</string>
     <string name="schema_telemetry_power_screen_enabled">Medidas eléctricas en pantalla</string>
     <string name="schema_telemetry_power_update_interval">Intervalo de actualización de métricas de energía</string>
+    <string name="schema_display_bearings_view_radar">Vista de radar</string>
+    <string name="schema_display_bearings_view_radar_description">Muestra los nodos cercanos en un minimapa de radar en lugar de la lista de rumbos y distancias.</string>
+    <string name="schema_display_radar_favorites_only">Radar solo favoritos</string>
+    <string name="schema_display_radar_favorites_only_description">Limita el minimapa de radar a los nodos favoritos.</string>
+    <string name="schema_power_ocv">Curva de voltaje de la batería</string>
+    <string name="schema_power_ocv_description">Voltajes por celda al 100 %, 90 % y así hasta 0 %, usados para estimar el nivel de carga. Déjelo vacío para usar la curva integrada de la placa.</string>
+    <string name="schema_serial_serial_mode_log_description">Nunca implementado en el firmware. Los datos recibidos por el puerto serie se siguen enviando a la malla, pero los mensajes de otros nodos no se escriben en él.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Nunca implementado en el firmware. Los datos recibidos por el puerto serie se siguen enviando a la malla, pero los mensajes de otros nodos no se escriben en él.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Nunca implementado en el firmware. Los datos recibidos por el puerto serie se siguen enviando a la malla, pero los mensajes de otros nodos no se escriben en él.</string>
 </resources>

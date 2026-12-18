@@ -141,4 +141,13 @@
     <string name="schema_telemetry_environment_measurement_enabled">Çevre metrikleri modülü etkin</string>
     <string name="schema_telemetry_power_measurement_enabled">Güç metrikleri modülü etkin</string>
     <string name="schema_telemetry_power_screen_enabled">Güç metrikleri ekran üzerinde etkin</string>
+    <string name="schema_display_bearings_view_radar">Radar görünümü</string>
+    <string name="schema_display_bearings_view_radar_description">Yön ve mesafe listesi yerine yakındaki düğümleri radar mini haritasında gösterir.</string>
+    <string name="schema_display_radar_favorites_only">Radar yalnızca favoriler</string>
+    <string name="schema_display_radar_favorites_only_description">Radar mini haritasını yalnızca favori düğümlerle sınırlar.</string>
+    <string name="schema_power_ocv">Pil gerilim eğrisi</string>
+    <string name="schema_power_ocv_description">Şarj seviyesini tahmin etmek için kullanılan %100, %90 ve %0’a kadar hücre başına gerilimler. Kart için yerleşik eğriyi kullanmak üzere boş bırakın.</string>
+    <string name="schema_serial_serial_mode_log_description">Yazılımda hiç uygulanmadı. Seri porttan alınan veriler yine de mesh ağına gönderilir, ancak diğer düğümlerden gelen mesajlar bu porta yazılmaz.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Yazılımda hiç uygulanmadı. Seri porttan alınan veriler yine de mesh ağına gönderilir, ancak diğer düğümlerden gelen mesajlar bu porta yazılmaz.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Yazılımda hiç uygulanmadı. Seri porttan alınan veriler yine de mesh ağına gönderilir, ancak diğer düğümlerden gelen mesajlar bu porta yazılmaz.</string>
 </resources>

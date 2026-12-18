@@ -33,4 +33,13 @@
     <string name="schema_network_protocolflags_no_broadcast">Asnjë</string>
     <string name="schema_rangetest_save">Ruaj</string>
     <string name="schema_serial_timeout">Koha e skaduar</string>
+    <string name="schema_display_bearings_view_radar">Pamja e radarit</string>
+    <string name="schema_display_bearings_view_radar_description">Shfaq nyjet afër në një minihartë radari në vend të listës së drejtimeve dhe distancës.</string>
+    <string name="schema_display_radar_favorites_only">Radar vetëm të preferuarat</string>
+    <string name="schema_display_radar_favorites_only_description">Kufizon minihartën e radarit vetëm te nyjet e preferuara.</string>
+    <string name="schema_power_ocv">Kurba e tensionit të baterisë</string>
+    <string name="schema_power_ocv_description">Tensionet për qelizë në 100%, 90% e kështu me radhë deri në 0%, përdoren për të vlerësuar nivelin e ngarkesës. Lëreni bosh për të përdorur kurbën e integruar të pllakës.</string>
+    <string name="schema_serial_serial_mode_log_description">Kurrë nuk është implementuar në firmware. Të dhënat e marra në portin serik dërgohen ende në rrjetin mesh, por mesazhet nga nyjet e tjera nuk shkruhen aty.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Kurrë nuk është implementuar në firmware. Të dhënat e marra në portin serik dërgohen ende në rrjetin mesh, por mesazhet nga nyjet e tjera nuk shkruhen aty.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Kurrë nuk është implementuar në firmware. Të dhënat e marra në portin serik dërgohen ende në rrjetin mesh, por mesazhet nga nyjet e tjera nuk shkruhen aty.</string>
 </resources>

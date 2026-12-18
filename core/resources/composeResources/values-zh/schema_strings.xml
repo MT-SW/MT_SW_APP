@@ -291,4 +291,13 @@
     <string name="schema_telemetry_power_screen_enabled">在屏幕上启用电源指标</string>
     <string name="schema_telemetry_power_update_interval">电量计更新间隔</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">未知包阈值</string>
+    <string name="schema_display_bearings_view_radar">雷达视图</string>
+    <string name="schema_display_bearings_view_radar_description">在雷达小地图上显示附近节点，而不是方位和距离列表。</string>
+    <string name="schema_display_radar_favorites_only">雷达仅显示收藏</string>
+    <string name="schema_display_radar_favorites_only_description">将雷达小地图限制为收藏节点。</string>
+    <string name="schema_power_ocv">电池电压曲线</string>
+    <string name="schema_power_ocv_description">单节电池在 100%、90% 直至 0% 时的电压，用于估算电量。留空则使用主板内置曲线。</string>
+    <string name="schema_serial_serial_mode_log_description">固件中从未实现。通过串口接收的数据仍会发送到 mesh 网络，但其他节点的消息不会写入串口。</string>
+    <string name="schema_serial_serial_mode_logtext_description">固件中从未实现。通过串口接收的数据仍会发送到 mesh 网络，但其他节点的消息不会写入串口。</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">固件中从未实现。通过串口接收的数据仍会发送到 mesh 网络，但其他节点的消息不会写入串口。</string>
 </resources>

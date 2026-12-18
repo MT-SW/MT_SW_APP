@@ -270,4 +270,13 @@
     <string name="schema_telemetry_power_measurement_enabled">Модуль показників потужності ввімкнено</string>
     <string name="schema_telemetry_power_screen_enabled">Показники потужності на екрані ввімкнено</string>
     <string name="schema_telemetry_power_update_interval">Інтервал оновлення показників потужності</string>
+    <string name="schema_display_bearings_view_radar">Вигляд радара</string>
+    <string name="schema_display_bearings_view_radar_description">Показує найближчі вузли на міні-карті радара замість списку напрямків і відстаней.</string>
+    <string name="schema_display_radar_favorites_only">Радар лише вибрані</string>
+    <string name="schema_display_radar_favorites_only_description">Обмежує міні-карту радара вибраними вузлами.</string>
+    <string name="schema_power_ocv">Крива напруги батареї</string>
+    <string name="schema_power_ocv_description">Напруги однієї комірки при 100%, 90% і далі до 0%, які використовуються для оцінки рівня заряду. Залиште порожнім, щоб використовувати вбудовану криву плати.</string>
+    <string name="schema_serial_serial_mode_log_description">Ніколи не реалізовувалося в прошивці. Дані, отримані через послідовний порт, усе ще надсилаються в mesh, але повідомлення від інших вузлів до нього не записуються.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Ніколи не реалізовувалося в прошивці. Дані, отримані через послідовний порт, усе ще надсилаються в mesh, але повідомлення від інших вузлів до нього не записуються.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Ніколи не реалізовувалося в прошивці. Дані, отримані через послідовний порт, усе ще надсилаються в mesh, але повідомлення від інших вузлів до нього не записуються.</string>
 </resources>

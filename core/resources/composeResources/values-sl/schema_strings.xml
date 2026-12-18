@@ -36,4 +36,13 @@
     <string name="schema_security_private_key">Zasebni ključ</string>
     <string name="schema_security_public_key">Javni ključ</string>
     <string name="schema_serial_timeout">Časovna omejitev</string>
+    <string name="schema_display_bearings_view_radar">Pogled radarja</string>
+    <string name="schema_display_bearings_view_radar_description">Prikaže bližnja vozlišča na mini zemljevidu radarja namesto seznama smeri in razdalj.</string>
+    <string name="schema_display_radar_favorites_only">Radar samo priljubljeni</string>
+    <string name="schema_display_radar_favorites_only_description">Omeji mini zemljevid radarja na priljubljena vozlišča.</string>
+    <string name="schema_power_ocv">Krivulja napetosti baterije</string>
+    <string name="schema_power_ocv_description">Napetosti posameznih celic pri 100 %, 90 % in tako naprej do 0 %, uporabljene za oceno stopnje napolnjenosti. Pustite prazno, če želite uporabiti vgrajeno krivuljo plošče.</string>
+    <string name="schema_serial_serial_mode_log_description">Nikoli implementirano v vdelani programski opremi. Podatki, prejeti na serijskih vratih, se še vedno pošiljajo v mrežo mesh, vendar sporočila drugih vozlišč vanje niso zapisana.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Nikoli implementirano v vdelani programski opremi. Podatki, prejeti na serijskih vratih, se še vedno pošiljajo v mrežo mesh, vendar sporočila drugih vozlišč vanje niso zapisana.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Nikoli implementirano v vdelani programski opremi. Podatki, prejeti na serijskih vratih, se še vedno pošiljajo v mrežo mesh, vendar sporočila drugih vozlišč vanje niso zapisana.</string>
 </resources>

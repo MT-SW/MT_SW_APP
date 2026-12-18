@@ -38,4 +38,13 @@
     <string name="schema_security_public_key">Viešasis raktas</string>
     <string name="schema_serial_timeout">Baigėsi laikas</string>
     <string name="schema_team_red">Raudona</string>
+    <string name="schema_display_bearings_view_radar">Radaro vaizdas</string>
+    <string name="schema_display_bearings_view_radar_description">Rodo artimus mazgus radaro mini žemėlapyje vietoj krypčių ir atstumų sąrašo.</string>
+    <string name="schema_display_radar_favorites_only">Radaras tik mėgstamiausi</string>
+    <string name="schema_display_radar_favorites_only_description">Riboja radaro mini žemėlapį iki mėgstamiausių mazgų.</string>
+    <string name="schema_power_ocv">Baterijos įtampos kreivė</string>
+    <string name="schema_power_ocv_description">Vieno elemento įtampos esant 100 %, 90 % ir taip toliau iki 0 %, naudojamos įkrovos lygiui įvertinti. Palikite tuščią, kad būtų naudojama plokštės įmontuota kreivė.</string>
+    <string name="schema_serial_serial_mode_log_description">Niekada neįdiegta programinėje įrangoje. Serijiniu prievadu gauti duomenys vis dar siunčiami į tinklą, tačiau kitų mazgų žinutės į jį neįrašomos.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Niekada neįdiegta programinėje įrangoje. Serijiniu prievadu gauti duomenys vis dar siunčiami į tinklą, tačiau kitų mazgų žinutės į jį neįrašomos.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Niekada neįdiegta programinėje įrangoje. Serijiniu prievadu gauti duomenys vis dar siunčiami į tinklą, tačiau kitų mazgų žinutės į jį neįrašomos.</string>
 </resources>

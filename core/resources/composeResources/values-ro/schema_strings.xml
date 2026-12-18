@@ -239,4 +239,13 @@
     <string name="schema_telemetry_power_screen_enabled">Valori pe ecran activate</string>
     <string name="schema_telemetry_power_update_interval">Interval actualizare măsurători de putere</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">Prag de pachet necunoscut</string>
+    <string name="schema_display_bearings_view_radar">Vizualizare radar</string>
+    <string name="schema_display_bearings_view_radar_description">Afișează nodurile apropiate pe o minihartă radar, în loc de lista de direcții și distanțe.</string>
+    <string name="schema_display_radar_favorites_only">Radar doar favorite</string>
+    <string name="schema_display_radar_favorites_only_description">Limitează minihărta radar la nodurile favorite.</string>
+    <string name="schema_power_ocv">Curba tensiunii bateriei</string>
+    <string name="schema_power_ocv_description">Tensiunile per celulă la 100%, 90% și așa mai departe până la 0%, folosite pentru a estima nivelul de încărcare. Lăsați gol pentru a folosi curba integrată a plăcii.</string>
+    <string name="schema_serial_serial_mode_log_description">Niciodată implementat în firmware. Datele primite pe portul serial sunt totuși trimise către rețeaua mesh, dar mesajele de la alte noduri nu sunt scrise pe acesta.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Niciodată implementat în firmware. Datele primite pe portul serial sunt totuși trimise către rețeaua mesh, dar mesajele de la alte noduri nu sunt scrise pe acesta.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Niciodată implementat în firmware. Datele primite pe portul serial sunt totuși trimise către rețeaua mesh, dar mesajele de la alte noduri nu sunt scrise pe acesta.</string>
 </resources>

@@ -27,4 +27,13 @@
     <string name="schema_serial_serial_baud_baud_default">Zadano</string>
     <string name="schema_serial_serial_mode_default">Zadano</string>
     <string name="schema_team_red">Crveno</string>
+    <string name="schema_display_bearings_view_radar">Prikaz radara</string>
+    <string name="schema_display_bearings_view_radar_description">Prikazuje obližnje čvorove na mini karti radara umjesto popisa smjerova i udaljenosti.</string>
+    <string name="schema_display_radar_favorites_only">Radar samo favoriti</string>
+    <string name="schema_display_radar_favorites_only_description">Ograničava mini kartu radara na favorizirane čvorove.</string>
+    <string name="schema_power_ocv">Krivulja napona baterije</string>
+    <string name="schema_power_ocv_description">Naponi ćelije pri 100 %, 90 % i tako dalje do 0 %, koriste se za procjenu razine nabijenosti. Ostavite prazno za ugrađenu krivulju ploče.</string>
+    <string name="schema_serial_serial_mode_log_description">Nikad nije implementirano u firmwareu. Podaci primljeni na serijskom portu i dalje se šalju mreži mesh, ali se poruke drugih čvorova u njega ne zapisuju.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Nikad nije implementirano u firmwareu. Podaci primljeni na serijskom portu i dalje se šalju mreži mesh, ali se poruke drugih čvorova u njega ne zapisuju.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Nikad nije implementirano u firmwareu. Podaci primljeni na serijskom portu i dalje se šalju mreži mesh, ali se poruke drugih čvorova u njega ne zapisuju.</string>
 </resources>

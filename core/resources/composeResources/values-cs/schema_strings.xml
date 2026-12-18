@@ -229,4 +229,13 @@
     <string name="schema_telemetry_power_measurement_enabled">Modul měření spotřeby povolen</string>
     <string name="schema_telemetry_power_screen_enabled">Měření spotřeby na obrazovce povoleno</string>
     <string name="schema_telemetry_power_update_interval">Interval aktualizace měření napájení</string>
+    <string name="schema_display_bearings_view_radar">Zobrazení radaru</string>
+    <string name="schema_display_bearings_view_radar_description">Zobrazí blízké uzly na minimapě radaru místo seznamu směrů a vzdáleností.</string>
+    <string name="schema_display_radar_favorites_only">Radar jen oblíbené</string>
+    <string name="schema_display_radar_favorites_only_description">Omezí minimapu radaru na oblíbené uzly.</string>
+    <string name="schema_power_ocv">Křivka napětí baterie</string>
+    <string name="schema_power_ocv_description">Napětí jednoho článku při 100 %, 90 % a dále až po 0 %, podle kterých se odhaduje stav nabití. Nechte prázdné, chcete-li použít vestavěnou křivku desky.</string>
+    <string name="schema_serial_serial_mode_log_description">Ve firmwaru nikdy neimplementováno. Data přijatá sériovým portem se stále odesílají do sítě mesh, ale zprávy od jiných uzlů se do něj nezapisují.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Ve firmwaru nikdy neimplementováno. Data přijatá sériovým portem se stále odesílají do sítě mesh, ale zprávy od jiných uzlů se do něj nezapisují.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Ve firmwaru nikdy neimplementováno. Data přijatá sériovým portem se stále odesílají do sítě mesh, ale zprávy od jiných uzlů se do něj nezapisují.</string>
 </resources>

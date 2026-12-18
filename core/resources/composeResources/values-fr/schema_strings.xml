@@ -272,4 +272,13 @@
     <string name="schema_telemetry_power_screen_enabled">Indicateurs d'alimentation à l'écran activés</string>
     <string name="schema_telemetry_power_update_interval">Intervalle de mise à jour des mesures d'alimentation</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">Seuil de paquets inconnu</string>
+    <string name="schema_display_bearings_view_radar">Vue radar</string>
+    <string name="schema_display_bearings_view_radar_description">Affiche les nœuds proches sur une mini-carte radar au lieu de la liste des relèvements et distances.</string>
+    <string name="schema_display_radar_favorites_only">Radar favoris uniquement</string>
+    <string name="schema_display_radar_favorites_only_description">Limite la mini-carte radar aux nœuds favoris.</string>
+    <string name="schema_power_ocv">Courbe de tension de la batterie</string>
+    <string name="schema_power_ocv_description">Tensions par élément à 100 %, 90 %, et ainsi de suite jusqu’à 0 %, utilisées pour estimer le niveau de charge. Laisser vide pour utiliser la courbe intégrée à la carte.</string>
+    <string name="schema_serial_serial_mode_log_description">Jamais implémenté dans le firmware. Les données reçues sur le port série sont toujours envoyées au réseau mesh, mais les messages des autres nœuds n’y sont pas écrits.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Jamais implémenté dans le firmware. Les données reçues sur le port série sont toujours envoyées au réseau mesh, mais les messages des autres nœuds n’y sont pas écrits.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Jamais implémenté dans le firmware. Les données reçues sur le port série sont toujours envoyées au réseau mesh, mais les messages des autres nœuds n’y sont pas écrits.</string>
 </resources>

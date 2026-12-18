@@ -310,4 +310,13 @@
     <string name="schema_telemetry_environment_measurement_enabled">Модулът за измерване на околната среда е активиран</string>
     <string name="schema_telemetry_environment_update_interval">Интервал на актуализиране на показателите за средата</string>
     <string name="schema_serial_rxd">GPIO пин за получаване на данни (rxd)</string>
+    <string name="schema_display_bearings_view_radar">Радарен изглед</string>
+    <string name="schema_display_bearings_view_radar_description">Показва близките възли на миниатюрна радарна карта вместо списъка с посоки и разстояние.</string>
+    <string name="schema_display_radar_favorites_only">Радар само с любими</string>
+    <string name="schema_display_radar_favorites_only_description">Ограничава радарната миникарта до любимите възли.</string>
+    <string name="schema_power_ocv">Крива на напрежението на батерията</string>
+    <string name="schema_power_ocv_description">Напрежения на отделна клетка при 100%, 90% и така нататък до 0%, използвани за оценка на заряда. Оставете празно, за да се използва вградената крива на платката.</string>
+    <string name="schema_serial_serial_mode_log_description">Никога не е внедрено във фърмуера. Данните, получени през серийния порт, все още се изпращат към мрежата, но съобщенията от другите възли не се записват в него.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Никога не е внедрено във фърмуера. Данните, получени през серийния порт, все още се изпращат към мрежата, но съобщенията от другите възли не се записват в него.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Никога не е внедрено във фърмуера. Данните, получени през серийния порт, все още се изпращат към мрежата, но съобщенията от другите възли не се записват в него.</string>
 </resources>

@@ -65,4 +65,13 @@
     <string name="schema_team_blue">Сіні</string>
     <string name="schema_team_green">Зялёны</string>
     <string name="schema_team_red">Чырвоны</string>
+    <string name="schema_display_bearings_view_radar">Выгляд радара</string>
+    <string name="schema_display_bearings_view_radar_description">Паказвае бліжэйшыя вузлы на міні-карце радара замест спісу напрамкаў і адлегласці.</string>
+    <string name="schema_display_radar_favorites_only">Радар толькі абраныя</string>
+    <string name="schema_display_radar_favorites_only_description">Абмяжоўвае міні-карту радара абранымі вузлами.</string>
+    <string name="schema_power_ocv">Крывая напружання батарэі</string>
+    <string name="schema_power_ocv_description">Напружанні аднаго элемента пры 100%, 90% і далей да 0%, якія выкарыстоўваюцца для ацэнкі зарада. Пакіньце пустым, каб выкарыстоўваць убудаваную крывую платы.</string>
+    <string name="schema_serial_serial_mode_log_description">Ніколі не рэалізавана ў прашыўцы. Даныя, атрыманыя праз паслядоўны порт, усё роўна адпраўляюцца ў меш-сетку, але паведамленні ад іншых вузлоў на яго не запісваюцца.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Ніколі не рэалізавана ў прашыўцы. Даныя, атрыманыя праз паслядоўны порт, усё роўна адпраўляюцца ў меш-сетку, але паведамленні ад іншых вузлоў на яго не запісваюцца.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Ніколі не рэалізавана ў прашыўцы. Даныя, атрыманыя праз паслядоўны порт, усё роўна адпраўляюцца ў меш-сетку, але паведамленні ад іншых вузлоў на яго не запісваюцца.</string>
 </resources>

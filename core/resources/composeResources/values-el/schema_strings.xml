@@ -38,4 +38,13 @@
     <string name="schema_team_blue">Μπλε</string>
     <string name="schema_team_green">Πράσινο</string>
     <string name="schema_team_red">Κόκκινο</string>
+    <string name="schema_display_bearings_view_radar">Προβολή ραντάρ</string>
+    <string name="schema_display_bearings_view_radar_description">Εμφανίζει κοντινούς κόμβους σε μίνι χάρτη ραντάρ αντί για τη λίστα κατευθύνσεων και απόστασης.</string>
+    <string name="schema_display_radar_favorites_only">Ραντάρ μόνο αγαπημένα</string>
+    <string name="schema_display_radar_favorites_only_description">Περιορίζει τον μίνι χάρτη ραντάρ στους αγαπημένους κόμβους.</string>
+    <string name="schema_power_ocv">Καμπύλη τάσης μπαταρίας</string>
+    <string name="schema_power_ocv_description">Τάσεις ανά στοιχείο στο 100%, 90% και ούτω καθεξής έως 0%, που χρησιμοποιούνται για την εκτίμηση της φόρτισης. Αφήστε κενό για να χρησιμοποιηθεί η ενσωματωμένη καμπύλη της πλακέτας.</string>
+    <string name="schema_serial_serial_mode_log_description">Δεν έχει υλοποιηθεί ποτέ στο firmware. Τα δεδομένα που λαμβάνονται στη σειριακή θύρα εξακολουθούν να στέλνονται στο mesh, αλλά τα μηνύματα από άλλους κόμβους δεν γράφονται σε αυτήν.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Δεν έχει υλοποιηθεί ποτέ στο firmware. Τα δεδομένα που λαμβάνονται στη σειριακή θύρα εξακολουθούν να στέλνονται στο mesh, αλλά τα μηνύματα από άλλους κόμβους δεν γράφονται σε αυτήν.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Δεν έχει υλοποιηθεί ποτέ στο firmware. Τα δεδομένα που λαμβάνονται στη σειριακή θύρα εξακολουθούν να στέλνονται στο mesh, αλλά τα μηνύματα από άλλους κόμβους δεν γράφονται σε αυτήν.</string>
 </resources>

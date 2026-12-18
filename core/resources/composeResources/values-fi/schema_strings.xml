@@ -278,4 +278,13 @@
     <string name="schema_telemetry_power_screen_enabled">Virrankulutuksen näyttö käytössä</string>
     <string name="schema_telemetry_power_update_interval">Virtamittareiden päivitysväli</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">Tuntemattomien pakettien kynnysarvo</string>
+    <string name="schema_display_bearings_view_radar">Tutkanäkymä</string>
+    <string name="schema_display_bearings_view_radar_description">Näyttää lähellä olevat solmut tutkan minikartalla suuntien ja etäisyyden luettelon sijaan.</string>
+    <string name="schema_display_radar_favorites_only">Tutka vain suosikit</string>
+    <string name="schema_display_radar_favorites_only_description">Rajaa tutkan minikartan suosikkisolmuihin.</string>
+    <string name="schema_power_ocv">Akun jännitekäyrä</string>
+    <string name="schema_power_ocv_description">Kennokohtaiset jännitteet 100 %:ssa, 90 %:ssa ja niin edelleen 0 %:iin asti, joiden perusteella varaustaso arvioidaan. Jätä tyhjäksi, jos haluat käyttää kortin sisäänrakennettua käyrää.</string>
+    <string name="schema_serial_serial_mode_log_description">Ei koskaan toteutettu laiteohjelmistossa. Sarjaportilta vastaanotettu data lähetetään edelleen verkkoon, mutta muiden solmujen viestejä ei kirjoiteta siihen.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Ei koskaan toteutettu laiteohjelmistossa. Sarjaportilta vastaanotettu data lähetetään edelleen verkkoon, mutta muiden solmujen viestejä ei kirjoiteta siihen.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Ei koskaan toteutettu laiteohjelmistossa. Sarjaportilta vastaanotettu data lähetetään edelleen verkkoon, mutta muiden solmujen viestejä ei kirjoiteta siihen.</string>
 </resources>

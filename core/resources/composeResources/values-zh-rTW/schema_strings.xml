@@ -295,4 +295,13 @@
     <string name="schema_telemetry_power_screen_enabled">在螢幕上顯示電量資訊</string>
     <string name="schema_telemetry_power_update_interval">電源資訊更新間隔</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">不明封包閾值</string>
+    <string name="schema_display_bearings_view_radar">雷達檢視</string>
+    <string name="schema_display_bearings_view_radar_description">在雷達小地圖上顯示附近節點，取代方位與距離列表。</string>
+    <string name="schema_display_radar_favorites_only">雷達僅顯示最愛</string>
+    <string name="schema_display_radar_favorites_only_description">將雷達小地圖限制為最愛節點。</string>
+    <string name="schema_power_ocv">電池電壓曲線</string>
+    <string name="schema_power_ocv_description">每節電池在 100%、90% 直到 0% 時的電壓，用於估算電量。留空則使用主板內建曲線。</string>
+    <string name="schema_serial_serial_mode_log_description">韌體中從未實作。序列埠收到的資料仍會送往網狀網路，但其他節點的訊息不會寫入該埠。</string>
+    <string name="schema_serial_serial_mode_logtext_description">韌體中從未實作。序列埠收到的資料仍會送往網狀網路，但其他節點的訊息不會寫入該埠。</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">韌體中從未實作。序列埠收到的資料仍會送往網狀網路，但其他節點的訊息不會寫入該埠。</string>
 </resources>

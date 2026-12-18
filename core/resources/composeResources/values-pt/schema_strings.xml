@@ -172,4 +172,13 @@
     <string name="schema_telemetry_environment_measurement_enabled">Módulo de métricas de ambiente ativado</string>
     <string name="schema_telemetry_power_measurement_enabled">Módulo de métricas de energia ativado</string>
     <string name="schema_telemetry_power_screen_enabled">Mostrar métricas de energia no ecrã</string>
+    <string name="schema_display_bearings_view_radar">Visualização de radar</string>
+    <string name="schema_display_bearings_view_radar_description">Mostra os nós próximos num minimapa de radar em vez da lista de rumos e distâncias.</string>
+    <string name="schema_display_radar_favorites_only">Radar apenas favoritos</string>
+    <string name="schema_display_radar_favorites_only_description">Limita o minimapa de radar aos nós favoritos.</string>
+    <string name="schema_power_ocv">Curva de tensão da bateria</string>
+    <string name="schema_power_ocv_description">Tensões por célula a 100%, 90% e assim por diante até 0%, usadas para estimar o nível de carga. Deixe em branco para usar a curva integrada da placa.</string>
+    <string name="schema_serial_serial_mode_log_description">Nunca implementado no firmware. Os dados recebidos na porta série continuam a ser enviados para a malha, mas as mensagens de outros nós não são escritas nela.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Nunca implementado no firmware. Os dados recebidos na porta série continuam a ser enviados para a malha, mas as mensagens de outros nós não são escritas nela.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Nunca implementado no firmware. Os dados recebidos na porta série continuam a ser enviados para a malha, mas as mensagens de outros nós não são escritas nela.</string>
 </resources>

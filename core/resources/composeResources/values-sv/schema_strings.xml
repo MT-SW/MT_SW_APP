@@ -249,4 +249,13 @@
     <string name="schema_telemetry_power_measurement_enabled">Strömmätarmodul aktiverad</string>
     <string name="schema_telemetry_power_screen_enabled">Visning av strömvärden på skärm är aktiverad</string>
     <string name="schema_telemetry_power_update_interval">Uppdateringsintervall för strömmätare</string>
+    <string name="schema_display_bearings_view_radar">Radarvy</string>
+    <string name="schema_display_bearings_view_radar_description">Visar närliggande noder på en radarminikarta i stället för listan med riktningar och avstånd.</string>
+    <string name="schema_display_radar_favorites_only">Radar endast favoriter</string>
+    <string name="schema_display_radar_favorites_only_description">Begränsar radarminikartan till favoritnoder.</string>
+    <string name="schema_power_ocv">Batterispänningskurva</string>
+    <string name="schema_power_ocv_description">Cellspänningar vid 100 %, 90 % och så vidare ner till 0 %, används för att uppskatta laddningsnivån. Lämna tomt för att använda kortets inbyggda kurva.</string>
+    <string name="schema_serial_serial_mode_log_description">Aldrig implementerat i firmware. Data som tas emot på seriellporten skickas fortfarande till mesh-nätet, men meddelanden från andra noder skrivs inte till den.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Aldrig implementerat i firmware. Data som tas emot på seriellporten skickas fortfarande till mesh-nätet, men meddelanden från andra noder skrivs inte till den.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Aldrig implementerat i firmware. Data som tas emot på seriellporten skickas fortfarande till mesh-nätet, men meddelanden från andra noder skrivs inte till den.</string>
 </resources>

@@ -141,4 +141,13 @@
     <string name="schema_telemetry_environment_measurement_enabled">환경 메트릭 모듈 사용</string>
     <string name="schema_telemetry_power_measurement_enabled">전력 메트릭 모듈 사용</string>
     <string name="schema_telemetry_power_screen_enabled">전력 메트릭 화면 사용</string>
+    <string name="schema_display_bearings_view_radar">레이더 보기</string>
+    <string name="schema_display_bearings_view_radar_description">방위 및 거리 목록 대신 근처 노드를 레이더 미니맵에 표시합니다.</string>
+    <string name="schema_display_radar_favorites_only">레이더 즐겨찾기만</string>
+    <string name="schema_display_radar_favorites_only_description">레이더 미니맵을 즐겨찾기 노드로만 제한합니다.</string>
+    <string name="schema_power_ocv">배터리 전압 곡선</string>
+    <string name="schema_power_ocv_description">100%, 90% 등 0%까지의 셀별 전압으로, 충전 수준을 추정하는 데 사용됩니다. 비워 두면 보드에 내장된 곡선을 사용합니다.</string>
+    <string name="schema_serial_serial_mode_log_description">펌웨어에서 구현된 적이 없습니다. 시리얼 포트에서 받은 데이터는 여전히 메시로 전송되지만, 다른 노드의 메시지는 이 포트에 기록되지 않습니다.</string>
+    <string name="schema_serial_serial_mode_logtext_description">펌웨어에서 구현된 적이 없습니다. 시리얼 포트에서 받은 데이터는 여전히 메시로 전송되지만, 다른 노드의 메시지는 이 포트에 기록되지 않습니다.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">펌웨어에서 구현된 적이 없습니다. 시리얼 포트에서 받은 데이터는 여전히 메시로 전송되지만, 다른 노드의 메시지는 이 포트에 기록되지 않습니다.</string>
 </resources>

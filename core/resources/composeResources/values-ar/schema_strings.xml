@@ -27,4 +27,13 @@
     <string name="schema_network_protocolflags_no_broadcast">لا يوجد</string>
     <string name="schema_rangetest_save">حفظ</string>
     <string name="schema_serial_timeout">استغرق وقت طويل</string>
+    <string name="schema_display_bearings_view_radar">عرض الرادار</string>
+    <string name="schema_display_bearings_view_radar_description">أظهر العُقد القريبة على خريطة مصغرة للرادار بدلا من قائمة الاتجاهات والمسافة.</string>
+    <string name="schema_display_radar_favorites_only">رادار المفضلة فقط</string>
+    <string name="schema_display_radar_favorites_only_description">قصر الخريطة المصغرة للرادار على العُقد المفضلة.</string>
+    <string name="schema_power_ocv">منحنى جهد البطارية</string>
+    <string name="schema_power_ocv_description">جهود الخلية الواحدة عند 100% و90% وهكذا حتى 0%، وتُستخدم لتقدير مستوى الشحن. اتركه فارغا لاستخدام المنحنى المدمج في اللوحة.</string>
+    <string name="schema_serial_serial_mode_log_description">لم يُنفذ أبدا في البرنامج الثابت. البيانات المستلمة عبر المنفذ التسلسلي ما زالت تُرسل إلى شبكة mesh، لكن الرسائل الواردة من العُقد الأخرى لا تُكتب إليه.</string>
+    <string name="schema_serial_serial_mode_logtext_description">لم يُنفذ أبدا في البرنامج الثابت. البيانات المستلمة عبر المنفذ التسلسلي ما زالت تُرسل إلى شبكة mesh، لكن الرسائل الواردة من العُقد الأخرى لا تُكتب إليه.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">لم يُنفذ أبدا في البرنامج الثابت. البيانات المستلمة عبر المنفذ التسلسلي ما زالت تُرسل إلى شبكة mesh، لكن الرسائل الواردة من العُقد الأخرى لا تُكتب إليه.</string>
 </resources>

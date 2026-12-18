@@ -33,4 +33,13 @@
     <string name="schema_network_protocolflags_no_broadcast">Ní dhéanfaidh sé</string>
     <string name="schema_rangetest_save">Sábháil</string>
     <string name="schema_serial_timeout">Am tráth</string>
+    <string name="schema_display_bearings_view_radar">Amharc radair</string>
+    <string name="schema_display_bearings_view_radar_description">Taispeánann nóid in aice leat ar mhionmhapa radair in ionad liosta na dtreo agus an achair.</string>
+    <string name="schema_display_radar_favorites_only">Radar ach ceanáin</string>
+    <string name="schema_display_radar_favorites_only_description">Teorannaigh mionmhapa an radair do nóid ceanáin.</string>
+    <string name="schema_power_ocv">Cuar voltais na cadhnra</string>
+    <string name="schema_power_ocv_description">Voltais in aghaidh na cille ag 100%, 90% agus mar sin de go 0%, a úsáidtear chun leibhéal an luchtaithe a mheas. Fág folamh chun cuar ionsuite an bhoird a úsáid.</string>
+    <string name="schema_serial_serial_mode_log_description">Níor cuireadh i bhfeidhm riamh sa firmware. Seoltar sonraí a fhaightear ar an bport sraitheach chuig an líonra mesh fós, ach ní scríobhtar teachtaireachtaí ó nóid eile chuige.</string>
+    <string name="schema_serial_serial_mode_logtext_description">Níor cuireadh i bhfeidhm riamh sa firmware. Seoltar sonraí a fhaightear ar an bport sraitheach chuig an líonra mesh fós, ach ní scríobhtar teachtaireachtaí ó nóid eile chuige.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">Níor cuireadh i bhfeidhm riamh sa firmware. Seoltar sonraí a fhaightear ar an bport sraitheach chuig an líonra mesh fós, ach ní scríobhtar teachtaireachtaí ó nóid eile chuige.</string>
 </resources>

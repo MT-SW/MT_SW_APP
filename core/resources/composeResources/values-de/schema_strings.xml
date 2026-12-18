@@ -309,4 +309,13 @@
     <string name="schema_telemetry_power_screen_enabled">Energiedatenanzeige aktiviert</string>
     <string name="schema_telemetry_power_update_interval">Aktualisierungsintervall für Energiedaten</string>
     <string name="schema_trafficmanagement_unknown_packet_threshold">Unbekannter Paketgrenzwert</string>
+    <string name="schema_display_bearings_view_radar">Radaransicht</string>
+    <string name="schema_display_bearings_view_radar_description">Zeigt nahegelegene Knoten auf einer Radar-Minikarte statt der Peilungs- und Entfernungsliste an.</string>
+    <string name="schema_display_radar_favorites_only">Radar nur Favoriten</string>
+    <string name="schema_display_radar_favorites_only_description">Beschränkt die Radar-Minikarte auf Favoriten-Knoten.</string>
+    <string name="schema_power_ocv">Batteriespannungskurve</string>
+    <string name="schema_power_ocv_description">Zellspannungen bei 100 %, 90 % und so weiter bis 0 %, die zur Schätzung des Ladestands dienen. Leer lassen, um die eingebaute Kurve des Boards zu verwenden.</string>
+    <string name="schema_serial_serial_mode_log_description">In der Firmware nie implementiert. Über den seriellen Port empfangene Daten werden weiterhin ins Mesh gesendet, Nachrichten anderer Knoten werden aber nicht hineingeschrieben.</string>
+    <string name="schema_serial_serial_mode_logtext_description">In der Firmware nie implementiert. Über den seriellen Port empfangene Daten werden weiterhin ins Mesh gesendet, Nachrichten anderer Knoten werden aber nicht hineingeschrieben.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">In der Firmware nie implementiert. Über den seriellen Port empfangene Daten werden weiterhin ins Mesh gesendet, Nachrichten anderer Knoten werden aber nicht hineingeschrieben.</string>
 </resources>

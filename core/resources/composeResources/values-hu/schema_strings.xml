@@ -220,4 +220,13 @@
     <string name="schema_telemetry_power_measurement_enabled">Energia-metrika modul engedélyezve</string>
     <string name="schema_telemetry_power_screen_enabled">Energia-metrikák megjelenítése képernyőn engedélyezve</string>
     <string name="schema_telemetry_power_update_interval">Tápellátási metrikák frissítési időköze</string>
+    <string name="schema_display_bearings_view_radar">Radar nézet</string>
+    <string name="schema_display_bearings_view_radar_description">A közeli csomópontokat radar minitérképen jeleníti meg az irány- és távolséglista helyett.</string>
+    <string name="schema_display_radar_favorites_only">Radar csak kedvencek</string>
+    <string name="schema_display_radar_favorites_only_description">A radar minitérképet a kedvenc csomópontokra korlátozza.</string>
+    <string name="schema_power_ocv">Akkumulátor feszültséggörbe</string>
+    <string name="schema_power_ocv_description">Cellánkénti feszültségek 100%-nál, 90%-nál és így tovább 0%-ig, a töltöttségi szint becsléséhez. Hagyja üresen a kártya beépített görbéjének használatához.</string>
+    <string name="schema_serial_serial_mode_log_description">A firmware-ben soha nem valósították meg. A soros porton kapott adatokat továbbra is elküldi a mesh-hálózatnak, de más csomópontok üzenetei nem íródnak bele.</string>
+    <string name="schema_serial_serial_mode_logtext_description">A firmware-ben soha nem valósították meg. A soros porton kapott adatokat továbbra is elküldi a mesh-hálózatnak, de más csomópontok üzenetei nem íródnak bele.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">A firmware-ben soha nem valósították meg. A soros porton kapott adatokat továbbra is elküldi a mesh-hálózatnak, de más csomópontok üzenetei nem íródnak bele.</string>
 </resources>

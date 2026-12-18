@@ -22,4 +22,13 @@
     <string name="schema_lora_region">אזור</string>
     <string name="schema_meshbeacon_broadcast_message">הודעה</string>
     <string name="schema_rangetest_save">שמור</string>
+    <string name="schema_display_bearings_view_radar">תצוגת מכ״ם</string>
+    <string name="schema_display_bearings_view_radar_description">מציגה צמתים קרובים במפת מכ״ם מוקטנת במקום רשימת הכיוונים והמרחקים.</string>
+    <string name="schema_display_radar_favorites_only">מכ״ם – מועדפים בלבד</string>
+    <string name="schema_display_radar_favorites_only_description">מגביל את מפת המכ״ם המוקטנת לצמתים מועדפים.</string>
+    <string name="schema_power_ocv">עקומת מתח הסוללה</string>
+    <string name="schema_power_ocv_description">מתחים לכל תא ב־100%, ב־90% וכן הלאה עד 0%, המשמשים להערכת רמת הטעינה. השאר ריק כדי להשתמש בעקומה המובנית של הלוח.</string>
+    <string name="schema_serial_serial_mode_log_description">מעולם לא מומש בקושחה. נתונים שמתקבלים בפורט הטורי עדיין נשלחים לרשת ה-mesh, אך הודעות מצמתים אחרים אינן נכתבות אליו.</string>
+    <string name="schema_serial_serial_mode_logtext_description">מעולם לא מומש בקושחה. נתונים שמתקבלים בפורט הטורי עדיין נשלחים לרשת ה-mesh, אך הודעות מצמתים אחרים אינן נכתבות אליו.</string>
+    <string name="schema_serial_serial_mode_ve_direct_description">מעולם לא מומש בקושחה. נתונים שמתקבלים בפורט הטורי עדיין נשלחים לרשת ה-mesh, אך הודעות מצמתים אחרים אינן נכתבות אליו.</string>
 </resources>
