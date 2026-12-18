@@ -1,5 +1,6 @@
 # 6 | Verzió v6 (2.8.6)
 ## new | Új funkciók
+- **Zökkenőmentes átmenetek a képernyők között (minden verzió).** Beállítások → Megjelenés: öt stílus (csúsztatás oldalról, mélység, felemelkedés alulról, lágy és a régi áttűnés), valamint méretcsúszka kikapcsoltól ×2,5-ig kis lépésekben. A térkép csak áttűnik, hogy a mozgatás gördülékeny maradjon. Alapértelmezés a csúsztatás ×1-es méretben. Eszközön nem ellenőrizve.
 - Adatgyakoriság az „Adatok, naplók és diagnosztika” részben: a diagramok adatai és a saját eszköz adatainak mentése 1, 5, 15, 30 vagy 60 percenként. Csak arra az eszközre, amelyhez csatlakozva vagy.
 - **Háttérfrissítés (iPhone és iPad).** MT_SW funkciók → Háttérben futás: a rendszer időnként néhány pillanatra felébreszti az alkalmazást, helyhozzáférés nélkül. Alapértelmezetten be van kapcsolva; az időpontot a rendszer választja.
 - **További ESP32-beállítások USB-n.** A fogaskerék alatt megjelent: tömörítés feltöltéskor (alapértelmezetten bekapcsolva), 921600-ig terjedő sebesség, kész címek további fájlokhoz, és memóriatörlés megerősítéssel. A memória méretét a chipről olvassa ki. Eszközön nem ellenőrizve.

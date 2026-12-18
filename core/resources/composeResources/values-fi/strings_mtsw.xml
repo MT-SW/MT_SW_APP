@@ -4405,4 +4405,14 @@
     <string name="xr_terrain_on_desk">Näytä pöydälläsi</string>
     <string name="xr_terrain_unavailable">Maastoa ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="xr_terrain_zoom">Zoomaus</string>
+    <string name="page_motion_style">Näkymien siirtymät</string>
+    <string name="page_motion_style_summary">Miten yksi näkymä väistyy toisen tieltä. Kartta vain häivytetään aina, jotta sen siirtely pysyy sujuvana.</string>
+    <string name="page_motion_style_slide">Liuku sivulta</string>
+    <string name="page_motion_style_depth">Syvyys (zoomaus)</string>
+    <string name="page_motion_style_rise">Nousu alhaalta</string>
+    <string name="page_motion_style_soft">Pehmeä (häivytys ja kasvatus)</string>
+    <string name="page_motion_style_fade">Häivytys (kuten alkuperäisessä sovelluksessa)</string>
+    <string name="page_motion_scale">Siirtymäanimaatioiden mittakaava</string>
+    <string name="page_motion_scale_summary">Vasemmassa päässä pois käytöstä; mitä oikeammalle, sitä pidempään animaatiot kestävät ja sitä pidemmälle ne liikkuvat. Normaali on ×1.</string>
+    <string name="page_motion_scale_off">Pois käytöstä</string>
 </resources>

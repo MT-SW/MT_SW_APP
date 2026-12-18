@@ -5950,4 +5950,14 @@
     <string name="mute_on_radio">Dempen op apparaat</string>
     <string name="mute_on_radio_summary">Dempt de zoemer, led en schermmeldingen van dit kanaal op het apparaat, en de meldingen op elke verbonden telefoon</string>
     <string name="muted_on_radio">Gedempt op apparaat</string>
+    <string name="page_motion_style">Schermovergangen</string>
+    <string name="page_motion_style_summary">Hoe het ene scherm plaatsmaakt voor het andere. De kaart vervaagt altijd alleen, zodat het verschuiven soepel blijft.</string>
+    <string name="page_motion_style_slide">Schuiven vanaf de zijkant</string>
+    <string name="page_motion_style_depth">Diepte (zoomen)</string>
+    <string name="page_motion_style_rise">Omhoog vanaf onderen</string>
+    <string name="page_motion_style_soft">Zacht (vervagen en groeien)</string>
+    <string name="page_motion_style_fade">Vervagen (zoals in de originele app)</string>
+    <string name="page_motion_scale">Schaal van overgangsanimaties</string>
+    <string name="page_motion_scale_summary">Uit aan het linkeruiteinde; hoe verder naar rechts, hoe langer de animaties duren en hoe verder ze bewegen. Normaal is ×1.</string>
+    <string name="page_motion_scale_off">Uit</string>
 </resources>

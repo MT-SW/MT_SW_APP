@@ -5810,4 +5810,14 @@
     <string name="mute_on_radio">Cihazda sessize al</string>
     <string name="mute_on_radio_summary">Bu kanalın cihazdaki sesli uyarısını, LED’ini ve ekran uyarılarını, ayrıca bağlı tüm telefonlardaki bildirimlerini kapatır</string>
     <string name="muted_on_radio">Cihazda sessize alındı</string>
+    <string name="page_motion_style">Ekran geçişleri</string>
+    <string name="page_motion_style_summary">Bir ekranın diğerine nasıl yol verdiği. Harita her zaman yalnızca solar, böylece kaydırma akıcı kalır.</string>
+    <string name="page_motion_style_slide">Yandan kayarak girme</string>
+    <string name="page_motion_style_depth">Derinlik (yakınlaştırma)</string>
+    <string name="page_motion_style_rise">Alttan yükselme</string>
+    <string name="page_motion_style_soft">Yumuşak (solma ve büyüme)</string>
+    <string name="page_motion_style_fade">Solma (orijinal uygulamadaki gibi)</string>
+    <string name="page_motion_scale">Geçiş animasyonlarının ölçeği</string>
+    <string name="page_motion_scale_summary">Sol uçta kapalı; sağa gittikçe animasyonlar daha uzun sürer ve daha uzağa hareket eder. Normal değer ×1.</string>
+    <string name="page_motion_scale_off">Kapalı</string>
 </resources>

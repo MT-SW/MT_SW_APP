@@ -1,5 +1,6 @@
 # 6 | Verze v6 (2.8.6)
 ## new | Nové funkce
+- **Plynulé přechody mezi obrazovkami (všechny verze).** Nastavení → Vzhled: pět stylů (zasunutí z boku, hloubka, vysunutí zdola, jemné a dřívější prolínání) a posuvník měřítka od vypnuto do ×2,5 v malých krocích. Mapa pouze prolíná, aby posouvání zůstalo plynulé. Výchozí je zasunutí v měřítku ×1. Neověřeno na zařízení.
 - Četnost dat ve „Data, logy a diagnostika“: odečty v grafech a ukládání dat vlastního zařízení po 1, 5, 15, 30 nebo 60 minutách. Jen pro připojené zařízení.
 - **Aktualizace na pozadí (iPhone a iPad).** Funkce MT_SW: systém aplikaci občas na chvíli probudí, bez oprávnění k poloze. Ve výchozím stavu zapnuto; čas určuje systém.
 - **Další možnosti ESP32 přes USB.** Pod ozubeným kolečkem u ESP32 přibyly: komprese při zápisu (ve výchozím stavu zapnutá), rychlost až 921600, připravené adresy pro další soubory a mazání paměti s potvrzením. Velikost paměti se čte přímo z čipu. Na zařízení neověřeno.

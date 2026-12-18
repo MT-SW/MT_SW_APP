@@ -1,5 +1,6 @@
 # 6 | Versão v6 (2.8.6)
 ## new | Novos recursos
+- **Transições suaves entre telas (todas as versões).** Configurações → Aparência: cinco estilos (deslizar pela lateral, profundidade, subir de baixo, suave e o antigo esmaecimento) e um controle de escala de desligado a ×2,5 em pequenos passos. O mapa apenas esmaece, para que a rolagem continue fluida. Padrão: deslizar em ×1. Não testado em um dispositivo.
 - Intervalo dos dados em “Dados, logs e diagnóstico”: leituras nos gráficos e gravação dos dados do próprio dispositivo a cada 1, 5, 15, 30 ou 60 minutos. Só para o dispositivo conectado.
 - **Atualização em segundo plano (iPhone e iPad).** Recursos MT_SW: o sistema acorda o app de vez em quando por pouco tempo, sem permissão de localização. Ativada por padrão; o sistema escolhe quando.
 - **Mais opções ESP32 via USB.** Sob a engrenagem do ESP32 foram adicionados: compressão no envio (ativada por padrão), velocidade até 921600, endereços prontos para arquivos extras e limpeza da memória com confirmação. O tamanho da memória é lido do chip. Não testado no dispositivo.

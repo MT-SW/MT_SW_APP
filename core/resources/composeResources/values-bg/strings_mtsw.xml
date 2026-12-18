@@ -4785,4 +4785,14 @@
     <string name="xr_terrain_loading">Изграждане на терена…</string>
     <string name="xr_terrain_on_desk">Виж на бюрото</string>
     <string name="xr_terrain_zoom">Приближаване</string>
+    <string name="page_motion_style">Преходи между екраните</string>
+    <string name="page_motion_style_summary">Как един екран отстъпва място на друг. Картата винаги само преминава плавно, за да е плавно местенето ѝ.</string>
+    <string name="page_motion_style_slide">Плъзгане отстрани</string>
+    <string name="page_motion_style_depth">Дълбочина (увеличение)</string>
+    <string name="page_motion_style_rise">Издигане отдолу</string>
+    <string name="page_motion_style_soft">Меко (преминаване и уголемяване)</string>
+    <string name="page_motion_style_fade">Преминаване (както в оригиналното приложение)</string>
+    <string name="page_motion_scale">Мащаб на анимациите при преходи</string>
+    <string name="page_motion_scale_summary">Отляво е изключено; колкото по-вдясно, толкова по-дълги са анимациите и толкова по-далеч се движат. Нормалното е ×1.</string>
+    <string name="page_motion_scale_off">Изключено</string>
 </resources>

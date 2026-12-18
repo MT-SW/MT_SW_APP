@@ -1,5 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
+- **Płynne przejścia między ekranami (wszystkie wersje).** Ustawienia → Wygląd: pięć stylów (wsuwanie z boku, głębia, wynurzanie od dołu, delikatne i dawne przenikanie) oraz suwak skali od wyłączonych do ×2,5 w małych krokach. Mapa tylko przenika, żeby jej przesuwanie było płynne. Domyślnie wsuwanie w skali ×1. Niesprawdzone na urządzeniu.
 - Częstość danych w „Dane, logi i diagnostyka”: odczyty na wykresach i zapis danych własnego urządzenia co 1, 5, 15, 30 lub 60 minut. Tylko dla urządzenia, z którym jesteś połączony.
 - **Odświeżanie w tle (iPhone i iPad).** Funkcje MT_SW → Praca w tle: system co jakiś czas budzi aplikację na chwilę, bez zgody na lokalizację. Domyślnie włączone; porę wybiera system.
 - **Więcej opcji ESP32 przez USB.** Pod zębatką ESP32 doszły: kompresja przy wgrywaniu (domyślnie włączona), prędkość do 921600, gotowe adresy dla dodatkowych plików i czyszczenie pamięci z potwierdzeniem. Rozmiar pamięci jest odczytywany z układu. Niesprawdzone na urządzeniu.

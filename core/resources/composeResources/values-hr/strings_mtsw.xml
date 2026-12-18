@@ -6230,4 +6230,14 @@
     <string name="xr_terrain_zoom">Povećanje</string>
     <string name="zoom_in">Povećaj</string>
     <string name="zoom_out">Smanji</string>
+    <string name="page_motion_style">Prijelazi između zaslona</string>
+    <string name="page_motion_style_summary">Kako jedan zaslon ustupa mjesto drugome. Karta se uvijek samo postupno pojavljuje i nestaje, pa pomicanje ostaje glatko.</string>
+    <string name="page_motion_style_slide">Klizanje sa strane</string>
+    <string name="page_motion_style_depth">Dubina (zumiranje)</string>
+    <string name="page_motion_style_rise">Podizanje odozdo</string>
+    <string name="page_motion_style_soft">Nježno (nestajanje i povećavanje)</string>
+    <string name="page_motion_style_fade">Postupno nestajanje (kao u izvornoj aplikaciji)</string>
+    <string name="page_motion_scale">Mjerilo animacija prijelaza</string>
+    <string name="page_motion_scale_summary">Isključeno na lijevom kraju; što je udesno, to animacije traju dulje i dalje se pomiču. Normalno je ×1.</string>
+    <string name="page_motion_scale_off">Isključeno</string>
 </resources>

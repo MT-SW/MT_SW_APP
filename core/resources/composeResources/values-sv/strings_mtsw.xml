@@ -5049,4 +5049,14 @@
     <string name="mute_on_radio">Tysta på enheten</string>
     <string name="mute_on_radio_summary">Tystar summer, lysdiod och skärmaviseringar för den här kanalen på enheten, och aviseringarna på alla anslutna telefoner</string>
     <string name="muted_on_radio">Tystad på enheten</string>
+    <string name="page_motion_style">Skärmövergångar</string>
+    <string name="page_motion_style_summary">Hur en skärm lämnar plats för en annan. Kartan tonas alltid bara in och ut, så att förflyttningen förblir mjuk.</string>
+    <string name="page_motion_style_slide">Glid in från sidan</string>
+    <string name="page_motion_style_depth">Djup (zoom)</string>
+    <string name="page_motion_style_rise">Stiga upp underifrån</string>
+    <string name="page_motion_style_soft">Mjuk (tona in och växa)</string>
+    <string name="page_motion_style_fade">Tona in (som i originalappen)</string>
+    <string name="page_motion_scale">Skala för övergångsanimationer</string>
+    <string name="page_motion_scale_summary">Av vid vänstra änden; ju längre åt höger, desto längre varar animationerna och desto längre rör de sig. Normalt är ×1.</string>
+    <string name="page_motion_scale_off">Av</string>
 </resources>

@@ -5284,4 +5284,14 @@
     <string name="mute_on_radio">Dezactivați sunetul pe dispozitiv</string>
     <string name="mute_on_radio_summary">Oprește soneria, LED-ul și alertele de pe ecran ale acestui canal pe dispozitiv, precum și notificările pe fiecare telefon conectat</string>
     <string name="muted_on_radio">Sunet dezactivat pe dispozitiv</string>
+    <string name="page_motion_style">Tranziții între ecrane</string>
+    <string name="page_motion_style_summary">Cum cedează un ecran locul altuia. Harta se estompează mereu doar, ca să rămână fluidă deplasarea.</string>
+    <string name="page_motion_style_slide">Glisare dinspre lateral</string>
+    <string name="page_motion_style_depth">Adâncime (zoom)</string>
+    <string name="page_motion_style_rise">Ridicare de jos</string>
+    <string name="page_motion_style_soft">Blând (estompare și mărire)</string>
+    <string name="page_motion_style_fade">Estompare (ca în aplicația originală)</string>
+    <string name="page_motion_scale">Scara animațiilor de tranziție</string>
+    <string name="page_motion_scale_summary">Dezactivat la capătul din stânga; cu cât mai spre dreapta, cu atât animațiile durează mai mult și se mișcă mai departe. Normalul este ×1.</string>
+    <string name="page_motion_scale_off">Dezactivat</string>
 </resources>

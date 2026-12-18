@@ -3646,4 +3646,14 @@
     <string name="mute_on_radio">Отключить звук на устройстве</string>
     <string name="mute_on_radio_summary">Отключает зуммер, светодиод и экранные оповещения этого канала на устройстве, а также уведомления на всех подключённых телефонах</string>
     <string name="muted_on_radio">Звук отключён на устройстве</string>
+    <string name="page_motion_style">Переходы между экранами</string>
+    <string name="page_motion_style_summary">Как один экран уступает место другому. Карта всегда только плавно появляется и исчезает, чтобы её перемещение оставалось плавным.</string>
+    <string name="page_motion_style_slide">Выезд сбоку</string>
+    <string name="page_motion_style_depth">Глубина (масштабирование)</string>
+    <string name="page_motion_style_rise">Подъём снизу</string>
+    <string name="page_motion_style_soft">Мягкий (появление и увеличение)</string>
+    <string name="page_motion_style_fade">Появление (как в исходном приложении)</string>
+    <string name="page_motion_scale">Масштаб анимаций переходов</string>
+    <string name="page_motion_scale_summary">Слева выключено; чем правее, тем дольше длятся анимации и тем дальше они смещаются. Обычное значение — ×1.</string>
+    <string name="page_motion_scale_off">Выключено</string>
 </resources>

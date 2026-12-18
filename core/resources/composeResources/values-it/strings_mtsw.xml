@@ -4651,4 +4651,14 @@
     <string name="mute_on_radio">Silenzia sul dispositivo</string>
     <string name="mute_on_radio_summary">Silenzia cicalino, LED e avvisi sullo schermo di questo canale sul dispositivo, e le notifiche su ogni telefono collegato</string>
     <string name="muted_on_radio">Silenziato sul dispositivo</string>
+    <string name="page_motion_style">Transizioni tra schermate</string>
+    <string name="page_motion_style_summary">Come una schermata cede il posto a un’altra. La mappa si dissolve sempre soltanto, così lo scorrimento resta fluido.</string>
+    <string name="page_motion_style_slide">Scorrimento da lato</string>
+    <string name="page_motion_style_depth">Profondità (zoom)</string>
+    <string name="page_motion_style_rise">Salita dal basso</string>
+    <string name="page_motion_style_soft">Morbido (dissolvenza e ingrandimento)</string>
+    <string name="page_motion_style_fade">Dissolvenza (come nell’app originale)</string>
+    <string name="page_motion_scale">Scala delle animazioni di transizione</string>
+    <string name="page_motion_scale_summary">Disattivato all’estremità sinistra; più si va a destra, più le animazioni durano e più si spostano. Il normale è ×1.</string>
+    <string name="page_motion_scale_off">Disattivato</string>
 </resources>

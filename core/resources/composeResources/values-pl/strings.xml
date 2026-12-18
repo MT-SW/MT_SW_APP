@@ -4125,6 +4125,16 @@
     <string name="nav_select_line">Kreska pod napisem</string>
     <string name="nav_select_both">Tło i kreska</string>
     <string name="press_spring">Karty i dymki uginają się pod palcem (sprężyna)</string>
+    <string name="page_motion_style">Przejścia między ekranami</string>
+    <string name="page_motion_style_summary">Jak jeden ekran ustępuje miejsca drugiemu. Mapa zawsze tylko przenika, żeby jej przesuwanie było płynne.</string>
+    <string name="page_motion_style_slide">Wsuwanie z boku</string>
+    <string name="page_motion_style_depth">Głębia (powiększenie)</string>
+    <string name="page_motion_style_rise">Wynurzanie od dołu</string>
+    <string name="page_motion_style_soft">Delikatne (przenikanie i powiększenie)</string>
+    <string name="page_motion_style_fade">Przenikanie (jak w oryginalnej aplikacji)</string>
+    <string name="page_motion_scale">Skala animacji przejść</string>
+    <string name="page_motion_scale_summary">Na lewym końcu wyłączone; im dalej w prawo, tym animacje trwają dłużej i sięgają dalej. Normalna to ×1.</string>
+    <string name="page_motion_scale_off">Wyłączone</string>
     <string name="chart_style">Styl wykresów</string>
     <string name="chart_style_glass">Szkło 3D (gradient i połysk)</string>
     <string name="chart_style_gradient">Gradient</string>

@@ -1,5 +1,6 @@
 # 6 | Versione v6 (2.8.6)
 ## new | Nuove funzioni
+- **Transizioni fluide tra le schermate (tutte le versioni).** Impostazioni → Aspetto: cinque stili (scorrimento laterale, profondità, salita dal basso, morbido e la vecchia dissolvenza) e un cursore di scala da disattivato a ×2,5 con piccoli passi. La mappa si limita a dissolversi, così lo spostamento resta fluido. Scorrimento a ×1 di default. Non verificato su un dispositivo.
 - Frequenza dei dati in «Dati, log e diagnostica»: letture nei grafici e salvataggio dei dati del proprio dispositivo ogni 1, 5, 15, 30 o 60 minuti. Solo per il dispositivo connesso.
 - **Aggiornamento in background (iPhone e iPad).** Funzioni MT_SW: il sistema risveglia l'app ogni tanto per poco tempo, senza permesso di posizione. Attivo per impostazione predefinita; il momento lo sceglie il sistema.
 - **Più opzioni ESP32 tramite USB.** Sotto l'ingranaggio ESP32 sono arrivate: compressione durante il caricamento (attiva per impostazione predefinita), velocità fino a 921600, indirizzi predefiniti per file aggiuntivi e cancellazione della memoria con conferma. La dimensione della memoria viene letta dal chip. Non verificato sul dispositivo.

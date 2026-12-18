@@ -3772,6 +3772,17 @@
     <string name="packet_authenticity_strict_summary">Only show and process cryptographically authenticated mesh packets. Older nodes and oversized packets may disappear.</string>
     <string name="packet_authenticity_strict_title">Enable Strict authentication?</string>
     <string name="packet_authenticity_unsupported">This connected device does not support packet signature verification.</string>
+    <!-- PAGE -->
+    <string name="page_motion_scale">Transition animation scale</string>
+    <string name="page_motion_scale_off">Off</string>
+    <string name="page_motion_scale_summary">Off at the left end; the further to the right, the longer the animations last and the further they move. Normal is ×1.</string>
+    <string name="page_motion_style">Screen transitions</string>
+    <string name="page_motion_style_depth">Depth (zoom)</string>
+    <string name="page_motion_style_fade">Fade (as in the original app)</string>
+    <string name="page_motion_style_rise">Rise from below</string>
+    <string name="page_motion_style_slide">Slide in from the side</string>
+    <string name="page_motion_style_soft">Soft (fade and grow)</string>
+    <string name="page_motion_style_summary">How one screen gives way to another. The map always only fades, so panning stays smooth.</string>
     <string name="password">Password</string>
     <!-- PAX -->
     <string name="pax">PAX</string>

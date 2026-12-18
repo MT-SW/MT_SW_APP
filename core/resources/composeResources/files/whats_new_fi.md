@@ -1,5 +1,6 @@
 # 6 | Versio v6 (2.8.6)
 ## new | Uudet toiminnot
+- **Sujuvat siirtymät näyttöjen välillä (kaikki versiot).** Asetukset → Ulkoasu: viisi tyyliä (liuku sivulta, syvyys, nousu alhaalta, pehmeä ja vanha häivytys) sekä mittakaavan liukusäädin pois päältä ×2,5:een pienin askelin. Kartta vain häivyttyy, jotta siirtely pysyy sujuvana. Oletuksena liuku mittakaavassa ×1. Ei testattu laitteella.
 - Datan tiheys kohdassa ”Data, lokit ja diagnostiikka”: kaavioiden lukemat ja oman laitteesi datan tallennus 1, 5, 15, 30 tai 60 minuutin välein. Vain siihen laitteeseen, johon olet yhteydessä.
 - **Taustapäivitys (iPhone ja iPad).** MT_SW-toiminnot → Taustatyö: järjestelmä herättää sovelluksen hetkeksi silloin tällöin, ilman lupaa sijaintiin. Oletuksena päällä; ajankohdan valitsee järjestelmä.
 - **Lisää ESP32-vaihtoehtoja USB:n kautta.** ESP32:n hammasrattaan takana ovat nyt: pakkaus latauksessa (oletuksena päällä), nopeus jopa 921600, valmiit osoitteet lisätiedostoille ja muistin tyhjennys vahvistuksella. Muistin koko luetaan piiriltä. Ei testattu laitteella.

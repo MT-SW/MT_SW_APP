@@ -1,5 +1,6 @@
 # 6 | Versie v6 (2.8.6)
 ## new | Nieuwe functies
+- **Vloeiende overgangen tussen schermen (alle versies).** Instellingen → Uiterlijk: vijf stijlen (van opzij schuiven, diepte, omhoog van onderen, zacht en de oude overvloeiing) en een schuifregelaar voor de schaal van uit tot ×2,5 in kleine stappen. De kaart vervaagt alleen, zodat verschuiven vloeiend blijft. Standaard schuiven bij ×1. Niet getest op een apparaat.
 - Gegevensinterval in ‘Gegevens, logboeken en diagnostiek’: metingen in grafieken en opslaan van eigen gegevens elke 1, 5, 15, 30 of 60 minuten. Alleen voor het verbonden apparaat.
 - **Verversen op de achtergrond (iPhone en iPad).** MT_SW-functies: het systeem wekt de app af en toe even, zonder locatietoestemming. Standaard aan; het systeem kiest het moment.
 - **Meer ESP32-USB-opties.** Achter het tandwiel bij de ESP32: gecomprimeerd uploaden (standaard aan), snelheid tot 921600, vaste adressen voor extra bestanden en het wissen van het geheugen met bevestiging. De flashgrootte wordt van de chip gelezen. Nog niet op een apparaat getest.

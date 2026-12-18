@@ -30,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.ElementLook
@@ -131,6 +132,16 @@ import org.meshtastic.core.resources.nav_bar_show_small
 import org.meshtastic.core.resources.nav_select_both
 import org.meshtastic.core.resources.nav_select_bubble
 import org.meshtastic.core.resources.nav_select_line
+import org.meshtastic.core.resources.page_motion_scale
+import org.meshtastic.core.resources.page_motion_scale_off
+import org.meshtastic.core.resources.page_motion_scale_summary
+import org.meshtastic.core.resources.page_motion_style
+import org.meshtastic.core.resources.page_motion_style_depth
+import org.meshtastic.core.resources.page_motion_style_fade
+import org.meshtastic.core.resources.page_motion_style_rise
+import org.meshtastic.core.resources.page_motion_style_slide
+import org.meshtastic.core.resources.page_motion_style_soft
+import org.meshtastic.core.resources.page_motion_style_summary
 import org.meshtastic.core.resources.press_spring
 import org.meshtastic.core.resources.radio_alert
 import org.meshtastic.core.resources.radio_alert_color
@@ -556,6 +567,44 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
         leadingIcon = MeshtasticIcons.DisplaySettings,
         checked = options.flag(UiOptions.PRESS_SPRING),
         onClick = { onChange(UiOptions.PRESS_SPRING, if (options.flag(UiOptions.PRESS_SPRING)) 0 else 1) },
+    )
+    DropDownPreference(
+        title = stringResource(Res.string.page_motion_style),
+        enabled = true,
+        items =
+        listOf(
+            UiOptions.PAGE_MOTION_SLIDE to stringResource(Res.string.page_motion_style_slide),
+            UiOptions.PAGE_MOTION_DEPTH to stringResource(Res.string.page_motion_style_depth),
+            UiOptions.PAGE_MOTION_RISE to stringResource(Res.string.page_motion_style_rise),
+            UiOptions.PAGE_MOTION_SOFT to stringResource(Res.string.page_motion_style_soft),
+            UiOptions.PAGE_MOTION_FADE to stringResource(Res.string.page_motion_style_fade),
+        ),
+        selectedItem = options[UiOptions.PAGE_MOTION_STYLE],
+        onItemSelected = {
+            Logger.i { "Look: screen transitions style=$it" }
+            onChange(UiOptions.PAGE_MOTION_STYLE, it)
+        },
+        summary = stringResource(Res.string.page_motion_style_summary),
+    )
+    SliderPreference(
+        title = stringResource(Res.string.page_motion_scale),
+        enabled = true,
+        items =
+        UiOptions.PAGE_MOTION_SCALES.indices.map { index ->
+            val scale = UiOptions.PAGE_MOTION_SCALES[index]
+            index to
+                if (scale == 0f) {
+                    stringResource(Res.string.page_motion_scale_off)
+                } else {
+                    "×${scale.toString().trimEnd('0').trimEnd('.')}"
+                }
+        },
+        selectedValue = options[UiOptions.PAGE_MOTION_SCALE],
+        onValueChange = {
+            Logger.i { "Look: screen transitions scale index=$it" }
+            onChange(UiOptions.PAGE_MOTION_SCALE, it)
+        },
+        summary = stringResource(Res.string.page_motion_scale_summary),
     )
 }
 

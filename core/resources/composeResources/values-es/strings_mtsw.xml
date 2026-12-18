@@ -5494,4 +5494,14 @@
     <string name="mute_on_radio">Silenciar en el dispositivo</string>
     <string name="mute_on_radio_summary">Silencia el zumbador, el LED y los avisos en pantalla de este canal en el dispositivo, y sus notificaciones en todos los teléfonos conectados</string>
     <string name="muted_on_radio">Silenciado en el dispositivo</string>
+    <string name="page_motion_style">Transiciones de pantalla</string>
+    <string name="page_motion_style_summary">Cómo una pantalla cede paso a otra. El mapa siempre solo se desvanece, para que desplazarlo siga siendo fluido.</string>
+    <string name="page_motion_style_slide">Deslizar desde un lateral</string>
+    <string name="page_motion_style_depth">Profundidad (zoom)</string>
+    <string name="page_motion_style_rise">Subir desde abajo</string>
+    <string name="page_motion_style_soft">Suave (desvanecer y aumentar)</string>
+    <string name="page_motion_style_fade">Desvanecer (como en la aplicación original)</string>
+    <string name="page_motion_scale">Escala de las animaciones de transición</string>
+    <string name="page_motion_scale_summary">Desactivado en el extremo izquierdo; cuanto más a la derecha, más duran las animaciones y más lejos se mueven. Lo normal es ×1.</string>
+    <string name="page_motion_scale_off">Desactivado</string>
 </resources>

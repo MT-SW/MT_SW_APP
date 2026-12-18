@@ -1,5 +1,6 @@
 # 6 | Versión v6 (2.8.6)
 ## new | Nuevas funciones
+- **Transiciones suaves entre pantallas (todas las versiones).** Ajustes → Apariencia: cinco estilos (deslizar desde el lateral, profundidad, subir desde abajo, suave y el fundido clásico) y un control deslizante de escala de desactivado a ×2,5 en pasos pequeños. El mapa solo se desvanece, para que el desplazamiento siga siendo fluido. Por defecto, deslizar a ×1. Sin probar en un dispositivo.
 - Frecuencia de datos en «Datos, registros y diagnóstico»: lecturas en gráficos y guardado de datos propios cada 1, 5, 15, 30 o 60 minutos. Solo para el dispositivo conectado.
 - **Actualización en segundo plano (iPhone y iPad).** Funciones MT_SW: el sistema despierta la app de vez en cuando, sin permiso de ubicación. Activada de forma predeterminada; el sistema elige cuándo.
 - **Más opciones de ESP32 por USB.** Bajo el icono del engranaje de ESP32 se añadieron: compresión al cargar (activada por defecto), velocidad de hasta 921600, direcciones preparadas para archivos adicionales y borrado de memoria con confirmación. El tamaño de memoria se lee del chip. Sin probar en el dispositivo.

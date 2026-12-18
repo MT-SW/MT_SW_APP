@@ -5171,4 +5171,14 @@
     <string name="mute_on_radio">Вимкнути звук на пристрої</string>
     <string name="mute_on_radio_summary">Вимикає зумер, світлодіод і сповіщення на екрані для цього каналу на пристрої, а також сповіщення на всіх підключених телефонах</string>
     <string name="muted_on_radio">Звук вимкнено на пристрої</string>
+    <string name="page_motion_style">Переходи між екранами</string>
+    <string name="page_motion_style_summary">Як один екран поступається місцем іншому. Карта завжди лише плавно з’являється й зникає, щоб її переміщення лишалося плавним.</string>
+    <string name="page_motion_style_slide">Виїзд збоку</string>
+    <string name="page_motion_style_depth">Глибина (масштабування)</string>
+    <string name="page_motion_style_rise">Підйом знизу</string>
+    <string name="page_motion_style_soft">М’який (поява і збільшення)</string>
+    <string name="page_motion_style_fade">Поява (як в оригінальному застосунку)</string>
+    <string name="page_motion_scale">Масштаб анімацій переходів</string>
+    <string name="page_motion_scale_summary">Ліворуч вимкнено; чим правіше, тим довше тривають анімації й тим далі вони рухаються. Звичайне значення — ×1.</string>
+    <string name="page_motion_scale_off">Вимкнено</string>
 </resources>

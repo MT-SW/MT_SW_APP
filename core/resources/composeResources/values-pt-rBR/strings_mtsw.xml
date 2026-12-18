@@ -5683,4 +5683,14 @@
     <string name="mute_on_radio">Silenciar no dispositivo</string>
     <string name="mute_on_radio_summary">Silencia a campainha, o LED e os alertas na tela deste canal no dispositivo, e as notificações em todos os telefones conectados</string>
     <string name="muted_on_radio">Silenciado no dispositivo</string>
+    <string name="page_motion_style">Transições de tela</string>
+    <string name="page_motion_style_summary">Como uma tela dá lugar a outra. O mapa sempre apenas esmaece, para que a movimentação continue suave.</string>
+    <string name="page_motion_style_slide">Deslizar pela lateral</string>
+    <string name="page_motion_style_depth">Profundidade (zoom)</string>
+    <string name="page_motion_style_rise">Subir de baixo</string>
+    <string name="page_motion_style_soft">Suave (esmaecer e aumentar)</string>
+    <string name="page_motion_style_fade">Esmaecer (como no aplicativo original)</string>
+    <string name="page_motion_scale">Escala das animações de transição</string>
+    <string name="page_motion_scale_summary">Desligado na extremidade esquerda; quanto mais à direita, mais longas são as animações e mais longe se movem. O normal é ×1.</string>
+    <string name="page_motion_scale_off">Desligado</string>
 </resources>

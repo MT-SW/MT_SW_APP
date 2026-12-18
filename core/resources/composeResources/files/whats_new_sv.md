@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Nya funktioner
+- **Jämna övergångar mellan skärmar (alla versioner).** Inställningar → Utseende: fem stilar (glid från sidan, djup, stiga nedifrån, mjuk och den gamla tonlösningen) och en skalreglage från av till ×2,5 i små steg. Kartan tonas bara, så att panorering förblir jämn. Standard är glid vid ×1. Inte testat på en enhet.
 - Datafrekvens i "Data, loggar och diagnostik": avläsningar i graferna och sparande av data för din egen enhet var 1, 5, 15, 30 eller 60 minut. Gäller bara enheten du är ansluten till.
 - **Uppdatering i bakgrunden (iPhone och iPad).** MT_SW-funktioner → Bakgrundsarbete: systemet väcker appen en stund då och då, utan platsbehörighet. Påslaget som standard; systemet väljer tidpunkten.
 - **Fler ESP32-alternativ via USB.** Under kugghjulet för ESP32 finns nu: komprimering vid uppladdning (påslagen som standard), hastighet upp till 921600, färdiga adresser för extra filer och rensning av minnet med bekräftelse. Minnesstorleken läses från chipet. Inte testat på enheten.

@@ -16,13 +16,8 @@
  */
 package org.meshtastic.core.ui.component
 
-import androidx.compose.animation.AnimatedContentTransitionScope
-import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
@@ -54,13 +49,14 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
-import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
 import co.touchlab.kermit.Logger
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.navigation.replaceAll
 import org.meshtastic.core.navigation.rumViewName
 import org.meshtastic.core.repository.PlatformAnalytics
+import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.isDesktopPlatform
 
@@ -287,6 +283,28 @@ private fun MeshtasticNavDisplayHost(
     // Fades are alpha, not movement, so they follow the theme's effects spec rather than a spatial one.
     val fadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
 
+    // How a screen gives way to another: the style and scale are the person's choice ("Screen transitions" in Look).
+    val options = rememberUiOptions()
+    val pageStyle = options[UiOptions.PAGE_MOTION_STYLE]
+    val pageScale = options[UiOptions.PAGE_MOTION_SCALE]
+    val motionTracker = remember { NavMotionTracker() }
+    motionTracker.update(backStack)
+    LaunchedEffect(pageStyle, pageScale) {
+        Logger.i {
+            "Screen transitions: style=$pageStyle, scale=${
+                UiOptions.PAGE_MOTION_SCALES[pageScale.coerceIn(0, UiOptions.PAGE_MOTION_SCALES.lastIndex)]
+            }"
+        }
+    }
+    val transitions =
+        remember(motionTracker, pageStyle, pageScale, fadeSpec) {
+            pageTransitionSpec(motionTracker, pageStyle, pageScale, fadeSpec)
+        }
+    val predictiveTransitions =
+        remember(motionTracker, pageStyle, pageScale, fadeSpec) {
+            pagePredictiveTransitionSpec(motionTracker, pageStyle, pageScale, fadeSpec)
+        }
+
     // No screen declares shared elements; NavDisplay itself uses this scope to animate an entry that moves between
     // scenes, such as a detail going from a single pane to the list-detail split on resize.
     SharedTransitionLayout {
@@ -296,9 +314,9 @@ private fun MeshtasticNavDisplayHost(
             // NavDisplay falls back to SinglePaneSceneStrategy automatically when this computes no Scene.
             sceneStrategies = listOf(threeColumnSceneStrategy, listDetailSceneStrategy),
             sharedTransitionScope = this@SharedTransitionLayout,
-            transitionSpec = meshtasticTransitionSpec(fadeSpec),
-            popTransitionSpec = meshtasticTransitionSpec(fadeSpec),
-            predictivePopTransitionSpec = meshtasticPredictivePopTransitionSpec(fadeSpec),
+            transitionSpec = transitions,
+            popTransitionSpec = transitions,
+            predictivePopTransitionSpec = predictiveTransitions,
             modifier = modifier,
         )
     }
@@ -342,18 +360,4 @@ internal class ScreenViewTracker(private val analytics: PlatformAnalytics) {
         activeName?.let { analytics.stopScreenView(key = it) }
         activeName = null
     }
-}
-
-/** Shared crossfade [ContentTransform] used for both forward and pop navigation. */
-private fun meshtasticTransitionSpec(
-    fadeSpec: FiniteAnimationSpec<Float>,
-): AnimatedContentTransitionScope<Scene<NavKey>>.() -> ContentTransform = {
-    ContentTransform(fadeIn(animationSpec = fadeSpec), fadeOut(animationSpec = fadeSpec))
-}
-
-/** Crossfade transition for predictive back gestures (Android 14+). */
-private fun meshtasticPredictivePopTransitionSpec(
-    fadeSpec: FiniteAnimationSpec<Float>,
-): AnimatedContentTransitionScope<Scene<NavKey>>.(Int) -> ContentTransform = {
-    ContentTransform(fadeIn(animationSpec = fadeSpec), fadeOut(animationSpec = fadeSpec))
 }

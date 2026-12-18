@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Neue Funktionen
+- **Flüssige Übergänge zwischen Bildschirmen (alle Versionen).** Einstellungen → Aussehen: fünf Stile (seitliches Hineingleiten, Tiefe, Hochfahren von unten, sanftes und das bisherige Überblenden) und ein Skalenregler von aus bis ×2,5 in kleinen Schritten. Die Karte blendet nur über, damit das Verschieben flüssig bleibt. Standardmäßig Hineingleiten bei ×1. Auf dem Gerät nicht geprüft.
 - Datenintervall unter „Daten, Logs und Diagnose“: Messwerte in Diagrammen und Speichern der eigenen Gerätedaten alle 1, 5, 15, 30 oder 60 Minuten. Nur für das verbundene Gerät.
 - **Hintergrundaktualisierung (iPhone und iPad).** MT_SW-Funktionen: Das System weckt die App ab und zu kurz auf, ohne Standortfreigabe. Standardmäßig an; den Zeitpunkt wählt das System.
 - **Mehr Optionen für ESP32 über USB.** Unter dem Zahnrad des ESP32 sind hinzugekommen: Komprimierung beim Hochladen (standardmäßig aktiviert), Geschwindigkeit bis 921600, fertige Adressen für zusätzliche Dateien und Speicherlöschen mit Bestätigung. Die Speichergröße wird vom Chip ausgelesen. Auf dem Gerät nicht geprüft.

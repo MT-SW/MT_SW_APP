@@ -4869,4 +4869,14 @@
     <string name="mute_on_radio">Couper le son sur l’appareil</string>
     <string name="mute_on_radio_summary">Coupe le buzzer, la LED et les alertes à l’écran de ce canal sur l’appareil, ainsi que les notifications sur tous les téléphones connectés</string>
     <string name="muted_on_radio">Son coupé sur l’appareil</string>
+    <string name="page_motion_style">Transitions entre écrans</string>
+    <string name="page_motion_style_summary">Comment un écran cède la place à un autre. La carte ne fait toujours que s’estomper, pour que le déplacement reste fluide.</string>
+    <string name="page_motion_style_slide">Glissement depuis le côté</string>
+    <string name="page_motion_style_depth">Profondeur (zoom)</string>
+    <string name="page_motion_style_rise">Remontée depuis le bas</string>
+    <string name="page_motion_style_soft">Doux (fondu et agrandissement)</string>
+    <string name="page_motion_style_fade">Fondu (comme dans l’application d’origine)</string>
+    <string name="page_motion_scale">Échelle des animations de transition</string>
+    <string name="page_motion_scale_summary">Désactivé à l’extrémité gauche ; plus on va à droite, plus les animations durent longtemps et plus elles vont loin. La valeur normale est ×1.</string>
+    <string name="page_motion_scale_off">Désactivé</string>
 </resources>

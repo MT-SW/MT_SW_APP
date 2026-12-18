@@ -5496,4 +5496,14 @@
     <string name="mute_on_radio">Némítás az eszközön</string>
     <string name="mute_on_radio_summary">Elnémítja a csatorna hangjelzését, LED-jét és képernyőértesítéseit az eszközön, valamint az értesítéseket minden csatlakoztatott telefonon</string>
     <string name="muted_on_radio">Némítva az eszközön</string>
+    <string name="page_motion_style">Képernyőátmenetek</string>
+    <string name="page_motion_style_summary">Ahogyan egyik képernyő átadja a helyét a másiknak. A térkép mindig csak elhalványul, hogy a mozgatása egyenletes maradjon.</string>
+    <string name="page_motion_style_slide">Oldalról becsúszás</string>
+    <string name="page_motion_style_depth">Mélység (nagyítás)</string>
+    <string name="page_motion_style_rise">Alulról felemelkedés</string>
+    <string name="page_motion_style_soft">Lágy (elhalványítás és nagyítás)</string>
+    <string name="page_motion_style_fade">Elhalványítás (mint az eredeti alkalmazásban)</string>
+    <string name="page_motion_scale">Átmeneti animációk mérete</string>
+    <string name="page_motion_scale_summary">Bal szélső állásban kikapcsolva; minél jobbra, annál hosszabbak az animációk és annál messzebbre mozognak. A normál érték ×1.</string>
+    <string name="page_motion_scale_off">Ki</string>
 </resources>

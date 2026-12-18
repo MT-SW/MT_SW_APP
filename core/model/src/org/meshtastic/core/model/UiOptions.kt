@@ -116,6 +116,25 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** Cards and bubbles give way a little under a finger, with a spring. */
         const val PRESS_SPRING = "motion.pressSpring"
 
+        /**
+         * How one screen gives way to another: [PAGE_MOTION_FADE] (the original: a plain crossfade),
+         * [PAGE_MOTION_SLIDE], [PAGE_MOTION_DEPTH], [PAGE_MOTION_RISE] or [PAGE_MOTION_SOFT].
+         */
+        const val PAGE_MOTION_STYLE = "motion.pageStyle"
+        const val PAGE_MOTION_FADE = 0
+        const val PAGE_MOTION_SLIDE = 1
+        const val PAGE_MOTION_DEPTH = 2
+        const val PAGE_MOTION_RISE = 3
+        const val PAGE_MOTION_SOFT = 4
+
+        /** The scale of those animations: an index into [PAGE_MOTION_SCALES] (0 = no animation, 4 = normal speed). */
+        const val PAGE_MOTION_SCALE = "motion.pageScale"
+        val PAGE_MOTION_SCALES =
+            floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f)
+
+        /** [PAGE_MOTION_SCALES] index of the normal speed. */
+        const val PAGE_MOTION_SCALE_NORMAL = 4
+
         /** How the round progress rings look: the old thick line or the thin iPhone-style outline. */
         const val RING_STYLE = "rings.style"
         const val RING_STYLE_CLASSIC = 0
@@ -359,6 +378,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(RIM, 0)
             put(GLASS_SHADOW, 3)
             put(PRESS_SPRING, 1)
+            put(PAGE_MOTION_STYLE, PAGE_MOTION_SLIDE)
+            put(PAGE_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
             put(RING_STYLE, RING_STYLE_THIN)
             put(CONTROL_STYLE, CONTROL_STYLE_THIN)
             put(BUTTON_STYLE, BUTTON_STYLE_OUTLINE_GLASS)

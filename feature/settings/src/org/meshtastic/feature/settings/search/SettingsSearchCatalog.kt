@@ -148,6 +148,8 @@ import org.meshtastic.core.resources.node_silence_alert
 import org.meshtastic.core.resources.notification_test_title
 import org.meshtastic.core.resources.own_interval_chart
 import org.meshtastic.core.resources.own_interval_save
+import org.meshtastic.core.resources.page_motion_scale
+import org.meshtastic.core.resources.page_motion_style
 import org.meshtastic.core.resources.photo_folder_title
 import org.meshtastic.core.resources.presence_ask_now_favorites
 import org.meshtastic.core.resources.presence_ask_title
@@ -456,6 +458,8 @@ object SettingsSearchCatalog {
             Res.string.glass_shadow to SettingsRoute.ElementLook,
             Res.string.button_gradient to SettingsRoute.ElementLook,
             Res.string.press_spring to SettingsRoute.ElementLook,
+            Res.string.page_motion_style to SettingsRoute.ElementLook,
+            Res.string.page_motion_scale to SettingsRoute.ElementLook,
             Res.string.app_update_check_title to SettingsRoute.MtSwFeatures,
             Res.string.app_update_tests_title to SettingsRoute.MtSwFeatures,
             Res.string.node_layout_section_title to SettingsRoute.NodeList,

@@ -5957,4 +5957,14 @@
     <string name="mute_on_radio">Stlmiť na zariadení</string>
     <string name="mute_on_radio_summary">Stlmí bzučiak, LED a upozornenia na displeji pre tento kanál na zariadení aj oznámenia na každom pripojenom telefóne</string>
     <string name="muted_on_radio">Stlmené na zariadení</string>
+    <string name="page_motion_style">Prechody medzi obrazovkami</string>
+    <string name="page_motion_style_summary">Ako jedna obrazovka ustupuje druhej. Mapa sa vždy len prelína, aby posúvanie zostalo plynulé.</string>
+    <string name="page_motion_style_slide">Vysunutie z boku</string>
+    <string name="page_motion_style_depth">Hĺbka (priblíženie)</string>
+    <string name="page_motion_style_rise">Vynorenie zdola</string>
+    <string name="page_motion_style_soft">Jemné (prelínanie a zväčšovanie)</string>
+    <string name="page_motion_style_fade">Prelínanie (ako v pôvodnej aplikácii)</string>
+    <string name="page_motion_scale">Mierka animácií prechodov</string>
+    <string name="page_motion_scale_summary">Vľavo vypnuté; čím viac doprava, tým dlhšie animácie trvajú a tým ďalej sa pohybujú. Normál je ×1.</string>
+    <string name="page_motion_scale_off">Vypnuté</string>
 </resources>

@@ -4718,4 +4718,14 @@
     <string name="mute_on_radio">Auf dem Gerät stummschalten</string>
     <string name="mute_on_radio_summary">Schaltet Summer, LED und Bildschirmhinweise dieses Kanals auf dem Gerät stumm, ebenso die Benachrichtigungen auf jedem verbundenen Telefon</string>
     <string name="muted_on_radio">Auf dem Gerät stummgeschaltet</string>
+    <string name="page_motion_style">Bildschirmübergänge</string>
+    <string name="page_motion_style_summary">Wie ein Bildschirm dem anderen Platz macht. Die Karte blendet immer nur ein und aus, damit das Verschieben flüssig bleibt.</string>
+    <string name="page_motion_style_slide">Seitlich hereingleiten</string>
+    <string name="page_motion_style_depth">Tiefe (Zoom)</string>
+    <string name="page_motion_style_rise">Von unten aufsteigen</string>
+    <string name="page_motion_style_soft">Sanft (einblenden und vergrößern)</string>
+    <string name="page_motion_style_fade">Einblenden (wie in der Originalapp)</string>
+    <string name="page_motion_scale">Skalierung der Übergangsanimationen</string>
+    <string name="page_motion_scale_summary">Ganz links aus; je weiter rechts, desto länger dauern die Animationen und desto weiter bewegen sie sich. Normal ist ×1.</string>
+    <string name="page_motion_scale_off">Aus</string>
 </resources>

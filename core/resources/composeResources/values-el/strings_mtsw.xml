@@ -6158,4 +6158,14 @@
     <string name="mute_on_radio">Σίγαση στη συσκευή</string>
     <string name="mute_on_radio_summary">Σιγάζει τον βομβητή, το LED και τις ειδοποιήσεις οθόνης αυτού του καναλιού στη συσκευή, καθώς και τις ειδοποιήσεις σε κάθε συνδεδεμένο τηλέφωνο</string>
     <string name="muted_on_radio">Σε σίγαση στη συσκευή</string>
+    <string name="page_motion_style">Μεταβάσεις οθόνης</string>
+    <string name="page_motion_style_summary">Πώς μια οθόνη παραχωρεί τη θέση της σε μια άλλη. Ο χάρτης μόνο ξεθωριάζει πάντα, ώστε η μετακίνησή του να μένει ομαλή.</string>
+    <string name="page_motion_style_slide">Ολίσθηση από το πλάι</string>
+    <string name="page_motion_style_depth">Βάθος (ζουμ)</string>
+    <string name="page_motion_style_rise">Ανύψωση από κάτω</string>
+    <string name="page_motion_style_soft">Απαλό (ξεθώριασμα και μεγέθυνση)</string>
+    <string name="page_motion_style_fade">Ξεθώριασμα (όπως στην αρχική εφαρμογή)</string>
+    <string name="page_motion_scale">Κλίμακα κινούμενων μεταβάσεων</string>
+    <string name="page_motion_scale_summary">Απενεργοποιημένο στην αριστερή άκρη· όσο πιο δεξιά, τόσο περισσότερο διαρκούν οι κινήσεις και τόσο πιο μακριά φτάνουν. Το κανονικό είναι ×1.</string>
+    <string name="page_motion_scale_off">Απενεργοποιημένο</string>
 </resources>

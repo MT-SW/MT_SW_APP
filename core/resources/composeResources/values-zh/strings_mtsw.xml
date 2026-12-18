@@ -4620,4 +4620,14 @@
     <string name="mute_on_radio">在设备上静音</string>
     <string name="mute_on_radio_summary">在设备上关闭此频道的蜂鸣器、指示灯和屏幕提醒，并关闭每部已连接手机上的通知</string>
     <string name="muted_on_radio">已在设备上静音</string>
+    <string name="page_motion_style">屏幕切换效果</string>
+    <string name="page_motion_style_summary">一个屏幕如何让位给另一个屏幕。地图始终只做淡入淡出，以保证滑动流畅。</string>
+    <string name="page_motion_style_slide">从侧边滑入</string>
+    <string name="page_motion_style_depth">纵深（缩放）</string>
+    <string name="page_motion_style_rise">从底部升起</string>
+    <string name="page_motion_style_soft">柔和（淡入淡出并放大）</string>
+    <string name="page_motion_style_fade">淡入淡出（与原版应用一致）</string>
+    <string name="page_motion_scale">过渡动画缩放</string>
+    <string name="page_motion_scale_summary">最左端为关闭；越往右，动画持续越久、移动越远。标准为 ×1。</string>
+    <string name="page_motion_scale_off">关闭</string>
 </resources>

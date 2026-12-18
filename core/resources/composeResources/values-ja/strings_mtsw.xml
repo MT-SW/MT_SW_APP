@@ -4718,4 +4718,14 @@
     <string name="mute_on_radio">デバイスでミュート</string>
     <string name="mute_on_radio_summary">このチャンネルのブザー、LED、画面通知をデバイスでミュートし、接続しているすべてのスマートフォンの通知もオフにします</string>
     <string name="muted_on_radio">デバイスでミュート中</string>
+    <string name="page_motion_style">画面の切り替え効果</string>
+    <string name="page_motion_style_summary">ある画面から別の画面へ切り替わる方法です。地図は常にフェードのみで切り替わり、スクロールが滑らかなままになります。</string>
+    <string name="page_motion_style_slide">横からスライド</string>
+    <string name="page_motion_style_depth">奥行き（ズーム）</string>
+    <string name="page_motion_style_rise">下からせり上がる</string>
+    <string name="page_motion_style_soft">ソフト（フェードと拡大）</string>
+    <string name="page_motion_style_fade">フェード（元のアプリと同じ）</string>
+    <string name="page_motion_scale">切り替えアニメーションの倍率</string>
+    <string name="page_motion_scale_summary">左端でオフ。右に行くほどアニメーションが長く続き、動く距離も大きくなります。標準は ×1 です。</string>
+    <string name="page_motion_scale_off">オフ</string>
 </resources>
