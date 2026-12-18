@@ -124,6 +124,7 @@ import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.collapseThen
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.component.rememberShadowInset
 import org.meshtastic.core.ui.component.smartScrollToTop
@@ -546,7 +547,7 @@ fun NodeListScreen(
                                 when (density) {
                                     NodeListDensity.COMPLETE ->
                                         NodeItem(
-                                            modifier = Modifier.animateItem(),
+                                            modifier = motionItem(),
                                             thisNode = ourNode,
                                             thatNode = node,
                                             distanceUnits = state.distanceUnits,
@@ -564,7 +565,7 @@ fun NodeListScreen(
 
                                     NodeListDensity.COMPACT ->
                                         NodeItemCompact(
-                                            modifier = Modifier.animateItem(),
+                                            modifier = motionItem(),
                                             thisNode = ourNode,
                                             thatNode = node,
                                             distanceUnits = state.distanceUnits,

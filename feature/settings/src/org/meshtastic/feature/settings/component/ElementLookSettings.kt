@@ -57,6 +57,11 @@ import org.meshtastic.core.resources.button_style_classic
 import org.meshtastic.core.resources.button_style_glass
 import org.meshtastic.core.resources.button_style_outline_glass
 import org.meshtastic.core.resources.button_style_summary
+import org.meshtastic.core.resources.chart_motion_scale
+import org.meshtastic.core.resources.chart_motion_style
+import org.meshtastic.core.resources.chart_motion_style_bottom
+import org.meshtastic.core.resources.chart_motion_style_fade
+import org.meshtastic.core.resources.chart_motion_style_left
 import org.meshtastic.core.resources.control_style_thin
 import org.meshtastic.core.resources.control_style_thin_summary
 import org.meshtastic.core.resources.dialog_see_through
@@ -95,6 +100,11 @@ import org.meshtastic.core.resources.icon_style_outline
 import org.meshtastic.core.resources.icon_style_standard
 import org.meshtastic.core.resources.icon_style_summary
 import org.meshtastic.core.resources.input_hold_buzz
+import org.meshtastic.core.resources.list_motion_scale
+import org.meshtastic.core.resources.list_motion_style
+import org.meshtastic.core.resources.list_motion_style_fade
+import org.meshtastic.core.resources.list_motion_style_slide
+import org.meshtastic.core.resources.list_motion_style_slide_fade
 import org.meshtastic.core.resources.look_advanced
 import org.meshtastic.core.resources.look_advanced_summary
 import org.meshtastic.core.resources.look_all
@@ -142,6 +152,11 @@ import org.meshtastic.core.resources.page_motion_style_rise
 import org.meshtastic.core.resources.page_motion_style_slide
 import org.meshtastic.core.resources.page_motion_style_soft
 import org.meshtastic.core.resources.page_motion_style_summary
+import org.meshtastic.core.resources.pop_motion_scale
+import org.meshtastic.core.resources.pop_motion_style
+import org.meshtastic.core.resources.pop_motion_style_fade
+import org.meshtastic.core.resources.pop_motion_style_grow
+import org.meshtastic.core.resources.pop_motion_style_rise
 import org.meshtastic.core.resources.press_spring
 import org.meshtastic.core.resources.radio_alert
 import org.meshtastic.core.resources.radio_alert_color
@@ -166,6 +181,11 @@ import org.meshtastic.core.resources.radio_count_show
 import org.meshtastic.core.resources.restore_look
 import org.meshtastic.core.resources.ring_style_thin
 import org.meshtastic.core.resources.ring_style_thin_summary
+import org.meshtastic.core.resources.route_motion_scale
+import org.meshtastic.core.resources.route_motion_style
+import org.meshtastic.core.resources.route_motion_style_both
+import org.meshtastic.core.resources.route_motion_style_fade
+import org.meshtastic.core.resources.route_motion_style_thicken
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.LookPreview
@@ -586,8 +606,87 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
         },
         summary = stringResource(Res.string.page_motion_style_summary),
     )
+    MotionScaleSlider(Res.string.page_motion_scale, UiOptions.PAGE_MOTION_SCALE, options, onChange)
+    DropDownPreference(
+        title = stringResource(Res.string.pop_motion_style),
+        enabled = true,
+        items =
+        listOf(
+            UiOptions.POP_MOTION_GROW to stringResource(Res.string.pop_motion_style_grow),
+            UiOptions.POP_MOTION_RISE to stringResource(Res.string.pop_motion_style_rise),
+            UiOptions.POP_MOTION_FADE to stringResource(Res.string.pop_motion_style_fade),
+        ),
+        selectedItem = options[UiOptions.POP_MOTION_STYLE],
+        onItemSelected = {
+            Logger.i { "Look: card and window animation style=$it" }
+            onChange(UiOptions.POP_MOTION_STYLE, it)
+        },
+    )
+    MotionScaleSlider(Res.string.pop_motion_scale, UiOptions.POP_MOTION_SCALE, options, onChange)
+    MotionStyleDropdown(
+        Res.string.list_motion_style,
+        UiOptions.LIST_MOTION_STYLE,
+        listOf(
+            UiOptions.LIST_MOTION_SLIDE_FADE to Res.string.list_motion_style_slide_fade,
+            UiOptions.LIST_MOTION_SLIDE to Res.string.list_motion_style_slide,
+            UiOptions.LIST_MOTION_FADE to Res.string.list_motion_style_fade,
+        ),
+        options,
+        onChange,
+    )
+    MotionScaleSlider(Res.string.list_motion_scale, UiOptions.LIST_MOTION_SCALE, options, onChange)
+    MotionStyleDropdown(
+        Res.string.route_motion_style,
+        UiOptions.ROUTE_MOTION_STYLE,
+        listOf(
+            UiOptions.ROUTE_MOTION_FADE to Res.string.route_motion_style_fade,
+            UiOptions.ROUTE_MOTION_THICKEN to Res.string.route_motion_style_thicken,
+            UiOptions.ROUTE_MOTION_BOTH to Res.string.route_motion_style_both,
+        ),
+        options,
+        onChange,
+    )
+    MotionScaleSlider(Res.string.route_motion_scale, UiOptions.ROUTE_MOTION_SCALE, options, onChange)
+    MotionStyleDropdown(
+        Res.string.chart_motion_style,
+        UiOptions.CHART_MOTION_STYLE,
+        listOf(
+            UiOptions.CHART_MOTION_LEFT to Res.string.chart_motion_style_left,
+            UiOptions.CHART_MOTION_BOTTOM to Res.string.chart_motion_style_bottom,
+            UiOptions.CHART_MOTION_FADE to Res.string.chart_motion_style_fade,
+        ),
+        options,
+        onChange,
+    )
+    MotionScaleSlider(Res.string.chart_motion_scale, UiOptions.CHART_MOTION_SCALE, options, onChange)
+}
+
+/** One choice of the style of an animation kind: [choices] are the stored value and the name of each. */
+@Composable
+private fun MotionStyleDropdown(
+    title: StringResource,
+    option: String,
+    choices: List<Pair<Int, StringResource>>,
+    options: UiOptions,
+    onChange: (String, Int) -> Unit,
+) {
+    DropDownPreference(
+        title = stringResource(title),
+        enabled = true,
+        items = choices.map { (value, name) -> value to stringResource(name) },
+        selectedItem = options[option],
+        onItemSelected = {
+            Logger.i { "Look: animation style $option=$it" }
+            onChange(option, it)
+        },
+    )
+}
+
+/** One slider of an animation scale: off at the left end, then ×0.25 up to ×2.5 (the normal speed is ×1). */
+@Composable
+private fun MotionScaleSlider(title: StringResource, option: String, options: UiOptions, onChange: (String, Int) -> Unit) {
     SliderPreference(
-        title = stringResource(Res.string.page_motion_scale),
+        title = stringResource(title),
         enabled = true,
         items =
         UiOptions.PAGE_MOTION_SCALES.indices.map { index ->
@@ -599,10 +698,10 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
                     "×${scale.toString().trimEnd('0').trimEnd('.')}"
                 }
         },
-        selectedValue = options[UiOptions.PAGE_MOTION_SCALE],
+        selectedValue = options[option],
         onValueChange = {
-            Logger.i { "Look: screen transitions scale index=$it" }
-            onChange(UiOptions.PAGE_MOTION_SCALE, it)
+            Logger.i { "Look: animation scale $option index=$it" }
+            onChange(option, it)
         },
         summary = stringResource(Res.string.page_motion_scale_summary),
     )

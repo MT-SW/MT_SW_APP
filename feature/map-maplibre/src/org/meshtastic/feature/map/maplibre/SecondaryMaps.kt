@@ -65,6 +65,7 @@ import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.resources.you
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.util.DiscoveryMapNode
 import org.meshtastic.core.ui.util.DiscoveryNeighborType
 import org.meshtastic.feature.map.maplibre.component.MapZoom
@@ -313,7 +314,7 @@ fun MapLibreDiscoveryMap(
 private fun DiscoveryNodeCard(node: DiscoveryMapNode?, modifier: Modifier = Modifier) {
     if (node == null) return
 
-    Card(modifier = modifier) {
+    Card(modifier = modifier.popIn(node)) {
         Column(modifier = Modifier.padding(CARD_PADDING.dp)) {
             Text(
                 text = node.longName ?: node.shortName ?: stringResource(Res.string.unknown),

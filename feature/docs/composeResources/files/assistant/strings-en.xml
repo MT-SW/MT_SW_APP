@@ -920,6 +920,11 @@
 
 
 
+
+
+
+
+
     <string name="clean_node_database_title">Clean Node Database</string>
 
 
@@ -2747,6 +2752,12 @@
 
 
 
+
+
+
+
+
+
     <string name="log_retention_days">How long to keep received packets</string>
 
 
@@ -3946,6 +3957,12 @@
 
 
 
+
+
+
+
+
+
     <string name="position">Position</string>
 
 
@@ -4062,6 +4079,11 @@
 
 
     <string name="quick_chat">Quick chat options</string>
+
+
+
+
+
 
 
 

@@ -83,6 +83,7 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.rememberChartStyle
+import org.meshtastic.core.ui.component.revealFromStart
 import org.meshtastic.core.ui.icon.BarChart
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -227,7 +228,7 @@ fun MetricChartScaffold(
     Column(modifier = modifier) {
         if (isEmpty) return@Column
         val modelProducer = remember { CartesianChartModelProducer() }
-        val chartModifier = Modifier.weight(1f).padding(horizontal = 8.dp).padding(bottom = 0.dp)
+        val chartModifier = Modifier.weight(1f).padding(horizontal = 8.dp).padding(bottom = 0.dp).revealFromStart()
         content(modelProducer, chartModifier)
         Legend(
             legendData = legendData,

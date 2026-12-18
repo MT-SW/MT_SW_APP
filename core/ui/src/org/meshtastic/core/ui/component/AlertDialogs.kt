@@ -182,7 +182,8 @@ fun MeshtasticDialog(
                 }
             Surface(
                 modifier =
-                Modifier.widthIn(min = 280.dp, max = 560.dp)
+                Modifier.popIn()
+                    .widthIn(min = 280.dp, max = 560.dp)
                     .elementLook(UiOptions.GROUP_DIALOGS, RoundedCornerShape(28.dp))
                     // MT_SW: every dialog has the gradient sheen and a thin rim (at least 1 dp) like the other
                     // elements.

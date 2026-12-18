@@ -47,6 +47,7 @@ import org.meshtastic.core.resources.speed_kmh
 import org.meshtastic.core.resources.speed_mph
 import org.meshtastic.core.resources.timestamp
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.util.formatPositionTime
 import org.meshtastic.proto.Position
 
@@ -61,7 +62,7 @@ import org.meshtastic.proto.Position
 internal fun TrackPointCard(position: Position?, displayUnits: MeasurementSystem, modifier: Modifier = Modifier) {
     if (position == null) return
 
-    Card(modifier = modifier) {
+    Card(modifier = modifier.popIn(position)) {
         Column(modifier = Modifier.padding(CARD_PADDING.dp)) {
             Text(text = stringResource(Res.string.position), style = MaterialTheme.typography.labelLarge)
             DetailRow(

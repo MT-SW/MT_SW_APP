@@ -135,6 +135,42 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** [PAGE_MOTION_SCALES] index of the normal speed. */
         const val PAGE_MOTION_SCALE_NORMAL = 4
 
+        /** Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES]. */
+        const val POP_MOTION_SCALE = "motion.popScale"
+
+        /** How they appear: [POP_MOTION_GROW] (grows and rises while fading in), [POP_MOTION_RISE] or [POP_MOTION_FADE]. */
+        const val POP_MOTION_STYLE = "motion.popStyle"
+        const val POP_MOTION_GROW = 0
+        const val POP_MOTION_RISE = 1
+        const val POP_MOTION_FADE = 2
+
+        /** Rows of the lists (conversations, nodes, devices) sliding to their new place: an index into [PAGE_MOTION_SCALES]. */
+        const val LIST_MOTION_SCALE = "motion.listScale"
+
+        /** How the list rows move: [LIST_MOTION_SLIDE_FADE] (slide to the new place and fade), [LIST_MOTION_SLIDE] or [LIST_MOTION_FADE]. */
+        const val LIST_MOTION_STYLE = "motion.listStyle"
+        const val LIST_MOTION_SLIDE_FADE = 0
+        const val LIST_MOTION_SLIDE = 1
+        const val LIST_MOTION_FADE = 2
+
+        /** The route (traceroute) on the map fading in: an index into [PAGE_MOTION_SCALES]. */
+        const val ROUTE_MOTION_SCALE = "motion.routeScale"
+
+        /** How the route appears: [ROUTE_MOTION_FADE], [ROUTE_MOTION_THICKEN] (the lines grow from thin) or [ROUTE_MOTION_BOTH]. */
+        const val ROUTE_MOTION_STYLE = "motion.routeStyle"
+        const val ROUTE_MOTION_FADE = 0
+        const val ROUTE_MOTION_THICKEN = 1
+        const val ROUTE_MOTION_BOTH = 2
+
+        /** The charts drawing themselves from left to right: an index into [PAGE_MOTION_SCALES]. */
+        const val CHART_MOTION_SCALE = "motion.chartScale"
+
+        /** How a chart draws itself: [CHART_MOTION_LEFT] (left to right), [CHART_MOTION_BOTTOM] (from the bottom) or [CHART_MOTION_FADE]. */
+        const val CHART_MOTION_STYLE = "motion.chartStyle"
+        const val CHART_MOTION_LEFT = 0
+        const val CHART_MOTION_BOTTOM = 1
+        const val CHART_MOTION_FADE = 2
+
         /** How the round progress rings look: the old thick line or the thin iPhone-style outline. */
         const val RING_STYLE = "rings.style"
         const val RING_STYLE_CLASSIC = 0
@@ -380,6 +416,14 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(PRESS_SPRING, 1)
             put(PAGE_MOTION_STYLE, PAGE_MOTION_SLIDE)
             put(PAGE_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(POP_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(POP_MOTION_STYLE, POP_MOTION_GROW)
+            put(LIST_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(ROUTE_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(CHART_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(LIST_MOTION_STYLE, LIST_MOTION_SLIDE_FADE)
+            put(ROUTE_MOTION_STYLE, ROUTE_MOTION_FADE)
+            put(CHART_MOTION_STYLE, CHART_MOTION_LEFT)
             put(RING_STYLE, RING_STYLE_THIN)
             put(CONTROL_STYLE, CONTROL_STYLE_THIN)
             put(BUTTON_STYLE, BUTTON_STYLE_OUTLINE_GLASS)

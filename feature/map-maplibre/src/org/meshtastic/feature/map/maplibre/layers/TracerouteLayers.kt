@@ -44,7 +44,9 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.determineSignalQuality
+import org.meshtastic.core.ui.component.rememberReveal
 import org.meshtastic.core.ui.component.rememberViewStyle
+import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.theme.monoSafe
 import org.meshtastic.core.ui.util.LocalModemPreset
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
@@ -102,16 +104,22 @@ private fun DirectionLayers(
 
     // MT_SW: in the glass look a route is only an outline in the colour of the link, with nothing inside.
     val hollow = rememberViewStyle() == UiOptions.VIEW_STYLE_GLASS
+    // The route fades in when it appears (it follows the animation scale; no fade with the animations off).
+    val reveal = rememberReveal(UiOptions.ROUTE_MOTION_SCALE, edges)
+    val routeStyle = rememberUiOptions().get(UiOptions.ROUTE_MOTION_STYLE)
+    val fade = if (routeStyle == UiOptions.ROUTE_MOTION_THICKEN) 1f else reveal
+    val widthFactor = if (routeStyle == UiOptions.ROUTE_MOTION_FADE) 1f else ROUTE_THIN_SHARE + (1f - ROUTE_THIN_SHARE) * reveal
     LineLayer(
         id = "$id-line",
         source = lines,
         cap = const(if (hollow) LineCap.Round else LineCap.Butt),
         join = const(LineJoin.Round),
         color = feature[COLOR].convertToColor(const(Color.White)),
-        width = const((if (hollow) HOLLOW_EDGE_DP * 2 + HOLLOW_GAP_DP else LINE_WIDTH_DP.toFloat()).dp),
+        width = const((if (hollow) HOLLOW_EDGE_DP * 2 + HOLLOW_GAP_DP else LINE_WIDTH_DP.toFloat()).dp * widthFactor),
         // Positive offsets are to the right of the line's own direction, so the opposite direction lands on the far
         // side.
         offset = const(SEPARATION_DP.dp),
+        opacity = const(fade),
     )
     if (hollow) {
         // The pale, see-through core of the outline: one capsule with rounded ends, not two separate lines.
@@ -121,8 +129,8 @@ private fun DirectionLayers(
             cap = const(LineCap.Round),
             join = const(LineJoin.Round),
             color = const(Color.White),
-            width = const(HOLLOW_GAP_DP.dp),
-            opacity = const(HOLLOW_CORE_OPACITY),
+            width = const(HOLLOW_GAP_DP.dp * widthFactor),
+            opacity = const(HOLLOW_CORE_OPACITY * fade),
             offset = const(SEPARATION_DP.dp),
         )
     }
@@ -238,6 +246,7 @@ private const val ARROW = "arrow"
 private const val ROTATION = "rotation"
 private const val ARROW_GLYPH = "→"
 private const val UNKNOWN_COLOR = "#9E9E9E"
+private const val ROUTE_THIN_SHARE = 0.3f
 private const val LINE_WIDTH_DP = 3
 
 /** The thickness of each edge of a line drawn as an outline only. */

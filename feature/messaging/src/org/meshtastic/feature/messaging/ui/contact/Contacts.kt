@@ -142,6 +142,7 @@ import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberShadowInset
 import org.meshtastic.core.ui.component.smartScrollToTop
 import org.meshtastic.core.ui.component.withShadowInset
@@ -734,7 +735,7 @@ private fun LazyListScope.contactSection(
     if (!collapsed) {
         items(count = sectionContacts.size, key = { index -> sectionContacts[index].contactKey }) { index ->
             val contact = sectionContacts[index]
-            Box(modifier = if (index == 0) firstRowFocus else Modifier) {
+            Box(modifier = (if (index == 0) firstRowFocus else Modifier).then(motionItem())) {
                 SwipeableContactRow(
                     contact = contact,
                     // Selection mode owns the row's gestures; a swipe there would fight multi-select.

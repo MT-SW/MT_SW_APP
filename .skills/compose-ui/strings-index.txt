@@ -826,6 +826,11 @@ channel_url
 channel_utilization
 channels
 ### CHART ###
+chart_motion_scale
+chart_motion_style
+chart_motion_style_bottom
+chart_motion_style_fade
+chart_motion_style_left
 chart_style
 chart_style_flat
 chart_style_glass
@@ -2550,6 +2555,12 @@ lightning_strikes_1h
 link_quality_item
 link_quality_none
 link_quality_title
+### LIST ###
+list_motion_scale
+list_motion_style
+list_motion_style_fade
+list_motion_style_slide
+list_motion_style_slide_fade
 ### LIVE ###
 live_update
 live_update_ble
@@ -3816,6 +3827,12 @@ pm_status_unknown_flags
 pm1_0
 pm10
 pm2_5
+### POP ###
+pop_motion_scale
+pop_motion_style
+pop_motion_style_fade
+pop_motion_style_grow
+pop_motion_style_rise
 ### PORT ###
 port_desc_admin
 port_desc_alert
@@ -4292,6 +4309,11 @@ role_tak
 role_tak_tracker
 role_tracker
 ### ROUTE ###
+route_motion_scale
+route_motion_style
+route_motion_style_both
+route_motion_style_fade
+route_motion_style_thicken
 route_playback_pause
 route_playback_play
 route_playback_reading

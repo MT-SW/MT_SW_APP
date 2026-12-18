@@ -1,6 +1,6 @@
 # 6 | v6 sürümü (2.8.6)
 ## new | Yeni özellikler
-- **Ekranlar arasında akıcı geçişler (tüm sürümler).** Ayarlar → Görünüm: beş stil (yandan kayma, derinlik, alttan yükselme, yumuşak ve eski solma) ve kapalıdan ×2,5'e kadar küçük adımlarla bir ölçek kaydırıcısı. Harita yalnızca solar, böylece kaydırma akıcı kalır. Varsayılan olarak ×1'de kayma. Bir cihazda denenmedi.
+- **Akıcı animasyonlar (tüm sürümler).** Ayarlar → Görünüm: ekranlar arası geçişler (yandan kayma, derinlik, alttan yükselme, yumuşak ve eski solma), ayrıca kartların ve pencerelerin belirmesi, liste satırlarının kayması, haritadaki rota ve grafikler. Her türün seçilebilecek kendi stili ve kapalıdan ×2,5'e kadar küçük adımlarla kendi ölçek kaydırıcısı var. Geçişlerde harita yalnızca solar, böylece kaydırma akıcı kalır. Bir cihazda kontrol edilmedi.
 - „Veriler, günlükler ve tanılama” bölümünde veri sıklığı: grafiklerdeki okumalar ve kendi cihazınızın verilerinin kaydı 1, 5, 15, 30 veya 60 dakikada bir. Yalnızca bağlı olduğunuz cihaz için.
 - **Arka planda yenileme (iPhone ve iPad).** MT_SW özellikleri → Arka planda çalışma: sistem uygulamayı zaman zaman kısa süreliğine uyandırır, konum izni gerekmez. Varsayılan olarak açık; zamanı sistem seçer.
 - **USB üzerinden daha fazla ESP32 seçeneği.** ESP32 dişli simgesinin altına eklendi: yüklemede sıkıştırma (varsayılan olarak açık), 921600'e kadar hız, ek dosyalar için hazır adresler ve onaylı bellek temizleme. Bellek boyutu çipten okunur. Cihazda test edilmedi.

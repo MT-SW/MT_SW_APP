@@ -865,6 +865,11 @@
     <string name="channel_utilization">ChUtil</string>
     <string name="channels">Channels</string>
     <!-- CHART -->
+    <string name="chart_motion_scale">Chart animation scale</string>
+    <string name="chart_motion_style">Chart style</string>
+    <string name="chart_motion_style_bottom">Rising from the bottom</string>
+    <string name="chart_motion_style_fade">Fade in</string>
+    <string name="chart_motion_style_left">Drawn from the left</string>
     <string name="chart_style">Chart style</string>
     <string name="chart_style_flat">Flat (as before)</string>
     <string name="chart_style_glass">3D glass (gradient and gloss)</string>
@@ -2604,6 +2609,12 @@
     <string name="link_quality_item">Timeouts: %1$d · closed after repeated timeouts: %2$d · errors: %3$d</string>
     <string name="link_quality_none">No link problems recorded.</string>
     <string name="link_quality_title">Device link quality</string>
+    <!-- LIST -->
+    <string name="list_motion_scale">List animation scale</string>
+    <string name="list_motion_style">List style</string>
+    <string name="list_motion_style_fade">Fade only</string>
+    <string name="list_motion_style_slide">Slide to the new place only</string>
+    <string name="list_motion_style_slide_fade">Slide to the new place and fade</string>
     <!-- LIVE -->
     <string name="live_update">Adaptive notifications</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
@@ -3773,7 +3784,7 @@
     <string name="packet_authenticity_strict_title">Enable Strict authentication?</string>
     <string name="packet_authenticity_unsupported">This connected device does not support packet signature verification.</string>
     <!-- PAGE -->
-    <string name="page_motion_scale">Transition animation scale</string>
+    <string name="page_motion_scale">Screen transition animation scale</string>
     <string name="page_motion_scale_off">Off</string>
     <string name="page_motion_scale_summary">Off at the left end; the further to the right, the longer the animations last and the further they move. Normal is ×1.</string>
     <string name="page_motion_style">Screen transitions</string>
@@ -3894,6 +3905,12 @@
     <string name="pm1_0">PM1.0</string>
     <string name="pm10">PM10</string>
     <string name="pm2_5">PM2.5</string>
+    <!-- POP -->
+    <string name="pop_motion_scale">Card and window animation scale</string>
+    <string name="pop_motion_style">Card and window style</string>
+    <string name="pop_motion_style_fade">Fade in only</string>
+    <string name="pop_motion_style_grow">Grow and fade in</string>
+    <string name="pop_motion_style_rise">Rise and fade in</string>
     <!-- PORT -->
     <string name="port_desc_admin">remote admin commands</string>
     <string name="port_desc_alert">critical alerts (SOS)</string>
@@ -4376,6 +4393,11 @@
     <string name="role_tak_tracker">TAK Tracker</string>
     <string name="role_tracker">Tracker</string>
     <!-- ROUTE -->
+    <string name="route_motion_scale">Route animation scale</string>
+    <string name="route_motion_style">Route style</string>
+    <string name="route_motion_style_both">Fade in and grow</string>
+    <string name="route_motion_style_fade">Fade in</string>
+    <string name="route_motion_style_thicken">Lines grow from thin</string>
     <string name="route_playback_pause">Pause</string>
     <string name="route_playback_play">Play</string>
     <string name="route_playback_reading">Heard: %1$s · %2$d dBm%3$s</string>

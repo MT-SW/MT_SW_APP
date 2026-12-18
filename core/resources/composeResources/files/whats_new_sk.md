@@ -1,6 +1,6 @@
 # 6 | Verzia v6 (2.8.6)
 ## new | Nové funkcie
-- **Plynulé prechody medzi obrazovkami (všetky verzie).** Nastavenia → Vzhľad: päť štýlov (zasunutie zboku, hĺbka, vysunutie zdola, jemné a pôvodné prelínanie) a posuvník mierky od vypnuté po ×2,5 v malých krokoch. Mapa iba prelína, aby posúvanie zostalo plynulé. Predvolené zasunutie pri ×1. Neoverené na zariadení.
+- **Plynulé animácie (všetky verzie).** Nastavenia → Vzhľad: prechody medzi obrazovkami (zasunutie zboku, hĺbka, vysunutie zdola, jemné a pôvodné prelínanie), ďalej objavovanie kariet a okien, posúvanie riadkov zoznamov, trasa na mape a grafy. Každý druh má vlastný štýl na výber a vlastný posuvník mierky od vypnuté po ×2,5 v malých krokoch. Pri prechodoch mapa iba prelína, aby posúvanie zostalo plynulé. Nebolo overené na zariadení.
 - Častosť údajov vo „Dáta, logy a diagnostika“: odčítania v grafoch a ukladanie údajov vlastného zariadenia po 1, 5, 15, 30 alebo 60 minútach. Len pre pripojené zariadenie.
 - **Obnovovanie na pozadí (iPhone a iPad).** Funkcie MT_SW: systém aplikáciu občas na chvíľu prebudí, bez povolenia polohy. Predvolene zapnuté; čas určuje systém.
 - **Podpora možností ESP32 cez USB.** Pri ESP32 pribudli: kompresia pri nahrávaní (predvolene zapnutá), zrýchlenie až na 921600, pripravené adresy pre ďalšie súbory a čistenie pamäte s potvrdením. Veľkosť pamäte sa číta z čipu. Neoverené na zariadení.

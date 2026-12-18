@@ -1,0 +1,132 @@
+/*
+ * Copyright (c) 2026 Meshtastic LLC
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.meshtastic.core.ui.component
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.dp
+import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.ui.theme.rememberUiOptions
+import kotlin.math.roundToInt
+
+private const val POP_MS = 240
+private const val POP_FROM_SCALE = 0.92f
+private const val POP_RISE_DP = 8
+private const val REVEAL_MS = 700
+private const val ROUTE_FADE_MS = 450
+private const val ITEM_MS = 280
+private const val ITEM_FADE_MS = 200
+
+private val Decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+
+/**
+ * The scale of one kind of animation: the person's choice in Look, a slider for each kind ([option] is its key, such as
+ * [UiOptions.POP_MOTION_SCALE]). 0 = no animation at all, 1 = normal, up to 2.5.
+ */
+@Composable
+fun rememberMotionScale(option: String = UiOptions.PAGE_MOTION_SCALE): Float {
+    val index = rememberUiOptions()[option]
+    return UiOptions.PAGE_MOTION_SCALES[index.coerceIn(0, UiOptions.PAGE_MOTION_SCALES.lastIndex)]
+}
+
+/**
+ * The element grows a little and fades in when it appears (a card, a window), again whenever [key] changes. With the
+ * animations off it just appears.
+ */
+@Composable
+fun Modifier.popIn(key: Any? = Unit): Modifier {
+    val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
+    if (scale <= 0f) return this
+    val style = rememberUiOptions()[UiOptions.POP_MOTION_STYLE]
+    val progress = remember(key) { Animatable(0f) }
+    LaunchedEffect(key, scale) {
+        progress.animateTo(1f, tween((POP_MS * scale).roundToInt().coerceAtLeast(1), easing = Decelerate))
+    }
+    return graphicsLayer {
+        val p = progress.value
+        alpha = p.coerceIn(0f, 1f)
+        if (style == UiOptions.POP_MOTION_GROW) {
+            val s = POP_FROM_SCALE + (1f - POP_FROM_SCALE) * p
+            scaleX = s
+            scaleY = s
+        }
+        if (style != UiOptions.POP_MOTION_FADE) translationY = (1f - p) * POP_RISE_DP.dp.toPx()
+    }
+}
+
+/** A value from 0 to 1 that rises once when the element appears (and again when [key] changes); 1 with no animation. */
+@Composable
+fun rememberReveal(
+    option: String,
+    key: Any? = Unit,
+    baseMs: Int = ROUTE_FADE_MS,
+): Float {
+    val scale = rememberMotionScale(option)
+    if (scale <= 0f) return 1f
+    val progress = remember(key) { Animatable(0f) }
+    LaunchedEffect(key, scale) {
+        progress.animateTo(1f, tween((baseMs * scale).roundToInt().coerceAtLeast(1), easing = Decelerate))
+    }
+    return progress.value
+}
+
+/** A chart draws itself as it appears: from the left edge, from the bottom or by fading in (the person's choice). */
+@Composable
+fun Modifier.revealFromStart(key: Any? = Unit): Modifier {
+    val progress = rememberReveal(UiOptions.CHART_MOTION_SCALE, key, REVEAL_MS)
+    if (progress >= 1f) return this
+    val style = rememberUiOptions()[UiOptions.CHART_MOTION_STYLE]
+    return when (style) {
+        UiOptions.CHART_MOTION_FADE -> graphicsLayer { alpha = progress }
+        UiOptions.CHART_MOTION_BOTTOM ->
+            drawWithContent {
+                clipRect(left = 0f, top = size.height * (1f - progress), right = size.width, bottom = size.height) {
+                    this@drawWithContent.drawContent()
+                }
+            }
+        else ->
+            drawWithContent {
+                clipRect(left = 0f, top = 0f, right = size.width * progress, bottom = size.height) {
+                    this@drawWithContent.drawContent()
+                }
+            }
+    }
+}
+
+/** A list row that slides to its new place when the list changes, and fades in and out; none with the animations off. */
+@Composable
+fun LazyItemScope.motionItem(): Modifier {
+    val scale = rememberMotionScale(UiOptions.LIST_MOTION_SCALE)
+    if (scale <= 0f) return Modifier.animateItem(fadeInSpec = null, placementSpec = null, fadeOutSpec = null)
+    val style = rememberUiOptions()[UiOptions.LIST_MOTION_STYLE]
+    val fadeMs = (ITEM_FADE_MS * scale).roundToInt().coerceAtLeast(1)
+    val slideMs = (ITEM_MS * scale).roundToInt().coerceAtLeast(1)
+    return Modifier.animateItem(
+        fadeInSpec = if (style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
+        placementSpec = if (style == UiOptions.LIST_MOTION_FADE) null else tween(slideMs, easing = Decelerate),
+        fadeOutSpec = if (style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
+    )
+}

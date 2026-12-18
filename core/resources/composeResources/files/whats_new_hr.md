@@ -1,6 +1,6 @@
 # 6 | Verzija v6 (2.8.6)
 ## new | Nove funkcije
-- **Glatki prijelazi između zaslona (sve verzije).** Postavke → Izgled: pet stilova (klizanje sa strane, dubina, izranjanje odozdo, nježno i stari prijelaz) i klizač mjerila od isključeno do ×2,5 u malim koracima. Karta samo blijedi, pa pomicanje ostaje glatko. Zadano klizanje pri ×1. Nije provjereno na uređaju.
+- **Glatke animacije (sve verzije).** Postavke → Izgled: prijelazi između zaslona (klizanje sa strane, dubina, izranjanje odozdo, nježno i stari prijelaz), zatim pojavljivanje kartica i prozora, klizanje redaka popisa, ruta na karti i grafikoni. Svaka vrsta ima svoj stil za odabir i vlastiti klizač mjerila od isključeno do ×2,5 u malim koracima. Kod prijelaza karta samo blijedi, pa pomicanje ostaje glatko. Nije provjereno na uređaju.
 - Učestalost podataka u „Podaci, zapisi i dijagnostika”: očitanja na grafikonima i spremanje podataka vlastitog uređaja svakih 1, 5, 15, 30 ili 60 minuta. Samo za uređaj s kojim ste povezani.
 - **Osvježavanje u pozadini (iPhone i iPad).** MT_SW funkcije → Rad u pozadini: sustav s vremena na vrijeme probudi aplikaciju na kratko, bez dozvole za lokaciju. Zadano uključeno; vrijeme odabire sustav.
 - **Više opcija ESP32 putem USB-a.** Pod zupčanikom ESP32 dodane su: kompresija pri učitavanju (zadano uključena), brzina do 921600, gotove adrese za dodatne datoteke i brisanje memorije uz potvrdu. Veličina memorije čita se iz čipa. Nije provjereno na uređaju.

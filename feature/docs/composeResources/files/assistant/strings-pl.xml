@@ -5397,6 +5397,26 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <string name="ai_desc_01">Mały model Google (wersja QAT od Google): tłumaczy, odpowiada i rozumie mowę. Szybki, nawet na samym procesorze.</string>
     <string name="ai_desc_02">Dobry początek: lepsze odpowiedzi niż E2B, rozumie mowę. Na komputery od 8 GB RAM.</string>
     <string name="ai_desc_03">Mocniejszy model Google. Zmieści się częściowo na karcie graficznej, resztę weźmie procesor.</string>

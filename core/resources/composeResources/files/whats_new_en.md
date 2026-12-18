@@ -1,6 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | New features
-- **Smooth screen transitions (all versions).** Settings → Look: five styles (slide from the side, depth, rise from below, soft and the old crossfade) and a scale slider from off to ×2.5 in small steps. The map only fades, so panning stays smooth. Slide at ×1 by default. Not checked on a device.
+- **Smooth animations (all versions).** Settings → Look: screen transitions (slide from the side, depth, rise from below, soft and the old crossfade), plus cards and windows appearing, list rows sliding, the route on the map and charts. Each kind has its own style to choose and its own scale slider from off to ×2.5 in small steps. For transitions the map only fades, so panning stays smooth. Not checked on a device.
 - Data interval in "Data, logs and diagnostics": chart readings and saving your own device's data every 1, 5, 15, 30 or 60 minutes. Only for the device you are connected to.
 - **Background refresh (iPhone and iPad).** MT_SW features → Work in the background: the system wakes the app now and then for a short while, without the location permission. On by default; the system chooses when.
 - **More ESP32 USB options.** Behind the ESP32 gear: compressed upload (on by default), speed up to 921600, ready addresses for extra files and memory erase with confirmation. The flash size is read from the chip. Not tried on a device.
