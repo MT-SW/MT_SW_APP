@@ -103,7 +103,7 @@ settings:
     # Classes the Compose compiler treats as stable (Gradle's stabilityConfigurationFiles); the path is relative to the
     # project root, where the JVM and Android compilers run. Kotlin/Native runs in its install directory, so iOS warns that
     # the file is not found and compiles without it.
-    freeCompilerArgs: ["-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=compose_compiler_config.conf", "-P", "plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=false"]
+    freeCompilerArgs: ["-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=compose_compiler_config.conf"]
   jvm:
     jdk:
       version: 25

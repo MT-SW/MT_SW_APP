@@ -120,7 +120,7 @@ settings:
     version: 2.5.0
     optIns: [kotlinx.coroutines.ExperimentalCoroutinesApi]
     # The Compose stability config (see kmp-compose.module-template.yaml); the path is relative to the project root.
-    freeCompilerArgs: ["-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=compose_compiler_config.conf", "-P", "plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=false"]
+    freeCompilerArgs: ["-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=compose_compiler_config.conf"]
   jvm:
     jdk:
       version: 25

@@ -6,9 +6,7 @@ settings:
     # Classes the Compose compiler treats as stable (Gradle's stabilityConfigurationFiles); the path is relative to the
     # project root, where the JVM and Android compilers run. Kotlin/Native runs in its install directory, so iOS warns that
     # the file is not found and compiles without it.
-    # MT_SW: the Kotlin Toolchain turns sourceInformation on for every build (the Gradle build had it off in a release):
-    # an extra call in each composable at run time. Our argument comes after the Toolchain's, so it wins.
-    freeCompilerArgs: ["-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=compose_compiler_config.conf", "-P", "plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=false"]
+    freeCompilerArgs: ["-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=compose_compiler_config.conf"]
 
 # MT_SW: Kotlin/Native (iPhone/iPad) does not find the relative path above, so it builds without the stability list
 # (more redrawing than on Android). It gets the full path as well; on another machine the file is simply not found and
