@@ -9,7 +9,9 @@ export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
 unset JAVA_HOME
 # Cały wynik trafia też do pliku, żeby dało się go później przeczytać.
 mkdir -p build/logs
-exec > >(tee build/logs/testBuild.log) 2>&1
+# Linię "Picked up _JAVA_OPTIONS" wypisuje sama Java (pamięć 8 GB), nie jest błędem: nie trafia do logu.
+# Java prints "Picked up _JAVA_OPTIONS" itself (8 GB heap); it is not an error, so it stays out of the log.
+exec > >(grep --line-buffered -v "Picked up _JAVA_OPTIONS" | tee build/logs/testBuild.log) 2>&1
 echo "Wynik zapisuje się w build/logs/testBuild.log"
 bledy=()
 krok() { echo; echo "=== $* ==="; "$@" || bledy+=("$*"); }

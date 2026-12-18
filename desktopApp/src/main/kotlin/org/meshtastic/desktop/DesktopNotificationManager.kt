@@ -67,6 +67,8 @@ class DesktopNotificationManager(
      */
     val fallbackNotifications: SharedFlow<ComposeNotification> = _fallbackNotifications.asSharedFlow()
 
+    private val fallbackWarned = java.util.concurrent.atomic.AtomicBoolean(false)
+
     @Suppress("InjectDispatcher", "TooGenericExceptionCaught")
     override suspend fun dispatch(notification: Notification): Boolean {
         if (QuietMode.blocks(notification)) return false
@@ -90,7 +92,13 @@ class DesktopNotificationManager(
             if (success) {
                 true
             } else {
-                Logger.w { "Native notification failed, falling back to tray: category=${notification.category}" }
+                // The same reason repeats for every notification (e.g. the app runs outside an application bundle), so
+                // it is written once as a warning and then only as a debug line.
+                if (fallbackWarned.compareAndSet(false, true)) {
+                    Logger.w { "Native notification failed, falling back to tray (later ones: debug only)" }
+                } else {
+                    Logger.d { "Native notification failed, falling back to tray: category=${notification.category}" }
+                }
                 emitFallback(notification)
             }
         }
