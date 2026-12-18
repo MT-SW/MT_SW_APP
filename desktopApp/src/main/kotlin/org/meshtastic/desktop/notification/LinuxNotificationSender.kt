@@ -110,7 +110,7 @@ private object NotifyUrgency {
  * gracefully if the library cannot be loaded.
  */
 class LinuxNotificationSender(
-    private val appName: String = "Meshtastic",
+    private val appName: String = "MT_SW_APP",
     private val desktopEntry: String = appName.lowercase(),
 ) : NativeNotificationSender,
     AutoCloseable {

@@ -171,7 +171,7 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import coil3.util.Logger as CoilLogger
 
-/** Meshtastic Desktop — the first non-Android target for the shared KMP module graph. */
+/** MT_SW_APP — the first non-Android target for the shared KMP module graph. */
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L // 64 MiB
 private const val DISK_CACHE_MAX_BYTES = 32L * 1024L * 1024L // 32 MiB
 
@@ -229,7 +229,7 @@ fun main(args: Array<String>) {
         val appGraph = remember {
             installDesktopLogging(isDebug = DesktopBuildConfig.IS_DEBUG)
             RoomPoolTimeoutLog.install()
-            Logger.i { "Meshtastic Desktop — Starting" }
+            Logger.i { "MT_SW_APP — Starting" }
             createGraph<DesktopAppGraph>().also { AppGraphHolder.graph = it }
         }
         val accessors = remember {
@@ -259,7 +259,7 @@ fun main(args: Array<String>) {
         .onFailure { Logger.w(it) { "Closing the native notification sender failed during shutdown" } }
     runCatching { AppGraphHolder.graph = null }
         .onFailure { Logger.w(it) { "Releasing the app graph failed during shutdown" } }
-    Logger.i { "Meshtastic Desktop — Stopped" }
+    Logger.i { "MT_SW_APP — Stopped" }
 
     // Restores the exit application() no longer performs. Not optional: lingering non-daemon threads (coroutine
     // dispatchers, ktor pools, AWT stragglers) would otherwise keep the JVM alive after the last window closes,

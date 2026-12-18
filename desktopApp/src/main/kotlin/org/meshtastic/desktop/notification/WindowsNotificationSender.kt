@@ -40,7 +40,7 @@ private const val MESSAGE_VARIABLE = "MTSW_TOAST_MESSAGE"
  * variables: anything written after the script on the command line is read by PowerShell as more code, so a sender's
  * name or a message put there would break the toast or even be run. In the script they are XML-escaped.
  */
-class WindowsNotificationSender(private val appName: String = "Meshtastic") : NativeNotificationSender {
+class WindowsNotificationSender(private val appName: String = "MT_SW_APP") : NativeNotificationSender {
 
     private val clickWaiters = AtomicInteger(0)
 
