@@ -6260,4 +6260,7 @@
     <string name="chart_motion_style_left">Crtanje s lijeve strane</string>
     <string name="chart_motion_style_bottom">Izranjanje odozdo</string>
     <string name="chart_motion_style_fade">Pojavljivanje</string>
+    <string name="chart_motion_style_right">Od najnovijih podataka (desno)</string>
+    <string name="chart_motion_style_center">Od sredine prema van</string>
+    <string name="chart_motion_style_steps">U koracima</string>
 </resources>

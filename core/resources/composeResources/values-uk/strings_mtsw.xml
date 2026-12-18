@@ -5201,4 +5201,7 @@
     <string name="chart_motion_style_left">Малювання зліва</string>
     <string name="chart_motion_style_bottom">Підняття знизу</string>
     <string name="chart_motion_style_fade">Поява</string>
+    <string name="chart_motion_style_right">Від найновіших даних (праворуч)</string>
+    <string name="chart_motion_style_center">Від центру назовні</string>
+    <string name="chart_motion_style_steps">Поетапно</string>
 </resources>

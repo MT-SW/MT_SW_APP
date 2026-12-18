@@ -5524,4 +5524,7 @@
     <string name="chart_motion_style_left">Dibujar desde la izquierda</string>
     <string name="chart_motion_style_bottom">Subir desde abajo</string>
     <string name="chart_motion_style_fade">Aparecer</string>
+    <string name="chart_motion_style_right">Desde los datos más recientes (derecha)</string>
+    <string name="chart_motion_style_center">Desde el centro hacia fuera</string>
+    <string name="chart_motion_style_steps">Por pasos</string>
 </resources>

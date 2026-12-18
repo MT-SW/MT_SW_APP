@@ -4155,6 +4155,9 @@
     <string name="chart_motion_style_left">Rysowanie od lewej</string>
     <string name="chart_motion_style_bottom">Wyrastanie od dołu</string>
     <string name="chart_motion_style_fade">Przenikanie</string>
+    <string name="chart_motion_style_right">Od najnowszych danych (z prawej)</string>
+    <string name="chart_motion_style_center">Od środka na zewnątrz</string>
+    <string name="chart_motion_style_steps">Krokami</string>
     <string name="chart_style">Styl wykresów</string>
     <string name="chart_style_glass">Szkło 3D (gradient i połysk)</string>
     <string name="chart_style_gradient">Gradient</string>

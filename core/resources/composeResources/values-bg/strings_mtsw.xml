@@ -4815,4 +4815,7 @@
     <string name="chart_motion_style_left">Чертаене отляво</string>
     <string name="chart_motion_style_bottom">Издигане от дъното</string>
     <string name="chart_motion_style_fade">Появяване</string>
+    <string name="chart_motion_style_right">От най-новите данни (отдясно)</string>
+    <string name="chart_motion_style_center">От средата навън</string>
+    <string name="chart_motion_style_steps">На стъпки</string>
 </resources>

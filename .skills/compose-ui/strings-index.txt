@@ -829,8 +829,11 @@ channels
 chart_motion_scale
 chart_motion_style
 chart_motion_style_bottom
+chart_motion_style_center
 chart_motion_style_fade
 chart_motion_style_left
+chart_motion_style_right
+chart_motion_style_steps
 chart_style
 chart_style_flat
 chart_style_glass

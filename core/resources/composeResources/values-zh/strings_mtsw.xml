@@ -4650,4 +4650,7 @@
     <string name="chart_motion_style_left">从左侧绘制</string>
     <string name="chart_motion_style_bottom">从底部升起</string>
     <string name="chart_motion_style_fade">淡入</string>
+    <string name="chart_motion_style_right">从最新数据开始（右侧）</string>
+    <string name="chart_motion_style_center">从中间向外</string>
+    <string name="chart_motion_style_steps">分步显示</string>
 </resources>

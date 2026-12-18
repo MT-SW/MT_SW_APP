@@ -5713,4 +5713,7 @@
     <string name="chart_motion_style_left">Desenhar da esquerda</string>
     <string name="chart_motion_style_bottom">Subir de baixo</string>
     <string name="chart_motion_style_fade">Surgir gradualmente</string>
+    <string name="chart_motion_style_right">Dos dados mais recentes (direita)</string>
+    <string name="chart_motion_style_center">Do meio para fora</string>
+    <string name="chart_motion_style_steps">Em etapas</string>
 </resources>

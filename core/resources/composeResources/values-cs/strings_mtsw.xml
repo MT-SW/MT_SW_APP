@@ -4506,4 +4506,7 @@
     <string name="chart_motion_style_left">Vykreslení zleva</string>
     <string name="chart_motion_style_bottom">Vyrůstání ze spodu</string>
     <string name="chart_motion_style_fade">Prolnutí</string>
+    <string name="chart_motion_style_right">Od nejnovějších dat (vpravo)</string>
+    <string name="chart_motion_style_center">Od středu ven</string>
+    <string name="chart_motion_style_steps">Po krocích</string>
 </resources>

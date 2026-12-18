@@ -4748,4 +4748,7 @@
     <string name="chart_motion_style_left">Von links zeichnen</string>
     <string name="chart_motion_style_bottom">Von unten aufsteigen</string>
     <string name="chart_motion_style_fade">Einblenden</string>
+    <string name="chart_motion_style_right">Von den neuesten Daten (rechts)</string>
+    <string name="chart_motion_style_center">Von der Mitte nach außen</string>
+    <string name="chart_motion_style_steps">In Schritten</string>
 </resources>

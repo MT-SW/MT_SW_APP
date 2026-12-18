@@ -5314,4 +5314,7 @@
     <string name="chart_motion_style_left">Desenare din stânga</string>
     <string name="chart_motion_style_bottom">Ridicare de jos</string>
     <string name="chart_motion_style_fade">Apariție treptată</string>
+    <string name="chart_motion_style_right">De la cele mai noi date (dreapta)</string>
+    <string name="chart_motion_style_center">Din centru spre exterior</string>
+    <string name="chart_motion_style_steps">În etape</string>
 </resources>

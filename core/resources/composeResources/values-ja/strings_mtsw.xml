@@ -4748,4 +4748,7 @@
     <string name="chart_motion_style_left">左から描画</string>
     <string name="chart_motion_style_bottom">下からせり上がる</string>
     <string name="chart_motion_style_fade">フェードイン</string>
+    <string name="chart_motion_style_right">最新データから（右から）</string>
+    <string name="chart_motion_style_center">中央から外側へ</string>
+    <string name="chart_motion_style_steps">段階的に</string>
 </resources>

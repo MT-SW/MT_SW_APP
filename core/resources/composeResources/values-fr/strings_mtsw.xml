@@ -4899,4 +4899,7 @@
     <string name="chart_motion_style_left">Tracé depuis la gauche</string>
     <string name="chart_motion_style_bottom">Montée depuis le bas</string>
     <string name="chart_motion_style_fade">Apparition en fondu</string>
+    <string name="chart_motion_style_right">Des données les plus récentes (à droite)</string>
+    <string name="chart_motion_style_center">Du centre vers l\'extérieur</string>
+    <string name="chart_motion_style_steps">Par étapes</string>
 </resources>

@@ -5079,4 +5079,7 @@
     <string name="chart_motion_style_left">Ritas från vänster</string>
     <string name="chart_motion_style_bottom">Stiger från botten</string>
     <string name="chart_motion_style_fade">Tona in</string>
+    <string name="chart_motion_style_right">Från den senaste datan (höger)</string>
+    <string name="chart_motion_style_center">Från mitten och utåt</string>
+    <string name="chart_motion_style_steps">I steg</string>
 </resources>

@@ -5980,4 +5980,7 @@
     <string name="chart_motion_style_left">Vanaf links tekenen</string>
     <string name="chart_motion_style_bottom">Omhoog vanaf de onderkant</string>
     <string name="chart_motion_style_fade">Invagen</string>
+    <string name="chart_motion_style_right">Vanaf de nieuwste gegevens (rechts)</string>
+    <string name="chart_motion_style_center">Vanuit het midden naar buiten</string>
+    <string name="chart_motion_style_steps">In stappen</string>
 </resources>

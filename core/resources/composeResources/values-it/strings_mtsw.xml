@@ -4681,4 +4681,7 @@
     <string name="chart_motion_style_left">Disegno da sinistra</string>
     <string name="chart_motion_style_bottom">Salita dal basso</string>
     <string name="chart_motion_style_fade">Dissolvenza in entrata</string>
+    <string name="chart_motion_style_right">Dai dati più recenti (destra)</string>
+    <string name="chart_motion_style_center">Dal centro verso l\'esterno</string>
+    <string name="chart_motion_style_steps">A passi</string>
 </resources>

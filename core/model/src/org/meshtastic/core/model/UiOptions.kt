@@ -171,6 +171,11 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val CHART_MOTION_BOTTOM = 1
         const val CHART_MOTION_FADE = 2
 
+        /** More ways a chart draws itself: from the newest data (right), from the middle outward, or in steps. */
+        const val CHART_MOTION_RIGHT = 3
+        const val CHART_MOTION_CENTER = 4
+        const val CHART_MOTION_STEPS = 5
+
         /** How the round progress rings look: the old thick line or the thin iPhone-style outline. */
         const val RING_STYLE = "rings.style"
         const val RING_STYLE_CLASSIC = 0

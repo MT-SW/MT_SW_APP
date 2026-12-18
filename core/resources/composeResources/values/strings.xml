@@ -868,8 +868,11 @@
     <string name="chart_motion_scale">Chart animation scale</string>
     <string name="chart_motion_style">Chart style</string>
     <string name="chart_motion_style_bottom">Rising from the bottom</string>
+    <string name="chart_motion_style_center">From the middle outward</string>
     <string name="chart_motion_style_fade">Fade in</string>
     <string name="chart_motion_style_left">Drawn from the left</string>
+    <string name="chart_motion_style_right">From the newest data (right)</string>
+    <string name="chart_motion_style_steps">In steps</string>
     <string name="chart_style">Chart style</string>
     <string name="chart_style_flat">Flat (as before)</string>
     <string name="chart_style_glass">3D glass (gradient and gloss)</string>

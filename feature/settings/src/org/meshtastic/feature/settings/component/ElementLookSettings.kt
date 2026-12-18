@@ -60,8 +60,11 @@ import org.meshtastic.core.resources.button_style_summary
 import org.meshtastic.core.resources.chart_motion_scale
 import org.meshtastic.core.resources.chart_motion_style
 import org.meshtastic.core.resources.chart_motion_style_bottom
+import org.meshtastic.core.resources.chart_motion_style_center
 import org.meshtastic.core.resources.chart_motion_style_fade
 import org.meshtastic.core.resources.chart_motion_style_left
+import org.meshtastic.core.resources.chart_motion_style_right
+import org.meshtastic.core.resources.chart_motion_style_steps
 import org.meshtastic.core.resources.control_style_thin
 import org.meshtastic.core.resources.control_style_thin_summary
 import org.meshtastic.core.resources.dialog_see_through
@@ -653,6 +656,9 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
         listOf(
             UiOptions.CHART_MOTION_LEFT to Res.string.chart_motion_style_left,
             UiOptions.CHART_MOTION_BOTTOM to Res.string.chart_motion_style_bottom,
+            UiOptions.CHART_MOTION_RIGHT to Res.string.chart_motion_style_right,
+            UiOptions.CHART_MOTION_CENTER to Res.string.chart_motion_style_center,
+            UiOptions.CHART_MOTION_STEPS to Res.string.chart_motion_style_steps,
             UiOptions.CHART_MOTION_FADE to Res.string.chart_motion_style_fade,
         ),
         options,

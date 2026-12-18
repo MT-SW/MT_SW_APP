@@ -143,6 +143,8 @@ fun GenericMetricChart(
     // Key on layer count so Compose rebuilds the entire subtree when legend chip toggles
     // add/remove layers. rememberCartesianChart uses vararg internally, so changing the
     // argument count without a key corrupts the slot table.
+    // The drawing-in animation sits outside the key, so toggling a legend chip does not replay it.
+    val reveal = Modifier.revealFromStart()
     key(layers.size) {
         val zoomState = rememberVicoZoomState(zoomEnabled = true, initialZoom = Zoom.Content)
 
@@ -189,7 +191,8 @@ fun GenericMetricChart(
                     },
                 ),
                 modelProducer = modelProducer,
-                modifier = Modifier.fillMaxSize().then(if (glassCard) Modifier.padding(CARD_PADDING) else Modifier),
+                modifier =
+                Modifier.fillMaxSize().then(if (glassCard) Modifier.padding(CARD_PADDING) else Modifier).then(reveal),
                 scrollState = vicoScrollState,
                 zoomState = zoomState,
             )
@@ -228,7 +231,7 @@ fun MetricChartScaffold(
     Column(modifier = modifier) {
         if (isEmpty) return@Column
         val modelProducer = remember { CartesianChartModelProducer() }
-        val chartModifier = Modifier.weight(1f).padding(horizontal = 8.dp).padding(bottom = 0.dp).revealFromStart()
+        val chartModifier = Modifier.weight(1f).padding(horizontal = 8.dp).padding(bottom = 0.dp)
         content(modelProducer, chartModifier)
         Legend(
             legendData = legendData,

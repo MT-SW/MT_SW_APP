@@ -37,6 +37,7 @@ private const val POP_FROM_SCALE = 0.92f
 private const val POP_RISE_DP = 8
 private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
+private const val CHART_STEPS = 8
 private const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
 
@@ -101,6 +102,26 @@ fun Modifier.revealFromStart(key: Any? = Unit): Modifier {
     val style = rememberUiOptions()[UiOptions.CHART_MOTION_STYLE]
     return when (style) {
         UiOptions.CHART_MOTION_FADE -> graphicsLayer { alpha = progress }
+        UiOptions.CHART_MOTION_RIGHT ->
+            drawWithContent {
+                clipRect(left = size.width * (1f - progress), top = 0f, right = size.width, bottom = size.height) {
+                    this@drawWithContent.drawContent()
+                }
+            }
+        UiOptions.CHART_MOTION_CENTER ->
+            drawWithContent {
+                val half = size.width * progress / 2f
+                clipRect(left = size.width / 2f - half, top = 0f, right = size.width / 2f + half, bottom = size.height) {
+                    this@drawWithContent.drawContent()
+                }
+            }
+        UiOptions.CHART_MOTION_STEPS ->
+            drawWithContent {
+                val step = ((progress * CHART_STEPS).toInt() + 1).coerceAtMost(CHART_STEPS) / CHART_STEPS.toFloat()
+                clipRect(left = 0f, top = 0f, right = size.width * step, bottom = size.height) {
+                    this@drawWithContent.drawContent()
+                }
+            }
         UiOptions.CHART_MOTION_BOTTOM ->
             drawWithContent {
                 clipRect(left = 0f, top = size.height * (1f - progress), right = size.width, bottom = size.height) {

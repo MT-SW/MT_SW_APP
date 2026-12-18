@@ -3676,4 +3676,7 @@
     <string name="chart_motion_style_left">Прорисовка слева</string>
     <string name="chart_motion_style_bottom">Подъём снизу</string>
     <string name="chart_motion_style_fade">Появление</string>
+    <string name="chart_motion_style_right">От самых новых данных (справа)</string>
+    <string name="chart_motion_style_center">От центра к краям</string>
+    <string name="chart_motion_style_steps">Поэтапно</string>
 </resources>

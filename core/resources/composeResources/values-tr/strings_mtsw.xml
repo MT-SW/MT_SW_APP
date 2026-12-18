@@ -5840,4 +5840,7 @@
     <string name="chart_motion_style_left">Soldan çizilme</string>
     <string name="chart_motion_style_bottom">Alttan yükselme</string>
     <string name="chart_motion_style_fade">Belirme</string>
+    <string name="chart_motion_style_right">En yeni verilerden (sağdan)</string>
+    <string name="chart_motion_style_center">Ortadan dışa doğru</string>
+    <string name="chart_motion_style_steps">Adım adım</string>
 </resources>

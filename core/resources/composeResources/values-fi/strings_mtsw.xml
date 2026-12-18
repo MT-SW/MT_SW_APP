@@ -4435,4 +4435,7 @@
     <string name="chart_motion_style_left">Piirtyy vasemmalta</string>
     <string name="chart_motion_style_bottom">Nousee alhaalta</string>
     <string name="chart_motion_style_fade">Häivytys sisään</string>
+    <string name="chart_motion_style_right">Uusimmasta datasta (oikealta)</string>
+    <string name="chart_motion_style_center">Keskeltä ulospäin</string>
+    <string name="chart_motion_style_steps">Askelittain</string>
 </resources>

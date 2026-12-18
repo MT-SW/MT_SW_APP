@@ -5526,4 +5526,7 @@
     <string name="chart_motion_style_left">Balról rajzolódik</string>
     <string name="chart_motion_style_bottom">Alulról emelkedik</string>
     <string name="chart_motion_style_fade">Áttűnő megjelenés</string>
+    <string name="chart_motion_style_right">A legfrissebb adatoktól (jobbra)</string>
+    <string name="chart_motion_style_center">A közepétől kifelé</string>
+    <string name="chart_motion_style_steps">Lépésenként</string>
 </resources>
