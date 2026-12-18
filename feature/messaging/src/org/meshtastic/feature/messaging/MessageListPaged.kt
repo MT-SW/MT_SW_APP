@@ -69,6 +69,7 @@ import org.meshtastic.core.model.hasDisplayName
 import org.meshtastic.core.repository.isSenderMuted
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.arriveIn
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.feature.messaging.component.DateSeparator
 import org.meshtastic.feature.messaging.component.MessageItem
@@ -287,6 +288,7 @@ private fun MessageListPagedContent(
         }
 
     // Disable animations during scroll to prevent jank/stutter
+    val listOpenedAt = remember { nowMillis }
     val enableAnimations by remember { derivedStateOf { !listState.isScrollInProgress } }
 
     // Recomputes only when the loaded item count changes (a message arrives/loads) — same invalidation signal
@@ -378,7 +380,10 @@ private fun MessageListPagedContent(
 
                 if (message != null) {
                     val isFirstUnread = state.hasUnreadMessages && unreadDividerIndex == index
-                    val itemModifier = if (enableAnimations) motionItem() else Modifier
+                    // A message that arrived after this list was opened rises in; the older ones stay as they are.
+                    val isNewMessage = message.receivedTime > listOpenedAt
+                    val itemModifier =
+                        (if (enableAnimations) motionItem() else Modifier).arriveIn(isNewMessage, message.uuid)
                     // The separator belongs above the first message of each local day. At the top of the loaded
                     // range there is no older message to compare against, so only label it once paging has
                     // confirmed there is nothing older — otherwise the label would move as pages arrive.

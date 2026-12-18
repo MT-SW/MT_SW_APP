@@ -130,10 +130,13 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** The scale of those animations: an index into [PAGE_MOTION_SCALES] (0 = no animation, 4 = normal speed). */
         const val PAGE_MOTION_SCALE = "motion.pageScale"
         val PAGE_MOTION_SCALES =
-            floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f)
+            floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f, 3f, 3.5f, 4f)
 
         /** [PAGE_MOTION_SCALES] index of the normal speed. */
         const val PAGE_MOTION_SCALE_NORMAL = 4
+
+        /** The index the animations start at: ×1.5, clearly visible (the person can change every slider). */
+        const val PAGE_MOTION_SCALE_DEFAULT = 6
 
         /** Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES]. */
         const val POP_MOTION_SCALE = "motion.popScale"
@@ -426,17 +429,17 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(GLASS_SHADOW, 3)
             put(PRESS_SPRING, 1)
             put(PAGE_MOTION_STYLE, PAGE_MOTION_SLIDE)
-            put(PAGE_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
-            put(POP_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(PAGE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
+            put(POP_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
             put(POP_MOTION_STYLE, POP_MOTION_GROW)
-            put(LIST_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
-            put(ROUTE_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
-            put(CHART_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(LIST_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
+            put(ROUTE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
+            put(CHART_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
             put(LIST_MOTION_STYLE, LIST_MOTION_SLIDE_FADE)
             put(ROUTE_MOTION_STYLE, ROUTE_MOTION_FADE)
             put(CHART_MOTION_STYLE, CHART_MOTION_LEFT)
-            put(VALUE_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
-            put(MESSAGE_PULSE_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(VALUE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
+            put(MESSAGE_PULSE_SCALE, PAGE_MOTION_SCALE_DEFAULT)
             put(RING_STYLE, RING_STYLE_THIN)
             put(CONTROL_STYLE, CONTROL_STYLE_THIN)
             put(BUTTON_STYLE, BUTTON_STYLE_OUTLINE_GLASS)

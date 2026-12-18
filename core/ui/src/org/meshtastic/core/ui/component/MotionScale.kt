@@ -37,20 +37,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import kotlin.math.roundToInt
 
-private const val POP_MS = 240
-private const val POP_FROM_SCALE = 0.92f
-private const val POP_RISE_DP = 8
+private const val POP_MS = 320
+private const val POP_FROM_SCALE = 0.85f
+private const val POP_RISE_DP = 24
 private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
 private const val CHART_STEPS = 8
 private const val NUMBER_MS = 600
 private const val EXPAND_MS = 260
 private const val COLOR_MS = 400
+private const val ARRIVE_MS = 380
+private const val ARRIVE_RISE_DP = 40
+private const val ARRIVE_MAX_SCALE = 2f
+private const val ARRIVE_FROM_SCALE = 0.9f
 private const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
 
@@ -182,6 +187,30 @@ fun ExpandMotion(visible: Boolean, content: @Composable () -> Unit) {
         exit = shrinkVertically(tween(ms)) + fadeOut(tween(ms)),
     ) {
         Column { content() }
+    }
+}
+
+/**
+ * A message that has just arrived rises from below and fades in (the list animation scale); an older message, or one
+ * the list already showed, stays as it is. [isNew] is decided by the caller.
+ */
+@Composable
+fun Modifier.arriveIn(isNew: Boolean, key: Any? = Unit): Modifier {
+    val scale = rememberMotionScale(UiOptions.LIST_MOTION_SCALE)
+    if (!isNew || scale <= 0f) return this
+    val progress = remember(key) { Animatable(0f) }
+    LaunchedEffect(key, scale) {
+        progress.animateTo(1f, tween((ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = Decelerate))
+    }
+    val density = LocalDensity.current
+    val risePx = with(density) { (ARRIVE_RISE_DP * scale.coerceAtMost(ARRIVE_MAX_SCALE)).dp.toPx() }
+    return graphicsLayer {
+        val left = 1f - progress.value
+        alpha = progress.value
+        translationY = risePx * left
+        val grow = ARRIVE_FROM_SCALE + (1f - ARRIVE_FROM_SCALE) * progress.value
+        scaleX = grow
+        scaleY = grow
     }
 }
 

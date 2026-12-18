@@ -85,21 +85,21 @@ internal class NavMotionTracker {
 }
 
 private const val MAP_ROUTE_PREFIX = "MapRoute"
-private const val ENTER_MS = 320
-private const val EXIT_MS = 200
-private const val TAB_ENTER_MS = 240
+private const val ENTER_MS = 380
+private const val EXIT_MS = 240
+private const val TAB_ENTER_MS = 300
 private const val TAB_EXIT_MS = 150
 private const val FADE_ENTER_MS = 220
 private const val FADE_EXIT_MS = 140
-private const val SLIDE_IN_SHARE = 0.22f
-private const val SLIDE_BACK_SHARE = 0.12f
-private const val RISE_SHARE = 0.08f
-private const val DEPTH_IN = 0.08f
-private const val DEPTH_OUT = 0.04f
-private const val SOFT_IN = 0.04f
-private const val TAB_IN = 0.03f
+private const val SLIDE_IN_SHARE = 0.35f
+private const val SLIDE_BACK_SHARE = 0.2f
+private const val RISE_SHARE = 0.14f
+private const val DEPTH_IN = 0.12f
+private const val DEPTH_OUT = 0.06f
+private const val SOFT_IN = 0.06f
+private const val TAB_IN = 0.05f
 private const val DISTANCE_MIN = 0.5f
-private const val DISTANCE_MAX = 1.5f
+private const val DISTANCE_MAX = 3f
 
 private val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 private val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
