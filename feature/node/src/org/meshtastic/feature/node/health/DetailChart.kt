@@ -18,8 +18,6 @@
 
 package org.meshtastic.feature.node.health
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -51,7 +49,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -62,7 +59,10 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.ui.component.clipChartReveal
+import org.meshtastic.core.ui.component.rememberChartReveal
 import org.meshtastic.core.ui.component.rememberChartStyle
+import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import kotlin.math.abs
 import kotlin.time.Clock
@@ -120,9 +120,12 @@ internal fun LineAreaChart(
 
     var selectedX by remember { mutableStateOf<Float?>(null) }
     var width by remember { mutableFloatStateOf(0f) }
-    var target by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) { target = 1f }
-    val reveal by animateFloatAsState(target, tween(GROW_MILLIS), label = "reveal")
+    // The drawing-in follows the person's chart animation scale and style from Look.
+    val reveal = rememberChartReveal(baseMs = GROW_MILLIS)
+    // Fading is not possible for a drawn line here, so that style draws from the left.
+    val revealStyle =
+        rememberUiOptions()[UiOptions.CHART_MOTION_STYLE].takeIf { it != UiOptions.CHART_MOTION_FADE }
+            ?: UiOptions.CHART_MOTION_LEFT
 
     fun xOf(point: MetricPoint) = (point.timestampMillis - t0).toFloat() / span * width
     val selected = selectedX?.let { x -> sorted.minByOrNull { abs(xOf(it) - x) } }
@@ -169,6 +172,7 @@ internal fun LineAreaChart(
                     t0 = t0,
                     span = span,
                     reveal = reveal,
+                    revealStyle = revealStyle,
                     gridColor = gridColor,
                     selected = selected,
                     minPoint = sorted.minByOrNull { it.value },
@@ -196,6 +200,7 @@ private fun DrawScope.drawChart(
     t0: Long,
     span: Long,
     reveal: Float,
+    revealStyle: Int,
     gridColor: Color,
     selected: MetricPoint?,
     minPoint: MetricPoint?,
@@ -247,9 +252,7 @@ private fun DrawScope.drawChart(
             lineTo(x(drawn.first()), h)
             close()
         }
-    clipRect(left = 0f, top = 0f, right = w * reveal, bottom = h) {
-        drawLineChartBody(style, color, line, area, h)
-    }
+    clipChartReveal(revealStyle, reveal) { drawLineChartBody(style, color, line, area, h) }
 
     val outline = style == UiOptions.CHART_STYLE_OUTLINE
     listOfNotNull(minPoint, maxPoint).distinct().forEach {

@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
@@ -94,46 +95,44 @@ fun rememberReveal(
     return progress.value
 }
 
-/** A chart draws itself as it appears: from the left edge, from the bottom or by fading in (the person's choice). */
+/**
+ * Draws [block] only as far as a chart has been drawn in. [style] is one of the CHART_MOTION_* values and [progress]
+ * goes from 0 to 1. The fade style is not a clip, so it is left to the caller (it draws everything).
+ */
+fun DrawScope.clipChartReveal(style: Int, progress: Float, block: DrawScope.() -> Unit) {
+    val w = size.width
+    val h = size.height
+    when (style) {
+        UiOptions.CHART_MOTION_RIGHT -> clipRect(left = w * (1f - progress), top = 0f, right = w, bottom = h) { block() }
+        UiOptions.CHART_MOTION_CENTER -> {
+            val half = w * progress / 2f
+            clipRect(left = w / 2f - half, top = 0f, right = w / 2f + half, bottom = h) { block() }
+        }
+        UiOptions.CHART_MOTION_STEPS -> {
+            val step = ((progress * CHART_STEPS).toInt() + 1).coerceAtMost(CHART_STEPS) / CHART_STEPS.toFloat()
+            clipRect(left = 0f, top = 0f, right = w * step, bottom = h) { block() }
+        }
+        UiOptions.CHART_MOTION_BOTTOM -> clipRect(left = 0f, top = h * (1f - progress), right = w, bottom = h) { block() }
+        UiOptions.CHART_MOTION_FADE -> block()
+        else -> clipRect(left = 0f, top = 0f, right = w * progress, bottom = h) { block() }
+    }
+}
+
+/** How far a chart has been drawn in (0 to 1) by the person's chart animation scale; 1 straight away when it is off. */
+@Composable
+fun rememberChartReveal(key: Any? = Unit, baseMs: Int = REVEAL_MS): Float =
+    rememberReveal(UiOptions.CHART_MOTION_SCALE, key, baseMs)
+
+/** A chart draws itself as it appears, the way the person chose (from the left, newest first, from the middle, in steps, from the bottom or fading in). */
 @Composable
 fun Modifier.revealFromStart(key: Any? = Unit): Modifier {
-    val progress = rememberReveal(UiOptions.CHART_MOTION_SCALE, key, REVEAL_MS)
+    val progress = rememberChartReveal(key)
     if (progress >= 1f) return this
     val style = rememberUiOptions()[UiOptions.CHART_MOTION_STYLE]
-    return when (style) {
-        UiOptions.CHART_MOTION_FADE -> graphicsLayer { alpha = progress }
-        UiOptions.CHART_MOTION_RIGHT ->
-            drawWithContent {
-                clipRect(left = size.width * (1f - progress), top = 0f, right = size.width, bottom = size.height) {
-                    this@drawWithContent.drawContent()
-                }
-            }
-        UiOptions.CHART_MOTION_CENTER ->
-            drawWithContent {
-                val half = size.width * progress / 2f
-                clipRect(left = size.width / 2f - half, top = 0f, right = size.width / 2f + half, bottom = size.height) {
-                    this@drawWithContent.drawContent()
-                }
-            }
-        UiOptions.CHART_MOTION_STEPS ->
-            drawWithContent {
-                val step = ((progress * CHART_STEPS).toInt() + 1).coerceAtMost(CHART_STEPS) / CHART_STEPS.toFloat()
-                clipRect(left = 0f, top = 0f, right = size.width * step, bottom = size.height) {
-                    this@drawWithContent.drawContent()
-                }
-            }
-        UiOptions.CHART_MOTION_BOTTOM ->
-            drawWithContent {
-                clipRect(left = 0f, top = size.height * (1f - progress), right = size.width, bottom = size.height) {
-                    this@drawWithContent.drawContent()
-                }
-            }
-        else ->
-            drawWithContent {
-                clipRect(left = 0f, top = 0f, right = size.width * progress, bottom = size.height) {
-                    this@drawWithContent.drawContent()
-                }
-            }
+    return if (style == UiOptions.CHART_MOTION_FADE) {
+        graphicsLayer { alpha = progress }
+    } else {
+        drawWithContent { clipChartReveal(style, progress) { this@drawWithContent.drawContent() } }
     }
 }
 

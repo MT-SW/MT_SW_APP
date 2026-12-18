@@ -79,6 +79,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.MetricFormatter
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.network_health_hero_no_data
 import org.meshtastic.core.resources.network_health_hero_reporting
@@ -94,7 +95,9 @@ import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SegmentedProgressRing
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.clipChartReveal
 import org.meshtastic.core.ui.component.pressSpring
+import org.meshtastic.core.ui.component.rememberChartReveal
 import org.meshtastic.core.ui.component.rememberThinRings
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.BatteryEmpty
@@ -114,6 +117,7 @@ import org.meshtastic.core.ui.icon.SignalCellular4Bar
 import org.meshtastic.core.ui.icon.Temperature
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.theme.StatusColors.StatusOnline
+import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.util.tr
 
 private const val THIN_BAR_HEIGHT_DP = 8
@@ -128,6 +132,7 @@ private const val ROW_TINT_ALPHA = 0.10f
 // MT_SW: a faint tint, so the hero card does not stand out sharply from the screen.
 private const val HERO_TINT = 0.07f
 private const val SPARKLINE_FILL_ALPHA = 0.35f
+private const val SPARKLINE_REVEAL_MS = 700
 private const val SPARKLINE_STROKE_PX = 3f
 private const val SPARKLINE_DOT_RADIUS_PX = 5f
 
@@ -641,6 +646,10 @@ private fun NetworkHealthMetric.barFraction(node: NodeHealthInfo): Float? = when
 /** Line chart of recent values with a soft fill below it and a dot on the latest point; nothing under 2 points. */
 @Composable
 internal fun MetricSparkline(values: List<Float>, color: Color, modifier: Modifier = Modifier) {
+    // Drawn in by the person's chart animation scale; fading is not possible for a line here, so it draws from the left.
+    val reveal = rememberChartReveal(baseMs = SPARKLINE_REVEAL_MS)
+    val chosen = rememberUiOptions()[UiOptions.CHART_MOTION_STYLE]
+    val revealStyle = if (chosen == UiOptions.CHART_MOTION_FADE) UiOptions.CHART_MOTION_LEFT else chosen
     Canvas(modifier = modifier) {
         if (values.size < 2) return@Canvas
         val minV = values.min()
@@ -662,12 +671,14 @@ internal fun MetricSparkline(values: List<Float>, color: Color, modifier: Modifi
                 lineTo(0f, size.height)
                 close()
             }
-        drawPath(
-            path = fill,
-            brush = Brush.verticalGradient(listOf(color.copy(alpha = SPARKLINE_FILL_ALPHA), Color.Transparent)),
-        )
-        drawPath(path = line, color = color, style = Stroke(width = SPARKLINE_STROKE_PX))
-        drawCircle(color = color, radius = SPARKLINE_DOT_RADIUS_PX, center = lastPoint)
+        clipChartReveal(revealStyle, reveal) {
+            drawPath(
+                path = fill,
+                brush = Brush.verticalGradient(listOf(color.copy(alpha = SPARKLINE_FILL_ALPHA), Color.Transparent)),
+            )
+            drawPath(path = line, color = color, style = Stroke(width = SPARKLINE_STROKE_PX))
+            if (reveal >= 1f) drawCircle(color = color, radius = SPARKLINE_DOT_RADIUS_PX, center = lastPoint)
+        }
     }
 }
 
