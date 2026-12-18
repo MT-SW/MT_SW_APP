@@ -5530,4 +5530,5 @@
     <string name="chart_motion_style_center">A közepétől kifelé</string>
     <string name="chart_motion_style_steps">Lépésenként</string>
     <string name="value_motion_scale">Színváltási animáció mérete</string>
+    <string name="message_pulse_scale">Üzenetgyűrű mérete a térképen</string>
 </resources>

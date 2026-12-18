@@ -5844,4 +5844,5 @@
     <string name="chart_motion_style_center">Ortadan dışa doğru</string>
     <string name="chart_motion_style_steps">Adım adım</string>
     <string name="value_motion_scale">Renk değişimi animasyon ölçeği</string>
+    <string name="message_pulse_scale">Haritadaki mesaj halkasının ölçeği</string>
 </resources>

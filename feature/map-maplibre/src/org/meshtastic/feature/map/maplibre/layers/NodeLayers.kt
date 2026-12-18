@@ -223,6 +223,7 @@ fun NodeLayers(
 
     // Under the chips, so a pulse reads as a halo around the node rather than covering it.
     NodePulseLayer(nodes = nodes, unclustered = unclustered)
+    MessagePulseLayer(unclustered = unclustered)
 
     // The rings of the nodes that answered our SOS, also under the chips.
     SosAnswerLayer(unclustered = unclustered, onNodeClick = onNodeClick)

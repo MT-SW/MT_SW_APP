@@ -4685,4 +4685,5 @@
     <string name="chart_motion_style_center">Dal centro verso l\'esterno</string>
     <string name="chart_motion_style_steps">A passi</string>
     <string name="value_motion_scale">Scala dell\'animazione di cambio colore</string>
+    <string name="message_pulse_scale">Scala dell\'anello dei messaggi sulla mappa</string>
 </resources>

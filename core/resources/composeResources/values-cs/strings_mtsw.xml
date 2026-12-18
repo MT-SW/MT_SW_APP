@@ -4510,4 +4510,5 @@
     <string name="chart_motion_style_center">Od středu ven</string>
     <string name="chart_motion_style_steps">Po krocích</string>
     <string name="value_motion_scale">Měřítko animace změny barev</string>
+    <string name="message_pulse_scale">Měřítko kruhu zpráv na mapě</string>
 </resources>

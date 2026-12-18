@@ -4752,4 +4752,5 @@
     <string name="chart_motion_style_center">中央から外側へ</string>
     <string name="chart_motion_style_steps">段階的に</string>
     <string name="value_motion_scale">色変更アニメーションの倍率</string>
+    <string name="message_pulse_scale">地図上のメッセージリングの倍率</string>
 </resources>

@@ -6264,4 +6264,5 @@
     <string name="chart_motion_style_center">Od sredine prema van</string>
     <string name="chart_motion_style_steps">U koracima</string>
     <string name="value_motion_scale">Razmjer animacije promjene boje</string>
+    <string name="message_pulse_scale">Razmjer prstena poruka na karti</string>
 </resources>

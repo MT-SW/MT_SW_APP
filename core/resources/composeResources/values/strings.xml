@@ -3055,6 +3055,7 @@
     <string name="message_delivery_status">Message delivery status</string>
     <string name="message_device_managed">This radio is managed and can only be changed by a remote admin.</string>
     <string name="message_input_label">Message</string>
+    <string name="message_pulse_scale">Message ring on the map scale</string>
     <string name="message_routing_error_admin_bad_session_key">Admin session expired</string>
     <string name="message_routing_error_admin_bad_session_key_detail">The admin session key is missing, expired, or invalid. Request a new session before trying again.</string>
     <string name="message_routing_error_admin_public_key_unauthorized">Admin key not authorized</string>

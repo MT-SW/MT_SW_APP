@@ -4439,4 +4439,5 @@
     <string name="chart_motion_style_center">Keskeltä ulospäin</string>
     <string name="chart_motion_style_steps">Askelittain</string>
     <string name="value_motion_scale">Värinvaihtoanimaation mittakaava</string>
+    <string name="message_pulse_scale">Viestirenkaan mittakaava kartalla</string>
 </resources>

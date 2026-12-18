@@ -5083,4 +5083,5 @@
     <string name="chart_motion_style_center">Från mitten och utåt</string>
     <string name="chart_motion_style_steps">I steg</string>
     <string name="value_motion_scale">Skala för färgändringsanimation</string>
+    <string name="message_pulse_scale">Skala för meddelandering på kartan</string>
 </resources>

@@ -177,8 +177,9 @@ private fun Volts(voltage: Float?, contentColor: Color) {
     voltage
         ?.takeIf { it > 0 }
         ?.let {
+            val shown = rememberAnimatedFloat(it)
             Text(
-                text = MetricFormatter.voltage(it),
+                text = MetricFormatter.voltage(shown),
                 color = secondaryContentColor(contentColor),
                 style = MaterialTheme.typography.labelMedium,
             )

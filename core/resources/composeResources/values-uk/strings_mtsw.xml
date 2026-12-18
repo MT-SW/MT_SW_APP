@@ -5205,4 +5205,5 @@
     <string name="chart_motion_style_center">Від центру назовні</string>
     <string name="chart_motion_style_steps">Поетапно</string>
     <string name="value_motion_scale">Масштаб анімації зміни кольору</string>
+    <string name="message_pulse_scale">Масштаб кільця повідомлень на карті</string>
 </resources>

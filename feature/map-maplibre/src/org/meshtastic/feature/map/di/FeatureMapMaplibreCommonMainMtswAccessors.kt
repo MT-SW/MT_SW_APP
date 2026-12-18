@@ -23,6 +23,7 @@ import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.MapPrefs
 import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.NodeRepository
+import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.SosAcks
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.feature.map.coverage.CoverageController
@@ -45,6 +46,7 @@ interface FeatureMapMaplibreCommonMainMtswAccessors {
     val mapPrefs: MapPrefs
     val meshLogRepository: MeshLogRepository
     val nodeRepository: NodeRepository
+    val packetRepository: PacketRepository
     val propagationController: PropagationController
     val routePlayback: RoutePlayback
     val sosAcks: SosAcks

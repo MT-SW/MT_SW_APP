@@ -5318,4 +5318,5 @@
     <string name="chart_motion_style_center">Din centru spre exterior</string>
     <string name="chart_motion_style_steps">În etape</string>
     <string name="value_motion_scale">Scara animației de schimbare a culorii</string>
+    <string name="message_pulse_scale">Scara inelului de mesaje de pe hartă</string>
 </resources>

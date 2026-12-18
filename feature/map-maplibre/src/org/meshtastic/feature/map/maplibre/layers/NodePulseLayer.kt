@@ -23,13 +23,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import co.touchlab.kermit.Logger
 import org.maplibre.compose.expressions.dsl.const
 import org.maplibre.compose.layers.CircleLayer
+import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.Node
+import org.meshtastic.core.model.NodeAddress
+import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.ui.component.rememberMotionScale
+import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.heardJustNow
 import org.meshtastic.feature.map.maplibre.geojson.nodesToFeatureCollection
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
@@ -109,3 +119,66 @@ private const val PULSE_STEPS = 15
 private const val PULSE_START_DP = 18
 private const val PULSE_END_DP = 48
 private const val PULSE_PEAK_OPACITY = 0.6f
+
+/**
+ * A ring that grows around a node on the map that has just sent a message (a text in a channel or a direct one), so a
+ * new message can be seen on the map. The scale slider in Look sets its length; at 0 nothing is drawn. Our own
+ * messages and the first load of the conversations never ring.
+ */
+@Composable
+internal fun MessagePulseLayer(unclustered: List<Node>) {
+    val scale = rememberMotionScale(UiOptions.MESSAGE_PULSE_SCALE)
+    val packets = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().packetRepository }
+    var senders by remember { mutableStateOf<Set<String>>(emptySet()) }
+    LaunchedEffect(packets) {
+        val seen = HashSet<Pair<String, Int>>()
+        var first = true
+        packets.getContacts().collect { contacts ->
+            val fresh = HashSet<String>()
+            contacts.values.forEach { packet ->
+                val from = packet.from ?: return@forEach
+                if (from == NodeAddress.ID_LOCAL) return@forEach
+                if (seen.add(from to packet.id) && !first && nowMillis - packet.time <= MESSAGE_FRESH_MILLIS) {
+                    fresh.add(from)
+                }
+            }
+            first = false
+            if (fresh.isNotEmpty()) {
+                Logger.d { "Message ring: ${fresh.size} node(s) just sent a message" }
+                senders = fresh
+            }
+        }
+    }
+    val ringed = remember(senders, unclustered) { unclustered.filter { it.user.id in senders } }
+    val source = rememberFeatureSource(ringed) { nodesToFeatureCollection(ringed) }
+
+    val progress = remember { Animatable(PULSE_FINISHED) }
+    LaunchedEffect(ringed, scale) {
+        if (ringed.isNotEmpty() && scale > 0f) {
+            progress.snapTo(0f)
+            progress.animateTo(
+                PULSE_FINISHED,
+                animationSpec = tween((MESSAGE_PULSE_MILLIS * scale).roundToInt().coerceAtLeast(1), easing = LinearEasing),
+            )
+        }
+    }
+    val step by remember { derivedStateOf { (progress.value * PULSE_STEPS).roundToInt() } }
+    val fraction = step.toFloat() / PULSE_STEPS
+    val idle = ringed.isEmpty() || scale <= 0f || step >= PULSE_STEPS
+
+    CircleLayer(
+        id = "message-pulse",
+        source = source,
+        color = const(Color.Transparent),
+        strokeColor = const(MESSAGE_RING_COLOR),
+        strokeWidth = const(3.dp),
+        opacity = const(if (idle) 0f else (PULSE_FINISHED - fraction)),
+        strokeOpacity = const(if (idle) 0f else (PULSE_FINISHED - fraction)),
+        radius = const(lerp(PULSE_START_DP.dp, MESSAGE_END_DP.dp, fraction)),
+    )
+}
+
+private const val MESSAGE_PULSE_MILLIS = 1600
+private const val MESSAGE_FRESH_MILLIS = 5000L
+private const val MESSAGE_END_DP = 64
+private val MESSAGE_RING_COLOR = Color(0xFF2196F3)

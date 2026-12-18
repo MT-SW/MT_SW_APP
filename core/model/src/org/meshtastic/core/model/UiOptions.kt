@@ -171,6 +171,9 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val CHART_MOTION_BOTTOM = 1
         const val CHART_MOTION_FADE = 2
 
+        /** The ring on the map around a node that just sent a message: an index into [PAGE_MOTION_SCALES] (0 = none). */
+        const val MESSAGE_PULSE_SCALE = "motion.messagePulseScale"
+
         /** Smooth colour changes (signal quality and the like): an index into [PAGE_MOTION_SCALES]. */
         const val VALUE_MOTION_SCALE = "motion.valueScale"
 
@@ -433,6 +436,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(ROUTE_MOTION_STYLE, ROUTE_MOTION_FADE)
             put(CHART_MOTION_STYLE, CHART_MOTION_LEFT)
             put(VALUE_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
+            put(MESSAGE_PULSE_SCALE, PAGE_MOTION_SCALE_NORMAL)
             put(RING_STYLE, RING_STYLE_THIN)
             put(CONTROL_STYLE, CONTROL_STYLE_THIN)
             put(BUTTON_STYLE, BUTTON_STYLE_OUTLINE_GLASS)

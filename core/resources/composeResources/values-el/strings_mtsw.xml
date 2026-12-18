@@ -6192,4 +6192,5 @@
     <string name="chart_motion_style_center">Από το κέντρο προς τα έξω</string>
     <string name="chart_motion_style_steps">Σε βήματα</string>
     <string name="value_motion_scale">Κλίμακα κίνησης αλλαγής χρωμάτων</string>
+    <string name="message_pulse_scale">Κλίμακα δακτυλίου μηνυμάτων στον χάρτη</string>
 </resources>

@@ -128,6 +128,7 @@ import org.meshtastic.core.resources.look_preset_glass
 import org.meshtastic.core.resources.look_preset_iphone
 import org.meshtastic.core.resources.look_presets_summary
 import org.meshtastic.core.resources.look_presets_title
+import org.meshtastic.core.resources.message_pulse_scale
 import org.meshtastic.core.resources.nav_bar_haptics
 import org.meshtastic.core.resources.nav_bar_hide
 import org.meshtastic.core.resources.nav_bar_hide_far
@@ -668,6 +669,7 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
     )
     MotionScaleSlider(Res.string.chart_motion_scale, UiOptions.CHART_MOTION_SCALE, options, onChange)
     MotionScaleSlider(Res.string.value_motion_scale, UiOptions.VALUE_MOTION_SCALE, options, onChange)
+    MotionScaleSlider(Res.string.message_pulse_scale, UiOptions.MESSAGE_PULSE_SCALE, options, onChange)
 }
 
 /** One choice of the style of an animation kind: [choices] are the stored value and the name of each. */

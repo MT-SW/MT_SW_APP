@@ -4159,6 +4159,7 @@
     <string name="chart_motion_style_center">Od środka na zewnątrz</string>
     <string name="chart_motion_style_steps">Krokami</string>
     <string name="value_motion_scale">Skala animacji zmian kolorów</string>
+    <string name="message_pulse_scale">Skala pierścienia wiadomości na mapie</string>
     <string name="chart_style">Styl wykresów</string>
     <string name="chart_style_glass">Szkło 3D (gradient i połysk)</string>
     <string name="chart_style_gradient">Gradient</string>
