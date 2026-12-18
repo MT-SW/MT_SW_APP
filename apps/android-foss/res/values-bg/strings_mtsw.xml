@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="app_description">Mesh мрежа без интернет за защитена комуникация на големи разстояния чрез LoRa устройство.</string>
+    <string name="app_name">MT_SW_APP</string>
+    <string name="nfc_tag_emulation_service">Споделяне на контакти и канали на MT_SW</string>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">Същата статистика като в постоянното известие: състояние на мрежата или един проследяван възел</string>
+    <string name="widget_mesh_status_label">Статистика на MT_SW</string>
+    <string name="widget_sos_description">Докоснете бързо няколко пъти подред, за да изпратите сигнала за тревога (номерът се задава в SOS)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">Изпратено</string>
+</resources>

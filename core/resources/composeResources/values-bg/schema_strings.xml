@@ -309,5 +309,5 @@
     <string name="schema_telemetry_environment_display_fahrenheit">Показателите на околната среда използват Фаренхайт</string>
     <string name="schema_telemetry_environment_measurement_enabled">Модулът за измерване на околната среда е активиран</string>
     <string name="schema_telemetry_environment_update_interval">Интервал на актуализиране на показателите за средата</string>
-    <string name="schema_serial_rxd"></string>
+    <string name="schema_serial_rxd">GPIO пин за получаване на данни (rxd)</string>
 </resources>

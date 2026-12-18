@@ -119,7 +119,7 @@
     <string name="bluetooth_feature_config">Конфигурация</string>
     <string name="bluetooth_feature_config_description">Управлявайте безжично настройките и каналите на вашето устройство.</string>
     <string name="bluetooth_feature_discovery">Откриване</string>
-    <string name="bluetooth_feature_discovery_description">Намерете и идентифицирайте устройства mesh близо до вас.</string>
+    <string name="bluetooth_feature_discovery_description">Намерете и разпознайте устройства mesh в близост.</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_scan_location_services_disabled">Услугите за местоположение са изключени. Включете ги, за сканиране за устройства наблизо.</string>
     <string name="bluetooth_scan_missing_permission">Bluetooth сканирането изисква разрешение. Предоставете разрешение на "Устройства наблизо" (или "Местоположение"), за намиране на устройства.</string>
@@ -212,7 +212,7 @@
     <string name="config_device_tzdef_summary">Часова зона за дати на екрана на устройството и в дневника.</string>
     <string name="config_device_use_phone_tz">Използване на часовата зона на телефона</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
-    <string name="config_lora_modem_preset_summary">Налични предварително зададени настройки на модема, по подразбиране е Дълъг Бърз.</string>
+    <string name="config_lora_modem_preset_summary">Налични модемни пресети. Пресетът по подразбиране за MT_SW_FIRMWARE е Narrow Fast.</string>
     <string name="config_lora_region_summary">Регионът, където ще използвате радиостанциите си.</string>
     <string name="config_saved_restarting">Възелът се рестартира и ще бъде за кратко недостъпен.</string>
     <string name="config_security_private_key">Използва се за създаване на споделен ключ с отдалечено устройство.</string>
@@ -292,7 +292,7 @@
     <!-- DESKTOP -->
     <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Изход</string>
-    <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
+    <string name="desktop_tray_tooltip">MT_SW_APP</string>
     <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s е готов за изтегляне.</string>
     <string name="desktop_update_available_title">Налична е актуализация на приложението</string>
     <string name="desktop_update_download">Изтегляне на актуализация %1$s</string>
@@ -300,8 +300,8 @@
     <!-- DEVICE -->
     <string name="device">Устройство</string>
     <string name="device_configuration">Конфигурация на устройството</string>
-    <string name="device_db_cache_limit">Лимит на кеша на DB на устройството</string>
-    <string name="device_db_cache_limit_summary">Максимален брой бази данни на устройства, които да се съхраняват на този телефон</string>
+    <string name="device_db_cache_limit">Колко бази данни на устройства да се пазят</string>
+    <string name="device_db_cache_limit_summary">Колко бази данни на устройства приложението пази едновременно (отделна за всяко устройство, независимо дали се свързвате през Bluetooth, Wi-Fi или USB). Минимумът е 3, защото едновременно могат да бъдат свързани до 3 устройства. Базите на запазените устройства никога не се изтриват. Когато се добави друга, се изтрива базата на това друго устройство, използвано най-отдавна.</string>
     <string name="device_links_i_want_one">Искам един</string>
     <string name="device_links_open_in_browser">Отваряне в браузър</string>
     <string name="device_metrics_label_value">%1$s: %2$s</string>
@@ -325,12 +325,12 @@
     <string name="disconnected">Прекъсната връзка</string>
     <string name="discovered_network_devices">Открити мрежови устройства</string>
     <!-- DISCOVERY -->
-    <string name="discovery_connection_warning">Не е свързано. Свържете се с устройство mesh, за да започнете сканирането.</string>
+    <string name="discovery_connection_warning">Няма връзка. Свържете се с устройство mesh, за да започнете сканиране.</string>
     <string name="discovery_delete_session">Изтриване на сесията</string>
     <string name="discovery_dwell_minutes">%1$d мин</string>
     <string name="discovery_keep_screen_awake">Поддържане на екрана активен</string>
     <string name="discovery_not_connected">Не е свързано</string>
-    <string name="discovery_not_connected_description">Свързване с устройство mesh, за започване на сканирането.</string>
+    <string name="discovery_not_connected_description">Свържете се с устройство mesh, за да започнете сканиране.</string>
     <string name="discovery_scan_complete">Сесията е завършена</string>
     <string name="discovery_scan_failed">Сканирането не е успешно: %1$s</string>
     <string name="discovery_scan_history">История на сканирането</string>
@@ -363,7 +363,7 @@
     <!-- DISTANCE -->
     <string name="distance">Разстояние</string>
     <string name="distance_measurements">Измервания на разстояния</string>
-    <string name="distance_measurements_description">Показване на разстоянието между вашия телефон и други възли на mesh с позиции.</string>
+    <string name="distance_measurements_description">Показвай разстоянието между вашия телефон и другите mesh възли с известна позиция.</string>
     <!-- DOC -->
     <string name="doc_auto_translated">Автоматично преведено</string>
     <string name="doc_clear_search">Изчистване на търсенето</string>
@@ -452,7 +452,7 @@
     <string name="external_notification_config">Конфигуриране на външни известия</string>
     <string name="factory_reset">Фабрично нулиране</string>
     <string name="fair">Задоволителен</string>
-    <string name="fallback_node_name">MT_SW_APP %1$s </string>
+    <string name="fallback_node_name">MT_SW_APP %1$s</string>
     <string name="favorite">Любим</string>
     <string name="favorite_add">Добавяне на '%1$s' като любим възел?</string>
     <string name="favorite_remove">Премахване на '%1$s' като любим възел?</string>
@@ -467,7 +467,7 @@
     <!-- FIRMWARE -->
     <string name="firmware">Фърмуер</string>
     <string name="firmware_edition">Версия на фърмуера</string>
-    <string name="firmware_event_ended_banner">%1$s приключи. Върнете се към стандартния фърмуер на MT_SW, за да възстановите нормалните функции.</string>
+    <string name="firmware_event_ended_banner">%1$s приключи. Върнете се към стандартния фърмуер MT_SW, за да възстановите нормалните функции.</string>
     <string name="firmware_event_ended_button">Актуализиране на фърмуера</string>
     <string name="firmware_gate_title">Изисква се актуализация на фърмуера</string>
     <string name="firmware_gate_update">Актуализиране на фърмуера</string>
@@ -478,7 +478,7 @@
     <string name="firmware_maintenance_unsupported_device">Това устройство не поддържа изтриване от приложението.</string>
     <string name="firmware_maintenance_upgrade_bootloader_action">Надграждане на буутлоудъра</string>
     <string name="firmware_maintenance_upgrade_confirm_title">Надграждане на буутлоудъра?</string>
-    <string name="firmware_old">Фърмуерът на радиото е твърде стар, за да общува с това приложение. За повече информация относно това вижте <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">нашето ръководство за инсталиране на фърмуер</a>.</string>
+    <string name="firmware_old">Фърмуерът на устройството е твърде стар, за да комуникира с това приложение. За повече информация вижте &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;нашето ръководство за инсталиране на фърмуер&lt;/a&gt;.</string>
     <string name="firmware_recovery_button">Възобновяване на актуализацията на фърмуера</string>
     <string name="firmware_too_old">Необходима е актуализация на фърмуера.</string>
     <string name="firmware_update_alpha">Алфа</string>
@@ -487,7 +487,7 @@
     <string name="firmware_update_battery_low">Батерията е твърде изтощена (%1$d%). Моля, заредете устройството си преди актуализиране.</string>
     <string name="firmware_update_bootloader_downloading">Изтегляне на буутлоудъра...</string>
     <string name="firmware_update_bootloader_installed">Буутлоудър: %1$s</string>
-    <string name="firmware_update_bootloader_installing">Инсталиране на буутлоудъра. Това отнема няколко минути.</string>
+    <string name="firmware_update_bootloader_installing">Инсталиране на bootloader. Това отнема няколко минути. Ако дълго не се върне, изключете USB кабела и го захранете от батерията.</string>
     <string name="firmware_update_bootloader_latest">Най-нов буутлоудър: %1$s</string>
     <string name="firmware_update_bootloader_uploading">Качване на буутлоудъра, стъпка 1 от 2...</string>
     <string name="firmware_update_checking">Проверка за актуализации...</string>
@@ -630,7 +630,7 @@
     <string name="license_notice">Свободен софтуер, разпространяван под лиценза GNU General Public License v3, без гаранция. Можете да го разпространявате повторно при условията на същия лиценз.</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">Лицензиран радиолюбител (Ham)</string>
-    <string name="licensed_amateur_radio_text">Активирането на тази опция дезактивира криптирането и не е съвместимо с мрежата mesh по подразбиране.</string>
+    <string name="licensed_amateur_radio_text">Включването на тази опция изключва криптирането и не е съвместимо със стандартната мрежа MT_SW.</string>
     <string name="licensed_mode_enable_confirm">Активиране на лицензиран режим</string>
     <string name="licensed_mode_enable_title">Да се ​​активира лицензиран (Радиолюбителски) режим?</string>
     <!-- LIVE -->
@@ -673,7 +673,7 @@
         <item quantity="one">%1$d ден</item>
         <item quantity="other">%1$d дни</item>
     </plurals>
-    <string name="log_retention_days_summary">Изберете колко дълго да се съхраняват журналите. Изберете "Никога", за да се съхраняват всички журнали.</string>
+    <string name="log_retention_days_summary">За колко дни приложението пази получените пакети, от които се изчисляват статистиките и графиките. По-старите се изтриват.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d час</item>
         <item quantity="other">%1$d часа</item>
@@ -691,7 +691,7 @@
     <string name="lora_preset_region">%1$s · %2$s</string>
     <string name="lora_value_none">Няма</string>
     <string name="low_battery">Изтощена батерия</string>
-    <string name="low_battery_message">%1$sВъзела %1$s има слаба батерия (%2$d%)</string>
+    <string name="low_battery_message">Възелът %1$s има слаба батерия (%2$d%)</string>
     <string name="low_battery_title">Батерията е изтощена: %1$s</string>
     <string name="low_entropy_key_title">Открит е слаб ключ за криптиране</string>
     <string name="manage_map_layers">Управление на слоевете на картата</string>
@@ -814,9 +814,9 @@
     <string name="message_status_enroute">Изпраща се...</string>
     <string name="message_status_queued">Наредено на опашка за изпращане</string>
     <string name="message_status_recipient_delivered">Доставено на получателя</string>
-    <string name="message_status_sfpp_routing"></string>
+    <string name="message_status_sfpp_routing">Маршрутизиране през веригата SF++…</string>
     <string name="message_status_unknown">Неизвестно</string>
-    <string name="message_translated_label">Преведено</string>
+    <string name="message_translated_label">Преведено (AI)</string>
     <string name="messages">Съобщения</string>
     <string name="metric_channel_label">%1$s %2$d</string>
     <string name="micrograms_per_cubic_meter">µg/m³</string>
@@ -853,7 +853,7 @@
     <string name="mqtt_topic_finder_level_subdivision">Щат или провинция</string>
     <string name="mqtt_topic_finder_nodes">възли</string>
     <string name="must_set_region">Трябва да зададете регион!</string>
-    <string name="must_update">Трябва да актуализирате това приложение в магазина за приложения (или GitHub). Приложението е твърде старо, за да говори с този фърмуер на радиото. Моля, прочетете нашите <a href="https://meshtastic.org/docs/software/android/installation">документи</a> по тази тема.</string>
+    <string name="must_update">Трябва да актуализирате това приложение от магазина (или от GitHub). То е твърде старо, за да комуникира с фърмуера на това устройство. Прочетете нашата &lt;a href="https://meshtastic.org/docs/software/android/installation"&gt;документация&lt;/a&gt; по тази тема.</string>
     <!-- MUTE -->
     <string name="mute_1_week">1 седмица</string>
     <string name="mute_8_hours">8 часа</string>
@@ -951,7 +951,7 @@
     <string name="notes">Бележки</string>
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">Mesh</string>
-    <string name="notification_permissions_description">MT_SW_APP използва известия, за да ви държи в течение за нови съобщения и други важни събития. Можете да актуализирате разрешенията си за известия по всяко време от настройките.</string>
+    <string name="notification_permissions_description">MT_SW_APP използва известия, за да ви информира за нови съобщения и други важни събития. Разрешенията за известия можете да промените по всяко време от настройките.</string>
     <string name="notification_reaction_to">%1$s към “%2$s”</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">Известия за канал и директни съобщения.</string>
@@ -979,7 +979,7 @@
     <string name="open_bluetooth_settings">Отваряне на настройките на Bluetooth</string>
     <string name="open_compass">Отваряне на компас</string>
     <string name="open_settings">Отваряне на настройките</string>
-    <string name="open_source_description">MT_SW_APP е изграден със следните библиотеки с отворен код. Докоснете която и да е библиотека, за да видите нейния лиценз.</string>
+    <string name="open_source_description">MT_SW_APP е изграден с използване на следните библиотеки с отворен код. Докоснете коя да е библиотека, за да видите нейния лиценз.</string>
     <string name="open_source_libraries">Библиотеки с отворен код</string>
     <string name="open_wifi_settings">Отваряне на настройките на Wi-Fi</string>
     <string name="options">Опции</string>
@@ -1001,7 +1001,7 @@
     <string name="periodic_position_broadcast">Периодично излъчване на позиция</string>
     <!-- PERMISSION -->
     <string name="permission_location_summary">Покажете местоположението си на картата и го споделете с mesh</string>
-    <string name="permission_missing_31">MT_SW_APP се нуждае от активирани разрешения за "Устройства наблизо", за да намира и да се свързва с устройства чрез Bluetooth. Можете да ги дезактивирате, когато не се използват.</string>
+    <string name="permission_missing_31">MT_SW_APP се нуждае от разрешението „Устройства в близост“, за да намира и свързва устройства през Bluetooth. Можете да го изключите, когато не се използва.</string>
     <string name="permission_state_not_applicable">Не се изисква в тази версия на Android</string>
     <!-- PERMISSIONS -->
     <string name="permissions">Разрешения</string>
@@ -1009,7 +1009,7 @@
     <string name="permissions_hide">Скриване на разрешенията</string>
     <string name="permissions_show">Показване на разрешенията</string>
     <string name="phone_location">Местоположение на телефона</string>
-    <string name="phone_location_description">MT_SW_APP използва местоположението на телефона ви, за да активира редица функции. Можете да актуализирате разрешенията си за местоположение по всяко време от настройките.</string>
+    <string name="phone_location_description">MT_SW_APP използва местоположението на телефона ви, за да включи редица функции. Можете да обновите разрешенията за местоположение по всяко време от настройките.</string>
     <string name="pin_selected">ПИН</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d час</item>
@@ -1020,8 +1020,8 @@
         <item quantity="other">%1$d милисекунди</item>
     </plurals>
     <plurals name="plurals_minutes">
-        <item quantity="one">%1$d минута</item>
-        <item quantity="other">%1$d минути</item>
+        <item quantity="one">%1$d мин</item>
+        <item quantity="other">%1$d мин</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d секунда</item>
@@ -1183,13 +1183,13 @@
     <string name="security_icon_badge_warning_description">Предупредителна значка</string>
     <string name="security_icon_description">Състояние на сигурността</string>
     <string name="security_icon_help_dismiss">Отхвърляне</string>
-    <string name="security_icon_help_green_lock">Зеленият катинар означава, че каналът е сигурно криптиран със 128 или 256-битов AES ключ.</string>
-    <string name="security_icon_help_red_open_lock">Червеният отворен катинар означава, че каналът не е сигурно криптиран, използва се за точни данни за местоположение и не използва ключ или използва известен ключ от 1 байт.</string>
+    <string name="security_icon_help_green_lock">Златен катинар означава, че каналът е сигурно шифрован с AES ключ от 128 или 256 бита.</string>
+    <string name="security_icon_help_red_open_lock">Виолетов отворен катинар означава, че каналът не е сигурно шифрован, използва се за точни данни за местоположение и не използва никакъв ключ или използва известен ключ от 1 байт.</string>
     <string name="security_icon_help_show_all">Показване на всички значения</string>
     <string name="security_icon_help_show_less">Показване на текущия статус</string>
     <string name="security_icon_help_title">Сигурност на канала</string>
     <string name="security_icon_help_title_all">Значения на сигурността на канала</string>
-    <string name="security_icon_help_yellow_open_lock">Жълтият отворен катинар означава, че каналът не е сигурно криптиран, не се използва за точни данни за местоположение и не използва ключ или използва известен ключ от 1 байт.</string>
+    <string name="security_icon_help_yellow_open_lock">Червеното отворено катинарче означава, че каналът не е защитено шифрован, не се използва за точни данни за местоположение и не използва никакъв ключ или използва известен ключ от 1 байт.</string>
     <string name="security_icon_insecure_no_precise">Несигурен канал, не е прецизен</string>
     <string name="security_icon_insecure_precise_only">Несигурен канал, прецизно местоположение</string>
     <string name="security_icon_secure">Сигурно</string>
@@ -1251,7 +1251,7 @@
     <string name="skip">Пропускане</string>
     <string name="slot">Слот</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Съотношение сигнал/шум, мярка, използвана в комуникациите за количествено определяне на нивото на желания сигнал спрямо нивото на фоновия шум. В Meshtastic и други безжични системи, по-високото съотношение сигнал/шум показва по-ясен сигнал, който може да подобри надеждността и качеството на предаване на данни.</string>
+    <string name="snr_definition">Съотношение сигнал/шум, мярка, използвана в комуникациите за количествено определяне на нивото на желания сигнал спрямо нивото на фоновия шум. В MT_SW и други безжични системи, по-високото съотношение сигнал/шум показва по-ясен сигнал, който може да подобри надеждността и качеството на предаване на данни.</string>
     <string name="soil_temperature">Темп. на почвата</string>
     <string name="speed">Скорост</string>
     <string name="speed_kmh">%1$d Km/h</string>
@@ -1259,7 +1259,7 @@
     <string name="stay_connected_anywhere">Останете свързани навсякъде</string>
     <string name="success">Успех</string>
     <string name="supported">Поддържан</string>
-    <string name="supported_by_community">Поддържа се от общността Meshtastic</string>
+    <string name="supported_by_community">Поддържа се от общността</string>
     <string name="swipe_action_delete">Изтриване</string>
     <string name="swipe_action_mute">Заглуши</string>
     <string name="swipe_action_unmute">Включване на звука</string>
@@ -1281,8 +1281,8 @@
     <string name="telemetry_config">Конфигуриране на телеметрията</string>
     <string name="temperature">Темп</string>
     <string name="theme">Тема</string>
-    <string name="theme_dark">Тъмна</string>
-    <string name="theme_light">Светла</string>
+    <string name="theme_dark">Стандартна</string>
+    <string name="theme_light">Стандартна</string>
     <string name="theme_system">По подразбиране на системата</string>
     <string name="time">Време</string>
     <string name="timestamp">Времево клеймо</string>
@@ -1291,10 +1291,10 @@
     <string name="traceroute">Трасиране на маршрут</string>
     <string name="traceroute_diff">Отскоци към %1$d Отскоци на връщане %2$d</string>
     <string name="traceroute_direct">Директно</string>
-    <string name="traceroute_duration">Продължителност: %1$s s</string>
+    <string name="traceroute_duration">Време на маршрута: %1$s s</string>
     <plurals name="traceroute_hops">
-        <item quantity="one">1 отскок</item>
-        <item quantity="other">%d отскока</item>
+        <item quantity="one">1 скок</item>
+        <item quantity="other">%1$d скока</item>
     </plurals>
     <string name="traceroute_log">Трасиране на маршрут</string>
     <string name="traceroute_no_response">Няма отговор</string>
@@ -1382,7 +1382,7 @@
     <!-- WEBSOCKET -->
     <string name="weight">Тегло</string>
     <string name="what_is_meshtastic">Какво е MT_SW?</string>
-    <string name="what_is_meshtastic_description">Мрежа с отворен код, работеща независимо от централизирана инфраструктура (off-grid), децентрализирана и изградена на принципа на мрежовата топология (mesh), която функционира чрез достъпни радиоустройства с ниска консумация на енергия.</string>
+    <string name="what_is_meshtastic_description">MT_SW е приложение и общност около отворена LoRa mesh мрежа, която работи без интернет и без базови станции: радиата предават съобщения от възел на възел. Приложението разширява оригинала с планировчик на връзки, панорама на терена, офлайн асистент и преводач с ИИ, допълнителна статистика, по-богат списък с възли и много настройки. Създаваме го заедно с местната общност в Свентокшиския регион и всеки може да се присъедини.</string>
     <!-- WIDGET -->
     <string name="widget_packets_bad">Лош</string>
     <string name="widget_telemetry_title">Телеметрия</string>
@@ -1432,6 +1432,6 @@
     <string name="action_delete_message">Изтриване на съобщението</string>
     <string name="map_cache_tiles">%1$d плочки</string>
     <string name="map_download_errors">Свалянето приключи с %1$d грешки</string>
-    <string name="mqtt_topic_finder_nothing_heard"></string>
+    <string name="mqtt_topic_finder_nothing_heard">По време на пробата нищо не беше чуто.</string>
     <string name="nodes_queued_for_deletion">%1$d възела са на опашка за изтриване:</string>
 </resources>
