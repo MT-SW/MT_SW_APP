@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -25,6 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -39,6 +41,7 @@ private const val POP_RISE_DP = 8
 private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
 private const val CHART_STEPS = 8
+private const val COLOR_MS = 400
 private const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
 
@@ -134,6 +137,14 @@ fun Modifier.revealFromStart(key: Any? = Unit): Modifier {
     } else {
         drawWithContent { clipChartReveal(style, progress) { this@drawWithContent.drawContent() } }
     }
+}
+
+/** A colour that changes smoothly to [target] (signal quality and the like); at once when the animations are off. */
+@Composable
+fun rememberAnimatedColor(target: Color): Color {
+    val scale = rememberMotionScale(UiOptions.VALUE_MOTION_SCALE)
+    val duration = (COLOR_MS * scale).roundToInt()
+    return animateColorAsState(target, tween(duration), label = "valueColor").value
 }
 
 /** A list row that slides to its new place when the list changes, and fades in and out; none with the animations off. */

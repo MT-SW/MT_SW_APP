@@ -146,7 +146,7 @@ fun LoraSignalIndicator(
             modifier = Modifier.size(SIZE_ICON_DP.dp),
             imageVector = vectorResource(quality?.icon ?: Res.drawable.ic_signal_cellular_alt),
             contentDescription = stringResource(Res.string.signal_quality),
-            tint = quality?.color?.invoke() ?: MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = rememberAnimatedColor(quality?.color?.invoke() ?: MaterialTheme.colorScheme.onSurfaceVariant),
         )
         Text(
             text = "${stringResource(Res.string.signal)} " + stringResource(quality?.nameRes ?: Res.string.unknown),
@@ -160,7 +160,7 @@ fun LoraSignalIndicator(
 @Composable
 fun Snr(snr: Float?, modifier: Modifier = Modifier, modemPreset: ModemPreset? = LocalModemPreset.current) {
     if (snr == null) return
-    val color: Color = determineSignalQuality(snr, modemPreset).color.invoke()
+    val color: Color = rememberAnimatedColor(determineSignalQuality(snr, modemPreset).color.invoke())
 
     Text(
         modifier = modifier,

@@ -4751,4 +4751,5 @@
     <string name="chart_motion_style_right">Von den neuesten Daten (rechts)</string>
     <string name="chart_motion_style_center">Von der Mitte nach außen</string>
     <string name="chart_motion_style_steps">In Schritten</string>
+    <string name="value_motion_scale">Skalierung der Farbwechsel-Animation</string>
 </resources>

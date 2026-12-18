@@ -171,6 +171,9 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val CHART_MOTION_BOTTOM = 1
         const val CHART_MOTION_FADE = 2
 
+        /** Smooth colour changes (signal quality and the like): an index into [PAGE_MOTION_SCALES]. */
+        const val VALUE_MOTION_SCALE = "motion.valueScale"
+
         /** More ways a chart draws itself: from the newest data (right), from the middle outward, or in steps. */
         const val CHART_MOTION_RIGHT = 3
         const val CHART_MOTION_CENTER = 4
@@ -429,6 +432,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(LIST_MOTION_STYLE, LIST_MOTION_SLIDE_FADE)
             put(ROUTE_MOTION_STYLE, ROUTE_MOTION_FADE)
             put(CHART_MOTION_STYLE, CHART_MOTION_LEFT)
+            put(VALUE_MOTION_SCALE, PAGE_MOTION_SCALE_NORMAL)
             put(RING_STYLE, RING_STYLE_THIN)
             put(CONTROL_STYLE, CONTROL_STYLE_THIN)
             put(BUTTON_STYLE, BUTTON_STYLE_OUTLINE_GLASS)

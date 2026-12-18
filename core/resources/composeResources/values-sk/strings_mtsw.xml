@@ -5990,4 +5990,5 @@
     <string name="chart_motion_style_right">Od najnovších dát (vpravo)</string>
     <string name="chart_motion_style_center">Od stredu smerom von</string>
     <string name="chart_motion_style_steps">Po krokoch</string>
+    <string name="value_motion_scale">Mierka animácie zmeny farby</string>
 </resources>

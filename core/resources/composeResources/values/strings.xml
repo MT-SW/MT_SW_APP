@@ -5289,6 +5289,7 @@
     <string name="user_string">User String</string>
     <string name="userinfo">User Info</string>
     <string name="uv_lux">UV Lux</string>
+    <string name="value_motion_scale">Colour change animation scale</string>
     <!-- VANITY -->
     <string name="vanity_any_color">Any colour</string>
     <string name="vanity_apply">Apply</string>

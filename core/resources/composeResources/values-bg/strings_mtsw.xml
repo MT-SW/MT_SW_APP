@@ -4818,4 +4818,5 @@
     <string name="chart_motion_style_right">От най-новите данни (отдясно)</string>
     <string name="chart_motion_style_center">От средата навън</string>
     <string name="chart_motion_style_steps">На стъпки</string>
+    <string name="value_motion_scale">Скала на анимацията на смяна на цветовете</string>
 </resources>

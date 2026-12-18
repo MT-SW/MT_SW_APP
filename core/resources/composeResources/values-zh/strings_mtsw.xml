@@ -4653,4 +4653,5 @@
     <string name="chart_motion_style_right">从最新数据开始（右侧）</string>
     <string name="chart_motion_style_center">从中间向外</string>
     <string name="chart_motion_style_steps">分步显示</string>
+    <string name="value_motion_scale">颜色变化动画缩放</string>
 </resources>

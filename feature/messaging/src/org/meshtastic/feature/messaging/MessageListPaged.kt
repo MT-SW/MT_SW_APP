@@ -69,6 +69,7 @@ import org.meshtastic.core.model.hasDisplayName
 import org.meshtastic.core.repository.isSenderMuted
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.feature.messaging.component.DateSeparator
 import org.meshtastic.feature.messaging.component.MessageItem
 import org.meshtastic.feature.messaging.component.MessageStatusDialog
@@ -377,7 +378,7 @@ private fun MessageListPagedContent(
 
                 if (message != null) {
                     val isFirstUnread = state.hasUnreadMessages && unreadDividerIndex == index
-                    val itemModifier = if (enableAnimations) Modifier.animateItem() else Modifier
+                    val itemModifier = if (enableAnimations) motionItem() else Modifier
                     // The separator belongs above the first message of each local day. At the top of the loaded
                     // range there is no older message to compare against, so only label it once paging has
                     // confirmed there is nothing older — otherwise the label would move as pages arrive.

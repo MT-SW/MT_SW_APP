@@ -189,6 +189,7 @@ import org.meshtastic.core.resources.route_motion_style
 import org.meshtastic.core.resources.route_motion_style_both
 import org.meshtastic.core.resources.route_motion_style_fade
 import org.meshtastic.core.resources.route_motion_style_thicken
+import org.meshtastic.core.resources.value_motion_scale
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.LookPreview
@@ -665,6 +666,7 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
         onChange,
     )
     MotionScaleSlider(Res.string.chart_motion_scale, UiOptions.CHART_MOTION_SCALE, options, onChange)
+    MotionScaleSlider(Res.string.value_motion_scale, UiOptions.VALUE_MOTION_SCALE, options, onChange)
 }
 
 /** One choice of the style of an animation kind: [choices] are the stored value and the name of each. */

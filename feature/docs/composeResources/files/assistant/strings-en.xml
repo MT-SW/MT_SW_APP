@@ -925,6 +925,9 @@
 
 
 
+
+
+
     <string name="clean_node_database_title">Clean Node Database</string>
 
 
@@ -5232,6 +5235,7 @@
 
 
     <string name="ui_scale">App scale</string>
+
 
 
 

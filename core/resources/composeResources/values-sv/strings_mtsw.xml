@@ -5082,4 +5082,5 @@
     <string name="chart_motion_style_right">Från den senaste datan (höger)</string>
     <string name="chart_motion_style_center">Från mitten och utåt</string>
     <string name="chart_motion_style_steps">I steg</string>
+    <string name="value_motion_scale">Skala för färgändringsanimation</string>
 </resources>

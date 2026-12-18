@@ -5190,6 +5190,7 @@ user_info
 user_string
 userinfo
 uv_lux
+value_motion_scale
 ### VANITY ###
 vanity_any_color
 vanity_apply

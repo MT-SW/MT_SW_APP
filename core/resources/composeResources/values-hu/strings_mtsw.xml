@@ -5529,4 +5529,5 @@
     <string name="chart_motion_style_right">A legfrissebb adatoktól (jobbra)</string>
     <string name="chart_motion_style_center">A közepétől kifelé</string>
     <string name="chart_motion_style_steps">Lépésenként</string>
+    <string name="value_motion_scale">Színváltási animáció mérete</string>
 </resources>

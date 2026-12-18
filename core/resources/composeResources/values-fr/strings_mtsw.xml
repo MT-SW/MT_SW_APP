@@ -4902,4 +4902,5 @@
     <string name="chart_motion_style_right">Des données les plus récentes (à droite)</string>
     <string name="chart_motion_style_center">Du centre vers l\'extérieur</string>
     <string name="chart_motion_style_steps">Par étapes</string>
+    <string name="value_motion_scale">Échelle de l\'animation de changement de couleur</string>
 </resources>
