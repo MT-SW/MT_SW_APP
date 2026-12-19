@@ -247,7 +247,9 @@ build_dmg() {
     --mac-app-category public.app-category.utilities
   "$pb" -c "Add :NSBluetoothAlwaysUsageDescription string MT_SW uses Bluetooth to communicate with your LoRa mesh device." "$plist"
   "$pb" -c "Add :NSLocalNetworkUsageDescription string MT_SW uses your local network to discover mesh devices connected via Wi-Fi." "$plist"
-  "$pb" -c "Add :NSMicrophoneUsageDescription string MT_SW uses the microphone to dictate messages." "$plist"
+  # jpackage may already write this key: set it, and add it only when missing.
+  mic="MT_SW uses the microphone to dictate messages."
+  "$pb" -c "Set :NSMicrophoneUsageDescription $mic" "$plist" 2>/dev/null || "$pb" -c "Add :NSMicrophoneUsageDescription string $mic" "$plist"
   "$pb" -c "Add :CFBundleLocalizations array" -c "Add :CFBundleLocalizations:0 string en" -c "Add :CFBundleLocalizations:1 string pl" "$plist" 2>/dev/null || true
   "$pb" -c "Add :NSUserNotificationAlertStyle string alert" "$plist"
   "$pb" -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" \
