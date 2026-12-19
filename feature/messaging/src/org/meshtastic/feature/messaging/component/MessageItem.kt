@@ -816,7 +816,7 @@ fun MessageItem(
                                     )
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                                     ) {
                                         Text(
                                             text = if (message.hopsAway >= 0) message.hopsAway.toString() else "?",
@@ -829,12 +829,12 @@ fun MessageItem(
                                                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
                                         }
-                                    }
-                                    if (relayNode != null) {
-                                        RelayedByLabel(
-                                            relayNode = relayNode,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
+                                        if (relayNode != null) {
+                                            RelayedByLabel(
+                                                relayNode = relayNode,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
                                     }
                                 }
                             }
