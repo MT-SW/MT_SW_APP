@@ -38,7 +38,6 @@ object InMemoryLogBuffer : LogWriter() {
     override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {
         val line = buildString {
             append(timeStamp()).append(' ')
-            append(synchronized(lines) { lineTime.format(Date()) }).append(' ')
             append(severity.name.first()) // V/D/I/W/E/A — matches the viewer's level filter
             append('/')
             append(tag)
