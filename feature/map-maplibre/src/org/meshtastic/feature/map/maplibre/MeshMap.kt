@@ -612,8 +612,11 @@ private fun FrameOnce(enabled: Boolean, nodes: List<Node>, mapState: MapState) {
         // Waits for the first node set that has anything to frame; a mesh still filling in reports none.
         val box = snapshotFlow { nodesBoundingBox(currentNodes) }.filterNotNull().first()
         hasFramed = true
-        Logger.i { "Map: framing the nodes, side margins ${fitPadding.left} and ${fitPadding.right}" }
-        mapState.frameBounds(box, padding = fitPadding)
+        Logger.i {
+            "Map: framing the nodes slowly (${OPENING_FRAME_DURATION.inWholeMilliseconds} ms), " +
+                "side margins ${fitPadding.left} and ${fitPadding.right}"
+        }
+        mapState.frameBounds(box, padding = fitPadding, duration = OPENING_FRAME_DURATION)
     }
 }
 

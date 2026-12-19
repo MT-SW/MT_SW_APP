@@ -25,6 +25,8 @@ import org.maplibre.compose.camera.CameraUpdate
 import org.maplibre.compose.map.MapState
 import org.maplibre.compose.util.DpPadding
 import org.maplibre.spatialk.geojson.BoundingBox
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Steps the camera zoom by [delta], clamped to [range].
@@ -49,11 +51,25 @@ internal const val ZOOM_STEP = 1.0
  * Frames [bounds] without zooming past [FRAME_MAX_ZOOM]: the fit is computed first and capped before the camera moves,
  * so nodes standing metres apart open on their surroundings rather than on empty tiles. Eased, not the default flight.
  */
-internal suspend fun MapState.frameBounds(bounds: BoundingBox, padding: DpPadding = DpPadding.Zero) {
+internal suspend fun MapState.frameBounds(
+    bounds: BoundingBox,
+    padding: DpPadding = DpPadding.Zero,
+    duration: Duration? = null,
+) {
     // Null when the padding and insets leave no room to fit anything; the camera stays put.
     val fitted = cameraForBounds(bounds, CameraFit(fitPadding = padding)) ?: return
-    animateCamera(fitted.cappedTo(FRAME_MAX_ZOOM).toCameraUpdate(), CameraAnimation.Ease.Standard)
+    // A [duration] gives a slower, smoother ease (the opening of the map); without one the standard short ease is used.
+    val animation =
+        if (duration == null) {
+            CameraAnimation.Ease.Standard
+        } else {
+            CameraAnimation.Ease { this.duration = duration }
+        }
+    animateCamera(fitted.cappedTo(FRAME_MAX_ZOOM).toCameraUpdate(), animation)
 }
+
+/** How long the map takes to settle on the mesh when it opens: slow enough to read as a glide, not a jolt. */
+internal val OPENING_FRAME_DURATION: Duration = 2500.milliseconds
 
 /**
  * These insets as the physical edges MapLibre takes. Resolving start and end here keeps the wide trailing inset on the
