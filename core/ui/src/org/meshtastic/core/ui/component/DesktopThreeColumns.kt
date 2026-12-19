@@ -158,6 +158,8 @@ internal class ThreeColumnWidths {
 
 /** Which of the desktop layouts a scene uses. */
 private enum class ColumnsLayout {
+    /** The list alone: the same screen instance then stays when a detail opens beside it, so it is not reloaded. */
+    SINGLE,
     LIST_DETAIL,
     DETAIL_EXTRA,
     THREE,
@@ -212,6 +214,19 @@ internal class DesktopThreeColumnSceneStrategy(
     private val movables: MovableEntries,
 ) : SceneStrategy<NavKey> {
 
+    // The scene key stays the same while one list (and the details opened from it) is on screen, so the list is not
+    // composed twice and not reloaded when a detail opens or closes. Another list (a tab switch) gets a new key, so
+    // the page transition between the two still plays.
+    private var sceneKey: Any = Unit
+    private var lastList: Any? = null
+
+    private fun keyFor(list: NavEntry<NavKey>): Any {
+        val listKey = list.contentKey
+        if (lastList != null && lastList != listKey) sceneKey = listKey
+        lastList = listKey
+        return sceneKey
+    }
+
     override fun SceneStrategyScope<NavKey>.calculateScene(entries: List<NavEntry<NavKey>>): Scene<NavKey>? {
         if (mode == ColumnMode.OFF) return null
         val last = entries.lastOrNull() ?: return null
@@ -220,14 +235,17 @@ internal class DesktopThreeColumnSceneStrategy(
             val detail = previous.lastOrNull { MeshtasticPanes.isDetail(it) } ?: return null
             val list = entries.take(entries.indexOf(detail)).lastOrNull { MeshtasticPanes.isList(it) } ?: return null
             return if (mode == ColumnMode.THREE) {
-                ColumnsScene(listOf(list, detail, last), ColumnsLayout.THREE, previous, widths, movables)
+                ColumnsScene(listOf(list, detail, last), ColumnsLayout.THREE, previous, widths, movables, keyFor(list))
             } else {
-                ColumnsScene(listOf(detail, last), ColumnsLayout.DETAIL_EXTRA, previous, widths, movables)
+                ColumnsScene(listOf(detail, last), ColumnsLayout.DETAIL_EXTRA, previous, widths, movables, keyFor(list))
             }
         }
         if (MeshtasticPanes.isDetail(last)) {
             val list = previous.lastOrNull { MeshtasticPanes.isList(it) } ?: return null
-            return ColumnsScene(listOf(list, last), ColumnsLayout.LIST_DETAIL, previous, widths, movables)
+            return ColumnsScene(listOf(list, last), ColumnsLayout.LIST_DETAIL, previous, widths, movables, keyFor(list))
+        }
+        if (MeshtasticPanes.isList(last)) {
+            return ColumnsScene(listOf(last), ColumnsLayout.SINGLE, previous, widths, movables, keyFor(last))
         }
         return null
     }
@@ -239,16 +257,14 @@ private class ColumnsScene(
     override val previousEntries: List<NavEntry<NavKey>>,
     private val widths: ThreeColumnWidths,
     private val movables: MovableEntries,
+    override val key: Any,
 ) : Scene<NavKey> {
-    // The same key as the library's own list-detail scene (its default scene key): when the window changes between
-    // layouts the navigation host swaps the content in place. A different key would show both scenes for a moment, and
-    // the same screen cannot be shown twice ("Key ... was used multiple times").
-    override val key: Any = Unit
     override val entries: List<NavEntry<NavKey>> = columns
     override val content: @Composable () -> Unit = { Columns(columns, layout, widths, movables) }
 
     override fun equals(other: Any?): Boolean = other is ColumnsScene &&
         other.layout == layout &&
+        other.key == key &&
         other.entries == entries &&
         other.previousEntries == previousEntries
 
@@ -319,6 +335,8 @@ private fun Columns(
                                     widths.moveExtraDivider(deltaDp, usableDp)
                                 }
 
+                            ColumnsLayout.SINGLE -> Unit
+
                             ColumnsLayout.LIST_DETAIL ->
                                 if (usableDp > 0f) {
                                     val current = if (narrowList) widths.chatListDetailShare else widths.listDetailShare
@@ -355,6 +373,8 @@ private fun Columns(
                             .coerceAtMost((usable - listW).coerceAtLeast(0))
                     listOf(listW, (usable - listW - extraW).coerceAtLeast(0), extraW)
                 }
+
+                ColumnsLayout.SINGLE -> listOf(usable)
 
                 ColumnsLayout.LIST_DETAIL -> {
                     val share = if (narrowList) widths.chatListDetailShare else widths.listDetailShare
