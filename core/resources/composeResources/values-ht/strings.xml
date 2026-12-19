@@ -207,7 +207,7 @@
     <string name="preferences_language">Lang</string>
     <string name="preferences_system_default">Sistèm default</string>
     <!-- PREVIEW -->
-    <string name="provide_location_to_mesh">Bay lokasyon telefòn ou bay mesh la</string>
+    <string name="provide_device_location_to_mesh">Bay lokasyon telefòn ou bay mesh la</string>
     <string name="qr_code">Kòd QR</string>
     <!-- QUICK -->
     <string name="quick_chat">Opsyon chat rapid</string>

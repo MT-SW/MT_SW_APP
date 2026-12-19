@@ -1005,7 +1005,6 @@
     <!-- PERMISSION -->
     <string name="permission_location_summary">Покажете местоположението си на картата и го споделете с mesh</string>
     <string name="permission_missing_31">MT_SW_APP се нуждае от разрешението „Устройства в близост“, за да намира и свързва устройства през Bluetooth. Можете да го изключите, когато не се използва.</string>
-    <string name="permission_state_not_applicable">Не се изисква в тази версия на Android</string>
     <!-- PERMISSIONS -->
     <string name="permissions">Разрешения</string>
     <string name="permissions_all_allowed">Всичко е позволено</string>
@@ -1063,7 +1062,6 @@
     <string name="preview_text">Текст</string>
     <string name="primary">Първичен</string>
     <string name="primary_channel_feature">Периодично излъчване на местоположение и телеметрия</string>
-    <string name="provide_location_to_mesh">Изпращане на местоположение в мрежата</string>
     <string name="provider_name_exists">Името на доставчика съществува.</string>
     <string name="psk">PSK</string>
     <string name="public_key">Публичен ключ</string>

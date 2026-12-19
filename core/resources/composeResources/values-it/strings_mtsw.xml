@@ -2632,7 +2632,6 @@
     <string name="permission_state_approximate_only">Solo approssimativa. Condividere la posizione con la mesh richiede la posizione precisa.</string>
     <string name="permission_state_blocked">Bloccato — tocca per aprire le impostazioni di sistema</string>
     <string name="permission_state_denied">Negato — tocca per consentire</string>
-    <string name="permission_state_not_applicable">Non richiesto su questa versione di Android</string>
     <string name="permission_state_not_asked">Non ancora richiesto</string>
     <string name="permissions">Permessi</string>
     <string name="permissions_all_allowed">Tutti consentiti</string>
@@ -4719,4 +4718,8 @@
     <string name="radio_setup_region_suggested_locale">Suggerito in base alle impostazioni di lingua e regione. Confermi o scelga un\'altra opzione.</string>
     <string name="signal_survey_summary">Solo ascolto: registra il segnale di ogni pacchetto che la radio riceve, con la posizione di questo dispositivo, e lo disegna sulla mappa. Non viene inviato nulla e il registro resta su questo dispositivo.</string>
     <string name="transparent_mode_banner_details">Messaggi e aggiornamenti dei nodi non funzioneranno. Selezioni per i dettagli.</string>
+    <string name="bluetooth_permission_ungated">MT_SW si connette alla radio tramite Bluetooth, USB o rete, e al momento non c\'è nulla da consentire.</string>
+    <string name="permission_state_not_required">Non richiesto su questo dispositivo</string>
+    <string name="permission_state_unavailable">Non disponibile qui</string>
+    <string name="provide_device_location_to_mesh">Condividi la posizione di questo dispositivo nella mesh</string>
 </resources>

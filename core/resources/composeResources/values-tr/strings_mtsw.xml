@@ -3372,7 +3372,6 @@
     <string name="permission_state_approximate_only">Yalnızca yaklaşık. Konumunuzu mesh ağıyla paylaşmak için kesin konum gerekir.</string>
     <string name="permission_state_blocked">Engellendi — sistem ayarlarını açmak için dokunun</string>
     <string name="permission_state_denied">Reddedildi — izin vermek için dokunun</string>
-    <string name="permission_state_not_applicable">Bu Android sürümünde gerekli değil</string>
     <string name="permission_state_not_asked">Henüz sorulmadı</string>
     <string name="permissions">İzinler</string>
     <string name="permissions_all_allowed">Hepsi izinli</string>
@@ -5884,4 +5883,8 @@
     <string name="radio_setup_region_suggested_locale">Dil ve bölge ayarlarınıza göre önerildi. Onaylayın veya başka birini seçin.</string>
     <string name="signal_survey_summary">Yalnızca dinleme: radyonuzun duyduğu her paketin sinyalini, bu cihazın konumuyla birlikte kaydeder ve haritada gösterir. Hiçbir şey gönderilmez ve günlük bu cihazda kalır.</string>
     <string name="transparent_mode_banner_details">Mesajlaşma ve düğüm güncellemeleri çalışmayacak. Ayrıntılar için seçin.</string>
+    <string name="bluetooth_permission_ungated">MT_SW, telsizinize Bluetooth, USB veya ağ üzerinden bağlanır ve şu anda izin verilecek bir şey yoktur.</string>
+    <string name="permission_state_not_required">Bu cihazda gerekli değil</string>
+    <string name="permission_state_unavailable">Burada kullanılamıyor</string>
+    <string name="provide_device_location_to_mesh">Bu cihazın konumunu mesh ağına bildir</string>
 </resources>

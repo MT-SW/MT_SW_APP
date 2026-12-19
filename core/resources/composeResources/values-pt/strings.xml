@@ -775,7 +775,7 @@
     <!-- PREVIEW -->
     <string name="primary">Principal</string>
     <string name="primary_channel_feature">Difusão periódica da posição e telemetria</string>
-    <string name="provide_location_to_mesh">Fornecer localização para mesh</string>
+    <string name="provide_device_location_to_mesh">Fornecer localização para mesh</string>
     <string name="psk">PSK</string>
     <string name="public_key">Chave pública</string>
     <string name="public_key_changed">Chave Pública Mudou</string>

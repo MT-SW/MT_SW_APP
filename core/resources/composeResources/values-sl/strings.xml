@@ -216,7 +216,7 @@
     <string name="preferences_language">Jezik</string>
     <string name="preferences_system_default">Privzeta sistemska</string>
     <!-- PREVIEW -->
-    <string name="provide_location_to_mesh">Zagotovi lokacijo telefona v omrežju</string>
+    <string name="provide_device_location_to_mesh">Zagotovi lokacijo telefona v omrežju</string>
     <string name="public_key">Javni ključ</string>
     <string name="qr_code">QR koda</string>
     <!-- QUICK -->

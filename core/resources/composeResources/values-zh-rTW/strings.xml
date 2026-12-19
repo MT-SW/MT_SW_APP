@@ -886,7 +886,7 @@
     <string name="preview_text">文字</string>
     <string name="primary">主要</string>
     <string name="primary_channel_feature">定期廣播位置與遙測資料</string>
-    <string name="provide_location_to_mesh">將手機位置提供給Mesh網路</string>
+    <string name="provide_device_location_to_mesh">將手機位置提供給Mesh網路</string>
     <string name="provider_name_exists">服務供應商名稱已存在。</string>
     <string name="psk">PSK</string>
     <string name="public_key">公鑰</string>

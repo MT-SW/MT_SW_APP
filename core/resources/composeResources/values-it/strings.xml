@@ -1165,7 +1165,6 @@
     <string name="preview_text">Testo</string>
     <string name="primary">Principale</string>
     <string name="primary_channel_feature">Diffusione periodica di posizione e telemetria</string>
-    <string name="provide_location_to_mesh">Fornire la posizione alla mesh</string>
     <string name="provider_name_exists">Il nome del provider esiste.</string>
     <string name="psk">PSK</string>
     <string name="public_key">Chiave Pubblica</string>

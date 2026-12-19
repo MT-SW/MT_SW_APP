@@ -1296,7 +1296,6 @@
     <string name="permission_state_allowed">Sallittu</string>
     <string name="permission_state_blocked">Estetty - napauta avataksesi järjestelmän asetukset</string>
     <string name="permission_state_denied">Estetty - napauta salliaksesi</string>
-    <string name="permission_state_not_applicable">Ei vaadita tässä Android-versiossa</string>
     <string name="permission_state_not_asked">Ei vielä kysytty</string>
     <!-- PERMISSIONS -->
     <string name="permissions">Käyttöoikeudet</string>
@@ -1364,7 +1363,6 @@
     <string name="primary">Ensisijainen</string>
     <string name="primary_channel_feature">Säännöllinen sijainti- ja telemetrialähetys</string>
     <string name="project_information">Projektin tiedot</string>
-    <string name="provide_location_to_mesh">Jaa puhelimen sijaintitietoa mesh-verkkoon</string>
     <string name="provider_name_exists">Palveluntarjoajan nimi on olemassa.</string>
     <string name="psk">PSK</string>
     <string name="public_key">Julkinen avain</string>

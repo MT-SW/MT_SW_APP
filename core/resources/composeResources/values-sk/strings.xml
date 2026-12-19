@@ -336,7 +336,6 @@
     <string name="pressure">Tlak</string>
     <!-- PREVIEW -->
     <string name="primary">Primárna</string>
-    <string name="provide_location_to_mesh">Poskytnúť polohu telefónu do siete</string>
     <string name="psk">PSK</string>
     <string name="public_key">Verejný kľúč</string>
     <string name="qr_code">QR kód</string>

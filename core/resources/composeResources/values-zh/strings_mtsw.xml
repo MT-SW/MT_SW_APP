@@ -2617,7 +2617,6 @@
     <string name="permission_state_approximate_only">仅为大致位置。与 mesh 网络共享位置需要精确定位。</string>
     <string name="permission_state_blocked">已阻止：点击以打开系统设置</string>
     <string name="permission_state_denied">已拒绝：点击以允许</string>
-    <string name="permission_state_not_applicable">此 Android 版本无需此权限</string>
     <string name="permission_state_not_asked">尚未询问</string>
     <string name="permissions">权限</string>
     <string name="permissions_all_allowed">全部已允许</string>
@@ -4687,4 +4686,8 @@
     <string name="radio_setup_region_suggested_locale">根据您的语言和地区设置建议。请确认或选择其他选项。</string>
     <string name="signal_survey_summary">仅监听：记录无线电设备接收到的每个数据包的信号，并附上本设备的位置，然后在地图上绘制。不发送任何内容，日志仅保存在本设备上。</string>
     <string name="transparent_mode_banner_details">消息和节点更新将无法工作。选择以查看详情。</string>
+    <string name="bluetooth_permission_ungated">MT_SW 通过蓝牙、USB 或网络连接您的电台，目前无需授权任何内容。</string>
+    <string name="permission_state_not_required">此设备不需要</string>
+    <string name="permission_state_unavailable">此处不可用</string>
+    <string name="provide_device_location_to_mesh">向 mesh 提供此设备的位置</string>
 </resources>

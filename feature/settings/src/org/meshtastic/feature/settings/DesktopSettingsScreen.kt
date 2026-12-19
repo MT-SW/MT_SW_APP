@@ -63,7 +63,7 @@ import org.meshtastic.core.resources.intro_show
 import org.meshtastic.core.resources.notification_settings_in_system
 import org.meshtastic.core.resources.preferences_language
 import org.meshtastic.core.resources.preferences_system_default
-import org.meshtastic.core.resources.provide_location_to_mesh
+import org.meshtastic.core.resources.provide_device_location_to_mesh
 import org.meshtastic.core.resources.pt_BR
 import org.meshtastic.core.resources.supportedLocaleTags
 import org.meshtastic.core.resources.theme
@@ -354,7 +354,7 @@ fun DesktopSettingsScreen(
 
                             if (showProvideLocation) {
                                 SwitchListItem(
-                                    text = stringResource(Res.string.provide_location_to_mesh),
+                                    text = stringResource(Res.string.provide_device_location_to_mesh),
                                     leadingIcon = MeshtasticIcons.LocationOn,
                                     checked = provideLocation,
                                     onClick = { settingsViewModel.setProvideLocation(!provideLocation) },

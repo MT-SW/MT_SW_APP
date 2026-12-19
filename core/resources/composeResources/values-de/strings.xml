@@ -1089,7 +1089,6 @@
     <string name="preview_text">Text</string>
     <string name="primary">Primär</string>
     <string name="primary_channel_feature">Regelmäßiges senden von Standort und Telemetrie</string>
-    <string name="provide_location_to_mesh">Standort zum Mesh angeben</string>
     <string name="provider_name_exists">Der Name des Anbieters existiert bereits.</string>
     <string name="psk">PSK</string>
     <string name="public_key">Öffentlicher Schlüssel</string>

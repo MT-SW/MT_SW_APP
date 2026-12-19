@@ -175,7 +175,7 @@
     <string name="preferences_language">שפה</string>
     <string name="preferences_system_default">ברירות מחדל</string>
     <!-- PREVIEW -->
-    <string name="provide_location_to_mesh">ספק מיקום טלפון לרשת המש</string>
+    <string name="provide_device_location_to_mesh">ספק מיקום טלפון לרשת המש</string>
     <string name="qr_code">קוד QR</string>
     <!-- QUICK -->
     <string name="quick_chat">הגדרות צ'ט מהיר</string>

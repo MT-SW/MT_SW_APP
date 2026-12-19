@@ -729,6 +729,7 @@ bluetooth_permission_denied_notice
 bluetooth_permission_denied_notice_pre31
 bluetooth_permission_rationale
 bluetooth_permission_rationale_pre31
+bluetooth_permission_ungated
 bluetooth_scan_location_services_disabled
 bluetooth_scan_missing_permission
 bluetooth_scan_start_failed
@@ -3783,8 +3784,9 @@ permission_state_allowed
 permission_state_approximate_only
 permission_state_blocked_settings
 permission_state_denied_allow
-permission_state_not_applicable
 permission_state_not_asked
+permission_state_not_required
+permission_state_unavailable
 ### PERMISSIONS ###
 permissions
 permissions_all_allowed
@@ -4013,7 +4015,7 @@ propagation_regions_title
 propagation_source
 propagation_title
 propagation_update_all
-provide_location_to_mesh
+provide_device_location_to_mesh
 provider_name_exists
 psk
 pt_BR

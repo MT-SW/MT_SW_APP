@@ -3450,7 +3450,6 @@
     <string name="permission_state_approximate_only">Iba približná. Zdieľanie polohy so sieťou mesh vyžaduje presnú polohu.</string>
     <string name="permission_state_blocked">Zablokované — dotknite sa, ak chcete otvoriť systémové nastavenia</string>
     <string name="permission_state_denied">Odmietnuté — dotknite sa, ak chcete povoliť</string>
-    <string name="permission_state_not_applicable">Na tejto verzii Androidu nie je vyžadované</string>
     <string name="permission_state_not_asked">Ešte sa nepýtalo</string>
     <string name="permissions">Oprávnenia</string>
     <string name="permissions_all_allowed">Všetky povolené</string>
@@ -6032,4 +6031,8 @@
     <string name="radio_setup_region_suggested_locale">Navrhnuté podľa nastavení jazyka a regiónu. Potvrďte ho alebo vyberte iné.</string>
     <string name="signal_survey_summary">Iba počúva: zaznamenáva signál každého paketu, ktorý rádio zachytí, s polohou tohto zariadenia, a zobrazuje ho na mape. Nič sa neodosiela a záznam zostáva v tomto zariadení.</string>
     <string name="transparent_mode_banner_details">Správy a aktualizácie uzlov nebudú fungovať. Vyberte pre podrobnosti.</string>
+    <string name="bluetooth_permission_ungated">MT_SW sa pripája k vašej rádiostanici cez Bluetooth, USB alebo sieť a teraz nie je čo povoliť.</string>
+    <string name="permission_state_not_required">Na tomto zariadení nie je potrebné</string>
+    <string name="permission_state_unavailable">Tu nie je k dispozícii</string>
+    <string name="provide_device_location_to_mesh">Zdieľať polohu tohto zariadenia do mesh</string>
 </resources>

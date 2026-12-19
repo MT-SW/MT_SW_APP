@@ -2651,7 +2651,6 @@
     <string name="permission_state_approximate_only">おおよその位置のみ。メッシュで位置を共有するには、正確な位置情報が必要です。</string>
     <string name="permission_state_blocked">ブロック中 — タップしてシステム設定を開く</string>
     <string name="permission_state_denied">拒否 — タップして許可</string>
-    <string name="permission_state_not_applicable">このバージョンのAndroidでは不要</string>
     <string name="permission_state_not_asked">まだ確認していません</string>
     <string name="permissions_all_allowed">すべて許可済み</string>
     <string name="permissions_hide">権限を隠す</string>
@@ -4785,4 +4784,8 @@
     <string name="radio_setup_region_suggested_locale">言語と地域の設定から提案されています。確認するか、別の設定を選択してください。</string>
     <string name="signal_survey_summary">受信専用：無線機が受信するすべてのパケットの信号を、このデバイスの位置情報とともに記録し、地図に描画します。何も送信されず、ログはこのデバイスに残ります。</string>
     <string name="transparent_mode_banner_details">メッセージとノードの更新は動作しません。詳細は選択してご確認ください。</string>
+    <string name="bluetooth_permission_ungated">MT_SW は Bluetooth、USB、またはネットワーク経由で無線機に接続します。現在、許可する必要はありません。</string>
+    <string name="permission_state_not_required">この端末では不要です</string>
+    <string name="permission_state_unavailable">ここでは利用できません</string>
+    <string name="provide_device_location_to_mesh">この端末の位置情報をメッシュに提供</string>
 </resources>

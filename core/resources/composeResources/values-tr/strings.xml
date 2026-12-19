@@ -382,7 +382,6 @@
     <!-- PREVIEW -->
     <string name="primary">Birincil</string>
     <string name="primary_channel_feature">Periyodik konum ve telemetri yayını</string>
-    <string name="provide_location_to_mesh">Ağda telefon konumunu kullan</string>
     <string name="psk">PSK</string>
     <string name="public_key">Genel Anahtar</string>
     <string name="public_key_changed">Açık Anahtar Değiştirildi</string>

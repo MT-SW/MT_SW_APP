@@ -1778,7 +1778,6 @@
     <string name="permission_state_approximate_only">Только приблизительно. Для отображения твоего местоположения в сети требуется точное местоположение.</string>
     <string name="permission_state_blocked">Заблокировано — нажми, чтобы открыть системные настройки</string>
     <string name="permission_state_denied">Отклонено — нажмите для разрешения</string>
-    <string name="permission_state_not_applicable">Не требуется для этой версии Android</string>
     <string name="permission_state_not_asked">Ещё не спрашивали</string>
     <!-- PERMISSIONS -->
     <string name="permissions">Разрешения</string>
@@ -1873,7 +1872,6 @@
     <string name="primary">Первичный</string>
     <string name="primary_channel_feature">Периодическая трансляция местоположения и телеметрии</string>
     <string name="project_information">Информация о проекте</string>
-    <string name="provide_location_to_mesh">Предоставление местоположения для сети</string>
     <string name="provider_name_exists">Имя провайдера уже существует.</string>
     <string name="psk">Пароль</string>
     <string name="public_key">Публичный ключ</string>

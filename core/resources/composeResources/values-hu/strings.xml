@@ -540,7 +540,6 @@
     <!-- PREVIEW -->
     <string name="primary">Elsődleges</string>
     <string name="primary_channel_feature">Időszakos pozíció- és telemetria-sugárzás</string>
-    <string name="provide_location_to_mesh">Pozíció hozzáférés a mesh számára</string>
     <string name="provider_name_exists">A szolgáltató neve már létezik.</string>
     <string name="psk">PSK</string>
     <string name="public_key">Nyilvános kulcs</string>

@@ -3544,7 +3544,6 @@
     <string name="permission_state_approximate_only">Μόνο κατά προσέγγιση. Η κοινοποίηση θέσης στο mesh απαιτεί ακριβή τοποθεσία.</string>
     <string name="permission_state_blocked">Αποκλεισμένο — πατήστε για να ανοίξετε τις ρυθμίσεις συστήματος</string>
     <string name="permission_state_denied">Αρνήθηκε — πατήστε για να επιτρέψετε</string>
-    <string name="permission_state_not_applicable">Δεν απαιτείται σε αυτή την έκδοση του Android</string>
     <string name="permission_state_not_asked">Δεν έχει ζητηθεί ακόμη</string>
     <string name="permissions">Δικαιώματα</string>
     <string name="permissions_all_allowed">Όλα επιτρέπονται</string>
@@ -6233,4 +6232,8 @@
     <string name="radio_setup_region_suggested_locale">Προτείνεται με βάση τις ρυθμίσεις γλώσσας και περιοχής σας. Επιβεβαιώστε ή επιλέξτε άλλη.</string>
     <string name="signal_survey_summary">Μόνο ακρόαση: καταγράφει το σήμα κάθε πακέτου που ακούει ο ραδιοφωνικός πομπός, με την τοποθεσία αυτής της συσκευής, και το σχεδιάζει στον χάρτη. Δεν στέλνεται τίποτα, και το αρχείο καταγραφής παραμένει σε αυτή τη συσκευή.</string>
     <string name="transparent_mode_banner_details">Τα μηνύματα και οι ενημερώσεις κόμβων δεν θα λειτουργούν. Επιλέξτε για λεπτομέρειες.</string>
+    <string name="bluetooth_permission_ungated">Το MT_SW συνδέεται με τον πομπό σας μέσω Bluetooth, USB ή δικτύου, και προς το παρόν δεν υπάρχει τίποτα να επιτραπεί.</string>
+    <string name="permission_state_not_required">Δεν απαιτείται σε αυτή τη συσκευή</string>
+    <string name="permission_state_unavailable">Δεν είναι διαθέσιμο εδώ</string>
+    <string name="provide_device_location_to_mesh">Κοινοποίηση της τοποθεσίας αυτής της συσκευής στο mesh</string>
 </resources>

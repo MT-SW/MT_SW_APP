@@ -3092,7 +3092,6 @@
     <string name="permission_state_approximate_only">Doar aproximativă. Partajarea poziției în rețeaua mesh necesită localizare precisă.</string>
     <string name="permission_state_blocked">Blocat — atingeți pentru a deschide setările sistemului</string>
     <string name="permission_state_denied">Refuzat — atingeți pentru a permite</string>
-    <string name="permission_state_not_applicable">Nu este necesar în această versiune de Android</string>
     <string name="permission_state_not_asked">Nu s-a întrebat încă</string>
     <string name="permissions">Permisiuni</string>
     <string name="permissions_all_allowed">Toate permise</string>
@@ -5352,4 +5351,8 @@
     <string name="radio_setup_region_suggested_locale">Sugerat din setările de limbă și regiune. Confirmați-l sau alegeți altul.</string>
     <string name="signal_survey_summary">Doar ascultare: înregistrează semnalul fiecărui pachet pe care îl aude radioul, împreună cu locația acestui dispozitiv, și îl trasează pe hartă. Nimic nu este trimis, iar jurnalul rămâne pe acest dispozitiv.</string>
     <string name="transparent_mode_banner_details">Mesajele și actualizările nodurilor nu vor funcționa. Selectați pentru detalii.</string>
+    <string name="bluetooth_permission_ungated">MT_SW se conectează la stația dvs. radio prin Bluetooth, USB sau rețea și, momentan, nu există nimic de permis.</string>
+    <string name="permission_state_not_required">Nu este necesar pe acest dispozitiv</string>
+    <string name="permission_state_unavailable">Nu este disponibil aici</string>
+    <string name="provide_device_location_to_mesh">Transmite locația acestui dispozitiv către mesh</string>
 </resources>

@@ -14,12 +14,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.settings.radio.component
+package org.meshtastic.feature.settings
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 
+/** Desktop and web read the stored locale themselves, and have no system screens to open from here. */
 @Composable
-actual fun RingtoneTrailingIcon(ringtoneInput: String, onRingtoneImported: (String) -> Unit, enabled: Boolean) {
-    // Currently, there is no file picker or media player natively wired up
-    // for ringtone import and playback on Desktop.
-}
+internal actual fun rememberPlatformSettingsActions(): PlatformSettingsActions = remember { PlatformSettingsActions() }

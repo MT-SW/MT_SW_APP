@@ -3712,4 +3712,8 @@
     <string name="radio_setup_region_suggested_locale">Предложено по настройкам языка и региона. Подтвердите или выберите другой.</string>
     <string name="signal_survey_summary">Только прослушивание: записывает сигнал каждого пакета, который слышит ваше радиоустройство, с местоположением этого устройства, и отображает его на карте. Ничего не отправляется, журнал хранится на этом устройстве.</string>
     <string name="transparent_mode_banner_details">Сообщения и обновления узлов работать не будут. Выберите для подробностей.</string>
+    <string name="bluetooth_permission_ungated">MT_SW подключается к вашему радио по Bluetooth, USB или сети, и сейчас ничего разрешать не нужно.</string>
+    <string name="permission_state_not_required">На этом устройстве не требуется</string>
+    <string name="permission_state_unavailable">Здесь недоступно</string>
+    <string name="provide_device_location_to_mesh">Передавать местоположение этого устройства в mesh</string>
 </resources>

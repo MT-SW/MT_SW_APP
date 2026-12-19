@@ -549,7 +549,6 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <!-- PREVIEW -->
     <string name="primary">Primario</string>
     <string name="primary_channel_feature">Transmisión periódica de la posición y la telemetría</string>
-    <string name="provide_location_to_mesh">Proporcionar la ubicación del teléfono a la malla</string>
     <string name="provider_name_exists">El nombre ya existe.</string>
     <string name="psk">PSK (Contraseña)</string>
     <string name="public_key">Clave Pública</string>

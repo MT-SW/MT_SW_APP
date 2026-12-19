@@ -192,7 +192,6 @@
     <string name="preferences_language">Jezik</string>
     <string name="preferences_system_default">Zadana vrijednost sustava</string>
     <!-- PREVIEW -->
-    <string name="provide_location_to_mesh">Navedi lokaciju telefona na mesh mreži</string>
     <string name="qr_code">QR kod</string>
     <!-- QUICK -->
     <string name="quick_chat">Opcije brzog razgovora</string>

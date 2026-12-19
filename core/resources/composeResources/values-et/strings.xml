@@ -1307,7 +1307,7 @@
     <string name="primary">Peamine</string>
     <string name="primary_channel_feature">Pidev asukoha ja telemeetria edastamine</string>
     <string name="project_information">Projekti teave</string>
-    <string name="provide_location_to_mesh">Jaga telefoni asukohta mesh-võrku</string>
+    <string name="provide_device_location_to_mesh">Jaga telefoni asukohta mesh-võrku</string>
     <string name="provider_name_exists">Teenusepakkuja nimi on olemas.</string>
     <string name="psk">PSK</string>
     <string name="public_key">Avalik võti</string>

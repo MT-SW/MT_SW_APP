@@ -4472,4 +4472,8 @@
     <string name="radio_setup_region_suggested_locale">Ehdotetaan kieli- ja aluenastasi. Vahvista tai valitse toinen.</string>
     <string name="signal_survey_summary">Vain kuuntelu: kirjaa jokaisen radiolla kuullun paketin signaalin tämän laitteen sijainnin kanssa ja piirtää sen kartalle. Mitään ei lähetetä, ja loki pysyy tällä laitteella.</string>
     <string name="transparent_mode_banner_details">Viestit ja solmujen päivitykset eivät toimi. Valitse nähdäksesi lisätiedot.</string>
+    <string name="bluetooth_permission_ungated">MT_SW yhdistää radioosi Bluetoothin, USB:n tai verkon kautta, eikä nyt ole mitään sallittavaa.</string>
+    <string name="permission_state_not_required">Ei vaadita tällä laitteella</string>
+    <string name="permission_state_unavailable">Ei saatavilla täällä</string>
+    <string name="provide_device_location_to_mesh">Jaa tämän laitteen sijainti mesh-verkkoon</string>
 </resources>

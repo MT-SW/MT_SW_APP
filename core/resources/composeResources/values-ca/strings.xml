@@ -190,7 +190,7 @@
     <string name="preferences_language">Idioma</string>
     <string name="preferences_system_default">Defecte del sistema</string>
     <!-- PREVIEW -->
-    <string name="provide_location_to_mesh">Proveir la posició del telèfon a la xarxa</string>
+    <string name="provide_device_location_to_mesh">Proveir la posició del telèfon a la xarxa</string>
     <string name="qr_code">Codi QR</string>
     <!-- QUICK -->
     <string name="quick_chat">Opcions de conversa ràpida</string>

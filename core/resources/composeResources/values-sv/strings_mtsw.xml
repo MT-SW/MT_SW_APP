@@ -2934,7 +2934,6 @@
     <string name="permission_state_approximate_only">Endast ungefärlig. Att dela din position i mesh-nätet kräver exakt plats.</string>
     <string name="permission_state_blocked">Blockerad: tryck för att öppna systeminställningarna</string>
     <string name="permission_state_denied">Nekad: tryck för att tillåta</string>
-    <string name="permission_state_not_applicable">Krävs inte i den här Android-versionen</string>
     <string name="permission_state_not_asked">Inte frågad ännu</string>
     <string name="permissions">Behörigheter</string>
     <string name="permissions_all_allowed">Alla tillåtna</string>
@@ -5118,4 +5117,8 @@
     <string name="radio_setup_region_suggested_locale">Föreslagen utifrån dina språk- och regioninställningar. Bekräfta den eller välj en annan.</string>
     <string name="signal_survey_summary">Endast lyssning: loggar signalen från varje paket som din radio hör, med den här enhetens plats, och ritar upp den på kartan. Inget skickas, och loggen stannar på den här enheten.</string>
     <string name="transparent_mode_banner_details">Meddelanden och nodeuppdateringar fungerar inte. Välj för detaljer.</string>
+    <string name="bluetooth_permission_ungated">MT_SW ansluter till din radio via Bluetooth, USB eller nätverk, och det finns inget att tillåta just nu.</string>
+    <string name="permission_state_not_required">Krävs inte på den här enheten</string>
+    <string name="permission_state_unavailable">Inte tillgänglig här</string>
+    <string name="provide_device_location_to_mesh">Dela den här enhetens plats med mesh</string>
 </resources>

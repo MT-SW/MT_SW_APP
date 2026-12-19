@@ -3224,7 +3224,6 @@
     <string name="permission_state_approximate_only">Csak hozzávetőleges. A pozíció megosztásához a mesh hálózattal pontos helyhozzáférés kell.</string>
     <string name="permission_state_blocked">Letiltva — koppints a rendszerbeállítások megnyitásához</string>
     <string name="permission_state_denied">Megtagadva — koppints az engedélyezéshez</string>
-    <string name="permission_state_not_applicable">Ebben az Android-verzióban nem szükséges</string>
     <string name="permission_state_not_asked">Még nem kérdezték</string>
     <string name="permissions">Jogosultságok</string>
     <string name="permissions_all_allowed">Mind engedélyezve</string>
@@ -5564,4 +5563,8 @@
     <string name="radio_setup_region_suggested_locale">A nyelvi és régióbeállítások alapján javasolt. Erősítse meg, vagy válasszon másikat.</string>
     <string name="signal_survey_summary">Csak hallgatás: naplózza a rádió által hallott minden csomag jelerősségét, az eszköz helyzetével együtt, és megrajzolja a térképen. Semmi nem kerül elküldésre, a napló pedig ezen az eszközön marad.</string>
     <string name="transparent_mode_banner_details">Az üzenetküldés és a csomópontfrissítések nem fognak működni. A részletekért válassza ki.</string>
+    <string name="bluetooth_permission_ungated">Az MT_SW Bluetooth, USB vagy hálózat útján csatlakozik a rádiódhoz, és most nincs mit engedélyezni.</string>
+    <string name="permission_state_not_required">Ezen az eszközön nem szükséges</string>
+    <string name="permission_state_unavailable">Itt nem elérhető</string>
+    <string name="provide_device_location_to_mesh">Eszköz helyzetének megosztása a mesh-hálózattal</string>
 </resources>
