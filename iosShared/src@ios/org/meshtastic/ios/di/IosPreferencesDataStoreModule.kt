@@ -47,9 +47,9 @@ private fun datastoreDir(): String {
 }
 
 /**
- * iPhone/iPad [PrefsStoreFactory]: one `<name>.preferences_pb` file per preference domain under the data directory.
- * The file names are on-disk identities (the same stems the shared [PrefsNames] keeps for desktop): changing one
- * orphans existing user data.
+ * iPhone/iPad [PrefsStoreFactory]: one `<name>.preferences_pb` file per preference domain under the data directory. The
+ * file names are on-disk identities (the same stems the shared [PrefsNames] keeps for desktop): changing one orphans
+ * existing user data.
  */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)

@@ -40,8 +40,7 @@ import org.meshtastic.desktop.notification.WindowsNotificationSender
  * Desktop runtime wiring: the radio stack, notifications and networking the JVM host owns.
  *
  * The service state, message queue and notification dispatch come from `core:service`'s `jvmWasm` source set;
- * `DesktopNotificationManager` binds `NotificationManager` through its own
- * annotations.
+ * `DesktopNotificationManager` binds `NotificationManager` through its own annotations.
  */
 @ContributesTo(AppScope::class)
 @BindingContainer
