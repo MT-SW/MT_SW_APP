@@ -86,7 +86,7 @@ private const val SKELETON_PULSE_MS = 900
 private const val SKELETON_BUBBLE_DP = 44
 private const val SKELETON_CORNER_DP = 18
 
-/** The message list shows up with a fade and a short rise (a fixed time), so the messages are there as soon as the screen stops. */
+/** The message list shows up with a fade and a short rise (a fixed time), once it is in its place. */
 @Composable
 internal fun Modifier.quickFadeIn(ready: Boolean): Modifier {
     val fade = remember { Animatable(0f) }
