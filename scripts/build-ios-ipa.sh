@@ -10,7 +10,6 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 echo "Java: własna narzędzia budującego (było JAVA_HOME=${JAVA_HOME:-puste})"
 unset JAVA_HOME
 cd "$ROOT/iosApp"
-xcodegen
 # Zawsze Release (szybka aplikacja; nie ma wersji Debug). Pamięć kompilatora iOS ustawia project.yml (_JAVA_OPTIONS).
 # Always Release (a fast app; there is no Debug version). project.yml sets the iOS compiler memory (_JAVA_OPTIONS).
 CONFIG="Release"
@@ -19,10 +18,40 @@ IPA="$ROOT/build/MT_SW_APP-iOS_$(bash "$ROOT/scripts/release-name.sh").ipa"
 # Same build folder as Xcode itself (no -derivedDataPath), so what Xcode already built is reused.
 ARGS=(-project module.xcodeproj -scheme MTSWApp -sdk iphoneos -configuration "$CONFIG"
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" MTSW_APP_STORE_BUILD="${IPA_APP_STORE:-NO}")
-xcodebuild "${ARGS[@]}" build
-SETTINGS="$(xcodebuild "${ARGS[@]}" -showBuildSettings 2>/dev/null)"
-PRODUCTS="$(awk -F' = ' '$1 ~ /^ *BUILD_DIR$/ && !found { print $2; found = 1 }' <<<"$SETTINGS")"
-[ -n "$PRODUCTS" ] || { echo "Nie znalazłem folderu z gotową aplikacją Xcode."; exit 1; }
+PRODUCTS=""
+if [ -d module.xcodeproj ]; then
+  SETTINGS="$(xcodebuild "${ARGS[@]}" -showBuildSettings 2>/dev/null || true)"
+  PRODUCTS="$(awk -F' = ' '$1 ~ /^ *BUILD_DIR$/ && !found { print $2; found = 1 }' <<<"$SETTINGS")"
+fi
+APP="${PRODUCTS:+$PRODUCTS/${CONFIG}-iphoneos/MTSWApp.app}"
+# Gotowa aplikacja z Xcode (ten sam Release na iPhone'a) jest użyta bez budowania, jeśli żaden plik źródłowy nie jest od niej nowszy.
+# Wersja do sklepu (IPA_APP_STORE=YES) ma inne ustawienie w aplikacji, więc ta zawsze się buduje.
+# The finished Xcode app (same Release for iPhone) is used as it is when no source file is newer than it.
+# The App Store variant (IPA_APP_STORE=YES) has a different setting inside, so it is always built.
+REUSE=0
+if [ -n "$APP" ] && [ -f "$APP/MTSWApp" ] && [ "${IPA_APP_STORE:-NO}" != "YES" ]; then
+  NEWER="$(find "$ROOT" \( -path "$ROOT/build" -o -path "$ROOT/.git" -o -path "$ROOT/.idea" -o -path "$ROOT/.kotlin" \
+      -o -path "$ROOT/.gradle" -o -path "$ROOT/iosApp/module.xcodeproj" -o -path '*/node_modules' \) -prune -o \
+    -type f \( -name '*.kt' -o -name '*.swift' -o -name '*.yaml' -o -name '*.yml' -o -name '*.xml' -o -name '*.json' \
+      -o -name '*.plist' -o -name '*.conf' -o -name '*.xcconfig' -o -name '*.entitlements' -o -name '*.png' \) \
+    -newer "$APP/MTSWApp" -print -quit 2>/dev/null || true)"
+  if [ -z "$NEWER" ]; then
+    REUSE=1
+    echo "Używam aplikacji, którą Xcode już zbudował (nic nie zmieniło się od tamtej pory): $APP"
+  else
+    echo "Budowanie od nowa: plik zmieniony po budowaniu w Xcode: ${NEWER#$ROOT/}"
+  fi
+else
+  echo "Budowanie od nowa: brak gotowej aplikacji z Xcode albo wersja do sklepu."
+fi
+if [ "$REUSE" != 1 ]; then
+  xcodegen
+  xcodebuild "${ARGS[@]}" build
+  SETTINGS="$(xcodebuild "${ARGS[@]}" -showBuildSettings 2>/dev/null)"
+  PRODUCTS="$(awk -F' = ' '$1 ~ /^ *BUILD_DIR$/ && !found { print $2; found = 1 }' <<<"$SETTINGS")"
+  [ -n "$PRODUCTS" ] || { echo "Nie znalazłem folderu z gotową aplikacją Xcode."; exit 1; }
+  APP="$PRODUCTS/${CONFIG}-iphoneos/MTSWApp.app"
+fi
 APP="$PRODUCTS/${CONFIG}-iphoneos/MTSWApp.app"
 rm -rf "$ROOT/build/ipa" && mkdir -p "$ROOT/build/ipa/Payload"
 cp -R "$APP" "$ROOT/build/ipa/Payload/"
