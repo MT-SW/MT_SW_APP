@@ -36,7 +36,7 @@ class CleanNodeDatabaseUseCaseTest {
     fun setUp() {
         nodeRepository = FakeNodeRepository()
         radioController = FakeRadioController()
-        useCase = CleanNodeDatabaseUseCase(nodeRepository, radioController)
+        useCase = CleanNodeDatabaseUseCase(nodeRepository, radioController, NodeRemovalProgress())
     }
 
     @Test

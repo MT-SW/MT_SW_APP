@@ -35,6 +35,7 @@ import kotlin.time.Duration.Companion.days
 open class CleanNodeDatabaseUseCase(
     private val nodeRepository: NodeRepository,
     private val radioController: RadioController,
+    private val removalProgress: NodeRemovalProgress,
 ) {
     /** Identifies nodes that match the cleanup criteria. */
     open suspend fun getNodesToClean(
@@ -99,12 +100,18 @@ open class CleanNodeDatabaseUseCase(
             Logger.w { "Clean nodes: radio not connected ($state), removal is kept for the next connection" }
         }
         withContext(NonCancellable) {
+            removalProgress.start(nodeNums.size)
             var done = 0
             // A few removals wait for the radio's answer at the same time: faster than one by one, and a radio that
             // answers slowly (Bluetooth) is not flooded.
-            nodeNums.forEachInWindow(REMOVE_WINDOW) { nodeNum ->
-                radioController.removeByNodenum(nodeNum)
-                if (++done % PROGRESS_LOG_EVERY == 0) Logger.i { "Clean nodes: $done of ${nodeNums.size} done" }
+            try {
+                nodeNums.forEachInWindow(REMOVE_WINDOW) { nodeNum ->
+                    radioController.removeByNodenum(nodeNum)
+                    removalProgress.advance()
+                    if (++done % PROGRESS_LOG_EVERY == 0) Logger.i { "Clean nodes: $done of ${nodeNums.size} done" }
+                }
+            } finally {
+                removalProgress.finish()
             }
         }
         Logger.i { "Clean nodes: sent ${nodeNums.size} remove command(s) to the radio" }

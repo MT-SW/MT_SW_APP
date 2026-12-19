@@ -4788,4 +4788,5 @@
     <string name="permission_state_not_required">この端末では不要です</string>
     <string name="permission_state_unavailable">ここでは利用できません</string>
     <string name="provide_device_location_to_mesh">この端末の位置情報をメッシュに提供</string>
+    <string name="clean_nodes_progress">無線機から削除中: %1$d / %2$d</string>
 </resources>

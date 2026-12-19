@@ -4722,4 +4722,5 @@
     <string name="permission_state_not_required">Non richiesto su questo dispositivo</string>
     <string name="permission_state_unavailable">Non disponibile qui</string>
     <string name="provide_device_location_to_mesh">Condividi la posizione di questo dispositivo nella mesh</string>
+    <string name="clean_nodes_progress">Rimozione dalla radio: %1$d di %2$d</string>
 </resources>

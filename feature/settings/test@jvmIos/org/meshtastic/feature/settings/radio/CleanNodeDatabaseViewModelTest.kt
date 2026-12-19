@@ -29,6 +29,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.meshtastic.core.domain.usecase.settings.CleanNodeDatabaseUseCase
+import org.meshtastic.core.domain.usecase.settings.NodeRemovalProgress
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.MeshWorkerManager
 import org.meshtastic.core.testing.prefs.FakeUiPrefs
@@ -51,7 +52,7 @@ class CleanNodeDatabaseViewModelTest {
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        viewModel = CleanNodeDatabaseViewModel(cleanNodeDatabaseUseCase, alertManager, FakeUiPrefs(), meshWorkerManager)
+        viewModel = CleanNodeDatabaseViewModel(cleanNodeDatabaseUseCase, alertManager, FakeUiPrefs(), meshWorkerManager, NodeRemovalProgress())
     }
 
     @AfterTest

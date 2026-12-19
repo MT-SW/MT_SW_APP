@@ -6035,4 +6035,5 @@
     <string name="permission_state_not_required">Na tomto zariadení nie je potrebné</string>
     <string name="permission_state_unavailable">Tu nie je k dispozícii</string>
     <string name="provide_device_location_to_mesh">Zdieľať polohu tohto zariadenia do mesh</string>
+    <string name="clean_nodes_progress">Odstraňovanie z rádia: %1$d z %2$d</string>
 </resources>

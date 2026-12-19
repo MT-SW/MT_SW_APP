@@ -6236,4 +6236,5 @@
     <string name="permission_state_not_required">Δεν απαιτείται σε αυτή τη συσκευή</string>
     <string name="permission_state_unavailable">Δεν είναι διαθέσιμο εδώ</string>
     <string name="provide_device_location_to_mesh">Κοινοποίηση της τοποθεσίας αυτής της συσκευής στο mesh</string>
+    <string name="clean_nodes_progress">Αφαίρεση από τη συσκευή LoRa: %1$d από %2$d</string>
 </resources>

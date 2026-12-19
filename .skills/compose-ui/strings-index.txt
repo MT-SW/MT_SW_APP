@@ -893,6 +893,7 @@ clean_node_database_confirmation
 clean_node_database_description
 clean_node_database_title
 clean_nodes_older_than
+clean_nodes_progress
 clean_now
 clean_unknown_nodes
 clean_unknown_nodes_any_date

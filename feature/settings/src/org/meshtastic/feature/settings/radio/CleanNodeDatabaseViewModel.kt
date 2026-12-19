@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.domain.usecase.settings.CleanNodeDatabaseUseCase
+import org.meshtastic.core.domain.usecase.settings.NodeRemovalProgress
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.MeshWorkerManager
 import org.meshtastic.core.repository.UiPrefs
@@ -52,7 +53,11 @@ class CleanNodeDatabaseViewModel(
     private val alertManager: AlertManager,
     private val uiPrefs: UiPrefs,
     private val meshWorkerManager: MeshWorkerManager,
+    removalProgress: NodeRemovalProgress,
 ) : ViewModel() {
+    /** MT_SW: progress of removing nodes from the radio, null while nothing is being removed. */
+    val removalState = removalProgress.state
+
     val autoCleanEnabled = uiPrefs.autoCleanNodesEnabled
     val autoCleanInactivityDays = uiPrefs.autoCleanNodesInactivityDays
     val autoCleanCheckIntervalDays = uiPrefs.autoCleanNodesCheckIntervalDays

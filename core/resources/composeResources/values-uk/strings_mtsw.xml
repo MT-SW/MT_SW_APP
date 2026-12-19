@@ -5244,4 +5244,5 @@
     <string name="permission_state_not_required">На цьому пристрої не потрібно</string>
     <string name="permission_state_unavailable">Тут недоступно</string>
     <string name="provide_device_location_to_mesh">Передавати місцезнаходження цього пристрою в mesh</string>
+    <string name="clean_nodes_progress">Видалення з радіо: %1$d з %2$d</string>
 </resources>

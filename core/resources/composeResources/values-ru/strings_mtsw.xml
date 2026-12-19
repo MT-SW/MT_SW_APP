@@ -3716,4 +3716,5 @@
     <string name="permission_state_not_required">На этом устройстве не требуется</string>
     <string name="permission_state_unavailable">Здесь недоступно</string>
     <string name="provide_device_location_to_mesh">Передавать местоположение этого устройства в mesh</string>
+    <string name="clean_nodes_progress">Удаление с радио: %1$d из %2$d</string>
 </resources>

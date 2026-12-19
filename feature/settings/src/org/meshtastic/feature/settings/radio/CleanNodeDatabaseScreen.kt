@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -55,6 +56,7 @@ import org.meshtastic.core.resources.clean_mismatched_key_nodes
 import org.meshtastic.core.resources.clean_node_database_description
 import org.meshtastic.core.resources.clean_node_database_title
 import org.meshtastic.core.resources.clean_nodes_older_than
+import org.meshtastic.core.resources.clean_nodes_progress
 import org.meshtastic.core.resources.clean_now
 import org.meshtastic.core.resources.clean_unknown_nodes
 import org.meshtastic.core.resources.clean_unknown_nodes_any_date
@@ -82,6 +84,7 @@ fun CleanNodeDatabaseScreen(viewModel: CleanNodeDatabaseViewModel, onBack: () ->
     val onlyMismatchedKeys by viewModel.onlyMismatchedKeys.collectAsStateWithLifecycle()
     val keepFavorites by viewModel.keepFavorites.collectAsStateWithLifecycle()
     val nodesToDelete by viewModel.nodesToDelete.collectAsStateWithLifecycle()
+    val removalState by viewModel.removalState.collectAsStateWithLifecycle()
     val autoCleanEnabled by viewModel.autoCleanEnabled.collectAsStateWithLifecycle()
     val autoCleanInactivityDays by viewModel.autoCleanInactivityDays.collectAsStateWithLifecycle()
     val autoCleanCheckIntervalDays by viewModel.autoCleanCheckIntervalDays.collectAsStateWithLifecycle()
@@ -174,9 +177,21 @@ fun CleanNodeDatabaseScreen(viewModel: CleanNodeDatabaseViewModel, onBack: () ->
             Button(
                 onClick = { if (nodesToDelete.isNotEmpty()) viewModel.requestCleanNodes() },
                 modifier = Modifier.fillMaxWidth(),
-                enabled = nodesToDelete.isNotEmpty(),
+                enabled = nodesToDelete.isNotEmpty() && removalState == null,
             ) {
                 Text(stringResource(Res.string.clean_now))
+            }
+            removalState?.let { progress ->
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    stringResource(Res.string.clean_nodes_progress, progress.done, progress.total),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                LinearProgressIndicator(
+                    progress = { progress.done.toFloat() / progress.total.coerceAtLeast(1) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
 
             Spacer(modifier = Modifier.height(16.dp))

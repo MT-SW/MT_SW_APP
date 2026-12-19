@@ -5121,4 +5121,5 @@
     <string name="permission_state_not_required">Krävs inte på den här enheten</string>
     <string name="permission_state_unavailable">Inte tillgänglig här</string>
     <string name="provide_device_location_to_mesh">Dela den här enhetens plats med mesh</string>
+    <string name="clean_nodes_progress">Tar bort från radion: %1$d av %2$d</string>
 </resources>

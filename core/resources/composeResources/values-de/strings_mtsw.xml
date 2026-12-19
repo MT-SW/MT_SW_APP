@@ -4788,4 +4788,5 @@
     <string name="permission_state_not_required">Auf diesem Gerät nicht erforderlich</string>
     <string name="permission_state_unavailable">Hier nicht verfügbar</string>
     <string name="provide_device_location_to_mesh">Standort dieses Geräts an das Mesh übermitteln</string>
+    <string name="clean_nodes_progress">Vom Funkgerät entfernen: %1$d von %2$d</string>
 </resources>

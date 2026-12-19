@@ -932,6 +932,7 @@
     <string name="clean_node_database_description">Caution: This removes nodes from in-app and on-device databases.\nSelections are additive.</string>
     <string name="clean_node_database_title">Clean Node Database</string>
     <string name="clean_nodes_older_than">Clean up nodes last seen older than %1$d days</string>
+    <string name="clean_nodes_progress">Removing from the radio: %1$d of %2$d</string>
     <string name="clean_now">Clean Now</string>
     <string name="clean_unknown_nodes">Clean up only unknown nodes</string>
     <string name="clean_unknown_nodes_any_date">Ignore the date: all unknown nodes without a key</string>
