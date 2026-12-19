@@ -138,6 +138,12 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** The index the animations start at: ×3, clearly visible (the person can change every slider). */
         const val PAGE_MOTION_SCALE_DEFAULT = 11
 
+        /** Screen transitions start at ×2.5 (index 10): ×3 made going into a node's details feel too long. */
+        const val SCREEN_MOTION_SCALE_DEFAULT = 10
+
+        /** Cards, windows and expanding sections (the neighbours) start at ×4 (index 13): ×3 was too quick. */
+        const val POP_MOTION_SCALE_DEFAULT = 13
+
         /**
          * Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES].
          */
@@ -179,8 +185,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val MESSAGE_MOTION_GROW = 2
         const val MESSAGE_MOTION_FADE = 3
 
-        /** [PAGE_MOTION_SCALES] index of ×3, where the messages start. */
-        const val MESSAGE_MOTION_SCALE_DEFAULT = 11
+        /** [PAGE_MOTION_SCALES] index of ×4, where the messages start (×3 was too quick). */
+        const val MESSAGE_MOTION_SCALE_DEFAULT = 13
 
         /** The route (traceroute) on the map fading in: an index into [PAGE_MOTION_SCALES]. */
         const val ROUTE_MOTION_SCALE = "motion.routeScale"
@@ -463,8 +469,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(GLASS_SHADOW, 3)
             put(PRESS_SPRING, 1)
             put(PAGE_MOTION_STYLE, PAGE_MOTION_SLIDE)
-            put(PAGE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
-            put(POP_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
+            put(PAGE_MOTION_SCALE, SCREEN_MOTION_SCALE_DEFAULT)
+            put(POP_MOTION_SCALE, POP_MOTION_SCALE_DEFAULT)
             put(POP_MOTION_STYLE, POP_MOTION_GROW)
             put(LIST_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
             put(ROUTE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
