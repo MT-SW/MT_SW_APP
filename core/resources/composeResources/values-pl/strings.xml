@@ -5590,5 +5590,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">Przez %1$s</string>
     <string name="node_list_help_hops_title">Skoki i „przez”</string>
-    <string name="node_list_help_hops_body">Skoki to liczba urządzeń, przez które pakiet przeszedł, zanim dotarł do Twojego radia. Rząd siedmiu kresek pokazuje to samo: tyle kresek jest zapełnionych, ile skoków (najwyżej 7). „Przez” to urządzenie, przez które dotarł do Ciebie ostatni pakiet od tego węzła, czyli ostatni przekaźnik na trasie.</string>
+    <string name="node_list_help_hops_body">Skoki to liczba urządzeń, przez które pakiet przeszedł, zanim dotarł do Twojego radia. Rząd siedmiu kresek pokazuje to samo: świeci się tylko kreska z numerem skoku, w osobnym kolorze dla każdego skoku, od zielonego (1) do czerwonego (7). „Przez” to urządzenie, przez które dotarł do Ciebie ostatni pakiet od tego węzła, czyli ostatni przekaźnik na trasie.</string>
 </resources>

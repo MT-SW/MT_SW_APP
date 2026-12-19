@@ -4767,5 +4767,5 @@
     <string name="list_reorder_delay_seconds">%1$s 秒</string>
     <string name="node_relay_via">%1$s 経由</string>
     <string name="node_list_help_hops_title">ホップ数と「経由」</string>
-    <string name="node_list_help_hops_body">ホップ数は、パケットが自分の無線機に届くまでに経由した機器の数です。7本のバーの列も同じことを示しており、ホップ数の分だけバーが埋まります（最大7）。「経由」は、そのノードからの最後のパケットがあなたに届くまでに通った機器、つまり途中の最後の中継機器です。</string>
+    <string name="node_list_help_hops_body">ホップ数は、パケットが自分の無線機に届くまでに経由した機器の数です。7本のバーの列も同じことを示しており、ホップ数に対応する1本だけが点灯します。ホップごとに色が異なり、緑（1）から赤（7）までです。「経由」は、そのノードからの最後のパケットがあなたに届くまでに通った機器、つまり途中の最後の中継機器です。</string>
 </resources>

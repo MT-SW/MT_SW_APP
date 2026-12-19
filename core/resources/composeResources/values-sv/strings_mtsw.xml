@@ -5100,5 +5100,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">via %1$s</string>
     <string name="node_list_help_hops_title">Hopp och ”via”</string>
-    <string name="node_list_help_hops_body">Hopp är antalet enheter som ett paket passerade innan det nådde din radio. Raden med sju staplar visar samma sak: lika många är fyllda som det finns hopp (högst 7). ”Via” är enheten som det senaste paketet från den här noden kom till dig genom, alltså den sista reläenheten på vägen.</string>
+    <string name="node_list_help_hops_body">Hopp är antalet enheter som ett paket passerade innan det nådde din radio. Raden med sju staplar visar samma sak: endast stapeln med hoppets nummer lyser, i en egen färg för varje hopp, från grönt (1) till rött (7). ”Via” är enheten som det senaste paketet från den här noden kom till dig genom, alltså den sista reläenheten på vägen.</string>
 </resources>

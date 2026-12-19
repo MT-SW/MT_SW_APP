@@ -5334,5 +5334,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">prin %1$s</string>
     <string name="node_list_help_hops_title">Hop-uri și „prin”</string>
-    <string name="node_list_help_hops_body">Hop-urile reprezintă numărul de dispozitive prin care a trecut un pachet până a ajuns la radioul dumneavoastră. Rândul de șapte bare arată același lucru: sunt completate atâtea bare câte hop-uri există (maximum 7). „Prin” este dispozitivul prin care a ajuns la dumneavoastră ultimul pachet de la acest nod, adică ultimul releu de pe drum.</string>
+    <string name="node_list_help_hops_body">Hop-urile reprezintă numărul de dispozitive prin care a trecut un pachet până a ajuns la radioul dumneavoastră. Rândul de șapte bare arată același lucru: se aprinde doar bara cu numărul hop-ului, în propria culoare pentru fiecare hop, de la verde (1) la roșu (7). „Prin” este dispozitivul prin care a ajuns la dumneavoastră ultimul pachet de la acest nod, adică ultimul releu de pe drum.</string>
 </resources>

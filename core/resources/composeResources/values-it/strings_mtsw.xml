@@ -4701,5 +4701,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">tramite %1$s</string>
     <string name="node_list_help_hops_title">Salti e «tramite»</string>
-    <string name="node_list_help_hops_body">I salti sono il numero di dispositivi attraversati da un pacchetto prima di raggiungere la radio. La fila di sette barre mostra lo stesso dato: quante sono piene corrisponde ai salti (7 al massimo). «Tramite» è il dispositivo attraverso cui è arrivato l\'ultimo pacchetto da questo nodo, cioè l\'ultimo ripetitore lungo il percorso.</string>
+    <string name="node_list_help_hops_body">I salti sono il numero di dispositivi attraversati da un pacchetto prima di raggiungere la radio. La fila di sette barre mostra lo stesso dato: si accende solo la barra con il numero del salto, nel proprio colore per ogni salto, dal verde (1) al rosso (7). «Tramite» è il dispositivo attraverso cui è arrivato l\'ultimo pacchetto da questo nodo, cioè l\'ultimo ripetitore lungo il percorso.</string>
 </resources>

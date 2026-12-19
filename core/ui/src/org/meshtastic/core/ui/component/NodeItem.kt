@@ -75,7 +75,7 @@ import org.meshtastic.core.resources.formatDuration
 import org.meshtastic.core.resources.node_list_click_label
 import org.meshtastic.core.resources.node_list_long_click_label
 import org.meshtastic.core.resources.node_not_heard_on_current_lora
-import org.meshtastic.core.resources.relay_via
+import org.meshtastic.core.resources.node_relay_via
 import org.meshtastic.core.resources.signal_quality
 import org.meshtastic.core.resources.unknown_username
 import org.meshtastic.core.resources.voltage
@@ -764,7 +764,7 @@ private const val RELAY_MARK = "\u0001"
  */
 @Composable
 fun RelayedByLabel(relayNode: Node, color: Color, modifier: Modifier = Modifier) {
-    val parts = stringResource(Res.string.relay_via, RELAY_MARK).split(RELAY_MARK, limit = 2)
+    val parts = stringResource(Res.string.node_relay_via, RELAY_MARK).split(RELAY_MARK, limit = 2)
     val before = parts.getOrNull(0).orEmpty().trim()
     val after = parts.getOrNull(1).orEmpty().trim()
     val grey = secondaryContentColor(color)

@@ -6287,5 +6287,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">preko %1$s</string>
     <string name="node_list_help_hops_title">Skokovi i „preko”</string>
-    <string name="node_list_help_hops_body">Skokovi su broj uređaja kroz koje je paket prošao prije nego što je stigao do vašeg radija. Red od sedam traka pokazuje isto: popunjeno je onoliko traka koliko ima skokova (najviše 7). „Preko” je uređaj kojim je zadnji paket s ovog čvora stigao do vas, odnosno zadnji relej na putu.</string>
+    <string name="node_list_help_hops_body">Skokovi su broj uređaja kroz koje je paket prošao prije nego što je stigao do vašeg radija. Red od sedam traka pokazuje isto: svijetli samo traka s brojem skoka, u vlastitoj boji za svaki skok, od zelene (1) do crvene (7). „Preko” je uređaj kojim je zadnji paket s ovog čvora stigao do vas, odnosno zadnji relej na putu.</string>
 </resources>

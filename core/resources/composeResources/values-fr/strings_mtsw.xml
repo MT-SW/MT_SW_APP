@@ -4919,5 +4919,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">via %1$s</string>
     <string name="node_list_help_hops_title">Sauts et « via »</string>
-    <string name="node_list_help_hops_body">Les sauts correspondent au nombre d\'appareils par lesquels un paquet est passé avant d\'atteindre votre radio. La rangée de sept barres indique la même chose : autant de barres sont remplies qu\'il y a de sauts (7 au maximum). « Via » est l\'appareil par lequel le dernier paquet de ce nœud vous est parvenu, c\'est-à-dire le dernier relais sur le trajet.</string>
+    <string name="node_list_help_hops_body">Les sauts correspondent au nombre d\'appareils par lesquels un paquet est passé avant d\'atteindre votre radio. La rangée de sept barres indique la même chose : seule la barre correspondant au numéro du saut est allumée, dans sa propre couleur pour chaque saut, du vert (1) au rouge (7). « Via » est l\'appareil par lequel le dernier paquet de ce nœud vous est parvenu, c\'est-à-dire le dernier relais sur le trajet.</string>
 </resources>
