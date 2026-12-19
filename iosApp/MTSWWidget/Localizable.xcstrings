@@ -1,2883 +1,2906 @@
 {
-  "sourceLanguage": "pl",
-  "strings": {
-    "%@ %@": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@ %2$@"
+  "sourceLanguage" : "pl",
+  "strings" : {
+    "%@ %@" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
           }
         }
       }
     },
-    "%@/%@": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@/%2$@"
+    "%@/%@" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@/%2$@"
           }
         }
       }
     },
-    "Alarm wysyłasz, dotykając widżetu kilka razy pod rząd (liczbę ustawisz w SOS w aplikacji MT_SW, najmniej trzy). Ostatnie dotknięcie otwiera aplikację i wysyła alarm. Jest też na ekranie blokady (iPhone): okrągły, prostokątny i w jednej linii.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alarm wysyłasz, dotykając widżetu kilka razy pod rząd (liczbę ustawisz w SOS w aplikacji MT_SW, najmniej trzy). Ostatnie dotknięcie otwiera aplikację i wysyła alarm. Jest też na ekranie blokady (iPhone): okrągły, prostokątny i w jednej linii."
+    "Alarm wysyłasz, dotykając widżetu kilka razy pod rząd (liczbę ustawisz w SOS w aplikacji MT_SW, najmniej trzy). Ostatnie dotknięcie otwiera aplikację i wysyła alarm. Jest też na ekranie blokady (iPhone): okrągły, prostokątny i w jednej linii." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аларма изпращате, като докоснете джаджата няколко пъти подред (броят задавате в SOS в приложението MT_SW, поне три). Последното докосване отваря приложението и изпраща алармата. Има я и на заключения екран (iPhone): кръгла, правоъгълна и на един ред."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You send the alarm by tapping the widget several times in a row (set the number in SOS in the MT_SW app, at least three). The last tap opens the app and sends the alarm. It is also on the lock screen (iPhone): round, rectangular and one line."
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poplach odešlete klepnutím na widget několikrát za sebou (počet nastavíte v SOS v aplikaci MT_SW, nejméně tři). Poslední klepnutí otevře aplikaci a odešle poplach. Je také na zamykací obrazovce (iPhone): kulatý, obdélníkový a jednořádkový."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du sendest den Alarm, indem du das Widget mehrmals hintereinander antippst (die Anzahl stellst du unter SOS in der App MT_SW ein, mindestens drei). Das letzte Antippen öffnet die App und sendet den Alarm. Er ist auch auf dem Sperrbildschirm (iPhone): rund, rechteckig und einzeilig."
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du sendest den Alarm, indem du das Widget mehrmals hintereinander antippst (die Anzahl stellst du unter SOS in der App MT_SW ein, mindestens drei). Das letzte Antippen öffnet die App und sendet den Alarm. Er ist auch auf dem Sperrbildschirm (iPhone): rund, rechteckig und einzeilig."
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poplach odešlete klepnutím na widget několikrát za sebou (počet nastavíte v SOS v aplikaci MT_SW, nejméně tři). Poslední klepnutí otevře aplikaci a odešle poplach. Je také na zamykací obrazovce (iPhone): kulatý, obdélníkový a jednořádkový."
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στέλνετε τον συναγερμό πατώντας το widget αρκετές φορές στη σειρά (τον αριθμό τον ορίζετε στο SOS της εφαρμογής MT_SW, τουλάχιστον τρεις). Το τελευταίο πάτημα ανοίγει την εφαρμογή και στέλνει τον συναγερμό. Υπάρχει και στην οθόνη κλειδώματος (iPhone): στρογγυλό, ορθογώνιο και μονής γραμμής."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тревогу отправляют, нажимая на виджет несколько раз подряд (количество задайте в SOS в приложении MT_SW, не меньше трёх). Последнее нажатие открывает приложение и отправляет тревогу. Есть также на экране блокировки (iPhone): круглый, прямоугольный и в одну строку."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You send the alarm by tapping the widget several times in a row (set the number in SOS in the MT_SW app, at least three). The last tap opens the app and sends the alarm. It is also on the lock screen (iPhone): round, rectangular and one line."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envías la alarma tocando el widget varias veces seguidas (el número se ajusta en SOS en la app MT_SW, mínimo tres). El último toque abre la app y envía la alarma. También está en la pantalla de bloqueo (iPhone): redonda, rectangular y de una línea."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envías la alarma tocando el widget varias veces seguidas (el número se ajusta en SOS en la app MT_SW, mínimo tres). El último toque abre la app y envía la alarma. También está en la pantalla de bloqueo (iPhone): redonda, rectangular y de una línea."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous envoyez l'alerte en touchant le widget plusieurs fois de suite (le nombre se règle dans SOS de l'app MT_SW, au moins trois). Le dernier toucher ouvre l'app et envoie l'alerte. Elle est aussi sur l'écran verrouillé (iPhone) : ronde, rectangulaire et sur une ligne."
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hälytyksen lähetät napauttamalla widgetiä useita kertoja peräkkäin (määrän asetat sovelluksen MT_SW kohdassa SOS, vähintään kolme). Viimeinen napautus avaa sovelluksen ja lähettää hälytyksen. Se on myös lukitusnäytössä (iPhone): pyöreä, suorakulmainen ja yhden rivin."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invii l'allarme toccando il widget più volte di seguito (il numero si imposta in SOS nell'app MT_SW, almeno tre). L'ultimo tocco apre l'app e invia l'allarme. È presente anche nella schermata di blocco (iPhone): rotondo, rettangolare e su una riga."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous envoyez l'alerte en touchant le widget plusieurs fois de suite (le nombre se règle dans SOS de l'app MT_SW, au moins trois). Le dernier toucher ouvre l'app et envoie l'alerte. Elle est aussi sur l'écran verrouillé (iPhone) : ronde, rectangulaire et sur une ligne."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сигнал тривоги надсилається, коли кілька разів поспіль торкнути віджет (кількість задайте в SOS у застосунку MT_SW, щонайменше три). Останнє торкання відкриває застосунок і надсилає тривогу. Є також на екрані блокування (iPhone): круглий, прямокутний і в один рядок."
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uzbunu šaljete dodirivanjem widgeta nekoliko puta zaredom (broj postavite u SOS-u u aplikaciji MT_SW, najmanje tri). Zadnji dodir otvara aplikaciju i šalje uzbunu. Nalazi se i na zaključanom zaslonu (iPhone): okrugli, pravokutni i u jednom redu."
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você envia o alarme tocando no widget várias vezes seguidas (defina o número em SOS no app MT_SW, no mínimo três). O último toque abre o app e envia o alarme. Também está na tela de bloqueio (iPhone): redondo, retangular e em uma linha."
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A riasztást úgy küldi el, hogy egymás után többször megkoppintja a widgetet (a számot az MT_SW alkalmazás SOS részében állítja be, legalább három). Az utolsó koppintás megnyitja az alkalmazást és elküldi a riasztást. A zárolási képernyőn is megtalálható (iPhone): kör alakú, téglalap alakú és egysoros."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je stuurt het alarm door de widget meerdere keren achter elkaar aan te tikken (het aantal stel je in bij SOS in de app MT_SW, minstens drie). De laatste tik opent de app en stuurt het alarm. Het staat ook op het vergrendelscherm (iPhone): rond, rechthoekig en één regel."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invii l'allarme toccando il widget più volte di seguito (il numero si imposta in SOS nell'app MT_SW, almeno tre). L'ultimo tocco apre l'app e invia l'allarme. È presente anche nella schermata di blocco (iPhone): rotondo, rettangolare e su una riga."
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poplach odošlete klepnutím na widget niekoľkokrát za sebou (počet nastavíte v SOS v aplikácii MT_SW, najmenej tri). Posledné klepnutie otvorí aplikáciu a odošle poplach. Je aj na uzamknutej obrazovke (iPhone): okrúhly, obdĺžnikový a jednoriadkový."
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウィジェットを続けて数回タップするとアラームを送信します（回数は MT_SW アプリの SOS で設定、最低3回）。最後のタップでアプリが開き、アラームを送信します。ロック画面（iPhone）にもあります：丸型、長方形、1行型。"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ウィジェットを続けて数回タップするとアラームを送信します（回数は MT_SW アプリの SOS で設定、最低3回）。最後のタップでアプリが開き、アラームを送信します。ロック画面（iPhone）にもあります：丸型、長方形、1行型。"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je stuurt het alarm door de widget meerdere keren achter elkaar aan te tikken (het aantal stel je in bij SOS in de app MT_SW, minstens drie). De laatste tik opent de app en stuurt het alarm. Het staat ook op het vergrendelscherm (iPhone): rond, rechthoekig en één regel."
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du skickar larmet genom att trycka på widgeten flera gånger i rad (antalet ställer du in under SOS i appen MT_SW, minst tre). Den sista tryckningen öppnar appen och skickar larmet. Det finns också på låsskärmen (iPhone): runt, rektangulärt och en rad."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarm wysyłasz, dotykając widżetu kilka razy pod rząd (liczbę ustawisz w SOS w aplikacji MT_SW, najmniej trzy). Ostatnie dotknięcie otwiera aplikację i wysyła alarm. Jest też na ekranie blokady (iPhone): okrągły, prostokątny i w jednej linii."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连续多次点击小组件即可发送警报（次数在 MT_SW 应用的 SOS 中设置，至少三次）。最后一次点击会打开应用并发送警报。锁定屏幕（iPhone）上也有：圆形、矩形和单行。"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você envia o alarme tocando no widget várias vezes seguidas (defina o número em SOS no app MT_SW, no mínimo três). O último toque abre o app e envia o alarme. Também está na tela de bloqueio (iPhone): redondo, retangular e em uma linha."
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alarmı, widget'a arka arkaya birkaç kez dokunarak gönderirsiniz (sayıyı MT_SW uygulamasında SOS bölümünden ayarlayın, en az üç). Son dokunuş uygulamayı açar ve alarmı gönderir. Kilit ekranında da var (iPhone): yuvarlak, dikdörtgen ve tek satır."
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trimiteți alarma atingând widgetul de mai multe ori la rând (numărul îl setați în SOS din aplicația MT_SW, cel puțin trei). Ultima atingere deschide aplicația și trimite alarma. Este și pe ecranul de blocare (iPhone): rotund, dreptunghiular și pe o linie."
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trimiteți alarma atingând widgetul de mai multe ori la rând (numărul îl setați în SOS din aplicația MT_SW, cel puțin trei). Ultima atingere deschide aplicația și trimite alarma. Este și pe ecranul de blocare (iPhone): rotund, dreptunghiular și pe o linie."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тревогу отправляют, нажимая на виджет несколько раз подряд (количество задайте в SOS в приложении MT_SW, не меньше трёх). Последнее нажатие открывает приложение и отправляет тревогу. Есть также на экране блокировки (iPhone): круглый, прямоугольный и в одну строку."
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A riasztást úgy küldi el, hogy egymás után többször megkoppintja a widgetet (a számot az MT_SW alkalmazás SOS részében állítja be, legalább három). Az utolsó koppintás megnyitja az alkalmazást és elküldi a riasztást. A zárolási képernyőn is megtalálható (iPhone): kör alakú, téglalap alakú és egysoros."
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poplach odošlete klepnutím na widget niekoľkokrát za sebou (počet nastavíte v SOS v aplikácii MT_SW, najmenej tri). Posledné klepnutie otvorí aplikáciu a odošle poplach. Je aj na uzamknutej obrazovke (iPhone): okrúhly, obdĺžnikový a jednoriadkový."
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Στέλνετε τον συναγερμό πατώντας το widget αρκετές φορές στη σειρά (τον αριθμό τον ορίζετε στο SOS της εφαρμογής MT_SW, τουλάχιστον τρεις). Το τελευταίο πάτημα ανοίγει την εφαρμογή και στέλνει τον συναγερμό. Υπάρχει και στην οθόνη κλειδώματος (iPhone): στρογγυλό, ορθογώνιο και μονής γραμμής."
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du skickar larmet genom att trycka på widgeten flera gånger i rad (antalet ställer du in under SOS i appen MT_SW, minst tre). Den sista tryckningen öppnar appen och skickar larmet. Det finns också på låsskärmen (iPhone): runt, rektangulärt och en rad."
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Аларма изпращате, като докоснете джаджата няколко пъти подред (броят задавате в SOS в приложението MT_SW, поне три). Последното докосване отваря приложението и изпраща алармата. Има я и на заключения екран (iPhone): кръгла, правоъгълна и на един ред."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarmı, widget'a arka arkaya birkaç kez dokunarak gönderirsiniz (sayıyı MT_SW uygulamasında SOS bölümünden ayarlayın, en az üç). Son dokunuş uygulamayı açar ve alarmı gönderir. Kilit ekranında da var (iPhone): yuvarlak, dikdörtgen ve tek satır."
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uzbunu šaljete dodirivanjem widgeta nekoliko puta zaredom (broj postavite u SOS-u u aplikaciji MT_SW, najmanje tri). Zadnji dodir otvara aplikaciju i šalje uzbunu. Nalazi se i na zaključanom zaslonu (iPhone): okrugli, pravokutni i u jednom redu."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сигнал тривоги надсилається, коли кілька разів поспіль торкнути віджет (кількість задайте в SOS у застосунку MT_SW, щонайменше три). Останнє торкання відкриває застосунок і надсилає тривогу. Є також на екрані блокування (iPhone): круглий, прямокутний і в один рядок."
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hälytyksen lähetät napauttamalla widgetiä useita kertoja peräkkäin (määrän asetat sovelluksen MT_SW kohdassa SOS, vähintään kolme). Viimeinen napautus avaa sovelluksen ja lähettää hälytyksen. Se on myös lukitusnäytössä (iPhone): pyöreä, suorakulmainen ja yhden rivin."
-          }
-        }
-      }
-    },
-    "Brak innych węzłów.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brak innych węzłów."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No other nodes."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine anderen Knoten."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Žádné jiné uzly."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нет других узлов."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay otros nodos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun autre nœud."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun altro nodo."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Немає інших вузлів."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nenhum outro nó."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geen andere knooppunten."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Žiadne iné uzly."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "他のノードがありません。"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inga andra noder."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有其他节点。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Başka düğüm yok."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niciun alt nod."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nincs másik csomópont."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Δεν υπάρχουν άλλοι κόμβοι."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Няма други възли."
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nema drugih čvorova."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ei muita solmuja."
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连续多次点击小组件即可发送警报（次数在 MT_SW 应用的 SOS 中设置，至少三次）。最后一次点击会打开应用并发送警报。锁定屏幕（iPhone）上也有：圆形、矩形和单行。"
           }
         }
       }
     },
-    "Brak ulubionych węzłów.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brak ulubionych węzłów."
+    "Brak innych węzłów." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Няма други възли."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No favorite nodes."
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádné jiné uzly."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine Lieblingsknoten."
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine anderen Knoten."
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Žádné oblíbené uzly."
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν υπάρχουν άλλοι κόμβοι."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нет избранных узлов."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No other nodes."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay nodos favoritos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay otros nodos."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun nœud favori."
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei muita solmuja."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun nodo preferito."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun autre nœud."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Немає улюблених вузлів."
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nema drugih čvorova."
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nenhum nó favorito."
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nincs másik csomópont."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geen favoriete knooppunten."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun altro nodo."
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Žiadne obľúbené uzly."
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "他のノードがありません。"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "お気に入りのノードがありません。"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen andere knooppunten."
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inga favoritnoder."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak innych węzłów."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有收藏的节点。"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum outro nó."
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favori düğüm yok."
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niciun alt nod."
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niciun nod favorit."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет других узлов."
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nincs kedvenc csomópont."
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne iné uzly."
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Δεν υπάρχουν αγαπημένοι κόμβοι."
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga andra noder."
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Няма любими възли."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başka düğüm yok."
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nema omiljenih čvorova."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає інших вузлів."
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ei suosikkisolmuja."
-          }
-        }
-      }
-    },
-    "Brak węzłów.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brak węzłów."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No nodes."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine Knoten."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Žádné uzly."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нет узлов."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay nodos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun nœud."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun nodo."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Немає вузлів."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nenhum nó."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geen knooppunten."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Žiadne uzly."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ノードがありません。"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inga noder."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有节点。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Düğüm yok."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niciun nod."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nincs csomópont."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Δεν υπάρχουν κόμβοι."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Няма възли."
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nema čvorova."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ei solmuja."
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有其他节点。"
           }
         }
       }
     },
-    "Cała sieć na zmianę": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cała sieć na zmianę"
+    "Brak ulubionych węzłów." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Няма любими възли."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Whole network in turn"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádné oblíbené uzly."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ganzes Netzwerk abwechselnd"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Lieblingsknoten."
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celá síť střídavě"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν υπάρχουν αγαπημένοι κόμβοι."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вся сеть по очереди"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No favorite nodes."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toda la red por turnos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay nodos favoritos."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout le réseau en alternance"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei suosikkisolmuja."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutta la rete a turno"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun nœud favori."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Уся мережа по черзі"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nema omiljenih čvorova."
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rede inteira alternando"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nincs kedvenc csomópont."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hele netwerk om de beurt"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun nodo preferito."
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celá sieť striedavo"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お気に入りのノードがありません。"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ネットワーク全体を交互に"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen favoriete knooppunten."
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hela nätverket växelvis"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak ulubionych węzłów."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "整个网络轮流显示"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum nó favorito."
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tüm ağ sırayla"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niciun nod favorit."
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Întreaga rețea pe rând"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет избранных узлов."
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teljes hálózat váltakozva"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne obľúbené uzly."
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ολόκληρο το δίκτυο εναλλάξ"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga favoritnoder."
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Цялата мрежа на смени"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori düğüm yok."
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cijela mreža naizmjence"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає улюблених вузлів."
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koko verkko vuorotellen"
-          }
-        }
-      }
-    },
-    "Dotknij jeszcze %lld": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dotknij jeszcze %lld"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap %lld more"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch %lld antippen"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ještě %lld klepnutí"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите ещё %lld"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca %lld veces más"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touchez encore %lld fois"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tocca altre %lld volte"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Торкніть ще %lld"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toque mais %lld vezes"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tik nog %lld keer"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ešte %lld klepnutí"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あと %lld 回タップ"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tryck %lld gånger till"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再点击 %lld 次"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld kez daha dokun"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mai atingeți de %lld ori"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Még %lld koppintás"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Πατήστε ακόμη %lld φορές"
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Докоснете още %lld пъти"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dodirnite još %lld puta"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Napauta vielä %lld kertaa"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有收藏的节点。"
           }
         }
       }
     },
-    "Drugie pole": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drugie pole"
+    "Brak węzłów." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Няма възли."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Second area"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádné uzly."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zweiter Bereich"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Knoten."
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Druhá oblast"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν υπάρχουν κόμβοι."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вторая область"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No nodes."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segunda zona"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay nodos."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deuxième zone"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei solmuja."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seconda area"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun nœud."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Друга область"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nema čvorova."
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segunda área"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nincs csomópont."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tweede gebied"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun nodo."
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Druhá oblasť"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノードがありません。"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2番目の領域"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen knooppunten."
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Andra området"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak węzłów."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "第二区域"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum nó."
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İkinci alan"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niciun nod."
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A doua zonă"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет узлов."
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Második terület"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne uzly."
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Δεύτερη περιοχή"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga noder."
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Втора зона"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düğüm yok."
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drugo područje"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає вузлів."
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toinen alue"
-          }
-        }
-      }
-    },
-    "Drugie pole dużego widżetu": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drugie pole dużego widżetu"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Large widget second area"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zweiter Bereich des großen Widgets"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Druhá oblast velkého widgetu"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вторая область большого виджета"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segunda zona del widget grande"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deuxième zone du grand widget"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seconda area del widget grande"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Друга область великого віджета"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segunda área do widget grande"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tweede gebied van de grote widget"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Druhá oblasť veľkého widgetu"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "大きいウィジェットの2番目の領域"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Andra området i den stora widgeten"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "大组件的第二区域"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Büyük widget'ın ikinci alanı"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A doua zonă a widgetului mare"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A nagy widget második területe"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Δεύτερη περιοχή του μεγάλου widget"
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Втора зона на голямата джаджа"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drugo područje velikog widgeta"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ison widgetin toinen alue"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有节点。"
           }
         }
       }
     },
-    "Inny węzeł sieci": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inny węzeł sieci"
+    "Cała sieć na zmianę" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цялата мрежа на смени"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Other node"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celá síť střídavě"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anderer Knoten"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganzes Netzwerk abwechselnd"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jiný uzel"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ολόκληρο το δίκτυο εναλλάξ"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Другой узел"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole network in turn"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otro nodo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toda la red por turnos"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autre nœud"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koko verkko vuorotellen"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Altro nodo"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le réseau en alternance"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Інший вузол"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cijela mreža naizmjence"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outro nó"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teljes hálózat váltakozva"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ander knooppunt"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutta la rete a turno"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Iný uzol"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ネットワーク全体を交互に"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "他のノード"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hele netwerk om de beurt"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annan nod"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cała sieć na zmianę"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "其他节点"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede inteira alternando"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diğer düğüm"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Întreaga rețea pe rând"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alt nod"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вся сеть по очереди"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Másik csomópont"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celá sieť striedavo"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Άλλος κόμβος"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hela nätverket växelvis"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Друг възел"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm ağ sırayla"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drugi čvor"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уся мережа по черзі"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Muu solmu"
-          }
-        }
-      }
-    },
-    "Nasz węzeł": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nasz węzeł"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Our node"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unser Knoten"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Náš uzel"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Наш узел"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nuestro nodo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notre nœud"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il nostro nodo"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Наш вузол"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nosso nó"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ons knooppunt"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Náš uzol"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自分のノード"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vår nod"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我们的节点"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bizim düğümümüz"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nodul nostru"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saját csomópontunk"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ο δικός μας κόμβος"
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нашият възел"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Naš čvor"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oma solmumme"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整个网络轮流显示"
           }
         }
       }
     },
-    "Otwórz aplikację MT_SW, aby zobaczyć statystyki.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otwórz aplikację MT_SW, aby zobaczyć statystyki."
+    "Dotknij jeszcze %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Докоснете още %lld пъти"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open the MT_SW app to see the statistics."
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ještě %lld klepnutí"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öffne die App MT_SW, um die Statistiken zu sehen."
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %lld antippen"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otevřete aplikaci MT_SW a zobrazte statistiky."
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πατήστε ακόμη %lld φορές"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Откройте приложение MT_SW, чтобы увидеть статистику."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap %lld more"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abre la app MT_SW para ver las estadísticas."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca %lld veces más"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrez l'app MT_SW pour voir les statistiques."
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta vielä %lld kertaa"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri l'app MT_SW per vedere le statistiche."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez encore %lld fois"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Відкрийте застосунок MT_SW, щоб побачити статистику."
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodirnite još %lld puta"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abra o app MT_SW para ver as estatísticas."
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Még %lld koppintás"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open de app MT_SW om de statistieken te zien."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca altre %lld volte"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otvorte aplikáciu MT_SW a zobrazte štatistiky."
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あと %lld 回タップ"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW アプリを開くと統計が表示されます。"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik nog %lld keer"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna appen MT_SW för att se statistiken."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij jeszcze %lld"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开 MT_SW 应用即可查看统计信息。"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque mais %lld vezes"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İstatistikleri görmek için MT_SW uygulamasını açın."
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mai atingeți de %lld ori"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deschideți aplicația MT_SW pentru a vedea statisticile."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите ещё %lld"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A statisztikák megtekintéséhez nyissa meg az MT_SW alkalmazást."
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ešte %lld klepnutí"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ανοίξτε την εφαρμογή MT_SW για να δείτε τα στατιστικά."
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryck %lld gånger till"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Отворете приложението MT_SW, за да видите статистиките."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kez daha dokun"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otvorite aplikaciju MT_SW da vidite statistiku."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Торкніть ще %lld"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avaa MT_SW-sovellus nähdäksesi tilastot."
-          }
-        }
-      }
-    },
-    "SOS": {},
-    "Sieć": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sieć"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Network"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netzwerk"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Síť"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сеть"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Red"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réseau"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rete"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Мережа"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rede"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netwerk"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sieť"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ネットワーク"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nätverk"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "网络"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ağ"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rețea"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hálózat"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Δίκτυο"
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Мрежа"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mreža"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verkko"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再点击 %lld 次"
           }
         }
       }
     },
-    "Statystyki MT_SW": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statystyki MT_SW"
+    "Drugie pole" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Втора зона"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW statistics"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druhá oblast"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW-Statistik"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweiter Bereich"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiky MT_SW"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεύτερη περιοχή"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Статистика MT_SW"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second area"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estadísticas MT_SW"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segunda zona"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiques MT_SW"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toinen alue"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiche MT_SW"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deuxième zone"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Статистика MT_SW"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugo područje"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estatísticas MT_SW"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Második terület"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW-statistieken"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seconda area"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Štatistiky MT_SW"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2番目の領域"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW 統計"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tweede gebied"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW-statistik"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugie pole"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW 统计"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segunda área"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW istatistikleri"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A doua zonă"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistici MT_SW"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вторая область"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW statisztika"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druhá oblasť"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Στατιστικά MT_SW"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andra området"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Статистики MT_SW"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İkinci alan"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistika MT_SW"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друга область"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MT_SW-tilastot"
-          }
-        }
-      }
-    },
-    "Ulubione na zmianę": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ulubione na zmianę"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favorites in turn"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favoriten abwechselnd"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oblíbené střídavě"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Избранное по очереди"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favoritos por turnos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favoris en alternance"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preferiti a turno"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Улюблені по черзі"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favoritos alternando"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favorieten om de beurt"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obľúbené striedavo"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "お気に入りを交互に"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favoriter växelvis"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "收藏节点轮流显示"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favoriler sırayla"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favorite pe rând"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kedvencek váltakozva"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Αγαπημένα εναλλάξ"
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Любими на смени"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Omiljeni naizmjence"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suosikit vuorotellen"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第二区域"
           }
         }
       }
     },
-    "Ulubiony węzeł": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ulubiony węzeł"
+    "Drugie pole dużego widżetu" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Втора зона на голямата джаджа"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favorite node"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druhá oblast velkého widgetu"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lieblingsknoten"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweiter Bereich des großen Widgets"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oblíbený uzel"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεύτερη περιοχή του μεγάλου widget"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Избранный узел"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Large widget second area"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nodo favorito"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segunda zona del widget grande"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nœud favori"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ison widgetin toinen alue"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nodo preferito"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deuxième zone du grand widget"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Улюблений вузол"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugo područje velikog widgeta"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nó favorito"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A nagy widget második területe"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favoriet knooppunt"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seconda area del widget grande"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obľúbený uzol"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大きいウィジェットの2番目の領域"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "お気に入りのノード"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tweede gebied van de grote widget"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favoritnod"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugie pole dużego widżetu"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "收藏的节点"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segunda área do widget grande"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favori düğüm"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A doua zonă a widgetului mare"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nod favorit"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вторая область большого виджета"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kedvenc csomópont"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druhá oblasť veľkého widgetu"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Αγαπημένος κόμβος"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andra området i den stora widgeten"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Любим възел"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyük widget'ın ikinci alanı"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Omiljeni čvor"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друга область великого віджета"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suosikkisolmu"
-          }
-        }
-      }
-    },
-    "Wybierz, co pokazuje widżet. Średni: nasz węzeł albo ulubione albo cała sieć na zmianę. Duży: u góry nasz węzeł, niżej do wyboru ulubione lub cała sieć. Największy (4x6): nasz węzeł, ulubione i cała sieć.": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wybierz, co pokazuje widżet. Średni: nasz węzeł albo ulubione albo cała sieć na zmianę. Duży: u góry nasz węzeł, niżej do wyboru ulubione lub cała sieć. Największy (4x6): nasz węzeł, ulubione i cała sieć."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose what the widget shows. Medium: our node, or favorites, or the whole network in turn. Large: our node on top, below your choice of favorites or the whole network. Extra large (4x6): our node, favorites and the whole network."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wähle, was das Widget anzeigt. Mittel: unser Knoten, Favoriten oder das ganze Netzwerk abwechselnd. Groß: oben unser Knoten, darunter Favoriten oder das ganze Netzwerk nach deiner Wahl. Extra groß (4x6): unser Knoten, Favoriten und das ganze Netzwerk."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vyberte, co widget zobrazuje. Střední: náš uzel, oblíbené nebo celá síť střídavě. Velký: nahoře náš uzel, níže oblíbené nebo celá síť podle výběru. Největší (4x6): náš uzel, oblíbené a celá síť."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выберите, что показывает виджет. Средний: наш узел, или избранное, или вся сеть по очереди. Большой: наверху наш узел, ниже избранное или вся сеть на выбор. Самый большой (4x6): наш узел, избранное и вся сеть."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige qué muestra el widget. Mediano: nuestro nodo, o favoritos, o toda la red por turnos. Grande: nuestro nodo arriba y abajo favoritos o toda la red por turnos, a tu elección. Muy grande (4x6): nuestro nodo, favoritos y toda la red."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez ce qu'affiche le widget. Moyen : notre nœud, ou les favoris, ou tout le réseau, en alternance. Grand : notre nœud en haut, en dessous votre choix de favoris ou de tout le réseau. Très grand (4x6) : notre nœud, les favoris et tout le réseau."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli cosa mostra il widget. Medio: il nostro nodo, oppure i preferiti, oppure l'intera rete a turno. Grande: il nostro nodo in alto, sotto la tua scelta di preferiti o dell'intera rete. Extra grande (4x6): il nostro nodo, i preferiti e l'intera rete."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Оберіть, що показує віджет. Середній: наш вузол, або улюблені, або вся мережа по черзі. Великий: угорі наш вузол, нижче улюблені або вся мережа на вибір. Найбільший (4x6): наш вузол, улюблені та вся мережа."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolha o que o widget mostra. Médio: nosso nó, ou favoritos, ou a rede inteira, alternando. Grande: nosso nó no topo, abaixo sua escolha de favoritos ou da rede inteira. Extra grande (4x6): nosso nó, favoritos e a rede inteira."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kies wat de widget toont. Middel: ons knooppunt, of favorieten, of het hele netwerk om de beurt. Groot: ons knooppunt bovenaan, eronder je keuze van favorieten of het hele netwerk. Extra groot (4x6): ons knooppunt, favorieten en het hele netwerk."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vyberte, čo widget zobrazuje. Stredný: náš uzol, alebo obľúbené, alebo celá sieť striedavo. Veľký: hore náš uzol, nižšie obľúbené alebo celá sieť podľa výberu. Najväčší (4x6): náš uzol, obľúbené a celá sieť."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ウィジェットに表示する内容を選びます。中: 自分のノード、お気に入り、またはネットワーク全体を交互に。大: 上に自分のノード、下はお気に入りかネットワーク全体から選択。特大 (4x6): 自分のノード、お気に入り、ネットワーク全体。"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Välj vad widgeten visar. Medium: vår nod, eller favoriter, eller hela nätverket växelvis. Stor: vår nod högst upp, under ditt val av favoriter eller hela nätverket. Extra stor (4x6): vår nod, favoriter och hela nätverket."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择小组件显示的内容。中等：我们的节点，或收藏节点，或整个网络，轮流显示。大：上方为我们的节点，下方可选择收藏节点或整个网络。超大 (4x6)：我们的节点、收藏节点和整个网络。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Widget'ın neyi göstereceğini seçin. Orta: bizim düğümümüz, ya da favoriler, ya da tüm ağ sırayla. Büyük: üstte bizim düğümümüz, altta favoriler ya da tüm ağ seçiminize göre. Çok büyük (4x6): bizim düğümümüz, favoriler ve tüm ağ."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alegeți ce afișează widgetul. Mediu: nodul nostru, sau favoritele, sau întreaga rețea, pe rând. Mare: nodul nostru sus, dedesubt favoritele sau întreaga rețea, în funcție de alegere. Foarte mare (4x6): nodul nostru, favoritele și întreaga rețea."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Válassza ki, mit mutasson a widget. Közepes: a saját csomópontunk, vagy a kedvencek, vagy a teljes hálózat, váltakozva. Nagy: felül a saját csomópontunk, alul a kedvencek vagy a teljes hálózat közül választva. Extra nagy (4x6): a saját csomópontunk, a kedvencek és a teljes hálózat."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Επιλέξτε τι εμφανίζει το widget. Μεσαίο: ο δικός μας κόμβος, ή τα αγαπημένα, ή ολόκληρο το δίκτυο, εναλλάξ. Μεγάλο: πάνω ο δικός μας κόμβος, από κάτω η επιλογή σας από αγαπημένα ή ολόκληρο το δίκτυο. Εξαιρετικά μεγάλο (4x6): ο δικός μας κόμβος, τα αγαπημένα και ολόκληρο το δίκτυο."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Изберете какво показва джаджата. Среден: нашият възел, или любимите, или цялата мрежа на смени. Голям: горе нашият възел, отдолу избраните любими или цялата мрежа. Най-голям (4x6): нашият възел, любимите и цялата мрежа."
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odaberite što widget prikazuje. Srednji: naš čvor, ili omiljeni, ili cijela mreža naizmjence. Veliki: na vrhu naš čvor, ispod omiljeni ili cijela mreža po vašem izboru. Najveći (4x6): naš čvor, omiljeni i cijela mreža."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valitse, mitä widget näyttää. Keskikokoinen: oma solmumme, tai suosikit, tai koko verkko vuorotellen. Suuri: ylhäällä oma solmumme, alla valintasi mukaan suosikit tai koko verkko. Erittäin suuri (4x6): oma solmumme, suosikit ja koko verkko."
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大组件的第二区域"
           }
         }
       }
     },
-    "Węzeł sieci": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Węzeł sieci"
+    "Inny węzeł sieci" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друг възел"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Network node"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jiný uzel"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netzwerkknoten"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderer Knoten"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uzel sítě"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άλλος κόμβος"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Узел сети"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other node"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nodo de la red"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otro nodo"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nœud du réseau"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muu solmu"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nodo di rete"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autre nœud"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вузол мережі"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugi čvor"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nó da rede"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Másik csomópont"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netwerkknooppunt"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altro nodo"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uzol siete"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "他のノード"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ネットワークノード"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ander knooppunt"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nätverksnod"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inny węzeł sieci"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "网络节点"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro nó"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ağ düğümü"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt nod"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nod de rețea"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другой узел"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hálózati csomópont"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iný uzol"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Κόμβος δικτύου"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annan nod"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Възел от мрежата"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer düğüm"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Čvor mreže"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інший вузол"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verkon solmu"
-          }
-        }
-      }
-    },
-    "Zaktualizowano %@": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zaktualizowano %@"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Updated %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualisiert %@"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualizováno %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обновлено %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualizado %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mis à jour %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiornato %@"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Оновлено %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atualizado %@"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bijgewerkt %@"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualizované %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ に更新"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uppdaterad %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已更新 %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ güncellendi"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualizat %@"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frissítve: %@"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ενημερώθηκε %@"
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Актуализирано %@"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ažurirano %@"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Päivitetty %@"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他节点"
           }
         }
       }
     },
-    "Zawartość": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zawartość"
+    "Nasz węzeł" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нашият възел"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Content"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náš uzel"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inhalt"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unser Knoten"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obsah"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ο δικός μας κόμβος"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Содержимое"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Our node"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contenido"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuestro nodo"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contenu"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oma solmumme"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contenuto"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notre nœud"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вміст"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naš čvor"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conteúdo"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saját csomópontunk"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inhoud"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il nostro nodo"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obsah"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のノード"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "内容"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ons knooppunt"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Innehåll"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasz węzeł"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "内容"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nosso nó"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İçerik"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodul nostru"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conținut"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наш узел"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tartalom"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Náš uzol"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Περιεχόμενο"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vår nod"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Съдържание"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bizim düğümümüz"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sadržaj"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наш вузол"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sisältö"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们的节点"
           }
         }
       }
     },
-    "Średni widżet": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Średni widżet"
+    "Otwórz aplikację MT_SW, aby zobaczyć statystyki." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отворете приложението MT_SW, за да видите статистиките."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium widget"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřete aplikaci MT_SW a zobrazte statistiky."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mittleres Widget"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne die App MT_SW, um die Statistiken zu sehen."
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Střední widget"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίξτε την εφαρμογή MT_SW για να δείτε τα στατιστικά."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Средний виджет"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the MT_SW app to see the statistics."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Widget mediano"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre la app MT_SW para ver las estadísticas."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Widget moyen"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa MT_SW-sovellus nähdäksesi tilastot."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Widget medio"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez l'app MT_SW pour voir les statistiques."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Середній віджет"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorite aplikaciju MT_SW da vidite statistiku."
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Widget médio"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A statisztikák megtekintéséhez nyissa meg az MT_SW alkalmazást."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Middelgrote widget"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri l'app MT_SW per vedere le statistiche."
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stredný widget"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW アプリを開くと統計が表示されます。"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "中サイズのウィジェット"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open de app MT_SW om de statistieken te zien."
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medelstor widget"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz aplikację MT_SW, aby zobaczyć statystyki."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "中等组件"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o app MT_SW para ver as estatísticas."
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Orta boy widget"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschideți aplicația MT_SW pentru a vedea statisticile."
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Widget mediu"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте приложение MT_SW, чтобы увидеть статистику."
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Közepes widget"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorte aplikáciu MT_SW a zobrazte štatistiky."
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Μεσαίο widget"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna appen MT_SW för att se statistiken."
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Средна джаджа"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstatistikleri görmek için MT_SW uygulamasını açın."
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Srednji widget"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрийте застосунок MT_SW, щоб побачити статистику."
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keskikokoinen widget"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 MT_SW 应用即可查看统计信息。"
           }
         }
       }
     },
-    "Średni: nasz węzeł (albo ulubione, albo cała sieć na zmianę). Duży: nasz węzeł u góry, niżej ulubione lub cała sieć na zmianę. Największy (4x6): nasz węzeł, ulubione i cała sieć. Na ekranie blokady (iPhone) są też trzy małe widżety: okrągły, prostokątny i w jednej linii — nazwa naszego węzła i ile węzłów jest online. Co pokazuje, wybierasz w aplikacji (Ustawienia → Widżet statystyk).": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Średni: nasz węzeł (albo ulubione, albo cała sieć na zmianę). Duży: nasz węzeł u góry, niżej ulubione lub cała sieć na zmianę. Największy (4x6): nasz węzeł, ulubione i cała sieć. Na ekranie blokady (iPhone) są też trzy małe widżety: okrągły, prostokątny i w jednej linii — nazwa naszego węzła i ile węzłów jest online. Co pokazuje, wybierasz w aplikacji (Ustawienia → Widżet statystyk)."
+    "Sieć" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мрежа"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium: our node (or favorites, or the whole network in turn). Large: our node on top, below favorites or the whole network in turn. Extra large (4x6): our node, favorites and the whole network. The lock screen (iPhone) also has three small widgets: round, rectangular and one line — our node name and how many nodes are online. What it shows is chosen in the app (Settings → Statistics widget)."
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Síť"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mittel: unser Knoten (oder Favoriten bzw. das ganze Netzwerk abwechselnd). Groß: unser Knoten oben, darunter Favoriten oder das ganze Netzwerk abwechselnd. Extra groß (4x6): unser Knoten, Favoriten und das ganze Netzwerk. Der Sperrbildschirm (iPhone) hat außerdem drei kleine Widgets: rund, rechteckig und einzeilig — mit dem Namen unseres Knotens und der Anzahl der Knoten online. Was angezeigt wird, wählst du in der App (Einstellungen → Statistik-Widget)."
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerk"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Střední: náš uzel (nebo oblíbené, případně celá síť střídavě). Velký: náš uzel nahoře, níže oblíbené nebo celá síť střídavě. Největší (4x6): náš uzel, oblíbené a celá síť. Na zamykací obrazovce (iPhone) jsou také tři malé widgety: kulatý, obdélníkový a jednořádkový — s názvem našeho uzlu a počtem uzlů online. Co se zobrazuje, vyberete v aplikaci (Nastavení → Widget statistik)."
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δίκτυο"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Средний: наш узел (или избранное, или вся сеть по очереди). Большой: наш узел сверху, ниже избранное или вся сеть по очереди. Самый большой (4x6): наш узел, избранное и вся сеть. На экране блокировки (iPhone) есть также три маленьких виджета: круглый, прямоугольный и в одну строку — с названием нашего узла и числом узлов онлайн. Что показывать, выбирается в приложении (Настройки → Виджет статистики)."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mediano: nuestro nodo (o favoritos, o toda la red por turnos). Grande: nuestro nodo arriba, abajo favoritos o toda la red por turnos. Muy grande (4x6): nuestro nodo, favoritos y toda la red. La pantalla de bloqueo (iPhone) también tiene tres widgets pequeños: redondo, rectangular y de una línea — con el nombre de nuestro nodo y cuántos nodos están en línea. Lo que muestra se elige en la app (Ajustes → Widget de estadísticas)."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moyen : notre nœud (ou les favoris, ou tout le réseau, en alternance). Grand : notre nœud en haut, en dessous les favoris ou tout le réseau, en alternance. Très grand (4x6) : notre nœud, les favoris et tout le réseau. L'écran verrouillé (iPhone) propose aussi trois petits widgets : rond, rectangulaire et sur une ligne — avec le nom de notre nœud et le nombre de nœuds en ligne. Le contenu se choisit dans l'app (Réglages → Widget de statistiques)."
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkko"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medio: il nostro nodo (oppure i preferiti, oppure l'intera rete a turno). Grande: il nostro nodo in alto, sotto i preferiti o l'intera rete a turno. Extra grande (4x6): il nostro nodo, i preferiti e l'intera rete. La schermata di blocco (iPhone) ha anche tre widget piccoli: rotondo, rettangolare e su una riga — con il nome del nostro nodo e quanti nodi sono online. Cosa mostrare si sceglie nell'app (Impostazioni → Widget statistiche)."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Середній: наш вузол (або улюблені, або вся мережа по черзі). Великий: наш вузол угорі, нижче улюблені або вся мережа по черзі. Найбільший (4x6): наш вузол, улюблені та вся мережа. На екрані блокування (iPhone) також є три маленькі віджети: круглий, прямокутний і в один рядок — з назвою нашого вузла та кількістю вузлів онлайн. Що показувати, обираєте в застосунку (Налаштування → Віджет статистики)."
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mreža"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Médio: nosso nó (ou favoritos, ou a rede inteira, alternando). Grande: nosso nó no topo, abaixo favoritos ou a rede inteira, alternando. Extra grande (4x6): nosso nó, favoritos e a rede inteira. A tela de bloqueio (iPhone) também tem três widgets pequenos: redondo, retangular e em uma linha — com o nome do nosso nó e quantos nós estão online. O que é exibido você escolhe no app (Ajustes → Widget de estatísticas)."
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hálózat"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Middel: ons knooppunt (of favorieten, of het hele netwerk om de beurt). Groot: ons knooppunt bovenaan, eronder favorieten of het hele netwerk om de beurt. Extra groot (4x6): ons knooppunt, favorieten en het hele netwerk. Het vergrendelscherm (iPhone) heeft ook drie kleine widgets: rond, rechthoekig en één regel — met de naam van ons knooppunt en hoeveel knooppunten online zijn. Wat er getoond wordt, kies je in de app (Instellingen → Statistieken-widget)."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rete"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stredný: náš uzol (alebo obľúbené, alebo celá sieť striedavo). Veľký: náš uzol hore, nižšie obľúbené alebo celá sieť striedavo. Najväčší (4x6): náš uzol, obľúbené a celá sieť. Na uzamknutej obrazovke (iPhone) sú aj tri malé widgety: okrúhly, obdĺžnikový a jednoriadkový — s názvom nášho uzla a počtom uzlov online. Čo sa zobrazuje, vyberiete v aplikácii (Nastavenia → Widget štatistík)."
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ネットワーク"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "中: 自分のノード（またはお気に入り、またはネットワーク全体を交互に）。大: 上に自分のノード、下にお気に入りまたはネットワーク全体を交互に。特大 (4x6): 自分のノード、お気に入り、ネットワーク全体。ロック画面（iPhone）には小さいウィジェットが3種類あります：丸型、長方形、1行型 — 自分のノード名とオンラインのノード数を表示します。表示内容はアプリで選びます（設定 → 統計ウィジェット）。"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netwerk"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium: vår nod (eller favoriter, eller hela nätverket växelvis). Stor: vår nod högst upp, under den favoriter eller hela nätverket växelvis. Extra stor (4x6): vår nod, favoriter och hela nätverket. Låsskärmen (iPhone) har också tre små widgetar: runda, rektangulära och en rad — med namnet på vår nod och hur många noder som är online. Vad som visas väljer du i appen (Inställningar → Statistikwidget)."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieć"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "中等：我们的节点（或收藏节点，或整个网络，轮流显示）。大：上方为我们的节点，下方为收藏节点或整个网络，轮流显示。超大 (4x6)：我们的节点、收藏节点和整个网络。锁定屏幕（iPhone）还有三个小组件：圆形、矩形和单行 — 显示我们节点的名称以及在线节点数量。显示内容可在应用中选择（设置 → 统计小组件）。"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Orta: bizim düğümümüz (ya da favoriler, ya da tüm ağ sırayla). Büyük: üstte bizim düğümümüz, altta favoriler ya da tüm ağ sırayla. Çok büyük (4x6): bizim düğümümüz, favoriler ve tüm ağ. Kilit ekranında (iPhone) ayrıca üç küçük widget var: yuvarlak, dikdörtgen ve tek satır — düğümümüzün adı ile çevrimiçi düğüm sayısı. Neyin gösterileceğini uygulamada seçersiniz (Ayarlar → İstatistik widget'ı)."
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rețea"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mediu: nodul nostru (sau favoritele, sau întreaga rețea, pe rând). Mare: nodul nostru sus, dedesubt favoritele sau întreaga rețea, pe rând. Foarte mare (4x6): nodul nostru, favoritele și întreaga rețea. Ecranul de blocare (iPhone) are și trei widgeturi mici: rotund, dreptunghiular și pe o linie — cu numele nodului nostru și câte noduri sunt online. Ce se afișează alegeți în aplicație (Setări → Widget statistici)."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сеть"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Közepes: a saját csomópontunk (vagy a kedvencek, vagy a teljes hálózat, váltakozva). Nagy: felül a saját csomópontunk, alul a kedvencek vagy a teljes hálózat, váltakozva. Extra nagy (4x6): a saját csomópontunk, a kedvencek és a teljes hálózat. A zárolási képernyőn (iPhone) három kis widget is van: kör alakú, téglalap alakú és egysoros — a saját csomópontunk nevével és az online csomópontok számával. A megjelenítendő tartalmat az alkalmazásban választja ki (Beállítások → Statisztika-widget)."
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieť"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Μεσαίο: ο δικός μας κόμβος (ή τα αγαπημένα, ή ολόκληρο το δίκτυο, εναλλάξ). Μεγάλο: ο δικός μας κόμβος πάνω, από κάτω τα αγαπημένα ή ολόκληρο το δίκτυο, εναλλάξ. Εξαιρετικά μεγάλο (4x6): ο δικός μας κόμβος, τα αγαπημένα και ολόκληρο το δίκτυο. Η οθόνη κλειδώματος (iPhone) έχει επίσης τρία μικρά widget: στρογγυλό, ορθογώνιο και μονής γραμμής — με το όνομα του δικού μας κόμβου και πόσοι κόμβοι είναι online. Το τι εμφανίζεται επιλέγεται στην εφαρμογή (Ρυθμίσεις → Widget στατιστικών)."
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nätverk"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Среден: нашият възел (или любимите, или цялата мрежа на смени). Голям: нашият възел горе, отдолу любимите или цялата мрежа на смени. Най-голям (4x6): нашият възел, любимите и цялата мрежа. Заключеният екран (iPhone) има и три малки джаджи: кръгла, правоъгълна и на един ред — с името на нашия възел и колко възела са онлайн. Какво се показва, избирате в приложението (Настройки → Джаджа със статистики)."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağ"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Srednji: naš čvor (ili omiljeni, ili cijela mreža naizmjence). Veliki: naš čvor na vrhu, ispod omiljeni ili cijela mreža naizmjence. Najveći (4x6): naš čvor, omiljeni i cijela mreža. Zaključani zaslon (iPhone) ima i tri mala widgeta: okrugli, pravokutni i u jednom redu — s nazivom našeg čvora i brojem čvorova online. Što se prikazuje, birate u aplikaciji (Postavke → Widget statistike)."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мережа"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keskikokoinen: oma solmumme (tai suosikit, tai koko verkko vuorotellen). Suuri: oma solmumme ylhäällä, alla suosikit tai koko verkko vuorotellen. Erittäin suuri (4x6): oma solmumme, suosikit ja koko verkko. Lukitusnäytössä (iPhone) on myös kolme pientä widgetiä: pyöreä, suorakulmainen ja yhden rivin — oman solmumme nimi ja online-solmujen määrä. Näytettävän sisällön valitset sovelluksessa (Asetukset → Tilastowidget)."
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网络"
+          }
+        }
+      }
+    },
+    "SOS" : {
+
+    },
+    "Średni widżet" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средна джаджа"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Střední widget"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittleres Widget"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μεσαίο widget"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium widget"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget mediano"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskikokoinen widget"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget moyen"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Srednji widget"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Közepes widget"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget medio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中サイズのウィジェット"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middelgrote widget"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Średni widżet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget médio"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget mediu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средний виджет"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stredný widget"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medelstor widget"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orta boy widget"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Середній віджет"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中等组件"
+          }
+        }
+      }
+    },
+    "Średni: nasz węzeł (albo ulubione, albo cała sieć na zmianę). Duży: nasz węzeł u góry, niżej ulubione lub cała sieć na zmianę. Największy (4x6): nasz węzeł, ulubione i cała sieć. Na ekranie blokady (iPhone) są też trzy małe widżety: okrągły, prostokątny i w jednej linii — nazwa naszego węzła i ile węzłów jest online. Co pokazuje, wybierasz w aplikacji (Ustawienia → Widżet statystyk)." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Среден: нашият възел (или любимите, или цялата мрежа на смени). Голям: нашият възел горе, отдолу любимите или цялата мрежа на смени. Най-голям (4x6): нашият възел, любимите и цялата мрежа. Заключеният екран (iPhone) има и три малки джаджи: кръгла, правоъгълна и на един ред — с името на нашия възел и колко възела са онлайн. Какво се показва, избирате в приложението (Настройки → Джаджа със статистики)."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Střední: náš uzel (nebo oblíbené, případně celá síť střídavě). Velký: náš uzel nahoře, níže oblíbené nebo celá síť střídavě. Největší (4x6): náš uzel, oblíbené a celá síť. Na zamykací obrazovce (iPhone) jsou také tři malé widgety: kulatý, obdélníkový a jednořádkový — s názvem našeho uzlu a počtem uzlů online. Co se zobrazuje, vyberete v aplikaci (Nastavení → Widget statistik)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittel: unser Knoten (oder Favoriten bzw. das ganze Netzwerk abwechselnd). Groß: unser Knoten oben, darunter Favoriten oder das ganze Netzwerk abwechselnd. Extra groß (4x6): unser Knoten, Favoriten und das ganze Netzwerk. Der Sperrbildschirm (iPhone) hat außerdem drei kleine Widgets: rund, rechteckig und einzeilig — mit dem Namen unseres Knotens und der Anzahl der Knoten online. Was angezeigt wird, wählst du in der App (Einstellungen → Statistik-Widget)."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μεσαίο: ο δικός μας κόμβος (ή τα αγαπημένα, ή ολόκληρο το δίκτυο, εναλλάξ). Μεγάλο: ο δικός μας κόμβος πάνω, από κάτω τα αγαπημένα ή ολόκληρο το δίκτυο, εναλλάξ. Εξαιρετικά μεγάλο (4x6): ο δικός μας κόμβος, τα αγαπημένα και ολόκληρο το δίκτυο. Η οθόνη κλειδώματος (iPhone) έχει επίσης τρία μικρά widget: στρογγυλό, ορθογώνιο και μονής γραμμής — με το όνομα του δικού μας κόμβου και πόσοι κόμβοι είναι online. Το τι εμφανίζεται επιλέγεται στην εφαρμογή (Ρυθμίσεις → Widget στατιστικών)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium: our node (or favorites, or the whole network in turn). Large: our node on top, below favorites or the whole network in turn. Extra large (4x6): our node, favorites and the whole network. The lock screen (iPhone) also has three small widgets: round, rectangular and one line — our node name and how many nodes are online. What it shows is chosen in the app (Settings → Statistics widget)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediano: nuestro nodo (o favoritos, o toda la red por turnos). Grande: nuestro nodo arriba, abajo favoritos o toda la red por turnos. Muy grande (4x6): nuestro nodo, favoritos y toda la red. La pantalla de bloqueo (iPhone) también tiene tres widgets pequeños: redondo, rectangular y de una línea — con el nombre de nuestro nodo y cuántos nodos están en línea. Lo que muestra se elige en la app (Ajustes → Widget de estadísticas)."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskikokoinen: oma solmumme (tai suosikit, tai koko verkko vuorotellen). Suuri: oma solmumme ylhäällä, alla suosikit tai koko verkko vuorotellen. Erittäin suuri (4x6): oma solmumme, suosikit ja koko verkko. Lukitusnäytössä (iPhone) on myös kolme pientä widgetiä: pyöreä, suorakulmainen ja yhden rivin — oman solmumme nimi ja online-solmujen määrä. Näytettävän sisällön valitset sovelluksessa (Asetukset → Tilastowidget)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moyen : notre nœud (ou les favoris, ou tout le réseau, en alternance). Grand : notre nœud en haut, en dessous les favoris ou tout le réseau, en alternance. Très grand (4x6) : notre nœud, les favoris et tout le réseau. L'écran verrouillé (iPhone) propose aussi trois petits widgets : rond, rectangulaire et sur une ligne — avec le nom de notre nœud et le nombre de nœuds en ligne. Le contenu se choisit dans l'app (Réglages → Widget de statistiques)."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Srednji: naš čvor (ili omiljeni, ili cijela mreža naizmjence). Veliki: naš čvor na vrhu, ispod omiljeni ili cijela mreža naizmjence. Najveći (4x6): naš čvor, omiljeni i cijela mreža. Zaključani zaslon (iPhone) ima i tri mala widgeta: okrugli, pravokutni i u jednom redu — s nazivom našeg čvora i brojem čvorova online. Što se prikazuje, birate u aplikaciji (Postavke → Widget statistike)."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Közepes: a saját csomópontunk (vagy a kedvencek, vagy a teljes hálózat, váltakozva). Nagy: felül a saját csomópontunk, alul a kedvencek vagy a teljes hálózat, váltakozva. Extra nagy (4x6): a saját csomópontunk, a kedvencek és a teljes hálózat. A zárolási képernyőn (iPhone) három kis widget is van: kör alakú, téglalap alakú és egysoros — a saját csomópontunk nevével és az online csomópontok számával. A megjelenítendő tartalmat az alkalmazásban választja ki (Beállítások → Statisztika-widget)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medio: il nostro nodo (oppure i preferiti, oppure l'intera rete a turno). Grande: il nostro nodo in alto, sotto i preferiti o l'intera rete a turno. Extra grande (4x6): il nostro nodo, i preferiti e l'intera rete. La schermata di blocco (iPhone) ha anche tre widget piccoli: rotondo, rettangolare e su una riga — con il nome del nostro nodo e quanti nodi sono online. Cosa mostrare si sceglie nell'app (Impostazioni → Widget statistiche)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中: 自分のノード（またはお気に入り、またはネットワーク全体を交互に）。大: 上に自分のノード、下にお気に入りまたはネットワーク全体を交互に。特大 (4x6): 自分のノード、お気に入り、ネットワーク全体。ロック画面（iPhone）には小さいウィジェットが3種類あります：丸型、長方形、1行型 — 自分のノード名とオンラインのノード数を表示します。表示内容はアプリで選びます（設定 → 統計ウィジェット）。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middel: ons knooppunt (of favorieten, of het hele netwerk om de beurt). Groot: ons knooppunt bovenaan, eronder favorieten of het hele netwerk om de beurt. Extra groot (4x6): ons knooppunt, favorieten en het hele netwerk. Het vergrendelscherm (iPhone) heeft ook drie kleine widgets: rond, rechthoekig en één regel — met de naam van ons knooppunt en hoeveel knooppunten online zijn. Wat er getoond wordt, kies je in de app (Instellingen → Statistieken-widget)."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Średni: nasz węzeł (albo ulubione, albo cała sieć na zmianę). Duży: nasz węzeł u góry, niżej ulubione lub cała sieć na zmianę. Największy (4x6): nasz węzeł, ulubione i cała sieć. Na ekranie blokady (iPhone) są też trzy małe widżety: okrągły, prostokątny i w jednej linii — nazwa naszego węzła i ile węzłów jest online. Co pokazuje, wybierasz w aplikacji (Ustawienia → Widżet statystyk)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Médio: nosso nó (ou favoritos, ou a rede inteira, alternando). Grande: nosso nó no topo, abaixo favoritos ou a rede inteira, alternando. Extra grande (4x6): nosso nó, favoritos e a rede inteira. A tela de bloqueio (iPhone) também tem três widgets pequenos: redondo, retangular e em uma linha — com o nome do nosso nó e quantos nós estão online. O que é exibido você escolhe no app (Ajustes → Widget de estatísticas)."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediu: nodul nostru (sau favoritele, sau întreaga rețea, pe rând). Mare: nodul nostru sus, dedesubt favoritele sau întreaga rețea, pe rând. Foarte mare (4x6): nodul nostru, favoritele și întreaga rețea. Ecranul de blocare (iPhone) are și trei widgeturi mici: rotund, dreptunghiular și pe o linie — cu numele nodului nostru și câte noduri sunt online. Ce se afișează alegeți în aplicație (Setări → Widget statistici)."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средний: наш узел (или избранное, или вся сеть по очереди). Большой: наш узел сверху, ниже избранное или вся сеть по очереди. Самый большой (4x6): наш узел, избранное и вся сеть. На экране блокировки (iPhone) есть также три маленьких виджета: круглый, прямоугольный и в одну строку — с названием нашего узла и числом узлов онлайн. Что показывать, выбирается в приложении (Настройки → Виджет статистики)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stredný: náš uzol (alebo obľúbené, alebo celá sieť striedavo). Veľký: náš uzol hore, nižšie obľúbené alebo celá sieť striedavo. Najväčší (4x6): náš uzol, obľúbené a celá sieť. Na uzamknutej obrazovke (iPhone) sú aj tri malé widgety: okrúhly, obdĺžnikový a jednoriadkový — s názvom nášho uzla a počtom uzlov online. Čo sa zobrazuje, vyberiete v aplikácii (Nastavenia → Widget štatistík)."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium: vår nod (eller favoriter, eller hela nätverket växelvis). Stor: vår nod högst upp, under den favoriter eller hela nätverket växelvis. Extra stor (4x6): vår nod, favoriter och hela nätverket. Låsskärmen (iPhone) har också tre små widgetar: runda, rektangulära och en rad — med namnet på vår nod och hur många noder som är online. Vad som visas väljer du i appen (Inställningar → Statistikwidget)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orta: bizim düğümümüz (ya da favoriler, ya da tüm ağ sırayla). Büyük: üstte bizim düğümümüz, altta favoriler ya da tüm ağ sırayla. Çok büyük (4x6): bizim düğümümüz, favoriler ve tüm ağ. Kilit ekranında (iPhone) ayrıca üç küçük widget var: yuvarlak, dikdörtgen ve tek satır — düğümümüzün adı ile çevrimiçi düğüm sayısı. Neyin gösterileceğini uygulamada seçersiniz (Ayarlar → İstatistik widget'ı)."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Середній: наш вузол (або улюблені, або вся мережа по черзі). Великий: наш вузол угорі, нижче улюблені або вся мережа по черзі. Найбільший (4x6): наш вузол, улюблені та вся мережа. На екрані блокування (iPhone) також є три маленькі віджети: круглий, прямокутний і в один рядок — з назвою нашого вузла та кількістю вузлів онлайн. Що показувати, обираєте в застосунку (Налаштування → Віджет статистики)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中等：我们的节点（或收藏节点，或整个网络，轮流显示）。大：上方为我们的节点，下方为收藏节点或整个网络，轮流显示。超大 (4x6)：我们的节点、收藏节点和整个网络。锁定屏幕（iPhone）还有三个小组件：圆形、矩形和单行 — 显示我们节点的名称以及在线节点数量。显示内容可在应用中选择（设置 → 统计小组件）。"
+          }
+        }
+      }
+    },
+    "Statystyki MT_SW" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статистики MT_SW"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistiky MT_SW"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW-Statistik"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στατιστικά MT_SW"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW statistics"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estadísticas MT_SW"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW-tilastot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistiques MT_SW"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistika MT_SW"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW statisztika"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistiche MT_SW"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW 統計"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW-statistieken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statystyki MT_SW"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatísticas MT_SW"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistici MT_SW"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статистика MT_SW"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Štatistiky MT_SW"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW-statistik"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW istatistikleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статистика MT_SW"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW 统计"
+          }
+        }
+      }
+    },
+    "Ulubione na zmianę" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любими на смени"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oblíbené střídavě"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriten abwechselnd"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αγαπημένα εναλλάξ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites in turn"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos por turnos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suosikit vuorotellen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoris en alternance"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omiljeni naizmjence"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kedvencek váltakozva"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferiti a turno"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お気に入りを交互に"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorieten om de beurt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulubione na zmianę"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos alternando"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorite pe rând"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Избранное по очереди"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obľúbené striedavo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriter växelvis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriler sırayla"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Улюблені по черзі"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收藏节点轮流显示"
+          }
+        }
+      }
+    },
+    "Ulubiony węzeł" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любим възел"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oblíbený uzel"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lieblingsknoten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αγαπημένος κόμβος"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorite node"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodo favorito"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suosikkisolmu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nœud favori"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omiljeni čvor"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kedvenc csomópont"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodo preferito"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お気に入りのノード"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriet knooppunt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulubiony węzeł"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nó favorito"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nod favorit"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Избранный узел"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obľúbený uzol"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritnod"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori düğüm"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Улюблений вузол"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收藏的节点"
+          }
+        }
+      }
+    },
+    "Węzeł sieci" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Възел от мрежата"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uzel sítě"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerkknoten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κόμβος δικτύου"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network node"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodo de la red"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkon solmu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nœud du réseau"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čvor mreže"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hálózati csomópont"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodo di rete"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ネットワークノード"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netwerkknooppunt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Węzeł sieci"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nó da rede"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nod de rețea"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Узел сети"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uzol siete"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nätverksnod"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağ düğümü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вузол мережі"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网络节点"
+          }
+        }
+      }
+    },
+    "Wybierz, co pokazuje widżet. Średni: nasz węzeł albo ulubione albo cała sieć na zmianę. Duży: u góry nasz węzeł, niżej do wyboru ulubione lub cała sieć. Największy (4x6): nasz węzeł, ulubione i cała sieć." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изберете какво показва джаджата. Среден: нашият възел, или любимите, или цялата мрежа на смени. Голям: горе нашият възел, отдолу избраните любими или цялата мрежа. Най-голям (4x6): нашият възел, любимите и цялата мрежа."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte, co widget zobrazuje. Střední: náš uzel, oblíbené nebo celá síť střídavě. Velký: nahoře náš uzel, níže oblíbené nebo celá síť podle výběru. Největší (4x6): náš uzel, oblíbené a celá síť."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle, was das Widget anzeigt. Mittel: unser Knoten, Favoriten oder das ganze Netzwerk abwechselnd. Groß: oben unser Knoten, darunter Favoriten oder das ganze Netzwerk nach deiner Wahl. Extra groß (4x6): unser Knoten, Favoriten und das ganze Netzwerk."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιλέξτε τι εμφανίζει το widget. Μεσαίο: ο δικός μας κόμβος, ή τα αγαπημένα, ή ολόκληρο το δίκτυο, εναλλάξ. Μεγάλο: πάνω ο δικός μας κόμβος, από κάτω η επιλογή σας από αγαπημένα ή ολόκληρο το δίκτυο. Εξαιρετικά μεγάλο (4x6): ο δικός μας κόμβος, τα αγαπημένα και ολόκληρο το δίκτυο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose what the widget shows. Medium: our node, or favorites, or the whole network in turn. Large: our node on top, below your choice of favorites or the whole network. Extra large (4x6): our node, favorites and the whole network."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige qué muestra el widget. Mediano: nuestro nodo, o favoritos, o toda la red por turnos. Grande: nuestro nodo arriba y abajo favoritos o toda la red por turnos, a tu elección. Muy grande (4x6): nuestro nodo, favoritos y toda la red."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse, mitä widget näyttää. Keskikokoinen: oma solmumme, tai suosikit, tai koko verkko vuorotellen. Suuri: ylhäällä oma solmumme, alla valintasi mukaan suosikit tai koko verkko. Erittäin suuri (4x6): oma solmumme, suosikit ja koko verkko."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez ce qu'affiche le widget. Moyen : notre nœud, ou les favoris, ou tout le réseau, en alternance. Grand : notre nœud en haut, en dessous votre choix de favoris ou de tout le réseau. Très grand (4x6) : notre nœud, les favoris et tout le réseau."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odaberite što widget prikazuje. Srednji: naš čvor, ili omiljeni, ili cijela mreža naizmjence. Veliki: na vrhu naš čvor, ispod omiljeni ili cijela mreža po vašem izboru. Najveći (4x6): naš čvor, omiljeni i cijela mreža."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válassza ki, mit mutasson a widget. Közepes: a saját csomópontunk, vagy a kedvencek, vagy a teljes hálózat, váltakozva. Nagy: felül a saját csomópontunk, alul a kedvencek vagy a teljes hálózat közül választva. Extra nagy (4x6): a saját csomópontunk, a kedvencek és a teljes hálózat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli cosa mostra il widget. Medio: il nostro nodo, oppure i preferiti, oppure l'intera rete a turno. Grande: il nostro nodo in alto, sotto la tua scelta di preferiti o dell'intera rete. Extra grande (4x6): il nostro nodo, i preferiti e l'intera rete."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウィジェットに表示する内容を選びます。中: 自分のノード、お気に入り、またはネットワーク全体を交互に。大: 上に自分のノード、下はお気に入りかネットワーク全体から選択。特大 (4x6): 自分のノード、お気に入り、ネットワーク全体。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies wat de widget toont. Middel: ons knooppunt, of favorieten, of het hele netwerk om de beurt. Groot: ons knooppunt bovenaan, eronder je keuze van favorieten of het hele netwerk. Extra groot (4x6): ons knooppunt, favorieten en het hele netwerk."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz, co pokazuje widżet. Średni: nasz węzeł albo ulubione albo cała sieć na zmianę. Duży: u góry nasz węzeł, niżej do wyboru ulubione lub cała sieć. Największy (4x6): nasz węzeł, ulubione i cała sieć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o que o widget mostra. Médio: nosso nó, ou favoritos, ou a rede inteira, alternando. Grande: nosso nó no topo, abaixo sua escolha de favoritos ou da rede inteira. Extra grande (4x6): nosso nó, favoritos e a rede inteira."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alegeți ce afișează widgetul. Mediu: nodul nostru, sau favoritele, sau întreaga rețea, pe rând. Mare: nodul nostru sus, dedesubt favoritele sau întreaga rețea, în funcție de alegere. Foarte mare (4x6): nodul nostru, favoritele și întreaga rețea."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите, что показывает виджет. Средний: наш узел, или избранное, или вся сеть по очереди. Большой: наверху наш узел, ниже избранное или вся сеть на выбор. Самый большой (4x6): наш узел, избранное и вся сеть."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte, čo widget zobrazuje. Stredný: náš uzol, alebo obľúbené, alebo celá sieť striedavo. Veľký: hore náš uzol, nižšie obľúbené alebo celá sieť podľa výberu. Najväčší (4x6): náš uzol, obľúbené a celá sieť."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj vad widgeten visar. Medium: vår nod, eller favoriter, eller hela nätverket växelvis. Stor: vår nod högst upp, under ditt val av favoriter eller hela nätverket. Extra stor (4x6): vår nod, favoriter och hela nätverket."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget'ın neyi göstereceğini seçin. Orta: bizim düğümümüz, ya da favoriler, ya da tüm ağ sırayla. Büyük: üstte bizim düğümümüz, altta favoriler ya da tüm ağ seçiminize göre. Çok büyük (4x6): bizim düğümümüz, favoriler ve tüm ağ."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оберіть, що показує віджет. Середній: наш вузол, або улюблені, або вся мережа по черзі. Великий: угорі наш вузол, нижче улюблені або вся мережа на вибір. Найбільший (4x6): наш вузол, улюблені та вся мережа."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择小组件显示的内容。中等：我们的节点，或收藏节点，或整个网络，轮流显示。大：上方为我们的节点，下方可选择收藏节点或整个网络。超大 (4x6)：我们的节点、收藏节点和整个网络。"
+          }
+        }
+      }
+    },
+    "Zaktualizowano %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Актуализирано %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizováno %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisiert %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενημερώθηκε %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizado %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivitetty %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis à jour %@"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ažurirano %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frissítve: %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornato %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ に更新"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bijgewerkt %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaktualizowano %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizado %@"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizat %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновлено %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizované %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppdaterad %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ güncellendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновлено %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已更新 %@"
+          }
+        }
+      }
+    },
+    "Zawartość" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Съдържание"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obsah"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhalt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Περιεχόμενο"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisältö"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sadržaj"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tartalom"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenuto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内容"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhoud"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zawartość"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conteúdo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conținut"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Содержимое"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obsah"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innehåll"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçerik"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вміст"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内容"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

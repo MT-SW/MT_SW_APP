@@ -1,550 +1,554 @@
 {
-  "sourceLanguage": "pl",
-  "strings": {
-    "Network status in ${applicationName}": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netzwerkstatus in ${applicationName}"
+  "sourceLanguage" : "pl",
+  "strings" : {
+    "Network status in ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Състояние на мрежата в ${applicationName}"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stav sítě v ${applicationName}"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stav sítě v ${applicationName}"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Состояние сети в ${applicationName}"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerkstatus in ${applicationName}"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estado de la red en ${applicationName}"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κατάσταση δικτύου στο ${applicationName}"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "État du réseau dans ${applicationName}"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network status in ${applicationName}"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stato della rete in ${applicationName}"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado de la red en ${applicationName}"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Стан мережі у ${applicationName}"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkon tila sovelluksessa ${applicationName}"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Status da rede no ${applicationName}"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État du réseau dans ${applicationName}"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netwerkstatus in ${applicationName}"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stanje mreže u ${applicationName}"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stav siete v ${applicationName}"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hálózati állapot ${applicationName} alkalmazásban"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}でネットワーク状態"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato della rete in ${applicationName}"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nätverksstatus i ${applicationName}"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}でネットワーク状態"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}中的网络状态"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netwerkstatus in ${applicationName}"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} içinde ağ durumu"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stan sieci w ${applicationName}"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starea rețelei în ${applicationName}"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status da rede no ${applicationName}"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hálózati állapot ${applicationName} alkalmazásban"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starea rețelei în ${applicationName}"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Κατάσταση δικτύου στο ${applicationName}"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние сети в ${applicationName}"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Състояние на мрежата в ${applicationName}"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stav siete v ${applicationName}"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stanje mreže u ${applicationName}"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nätverksstatus i ${applicationName}"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verkon tila sovelluksessa ${applicationName}"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} içinde ağ durumu"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stan sieci w ${applicationName}"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан мережі у ${applicationName}"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Network status in ${applicationName}"
-          }
-        }
-      }
-    },
-    "SOS in ${applicationName}": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS in ${applicationName}"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS v ${applicationName}"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS в ${applicationName}"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS en ${applicationName}"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS dans ${applicationName}"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS in ${applicationName}"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS у ${applicationName}"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS no ${applicationName}"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS in ${applicationName}"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS v ${applicationName}"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}でSOS"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS i ${applicationName}"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在${applicationName}中发送SOS"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} içinde SOS"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS în ${applicationName}"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS ${applicationName} alkalmazásban"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS στο ${applicationName}"
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS в ${applicationName}"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS u ${applicationName}"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS sovelluksessa ${applicationName}"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS w ${applicationName}"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS in ${applicationName}"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}中的网络状态"
           }
         }
       }
     },
-    "SOS w ${applicationName}": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS in ${applicationName}"
+    "SOS in ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS в ${applicationName}"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS v ${applicationName}"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS v ${applicationName}"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS в ${applicationName}"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS in ${applicationName}"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS en ${applicationName}"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS στο ${applicationName}"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS dans ${applicationName}"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS in ${applicationName}"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS in ${applicationName}"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS en ${applicationName}"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS у ${applicationName}"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS sovelluksessa ${applicationName}"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS no ${applicationName}"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS dans ${applicationName}"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS in ${applicationName}"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS u ${applicationName}"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS v ${applicationName}"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS ${applicationName} alkalmazásban"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}でSOS"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS in ${applicationName}"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS i ${applicationName}"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}でSOS"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在${applicationName}中发送SOS"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS in ${applicationName}"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} içinde SOS"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS w ${applicationName}"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS în ${applicationName}"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS no ${applicationName}"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS ${applicationName} alkalmazásban"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS în ${applicationName}"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS στο ${applicationName}"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS в ${applicationName}"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS в ${applicationName}"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS v ${applicationName}"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS u ${applicationName}"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS i ${applicationName}"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS sovelluksessa ${applicationName}"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} içinde SOS"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS w ${applicationName}"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS у ${applicationName}"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOS in ${applicationName}"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在${applicationName}中发送SOS"
           }
         }
       }
     },
-    "Stan sieci w ${applicationName}": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netzwerkstatus in ${applicationName}"
+    "SOS w ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS в ${applicationName}"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stav sítě v ${applicationName}"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS v ${applicationName}"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Состояние сети в ${applicationName}"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS in ${applicationName}"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estado de la red en ${applicationName}"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS στο ${applicationName}"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "État du réseau dans ${applicationName}"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS in ${applicationName}"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stato della rete in ${applicationName}"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS en ${applicationName}"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Стан мережі у ${applicationName}"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS sovelluksessa ${applicationName}"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Status da rede no ${applicationName}"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS dans ${applicationName}"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Netwerkstatus in ${applicationName}"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS u ${applicationName}"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stav siete v ${applicationName}"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS ${applicationName} alkalmazásban"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}でネットワーク状態"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS in ${applicationName}"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nätverksstatus i ${applicationName}"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}でSOS"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName}中的网络状态"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS in ${applicationName}"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${applicationName} içinde ağ durumu"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS w ${applicationName}"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starea rețelei în ${applicationName}"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS no ${applicationName}"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hálózati állapot ${applicationName} alkalmazásban"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS în ${applicationName}"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Κατάσταση δικτύου στο ${applicationName}"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS в ${applicationName}"
           }
         },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Състояние на мрежата в ${applicationName}"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS v ${applicationName}"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stanje mreže u ${applicationName}"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS i ${applicationName}"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verkon tila sovelluksessa ${applicationName}"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} içinde SOS"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stan sieci w ${applicationName}"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SOS у ${applicationName}"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Network status in ${applicationName}"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在${applicationName}中发送SOS"
+          }
+        }
+      }
+    },
+    "Stan sieci w ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Състояние на мрежата в ${applicationName}"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stav sítě v ${applicationName}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerkstatus in ${applicationName}"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κατάσταση δικτύου στο ${applicationName}"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network status in ${applicationName}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado de la red en ${applicationName}"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verkon tila sovelluksessa ${applicationName}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État du réseau dans ${applicationName}"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stanje mreže u ${applicationName}"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hálózati állapot ${applicationName} alkalmazásban"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato della rete in ${applicationName}"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}でネットワーク状態"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netwerkstatus in ${applicationName}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stan sieci w ${applicationName}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status da rede no ${applicationName}"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starea rețelei în ${applicationName}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние сети в ${applicationName}"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stav siete v ${applicationName}"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nätverksstatus i ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} içinde ağ durumu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан мережі у ${applicationName}"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}中的网络状态"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
