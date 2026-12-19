@@ -27,8 +27,13 @@ import org.meshtastic.core.navigation.NodesRoute
  */
 internal fun MutableList<NavKey>.navigateFromNodeDetail(route: NavKey) {
     val meshHudIndex = if (route is MapRoute.MeshHud) indexOfMeshHudUnderNodeDetail() else -1
+    // A quick double tap must not open the same screen twice (on phones too).
+    if (route == lastOrNull()) return
+    // A metric screen chosen while another one is open replaces it instead of piling up on top of it.
+    val replaced = if (route is NodeDetailRoute && lastOrNull() is NodeDetailRoute) lastIndex else -1
     // Add before removing so the back stack is never momentarily empty.
     add(route)
+    if (replaced >= 0) removeAt(replaced)
     if (meshHudIndex >= 0) {
         repeat(lastIndex - meshHudIndex) { removeAt(meshHudIndex) }
     }

@@ -274,7 +274,6 @@ private fun MeshtasticNavDisplayHost(
     // and the extra screen share the window.
     val columnMode =
         when {
-            !isDesktopPlatform -> ColumnMode.OFF
             windowWidthDp >= THREE_COLUMNS_MIN_WIDTH_DP -> ColumnMode.THREE
             windowWidthDp >= TWO_COLUMNS_MIN_WIDTH_DP -> ColumnMode.TWO
             else -> ColumnMode.OFF
