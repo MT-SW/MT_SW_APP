@@ -76,7 +76,7 @@ seen, services, counts = set(), {}, {"jars": 0, "foreign": 0}
 
 
 def add(zout, name, data):
-    if name.endswith("/") or sig.match(name) or skip.search(name):
+    if not name or name.endswith("/") or sig.match(name) or skip.search(name):
         return
     if foreign(name):
         counts["foreign"] += len(data)
