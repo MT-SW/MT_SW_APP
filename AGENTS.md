@@ -28,7 +28,6 @@ In code review, weigh each finding against these priorities: how likely the prob
   - `.skills/implement-feature/` - Feature workflow.
   - `.skills/code-review/` - **PR & Commit Hygiene**, validation checklist.
   - `.skills/new-branch/` - Branching and rebasing recipes.
-  - `.skills/speckit/` - **Spec Kit SDD workflow**, slash commands, constitution, feature specs.
 </context_and_memory>
 
 <process_essentials>
@@ -74,5 +73,5 @@ The saved radios of the connection center (`RadioSlotsPrefsImpl`, in the radio s
 </mtsw_backup_rule>
 
 <documentation_sync>
-`AGENTS.md` is the source of truth for rules and principles. `.github/copilot-instructions.md` provides a quick-reference subset optimized for Copilot sessions (build commands, task naming, conventions). `CLAUDE.md` and `GEMINI.md` redirect here.
+`AGENTS.md` is the source of truth for rules and principles. `CLAUDE.md` redirects here; the owner's own rules are in `CLAUDE.local.md` and `NOTATKI_CLAUDE.md`.
 </documentation_sync>

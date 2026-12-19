@@ -14,11 +14,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Plan Mode:** Use it for changes spanning multiple modules; write plans to `.agent_plans/` (git-ignored).
 - **Delegate to keep context lean** (this is a 20+ module KMP repo):
   - **Broad searches** ("where is X used", "find all implementers of Y") → dispatch the `Explore` subagent so file dumps stay out of the main context; you get back the conclusion.
-  - **Builds/tests/lint** → dispatch the `toolchain-runner` subagent. A full `./kotlin build`/`test` log is thousands of lines; the subagent returns only pass/fail + failing tests. Don't run heavy `./kotlin` tasks inline.
+  - **Builds/tests/lint** → not run by Claude here (owner clicks the Android Studio menu); see `CLAUDE.local.md`.
   - **Symbol navigation** ("where is this defined", "who calls this", "find implementers") → `rg` for the symbol, then read only the matching range. There is no Kotlin LSP server: none available today handles KMP reliably, so the `LSP` tool answering "No LSP server available for file type: .kt" is expected.
 - **Big files are guarded, not free:** `.claude/settings.json` denies the Crowdin locale `strings.xml` files and prompts before reading the base `strings.xml`, `firmware_releases.json`, `emoji-data.json`, `flatpak-sources*.json` and any `*.keystore`/`*.jks`. For strings, consult `.skills/compose-ui/strings-index.txt` instead of the raw file.
 - **Hooks (`.claude/hooks/`):** `git commit` runs `./kotlin do lintFormat` and re-stages the staged Kotlin; `git push` runs `./kotlin check detekt lint` and blocks on a violation; force-push and `reset --hard` ask first. Editing the base `strings.xml` runs `sort-strings.py`, and a `java.*`/`android.*` import in a common `src/` or `test/` tree or a store-metadata violation blocks the edit. When a subagent finishes with a dirty tree or a commit under 15 minutes old, its HEAD and dirty files are reported back.
-- **Claude-only skills and subagents:** `.claude/skills/` also holds `baseline`, `pr`, `proto-bump`, `crashlytics-triage` and `run-meshtastic-android`; `.claude/agents/` holds `toolchain-runner`, `crash-investigator` and `datadog-rum-investigator`.
+- **Claude-only skills and subagents:** `.claude/skills/` also holds `baseline`, `pr`, `proto-bump`, `crashlytics-triage`, `run-meshtastic-android`, `mtsw-migracja` and `mtsw-wydanie`; `.claude/agents/` holds `tlumacz` (haiku translator).
 
 ## Quick Reference
 
