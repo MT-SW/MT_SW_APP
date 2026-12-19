@@ -17,8 +17,8 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.lazy.LazyListState
 import co.touchlab.kermit.Logger
 import kotlin.math.abs
@@ -63,19 +63,29 @@ fun LazyListState.smartScrollToIndex(coroutineScope: CoroutineScope, targetIndex
         val clampedTarget = targetIndex.coerceIn(0, totalItems - 1)
         val difference = clampedTarget - firstVisibleItemIndex
         if (abs(difference) > FAST_SCROLL_THRESHOLD) {
-            // A far goal: one smooth slide, longer for a farther goal, across the estimated distance (no sudden jump), then the
-            // short final segment lands exactly on the target.
-            val visible = layoutInfo.visibleItemsInfo
-            val average = if (visible.isEmpty()) 0 else visible.sumOf { it.size } / visible.size
-            if (average > 0) {
-                val distancePx = (difference.toLong() * average).toFloat()
-                Logger.d { "Scroll: smooth slide over $difference items" }
-                // The farther the goal, the longer the slide, so a long list does not fly by too fast.
-                val durationMs =
-                    (FAR_SCROLL_BASE_MS + FAR_SCROLL_PER_ITEM_MS * abs(difference)).coerceAtMost(FAR_SCROLL_MAX_MS)
-                animateScrollBy(distancePx, tween(durationMs, easing = FastOutSlowInEasing))
+            // A far goal: one smooth slide, longer for a farther goal. Every frame the rest of the way is measured
+            // again from the real list (row heights are only known as they appear), so the slide neither stops short
+            // nor changes speed; the short final segment below lands exactly on the target.
+            val durationMs =
+                (FAR_SCROLL_BASE_MS + FAR_SCROLL_PER_ITEM_MS * abs(difference)).coerceAtMost(FAR_SCROLL_MAX_MS)
+            Logger.d { "Scroll: smooth slide over $difference items, $durationMs ms" }
+            val start = remainingPx(clampedTarget)
+            if (start != 0f) {
+                scroll {
+                    animate(0f, 1f, animationSpec = tween(durationMs, easing = FastOutSlowInEasing)) { progress, _ ->
+                        scrollBy(remainingPx(clampedTarget) - start * (1f - progress))
+                    }
+                }
             }
         }
         animateScrollToItem(index = clampedTarget)
     }
+}
+
+/** The estimated way to the top of the row [target], in pixels (forward is positive), from the rows now on screen. */
+private fun LazyListState.remainingPx(target: Int): Float {
+    val visible = layoutInfo.visibleItemsInfo
+    if (visible.isEmpty()) return 0f
+    val average = visible.sumOf { it.size } / visible.size.toFloat()
+    return (target - firstVisibleItemIndex) * average - firstVisibleItemScrollOffset
 }

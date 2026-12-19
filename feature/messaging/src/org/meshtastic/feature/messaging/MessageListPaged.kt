@@ -69,8 +69,10 @@ import org.meshtastic.core.model.hasDisplayName
 import org.meshtastic.core.repository.isSenderMuted
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.component.arriveIn
 import org.meshtastic.core.ui.component.motionItem
+import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.feature.messaging.component.DateSeparator
 import org.meshtastic.feature.messaging.component.MessageItem
 import org.meshtastic.feature.messaging.component.MessageStatusDialog
@@ -626,11 +628,17 @@ private fun AutoScrollToBottomPaged(
     // Consolidated scroll logic to prevent race conditions
     // Fixes issue where multiple scroll operations could trigger simultaneously
     // by unifying all scroll triggers into a single LaunchedEffect
+    val arriveScale = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
     LaunchedEffect(messages.itemCount) {
         // Use cached position (captured when scroll was idle) to decide if we should auto-scroll
         // This prevents race conditions where new message renders before we check position
         if (cachedAtBottom && messages.itemCount > 0) {
-            scrollToItem(0)
+            // A new message slides into view with the list (no sudden jump); with the animations off it just snaps.
+            if (arriveScale > 0f && firstVisibleItemIndex in 1..NEW_MESSAGE_SLIDE_MAX_ITEMS) {
+                animateScrollToItem(0)
+            } else {
+                scrollToItem(0)
+            }
             // Update cache immediately after scrolling
             cachedAtBottom = true
         }
@@ -707,3 +715,6 @@ private fun UpdateUnreadCountPaged(
             }
     }
 }
+
+/** A new message slides into view when at most this many messages came in; more arrive at once with a snap. */
+private const val NEW_MESSAGE_SLIDE_MAX_ITEMS = 3
