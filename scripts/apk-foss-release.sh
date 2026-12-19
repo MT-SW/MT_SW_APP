@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Buduje i podpisuje wydaniowy APK (fdroid). W Android Studio: pozycja „fdroidRelease” obok zielonej strzałki.
-# użycie: scripts/apk-fdroid-release.sh [folder z keystore.properties] [plik wynikowy]
+# Buduje i podpisuje wydaniowy APK (foss). W Android Studio: pozycja „fossRelease” obok zielonej strzałki.
+# użycie: scripts/apk-foss-release.sh [folder z keystore.properties] [plik wynikowy]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).

@@ -81,7 +81,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/signing"
           echo "$KEYSTORE" | base64 -di > "$RUNNER_TEMP/signing/$KEYSTORE_FILENAME"
           echo "$KEYSTORE_PROPERTIES" > "$RUNNER_TEMP/signing/keystore.properties"
-          scripts/apk-fdroid-release.sh "$RUNNER_TEMP/signing" "flat/MT_SW_APP-Android_$(bash scripts/release-name.sh).apk"
+          scripts/apk-foss-release.sh "$RUNNER_TEMP/signing" "flat/MT_SW_APP-Android_$(bash scripts/release-name.sh).apk"
           rm -rf "$RUNNER_TEMP/signing"
 
       - uses: actions/upload-artifact@v4
