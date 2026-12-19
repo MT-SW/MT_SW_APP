@@ -105,6 +105,7 @@ import co.touchlab.kermit.Logger
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toPersistentMap
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
@@ -396,6 +397,25 @@ fun MessageScreen(
     // while the messages already load in the background. The first scroll waits for the list too.
     val screenSettled = rememberScreenSettled(MESSAGES_SHOWN_AT)
 
+    // The list is shown (fades in) once it has scrolled to its place, so nothing jumps in front of the person. The
+    // rows do not animate on their own until then. A pause is the fallback if the scroll never finishes.
+    var showAnyway by remember { mutableStateOf(false) }
+    LaunchedEffect(screenSettled) {
+        if (screenSettled) {
+            delay(LIST_SHOW_FALLBACK_MS)
+            showAnyway = true
+        }
+    }
+    val listReady = hasPerformedInitialScroll || showAnyway
+    // The skeleton stays under the list until the list has finished fading in.
+    var skeletonGone by remember { mutableStateOf(false) }
+    LaunchedEffect(listReady) {
+        if (listReady) {
+            delay(SKELETON_HIDE_DELAY_MS)
+            skeletonGone = true
+        }
+    }
+
     // Find the index of the first unread message in the paged list
     val firstUnreadIndex by
         remember(pagedMessages.itemCount, firstUnreadMessageUuid) {
@@ -681,12 +701,14 @@ fun MessageScreen(
                 }
                 .then(listFocus),
         ) {
-            if (!screenSettled) {
+            if (!skeletonGone) {
                 MessageListSkeleton()
-            } else {
+            }
+            if (screenSettled) {
                 // The list fades in quickly (a fixed time); only what is on the screen is drawn.
                 MessageListPaged(
-                    modifier = Modifier.fillMaxSize().quickFadeIn(),
+                    modifier = Modifier.fillMaxSize().quickFadeIn(listReady),
+                    itemAnimations = listReady,
                     listState = listState,
                     state =
                     MessageListPagedState(
@@ -1517,3 +1539,5 @@ private const val INPUT_MIN_ALPHA = 0.12f
 
 /** The part of the screen's entrance after which the messages start to show (the screen is mostly in by then). */
 private const val MESSAGES_SHOWN_AT = 0.4f
+private const val LIST_SHOW_FALLBACK_MS = 1200L
+private const val SKELETON_HIDE_DELAY_MS = 420L

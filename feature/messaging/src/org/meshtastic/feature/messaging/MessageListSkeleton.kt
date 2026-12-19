@@ -88,9 +88,9 @@ private const val SKELETON_CORNER_DP = 18
 
 /** The message list shows up with a fade and a short rise (a fixed time), so the messages are there as soon as the screen stops. */
 @Composable
-internal fun Modifier.quickFadeIn(): Modifier {
+internal fun Modifier.quickFadeIn(ready: Boolean): Modifier {
     val fade = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { fade.animateTo(1f, tween(QUICK_FADE_MS, easing = FastOutSlowInEasing)) }
+    LaunchedEffect(ready) { if (ready) fade.animateTo(1f, tween(QUICK_FADE_MS, easing = FastOutSlowInEasing)) }
     return graphicsLayer {
         alpha = fade.value
         translationY = (1f - fade.value) * RISE_DP.dp.toPx()

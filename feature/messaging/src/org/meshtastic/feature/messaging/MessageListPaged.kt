@@ -174,6 +174,7 @@ internal fun MessageListPaged(
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
     quickEmojis: List<String> = emptyList(),
+    itemAnimations: Boolean = true,
 ) {
     val haptics = LocalHapticFeedback.current
     val inSelectionMode by remember { derivedStateOf { state.selectedIds.value.isNotEmpty() } }
@@ -258,6 +259,7 @@ internal fun MessageListPaged(
         onShowReactions = { showReactionDialog = it },
         modifier = modifier,
         quickEmojis = quickEmojis,
+        itemAnimations = itemAnimations,
     )
 }
 
@@ -276,6 +278,7 @@ private fun MessageListPagedContent(
     onShowReactions: (List<Reaction>) -> Unit,
     modifier: Modifier = Modifier,
     quickEmojis: List<String>,
+    itemAnimations: Boolean,
 ) {
     // Calculate unread divider position using snapshot to avoid side-effects and improve performance
     // Optimized: Use full snapshot index to correctly match LazyColumn index range
@@ -382,7 +385,7 @@ private fun MessageListPagedContent(
                     val isFirstUnread = state.hasUnreadMessages && unreadDividerIndex == index
                     // A message that arrived after this list was opened rises in; the older ones stay as they are.
                     val isNewMessage = message.receivedTime > listOpenedAt
-                    val baseModifier = if (enableAnimations) motionItem() else Modifier
+                    val baseModifier = if (enableAnimations && itemAnimations) motionItem() else Modifier
                     val itemModifier = baseModifier.arriveIn(isNewMessage, message.fromLocal, message.uuid)
                     // The separator belongs above the first message of each local day. At the top of the loaded
                     // range there is no older message to compare against, so only label it once paging has
