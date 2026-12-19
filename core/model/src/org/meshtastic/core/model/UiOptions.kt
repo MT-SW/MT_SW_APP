@@ -143,7 +143,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
          */
         private fun motionBase(option: String): Float = when (option) {
             PAGE_MOTION_SCALE -> 2.5f
-            POP_MOTION_SCALE, MESSAGE_MOTION_SCALE -> 6f
+            POP_MOTION_SCALE, MESSAGE_MOTION_SCALE -> 4f
             else -> 3f
         }
 
