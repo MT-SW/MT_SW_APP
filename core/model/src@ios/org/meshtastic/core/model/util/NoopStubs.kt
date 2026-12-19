@@ -22,25 +22,8 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
 import kotlinx.cinterop.usePinned
-import platform.Foundation.NSDate
-import platform.Foundation.NSDateFormatter
-import platform.Foundation.NSDateFormatterNoStyle
-import platform.Foundation.NSDateFormatterShortStyle
-import platform.Foundation.NSLocale
-import platform.Foundation.currentLocale
-import platform.Foundation.dateWithTimeIntervalSince1970
-import platform.Foundation.timeIntervalSince1970
 import platform.Security.SecRandomCopyBytes
 import platform.Security.kSecRandomDefault
-
-actual fun getShortDateTime(time: Long): String {
-    val formatter = NSDateFormatter()
-    formatter.locale = NSLocale.currentLocale
-    val within24h = NSDate().timeIntervalSince1970 * 1000.0 - time <= 86_400_000.0
-    formatter.dateStyle = if (within24h) NSDateFormatterNoStyle else NSDateFormatterShortStyle
-    formatter.timeStyle = NSDateFormatterShortStyle
-    return formatter.stringFromDate(NSDate.dateWithTimeIntervalSince1970(time / 1000.0))
-}
 
 /** Random bytes from the system generator (used for channel keys). */
 @OptIn(ExperimentalForeignApi::class)

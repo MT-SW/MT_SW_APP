@@ -14,14 +14,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.core.common.util
+package org.meshtastic.core.takserver
 
-// No ICU units data on this platform; callers render the hand-rolled fallback. the iOS client is not shipped from this
-// repo yet.
-actual fun formatLengthLocalized(meters: Double, system: MeasurementSystem): String? = null
-
-actual fun formatElevationLocalized(meters: Double, system: MeasurementSystem): String? = null
-
-actual fun formatSpeedLocalized(metersPerSecond: Double, system: MeasurementSystem): String? = null
-
-actual fun formatRainfallLocalized(millimeters: Double, system: MeasurementSystem): String? = null
+/**
+ * Desktop and iOS no-op: saving route data packages to Downloads is Android-only behaviour. Desktop shares data
+ * packages through the export launcher (file chooser); iTAK accepts routes via TCP streaming, so iOS needs no package.
+ */
+internal actual object AtakFileWriter {
+    actual fun writeToImportDir(fileName: String, zipBytes: ByteArray): Boolean = false
+}

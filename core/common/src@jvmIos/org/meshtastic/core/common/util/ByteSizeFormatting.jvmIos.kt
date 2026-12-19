@@ -14,12 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.core.takserver
+package org.meshtastic.core.common.util
 
-/**
- * Desktop JVM no-op: saving route data packages to Downloads is Android-only behaviour. On desktop, data packages are
- * shared via the export launcher (file chooser) instead.
- */
-internal actual object AtakFileWriter {
-    actual fun writeToImportDir(fileName: String, zipBytes: ByteArray): Boolean = false
-}
+// No ICU units data on this platform, as in LocalizedUnitFormatting.jvmIos.kt; callers print the fixed symbols.
+internal actual fun formatByteSizeLocalized(value: Double, unit: ByteUnit, fractionDigits: Int): String? = null

@@ -14,8 +14,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.core.model.util
+package org.meshtastic.core.common.util
 
-import org.meshtastic.core.common.util.formatShortTimeOrDateTime
+// No ICU units data on desktop or iOS; callers render the hand-rolled fallback. icu4j (~14 MB) could bring the
+// desktop to parity and is left as a deliberate follow-up.
+actual fun formatLengthLocalized(meters: Double, system: MeasurementSystem): String? = null
 
-actual fun getShortDateTime(time: Long): String = formatShortTimeOrDateTime(time)
+actual fun formatElevationLocalized(meters: Double, system: MeasurementSystem): String? = null
+
+actual fun formatSpeedLocalized(metersPerSecond: Double, system: MeasurementSystem): String? = null
+
+actual fun formatRainfallLocalized(millimeters: Double, system: MeasurementSystem): String? = null

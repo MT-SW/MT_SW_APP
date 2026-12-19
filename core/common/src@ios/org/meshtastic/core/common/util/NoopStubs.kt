@@ -84,6 +84,12 @@ actual object DateFormatter {
 
     actual fun formatDateTimeShort(timestampMillis: Long): String =
         format(timestampMillis, NSDateFormatterShortStyle, NSDateFormatterMediumStyle)
+
+    actual fun formatShortTimeOrDateTime(timestampMillis: Long): String = if (nowMillis - timestampMillis <= DAY_MILLIS) {
+        format(timestampMillis, NSDateFormatterNoStyle, NSDateFormatterShortStyle)
+    } else {
+        format(timestampMillis, NSDateFormatterShortStyle, NSDateFormatterShortStyle)
+    }
 }
 
 private val IMPERIAL_REGIONS = setOf("US", "LR", "MM")
@@ -100,29 +106,3 @@ actual fun currentLocaleCode(): String = NSLocale.currentLocale.languageCode
 actual fun currentRegionCode(): String = NSLocale.currentLocale.countryCode.orEmpty()
 
 actual fun currentLocaleTag(): String = NSLocale.currentLocale.localeIdentifier.replace('_', '-')
-
-private val IPV4 = Regex("^(?:\\d{1,3}\\.){3}\\d{1,3}$")
-private val IPV6 = Regex("^[0-9A-Fa-f:.]{2,45}$")
-private val LABEL = Regex("^[A-Za-z0-9-]{1,63}$")
-
-actual fun String?.isValidAddress(): Boolean {
-    val value = this?.trim()
-    return when {
-        value.isNullOrEmpty() -> false
-
-        value == "localhost" -> true
-
-        IPV4.matches(value) -> value.split('.').all { it.toIntOrNull() in 0..255 }
-
-        value.contains(':') -> IPV6.matches(value) && value.count { it == ':' } >= 2
-
-        else -> {
-            val labels = value.split('.')
-            value.length <= 253 &&
-                labels.size >= 2 &&
-                labels.all { LABEL.matches(it) && !it.startsWith('-') && !it.endsWith('-') } &&
-                labels.last().length >= 2 &&
-                labels.last().all { it.isLetter() }
-        }
-    }
-}

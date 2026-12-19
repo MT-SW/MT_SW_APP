@@ -92,9 +92,9 @@ import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.log.RoomPoolTimeoutLog
 import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.common.util.createOwnerOnlyDirectories
+import org.meshtastic.core.common.util.desktopDataDir
 import org.meshtastic.core.common.util.ioDispatcher
-import org.meshtastic.core.database.createOwnerOnlyDirectories
-import org.meshtastic.core.database.desktopDataDir
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.navigation.SettingsRoute
