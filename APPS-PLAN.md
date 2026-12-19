@@ -1,3 +1,5 @@
+> **MT_SW_APP:** Notatka techniczna z oryginału (archiwalna), nieaktualizowana w tym forku. / Archived technical note from the original project, not maintained in this fork.
+
 # Spike plan: every app on the Kotlin Toolchain, no Gradle scripts
 
 Goal: `./kotlin build` produces the fdroid and google APKs, the desktop app and the web app with no Gradle build script

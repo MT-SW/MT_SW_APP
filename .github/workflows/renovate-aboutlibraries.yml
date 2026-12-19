@@ -7,13 +7,7 @@ name: Renovate license lists
 # this commit and the job reruns.
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - gradle/libs.versions.toml
-      - project.yaml
-      - '**/module.yaml'
-      - '**/*.module-template.yaml'
+  workflow_dispatch:
 
 permissions:
   contents: read

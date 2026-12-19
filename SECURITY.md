@@ -1,3 +1,6 @@
+> **MT_SW_APP:** Podatności w tym forku zgłaszaj prywatnie w zakładce Security repozytorium https://github.com/MT-SW/MT_SW_APP. / Report vulnerabilities in this fork privately via the Security tab of https://github.com/MT-SW/MT_SW_APP.
+
+
 # Security Policy
 
 ## Supported Versions

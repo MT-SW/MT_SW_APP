@@ -1,8 +1,13 @@
 {
-  "$comment": "Team-wide Claude Code config. (1) Read guards: Claude does NOT read .aiexclude/.copilotignore, so the big-file protections live here. 'deny' = never read (Crowdin-managed translations); 'ask' = prompt first (big files rarely needed in full — prefer .skills/compose-ui/strings-index.txt for strings; signing keys should never be read into context). (2) Hooks front-run this repo's own CI gates locally — see .claude/hooks/*.sh for what each does. The pre-bash-guard lintFormat-on-commit hook is the heaviest (runs ./kotlin at commit time); remove its PreToolUse entry if it's too eager for your workflow.",
+  "$comment": "MT_SW_APP (fork). Read guards for big files; hooks: post-edit checks, subagent audit, pre-bash guard (blocks git push, asks before force/reset --hard). Claude does not build or test: the owner clicks the Android Studio menu.",
   "permissions": {
     "deny": [
-      "Read(**/composeResources/**/values-*/*.xml)"
+      "Read(**/composeResources/**/values-*/*.xml)",
+      "Bash(git push*)",
+      "Bash(git -C * push*)",
+      "Bash(./kotlin*)",
+      "Bash(./gradlew*)",
+      "Bash(git push origin*)"
     ],
     "ask": [
       "Read(**/composeResources/**/values/strings.xml)",
@@ -11,6 +16,24 @@
       "Read(**/flatpak-sources*.json)",
       "Read(**/*.keystore)",
       "Read(**/*.jks)"
+    ],
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git show*)",
+      "Bash(git tag*)",
+      "Bash(git fetch*)",
+      "Bash(git merge*)",
+      "Bash(git checkout*)",
+      "Bash(rm -f .git/*.lock .git/objects/*/tmp_obj_*)",
+      "Bash(python3 scripts/*)",
+      "Bash(bash scripts/spike-*)",
+      "Bash(rg *)",
+      "Bash(grep *)",
+      "Bash(ls*)"
     ]
   },
   "hooks": {

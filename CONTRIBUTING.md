@@ -1,3 +1,10 @@
+> **MT_SW_APP (PL):** To jest zmodyfikowana wersja aplikacji Meshtastic® (fork, GPL-3.0). Zgłoszenia i propozycje: https://github.com/MT-SW/MT_SW_APP. Poniżej opis procesu oryginału; w tym forku obowiązują dodatkowo nasze zasady pracy (build przez Kotlin Toolchain, polskie tłumaczenia mają pierwszeństwo, zmiany na wszystkich platformach).
+>
+> **MT_SW_APP (EN):** This is a modified version of the Meshtastic® app (a fork, GPL-3.0). Issues and ideas: https://github.com/MT-SW/MT_SW_APP. The text below describes the original project's process; this fork adds its own working rules (Kotlin Toolchain build, Polish translations take priority, every change on all platforms).
+>
+> Meshtastic® is a registered trademark of Meshtastic LLC. This project is not affiliated with Meshtastic LLC.
+
+
 # Contributing to Meshtastic-Android
 
 Thank you for your interest in contributing to Meshtastic-Android! We welcome contributions from everyone.

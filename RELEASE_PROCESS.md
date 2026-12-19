@@ -1,3 +1,7 @@
+> **MT_SW_APP (PL):** Opis procesu wydań oryginału. W tym forku wydania publikujemy tylko na GitHubie (bez sklepów); automaty uruchamia się ręcznie. Numer wersji ustala właściciel projektu.
+> **MT_SW_APP (EN):** Description of the original project's release process. This fork publishes on GitHub only (no stores); workflows are run manually. The version number is set by the project owner.
+
+
 # Meshtastic Release Process
 
 This guide summarizes the steps for releasing new versions of Meshtastic Android and Desktop. The core flow is automated once a developer triggers the **Create or Promote Release** workflow; Microsoft Store and winget publishing run as separate workflows (see Desktop Store Publishing).

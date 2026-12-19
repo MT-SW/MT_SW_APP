@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> **MT_SW_APP (fork):** zasady pracy właściciela są w `CLAUDE.local.md` (lokalny, ma pierwszeństwo) i w `NOTATKI_CLAUDE.md`. Claude nie buduje, nie testuje i nie wysyła na GitHub (hook blokuje `git push`); budowanie klika właściciel w menu Android Studio. Tam, gdzie poniżej jest „uruchom ./kotlin…”, obowiązuje ta zasada.
+
 **[AGENTS.md](AGENTS.md)** is the source of truth for rules, architecture, and workflow; the `.skills/` modules hold the detail. This file does not duplicate them — it adds Claude-specific workflow notes and the few commands a fresh session needs immediately.
 
 @AGENTS.md

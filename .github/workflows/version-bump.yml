@@ -8,8 +8,6 @@ name: Bump Version Name
 # workflows, so it dispatches this one explicitly, as it does winget-publish.yml. The
 # release trigger covers a release published by hand; workflow_dispatch is the retry path.
 on:
-  release:
-    types: [released]
   workflow_dispatch:
     inputs:
       tag:

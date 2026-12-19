@@ -1,3 +1,5 @@
+> **MT_SW_APP:** Notatka techniczna z oryginału (archiwalna), nieaktualizowana w tym forku. / Archived technical note from the original project, not maintained in this fork.
+
 # Spike: Meshtastic-Android on the Kotlin Toolchain
 
 Branch `spike/kotlin-toolchain`, local only, based on `origin/main` at `b5e5b89ff1`. Kotlin Toolchain 0.15.0, run on

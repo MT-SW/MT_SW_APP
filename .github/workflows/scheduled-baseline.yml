@@ -4,9 +4,6 @@ name: Scheduled Baseline Profile
 # emulator and opens a PR when it changes. The androidx.baselineprofile Gradle plugin has no Toolchain route, so
 # scripts/baseline-profile.sh does what its BaselineProfileRule did: cold starts, then ART's recorded profile.
 on:
-  schedule:
-    # Once a day: the emulator run takes about 15 minutes and the profile rarely changes.
-    - cron: '23 2 * * *'
   workflow_dispatch:
 
 # A manual dispatch overlapping the daily cron would race on the scheduled-baseline branch. Later runs queue.

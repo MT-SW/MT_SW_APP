@@ -4,8 +4,6 @@ name: Docs Link Check
 # the broken ones. docs-quality.yml checks the internal links on every docs PR.
 
 on:
-  schedule:
-    - cron: '23 6 * * 1'
   workflow_dispatch:
 
 permissions:

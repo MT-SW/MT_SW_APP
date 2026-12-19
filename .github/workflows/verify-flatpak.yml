@@ -4,23 +4,6 @@ name: Verify Flatpak Offline Build
 # flatpak-builder, whose build step has no network: a missing or wrong source fails here as it would on Flathub.
 on:
   # Changing the generator, the module or the plugin is the one case worth gating pre-merge.
-  pull_request:
-    branches: [ main ]
-    paths:
-      - 'scripts/flatpak/**'
-      - 'plugins/flatpak-sources/**'
-      - '.github/workflows/verify-flatpak.yml'
-  push:
-    branches: [ main ]
-    paths:
-      - 'scripts/flatpak/**'
-      - 'plugins/flatpak-sources/**'
-      - '.github/workflows/verify-flatpak.yml'
-      - 'kotlin'
-  # The dependency surface (desktopApp and everything it depends on, the version catalog) is verified nightly, as is
-  # drift no path filter sees: a Flathub runtime bump, or an upstream artifact that moved.
-  schedule:
-    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:

@@ -1,13 +1,7 @@
 name: Main CI (Verify & Build)
 
 on:
-  push:
-    branches: [ main ]
-    paths-ignore:
-      - '**/*.md'
-      - 'docs/**'
-      - 'fastlane/**'
-      - 'obtainium/**'
+  workflow_dispatch:
 
 permissions:
   contents: read

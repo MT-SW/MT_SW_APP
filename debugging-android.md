@@ -1,3 +1,5 @@
+> **MT_SW_APP:** Notatka techniczna z oryginału (archiwalna), nieaktualizowana w tym forku. / Archived technical note from the original project, not maintained in this fork.
+
 # Found a problem with our Android app?
 
 The `google` build sends crash reports when analytics and crash reporting are allowed in the app's settings, but that covers only crashes and the errors the app logs, and the `foss` build sends none. For anything else, a log of the app while it does the wrong thing is the most useful thing to attach to a GitHub [issue](https://github.com/meshtastic/Meshtastic-Android/issues).

@@ -12,8 +12,6 @@ name: Publish to Microsoft Store
 # that suppression). The release trigger stays for manually-published releases;
 # workflow_dispatch doubles as the manual retry path.
 on:
-  release:
-    types: [released]
   workflow_dispatch:
     inputs:
       tag:

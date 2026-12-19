@@ -67,28 +67,12 @@ if printf '%s' "$cmd" | grep -Eq 'git[[:space:]]+reset[[:space:]]+--hard'; then
   ask "'git reset --hard' discards uncommitted work irreversibly. Confirm. Flagged by .claude/hooks/pre-bash-guard.sh"
 fi
 
-# --- 3. Pre-push lint gate ------------------------------------------------
-# Force-push already returned via ask() above; this only runs for a plain push.
-if printf '%s' "$cmd" | grep -q 'git push'; then
-  cwd=$(printf '%s' "$input" | jq -r '.cwd // empty' 2>/dev/null)
-  [ -z "$cwd" ] && cwd="$PWD"
-  repo_root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null) || exit 0
-  is_this_repo "$repo_root" || exit 0
-  export_android_home
-  out=$( (cd "$repo_root" && toolchain check detekt lint) 2>&1 )
-  rc=$?
-  if [ "$rc" -eq 75 ]; then
-    printf '%s\n' "lint never started (queue wait timed out) - allowing the push; run ./kotlin check detekt lint before relying on CI." >&2
-    exit 0
-  fi
-  if [ "$rc" -ne 0 ]; then
-    {
-      printf '%s\n' "detekt or lint failed — blocking the push (it's a blocking CI gate). Last lines:"
-      printf '%s\n' "$out" | tail -n 30
-    } >&2
-    exit 2
-  fi
-  exit 0
+# --- 3. MT_SW_APP: push is done only by the owner (Android Studio menu: gitPush) ---
+if printf '%s' "$cmd" | grep -Eq 'git([[:space:]]+-C[[:space:]]+[^[:space:]]+)?[[:space:]]+push'; then
+  {
+    printf '%s\n' "MT_SW_APP: Claude nie wysyła na GitHub. Cezary klika gitPush w Android Studio (tylko main do swietokrzyskie, nigdy origin)."
+  } >&2
+  exit 2
 fi
 
 # --- 1. Commit-time lintFormat on staged Kotlin --------------------------
@@ -114,6 +98,8 @@ a test run regenerates these on this machine — if they are NOT intentional UI-
 fi
 
 # Staged Kotlin files (added/copied/modified/renamed). Nothing staged -> no-op.
+# MT_SW_APP: Claude does not run builds or lintFormat (owner builds from Android Studio), so no commit-time format.
+exit 0
 staged=$(git -C "$repo_root" diff --cached --name-only --diff-filter=ACMR -- '*.kt' '*.kts' 2>/dev/null)
 [ -z "$staged" ] && exit 0
 

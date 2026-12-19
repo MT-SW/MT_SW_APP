@@ -12,8 +12,7 @@ name: PR Closed Cleanup
 # pull_request_target warnings, this workflow must never check out or execute
 # PR code — it only calls the Actions API.
 on:
-  pull_request_target:
-    types: [closed]
+  workflow_dispatch:
 
 permissions:
   actions: write

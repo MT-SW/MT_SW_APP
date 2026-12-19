@@ -1,14 +1,6 @@
 name: Scheduled Updates (Firmware, Hardware, Translations)
 
 on:
-  schedule:
-    # Cheap (curl + Crowdin + PR; the Toolchain only when the protobufs pin moves). The emulator and
-    # graph work lives in scheduled-baseline.yml.
-    - cron: '17 */6 * * *'
-  # A protobufs pin change on main regenerates the schema strings without waiting for the cron.
-  push:
-    branches: [main]
-    paths: [gradle/libs.versions.toml]
   workflow_dispatch:       # Allow manual triggering
 
 # Cron, push and manual dispatch must never stack: overlapping runs race on the

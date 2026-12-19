@@ -7,10 +7,7 @@ name: Protobufs Bump
 # its own PR. Nothing is pushed to this branch, so Renovate keeps rebasing and automerging it.
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - gradle/libs.versions.toml
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -9,22 +9,6 @@ name: Docs Quality Gates
 # index that must list them, or the scripts doing the checking.
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - "feature/docs/src/org/meshtastic/feature/docs/data/DocBundleLoader.kt"
-      - "scripts/docs/**"
-      - "scripts/check-doc-aliases.js"
-      - "scripts/check-doc-coverage.js"
-      - "scripts/check-doc-freshness.js"
-      - "scripts/validate-doc-links.js"
-      - "scripts/lib/frontmatter.js"
-      - "scripts/check-docs-screenshots.sh"
-      - "docs/assets/screenshots/**"
-      - "screenshot-tests/docs-screenshot-aliases.properties"
-      - "screenshot-tests/goldens/**"
-      - ".github/workflows/docs-quality.yml"
   workflow_dispatch:
 
 permissions:
