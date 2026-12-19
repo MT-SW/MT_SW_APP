@@ -33,7 +33,6 @@ import org.meshtastic.core.resources.ic_my_location
 import org.meshtastic.core.resources.ic_numbers
 import org.meshtastic.core.resources.ic_person
 import org.meshtastic.core.resources.ic_person_off
-import org.meshtastic.core.resources.ic_phone_android
 import org.meshtastic.core.resources.ic_router
 import org.meshtastic.core.resources.ic_search
 import org.meshtastic.core.resources.ic_sensors

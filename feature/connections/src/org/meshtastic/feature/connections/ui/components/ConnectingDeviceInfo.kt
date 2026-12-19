@@ -55,7 +55,7 @@ import org.meshtastic.core.resources.connection_progress_nodes
 import org.meshtastic.core.resources.connection_progress_requesting_config
 import org.meshtastic.core.resources.connection_retry_in
 import org.meshtastic.core.resources.connection_retry_now
-import org.meshtastic.core.resources.connection_stopped_retrying
+import org.meshtastic.core.resources.connection_stopped_retrying_select
 import org.meshtastic.core.resources.disconnect
 import org.meshtastic.core.resources.reconnecting
 import org.meshtastic.core.resources.stop_connecting
@@ -152,7 +152,7 @@ fun ConnectingDeviceInfo(
                 }
                 if (detail.canConnect) {
                     Text(
-                        text = stringResource(Res.string.connection_stopped_retrying),
+                        text = stringResource(Res.string.connection_stopped_retrying_select),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }

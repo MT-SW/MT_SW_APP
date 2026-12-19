@@ -1347,6 +1347,7 @@
     <string name="device_configuration">Διαμόρφωση συσκευής</string>
     <string name="device_db_cache_limit">Πόσες βάσεις δεδομένων συσκευών να διατηρούνται</string>
     <string name="device_db_cache_limit_summary">Πόσων συσκευών η βάση δεδομένων διατηρείται ταυτόχρονα σε αυτή την εφαρμογή (ξεχωριστή για κάθε συσκευή, ανεξάρτητα από το αν συνδέεστε μέσω Bluetooth, Wi-Fi ή USB). Το ελάχιστο είναι 3, επειδή μπορούν να συνδεθούν ταυτόχρονα έως 3 συσκευές. Οι βάσεις των αποθηκευμένων συσκευών δεν διαγράφονται ποτέ. Όταν προστίθεται μία ακόμη, διαγράφεται η βάση της άλλης συσκευής που χρησιμοποιήθηκε λιγότερο πρόσφατα.</string>
+    <string name="radio_db_cache_limit_summary">Πόσων συσκευών η βάση δεδομένων διατηρείται ταυτόχρονα σε αυτή την εφαρμογή (ξεχωριστή για κάθε συσκευή, ανεξάρτητα από το αν συνδέεστε μέσω Bluetooth, Wi-Fi ή USB). Το ελάχιστο είναι 3, επειδή μπορούν να συνδεθούν ταυτόχρονα έως 3 συσκευές. Οι βάσεις των αποθηκευμένων συσκευών δεν διαγράφονται ποτέ. Όταν προστίθεται μία ακόμη, διαγράφεται η βάση της άλλης συσκευής που χρησιμοποιήθηκε λιγότερο πρόσφατα.</string>
     <string name="device_gps">Ρυθμίσεις GPS συσκευής</string>
     <string name="device_history_battery">μπαταρία %1$s</string>
     <string name="device_history_load">φόρτωση καναλιού %1$s (ήταν %2$s)</string>
@@ -1475,6 +1476,7 @@
     <string name="distance_filters_description">Φιλτράρετε τη λίστα κόμβων και τον χάρτη του δικτύου mesh ανάλογα με την απόσταση από τη συσκευή σας.</string>
     <string name="distance_measurements">Μετρήσεις απόστασης</string>
     <string name="distance_measurements_description">Εμφανίζει την απόσταση ανάμεσα στη συσκευή σας και άλλων κόμβων mesh με καθορισμένη θέση.</string>
+    <string name="intro_distance_measurements_description">Εμφανίζει την απόσταση ανάμεσα στη συσκευή σας και άλλων κόμβων mesh με καθορισμένη θέση.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Αυτόματη μετάφραση</string>
     <string name="doc_clear_search">Καθαρισμός αναζήτησης</string>
@@ -1862,10 +1864,12 @@
     <string name="firmware_update_checking">Έλεγχος για ενημερώσεις...</string>
     <string name="firmware_update_checklist_app_open">η εφαρμογή παραμένει ανοιχτή μέχρι να ολοκληρωθεί η ενημέρωση</string>
     <string name="firmware_update_checklist_ble">το τηλέφωνο ή ο υπολογιστής σας παραμένει κοντά στη συσκευή</string>
+    <string name="firmware_update_checklist_ble_nearby">το τηλέφωνο ή ο υπολογιστής σας παραμένει κοντά στη συσκευή</string>
     <string name="firmware_update_checklist_power">η συσκευή είναι φορτισμένη ή συνδεδεμένη στην πρίζα</string>
     <string name="firmware_update_checklist_title">Πριν από την ενημέρωση, βεβαιωθείτε ότι:</string>
     <string name="firmware_update_checklist_usb">το καλώδιο παραμένει συνδεδεμένο</string>
     <string name="firmware_update_checklist_wifi">το τηλέφωνο ή ο υπολογιστής σας και η συσκευή βρίσκονται στο ίδιο δίκτυο</string>
+    <string name="firmware_update_checklist_wifi_network">το τηλέφωνο ή ο υπολογιστής σας και η συσκευή βρίσκονται στο ίδιο δίκτυο</string>
     <string name="firmware_update_choose_port_empty">Δεν βρέθηκε θύρα. Συνδέστε τη συσκευή με καλώδιο USB και ανανεώστε τη λίστα.</string>
     <string name="firmware_update_choose_port_info">Όταν καμία συσκευή δεν είναι συνδεδεμένη με την εφαρμογή (π.χ. μετά από αποτυχημένη εγγραφή ή σε κενό chip), μπορείτε να επιλέξετε τη θύρα του καλωδίου USB και να εγκαταστήσετε το δικό σας αρχείο, ή να επιλέξετε το μοντέλο της συσκευής και μια έκδοση από την πλήρη λίστα (σταθερές, alpha/beta, παλαιότερες). Μέσω Bluetooth η λίστα περιέχει τις συσκευές που έχουν συζευχθεί με αυτή τη συσκευή ή είναι εντός εμβέλειας, και από άλλα δίκτυα, καθώς και συσκευές nRF52 που περιμένουν σε λειτουργία ενημέρωσης. Μια συσκευή που λειτουργεί κανονικά συνδέεται πρώτα με την εφαρμογή. Λειτουργεί ανεξάρτητα από το τι υπάρχει στη συσκευή τώρα. Μετά την εγγραφή η εφαρμογή δεν περιμένει σύνδεση. Η λίστα θυρών εξαρτάται από το σύστημα: θύρες COM στα Windows, καταχωρίσεις cu. στο macOS, /dev/tty στο Linux, συσκευές USB στο Android.</string>
     <string name="firmware_update_choose_port_refresh">Ανανέωση λίστας θυρών</string>
@@ -2816,6 +2820,7 @@
     <string name="mesh_hud_watch_step">Προσέχετε πού περπατάτε</string>
     <string name="mesh_map_location">Θέση στον χάρτη δικτύου</string>
     <string name="mesh_map_location_description">Ενεργοποιεί τη μπλε τελεία θέσης του τηλεφώνου σας στον χάρτη δικτύου.</string>
+    <string name="intro_map_location_description">Ενεργοποιεί τη μπλε τελεία θέσης του τηλεφώνου σας στον χάρτη δικτύου.</string>
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Ειδοποιήσεις συναγερμού</string>
     <string name="meshtastic_alerts_notifications_description">Κρίσιμοι συναγερμοί που στέλνουν κόμβοι στο δίκτυο mesh.</string>
@@ -3551,7 +3556,11 @@
     <string name="permissions_nothing_needed">Τίποτα δεν χρειάζεται την προσοχή σας</string>
     <string name="permissions_show">Εμφάνιση δικαιωμάτων</string>
     <string name="phone_location">Τοποθεσία τηλεφώνου</string>
+    <string name="intro_location">Τοποθεσία τηλεφώνου</string>
     <string name="phone_location_description">Η MT_SW_APP χρησιμοποιεί την τοποθεσία του τηλεφώνου σας για να ενεργοποιεί αρκετές λειτουργίες. Μπορείτε να αλλάξετε τα δικαιώματα τοποθεσίας ανά πάσα στιγμή στις ρυθμίσεις.</string>
+    <string name="intro_location_description">Η MT_SW_APP χρησιμοποιεί την τοποθεσία του τηλεφώνου σας για να ενεργοποιεί αρκετές λειτουργίες. Μπορείτε να αλλάξετε τα δικαιώματα τοποθεσίας ανά πάσα στιγμή στις ρυθμίσεις.</string>
+    <string name="app_too_old_for_firmware">Αυτή η εφαρμογή είναι πολύ παλιά για να επικοινωνεί με το firmware αυτής της συσκευής. Ενημερώστε την εφαρμογή και συνδεθείτε ξανά.</string>
+    <string name="intro_distance_filters_description">Φιλτράρετε τη λίστα κόμβων και τον χάρτη του δικτύου ανάλογα με την απόστασή σας.</string>
     <string name="phosphorus">Φώσφορος</string>
     <string name="photo_folder_auto">Οι φωτογραφίες που τραβάτε μέσα στην εφαρμογή μπαίνουν στο άλμπουμ MT_SW. Το άλμπουμ δημιουργείται αυτόματα με την πρώτη φωτογραφία.</string>
     <string name="photo_folder_change">Αλλαγή φακέλου</string>
@@ -5189,6 +5198,7 @@
     <string name="share_contact_subject">Επαφή MT_SW</string>
     <string name="share_location">Κοινοποίηση τοποθεσίας</string>
     <string name="share_location_description">Χρησιμοποιήστε το GPS του τηλεφώνου για να στέλνετε τοποθεσίες στον κόμβο σας αντί για το υλικό GPS του κόμβου.</string>
+    <string name="intro_share_location_description">Χρησιμοποιήστε το GPS του τηλεφώνου για να στέλνετε τοποθεσίες στον κόμβο σας αντί για το υλικό GPS του κόμβου.</string>
     <string name="share_qr_subtext">Σαρώστε αυτόν τον κωδικό με άλλη εφαρμογή MT_SW_APP για να τον προσθέσετε εκεί.</string>
     <string name="share_to">Κοινοποίηση…</string>
     <string name="share_your_location_in_real_time">Κοινοποιήστε την τοποθεσία σας σε πραγματικό χρόνο και συντονίστε την ομάδα σας με τις ενσωματωμένες λειτουργίες GPS.</string>

@@ -1420,10 +1420,12 @@
     <string name="firmware_update_bootloader_version_unread">ファームウェアは再インストールされましたが、ブートローダーがバージョンを報告しなかったため、アップデートは確認できていません。</string>
     <string name="firmware_update_checklist_app_open">アップデートが完了するまでアプリを開いたままにしてください</string>
     <string name="firmware_update_checklist_ble">スマートフォンまたはパソコンをデバイスの近くに置いてください</string>
+    <string name="firmware_update_checklist_ble_nearby">スマートフォンまたはパソコンをデバイスの近くに置いてください</string>
     <string name="firmware_update_checklist_power">デバイスが充電されているか、電源に接続されていること</string>
     <string name="firmware_update_checklist_title">アップデートの前に、次の点を確認してください:</string>
     <string name="firmware_update_checklist_usb">ケーブルを接続したままにしてください</string>
     <string name="firmware_update_checklist_wifi">スマートフォンまたはパソコンとデバイスを同じネットワークに接続したままにしてください</string>
+    <string name="firmware_update_checklist_wifi_network">スマートフォンまたはパソコンとデバイスを同じネットワークに接続したままにしてください</string>
     <string name="firmware_update_choose_port_empty">ポートが見つかりません。デバイスをUSBケーブルで接続して、リストを更新してください。</string>
     <string name="firmware_update_choose_port_info">アプリにデバイスが接続されていない場合（例: 書き込みに失敗した後や、空のチップの場合）、USBケーブルのポートを選択して独自のファイルをインストールするか、デバイスのモデルと、全リストから（安定版、アルファ/ベータ版、旧バージョン）バージョンを選択できます。Bluetoothの場合、リストにはこのデバイスとペアリング済み、または範囲内にあるデバイス（別のネットワークのものも含む）と、アップデートモード待機中のnRF52デバイスが表示されます。通常どおり動作するデバイスは、先にアプリに接続されます。デバイスの現在の内容に関係なく動作します。書き込み後、アプリは接続を待ちません。ポートリストはシステムによって異なります: Windowsでは COM ポート、macOSでは cu. の項目、Linuxでは /dev/tty、Androidでは USB デバイスです。</string>
     <string name="firmware_update_choose_port_refresh">ポートリストを更新</string>

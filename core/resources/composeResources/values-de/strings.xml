@@ -336,6 +336,7 @@
     <string name="device_configuration">Geräteeinstellungen</string>
     <string name="device_db_cache_limit">Wie viele Gerätedatenbanken aufbewahrt werden</string>
     <string name="device_db_cache_limit_summary">Wie viele Gerätedatenbanken diese App gleichzeitig speichert (eine eigene für jedes Gerät, egal ob Sie über Bluetooth, WLAN oder USB verbinden). Das Minimum ist 3, weil bis zu 3 Geräte gleichzeitig verbunden sein können; die Datenbanken Ihrer gespeicherten Geräte werden nie gelöscht. Kommt ein weiteres hinzu, wird die Datenbank des am längsten nicht genutzten anderen Geräts gelöscht.</string>
+    <string name="radio_db_cache_limit_summary">Wie viele Gerätedatenbanken diese App gleichzeitig speichert (eine eigene für jedes Gerät, egal ob Sie über Bluetooth, WLAN oder USB verbinden). Das Minimum ist 3, weil bis zu 3 Geräte gleichzeitig verbunden sein können; die Datenbanken Ihrer gespeicherten Geräte werden nie gelöscht. Kommt ein weiteres hinzu, wird die Datenbank des am längsten nicht genutzten anderen Geräts gelöscht.</string>
     <string name="device_gps">Geräte-GPS</string>
     <string name="device_links_i_want_one">Ich will eins</string>
     <string name="device_links_open_in_browser">Im Browser öffnen</string>
@@ -416,6 +417,7 @@
     <string name="distance_filters_description">Filtern Sie die Knotenliste und die Mesh-Karte nach der Nähe zu Ihrem Telefon.</string>
     <string name="distance_measurements">Entfernungsmessungen</string>
     <string name="distance_measurements_description">Zeigen Sie den Abstand zwischen Ihrem Telefon und anderen MT-kompatiblen Knoten mit Positionsangabe an.</string>
+    <string name="intro_distance_measurements_description">Zeigen Sie den Abstand zwischen Ihrem Telefon und anderen MT-kompatiblen Knoten mit Positionsangabe an.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Neue Suche</string>
     <string name="doc_keywords_connections">Bluetooth, USB, TCP, Kopplung, seriell, WLAN</string>
@@ -805,6 +807,7 @@
     <string name="mesh_hud_cardinal_south">S</string>
     <string name="mesh_map_location">Netzwerk Kartenstandort</string>
     <string name="mesh_map_location_description">Aktiviert den blauen Punkt für Ihr Telefon in der Netzwerkkarte.</string>
+    <string name="intro_map_location_description">Aktiviert den blauen Punkt für Ihr Telefon in der Netzwerkkarte.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Warnmeldungen</string>
@@ -1032,7 +1035,11 @@
     <string name="permission_missing_31">MT_SW_APP benötigt die Berechtigung „Geräte in der Nähe“, um Geräte per Bluetooth zu finden und sich mit ihnen zu verbinden. Sie können sie ausschalten, wenn sie nicht gebraucht wird.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Telefonstandort</string>
+    <string name="intro_location">Telefonstandort</string>
     <string name="phone_location_description">MT_SW_APP nutzt den Standort Ihres Telefons, um eine Reihe von Funktionen zu ermöglichen. Sie können die Standortberechtigungen jederzeit in den Einstellungen ändern.</string>
+    <string name="intro_location_description">MT_SW_APP nutzt den Standort Ihres Telefons, um eine Reihe von Funktionen zu ermöglichen. Sie können die Standortberechtigungen jederzeit in den Einstellungen ändern.</string>
+    <string name="app_too_old_for_firmware">Diese App ist zu alt, um mit der Firmware dieses Funkgeräts zu kommunizieren. Aktualisieren Sie die App und verbinden Sie sich dann erneut.</string>
+    <string name="intro_distance_filters_description">Filtern Sie die Knotenliste und die Mesh-Karte nach der Entfernung zu Ihnen.</string>
     <string name="pin_selected">PIN Nummer</string>
     <string name="play">Wiedergabe</string>
     <plurals name="plurals_hours">
@@ -1248,6 +1255,7 @@
     <string name="share_contact">Kontakt teilen</string>
     <string name="share_location">Standort teilen</string>
     <string name="share_location_description">Nutze das GPS deines Handys, um Positionen an deinen Knoten zu senden, anstatt eines GPS-Empfängers an deinem Knoten.</string>
+    <string name="intro_share_location_description">Nutze das GPS deines Handys, um Positionen an deinen Knoten zu senden, anstatt eines GPS-Empfängers an deinem Knoten.</string>
     <string name="share_to">Teile mit…</string>
     <string name="share_your_location_in_real_time">Teilen Sie Ihren Standort in Echtzeit und koordinieren Sie Ihre Gruppe mit integrierten GPS Funktionen.</string>
     <string name="short_name">Kurzname</string>

@@ -1318,6 +1318,7 @@
     <string name="device_configuration">Apparaatconfiguratie</string>
     <string name="device_db_cache_limit">Hoeveel apparaatdatabases bewaard blijven</string>
     <string name="device_db_cache_limit_summary">Hoeveel apparaatdatabases deze app tegelijk bewaart (een aparte voor elk apparaat, of u nu via Bluetooth, Wi-Fi of USB verbinding maakt). Het minimum is 3, omdat er tot 3 apparaten tegelijk verbonden kunnen zijn; de databases van uw opgeslagen apparaten worden nooit verwijderd. Wanneer er een ander wordt toegevoegd, wordt de database van het minst recent gebruikte andere apparaat verwijderd.</string>
+    <string name="radio_db_cache_limit_summary">Hoeveel apparaatdatabases deze app tegelijk bewaart (een aparte voor elk apparaat, of u nu via Bluetooth, Wi-Fi of USB verbinding maakt). Het minimum is 3, omdat er tot 3 apparaten tegelijk verbonden kunnen zijn; de databases van uw opgeslagen apparaten worden nooit verwijderd. Wanneer er een ander wordt toegevoegd, wordt de database van het minst recent gebruikte andere apparaat verwijderd.</string>
     <string name="device_gps">GPS van apparaat</string>
     <string name="device_history_battery">batterij %1$s</string>
     <string name="device_history_load">kanaalbelasting %1$s (voorheen %2$s)</string>
@@ -1445,6 +1446,7 @@
     <string name="distance_filters_description">Filter de nodelijst en mesh-kaart op basis van de nabijheid van uw telefoon.</string>
     <string name="distance_measurements">Afstandsmetingen</string>
     <string name="distance_measurements_description">Toon de afstand tussen uw telefoon en andere mt-compatibele nodes met posities.</string>
+    <string name="intro_distance_measurements_description">Toon de afstand tussen uw telefoon en andere mt-compatibele nodes met posities.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Automatisch vertaald</string>
     <string name="doc_clear_search">Zoekopdracht wissen</string>
@@ -1823,10 +1825,12 @@
     <string name="firmware_update_checking">Controleren op updates...</string>
     <string name="firmware_update_checklist_app_open">de app blijft open tot de update klaar is</string>
     <string name="firmware_update_checklist_ble">uw telefoon of computer blijft dicht bij het apparaat</string>
+    <string name="firmware_update_checklist_ble_nearby">uw telefoon of computer blijft dicht bij het apparaat</string>
     <string name="firmware_update_checklist_power">het apparaat is opgeladen of aangesloten</string>
     <string name="firmware_update_checklist_title">Controleer voordat u bijwerkt dat:</string>
     <string name="firmware_update_checklist_usb">de kabel aangesloten blijft</string>
     <string name="firmware_update_checklist_wifi">uw telefoon of computer en het apparaat op hetzelfde netwerk blijven</string>
+    <string name="firmware_update_checklist_wifi_network">uw telefoon of computer en het apparaat op hetzelfde netwerk blijven</string>
     <string name="firmware_update_choose_port_empty">Geen poort gevonden. Sluit het apparaat met een USB-kabel aan en vernieuw de lijst.</string>
     <string name="firmware_update_choose_port_info">Wanneer geen apparaat met de app is verbonden (bijvoorbeeld na een mislukte flash, of op een lege chip), kunt u de USB-kabelpoort kiezen en uw eigen bestand installeren, of het apparaatmodel en een versie uit de volledige lijst kiezen (stabiel, alpha/beta, ouder). Via Bluetooth bevat de lijst de apparaten die met dit apparaat zijn gekoppeld of in bereik zijn, ook uit andere netwerken, en nRF52-apparaten die in de updatemodus wachten. Een apparaat dat normaal werkt, wordt eerst met de app verbonden. Het werkt wat er nu ook op het apparaat staat. Na het schrijven wacht de app niet op een verbinding. De poortlijst hangt af van het systeem: COM-poorten op Windows, cu.-items op macOS, /dev/tty op Linux, USB-apparaten op Android.</string>
     <string name="firmware_update_choose_port_refresh">Poortlijst vernieuwen</string>
@@ -2742,6 +2746,7 @@
     <string name="mesh_hud_watch_step">Let op waar u loopt</string>
     <string name="mesh_map_location">Locatie op de meshkaart</string>
     <string name="mesh_map_location_description">Schakelt de blauwe locatiestip van uw telefoon op de meshkaart in.</string>
+    <string name="intro_map_location_description">Schakelt de blauwe locatiestip van uw telefoon op de meshkaart in.</string>
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications_description">Kritieke waarschuwingen die door nodes in het mesh worden verzonden.</string>
     <string name="meshtastic_app_name">MT_SW_APP</string>
@@ -3456,7 +3461,11 @@
     <string name="permissions_nothing_needed">Niets vereist uw aandacht</string>
     <string name="permissions_show">Rechten tonen</string>
     <string name="phone_location">Telefoonlocatie</string>
+    <string name="intro_location">Telefoonlocatie</string>
     <string name="phone_location_description">MT_SW_APP gebruikt de locatie van uw telefoon om een aantal functies mogelijk te maken. U kunt uw locatierechten op elk moment wijzigen in de instellingen.</string>
+    <string name="intro_location_description">MT_SW_APP gebruikt de locatie van uw telefoon om een aantal functies mogelijk te maken. U kunt uw locatierechten op elk moment wijzigen in de instellingen.</string>
+    <string name="app_too_old_for_firmware">Deze app is te oud om met de firmware van dit apparaat te communiceren. Werk de app bij en maak opnieuw verbinding.</string>
+    <string name="intro_distance_filters_description">Filter de nodelijst en de meshkaart op afstand tot u.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="photo_folder_auto">Foto's die in de app worden gemaakt, gaan naar het album MT_SW. Het album wordt automatisch aangemaakt bij de eerste foto.</string>
     <string name="photo_folder_change">Map wijzigen</string>
@@ -5014,6 +5023,7 @@
     <string name="share_contact_subject">MT_SW-contact</string>
     <string name="share_location">Locatie delen</string>
     <string name="share_location_description">Gebruikt u de gps van uw telefoon om locaties naar uw node te sturen in plaats van een hardware-gps op uw node.</string>
+    <string name="intro_share_location_description">Gebruikt u de gps van uw telefoon om locaties naar uw node te sturen in plaats van een hardware-gps op uw node.</string>
     <string name="share_qr_subtext">Scan deze code met de MT_SW_APP op een ander apparaat om hem daar toe te voegen.</string>
     <string name="share_your_location_in_real_time">Deelt u uw locatie in realtime en houdt u uw groep op één lijn met de geïntegreerde gps-functies.</string>
     <string name="shared_contact_no_public_key">Dit contact heeft geen publieke sleutel, dus het kan niet worden geïmporteerd. Een contact zonder sleutel wist elke sleutel die uw apparaat al voor die node heeft. Vraagt u de afzender het opnieuw te delen zodra hun node sleutels heeft uitgewisseld.</string>

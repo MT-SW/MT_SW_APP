@@ -1447,10 +1447,12 @@
     <string name="firmware_update_bootloader_version_unread">Firmware erneut installiert, aber der Bootloader hat seine Version nicht gemeldet, daher ist die Aktualisierung nicht bestätigt.</string>
     <string name="firmware_update_checklist_app_open">die App bleibt geöffnet, bis die Aktualisierung abgeschlossen ist</string>
     <string name="firmware_update_checklist_ble">Ihr Telefon oder Computer bleibt in der Nähe des Geräts</string>
+    <string name="firmware_update_checklist_ble_nearby">Ihr Telefon oder Computer bleibt in der Nähe des Geräts</string>
     <string name="firmware_update_checklist_power">das Gerät ist geladen oder an die Stromversorgung angeschlossen</string>
     <string name="firmware_update_checklist_title">Stellen Sie vor der Aktualisierung sicher, dass:</string>
     <string name="firmware_update_checklist_usb">das Kabel angeschlossen bleibt</string>
     <string name="firmware_update_checklist_wifi">Ihr Telefon oder Computer und das Gerät im selben Netzwerk bleiben</string>
+    <string name="firmware_update_checklist_wifi_network">Ihr Telefon oder Computer und das Gerät im selben Netzwerk bleiben</string>
     <string name="firmware_update_choose_port_empty">Kein Port gefunden. Schließen Sie das Gerät mit einem USB-Kabel an und aktualisieren Sie die Liste.</string>
     <string name="firmware_update_choose_port_info">Ist kein Gerät mit der App verbunden (zum Beispiel nach einem fehlgeschlagenen Flash oder auf einem leeren Chip), können Sie den USB-Kabelport wählen und Ihre eigene Datei installieren oder das Gerätemodell und eine Version aus der vollständigen Liste wählen (stabil, Alpha/Beta, älter). Über Bluetooth enthält die Liste die mit diesem Gerät gekoppelten oder in Reichweite befindlichen Geräte, auch aus anderen Netzwerken, sowie nRF52-Geräte, die im Update-Modus warten. Ein Gerät, das normal funktioniert, wird zuerst mit der App verbunden. Es funktioniert unabhängig davon, was sich aktuell auf dem Gerät befindet. Nach dem Schreiben wartet die App nicht auf eine Verbindung. Die Portliste hängt vom System ab: COM-Ports unter Windows, cu.-Einträge unter macOS, /dev/tty unter Linux, USB-Geräte unter Android.</string>
     <string name="firmware_update_choose_port_refresh">Portliste aktualisieren</string>

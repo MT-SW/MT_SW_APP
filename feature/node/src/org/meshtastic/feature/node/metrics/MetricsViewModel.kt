@@ -60,6 +60,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.NumberFormatter
+import org.meshtastic.core.common.util.csvRow
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.LikelyRelay
 import org.meshtastic.core.model.MeshLog
@@ -106,11 +107,11 @@ import org.meshtastic.feature.node.domain.usecase.NodeLogSource
 import org.meshtastic.feature.node.model.MetricsState
 import org.meshtastic.feature.node.model.TimeFrame
 import org.meshtastic.proto.MeshPacket
+import org.meshtastic.proto.Paxcount as ProtoPaxcount
 import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.RouteDiscovery
 import org.meshtastic.proto.Telemetry
 import kotlin.time.Instant
-import org.meshtastic.proto.Paxcount as ProtoPaxcount
 
 /**
  * ViewModel responsible for managing and graphing metrics (telemetry, signal strength, paxcount) for a specific node.
@@ -529,7 +530,7 @@ open class MetricsViewModel(
                 rows.forEach { item ->
                     val dt =
                         Instant.fromEpochSeconds(epochSeconds(item)).toLocalDateTime(TimeZone.currentSystemDefault())
-                    sink.writeUtf8("\"${dt.date}\",\"${dt.time}\",${rowMapper(item)}\n")
+                    sink.writeUtf8("${csvRow(dt.date, dt.time)},${rowMapper(item)}\n")
                 }
             }
         }
@@ -607,12 +608,20 @@ open class MetricsViewModel(
             epochSeconds = { it.time.toLong() },
         ) { telemetry ->
             val stats = telemetry.local_stats
-            "\"${stats?.noiseFloorOrNull ?: ""}\",\"${stats?.uptime_seconds ?: ""}\"," +
-                "\"${stats?.channel_utilization ?: ""}\",\"${stats?.air_util_tx ?: ""}\"," +
-                "\"${stats?.num_packets_tx ?: ""}\",\"${stats?.num_packets_rx ?: ""}\"," +
-                "\"${stats?.num_packets_rx_bad ?: ""}\",\"${stats?.num_rx_dupe ?: ""}\"," +
-                "\"${stats?.num_tx_relay ?: ""}\",\"${stats?.num_tx_relay_canceled ?: ""}\"," +
-                "\"${stats?.num_online_nodes ?: ""}\",\"${stats?.num_total_nodes ?: ""}\""
+            csvRow(
+                stats?.noiseFloorOrNull,
+                stats?.uptime_seconds,
+                stats?.channel_utilization,
+                stats?.air_util_tx,
+                stats?.num_packets_tx,
+                stats?.num_packets_rx,
+                stats?.num_packets_rx_bad,
+                stats?.num_rx_dupe,
+                stats?.num_tx_relay,
+                stats?.num_tx_relay_canceled,
+                stats?.num_online_nodes,
+                stats?.num_total_nodes,
+            )
         }
     }
 
@@ -626,9 +635,7 @@ open class MetricsViewModel(
             epochSeconds = { it.time.toLong() },
         ) { t ->
             val dm = t.device_metrics
-            "\"${dm?.battery_level ?: ""}\",\"${dm?.voltage ?: ""}\"," +
-                "\"${dm?.channel_utilization ?: ""}\",\"${dm?.air_util_tx ?: ""}\"," +
-                "\"${dm?.uptime_seconds ?: ""}\""
+            csvRow(dm?.battery_level, dm?.voltage, dm?.channel_utilization, dm?.air_util_tx, dm?.uptime_seconds)
         }
     }
 
@@ -648,19 +655,23 @@ open class MetricsViewModel(
             val em = t.environment_metrics
             // An absent channel exports as an empty field, keeping it distinguishable from a measured 0°C / 0 V.
             val oneWireValues =
-                (0 until TELEMETRY_CHANNEL_COUNT).joinToString(",") { i ->
-                    "\"${em?.oneWireTemperature(i)?.takeIf { !it.isNaN() } ?: ""}\""
-                }
-            val adcValues =
-                (0 until TELEMETRY_CHANNEL_COUNT).joinToString(",") { i ->
-                    "\"${em?.adcVoltage(i)?.takeIf { !it.isNaN() } ?: ""}\""
-                }
-            "\"${em?.temperature ?: ""}\",\"${em?.relative_humidity ?: ""}\"," +
-                "\"${em?.barometric_pressure ?: ""}\",\"${em?.gas_resistance ?: ""}\"," +
-                "\"${em?.iaq ?: ""}\",\"${em?.wind_speed ?: ""}\"," +
-                "\"${em?.wind_direction ?: ""}\",\"${em?.soil_temperature ?: ""}\"," +
-                "\"${em?.soil_moisture ?: ""}\",$oneWireValues,$adcValues," +
-                "\"${em?.lightning_strike_count_1h ?: ""}\",\"${em?.lightning_distance_km ?: ""}\""
+                (0 until TELEMETRY_CHANNEL_COUNT).map { i -> em?.oneWireTemperature(i)?.takeIf { !it.isNaN() } }
+            val adcValues = (0 until TELEMETRY_CHANNEL_COUNT).map { i -> em?.adcVoltage(i)?.takeIf { !it.isNaN() } }
+            csvRow(
+                em?.temperature,
+                em?.relative_humidity,
+                em?.barometric_pressure,
+                em?.gas_resistance,
+                em?.iaq,
+                em?.wind_speed,
+                em?.wind_direction,
+                em?.soil_temperature,
+                em?.soil_moisture,
+                *oneWireValues.toTypedArray(),
+                *adcValues.toTypedArray(),
+                em?.lightning_strike_count_1h,
+                em?.lightning_distance_km,
+            )
         }
     }
 
@@ -673,7 +684,7 @@ open class MetricsViewModel(
         ) { p ->
             // An absent rssi or snr exports as an empty field, matching the other optional metrics above. An empty
             // field and "0" must stay distinguishable: 0 dB is a real reading.
-            "\"${p.rx_rssi ?: ""}\",\"${p.snrOrNull() ?: ""}\""
+            csvRow(p.rx_rssi, p.snrOrNull())
         }
     }
 
@@ -700,9 +711,14 @@ open class MetricsViewModel(
             epochSeconds = { it.time.toLong() },
         ) { t ->
             val pm = t.power_metrics
-            "\"${pm?.ch1_voltage ?: ""}\",\"${pm?.ch1_current ?: ""}\"," +
-                "\"${pm?.ch2_voltage ?: ""}\",\"${pm?.ch2_current ?: ""}\"," +
-                "\"${pm?.ch3_voltage ?: ""}\",\"${pm?.ch3_current ?: ""}\""
+            csvRow(
+                pm?.ch1_voltage,
+                pm?.ch1_current,
+                pm?.ch2_voltage,
+                pm?.ch2_current,
+                pm?.ch3_voltage,
+                pm?.ch3_current,
+            )
         }
     }
 
@@ -730,33 +746,35 @@ open class MetricsViewModel(
             // Present-and-zero is a real reading and must be exported (matching the chart/card); only a genuinely
             // absent field (null) renders as an empty cell. No zero-suppression guards here.
             val aq = sample.telemetry.air_quality_metrics
-            "\"${sample.aqi ?: ""}\"," +
-                "\"${aq?.pm10_standard ?: ""}\"," +
-                "\"${aq?.pm25_standard ?: ""}\"," +
-                "\"${aq?.pm100_standard ?: ""}\"," +
-                "\"${aq?.pm10_environmental ?: ""}\"," +
-                "\"${aq?.pm25_environmental ?: ""}\"," +
-                "\"${aq?.pm100_environmental ?: ""}\"," +
-                "\"${aq?.particles_03um ?: ""}\"," +
-                "\"${aq?.particles_05um ?: ""}\"," +
-                "\"${aq?.particles_10um ?: ""}\"," +
-                "\"${aq?.particles_25um ?: ""}\"," +
-                "\"${aq?.particles_50um ?: ""}\"," +
-                "\"${aq?.particles_100um ?: ""}\"," +
-                "\"${aq?.co2 ?: ""}\"," +
-                "\"${aq?.co2_temperature ?: ""}\"," +
-                "\"${aq?.co2_humidity ?: ""}\"," +
-                "\"${aq?.form_formaldehyde ?: ""}\"," +
-                "\"${aq?.form_humidity ?: ""}\"," +
-                "\"${aq?.form_temperature ?: ""}\"," +
-                "\"${aq?.pm40_standard ?: ""}\"," +
-                "\"${aq?.particles_40um ?: ""}\"," +
-                "\"${aq?.pm_temperature ?: ""}\"," +
-                "\"${aq?.pm_humidity ?: ""}\"," +
-                "\"${aq?.pm_voc_idx ?: ""}\"," +
-                "\"${aq?.pm_nox_idx ?: ""}\"," +
-                "\"${aq?.particles_tps ?: ""}\"," +
-                "\"${aq?.pm_status_flags ?: ""}\""
+            csvRow(
+                sample.aqi,
+                aq?.pm10_standard,
+                aq?.pm25_standard,
+                aq?.pm100_standard,
+                aq?.pm10_environmental,
+                aq?.pm25_environmental,
+                aq?.pm100_environmental,
+                aq?.particles_03um,
+                aq?.particles_05um,
+                aq?.particles_10um,
+                aq?.particles_25um,
+                aq?.particles_50um,
+                aq?.particles_100um,
+                aq?.co2,
+                aq?.co2_temperature,
+                aq?.co2_humidity,
+                aq?.form_formaldehyde,
+                aq?.form_humidity,
+                aq?.form_temperature,
+                aq?.pm40_standard,
+                aq?.particles_40um,
+                aq?.pm_temperature,
+                aq?.pm_humidity,
+                aq?.pm_voc_idx,
+                aq?.pm_nox_idx,
+                aq?.particles_tps,
+                aq?.pm_status_flags,
+            )
         }
     }
 
@@ -804,7 +822,7 @@ internal fun positionCsvRow(pos: org.meshtastic.proto.Position): String {
     val speed = pos.ground_speed?.toString().orEmpty()
     val heading =
         pos.ground_track?.let { NumberFormatter.formatInvariant(it * GeoConstants.HEADING_DEG, HEADING_DECIMALS) }
-    return "\"$lat\",\"$lon\",\"$altitude\",\"${pos.sats_in_view}\",\"$speed\",\"${heading.orEmpty()}\""
+    return csvRow(lat, lon, altitude, pos.sats_in_view, speed, heading)
 }
 
 /** The exported file leaves the device, so it carries the broadcast name, never the local display name. */

@@ -1412,10 +1412,12 @@
     <string name="firmware_update_bootloader_version_unread">Firmware reinstallato, ma il bootloader non ha comunicato la sua versione, quindi l'aggiornamento non è confermato.</string>
     <string name="firmware_update_checklist_app_open">l'app resta aperta fino al termine dell'aggiornamento</string>
     <string name="firmware_update_checklist_ble">il telefono o il computer restano vicini al dispositivo</string>
+    <string name="firmware_update_checklist_ble_nearby">il telefono o il computer restano vicini al dispositivo</string>
     <string name="firmware_update_checklist_power">il dispositivo è carico o collegato alla corrente</string>
     <string name="firmware_update_checklist_title">Prima dell'aggiornamento assicurati che:</string>
     <string name="firmware_update_checklist_usb">il cavo resti collegato</string>
     <string name="firmware_update_checklist_wifi">il telefono o il computer e il dispositivo restino sulla stessa rete</string>
+    <string name="firmware_update_checklist_wifi_network">il telefono o il computer e il dispositivo restino sulla stessa rete</string>
     <string name="firmware_update_choose_port_empty">Nessuna porta trovata. Collega il dispositivo con un cavo USB e aggiorna l'elenco.</string>
     <string name="firmware_update_choose_port_info">Quando nessun dispositivo è collegato all'app (ad esempio dopo un flash non riuscito o su un chip vuoto), puoi scegliere la porta del cavo USB e installare il tuo file, oppure scegliere il modello del dispositivo e una versione dall'elenco completo (stabile, alpha/beta, precedenti). Via Bluetooth l'elenco contiene i dispositivi associati a questo telefono o nel raggio d'azione, anche di altre reti, e i dispositivi nRF52 in attesa in modalità aggiornamento. Un dispositivo che funziona normalmente viene prima collegato all'app. Funziona indipendentemente da ciò che c'è ora nel dispositivo. Dopo la scrittura l'app non attende una connessione. L'elenco delle porte dipende dal sistema: porte COM su Windows, voci cu. su macOS, /dev/tty su Linux, dispositivi USB su Android.</string>
     <string name="firmware_update_choose_port_refresh">Aggiorna l'elenco delle porte</string>
@@ -3867,6 +3869,7 @@
     <string name="share_channels_subject">Canali MT_SW</string>
     <string name="share_contact_subject">Contatto MT_SW</string>
     <string name="share_location_description">Usa il GPS del telefono per inviare le posizioni al nodo invece del GPS hardware del nodo.</string>
+    <string name="intro_share_location_description">Usa il GPS del telefono per inviare le posizioni al nodo invece del GPS hardware del nodo.</string>
     <string name="share_qr_subtext">Scansiona questo codice con MT_SW_APP su un altro dispositivo per aggiungerlo lì.</string>
     <string name="shared_contact_no_public_key">Questo contatto non ha una chiave pubblica, quindi non può essere importato. Un contatto senza chiave cancella qualsiasi chiave che il dispositivo ha già per quel nodo. Chiedi al mittente di condividerlo di nuovo quando il suo nodo avrà scambiato le chiavi.</string>
     <string name="show_all_serial_ports">Mostra tutte le porte seriali…</string>

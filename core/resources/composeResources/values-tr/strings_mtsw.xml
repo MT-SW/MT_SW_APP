@@ -1293,6 +1293,7 @@
     <string name="device_configuration">Cihaz yapılandırması</string>
     <string name="device_db_cache_limit">Tutulacak cihaz veritabanı sayısı</string>
     <string name="device_db_cache_limit_summary">Bu uygulamanın aynı anda tuttuğu cihaz veritabanı sayısı (Bluetooth, Wi-Fi veya USB ile bağlansanız da her cihaz için ayrı bir veritabanı). En az 3’tür, çünkü aynı anda en fazla 3 cihaz bağlanabilir; kayıtlı cihazlarınızın veritabanları asla silinmez. Yeni bir cihaz eklendiğinde, en uzun süredir kullanılmayan diğer cihazın veritabanı silinir.</string>
+    <string name="radio_db_cache_limit_summary">Bu uygulamanın aynı anda tuttuğu cihaz veritabanı sayısı (Bluetooth, Wi-Fi veya USB ile bağlansanız da her cihaz için ayrı bir veritabanı). En az 3’tür, çünkü aynı anda en fazla 3 cihaz bağlanabilir; kayıtlı cihazlarınızın veritabanları asla silinmez. Yeni bir cihaz eklendiğinde, en uzun süredir kullanılmayan diğer cihazın veritabanı silinir.</string>
     <string name="device_gps">GPS ayarları</string>
     <string name="device_history_battery">pil %1$s</string>
     <string name="device_history_load">kanal yükü %1$s (önceki: %2$s)</string>
@@ -1415,6 +1416,7 @@
     <string name="dissolved_oxygen">Çözünmüş O₂</string>
     <string name="distance_filters_description">Düğüm listesini ve mesh haritasını telefonunuza olan mesafeye göre filtreleyin.</string>
     <string name="distance_measurements_description">Telefonunuz ile konumu olan diğer mesh düğümleri arasındaki mesafeyi gösterin.</string>
+    <string name="intro_distance_measurements_description">Telefonunuz ile konumu olan diğer mesh düğümleri arasındaki mesafeyi gösterin.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Otomatik çeviri</string>
     <string name="doc_community_translated">Topluluk çevirisi</string>
@@ -1785,10 +1787,12 @@
     <string name="firmware_update_checking">Güncellemeler kontrol ediliyor...</string>
     <string name="firmware_update_checklist_app_open">güncelleme bitene kadar uygulama açık kalmalı</string>
     <string name="firmware_update_checklist_ble">telefonunuz veya bilgisayarınız cihaza yakın durmalı</string>
+    <string name="firmware_update_checklist_ble_nearby">telefonunuz veya bilgisayarınız cihaza yakın durmalı</string>
     <string name="firmware_update_checklist_power">cihaz şarjlı olmalı veya prize takılı olmalı</string>
     <string name="firmware_update_checklist_title">Güncellemeden önce şunlardan emin olun:</string>
     <string name="firmware_update_checklist_usb">kablo takılı kalmalı</string>
     <string name="firmware_update_checklist_wifi">telefonunuz veya bilgisayarınız ile cihaz aynı ağda olmalı</string>
+    <string name="firmware_update_checklist_wifi_network">telefonunuz veya bilgisayarınız ile cihaz aynı ağda olmalı</string>
     <string name="firmware_update_choose_port_empty">Port bulunamadı. Cihazı USB kablosuyla takın ve listeyi yenileyin.</string>
     <string name="firmware_update_choose_port_info">Uygulamaya hiçbir cihaz bağlı değilken (örneğin başarısız bir flaşlamadan sonra veya boş bir çipte), USB kablo portunu seçip kendi dosyanızı yükleyebilir ya da cihaz modelini ve tam listeden bir sürümü (kararlı, alpha/beta, eski) seçebilirsiniz. Bluetooth üzerinden liste, bu cihazla eşleşmiş ya da menzildeki cihazları içerir; başka ağlardakiler ve güncelleme modundaki nRF52 cihazlar da dahildir. Normal çalışan bir cihaz önce uygulamaya bağlanır. Cihazda şu an ne olursa olsun çalışır. Yazma işleminden sonra uygulama bağlantı beklemez. Port listesi sisteme bağlıdır: Windows'ta COM portları, macOS'ta cu. girişleri, Linux'ta /dev/tty, Android'de USB cihazları.</string>
     <string name="firmware_update_choose_port_refresh">Port listesini yenile</string>
@@ -3380,7 +3384,11 @@
     <string name="permissions_nothing_needed">Dikkatinizi gerektiren bir şey yok</string>
     <string name="permissions_show">İzinleri göster</string>
     <string name="phone_location">Telefon konumu</string>
+    <string name="intro_location">Telefon konumu</string>
     <string name="phone_location_description">MT_SW_APP, bazı özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
+    <string name="intro_location_description">MT_SW_APP, bazı özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
+    <string name="app_too_old_for_firmware">Bu uygulama, bu cihazın yazılımıyla iletişim kurmak için çok eski. Uygulamayı güncelleyin ve yeniden bağlanın.</string>
+    <string name="intro_distance_filters_description">Düğüm listesini ve ağ haritasını size olan uzaklığa göre filtreleyin.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="photo_folder_auto">Uygulamada çekilen fotoğraflar MT_SW albümüne gider. Albüm, ilk fotoğrafta kendiliğinden oluşturulur.</string>
     <string name="photo_folder_change">Klasörü değiştir</string>
@@ -4881,6 +4889,7 @@
     <string name="share_contact_subject">MT_SW kişisi</string>
     <string name="share_location">Konumu paylaş</string>
     <string name="share_location_description">Donanımsal GPS yerine telefonunuzun GPS'ini kullanarak konumları düğümünüze gönderin.</string>
+    <string name="intro_share_location_description">Donanımsal GPS yerine telefonunuzun GPS'ini kullanarak konumları düğümünüze gönderin.</string>
     <string name="share_qr_subtext">Bu kodu, başka bir cihazdaki MT_SW_APP ile tarayarak oraya ekleyin.</string>
     <string name="share_your_location_in_real_time">Konumunuzu gerçek zamanlı paylaşın ve entegre GPS özellikleriyle grubunuzu koordine edin.</string>
     <string name="shared_contact_no_public_key">Bu kişinin genel anahtarı yok, bu yüzden içe aktarılamaz. Anahtarı olmayan bir kişi, cihazınızın bu düğüm için tuttuğu anahtarı siler. Düğümü anahtar alışverişi yaptıktan sonra göndericiden bunu yeniden paylaşmasını isteyin.</string>

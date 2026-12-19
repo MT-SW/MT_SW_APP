@@ -1716,10 +1716,12 @@
     <string name="firmware_update_checking">Frissítések keresése...</string>
     <string name="firmware_update_checklist_app_open">az alkalmazás nyitva marad, amíg a frissítés be nem fejeződik</string>
     <string name="firmware_update_checklist_ble">a telefon vagy a számítógép az eszköz közelében marad</string>
+    <string name="firmware_update_checklist_ble_nearby">a telefon vagy a számítógép az eszköz közelében marad</string>
     <string name="firmware_update_checklist_power">az eszköz fel van töltve, vagy tápra van kötve</string>
     <string name="firmware_update_checklist_title">Frissítés előtt győződj meg róla, hogy:</string>
     <string name="firmware_update_checklist_usb">a kábel végig csatlakoztatva marad</string>
     <string name="firmware_update_checklist_wifi">a telefon vagy a számítógép és az eszköz ugyanazon a hálózaton maradnak</string>
+    <string name="firmware_update_checklist_wifi_network">a telefon vagy a számítógép és az eszköz ugyanazon a hálózaton maradnak</string>
     <string name="firmware_update_choose_port_empty">Nem található port. Csatlakoztasd az eszközt USB-kábellel, és frissítsd a listát.</string>
     <string name="firmware_update_choose_port_info">Ha nincs eszköz csatlakoztatva az alkalmazáshoz (például sikertelen feltöltés után vagy üres chipen), kiválaszthatod a USB-kábel portját, és telepíthetsz saját fájlt, vagy kiválaszthatod az eszköz modelljét és egy verziót a teljes listából (stabil, alpha/béta, régebbi). Bluetooth-on a lista az ezzel az eszközzel párosított vagy hatótávolságon belüli eszközöket tartalmazza, más hálózatról is, valamint a frissítési módban várakozó nRF52-eszközöket. A szokásosan működő eszköz először csatlakozik az alkalmazáshoz. Ez működik, bármi is van most az eszközön. Az írás után az alkalmazás nem vár kapcsolatra. A portlista a rendszertől függ: Windows alatt COM-portok, macOS alatt cu. bejegyzések, Linuxon /dev/tty, Androidon USB-eszközök.</string>
     <string name="firmware_update_choose_port_refresh">Portlista frissítése</string>
@@ -4595,6 +4597,7 @@
     <string name="share_connected_node">Csatlakoztatott csomópont megosztása</string>
     <string name="share_contact_subject">MT_SW kontakt</string>
     <string name="share_location_description">Használd a telefon GPS-ét, hogy a helyzetet a csomópontodnak küldd, a csomóponton lévő hardveres GPS helyett.</string>
+    <string name="intro_share_location_description">Használd a telefon GPS-ét, hogy a helyzetet a csomópontodnak küldd, a csomóponton lévő hardveres GPS helyett.</string>
     <string name="share_qr_subtext">Ezt a kódot egy másik eszközön futó MT_SW_APP-pal beolvasva ott is hozzáadható.</string>
     <string name="shared_contact_no_public_key">Ennek a kontaktnak nincs nyilvános kulcsa, ezért nem importálható. A kulcs nélküli kontakt törli az eszköz által erre a csomópontra már tárolt kulcsot. Kérd meg a feladót, hogy küldje el újra, miután a csomópontok kicserélték a kulcsaikat.</string>
     <string name="show_all_serial_ports">Minden soros port megjelenítése…</string>

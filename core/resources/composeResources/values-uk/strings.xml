@@ -260,6 +260,7 @@
     <string name="device_configuration">Налаштування пристрою</string>
     <string name="device_db_cache_limit">Скільки баз даних пристроїв зберігати</string>
     <string name="device_db_cache_limit_summary">Скільки баз даних пристроїв застосунок зберігає одночасно (окрема для кожного пристрою, незалежно від того, підключаєтеся ви по Bluetooth, Wi-Fi чи USB). Мінімум 3, адже можна одночасно підключити до 3 пристроїв; бази збережених пристроїв ніколи не видаляються. Коли додається ще один, видаляється база найдавніше використаного іншого пристрою.</string>
+    <string name="radio_db_cache_limit_summary">Скільки баз даних пристроїв застосунок зберігає одночасно (окрема для кожного пристрою, незалежно від того, підключаєтеся ви по Bluetooth, Wi-Fi чи USB). Мінімум 3, адже можна одночасно підключити до 3 пристроїв; бази збережених пристроїв ніколи не видаляються. Коли додається ще один, видаляється база найдавніше використаного іншого пристрою.</string>
     <string name="device_gps">GPS пристрій</string>
     <string name="device_links_open_in_browser">Відкрити в браузері</string>
     <string name="device_metrics_label_value">%1$s: %2$s</string>
@@ -871,7 +872,11 @@
     <string name="permission_missing_31">MT_SW_APP потребує дозволу «Пристрої поблизу», щоб знаходити пристрої та під’єднуватися до них через Bluetooth. Можна вимкнути, коли не використовується.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Геопозиція телефона</string>
+    <string name="intro_location">Геопозиція телефона</string>
     <string name="phone_location_description">MT_SW_APP використовує геолокацію вашого телефону, щоб забезпечити низку функцій. Дозволи на геолокацію можна змінити будь-коли в налаштуваннях.</string>
+    <string name="intro_location_description">MT_SW_APP використовує геолокацію вашого телефону, щоб забезпечити низку функцій. Дозволи на геолокацію можна змінити будь-коли в налаштуваннях.</string>
+    <string name="app_too_old_for_firmware">Цей застосунок занадто застарів для роботи з прошивкою цього пристрою. Оновіть застосунок і підключіться знову.</string>
+    <string name="intro_distance_filters_description">Фільтруйте список вузлів і мапу мережі за відстанню від вас.</string>
     <string name="pin_selected">Контакт</string>
     <string name="play">Відтворити</string>
     <plurals name="plurals_hours">

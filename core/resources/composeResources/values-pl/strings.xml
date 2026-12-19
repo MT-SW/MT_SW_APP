@@ -589,6 +589,7 @@
     <string name="device_configuration">Konfiguracja urządzenia</string>
     <string name="device_db_cache_limit">Ile baz danych urządzeń przechowywać</string>
     <string name="device_db_cache_limit_summary">Baza danych ilu urządzeń jest przechowywana w tej aplikacji naraz (osobna dla każdego urządzenia, bez względu na to, czy łączysz się przez Bluetooth, Wi-Fi czy USB). Minimum to 3, bo naraz można połączyć do 3 urządzeń. Bazy zapisanych urządzeń nigdy nie są usuwane. Gdy przybędzie kolejna, usuwana jest baza innego urządzenia używanego najdawniej.</string>
+    <string name="radio_db_cache_limit_summary">Baza danych ilu urządzeń jest przechowywana w tej aplikacji naraz (osobna dla każdego urządzenia, bez względu na to, czy łączysz się przez Bluetooth, Wi-Fi czy USB). Minimum to 3, bo naraz można połączyć do 3 urządzeń. Bazy zapisanych urządzeń nigdy nie są usuwane. Gdy przybędzie kolejna, usuwana jest baza innego urządzenia używanego najdawniej.</string>
     <string name="device_gps">Ustawienia GPS</string>
     <string name="device_links">Linki urządzenia</string>
     <string name="device_links_affiliate_disclosure">Linki do produktów mogą być linkami afiliacyjnymi — zakupy mogą przynosić Meshtastic prowizję.</string>
@@ -713,6 +714,7 @@
     <string name="distance_filters_description">Filtruj listę węzłów i mapę sieci mesh na podstawie odległości od Twojego urządzenia.</string>
     <string name="distance_measurements">Pomiary odległości</string>
     <string name="distance_measurements_description">Wyświetlaj odległość między Twoim urządzeniem a innymi węzłami mesh z ustaloną pozycją.</string>
+    <string name="intro_distance_measurements_description">Wyświetlaj odległość między Twoim urządzeniem a innymi węzłami mesh z ustaloną pozycją.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Tłumaczenie automatyczne</string>
     <!-- DOC -->
@@ -1438,6 +1440,7 @@
     <string name="mesh_beacon_region_required">Ustaw region radia przed skonfigurowaniem beacona.</string>
     <string name="mesh_map_location">Lokalizacja na mapie sieci</string>
     <string name="mesh_map_location_description">Włącza niebieską kropkę lokalizacji Twojego telefonu na mapie sieci.</string>
+    <string name="intro_map_location_description">Włącza niebieską kropkę lokalizacji Twojego telefonu na mapie sieci.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Powiadomienia alertowe</string>
@@ -1905,7 +1908,11 @@
     <string name="permissions_show">Pokaż uprawnienia</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Lokalizacja telefonu</string>
+    <string name="intro_location">Lokalizacja telefonu</string>
     <string name="phone_location_description">MT_SW_APP używa lokalizacji Twojego telefonu, aby udostępnić szereg funkcji. Możesz zaktualizować uprawnienia lokalizacji w każdej chwili w ustawieniach.</string>
+    <string name="intro_location_description">MT_SW_APP używa lokalizacji Twojego telefonu, aby udostępnić szereg funkcji. Możesz zaktualizować uprawnienia lokalizacji w każdej chwili w ustawieniach.</string>
+    <string name="app_too_old_for_firmware">Ta aplikacja jest za stara, aby współpracować z oprogramowaniem tego urządzenia. Zaktualizuj aplikację i połącz się ponownie.</string>
+    <string name="intro_distance_filters_description">Filtruj listę węzłów i mapę sieci według odległości od Ciebie.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="pin_selected">Pin</string>
     <string name="play">Odtwórz</string>
@@ -2251,6 +2258,7 @@
     <string name="share_contact_subject">Kontakt MT_SW</string>
     <string name="share_location">Udostępnij lokalizację</string>
     <string name="share_location_description">Użyj GPS telefonu do wysyłania lokalizacji do węzła zamiast GPS sprzętowego w węźle.</string>
+    <string name="intro_share_location_description">Użyj GPS telefonu do wysyłania lokalizacji do węzła zamiast GPS sprzętowego w węźle.</string>
     <string name="share_qr_subtext">Zeskanuj ten kod inną aplikacją MT_SW_APP, aby dodać go do niej.</string>
     <string name="share_to">Udostępnij…</string>
     <string name="share_your_location_in_real_time">Udostępniaj swoją lokalizację w czasie rzeczywistym i koordynuj działania swojej grupy dzięki zintegrowanym funkcjom GPS.</string>
@@ -5157,10 +5165,12 @@
     <string name="font_part_emphasized">Wyróżnione</string>
     <string name="firmware_update_checklist_app_open">aplikacja będzie otwarta do końca aktualizacji</string>
     <string name="firmware_update_checklist_ble">telefon lub komputer będzie blisko urządzenia</string>
+    <string name="firmware_update_checklist_ble_nearby">telefon lub komputer będzie blisko urządzenia</string>
     <string name="firmware_update_checklist_power">urządzenie jest naładowane albo podłączone do zasilania</string>
     <string name="firmware_update_checklist_title">Przed aktualizacją upewnij się, że:</string>
     <string name="firmware_update_checklist_usb">kabel będzie cały czas podłączony</string>
     <string name="firmware_update_checklist_wifi">telefon lub komputer i urządzenie będą w tej samej sieci</string>
+    <string name="firmware_update_checklist_wifi_network">telefon lub komputer i urządzenie będą w tej samej sieci</string>
     <string name="firmware_update_details">Szczegóły</string>
     <string name="firmware_update_interrupted">Aktualizacja zatrzymała się przed końcem. W szczegółach zobaczysz, co zgłosiło urządzenie lub aplikacja.</string>
     <string name="firmware_update_restarts_note">Urządzenie uruchomi się ponownie kilka razy i połączy się samo po zakończeniu.</string>

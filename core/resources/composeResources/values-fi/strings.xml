@@ -383,6 +383,7 @@
     <string name="device_configuration">Laitteen asetukset</string>
     <string name="device_db_cache_limit">Kuinka monen laitteen tietokantoja säilytetään</string>
     <string name="device_db_cache_limit_summary">Kuinka monen laitteen tietokantaa tämä sovellus säilyttää kerrallaan (erillinen jokaiselle laitteelle, riippumatta siitä, yhdistätkö Bluetoothin, Wi-Fi:n vai USB:n kautta). Vähimmäismäärä on 3, koska kerrallaan voi olla yhdistettynä enintään 3 laitetta. Tallennettujen laitteiden tietokantoja ei koskaan poisteta. Kun uusi lisätään, poistetaan sen muun laitteen tietokanta, jota on käytetty pisimmän aikaa sitten.</string>
+    <string name="radio_db_cache_limit_summary">Kuinka monen laitteen tietokantaa tämä sovellus säilyttää kerrallaan (erillinen jokaiselle laitteelle, riippumatta siitä, yhdistätkö Bluetoothin, Wi-Fi:n vai USB:n kautta). Vähimmäismäärä on 3, koska kerrallaan voi olla yhdistettynä enintään 3 laitetta. Tallennettujen laitteiden tietokantoja ei koskaan poisteta. Kun uusi lisätään, poistetaan sen muun laitteen tietokanta, jota on käytetty pisimmän aikaa sitten.</string>
     <string name="device_gps">Laitteen GPS</string>
     <string name="device_links">Laitteen linkit</string>
     <string name="device_links_i_want_one">Haluan yhden</string>
@@ -483,6 +484,7 @@
     <string name="distance_filters_description">Suodata laitelista ja mesh kartta puhelimesi läheisyyden perusteella.</string>
     <string name="distance_measurements">Etäisyyden mittaukset</string>
     <string name="distance_measurements_description">Näytä etäisyys puhelimesi ja muiden mesh-solmujen välillä, joilla on sijainti.</string>
+    <string name="intro_distance_measurements_description">Näytä etäisyys puhelimesi ja muiden mesh-solmujen välillä, joilla on sijainti.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Tyhjennä haku</string>
     <string name="doc_keywords_app_functions">järjestelmätekoäly, gemini, avustaja, toiminnot, automaatio, ääni</string>
@@ -1011,6 +1013,7 @@
     <string name="mesh_beacon_targets">Lähetyksen kohteet</string>
     <string name="mesh_map_location">mesh kartan sijainti</string>
     <string name="mesh_map_location_description">Ottaa käyttöön puhelimen sijainnin sinisenä pisteenä mesh kartalla.</string>
+    <string name="intro_map_location_description">Ottaa käyttöön puhelimen sijainnin sinisenä pisteenä mesh kartalla.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Hälytysilmoitukset</string>
@@ -1306,7 +1309,11 @@
     <string name="permissions_nothing_needed">Mikään ei vaadi huomiotasi</string>
     <string name="permissions_show">Näytä käyttöoikeudet</string>
     <string name="phone_location">Puhelimen sijainti</string>
+    <string name="intro_location">Puhelimen sijainti</string>
     <string name="phone_location_description">MT_SW_APP käyttää puhelimesi sijaintia useiden toimintojen mahdollistamiseen. Voit muuttaa sijaintiluvat milloin tahansa asetuksista.</string>
+    <string name="intro_location_description">MT_SW_APP käyttää puhelimesi sijaintia useiden toimintojen mahdollistamiseen. Voit muuttaa sijaintiluvat milloin tahansa asetuksista.</string>
+    <string name="app_too_old_for_firmware">Tämä sovellus on liian vanha toimimaan tämän radion laiteohjelmiston kanssa. Päivitä sovellus ja yhdistä uudelleen.</string>
+    <string name="intro_distance_filters_description">Suodata solmuluettelo ja verkkokartta etäisyyden mukaan sinusta.</string>
     <string name="pin_selected">PIN</string>
     <string name="play">Aloita</string>
     <plurals name="plurals_hours">
@@ -1544,6 +1551,7 @@
     <string name="share_contact">Jaa yhteystieto</string>
     <string name="share_location">Jaa sijainti</string>
     <string name="share_location_description">Lähetä sijainnit radiollesi puhelimesi GPS:n avulla radion oman GPS-vastaanottimen sijaan.</string>
+    <string name="intro_share_location_description">Lähetä sijainnit radiollesi puhelimesi GPS:n avulla radion oman GPS-vastaanottimen sijaan.</string>
     <string name="share_to">Jaa…</string>
     <string name="share_your_location_in_real_time">Jaa sijaintisi reaaliaikaisesti ja varmista ryhmäsi yhteistoiminta GPS-toimintojen avulla.</string>
     <string name="short_name">Lyhytnimi</string>

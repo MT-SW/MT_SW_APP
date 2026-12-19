@@ -332,6 +332,7 @@
     <string name="device_configuration">デバイス設定</string>
     <string name="device_db_cache_limit">保存するデバイスデータベースの数</string>
     <string name="device_db_cache_limit_summary">このアプリが同時に保持するデバイスのデータベースの数です（デバイスごとに別々で、Bluetooth、Wi-Fi、USB のどれで接続しても同じです）。最小は 3 です。同時に最大 3 台のデバイスを接続できるためです。保存済みのデバイスのデータベースは決して削除されません。別のデバイスが追加されると、最も長く使われていない他のデバイスのデータベースが削除されます。</string>
+    <string name="radio_db_cache_limit_summary">このアプリが同時に保持するデバイスのデータベースの数です（デバイスごとに別々で、Bluetooth、Wi-Fi、USB のどれで接続しても同じです）。最小は 3 です。同時に最大 3 台のデバイスを接続できるためです。保存済みのデバイスのデータベースは決して削除されません。別のデバイスが追加されると、最も長く使われていない他のデバイスのデータベースが削除されます。</string>
     <string name="device_gps">デバイスの GPS</string>
     <string name="device_links">デバイスのリンク</string>
     <string name="device_links_i_want_one">購入はこちら</string>
@@ -432,6 +433,7 @@
     <string name="distance_filters_description">スマートフォンからの距離に基づいて、ノードリストとメッシュマップをフィルタリングします。</string>
     <string name="distance_measurements">距離の計測</string>
     <string name="distance_measurements_description">位置情報のあるほかの互換ノードと、あなたのデバイスとの距離を表示します。</string>
+    <string name="intro_distance_measurements_description">位置情報のあるほかの互換ノードと、あなたのデバイスとの距離を表示します。</string>
     <!-- DOC -->
     <string name="doc_clear_search">検索をクリア</string>
     <string name="doc_keywords_app_functions">システムAI,Gemini,アシスタント,機能,自動化,音声,system ai,gemini,assistant,functions,automation,voice</string>
@@ -865,6 +867,7 @@
     <string name="mesh_beacon_targets">発信ターゲット</string>
     <string name="mesh_map_location">メッシュマップの位置情報</string>
     <string name="mesh_map_location_description">メッシュマップ上にスマートフォンの青い位置ドットを表示します。</string>
+    <string name="intro_map_location_description">メッシュマップ上にスマートフォンの青い位置ドットを表示します。</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">アラート通知</string>
@@ -1097,7 +1100,11 @@
     <!-- PERMISSIONS -->
     <string name="permissions">権限</string>
     <string name="phone_location">スマートフォンの位置情報</string>
+    <string name="intro_location">スマートフォンの位置情報</string>
     <string name="phone_location_description">MT_SW_APPは、多くの機能を使えるようにするためにスマートフォンの位置情報を使います。位置情報の権限は、設定からいつでも変更できます。</string>
+    <string name="intro_location_description">MT_SW_APPは、多くの機能を使えるようにするためにスマートフォンの位置情報を使います。位置情報の権限は、設定からいつでも変更できます。</string>
+    <string name="app_too_old_for_firmware">このアプリは古すぎて、この無線機のファームウェアと通信できません。アプリを更新してから、もう一度接続してください。</string>
+    <string name="intro_distance_filters_description">ノードの一覧とメッシュマップを、あなたからの距離で絞り込みます。</string>
     <string name="play">再生</string>
     <!-- PM -->
     <string name="pm1_0">PM1.0</string>
@@ -1325,6 +1332,7 @@
     <string name="share_contact">連絡先を共有</string>
     <string name="share_location">位置情報を共有</string>
     <string name="share_location_description">ノードのハードウェア GPS を使う代わりに、スマートフォンの GPS を使って位置をノードに送信します。</string>
+    <string name="intro_share_location_description">ノードのハードウェア GPS を使う代わりに、スマートフォンの GPS を使って位置をノードに送信します。</string>
     <string name="share_to">共有…</string>
     <string name="share_your_location_in_real_time">統合された GPS 機能で位置情報をリアルタイムに共有し、グループの連携を保ちます。</string>
     <string name="short_name">短縮名</string>

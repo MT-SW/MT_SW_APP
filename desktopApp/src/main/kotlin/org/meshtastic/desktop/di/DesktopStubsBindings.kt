@@ -22,22 +22,10 @@ import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.domain.usecase.settings.CleanNodeDatabaseUseCase
-import org.meshtastic.core.repository.AppWidgetUpdater
 import org.meshtastic.core.repository.LocationRepository
-import org.meshtastic.core.repository.MagneticFieldProvider
 import org.meshtastic.core.repository.MeshLocationManager
-import org.meshtastic.core.repository.NoopAppWidgetUpdater
-import org.meshtastic.core.repository.NoopMagneticFieldProvider
-import org.meshtastic.core.repository.NoopPlatformAnalytics
-import org.meshtastic.core.repository.NoopReverseGeocoder
 import org.meshtastic.core.repository.PhoneLocationProvider
-import org.meshtastic.core.repository.PlatformAnalytics
-import org.meshtastic.core.repository.ReverseGeocoder
 import org.meshtastic.core.repository.UiPrefs
-import org.meshtastic.core.service.DeviceAddressChangeHook
-import org.meshtastic.core.service.LocalNetworkAccess
-import org.meshtastic.core.service.NoopDeviceAddressChangeHook
-import org.meshtastic.core.service.NoopLocalNetworkAccess
 import org.meshtastic.desktop.stub.NoopCameraPoseProvider
 import org.meshtastic.desktop.stub.NoopCompassHeadingProvider
 import org.meshtastic.desktop.stub.NoopLocationRepository
@@ -50,21 +38,12 @@ import org.meshtastic.feature.map.hud.PhonePressureProvider
 import org.meshtastic.feature.node.compass.CompassHeadingProvider
 
 /**
- * Stubs for interfaces whose only real implementation needs Android APIs — WorkManager, widgets, location, sensors and
- * analytics.
+ * Stubs for interfaces whose only real implementation needs Android APIs: location and sensors. The analytics, widget,
+ * geocoder and network-access stubs are shared with web from `core:service`'s `jvmWasm` source set.
  */
-@Suppress("TooManyFunctions")
 @ContributesTo(AppScope::class)
 @BindingContainer
 object DesktopStubsBindings {
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun providePlatformAnalytics(): PlatformAnalytics = NoopPlatformAnalytics()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun provideAppWidgetUpdater(): AppWidgetUpdater = NoopAppWidgetUpdater()
 
     @Provides
     @SingleIn(AppScope::class)
@@ -76,7 +55,7 @@ object DesktopStubsBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun meshLocationManager(): MeshLocationManager = NoopMeshLocationManager()
+    fun provideMeshLocationManager(): MeshLocationManager = NoopMeshLocationManager()
 
     @Provides
     @SingleIn(AppScope::class)
@@ -92,25 +71,9 @@ object DesktopStubsBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun provideMagneticFieldProvider(): MagneticFieldProvider = NoopMagneticFieldProvider()
-
-    @Provides
-    @SingleIn(AppScope::class)
     fun provideCameraPoseProvider(): CameraPoseProvider = NoopCameraPoseProvider()
 
     @Provides
     @SingleIn(AppScope::class)
     fun providePhonePressureProvider(): PhonePressureProvider = NoopPhonePressureProvider()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun provideDeviceAddressChangeHook(): DeviceAddressChangeHook = NoopDeviceAddressChangeHook()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun provideLocalNetworkAccess(): LocalNetworkAccess = NoopLocalNetworkAccess()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun provideReverseGeocoder(): ReverseGeocoder = NoopReverseGeocoder()
 }

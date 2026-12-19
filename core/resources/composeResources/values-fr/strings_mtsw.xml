@@ -1437,10 +1437,12 @@
     <string name="firmware_update_bootloader_version_unread">Firmware réinstallé, mais le bootloader n'a pas indiqué sa version : la mise à jour n'est donc pas confirmée.</string>
     <string name="firmware_update_checklist_app_open">l'application reste ouverte jusqu'à la fin de la mise à jour</string>
     <string name="firmware_update_checklist_ble">votre téléphone ou votre ordinateur reste à proximité de l'appareil</string>
+    <string name="firmware_update_checklist_ble_nearby">votre téléphone ou votre ordinateur reste à proximité de l'appareil</string>
     <string name="firmware_update_checklist_power">l'appareil est chargé ou branché</string>
     <string name="firmware_update_checklist_title">Avant la mise à jour, assurez-vous que :</string>
     <string name="firmware_update_checklist_usb">le câble reste branché</string>
     <string name="firmware_update_checklist_wifi">votre téléphone ou votre ordinateur et l'appareil restent sur le même réseau</string>
+    <string name="firmware_update_checklist_wifi_network">votre téléphone ou votre ordinateur et l'appareil restent sur le même réseau</string>
     <string name="firmware_update_choose_port_empty">Aucun port trouvé. Branchez l'appareil avec un câble USB et actualisez la liste.</string>
     <string name="firmware_update_choose_port_info">Lorsqu'aucun appareil n'est connecté à l'application (par exemple après un flashage raté ou sur une puce vierge), vous pouvez choisir le port du câble USB et installer votre propre fichier, ou choisir le modèle d'appareil et une version dans la liste complète (stable, alpha/bêta, plus ancienne). Via Bluetooth, la liste contient les appareils appairés à cet appareil ou à portée, y compris ceux d'autres réseaux, ainsi que les appareils nRF52 en attente en mode mise à jour. Un appareil qui fonctionne normalement est d'abord connecté à l'application. Cela fonctionne quel que soit le contenu actuel de l'appareil. Après l'écriture, l'application n'attend pas de connexion. La liste des ports dépend du système : ports COM sous Windows, entrées cu. sous macOS, /dev/tty sous Linux, périphériques USB sous Android.</string>
     <string name="firmware_update_choose_port_refresh">Actualiser la liste des ports</string>
@@ -4045,6 +4047,7 @@
     <string name="share_connected_node">Partager le nœud connecté</string>
     <string name="share_contact_subject">Contact Meshtastic</string>
     <string name="share_location_description">Utiliser le GPS de votre téléphone pour envoyer les positions à votre nœud au lieu du GPS matériel de ce nœud.</string>
+    <string name="intro_share_location_description">Utiliser le GPS de votre téléphone pour envoyer les positions à votre nœud au lieu du GPS matériel de ce nœud.</string>
     <string name="share_qr_subtext">Scannez ce code avec MT_SW_APP sur un autre appareil pour l'y ajouter.</string>
     <string name="shared_contact_no_public_key">Ce contact n'a pas de clé publique, il ne peut donc pas être importé. Un contact sans clé efface toute clé que votre appareil possède déjà pour ce nœud. Demandez à l'expéditeur de le partager à nouveau une fois que son nœud aura échangé ses clés.</string>
     <string name="show_all_serial_ports">Afficher tous les ports série…</string>

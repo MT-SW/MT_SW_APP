@@ -204,6 +204,7 @@
     <string name="distance_filters_description">Filtra la lista de nodos y el mapa de mallas basándose en la proximidad a tu teléfono.</string>
     <string name="distance_measurements">Mediciones de Distancia</string>
     <string name="distance_measurements_description">Muestra la distancia entre su teléfono y otros nodos compatibles con mt que tengan posición.</string>
+    <string name="intro_distance_measurements_description">Muestra la distancia entre su teléfono y otros nodos compatibles con mt que tengan posición.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Borrar búsqueda</string>
     <string name="doc_title_connections">Conexiones</string>
@@ -400,6 +401,7 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="mesh_beacon_target_default">Por defecto</string>
     <string name="mesh_beacon_target_frequency_slot">Canal de Frecuencia</string>
     <string name="mesh_map_location_description">Habilita el punto de posición azul para tu teléfono en el mapa de la malla.</string>
+    <string name="intro_map_location_description">Habilita el punto de posición azul para tu teléfono en el mapa de la malla.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notificaciones de alerta</string>
@@ -518,7 +520,11 @@ Estos datos de ubicación pueden ser utilizados para fines como aparecer en un m
     <string name="permission_missing_31">MT_SW_APP necesita tener activado el permiso «Dispositivos cercanos» para encontrar y conectarse a dispositivos por Bluetooth. Puede desactivarlo cuando no lo use.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Ubicación del teléfono</string>
+    <string name="intro_location">Ubicación del teléfono</string>
     <string name="phone_location_description">MT_SW_APP usa la ubicación de su teléfono para activar varias funciones. Puede actualizar los permisos de ubicación en cualquier momento desde los ajustes.</string>
+    <string name="intro_location_description">MT_SW_APP usa la ubicación de su teléfono para activar varias funciones. Puede actualizar los permisos de ubicación en cualquier momento desde los ajustes.</string>
+    <string name="app_too_old_for_firmware">Esta aplicación es demasiado antigua para comunicarse con el firmware de este dispositivo. Actualice la aplicación y vuelva a conectarse.</string>
+    <string name="intro_distance_filters_description">Filtre la lista de nodos y el mapa de la red por distancia desde usted.</string>
     <string name="pin_selected">Pin</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d hora</item>

@@ -381,6 +381,7 @@
     <string name="device_configuration">Nastavení zařízení</string>
     <string name="device_db_cache_limit">Kolik databází zařízení uchovávat</string>
     <string name="device_db_cache_limit_summary">Kolik databází zařízení tato aplikace uchovává současně (samostatnou pro každé zařízení, ať se připojujete přes Bluetooth, Wi-Fi nebo USB). Minimum je 3, protože najednou mohou být připojena až 3 zařízení; databáze vašich uložených zařízení se nikdy nemažou. Když se přidá další, smaže se databáze nejdéle nepoužívaného jiného zařízení.</string>
+    <string name="radio_db_cache_limit_summary">Kolik databází zařízení tato aplikace uchovává současně (samostatnou pro každé zařízení, ať se připojujete přes Bluetooth, Wi-Fi nebo USB). Minimum je 3, protože najednou mohou být připojena až 3 zařízení; databáze vašich uložených zařízení se nikdy nemažou. Když se přidá další, smaže se databáze nejdéle nepoužívaného jiného zařízení.</string>
     <string name="device_gps">GPS zařízení</string>
     <string name="device_links">Odkazy na zařízení</string>
     <string name="device_links_affiliate_disclosure">Odkazy na produkty mohou být partnerské odkazy – z nákupů může Meshtastic získat provizi.</string>
@@ -494,6 +495,7 @@
     <string name="distance_filters_description">Filtrovat seznam uzlů a mesh mapu podle vzdálenosti od vašeho telefonu.</string>
     <string name="distance_measurements">Měření vzdálenosti</string>
     <string name="distance_measurements_description">Zobrazovat vzdálenost mezi vaším zařízením a dalšími uzly mesh s pozicí.</string>
+    <string name="intro_distance_measurements_description">Zobrazovat vzdálenost mezi vaším zařízením a dalšími uzly mesh s pozicí.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Vymazat hledání</string>
     <string name="doc_loading">Načítání dokumentace…</string>
@@ -1037,6 +1039,7 @@
     <string name="mesh_hud_waiting_sensor">Čekání na snímač orientace</string>
     <string name="mesh_map_location">Poloha v mesh mapě</string>
     <string name="mesh_map_location_description">Zobrazí modrou tečku polohy vašeho telefonu v mesh mapě.</string>
+    <string name="intro_map_location_description">Zobrazí modrou tečku polohy vašeho telefonu v mesh mapě.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Upozornění na varování</string>
@@ -1337,7 +1340,11 @@
     <string name="permissions_nothing_needed">Nic nevyžaduje vaši pozornost</string>
     <string name="permissions_show">Zobrazit oprávnění</string>
     <string name="phone_location">Poloha telefonu</string>
+    <string name="intro_location">Poloha telefonu</string>
     <string name="phone_location_description">MT_SW_APP používá polohu vašeho telefonu k zpřístupnění řady funkcí. Oprávnění k poloze můžete kdykoli změnit v nastavení.</string>
+    <string name="intro_location_description">MT_SW_APP používá polohu vašeho telefonu k zpřístupnění řady funkcí. Oprávnění k poloze můžete kdykoli změnit v nastavení.</string>
+    <string name="app_too_old_for_firmware">Tato aplikace je příliš stará na komunikaci s firmwarem tohoto zařízení. Aktualizujte aplikaci a připojte se znovu.</string>
+    <string name="intro_distance_filters_description">Filtrujte seznam uzlů a mapu sítě podle vzdálenosti od vás.</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d hodina</item>
         <item quantity="few">%1$d hodin</item>
@@ -1584,6 +1591,7 @@
     <string name="share_contact">Sdílet kontakt</string>
     <string name="share_location">Sdílet polohu</string>
     <string name="share_location_description">Použijte GPS telefonu k odesílání polohy do svého uzlu namísto použití hardwarového GPS přímo na uzlu.</string>
+    <string name="intro_share_location_description">Použijte GPS telefonu k odesílání polohy do svého uzlu namísto použití hardwarového GPS přímo na uzlu.</string>
     <string name="share_qr_subtext">Naskenujte tento kód v MT_SW_APP na jiném zařízení, aby se tam přidal.</string>
     <string name="share_to">Sdílet do…</string>
     <string name="share_your_location_in_real_time">Sdílejte svou polohu v reálném čase a udržujte svou skupinu koordinovanou díky integrovaným funkcím GPS.</string>

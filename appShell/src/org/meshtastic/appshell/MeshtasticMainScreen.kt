@@ -69,6 +69,7 @@ fun MeshtasticMainScreen(
     val settingsRadioConfigViewModelProvider = rememberSettingsRadioConfigViewModelProvider(backStack)
 
     LockdownPrompt(uiViewModel)
+    AppVersionCheck(uiViewModel)
     LogScreenChanges(multiBackstack)
 
     MeshtasticAppShell(multiBackstack = multiBackstack, uiViewModel = uiViewModel, hostModifier = hostModifier) {

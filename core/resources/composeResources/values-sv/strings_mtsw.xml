@@ -1162,6 +1162,7 @@
     <string name="device_compare_uptime">Igång i: %1$s</string>
     <string name="device_compare_utilization">Kanalanvändning: %1$s, sändningstid: %2$s</string>
     <string name="device_db_cache_limit_summary">Hur många enheters databaser appen sparar samtidigt (en separat för varje enhet, oavsett om du ansluter via Bluetooth, Wi-Fi eller USB). Minimum är 3, eftersom upp till 3 enheter kan vara anslutna samtidigt. Databaserna för sparade enheter raderas aldrig. När en ny tillkommer raderas databasen för den enhet som använts för längst tid sedan.</string>
+    <string name="radio_db_cache_limit_summary">Hur många enheters databaser appen sparar samtidigt (en separat för varje enhet, oavsett om du ansluter via Bluetooth, Wi-Fi eller USB). Minimum är 3, eftersom upp till 3 enheter kan vara anslutna samtidigt. Databaserna för sparade enheter raderas aldrig. När en ny tillkommer raderas databasen för den enhet som använts för längst tid sedan.</string>
     <string name="device_history_battery">batteri %1$s</string>
     <string name="device_history_load">kanalbelastning %1$s (var %2$s)</string>
     <string name="device_history_title">Under de senaste %1$d tim:</string>
@@ -1564,10 +1565,12 @@
     <string name="firmware_update_bootloader_version_unread">Firmwaren installerades om, men bootloadern rapporterade inte sin version, så uppgraderingen är inte bekräftad.</string>
     <string name="firmware_update_checklist_app_open">appen förblir öppen tills uppdateringen är klar</string>
     <string name="firmware_update_checklist_ble">telefonen eller datorn håller sig nära enheten</string>
+    <string name="firmware_update_checklist_ble_nearby">telefonen eller datorn håller sig nära enheten</string>
     <string name="firmware_update_checklist_power">enheten är laddad eller ansluten till ström</string>
     <string name="firmware_update_checklist_title">Innan du uppdaterar, kontrollera att:</string>
     <string name="firmware_update_checklist_usb">kabeln sitter kvar i</string>
     <string name="firmware_update_checklist_wifi">telefonen eller datorn och enheten är kvar på samma nätverk</string>
+    <string name="firmware_update_checklist_wifi_network">telefonen eller datorn och enheten är kvar på samma nätverk</string>
     <string name="firmware_update_choose_port_empty">Ingen port hittades. Anslut enheten med en USB-kabel och uppdatera listan.</string>
     <string name="firmware_update_choose_port_info">När ingen enhet är ansluten till appen (till exempel efter en misslyckad flashning, eller på ett tomt chip) kan du välja USB-kabelporten och installera din egen fil, eller välja enhetsmodell och en version från hela listan (stabil, alfa/beta, äldre). Över Bluetooth innehåller listan enheterna som är parade med den här enheten eller inom räckhåll, även från andra nätverk, och nRF52-enheter som väntar i uppdateringsläge. En enhet som fungerar som vanligt ansluts först till appen. Det fungerar oavsett vad som finns på enheten nu. Efter skrivningen väntar appen inte på någon anslutning. Portlistan beror på systemet: COM-portar på Windows, cu.-poster på macOS, /dev/tty på Linux, USB-enheter på Android.</string>
     <string name="firmware_update_choose_port_refresh">Uppdatera portlistan</string>
@@ -4218,6 +4221,7 @@
     <string name="share_channels_subject">MT_SW-kanaler</string>
     <string name="share_contact_subject">MT_SW-kontakt</string>
     <string name="share_location_description">Använd telefonens GPS för att skicka positioner till din nod i stället för GPS-hårdvaran i noden.</string>
+    <string name="intro_share_location_description">Använd telefonens GPS för att skicka positioner till din nod i stället för GPS-hårdvaran i noden.</string>
     <string name="share_qr_subtext">Skanna den här koden med MT_SW_APP på en annan enhet för att lägga till den där.</string>
     <string name="shared_contact_no_public_key">Den här kontakten har ingen publik nyckel, så den kan inte importeras. En kontakt utan nyckel rensar den nyckel din enhet redan har för noden. Be avsändaren dela den igen när deras nod har bytt nycklar.</string>
     <string name="show_all_serial_ports">Visa alla seriella portar…</string>

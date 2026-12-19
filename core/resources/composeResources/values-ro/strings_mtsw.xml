@@ -1670,10 +1670,12 @@
     <string name="firmware_update_bootloader_version_unread">Firmware-ul a fost reinstalat, dar bootloader-ul nu și-a raportat versiunea, deci actualizarea nu este confirmată.</string>
     <string name="firmware_update_checklist_app_open">aplicația rămâne deschisă până la finalizarea actualizării</string>
     <string name="firmware_update_checklist_ble">telefonul sau computerul rămâne aproape de dispozitiv</string>
+    <string name="firmware_update_checklist_ble_nearby">telefonul sau computerul rămâne aproape de dispozitiv</string>
     <string name="firmware_update_checklist_power">dispozitivul este încărcat sau conectat la priză</string>
     <string name="firmware_update_checklist_title">Înainte de actualizare, asigurați-vă că:</string>
     <string name="firmware_update_checklist_usb">cablul rămâne conectat</string>
     <string name="firmware_update_checklist_wifi">telefonul sau computerul și dispozitivul rămân în aceeași rețea</string>
+    <string name="firmware_update_checklist_wifi_network">telefonul sau computerul și dispozitivul rămân în aceeași rețea</string>
     <string name="firmware_update_choose_port_empty">Nu s-a găsit niciun port. Conectați dispozitivul cu un cablu USB și reîmprospătați lista.</string>
     <string name="firmware_update_choose_port_info">Când niciun dispozitiv nu este conectat la aplicație (de exemplu după o flashare eșuată sau pe un cip gol), puteți alege portul cablului USB și puteți instala propriul fișier sau puteți alege modelul dispozitivului și o versiune din lista completă (stabilă, alpha/beta, mai veche). Prin Bluetooth, lista conține dispozitivele asociate cu acest telefon sau computer ori aflate în raza de acțiune, inclusiv din alte rețele, și dispozitivele nRF52 care așteaptă în modul de actualizare. Un dispozitiv care funcționează normal este mai întâi conectat la aplicație. Funcționează indiferent de ce este acum pe dispozitiv. După scriere, aplicația nu așteaptă o conexiune. Lista de porturi depinde de sistem: porturi COM pe Windows, intrări cu cu. pe macOS, /dev/tty pe Linux, dispozitive USB pe Android.</string>
     <string name="firmware_update_choose_port_refresh">Reîmprospătează lista de porturi</string>
@@ -4425,6 +4427,7 @@
     <string name="share_connected_node">Partajați nodul conectat</string>
     <string name="share_contact_subject">Contact MT_SW</string>
     <string name="share_location_description">Folosiți GPS-ul telefonului pentru a trimite locațiile către nodul dvs., în loc de GPS-ul hardware al nodului.</string>
+    <string name="intro_share_location_description">Folosiți GPS-ul telefonului pentru a trimite locațiile către nodul dvs., în loc de GPS-ul hardware al nodului.</string>
     <string name="share_qr_subtext">Scanați acest cod cu MT_SW_APP de pe alt dispozitiv, ca să-l adăugați acolo.</string>
     <string name="shared_contact_no_public_key">Acest contact nu are cheie publică, deci nu poate fi importat. Un contact fără cheie șterge orice cheie pe care dispozitivul dvs. o are deja pentru acel nod. Cereți expeditorului să îl partajeze din nou, după ce nodul lui a schimbat cheile.</string>
     <string name="show_all_serial_ports">Afișați toate porturile serial…</string>

@@ -1341,10 +1341,12 @@
     <string name="firmware_update_bootloader_version_unread">Laiteohjelmisto asennettiin uudelleen, mutta bootloader ei ilmoittanut versiotaan, joten päivitystä ei ole vahvistettu.</string>
     <string name="firmware_update_checklist_app_open">sovellus pysyy auki, kunnes päivitys on valmis</string>
     <string name="firmware_update_checklist_ble">puhelin tai tietokone pysyy laitteen lähellä</string>
+    <string name="firmware_update_checklist_ble_nearby">puhelin tai tietokone pysyy laitteen lähellä</string>
     <string name="firmware_update_checklist_power">laite on ladattu tai kytketty virtalähteeseen</string>
     <string name="firmware_update_checklist_title">Ennen päivitystä varmista, että:</string>
     <string name="firmware_update_checklist_usb">kaapeli pysyy koko ajan kytkettynä</string>
     <string name="firmware_update_checklist_wifi">puhelin tai tietokone ja laite ovat samassa verkossa</string>
+    <string name="firmware_update_checklist_wifi_network">puhelin tai tietokone ja laite ovat samassa verkossa</string>
     <string name="firmware_update_choose_port_empty">Porttia ei löytynyt. Kytke laite USB-kaapelilla ja päivitä luettelo.</string>
     <string name="firmware_update_choose_port_info">Kun mikään laite ei ole yhdistetty sovellukseen (esim. epäonnistuneen asennuksen jälkeen tai tyhjällä piirillä), voit valita USB-kaapelin portin ja asentaa oman tiedoston tai valita laitemallin ja version koko luettelosta (vakaat, alfa/beta, vanhemmat). Bluetoothin kautta luettelo sisältää tämän laitteen kanssa parittuja tai kantaman sisällä olevia laitteita, myös muista verkoista, sekä nRF52-laitteet, jotka odottavat päivitystilassa. Normaalisti toimiva laite yhdistetään ensin sovellukseen. Toiminto toimii riippumatta siitä, mitä laitteessa on nyt. Kirjoittamisen jälkeen sovellus ei odota yhteyttä. Porttiluettelo riippuu järjestelmästä: Windowsissa COM-portit, macOS:ssä cu.-merkinnät, Linuxissa /dev/tty ja Androidilla USB-laitteet.</string>
     <string name="firmware_update_choose_port_refresh">Päivitä porttiluettelo</string>

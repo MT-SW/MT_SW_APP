@@ -353,6 +353,7 @@
     <string name="device_configuration">Configuration de l'appareil</string>
     <string name="device_db_cache_limit">Nombre de bases de données d’appareils à conserver</string>
     <string name="device_db_cache_limit_summary">Le nombre de bases de données d’appareils que cette application conserve en même temps (une base distincte pour chaque appareil, que vous vous connectiez par Bluetooth, Wi-Fi ou USB). Le minimum est de 3, car jusqu’à 3 appareils peuvent être connectés en même temps ; les bases de vos appareils enregistrés ne sont jamais supprimées. Lorsqu’un autre appareil est ajouté, la base de l’autre appareil utilisé le moins récemment est supprimée.</string>
+    <string name="radio_db_cache_limit_summary">Le nombre de bases de données d’appareils que cette application conserve en même temps (une base distincte pour chaque appareil, que vous vous connectiez par Bluetooth, Wi-Fi ou USB). Le minimum est de 3, car jusqu’à 3 appareils peuvent être connectés en même temps ; les bases de vos appareils enregistrés ne sont jamais supprimées. Lorsqu’un autre appareil est ajouté, la base de l’autre appareil utilisé le moins récemment est supprimée.</string>
     <string name="device_gps">Appareil GPS</string>
     <string name="device_links">Liens de l'appareil</string>
     <string name="device_links_i_want_one">J'en veux un</string>
@@ -443,6 +444,7 @@
     <string name="distance_filters_description">Filtrer la liste de nœuds et la carte de maillage en fonction de la proximité de votre téléphone.</string>
     <string name="distance_measurements">Mesures de distance</string>
     <string name="distance_measurements_description">Affichez la distance entre votre téléphone et les autres nœuds compatibles mt disposant d'une position.</string>
+    <string name="intro_distance_measurements_description">Affichez la distance entre votre téléphone et les autres nœuds compatibles mt disposant d'une position.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Effacer la recherche</string>
     <string name="doc_search_placeholder">Rechercher dans la documentation</string>
@@ -798,6 +800,7 @@
     <string name="mesh_beacon_target_default">Par défaut</string>
     <string name="mesh_map_location">Emplacement de la carte de maillage</string>
     <string name="mesh_map_location_description">Active le point de localisation bleu de votre téléphone sur la carte de maillage.</string>
+    <string name="intro_map_location_description">Active le point de localisation bleu de votre téléphone sur la carte de maillage.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notifications d'alerte</string>
@@ -973,7 +976,11 @@
     <string name="permission_missing_31">MT_SW_APP a besoin des autorisations « Appareils à proximité » pour trouver et se connecter à des appareils via Bluetooth. Vous pouvez la désactiver lorsqu'elle n'est pas utilisée.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Localisation du téléphone</string>
+    <string name="intro_location">Localisation du téléphone</string>
     <string name="phone_location_description">MT_SW_APP utilise la localisation de votre téléphone pour activer plusieurs fonctions. Vous pouvez modifier les autorisations de localisation à tout moment dans les réglages.</string>
+    <string name="intro_location_description">MT_SW_APP utilise la localisation de votre téléphone pour activer plusieurs fonctions. Vous pouvez modifier les autorisations de localisation à tout moment dans les réglages.</string>
+    <string name="app_too_old_for_firmware">Cette application est trop ancienne pour communiquer avec le micrologiciel de cette radio. Mettez à jour cette application, puis reconnectez-vous.</string>
+    <string name="intro_distance_filters_description">Filtrez la liste des noeuds et la carte du réseau selon leur distance par rapport à vous.</string>
     <string name="pin_selected">Broche</string>
     <string name="play">Lancer</string>
     <plurals name="plurals_hours">

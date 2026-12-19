@@ -1293,6 +1293,7 @@
     <string name="dissolved_oxygen">Розчинений O₂</string>
     <string name="distance_filters_description">Фільтруйте список вузлів і карту mesh за відстанню від вашого телефону.</string>
     <string name="distance_measurements_description">Показувати відстань між вашим телефоном та іншими вузлами mesh з відомою позицією.</string>
+    <string name="intro_distance_measurements_description">Показувати відстань між вашим телефоном та іншими вузлами mesh з відомою позицією.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Автоматичний переклад</string>
     <string name="doc_community_translated">Переклад спільноти</string>
@@ -1624,10 +1625,12 @@
     <string name="firmware_update_bootloader_version_unread">Firmware встановлено заново, але bootloader не передав свою версію, тому оновлення не підтверджено.</string>
     <string name="firmware_update_checklist_app_open">застосунок залишиться відкритим до завершення оновлення</string>
     <string name="firmware_update_checklist_ble">телефон або комп’ютер має бути поруч із пристроєм</string>
+    <string name="firmware_update_checklist_ble_nearby">телефон або комп’ютер має бути поруч із пристроєм</string>
     <string name="firmware_update_checklist_power">пристрій заряджений або підключений до живлення</string>
     <string name="firmware_update_checklist_title">Перед оновленням переконайтеся, що:</string>
     <string name="firmware_update_checklist_usb">кабель залишається підключеним</string>
     <string name="firmware_update_checklist_wifi">телефон або комп’ютер і пристрій перебувають в одній мережі</string>
+    <string name="firmware_update_checklist_wifi_network">телефон або комп’ютер і пристрій перебувають в одній мережі</string>
     <string name="firmware_update_choose_port_empty">Порт не знайдено. Підключіть пристрій USB-кабелем і оновіть список.</string>
     <string name="firmware_update_choose_port_info">Коли жоден пристрій не підключено до застосунку (наприклад, після невдалого прошивання або на порожньому чипі), можна вибрати порт USB-кабелю і встановити власний файл або вибрати модель пристрою та версію з повного списку (стабільна, alpha/beta, старіша). Через Bluetooth список містить пристрої, спарені з цим пристроєм або в зоні дії, також з інших мереж, і пристрої nRF52 у режимі оновлення. Пристрій, що працює звичайно, спочатку підключається до застосунку. Це працює незалежно від того, що зараз є на пристрої. Після запису застосунок не чекає на підключення. Список портів залежить від системи: COM-порти у Windows, записи cu. у macOS, /dev/tty у Linux, USB-пристрої на Android.</string>
     <string name="firmware_update_choose_port_refresh">Оновити список портів</string>
@@ -2417,6 +2420,7 @@
     <string name="mesh_hud_watch_step">Дивіться, куди йдете</string>
     <string name="mesh_map_location">Місцезнаходження на карті mesh-мережі</string>
     <string name="mesh_map_location_description">Вмикає синю точку вашого місцезнаходження на карті mesh-мережі.</string>
+    <string name="intro_map_location_description">Вмикає синю точку вашого місцезнаходження на карті mesh-мережі.</string>
     <string name="meshtastic_alerts_notifications_description">Критичні сповіщення, які надсилають вузли mesh-мережі.</string>
     <string name="meshtastic_broadcast_notifications_description">Повідомлення, надіслані на ваші канали.</string>
     <string name="meshtastic_client_notifications">Сповіщення пристрою</string>
@@ -4313,6 +4317,7 @@
     <string name="share_connected_node">Поділитися підключеним вузлом</string>
     <string name="share_contact_subject">Контакт MT_SW</string>
     <string name="share_location_description">Використовувати GPS телефону для надсилання місцезнаходження на вузол замість апаратного GPS на вузлі.</string>
+    <string name="intro_share_location_description">Використовувати GPS телефону для надсилання місцезнаходження на вузол замість апаратного GPS на вузлі.</string>
     <string name="share_qr_subtext">Відскануйте цей код застосунком MT_SW_APP на іншому пристрої, щоб додати його там.</string>
     <string name="shared_contact_no_public_key">Цей контакт не має публічного ключа, тому його не можна імпортувати. Контакт без ключа стирає будь-який ключ, який пристрій уже має для цього вузла. Попросіть відправника поділитися ним ще раз, щойно його вузол обміняється ключами.</string>
     <string name="show_all_serial_ports">Показати всі послідовні порти…</string>

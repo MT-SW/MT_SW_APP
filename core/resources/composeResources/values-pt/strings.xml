@@ -355,6 +355,7 @@
     <string name="device_configuration">Configuração do dispositivo</string>
     <string name="device_db_cache_limit">Limite da cache de bases de dados de dispositivos</string>
     <string name="device_db_cache_limit_summary">Número máximo de bases de dados de dispositivos a manter neste telemóvel</string>
+    <string name="radio_db_cache_limit_summary">Número máximo de bases de dados de dispositivos a manter neste telemóvel</string>
     <string name="device_gps">GPS do Dispositivo</string>
     <string name="device_links">Ligações do dispositivo</string>
     <string name="device_links_affiliate_disclosure">As ligações para produtos podem ser ligações de afiliado — as compras podem gerar uma comissão para o Meshtastic.</string>
@@ -434,6 +435,7 @@
     <string name="distance_filters_description">Filtrar a lista de nós e o mapa da rede mesh com base na proximidade ao seu telemóvel.</string>
     <string name="distance_measurements">Medições de distância</string>
     <string name="distance_measurements_description">Mostrar a distância entre o seu telemóvel e outros nós mesh com posição conhecida.</string>
+    <string name="intro_distance_measurements_description">Mostrar a distância entre o seu telemóvel e outros nós mesh com posição conhecida.</string>
     <!-- DOC -->
     <string name="doc_auto_translated">Traduzido automaticamente</string>
     <string name="doc_clear_search">Limpar pesquisa</string>

@@ -367,6 +367,7 @@
     <string name="device_configuration">Seadme sätted</string>
     <string name="device_db_cache_limit">Seadme DB vahemälu piirang</string>
     <string name="device_db_cache_limit_summary">Maksimaalne telefonis hoitav seadmete andmebaaside arv</string>
+    <string name="radio_db_cache_limit_summary">Maksimaalne telefonis hoitav seadmete andmebaaside arv</string>
     <string name="device_gps">Seadme GPS</string>
     <string name="device_links">Seadme lingid</string>
     <string name="device_links_i_want_one">Soovin ühte</string>
@@ -467,6 +468,7 @@
     <string name="distance_filters_description">Filtreeri sõlmede loendit ja kärgvõrgustiku kaarti kauguse põhjal sinu telefonist.</string>
     <string name="distance_measurements">Kauguse mõõtmised</string>
     <string name="distance_measurements_description">Kuva telefoni ja teiste mesh sõlmede asukoha vaheline kaugus.</string>
+    <string name="intro_distance_measurements_description">Kuva telefoni ja teiste mesh sõlmede asukoha vaheline kaugus.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Puhasta otsing</string>
     <string name="doc_keywords_app_functions">süsteemi ti, gemini, assistent, funktsioonid, automatiseerimine, hääl</string>
@@ -968,6 +970,7 @@
     <string name="mesh_beacon_targets">Levita sihtmärke</string>
     <string name="mesh_map_location">mesh kaardi asukoht</string>
     <string name="mesh_map_location_description">Lubab telefoni asukoha kuvamine sinisena kärgvõrgu kaardil.</string>
+    <string name="intro_map_location_description">Lubab telefoni asukoha kuvamine sinisena kärgvõrgu kaardil.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">Kärgvõrgustik</string>
     <string name="meshtastic_alerts_notifications">Märguteated</string>
@@ -1249,7 +1252,11 @@
     <string name="permissions_nothing_needed">Midagi ei vaja su tähelepanu</string>
     <string name="permissions_show">Näita lubasid</string>
     <string name="phone_location">Telefoni asukoht</string>
+    <string name="intro_location">Telefoni asukoht</string>
     <string name="phone_location_description">MT_SW_APP kasutab teie telefoni asukohta mitmete funktsioonide lubamiseks. Saate oma asukohalubasid igal ajal seadetes muuta.</string>
+    <string name="intro_location_description">MT_SW_APP kasutab teie telefoni asukohta mitmete funktsioonide lubamiseks. Saate oma asukohalubasid igal ajal seadetes muuta.</string>
+    <string name="app_too_old_for_firmware">See rakendus on selle raadio püsivaraga suhtlemiseks liiga vana. Uuendage rakendust ja ühendage uuesti.</string>
+    <string name="intro_distance_filters_description">Filtreeri sõlmede loendit ja võrgukaarti vastavalt kaugusele sinust.</string>
     <string name="pin_selected">Klemm</string>
     <string name="play">Mängi ette</string>
     <plurals name="plurals_hours">
@@ -1484,6 +1491,7 @@
     <string name="share_contact">Jaga kontakti</string>
     <string name="share_location">Jaga asukohta</string>
     <string name="share_location_description">Kasuta oma telefoni GPS asukoha saatmiseks oma sõlmele, selle asemel, et kasutada sõlme riistvaralist GPS.</string>
+    <string name="intro_share_location_description">Kasuta oma telefoni GPS asukoha saatmiseks oma sõlmele, selle asemel, et kasutada sõlme riistvaralist GPS.</string>
     <string name="share_to">Jaga…</string>
     <string name="share_your_location_in_real_time">Jaga reaalajas oma asukohta ja hoia oma grupp ühtsena integreeritud GPS funktsioonide abil.</string>
     <string name="short_name">Lühi nimi</string>

@@ -118,7 +118,6 @@ open class MeshUtilApplication :
         ContextServices.app = this
         AndroidLogging.install(this, applicationScope)
         SosAlarmSounds.current = AndroidSosAlarmFeedback(this)
-        configureFlavorApplication(BuildConfig.APPLICATION_ID)
 
         val started =
             startGraph(

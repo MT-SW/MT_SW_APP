@@ -42,8 +42,6 @@ import org.meshtastic.core.testing.node.FakeNodeRepository
 import org.meshtastic.core.testing.packet.FakeMeshLogRepository
 import org.meshtastic.core.testing.platform.FakeLocaleUnitsProvider
 import org.meshtastic.core.testing.prefs.FakeUiPrefs
-import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
-import org.meshtastic.core.testing.radio.FakeRadioController
 import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.core.testing.support.TestDataFactory
 import org.meshtastic.feature.node.detail.NodeManagementActions
@@ -61,7 +59,6 @@ class NodeListViewModelTest {
 
     private lateinit var viewModel: NodeListViewModel
     private lateinit var nodeRepository: FakeNodeRepository
-    private lateinit var radioController: FakeRadioController
     private lateinit var radioInterfaceService: FakeRadioInterfaceService
     private val radioConfigRepository = FakeRadioConfigRepository()
     private val connectionStateProvider: ConnectionStateProvider = mock(MockMode.autofill)
@@ -79,7 +76,6 @@ class NodeListViewModelTest {
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         nodeRepository = FakeNodeRepository()
-        radioController = FakeRadioController()
         radioInterfaceService = FakeRadioInterfaceService()
 
         every { connectionStateProvider.connectionState } returns MutableStateFlow(ConnectionState.Disconnected)
@@ -105,7 +101,6 @@ class NodeListViewModelTest {
     private fun createViewModel(prefs: NodeFilterPreferences = nodeFilterPreferences) = NodeListViewModel(
         savedStateHandle = SavedStateHandle(),
         nodeRepository = nodeRepository,
-        radioConfigRepository = radioConfigRepository,
         connectionStateProvider = connectionStateProvider,
         adminController = radioController,
         messagingController = radioController,

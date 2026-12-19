@@ -1243,6 +1243,7 @@
     <string name="device_compare_uptime">En funcionamiento desde: %1$s</string>
     <string name="device_compare_utilization">Ocupación del canal: %1$s, tiempo de transmisión: %2$s</string>
     <string name="device_db_cache_limit_summary">Cuántas bases de datos de dispositivos guarda la aplicación a la vez (una aparte para cada dispositivo, ya sea que se conecte por Bluetooth, Wi-Fi o USB). El mínimo es 3, porque pueden estar conectados hasta 3 dispositivos a la vez; las bases de datos de sus dispositivos guardados nunca se borran. Cuando se añade otra, se borra la base de datos del otro dispositivo usado menos recientemente.</string>
+    <string name="radio_db_cache_limit_summary">Cuántas bases de datos de dispositivos guarda la aplicación a la vez (una aparte para cada dispositivo, ya sea que se conecte por Bluetooth, Wi-Fi o USB). El mínimo es 3, porque pueden estar conectados hasta 3 dispositivos a la vez; las bases de datos de sus dispositivos guardados nunca se borran. Cuando se añade otra, se borra la base de datos del otro dispositivo usado menos recientemente.</string>
     <string name="device_history_battery">batería %1$s</string>
     <string name="device_history_load">carga del canal %1$s (antes %2$s)</string>
     <string name="device_history_title">En las últimas %1$d h:</string>
@@ -1718,10 +1719,12 @@
     <string name="firmware_update_bootloader_version_unread">El firmware se reinstaló, pero el bootloader no indicó su versión, así que la actualización no está confirmada.</string>
     <string name="firmware_update_checklist_app_open">la aplicación permanece abierta hasta que termine la actualización</string>
     <string name="firmware_update_checklist_ble">el teléfono o el ordenador permanecen cerca del dispositivo</string>
+    <string name="firmware_update_checklist_ble_nearby">el teléfono o el ordenador permanecen cerca del dispositivo</string>
     <string name="firmware_update_checklist_power">el dispositivo está cargado o conectado a la corriente</string>
     <string name="firmware_update_checklist_title">Antes de actualizar, asegúrese de que:</string>
     <string name="firmware_update_checklist_usb">el cable permanece conectado</string>
     <string name="firmware_update_checklist_wifi">el teléfono o el ordenador y el dispositivo siguen en la misma red</string>
+    <string name="firmware_update_checklist_wifi_network">el teléfono o el ordenador y el dispositivo siguen en la misma red</string>
     <string name="firmware_update_choose_port_empty">No se encontró ningún puerto. Conecte el dispositivo con un cable USB y actualice la lista.</string>
     <string name="firmware_update_choose_port_info">Cuando ningún dispositivo está conectado a la app (por ejemplo, después de un flasheo fallido o en un chip vacío), puede elegir el puerto del cable USB e instalar su propio archivo, o elegir el modelo del dispositivo y una versión de la lista completa (estable, alpha/beta, anteriores). Por Bluetooth, la lista incluye los dispositivos emparejados con este equipo o al alcance, también de otras redes, y los dispositivos nRF52 que esperan en modo de actualización. Un dispositivo que funciona normalmente primero se conecta a la app. Funciona sea cual sea el contenido actual del dispositivo. Tras la escritura, la app no espera a que haya conexión. La lista de puertos depende del sistema: puertos COM en Windows, entradas cu. en macOS, /dev/tty en Linux, dispositivos USB en Android.</string>
     <string name="firmware_update_choose_port_refresh">Actualizar la lista de puertos</string>
@@ -4597,6 +4600,7 @@
     <string name="share_connected_node">Compartir nodo conectado</string>
     <string name="share_contact_subject">Contacto MT_SW</string>
     <string name="share_location_description">Use el GPS de su teléfono para enviar ubicaciones al nodo, en lugar del GPS físico del nodo.</string>
+    <string name="intro_share_location_description">Use el GPS de su teléfono para enviar ubicaciones al nodo, en lugar del GPS físico del nodo.</string>
     <string name="share_qr_subtext">Escanee este código con MT_SW_APP en otro dispositivo para añadirlo allí.</string>
     <string name="shared_contact_no_public_key">Este contacto no tiene clave pública, así que no se puede importar. Un contacto sin clave borra cualquier clave que su dispositivo ya tenga para ese nodo. Pida al remitente que lo comparta de nuevo cuando su nodo haya intercambiado claves.</string>
     <string name="show_all_key_title">Significado de la clave de cifrado</string>

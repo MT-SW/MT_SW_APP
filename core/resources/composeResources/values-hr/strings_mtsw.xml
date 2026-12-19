@@ -1367,6 +1367,7 @@
     <string name="device_configuration">Konfiguracija uređaja</string>
     <string name="device_db_cache_limit">Koliko baza podataka uređaja čuvati</string>
     <string name="device_db_cache_limit_summary">Koliko baza podataka uređaja ova aplikacija čuva istodobno (zasebnu za svaki uređaj, bez obzira na to povezujete li se putem Bluetootha, Wi-Fi-ja ili USB-a). Najmanje je 3, jer se istodobno može povezati do 3 uređaja. Baze spremljenih uređaja nikad se ne brišu. Kad se doda nova, briše se baza onog drugog uređaja koji je najdulje bio neaktivan.</string>
+    <string name="radio_db_cache_limit_summary">Koliko baza podataka uređaja ova aplikacija čuva istodobno (zasebnu za svaki uređaj, bez obzira na to povezujete li se putem Bluetootha, Wi-Fi-ja ili USB-a). Najmanje je 3, jer se istodobno može povezati do 3 uređaja. Baze spremljenih uređaja nikad se ne brišu. Kad se doda nova, briše se baza onog drugog uređaja koji je najdulje bio neaktivan.</string>
     <string name="device_gps">GPS uređaja</string>
     <string name="device_history_battery">baterija %1$s</string>
     <string name="device_history_load">zauzeće kanala %1$s (bilo %2$s)</string>
@@ -1499,6 +1500,7 @@
     <string name="distance_filters_description">Filtrirajte popis čvorova i mesh kartu prema udaljenosti od vašeg telefona.</string>
     <string name="distance_measurements">Mjerenja udaljenosti</string>
     <string name="distance_measurements_description">Prikazuje udaljenost između vašeg telefona i drugih mesh čvorova s pozicijom.</string>
+    <string name="intro_distance_measurements_description">Prikazuje udaljenost između vašeg telefona i drugih mesh čvorova s pozicijom.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Automatski prevedeno</string>
     <string name="doc_clear_search">Očisti pretraživanje</string>
@@ -1890,10 +1892,12 @@
     <string name="firmware_update_checking">Provjera ažuriranja...</string>
     <string name="firmware_update_checklist_app_open">aplikacija ostaje otvorena dok se ažuriranje ne završi</string>
     <string name="firmware_update_checklist_ble">telefon ili računalo ostaje blizu uređaja</string>
+    <string name="firmware_update_checklist_ble_nearby">telefon ili računalo ostaje blizu uređaja</string>
     <string name="firmware_update_checklist_power">uređaj je napunjen ili priključen na napajanje</string>
     <string name="firmware_update_checklist_title">Prije ažuriranja provjerite da:</string>
     <string name="firmware_update_checklist_usb">kabel ostaje priključen</string>
     <string name="firmware_update_checklist_wifi">telefon ili računalo i uređaj ostaju na istoj mreži</string>
+    <string name="firmware_update_checklist_wifi_network">telefon ili računalo i uređaj ostaju na istoj mreži</string>
     <string name="firmware_update_choose_port_empty">Nije pronađen nijedan port. Priključite uređaj USB kabelom i osvježite popis.</string>
     <string name="firmware_update_choose_port_info">Kad nijedan uređaj nije povezan s aplikacijom (npr. nakon neuspjelog upisa ili na praznom čipu), možete odabrati port USB kabela i instalirati vlastitu datoteku ili odabrati model uređaja i verziju s cijelog popisa (stabilna, alpha/beta, starije). Putem Bluetootha popis sadrži uređaje uparene s ovim uređajem ili u dometu, također s drugih mreža, te nRF52 uređaje koji čekaju u načinu ažuriranja. Uređaj koji radi uobičajeno prvo se povezuje s aplikacijom. Radi neovisno o tome što je trenutno na uređaju. Nakon upisa aplikacija ne čeka vezu. Popis portova ovisi o sustavu: na Windowsu su to COM portovi, na macOS-u stavke cu., na Linuxu /dev/tty, na Androidu USB uređaji.</string>
     <string name="firmware_update_choose_port_refresh">Osvježi popis portova</string>
@@ -2849,6 +2853,7 @@
     <string name="mesh_hud_watch_step">Pazite kamo idete</string>
     <string name="mesh_map_location">Lokacija na mesh karti</string>
     <string name="mesh_map_location_description">Uključuje plavu točku lokacije vašeg telefona na mesh karti.</string>
+    <string name="intro_map_location_description">Uključuje plavu točku lokacije vašeg telefona na mesh karti.</string>
     <string name="meshtastic_alerts_notifications">Obavijesti o upozorenjima</string>
     <string name="meshtastic_alerts_notifications_description">Kritična upozorenja koja šalju čvorovi u mesh mreži.</string>
     <string name="meshtastic_broadcast_notifications">Obavijesti o emitiranim porukama</string>
@@ -3592,7 +3597,11 @@
     <string name="permissions_nothing_needed">Ništa ne zahtijeva Vašu pažnju</string>
     <string name="permissions_show">Prikaži dopuštenja</string>
     <string name="phone_location">Lokacija telefona</string>
+    <string name="intro_location">Lokacija telefona</string>
     <string name="phone_location_description">MT_SW_APP koristi lokaciju Vašeg telefona za omogućivanje brojnih funkcija. Dopuštenja za lokaciju možete mijenjati u bilo kojem trenutku u postavkama.</string>
+    <string name="intro_location_description">MT_SW_APP koristi lokaciju Vašeg telefona za omogućivanje brojnih funkcija. Dopuštenja za lokaciju možete mijenjati u bilo kojem trenutku u postavkama.</string>
+    <string name="app_too_old_for_firmware">Ova aplikacija je prestara za komunikaciju s firmverom ovog uređaja. Ažurirajte aplikaciju pa se ponovno povežite.</string>
+    <string name="intro_distance_filters_description">Filtrirajte popis čvorova i kartu mreže prema udaljenosti od Vas.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="photo_folder_auto">Fotografije snimljene u aplikaciji idu u album MT_SW. Album se sam stvara pri prvoj fotografiji.</string>
     <string name="photo_folder_change">Promijeni mapu</string>
@@ -5258,6 +5267,7 @@
     <string name="share_contact_subject">Kontakt MT_SW</string>
     <string name="share_location">Dijeli lokaciju</string>
     <string name="share_location_description">Koristi GPS telefona za slanje lokacija čvoru umjesto hardverskog GPS-a na čvoru.</string>
+    <string name="intro_share_location_description">Koristi GPS telefona za slanje lokacija čvoru umjesto hardverskog GPS-a na čvoru.</string>
     <string name="share_qr_subtext">Skenirajte ovaj kod aplikacijom MT_SW_APP na drugom uređaju da ga dodate tamo.</string>
     <string name="share_to">Dijeli u…</string>
     <string name="share_your_location_in_real_time">Dijelite svoju lokaciju u stvarnom vremenu i koordinirajte grupu uz integrirane GPS funkcije.</string>

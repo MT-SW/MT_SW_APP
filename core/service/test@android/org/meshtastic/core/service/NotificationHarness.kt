@@ -37,6 +37,7 @@ import org.meshtastic.core.testing.prefs.FakeUiPrefs
 import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
 import org.meshtastic.proto.User
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TestTimeSource
 
 /** A manager over the fakes, the way every notification test builds it. */
 internal class NotificationHarness(scope: CoroutineScope) {
@@ -47,6 +48,7 @@ internal class NotificationHarness(scope: CoroutineScope) {
     val shortcuts = FakeShortcutSink()
     val firmwareUpdateStatus = FirmwareUpdateStatusRepository()
     val liveUpdatePrefs = FakeLiveUpdatePrefs()
+    val newNodeClock = TestTimeSource()
 
     private val publisher =
         ConversationShortcutPublisher(
@@ -79,6 +81,7 @@ internal class NotificationHarness(scope: CoroutineScope) {
             localeUnitsProvider = FakeLocaleUnitsProvider(),
             scope = scope.asServiceScope(),
             uiPrefs = lazy { FakeUiPrefs() },
+            newNodeClock = newNodeClock,
         )
 
     fun serviceSpec(): NotificationSpec? = system.active[FakeNotificationSystem.Slot(null, SERVICE_NOTIFY_ID)]

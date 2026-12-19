@@ -302,6 +302,7 @@
     <string name="device_configuration">Конфигурация на устройството</string>
     <string name="device_db_cache_limit">Колко бази данни на устройства да се пазят</string>
     <string name="device_db_cache_limit_summary">Колко бази данни на устройства приложението пази едновременно (отделна за всяко устройство, независимо дали се свързвате през Bluetooth, Wi-Fi или USB). Минимумът е 3, защото едновременно могат да бъдат свързани до 3 устройства. Базите на запазените устройства никога не се изтриват. Когато се добави друга, се изтрива базата на това друго устройство, използвано най-отдавна.</string>
+    <string name="radio_db_cache_limit_summary">Колко бази данни на устройства приложението пази едновременно (отделна за всяко устройство, независимо дали се свързвате през Bluetooth, Wi-Fi или USB). Минимумът е 3, защото едновременно могат да бъдат свързани до 3 устройства. Базите на запазените устройства никога не се изтриват. Когато се добави друга, се изтрива базата на това друго устройство, използвано най-отдавна.</string>
     <string name="device_links_i_want_one">Искам един</string>
     <string name="device_links_open_in_browser">Отваряне в браузър</string>
     <string name="device_metrics_label_value">%1$s: %2$s</string>
@@ -364,6 +365,7 @@
     <string name="distance">Разстояние</string>
     <string name="distance_measurements">Измервания на разстояния</string>
     <string name="distance_measurements_description">Показвай разстоянието между вашия телефон и другите mesh възли с известна позиция.</string>
+    <string name="intro_distance_measurements_description">Показвай разстоянието между вашия телефон и другите mesh възли с известна позиция.</string>
     <!-- DOC -->
     <string name="doc_auto_translated">Автоматично преведено</string>
     <string name="doc_clear_search">Изчистване на търсенето</string>
@@ -784,6 +786,7 @@
     </plurals>
     <string name="mesh_map_location">Местоположение на mesh карта</string>
     <string name="mesh_map_location_description">Активира синята точка за местоположение на телефона ви в mesh карта.</string>
+    <string name="intro_map_location_description">Активира синята точка за местоположение на телефона ви в mesh карта.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Известия за предупреждения</string>
@@ -1009,7 +1012,11 @@
     <string name="permissions_hide">Скриване на разрешенията</string>
     <string name="permissions_show">Показване на разрешенията</string>
     <string name="phone_location">Местоположение на телефона</string>
+    <string name="intro_location">Местоположение на телефона</string>
     <string name="phone_location_description">MT_SW_APP използва местоположението на телефона ви, за да включи редица функции. Можете да обновите разрешенията за местоположение по всяко време от настройките.</string>
+    <string name="intro_location_description">MT_SW_APP използва местоположението на телефона ви, за да включи редица функции. Можете да обновите разрешенията за местоположение по всяко време от настройките.</string>
+    <string name="app_too_old_for_firmware">Това приложение е твърде старо, за да работи с фърмуера на това устройство. Актуализирайте приложението и се свържете отново.</string>
+    <string name="intro_distance_filters_description">Филтрирайте списъка с възли и картата на мрежата по разстояние от вас.</string>
     <string name="pin_selected">ПИН</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d час</item>

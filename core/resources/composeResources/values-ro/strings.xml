@@ -227,6 +227,7 @@
     <string name="device_configuration">Configurare dispozitiv</string>
     <string name="device_db_cache_limit">Câte baze de date ale dispozitivelor să se păstreze</string>
     <string name="device_db_cache_limit_summary">Câte baze de date ale dispozitivelor păstrează aplicația simultan (câte una pentru fiecare dispozitiv, indiferent dacă vă conectați prin Bluetooth, Wi-Fi sau USB). Minimumul este 3, deoarece pot fi conectate simultan până la 3 dispozitive; bazele de date ale dispozitivelor salvate nu se șterg niciodată. Când se adaugă una nouă, se șterge baza de date a altui dispozitiv utilizat cel mai rar recent.</string>
+    <string name="radio_db_cache_limit_summary">Câte baze de date ale dispozitivelor păstrează aplicația simultan (câte una pentru fiecare dispozitiv, indiferent dacă vă conectați prin Bluetooth, Wi-Fi sau USB). Minimumul este 3, deoarece pot fi conectate simultan până la 3 dispozitive; bazele de date ale dispozitivelor salvate nu se șterg niciodată. Când se adaugă una nouă, se șterge baza de date a altui dispozitiv utilizat cel mai rar recent.</string>
     <string name="device_gps">GPS dispozitiv</string>
     <string name="device_metrics_label_value">%1$s:%2$s</string>
     <string name="device_metrics_log">Valori dispozitiv</string>
@@ -254,6 +255,7 @@
     <string name="distance_filters_description">Filtrează lista de noduri și harta plasei în funcție de proximitatea telefonului tău.</string>
     <string name="distance_measurements">Măsurătorile distanței</string>
     <string name="distance_measurements_description">Afișați distanța dintre telefonul dvs. și alte noduri mesh cu poziție stabilită.</string>
+    <string name="intro_distance_measurements_description">Afișați distanța dintre telefonul dvs. și alte noduri mesh cu poziție stabilită.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Ștergeți căutarea</string>
     <string name="doc_title_debug_logs">Debug log API activat</string>
@@ -514,6 +516,7 @@
     <string name="mesh_beacon_target_default">Prestabilit</string>
     <string name="mesh_map_location">Locație hartă plasa</string>
     <string name="mesh_map_location_description">Activează punctul albastru pentru telefon în harta plasei.</string>
+    <string name="intro_map_location_description">Activează punctul albastru pentru telefon în harta plasei.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notificări alerte</string>
@@ -663,7 +666,11 @@
     <string name="permission_missing_31">MT_SW_APP are nevoie de permisiunea „Dispozitive din apropiere” activată pentru a găsi și conecta dispozitive prin Bluetooth. Puteți să o dezactivați când nu este folosită.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Locaţia telefonului</string>
+    <string name="intro_location">Locaţia telefonului</string>
     <string name="phone_location_description">MT_SW_APP folosește localizarea telefonului dumneavoastră pentru a activa mai multe funcții. Puteți actualiza permisiunile de localizare oricând din setări.</string>
+    <string name="intro_location_description">MT_SW_APP folosește localizarea telefonului dumneavoastră pentru a activa mai multe funcții. Puteți actualiza permisiunile de localizare oricând din setări.</string>
+    <string name="app_too_old_for_firmware">Această aplicație este prea veche pentru a comunica cu firmware-ul acestui radio. Actualizați aplicația, apoi conectați-vă din nou.</string>
+    <string name="intro_distance_filters_description">Filtrați lista de noduri și harta rețelei după distanța față de dumneavoastră.</string>
     <string name="play">Redare</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d oră</item>

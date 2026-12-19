@@ -1404,10 +1404,12 @@
     <string name="firmware_update_bootloader_version_unread">固件已重新安装，但引导程序未报告其版本，因此无法确认升级成功。</string>
     <string name="firmware_update_checklist_app_open">应用将保持打开，直到更新完成</string>
     <string name="firmware_update_checklist_ble">手机或计算机须靠近设备</string>
+    <string name="firmware_update_checklist_ble_nearby">手机或计算机须靠近设备</string>
     <string name="firmware_update_checklist_power">设备已充电或已接通电源</string>
     <string name="firmware_update_checklist_title">更新前，请确认：</string>
     <string name="firmware_update_checklist_usb">线缆保持连接</string>
     <string name="firmware_update_checklist_wifi">手机或计算机与设备须处于同一网络</string>
+    <string name="firmware_update_checklist_wifi_network">手机或计算机与设备须处于同一网络</string>
     <string name="firmware_update_choose_port_empty">未找到端口。请用 USB 线连接设备并刷新列表。</string>
     <string name="firmware_update_choose_port_info">当应用未连接任何设备时（例如刷写失败后，或芯片是空白的），您可以选择USB线端口并安装自己的文件，或从完整列表中选择设备型号和版本（稳定版、alpha/beta版、旧版）。通过蓝牙时，列表包含与本设备配对的设备或在范围内的设备（也包括其他网络中的设备），以及处于更新模式的nRF52设备。正常工作的设备需先连接到应用。无论设备上当前是什么，都可以工作。写入后，应用不会等待连接。端口列表取决于系统：Windows上为COM端口，macOS上为cu.条目，Linux上为/dev/tty，Android上为USB设备。</string>
     <string name="firmware_update_choose_port_refresh">刷新端口列表</string>

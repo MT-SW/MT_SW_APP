@@ -1239,6 +1239,7 @@
     <string name="device_configuration">Configuração do dispositivo</string>
     <string name="device_db_cache_limit">Quantos bancos de dados de dispositivos manter</string>
     <string name="device_db_cache_limit_summary">Quantos bancos de dados de dispositivos este aplicativo mantém ao mesmo tempo (um separado para cada dispositivo, seja você conectado por Bluetooth, Wi-Fi ou USB). O mínimo é 3, porque até 3 dispositivos podem estar conectados ao mesmo tempo; os bancos dos seus dispositivos salvos nunca são apagados. Quando outro é adicionado, é apagado o banco do outro dispositivo menos usado recentemente.</string>
+    <string name="radio_db_cache_limit_summary">Quantos bancos de dados de dispositivos este aplicativo mantém ao mesmo tempo (um separado para cada dispositivo, seja você conectado por Bluetooth, Wi-Fi ou USB). O mínimo é 3, porque até 3 dispositivos podem estar conectados ao mesmo tempo; os bancos dos seus dispositivos salvos nunca são apagados. Quando outro é adicionado, é apagado o banco do outro dispositivo menos usado recentemente.</string>
     <string name="device_gps">GPS do dispositivo</string>
     <string name="device_history_battery">bateria %1$s</string>
     <string name="device_history_load">carga do canal %1$s (era %2$s)</string>
@@ -1726,10 +1727,12 @@
     <string name="firmware_update_checking">Verificando atualizações...</string>
     <string name="firmware_update_checklist_app_open">o aplicativo permanece aberto até a atualização terminar</string>
     <string name="firmware_update_checklist_ble">seu celular ou computador permanece perto do dispositivo</string>
+    <string name="firmware_update_checklist_ble_nearby">seu celular ou computador permanece perto do dispositivo</string>
     <string name="firmware_update_checklist_power">o dispositivo está carregado ou conectado na tomada</string>
     <string name="firmware_update_checklist_title">Antes de atualizar, certifique-se de que:</string>
     <string name="firmware_update_checklist_usb">o cabo continua conectado</string>
     <string name="firmware_update_checklist_wifi">seu celular ou computador e o dispositivo permanecem na mesma rede</string>
+    <string name="firmware_update_checklist_wifi_network">seu celular ou computador e o dispositivo permanecem na mesma rede</string>
     <string name="firmware_update_choose_port_empty">Nenhuma porta encontrada. Conecte o dispositivo com um cabo USB e atualize a lista.</string>
     <string name="firmware_update_choose_port_info">Quando nenhum dispositivo está conectado ao aplicativo (por exemplo, após uma gravação com falha ou em um chip em branco), você pode escolher a porta do cabo USB e instalar seu próprio arquivo, ou escolher o modelo do dispositivo e uma versão da lista completa (estável, alpha/beta, mais antigas). Por Bluetooth, a lista traz os dispositivos pareados com este aparelho ou ao alcance, inclusive de outras redes, e dispositivos nRF52 aguardando no modo de atualização. Um dispositivo que funciona normalmente é conectado primeiro ao aplicativo. Funciona independentemente do que está no dispositivo agora. Depois da gravação, o aplicativo não aguarda uma conexão. A lista de portas depende do sistema: portas COM no Windows, entradas cu. no macOS, /dev/tty no Linux, dispositivos USB no Android.</string>
     <string name="firmware_update_choose_port_refresh">Atualizar a lista de portas</string>
@@ -4771,6 +4774,7 @@
     <string name="share_connected_node">Compartilhar nó conectado</string>
     <string name="share_contact_subject">Contato MT_SW</string>
     <string name="share_location_description">Usa o GPS do celular para enviar localizações ao seu nó, em vez do GPS de hardware do nó.</string>
+    <string name="intro_share_location_description">Usa o GPS do celular para enviar localizações ao seu nó, em vez do GPS de hardware do nó.</string>
     <string name="share_qr_subtext">Escaneie este código com o MT_SW_APP de outro dispositivo para adicioná-lo lá.</string>
     <string name="shared_contact_no_public_key">Este contato não tem chave pública, então não pode ser importado. Um contato sem chave apaga qualquer chave que o rádio já tenha para esse nó. Peça ao remetente que compartilhe de novo quando o nó dele tiver trocado chaves.</string>
     <string name="short_name">Nome curto</string>

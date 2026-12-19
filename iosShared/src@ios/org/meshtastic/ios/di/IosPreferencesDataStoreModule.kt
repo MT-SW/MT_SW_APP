@@ -23,103 +23,51 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import okio.FileSystem
+import okio.Path
 import okio.Path.Companion.toPath
 import org.meshtastic.core.database.iosDataDir
 import org.meshtastic.core.datastore.di.CorePreferencesDataStore
 import org.meshtastic.core.datastore.di.DataStoreScope
+import org.meshtastic.core.datastore.di.ProtoStorePaths
 import org.meshtastic.core.datastore.di.asCorePreferencesDataStore
-import org.meshtastic.core.prefs.di.AnalyticsDataStore
-import org.meshtastic.core.prefs.di.AppDataStore
-import org.meshtastic.core.prefs.di.CustomEmojiDataStore
-import org.meshtastic.core.prefs.di.FilterDataStore
-import org.meshtastic.core.prefs.di.HomoglyphEncodingDataStore
-import org.meshtastic.core.prefs.di.MapConsentDataStore
-import org.meshtastic.core.prefs.di.MapDataStore
-import org.meshtastic.core.prefs.di.MapTileProviderDataStore
-import org.meshtastic.core.prefs.di.MeshDataStore
-import org.meshtastic.core.prefs.di.MeshLogDataStore
-import org.meshtastic.core.prefs.di.RadioDataStore
-import org.meshtastic.core.prefs.di.UiDataStore
-import org.meshtastic.core.prefs.di.asAnalyticsDataStore
-import org.meshtastic.core.prefs.di.asAppDataStore
-import org.meshtastic.core.prefs.di.asCustomEmojiDataStore
-import org.meshtastic.core.prefs.di.asFilterDataStore
-import org.meshtastic.core.prefs.di.asHomoglyphEncodingDataStore
-import org.meshtastic.core.prefs.di.asMapConsentDataStore
-import org.meshtastic.core.prefs.di.asMapDataStore
-import org.meshtastic.core.prefs.di.asMapTileProviderDataStore
-import org.meshtastic.core.prefs.di.asMeshDataStore
-import org.meshtastic.core.prefs.di.asMeshLogDataStore
-import org.meshtastic.core.prefs.di.asRadioDataStore
-import org.meshtastic.core.prefs.di.asUiDataStore
+import org.meshtastic.core.prefs.di.PrefsNames
+import org.meshtastic.core.prefs.di.PrefsStoreFactory
+import org.meshtastic.core.prefs.store.PrefsStore
 import org.meshtastic.core.prefs.store.asPrefsStore
 
-/** Typed preference-datastore singletons for each preference domain, one file each under the data directory. */
-@Suppress("TooManyFunctions")
+private fun datastoreDir(): String {
+    val dir = iosDataDir() + "/datastore"
+    FileSystem.SYSTEM.createDirectories(dir.toPath())
+    return dir
+}
+
+/**
+ * iPhone/iPad [PrefsStoreFactory]: one `<name>.preferences_pb` file per preference domain under the data directory.
+ * The file names are on-disk identities (the same stems the shared [PrefsNames] keeps for desktop): changing one
+ * orphans existing user data.
+ */
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
+class IosPrefsStoreFactory(private val scope: DataStoreScope) : PrefsStoreFactory {
+    override fun create(names: PrefsNames): PrefsStore = prefsStore(names.desktop, scope).asPrefsStore()
+}
+
+/** iPhone/iPad [ProtoStorePaths]: the proto files (`local_config.pb` and the others) under the data directory. */
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
+class IosProtoStorePaths : ProtoStorePaths {
+    override fun pathFor(fileName: String): Path = "${datastoreDir()}/$fileName".toPath()
+}
+
+/** The preferences store the shared core keeps on every platform, in `core_preferences.preferences_pb`. */
 @ContributesTo(AppScope::class)
 @BindingContainer
 object IosPreferencesDataStoreModule {
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun analyticsDataStore(scope: DataStoreScope): AnalyticsDataStore =
-        prefsStore("analytics", scope).asPrefsStore().asAnalyticsDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun homoglyphEncodingDataStore(scope: DataStoreScope): HomoglyphEncodingDataStore =
-        prefsStore("homoglyph_encoding", scope).asPrefsStore().asHomoglyphEncodingDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun appDataStore(scope: DataStoreScope): AppDataStore = prefsStore("app", scope).asPrefsStore().asAppDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun customEmojiDataStore(scope: DataStoreScope): CustomEmojiDataStore =
-        prefsStore("custom_emoji", scope).asPrefsStore().asCustomEmojiDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun mapDataStore(scope: DataStoreScope): MapDataStore = prefsStore("map", scope).asPrefsStore().asMapDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun mapConsentDataStore(scope: DataStoreScope): MapConsentDataStore =
-        prefsStore("map_consent", scope).asPrefsStore().asMapConsentDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun mapTileProviderDataStore(scope: DataStoreScope): MapTileProviderDataStore =
-        prefsStore("map_tile_provider", scope).asPrefsStore().asMapTileProviderDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun meshDataStore(scope: DataStoreScope): MeshDataStore = prefsStore("mesh", scope).asPrefsStore().asMeshDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun radioDataStore(scope: DataStoreScope): RadioDataStore =
-        prefsStore("radio", scope).asPrefsStore().asRadioDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun uiDataStore(scope: DataStoreScope): UiDataStore = prefsStore("ui", scope).asPrefsStore().asUiDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun meshLogDataStore(scope: DataStoreScope): MeshLogDataStore =
-        prefsStore("meshlog", scope).asPrefsStore().asMeshLogDataStore()
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun filterDataStore(scope: DataStoreScope): FilterDataStore =
-        prefsStore("filter", scope).asPrefsStore().asFilterDataStore()
-
     @Provides
     @SingleIn(AppScope::class)
     fun corePreferencesDataStore(scope: DataStoreScope): CorePreferencesDataStore =
@@ -127,12 +75,9 @@ object IosPreferencesDataStoreModule {
 }
 
 /** [name] is an on-disk identity — changing it orphans existing user data. */
-private fun prefsStore(name: String, scope: DataStoreScope): DataStore<Preferences> {
-    val dir = iosDataDir() + "/datastore"
-    FileSystem.SYSTEM.createDirectories(dir.toPath())
-    return PreferenceDataStoreFactory.createWithPath(
+private fun prefsStore(name: String, scope: DataStoreScope): DataStore<Preferences> =
+    PreferenceDataStoreFactory.createWithPath(
         corruptionHandler = ReplaceFileCorruptionHandler(produceNewData = { emptyPreferences() }),
         scope = scope,
-        produceFile = { "$dir/$name.preferences_pb".toPath() },
+        produceFile = { "${datastoreDir()}/$name.preferences_pb".toPath() },
     )
-}

@@ -39,8 +39,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.acknowledgements
 import org.meshtastic.core.resources.library_count
-import org.meshtastic.core.resources.open_source_description
 import org.meshtastic.core.resources.open_source_libraries
+import org.meshtastic.core.resources.open_source_libraries_intro
 import org.meshtastic.core.resources.planner_credits_header
 import org.meshtastic.core.resources.planner_credits_line_cables
 import org.meshtastic.core.resources.planner_credits_line_itm
@@ -136,7 +136,7 @@ private fun AcknowledgementsHeader() {
             color = MaterialTheme.colorScheme.primary,
         )
         Text(
-            text = stringResource(Res.string.open_source_description),
+            text = stringResource(Res.string.open_source_libraries_intro),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),

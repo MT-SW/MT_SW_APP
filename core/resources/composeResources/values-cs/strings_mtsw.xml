@@ -1351,10 +1351,12 @@
     <string name="firmware_update_bootloader_version_unread">Firmware byl nainstalován znovu, ale bootloader nenahlásil svou verzi, takže aktualizace není potvrzena.</string>
     <string name="firmware_update_checklist_app_open">aplikace zůstane otevřená, dokud aktualizace neskončí</string>
     <string name="firmware_update_checklist_ble">telefon nebo počítač zůstane blízko zařízení</string>
+    <string name="firmware_update_checklist_ble_nearby">telefon nebo počítač zůstane blízko zařízení</string>
     <string name="firmware_update_checklist_power">zařízení je nabité nebo připojené k napájení</string>
     <string name="firmware_update_checklist_title">Před aktualizací se ujistěte, že:</string>
     <string name="firmware_update_checklist_usb">kabel zůstane po celou dobu připojen</string>
     <string name="firmware_update_checklist_wifi">telefon nebo počítač a zařízení budou ve stejné síti</string>
+    <string name="firmware_update_checklist_wifi_network">telefon nebo počítač a zařízení budou ve stejné síti</string>
     <string name="firmware_update_choose_port_empty">Nebyl nalezen žádný port. Připojte zařízení kabelem USB a obnovte seznam.</string>
     <string name="firmware_update_choose_port_info">Když k aplikaci není připojeno žádné zařízení (např. po neúspěšném zápisu nebo na prázdném čipu), můžete vybrat port USB kabelu a nainstalovat vlastní soubor, nebo vybrat model zařízení a verzi z úplného seznamu (stabilní, alfa/beta, starší). Přes Bluetooth seznam obsahuje zařízení spárovaná s tímto zařízením nebo v dosahu, i z jiných sítí, a zařízení nRF52 čekající v režimu aktualizace. Zařízení, které funguje obvykle, se nejprve připojí k aplikaci. Funguje to bez ohledu na to, co je v zařízení nyní. Po zápisu aplikace nečeká na připojení. Seznam portů závisí na systému: porty COM ve Windows, položky cu. na macOS, /dev/tty v Linuxu, zařízení USB na Androidu.</string>
     <string name="firmware_update_choose_port_refresh">Obnovit seznam portů</string>

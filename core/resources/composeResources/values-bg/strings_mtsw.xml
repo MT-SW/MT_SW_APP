@@ -1482,10 +1482,12 @@
     <string name="firmware_update_bootloader_version_unread">Фърмуерът е инсталиран отново, но bootloader-ът не посочи версията си, затова актуализацията не е потвърдена.</string>
     <string name="firmware_update_checklist_app_open">приложението остава отворено до края на актуализацията</string>
     <string name="firmware_update_checklist_ble">телефонът или компютърът остават близо до устройството</string>
+    <string name="firmware_update_checklist_ble_nearby">телефонът или компютърът остават близо до устройството</string>
     <string name="firmware_update_checklist_power">устройството е заредено или включено в захранване</string>
     <string name="firmware_update_checklist_title">Преди актуализация се уверете, че:</string>
     <string name="firmware_update_checklist_usb">кабелът остава включен</string>
     <string name="firmware_update_checklist_wifi">телефонът или компютърът и устройството са в една и съща мрежа</string>
+    <string name="firmware_update_checklist_wifi_network">телефонът или компютърът и устройството са в една и съща мрежа</string>
     <string name="firmware_update_choose_port_empty">Не е намерен порт. Включете устройството с USB кабел и обновете списъка.</string>
     <string name="firmware_update_choose_port_info">Когато към приложението не е свързано устройство (например след неуспешно флашване или на празен чип), можете да изберете порта на USB кабела и да инсталирате собствен файл или да изберете модел устройство и версия от пълния списък (стабилни, alpha/beta, по-стари). През Bluetooth списъкът съдържа устройствата, сдвоени с това устройство или в обхват, включително от други мрежи, и устройства nRF52, които чакат в режим на актуализация. Устройство, което работи обичайно, първо се свързва с приложението. Работи независимо от това, какво има в устройството в момента. След записа приложението не чака връзка. Списъкът с портове зависи от системата: COM портове на Windows, записи cu. на macOS, /dev/tty на Linux, USB устройства на Android.</string>
     <string name="firmware_update_choose_port_refresh">Обнови списъка с портове</string>
@@ -3971,6 +3973,7 @@
     <string name="share_connected_node">Споделяне на свързания възел</string>
     <string name="share_contact_subject">Контакт MT_SW</string>
     <string name="share_location_description">Използвайте GPS на телефона, за да изпращате местоположения към вашия възел, вместо хардуерния GPS на възела.</string>
+    <string name="intro_share_location_description">Използвайте GPS на телефона, за да изпращате местоположения към вашия възел, вместо хардуерния GPS на възела.</string>
     <string name="share_qr_subtext">Сканирайте този код с MT_SW_APP на друго устройство, за да го добавите там.</string>
     <string name="shared_contact_no_public_key">Този контакт няма публичен ключ, затова не може да бъде импортиран. Контакт без ключ изчиства всеки ключ, който устройството ви вече пази за този възел. Помолете изпращача да го сподели отново, след като възелът му обмени ключове.</string>
     <string name="show_all_key_title">Значение на ключа за шифроване</string>

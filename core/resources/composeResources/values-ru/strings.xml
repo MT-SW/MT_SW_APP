@@ -509,6 +509,7 @@
     <string name="device_configuration">Настройки устройства</string>
     <string name="device_db_cache_limit">Сколько баз данных устройств хранить</string>
     <string name="device_db_cache_limit_summary">Сколько баз данных устройств приложение хранит одновременно (отдельная для каждого устройства, независимо от того, подключаетесь ли вы по Bluetooth, Wi-Fi или USB). Минимум — 3, так как одновременно можно подключить до 3 устройств; базы сохранённых устройств никогда не удаляются. Когда добавляется новая, удаляется база наименее недавно использовавшегося другого устройства.</string>
+    <string name="radio_db_cache_limit_summary">Сколько баз данных устройств приложение хранит одновременно (отдельная для каждого устройства, независимо от того, подключаетесь ли вы по Bluetooth, Wi-Fi или USB). Минимум — 3, так как одновременно можно подключить до 3 устройств; базы сохранённых устройств никогда не удаляются. Когда добавляется новая, удаляется база наименее недавно использовавшегося другого устройства.</string>
     <string name="device_gps">GPS устройства</string>
     <string name="device_links">Ссылки на устройства</string>
     <string name="device_links_affiliate_disclosure">Ссылки на продукты могут быть партнерскими — покупки могут приносить Meshtastic комиссию.</string>
@@ -638,6 +639,7 @@
     <string name="distance_filters_description">Фильтровать список нод и сеть на основе близости к вашему телефону.</string>
     <string name="distance_measurements">Измерения расстояния</string>
     <string name="distance_measurements_description">Показывать расстояние между вашим телефоном и другими совместимыми узлами с известной позицией.</string>
+    <string name="intro_distance_measurements_description">Показывать расстояние между вашим телефоном и другими совместимыми узлами с известной позицией.</string>
     <!-- DOC -->
     <string name="doc_auto_translated">Автоперевод</string>
     <string name="doc_clear_search">Очистить условия поиска</string>
@@ -847,6 +849,7 @@
     <string name="firmware_update_checking">Проверка обновлений...</string>
     <string name="firmware_update_checklist_app_open">приложение остаётся открытым до завершения обновления</string>
     <string name="firmware_update_checklist_ble">телефон или компьютер остаётся рядом с устройством</string>
+    <string name="firmware_update_checklist_ble_nearby">телефон или компьютер остаётся рядом с устройством</string>
     <string name="firmware_update_checklist_power">устройство заряжено или подключено к питанию</string>
     <string name="firmware_update_checklist_title">Перед обновлением убедитесь, что:</string>
     <string name="firmware_update_checklist_usb">кабель остаётся подключённым</string>
@@ -1387,6 +1390,7 @@
     <string name="mesh_hud_watch_step">Смотри куда идёшь</string>
     <string name="mesh_map_location">Карта расположения нод</string>
     <string name="mesh_map_location_description">Включает синюю точку местоположения для вашего телефона на карте нод.</string>
+    <string name="intro_map_location_description">Включает синюю точку местоположения для вашего телефона на карте нод.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Служебные уведомления</string>
@@ -1789,7 +1793,11 @@
     <string name="permissions_nothing_needed">Ничто не требует вашего внимания</string>
     <string name="permissions_show">Показать разрешения</string>
     <string name="phone_location">Местоположение телефона</string>
+    <string name="intro_location">Местоположение телефона</string>
     <string name="phone_location_description">MT_SW_APP использует геолокацию телефона для работы ряда функций. Разрешения на геолокацию можно изменить в любое время в настройках.</string>
+    <string name="intro_location_description">MT_SW_APP использует геолокацию телефона для работы ряда функций. Разрешения на геолокацию можно изменить в любое время в настройках.</string>
+    <string name="app_too_old_for_firmware">Это приложение слишком старое для работы с прошивкой этого устройства. Обновите приложение и подключитесь снова.</string>
+    <string name="intro_distance_filters_description">Фильтруйте список узлов и карту сети по расстоянию от вас.</string>
     <string name="phosphorus">Фосфор</string>
     <string name="pin_selected">PIN-код</string>
     <string name="play">Воспроизвести</string>
@@ -2153,6 +2161,7 @@
     <string name="share_contact_subject">Контакт Meshtastic</string>
     <string name="share_location">Поделиться геопозицией</string>
     <string name="share_location_description">Используй GPS твоего телефона для отправки координат на твою ноду вместо аппаратного GPS на самой ноде.</string>
+    <string name="intro_share_location_description">Используй GPS твоего телефона для отправки координат на твою ноду вместо аппаратного GPS на самой ноде.</string>
     <string name="share_qr_subtext">Отсканируйте этот код приложением MT_SW_APP на другом устройстве, чтобы добавить его туда.</string>
     <string name="share_to">Поделиться…</string>
     <string name="share_your_location_in_real_time">Делитесь своим местоположением в режиме реального времени и поддерживайте работу группы с функциями GPS.</string>

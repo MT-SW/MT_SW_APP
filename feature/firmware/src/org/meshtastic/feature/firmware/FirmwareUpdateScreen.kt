@@ -67,7 +67,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -84,20 +83,14 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import co.touchlab.kermit.Logger
-import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.mikepenz.markdown.m3.Markdown
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
-import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.advanced
@@ -147,11 +140,11 @@ import org.meshtastic.core.resources.firmware_update_bootloader_latest
 import org.meshtastic.core.resources.firmware_update_bootloader_older_than
 import org.meshtastic.core.resources.firmware_update_checking
 import org.meshtastic.core.resources.firmware_update_checklist_app_open
-import org.meshtastic.core.resources.firmware_update_checklist_ble
+import org.meshtastic.core.resources.firmware_update_checklist_ble_nearby
 import org.meshtastic.core.resources.firmware_update_checklist_power
 import org.meshtastic.core.resources.firmware_update_checklist_title
 import org.meshtastic.core.resources.firmware_update_checklist_usb
-import org.meshtastic.core.resources.firmware_update_checklist_wifi
+import org.meshtastic.core.resources.firmware_update_checklist_wifi_network
 import org.meshtastic.core.resources.firmware_update_choose_port_empty
 import org.meshtastic.core.resources.firmware_update_choose_port_info
 import org.meshtastic.core.resources.firmware_update_choose_port_refresh
@@ -238,8 +231,8 @@ import org.meshtastic.core.resources.firmware_usb_step_check_bootloader
 import org.meshtastic.core.resources.firmware_usb_step_choose_drive
 import org.meshtastic.core.resources.firmware_usb_step_done
 import org.meshtastic.core.resources.firmware_usb_step_install_bootloader
+import org.meshtastic.core.resources.firmware_usb_step_install_bootloader_body
 import org.meshtastic.core.resources.firmware_usb_step_install_bootloader_pending
-import org.meshtastic.core.resources.firmware_usb_step_install_bootloader_text
 import org.meshtastic.core.resources.firmware_usb_step_save
 import org.meshtastic.core.resources.firmware_usb_step_save_text
 import org.meshtastic.core.resources.firmware_usb_step_update_mode
@@ -247,7 +240,6 @@ import org.meshtastic.core.resources.firmware_usb_step_update_mode_done
 import org.meshtastic.core.resources.firmware_usb_title_bootloader
 import org.meshtastic.core.resources.firmware_usb_title_erase
 import org.meshtastic.core.resources.firmware_usb_title_firmware
-import org.meshtastic.core.resources.img_hw_unknown
 import org.meshtastic.core.resources.learn_more
 import org.meshtastic.core.resources.next
 import org.meshtastic.core.resources.open_bluetooth_settings
@@ -256,6 +248,7 @@ import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.resources.unknown_device
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoButton
@@ -1825,9 +1818,9 @@ private fun PinPairingRequiredState(onOpenBluetoothSettings: () -> Unit) {
 internal fun UpdateChecklist(updateMethod: FirmwareUpdateMethod) {
     val staysConnected =
         when (updateMethod) {
-            FirmwareUpdateMethod.Ble -> Res.string.firmware_update_checklist_ble
+            FirmwareUpdateMethod.Ble -> Res.string.firmware_update_checklist_ble_nearby
 
-            FirmwareUpdateMethod.Wifi -> Res.string.firmware_update_checklist_wifi
+            FirmwareUpdateMethod.Wifi -> Res.string.firmware_update_checklist_wifi_network
 
             FirmwareUpdateMethod.Usb,
             FirmwareUpdateMethod.EspUsb,
@@ -2023,24 +2016,6 @@ internal fun WipeDeviceToggle(
 }
 
 @Composable
-private fun DeviceHardwareImage(deviceHardware: DeviceHardware, modifier: Modifier = Modifier) {
-    val hwImg = deviceHardware.heroImageFile ?: "unknown.svg"
-    val imageUrl = "https://flasher.meshtastic.org/img/devices/$hwImg"
-    val fallbackPainter = painterResource(Res.drawable.img_hw_unknown)
-
-    AsyncImage(
-        model = ImageRequest.Builder(LocalPlatformContext.current).data(imageUrl).crossfade(true).build(),
-        contentScale = ContentScale.Fit,
-        // The card names the radio right below the picture.
-        contentDescription = null,
-        placeholder = fallbackPainter,
-        error = fallbackPainter,
-        fallback = fallbackPainter,
-        modifier = modifier,
-    )
-}
-
-@Composable
 private fun ReleaseNotesCard(releaseNotes: String) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -2068,6 +2043,7 @@ internal fun DeviceInfoCard(
             modifier = Modifier.fillMaxWidth().padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            // The card names the radio right below the picture.
             DeviceHardwareImage(deviceHardware, Modifier.size(96.dp))
             Spacer(Modifier.height(12.dp))
             Text(
@@ -2474,7 +2450,7 @@ internal fun BootloaderReviewState(versions: BootloaderVersions, onUpgrade: () -
                 if (versions.isCurrent) {
                     Res.string.firmware_maintenance_bootloader_up_to_date_hint
                 } else {
-                    Res.string.firmware_usb_step_install_bootloader_text
+                    Res.string.firmware_usb_step_install_bootloader_body
                 },
             ),
         ) {

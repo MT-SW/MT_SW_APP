@@ -209,6 +209,7 @@
     <string name="distance_filters_description">Filtre a lista de nós e o mapa da malha baseado na proximidade do seu telefone.</string>
     <string name="distance_measurements">Medição de Distâncias</string>
     <string name="distance_measurements_description">Mostrar a distância entre o seu celular e outros nós mt com posição.</string>
+    <string name="intro_distance_measurements_description">Mostrar a distância entre o seu celular e outros nós mt com posição.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Limpar busca</string>
     <string name="doc_title_connections">Conexões</string>
@@ -369,6 +370,7 @@
     <string name="mesh_beacon_target_frequency_slot">Intervalo de frequência</string>
     <string name="mesh_map_location">Mapa de Localização da Malha</string>
     <string name="mesh_map_location_description">Permite o ponto de localização azul para o seu telefone no mapa da malha.</string>
+    <string name="intro_map_location_description">Permite o ponto de localização azul para o seu telefone no mapa da malha.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notificações de Alerta</string>
@@ -472,7 +474,11 @@
     <string name="permission_missing_31">O MT_SW_APP precisa da permissão "Dispositivos próximos" para encontrar e conectar dispositivos por Bluetooth. Você pode desativá-la quando não estiver em uso.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Localização do Telefone</string>
+    <string name="intro_location">Localização do Telefone</string>
     <string name="phone_location_description">O MT_SW_APP usa a localização do seu celular para habilitar vários recursos. Você pode atualizar as permissões de localização a qualquer momento nas configurações.</string>
+    <string name="intro_location_description">O MT_SW_APP usa a localização do seu celular para habilitar vários recursos. Você pode atualizar as permissões de localização a qualquer momento nas configurações.</string>
+    <string name="app_too_old_for_firmware">Este aplicativo é antigo demais para se comunicar com o firmware deste rádio. Atualize o aplicativo e conecte-se novamente.</string>
+    <string name="intro_distance_filters_description">Filtre a lista de nós e o mapa da rede por distância de você.</string>
     <!-- PM -->
     <!-- POSITION -->
     <string name="position">Posição</string>

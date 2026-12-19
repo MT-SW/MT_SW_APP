@@ -185,6 +185,7 @@
     <string name="device_configuration">Eszközkonfiguráció</string>
     <string name="device_db_cache_limit">Hány eszközadatbázist tároljon</string>
     <string name="device_db_cache_limit_summary">Hány eszközadatbázist tároljon az alkalmazás egyszerre (eszközönként külön, akár Bluetooth-on, Wi-Fi-n vagy USB-n csatlakozol). A minimum 3, mert egyszerre legfeljebb 3 eszköz csatlakozhat; a mentett eszközeid adatbázisai soha nem törlődnek. Ha újat adsz hozzá, a legrégebben használt másik eszköz adatbázisa törlődik.</string>
+    <string name="radio_db_cache_limit_summary">Hány eszközadatbázist tároljon az alkalmazás egyszerre (eszközönként külön, akár Bluetooth-on, Wi-Fi-n vagy USB-n csatlakozol). A minimum 3, mert egyszerre legfeljebb 3 eszköz csatlakozhat; a mentett eszközeid adatbázisai soha nem törlődnek. Ha újat adsz hozzá, a legrégebben használt másik eszköz adatbázisa törlődik.</string>
     <string name="device_gps">Eszköz GPS-e</string>
     <string name="device_metrics_log">Eszközmetrikák</string>
     <string name="device_sleeping">Az eszköz alszik</string>
@@ -207,6 +208,7 @@
     <string name="distance_filters_description">Szűrd a csomópont-listát és a mesh térképet a telefon közelsége alapján.</string>
     <string name="distance_measurements">Távolságmérés</string>
     <string name="distance_measurements_description">Jelenítse meg a telefonod és a pozícióval rendelkező többi mesh-csomópont közötti távolságot.</string>
+    <string name="intro_distance_measurements_description">Jelenítse meg a telefonod és a pozícióval rendelkező többi mesh-csomópont közötti távolságot.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Keresés törlése</string>
     <string name="doc_title_debug_logs">Hibakeresési napló API engedélyezve</string>
@@ -389,6 +391,7 @@
     <string name="mesh_beacon_target_frequency_slot">Frekvenciasáv</string>
     <string name="mesh_map_location">Mesh-térkép helyzet</string>
     <string name="mesh_map_location_description">Engedélyezi a telefon kék helyjelölőjét a mesh térképen.</string>
+    <string name="intro_map_location_description">Engedélyezi a telefon kék helyjelölőjét a mesh térképen.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Riasztási értesítések</string>
@@ -509,7 +512,11 @@
     <string name="permission_missing_31">Az MT_SW_APP-nak engedélyezett "Közeli eszközök" jogosultságra van szüksége, hogy Bluetoothon eszközöket találjon és csatlakozzon hozzájuk. Nem használat esetén kikapcsolhatod.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Telefon helyzete</string>
+    <string name="intro_location">Telefon helyzete</string>
     <string name="phone_location_description">Az MT_SW_APP a telefon helyadatait használja számos funkcióhoz. A helyhozzáférési jogosultságokat bármikor módosíthatod a beállításokban.</string>
+    <string name="intro_location_description">Az MT_SW_APP a telefon helyadatait használja számos funkcióhoz. A helyhozzáférési jogosultságokat bármikor módosíthatod a beállításokban.</string>
+    <string name="app_too_old_for_firmware">Ez az alkalmazás túl régi ahhoz, hogy kommunikáljon a rádió firmwarejével. Frissítsd az alkalmazást, majd csatlakozz újra.</string>
+    <string name="intro_distance_filters_description">Szűrd a csomópontlistát és a hálózati térképet a tőled való távolság szerint.</string>
     <string name="play">Lejátszás</string>
     <plurals name="plurals_hours">
         <item quantity="one">%1$d óra</item>

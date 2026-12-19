@@ -281,6 +281,7 @@
     <string name="device_configuration">裝置設定</string>
     <string name="device_db_cache_limit">裝置資料庫快取上限</string>
     <string name="device_db_cache_limit_summary">此手機保留的裝置資料庫數量上限</string>
+    <string name="radio_db_cache_limit_summary">此手機保留的裝置資料庫數量上限</string>
     <string name="device_gps">裝置 GPS</string>
     <string name="device_metrics_label_value">%1$s：%2$s</string>
     <string name="device_metrics_log">裝置計量資料</string>
@@ -314,6 +315,7 @@
     <string name="distance_filters_description">根據您手機的距離，篩選節點列表和 Mesh 網路地圖。</string>
     <string name="distance_measurements">距離量測</string>
     <string name="distance_measurements_description">顯示您手機與其他有定位資訊的 mesh 節點之間的距離。</string>
+    <string name="intro_distance_measurements_description">顯示您手機與其他有定位資訊的 mesh 節點之間的距離。</string>
     <!-- DOC -->
     <string name="doc_clear_search">清除搜尋結果</string>
     <string name="doc_keywords_connections">藍牙,usb,tcp,配對,序列,wifi</string>
@@ -638,6 +640,7 @@
     <string name="mesh_hud_cardinal_north">北</string>
     <string name="mesh_map_location">Mesh Map 地圖位置</string>
     <string name="mesh_map_location_description">在 Mesh 地圖上，為您的手機啟用藍色的定位點。</string>
+    <string name="intro_map_location_description">在 Mesh 地圖上，為您的手機啟用藍色的定位點。</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">警告信息</string>
@@ -836,7 +839,11 @@
     <string name="permission_missing_31">MT_SW_APP 應用程式需要啟用「鄰近裝置」權限，才能透過藍牙尋找並連接到裝置，可以選擇在不使用時停用。</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">手機定位</string>
+    <string name="intro_location">手機定位</string>
     <string name="phone_location_description">MT_SW_APP 會使用您手機的定位資訊來啟用多項功能。您隨時可以在設定中修改定位權限。</string>
+    <string name="intro_location_description">MT_SW_APP 會使用您手機的定位資訊來啟用多項功能。您隨時可以在設定中修改定位權限。</string>
+    <string name="app_too_old_for_firmware">此應用程式版本過舊，無法與此無線電的韌體通訊。請更新應用程式後重新連線。</string>
+    <string name="intro_distance_filters_description">依您的距離篩選節點列表與網狀網路地圖。</string>
     <string name="pin_selected">配對碼</string>
     <string name="play">播放</string>
     <plurals name="plurals_hours">

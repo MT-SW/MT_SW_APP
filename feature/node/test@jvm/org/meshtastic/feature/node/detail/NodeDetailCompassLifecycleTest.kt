@@ -28,8 +28,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -219,15 +217,6 @@ class NodeDetailCompassLifecycleTest {
             },
             remoteAdminKnown = testRemoteAdminKnownPrefs(),
         )
-    }
-
-    private class TestLifecycleOwner(initialState: Lifecycle.State) : LifecycleOwner {
-        override val lifecycle: LifecycleRegistry =
-            LifecycleRegistry.createUnsafe(this).apply { currentState = initialState }
-
-        fun moveTo(state: Lifecycle.State) {
-            lifecycle.currentState = state
-        }
     }
 
     private class RecordingHeadingProvider : CompassHeadingProvider {

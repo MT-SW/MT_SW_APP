@@ -336,6 +336,7 @@
     <string name="device_configuration">Configurazione dispositivo</string>
     <string name="device_db_cache_limit">Quanti database dei dispositivi conservare</string>
     <string name="device_db_cache_limit_summary">Quanti database dei dispositivi l'app conserva contemporaneamente (uno separato per ogni dispositivo, sia che ti colleghi via Bluetooth, Wi-Fi o USB). Il minimo è 3, perché possono essere collegati fino a 3 dispositivi insieme; i database dei dispositivi salvati non vengono mai cancellati. Quando ne viene aggiunto un altro, viene cancellato il database dell'altro dispositivo usato meno di recente.</string>
+    <string name="radio_db_cache_limit_summary">Quanti database dei dispositivi l'app conserva contemporaneamente (uno separato per ogni dispositivo, sia che ti colleghi via Bluetooth, Wi-Fi o USB). Il minimo è 3, perché possono essere collegati fino a 3 dispositivi insieme; i database dei dispositivi salvati non vengono mai cancellati. Quando ne viene aggiunto un altro, viene cancellato il database dell'altro dispositivo usato meno di recente.</string>
     <string name="device_gps">GPS Del Dispositivo</string>
     <string name="device_links">Link dispositivi</string>
     <string name="device_links_i_want_one">Ne voglio uno</string>
@@ -435,6 +436,7 @@
     <string name="distance_filters_description">Filtra l'elenco dei nodi e la mappa mesh in base alla prossimità al tuo telefono.</string>
     <string name="distance_measurements">Misure di distanza</string>
     <string name="distance_measurements_description">Mostra la distanza tra il tuo telefono e gli altri nodi compatibili con mt che hanno una posizione.</string>
+    <string name="intro_distance_measurements_description">Mostra la distanza tra il tuo telefono e gli altri nodi compatibili con mt che hanno una posizione.</string>
     <!-- DOC -->
     <string name="doc_clear_search">Azzera ricerca</string>
     <string name="doc_keywords_app_functions">system ai,gemini,assistente,funzioni,automazione,voce</string>
@@ -883,6 +885,7 @@
     <string name="mesh_hud_cardinal_south">S</string>
     <string name="mesh_map_location">Posizione sulla mappa della Mesh</string>
     <string name="mesh_map_location_description">Abilita l'indicatore blu per il tuo telefono sulla mappa della mesh.</string>
+    <string name="intro_map_location_description">Abilita l'indicatore blu per il tuo telefono sulla mappa della mesh.</string>
     <!-- MESHTASTIC -->
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notifiche di allarme</string>
@@ -1108,7 +1111,11 @@
     <string name="permission_missing_31">MT_SW_APP ha bisogno del permesso "Dispositivi nelle vicinanze" per trovare e collegarsi ai dispositivi via Bluetooth. Puoi disattivarlo quando non lo usi.</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">Posizione del telefono</string>
+    <string name="intro_location">Posizione del telefono</string>
     <string name="phone_location_description">MT_SW_APP usa la posizione del tuo telefono per attivare diverse funzioni. Puoi aggiornare i permessi di posizione in qualsiasi momento dalle impostazioni.</string>
+    <string name="intro_location_description">MT_SW_APP usa la posizione del tuo telefono per attivare diverse funzioni. Puoi aggiornare i permessi di posizione in qualsiasi momento dalle impostazioni.</string>
+    <string name="app_too_old_for_firmware">Questa app è troppo vecchia per comunicare con il firmware di questo dispositivo. Aggiorna questa app e connettiti di nuovo.</string>
+    <string name="intro_distance_filters_description">Filtra la lista dei nodi e la mappa della rete in base alla distanza da te.</string>
     <string name="pin_selected">Pin</string>
     <string name="play">Riproduci</string>
     <plurals name="plurals_hours">

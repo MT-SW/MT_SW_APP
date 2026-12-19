@@ -1322,6 +1322,7 @@
     <string name="device_configuration">Konfigurácia zariadenia</string>
     <string name="device_db_cache_limit">Koľko databáz zariadení uchovávať</string>
     <string name="device_db_cache_limit_summary">Koľko databáz zariadení aplikácia uchováva naraz (samostatná pre každé zariadenie, či sa pripájate cez Bluetooth, Wi-Fi alebo USB). Minimum je 3, pretože naraz môžu byť pripojené až 3 zariadenia; databázy vašich uložených zariadení sa nikdy nemažú. Keď sa pridá ďalšia, vymaže sa databáza najdlhšie nepoužitého iného zariadenia.</string>
+    <string name="radio_db_cache_limit_summary">Koľko databáz zariadení aplikácia uchováva naraz (samostatná pre každé zariadenie, či sa pripájate cez Bluetooth, Wi-Fi alebo USB). Minimum je 3, pretože naraz môžu byť pripojené až 3 zariadenia; databázy vašich uložených zariadení sa nikdy nemažú. Keď sa pridá ďalšia, vymaže sa databáza najdlhšie nepoužitého iného zariadenia.</string>
     <string name="device_history_battery">batéria %1$s</string>
     <string name="device_history_load">zaťaženie kanála %1$s (bolo %2$s)</string>
     <string name="device_history_title">Za posledných %1$d h:</string>
@@ -1450,6 +1451,7 @@
     <string name="distance_filters_description">Filtrujte zoznam uzlov a mapu siete mesh podľa vzdialenosti od vášho telefónu.</string>
     <string name="distance_measurements">Merania vzdialenosti</string>
     <string name="distance_measurements_description">Zobrazovať vzdialenosť medzi vaším telefónom a ostatnými kompatibilnými uzlami mesh s pozíciou.</string>
+    <string name="intro_distance_measurements_description">Zobrazovať vzdialenosť medzi vaším telefónom a ostatnými kompatibilnými uzlami mesh s pozíciou.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Automaticky preložené</string>
     <string name="doc_community_translated">Preložené komunitou</string>
@@ -1828,10 +1830,12 @@
     <string name="firmware_update_checking">Kontrola aktualizácií...</string>
     <string name="firmware_update_checklist_app_open">aplikácia zostane otvorená, kým sa aktualizácia neskončí</string>
     <string name="firmware_update_checklist_ble">telefón alebo počítač zostane blízko zariadenia</string>
+    <string name="firmware_update_checklist_ble_nearby">telefón alebo počítač zostane blízko zariadenia</string>
     <string name="firmware_update_checklist_power">zariadenie je nabité alebo pripojené k napájaniu</string>
     <string name="firmware_update_checklist_title">Pred aktualizáciou sa uistite, že:</string>
     <string name="firmware_update_checklist_usb">kábel zostane zapojený</string>
     <string name="firmware_update_checklist_wifi">telefón alebo počítač a zariadenie zostanú v tej istej sieti</string>
+    <string name="firmware_update_checklist_wifi_network">telefón alebo počítač a zariadenie zostanú v tej istej sieti</string>
     <string name="firmware_update_choose_port_empty">Nenašiel sa žiadny port. Pripojte zariadenie USB káblom a obnovte zoznam.</string>
     <string name="firmware_update_choose_port_info">Keď k aplikácii nie je pripojené žiadne zariadenie (napríklad po neúspešnom flashovaní alebo na prázdnom čipe), môžete vybrať port USB kábla a nainštalovať vlastný súbor, alebo vybrať model zariadenia a verziu zo úplného zoznamu (stabilná, alfa/beta, staršia). Cez Bluetooth zoznam obsahuje zariadenia spárované s týmto zariadením alebo v dosahu, aj z iných sietí, a zariadenia nRF52 čakajúce v režime aktualizácie. Zariadenie, ktoré funguje obvyklým spôsobom, sa najprv pripojí k aplikácii. Funguje bez ohľadu na to, čo je teraz v zariadení. Po zápise aplikácia nečaká na pripojenie. Zoznam portov závisí od systému: porty COM vo Windows, položky cu. v macOS, /dev/tty v Linuxe, USB zariadenia v Androide.</string>
     <string name="firmware_update_choose_port_refresh">Obnoviť zoznam portov</string>
@@ -2750,6 +2754,7 @@
     <string name="mesh_hud_watch_step">Dávajte pozor, kam kráčate</string>
     <string name="mesh_map_location">Poloha na mape siete</string>
     <string name="mesh_map_location_description">Zapína modrú bodku polohy vášho telefónu na mape siete.</string>
+    <string name="intro_map_location_description">Zapína modrú bodku polohy vášho telefónu na mape siete.</string>
     <string name="meshtastic_alerts_notifications_description">Kritické upozornenia odosielané uzlami v sieti mesh.</string>
     <string name="meshtastic_broadcast_notifications">Upozornenia na vysielané správy</string>
     <string name="meshtastic_broadcast_notifications_description">Správy odoslané do vašich kanálov.</string>
@@ -3459,7 +3464,11 @@
     <string name="permissions_nothing_needed">Nič nevyžaduje vašu pozornosť</string>
     <string name="permissions_show">Zobraziť oprávnenia</string>
     <string name="phone_location">Poloha telefónu</string>
+    <string name="intro_location">Poloha telefónu</string>
     <string name="phone_location_description">MT_SW_APP používa polohu vášho telefónu na sprístupnenie viacerých funkcií. Oprávnenia polohy môžete kedykoľvek zmeniť v nastaveniach.</string>
+    <string name="intro_location_description">MT_SW_APP používa polohu vášho telefónu na sprístupnenie viacerých funkcií. Oprávnenia polohy môžete kedykoľvek zmeniť v nastaveniach.</string>
+    <string name="app_too_old_for_firmware">Táto aplikácia je príliš stará na komunikáciu s firmvérom tohto zariadenia. Aktualizujte aplikáciu a pripojte sa znova.</string>
+    <string name="intro_distance_filters_description">Filtrujte zoznam uzlov a mapu siete podľa vzdialenosti od vás.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="photo_folder_auto">Fotografie urobené v aplikácii sa ukladajú do albumu MT_SW. Album sa vytvorí automaticky pri prvej fotografii.</string>
     <string name="photo_folder_change">Zmeniť priečinok</string>
@@ -5009,6 +5018,7 @@
     <string name="share_contact_subject">Kontakt Meshtastic</string>
     <string name="share_location">Zdieľať polohu</string>
     <string name="share_location_description">Na odosielanie polohy do uzla použite GPS vášho telefónu namiesto hardvérovej GPS na uzle.</string>
+    <string name="intro_share_location_description">Na odosielanie polohy do uzla použite GPS vášho telefónu namiesto hardvérovej GPS na uzle.</string>
     <string name="share_qr_subtext">Naskenujte tento kód aplikáciou MT_SW_APP na inom zariadení, aby sa tam pridal.</string>
     <string name="share_your_location_in_real_time">Zdieľajte svoju polohu v reálnom čase a koordinujte svoju skupinu pomocou integrovaných funkcií GPS.</string>
     <string name="shared_contact_no_public_key">Tento kontakt nemá verejný kľúč, preto ho nie je možné importovať. Kontakt bez kľúča vymaže každý kľúč, ktorý už zariadenie pre tento uzol má. Požiadajte odosielateľa, aby ho zdieľal znova, keď jeho uzol vymení kľúče.</string>

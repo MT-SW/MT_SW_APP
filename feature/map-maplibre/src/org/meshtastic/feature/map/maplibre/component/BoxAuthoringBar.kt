@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
-import org.meshtastic.core.resources.geofence_box_author_hint
+import org.meshtastic.core.resources.geofence_box_corners_hint
 import org.meshtastic.core.resources.geofence_box_use_view
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
@@ -51,7 +51,7 @@ internal fun BoxAuthoringBar(onCancel: () -> Unit, onUseVisibleRegion: () -> Uni
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(Res.string.geofence_box_author_hint),
+                text = stringResource(Res.string.geofence_box_corners_hint),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium,
             )

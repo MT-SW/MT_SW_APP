@@ -138,6 +138,7 @@ import org.meshtastic.core.resources.mark_as_read
 import org.meshtastic.core.resources.mesh_beacon_notification_body
 import org.meshtastic.core.resources.mesh_beacon_notification_title
 import org.meshtastic.core.resources.meshtastic_app_name
+import org.meshtastic.core.resources.new_nodes_seen_count
 import org.meshtastic.core.resources.no_local_stats
 import org.meshtastic.core.resources.notification_reaction_to
 import org.meshtastic.core.resources.powered
@@ -163,6 +164,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
+import kotlin.time.TimeSource
 import org.meshtastic.core.repository.Notification as MeshNotification
 
 /**
@@ -192,6 +194,7 @@ internal constructor(
     private val localeUnitsProvider: LocaleUnitsProvider,
     private val scope: ServiceScope,
     private val uiPrefs: Lazy<UiPrefs>,
+    newNodeClock: TimeSource.WithComparableMarks,
 ) : MeshNotificationManager {
 
     @Inject
@@ -224,6 +227,7 @@ internal constructor(
         localeUnitsProvider = localeUnitsProvider,
         scope = scope,
         uiPrefs = uiPrefs,
+        newNodeClock = ElapsedRealtimeTimeSource,
     )
 
     companion object {
@@ -257,6 +261,11 @@ internal constructor(
         private const val TAG_REACTION = "reaction"
         private const val TAG_ALERT = "alert"
         private const val TAG_NEW_NODE = "new_node"
+        private const val NEW_NODES_ID = 1
+        private const val MAX_NEW_NODE_LINES = 5
+
+        /** Without a group of its own, androidx moves each silent update into its "silent" group and back. */
+        private const val GROUP_KEY_NEW_NODES = "org.meshtastic.app.GROUP_NEW_NODES"
         private const val TAG_LOW_BATTERY = "low_battery"
         private const val TAG_CLIENT = "client"
         private const val TAG_MESH_BEACON = "mesh_beacon"
@@ -954,12 +963,33 @@ internal constructor(
         quietNotify(TAG_MESH_BEACON, offer.fromNodeNum, notification)
     }
 
+    private val newNodeDigest = NewNodeDigest(newNodeClock)
+    private val newNodeMutex = Mutex()
+
+    /** One notification stands for every new node since the user last cleared it, so a busy mesh is not a stream. */
     override suspend fun showNewNodeSeenNotification(node: Node, title: String) {
         ensureChannels()
-        quietNotify(TAG_NEW_NODE, node.num, createNewNodeSeenNotification(title, node))
+        newNodeMutex.withLock {
+            val listed = system.isActive(TAG_NEW_NODE, NEW_NODES_ID)
+            val post = newNodeDigest.add(NewNodeDigest.Entry(node.num, title, node.effectiveLongName), listed)
+            quietNotify(TAG_NEW_NODE, NEW_NODES_ID, createNewNodesNotification(post.nodes, alert = post.alert))
+        }
     }
 
-    override fun cancelNewNodeNotification(nodeNum: Int) = system.cancel(TAG_NEW_NODE, nodeNum)
+    /** Runs after any post already holding the lock, so a node posted before its retirement is still taken out. */
+    override fun cancelNewNodeNotification(nodeNum: Int) {
+        scope.launch {
+            newNodeMutex.withLock {
+                val remaining =
+                    newNodeDigest.remove(nodeNum, system.isActive(TAG_NEW_NODE, NEW_NODES_ID)) ?: return@withLock
+                if (remaining.isEmpty()) {
+                    system.cancel(TAG_NEW_NODE, NEW_NODES_ID)
+                } else {
+                    system.notify(TAG_NEW_NODE, NEW_NODES_ID, createNewNodesNotification(remaining, alert = false))
+                }
+            }
+        }
+    }
 
     override suspend fun showNodeSilenceNotification(node: Node, title: String) {
         ensureChannels()
@@ -1452,15 +1482,18 @@ internal constructor(
         val lastIndex = history.lastIndex
         val messages = buildList {
             history.forEachIndexed { index, msg ->
-                // Use the node attached to the message directly to ensure correct identification
+                // Our own messages carry no sender, so the platform attributes them to the style's user; a named sender
+                // reads as someone else and, after a reply, becomes the notification's title.
                 val person =
                     PersonSpec(
                         name = msg.node.effectiveLongName,
                         key = msg.node.user.id,
-                        // Favorite nodes feed the system's conversation-priority ranking (shade ordering, suggestions).
+                        // Favorite nodes feed the system's conversation-priority ranking (shade ordering,
+                        // suggestions).
                         important = msg.node.isFavorite,
                         avatar = avatarOf(msg.node),
                     )
+                        .takeUnless { msg.fromLocal }
 
                 val messageText =
                     msg.originalMessage?.let { original ->
@@ -1485,6 +1518,7 @@ internal constructor(
                                 AvatarKind.Label,
                             ),
                         )
+                            .takeUnless { reaction.user.id == me.key }
                     add(
                         MessageSpec(
                             strings.string(Res.string.notification_reaction_to, reaction.emoji, snippet(msg.text)),
@@ -1590,6 +1624,26 @@ internal constructor(
             showWhen = true,
             text = message,
             style = StyleSpec.BigText(message),
+        )
+    }
+
+    /** [nodes] is most recent first; a single node reads and opens as it always has, more open the node list. */
+    private suspend fun createNewNodesNotification(nodes: List<NewNodeDigest.Entry>, alert: Boolean): NotificationSpec {
+        val single = nodes.singleOrNull()
+        val title = single?.title ?: strings.plural(Res.plurals.new_nodes_seen_count, nodes.size, nodes.size)
+        val lines = nodes.take(MAX_NEW_NODE_LINES).map { it.name }
+        return NotificationSpec(
+            channel = NotificationChannelSpec.NewNodes,
+            tap = single?.let { openNodeDetailTarget(it.num) } ?: deepLink(NotificationDeepLinks.NODES, NEW_NODES_ID),
+            category = Notification.CATEGORY_STATUS,
+            autoCancel = true,
+            silent = !alert,
+            group = GROUP_KEY_NEW_NODES,
+            title = title,
+            whenMillis = nowMillis,
+            showWhen = true,
+            text = lines.joinToString(", "),
+            style = if (single != null) StyleSpec.BigText(single.name) else StyleSpec.Inbox(title, lines),
         )
     }
 

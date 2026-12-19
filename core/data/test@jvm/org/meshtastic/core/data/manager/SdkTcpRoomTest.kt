@@ -18,14 +18,10 @@ package org.meshtastic.core.data.manager
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.LifecycleRegistry
-import androidx.lifecycle.coroutineScope
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
@@ -77,6 +73,7 @@ import org.meshtastic.core.service.ServiceRepositoryImpl
 import org.meshtastic.core.service.SharedRadioInterfaceService
 import org.meshtastic.core.testing.FakeLocalStatsExtendedDataSource
 import org.meshtastic.core.testing.ble.FakeBluetoothRepository
+import org.meshtastic.core.testing.lifecycle.TestLifecycleOwner
 import org.meshtastic.core.testing.mqtt.FakeMqttManager
 import org.meshtastic.core.testing.network.FakeNetworkRepository
 import org.meshtastic.core.testing.node.FakeLocalStatsDataSource
@@ -178,7 +175,7 @@ class SdkTcpRoomTest {
         val prefs = FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "sdk-lockdown-${Uuid.random()}.preferences_pb"
         val store = PreferenceDataStoreFactory.createWithPath(scope = scope, produceFile = { prefs })
         val databases = TestDatabases(store.asDatabaseDataStore(), dispatchers)
-        val lifecycle = TestLifecycleOwner()
+        val lifecycle = TestLifecycleOwner(Lifecycle.State.STARTED)
         val address = "t127.0.0.1:$port"
         val passphraseStore = FakeLockdownPassphraseStore()
         if (autoUnlock) passphraseStore.savePassphrase(address, TEST_PASSPHRASE, boots = 5, hours = 0)
@@ -247,7 +244,7 @@ class SdkTcpRoomTest {
             }
         } finally {
             radio.disconnect()
-            lifecycle.destroy()
+            lifecycle.destroyAndAwait()
             databases.close()
             job.cancelAndJoin()
             FileSystem.SYSTEM.delete(prefs)
@@ -264,7 +261,7 @@ class SdkTcpRoomTest {
         val prefs = FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "sdk-tcp-${Uuid.random()}.preferences_pb"
         val store = PreferenceDataStoreFactory.createWithPath(scope = scope, produceFile = { prefs })
         val databases = TestDatabases(store.asDatabaseDataStore(), dispatchers)
-        val lifecycleOwner = TestLifecycleOwner()
+        val lifecycleOwner = TestLifecycleOwner(Lifecycle.State.STARTED)
         val lifecycle = lifecycleOwner.lifecycle
         val address = "t$host:$port"
         val radio = createRadio(lifecycle, dispatchers, address, ServiceRepositoryImpl()) { SessionOnlyLink() }
@@ -309,7 +306,7 @@ class SdkTcpRoomTest {
             }
         } finally {
             radio.disconnect()
-            lifecycleOwner.destroy()
+            lifecycleOwner.destroyAndAwait()
             databases.close()
             job.cancelAndJoin()
             FileSystem.SYSTEM.delete(prefs)
@@ -555,18 +552,6 @@ class SdkTcpRoomTest {
                 client.disconnect()
                 reader.cancelAndJoin()
             }
-        }
-    }
-
-    private class TestLifecycleOwner : LifecycleOwner {
-        override val lifecycle = LifecycleRegistry.createUnsafe(this).apply { currentState = Lifecycle.State.STARTED }
-
-        suspend fun destroy() {
-            val scope = lifecycle.coroutineScope
-            lifecycle.currentState = Lifecycle.State.DESTROYED
-            // Collectors finish cancelling on Room's threads; one still running would resume on a reset main
-            // dispatcher.
-            scope.coroutineContext[Job]?.join()
         }
     }
 

@@ -50,7 +50,6 @@ import org.meshtastic.core.domain.usecase.settings.NodePresenceUseCase
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.Node
-import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.NodeExtraMode
 import org.meshtastic.core.model.NodeExtraStats
 import org.meshtastic.core.model.NodeListDensity
@@ -58,6 +57,8 @@ import org.meshtastic.core.model.NodePresence
 import org.meshtastic.core.model.NodePresenceState
 import org.meshtastic.core.model.NodeSortOption
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.model.deviceImageUrl
+import org.meshtastic.core.model.directMessageContactKey
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.model.noiseFloorOrNull
@@ -70,7 +71,6 @@ import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.MessagingController
 import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.NodeRepository
-import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.nodePresenceFlow
 import org.meshtastic.core.ui.viewmodel.safeLaunch
@@ -79,8 +79,6 @@ import org.meshtastic.feature.node.detail.NodeManagementActions
 import org.meshtastic.feature.node.detail.NodeRequestActions
 import org.meshtastic.feature.node.domain.usecase.GetFilteredNodesUseCase
 import org.meshtastic.feature.node.health.calmed
-import org.meshtastic.proto.ChannelSet
-import org.meshtastic.proto.Config
 import org.meshtastic.proto.LocalStats
 import org.meshtastic.proto.NeighborInfo
 import org.meshtastic.proto.PortNum
@@ -91,7 +89,6 @@ import org.meshtastic.proto.Telemetry
 class NodeListViewModel(
     @Assisted private val savedStateHandle: SavedStateHandle,
     private val nodeRepository: NodeRepository,
-    private val radioConfigRepository: RadioConfigRepository,
     connectionStateProvider: ConnectionStateProvider,
     private val adminController: AdminController,
     private val messagingController: MessagingController,
@@ -498,7 +495,7 @@ class NodeListViewModel(
     private suspend fun resolveDeviceImageUrl(hwModel: Int) {
         val hw = deviceHardwareRepository.getDeviceHardwareByModel(hwModel).getOrNull() ?: return
         val imageFile = hw.heroImageFile ?: return
-        val url = "$FLASHER_DEVICE_IMAGE_BASE_URL$imageFile"
+        val url = deviceImageUrl(imageFile)
         _deviceImageUrls.value = _deviceImageUrls.value + (hwModel to url)
     }
 
@@ -509,14 +506,6 @@ class NodeListViewModel(
         }
 
     fun setSortOption(sort: NodeSortOption) = nodeFilterPreferences.setNodeSort(sort)
-
-    fun setChannels(channelSet: ChannelSet) = safeLaunch(tag = "setChannels") {
-        radioConfigRepository.replaceAllSettings(channelSet.settings)
-        val newLoraConfig = channelSet.lora_config
-        if (newLoraConfig != null) {
-            adminController.setLocalConfig(Config.Builder().also { wb -> wb.lora = newLoraConfig }.build())
-        }
-    }
 
     fun favoriteNode(node: Node) = nodeManagementActions.requestFavoriteNode(viewModelScope, node)
 
@@ -536,12 +525,7 @@ class NodeListViewModel(
     }
 
     /** Returns the contact key for navigating to a direct message conversation with this node. */
-    fun getDirectMessageRoute(node: Node): String {
-        val ourNode = ourNodeInfo.value
-        val hasPKC = ourNode?.hasPKC == true && node.hasPKC
-        val channel = if (hasPKC) NodeAddress.PKC_CHANNEL_INDEX else node.channel
-        return "${channel}${node.user.id}"
-    }
+    fun getDirectMessageRoute(node: Node): String = node.directMessageContactKey(ourNodeInfo.value).value
 
     /** Start time of the last traceroute, shared with the detail buttons: firmware allows one per 30 s window. */
     val lastTracerouteTime: StateFlow<Long?> = nodeRequestActions.lastTracerouteTime
