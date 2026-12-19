@@ -287,7 +287,9 @@ private fun Columns(
     reveal.update(columns.map { it.contentKey }, animate = motionScale > 0f)
     val handlePx = with(density) { HANDLE_WIDTH.roundToPx() }
     val minPanePx = with(density) { ThreeColumnWidths.MIN_PANE_DP.dp.roundToPx() }
-    val narrowList = layout == ColumnsLayout.LIST_DETAIL && MeshtasticPanes.isNarrowList(columns.first())
+    val narrowList =
+        (layout == ColumnsLayout.LIST_DETAIL || layout == ColumnsLayout.SINGLE) &&
+            MeshtasticPanes.isNarrowList(columns.first())
     // The columns touch each other (the top bars join in the middle); the dividers are only handles drawn over the
     // seam. The usable width in dp, for the dividers' drag maths.
     val usableDp = totalPx.coerceAtLeast(0) / density.density
@@ -374,7 +376,15 @@ private fun Columns(
                     listOf(listW, (usable - listW - extraW).coerceAtLeast(0), extraW)
                 }
 
-                ColumnsLayout.SINGLE -> listOf(usable)
+                // The list keeps the width it has beside a detail; the rest stays empty, as in the library's layout.
+                ColumnsLayout.SINGLE -> {
+                    val share = if (MeshtasticPanes.isNarrowList(columns.first())) {
+                        widths.chatListDetailShare
+                    } else {
+                        widths.listDetailShare
+                    }
+                    listOf((usable * share).toInt().coerceIn(0, usable))
+                }
 
                 ColumnsLayout.LIST_DETAIL -> {
                     val share = if (narrowList) widths.chatListDetailShare else widths.listDetailShare
@@ -468,7 +478,8 @@ private class ColumnReveal {
     fun update(keys: List<Any>, animate: Boolean) {
         val before = known
         if (before != null && animate) {
-            val grows = keys.size > count
+            // Only a third screen makes the others give way; a detail beside a lone list just slides in.
+            val grows = keys.size > count && count > 1
             keys.forEach { key ->
                 if (key !in before && key !in animations) {
                     animations[key] = Animatable(0f)
