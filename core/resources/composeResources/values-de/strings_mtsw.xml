@@ -4767,5 +4767,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">Über %1$s</string>
     <string name="node_list_help_hops_title">Hops und „über“</string>
-    <string name="node_list_help_hops_body">Hops ist die Anzahl der Geräte, die ein Paket durchlaufen hat, bevor es Ihr Funkgerät erreicht hat. Die Reihe aus sieben Balken zeigt dasselbe: Nur der Balken mit der Hop-Nummer leuchtet, in der Farbe für jeden Hop – von Grün (1) bis Rot (7). „Über“ ist das Gerät, über das das letzte Paket von diesem Knoten zu Ihnen gelangt ist, also das letzte Relais auf dem Weg.</string>
+    <string name="node_list_help_hops_body">Hops ist die Anzahl der Geräte, die ein Paket durchlaufen hat, bevor es Ihr Funkgerät erreicht hat. Nur der Balken mit der Hop-Nummer leuchtet. Seine Farbe zeigt, wie weit der Knoten entfernt ist: Gelb für 1 Hop, Orange für 3, Rot für 5 und Violett für 7, die Hops dazwischen in Mischtönen. Je weiter weg, desto wärmer und violetter ist die Farbe, und desto schwächer ist die Verbindung meist. „Über“ ist das Gerät, über das das letzte Paket von diesem Knoten zu Ihnen gelangt ist, also das letzte Relais auf dem Weg.</string>
 </resources>

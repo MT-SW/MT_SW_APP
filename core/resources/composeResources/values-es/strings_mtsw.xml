@@ -5545,5 +5545,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">vía %1$s</string>
     <string name="node_list_help_hops_title">Saltos y «vía»</string>
-    <string name="node_list_help_hops_body">Los saltos son el número de dispositivos por los que pasó un paquete antes de llegar a su radio. La fila de siete barras muestra lo mismo: solo se ilumina la barra con el número del salto, en su propio color para cada salto, desde verde (1) hasta rojo (7). «Vía» es el dispositivo por el que llegó hasta usted el último paquete de este nodo, es decir, el último repetidor del camino.</string>
+    <string name="node_list_help_hops_body">Los saltos son el número de dispositivos por los que pasó un paquete antes de llegar a su radio. Solo se ilumina la barra con el número del salto. Su color indica a qué distancia está el nodo: amarillo para 1 salto, naranja para 3, rojo para 5 y morado para 7, y los saltos intermedios tienen tonos mezclados. Cuanto más lejos, más cálido y más morado es el color, y normalmente más débil es la conexión. «Vía» es el dispositivo por el que llegó hasta usted el último paquete de este nodo, es decir, el último repetidor del camino.</string>
 </resources>

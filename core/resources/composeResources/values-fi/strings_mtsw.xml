@@ -4454,5 +4454,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">%1$s kautta</string>
     <string name="node_list_help_hops_title">Hypyt ja ”kautta”</string>
-    <string name="node_list_help_hops_body">Hypyt ovat laitteiden määrä, joiden kautta paketti kulki ennen kuin se saapui radioon. Seitsemän palkin rivi näyttää saman: vain hyppyjen numeroa vastaava palkki syttyy, omalla värillään jokaiselle hypylle, vihreästä (1) punaiseen (7). ”Kautta” on laite, jonka kautta tämän solmun viimeisin paketti saapui perille, eli matkan viimeinen välittäjä.</string>
+    <string name="node_list_help_hops_body">Hypyt ovat laitteiden määrä, joiden kautta paketti kulki ennen kuin se saapui radioon. Syttyy vain hyppyn numeroa vastaava palkki. Sen väri kertoo, kuinka kaukana solmu on: keltainen 1 hypylle, oranssi 3:lle, punainen 5:lle ja violetti 7:lle, ja niiden väliin jäävät hypyt ovat sekoitusvärejä. Mitä kauempana solmu on, sitä lämpimämpi ja violetimpi väri on, ja yhteys on yleensä heikompi. ”Kautta” on laite, jonka kautta tämän solmun viimeisin paketti saapui perille, eli matkan viimeinen välittäjä.</string>
 </resources>

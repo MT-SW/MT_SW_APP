@@ -5546,5 +5546,5 @@
     <string name="list_reorder_delay_seconds">%1$s mp</string>
     <string name="node_relay_via">%1$s keresztül</string>
     <string name="node_list_help_hops_title">Ugrások és „keresztül”</string>
-    <string name="node_list_help_hops_body">Az ugrások száma azt mutatja, hány eszközön ment keresztül a csomag, mielőtt elérte a rádiódat. A hét sávból álló sor ugyanezt mutatja: csak az ugrás számának megfelelő sáv világít, minden ugrásnak saját színnel, zöldtől (1) a pirosig (7). A „keresztül” az az eszköz, amelyen keresztül az adott csomóponttól érkezett utolsó csomag hozzád eljutott, vagyis az út során utolsó továbbító eszköz.</string>
+    <string name="node_list_help_hops_body">Az ugrások száma azt mutatja, hány eszközön ment keresztül a csomag, mielőtt elérte a rádiódat. Csak az ugrás számának megfelelő sáv világít. Színe mutatja, milyen messze van a csomópont: sárga az 1 ugrásnál, narancssárga a 3-nál, piros az 5-nél és lila a 7-nél, a köztes ugrások vegyes árnyalatúak. Minél távolabb van a csomópont, annál melegebb és lilásabb a szín, a kapcsolat pedig általában annál gyengébb. A „keresztül” az az eszköz, amelyen keresztül az adott csomóponttól érkezett utolsó csomag hozzád eljutott, vagyis az út során utolsó továbbító eszköz.</string>
 </resources>

@@ -3495,7 +3495,7 @@
     <string name="node_list_help_battery_medium">20% to 49%: getting lower, time to think about charging. Shown in red.</string>
     <string name="node_list_help_battery_title">Battery level</string>
     <string name="node_list_help_battery_unknown">No battery information from this node.</string>
-    <string name="node_list_help_hops_body">Hops is the number of devices a packet passed through before it reached your radio. The row of seven bars shows the same: only the bar with the hop number is lit, in its own colour for each hop, from green (1) to red (7). “Via” is the device the last packet from this node came to you through, that is, the last relay on the way.</string>
+    <string name="node_list_help_hops_body">Hops is the number of devices a packet passed through before it reached your radio. The row of seven bars shows the same: only the bar with the hop number is lit. Its colour tells how far the node is: yellow for 1 hop, orange for 3, red for 5 and purple for 7, with the hops in between in mixed shades. The further away, the warmer and the more purple the colour, and the weaker the connection usually is. “Via” is the device the last packet from this node came to you through, that is, the last relay on the way.</string>
     <string name="node_list_help_hops_title">Hops and “via”</string>
     <string name="node_list_help_node_details">Node Details</string>
     <string name="node_list_help_roles_title">Node Roles</string>

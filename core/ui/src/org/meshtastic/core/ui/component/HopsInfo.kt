@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
@@ -35,6 +36,10 @@ import org.meshtastic.core.resources.hops_away
 import org.meshtastic.core.ui.icon.HopCount
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.AppTheme
+import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
+import org.meshtastic.core.ui.theme.StatusColors.StatusPurple
+import org.meshtastic.core.ui.theme.StatusColors.StatusRed
+import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
 
 @Composable
 fun HopsInfo(hops: Int, modifier: Modifier = Modifier, contentColor: Color = MaterialTheme.colorScheme.onSurface) {
@@ -56,13 +61,15 @@ fun HopsInfoPreview() {
 
 /**
  * MT_SW: the hop count as a row of seven narrow bars. Only the bar with the node's hop number is lit: it is taller and
- * has its own colour for every hop (green for one hop, through yellow and orange to red for seven). The other bars stay
- * grey.
+ * has its own colour for every hop, taken from the app's status colours: yellow (1), orange (3), red (5) and purple
+ * (7), with the hops in between mixed from their neighbours. The other bars stay grey.
  */
 @Composable
 fun HopsBars(hops: Int, modifier: Modifier = Modifier, contentColor: Color = MaterialTheme.colorScheme.onSurface) {
     val lit = hops.coerceIn(0, HOPS_BAR_COUNT)
     val off = secondaryContentColor(contentColor).copy(alpha = HOPS_BAR_OFF_ALPHA)
+    val scheme = MaterialTheme.colorScheme
+    val anchors = listOf(scheme.StatusYellow, scheme.StatusOrange, scheme.StatusRed, scheme.StatusPurple)
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
@@ -75,22 +82,21 @@ fun HopsBars(hops: Int, modifier: Modifier = Modifier, contentColor: Color = Mat
                         width = if (isLit) HOPS_BAR_LIT_WIDTH_DP.dp else HOPS_BAR_WIDTH_DP.dp,
                         height = if (isLit) HOPS_BAR_LIT_HEIGHT_DP.dp else HOPS_BAR_HEIGHT_DP.dp,
                     )
-                    .background(if (isLit) HOP_COLORS[index] else off, RoundedCornerShape(HOPS_BAR_CORNER_DP.dp)),
+                    .background(
+                        if (isLit) hopColor(anchors, index) else off,
+                        RoundedCornerShape(HOPS_BAR_CORNER_DP.dp),
+                    ),
             )
         }
     }
 }
 
-private val HOP_COLORS =
-    listOf(
-        Color(0xFF3DDC4A),
-        Color(0xFF9BD93C),
-        Color(0xFFD9C93A),
-        Color(0xFFE8A13A),
-        Color(0xFFE8782F),
-        Color(0xFFE5532D),
-        Color(0xFFD93636),
-    )
+/** Colour of the bar at [index] (0..6): the four anchors sit on bars 1, 3, 5 and 7, the others are mixed halfway. */
+private fun hopColor(anchors: List<Color>, index: Int): Color {
+    val position = index * (anchors.size - 1) / (HOPS_BAR_COUNT - 1).toFloat()
+    val lower = position.toInt().coerceAtMost(anchors.size - 2)
+    return lerp(anchors[lower], anchors[lower + 1], position - lower)
+}
 
 private const val HOPS_BAR_COUNT = 7
 private const val HOPS_BAR_OFF_ALPHA = 0.3f

@@ -4525,5 +4525,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">přes %1$s</string>
     <string name="node_list_help_hops_title">Skoky a „přes“</string>
-    <string name="node_list_help_hops_body">Skoky je počet zařízení, kterými paket prošel, než dorazil k vašemu rádiu. Řada sedmi sloupků ukazuje totéž: svítí jen sloupek s číslem skoku, v barvě pro každý skok – od zelené (1) po červenou (7). „Přes“ je zařízení, kterým k vám poslední paket od tohoto uzlu dorazil, tedy poslední předávací uzel na cestě.</string>
+    <string name="node_list_help_hops_body">Skoky je počet zařízení, kterými paket prošel, než dorazil k vašemu rádiu. Svítí jen sloupek s číslem skoku. Jeho barva ukazuje, jak daleko uzel je: žlutá pro 1 skok, oranžová pro 3, červená pro 5 a fialová pro 7, skoky mezi nimi mají smíšené odstíny. Čím dál, tím teplejší a fialovější je barva a tím obvykle slabší je spojení. „Přes“ je zařízení, kterým k vám poslední paket od tohoto uzlu dorazil, tedy poslední předávací uzel na cestě.</string>
 </resources>

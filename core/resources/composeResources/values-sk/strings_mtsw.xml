@@ -6014,5 +6014,5 @@
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">cez %1$s</string>
     <string name="node_list_help_hops_title">Skoky a „cez“</string>
-    <string name="node_list_help_hops_body">Skoky je počet zariadení, ktorými paket prešiel, kým dorazil k vášmu rádiu. Rad siedmich pruhov ukazuje to isté: svieti len pruh s číslom skoku, vo vlastnej farbe pre každý skok – od zelenej (1) po červenú (7). „Cez“ je zariadenie, ktorým sa posledný paket od tohto uzla dostal až k vám, teda posledné preposielajúce zariadenie na ceste.</string>
+    <string name="node_list_help_hops_body">Skoky je počet zariadení, ktorými paket prešiel, kým dorazil k vášmu rádiu. Svieti len pruh s číslom skoku. Jeho farba ukazuje, ako ďaleko uzol je: žltá pre 1 skok, oranžová pre 3, červená pre 5 a fialová pre 7, skoky medzi nimi majú zmiešané odtiene. Čím ďalej, tým teplejšia a fialovejšia je farba a tým je spojenie zvyčajne slabšie. „Cez“ je zariadenie, ktorým sa posledný paket od tohto uzla dostal až k vám, teda posledné preposielajúce zariadenie na ceste.</string>
 </resources>
