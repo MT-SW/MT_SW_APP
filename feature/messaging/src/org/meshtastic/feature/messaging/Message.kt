@@ -19,6 +19,11 @@
 package org.meshtastic.feature.messaging
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -148,6 +153,7 @@ import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.BottomBarEntrance
 import org.meshtastic.core.ui.component.holdBuzz
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.smartScrollToIndex
@@ -648,6 +654,7 @@ fun MessageScreen(
             }
         },
         bottomBar = {
+            BottomBarEntrance {
             ComposerOrNotice(
                 isRetiredChannel = isRetiredChannel,
                 sendBlockedByTransparentMode = sendBlockedByTransparentMode,
@@ -684,6 +691,7 @@ fun MessageScreen(
                         },
                     )
                 }
+            }
             }
         },
     ) { paddingValues ->
@@ -1223,7 +1231,11 @@ internal fun MessageInput(
                 Spacer(modifier = Modifier.weight(1f))
             }
             // Markdown formatting toolbar — shown once the field is focused and holds enough text to format.
-            if (isEnabled && isFocused && currentText.length >= FORMATTING_TOOLBAR_MIN_CHARS) {
+            AnimatedVisibility(
+                visible = isEnabled && isFocused && currentText.length >= FORMATTING_TOOLBAR_MIN_CHARS,
+                enter = fadeIn() + expandHorizontally(expandFrom = Alignment.End) + slideInVertically { it / 2 },
+                exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.End),
+            ) {
                 FormattingToolbar(state = textFieldState, modifier = Modifier.padding(horizontal = 8.dp))
             }
         }

@@ -18,6 +18,12 @@
 
 package org.meshtastic.feature.messaging.component
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -113,7 +119,11 @@ internal fun OutgoingTranslateAction(
     }
 
     // A small grey chip above the field, only while there is text to translate: no extra row sits under the field.
-    if (textFieldState.text.isNotBlank()) {
+    AnimatedVisibility(
+        visible = textFieldState.text.isNotBlank(),
+        enter = fadeIn() + expandHorizontally(expandFrom = Alignment.Start) + slideInVertically { it / 2 },
+        exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.Start),
+    ) {
         Row(modifier = modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.Start) {
             AssistChip(
                 onClick = {
