@@ -130,7 +130,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** The scale of those animations: an index into [PAGE_MOTION_SCALES] (0 = no animation, 4 = normal speed). */
         const val PAGE_MOTION_SCALE = "motion.pageScale"
         val PAGE_MOTION_SCALES =
-            floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f, 3f, 3.5f, 4f)
+            floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f, 3f, 3.5f, 4f, 5f, 6f, 8f)
 
         /** [PAGE_MOTION_SCALES] index of the normal speed. */
         const val PAGE_MOTION_SCALE_NORMAL = 4
@@ -141,8 +141,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** Screen transitions start at ×2.5 (index 10): ×3 made going into a node's details feel too long. */
         const val SCREEN_MOTION_SCALE_DEFAULT = 10
 
-        /** Cards, windows and expanding sections (the neighbours) start at ×4 (index 13): ×3 was too quick. */
-        const val POP_MOTION_SCALE_DEFAULT = 13
+        /** Cards, windows and expanding sections (the neighbours) start at ×6 (index 15): ×3 and ×4 were too quick. */
+        const val POP_MOTION_SCALE_DEFAULT = 15
 
         /**
          * Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES].
@@ -185,8 +185,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val MESSAGE_MOTION_GROW = 2
         const val MESSAGE_MOTION_FADE = 3
 
-        /** [PAGE_MOTION_SCALES] index of ×4, where the messages start (×3 was too quick). */
-        const val MESSAGE_MOTION_SCALE_DEFAULT = 13
+        /** [PAGE_MOTION_SCALES] index of ×6, where the messages start (×3 and ×4 were too quick). */
+        const val MESSAGE_MOTION_SCALE_DEFAULT = 15
 
         /** The route (traceroute) on the map fading in: an index into [PAGE_MOTION_SCALES]. */
         const val ROUTE_MOTION_SCALE = "motion.routeScale"

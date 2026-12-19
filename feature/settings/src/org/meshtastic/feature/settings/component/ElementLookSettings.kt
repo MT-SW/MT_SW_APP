@@ -712,7 +712,7 @@ private fun MotionStyleDropdown(
     )
 }
 
-/** One slider of an animation scale: off at the left end, then ×0.25 up to ×2.5 (the normal speed is ×1). */
+/** One slider of an animation scale: off at the left end, then ×0.25 up to ×8 (the normal speed is ×1). */
 @Composable
 private fun MotionScaleSlider(
     title: StringResource,
