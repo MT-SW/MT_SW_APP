@@ -62,7 +62,9 @@ private const val ARRIVE_SIDE_FACTOR = 3f
 private const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
 
-private val Decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+// Starts gently and ends softly: the old curve (0.05, 0.7, 0.1, 1) was nearly all done in the first moments, so a card
+// seemed to appear at once and only then slowly settle. This one begins from nothing and rises steadily.
+private val Decelerate = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
 
 /**
  * The scale of one kind of animation: the person's choice in Look, a slider for each kind ([option] is its key, such as
