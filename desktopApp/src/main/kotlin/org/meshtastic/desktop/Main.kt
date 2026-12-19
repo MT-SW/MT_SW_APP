@@ -131,6 +131,7 @@ import org.meshtastic.core.ui.util.LocalNeighborMapProvider
 import org.meshtastic.core.ui.util.LocalNodeTrackMapProvider
 import org.meshtastic.core.ui.util.LocalPlannerAvailable
 import org.meshtastic.core.ui.util.LocalTerminateApplication
+import org.meshtastic.core.ui.util.LocalScreenWakeLock
 import org.meshtastic.core.ui.util.LocalTracerouteMapOverlayInsetsProvider
 import org.meshtastic.core.ui.util.LocalTracerouteMapProvider
 import org.meshtastic.core.ui.util.LocalWipeApplicationData
@@ -145,6 +146,7 @@ import org.meshtastic.desktop.mcp.DesktopMcpLifecycle
 import org.meshtastic.desktop.notification.DesktopOS
 import org.meshtastic.desktop.notification.DesktopSosAlarmSound
 import org.meshtastic.desktop.notification.NotificationClicks
+import org.meshtastic.desktop.power.DesktopScreenWakeLock
 import org.meshtastic.desktop.tray.SniTrayEffect
 import org.meshtastic.desktop.tray.TRAY_ICON_DARK
 import org.meshtastic.desktop.tray.TRAY_ICON_LIGHT
@@ -677,6 +679,7 @@ private fun ApplicationScope.MeshtasticWindow(
         onPreviewKeyEvent = { event -> handleKeyboardShortcut(event, multiBackstack, ::exitApplication) },
     ) {
         val eventEdition by uiViewModel.eventEdition.collectAsStateWithLifecycle()
+        val screenWakeLock = remember { DesktopScreenWakeLock() }
 
         CoilImageLoaderSetup(accessors)
         // Provided ahead of any map, so no map attaches to a renderer its host can't use.
@@ -691,6 +694,8 @@ private fun ApplicationScope.MeshtasticWindow(
                             val _ = runCatching { File(desktopDataDir()).deleteRecursively() }
                             exitProcess(0)
                         },
+                    // Compose's keepScreenOn does nothing on desktop, so screens that keep awake hold the OS here.
+                    LocalScreenWakeLock provides screenWakeLock,
                     LocalMapViewProvider provides desktopMapViewProvider(),
                     LocalPlannerAvailable provides true,
                     // mapGraph renders the Map tab through this seam, not through LocalMapViewProvider
