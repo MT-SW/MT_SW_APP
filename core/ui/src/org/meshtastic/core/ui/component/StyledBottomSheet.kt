@@ -147,6 +147,8 @@ fun ModalBottomSheet(
         Surface(
             modifier =
             modifier
+                // MT_SW: the window grows and fades in by the card and window animation scale (Look settings).
+                .popIn()
                 .padding((if (standardWidth) STANDARD_MARGIN_DP else WINDOW_MARGIN_DP).dp)
                 .widthIn(max = (if (standardWidth) STANDARD_WIDTH_DP else WINDOW_MAX_WIDTH_DP).dp)
                 .fillMaxWidth()
