@@ -18,6 +18,11 @@
 
 package org.meshtastic.feature.messaging.ui.translator
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -185,13 +190,19 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
             }
         }
 
-        if (state.busy) {
-            IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
-            Text(
-                text = stringResource(Res.string.translator_loading_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        AnimatedVisibility(
+            visible = state.busy,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            Column {
+                IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
+                Text(
+                    text = stringResource(Res.string.translator_loading_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
 
         state.error?.let { error ->
@@ -210,7 +221,11 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
             )
         }
 
-        if (state.testLines.isNotEmpty() || state.testing) {
+        AnimatedVisibility(
+            visible = state.testLines.isNotEmpty() || state.testing,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
             // The translation test (the /tłumacz command): every sentence with its translation, check and time.
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -255,7 +270,11 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
             }
         }
 
-        if (state.output.isNotBlank()) {
+        AnimatedVisibility(
+            visible = state.output.isNotBlank(),
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(
