@@ -28,8 +28,8 @@ import org.meshtastic.core.common.util.forEachInWindow
 import org.meshtastic.core.common.util.handledLaunch
 import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.NodeController
-import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.NodeManager
+import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.RadioRequestRejectedException
 import org.meshtastic.core.repository.UiPrefs
@@ -143,11 +143,17 @@ internal class NodeControllerImpl(
         uiPrefs.editPendingRadioRemovals(myNum) { it + nodeNum }
         if (sessionAdmin.activeSession.value == null) {
             Logger.i { "Node removal for $nodeNum kept for the next connection (no radio session)" }
-            return
+        } else {
+            sendRemoval(myNum, nodeNum)
         }
-        // A busy moment can make the radio link refuse the command; wait and try again, or the radio keeps the node and
-        // it returns on the next connect. The call returns when the radio has answered (or after a timeout, when the
-        // removal stays on the pending list), so callers can keep a few removals in flight at once.
+    }
+
+    /**
+     * A busy moment can make the radio link refuse the command; wait and try again, or the radio keeps the node and it
+     * returns on the next connect. The call returns when the radio has answered (or after a timeout, when the removal
+     * stays on the pending list), so callers can keep a few removals in flight at once.
+     */
+    private suspend fun sendRemoval(myNum: Int, nodeNum: Int) {
         repeat(REMOVE_ATTEMPTS) { attempt ->
             try {
                 val result =
@@ -156,7 +162,9 @@ internal class NodeControllerImpl(
                     }
                 when (result) {
                     is AdminResult.Success -> uiPrefs.editPendingRadioRemovals(myNum) { it - nodeNum }
+
                     null -> Logger.w { "Node removal for $nodeNum: no answer from the radio in time, kept as pending" }
+
                     else -> {
                         Logger.w { "Node removal for $nodeNum was not applied: $result" }
                         nodeManager.cancelPendingRemoval(nodeNum)

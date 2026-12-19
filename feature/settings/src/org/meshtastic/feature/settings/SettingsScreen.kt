@@ -50,11 +50,11 @@ import org.meshtastic.core.resources.app_functions_settings_summary
 import org.meshtastic.core.resources.app_settings
 import org.meshtastic.core.resources.bottom_nav_settings
 import org.meshtastic.core.resources.device_links
+import org.meshtastic.core.resources.discovery_local_mesh
 import org.meshtastic.core.resources.filter_settings
 import org.meshtastic.core.resources.fr_HT
 import org.meshtastic.core.resources.help_and_documentation
 import org.meshtastic.core.resources.location_precise_blocked_toast
-import org.meshtastic.core.resources.discovery_local_mesh
 import org.meshtastic.core.resources.permission_blocked_in_browser_notice
 import org.meshtastic.core.resources.preferences_language
 import org.meshtastic.core.resources.preferences_system_default
@@ -66,8 +66,8 @@ import org.meshtastic.core.resources.units
 import org.meshtastic.core.resources.wifi_devices
 import org.meshtastic.core.resources.zh_CN
 import org.meshtastic.core.resources.zh_TW
-import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
+import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.floatingBarEndPadding
@@ -79,20 +79,20 @@ import org.meshtastic.core.ui.icon.FilterList
 import org.meshtastic.core.ui.icon.FormatPaint
 import org.meshtastic.core.ui.icon.HelpOutline
 import org.meshtastic.core.ui.icon.Language
-import org.meshtastic.core.ui.icon.PermScanWifi
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.PermScanWifi
 import org.meshtastic.core.ui.icon.SettingsRemote
 import org.meshtastic.core.ui.icon.Wifi
 import org.meshtastic.core.ui.util.isBluetoothSupported
 import org.meshtastic.core.ui.util.rememberNotificationPermissionState
 import org.meshtastic.feature.settings.component.AppInfoSection
 import org.meshtastic.feature.settings.component.CacheLimitPreference
-import org.meshtastic.feature.settings.component.PlatformNotificationSettings
 import org.meshtastic.feature.settings.component.DataExportItems
 import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.component.FullMessageTimestampsSetting
 import org.meshtastic.feature.settings.component.NotificationSection
 import org.meshtastic.feature.settings.component.PermissionsSettingsContent
+import org.meshtastic.feature.settings.component.PlatformNotificationSettings
 import org.meshtastic.feature.settings.component.PrivacySettingsContent
 import org.meshtastic.feature.settings.component.RadioAdminAppBar
 import org.meshtastic.feature.settings.component.ThemePickerDialog
@@ -184,7 +184,7 @@ fun SettingsScreen(
                         databaseBackup = databaseBackup,
                         profileTransfer = profileTransfer,
                         onClearResponse = radioConfigViewModel::clearPacketResponse,
-                        onSetSnifferEnabled = { radioConfigViewModel.setSnifferEnabled(it) },
+                        onToggleSniffer = { radioConfigViewModel.setSnifferEnabled(it) },
                         onNavigate = onNavigate,
                     )
                     if (state.isLocal) {
@@ -209,7 +209,7 @@ private fun RadioConfigSection(
     databaseBackup: DatabaseBackupActions,
     profileTransfer: DeviceProfileTransfer,
     onClearResponse: () -> Unit,
-    onSetSnifferEnabled: (Boolean) -> Unit,
+    onToggleSniffer: (Boolean) -> Unit,
     onNavigate: (Route) -> Unit,
 ) {
     RadioConfigItemList(
@@ -229,7 +229,7 @@ private fun RadioConfigSection(
         onRestoreDatabase = databaseBackup.onRestore,
         onMergeDatabase = databaseBackup.onMerge,
         onClearResponse = onClearResponse,
-        onSetSnifferEnabled = onSetSnifferEnabled,
+        onSetSnifferEnabled = onToggleSniffer,
         onNavigate = onNavigate,
         onImport = profileTransfer.onImport,
         onExport = profileTransfer.onExport,
@@ -361,6 +361,34 @@ private fun appSettingsUi(settings: SettingsViewModel, radio: RadioConfigViewMod
     )
 }
 
+/** The notification switches of the app, wired to the stored choices. */
+@Composable
+private fun NotificationSettingsFromUi(n: NotificationsUi) {
+    NotificationSection(
+        messagesEnabled = n.messages,
+        onToggleMessages = n.onMessages,
+        nodeEventsEnabled = n.nodeEvents,
+        onToggleNodeEvents = n.onNodeEvents,
+        lowBatteryEnabled = n.lowBattery,
+        onToggleLowBattery = n.onLowBattery,
+        reactionsEnabled = n.reactions,
+        onToggleReactions = n.onReactions,
+        newWaypointsEnabled = n.newWaypoints,
+        onToggleNewWaypoints = n.onNewWaypoints,
+        alertsEnabled = n.alerts,
+        onToggleAlerts = n.onAlerts,
+        radioNoticesEnabled = n.radioNotices,
+        onToggleRadioNotices = n.onRadioNotices,
+        updatesEnabled = n.updates,
+        onToggleUpdates = n.onUpdates,
+        nodeSilenceEnabled = n.nodeSilence,
+        onToggleNodeSilence = n.onNodeSilence,
+        nodeActiveEnabled = n.nodeActive,
+        onToggleNodeActive = n.onNodeActive,
+        permission = rememberNotificationPermissionState(),
+    )
+}
+
 @Composable
 private fun ColumnScope.AppSettingsSections(ui: AppSettingsUi, onNavigate: (Route) -> Unit) {
     val actions = rememberPlatformSettingsActions()
@@ -410,32 +438,7 @@ private fun ColumnScope.AppSettingsSections(ui: AppSettingsUi, onNavigate: (Rout
         AppScreenLinks(appFunctionsAvailable = actions.appFunctionsAvailable, onNavigate = onNavigate)
     }
 
-    if (settingsPlatform.notificationToggles) {
-        val n = ui.notifications
-        NotificationSection(
-            messagesEnabled = n.messages,
-            onToggleMessages = n.onMessages,
-            nodeEventsEnabled = n.nodeEvents,
-            onToggleNodeEvents = n.onNodeEvents,
-            lowBatteryEnabled = n.lowBattery,
-            onToggleLowBattery = n.onLowBattery,
-            reactionsEnabled = n.reactions,
-            onToggleReactions = n.onReactions,
-            newWaypointsEnabled = n.newWaypoints,
-            onToggleNewWaypoints = n.onNewWaypoints,
-            alertsEnabled = n.alerts,
-            onToggleAlerts = n.onAlerts,
-            radioNoticesEnabled = n.radioNotices,
-            onToggleRadioNotices = n.onRadioNotices,
-            updatesEnabled = n.updates,
-            onToggleUpdates = n.onUpdates,
-            nodeSilenceEnabled = n.nodeSilence,
-            onToggleNodeSilence = n.onNodeSilence,
-            nodeActiveEnabled = n.nodeActive,
-            onToggleNodeActive = n.onNodeActive,
-            permission = rememberNotificationPermissionState(),
-        )
-    }
+    if (settingsPlatform.notificationToggles) NotificationSettingsFromUi(ui.notifications)
     // Android: link to the system's channels and live updates; iPhone/iPad: the phone's own settings; always the test.
     PlatformNotificationSettings()
 
@@ -471,7 +474,11 @@ private fun ColumnScope.AppearanceItems(ui: AppearanceUi, actions: PlatformSetti
         ThemePickerDialog(currentMode = ui.theme, onClickTheme = ui.onSetTheme, onDismiss = { showThemePicker = false })
     }
     if (showUiScalePicker) {
-        UiScalePickerDialog(current = ui.uiScale, onClickScale = ui.onSetUiScale, onDismiss = { showUiScalePicker = false })
+        UiScalePickerDialog(
+            current = ui.uiScale,
+            onClickScale = ui.onSetUiScale,
+            onDismiss = { showUiScalePicker = false },
+        )
     }
     if (showUnitsPicker) {
         UnitsPickerDialog(

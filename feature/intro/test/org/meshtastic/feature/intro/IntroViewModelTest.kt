@@ -78,10 +78,10 @@ class IntroViewModelTest {
     }
 
     @Test
-    fun testWelcomeWithoutBluetoothOrLocationGoesToNotifications() {
+    fun testMtSwFeaturesWithoutBluetoothOrLocationGoesToNotifications() {
         val next =
             viewModel.getNextKey(
-                Welcome,
+                MtSwFeatures,
                 allPermissionsGranted = true,
                 bluetoothSupported = false,
                 locationSupported = false,

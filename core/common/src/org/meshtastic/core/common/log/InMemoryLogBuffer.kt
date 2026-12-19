@@ -60,7 +60,14 @@ object InMemoryLogBuffer : LogWriter() {
     private fun timeStamp(): String {
         val t = nowInstant.toLocalDateTime(systemTimeZone)
         fun two(n: Int) = n.toString().padStart(2, '0')
-        val ms = (t.nanosecond / 1_000_000).toString().padStart(3, '0')
-        return "${t.date.toString().substring(5)} ${two(t.hour)}:${two(t.minute)}:${two(t.second)}.$ms"
+        val ms = (t.nanosecond / NANOS_PER_MILLI).toString().padStart(MILLI_DIGITS, '0')
+        return "${t.date.toString().substring(YEAR_PREFIX_LENGTH)} ${two(t.hour)}:${two(t.minute)}:${two(t.second)}.$ms"
     }
 }
+
+private const val NANOS_PER_MILLI = 1_000_000
+
+private const val MILLI_DIGITS = 3
+
+/** The `yyyy-` before the month, which the log line leaves out. */
+private const val YEAR_PREFIX_LENGTH = 5
