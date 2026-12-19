@@ -32,11 +32,18 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.Scene
 import co.touchlab.kermit.Logger
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.navigation.rumViewName
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /** What the last change of the back stack was: a deeper screen, a step back or another tab. */
@@ -241,4 +248,24 @@ internal fun pagePredictiveTransitionSpec(
     originalFade: FiniteAnimationSpec<Float>,
 ): AnimatedContentTransitionScope<Scene<NavKey>>.(Int) -> ContentTransform = {
     pageTransition(NavMotionKind.POP, tracker.touchesMap, style, scaleIndex, originalFade)
+}
+
+/**
+ * False while the screen is still sliding in, true once the transition has run its course (at once when the screen
+ * animations are off). A heavy screen draws its cards and charts only after this, so the first frames of the slide
+ * have all the power to themselves instead of competing with the content being built.
+ */
+@Composable
+fun rememberScreenSettled(): Boolean {
+    val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
+    var settled by remember { mutableStateOf(scale <= 0f) }
+    LaunchedEffect(scale) {
+        if (!settled) {
+            val waitMs = (ENTER_MS * scale).roundToInt().toLong()
+            delay(waitMs)
+            settled = true
+            Logger.d { "Screen settled after $waitMs ms, the heavy parts are drawn now" }
+        }
+    }
+    return settled
 }

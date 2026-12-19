@@ -22,7 +22,9 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -43,6 +45,8 @@ import org.meshtastic.core.ui.component.LocalCardGroup
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.popIn
+import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.feature.node.component.ActiveAlertSection
 import org.meshtastic.feature.node.component.AdministrationSection
 import org.meshtastic.feature.node.component.AvailabilityHistorySection
@@ -117,6 +121,9 @@ fun NodeDetailList(
 ) {
     // The details run under the floating bar (it shows through), so the list ends with the height of the bar.
     FloatingBarUnderlap()
+    // The heavy cards (readings, charts, administration) are drawn only when the screen has slid in, and then grow in
+    // gently; until then a plain space of about their height keeps the list from jumping.
+    val settled = rememberScreenSettled()
     Box(modifier = modifier.fillMaxSize()) {
         ScrollbarLazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -143,22 +150,29 @@ fun NodeDetailList(
                 item { DeviceLinksSection(links = uiState.metricsState.deviceLinks) }
             }
             item {
-                DeviceActions(
-                    node = node,
-                    ourNode = ourNode,
-                    lastTracerouteTime = uiState.lastTracerouteTime,
-                    lastRequestNeighborsTime = uiState.lastRequestNeighborsTime,
-                    canRequestNeighborInfo = uiState.metricsState.canRequestNeighborInfo,
-                    availableLogs = uiState.availableLogs,
-                    onAction = onAction,
-                    displayUnits = uiState.metricsState.displayUnits,
-                    isFahrenheit = uiState.metricsState.isFahrenheit,
-                    isLocal = uiState.metricsState.isLocal,
-                    hasConversation = uiState.hasConversation,
-                    airQualityHistory = uiState.metricsState.airQualityMetrics,
-                    trackedInLiveUpdate = trackedInLiveUpdate,
-                )
+                if (!settled) {
+                    Spacer(Modifier.height(DEVICE_ACTIONS_PLACEHOLDER_DP.dp))
+                    return@item
+                }
+                Box(Modifier.popIn()) {
+                    DeviceActions(
+                        node = node,
+                        ourNode = ourNode,
+                        lastTracerouteTime = uiState.lastTracerouteTime,
+                        lastRequestNeighborsTime = uiState.lastRequestNeighborsTime,
+                        canRequestNeighborInfo = uiState.metricsState.canRequestNeighborInfo,
+                        availableLogs = uiState.availableLogs,
+                        onAction = onAction,
+                        displayUnits = uiState.metricsState.displayUnits,
+                        isFahrenheit = uiState.metricsState.isFahrenheit,
+                        isLocal = uiState.metricsState.isLocal,
+                        hasConversation = uiState.hasConversation,
+                        airQualityHistory = uiState.metricsState.airQualityMetrics,
+                        trackedInLiveUpdate = trackedInLiveUpdate,
+                    )
+                }
             }
+            if (!settled) return@ScrollbarLazyColumn
             item { DisplayNameSection(node = node, onSaveDisplayName = onSaveDisplayName) }
             item { NotesSection(node = node, onSaveNotes = onSaveNotes) }
             // Our own node is always "heard", so the alert makes sense only for the other nodes.
@@ -185,3 +199,6 @@ fun NodeDetailList(
         }
     }
 }
+
+/** About the height of the node's cards of readings and actions, held as an empty space while the screen slides in. */
+private const val DEVICE_ACTIONS_PLACEHOLDER_DP = 520
