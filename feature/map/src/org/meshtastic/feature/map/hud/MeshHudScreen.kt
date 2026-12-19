@@ -74,9 +74,9 @@ import org.meshtastic.core.resources.signal_survey_readings
 import org.meshtastic.core.ui.component.PermissionRecoveryCard
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.theme.TracerouteColors
-import org.meshtastic.core.ui.util.KeepScreenOn
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.rememberAgoLabels
+import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.core.ui.util.rememberCameraPermissionState
 import org.meshtastic.core.ui.util.rememberLocationPermissionState
 import org.meshtastic.core.ui.util.rememberOpenLocationSettings
@@ -245,7 +245,6 @@ fun MeshHudScreen(
         delay(IDLE_SCREEN_MS)
         idle = true
     }
-    KeepScreenOn(!idle)
     var walking by remember { mutableStateOf(false) }
     LaunchedEffect(targets.moving) {
         if (targets.moving) delay(WALK_NOTICE_MS)
@@ -276,7 +275,7 @@ fun MeshHudScreen(
             west = stringResource(Res.string.mesh_hud_cardinal_west),
         )
 
-    BoxWithConstraints(modifier = modifier.fillMaxSize().background(Color.Black)) {
+    BoxWithConstraints(modifier = modifier.fillMaxSize().background(Color.Black).keepScreenOnWhile(!idle)) {
         val width = constraints.maxWidth.toFloat()
         val height = constraints.maxHeight.toFloat()
         val focalPx = intrinsics?.focalPx(width, height) ?: fallbackFocalPx(width, height)

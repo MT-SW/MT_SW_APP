@@ -103,7 +103,7 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PlayArrow
 import org.meshtastic.core.ui.icon.Warning
-import org.meshtastic.core.ui.util.KeepScreenOn
+import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.feature.discovery.DiscoveryScanState
 import org.meshtastic.feature.discovery.DiscoveryViewModel
 import org.meshtastic.feature.discovery.ui.component.BeaconChannelsCard
@@ -146,9 +146,6 @@ fun DiscoveryScanScreen(
     var keepScreenAwake by rememberSaveable { mutableStateOf(true) }
     val isScanning = scanState !is DiscoveryScanState.Idle
 
-    // Keep screen awake while a scan is in progress
-    KeepScreenOn(isScanning && keepScreenAwake)
-
     // Navigate to summary when scan completes
     LaunchedEffect(scanState, onNavigateToSummary) {
         if (scanState is DiscoveryScanState.Complete) {
@@ -161,8 +158,9 @@ fun DiscoveryScanScreen(
 
     FloatingBarUnderlap()
 
+    // Keep screen awake while a scan is in progress
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.keepScreenOnWhile(isScanning && keepScreenAwake),
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(Res.string.discovery_local_mesh)) },
