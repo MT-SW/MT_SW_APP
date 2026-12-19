@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.messaging
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -34,9 +35,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 
@@ -76,8 +79,18 @@ internal fun MessageListSkeleton(modifier: Modifier = Modifier) {
 }
 
 private val SKELETON_WIDTHS = listOf(0.55f, 0.7f, 0.4f, 0.65f, 0.5f, 0.6f)
-private const val SKELETON_ALPHA_LOW = 0.05f
-private const val SKELETON_ALPHA_HIGH = 0.11f
+private const val SKELETON_ALPHA_LOW = 0.10f
+private const val SKELETON_ALPHA_HIGH = 0.20f
 private const val SKELETON_PULSE_MS = 900
 private const val SKELETON_BUBBLE_DP = 44
 private const val SKELETON_CORNER_DP = 18
+
+/** The message list shows up with a short fade (a fixed time), so the messages are there as soon as the screen stops. */
+@Composable
+internal fun Modifier.quickFadeIn(): Modifier {
+    val fade = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { fade.animateTo(1f, tween(QUICK_FADE_MS)) }
+    return graphicsLayer { alpha = fade.value }
+}
+
+private const val QUICK_FADE_MS = 160

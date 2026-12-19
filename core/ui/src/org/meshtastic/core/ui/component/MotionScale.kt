@@ -21,6 +21,7 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -252,4 +253,26 @@ fun LazyItemScope.motionItem(): Modifier {
         placementSpec = if (style == UiOptions.LIST_MOTION_FADE) null else tween(slideMs, easing = Decelerate),
         fadeOutSpec = if (style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
     )
+}
+
+/**
+ * A new row of a list: it grows open and fades in, so the rows below move apart to make room for it. Rows that were
+ * already there are shown at once. The time follows the list animation scale; none with the animations off.
+ */
+@Composable
+fun NewNodeEntrance(isNew: Boolean, content: @Composable () -> Unit) {
+    val scale = rememberMotionScale(UiOptions.LIST_MOTION_SCALE)
+    if (!isNew || scale <= 0f) {
+        content()
+        return
+    }
+    val ms = (ITEM_MS * scale).roundToInt().coerceAtLeast(1)
+    val state = remember { MutableTransitionState(false).apply { targetState = true } }
+    AnimatedVisibility(
+        visibleState = state,
+        enter = expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms, easing = Decelerate)),
+        exit = ExitTransition.None,
+    ) {
+        content()
+    }
 }

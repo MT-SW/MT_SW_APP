@@ -148,7 +148,6 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.holdBuzz
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.smartScrollToIndex
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -685,9 +684,9 @@ fun MessageScreen(
             if (!screenSettled) {
                 MessageListSkeleton()
             } else {
-                // The list grows in and fades in by the card scale; only what is on the screen is drawn.
+                // The list fades in quickly (a fixed time); only what is on the screen is drawn.
                 MessageListPaged(
-                    modifier = Modifier.fillMaxSize().popIn(),
+                    modifier = Modifier.fillMaxSize().quickFadeIn(),
                     listState = listState,
                     state =
                     MessageListPagedState(

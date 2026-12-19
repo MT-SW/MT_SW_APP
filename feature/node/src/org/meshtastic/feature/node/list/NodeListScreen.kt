@@ -124,6 +124,7 @@ import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.collapseThen
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.NewNodeEntrance
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.component.rememberShadowInset
@@ -237,6 +238,9 @@ fun NodeListScreen(
     // Composite "num_index" keys would also fix the crash but break animateItem() reorder animations.
     val allNodes by viewModel.nodeList.collectAsStateWithLifecycle()
     val nodes = remember(allNodes) { allNodes.distinctBy { it.num } }
+    // The nodes already shown: a node that is not among them when its row appears is new and grows into the list.
+    val seenNodeNums = remember { HashSet<Int>() }
+    LaunchedEffect(nodes) { seenNodeNums.addAll(nodes.map { it.num }) }
     val ourNode by viewModel.ourNodeInfo.collectAsStateWithLifecycle()
     val onlineNodeCount by viewModel.onlineNodeCount.collectAsStateWithLifecycle(0)
     val activeNodeCount by viewModel.activeNodeCount.collectAsStateWithLifecycle()
@@ -521,100 +525,104 @@ fun NodeListScreen(
                             )
                         }
 
-                        Box(
-                            modifier =
-                            Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                .then(if (node.num == nodes.firstOrNull()?.num) firstRowFocus else Modifier),
-                        ) {
-                            val isThisNode = node.num == ourNode?.num
-                            val canEditStatus = canEditStatusMessage(node, ourNode, connectionState)
-                            // Our own node only earns a long press while it has something to offer, or it opens an
-                            // empty menu.
-                            val openMenu = rememberMenuOpener { expanded = true }
-                            val longClick = if (!isThisNode || canEditStatus) openMenu else null
+                        // A node that shows up after the list was first shown makes room for itself by growing.
+                        val isNewNode = remember(node.num) { seenNodeNums.isNotEmpty() && node.num !in seenNodeNums }
+                        NewNodeEntrance(isNew = isNewNode) {
+                            Box(
+                                modifier =
+                                Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    .then(if (node.num == nodes.firstOrNull()?.num) firstRowFocus else Modifier),
+                            ) {
+                                val isThisNode = node.num == ourNode?.num
+                                val canEditStatus = canEditStatusMessage(node, ourNode, connectionState)
+                                // Our own node only earns a long press while it has something to offer, or it opens an
+                                // empty menu.
+                                val openMenu = rememberMenuOpener { expanded = true }
+                                val longClick = if (!isThisNode || canEditStatus) openMenu else null
 
-                            val isActive = remember(activeNodeId, node.num) { activeNodeId == node.num }
-                            val relayNode =
-                                remember(relayNodeIds[node.num], unfilteredNodes, ourNode) {
-                                    relayNodeIds[node.num]?.let { relayId ->
-                                        Node.getRelayNode(relayId, unfilteredNodes, ourNode?.num)?.takeIf {
-                                            it.user.short_name.isNotEmpty()
+                                val isActive = remember(activeNodeId, node.num) { activeNodeId == node.num }
+                                val relayNode =
+                                    remember(relayNodeIds[node.num], unfilteredNodes, ourNode) {
+                                        relayNodeIds[node.num]?.let { relayId ->
+                                            Node.getRelayNode(relayId, unfilteredNodes, ourNode?.num)?.takeIf {
+                                                it.user.short_name.isNotEmpty()
+                                            }
                                         }
                                     }
-                                }
 
-                            CompositionLocalProvider(LocalNeighborsClick provides onNeighborsClick) {
-                                when (density) {
-                                    NodeListDensity.COMPLETE ->
-                                        NodeItem(
-                                            modifier = motionItem(),
-                                            thisNode = ourNode,
-                                            thatNode = node,
-                                            distanceUnits = state.distanceUnits,
-                                            tempInFahrenheit = state.tempInFahrenheit,
-                                            onClick = { leaveList { navigateToNodeDetails(node.num) } },
-                                            onLongClick = longClick,
-                                            connectionState = connectionState,
-                                            deviceType = deviceType,
-                                            isActive = isActive,
-                                            showTelemetry = showTelemetry,
-                                            deviceImageUrl = deviceImageUrls[node.user.hw_model.value],
-                                            relayNode = relayNode,
-                                            neighborCount = neighborReports[node.num]?.neighbors?.size,
-                                        )
+                                CompositionLocalProvider(LocalNeighborsClick provides onNeighborsClick) {
+                                    when (density) {
+                                        NodeListDensity.COMPLETE ->
+                                            NodeItem(
+                                                modifier = motionItem(),
+                                                thisNode = ourNode,
+                                                thatNode = node,
+                                                distanceUnits = state.distanceUnits,
+                                                tempInFahrenheit = state.tempInFahrenheit,
+                                                onClick = { leaveList { navigateToNodeDetails(node.num) } },
+                                                onLongClick = longClick,
+                                                connectionState = connectionState,
+                                                deviceType = deviceType,
+                                                isActive = isActive,
+                                                showTelemetry = showTelemetry,
+                                                deviceImageUrl = deviceImageUrls[node.user.hw_model.value],
+                                                relayNode = relayNode,
+                                                neighborCount = neighborReports[node.num]?.neighbors?.size,
+                                            )
 
-                                    NodeListDensity.COMPACT ->
-                                        NodeItemCompact(
-                                            modifier = motionItem(),
-                                            thisNode = ourNode,
-                                            thatNode = node,
-                                            distanceUnits = state.distanceUnits,
-                                            onClick = { leaveList { navigateToNodeDetails(node.num) } },
-                                            onLongClick = longClick,
-                                            isActive = isActive,
-                                            showPower = showPower,
-                                            showLastHeard = showLastHeard,
-                                            lastHeardIsRelative = lastHeardIsRelative,
-                                            showLocation = showLocation,
-                                            showHops = showHops,
-                                            showSignal = showSignal,
-                                            showChannel = showChannel,
-                                            showRole = showRole,
-                                            showTelemetry = showTelemetry,
-                                            tempInFahrenheit = state.tempInFahrenheit,
-                                            deviceImageUrl = deviceImageUrls[node.user.hw_model.value],
-                                            relayNode = relayNode,
-                                            neighborCount = neighborReports[node.num]?.neighbors?.size,
-                                        )
+                                        NodeListDensity.COMPACT ->
+                                            NodeItemCompact(
+                                                modifier = motionItem(),
+                                                thisNode = ourNode,
+                                                thatNode = node,
+                                                distanceUnits = state.distanceUnits,
+                                                onClick = { leaveList { navigateToNodeDetails(node.num) } },
+                                                onLongClick = longClick,
+                                                isActive = isActive,
+                                                showPower = showPower,
+                                                showLastHeard = showLastHeard,
+                                                lastHeardIsRelative = lastHeardIsRelative,
+                                                showLocation = showLocation,
+                                                showHops = showHops,
+                                                showSignal = showSignal,
+                                                showChannel = showChannel,
+                                                showRole = showRole,
+                                                showTelemetry = showTelemetry,
+                                                tempInFahrenheit = state.tempInFahrenheit,
+                                                deviceImageUrl = deviceImageUrls[node.user.hw_model.value],
+                                                relayNode = relayNode,
+                                                neighborCount = neighborReports[node.num]?.neighbors?.size,
+                                            )
+                                    }
                                 }
-                            }
-                            if (canEditStatus) {
-                                LocalNodeContextMenu(
-                                    expanded = expanded,
-                                    onUpdateStatus = { leaveList(onEditStatusMessage) },
-                                    onDismiss = { expanded = false },
-                                )
-                            } else if (!isThisNode) {
-                                NodeContextMenu(
-                                    expanded = expanded,
-                                    node = node,
-                                    ourNode = ourNode,
-                                    onFavorite = { viewModel.favoriteNode(node) },
-                                    onMute = { viewModel.muteNode(node) },
-                                    onMessage = {
-                                        val route = viewModel.getDirectMessageRoute(node)
-                                        leaveList { navigateToMessages(route) }
-                                    },
-                                    lastTracerouteTime = lastTracerouteTime,
-                                    onTraceRoute = { viewModel.traceRoute(node) },
-                                    onIgnore = { viewModel.ignoreNode(node) },
-                                    onRemove = { viewModel.removeNodes(listOf(node)) },
-                                    onDismiss = { expanded = false },
-                                    onOpenMeshView = { leaveList { navigateToMeshView(node.num) } },
-                                    onOpenCompass = { leaveList { navigateToCompass(node.num) } },
-                                    onSetDisplayName = { showDisplayNameDialog = true },
-                                    onAskPresence = { viewModel.askPresence(node) },
-                                )
+                                if (canEditStatus) {
+                                    LocalNodeContextMenu(
+                                        expanded = expanded,
+                                        onUpdateStatus = { leaveList(onEditStatusMessage) },
+                                        onDismiss = { expanded = false },
+                                    )
+                                } else if (!isThisNode) {
+                                    NodeContextMenu(
+                                        expanded = expanded,
+                                        node = node,
+                                        ourNode = ourNode,
+                                        onFavorite = { viewModel.favoriteNode(node) },
+                                        onMute = { viewModel.muteNode(node) },
+                                        onMessage = {
+                                            val route = viewModel.getDirectMessageRoute(node)
+                                            leaveList { navigateToMessages(route) }
+                                        },
+                                        lastTracerouteTime = lastTracerouteTime,
+                                        onTraceRoute = { viewModel.traceRoute(node) },
+                                        onIgnore = { viewModel.ignoreNode(node) },
+                                        onRemove = { viewModel.removeNodes(listOf(node)) },
+                                        onDismiss = { expanded = false },
+                                        onOpenMeshView = { leaveList { navigateToMeshView(node.num) } },
+                                        onOpenCompass = { leaveList { navigateToCompass(node.num) } },
+                                        onSetDisplayName = { showDisplayNameDialog = true },
+                                        onAskPresence = { viewModel.askPresence(node) },
+                                    )
+                                }
                             }
                         }
                     }
