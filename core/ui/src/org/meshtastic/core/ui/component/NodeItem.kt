@@ -758,9 +758,9 @@ private const val MIN_CARD_ALPHA = 0.12f
 private const val RELAY_MARK = "\u0001"
 
 /**
- * MT_SW: "Via" (the device the last packet came through) with the relaying device drawn as a small plate in its own colour and with its short name
- * (instead of plain text that blends into the line). The words around the name come from the same translated text as
- * before, so every language keeps its own word order.
+ * MT_SW: "Via" (the device the last packet came through) with the relaying device drawn as a small plate in its own
+ * colour and with its short name (instead of plain text that blends into the line). The words around the name come from
+ * the same translated text as before, so every language keeps its own word order.
  */
 @Composable
 fun RelayedByLabel(relayNode: Node, color: Color, modifier: Modifier = Modifier) {

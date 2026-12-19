@@ -114,6 +114,7 @@ import org.meshtastic.core.ui.component.LocalNodeExtraTick
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticImportFAB
 import org.meshtastic.core.ui.component.NODE_EXTRA_PAGE_MILLIS
+import org.meshtastic.core.ui.component.NewNodeEntrance
 import org.meshtastic.core.ui.component.NodeExtraConfig
 import org.meshtastic.core.ui.component.NodeItem
 import org.meshtastic.core.ui.component.NodeItemCompact
@@ -124,7 +125,6 @@ import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.collapseThen
 import org.meshtastic.core.ui.component.floatingBarEndPadding
-import org.meshtastic.core.ui.component.NewNodeEntrance
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.component.rememberShadowInset

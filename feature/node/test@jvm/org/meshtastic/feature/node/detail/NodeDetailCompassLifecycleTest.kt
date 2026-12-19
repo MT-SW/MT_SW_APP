@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -157,6 +158,10 @@ class NodeDetailCompassLifecycleTest {
             }
 
             val openCompass = getString(Res.string.open_compass)
+            // The node's action cards are drawn only after the screen has slid in, so wait for the button first.
+            waitUntil("compass button drawn", SETTLE_TIMEOUT_MS) {
+                onAllNodesWithText(openCompass).fetchSemanticsNodes().isNotEmpty()
+            }
             onNodeWithText(openCompass).performScrollTo().performClick()
             onNodeWithText(getString(Res.string.compass_title)).assertExists()
             waitUntil("compass started", SETTLE_TIMEOUT_MS) { headingProvider.starts == 1 }

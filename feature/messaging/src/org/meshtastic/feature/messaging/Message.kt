@@ -147,13 +147,13 @@ import org.meshtastic.core.resources.transparent_mode_send_blocked
 import org.meshtastic.core.resources.type_a_message
 import org.meshtastic.core.resources.unknown_channel
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.BottomBarEntrance
 import org.meshtastic.core.ui.component.InlineStyle
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.elementLook
-import org.meshtastic.core.ui.component.BottomBarEntrance
 import org.meshtastic.core.ui.component.holdBuzz
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.smartScrollToIndex
@@ -656,43 +656,43 @@ fun MessageScreen(
         },
         bottomBar = {
             BottomBarEntrance {
-            ComposerOrNotice(
-                isRetiredChannel = isRetiredChannel,
-                sendBlockedByTransparentMode = sendBlockedByTransparentMode,
-            ) {
-                Column {
-                    AnimatedVisibility(visible = showQuickChat) {
-                        QuickChatRow(
-                            enabled = connectionState is ConnectionState.Connected,
-                            actions = quickChatActions,
-                            onClick = { action ->
-                                handleQuickChatAction(
-                                    action = action,
-                                    messageInputState = messageInputState,
-                                    onSendMessage = { text -> onEvent(MessageScreenEvent.SendMessage(text)) },
-                                )
+                ComposerOrNotice(
+                    isRetiredChannel = isRetiredChannel,
+                    sendBlockedByTransparentMode = sendBlockedByTransparentMode,
+                ) {
+                    Column {
+                        AnimatedVisibility(visible = showQuickChat) {
+                            QuickChatRow(
+                                enabled = connectionState is ConnectionState.Connected,
+                                actions = quickChatActions,
+                                onClick = { action ->
+                                    handleQuickChatAction(
+                                        action = action,
+                                        messageInputState = messageInputState,
+                                        onSendMessage = { text -> onEvent(MessageScreenEvent.SendMessage(text)) },
+                                    )
+                                },
+                            )
+                        }
+                        ReplySnippet(
+                            originalMessage = originalMessage?.let { SplitReassembly().quoted(it) },
+                            onClearReply = { replyingToPacketId = null },
+                            ourNode = ourNode,
+                        )
+                        MessageInput(
+                            isEnabled = connectionState is ConnectionState.Connected,
+                            isHomoglyphEncodingEnabled = homoglyphEncodingEnabled,
+                            textFieldState = messageInputState,
+                            mentionCandidates = mentionCandidates,
+                            onSendMessage = {
+                                val messageText = messageInputState.text.toString().trim { it.isWhitespace() }
+                                if (messageText.isNotEmpty()) {
+                                    onEvent(MessageScreenEvent.SendMessage(messageText, replyingToPacketId))
+                                }
                             },
                         )
                     }
-                    ReplySnippet(
-                        originalMessage = originalMessage?.let { SplitReassembly().quoted(it) },
-                        onClearReply = { replyingToPacketId = null },
-                        ourNode = ourNode,
-                    )
-                    MessageInput(
-                        isEnabled = connectionState is ConnectionState.Connected,
-                        isHomoglyphEncodingEnabled = homoglyphEncodingEnabled,
-                        textFieldState = messageInputState,
-                        mentionCandidates = mentionCandidates,
-                        onSendMessage = {
-                            val messageText = messageInputState.text.toString().trim { it.isWhitespace() }
-                            if (messageText.isNotEmpty()) {
-                                onEvent(MessageScreenEvent.SendMessage(messageText, replyingToPacketId))
-                            }
-                        },
-                    )
                 }
-            }
             }
         },
     ) { paddingValues ->

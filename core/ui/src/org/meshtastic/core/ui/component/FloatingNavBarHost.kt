@@ -240,11 +240,12 @@ internal fun FloatingNavBarHost(
     val inset by animateDpAsState(if (visible) with(density) { barHeightPx.toDp() } else 0.dp, label = "BarInset")
     // Where the bar moves under the conversations list (or a screen runs under it), the content's bottom room changes:
     // it follows smoothly, so a field at the bottom of the screen does not jump.
-    val contentBottom by animateDpAsState(
-        if (state.underlapCount > 0 || sideWidth != null) 0.dp else inset,
-        animationSpec = tween(CONTENT_ROOM_MS),
-        label = "BarContentRoom",
-    )
+    val contentBottom by
+        animateDpAsState(
+            if (state.underlapCount > 0 || sideWidth != null) 0.dp else inset,
+            animationSpec = tween(CONTENT_ROOM_MS),
+            label = "BarContentRoom",
+        )
 
     Surface(
         modifier = modifier.hideKeyboardOnTapOrScroll(),

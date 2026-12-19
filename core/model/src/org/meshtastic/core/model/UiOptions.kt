@@ -127,24 +127,53 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val PAGE_MOTION_RISE = 3
         const val PAGE_MOTION_SOFT = 4
 
-        /** The scale of those animations: an index into [PAGE_MOTION_SCALES] (0 = no animation, 8 = ×2, where every slider starts). */
+        /**
+         * The scale of those animations: an index into [PAGE_MOTION_SCALES] (0 = no animation, 8 = ×2, where every
+         * slider starts).
+         */
         const val PAGE_MOTION_SCALE = "motion.pageScale"
         val PAGE_MOTION_SCALES =
             floatArrayOf(
-                0f, 0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f, 2.75f, 3f, 3.5f, 4f, 5f, 6f, 8f,
+                0f,
+                0.25f,
+                0.5f,
+                0.75f,
+                1f,
+                1.25f,
+                1.5f,
+                1.75f,
+                2f,
+                2.25f,
+                2.5f,
+                2.75f,
+                3f,
+                3.5f,
+                4f,
+                5f,
+                6f,
+                8f,
             )
 
         /** The index every animation slider starts at: ×2 on the slider ([PAGE_MOTION_SCALES] index 8). */
         const val MOTION_SCALE_DEFAULT = 8
 
+        private const val MOTION_BASE_PAGE = 2f
+        private const val MOTION_BASE_POP = 3.2f
+        private const val MOTION_BASE_OTHER = 2.4f
+
         /**
          * What one kind of animation really multiplies its timing by when its slider shows ×2: each kind has its own
-         * base, found by trying them out, so that the same ×2 feels right everywhere and the person can move either way.
+         * base, found by trying them out, so that the same ×2 feels right everywhere and the person can move either
+         * way.
          */
         private fun motionBase(option: String): Float = when (option) {
-            PAGE_MOTION_SCALE -> 2f
-            POP_MOTION_SCALE, MESSAGE_MOTION_SCALE -> 3.2f
-            else -> 2.4f
+            PAGE_MOTION_SCALE -> MOTION_BASE_PAGE
+
+            POP_MOTION_SCALE,
+            MESSAGE_MOTION_SCALE,
+            -> MOTION_BASE_POP
+
+            else -> MOTION_BASE_OTHER
         }
 
         /** The real factor of the animation [option] for the slider position [index]. */

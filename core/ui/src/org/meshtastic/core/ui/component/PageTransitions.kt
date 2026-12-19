@@ -41,9 +41,9 @@ import androidx.compose.runtime.setValue
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.Scene
 import co.touchlab.kermit.Logger
+import kotlinx.coroutines.delay
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.navigation.rumViewName
-import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /** What the last change of the back stack was: a deeper screen, a step back or another tab. */
@@ -235,7 +235,10 @@ internal fun pageTransitionSpec(
     originalFade: FiniteAnimationSpec<Float>,
 ): AnimatedContentTransitionScope<Scene<NavKey>>.() -> ContentTransform = {
     Logger.d {
-        "Screen transition: ${tracker.kind}, map=${tracker.touchesMap}, style=$style, scale=${UiOptions.motionScale(UiOptions.PAGE_MOTION_SCALE, scaleIndex)}"
+        "Screen transition: ${tracker.kind}, map=${tracker.touchesMap}, style=$style, scale=${UiOptions.motionScale(
+            UiOptions.PAGE_MOTION_SCALE,
+            scaleIndex,
+        )}"
     }
     pageTransition(tracker.kind, tracker.touchesMap, style, scaleIndex, originalFade)
 }
@@ -252,8 +255,8 @@ internal fun pagePredictiveTransitionSpec(
 
 /**
  * False while the screen is still sliding in, true once the transition has run its course (at once when the screen
- * animations are off). A heavy screen draws its cards and charts only after this, so the first frames of the slide
- * have all the power to themselves instead of competing with the content being built.
+ * animations are off). A heavy screen draws its cards and charts only after this, so the first frames of the slide have
+ * all the power to themselves instead of competing with the content being built.
  */
 @Composable
 fun rememberScreenSettled(fraction: Float = 1f): Boolean {

@@ -65,11 +65,11 @@ import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.Reaction
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.hasDisplayName
 import org.meshtastic.core.repository.isSenderMuted
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
-import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.component.arriveIn
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberMotionScale

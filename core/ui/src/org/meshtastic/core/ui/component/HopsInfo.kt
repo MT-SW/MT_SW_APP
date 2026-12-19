@@ -79,9 +79,9 @@ fun HopsBars(hops: Int, modifier: Modifier = Modifier, contentColor: Color = Mat
             val isLit = index + 1 == lit
             Box(
                 Modifier.size(
-                        width = if (isLit) HOPS_BAR_LIT_WIDTH_DP.dp else HOPS_BAR_WIDTH_DP.dp,
-                        height = if (isLit) HOPS_BAR_LIT_HEIGHT_DP.dp else HOPS_BAR_HEIGHT_DP.dp,
-                    )
+                    width = if (isLit) HOPS_BAR_LIT_WIDTH_DP.dp else HOPS_BAR_WIDTH_DP.dp,
+                    height = if (isLit) HOPS_BAR_LIT_HEIGHT_DP.dp else HOPS_BAR_HEIGHT_DP.dp,
+                )
                     .background(
                         if (isLit) hopColor(anchors, index) else off,
                         RoundedCornerShape(HOPS_BAR_CORNER_DP.dp),

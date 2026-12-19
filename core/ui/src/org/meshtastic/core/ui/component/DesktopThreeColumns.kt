@@ -293,7 +293,6 @@ private fun Columns(
     // The columns touch each other (the top bars join in the middle); the dividers are only handles drawn over the
     // seam. The usable width in dp, for the dividers' drag maths.
     val usableDp = totalPx.coerceAtLeast(0) / density.density
-    val minShare = if (usableDp > 0f) ThreeColumnWidths.MIN_PANE_DP / usableDp else 0f
     // The conversations list beside an open conversation: the floating bar moves under it (see FloatingBarState).
     val bar = LocalFloatingBar.current
     val usablePx = totalPx.coerceAtLeast(0)
@@ -329,33 +328,7 @@ private fun Columns(
                 if (index > 0) {
                     ColumnDivider { deltaPx ->
                         val deltaDp = deltaPx / density.density
-                        when (layout) {
-                            ColumnsLayout.THREE ->
-                                if (index == 1) {
-                                    widths.moveListDivider(deltaDp, usableDp)
-                                } else {
-                                    widths.moveExtraDivider(deltaDp, usableDp)
-                                }
-
-                            ColumnsLayout.SINGLE -> Unit
-
-                            ColumnsLayout.LIST_DETAIL ->
-                                if (usableDp > 0f) {
-                                    val current = if (narrowList) widths.chatListDetailShare else widths.listDetailShare
-                                    val moved = (current + deltaDp / usableDp).coerceIn(minShare, 1f - minShare)
-                                    if (narrowList) {
-                                        widths.chatListDetailShare = moved
-                                    } else {
-                                        widths.listDetailShare = moved
-                                    }
-                                }
-
-                            ColumnsLayout.DETAIL_EXTRA ->
-                                if (usableDp > 0f) {
-                                    widths.detailExtraShare =
-                                        (widths.detailExtraShare - deltaDp / usableDp).coerceIn(minShare, 1f - minShare)
-                                }
-                        }
+                        widths.moveDivider(layout, index, deltaDp, usableDp, narrowList)
                     }
                 }
             }
@@ -364,39 +337,7 @@ private fun Columns(
         val width = constraints.maxWidth
         val height = constraints.maxHeight
         val usable = width.coerceAtLeast(0)
-        val columnWidths =
-            when (layout) {
-                ColumnsLayout.THREE -> {
-                    val listW = (usable * widths.listShare).toInt().coerceAtLeast(minPanePx).coerceAtMost(usable)
-                    val extraW =
-                        (usable * widths.extraShare)
-                            .toInt()
-                            .coerceAtLeast(minPanePx)
-                            .coerceAtMost((usable - listW).coerceAtLeast(0))
-                    listOf(listW, (usable - listW - extraW).coerceAtLeast(0), extraW)
-                }
-
-                // The list keeps the width it has beside a detail; the rest stays empty, as in the library's layout.
-                ColumnsLayout.SINGLE -> {
-                    val share = if (MeshtasticPanes.isNarrowList(columns.first())) {
-                        widths.chatListDetailShare
-                    } else {
-                        widths.listDetailShare
-                    }
-                    listOf((usable * share).toInt().coerceIn(0, usable))
-                }
-
-                ColumnsLayout.LIST_DETAIL -> {
-                    val share = if (narrowList) widths.chatListDetailShare else widths.listDetailShare
-                    val listW = (usable * share).toInt().coerceIn(0, usable)
-                    listOf(listW, usable - listW)
-                }
-
-                ColumnsLayout.DETAIL_EXTRA -> {
-                    val extraW = (usable * widths.detailExtraShare).toInt().coerceIn(0, usable)
-                    listOf(usable - extraW, extraW)
-                }
-            }
+        val columnWidths = columnWidthsFor(layout, widths, usable, minPanePx, columns.first())
         // A screen that has just opened (kind "width") takes its place gradually: the neighbour is wider for a
         // moment and the new column slides in from the edge. A screen replaced by another one (kind "swap")
         // keeps its place and only fades and slides a little.
@@ -451,6 +392,75 @@ private fun Columns(
             placeables.drop(columnWidths.size).forEachIndexed { index, handle ->
                 handle.placeRelative(seams[index] - handlePx / 2, 0)
             }
+        }
+    }
+}
+
+/** Moves the divider [index] of [layout] by [deltaDp]; [usableDp] is the width the columns share. */
+private fun ThreeColumnWidths.moveDivider(
+    layout: ColumnsLayout,
+    index: Int,
+    deltaDp: Float,
+    usableDp: Float,
+    narrowList: Boolean,
+) {
+    val minShare = if (usableDp > 0f) ThreeColumnWidths.MIN_PANE_DP / usableDp else 0f
+    when (layout) {
+        ColumnsLayout.THREE ->
+            if (index == 1) {
+                moveListDivider(deltaDp, usableDp)
+            } else {
+                moveExtraDivider(deltaDp, usableDp)
+            }
+
+        ColumnsLayout.SINGLE -> Unit
+
+        ColumnsLayout.LIST_DETAIL ->
+            if (usableDp > 0f) {
+                val current = if (narrowList) chatListDetailShare else listDetailShare
+                val moved = (current + deltaDp / usableDp).coerceIn(minShare, 1f - minShare)
+                if (narrowList) chatListDetailShare = moved else listDetailShare = moved
+            }
+
+        ColumnsLayout.DETAIL_EXTRA ->
+            if (usableDp > 0f) {
+                detailExtraShare = (detailExtraShare - deltaDp / usableDp).coerceIn(minShare, 1f - minShare)
+            }
+    }
+}
+
+/** The width in pixels of each column of [layout] in a window [usable] pixels wide. [first] is the first column. */
+private fun columnWidthsFor(
+    layout: ColumnsLayout,
+    widths: ThreeColumnWidths,
+    usable: Int,
+    minPanePx: Int,
+    first: NavEntry<NavKey>,
+): List<Int> {
+    val narrowList = MeshtasticPanes.isNarrowList(first)
+    val listDetailShare = if (narrowList) widths.chatListDetailShare else widths.listDetailShare
+    return when (layout) {
+        ColumnsLayout.THREE -> {
+            val listW = (usable * widths.listShare).toInt().coerceAtLeast(minPanePx).coerceAtMost(usable)
+            val extraW =
+                (usable * widths.extraShare)
+                    .toInt()
+                    .coerceAtLeast(minPanePx)
+                    .coerceAtMost((usable - listW).coerceAtLeast(0))
+            listOf(listW, (usable - listW - extraW).coerceAtLeast(0), extraW)
+        }
+
+        // The list keeps the width it has beside a detail; the rest stays empty, as in the library's layout.
+        ColumnsLayout.SINGLE -> listOf((usable * listDetailShare).toInt().coerceIn(0, usable))
+
+        ColumnsLayout.LIST_DETAIL -> {
+            val listW = (usable * listDetailShare).toInt().coerceIn(0, usable)
+            listOf(listW, usable - listW)
+        }
+
+        ColumnsLayout.DETAIL_EXTRA -> {
+            val extraW = (usable * widths.detailExtraShare).toInt().coerceIn(0, usable)
+            listOf(usable - extraW, extraW)
         }
     }
 }

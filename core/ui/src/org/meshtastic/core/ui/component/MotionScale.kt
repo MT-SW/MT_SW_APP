@@ -30,9 +30,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
-import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -63,12 +63,12 @@ private const val ARRIVE_RISE_DP = 40
 private const val ARRIVE_MAX_SCALE = 2f
 private const val ARRIVE_GROW_FROM = 0.7f
 private const val ARRIVE_SIDE_FACTOR = 3f
-private const val ITEM_MS = 280
+internal const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
 
 // Starts gently and ends softly: the old curve (0.05, 0.7, 0.1, 1) was nearly all done in the first moments, so a card
 // seemed to appear at once and only then slowly settle. This one begins from nothing and rises steadily.
-private val Decelerate = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
+internal val Decelerate = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
 
 /**
  * The scale of one kind of animation: the person's choice in Look, a slider for each kind ([option] is its key, such as
@@ -257,53 +257,3 @@ fun LazyItemScope.motionItem(): Modifier {
         fadeOutSpec = if (style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
     )
 }
-
-/**
- * A new row of a list: it grows open and fades in, so the rows below move apart to make room for it. Rows that were
- * already there are shown at once. The time follows the list animation scale; none with the animations off.
- */
-@Composable
-fun NewNodeEntrance(isNew: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val scale = rememberMotionScale(UiOptions.LIST_MOTION_SCALE)
-    if (!isNew || scale <= 0f) {
-        Box(modifier) { content() }
-        return
-    }
-    val ms = (ITEM_MS * scale).roundToInt().coerceAtLeast(1)
-    val state = remember { MutableTransitionState(false).apply { targetState = true } }
-    AnimatedVisibility(
-        visibleState = state,
-        modifier = modifier,
-        enter = expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms, easing = Decelerate)),
-        exit = ExitTransition.None,
-    ) {
-        content()
-    }
-}
-
-/**
- * A bar at the bottom of a screen (the message field) that slides up from the bottom edge when the screen opens, and
- * makes room for itself smoothly, so the content above it does not jump. The time follows the cards and windows scale.
- */
-@Composable
-fun BottomBarEntrance(content: @Composable () -> Unit) {
-    val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
-    if (scale <= 0f) {
-        content()
-        return
-    }
-    val ms = (BOTTOM_BAR_MS * scale).roundToInt().coerceAtLeast(1)
-    val state = remember { MutableTransitionState(false).apply { targetState = true } }
-    AnimatedVisibility(
-        visibleState = state,
-        enter =
-        expandVertically(tween(ms, easing = Decelerate), expandFrom = Alignment.Bottom) +
-            slideInVertically(tween(ms, easing = Decelerate)) { it / 2 } +
-            fadeIn(tween(ms, easing = Decelerate)),
-        exit = ExitTransition.None,
-    ) {
-        content()
-    }
-}
-
-private const val BOTTOM_BAR_MS = 260

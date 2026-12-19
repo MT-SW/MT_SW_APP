@@ -144,6 +144,7 @@ import org.meshtastic.core.resources.trips_import_progress
 import org.meshtastic.core.ui.component.AutoLinkText
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.HighlightedText
+import org.meshtastic.core.ui.component.HopsBars
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.NODE_TINT_EMPHASIZED
@@ -151,7 +152,6 @@ import org.meshtastic.core.ui.component.NODE_TINT_MUTED
 import org.meshtastic.core.ui.component.NODE_TINT_NORMAL
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.ProgressSpinner
-import org.meshtastic.core.ui.component.HopsBars
 import org.meshtastic.core.ui.component.RelayedByLabel
 import org.meshtastic.core.ui.component.Rssi
 import org.meshtastic.core.ui.component.Snr

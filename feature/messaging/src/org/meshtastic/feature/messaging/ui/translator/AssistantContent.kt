@@ -49,9 +49,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -132,9 +132,9 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.theme.StatusColors.StatusBlue
 import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.isDesktopPlatform
@@ -552,9 +552,9 @@ private fun Bubble(
     text: String,
     canRetry: Boolean,
     onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
     onReadAloud: (() -> Unit)? = null,
     onStopReading: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     var menuOpen by remember { mutableStateOf(false) }

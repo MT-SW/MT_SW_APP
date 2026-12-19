@@ -21,9 +21,9 @@ import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.lazy.LazyListState
 import co.touchlab.kermit.Logger
-import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 private const val SCROLL_TO_TOP_INDEX = 0
 private const val FAST_SCROLL_THRESHOLD = 10

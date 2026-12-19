@@ -64,8 +64,8 @@ import org.meshtastic.core.model.isAckProofForged
 import org.meshtastic.core.model.isMessageStatusRetryable
 import org.meshtastic.core.model.util.getShortDateTime
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.react
 import org.meshtastic.core.resources.node_relay_via
+import org.meshtastic.core.resources.react
 import org.meshtastic.core.resources.security_signed_verified
 import org.meshtastic.core.resources.you
 import org.meshtastic.core.ui.component.ModalBottomSheet
