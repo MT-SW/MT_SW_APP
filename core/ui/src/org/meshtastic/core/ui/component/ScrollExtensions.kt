@@ -16,12 +16,18 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.lazy.LazyListState
+import co.touchlab.kermit.Logger
+import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 private const val SCROLL_TO_TOP_INDEX = 0
 private const val FAST_SCROLL_THRESHOLD = 10
+private const val FAR_SCROLL_MS = 600
 
 /**
  * Executes the smart scroll-to-top policy.
@@ -37,8 +43,8 @@ fun LazyListState.smartScrollToTop(coroutineScope: CoroutineScope) {
 /**
  * Scrolls to the [targetIndex] while applying the same fast-scroll optimisation used by [smartScrollToTop].
  *
- * If the destination is far away, the list first jumps closer to the goal (within [FAST_SCROLL_THRESHOLD] items) to
- * avoid long smooth animations and then animates the final segment.
+ * If the destination is far away, the list slides there in one smooth movement of a fixed time and then animates the
+ * final segment, so there is no sudden jump.
  *
  * @param coroutineScope Scope used to perform the scroll operations.
  * @param targetIndex Absolute index that should end up at the top of the viewport.
@@ -53,17 +59,18 @@ fun LazyListState.smartScrollToIndex(coroutineScope: CoroutineScope, targetIndex
             return@launch
         }
         val clampedTarget = targetIndex.coerceIn(0, totalItems - 1)
-        val difference = firstVisibleItemIndex - clampedTarget
-        val jumpIndex =
-            when {
-                difference > FAST_SCROLL_THRESHOLD ->
-                    (clampedTarget + FAST_SCROLL_THRESHOLD).coerceAtMost(totalItems - 1)
-
-                difference < -FAST_SCROLL_THRESHOLD -> (clampedTarget - FAST_SCROLL_THRESHOLD).coerceAtLeast(0)
-
-                else -> null
+        val difference = clampedTarget - firstVisibleItemIndex
+        if (abs(difference) > FAST_SCROLL_THRESHOLD) {
+            // A far goal: one smooth slide of a fixed time across the estimated distance (no sudden jump), then the
+            // short final segment lands exactly on the target.
+            val visible = layoutInfo.visibleItemsInfo
+            val average = if (visible.isEmpty()) 0 else visible.sumOf { it.size } / visible.size
+            if (average > 0) {
+                val distancePx = (difference.toLong() * average).toFloat()
+                Logger.d { "Scroll: smooth slide over $difference items" }
+                animateScrollBy(distancePx, tween(FAR_SCROLL_MS, easing = FastOutSlowInEasing))
             }
-        jumpIndex?.let { scrollToItem(it) }
+        }
         animateScrollToItem(index = clampedTarget)
     }
 }
