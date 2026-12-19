@@ -5217,4 +5217,8 @@
     <string name="chart_motion_style_steps">Поетапно</string>
     <string name="value_motion_scale">Масштаб анімації зміни кольору</string>
     <string name="message_pulse_scale">Масштаб кільця повідомлень на карті</string>
+    <string name="list_reorder_delay">Переставлення списку вузлів</string>
+    <string name="list_reorder_delay_summary">Як часто список вузлів може змінювати порядок, поки надходять пакети. Більший час робить список спокійнішим: вузол переміщується одним плавним рухом, а не ривками.</string>
+    <string name="list_reorder_delay_off">Одразу</string>
+    <string name="list_reorder_delay_seconds">%1$s с</string>
 </resources>

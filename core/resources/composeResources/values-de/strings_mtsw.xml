@@ -4761,4 +4761,8 @@
     <string name="chart_motion_style_steps">In Schritten</string>
     <string name="value_motion_scale">Skalierung der Farbwechsel-Animation</string>
     <string name="message_pulse_scale">Skalierung des Nachrichtenrings auf der Karte</string>
+    <string name="list_reorder_delay">Neuordnung der Knotenliste</string>
+    <string name="list_reorder_delay_summary">Wie oft die Knotenliste ihre Reihenfolge ändern darf, solange Pakete eintreffen. Eine längere Zeit beruhigt die Liste: Ein Knoten bewegt sich in einem sanften Schritt statt in vielen Rucken.</string>
+    <string name="list_reorder_delay_off">Sofort</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

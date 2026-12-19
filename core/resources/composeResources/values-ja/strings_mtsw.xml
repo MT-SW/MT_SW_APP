@@ -4761,4 +4761,8 @@
     <string name="chart_motion_style_steps">段階的に</string>
     <string name="value_motion_scale">色変更アニメーションの倍率</string>
     <string name="message_pulse_scale">地図上のメッセージリングの倍率</string>
+    <string name="list_reorder_delay">ノード一覧の並べ替え</string>
+    <string name="list_reorder_delay_summary">パケットが届き続けている間、ノード一覧が順番を変えてよい頻度です。時間を長くすると一覧が落ち着き、ノードは何度もガタつかず、なめらかな一回の動きで移動します。</string>
+    <string name="list_reorder_delay_off">すぐに</string>
+    <string name="list_reorder_delay_seconds">%1$s 秒</string>
 </resources>

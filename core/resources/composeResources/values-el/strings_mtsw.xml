@@ -6209,4 +6209,8 @@
     <string name="chart_motion_style_steps">Σε βήματα</string>
     <string name="value_motion_scale">Κλίμακα κίνησης αλλαγής χρωμάτων</string>
     <string name="message_pulse_scale">Κλίμακα δακτυλίου μηνυμάτων στον χάρτη</string>
+    <string name="list_reorder_delay">Αναδιάταξη της λίστας κόμβων</string>
+    <string name="list_reorder_delay_summary">Πόσο συχνά μπορεί η λίστα κόμβων να αλλάζει σειρά ενώ φτάνουν πακέτα. Μεγαλύτερος χρόνος ηρεμεί τη λίστα: ο κόμβος μετακινείται σε μία ομαλή κίνηση αντί για πολλά τραντάγματα.</string>
+    <string name="list_reorder_delay_off">Αμέσως</string>
+    <string name="list_reorder_delay_seconds">%1$s δ</string>
 </resources>

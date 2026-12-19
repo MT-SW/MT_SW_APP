@@ -5584,4 +5584,8 @@
     <string name="mute_on_radio">Wycisz na urządzeniu</string>
     <string name="mute_on_radio_summary">Wycisza brzęczyk, diodę i alerty ekranowe tego kanału na urządzeniu oraz powiadomienia na każdym telefonie, który jest z nim połączony</string>
     <string name="muted_on_radio">Wyciszony na urządzeniu</string>
+    <string name="list_reorder_delay">Przestawianie listy węzłów</string>
+    <string name="list_reorder_delay_summary">Jak często lista węzłów może zmieniać kolejność, gdy ciągle przychodzą pakiety. Dłuższy czas uspokaja listę: węzeł przesuwa się jednym płynnym ruchem, a nie wieloma szarpnięciami.</string>
+    <string name="list_reorder_delay_off">Od razu</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

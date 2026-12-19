@@ -4519,4 +4519,8 @@
     <string name="chart_motion_style_steps">Po krocích</string>
     <string name="value_motion_scale">Měřítko animace změny barev</string>
     <string name="message_pulse_scale">Měřítko kruhu zpráv na mapě</string>
+    <string name="list_reorder_delay">Přeřazování seznamu uzlů</string>
+    <string name="list_reorder_delay_summary">Jak často smí seznam uzlů měnit pořadí, když stále přicházejí pakety. Delší doba seznam uklidní: uzel se přesune jedním plynulým pohybem, ne mnoha škuby.</string>
+    <string name="list_reorder_delay_off">Okamžitě</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

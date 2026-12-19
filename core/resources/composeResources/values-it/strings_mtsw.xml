@@ -4695,4 +4695,8 @@
     <string name="chart_motion_style_steps">A passi</string>
     <string name="value_motion_scale">Scala dell\'animazione di cambio colore</string>
     <string name="message_pulse_scale">Scala dell\'anello dei messaggi sulla mappa</string>
+    <string name="list_reorder_delay">Riordino dell’elenco dei nodi</string>
+    <string name="list_reorder_delay_summary">Con quale frequenza l’elenco dei nodi può cambiare ordine mentre arrivano pacchetti. Un tempo più lungo rende l’elenco più calmo: un nodo si sposta con un solo movimento fluido invece di molti scatti.</string>
+    <string name="list_reorder_delay_off">Subito</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

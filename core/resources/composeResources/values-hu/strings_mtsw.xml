@@ -5540,4 +5540,8 @@
     <string name="chart_motion_style_steps">Lépésenként</string>
     <string name="value_motion_scale">Színváltási animáció mérete</string>
     <string name="message_pulse_scale">Üzenetgyűrű mérete a térképen</string>
+    <string name="list_reorder_delay">A csomópontlista átrendezése</string>
+    <string name="list_reorder_delay_summary">Milyen gyakran változtathatja a csomópontlista a sorrendjét, amíg folyamatosan érkeznek a csomagok. A hosszabb idő megnyugtatja a listát: a csomópont egyetlen símán mozdul, nem sok rángatással.</string>
+    <string name="list_reorder_delay_off">Azonnal</string>
+    <string name="list_reorder_delay_seconds">%1$s mp</string>
 </resources>

@@ -6281,4 +6281,8 @@
     <string name="chart_motion_style_steps">U koracima</string>
     <string name="value_motion_scale">Razmjer animacije promjene boje</string>
     <string name="message_pulse_scale">Razmjer prstena poruka na karti</string>
+    <string name="list_reorder_delay">Preslagivanje popisa čvorova</string>
+    <string name="list_reorder_delay_summary">Koliko često popis čvorova smije mijenjati redoslijed dok stalno stižu paketi. Dulje vrijeme smiruje popis: čvor se pomiče jednim glatkim pokretom, a ne mnogim trzajima.</string>
+    <string name="list_reorder_delay_off">Odmah</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

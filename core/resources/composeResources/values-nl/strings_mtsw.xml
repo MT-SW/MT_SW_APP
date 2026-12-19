@@ -6001,4 +6001,8 @@
     <string name="chart_motion_style_steps">In stappen</string>
     <string name="value_motion_scale">Schaal van de kleurwisselanimatie</string>
     <string name="message_pulse_scale">Schaal van de berichtring op de kaart</string>
+    <string name="list_reorder_delay">Herschikking van de knooppuntenlijst</string>
+    <string name="list_reorder_delay_summary">Hoe vaak de knooppuntenlijst van volgorde mag veranderen terwijl er pakketten binnenkomen. Een langere tijd maakt de lijst rustiger: een knooppunt verplaatst zich in één vloeiende stap in plaats van in veel schokken.</string>
+    <string name="list_reorder_delay_off">Direct</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

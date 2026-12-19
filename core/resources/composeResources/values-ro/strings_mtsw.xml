@@ -5328,4 +5328,8 @@
     <string name="chart_motion_style_steps">În etape</string>
     <string name="value_motion_scale">Scara animației de schimbare a culorii</string>
     <string name="message_pulse_scale">Scara inelului de mesaje de pe hartă</string>
+    <string name="list_reorder_delay">Reordonarea listei de noduri</string>
+    <string name="list_reorder_delay_summary">Cât de des poate lista de noduri să-și schimbe ordinea cât timp sosesc pachete. Un timp mai lung liniștește lista: un nod se mută într-un singur pas fluid, nu în multe smucituri.</string>
+    <string name="list_reorder_delay_off">Imediat</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

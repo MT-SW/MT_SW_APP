@@ -6008,4 +6008,8 @@
     <string name="chart_motion_style_steps">Po krokoch</string>
     <string name="value_motion_scale">Mierka animácie zmeny farby</string>
     <string name="message_pulse_scale">Mierka krúžku správ na mape</string>
+    <string name="list_reorder_delay">Preraďovanie zoznamu uzlov</string>
+    <string name="list_reorder_delay_summary">Ako často môže zoznam uzlov meniť poradie, keď neustále prichádzajú pakety. Dlhší čas zoznam upokojí: uzol sa presunie jedným plynulým pohybom, nie mnohými trhnutiami.</string>
+    <string name="list_reorder_delay_off">Okamžite</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

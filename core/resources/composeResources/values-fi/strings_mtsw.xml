@@ -4448,4 +4448,8 @@
     <string name="chart_motion_style_steps">Askelittain</string>
     <string name="value_motion_scale">Värinvaihtoanimaation mittakaava</string>
     <string name="message_pulse_scale">Viestirenkaan mittakaava kartalla</string>
+    <string name="list_reorder_delay">Solmuluettelon uudelleenjärjestys</string>
+    <string name="list_reorder_delay_summary">Kuinka usein solmuluettelo saa vaihtaa järjestystä pakettien jatkuvasti saapuessa. Pidempi aika rauhoittaa luettelon: solmu siirtyy yhdellä sulavalla liikkeellä monen nykäyksen sijaan.</string>
+    <string name="list_reorder_delay_off">Heti</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

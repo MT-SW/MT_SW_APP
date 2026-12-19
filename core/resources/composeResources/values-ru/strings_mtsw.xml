@@ -3688,4 +3688,8 @@
     <string name="chart_motion_style_steps">Поэтапно</string>
     <string name="value_motion_scale">Масштаб анимации смены цвета</string>
     <string name="message_pulse_scale">Масштаб кольца сообщений на карте</string>
+    <string name="list_reorder_delay">Перестановка списка узлов</string>
+    <string name="list_reorder_delay_summary">Как часто список узлов может менять порядок, пока приходят пакеты. Чем больше время, тем спокойнее список: узел перемещается одним плавным движением, а не рывками.</string>
+    <string name="list_reorder_delay_off">Сразу</string>
+    <string name="list_reorder_delay_seconds">%1$s с</string>
 </resources>

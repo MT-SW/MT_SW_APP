@@ -4829,4 +4829,8 @@
     <string name="chart_motion_style_steps">На стъпки</string>
     <string name="value_motion_scale">Скала на анимацията на смяна на цветовете</string>
     <string name="message_pulse_scale">Скала на пръстена за съобщения на картата</string>
+    <string name="list_reorder_delay">Преподреждане на списъка с възли</string>
+    <string name="list_reorder_delay_summary">Колко често списъкът с възли може да променя реда си, докато пристигат пакети. По-дългото време успокоява списъка: възелът се премества с едно плавно движение, а не с много резки.</string>
+    <string name="list_reorder_delay_off">Веднага</string>
+    <string name="list_reorder_delay_seconds">%1$s с</string>
 </resources>

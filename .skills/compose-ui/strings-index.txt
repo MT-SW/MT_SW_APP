@@ -2571,6 +2571,10 @@ list_motion_style
 list_motion_style_fade
 list_motion_style_slide
 list_motion_style_slide_fade
+list_reorder_delay
+list_reorder_delay_off
+list_reorder_delay_seconds
+list_reorder_delay_summary
 ### LIVE ###
 live_update
 live_update_ble

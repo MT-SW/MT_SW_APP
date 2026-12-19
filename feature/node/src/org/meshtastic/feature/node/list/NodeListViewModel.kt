@@ -31,16 +31,19 @@ import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactoryKey
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.launch
 import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.common.util.MeasurementSystem
@@ -297,9 +300,26 @@ class NodeListViewModel(
 
     val nodeList: StateFlow<List<Node>> =
         combine(nodeFilter, nodeSortOption, ::Pair)
-            .flatMapLatest { (filter, sort) -> withPresence(filter, sort) }
+            .flatMapLatest { (filter, sort) -> withPresence(filter, sort).throttledByReorderDelay() }
             .heardWhileUnsupported()
             .stateInWhileSubscribed(initialValue = emptyList())
+
+    /**
+     * MT_SW: lets the list change places at most once per the chosen delay while packets keep coming in, so a node
+     * moves in one smooth step and not in many jerks. The first list after a new filter or sort is shown at once.
+     */
+    private fun Flow<List<Node>>.throttledByReorderDelay(): Flow<List<Node>> = throttleLatest()
+
+    private fun <T> Flow<T>.throttleLatest(): Flow<T> {
+        val delays = UiOptions.LIST_REORDER_DELAYS_MS
+        return conflate().transform { value ->
+            emit(value)
+            val index = UiOptions(nodeFilterPreferences.uiOptions.value)[UiOptions.LIST_REORDER_DELAY]
+            val waitMs = delays[index.coerceIn(0, delays.lastIndex)]
+            co.touchlab.kermit.Logger.d { "NodeList: change shown, next one after $waitMs ms" }
+            if (waitMs > 0) delay(waitMs.toLong())
+        }
+    }
 
     /**
      * MT_SW: the list, with the activity status applied where the person asked for it: the "active only" filter, and

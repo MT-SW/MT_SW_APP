@@ -104,6 +104,10 @@ import org.meshtastic.core.resources.icon_style_standard
 import org.meshtastic.core.resources.icon_style_summary
 import org.meshtastic.core.resources.input_hold_buzz
 import org.meshtastic.core.resources.list_motion_scale
+import org.meshtastic.core.resources.list_reorder_delay
+import org.meshtastic.core.resources.list_reorder_delay_off
+import org.meshtastic.core.resources.list_reorder_delay_seconds
+import org.meshtastic.core.resources.list_reorder_delay_summary
 import org.meshtastic.core.resources.list_motion_style
 import org.meshtastic.core.resources.list_motion_style_fade
 import org.meshtastic.core.resources.list_motion_style_slide
@@ -647,6 +651,7 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
         onChange,
     )
     MotionScaleSlider(Res.string.list_motion_scale, UiOptions.LIST_MOTION_SCALE, options, onChange)
+    ListReorderDelayDropdown(options, onChange)
     MotionStyleDropdown(
         Res.string.message_motion_style,
         UiOptions.MESSAGE_MOTION_STYLE,
@@ -689,6 +694,32 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
     MotionScaleSlider(Res.string.chart_motion_scale, UiOptions.CHART_MOTION_SCALE, options, onChange)
     MotionScaleSlider(Res.string.value_motion_scale, UiOptions.VALUE_MOTION_SCALE, options, onChange)
     MotionScaleSlider(Res.string.message_pulse_scale, UiOptions.MESSAGE_PULSE_SCALE, options, onChange)
+}
+
+/** How often the node list may change places while packets come in: off, or once per 0.25 s up to 5 s. */
+@Composable
+private fun ListReorderDelayDropdown(options: UiOptions, onChange: (String, Int) -> Unit) {
+    DropDownPreference(
+        title = stringResource(Res.string.list_reorder_delay),
+        enabled = true,
+        items =
+        UiOptions.LIST_REORDER_DELAYS_MS.indices.map { index ->
+            val ms = UiOptions.LIST_REORDER_DELAYS_MS[index]
+            index to
+                if (ms == 0) {
+                    stringResource(Res.string.list_reorder_delay_off)
+                } else {
+                    val seconds = (ms / 1000f).toString().trimEnd('0').trimEnd('.')
+                    stringResource(Res.string.list_reorder_delay_seconds, seconds)
+                }
+        },
+        selectedItem = options[UiOptions.LIST_REORDER_DELAY],
+        onItemSelected = {
+            Logger.i { "Look: node list reorder delay index=$it" }
+            onChange(UiOptions.LIST_REORDER_DELAY, it)
+        },
+        summary = stringResource(Res.string.list_reorder_delay_summary),
+    )
 }
 
 /** One choice of the style of an animation kind: [choices] are the stored value and the name of each. */

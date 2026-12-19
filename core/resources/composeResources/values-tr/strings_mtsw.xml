@@ -5860,4 +5860,8 @@
     <string name="chart_motion_style_steps">Adım adım</string>
     <string name="value_motion_scale">Renk değişimi animasyon ölçeği</string>
     <string name="message_pulse_scale">Haritadaki mesaj halkasının ölçeği</string>
+    <string name="list_reorder_delay">Düğüm listesinin yeniden sıralanması</string>
+    <string name="list_reorder_delay_summary">Paketler gelmeye devam ederken düğüm listesinin ne sıklıkla sıra değiştirebileceği. Daha uzun süre listeyi sakinleştirir: düğüm birçok sarsıntı yerine tek bir akıcı adımla hareket eder.</string>
+    <string name="list_reorder_delay_off">Hemen</string>
+    <string name="list_reorder_delay_seconds">%1$s sn</string>
 </resources>

@@ -177,6 +177,11 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
          * [LIST_MOTION_FADE].
          */
         const val LIST_MOTION_STYLE = "motion.listStyle"
+
+        /** How often the node list may change places while packets come in: the index into [LIST_REORDER_DELAYS_MS]. */
+        const val LIST_REORDER_DELAY = "list.reorderDelay"
+        val LIST_REORDER_DELAYS_MS = intArrayOf(0, 250, 500, 1000, 2000, 3000, 5000)
+        const val LIST_REORDER_DELAY_DEFAULT = 3
         const val LIST_MOTION_SLIDE_FADE = 0
         const val LIST_MOTION_SLIDE = 1
         const val LIST_MOTION_FADE = 2
@@ -482,6 +487,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(ROUTE_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(CHART_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(LIST_MOTION_STYLE, LIST_MOTION_SLIDE_FADE)
+            put(LIST_REORDER_DELAY, LIST_REORDER_DELAY_DEFAULT)
             put(MESSAGE_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(MESSAGE_MOTION_STYLE, MESSAGE_MOTION_RISE)
             put(ROUTE_MOTION_STYLE, ROUTE_MOTION_FADE)

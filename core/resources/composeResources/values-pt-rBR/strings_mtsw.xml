@@ -5728,4 +5728,8 @@
     <string name="chart_motion_style_steps">Em etapas</string>
     <string name="value_motion_scale">Escala da animação de mudança de cor</string>
     <string name="message_pulse_scale">Escala do anel de mensagem no mapa</string>
+    <string name="list_reorder_delay">Reordenação da lista de nós</string>
+    <string name="list_reorder_delay_summary">Com que frequência a lista de nós pode mudar de ordem enquanto chegam pacotes. Um tempo maior deixa a lista mais calma: o nó se move em um único passo suave, em vez de vários solavancos.</string>
+    <string name="list_reorder_delay_off">Imediatamente</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

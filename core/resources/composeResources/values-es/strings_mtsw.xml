@@ -5539,4 +5539,8 @@
     <string name="chart_motion_style_steps">Por pasos</string>
     <string name="value_motion_scale">Escala de la animación de cambio de color</string>
     <string name="message_pulse_scale">Escala del anillo de mensajes en el mapa</string>
+    <string name="list_reorder_delay">Reordenación de la lista de nodos</string>
+    <string name="list_reorder_delay_summary">Con qué frecuencia puede cambiar de orden la lista de nodos mientras llegan paquetes. Un tiempo mayor la calma: el nodo se mueve en un solo paso suave en lugar de varios tirones.</string>
+    <string name="list_reorder_delay_off">Al instante</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

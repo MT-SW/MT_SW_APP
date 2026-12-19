@@ -128,6 +128,7 @@ import org.meshtastic.core.resources.intro_mtsw_planner_title
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.list_motion_scale
 import org.meshtastic.core.resources.list_motion_style
+import org.meshtastic.core.resources.list_reorder_delay
 import org.meshtastic.core.resources.local_stats_title
 import org.meshtastic.core.resources.log_folder_app_button
 import org.meshtastic.core.resources.log_retention_days
@@ -476,6 +477,7 @@ object SettingsSearchCatalog {
             Res.string.pop_motion_style to SettingsRoute.ElementLook,
             Res.string.list_motion_scale to SettingsRoute.ElementLook,
             Res.string.list_motion_style to SettingsRoute.ElementLook,
+            Res.string.list_reorder_delay to SettingsRoute.ElementLook,
             Res.string.message_motion_scale to SettingsRoute.ElementLook,
             Res.string.message_motion_style to SettingsRoute.ElementLook,
             Res.string.route_motion_scale to SettingsRoute.ElementLook,

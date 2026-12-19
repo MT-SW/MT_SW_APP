@@ -4663,4 +4663,8 @@
     <string name="chart_motion_style_steps">分步显示</string>
     <string name="value_motion_scale">颜色变化动画缩放</string>
     <string name="message_pulse_scale">地图上消息环的缩放</string>
+    <string name="list_reorder_delay">节点列表重新排序</string>
+    <string name="list_reorder_delay_summary">数据包不断到达时，节点列表可以多久更改一次顺序。时间越长，列表越平稳：节点会以一次平滑的移动完成，而不是多次抖动。</string>
+    <string name="list_reorder_delay_off">立即</string>
+    <string name="list_reorder_delay_seconds">%1$s 秒</string>
 </resources>

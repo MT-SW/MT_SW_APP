@@ -5094,4 +5094,8 @@
     <string name="chart_motion_style_steps">I steg</string>
     <string name="value_motion_scale">Skala för färgändringsanimation</string>
     <string name="message_pulse_scale">Skala för meddelandering på kartan</string>
+    <string name="list_reorder_delay">Omsortering av nodlistan</string>
+    <string name="list_reorder_delay_summary">Hur ofta nodlistan får byta ordning medan paket fortsätter att komma in. En längre tid gör listan lugnare: en nod flyttas i ett mjukt steg i stället för många ryck.</string>
+    <string name="list_reorder_delay_off">Direkt</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
 </resources>

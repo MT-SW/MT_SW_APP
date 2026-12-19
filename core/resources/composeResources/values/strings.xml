@@ -2625,6 +2625,10 @@
     <string name="list_motion_style_fade">Fade only</string>
     <string name="list_motion_style_slide">Slide to the new place only</string>
     <string name="list_motion_style_slide_fade">Slide to the new place and fade</string>
+    <string name="list_reorder_delay">Node list reordering</string>
+    <string name="list_reorder_delay_off">Immediately</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="list_reorder_delay_summary">How often the node list may change places while packets keep coming in. A longer time makes the list calmer: a node moves in one smooth step instead of many jerks.</string>
     <!-- LIVE -->
     <string name="live_update">Adaptive notifications</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
