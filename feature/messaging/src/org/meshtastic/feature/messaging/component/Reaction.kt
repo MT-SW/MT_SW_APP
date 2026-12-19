@@ -65,7 +65,7 @@ import org.meshtastic.core.model.isMessageStatusRetryable
 import org.meshtastic.core.model.util.getShortDateTime
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.react
-import org.meshtastic.core.resources.relayed_by
+import org.meshtastic.core.resources.node_relay_via
 import org.meshtastic.core.resources.security_signed_verified
 import org.meshtastic.core.resources.you
 import org.meshtastic.core.ui.component.ModalBottomSheet
@@ -407,7 +407,7 @@ internal fun ReactionDialog(
                         }
                     receivedRelay?.let {
                         Text(
-                            text = stringResource(Res.string.relayed_by, it),
+                            text = stringResource(Res.string.node_relay_via, it),
                             modifier = Modifier.padding(bottom = 4.dp),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

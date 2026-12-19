@@ -151,6 +151,7 @@ import org.meshtastic.core.ui.component.NODE_TINT_MUTED
 import org.meshtastic.core.ui.component.NODE_TINT_NORMAL
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.HopsBars
 import org.meshtastic.core.ui.component.RelayedByLabel
 import org.meshtastic.core.ui.component.Rssi
 import org.meshtastic.core.ui.component.Snr
@@ -818,6 +819,12 @@ fun MessageItem(
                                         style = metadataStyle,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
+                                    if (message.hopsAway > 0) {
+                                        HopsBars(
+                                            hops = message.hopsAway,
+                                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
                                     if (relayNode != null) {
                                         RelayedByLabel(
                                             relayNode = relayNode,
