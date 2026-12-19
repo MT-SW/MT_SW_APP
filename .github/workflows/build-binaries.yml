@@ -67,18 +67,12 @@ jobs:
         with:
           save: false
 
-      - name: Build foss debug APK
-        run: |
-          ./kotlin build -m android-foss
-          mkdir -p flat
-          cp build/tasks/_android-foss_buildAndroidDebug/gradle-project-debug.apk "flat/MT_SW_APP-Android-debug_$(bash scripts/release-name.sh).apk"
-
-      # Tylko gdy w repo są sekrety KEYSTORE / KEYSTORE_FILENAME / KEYSTORE_PROPERTIES; bez nich kończy się na APK debug.
+      # Tylko gdy w repo są sekrety KEYSTORE / KEYSTORE_FILENAME / KEYSTORE_PROPERTIES; bez nich APK nie powstaje.
       # Release budowany jest bez podpisu i podpisywany po zbudowaniu (scripts/sign-release.sh).
       - name: Build and sign foss release APK
         if: ${{ env.KEYSTORE != '' }}
         run: |
-          mkdir -p "$RUNNER_TEMP/signing"
+          mkdir -p flat "$RUNNER_TEMP/signing"
           echo "$KEYSTORE" | base64 -di > "$RUNNER_TEMP/signing/$KEYSTORE_FILENAME"
           echo "$KEYSTORE_PROPERTIES" > "$RUNNER_TEMP/signing/keystore.properties"
           scripts/apk-foss-release.sh "$RUNNER_TEMP/signing" "flat/MT_SW_APP-Android_$(bash scripts/release-name.sh).apk"
