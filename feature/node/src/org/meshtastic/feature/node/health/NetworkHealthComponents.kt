@@ -531,7 +531,7 @@ internal fun NodeHealthRow(
                                 Text(
                                     text =
                                     buildString {
-                                        append(if (node.isOnline) "Online" else "Offline")
+                                        append(if (node.isOnline) tr("Online") else tr("Offline"))
                                         if (metric == NetworkHealthMetric.SIGNAL && node.snr != null) {
                                             append(" · SNR ${MetricFormatter.snr(node.snr)}")
                                         }
@@ -717,7 +717,7 @@ internal fun NetworkHealthInfoDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = "Blokuj ukrywanie kondycji sieci przy przesuwaniu listy",
+                        text = tr("Blokuj ukrywanie kondycji sieci przy przesuwaniu listy"),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
                     )

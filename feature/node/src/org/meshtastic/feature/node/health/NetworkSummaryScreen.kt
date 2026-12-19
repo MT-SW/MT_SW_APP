@@ -157,7 +157,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Podsumowanie") },
+                title = { Text(tr("Podsumowanie")) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
                         Icon(imageVector = MeshtasticIcons.ArrowBack, contentDescription = null)
@@ -182,35 +182,35 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                     }
                     DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                         DropdownMenuItem(
-                            text = { Text("Zapisz jako PDF") },
+                            text = { Text(tr("Zapisz jako PDF")) },
                             onClick = {
                                 menuOpen = false
                                 exportPdf("podsumowanie_sieci.pdf", MIME_PDF)
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Zapisz jako strona HTML") },
+                            text = { Text(tr("Zapisz jako strona HTML")) },
                             onClick = {
                                 menuOpen = false
                                 exportHtml("podsumowanie_sieci.html", MIME_HTML)
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Zapisz jako Markdown") },
+                            text = { Text(tr("Zapisz jako Markdown")) },
                             onClick = {
                                 menuOpen = false
                                 exportMarkdown("podsumowanie_sieci.md", MIME_MARKDOWN)
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Zapisz jako tekst") },
+                            text = { Text(tr("Zapisz jako tekst")) },
                             onClick = {
                                 menuOpen = false
                                 exportText("podsumowanie_sieci.txt", MIME_TEXT)
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Zapisz jako CSV (arkusz)") },
+                            text = { Text(tr("Zapisz jako CSV (arkusz)")) },
                             onClick = {
                                 menuOpen = false
                                 exportCsv("podsumowanie_sieci.csv", MIME_CSV)
@@ -242,7 +242,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
 
             if (uiState.attentionItems.isNotEmpty()) {
                 item {
-                    SummarySection(title = "Wymaga uwagi", icon = MeshtasticIcons.Warning, accent = purple) {
+                    SummarySection(title = tr("Wymaga uwagi"), icon = MeshtasticIcons.Warning, accent = purple) {
                         uiState.attentionItems.forEach { item ->
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -562,7 +562,7 @@ private fun EtherGauges(uiState: NetworkSummaryUiState) {
             tr("Największe zajęcie kanału") to uiState.maxChannelUtilization,
             tr("Średni czas nadawania") to uiState.averageAirUtilTx,
         )
-    if (values.all { it.second == null }) Text("Brak danych", style = MaterialTheme.typography.bodyMedium)
+    if (values.all { it.second == null }) Text(tr("Brak danych"), style = MaterialTheme.typography.bodyMedium)
     values.forEach { (label, value) ->
         if (value != null) {
             GaugeRow(

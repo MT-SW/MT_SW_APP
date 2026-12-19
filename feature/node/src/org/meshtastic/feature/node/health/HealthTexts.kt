@@ -117,6 +117,31 @@ import org.meshtastic.core.resources.hl_095
 import org.meshtastic.core.resources.hl_096
 import org.meshtastic.core.resources.hl_097
 import org.meshtastic.core.resources.hl_098
+import org.meshtastic.core.resources.hl_099
+import org.meshtastic.core.resources.hl_100
+import org.meshtastic.core.resources.hl_101
+import org.meshtastic.core.resources.hl_102
+import org.meshtastic.core.resources.hl_103
+import org.meshtastic.core.resources.hl_104
+import org.meshtastic.core.resources.hl_105
+import org.meshtastic.core.resources.hl_106
+import org.meshtastic.core.resources.hl_107
+import org.meshtastic.core.resources.hl_108
+import org.meshtastic.core.resources.hl_109
+import org.meshtastic.core.resources.hl_110
+import org.meshtastic.core.resources.hl_111
+import org.meshtastic.core.resources.hl_112
+import org.meshtastic.core.resources.hl_113
+import org.meshtastic.core.resources.hl_114
+import org.meshtastic.core.resources.hl_115
+import org.meshtastic.core.resources.hl_116
+import org.meshtastic.core.resources.hl_117
+import org.meshtastic.core.resources.hl_118
+import org.meshtastic.core.resources.hl_119
+import org.meshtastic.core.resources.hl_120
+import org.meshtastic.core.resources.hl_121
+import org.meshtastic.core.resources.hl_122
+import org.meshtastic.core.resources.network_health
 import org.meshtastic.core.ui.util.ProvidePlTexts
 
 /** Texts of the network health screens, found by their Polish wording (see [org.meshtastic.core.ui.util.tr]). */
@@ -220,6 +245,31 @@ private val healthTexts: Map<String, StringResource> =
         "Duplikaty" to Res.string.hl_096,
         "Przekazane" to Res.string.hl_097,
         "Uszkodzone" to Res.string.hl_098,
+        "Podsumowanie sieci mesh" to Res.string.hl_099,
+        "Podsumowanie" to Res.string.hl_100,
+        "Zapisz jako PDF" to Res.string.hl_101,
+        "Zapisz jako strona HTML" to Res.string.hl_102,
+        "Zapisz jako Markdown" to Res.string.hl_103,
+        "Zapisz jako tekst" to Res.string.hl_104,
+        "Zapisz jako CSV (arkusz)" to Res.string.hl_105,
+        "Wymaga uwagi" to Res.string.hl_106,
+        "Pakiety odebrane (RX)" to Res.string.hl_107,
+        "Aktywne" to Res.string.hl_108,
+        "Nieobecne" to Res.string.hl_109,
+        "aktywny od %1\$s" to Res.string.hl_110,
+        "nieobecny od %1\$s" to Res.string.hl_111,
+        "zasilanie zewn." to Res.string.hl_112,
+        "bateria %1\$s" to Res.string.hl_113,
+        "%1\$s min temu" to Res.string.hl_114,
+        "%1\$s h temu" to Res.string.hl_115,
+        "%1\$s d temu" to Res.string.hl_116,
+        "sekcja" to Res.string.hl_117,
+        "pozycja" to Res.string.hl_118,
+        "wartość" to Res.string.hl_119,
+        "Online" to Res.string.hl_120,
+        "Offline" to Res.string.hl_121,
+        "Blokuj ukrywanie kondycji sieci przy przesuwaniu listy" to Res.string.hl_122,
+        "Zdrowie sieci" to Res.string.network_health,
     )
 
 /** Fills the table of texts for the health screens in the language of the app. */

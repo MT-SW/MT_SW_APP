@@ -163,7 +163,7 @@ fun NetworkHealthScreen(
         topBar = {
             MainAppBar(
                 sosScreen = SosBarScreen.HEALTH,
-                title = "Zdrowie sieci",
+                title = tr("Zdrowie sieci"),
                 ourNode = null,
                 showNodeChip = true,
                 canNavigateUp = false,

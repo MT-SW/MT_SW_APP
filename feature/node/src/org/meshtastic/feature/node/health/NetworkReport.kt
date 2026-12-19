@@ -56,12 +56,12 @@ private const val UNKNOWN = "—"
 internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
     val sections = buildList {
         if (attentionItems.isNotEmpty()) {
-            add(ReportSection("Wymaga uwagi", lines = attentionItems.map { ReportLine(it.nodeName, it.reason) }))
+            add(ReportSection(tr("Wymaga uwagi"), lines = attentionItems.map { ReportLine(it.nodeName, it.reason) }))
         }
         add(
             ReportSection(
                 title = tr("Ogólne"),
-                lines = listOf(ReportLine("Online", "$onlineCount / $totalCount")),
+                lines = listOf(ReportLine(tr("Online"), "$onlineCount / $totalCount")),
                 bars = quietestNodes.map { ReportBar(it.nodeName, it.hoursSilent.toFloat(), "${it.hoursSilent} h") },
             ),
         )
@@ -111,9 +111,9 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
                 lines =
                 listOfNotNull(
                     ReportLine(tr("Pakiety wysłane (TX)"), "$totalPacketsTx"),
-                    ReportLine("Pakiety odebrane (RX)", "$totalPacketsRx"),
-                    ReportLine("Duplikaty", "$totalDupes"),
-                    ReportLine("Uszkodzone", "$totalBad"),
+                    ReportLine(tr("Pakiety odebrane (RX)"), "$totalPacketsRx"),
+                    ReportLine(tr("Duplikaty"), "$totalDupes"),
+                    ReportLine(tr("Uszkodzone"), "$totalBad"),
                     topRelayNodeName?.let { ReportLine(tr("Najwięcej przekazał"), "$it ($topRelayCount)") },
                 ),
             ),
@@ -124,11 +124,11 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
                     title = tr("Aktywność"),
                     lines =
                     listOf(
-                        ReportLine("Aktywne", "$presenceActiveCount"),
-                        ReportLine("Nieobecne", "$presenceAwayCount"),
+                        ReportLine(tr("Aktywne"), "$presenceActiveCount"),
+                        ReportLine(tr("Nieobecne"), "$presenceAwayCount"),
                         ReportLine(
                             tr("Podają stan aktywności"),
-                            "${presenceActiveCount + presenceAwayCount} z $totalCount",
+                            "${presenceActiveCount + presenceAwayCount} / $totalCount",
                         ),
                     ),
                 ),
@@ -142,9 +142,10 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
                     presenceHistory.map {
                         ReportLine(
                             it.nodeName,
-                            "${if (it.active) "aktywny" else "nieobecny"} od ${DateFormatter.formatDateTimeShort(
-                                it.sinceMillis,
-                            )}",
+                            tr(
+                                if (it.active) "aktywny od %1\$s" else "nieobecny od %1\$s",
+                                DateFormatter.formatDateTimeShort(it.sinceMillis),
+                            ),
                         )
                     },
                 ),
@@ -224,7 +225,7 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
             topMessageSendersToday.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
         )
     }
-    return NetworkReport(title = "Podsumowanie sieci mesh", generated = generated, sections = sections)
+    return NetworkReport(title = tr("Podsumowanie sieci mesh"), generated = generated, sections = sections)
 }
 
 private const val MILLIS_PER_SECOND = 1000L
@@ -235,7 +236,7 @@ private fun NodeRow.toLine(nowSeconds: Int): ReportLine {
     val parts =
         listOfNotNull(
             snr?.let { tr("sygnał %1\$s", MetricFormatter.snr(it)) },
-            batteryPercent?.let { if (it > MAINS_LEVEL) "zasilanie zewn." else "bateria $it%" },
+            batteryPercent?.let { if (it > MAINS_LEVEL) tr("zasilanie zewn.") else tr("bateria %1\$s", "$it%") },
             if (lastHeardSeconds == 0) tr("nie słyszany") else ageText(nowSeconds - lastHeardSeconds),
             distanceMeters?.let { distanceText(it) },
         )
@@ -245,9 +246,9 @@ private fun NodeRow.toLine(nowSeconds: Int): ReportLine {
 private fun ageText(seconds: Int): String {
     val s = seconds.coerceAtLeast(0)
     return when {
-        s < SECONDS_PER_HOUR -> "${s / SECONDS_PER_MINUTE} min temu"
-        s < SECONDS_PER_HOUR * HOURS_PER_DAY -> "${s / SECONDS_PER_HOUR} h temu"
-        else -> "${s / (SECONDS_PER_HOUR * HOURS_PER_DAY)} d temu"
+        s < SECONDS_PER_HOUR -> tr("%1\$s min temu", s / SECONDS_PER_MINUTE)
+        s < SECONDS_PER_HOUR * HOURS_PER_DAY -> tr("%1\$s h temu", s / SECONDS_PER_HOUR)
+        else -> tr("%1\$s d temu", s / (SECONDS_PER_HOUR * HOURS_PER_DAY))
     }
 }
 
@@ -362,7 +363,7 @@ internal fun NetworkReport.toMarkdown(): String = buildString {
 }
 
 internal fun NetworkReport.toCsv(): String = buildString {
-    appendLine("\"sekcja\",\"pozycja\",\"wartość\"")
+    appendLine("\"${tr("sekcja")}\",\"${tr("pozycja")}\",\"${tr("wartość")}\"")
     sections.forEach { section ->
         section.lines.forEach { appendLine(csvRow(section.title, it.label, it.value)) }
         section.bars.forEach { appendLine(csvRow(section.title, it.label, it.text)) }
