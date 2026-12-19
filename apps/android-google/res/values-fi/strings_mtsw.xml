@@ -8,10 +8,4 @@
     <string name="app_description">Verkkoyhteydetön mesh-verkko turvalliseen pitkän matkan viestintään LoRa-radion kautta.</string>
     <string name="app_name">MT_SW_APP</string>
     <string name="nfc_tag_emulation_service">MT_SW-yhteystietojen ja kanavien jakaminen</string>
-    <string name="widget_local_stats_label">MT_SW_APP</string>
-    <string name="widget_mesh_status_description">Samat tilastot kuin pysyvässä ilmoituksessa: verkon tila tai yksi seurattava solmu</string>
-    <string name="widget_mesh_status_label">MT_SW-tilastot</string>
-    <string name="widget_sos_description">Napauta sitä nopeasti useita kertoja peräkkäin lähettääksesi hälytyksen (määrän asetat SOS-kohdassa)</string>
-    <string name="widget_sos_label">SOS</string>
-    <string name="widget_sos_sent">Lähetetty</string>
 </resources>

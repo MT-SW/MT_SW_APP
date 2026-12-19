@@ -45,6 +45,7 @@ internal fun List<SignalSample>.toSurveyCsv(): String = buildString {
 }
 
 private const val CSV_COLUMNS = 8
+private const val HEX = 16
 
 /**
  * The readings in [text], which is the file [toSurveyCsv] writes (a hike's exported signal has the same columns). A row
