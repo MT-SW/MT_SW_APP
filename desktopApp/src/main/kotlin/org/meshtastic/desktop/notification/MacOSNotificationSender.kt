@@ -81,25 +81,15 @@ class MacOSNotificationSender internal constructor(private val bridge: MacNotifi
     internal fun categorySubtitle(category: Notification.Category): String = getString(
         when (category) {
             Notification.Category.Message -> Res.string.meshtastic_messages_notifications
-
             Notification.Category.Reaction -> Res.string.meshtastic_reactions_notifications
-
             Notification.Category.Waypoint -> Res.string.meshtastic_waypoints_notifications
-
             Notification.Category.NodeEvent -> Res.string.meshtastic_new_nodes_notifications
-
             Notification.Category.Silence -> Res.string.node_silence_notifications
-
             Notification.Category.Active -> Res.string.node_active_notifications
-
             Notification.Category.MeshBeacon -> Res.string.meshtastic_mesh_beacon_notifications
-
             Notification.Category.Battery -> Res.string.meshtastic_low_battery_notifications
-
             Notification.Category.Alert -> Res.string.meshtastic_alerts_notifications
-
             Notification.Category.Client -> Res.string.meshtastic_client_notifications
-
             Notification.Category.Service -> Res.string.meshtastic_service_notifications
         },
     )

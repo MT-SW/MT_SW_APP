@@ -17,6 +17,10 @@
 package org.meshtastic.desktop.notification
 
 import org.meshtastic.core.repository.Notification
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.getString
+import org.meshtastic.core.resources.meshtastic_alerts_notifications
+import org.meshtastic.core.resources.meshtastic_low_battery_notifications
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -51,8 +55,8 @@ class MacOSNotificationSenderTest {
         assertEquals(1, bridge.authorizationCalls)
         assertEquals(MacOSNotificationSender.DEFAULT_AUTHORIZATION_OPTIONS, bridge.lastAuthorizationOptions)
         assertEquals(2, bridge.postCalls.size)
-        assertEquals("Low Battery", bridge.postCalls[0].subtitle)
-        assertEquals("Alert", bridge.postCalls[1].subtitle)
+        assertEquals(getString(Res.string.meshtastic_low_battery_notifications), bridge.postCalls[0].subtitle)
+        assertEquals(getString(Res.string.meshtastic_alerts_notifications), bridge.postCalls[1].subtitle)
     }
 
     @Test
