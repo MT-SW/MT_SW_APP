@@ -131,70 +131,67 @@ private fun fadeTransition(style: Int, specs: PageSpecs, originalFade: FiniteAni
     }
 
 /** Tabs are equals, so none of them comes from a side: a short rise and fade, shaped by the style. */
-private fun tabTransition(style: Int, d: PageSpecs): ContentTransform =
-    when (style) {
-        UiOptions.PAGE_MOTION_RISE ->
-            ContentTransform(
-                slideInVertically(d.moveIn) { (it * RISE_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
-                fadeOut(d.fadeOut),
-            )
-        UiOptions.PAGE_MOTION_DEPTH ->
-            ContentTransform(
-                scaleIn(d.zoomIn, initialScale = 1f - DEPTH_IN * d.distance) + fadeIn(d.fadeIn),
-                fadeOut(d.fadeOut),
-            )
-        else ->
-            ContentTransform(
-                scaleIn(d.zoomIn, initialScale = 1f - TAB_IN * d.distance) + fadeIn(d.fadeIn),
-                fadeOut(d.fadeOut),
-            )
-    }
-
-private fun slideTransition(back: Boolean, d: PageSpecs): ContentTransform =
-    if (back) {
-        ContentTransform(
-            slideInHorizontally(d.moveIn) { -(it * SLIDE_BACK_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
-            slideOutHorizontally(d.moveOut) { (it * SLIDE_IN_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
-        )
-    } else {
-        ContentTransform(
-            slideInHorizontally(d.moveIn) { (it * SLIDE_IN_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
-            slideOutHorizontally(d.moveOut) { -(it * SLIDE_BACK_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
-        )
-    }
-
-private fun depthTransition(back: Boolean, d: PageSpecs): ContentTransform =
-    if (back) {
-        ContentTransform(
-            scaleIn(d.zoomIn, initialScale = 1f + DEPTH_OUT * d.distance) + fadeIn(d.fadeIn),
-            scaleOut(d.zoomOut, targetScale = 1f - DEPTH_IN * d.distance) + fadeOut(d.fadeOut),
-        )
-    } else {
-        ContentTransform(
-            scaleIn(d.zoomIn, initialScale = 1f - DEPTH_IN * d.distance) + fadeIn(d.fadeIn),
-            scaleOut(d.zoomOut, targetScale = 1f + DEPTH_OUT * d.distance) + fadeOut(d.fadeOut),
-        )
-    }
-
-private fun riseTransition(back: Boolean, d: PageSpecs): ContentTransform =
-    if (back) {
-        ContentTransform(
-            fadeIn(d.fadeIn),
-            slideOutVertically(d.moveOut) { (it * RISE_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
-        )
-    } else {
+private fun tabTransition(style: Int, d: PageSpecs): ContentTransform = when (style) {
+    UiOptions.PAGE_MOTION_RISE ->
         ContentTransform(
             slideInVertically(d.moveIn) { (it * RISE_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
             fadeOut(d.fadeOut),
         )
-    }
 
-/** PAGE_MOTION_SOFT: the new screen grows a little while it fades in, the old one just fades out. */
-private fun softTransition(d: PageSpecs): ContentTransform =
+    UiOptions.PAGE_MOTION_DEPTH ->
+        ContentTransform(
+            scaleIn(d.zoomIn, initialScale = 1f - DEPTH_IN * d.distance) + fadeIn(d.fadeIn),
+            fadeOut(d.fadeOut),
+        )
+
+    else ->
+        ContentTransform(
+            scaleIn(d.zoomIn, initialScale = 1f - TAB_IN * d.distance) + fadeIn(d.fadeIn),
+            fadeOut(d.fadeOut),
+        )
+}
+
+private fun slideTransition(back: Boolean, d: PageSpecs): ContentTransform = if (back) {
     ContentTransform(
-        scaleIn(d.zoomIn, initialScale = 1f - SOFT_IN * d.distance) + fadeIn(d.fadeIn),
+        slideInHorizontally(d.moveIn) { -(it * SLIDE_BACK_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
+        slideOutHorizontally(d.moveOut) { (it * SLIDE_IN_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
+    )
+} else {
+    ContentTransform(
+        slideInHorizontally(d.moveIn) { (it * SLIDE_IN_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
+        slideOutHorizontally(d.moveOut) { -(it * SLIDE_BACK_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
+    )
+}
+
+private fun depthTransition(back: Boolean, d: PageSpecs): ContentTransform = if (back) {
+    ContentTransform(
+        scaleIn(d.zoomIn, initialScale = 1f + DEPTH_OUT * d.distance) + fadeIn(d.fadeIn),
+        scaleOut(d.zoomOut, targetScale = 1f - DEPTH_IN * d.distance) + fadeOut(d.fadeOut),
+    )
+} else {
+    ContentTransform(
+        scaleIn(d.zoomIn, initialScale = 1f - DEPTH_IN * d.distance) + fadeIn(d.fadeIn),
+        scaleOut(d.zoomOut, targetScale = 1f + DEPTH_OUT * d.distance) + fadeOut(d.fadeOut),
+    )
+}
+
+private fun riseTransition(back: Boolean, d: PageSpecs): ContentTransform = if (back) {
+    ContentTransform(
+        fadeIn(d.fadeIn),
+        slideOutVertically(d.moveOut) { (it * RISE_SHARE * d.distance).toInt() } + fadeOut(d.fadeOut),
+    )
+} else {
+    ContentTransform(
+        slideInVertically(d.moveIn) { (it * RISE_SHARE * d.distance).toInt() } + fadeIn(d.fadeIn),
         fadeOut(d.fadeOut),
     )
+}
+
+/** PAGE_MOTION_SOFT: the new screen grows a little while it fades in, the old one just fades out. */
+private fun softTransition(d: PageSpecs): ContentTransform = ContentTransform(
+    scaleIn(d.zoomIn, initialScale = 1f - SOFT_IN * d.distance) + fadeIn(d.fadeIn),
+    fadeOut(d.fadeOut),
+)
 
 /**
  * The transition between two screens for the chosen [style] ([UiOptions.PAGE_MOTION_STYLE]) and [scaleIndex] (an index

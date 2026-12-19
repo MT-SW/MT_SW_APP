@@ -170,8 +170,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val MESSAGE_MOTION_SCALE = "motion.messageScale"
 
         /**
-         * How a new message appears: [MESSAGE_MOTION_RISE] (from below), [MESSAGE_MOTION_SIDE] (from the sender's side),
-         * [MESSAGE_MOTION_GROW] or [MESSAGE_MOTION_FADE].
+         * How a new message appears: [MESSAGE_MOTION_RISE] (from below), [MESSAGE_MOTION_SIDE] (from the sender's
+         * side), [MESSAGE_MOTION_GROW] or [MESSAGE_MOTION_FADE].
          */
         const val MESSAGE_MOTION_STYLE = "motion.messageStyle"
         const val MESSAGE_MOTION_RISE = 0

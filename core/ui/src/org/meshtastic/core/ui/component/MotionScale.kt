@@ -190,7 +190,11 @@ fun ExpandMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Comp
         visible = visible,
         modifier = modifier,
         enter =
-        if (scale <= 0f) EnterTransition.None else expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms)),
+        if (scale <= 0f) {
+            EnterTransition.None
+        } else {
+            expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms))
+        },
         exit = if (scale <= 0f) ExitTransition.None else shrinkVertically(tween(ms)) + fadeOut(tween(ms)),
     ) {
         Column { content() }
@@ -219,7 +223,9 @@ fun Modifier.arriveIn(isNew: Boolean, fromLocal: Boolean, key: Any? = Unit): Mod
         alpha = progress.value
         when (style) {
             UiOptions.MESSAGE_MOTION_RISE -> translationY = distancePx * left
+
             UiOptions.MESSAGE_MOTION_SIDE -> translationX = distancePx * ARRIVE_SIDE_FACTOR * left * side
+
             UiOptions.MESSAGE_MOTION_GROW -> {
                 val grow = ARRIVE_GROW_FROM + (1f - ARRIVE_GROW_FROM) * progress.value
                 scaleX = grow

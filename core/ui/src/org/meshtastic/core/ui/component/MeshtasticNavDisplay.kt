@@ -314,7 +314,7 @@ private fun rememberPageTransitions(
 ): Pair<
     AnimatedContentTransitionScope<Scene<NavKey>>.() -> ContentTransform,
     AnimatedContentTransitionScope<Scene<NavKey>>.(Int) -> ContentTransform,
-> {
+    > {
     val options = rememberUiOptions()
     val pageStyle = options[UiOptions.PAGE_MOTION_STYLE]
     val pageScale = options[UiOptions.PAGE_MOTION_SCALE]
