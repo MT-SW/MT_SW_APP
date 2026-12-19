@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import org.meshtastic.core.common.util.forEachInWindow
 import org.meshtastic.core.common.util.handledLaunch
 import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.NodeController
@@ -68,10 +69,7 @@ internal class NodeControllerImpl(
         if (pending.isEmpty()) return
         Logger.i { "Pending node removals: sending ${pending.size} remove command(s) to the radio again" }
         nodeRepository.deleteNodes(pending.toList())
-        for (nodeNum in pending) {
-            removeByNodenum(nodeNum)
-            delay(RESUME_PACING_MS)
-        }
+        pending.toList().forEachInWindow(REMOVE_WINDOW) { removeByNodenum(it) }
         Logger.i { "Pending node removals: ${pending.size} command(s) sent, waiting for the radio to confirm" }
     }
 
@@ -148,20 +146,21 @@ internal class NodeControllerImpl(
             return
         }
         // A busy moment can make the radio link refuse the command; wait and try again, or the radio keeps the node and
-        // it returns on the next connect.
+        // it returns on the next connect. The call returns when the radio has answered (or after a timeout, when the
+        // removal stays on the pending list), so callers can keep a few removals in flight at once.
         repeat(REMOVE_ATTEMPTS) { attempt ->
             try {
-                sessionAdmin.launch(
-                    "Remove node",
-                    onResult = { result ->
-                        if (result is AdminResult.Success) {
-                            uiPrefs.editPendingRadioRemovals(myNum) { it - nodeNum }
-                        } else {
-                            nodeManager.cancelPendingRemoval(nodeNum)
-                        }
-                    },
-                ) {
-                    removeNode(NodeId(nodeNum))
+                val result =
+                    withTimeoutOrNull(REMOVE_CONFIRM_TIMEOUT_MS) {
+                        sessionAdmin.await("Remove node") { removeNode(NodeId(nodeNum)) }
+                    }
+                when (result) {
+                    is AdminResult.Success -> uiPrefs.editPendingRadioRemovals(myNum) { it - nodeNum }
+                    null -> Logger.w { "Node removal for $nodeNum: no answer from the radio in time, kept as pending" }
+                    else -> {
+                        Logger.w { "Node removal for $nodeNum was not applied: $result" }
+                        nodeManager.cancelPendingRemoval(nodeNum)
+                    }
                 }
                 return
             } catch (e: RadioRequestRejectedException) {
@@ -180,4 +179,5 @@ private const val REMOVE_ATTEMPTS = 8
 private const val REMOVE_RETRY_DELAY_MS = 100L
 private const val RESUME_SETTLE_MS = 8_000L
 private const val RESUME_WAIT_MS = 30_000L
-private const val RESUME_PACING_MS = 40L
+private const val REMOVE_CONFIRM_TIMEOUT_MS = 10_000L
+private const val REMOVE_WINDOW = 4

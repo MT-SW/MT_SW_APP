@@ -21,14 +21,13 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.util.forEachInWindow
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioController
 import org.meshtastic.sdk.ConnectionState
 import kotlin.time.Duration.Companion.days
-import kotlin.time.Duration.Companion.milliseconds
 
 /** Use case for cleaning up nodes from the database. */
 @SingleIn(AppScope::class)
@@ -100,15 +99,19 @@ open class CleanNodeDatabaseUseCase(
             Logger.w { "Clean nodes: radio not connected ($state), removal is kept for the next connection" }
         }
         withContext(NonCancellable) {
-            for (nodeNum in nodeNums) {
+            var done = 0
+            // A few removals wait for the radio's answer at the same time: faster than one by one, and a radio that
+            // answers slowly (Bluetooth) is not flooded.
+            nodeNums.forEachInWindow(REMOVE_WINDOW) { nodeNum ->
                 radioController.removeByNodenum(nodeNum)
-                delay(REMOVE_PACING)
+                if (++done % PROGRESS_LOG_EVERY == 0) Logger.i { "Clean nodes: $done of ${nodeNums.size} done" }
             }
         }
         Logger.i { "Clean nodes: sent ${nodeNums.size} remove command(s) to the radio" }
     }
 
     private companion object {
-        val REMOVE_PACING = 40.milliseconds
+        const val REMOVE_WINDOW = 4
+        const val PROGRESS_LOG_EVERY = 50
     }
 }
