@@ -16,5 +16,5 @@
  */
 package org.meshtastic.feature.map.tiles
 
-/** The browser enforces its own mixed-content rules on tile requests, so the app adds none. */
+/** Desktop and iOS apply no cleartext policy, and the browser enforces its own mixed-content rules on tile requests. */
 actual fun isCleartextPermitted(host: String): Boolean = true
