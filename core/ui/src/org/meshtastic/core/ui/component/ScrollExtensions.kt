@@ -27,7 +27,9 @@ import kotlinx.coroutines.launch
 
 private const val SCROLL_TO_TOP_INDEX = 0
 private const val FAST_SCROLL_THRESHOLD = 10
-private const val FAR_SCROLL_MS = 600
+private const val FAR_SCROLL_BASE_MS = 700
+private const val FAR_SCROLL_PER_ITEM_MS = 12
+private const val FAR_SCROLL_MAX_MS = 2200
 
 /**
  * Executes the smart scroll-to-top policy.
@@ -61,14 +63,17 @@ fun LazyListState.smartScrollToIndex(coroutineScope: CoroutineScope, targetIndex
         val clampedTarget = targetIndex.coerceIn(0, totalItems - 1)
         val difference = clampedTarget - firstVisibleItemIndex
         if (abs(difference) > FAST_SCROLL_THRESHOLD) {
-            // A far goal: one smooth slide of a fixed time across the estimated distance (no sudden jump), then the
+            // A far goal: one smooth slide, longer for a farther goal, across the estimated distance (no sudden jump), then the
             // short final segment lands exactly on the target.
             val visible = layoutInfo.visibleItemsInfo
             val average = if (visible.isEmpty()) 0 else visible.sumOf { it.size } / visible.size
             if (average > 0) {
                 val distancePx = (difference.toLong() * average).toFloat()
                 Logger.d { "Scroll: smooth slide over $difference items" }
-                animateScrollBy(distancePx, tween(FAR_SCROLL_MS, easing = FastOutSlowInEasing))
+                // The farther the goal, the longer the slide, so a long list does not fly by too fast.
+                val durationMs =
+                    (FAR_SCROLL_BASE_MS + FAR_SCROLL_PER_ITEM_MS * abs(difference)).coerceAtMost(FAR_SCROLL_MAX_MS)
+                animateScrollBy(distancePx, tween(durationMs, easing = FastOutSlowInEasing))
             }
         }
         animateScrollToItem(index = clampedTarget)

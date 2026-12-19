@@ -26,6 +26,7 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -168,6 +169,7 @@ private const val LABEL_SIDE_ROOM_DP = 6
 private const val BAR_PADDING_DP = 6
 private const val ITEM_SIDE_PADDING_DP = 1
 private const val MIN_STEP_PX = 1f
+private const val CONTENT_ROOM_MS = 320
 
 /**
  * The floating navigation bar over the screen: the content fills the whole area (and is what the glass blurs), the bar
@@ -236,6 +238,13 @@ internal fun FloatingNavBarHost(
     val sideWidth = if (state.sideWidthPx > 0) with(density) { state.sideWidthPx.toDp() } else null
     var barHeightPx by remember { mutableIntStateOf(0) }
     val inset by animateDpAsState(if (visible) with(density) { barHeightPx.toDp() } else 0.dp, label = "BarInset")
+    // Where the bar moves under the conversations list (or a screen runs under it), the content's bottom room changes:
+    // it follows smoothly, so a field at the bottom of the screen does not jump.
+    val contentBottom by animateDpAsState(
+        if (state.underlapCount > 0 || sideWidth != null) 0.dp else inset,
+        animationSpec = tween(CONTENT_ROOM_MS),
+        label = "BarContentRoom",
+    )
 
     Surface(
         modifier = modifier.hideKeyboardOnTapOrScroll(),
@@ -249,7 +258,7 @@ internal fun FloatingNavBarHost(
                     // Only the glass look blurs the content, so only then is it recorded as a source (saves the work).
                     .then(if (style.look == ElementLook.GLASS) Modifier.hazeSource(hazeState) else Modifier)
                     .nestedScroll(scrollConnection)
-                    .padding(bottom = if (state.underlapCount > 0 || sideWidth != null) 0.dp else inset)
+                    .padding(bottom = contentBottom)
                     .then(if (visible) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier),
             ) {
                 // Only a screen that runs under the bar pads its own list ends; the others end above it (padded below).

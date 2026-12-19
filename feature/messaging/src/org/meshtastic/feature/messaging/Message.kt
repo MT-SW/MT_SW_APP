@@ -399,7 +399,7 @@ fun MessageScreen(
 
     var hasPerformedInitialScroll by rememberSaveable(contactKey) { mutableStateOf(false) }
 
-    // The list of messages is drawn only when the screen has slid in; until then a light skeleton stands in its place,
+    // The list of messages is drawn only when the screen has slid in; until then the place stays empty,
     // while the messages already load in the background. The first scroll waits for the list too.
     val screenSettled = rememberScreenSettled(MESSAGES_SHOWN_AT)
 
@@ -413,14 +413,6 @@ fun MessageScreen(
         }
     }
     val listReady = hasPerformedInitialScroll || showAnyway
-    // The skeleton stays under the list until the list has finished fading in.
-    var skeletonGone by remember { mutableStateOf(false) }
-    LaunchedEffect(listReady) {
-        if (listReady) {
-            delay(SKELETON_HIDE_DELAY_MS)
-            skeletonGone = true
-        }
-    }
 
     // Find the index of the first unread message in the paged list
     val firstUnreadIndex by
@@ -709,9 +701,6 @@ fun MessageScreen(
                 }
                 .then(listFocus),
         ) {
-            if (!skeletonGone) {
-                MessageListSkeleton()
-            }
             if (screenSettled) {
                 // The list fades in quickly (a fixed time); only what is on the screen is drawn.
                 MessageListPaged(
@@ -1552,4 +1541,3 @@ private const val INPUT_MIN_ALPHA = 0.12f
 /** The part of the screen's entrance after which the messages start to show (the screen is mostly in by then). */
 private const val MESSAGES_SHOWN_AT = 0.4f
 private const val LIST_SHOW_FALLBACK_MS = 1200L
-private const val SKELETON_HIDE_DELAY_MS = 420L
