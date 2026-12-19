@@ -99,7 +99,7 @@ fun MeshtasticMainScreen(
     }
 }
 
-/** Every destination: the feature graphs all targets build, then [mapGraph], which the web has no build of. */
+/** Every destination: the feature graphs all targets build, then the map (on the computer with our node-opening logic). */
 fun EntryProviderScope<NavKey>.sharedNavGraph(
     backStack: NavBackStack<NavKey>,
     uiViewModel: UIViewModel,
@@ -128,5 +128,3 @@ fun EntryProviderScope<NavKey>.sharedNavGraph(
     mapGraph(backStack, multiBackstack)
 }
 
-/** The map's destinations where the map is built; an empty one on the web, where a deep link can still name it. */
-internal expect fun EntryProviderScope<NavKey>.mapGraph(backStack: NavBackStack<NavKey>, multiBackstack: MultiBackstack)
