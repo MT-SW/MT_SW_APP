@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.domain.usecase.settings
 
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -90,16 +91,22 @@ open class CleanNodeDatabaseUseCase(
         if (nodeNums.isEmpty()) return
 
         nodeRepository.deleteNodes(nodeNums)
+        val state = radioController.connectionState.value
+        Logger.i { "Clean nodes: removed ${nodeNums.size} node(s) from the app database, radio state=$state" }
         // The radio has to be told too, otherwise every node comes back from its own database on the next connect.
         // Run to the end even if the screen is closed meanwhile, and pace the commands: a Bluetooth link only accepts
         // a few queued writes at a time, so a burst of hundreds of removals would otherwise be mostly dropped.
-        if (radioController.connectionState.value != ConnectionState.Connected) return
+        if (state != ConnectionState.Connected) {
+            Logger.w { "Clean nodes: radio not connected ($state), nodes were not removed from the radio" }
+            return
+        }
         withContext(NonCancellable) {
             for (nodeNum in nodeNums) {
                 radioController.removeByNodenum(nodeNum)
                 delay(REMOVE_PACING)
             }
         }
+        Logger.i { "Clean nodes: sent ${nodeNums.size} remove command(s) to the radio" }
     }
 
     private companion object {
