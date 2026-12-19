@@ -27,13 +27,10 @@ struct NetworkStatusIntent: AppIntent {
     static var openAppWhenRun: Bool = false
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        let polish = Locale.current.language.languageCode?.identifier == "pl"
         guard let folder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: shortcutAppGroup),
               let raw = try? Data(contentsOf: folder.appendingPathComponent("widget-stats.json")),
               let json = try? JSONSerialization.jsonObject(with: raw) as? [String: Any] else {
-            return .result(dialog: IntentDialog(stringLiteral: polish
-                ? "Otwórz aplikację MT_SW, aby zobaczyć stan sieci."
-                : "Open the MT_SW app to see the network status."))
+            return .result(dialog: IntentDialog(stringLiteral: String(localized: "Otwórz aplikację MT_SW, aby zobaczyć stan sieci.")))
         }
         let title = json["title"] as? String ?? "MT_SW"
         let lines = (json["lines"] as? [String] ?? []).prefix(3)

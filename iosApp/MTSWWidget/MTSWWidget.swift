@@ -145,7 +145,6 @@ private func readStats() -> StatsData? {
     )
 }
 
-private var isPolish: Bool { Locale.current.language.languageCode?.identifier == "pl" }
 
 private func stepOf(_ date: Date) -> Int { Int(date.timeIntervalSince1970 / rotationSeconds) }
 
@@ -156,7 +155,7 @@ struct StatsProvider: AppIntentTimelineProvider {
             date: Date(),
             data: StatsData(title: "MT_SW", chip: "3/9", connected: true, updated: Date(), updatedText: nil,
                             lines: ["3 z 9 węzłów online", "0 nieprzeczytanych"],
-                            groups: [StatsGroup(title: isPolish ? "Sieć" : "Network",
+                            groups: [StatsGroup(title: String(localized: "Sieć"),
                                                 lines: ["3 z 9 węzłów online", "0 nieprzeczytanych"])],
                             favorites: [card], others: [card], network: [card]),
             step: 0, config: MTSWConfigIntent())
@@ -297,7 +296,7 @@ struct OwnStatsView: View {
                 GroupsView(groups: data.groups, maxSize: 15)
             }
             // The app writes this text in its own language; the phone's language is only the fallback.
-            Text(data.updatedText ?? ((isPolish ? "Zaktualizowano " : "Updated ") + data.updated.formatted(date: .omitted, time: .shortened)))
+            Text(data.updatedText ?? (String(localized: "Zaktualizowano \(data.updated.formatted(date: .omitted, time: .shortened))")))
                 .font(.system(size: 9)).foregroundStyle(.secondary)
         }
     }
@@ -342,7 +341,7 @@ private func withOwn(cards: [NodeCard], label: String, entry: StatsEntry, data: 
         OwnStatsView(data: data)
     } else {
         NodeCardView(label: label, cards: cards, step: position - 1,
-                     empty: isPolish ? "Brak węzłów." : "No nodes.")
+                     empty: String(localized: "Brak węzłów."))
     }
 }
 
@@ -406,15 +405,15 @@ struct StatsView: View {
     var body: some View {
         if let data = entry.data {
             let favorite = NodeCardView(
-                label: isPolish ? "Ulubiony węzeł" : "Favorite node", cards: data.favorites, step: entry.step,
-                empty: isPolish ? "Brak ulubionych węzłów." : "No favorite nodes.")
+                label: String(localized: "Ulubiony węzeł"), cards: data.favorites, step: entry.step,
+                empty: String(localized: "Brak ulubionych węzłów."))
             let other = NodeCardView(
-                label: isPolish ? "Inny węzeł sieci" : "Other node", cards: data.others, step: entry.step,
-                empty: isPolish ? "Brak innych węzłów." : "No other nodes.")
+                label: String(localized: "Inny węzeł sieci"), cards: data.others, step: entry.step,
+                empty: String(localized: "Brak innych węzłów."))
             // Mniejsze widżety: cała sieć bez naszego węzła, razem z ulubionymi.
             let network = NodeCardView(
-                label: isPolish ? "Węzeł sieci" : "Network node", cards: data.network, step: entry.step,
-                empty: isPolish ? "Brak innych węzłów." : "No other nodes.")
+                label: String(localized: "Węzeł sieci"), cards: data.network, step: entry.step,
+                empty: String(localized: "Brak innych węzłów."))
             switch family {
             case .accessoryInline:
                 // Ekran blokady, jedna linia: nazwa naszego węzła i ile węzłów jest online.
@@ -451,14 +450,14 @@ struct StatsView: View {
                     ExtraLargeView(data: data, favorite: favorite, other: other)
                 } else {
                 switch data.small {
-                case 1: withOwn(cards: data.favorites, label: isPolish ? "Ulubiony węzeł" : "Favorite node", entry: entry, data: data)
-                case 2: withOwn(cards: data.network, label: isPolish ? "Węzeł sieci" : "Network node", entry: entry, data: data)
+                case 1: withOwn(cards: data.favorites, label: String(localized: "Ulubiony węzeł"), entry: entry, data: data)
+                case 2: withOwn(cards: data.network, label: String(localized: "Węzeł sieci"), entry: entry, data: data)
                 default: OwnStatsView(data: data)
                 }
                 }
             }
         } else {
-            Text(isPolish ? "Otwórz aplikację MT_SW, aby zobaczyć statystyki." : "Open the MT_SW app to see the statistics.")
+            Text(String(localized: "Otwórz aplikację MT_SW, aby zobaczyć statystyki."))
                 .font(.system(size: 12)).foregroundStyle(.secondary)
         }
     }
@@ -469,10 +468,8 @@ struct MTSWStatsWidget: Widget {
         AppIntentConfiguration(kind: "MTSWStatsWidget", intent: MTSWConfigIntent.self, provider: StatsProvider()) { entry in
             StatsView(entry: entry).containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName(isPolish ? "Statystyki MT_SW" : "MT_SW statistics")
-        .description(isPolish
-            ? "Średni: nasz węzeł (albo ulubione, albo cała sieć na zmianę). Duży: nasz węzeł u góry, niżej ulubione lub cała sieć na zmianę. Największy (4x6): nasz węzeł, ulubione i cała sieć. Na ekranie blokady (iPhone) są też trzy małe widżety: okrągły, prostokątny i w jednej linii — nazwa naszego węzła i ile węzłów jest online. Co pokazuje, wybierasz w aplikacji (Ustawienia → Widżet statystyk)."
-            : "Medium: our node (or favorites, or the whole network in turn). Large: our node on top, below favorites or the whole network in turn. Extra large (4x6): our node, favorites and the whole network. The lock screen (iPhone) also has three small widgets: round, rectangular and one line — our node name and how many nodes are online. What it shows is chosen in the app (Settings → Statistics widget).")
+        .configurationDisplayName("Statystyki MT_SW")
+        .description(LocalizedStringResource("Średni: nasz węzeł (albo ulubione, albo cała sieć na zmianę). Duży: nasz węzeł u góry, niżej ulubione lub cała sieć na zmianę. Największy (4x6): nasz węzeł, ulubione i cała sieć. Na ekranie blokady (iPhone) są też trzy małe widżety: okrągły, prostokątny i w jednej linii — nazwa naszego węzła i ile węzłów jest online. Co pokazuje, wybierasz w aplikacji (Ustawienia → Widżet statystyk)."))
         .supportedFamilies(widgetFamilies)
     }
 }
@@ -573,7 +570,7 @@ struct SosView: View {
     private var note: String {
         guard entry.count > 0 else { return "" }
         let left = max(entry.needed - entry.count, 0)
-        return isPolish ? "Dotknij jeszcze \(left)" : "Tap \(left) more"
+        return String(localized: "Dotknij jeszcze \(left)")
     }
 
     /// Dotknięcia liczy przycisk; ostatnie jest odnośnikiem, który otwiera aplikację (ona wysyła alarm).
@@ -636,9 +633,7 @@ struct MTSWSosWidget: Widget {
             SosView(entry: entry)
         }
         .configurationDisplayName("SOS")
-        .description(isPolish
-            ? "Alarm wysyłasz, dotykając widżetu kilka razy pod rząd (liczbę ustawisz w SOS w aplikacji MT_SW, najmniej trzy). Ostatnie dotknięcie otwiera aplikację i wysyła alarm. Jest też na ekranie blokady (iPhone): okrągły, prostokątny i w jednej linii."
-            : "You send the alarm by tapping the widget several times in a row (set the number in SOS in the MT_SW app, at least three). The last tap opens the app and sends the alarm. It is also on the lock screen (iPhone): round, rectangular and one line.")
+        .description(LocalizedStringResource("Alarm wysyłasz, dotykając widżetu kilka razy pod rząd (liczbę ustawisz w SOS w aplikacji MT_SW, najmniej trzy). Ostatnie dotknięcie otwiera aplikację i wysyła alarm. Jest też na ekranie blokady (iPhone): okrągły, prostokątny i w jednej linii."))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
         .contentMarginsDisabled()
     }
