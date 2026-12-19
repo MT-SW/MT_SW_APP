@@ -816,7 +816,7 @@ fun MessageItem(
                                     )
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                                     ) {
                                         Text(
                                             text = if (message.hopsAway >= 0) message.hopsAway.toString() else "?",
