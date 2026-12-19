@@ -14,27 +14,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.settings.navigation
+package org.meshtastic.feature.settings.component
 
 import androidx.compose.runtime.Composable
-import org.meshtastic.core.navigation.Route
-import org.meshtastic.feature.settings.SettingsScreen
-import org.meshtastic.feature.settings.SettingsViewModel
-import org.meshtastic.feature.settings.radio.RadioConfigViewModel
 
-@Composable
-actual fun SettingsMainScreen(
-    settingsViewModel: SettingsViewModel,
-    radioConfigViewModel: RadioConfigViewModel,
-    onClickNodeChip: (Int) -> Unit,
-    onNavigate: (Route) -> Unit,
-    onBack: (() -> Unit)?,
-) {
-    SettingsScreen(
-        settingsViewModel = settingsViewModel,
-        viewModel = radioConfigViewModel,
-        onClickNodeChip = onClickNodeChip,
-        onNavigate = onNavigate,
-        onBack = onBack,
-    )
-}
+/**
+ * The notification rows that differ per platform, followed by the notification test: on Android a link to the system's
+ * channels and the live updates card, on iPhone/iPad a link to the phone's own settings, and nothing extra where the
+ * in-app switches already show.
+ */
+@Composable internal expect fun PlatformNotificationSettings()

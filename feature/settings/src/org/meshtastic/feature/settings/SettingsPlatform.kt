@@ -40,6 +40,7 @@ import org.meshtastic.core.navigation.WifiProvisionRoute
  *   notification channels instead.
  * @property browserPermissions permissions belong to the browser, which refuses a blocked one without prompting and has
  *   no settings page the app can open, so blocked permissions point at the site settings instead.
+ * @property discoveryLink Settings carries its own row for local mesh discovery (Android reaches it elsewhere).
  * @property reloadApp restarts the app in place, or null where the user restarts it themselves.
  */
 @Suppress("LongParameterList")
@@ -55,6 +56,7 @@ class SettingsPlatform(
     val appIntro: Boolean,
     val notificationToggles: Boolean,
     val browserPermissions: Boolean,
+    val discoveryLink: Boolean,
     val reloadApp: (() -> Unit)?,
 ) {
     /** False for a [route] whose destination this shell does not register. */

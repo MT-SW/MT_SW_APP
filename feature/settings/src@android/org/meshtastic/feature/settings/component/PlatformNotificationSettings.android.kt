@@ -14,26 +14,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.settings.navigation
+package org.meshtastic.feature.settings.component
 
 import androidx.compose.runtime.Composable
-import org.meshtastic.core.navigation.Route
-import org.meshtastic.feature.settings.DesktopSettingsScreen
-import org.meshtastic.feature.settings.SettingsViewModel
-import org.meshtastic.feature.settings.radio.RadioConfigViewModel
+import org.meshtastic.feature.settings.liveupdate.LiveUpdateSection
 
 @Composable
-actual fun SettingsMainScreen(
-    settingsViewModel: SettingsViewModel,
-    radioConfigViewModel: RadioConfigViewModel,
-    onClickNodeChip: (Int) -> Unit,
-    onNavigate: (Route) -> Unit,
-    onBack: (() -> Unit)?,
-) {
-    DesktopSettingsScreen(
-        settingsViewModel = settingsViewModel,
-        radioConfigViewModel = radioConfigViewModel,
-        onNavigate = onNavigate,
-        onBack = onBack,
-    )
+internal actual fun PlatformNotificationSettings() {
+    NotificationLinkSection()
+    NotificationTestSection()
+    LiveUpdateSection()
 }

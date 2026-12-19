@@ -30,6 +30,7 @@ actual val settingsPlatform: SettingsPlatform =
         appIntro = true,
         notificationToggles = true,
         browserPermissions = true,
+        discoveryLink = true,
         reloadApp = ::reloadPage,
     )
 
