@@ -17,6 +17,7 @@
 package org.meshtastic.feature.messaging
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -85,12 +86,16 @@ private const val SKELETON_PULSE_MS = 900
 private const val SKELETON_BUBBLE_DP = 44
 private const val SKELETON_CORNER_DP = 18
 
-/** The message list shows up with a short fade (a fixed time), so the messages are there as soon as the screen stops. */
+/** The message list shows up with a fade and a short rise (a fixed time), so the messages are there as soon as the screen stops. */
 @Composable
 internal fun Modifier.quickFadeIn(): Modifier {
     val fade = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { fade.animateTo(1f, tween(QUICK_FADE_MS)) }
-    return graphicsLayer { alpha = fade.value }
+    LaunchedEffect(Unit) { fade.animateTo(1f, tween(QUICK_FADE_MS, easing = FastOutSlowInEasing)) }
+    return graphicsLayer {
+        alpha = fade.value
+        translationY = (1f - fade.value) * RISE_DP.dp.toPx()
+    }
 }
 
-private const val QUICK_FADE_MS = 160
+private const val QUICK_FADE_MS = 380
+private const val RISE_DP = 28

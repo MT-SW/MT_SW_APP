@@ -256,12 +256,12 @@ internal fun pagePredictiveTransitionSpec(
  * have all the power to themselves instead of competing with the content being built.
  */
 @Composable
-fun rememberScreenSettled(): Boolean {
+fun rememberScreenSettled(fraction: Float = 1f): Boolean {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     var settled by remember { mutableStateOf(scale <= 0f) }
     LaunchedEffect(scale) {
         if (!settled) {
-            val waitMs = (ENTER_MS * scale).roundToInt().toLong()
+            val waitMs = (ENTER_MS * scale * fraction).roundToInt().toLong()
             delay(waitMs)
             settled = true
             Logger.d { "Screen settled after $waitMs ms, the heavy parts are drawn now" }

@@ -31,6 +31,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -260,16 +261,17 @@ fun LazyItemScope.motionItem(): Modifier {
  * already there are shown at once. The time follows the list animation scale; none with the animations off.
  */
 @Composable
-fun NewNodeEntrance(isNew: Boolean, content: @Composable () -> Unit) {
+fun NewNodeEntrance(isNew: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val scale = rememberMotionScale(UiOptions.LIST_MOTION_SCALE)
     if (!isNew || scale <= 0f) {
-        content()
+        Box(modifier) { content() }
         return
     }
     val ms = (ITEM_MS * scale).roundToInt().coerceAtLeast(1)
     val state = remember { MutableTransitionState(false).apply { targetState = true } }
     AnimatedVisibility(
         visibleState = state,
+        modifier = modifier,
         enter = expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms, easing = Decelerate)),
         exit = ExitTransition.None,
     ) {

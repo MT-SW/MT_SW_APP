@@ -394,7 +394,7 @@ fun MessageScreen(
 
     // The list of messages is drawn only when the screen has slid in; until then a light skeleton stands in its place,
     // while the messages already load in the background. The first scroll waits for the list too.
-    val screenSettled = rememberScreenSettled()
+    val screenSettled = rememberScreenSettled(MESSAGES_SHOWN_AT)
 
     // Find the index of the first unread message in the paged list
     val firstUnreadIndex by
@@ -1514,3 +1514,6 @@ private fun ImageUploadBar(state: ImageUploadState) {
 
 private const val INPUT_PERCENT = 100f
 private const val INPUT_MIN_ALPHA = 0.12f
+
+/** The part of the screen's entrance after which the messages start to show (the screen is mostly in by then). */
+private const val MESSAGES_SHOWN_AT = 0.4f

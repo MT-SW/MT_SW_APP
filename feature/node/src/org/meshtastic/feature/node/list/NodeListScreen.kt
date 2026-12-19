@@ -527,7 +527,9 @@ fun NodeListScreen(
 
                         // A node that shows up after the list was first shown makes room for itself by growing.
                         val isNewNode = remember(node.num) { seenNodeNums.isNotEmpty() && node.num !in seenNodeNums }
-                        NewNodeEntrance(isNew = isNewNode) {
+                        // The animation of the row (moving, growing) must sit on the root of the item to work.
+                        val itemMotion = motionItem()
+                        NewNodeEntrance(isNew = isNewNode, modifier = itemMotion) {
                             Box(
                                 modifier =
                                 Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -554,7 +556,7 @@ fun NodeListScreen(
                                     when (density) {
                                         NodeListDensity.COMPLETE ->
                                             NodeItem(
-                                                modifier = motionItem(),
+                                                modifier = Modifier,
                                                 thisNode = ourNode,
                                                 thatNode = node,
                                                 distanceUnits = state.distanceUnits,
@@ -572,7 +574,7 @@ fun NodeListScreen(
 
                                         NodeListDensity.COMPACT ->
                                             NodeItemCompact(
-                                                modifier = motionItem(),
+                                                modifier = Modifier,
                                                 thisNode = ourNode,
                                                 thatNode = node,
                                                 distanceUnits = state.distanceUnits,
