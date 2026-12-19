@@ -1,0 +1,29 @@
+# Moduł aplikacji do pl.sw.mt.yaml. @...@ wypełnia scripts/flatpak/prepare-own.sh. Zależności bez sieci:
+# flatpak-sources.json i flatpak-sources.env.sh zbiera scripts/flatpak/generate.sh.
+# Linia z "distributions: [jetbrains]" jest usuwana tak samo jak w generate.sh: budowanie bierze JDK z rozszerzenia SDK.
+name: mtsw-desktop
+buildsystem: simple
+build-options:
+  append-path: /usr/lib/sdk/openjdk25/bin
+  env:
+    MESHTASTIC_BUILD_LABEL: '@LABEL@'
+    MESHTASTIC_BUILD_CODE: '@CODE@'
+    MESHTASTIC_BUILD_CHANNEL: release
+build-commands:
+  - install -Dm755 mtsw-wrapper.sh /app/bin/mtsw-wrapper.sh
+  - install -Dm644 desktopApp/packaging/icons/icon_round.svg /app/share/icons/hicolor/scalable/apps/pl.sw.mt.svg
+  - install -Dm644 desktopApp/packaging/linux/org.meshtastic.MeshtasticDesktop.desktop /app/share/applications/pl.sw.mt.desktop
+  - install -Dm644 desktopApp/packaging/linux/org.meshtastic.MeshtasticDesktop.metainfo.xml /app/share/metainfo/pl.sw.mt.metainfo.xml
+  - >-
+    sed -i '/^ *distributions: \[jetbrains\]$/d' desktopApp/module.yaml
+  - . ./flatpak-sources.env.sh && ./kotlin package -m desktopApp -f executable-jar
+  - install -Dm644 "$(find build/tasks -path '*_desktopApp_*' -name '*executable.jar' | head -n 1)" /app/lib/mtsw-desktop.jar
+sources:
+  - type: git
+    url: '@URL@'
+    commit: '@COMMIT@'
+  - flatpak-sources.json
+  - type: file
+    path: flatpak-sources.env.sh
+  - type: file
+    path: mtsw-wrapper.sh

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2025 Meshtastic LLC -->
 <component type="desktop-application">
-  <id>org.meshtastic.MeshtasticDesktop</id>
+  <id>pl.sw.mt</id>
 
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
@@ -48,17 +48,15 @@
     </p>
   </description>
 
-  <launchable type="desktop-id">org.meshtastic.MeshtasticDesktop.desktop</launchable>
+  <launchable type="desktop-id">pl.sw.mt.desktop</launchable>
 
-  <developer id="org.meshtastic">
-    <name>Meshtastic LLC</name>
+  <developer id="pl.sw">
+    <name>MT_SW</name>
   </developer>
 
-  <url type="homepage">https://meshtastic.org</url>
-  <url type="bugtracker">https://github.com/meshtastic/Meshtastic-Android/issues</url>
-  <url type="vcs-browser">https://github.com/meshtastic/Meshtastic-Android</url>
-  <url type="donation">https://opencollective.com/meshtastic</url>
-  <url type="contribute">https://meshtastic.org/docs/contributing/</url>
+  <url type="homepage">https://github.com/MT-SW/MT_SW_APP</url>
+  <url type="bugtracker">https://github.com/MT-SW/MT_SW_APP/issues</url>
+  <url type="vcs-browser">https://github.com/MT-SW/MT_SW_APP</url>
 
   <branding>
     <color type="primary" scheme_preference="light">#47c66e</color>
@@ -92,29 +90,6 @@
     <content_attribute id="social-chat">intense</content_attribute>
     <content_attribute id="social-location">intense</content_attribute>
   </content_rating>
-
-  <screenshots>
-    <screenshot type="default">
-      <caption>Track every node on the mesh at a glance</caption>
-      <image>https://github.com/meshtastic/Meshtastic-Android/releases/download/v2.8.6/meshtastic-desktop-01-nodes.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>Chat with your mesh, channel by channel</caption>
-      <image>https://github.com/meshtastic/Meshtastic-Android/releases/download/v2.8.6/meshtastic-desktop-02-messages.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>See the whole mesh on a map</caption>
-      <image>https://github.com/meshtastic/Meshtastic-Android/releases/download/v2.8.6/meshtastic-desktop-03-map.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>Connect over Bluetooth, USB, or Wi-Fi</caption>
-      <image>https://github.com/meshtastic/Meshtastic-Android/releases/download/v2.8.6/meshtastic-desktop-04-connections.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>Full radio and module configuration</caption>
-      <image>https://github.com/meshtastic/Meshtastic-Android/releases/download/v2.8.6/meshtastic-desktop-05-settings.png</image>
-    </screenshot>
-  </screenshots>
 
   <releases>
     <release version="2.8.6" date="2026-11-27">

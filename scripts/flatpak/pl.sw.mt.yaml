@@ -1,0 +1,29 @@
+# Nasz własny plik budowania Flatpaka MT_SW_APP (identyfikator pl.sw.mt). Nie pochodzi z Flathub oryginału.
+# Wypełnia go i buduje automat "Build Binaries (Manual)" przez scripts/flatpak/prepare-own.sh.
+app-id: pl.sw.mt
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.openjdk25
+command: mtsw-wrapper.sh
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --share=network
+  # Port szeregowy USB radia LoRa.
+  - --device=all
+  # Bluetooth radia LoRa.
+  - --system-talk-name=org.bluez
+  # Dyktowanie wiadomości.
+  - --socket=pulseaudio
+  # Powiadomienia.
+  - --talk-name=org.freedesktop.Notifications
+  - --env=JAVA_HOME=/app/jre
+modules:
+  # Środowisko Java z rozszerzenia SDK (skrypt install.sh kopiuje je do /app/jre).
+  - name: jre
+    buildsystem: simple
+    build-commands:
+      - /usr/lib/sdk/openjdk25/install.sh
+  - mtsw-module.yaml
