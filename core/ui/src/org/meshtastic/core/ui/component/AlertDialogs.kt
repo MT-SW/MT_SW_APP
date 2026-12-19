@@ -96,6 +96,8 @@ const val DIALOG_DISMISS_BUTTON_TAG = "dialog_dismiss_button"
  * @param onDismiss Callback for when the dialog is dismissed or the dismiss button is clicked.
  * @param choices If provided, displays a list of buttons instead of the standard confirm/dismiss actions.
  * @param dismissable Whether the dialog can be dismissed by clicking outside or pressing back.
+ * @param styledButtons MT_SW: draws the two action buttons as the app's own buttons (outlined and filled) instead of
+ *   plain text buttons.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -119,6 +121,7 @@ fun MeshtasticDialog(
     choices: Map<String, () -> Unit> = emptyMap(),
     dismissable: Boolean = true,
     compact: Boolean = false,
+    styledButtons: Boolean = false,
 ) {
     val titleText = title ?: titleRes?.let { stringResource(it) } ?: ""
     val messageText = message ?: messageRes?.let { stringResource(it) }
@@ -244,7 +247,25 @@ fun MeshtasticDialog(
                             modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
                             horizontalArrangement = Arrangement.End,
                         ) {
-                            if (onDismiss != null) {
+                            if (styledButtons) {
+                                if (onDismiss != null) {
+                                    OutlinedButton(
+                                        onClick = onDismiss,
+                                        modifier = Modifier.testTag(DIALOG_DISMISS_BUTTON_TAG),
+                                    ) {
+                                        Text(text = dismissButtonText ?: stringResource(Res.string.cancel))
+                                    }
+                                }
+                                if (onConfirm != null) {
+                                    Button(
+                                        onClick = onConfirm,
+                                        modifier = Modifier.padding(start = 8.dp).testTag(DIALOG_CONFIRM_BUTTON_TAG),
+                                    ) {
+                                        Text(text = confirmButtonText ?: stringResource(Res.string.okay))
+                                    }
+                                }
+                            }
+                            if (!styledButtons && onDismiss != null) {
                                 TextButton(
                                     onClick = onDismiss,
                                     modifier =
@@ -259,7 +280,7 @@ fun MeshtasticDialog(
                                     Text(text = dismissButtonText ?: stringResource(Res.string.cancel))
                                 }
                             }
-                            if (onConfirm != null) {
+                            if (!styledButtons && onConfirm != null) {
                                 TextButton(
                                     onClick = onConfirm,
                                     modifier =

@@ -90,6 +90,7 @@ fun EditChannelDialog(
             onAddClick(channelInput, pskEditState)
         },
         modifier = modifier,
+        styledButtons = true,
         title = "", // Title is handled internally by specific items if needed, or we could add one
         text = {
             // MT_SW: the body scrolls (with the side bar) and gives way to the keyboard, so on a small screen or with
