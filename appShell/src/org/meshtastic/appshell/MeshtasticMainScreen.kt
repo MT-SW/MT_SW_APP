@@ -99,7 +99,9 @@ fun MeshtasticMainScreen(
     }
 }
 
-/** Every destination: the feature graphs all targets build, then the map (on the computer with our node-opening logic). */
+/**
+ * Every destination: the feature graphs all targets build, then the map (on the computer with our node-opening logic).
+ */
 fun EntryProviderScope<NavKey>.sharedNavGraph(
     backStack: NavBackStack<NavKey>,
     uiViewModel: UIViewModel,
@@ -127,4 +129,3 @@ fun EntryProviderScope<NavKey>.sharedNavGraph(
     wifiProvisionGraph(backStack)
     mapGraph(backStack, multiBackstack)
 }
-

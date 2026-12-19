@@ -69,7 +69,8 @@ class SessionAdmin(private val radio: RadioInterfaceService, private val scope: 
         runCommand(requireAdmin(operation), command)
 
     /** The active radio session, or null while none is open. */
-    val activeSession get() = radio.activeSession
+    val activeSession
+        get() = radio.activeSession
 
     /** The active session's SDK client, or null when no radio session is active. */
     fun activeClient(): RadioClient? = radio.activeSession.value?.let(radio::clientForSession)

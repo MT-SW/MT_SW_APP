@@ -95,9 +95,7 @@ fun EditChannelDialog(
         text = {
             // MT_SW: the body scrolls (with the side bar) and gives way to the keyboard, so on a small screen or with
             // a large interface scale every field down to the position precision can be reached and typed into.
-            Column(
-                modifier = Modifier.fillMaxWidth().imePadding().verticalScrollWithBar(rememberScrollState()),
-            ) {
+            Column(modifier = Modifier.fillMaxWidth().imePadding().verticalScrollWithBar(rememberScrollState())) {
                 EditTextPreference(
                     title = stringResource(Res.string.channel_name),
                     value =

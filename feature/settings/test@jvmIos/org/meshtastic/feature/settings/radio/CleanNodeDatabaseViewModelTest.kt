@@ -52,7 +52,14 @@ class CleanNodeDatabaseViewModelTest {
     @BeforeTest
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        viewModel = CleanNodeDatabaseViewModel(cleanNodeDatabaseUseCase, alertManager, FakeUiPrefs(), meshWorkerManager, NodeRemovalProgress())
+        viewModel =
+            CleanNodeDatabaseViewModel(
+                cleanNodeDatabaseUseCase,
+                alertManager,
+                FakeUiPrefs(),
+                meshWorkerManager,
+                NodeRemovalProgress(),
+            )
     }
 
     @AfterTest

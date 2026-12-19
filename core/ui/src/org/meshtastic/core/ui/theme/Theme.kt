@@ -508,7 +508,8 @@ fun themePreviewColors(mode: Int): Pair<Color, Color>? {
 
             else -> {
                 val saturation = saturationFor(mode)
-                val base = (if (dark) MeshtasticDarkColorScheme else MeshtasticLightColorScheme).withSaturation(saturation)
+                val base =
+                    (if (dark) MeshtasticDarkColorScheme else MeshtasticLightColorScheme).withSaturation(saturation)
                 if (dark && saturation > 100) base.withTrueBlack() else base
             }
         }

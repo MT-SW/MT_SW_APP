@@ -75,8 +75,8 @@ import org.meshtastic.core.ui.component.PermissionRecoveryCard
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.theme.TracerouteColors
 import org.meshtastic.core.ui.util.PermissionStatus
-import org.meshtastic.core.ui.util.rememberAgoLabels
 import org.meshtastic.core.ui.util.keepScreenOnWhile
+import org.meshtastic.core.ui.util.rememberAgoLabels
 import org.meshtastic.core.ui.util.rememberCameraPermissionState
 import org.meshtastic.core.ui.util.rememberLocationPermissionState
 import org.meshtastic.core.ui.util.rememberOpenLocationSettings

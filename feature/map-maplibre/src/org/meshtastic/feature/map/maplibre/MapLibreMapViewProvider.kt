@@ -55,8 +55,8 @@ import org.meshtastic.core.model.antenna.PlannerHandoff
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.util.MapViewProvider
-import org.meshtastic.feature.map.MapLinksViewModel
 import org.meshtastic.core.ui.util.keepScreenOnWhile
+import org.meshtastic.feature.map.MapLinksViewModel
 import org.meshtastic.feature.map.SharedMapViewModel
 import org.meshtastic.feature.map.component.ClusterMemberEntry
 import org.meshtastic.feature.map.component.ClusterMembersDialog

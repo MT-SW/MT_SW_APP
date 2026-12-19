@@ -85,11 +85,12 @@ actual object DateFormatter {
     actual fun formatDateTimeShort(timestampMillis: Long): String =
         format(timestampMillis, NSDateFormatterShortStyle, NSDateFormatterMediumStyle)
 
-    actual fun formatShortTimeOrDateTime(timestampMillis: Long): String = if (nowMillis - timestampMillis <= DAY_MILLIS) {
-        format(timestampMillis, NSDateFormatterNoStyle, NSDateFormatterShortStyle)
-    } else {
-        format(timestampMillis, NSDateFormatterShortStyle, NSDateFormatterShortStyle)
-    }
+    actual fun formatShortTimeOrDateTime(timestampMillis: Long): String =
+        if (nowMillis - timestampMillis <= DAY_MILLIS) {
+            format(timestampMillis, NSDateFormatterNoStyle, NSDateFormatterShortStyle)
+        } else {
+            format(timestampMillis, NSDateFormatterShortStyle, NSDateFormatterShortStyle)
+        }
 }
 
 private val IMPERIAL_REGIONS = setOf("US", "LR", "MM")

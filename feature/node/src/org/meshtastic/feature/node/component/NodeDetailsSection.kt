@@ -311,7 +311,11 @@ private fun HearsAndHopsRow(node: Node, relayNodeName: String? = null) {
         )
         if (node.hopsAway >= 0) {
             val hopsValue =
-                if (relayNodeName != null) "${node.hopsAway} (${stringResource(Res.string.node_relay_via, relayNodeName)})" else node.hopsAway.toString()
+                if (relayNodeName != null) {
+                    "${node.hopsAway} (${stringResource(Res.string.node_relay_via, relayNodeName)})"
+                } else {
+                    node.hopsAway.toString()
+                }
             InfoItem(
                 label = stringResource(Res.string.hops_away),
                 value = hopsValue,
