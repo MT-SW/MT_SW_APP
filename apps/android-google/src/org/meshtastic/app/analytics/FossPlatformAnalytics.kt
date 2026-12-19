@@ -30,7 +30,7 @@ import org.meshtastic.core.repository.PlatformAnalytics
  */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
-class FdroidPlatformAnalytics : PlatformAnalytics {
+class FossPlatformAnalytics : PlatformAnalytics {
     init {
         // For F-Droid builds we don't initialize external analytics services.
         // Configure Kermit logging: Debug level for debug builds, Info level for release builds.

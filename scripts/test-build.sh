@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sprawdzenie, czy buduje się Android (fdroid i google), komputer i iPhone.
+# Sprawdzenie, czy buduje się Android (foss i google), komputer i iPhone.
 cd "$(dirname "$0")/.." || exit 1
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
 # The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).

@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
 
 # FLAVOR=google buduje wariant google (scripts/apk-google-release.sh).
-flavor=${FLAVOR:-fdroid}
+flavor=${FLAVOR:-foss}
 app=android-foss
 ext=apk
 if [ "$flavor" = google ]; then app=android-google ext=aab; fi # sklep Google przyjmuje .aab
@@ -54,7 +54,7 @@ mkdir -p "$(dirname "$out")"
 # APK: biblioteki natywne pakujemy z kompresją (jak dawne useLegacyPackaging w Gradle), Toolchain nie ma takiej opcji,
 # a wpisanego ręcznie extractNativeLibs="true" Gradle nie przyjmuje. Dlatego zmieniamy to w gotowym APK, przed podpisem.
 # Compress the native libraries and set extractNativeLibs=true in the built APK's binary manifest, before signing.
-if [ "$ext" = apk ] && [ "$flavor" = fdroid ]; then
+if [ "$ext" = apk ] && [ "$flavor" = foss ]; then
   packed="$backup/packed.apk"
   if python3 -I - "$apk" "$packed" <<'PY'
 import struct, sys, zipfile
