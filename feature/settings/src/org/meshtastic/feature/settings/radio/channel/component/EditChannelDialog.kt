@@ -19,6 +19,8 @@ package org.meshtastic.feature.settings.radio.channel.component
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -53,6 +55,7 @@ import org.meshtastic.core.ui.component.EditTextPreference
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.PositionPrecisionPreference
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.ModuleSettings
 
@@ -89,7 +92,11 @@ fun EditChannelDialog(
         modifier = modifier,
         title = "", // Title is handled internally by specific items if needed, or we could add one
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            // MT_SW: the body scrolls (with the side bar) and gives way to the keyboard, so on a small screen or with
+            // a large interface scale every field down to the position precision can be reached and typed into.
+            Column(
+                modifier = Modifier.fillMaxWidth().imePadding().verticalScrollWithBar(rememberScrollState()),
+            ) {
                 EditTextPreference(
                     title = stringResource(Res.string.channel_name),
                     value =
