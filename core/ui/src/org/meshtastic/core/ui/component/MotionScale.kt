@@ -66,12 +66,12 @@ private val Decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 
 /**
  * The scale of one kind of animation: the person's choice in Look, a slider for each kind ([option] is its key, such as
- * [UiOptions.POP_MOTION_SCALE]). 0 = no animation at all, 1 = normal, up to 2.5.
+ * [UiOptions.POP_MOTION_SCALE]). 0 = no animation at all; every slider starts at ×2.
  */
 @Composable
 fun rememberMotionScale(option: String = UiOptions.PAGE_MOTION_SCALE): Float {
     val index = rememberUiOptions()[option]
-    return UiOptions.PAGE_MOTION_SCALES[index.coerceIn(0, UiOptions.PAGE_MOTION_SCALES.lastIndex)]
+    return UiOptions.motionScale(option, index)
 }
 
 /**

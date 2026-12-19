@@ -638,6 +638,7 @@
 
 
 
+
     <string name="discovery_local_mesh">Odkrywanie lokalnej sieci mesh</string>
 
 
@@ -705,6 +706,7 @@
 
 
     <string name="display">Wyświetlacz</string>
+
 
 
 
@@ -1503,6 +1505,7 @@
 
 
 
+
     <string name="messages">Wiadomości</string>
 
 
@@ -1947,6 +1950,10 @@
 
 
 
+
+
+
+
     <string name="position">Pozycjonowanie</string>
 
 
@@ -1990,6 +1997,7 @@
 
 
     <string name="quick_chat">Szablony wiadomości</string>
+
 
 
 
@@ -3571,6 +3579,8 @@
     <string name="ai_experimental_title">Funkcja eksperymentalna</string>
     <string name="ai_experimental_body">Asystent, tłumacz i dyktowanie działają w całości na Twoim urządzeniu i wciąż są rozwijane. Będziemy bardzo wdzięczni, jeśli wypróbujesz różne modele i zgłosisz każdy problem oraz spostrzeżenie: który model u Ciebie działa najlepiej, jak szybko odpowiada, na czym pracuje (NPU, karta graficzna, procesor), czy się nie zawiesza i jakie błędy popełnia. Test zgodności i komenda /sprzęt w asystencie zbiorą potrzebne dane.</string>
     <string name="ai_experimental_report">Zgłoś uwagi o modelach</string>
+
+
 
 
 

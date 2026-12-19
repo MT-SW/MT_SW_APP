@@ -127,66 +127,37 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val PAGE_MOTION_RISE = 3
         const val PAGE_MOTION_SOFT = 4
 
-        /** The scale of those animations: an index into [PAGE_MOTION_SCALES] (0 = no animation, 4 = normal speed). */
+        /** The scale of those animations: an index into [PAGE_MOTION_SCALES] (0 = no animation, 8 = ×2, where every slider starts). */
         const val PAGE_MOTION_SCALE = "motion.pageScale"
         val PAGE_MOTION_SCALES =
-            floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f, 3f, 3.5f, 4f, 5f, 6f, 8f)
+            floatArrayOf(
+                0f, 0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f, 2.75f, 3f, 3.5f, 4f, 5f, 6f, 8f,
+            )
 
-        /** [PAGE_MOTION_SCALES] index of the normal speed. */
-        const val PAGE_MOTION_SCALE_NORMAL = 4
-
-        /** The index the animations start at: ×3, clearly visible (the person can change every slider). */
-        const val PAGE_MOTION_SCALE_DEFAULT = 11
-
-        /** Screen transitions start at ×2.5 (index 10): ×3 made going into a node's details feel too long. */
-        const val SCREEN_MOTION_SCALE_DEFAULT = 10
-
-        /** Cards, windows and expanding sections (the neighbours) start at ×6 (index 15): ×3 and ×4 were too quick. */
-        const val POP_MOTION_SCALE_DEFAULT = 15
+        /** The index every animation slider starts at: ×2 on the slider ([PAGE_MOTION_SCALES] index 8). */
+        const val MOTION_SCALE_DEFAULT = 8
 
         /**
-         * Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES].
+         * What one kind of animation really multiplies its timing by when its slider shows ×2: each kind has its own
+         * base, found by trying them out, so that the same ×2 feels right everywhere and the person can move either way.
          */
-        const val POP_MOTION_SCALE = "motion.popScale"
+        private fun motionBase(option: String): Float = when (option) {
+            PAGE_MOTION_SCALE -> 2.5f
+            POP_MOTION_SCALE, MESSAGE_MOTION_SCALE -> 6f
+            else -> 3f
+        }
 
-        /**
-         * How they appear: [POP_MOTION_GROW] (grows and rises while fading in), [POP_MOTION_RISE] or [POP_MOTION_FADE].
-         */
-        const val POP_MOTION_STYLE = "motion.popStyle"
-        const val POP_MOTION_GROW = 0
-        const val POP_MOTION_RISE = 1
-        const val POP_MOTION_FADE = 2
+        /** The real factor of the animation [option] for the slider position [index]. */
+        fun motionScale(option: String, index: Int): Float =
+            PAGE_MOTION_SCALES[index.coerceIn(0, PAGE_MOTION_SCALES.lastIndex)] * motionBase(option) / MOTION_SHOWN_BASE
 
-        /**
-         * Rows of the lists (conversations, nodes, devices) sliding to their new place: an index into
-         * [PAGE_MOTION_SCALES].
-         */
-        const val LIST_MOTION_SCALE = "motion.listScale"
+        private const val MOTION_SHOWN_BASE = 2f
 
-        /**
-         * How the list rows move: [LIST_MOTION_SLIDE_FADE] (slide to the new place and fade), [LIST_MOTION_SLIDE] or
-         * [LIST_MOTION_FADE].
-         */
-        const val LIST_MOTION_STYLE = "motion.listStyle"
-        const val LIST_MOTION_SLIDE_FADE = 0
-        const val LIST_MOTION_SLIDE = 1
-        const val LIST_MOTION_FADE = 2
-
-        /** Chat messages that arrive while the conversation is open: the scale, an index into [PAGE_MOTION_SCALES]. */
-        const val MESSAGE_MOTION_SCALE = "motion.messageScale"
-
-        /**
-         * How a new message appears: [MESSAGE_MOTION_RISE] (from below), [MESSAGE_MOTION_SIDE] (from the sender's
-         * side), [MESSAGE_MOTION_GROW] or [MESSAGE_MOTION_FADE].
-         */
         const val MESSAGE_MOTION_STYLE = "motion.messageStyle"
         const val MESSAGE_MOTION_RISE = 0
         const val MESSAGE_MOTION_SIDE = 1
         const val MESSAGE_MOTION_GROW = 2
         const val MESSAGE_MOTION_FADE = 3
-
-        /** [PAGE_MOTION_SCALES] index of ×6, where the messages start (×3 and ×4 were too quick). */
-        const val MESSAGE_MOTION_SCALE_DEFAULT = 15
 
         /** The route (traceroute) on the map fading in: an index into [PAGE_MOTION_SCALES]. */
         const val ROUTE_MOTION_SCALE = "motion.routeScale"
@@ -469,19 +440,19 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(GLASS_SHADOW, 3)
             put(PRESS_SPRING, 1)
             put(PAGE_MOTION_STYLE, PAGE_MOTION_SLIDE)
-            put(PAGE_MOTION_SCALE, SCREEN_MOTION_SCALE_DEFAULT)
-            put(POP_MOTION_SCALE, POP_MOTION_SCALE_DEFAULT)
+            put(PAGE_MOTION_SCALE, MOTION_SCALE_DEFAULT)
+            put(POP_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(POP_MOTION_STYLE, POP_MOTION_GROW)
-            put(LIST_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
-            put(ROUTE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
-            put(CHART_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
+            put(LIST_MOTION_SCALE, MOTION_SCALE_DEFAULT)
+            put(ROUTE_MOTION_SCALE, MOTION_SCALE_DEFAULT)
+            put(CHART_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(LIST_MOTION_STYLE, LIST_MOTION_SLIDE_FADE)
-            put(MESSAGE_MOTION_SCALE, MESSAGE_MOTION_SCALE_DEFAULT)
+            put(MESSAGE_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(MESSAGE_MOTION_STYLE, MESSAGE_MOTION_RISE)
             put(ROUTE_MOTION_STYLE, ROUTE_MOTION_FADE)
             put(CHART_MOTION_STYLE, CHART_MOTION_LEFT)
-            put(VALUE_MOTION_SCALE, PAGE_MOTION_SCALE_DEFAULT)
-            put(MESSAGE_PULSE_SCALE, PAGE_MOTION_SCALE_DEFAULT)
+            put(VALUE_MOTION_SCALE, MOTION_SCALE_DEFAULT)
+            put(MESSAGE_PULSE_SCALE, MOTION_SCALE_DEFAULT)
             put(RING_STYLE, RING_STYLE_THIN)
             put(CONTROL_STYLE, CONTROL_STYLE_THIN)
             put(BUTTON_STYLE, BUTTON_STYLE_OUTLINE_GLASS)

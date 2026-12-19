@@ -633,6 +633,7 @@
 
 
 
+
     <string name="assistant_ai_label">AI answer, it may contain mistakes</string>
     <string name="assistant_autoscroll">Scroll automatically to the newest messages</string>
     <string name="assistant_autoscroll_hint">On: the chat scrolls by itself to the newest messages. Off: new messages appear lower down and the chat stays where you are reading.</string>
@@ -1785,8 +1786,6 @@
 
 
 
-
-
     <string name="filter_settings">Message Filter</string>
 
 
@@ -1795,6 +1794,8 @@
 
 
     <string name="firmware">Firmware</string>
+
+
 
 
 
@@ -2761,6 +2762,12 @@
 
 
 
+
+
+
+
+
+
     <string name="log_retention_days">How long to keep received packets</string>
 
 
@@ -2835,7 +2842,6 @@
 
 
     <string name="map">Mesh Map</string>
-
 
 
 
@@ -3355,6 +3361,10 @@
 
 
     <string name="network">Network</string>
+
+
+
+
 
 
 
@@ -3973,6 +3983,7 @@
 
 
 
+
     <string name="position">Position</string>
 
 
@@ -4089,6 +4100,8 @@
 
 
     <string name="quick_chat">Quick chat options</string>
+
+
 
 
 

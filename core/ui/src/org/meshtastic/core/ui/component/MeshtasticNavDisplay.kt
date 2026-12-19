@@ -322,9 +322,7 @@ private fun rememberPageTransitions(
     motionTracker.update(backStack)
     LaunchedEffect(pageStyle, pageScale) {
         Logger.i {
-            "Screen transitions: style=$pageStyle, scale=${
-                UiOptions.PAGE_MOTION_SCALES[pageScale.coerceIn(0, UiOptions.PAGE_MOTION_SCALES.lastIndex)]
-            }"
+            "Screen transitions: style=$pageStyle, scale=${UiOptions.motionScale(UiOptions.PAGE_MOTION_SCALE, pageScale)}"
         }
     }
     val transitions =

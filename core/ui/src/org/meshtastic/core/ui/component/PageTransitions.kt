@@ -205,7 +205,7 @@ internal fun pageTransition(
     scaleIndex: Int,
     originalFade: FiniteAnimationSpec<Float>,
 ): ContentTransform {
-    val scale = UiOptions.PAGE_MOTION_SCALES[scaleIndex.coerceIn(0, UiOptions.PAGE_MOTION_SCALES.lastIndex)]
+    val scale = UiOptions.motionScale(UiOptions.PAGE_MOTION_SCALE, scaleIndex)
     val tab = kind == NavMotionKind.TAB
     val back = kind == NavMotionKind.POP
     val specs = PageSpecs(scale, tab)
@@ -228,9 +228,7 @@ internal fun pageTransitionSpec(
     originalFade: FiniteAnimationSpec<Float>,
 ): AnimatedContentTransitionScope<Scene<NavKey>>.() -> ContentTransform = {
     Logger.d {
-        "Screen transition: ${tracker.kind}, map=${tracker.touchesMap}, style=$style, scale=${
-            UiOptions.PAGE_MOTION_SCALES[scaleIndex.coerceIn(0, UiOptions.PAGE_MOTION_SCALES.lastIndex)]
-        }"
+        "Screen transition: ${tracker.kind}, map=${tracker.touchesMap}, style=$style, scale=${UiOptions.motionScale(UiOptions.PAGE_MOTION_SCALE, scaleIndex)}"
     }
     pageTransition(tracker.kind, tracker.touchesMap, style, scaleIndex, originalFade)
 }
