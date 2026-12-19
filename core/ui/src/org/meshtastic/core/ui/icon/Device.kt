@@ -97,8 +97,6 @@ val Config.DeviceConfig.Role.label: StringResource
 val MeshtasticIcons.Device: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_router)
 
-val MeshtasticIcons.PhoneAndroid: ImageVector
-    @Composable get() = styledVectorResource(Res.drawable.ic_phone_android)
 val MeshtasticIcons.ForkLeft: ImageVector
     @Composable get() = styledVectorResource(Res.drawable.ic_fork_left)
 val MeshtasticIcons.Icecream: ImageVector
