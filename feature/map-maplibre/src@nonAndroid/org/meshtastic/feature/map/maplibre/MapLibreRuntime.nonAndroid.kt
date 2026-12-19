@@ -14,9 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.feature.map.maplibre.tiles
+package org.meshtastic.feature.map.maplibre
 
-import io.ktor.client.HttpClient
-import kotlin.coroutines.CoroutineContext
-
-internal actual fun installRadarSmoothing(client: HttpClient, renderContext: CoroutineContext) = Unit
+/** Every published desktop, iOS and web artifact carries its own engine, so there is nothing to probe for. */
+internal actual fun isMapLibreRuntimeAvailable(): Boolean = true
