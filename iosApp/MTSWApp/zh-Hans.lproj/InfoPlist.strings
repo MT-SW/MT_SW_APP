@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW 通过 Wi-Fi 连接本地网络中的 LoRa（mesh）无线电设备。";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW 通过蓝牙连接您的 LoRa（mesh）无线电设备。";
+"NSMicrophoneUsageDescription" = "MT_SW 使用麦克风听写消息。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW 在地图和指南针上显示您的位置，并可将其发送到 mesh 网络。开启“后台工作”后，即使应用不在前台，也会保持无线电连接和数据收集。";
+"NSLocationWhenInUseUsageDescription" = "MT_SW 在地图和指南针上显示您的位置，并可将其发送到 mesh 网络。";
+"NSMotionUsageDescription" = "MT_SW 读取气压（气压计）和手机在地形视图中的方向。";
+"NSCameraUsageDescription" = "MT_SW 使用相机扫描二维码（频道、联系人、连接码），用于叠加 mesh 节点的地形视图（全景），以及消息和徒步中的照片。";
+"NSHealthShareUsageDescription" = "MT_SW 读取“健康”应用中徒步期间的步数、距离、心率和能量，并在详情中显示。";
+"NSHealthUpdateUsageDescription" = "MT_SW 仅在您要求时，才会将完成的徒步以运动记录（含路线）保存到“健康”应用。";
+"NSPhotoLibraryUsageDescription" = "MT_SW 读取“照片”中自己的 MT_SW 相册，以添加应用照片并显示它们占用的空间。";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW 将应用照片以及叠加 mesh 节点的相机图像（地形视图）保存到“照片”。";

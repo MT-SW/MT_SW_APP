@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "O MT_SW se conecta ao seu rádio LoRa (mesh) por Wi-Fi na rede local.";
+"NSBluetoothAlwaysUsageDescription" = "O MT_SW se conecta ao seu rádio LoRa (mesh) por Bluetooth.";
+"NSMicrophoneUsageDescription" = "O MT_SW usa o microfone para ditar mensagens.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "O MT_SW mostra sua localização no mapa e na bússola e pode enviá-la à rede mesh. Com «Trabalho em segundo plano» ativado, ele mantém a conexão com o rádio e a coleta de dados mesmo quando o app não está em primeiro plano.";
+"NSLocationWhenInUseUsageDescription" = "O MT_SW mostra sua localização no mapa e na bússola e pode enviá-la à rede mesh.";
+"NSMotionUsageDescription" = "O MT_SW lê a pressão atmosférica (barômetro) e a orientação do celular na visualização do terreno.";
+"NSCameraUsageDescription" = "O MT_SW usa a câmera para escanear códigos QR (canais, contatos, código de conexão), para a visualização do terreno (panorama) com os nós mesh sobrepostos e para fotos nas mensagens e em trilhas.";
+"NSHealthShareUsageDescription" = "O MT_SW lê do app Saúde os passos, a distância, a frequência cardíaca e a energia durante uma trilha, para mostrá-los nos detalhes.";
+"NSHealthUpdateUsageDescription" = "O MT_SW salva uma trilha concluída no app Saúde como treino, com sua rota, apenas quando você pedir.";
+"NSPhotoLibraryUsageDescription" = "O MT_SW lê o próprio álbum MT_SW no Fotos, para adicionar as fotos do app e mostrar quanto espaço elas ocupam.";
+"NSPhotoLibraryAddUsageDescription" = "O MT_SW salva no Fotos as fotos do app e a imagem da câmera com os nós mesh sobrepostos (visualização do terreno).";

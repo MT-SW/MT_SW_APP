@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW, yerel ağda Wi-Fi üzerinden LoRa (mesh) radyonuza bağlanır.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW, Bluetooth üzerinden LoRa (mesh) radyonuza bağlanır.";
+"NSMicrophoneUsageDescription" = "MT_SW, mesajları sesle yazmak için mikrofonu kullanır.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW, konumunuzu harita ve pusulada gösterir ve mesh ağına gönderebilir. “Arka plan çalışması” açıkken uygulama ön planda olmasa bile radyo bağlantısını ve veri toplamayı sürdürür.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW, konumunuzu harita ve pusulada gösterir ve mesh ağına gönderebilir.";
+"NSMotionUsageDescription" = "MT_SW, arazi görünümünde hava basıncını (barometre) ve telefonun yönünü okur.";
+"NSCameraUsageDescription" = "MT_SW, QR kodlarını (kanallar, kişiler, bağlantı kodu) taramak, mesh düğümlerinin bindirildiği arazi görünümü (panorama) için ve mesajlardaki ve yürüyüşlerdeki fotoğraflar için kamerayı kullanır.";
+"NSHealthShareUsageDescription" = "MT_SW, bir yürüyüş süresince Sağlık uygulamasından adım, mesafe, kalp atış hızı ve enerjiyi okur ve ayrıntılarda gösterir.";
+"NSHealthUpdateUsageDescription" = "MT_SW, tamamlanan bir yürüyüşü rotasıyla birlikte antrenman olarak Sağlık uygulamasına yalnızca siz istediğinizde kaydeder.";
+"NSPhotoLibraryUsageDescription" = "MT_SW, uygulamanın fotoğraflarını eklemek ve ne kadar yer kapladıklarını göstermek için Fotoğraflar’daki kendi MT_SW albümünü okur.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW, uygulamanın fotoğraflarını ve mesh düğümleri bindirilmiş kamera görüntüsünü (arazi görünümü) Fotoğraflar’a kaydeder.";

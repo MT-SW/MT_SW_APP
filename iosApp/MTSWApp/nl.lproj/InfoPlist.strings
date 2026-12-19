@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW verbindt via Wi-Fi op het lokale netwerk met je LoRa (mesh)-radio.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW verbindt via Bluetooth met je LoRa (mesh)-radio.";
+"NSMicrophoneUsageDescription" = "MT_SW gebruikt de microfoon om berichten in te spreken.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW toont je locatie op de kaart en het kompas en kan deze naar het meshnetwerk sturen. Met ‘Werken op de achtergrond’ ingeschakeld blijven de radioverbinding en het verzamelen van gegevens actief terwijl de app niet op de voorgrond staat.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW toont je locatie op de kaart en het kompas en kan deze naar het meshnetwerk sturen.";
+"NSMotionUsageDescription" = "MT_SW leest de luchtdruk (barometer) en de oriëntatie van de telefoon in de terreinweergave.";
+"NSCameraUsageDescription" = "MT_SW gebruikt de camera om QR-codes te scannen (kanalen, contacten, verbindingscode), voor de terreinweergave (panorama) met meshknooppunten eroverheen en voor foto’s in berichten en bij wandelingen.";
+"NSHealthShareUsageDescription" = "MT_SW leest stappen, afstand, hartslag en energie uit de Gezondheid-app voor de duur van een wandeling, om ze in de details te tonen.";
+"NSHealthUpdateUsageDescription" = "MT_SW slaat een voltooide wandeling in de Gezondheid-app op als training met de route, maar alleen als je dat vraagt.";
+"NSPhotoLibraryUsageDescription" = "MT_SW leest het eigen album MT_SW in Foto’s, om er de foto’s van de app aan toe te voegen en te tonen hoeveel ruimte ze innemen.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW slaat de foto’s van de app en het camerabeeld met meshknooppunten eroverheen (terreinweergave) op in Foto’s.";

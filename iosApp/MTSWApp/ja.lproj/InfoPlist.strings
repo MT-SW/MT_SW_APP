@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW は Wi-Fi でローカルネットワーク上の LoRa（メッシュ）無線機に接続します。";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW は Bluetooth で LoRa（メッシュ）無線機に接続します。";
+"NSMicrophoneUsageDescription" = "MT_SW はメッセージの音声入力にマイクを使用します。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW は地図とコンパスに現在地を表示し、メッシュネットワークへ送信できます。「バックグラウンド作業」をオンにすると、アプリが前面にないときも無線接続とデータ収集を続けます。";
+"NSLocationWhenInUseUsageDescription" = "MT_SW は地図とコンパスに現在地を表示し、メッシュネットワークへ送信できます。";
+"NSMotionUsageDescription" = "MT_SW は地形ビューで気圧（気圧計）と端末の向きを読み取ります。";
+"NSCameraUsageDescription" = "MT_SW はカメラで QR コード（チャンネル、連絡先、接続コード）を読み取り、メッシュノードを重ねた地形ビュー（パノラマ）と、メッセージや登山中の写真に使用します。";
+"NSHealthShareUsageDescription" = "MT_SW は登山中の歩数、距離、心拍数、消費エネルギーを「ヘルスケア」アプリから読み取り、詳細画面に表示します。";
+"NSHealthUpdateUsageDescription" = "MT_SW は、ご自身が依頼した場合にのみ、完了した登山をルートとともにワークアウトとして「ヘルスケア」アプリに保存します。";
+"NSPhotoLibraryUsageDescription" = "MT_SW は「写真」アプリ内の自身の MT_SW アルバムを読み取り、アプリの写真を追加して、その容量を表示します。";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW はアプリの写真と、メッシュノードを重ねたカメラ画像（地形ビュー）を「写真」アプリに保存します。";

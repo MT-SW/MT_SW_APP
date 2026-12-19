@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW se připojuje k vašemu LoRa (mesh) rádiu přes Wi-Fi v místní síti.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW se připojuje k vašemu LoRa (mesh) rádiu přes Bluetooth.";
+"NSMicrophoneUsageDescription" = "MT_SW používá mikrofon k diktování zpráv.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW zobrazuje vaši polohu na mapě a v kompasu a může ji odeslat do mesh sítě. Když je zapnuta funkce „Práce na pozadí“, udržuje spojení s rádiem a sběr dat i tehdy, když aplikace není v popředí.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW zobrazuje vaši polohu na mapě a v kompasu a může ji odeslat do mesh sítě.";
+"NSMotionUsageDescription" = "MT_SW čte tlak vzduchu (barometr) a orientaci telefonu v zobrazení terénu.";
+"NSCameraUsageDescription" = "MT_SW používá fotoaparát ke skenování QR kódů (kanály, kontakty, kód pro připojení), pro zobrazení terénu (panorama) s překrytými uzly mesh a pro fotografie ve zprávách a na výletech.";
+"NSHealthShareUsageDescription" = "MT_SW čte z aplikace Zdraví kroky, vzdálenost, tepovou frekvenci a energii za dobu výletu a zobrazuje je v jeho podrobnostech.";
+"NSHealthUpdateUsageDescription" = "MT_SW ukládá dokončený výlet do aplikace Zdraví jako trénink i s trasou, a to jen tehdy, když to vyžádáte.";
+"NSPhotoLibraryUsageDescription" = "MT_SW čte své vlastní album MT_SW v aplikaci Fotky, aby do něj přidávala fotky aplikace a ukázala, kolik místa zabírají.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW ukládá fotky aplikace a snímek z fotoaparátu s překrytými uzly mesh (zobrazení terénu) do aplikace Fotky.";

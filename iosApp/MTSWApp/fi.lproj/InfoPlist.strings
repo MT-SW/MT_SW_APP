@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW yhdistää paikallisverkon kautta Wi-Fi-yhteydellä LoRa (mesh) -radioosi.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW yhdistää LoRa (mesh) -radioosi Bluetoothilla.";
+"NSMicrophoneUsageDescription" = "MT_SW käyttää mikrofonia viestien sanelemiseen.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW näyttää sijaintisi kartalla ja kompassissa ja voi lähettää sen mesh-verkkoon. Kun ”Taustatoiminta” on päällä, se ylläpitää radioyhteyttä ja tiedonkeruuta myös silloin, kun sovellus ei ole etualalla.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW näyttää sijaintisi kartalla ja kompassissa ja voi lähettää sen mesh-verkkoon.";
+"NSMotionUsageDescription" = "MT_SW lukee ilmanpaineen (barometri) ja puhelimen suunnan maastonäkymässä.";
+"NSCameraUsageDescription" = "MT_SW käyttää kameraa QR-koodien lukemiseen (kanavat, yhteystiedot, yhdistämiskoodi), maastonäkymään (panoraama), johon on lisätty mesh-solmut, sekä viesteissä ja retkillä otettuihin kuviin.";
+"NSHealthShareUsageDescription" = "MT_SW lukee Terveys-sovelluksesta retken ajalta askeleet, matkan, sykkeen ja energian ja näyttää ne tietojen yhteydessä.";
+"NSHealthUpdateUsageDescription" = "MT_SW tallentaa päättyneen retken Terveys-sovellukseen harjoituksena reitteineen, mutta vain kun pyydät sitä.";
+"NSPhotoLibraryUsageDescription" = "MT_SW lukee oman MT_SW-albuminsa Kuvat-sovelluksessa, lisää siihen sovelluksen kuvat ja näyttää, kuinka paljon tilaa ne vievät.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW tallentaa sovelluksen kuvat ja kamerakuvan, jossa on mesh-solmut, Kuvat-sovellukseen.";

@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "Az MT_SW Wi-Fi-n keresztül, a helyi hálózaton csatlakozik a LoRa (mesh) rádiódhoz.";
+"NSBluetoothAlwaysUsageDescription" = "Az MT_SW Bluetooth-on keresztül csatlakozik a LoRa (mesh) rádiódhoz.";
+"NSMicrophoneUsageDescription" = "Az MT_SW a mikrofont üzenetek diktálásához használja.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Az MT_SW a térképen és az iránytűn megjeleníti a helyzetedet, és elküldheti a mesh hálózatnak. A „Háttérben futó munka” bekapcsolásakor az alkalmazás a háttérben is fenntartja a rádiókapcsolatot és az adatgyűjtést.";
+"NSLocationWhenInUseUsageDescription" = "Az MT_SW a térképen és az iránytűn megjeleníti a helyzetedet, és elküldheti a mesh hálózatnak.";
+"NSMotionUsageDescription" = "Az MT_SW a légnyomást (barométer) és a telefon tájolását olvassa be a terepnézetben.";
+"NSCameraUsageDescription" = "Az MT_SW a kamerát QR-kódok beolvasására (csatornák, kontaktok, csatlakozási kód), a mesh csomópontokkal átfedett terepnézethez (panoráma), valamint az üzenetekben és túrákon készült fotókhoz használja.";
+"NSHealthShareUsageDescription" = "Az MT_SW a túra ideje alatt az Egészség alkalmazásból olvassa be a lépésszámot, a távolságot, a pulzust és az energiát, és ezeket a részleteknél jeleníti meg.";
+"NSHealthUpdateUsageDescription" = "Az MT_SW a befejezett túrát edzésként, az útvonallal együtt menti az Egészség alkalmazásba, de csak akkor, ha kéred.";
+"NSPhotoLibraryUsageDescription" = "Az MT_SW a Fotók alkalmazásban a saját MT_SW albumát olvassa, hogy ahhoz hozzáadja az alkalmazás fotóit, és megmutassa, mennyi helyet foglalnak.";
+"NSPhotoLibraryAddUsageDescription" = "Az MT_SW a Fotók alkalmazásba menti az alkalmazás fotóit és a mesh csomópontokkal átfedett kamerakép (terepnézet) képét.";

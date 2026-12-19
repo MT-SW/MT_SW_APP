@@ -246,26 +246,26 @@ build_dmg() {
   "$jdk/bin/jpackage" --type app-image "${common[@]}" --mac-package-name "$name" --mac-package-identifier "$bundle_id" \
     --mac-app-category public.app-category.utilities
   # The texts of the system permission windows: Polish in the plist itself (the app's main language, like on the
-  # iPhone) and per language in InfoPlist.strings below, so an English system shows them in English.
+  # iPhone) and per language in InfoPlist.strings below.
   "$pb" -c "Add :NSBluetoothAlwaysUsageDescription string MT_SW łączy się przez Bluetooth z radiem LoRa (mesh)." "$plist"
   "$pb" -c "Add :NSLocalNetworkUsageDescription string MT_SW łączy się z radiem LoRa (mesh) przez Wi-Fi w sieci lokalnej." "$plist"
   # jpackage may already write this key: set it, and add it only when missing.
   mic="MT_SW używa mikrofonu do dyktowania wiadomości."
   "$pb" -c "Set :NSMicrophoneUsageDescription $mic" "$plist" 2>/dev/null || "$pb" -c "Add :NSMicrophoneUsageDescription string $mic" "$plist"
-  "$pb" -c "Add :CFBundleLocalizations array" -c "Add :CFBundleLocalizations:0 string en" -c "Add :CFBundleLocalizations:1 string pl" "$plist" 2>/dev/null || true
   "$pb" -c "Add :NSUserNotificationAlertStyle string alert" "$plist"
-  local res="$app/Contents/Resources"
-  mkdir -p "$res/pl.lproj" "$res/en.lproj"
-  cat > "$res/pl.lproj/InfoPlist.strings" <<'STR'
-"NSBluetoothAlwaysUsageDescription" = "MT_SW łączy się przez Bluetooth z radiem LoRa (mesh).";
-"NSLocalNetworkUsageDescription" = "MT_SW łączy się z radiem LoRa (mesh) przez Wi-Fi w sieci lokalnej.";
-"NSMicrophoneUsageDescription" = "MT_SW używa mikrofonu do dyktowania wiadomości.";
-STR
-  cat > "$res/en.lproj/InfoPlist.strings" <<'STR'
-"NSBluetoothAlwaysUsageDescription" = "MT_SW uses Bluetooth to communicate with your LoRa mesh device.";
-"NSLocalNetworkUsageDescription" = "MT_SW uses your local network to discover mesh devices connected via Wi-Fi.";
-"NSMicrophoneUsageDescription" = "MT_SW uses the microphone to dictate messages.";
-STR
+  # The same InfoPlist.strings as the iPhone app (iosApp/MTSWApp/<language>.lproj), so the permission windows speak the
+  # language of the system; the keys the Mac does not use are ignored.
+  local res="$app/Contents/Resources" lp lang i=0
+  "$pb" -c "Delete :CFBundleLocalizations" "$plist" 2>/dev/null || true
+  "$pb" -c "Add :CFBundleLocalizations array" "$plist"
+  for lp in "$root"/iosApp/MTSWApp/*.lproj; do
+    [ -f "$lp/InfoPlist.strings" ] || continue
+    lang=$(basename "$lp" .lproj)
+    mkdir -p "$res/$lang.lproj"
+    cp "$lp/InfoPlist.strings" "$res/$lang.lproj/InfoPlist.strings"
+    "$pb" -c "Add :CFBundleLocalizations:$i string $lang" "$plist"
+    i=$((i + 1))
+  done
   "$pb" -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" \
     -c "Add :CFBundleURLTypes:0:CFBundleURLName string MT_SW link" \
     -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string meshtastic" "$plist"

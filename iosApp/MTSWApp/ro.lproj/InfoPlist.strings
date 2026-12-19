@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW se conectează prin Wi-Fi în rețeaua locală la radioul tău LoRa (mesh).";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW se conectează prin Bluetooth la radioul tău LoRa (mesh).";
+"NSMicrophoneUsageDescription" = "MT_SW folosește microfonul pentru a dicta mesaje.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW îți afișează poziția pe hartă și în busolă și o poate trimite în rețeaua mesh. Cu „Activitate în fundal” activată, păstrează conexiunea radio și colectarea datelor și când aplicația nu este în prim-plan.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW îți afișează poziția pe hartă și în busolă și o poate trimite în rețeaua mesh.";
+"NSMotionUsageDescription" = "MT_SW citește presiunea atmosferică (barometrul) și orientarea telefonului în vizualizarea terenului.";
+"NSCameraUsageDescription" = "MT_SW folosește camera pentru a scana coduri QR (canale, contacte, cod de conectare), pentru vizualizarea terenului (panoramă) cu nodurile mesh suprapuse și pentru fotografii în mesaje și în excursii.";
+"NSHealthShareUsageDescription" = "MT_SW citește din aplicația Sănătate pașii, distanța, ritmul cardiac și energia pe durata unei excursii, pentru a le afișa în detalii.";
+"NSHealthUpdateUsageDescription" = "MT_SW salvează o excursie încheiată în aplicația Sănătate ca antrenament, împreună cu traseul, doar atunci când îi ceri.";
+"NSPhotoLibraryUsageDescription" = "MT_SW citește albumul propriu MT_SW din Fotografii, pentru a adăuga fotografiile aplicației și a arăta cât spațiu ocupă.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW salvează în Fotografii fotografiile aplicației și imaginea camerei cu nodurile mesh suprapuse (vizualizarea terenului).";
