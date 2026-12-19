@@ -23,6 +23,19 @@ import com.sun.jna.NativeLibrary
 import com.sun.jna.Pointer
 import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.repository.Notification
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.getString
+import org.meshtastic.core.resources.meshtastic_alerts_notifications
+import org.meshtastic.core.resources.meshtastic_client_notifications
+import org.meshtastic.core.resources.meshtastic_low_battery_notifications
+import org.meshtastic.core.resources.meshtastic_mesh_beacon_notifications
+import org.meshtastic.core.resources.meshtastic_messages_notifications
+import org.meshtastic.core.resources.meshtastic_new_nodes_notifications
+import org.meshtastic.core.resources.meshtastic_reactions_notifications
+import org.meshtastic.core.resources.meshtastic_service_notifications
+import org.meshtastic.core.resources.meshtastic_waypoints_notifications
+import org.meshtastic.core.resources.node_active_notifications
+import org.meshtastic.core.resources.node_silence_notifications
 import kotlin.uuid.Uuid
 
 /**
@@ -64,29 +77,32 @@ class MacOSNotificationSender internal constructor(private val bridge: MacNotifi
         )
     }
 
-    internal fun categorySubtitle(category: Notification.Category): String = when (category) {
-        Notification.Category.Message -> "Message"
+    /** The small line over a notification, in the app's language (the same names the Android channels carry). */
+    internal fun categorySubtitle(category: Notification.Category): String = getString(
+        when (category) {
+            Notification.Category.Message -> Res.string.meshtastic_messages_notifications
 
-        Notification.Category.Reaction -> "Reaction"
+            Notification.Category.Reaction -> Res.string.meshtastic_reactions_notifications
 
-        Notification.Category.Waypoint -> "Waypoint"
+            Notification.Category.Waypoint -> Res.string.meshtastic_waypoints_notifications
 
-        Notification.Category.NodeEvent -> "Node Event"
+            Notification.Category.NodeEvent -> Res.string.meshtastic_new_nodes_notifications
 
-        Notification.Category.Silence -> "Node Watchdog"
+            Notification.Category.Silence -> Res.string.node_silence_notifications
 
-        Notification.Category.Active -> "Node Active"
+            Notification.Category.Active -> Res.string.node_active_notifications
 
-        Notification.Category.MeshBeacon -> "Mesh Invitation"
+            Notification.Category.MeshBeacon -> Res.string.meshtastic_mesh_beacon_notifications
 
-        Notification.Category.Battery -> "Low Battery"
+            Notification.Category.Battery -> Res.string.meshtastic_low_battery_notifications
 
-        Notification.Category.Alert,
-        Notification.Category.Client,
-        -> "Alert"
+            Notification.Category.Alert -> Res.string.meshtastic_alerts_notifications
 
-        Notification.Category.Service -> "Service"
-    }
+            Notification.Category.Client -> Res.string.meshtastic_client_notifications
+
+            Notification.Category.Service -> Res.string.meshtastic_service_notifications
+        },
+    )
 
     companion object {
         // UNAuthorizationOptions: badge(1 << 0), sound(1 << 1), alert(1 << 2)
