@@ -90,7 +90,9 @@ private const val SKELETON_CORNER_DP = 18
 @Composable
 internal fun Modifier.quickFadeIn(ready: Boolean): Modifier {
     val fade = remember { Animatable(0f) }
-    LaunchedEffect(ready) { if (ready) fade.animateTo(1f, tween(QUICK_FADE_MS, easing = FastOutSlowInEasing)) }
+    LaunchedEffect(ready) {
+        if (ready) fade.animateTo(1f, tween(QUICK_FADE_MS, easing = FastOutSlowInEasing))
+    }
     return graphicsLayer {
         alpha = fade.value
         translationY = (1f - fade.value) * RISE_DP.dp.toPx()
