@@ -4765,4 +4765,7 @@
     <string name="list_reorder_delay_summary">Wie oft die Knotenliste ihre Reihenfolge ändern darf, solange Pakete eintreffen. Eine längere Zeit beruhigt die Liste: Ein Knoten bewegt sich in einem sanften Schritt statt in vielen Rucken.</string>
     <string name="list_reorder_delay_off">Sofort</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="node_relay_via">Über %1$s</string>
+    <string name="node_list_help_hops_title">Hops und „über“</string>
+    <string name="node_list_help_hops_body">Hops ist die Anzahl der Geräte, die ein Paket durchlaufen hat, bevor es Ihr Funkgerät erreicht hat. Die Reihe aus sieben Balken zeigt dasselbe: So viele sind gefüllt, wie es Hops gibt (maximal 7). „Über“ ist das Gerät, über das das letzte Paket von diesem Knoten zu Ihnen gelangt ist, also das letzte Relais auf dem Weg.</string>
 </resources>

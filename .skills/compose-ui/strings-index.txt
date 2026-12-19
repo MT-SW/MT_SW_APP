@@ -3429,12 +3429,15 @@ node_list_help_battery_low
 node_list_help_battery_medium
 node_list_help_battery_title
 node_list_help_battery_unknown
+node_list_help_hops_body
+node_list_help_hops_title
 node_list_help_node_details
 node_list_help_roles_title
 node_list_help_title
 node_list_long_click_label
 node_not_heard_on_current_lora
 node_number
+node_relay_via
 node_request_send_failed
 node_restarting
 node_show_on_map

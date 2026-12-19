@@ -4667,4 +4667,7 @@
     <string name="list_reorder_delay_summary">数据包不断到达时，节点列表可以多久更改一次顺序。时间越长，列表越平稳：节点会以一次平滑的移动完成，而不是多次抖动。</string>
     <string name="list_reorder_delay_off">立即</string>
     <string name="list_reorder_delay_seconds">%1$s 秒</string>
+    <string name="node_relay_via">经由 %1$s</string>
+    <string name="node_list_help_hops_title">跳数与“经由”</string>
+    <string name="node_list_help_hops_body">跳数是数据包在到达您的电台之前经过的设备数量。七格条形图显示的也是同样的信息：填充的格数与跳数相同（最多 7 格）。“经由”是该节点发来的最后一个数据包到达您之前所经过的设备，也就是途中的最后一个中继。</string>
 </resources>

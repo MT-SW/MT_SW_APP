@@ -4699,4 +4699,7 @@
     <string name="list_reorder_delay_summary">Con quale frequenza l’elenco dei nodi può cambiare ordine mentre arrivano pacchetti. Un tempo più lungo rende l’elenco più calmo: un nodo si sposta con un solo movimento fluido invece di molti scatti.</string>
     <string name="list_reorder_delay_off">Subito</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="node_relay_via">tramite %1$s</string>
+    <string name="node_list_help_hops_title">Salti e «tramite»</string>
+    <string name="node_list_help_hops_body">I salti sono il numero di dispositivi attraversati da un pacchetto prima di raggiungere la radio. La fila di sette barre mostra lo stesso dato: quante sono piene corrisponde ai salti (7 al massimo). «Tramite» è il dispositivo attraverso cui è arrivato l\'ultimo pacchetto da questo nodo, cioè l\'ultimo ripetitore lungo il percorso.</string>
 </resources>

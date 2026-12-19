@@ -75,7 +75,7 @@ import org.meshtastic.core.resources.formatDuration
 import org.meshtastic.core.resources.node_list_click_label
 import org.meshtastic.core.resources.node_list_long_click_label
 import org.meshtastic.core.resources.node_not_heard_on_current_lora
-import org.meshtastic.core.resources.relayed_by
+import org.meshtastic.core.resources.relay_via
 import org.meshtastic.core.resources.signal_quality
 import org.meshtastic.core.resources.unknown_username
 import org.meshtastic.core.resources.voltage
@@ -393,6 +393,7 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
             } else {
                 if (thatNode.hopsAway > 0) {
                     add { HopsInfo(hops = thatNode.hopsAway, contentColor = contentColor) }
+                    add { HopsBars(hops = thatNode.hopsAway, contentColor = contentColor) }
                     relayNode?.let { relay -> add { RelayedByLabel(relayNode = relay, color = contentColor) } }
                 } else if (thatNode.hopsAway == 0 && !thatNode.viaMqtt) {
                     val snr = thatNode.snrOrNull
@@ -757,23 +758,24 @@ private const val MIN_CARD_ALPHA = 0.12f
 private const val RELAY_MARK = "\u0001"
 
 /**
- * MT_SW: "Relayed by" with the relaying device drawn as a small plate in its own colour and with its short name
+ * MT_SW: "Via" (the device the last packet came through) with the relaying device drawn as a small plate in its own colour and with its short name
  * (instead of plain text that blends into the line). The words around the name come from the same translated text as
  * before, so every language keeps its own word order.
  */
 @Composable
 fun RelayedByLabel(relayNode: Node, color: Color, modifier: Modifier = Modifier) {
-    val parts = stringResource(Res.string.relayed_by, RELAY_MARK).split(RELAY_MARK, limit = 2)
+    val parts = stringResource(Res.string.relay_via, RELAY_MARK).split(RELAY_MARK, limit = 2)
     val before = parts.getOrNull(0).orEmpty().trim()
     val after = parts.getOrNull(1).orEmpty().trim()
+    val grey = secondaryContentColor(color)
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(RELAY_GAP_DP.dp),
     ) {
-        if (before.isNotEmpty()) Text(text = before, style = MaterialTheme.typography.labelSmall, color = color)
+        if (before.isNotEmpty()) Text(text = before, style = MaterialTheme.typography.labelSmall, color = grey)
         NodeChip(node = relayNode, compact = true)
-        if (after.isNotEmpty()) Text(text = after, style = MaterialTheme.typography.labelSmall, color = color)
+        if (after.isNotEmpty()) Text(text = after, style = MaterialTheme.typography.labelSmall, color = grey)
     }
 }
 

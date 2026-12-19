@@ -4917,4 +4917,7 @@
     <string name="list_reorder_delay_summary">À quelle fréquence la liste des nœuds peut changer d’ordre pendant l’arrivée des paquets. Un délai plus long calme la liste : un nœud se déplace en un seul mouvement fluide plutôt qu’en plusieurs saccades.</string>
     <string name="list_reorder_delay_off">Immédiatement</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="node_relay_via">via %1$s</string>
+    <string name="node_list_help_hops_title">Sauts et « via »</string>
+    <string name="node_list_help_hops_body">Les sauts correspondent au nombre d\'appareils par lesquels un paquet est passé avant d\'atteindre votre radio. La rangée de sept barres indique la même chose : autant de barres sont remplies qu\'il y a de sauts (7 au maximum). « Via » est l\'appareil par lequel le dernier paquet de ce nœud vous est parvenu, c\'est-à-dire le dernier relais sur le trajet.</string>
 </resources>

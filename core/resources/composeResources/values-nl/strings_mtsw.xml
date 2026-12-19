@@ -6005,4 +6005,7 @@
     <string name="list_reorder_delay_summary">Hoe vaak de knooppuntenlijst van volgorde mag veranderen terwijl er pakketten binnenkomen. Een langere tijd maakt de lijst rustiger: een knooppunt verplaatst zich in één vloeiende stap in plaats van in veel schokken.</string>
     <string name="list_reorder_delay_off">Direct</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="node_relay_via">via %1$s</string>
+    <string name="node_list_help_hops_title">Hops en „via”</string>
+    <string name="node_list_help_hops_body">Hops is het aantal apparaten dat een pakket heeft doorlopen voordat het uw radio bereikte. De rij van zeven balken toont hetzelfde: zoveel zijn er gevuld als er hops zijn (maximaal 7). „Via” is het apparaat waarlangs het laatste pakket van dit knooppunt bij u is aangekomen, dat wil zeggen de laatste relais onderweg.</string>
 </resources>

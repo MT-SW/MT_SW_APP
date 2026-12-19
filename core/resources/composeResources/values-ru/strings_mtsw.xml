@@ -3692,4 +3692,7 @@
     <string name="list_reorder_delay_summary">Как часто список узлов может менять порядок, пока приходят пакеты. Чем больше время, тем спокойнее список: узел перемещается одним плавным движением, а не рывками.</string>
     <string name="list_reorder_delay_off">Сразу</string>
     <string name="list_reorder_delay_seconds">%1$s с</string>
+    <string name="node_relay_via">через %1$s</string>
+    <string name="node_list_help_hops_title">Хопы и «через»</string>
+    <string name="node_list_help_hops_body">Хопы — это количество устройств, через которые пакет прошёл, прежде чем достиг вашего радио. Ряд из семи полосок показывает то же самое: заполнено столько, сколько было хопов (не более 7). «Через» — это устройство, через которое последний пакет от этого узла дошёл до вас, то есть последний ретранслятор на пути.</string>
 </resources>

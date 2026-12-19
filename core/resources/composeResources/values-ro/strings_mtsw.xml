@@ -5332,4 +5332,7 @@
     <string name="list_reorder_delay_summary">Cât de des poate lista de noduri să-și schimbe ordinea cât timp sosesc pachete. Un timp mai lung liniștește lista: un nod se mută într-un singur pas fluid, nu în multe smucituri.</string>
     <string name="list_reorder_delay_off">Imediat</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="node_relay_via">prin %1$s</string>
+    <string name="node_list_help_hops_title">Hop-uri și „prin”</string>
+    <string name="node_list_help_hops_body">Hop-urile reprezintă numărul de dispozitive prin care a trecut un pachet până a ajuns la radioul dumneavoastră. Rândul de șapte bare arată același lucru: sunt completate atâtea bare câte hop-uri există (maximum 7). „Prin” este dispozitivul prin care a ajuns la dumneavoastră ultimul pachet de la acest nod, adică ultimul releu de pe drum.</string>
 </resources>

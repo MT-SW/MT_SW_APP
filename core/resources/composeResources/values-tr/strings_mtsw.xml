@@ -5864,4 +5864,7 @@
     <string name="list_reorder_delay_summary">Paketler gelmeye devam ederken düğüm listesinin ne sıklıkla sıra değiştirebileceği. Daha uzun süre listeyi sakinleştirir: düğüm birçok sarsıntı yerine tek bir akıcı adımla hareket eder.</string>
     <string name="list_reorder_delay_off">Hemen</string>
     <string name="list_reorder_delay_seconds">%1$s sn</string>
+    <string name="node_relay_via">%1$s üzerinden</string>
+    <string name="node_list_help_hops_title">Atlama sayısı ve „üzerinden”</string>
+    <string name="node_list_help_hops_body">Atlama sayısı, bir paketin radyonuza ulaşmadan önce geçtiği cihaz sayısıdır. Yedi çubuklu sıra da aynı bilgiyi gösterir: atlama sayısı kadar çubuk dolar (en fazla 7). „Üzerinden”, bu düğümden gelen son paketin size ulaşırken geçtiği cihazdır; yani yoldaki son röledir.</string>
 </resources>

@@ -5732,4 +5732,7 @@
     <string name="list_reorder_delay_summary">Com que frequência a lista de nós pode mudar de ordem enquanto chegam pacotes. Um tempo maior deixa a lista mais calma: o nó se move em um único passo suave, em vez de vários solavancos.</string>
     <string name="list_reorder_delay_off">Imediatamente</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="node_relay_via">via %1$s</string>
+    <string name="node_list_help_hops_title">Saltos e «via»</string>
+    <string name="node_list_help_hops_body">Saltos é o número de dispositivos por onde um pacote passou antes de chegar ao seu rádio. A fileira de sete barras mostra o mesmo: são preenchidas tantas quantos forem os saltos (no máximo 7). “Via” é o dispositivo pelo qual o último pacote deste nó chegou até você, ou seja, o último repetidor no caminho.</string>
 </resources>

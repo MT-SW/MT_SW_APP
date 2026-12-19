@@ -5543,4 +5543,7 @@
     <string name="list_reorder_delay_summary">Con qué frecuencia puede cambiar de orden la lista de nodos mientras llegan paquetes. Un tiempo mayor la calma: el nodo se mueve en un solo paso suave en lugar de varios tirones.</string>
     <string name="list_reorder_delay_off">Al instante</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="node_relay_via">vía %1$s</string>
+    <string name="node_list_help_hops_title">Saltos y «vía»</string>
+    <string name="node_list_help_hops_body">Los saltos son el número de dispositivos por los que pasó un paquete antes de llegar a su radio. La fila de siete barras muestra lo mismo: se rellenan tantas como saltos haya (7 como máximo). «Vía» es el dispositivo por el que llegó hasta usted el último paquete de este nodo, es decir, el último repetidor del camino.</string>
 </resources>

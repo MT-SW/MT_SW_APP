@@ -3495,12 +3495,15 @@
     <string name="node_list_help_battery_medium">20% to 49%: getting lower, time to think about charging. Shown in red.</string>
     <string name="node_list_help_battery_title">Battery level</string>
     <string name="node_list_help_battery_unknown">No battery information from this node.</string>
+    <string name="node_list_help_hops_body">Hops is the number of devices a packet passed through before it reached your radio. The row of seven bars shows the same: as many are filled as there are hops (7 at most). “Via” is the device the last packet from this node came to you through, that is, the last relay on the way.</string>
+    <string name="node_list_help_hops_title">Hops and “via”</string>
     <string name="node_list_help_node_details">Node Details</string>
     <string name="node_list_help_roles_title">Node Roles</string>
     <string name="node_list_help_title">Node List Help</string>
     <string name="node_list_long_click_label">Node options</string>
     <string name="node_not_heard_on_current_lora">Not heard on your current LoRa settings</string>
     <string name="node_number">Node Number</string>
+    <string name="node_relay_via">Via %1$s</string>
     <string name="node_request_send_failed">Couldn't send request. Try again.</string>
     <string name="node_restarting">Restarting…</string>
     <string name="node_show_on_map">Show on map</string>

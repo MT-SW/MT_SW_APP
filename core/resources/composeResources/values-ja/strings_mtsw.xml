@@ -4765,4 +4765,7 @@
     <string name="list_reorder_delay_summary">パケットが届き続けている間、ノード一覧が順番を変えてよい頻度です。時間を長くすると一覧が落ち着き、ノードは何度もガタつかず、なめらかな一回の動きで移動します。</string>
     <string name="list_reorder_delay_off">すぐに</string>
     <string name="list_reorder_delay_seconds">%1$s 秒</string>
+    <string name="node_relay_via">%1$s 経由</string>
+    <string name="node_list_help_hops_title">ホップ数と「経由」</string>
+    <string name="node_list_help_hops_body">ホップ数は、パケットが自分の無線機に届くまでに経由した機器の数です。7本のバーの列も同じことを示しており、ホップ数の分だけバーが埋まります（最大7）。「経由」は、そのノードからの最後のパケットがあなたに届くまでに通った機器、つまり途中の最後の中継機器です。</string>
 </resources>

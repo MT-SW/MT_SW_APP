@@ -55,6 +55,8 @@ import org.meshtastic.core.resources.node_list_help_battery_low
 import org.meshtastic.core.resources.node_list_help_battery_medium
 import org.meshtastic.core.resources.node_list_help_battery_title
 import org.meshtastic.core.resources.node_list_help_battery_unknown
+import org.meshtastic.core.resources.node_list_help_hops_body
+import org.meshtastic.core.resources.node_list_help_hops_title
 import org.meshtastic.core.resources.node_list_help_node_details
 import org.meshtastic.core.resources.node_list_help_roles_title
 import org.meshtastic.core.resources.node_list_help_title
@@ -187,6 +189,19 @@ fun NodeListHelp(onDismiss: () -> Unit) {
                 )
                 Text(
                     text = stringResource(Res.string.node_layout_help_signal_indicator),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                HorizontalDivider()
+
+                Text(
+                    text = stringResource(Res.string.node_list_help_hops_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(
+                    text = stringResource(Res.string.node_list_help_hops_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
