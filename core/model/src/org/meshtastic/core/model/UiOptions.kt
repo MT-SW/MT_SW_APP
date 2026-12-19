@@ -153,6 +153,41 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
 
         private const val MOTION_SHOWN_BASE = 2f
 
+        /**
+         * Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES].
+         */
+        const val POP_MOTION_SCALE = "motion.popScale"
+
+        /**
+         * How they appear: [POP_MOTION_GROW] (grows and rises while fading in), [POP_MOTION_RISE] or [POP_MOTION_FADE].
+         */
+        const val POP_MOTION_STYLE = "motion.popStyle"
+        const val POP_MOTION_GROW = 0
+        const val POP_MOTION_RISE = 1
+        const val POP_MOTION_FADE = 2
+
+        /**
+         * Rows of the lists (conversations, nodes, devices) sliding to their new place: an index into
+         * [PAGE_MOTION_SCALES].
+         */
+        const val LIST_MOTION_SCALE = "motion.listScale"
+
+        /**
+         * How the list rows move: [LIST_MOTION_SLIDE_FADE] (slide to the new place and fade), [LIST_MOTION_SLIDE] or
+         * [LIST_MOTION_FADE].
+         */
+        const val LIST_MOTION_STYLE = "motion.listStyle"
+        const val LIST_MOTION_SLIDE_FADE = 0
+        const val LIST_MOTION_SLIDE = 1
+        const val LIST_MOTION_FADE = 2
+
+        /** Chat messages that arrive while the conversation is open: the scale, an index into [PAGE_MOTION_SCALES]. */
+        const val MESSAGE_MOTION_SCALE = "motion.messageScale"
+
+        /**
+         * How a new message appears: [MESSAGE_MOTION_RISE] (from below), [MESSAGE_MOTION_SIDE] (from the sender's
+         * side), [MESSAGE_MOTION_GROW] or [MESSAGE_MOTION_FADE].
+         */
         const val MESSAGE_MOTION_STYLE = "motion.messageStyle"
         const val MESSAGE_MOTION_RISE = 0
         const val MESSAGE_MOTION_SIDE = 1
