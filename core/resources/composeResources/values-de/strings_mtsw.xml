@@ -4768,4 +4768,21 @@
     <string name="node_relay_via">Über %1$s</string>
     <string name="node_list_help_hops_title">Hops und „über“</string>
     <string name="node_list_help_hops_body">Hops ist die Anzahl der Geräte, die ein Paket durchlaufen hat, bevor es Ihr Funkgerät erreicht hat. Nur der Balken mit der Hop-Nummer leuchtet. Seine Farbe zeigt, wie weit der Knoten entfernt ist: Gelb für 1 Hop, Orange für 3, Rot für 5 und Violett für 7, die Hops dazwischen in Mischtönen. Je weiter weg, desto wärmer und violetter ist die Farbe, und desto schwächer ist die Verbindung meist. „Über“ ist das Gerät, über das das letzte Paket von diesem Knoten zu Ihnen gelangt ist, also das letzte Relais auf dem Weg.</string>
+    <string name="chirpy_hop_controls_any_input">Zum Springen tippen oder klicken, zum Ducken nach unten wischen</string>
+    <string name="config_device_use_device_tz">Die Zeitzone dieses Geräts verwenden</string>
+    <string name="connection_stopped_retrying_select">Wiederholungsversuche beendet. Wählen Sie Verbinden, um es erneut zu versuchen.</string>
+    <string name="discovery_keep_awake_description">Hält dieses Gerät wach, damit ein langer Scan keine Funkpakete verpasst. Empfohlen.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Erst wenn Sie Bootloader installieren auswählen, wird etwas geschrieben. Überspringen installiert die Firmware ohne ihn neu.</string>
+    <string name="geofence_box_corners_hint">Wählen Sie zwei Ecken, um den Bereich festzulegen</string>
+    <string name="mirror_hint_select_touch">Tippen oder klicken Sie auf den Bildschirm, um das Gerät zu berühren, oder wischen Sie zum Navigieren</string>
+    <string name="mirror_no_frame_yet">Noch kein Bild empfangen. Aktivieren Sie die Spiegelung oder wählen Sie Aktualisieren.</string>
+    <string name="mqtt_topic_finder_footer_local">Hört %1$s eine Minute lang ab und veröffentlicht nichts. Der Broker sieht Ihre IP-Adresse und eine zufällige Client-ID, nicht Ihren Knoten. Ihr Standort erreicht den Broker nie; Ortsnamen in den Zeilen stammen vom Geocoder dieses Geräts, der sie online nachschlagen kann. Wenn Sie ein Thema auswählen, wird das Feld Basis-Topic ausgefüllt, und erst beim Speichern gelangt etwas zum Funkgerät.</string>
+    <string name="mute_on_radio_description">Schaltet den Summer, die LED und die Bildschirmwarnungen dieses Kanals am Funkgerät stumm sowie seine Benachrichtigungen in allen damit verbundenen Apps</string>
+    <string name="open_source_libraries_intro">MT_SW wurde mit den folgenden Open-Source-Bibliotheken erstellt. Wählen Sie eine Bibliothek aus, um ihre Lizenz anzuzeigen.</string>
+    <string name="permission_state_blocked_settings">Gesperrt — auswählen, um die Systemeinstellungen zu öffnen</string>
+    <string name="permission_state_denied_allow">Verweigert — auswählen, um zu erlauben</string>
+    <string name="position_config_set_fixed_from_device">Vom Standort dieses Geräts übernehmen</string>
+    <string name="radio_setup_region_suggested_locale">Aus Ihren Sprach- und Regionseinstellungen vorgeschlagen. Bestätigen Sie es oder wählen Sie eine andere Option.</string>
+    <string name="signal_survey_summary">Nur Empfang: protokolliert das Signal jedes Pakets, das Ihr Funkgerät empfängt, mit dem Standort dieses Geräts, und zeichnet es auf der Karte ein. Es wird nichts gesendet, und das Protokoll bleibt auf diesem Gerät.</string>
+    <string name="transparent_mode_banner_details">Nachrichten und Knotenupdates funktionieren nicht. Auswählen für Details.</string>
 </resources>

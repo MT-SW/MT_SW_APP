@@ -5735,4 +5735,21 @@
     <string name="node_relay_via">via %1$s</string>
     <string name="node_list_help_hops_title">Saltos e «via»</string>
     <string name="node_list_help_hops_body">Saltos é o número de dispositivos por onde um pacote passou antes de chegar ao seu rádio. Só acende a barra com o número do salto. Sua cor indica a que distância está o nó: amarelo para 1 salto, laranja para 3, vermelho para 5 e roxo para 7, e os saltos intermediários têm tons misturados. Quanto mais distante, mais quente e mais roxa é a cor, e normalmente mais fraca é a conexão. “Via” é o dispositivo pelo qual o último pacote deste nó chegou até você, ou seja, o último repetidor no caminho.</string>
+    <string name="chirpy_hop_controls_any_input">Toque ou clique para pular, deslize para baixo para agachar</string>
+    <string name="config_device_use_device_tz">Usar o fuso horário deste dispositivo</string>
+    <string name="connection_stopped_retrying_select">Novas tentativas interrompidas. Selecione Conectar para tentar novamente.</string>
+    <string name="discovery_keep_awake_description">Mantém este dispositivo acordado para que uma varredura longa não perca pacotes de rádio. Recomendado.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Nada é gravado até que você selecione Instalar bootloader. Pular reinstala o firmware sem ele.</string>
+    <string name="geofence_box_corners_hint">Escolha dois cantos para definir a área</string>
+    <string name="mirror_hint_select_touch">Toque ou clique na tela para tocar no dispositivo, ou deslize para navegar</string>
+    <string name="mirror_no_frame_yet">Nenhum quadro recebido ainda. Ative o espelhamento ou selecione Atualizar.</string>
+    <string name="mqtt_topic_finder_footer_local">Escuta %1$s por um minuto e não publica nada. O broker vê seu endereço IP e um ID de cliente aleatório, não seu nó. Sua localização nunca chega ao broker; os nomes de lugares nas linhas vêm do geocodificador deste dispositivo, que pode consultá-los online. Escolher um tópico preenche o campo Tópico raiz, e nada chega ao rádio até que você salve.</string>
+    <string name="mute_on_radio_description">Silencia o alarme, o LED e os alertas de tela deste canal no rádio, e as notificações dele em todos os apps conectados a ele</string>
+    <string name="open_source_libraries_intro">MT_SW é desenvolvido com as seguintes bibliotecas de código aberto. Selecione uma biblioteca para ver a licença.</string>
+    <string name="permission_state_blocked_settings">Bloqueado — selecione para abrir as configurações do sistema</string>
+    <string name="permission_state_denied_allow">Negado — selecione para permitir</string>
+    <string name="position_config_set_fixed_from_device">Definir pela localização deste dispositivo</string>
+    <string name="radio_setup_region_suggested_locale">Sugerido com base nas configurações de idioma e região. Confirme ou escolha outro.</string>
+    <string name="signal_survey_summary">Somente escuta: registra o sinal de cada pacote que o rádio recebe, com a localização deste dispositivo, e o desenha no mapa. Nada é enviado, e o registro fica neste dispositivo.</string>
+    <string name="transparent_mode_banner_details">Mensagens e atualizações de nós não vão funcionar. Selecione para ver detalhes.</string>
 </resources>

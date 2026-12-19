@@ -6015,4 +6015,21 @@
     <string name="node_relay_via">cez %1$s</string>
     <string name="node_list_help_hops_title">Skoky a „cez“</string>
     <string name="node_list_help_hops_body">Skoky je počet zariadení, ktorými paket prešiel, kým dorazil k vášmu rádiu. Svieti len pruh s číslom skoku. Jeho farba ukazuje, ako ďaleko uzol je: žltá pre 1 skok, oranžová pre 3, červená pre 5 a fialová pre 7, skoky medzi nimi majú zmiešané odtiene. Čím ďalej, tým teplejšia a fialovejšia je farba a tým je spojenie zvyčajne slabšie. „Cez“ je zariadenie, ktorým sa posledný paket od tohto uzla dostal až k vám, teda posledné preposielajúce zariadenie na ceste.</string>
+    <string name="chirpy_hop_controls_any_input">Klepnutím alebo kliknutím skočte, potiahnutím nadol sa skrčte</string>
+    <string name="config_device_use_device_tz">Použiť časové pásmo tohto zariadenia</string>
+    <string name="connection_stopped_retrying_select">Opakovanie zastavené. Vyberte Pripojiť a skúste to znova.</string>
+    <string name="discovery_keep_awake_description">Udrží toto zariadenie v bdelom stave, aby dlhé skenovanie nezmeškalo rádiové pakety. Odporúča sa.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Kým nevyberiete Nainštalovať bootloader, nič sa nezapíše. Preskočiť preinštaluje firmvér bez neho.</string>
+    <string name="geofence_box_corners_hint">Vyberte dva rohy na vymedzenie oblasti</string>
+    <string name="mirror_hint_select_touch">Klepnutím alebo kliknutím na obrazovku sa dotknite zariadenia, alebo potiahnutím prechádzajte</string>
+    <string name="mirror_no_frame_yet">Zatiaľ nebol prijatý žiadny snímok. Zapnite zrkadlenie alebo vyberte Obnoviť.</string>
+    <string name="mqtt_topic_finder_footer_local">Počúva %1$s jednu minútu a nič nezverejňuje. Broker vidí vašu IP adresu a náhodný ID klienta, nie váš uzol. Vaša poloha sa k brokerovi nedostane; názvy miest v riadkoch pochádzajú z geokodéra tohto zariadenia, ktorý ich môže vyhľadať online. Výber témy vyplní pole Koreňová téma a nič sa nedostane k rádiu, kým neuložíte.</string>
+    <string name="mute_on_radio_description">Stlmí bzučiak, LED a upozornenia na obrazovke tohto kanála na rádiu a jeho oznámenia vo všetkých aplikáciách pripojených k nemu</string>
+    <string name="open_source_libraries_intro">MT_SW je vytvorený s týmito knižnicami s otvoreným zdrojovým kódom. Vyberte ľubovoľnú knižnicu a zobrazte si jej licenciu.</string>
+    <string name="permission_state_blocked_settings">Blokované — vyberte na otvorenie systémových nastavení</string>
+    <string name="permission_state_denied_allow">Zamietnuté — vyberte na povolenie</string>
+    <string name="position_config_set_fixed_from_device">Nastaviť podľa polohy tohto zariadenia</string>
+    <string name="radio_setup_region_suggested_locale">Navrhnuté podľa nastavení jazyka a regiónu. Potvrďte ho alebo vyberte iné.</string>
+    <string name="signal_survey_summary">Iba počúva: zaznamenáva signál každého paketu, ktorý rádio zachytí, s polohou tohto zariadenia, a zobrazuje ho na mape. Nič sa neodosiela a záznam zostáva v tomto zariadení.</string>
+    <string name="transparent_mode_banner_details">Správy a aktualizácie uzlov nebudú fungovať. Vyberte pre podrobnosti.</string>
 </resources>

@@ -6288,4 +6288,21 @@
     <string name="node_relay_via">preko %1$s</string>
     <string name="node_list_help_hops_title">Skokovi i „preko”</string>
     <string name="node_list_help_hops_body">Skokovi su broj uređaja kroz koje je paket prošao prije nego što je stigao do vašeg radija. Svijetli samo traka s brojem skoka. Njezina boja pokazuje koliko je čvor udaljen: žuta za 1 skok, narančasta za 3, crvena za 5 i ljubičasta za 7, a skokovi između njih imaju miješane nijanse. Što je čvor udaljeniji, to je boja toplija i ljubičastija, a veza je obično slabija. „Preko” je uređaj kojim je zadnji paket s ovog čvora stigao do vas, odnosno zadnji relej na putu.</string>
+    <string name="chirpy_hop_controls_any_input">Dodirnite ili kliknite za skok, prijeđite prstom prema dolje za čučanj</string>
+    <string name="config_device_use_device_tz">Koristi vremensku zonu ovog uređaja</string>
+    <string name="connection_stopped_retrying_select">Ponovni pokušaji zaustavljeni. Odaberite Poveži da biste pokušali ponovno.</string>
+    <string name="discovery_keep_awake_description">Drži ovaj uređaj budnim kako dugo skeniranje ne bi propustilo radijske pakete. Preporučeno.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Ništa se ne zapisuje dok ne odaberete Instaliraj bootloader. Preskoči ponovno instalira firmver bez njega.</string>
+    <string name="geofence_box_corners_hint">Odaberite dva kuta za definiranje područja</string>
+    <string name="mirror_hint_select_touch">Dodirnite ili kliknite zaslon za dodir s uređajem ili prijeđite prstom za navigaciju</string>
+    <string name="mirror_no_frame_yet">Još nije primljen okvir. Omogućite zrcaljenje ili odaberite Osvježi.</string>
+    <string name="mqtt_topic_finder_footer_local">Sluša %1$s jednu minutu i ništa ne objavljuje. Posrednik vidi vašu IP adresu i nasumični ID klijenta, a ne vaš čvor. Vaša lokacija nikad ne dospijeva do posrednika; nazivi mjesta u retcima dolaze iz geokodera ovog uređaja, koji ih može pretraživati na internetu. Odabir teme popunjava polje Korijenska tema, a ništa ne stiže do radija dok ne spremite.</string>
+    <string name="mute_on_radio_description">Utišava zujalicu, LED i zaslonska upozorenja ovog kanala na radiju te njegove obavijesti u svim aplikacijama povezanima s njim</string>
+    <string name="open_source_libraries_intro">MT_SW je izgrađen pomoću sljedećih biblioteka otvorenog koda. Odaberite biblioteku za prikaz njezine licence.</string>
+    <string name="permission_state_blocked_settings">Blokirano — odaberite za otvaranje postavki sustava</string>
+    <string name="permission_state_denied_allow">Odbijeno — odaberite za dopuštenje</string>
+    <string name="position_config_set_fixed_from_device">Postavi prema lokaciji ovog uređaja</string>
+    <string name="radio_setup_region_suggested_locale">Predloženo prema postavkama jezika i regije. Potvrdite ili odaberite drugu.</string>
+    <string name="signal_survey_summary">Samo slušanje: bilježi signal svakog paketa koji radio čuje, s lokacijom ovog uređaja, i crta ga na karti. Ništa se ne šalje, a zapisnik ostaje na ovom uređaju.</string>
+    <string name="transparent_mode_banner_details">Poruke i ažuriranja čvorova neće raditi. Odaberite za pojedinosti.</string>
 </resources>

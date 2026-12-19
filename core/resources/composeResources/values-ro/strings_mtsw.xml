@@ -5335,4 +5335,21 @@
     <string name="node_relay_via">prin %1$s</string>
     <string name="node_list_help_hops_title">Hop-uri și „prin”</string>
     <string name="node_list_help_hops_body">Hop-urile reprezintă numărul de dispozitive prin care a trecut un pachet până a ajuns la radioul dumneavoastră. Se aprinde doar bara cu numărul hop-ului. Culoarea ei arată cât de departe se află nodul: galben pentru 1 hop, portocaliu pentru 3, roșu pentru 5 și violet pentru 7, iar hop-urile intermediare au nuanțe amestecate. Cu cât e mai departe, cu atât culoarea e mai caldă și mai violetă, iar conexiunea e de obicei mai slabă. „Prin” este dispozitivul prin care a ajuns la dumneavoastră ultimul pachet de la acest nod, adică ultimul releu de pe drum.</string>
+    <string name="chirpy_hop_controls_any_input">Atingeți sau faceți clic pentru a sări, glisați în jos pentru a vă ghemui</string>
+    <string name="config_device_use_device_tz">Folosiți fusul orar al acestui dispozitiv</string>
+    <string name="connection_stopped_retrying_select">Reîncercările au fost oprite. Selectați Conectare pentru a încerca din nou.</string>
+    <string name="discovery_keep_awake_description">Menține acest dispozitiv treaz, ca o scanare lungă să nu rateze pachetele radio. Recomandat.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Nimic nu este scris până nu selectați Instalare bootloader. Omiteți reinstalează firmware-ul fără el.</string>
+    <string name="geofence_box_corners_hint">Alegeți două colțuri pentru a defini zona</string>
+    <string name="mirror_hint_select_touch">Atingeți sau faceți clic pe ecran pentru a atinge dispozitivul sau glisați pentru a naviga</string>
+    <string name="mirror_no_frame_yet">Nu s-a primit încă niciun cadru. Activați oglindirea sau selectați Reîmprospătare.</string>
+    <string name="mqtt_topic_finder_footer_local">Ascultă %1$s timp de un minut și nu publică nimic. Brokerul vede adresa dvs. IP și un ID de client aleatoriu, nu nodul dvs. Locația dvs. nu ajunge niciodată la broker; numele locurilor de pe rânduri provin de la geocodorul acestui dispozitiv, care le poate căuta online. Alegerea unui subiect completează câmpul Subiect rădăcină, iar nimic nu ajunge la radio până nu salvați.</string>
+    <string name="mute_on_radio_description">Dezactivează buzzerul, LED-ul și alertele de ecran ale acestui canal de pe radio, precum și notificările sale din fiecare aplicație conectată la el</string>
+    <string name="open_source_libraries_intro">MT_SW este construit cu următoarele biblioteci open source. Selectați orice bibliotecă pentru a vedea licența acesteia.</string>
+    <string name="permission_state_blocked_settings">Blocat — selectați pentru a deschide setările sistemului</string>
+    <string name="permission_state_denied_allow">Refuzat — selectați pentru a permite</string>
+    <string name="position_config_set_fixed_from_device">Setați din locația acestui dispozitiv</string>
+    <string name="radio_setup_region_suggested_locale">Sugerat din setările de limbă și regiune. Confirmați-l sau alegeți altul.</string>
+    <string name="signal_survey_summary">Doar ascultare: înregistrează semnalul fiecărui pachet pe care îl aude radioul, împreună cu locația acestui dispozitiv, și îl trasează pe hartă. Nimic nu este trimis, iar jurnalul rămâne pe acest dispozitiv.</string>
+    <string name="transparent_mode_banner_details">Mesajele și actualizările nodurilor nu vor funcționa. Selectați pentru detalii.</string>
 </resources>

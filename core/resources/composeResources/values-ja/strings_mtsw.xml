@@ -4768,4 +4768,21 @@
     <string name="node_relay_via">%1$s 経由</string>
     <string name="node_list_help_hops_title">ホップ数と「経由」</string>
     <string name="node_list_help_hops_body">ホップ数は、パケットが自分の無線機に届くまでに経由した機器の数です。点灯するのはホップ数に対応する1本だけです。その色で、ノードがどれだけ離れているかが分かります。1ホップは黄色、3ホップはオレンジ、5ホップは赤、7ホップは紫で、その間のホップは混ざった色になります。遠いほど色は暖色寄りで紫味が強くなり、通常は接続が弱くなります。「経由」は、そのノードからの最後のパケットがあなたに届くまでに通った機器、つまり途中の最後の中継機器です。</string>
+    <string name="chirpy_hop_controls_any_input">タップまたはクリックでジャンプ、下にスワイプでしゃがむ</string>
+    <string name="config_device_use_device_tz">このデバイスのタイムゾーンを使用</string>
+    <string name="connection_stopped_retrying_select">再試行を停止しました。もう一度試すには「接続」を選択してください。</string>
+    <string name="discovery_keep_awake_description">長時間のスキャンで無線パケットを取りこぼさないよう、このデバイスをスリープさせません。推奨。</string>
+    <string name="firmware_usb_step_install_bootloader_body">「ブートローダーをインストール」を選択するまで何も書き込まれません。「スキップ」を選ぶと、ブートローダーなしでファームウェアを再インストールします。</string>
+    <string name="geofence_box_corners_hint">2つの角を選択して範囲を指定してください</string>
+    <string name="mirror_hint_select_touch">画面をタップまたはクリックしてデバイスに触れるか、スワイプして移動してください</string>
+    <string name="mirror_no_frame_yet">まだフレームを受信していません。ミラーリングを有効にするか「更新」を選択してください。</string>
+    <string name="mqtt_topic_finder_footer_local">%1$s を1分間監視しますが、何も公開しません。ブローカーに見えるのはIPアドレスとランダムなクライアントIDで、ノードは見えません。位置情報がブローカーに送られることはありません。行の地名はこのデバイスのジオコーダーから取得され、オンラインで検索される場合があります。トピックを選ぶと「ルートトピック」欄に入力されますが、保存するまで無線機には何も送信されません。</string>
+    <string name="mute_on_radio_description">このチャンネルの無線機側のブザー、LED、画面アラートと、接続されたすべてのアプリでの通知をミュートします</string>
+    <string name="open_source_libraries_intro">MT_SW は以下のオープンソースライブラリを使用して構築されています。ライブラリを選択するとライセンスを表示できます。</string>
+    <string name="permission_state_blocked_settings">ブロック中 — 選択するとシステム設定を開きます</string>
+    <string name="permission_state_denied_allow">拒否 — 選択すると許可します</string>
+    <string name="position_config_set_fixed_from_device">このデバイスの位置情報から設定</string>
+    <string name="radio_setup_region_suggested_locale">言語と地域の設定から提案されています。確認するか、別の設定を選択してください。</string>
+    <string name="signal_survey_summary">受信専用：無線機が受信するすべてのパケットの信号を、このデバイスの位置情報とともに記録し、地図に描画します。何も送信されず、ログはこのデバイスに残ります。</string>
+    <string name="transparent_mode_banner_details">メッセージとノードの更新は動作しません。詳細は選択してご確認ください。</string>
 </resources>

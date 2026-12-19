@@ -4455,4 +4455,21 @@
     <string name="node_relay_via">%1$s kautta</string>
     <string name="node_list_help_hops_title">Hypyt ja ”kautta”</string>
     <string name="node_list_help_hops_body">Hypyt ovat laitteiden määrä, joiden kautta paketti kulki ennen kuin se saapui radioon. Syttyy vain hyppyn numeroa vastaava palkki. Sen väri kertoo, kuinka kaukana solmu on: keltainen 1 hypylle, oranssi 3:lle, punainen 5:lle ja violetti 7:lle, ja niiden väliin jäävät hypyt ovat sekoitusvärejä. Mitä kauempana solmu on, sitä lämpimämpi ja violetimpi väri on, ja yhteys on yleensä heikompi. ”Kautta” on laite, jonka kautta tämän solmun viimeisin paketti saapui perille, eli matkan viimeinen välittäjä.</string>
+    <string name="chirpy_hop_controls_any_input">Napauta tai klikkaa hypätäksesi, pyyhkäise alas kyykistyäksesi</string>
+    <string name="config_device_use_device_tz">Käytä tämän laitteen aikavyöhykettä</string>
+    <string name="connection_stopped_retrying_select">Uudelleenyritykset pysäytetty. Valitse Yhdistä yrittääksesi uudelleen.</string>
+    <string name="discovery_keep_awake_description">Pitää tämän laitteen hereillä, ettei pitkä skannaus jää paitsi radiopaketeista. Suositeltu.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Mitään ei kirjoiteta, ennen kuin valitset Asenna bootloader. Ohita asentaa laiteohjelmiston uudelleen ilman sitä.</string>
+    <string name="geofence_box_corners_hint">Valitse kaksi kulmaa alueen määrittämiseksi</string>
+    <string name="mirror_hint_select_touch">Napauta tai klikkaa näyttöä koskettaaksesi laitetta tai pyyhkäise navigoidaksesi</string>
+    <string name="mirror_no_frame_yet">Kehystä ei ole vielä vastaanotettu. Ota peilaus käyttöön tai valitse Päivitä.</string>
+    <string name="mqtt_topic_finder_footer_local">Kuuntelee %1$s yhden minuutin eikä julkaise mitään. Välittäjä näkee IP-osoitteesi ja satunnaisen asiakastunnuksen, ei solmuasi. Sijaintisi ei koskaan saavu välittäjälle; rivien paikannimet tulevat tämän laitteen geokoodaajalta, joka voi etsiä ne verkosta. Aiheen valinta täyttää Juuriaihe-kentän, eikä mitään lähetetä radiolle ennen tallentamista.</string>
+    <string name="mute_on_radio_description">Mykistää tämän kanavan summerin, LED-valon ja näytön hälytykset radiolla sekä sen ilmoitukset kaikissa siihen yhdistetyissä sovelluksissa</string>
+    <string name="open_source_libraries_intro">MT_SW on rakennettu seuraavilla avoimen lähdekoodin kirjastoilla. Valitse kirjasto nähdäksesi sen lisenssin.</string>
+    <string name="permission_state_blocked_settings">Estetty — valitse avataksesi järjestelmäasetukset</string>
+    <string name="permission_state_denied_allow">Evätty — valitse sallitaksesi</string>
+    <string name="position_config_set_fixed_from_device">Aseta tämän laitteen sijainnista</string>
+    <string name="radio_setup_region_suggested_locale">Ehdotetaan kieli- ja aluenastasi. Vahvista tai valitse toinen.</string>
+    <string name="signal_survey_summary">Vain kuuntelu: kirjaa jokaisen radiolla kuullun paketin signaalin tämän laitteen sijainnin kanssa ja piirtää sen kartalle. Mitään ei lähetetä, ja loki pysyy tällä laitteella.</string>
+    <string name="transparent_mode_banner_details">Viestit ja solmujen päivitykset eivät toimi. Valitse nähdäksesi lisätiedot.</string>
 </resources>

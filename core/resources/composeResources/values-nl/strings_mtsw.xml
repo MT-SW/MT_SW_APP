@@ -6008,4 +6008,21 @@
     <string name="node_relay_via">via %1$s</string>
     <string name="node_list_help_hops_title">Hops en „via”</string>
     <string name="node_list_help_hops_body">Hops is het aantal apparaten dat een pakket heeft doorlopen voordat het uw radio bereikte. Alleen de balk met het hopnummer licht op. De kleur geeft aan hoe ver het knooppunt weg is: geel voor 1 hop, oranje voor 3, rood voor 5 en paars voor 7, de hops daartussen in gemengde tinten. Hoe verder weg, hoe warmer en paarser de kleur, en hoe zwakker de verbinding meestal is. „Via” is het apparaat waarlangs het laatste pakket van dit knooppunt bij u is aangekomen, dat wil zeggen de laatste relais onderweg.</string>
+    <string name="chirpy_hop_controls_any_input">Tik of klik om te springen, veeg omlaag om te hurken</string>
+    <string name="config_device_use_device_tz">Tijdzone van dit apparaat gebruiken</string>
+    <string name="connection_stopped_retrying_select">Opnieuw proberen gestopt. Selecteer Verbinden om het opnieuw te proberen.</string>
+    <string name="discovery_keep_awake_description">Houdt dit apparaat wakker zodat een lange scan geen radiopakketten mist. Aanbevolen.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Er wordt niets geschreven totdat u Bootloader installeren selecteert. Overslaan herinstalleert de firmware zonder deze.</string>
+    <string name="geofence_box_corners_hint">Selecteer twee hoeken om het gebied te bepalen</string>
+    <string name="mirror_hint_select_touch">Tik of klik op het scherm om het apparaat aan te raken, of veeg om te navigeren</string>
+    <string name="mirror_no_frame_yet">Nog geen frame ontvangen. Schakel spiegelen in of selecteer Vernieuwen.</string>
+    <string name="mqtt_topic_finder_footer_local">Luistert %1$s gedurende één minuut en publiceert niets. De broker ziet uw IP-adres en een willekeurige client-ID, niet uw node. Uw locatie bereikt de broker nooit; plaatsnamen in de rijen komen van de geocoder van dit apparaat, die ze online kan opzoeken. Een onderwerp kiezen vult het veld Roottopic in, en niets bereikt de radio totdat u opslaat.</string>
+    <string name="mute_on_radio_description">Dempt de zoemer, LED en schermmeldingen van dit kanaal op de radio, en de meldingen ervan in elke app die ermee verbonden is</string>
+    <string name="open_source_libraries_intro">MT_SW is gebouwd met de volgende open-sourcebibliotheken. Selecteer een bibliotheek om de licentie te bekijken.</string>
+    <string name="permission_state_blocked_settings">Geblokkeerd — selecteer om systeeminstellingen te openen</string>
+    <string name="permission_state_denied_allow">Geweigerd — selecteer om toe te staan</string>
+    <string name="position_config_set_fixed_from_device">Instellen op basis van de locatie van dit apparaat</string>
+    <string name="radio_setup_region_suggested_locale">Voorgesteld op basis van uw taal- en regio-instellingen. Bevestig of kies een andere.</string>
+    <string name="signal_survey_summary">Alleen luisteren: registreert het signaal van elk pakket dat uw radio hoort, met de locatie van dit apparaat, en tekent het op de kaart. Er wordt niets verzonden en het logboek blijft op dit apparaat.</string>
+    <string name="transparent_mode_banner_details">Berichten en node-updates werken niet. Selecteer voor details.</string>
 </resources>

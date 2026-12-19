@@ -4670,4 +4670,21 @@
     <string name="node_relay_via">经由 %1$s</string>
     <string name="node_list_help_hops_title">跳数与“经由”</string>
     <string name="node_list_help_hops_body">跳数是数据包在到达您的电台之前经过的设备数量。只亮起与跳数对应的那一格。其颜色表示节点的远近：1跳为黄色，3跳为橙色，5跳为红色，7跳为紫色，中间的跳数为混合色。距离越远，颜色越暖、越偏紫，连接通常也越弱。“经由”是该节点发来的最后一个数据包到达您之前所经过的设备，也就是途中的最后一个中继。</string>
+    <string name="chirpy_hop_controls_any_input">点击或单击即可跳跃，向下滑动即可蹲下</string>
+    <string name="config_device_use_device_tz">使用此设备的时区</string>
+    <string name="connection_stopped_retrying_select">已停止重试。请选择“连接”以重试。</string>
+    <string name="discovery_keep_awake_description">保持此设备唤醒，以免长时间扫描漏掉无线电数据包。推荐。</string>
+    <string name="firmware_usb_step_install_bootloader_body">在您选择“安装引导加载程序”之前，不会写入任何内容。“跳过”将在没有引导加载程序的情况下重新安装固件。</string>
+    <string name="geofence_box_corners_hint">选择两个角以定义区域</string>
+    <string name="mirror_hint_select_touch">点击或单击屏幕可触摸设备，或滑动以导航</string>
+    <string name="mirror_no_frame_yet">尚未收到画面。请启用镜像或选择“刷新”。</string>
+    <string name="mqtt_topic_finder_footer_local">将监听 %1$s 一分钟，且不发布任何内容。代理服务器只能看到您的 IP 地址和随机客户端 ID，看不到您的节点。您的位置不会发送到代理服务器；列表中的地名来自本设备的地理编码器，该编码器可能会在线查询。选择主题会填充“根主题”字段，在您保存之前，任何内容都不会发送到无线电设备。</string>
+    <string name="mute_on_radio_description">关闭此频道在无线电设备上的蜂鸣器、指示灯和屏幕提醒，以及它在所有已连接应用中的通知</string>
+    <string name="open_source_libraries_intro">MT_SW 由以下开源库构建。选择任一库即可查看其许可证。</string>
+    <string name="permission_state_blocked_settings">已阻止 — 选择以打开系统设置</string>
+    <string name="permission_state_denied_allow">已拒绝 — 选择以允许</string>
+    <string name="position_config_set_fixed_from_device">根据此设备的位置设置</string>
+    <string name="radio_setup_region_suggested_locale">根据您的语言和地区设置建议。请确认或选择其他选项。</string>
+    <string name="signal_survey_summary">仅监听：记录无线电设备接收到的每个数据包的信号，并附上本设备的位置，然后在地图上绘制。不发送任何内容，日志仅保存在本设备上。</string>
+    <string name="transparent_mode_banner_details">消息和节点更新将无法工作。选择以查看详情。</string>
 </resources>

@@ -4526,4 +4526,21 @@
     <string name="node_relay_via">přes %1$s</string>
     <string name="node_list_help_hops_title">Skoky a „přes“</string>
     <string name="node_list_help_hops_body">Skoky je počet zařízení, kterými paket prošel, než dorazil k vašemu rádiu. Svítí jen sloupek s číslem skoku. Jeho barva ukazuje, jak daleko uzel je: žlutá pro 1 skok, oranžová pro 3, červená pro 5 a fialová pro 7, skoky mezi nimi mají smíšené odstíny. Čím dál, tím teplejší a fialovější je barva a tím obvykle slabší je spojení. „Přes“ je zařízení, kterým k vám poslední paket od tohoto uzlu dorazil, tedy poslední předávací uzel na cestě.</string>
+    <string name="chirpy_hop_controls_any_input">Klepnutím nebo kliknutím skočte, přejetím dolů se přikrčte</string>
+    <string name="config_device_use_device_tz">Použít časové pásmo tohoto zařízení</string>
+    <string name="connection_stopped_retrying_select">Opakované pokusy zastaveny. Vyberte Připojit a zkuste to znovu.</string>
+    <string name="discovery_keep_awake_description">Udrží toto zařízení vzhůru, aby dlouhé hledání nepřehlédlo rádiové pakety. Doporučeno.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Dokud nevyberete Nainstalovat bootloader, nic se nezapíše. Přeskočit přeinstaluje firmware bez něj.</string>
+    <string name="geofence_box_corners_hint">Vyberte dva rohy a vymezte oblast</string>
+    <string name="mirror_hint_select_touch">Klepněte nebo klikněte na obrazovku pro dotyk se zařízením, nebo přejetím přejděte</string>
+    <string name="mirror_no_frame_yet">Zatím nebyl přijat žádný snímek. Zapněte zrcadlení nebo vyberte Obnovit.</string>
+    <string name="mqtt_topic_finder_footer_local">Naslouchá %1$s jednu minutu a nic nepublikuje. Broker vidí vaši IP adresu a náhodné ID klienta, ne váš uzel. Vaše poloha se k brokeru nedostane; názvy míst u řádků pocházejí z geokodéru tohoto zařízení, který je může vyhledat online. Výběr tématu vyplní pole Kořenové téma a nic se nedostane do rádia, dokud neuložíte.</string>
+    <string name="mute_on_radio_description">Ztlumí bzučák, LED a upozornění na obrazovce tohoto kanálu na rádiu a jeho oznámení ve všech aplikacích připojených k němu</string>
+    <string name="open_source_libraries_intro">MT_SW je vytvořen s těmito knihovnami s otevřeným zdrojovým kódem. Vyberte knihovnu a zobrazte si její licenci.</string>
+    <string name="permission_state_blocked_settings">Blokováno — vyberte pro otevření systémového nastavení</string>
+    <string name="permission_state_denied_allow">Zamítnuto — vyberte pro povolení</string>
+    <string name="position_config_set_fixed_from_device">Nastavit podle polohy tohoto zařízení</string>
+    <string name="radio_setup_region_suggested_locale">Navrženo podle nastavení jazyka a oblasti. Potvrďte nebo vyberte jiné.</string>
+    <string name="signal_survey_summary">Pouze poslech: zaznamenává signál každého paketu, který vaše rádio zachytí, s polohou tohoto zařízení, a vykresluje ho na mapě. Nic se neodesílá a záznam zůstává v tomto zařízení.</string>
+    <string name="transparent_mode_banner_details">Zprávy a aktualizace uzlů nebudou fungovat. Vyberte pro podrobnosti.</string>
 </resources>

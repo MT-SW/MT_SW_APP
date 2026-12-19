@@ -4702,4 +4702,21 @@
     <string name="node_relay_via">tramite %1$s</string>
     <string name="node_list_help_hops_title">Salti e «tramite»</string>
     <string name="node_list_help_hops_body">I salti sono il numero di dispositivi attraversati da un pacchetto prima di raggiungere la radio. Si accende solo la barra con il numero del salto. Il suo colore indica quanto è lontano il nodo: giallo per 1 salto, arancione per 3, rosso per 5 e viola per 7, mentre i salti intermedi hanno tonalità miste. Più il nodo è lontano, più il colore è caldo e tende al viola, e di solito più debole è il collegamento. «Tramite» è il dispositivo attraverso cui è arrivato l\'ultimo pacchetto da questo nodo, cioè l\'ultimo ripetitore lungo il percorso.</string>
+    <string name="chirpy_hop_controls_any_input">Tocca o clicca per saltare, scorri verso il basso per accovacciarti</string>
+    <string name="config_device_use_device_tz">Usa il fuso orario di questo dispositivo</string>
+    <string name="connection_stopped_retrying_select">Tentativi interrotti. Selezioni Connetti per riprovare.</string>
+    <string name="discovery_keep_awake_description">Mantiene attivo questo dispositivo, così una scansione lunga non perde i pacchetti radio. Consigliato.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Non viene scritto nulla finché non seleziona Installa bootloader. Salta reinstalla il firmware senza di esso.</string>
+    <string name="geofence_box_corners_hint">Selezioni due angoli per definire l\'area</string>
+    <string name="mirror_hint_select_touch">Tocchi o clicchi sullo schermo per toccare il dispositivo, oppure scorra per navigare</string>
+    <string name="mirror_no_frame_yet">Nessun fotogramma ricevuto. Attivi lo specchio o selezioni Aggiorna.</string>
+    <string name="mqtt_topic_finder_footer_local">Ascolta %1$s per un minuto e non pubblica nulla. Il broker vede il suo indirizzo IP e un ID client casuale, non il suo nodo. La sua posizione non raggiunge mai il broker; i nomi dei luoghi nelle righe provengono dal geocoder di questo dispositivo, che può cercarli online. Scegliendo un argomento si compila il campo Argomento radice, e nulla raggiunge la radio finché non salva.</string>
+    <string name="mute_on_radio_description">Silenzia cicalino, LED e avvisi a schermo di questo canale sulla radio, e le sue notifiche in tutte le app collegate</string>
+    <string name="open_source_libraries_intro">MT_SW è realizzato con le seguenti librerie open source. Selezioni una libreria per visualizzarne la licenza.</string>
+    <string name="permission_state_blocked_settings">Bloccato — selezioni per aprire le impostazioni di sistema</string>
+    <string name="permission_state_denied_allow">Negato — selezioni per consentire</string>
+    <string name="position_config_set_fixed_from_device">Imposta dalla posizione di questo dispositivo</string>
+    <string name="radio_setup_region_suggested_locale">Suggerito in base alle impostazioni di lingua e regione. Confermi o scelga un\'altra opzione.</string>
+    <string name="signal_survey_summary">Solo ascolto: registra il segnale di ogni pacchetto che la radio riceve, con la posizione di questo dispositivo, e lo disegna sulla mappa. Non viene inviato nulla e il registro resta su questo dispositivo.</string>
+    <string name="transparent_mode_banner_details">Messaggi e aggiornamenti dei nodi non funzioneranno. Selezioni per i dettagli.</string>
 </resources>

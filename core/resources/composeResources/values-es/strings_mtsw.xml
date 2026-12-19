@@ -5546,4 +5546,21 @@
     <string name="node_relay_via">vía %1$s</string>
     <string name="node_list_help_hops_title">Saltos y «vía»</string>
     <string name="node_list_help_hops_body">Los saltos son el número de dispositivos por los que pasó un paquete antes de llegar a su radio. Solo se ilumina la barra con el número del salto. Su color indica a qué distancia está el nodo: amarillo para 1 salto, naranja para 3, rojo para 5 y morado para 7, y los saltos intermedios tienen tonos mezclados. Cuanto más lejos, más cálido y más morado es el color, y normalmente más débil es la conexión. «Vía» es el dispositivo por el que llegó hasta usted el último paquete de este nodo, es decir, el último repetidor del camino.</string>
+    <string name="chirpy_hop_controls_any_input">Toque o haga clic para saltar, deslice hacia abajo para agacharse</string>
+    <string name="config_device_use_device_tz">Usar la zona horaria de este dispositivo</string>
+    <string name="connection_stopped_retrying_select">Se dejó de reintentar. Seleccione Conectar para volver a intentarlo.</string>
+    <string name="discovery_keep_awake_description">Mantiene este dispositivo activo para que un escaneo largo no pierda paquetes de radio. Recomendado.</string>
+    <string name="firmware_usb_step_install_bootloader_body">No se escribe nada hasta que seleccione Instalar bootloader. Omitir reinstala el firmware sin él.</string>
+    <string name="geofence_box_corners_hint">Elija dos esquinas para definir el área</string>
+    <string name="mirror_hint_select_touch">Toque o haga clic en la pantalla para tocar el dispositivo, o deslice para navegar</string>
+    <string name="mirror_no_frame_yet">Aún no se ha recibido ningún fotograma. Active la duplicación o seleccione Actualizar.</string>
+    <string name="mqtt_topic_finder_footer_local">Escucha %1$s durante un minuto y no publica nada. El broker ve su dirección IP y un ID de cliente aleatorio, no su nodo. Su ubicación nunca llega al broker; los nombres de lugar de las filas proceden del geocodificador de este dispositivo, que podría buscarlos en línea. Al elegir un tema se rellena el campo Tema raíz, y nada llega a la radio hasta que guarde.</string>
+    <string name="mute_on_radio_description">Silencia el zumbador, el LED y las alertas de pantalla de este canal en la radio, así como sus notificaciones en todas las aplicaciones conectadas a él</string>
+    <string name="open_source_libraries_intro">MT_SW está creado con las siguientes bibliotecas de código abierto. Seleccione cualquier biblioteca para ver su licencia.</string>
+    <string name="permission_state_blocked_settings">Bloqueado: seleccione para abrir la configuración del sistema</string>
+    <string name="permission_state_denied_allow">Denegado: seleccione para permitir</string>
+    <string name="position_config_set_fixed_from_device">Establecer desde la ubicación de este dispositivo</string>
+    <string name="radio_setup_region_suggested_locale">Sugerido según la configuración de idioma y región. Confírmelo o elija otro.</string>
+    <string name="signal_survey_summary">Solo escucha: registra la señal de cada paquete que recibe su radio, con la ubicación de este dispositivo, y la dibuja en el mapa. No se envía nada, y el registro permanece en este dispositivo.</string>
+    <string name="transparent_mode_banner_details">Los mensajes y las actualizaciones de nodos no funcionarán. Seleccione para ver detalles.</string>
 </resources>

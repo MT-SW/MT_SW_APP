@@ -4920,4 +4920,21 @@
     <string name="node_relay_via">via %1$s</string>
     <string name="node_list_help_hops_title">Sauts et « via »</string>
     <string name="node_list_help_hops_body">Les sauts correspondent au nombre d\'appareils par lesquels un paquet est passé avant d\'atteindre votre radio. Seule la barre correspondant au numéro du saut est allumée. Sa couleur indique à quelle distance se trouve le nœud : jaune pour 1 saut, orange pour 3, rouge pour 5 et violet pour 7, les sauts intermédiaires ayant des teintes mélangées. Plus le nœud est loin, plus la couleur est chaude et violette, et plus la liaison est généralement faible. « Via » est l\'appareil par lequel le dernier paquet de ce nœud vous est parvenu, c\'est-à-dire le dernier relais sur le trajet.</string>
+    <string name="chirpy_hop_controls_any_input">Appuyez ou cliquez pour sauter, faites glisser vers le bas pour vous accroupir</string>
+    <string name="config_device_use_device_tz">Utiliser le fuseau horaire de cet appareil</string>
+    <string name="connection_stopped_retrying_select">Nouvelles tentatives arrêtées. Sélectionnez Connecter pour réessayer.</string>
+    <string name="discovery_keep_awake_description">Empêche cet appareil de se mettre en veille afin qu\'un long scan ne manque pas de paquets radio. Recommandé.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Rien n\'est écrit tant que vous ne sélectionnez pas Installer le bootloader. Ignorer réinstalle le firmware sans celui-ci.</string>
+    <string name="geofence_box_corners_hint">Sélectionnez deux coins pour définir la zone</string>
+    <string name="mirror_hint_select_touch">Appuyez ou cliquez sur l\'écran pour toucher l\'appareil, ou faites glisser pour naviguer</string>
+    <string name="mirror_no_frame_yet">Aucune image reçue pour le moment. Activez la mise en miroir ou sélectionnez Actualiser.</string>
+    <string name="mqtt_topic_finder_footer_local">Écoute %1$s pendant une minute sans rien publier. Le broker voit votre adresse IP et un identifiant client aléatoire, pas votre nœud. Votre position n\'atteint jamais le broker ; les noms de lieux sur les lignes proviennent du géocodeur de cet appareil, qui peut les rechercher en ligne. Choisir un sujet remplit le champ Sujet racine, et rien n\'est envoyé à la radio avant l\'enregistrement.</string>
+    <string name="mute_on_radio_description">Coupe le buzzer, la LED et les alertes d\'écran de ce canal sur la radio, ainsi que ses notifications dans toutes les applications qui y sont connectées</string>
+    <string name="open_source_libraries_intro">MT_SW est développé avec les bibliothèques open source suivantes. Sélectionnez une bibliothèque pour afficher sa licence.</string>
+    <string name="permission_state_blocked_settings">Bloqué — sélectionnez pour ouvrir les paramètres système</string>
+    <string name="permission_state_denied_allow">Refusé — sélectionnez pour autoriser</string>
+    <string name="position_config_set_fixed_from_device">Définir à partir de la position de cet appareil</string>
+    <string name="radio_setup_region_suggested_locale">Suggéré d\'après vos paramètres de langue et de région. Confirmez ou choisissez une autre option.</string>
+    <string name="signal_survey_summary">Écoute uniquement : enregistre le signal de chaque paquet reçu par votre radio, avec la position de cet appareil, et le trace sur la carte. Rien n\'est envoyé, et le journal reste sur cet appareil.</string>
+    <string name="transparent_mode_banner_details">Les messages et les mises à jour des nœuds ne fonctionneront pas. Sélectionnez pour plus de détails.</string>
 </resources>

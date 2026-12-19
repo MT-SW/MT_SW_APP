@@ -5101,4 +5101,21 @@
     <string name="node_relay_via">via %1$s</string>
     <string name="node_list_help_hops_title">Hopp och ”via”</string>
     <string name="node_list_help_hops_body">Hopp är antalet enheter som ett paket passerade innan det nådde din radio. Endast stapeln med hoppets nummer lyser. Dess färg visar hur långt bort noden är: gult för 1 hopp, orange för 3, rött för 5 och lila för 7, och hoppen mitt emellan har blandade nyanser. Ju längre bort, desto varmare och lilare är färgen, och desto svagare är vanligtvis förbindelsen. ”Via” är enheten som det senaste paketet från den här noden kom till dig genom, alltså den sista reläenheten på vägen.</string>
+    <string name="chirpy_hop_controls_any_input">Tryck eller klicka för att hoppa, svep nedåt för att huka dig</string>
+    <string name="config_device_use_device_tz">Använd den här enhetens tidszon</string>
+    <string name="connection_stopped_retrying_select">Slutade försöka igen. Välj Anslut för att försöka igen.</string>
+    <string name="discovery_keep_awake_description">Håller den här enheten vaken så att en lång skanning inte missar radiopaket. Rekommenderas.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Ingenting skrivs förrän du väljer Installera bootloader. Hoppa över installerar om fast programvara utan den.</string>
+    <string name="geofence_box_corners_hint">Välj två hörn för att definiera området</string>
+    <string name="mirror_hint_select_touch">Tryck eller klicka på skärmen för att röra enheten, eller svep för att navigera</string>
+    <string name="mirror_no_frame_yet">Ingen bildruta mottagen än. Aktivera spegling eller välj Uppdatera.</string>
+    <string name="mqtt_topic_finder_footer_local">Lyssnar på %1$s i en minut och publicerar ingenting. Brokern ser din IP-adress och ett slumpmässigt klient-ID, inte din nod. Din plats når aldrig brokern; platsnamnen på raderna kommer från den här enhetens geokodare, som kan slå upp dem online. Om du väljer ett ämne fylls fältet Rotämne i, och ingenting når radion förrän du sparar.</string>
+    <string name="mute_on_radio_description">Tystar summer, lysdiod och skärmlarm för den här kanalen på radion, och dess aviseringar i alla appar som är anslutna till den</string>
+    <string name="open_source_libraries_intro">MT_SW är byggt med följande bibliotek med öppen källkod. Välj ett bibliotek för att visa dess licens.</string>
+    <string name="permission_state_blocked_settings">Blockerad — välj för att öppna systeminställningarna</string>
+    <string name="permission_state_denied_allow">Nekad — välj för att tillåta</string>
+    <string name="position_config_set_fixed_from_device">Ange från den här enhetens plats</string>
+    <string name="radio_setup_region_suggested_locale">Föreslagen utifrån dina språk- och regioninställningar. Bekräfta den eller välj en annan.</string>
+    <string name="signal_survey_summary">Endast lyssning: loggar signalen från varje paket som din radio hör, med den här enhetens plats, och ritar upp den på kartan. Inget skickas, och loggen stannar på den här enheten.</string>
+    <string name="transparent_mode_banner_details">Meddelanden och nodeuppdateringar fungerar inte. Välj för detaljer.</string>
 </resources>

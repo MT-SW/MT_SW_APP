@@ -5547,4 +5547,21 @@
     <string name="node_relay_via">%1$s keresztül</string>
     <string name="node_list_help_hops_title">Ugrások és „keresztül”</string>
     <string name="node_list_help_hops_body">Az ugrások száma azt mutatja, hány eszközön ment keresztül a csomag, mielőtt elérte a rádiódat. Csak az ugrás számának megfelelő sáv világít. Színe mutatja, milyen messze van a csomópont: sárga az 1 ugrásnál, narancssárga a 3-nál, piros az 5-nél és lila a 7-nél, a köztes ugrások vegyes árnyalatúak. Minél távolabb van a csomópont, annál melegebb és lilásabb a szín, a kapcsolat pedig általában annál gyengébb. A „keresztül” az az eszköz, amelyen keresztül az adott csomóponttól érkezett utolsó csomag hozzád eljutott, vagyis az út során utolsó továbbító eszköz.</string>
+    <string name="chirpy_hop_controls_any_input">Koppintson vagy kattintson az ugráshoz, húzza lefelé a guggoláshoz</string>
+    <string name="config_device_use_device_tz">Ennek az eszköznek az időzónáját használja</string>
+    <string name="connection_stopped_retrying_select">Az újrapróbálkozás leállt. Válassza a Csatlakozás lehetőséget az újrapróbálkozáshoz.</string>
+    <string name="discovery_keep_awake_description">Ébren tartja ezt az eszközt, hogy egy hosszú keresés ne maradjon le rádiócsomagokról. Ajánlott.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Addig nem íródik semmi, amíg ki nem választja a Bootloader telepítése lehetőséget. A Kihagyás bootloader nélkül telepíti újra a firmware-t.</string>
+    <string name="geofence_box_corners_hint">Válasszon ki két sarkot a terület meghatározásához</string>
+    <string name="mirror_hint_select_touch">Koppintson vagy kattintson a képernyőre az eszköz érintéséhez, vagy húzással navigáljon</string>
+    <string name="mirror_no_frame_yet">Még nem érkezett képkocka. Engedélyezze a tükrözést, vagy válassza a Frissítés lehetőséget.</string>
+    <string name="mqtt_topic_finder_footer_local">%1$s-t egy percig figyeli, és semmit nem tesz közzé. A közvetítő az IP-címét és egy véletlen kliensazonosítót lát, a csomópontját nem. A helyzete soha nem jut el a közvetítőhöz; a sorokban lévő helynevek ennek az eszköznek a geokódolójától származnak, amely online kereshet rájuk. Témakör kiválasztása kitölti a Gyökértéma mezőt, és a mentésig semmi nem jut el a rádióhoz.</string>
+    <string name="mute_on_radio_description">Elnémítja ennek a csatornának a zümmögőjét, LED-jét és képernyős riasztásait a rádión, valamint az összes hozzá csatlakozott alkalmazásban érkező értesítéseit</string>
+    <string name="open_source_libraries_intro">Az MT_SW a következő nyílt forráskódú könyvtárakkal készült. Válasszon egy könyvtárat a licencének megtekintéséhez.</string>
+    <string name="permission_state_blocked_settings">Letiltva — válassza a rendszerbeállítások megnyitásához</string>
+    <string name="permission_state_denied_allow">Megtagadva — válassza az engedélyezéshez</string>
+    <string name="position_config_set_fixed_from_device">Beállítás az eszköz helyzetéből</string>
+    <string name="radio_setup_region_suggested_locale">A nyelvi és régióbeállítások alapján javasolt. Erősítse meg, vagy válasszon másikat.</string>
+    <string name="signal_survey_summary">Csak hallgatás: naplózza a rádió által hallott minden csomag jelerősségét, az eszköz helyzetével együtt, és megrajzolja a térképen. Semmi nem kerül elküldésre, a napló pedig ezen az eszközön marad.</string>
+    <string name="transparent_mode_banner_details">Az üzenetküldés és a csomópontfrissítések nem fognak működni. A részletekért válassza ki.</string>
 </resources>

@@ -5591,4 +5591,21 @@
     <string name="node_relay_via">Przez %1$s</string>
     <string name="node_list_help_hops_title">Skoki i „przez”</string>
     <string name="node_list_help_hops_body">Skoki to liczba urządzeń, przez które pakiet przeszedł, zanim dotarł do Twojego radia. Rząd siedmiu kresek pokazuje to samo: świeci się tylko kreska z numerem skoku. Jej kolor mówi, jak daleko jest węzeł: żółty to 1 skok, pomarańczowy 3, czerwony 5, a fioletowy 7, a skoki pośrednie mają kolory pośrednie. Im dalej, tym kolor jest cieplejszy i bardziej fioletowy, a połączenie zwykle słabsze. „Przez” to urządzenie, przez które dotarł do Ciebie ostatni pakiet od tego węzła, czyli ostatni przekaźnik na trasie.</string>
+    <string name="chirpy_hop_controls_any_input">Stuknij lub kliknij, aby skoczyć, przesuń w dół, aby się schylić</string>
+    <string name="config_device_use_device_tz">Użyj strefy czasowej tego urządzenia</string>
+    <string name="connection_stopped_retrying_select">Przestano ponawiać próby. Wybierz Połącz, aby spróbować ponownie.</string>
+    <string name="discovery_keep_awake_description">Nie pozwala temu urządzeniu zasnąć, żeby długie skanowanie nie pominęło pakietów radiowych. Zalecane.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Nic nie zostanie zapisane, dopóki nie wybierzesz Zainstaluj bootloader. Pominięcie instaluje firmware ponownie bez niego.</string>
+    <string name="geofence_box_corners_hint">Wybierz dwa rogi, aby wyznaczyć obszar</string>
+    <string name="mirror_hint_select_touch">Stuknij lub kliknij ekran, aby dotknąć urządzenia, albo przesuń, aby nawigować</string>
+    <string name="mirror_no_frame_yet">Nie odebrano jeszcze obrazu. Włącz podgląd lub wybierz Odśwież.</string>
+    <string name="mqtt_topic_finder_footer_local">Nasłuchuje %1$s przez minutę i niczego nie publikuje. Broker widzi Twój adres IP i losowy identyfikator klienta, a nie Twój węzeł. Twoja lokalizacja nigdy nie trafia do brokera; nazwy miejsc w wierszach pochodzą z geokodera tego urządzenia, który może sprawdzać je w internecie. Wybranie tematu uzupełnia pole Temat główny, a nic nie trafi do urządzenia, dopóki nie zapiszesz.</string>
+    <string name="mute_on_radio_description">Wycisza brzęczyk, diodę i alerty ekranowe tego kanału na urządzeniu oraz jego powiadomienia w każdej aplikacji połączonej z nim</string>
+    <string name="open_source_libraries_intro">MT_SW jest zbudowane z następujących bibliotek open source. Wybierz bibliotekę, aby zobaczyć jej licencję.</string>
+    <string name="permission_state_blocked_settings">Zablokowano — wybierz, aby otworzyć ustawienia systemu</string>
+    <string name="permission_state_denied_allow">Odmówiono — wybierz, aby zezwolić</string>
+    <string name="position_config_set_fixed_from_device">Ustaw z lokalizacji tego urządzenia</string>
+    <string name="radio_setup_region_suggested_locale">Zaproponowano na podstawie ustawień języka i regionu. Potwierdź albo wybierz inny.</string>
+    <string name="signal_survey_summary">Tylko nasłuchuje: zapisuje sygnał każdego pakietu słyszanego przez Twoje urządzenie wraz z lokalizacją tego urządzenia i rysuje go na mapie. Nic nie jest wysyłane, a zapis zostaje na tym urządzeniu.</string>
+    <string name="transparent_mode_banner_details">Wiadomości i aktualizacje węzłów nie będą działać. Wybierz, aby zobaczyć szczegóły.</string>
 </resources>
