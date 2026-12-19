@@ -23,7 +23,6 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -101,7 +100,8 @@ private const val TAB_IN = 0.05f
 private const val DISTANCE_MIN = 0.5f
 private const val DISTANCE_MAX = 3f
 
-private val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+// The same gentle start as the cards (MotionScale.kt): a screen comes in from nothing instead of jumping in at once.
+private val EmphasizedDecelerate = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
 private val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
 
 /** The timing and the distances of one transition, from the scale the person chose. */
@@ -109,7 +109,7 @@ private class PageSpecs(val scale: Float, tab: Boolean) {
     val distance = scale.coerceIn(DISTANCE_MIN, DISTANCE_MAX)
     private val enterMs = ms(if (tab) TAB_ENTER_MS else ENTER_MS)
     private val exitMs = ms(if (tab) TAB_EXIT_MS else EXIT_MS)
-    val fadeIn = tween<Float>(enterMs, easing = LinearOutSlowInEasing)
+    val fadeIn = tween<Float>(enterMs, easing = EmphasizedDecelerate)
     val fadeOut = tween<Float>(exitMs, easing = FastOutLinearInEasing)
     val moveIn = tween<androidx.compose.ui.unit.IntOffset>(enterMs, easing = EmphasizedDecelerate)
     val moveOut = tween<androidx.compose.ui.unit.IntOffset>(exitMs, easing = EmphasizedAccelerate)
@@ -125,7 +125,7 @@ private fun fadeTransition(style: Int, specs: PageSpecs, originalFade: FiniteAni
         ContentTransform(fadeIn(originalFade), fadeOut(originalFade))
     } else {
         ContentTransform(
-            fadeIn(tween(specs.ms(FADE_ENTER_MS), easing = LinearOutSlowInEasing)),
+            fadeIn(tween(specs.ms(FADE_ENTER_MS), easing = EmphasizedDecelerate)),
             fadeOut(tween(specs.ms(FADE_EXIT_MS), easing = FastOutLinearInEasing)),
         )
     }
