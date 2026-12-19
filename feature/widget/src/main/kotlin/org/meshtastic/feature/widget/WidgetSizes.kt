@@ -247,8 +247,7 @@ private fun Bundle.reportedCells(): ReportedCells {
     )
 }
 
-private infix fun DpSize.fitsIn(cell: DpSize?): Boolean =
-    cell != null && width <= cell.width && height <= cell.height
+private infix fun DpSize.fitsIn(cell: DpSize?): Boolean = cell != null && width <= cell.width && height <= cell.height
 
 // The size this breakpoint shows at isn't reported, so count for the smallest: slack, never a clip.
 private fun List<DpSize>.smallestBounds(): DpSize? =
