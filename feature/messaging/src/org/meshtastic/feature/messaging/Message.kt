@@ -148,6 +148,8 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.holdBuzz
+import org.meshtastic.core.ui.component.popIn
+import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.smartScrollToIndex
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.History
@@ -391,6 +393,10 @@ fun MessageScreen(
 
     var hasPerformedInitialScroll by rememberSaveable(contactKey) { mutableStateOf(false) }
 
+    // The list of messages is drawn only when the screen has slid in; until then a light skeleton stands in its place,
+    // while the messages already load in the background. The first scroll waits for the list too.
+    val screenSettled = rememberScreenSettled()
+
     // Find the index of the first unread message in the paged list
     val firstUnreadIndex by
         remember(pagedMessages.itemCount, firstUnreadMessageUuid) {
@@ -403,13 +409,14 @@ fun MessageScreen(
 
     // Scroll to first unread message on initial load
     LaunchedEffect(
+        screenSettled,
         hasPerformedInitialScroll,
         firstUnreadIndex,
         pagedMessages.itemCount,
         hasUnreadMessages,
         firstUnreadMessageUuid,
     ) {
-        if (hasPerformedInitialScroll || pagedMessages.itemCount == 0) return@LaunchedEffect
+        if (!screenSettled || hasPerformedInitialScroll || pagedMessages.itemCount == 0) return@LaunchedEffect
         if (hasUnreadMessages == null) return@LaunchedEffect // Wait for DB state to initialize
 
         if (hasUnreadMessages == true) {
@@ -675,55 +682,60 @@ fun MessageScreen(
                 }
                 .then(listFocus),
         ) {
-            MessageListPaged(
-                modifier = Modifier.fillMaxSize(),
-                listState = listState,
-                state =
-                MessageListPagedState(
-                    nodes = nodes,
-                    ourNode = ourNode,
-                    messages = pagedMessages,
-                    selectedIds = selectedMessageIds,
-                    contactKey = contactKey,
-                    firstUnreadMessageUuid = firstUnreadMessageUuid,
-                    hasUnreadMessages = hasUnreadMessages == true,
-                    filteredCount = filteredCount,
-                    showFiltered = showFiltered,
-                    filteringDisabled = filteringDisabled,
-                    searchQuery = if (isSearchActive) searchQuery else "",
-                    translationAvailable = translationAvailable,
-                    showFullMessageTimestamps = showFullMessageTimestamps,
-                    canReact = !isRetiredChannel && !sendBlockedByTransparentMode,
-                    canSend = !isRetiredChannel && !sendBlockedByTransparentMode,
-                    senderMutes = senderMutes,
-                ),
-                handlers =
-                MessageListHandlers(
-                    onUnreadChanged = { messageUuid, timestamp ->
-                        onEvent(MessageScreenEvent.ClearUnreadCount(messageUuid, timestamp))
-                    },
-                    // A retired conversation is read-only; the send path refuses these anyway, so do not offer
-                    // them.
-                    onSendReaction =
-                    if (isRetiredChannel) {
-                        { _, _ -> }
-                    } else {
-                        { emoji, id -> onEvent(MessageScreenEvent.SendReaction(emoji, id)) }
-                    },
-                    onClickChip = { onEvent(MessageScreenEvent.NodeDetails(it)) },
-                    onDeleteMessages = { viewModel.deleteMessages(it) },
-                    onResendMessage = { message ->
-                        viewModel.resendMessage(message.uuid, contactKey)
-                    },
-                    onReply = { message -> if (!isRetiredChannel) replyingToPacketId = message?.packetId },
-                    onTranslate = { onEvent(MessageScreenEvent.TranslateMessage(it)) },
-                    onToggleTranslation = { onEvent(MessageScreenEvent.ToggleShowTranslated(it)) },
-                    onMuteSender = { message, until ->
-                        senderMutePrefs.setMuteUntil(contactKey, message.node.num, until)
-                    },
-                ),
-                quickEmojis = viewModel.frequentEmojis,
-            )
+            if (!screenSettled) {
+                MessageListSkeleton()
+            } else {
+                // The list grows in and fades in by the card scale; only what is on the screen is drawn.
+                MessageListPaged(
+                    modifier = Modifier.fillMaxSize().popIn(),
+                    listState = listState,
+                    state =
+                    MessageListPagedState(
+                        nodes = nodes,
+                        ourNode = ourNode,
+                        messages = pagedMessages,
+                        selectedIds = selectedMessageIds,
+                        contactKey = contactKey,
+                        firstUnreadMessageUuid = firstUnreadMessageUuid,
+                        hasUnreadMessages = hasUnreadMessages == true,
+                        filteredCount = filteredCount,
+                        showFiltered = showFiltered,
+                        filteringDisabled = filteringDisabled,
+                        searchQuery = if (isSearchActive) searchQuery else "",
+                        translationAvailable = translationAvailable,
+                        showFullMessageTimestamps = showFullMessageTimestamps,
+                        canReact = !isRetiredChannel && !sendBlockedByTransparentMode,
+                        canSend = !isRetiredChannel && !sendBlockedByTransparentMode,
+                        senderMutes = senderMutes,
+                    ),
+                    handlers =
+                    MessageListHandlers(
+                        onUnreadChanged = { messageUuid, timestamp ->
+                            onEvent(MessageScreenEvent.ClearUnreadCount(messageUuid, timestamp))
+                        },
+                        // A retired conversation is read-only; the send path refuses these anyway, so do not offer
+                        // them.
+                        onSendReaction =
+                        if (isRetiredChannel) {
+                            { _, _ -> }
+                        } else {
+                            { emoji, id -> onEvent(MessageScreenEvent.SendReaction(emoji, id)) }
+                        },
+                        onClickChip = { onEvent(MessageScreenEvent.NodeDetails(it)) },
+                        onDeleteMessages = { viewModel.deleteMessages(it) },
+                        onResendMessage = { message ->
+                            viewModel.resendMessage(message.uuid, contactKey)
+                        },
+                        onReply = { message -> if (!isRetiredChannel) replyingToPacketId = message?.packetId },
+                        onTranslate = { onEvent(MessageScreenEvent.TranslateMessage(it)) },
+                        onToggleTranslation = { onEvent(MessageScreenEvent.ToggleShowTranslated(it)) },
+                        onMuteSender = { message, until ->
+                            senderMutePrefs.setMuteUntil(contactKey, message.node.num, until)
+                        },
+                    ),
+                    quickEmojis = viewModel.frequentEmojis,
+                )
+            }
             // Show FAB if we can scroll towards the newest messages (index 0).
             if (listState.canScrollBackward) {
                 ScrollToBottomFab(
