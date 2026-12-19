@@ -6,24 +6,45 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
 
-  <name>Meshtastic Desktop</name>
-  <summary>Communicate off-grid with Meshtastic mesh radio devices</summary>
+  <name>MT_SW_APP</name>
+  <summary>Communicate off-grid with LoRa mesh radio devices</summary>
+  <summary xml:lang="bg">Комуникация извън мрежата с LoRa mesh радиоустройства</summary>
+  <summary xml:lang="cs">Komunikujte mimo síť pomocí rádiových zařízení LoRa mesh</summary>
+  <summary xml:lang="de">Ohne Mobilfunknetz kommunizieren mit LoRa-Mesh-Funkgeräten</summary>
+  <summary xml:lang="el">Επικοινωνία εκτός δικτύου με συσκευές ραδιοφώνου LoRa mesh</summary>
+  <summary xml:lang="es">Comunícate sin conexión mediante dispositivos de radio LoRa mesh</summary>
+  <summary xml:lang="fi">Viestintä ilman verkkoa LoRa mesh -radiolaitteilla</summary>
+  <summary xml:lang="fr">Communiquez hors réseau avec des appareils radio LoRa maillés</summary>
+  <summary xml:lang="hr">Komunicirajte izvan mreže pomoću LoRa mesh radijskih uređaja</summary>
+  <summary xml:lang="hu">Kommunikáció hálózat nélkül LoRa mesh rádióeszközökkel</summary>
+  <summary xml:lang="it">Comunica fuori rete con dispositivi radio LoRa mesh</summary>
+  <summary xml:lang="ja">LoRaメッシュ無線機器でオフグリッド通信</summary>
+  <summary xml:lang="nl">Communiceer buiten het netwerk met LoRa mesh-radioapparaten</summary>
+  <summary xml:lang="pl">Łączność bez zasięgu komórkowego przez radia LoRa mesh</summary>
+  <summary xml:lang="pt-BR">Comunique-se fora da rede com dispositivos de rádio LoRa mesh</summary>
+  <summary xml:lang="ro">Comunicați fără rețea de telefonie cu dispozitive radio LoRa mesh</summary>
+  <summary xml:lang="ru">Связь без инфраструктуры с радиоустройствами LoRa mesh</summary>
+  <summary xml:lang="sk">Komunikujte mimo siete pomocou rádiových zariadení LoRa mesh</summary>
+  <summary xml:lang="sv">Kommunicera utan nät med LoRa mesh-radioenheter</summary>
+  <summary xml:lang="tr">LoRa mesh radyo cihazlarıyla şebekesiz iletişim kurun</summary>
+  <summary xml:lang="uk">Зв'язок без інфраструктури за допомогою радіопристроїв LoRa mesh</summary>
+  <summary xml:lang="zh-CN">使用LoRa Mesh无线电设备进行离网通信</summary>
 
   <description>
     <p>
-      Meshtastic is an open-source, off-grid mesh networking project that lets
-      you send messages and view node locations over long distances without
-      cellular service or the internet, using inexpensive LoRa radio hardware.
+      MT_SW_APP is a modified version of Meshtastic, an open-source, off-grid mesh networking project that lets
+      you send messages and view node locations over long distances without cellular service or the internet,
+      using inexpensive LoRa radio hardware.
     </p>
-    <p>Features include:</p>
-    <ul>
-      <li>Text messaging between nodes on the mesh network</li>
-      <li>Encrypted channels for private group communication</li>
-      <li>Node management and device configuration</li>
-      <li>Works entirely offline — no internet required</li>
-    </ul>
+    <p xml:lang="pl">
+      MT_SW_APP to zmodyfikowana wersja Meshtastic, otwartego projektu sieci mesh, która pozwala wysyłać wiadomości
+      i oglądać położenie węzłów na duże odległości, bez zasięgu komórkowego i bez internetu, z użyciem tanich radiów LoRa.
+    </p>
     <p>
-      Connect to your Meshtastic device over Bluetooth, USB serial, or Wi-Fi.
+      Connect to your LoRa radio over Bluetooth, USB serial, or Wi-Fi.
+    </p>
+    <p xml:lang="pl">
+      Łączysz się z radiem LoRa przez Bluetooth, USB (port szeregowy) lub Wi-Fi.
     </p>
   </description>
 
