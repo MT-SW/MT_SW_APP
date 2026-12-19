@@ -135,8 +135,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** [PAGE_MOTION_SCALES] index of the normal speed. */
         const val PAGE_MOTION_SCALE_NORMAL = 4
 
-        /** The index the animations start at: ×2.5, clearly visible (the person can change every slider). */
-        const val PAGE_MOTION_SCALE_DEFAULT = 10
+        /** The index the animations start at: ×3, clearly visible (the person can change every slider). */
+        const val PAGE_MOTION_SCALE_DEFAULT = 11
 
         /**
          * Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES].
