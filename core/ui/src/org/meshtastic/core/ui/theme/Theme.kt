@@ -56,7 +56,8 @@ import kotlinx.coroutines.CancellationException
 import org.meshtastic.core.ui.util.LocalTvMode
 import kotlin.concurrent.Volatile
 
-private val lightScheme =
+/** The app's static light scheme, used where dynamic color isn't available. */
+val MeshtasticLightColorScheme =
     lightColorScheme(
         primary = primaryLight,
         onPrimary = onPrimaryLight,
@@ -95,7 +96,8 @@ private val lightScheme =
         surfaceContainerHighest = surfaceContainerHighestLight,
     )
 
-private val darkScheme =
+/** The app's static dark scheme, used where dynamic color isn't available. */
+val MeshtasticDarkColorScheme =
     darkColorScheme(
         primary = primaryDark,
         onPrimary = onPrimaryDark,
@@ -372,7 +374,7 @@ fun AppTheme(
             if (darkTheme) monoDarkScheme else monoLightScheme
         } else {
             dynamicScheme?.withOurRed(darkTheme)
-                ?: (if (darkTheme) darkScheme else lightScheme).withSaturation(saturation)
+                ?: (if (darkTheme) MeshtasticDarkColorScheme else MeshtasticLightColorScheme).withSaturation(saturation)
         }
 
     // The stronger-colour themes go to true black in the dark: on an AMOLED screen the pixels are then switched off.
@@ -506,7 +508,7 @@ fun themePreviewColors(mode: Int): Pair<Color, Color>? {
 
             else -> {
                 val saturation = saturationFor(mode)
-                val base = (if (dark) darkScheme else lightScheme).withSaturation(saturation)
+                val base = (if (dark) MeshtasticDarkColorScheme else MeshtasticLightColorScheme).withSaturation(saturation)
                 if (dark && saturation > 100) base.withTrueBlack() else base
             }
         }

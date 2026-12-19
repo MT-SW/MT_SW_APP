@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.widget
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
@@ -52,6 +53,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import co.touchlab.kermit.Logger
 import org.meshtastic.app.R
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 
@@ -97,6 +99,12 @@ class SosWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent { Content() }
+    }
+
+    /** Last-resort error UI when the composition throws, instead of Glance's own "Can't show content". */
+    override fun onCompositionError(context: Context, glanceId: GlanceId, appWidgetId: Int, throwable: Throwable) {
+        Logger.e(throwable) { "SosWidget composition failed; rendering error UI" }
+        AppWidgetManager.getInstance(context).updateAppWidget(appWidgetId, compositionErrorViews(context))
     }
 
     @Composable

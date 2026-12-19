@@ -18,6 +18,7 @@
 
 package org.meshtastic.feature.widget
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
@@ -35,7 +36,6 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
-import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -51,6 +51,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
@@ -62,7 +63,6 @@ import org.meshtastic.core.resources.widget_no_nodes
 import org.meshtastic.core.service.stats.MeshStatsNodeCard
 import org.meshtastic.core.service.stats.MeshStatsSnapshot
 
-private const val WIDGET_CORNER_DP = 16
 private const val PADDING_DP = 8
 private const val TWO_COLUMNS_FROM_DP = 220
 
@@ -115,23 +115,28 @@ class MeshStatusWidget : GlanceAppWidget() {
         }
     }
 
+    /** Last-resort error UI when the composition throws, instead of Glance's own "Can't show content". */
+    override fun onCompositionError(context: Context, glanceId: GlanceId, appWidgetId: Int, throwable: Throwable) {
+        Logger.e(throwable) { "MeshStatusWidget composition failed; rendering error UI" }
+        AppWidgetManager.getInstance(context).updateAppWidget(appWidgetId, compositionErrorViews(context))
+    }
+
     @Composable
     private fun Content(snapshot: MeshStatsSnapshot?, small: Int, second: Int) {
         val context = LocalContext.current
         val size = LocalSize.current
         WidgetResourceEnvironment {
-            GlanceTheme {
+            MeshtasticWidgetTheme {
                 val open =
                     Intent(
                         context.packageManager.getLaunchIntentForPackage(context.packageName)
-                            ?: Intent().setClassName(context.packageName, "org.meshtastic.app.MainActivity"),
+                            ?: Intent().setClassName(context.packageName, MAIN_ACTIVITY_CLASS),
                     )
                 Column(
                     modifier =
                     GlanceModifier.fillMaxSize()
                         // A plain surface behind the text: on a busy wallpaper it was unreadable.
-                        .background(GlanceTheme.colors.widgetBackground)
-                        .cornerRadius(WIDGET_CORNER_DP.dp)
+                        .roundedBackground(GlanceTheme.colors.widgetBackground, WidgetCorner.Root)
                         .padding(PADDING_DP.dp)
                         .clickable(actionStartActivity(open)),
                 ) {
