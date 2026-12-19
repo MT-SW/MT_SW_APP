@@ -29,6 +29,10 @@ on:
         description: 'Linux: plik .AppImage'
         type: boolean
         default: false
+      linux_flatpak:
+        description: 'Linux: paczka .flatpak (x86_64)'
+        type: boolean
+        default: false
       macos_dmg:
         description: 'macOS: obraz .dmg'
         type: boolean
@@ -194,6 +198,69 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+  # Flatpak: ten sam sposób, co w verify-flatpak.yml. Źródła zależności zbiera scripts/flatpak/generate.sh, a główny
+  # plik budowania (runtime, uprawnienia) jest pobierany w czasie budowania z publicznego repozytorium flathub
+  # org.meshtastic.MeshtasticDesktop i nie trafia do naszego repozytorium. Budowanie nie ma sieci, więc brak lub zły
+  # wpis w źródłach kończy się tu błędem.
+  desktop-flatpak:
+    if: ${{ inputs.linux_flatpak }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Generate flatpak-sources.json
+        run: scripts/flatpak/generate.sh
+
+      - name: Stamp the manifest with this commit
+        shell: bash
+        run: |
+          base=$(sed -n 's/^VERSION_NAME_BASE=//p' config.properties | tr -d '\r')
+          offset=$(sed -n 's/^VERSION_CODE_OFFSET=//p' config.properties | tr -d '\r')
+          code=$(( $(git rev-list --count HEAD) + ${offset:-0} ))
+          git clone --depth 1 https://github.com/flathub/org.meshtastic.MeshtasticDesktop.git "$RUNNER_TEMP/flathub"
+          python3 scripts/flatpak/stamp.py "$RUNNER_TEMP/flathub" build "file://$GITHUB_WORKSPACE" \
+            "$(git rev-parse HEAD)" "" "$base" "$code"
+          echo "$base" > "$RUNNER_TEMP/flatpak-version"
+
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+      - name: Build offline
+        working-directory: ${{ runner.temp }}/flathub
+        run: |
+          flatpak-builder --user --repo=repo --install-deps-from=flathub --force-clean builddir \
+            org.meshtastic.MeshtasticDesktop.yaml
+          test -s builddir/files/lib/meshtastic-desktop.jar
+
+      - name: Export the .flatpak bundle
+        shell: bash
+        working-directory: ${{ runner.temp }}/flathub
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/flat"
+          flatpak build-bundle repo "$GITHUB_WORKSPACE/flat/MT_SW_APP-linux_$(cat "$RUNNER_TEMP/flatpak-version")-x86_64.flatpak" \
+            org.meshtastic.MeshtasticDesktop --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
+          ls -la "$GITHUB_WORKSPACE/flat"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-flatpak
+          path: |
+            flat/*
+          if-no-files-found: ignore
+          retention-days: 30
+
   desktop-macos:
     if: ${{ inputs.macos_dmg }}
     runs-on: macos-latest
@@ -287,7 +354,7 @@ jobs:
   # Wszystkie zbudowane pliki (Android, Windows, Linux, macOS, iPhone/iPad) w jednym miejscu: jedno pobranie zamiast kilku.
   all-in-one:
     name: Wszystko w jednym folderze
-    needs: [android, desktop-windows, desktop-linux, desktop-macos, ios]
+    needs: [android, desktop-windows, desktop-linux, desktop-flatpak, desktop-macos, ios]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
