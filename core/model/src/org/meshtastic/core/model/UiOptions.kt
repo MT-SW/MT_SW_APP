@@ -142,9 +142,9 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
          * base, found by trying them out, so that the same ×2 feels right everywhere and the person can move either way.
          */
         private fun motionBase(option: String): Float = when (option) {
-            PAGE_MOTION_SCALE -> 2.5f
-            POP_MOTION_SCALE, MESSAGE_MOTION_SCALE -> 4f
-            else -> 3f
+            PAGE_MOTION_SCALE -> 2f
+            POP_MOTION_SCALE, MESSAGE_MOTION_SCALE -> 3.2f
+            else -> 2.4f
         }
 
         /** The real factor of the animation [option] for the slider position [index]. */
