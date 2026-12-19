@@ -24,6 +24,12 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -126,6 +132,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.theme.StatusColors.StatusBlue
@@ -387,6 +394,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                 val (shown, actions) = remember(line.text) { AssistantActions.parse(line.text) }
                 val web = remember(line.text) { AssistantActions.web(line.text) }
                 Bubble(
+                    modifier = Modifier.popIn(),
                     fromUser = line.fromUser,
                     text = shown,
                     canRetry = !state.busy && line.text.isNotEmpty(),
@@ -463,7 +471,11 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
             }
         }
 
-        if (state.failed) {
+        AnimatedVisibility(
+            visible = state.failed,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
             Text(
                 text = stringResource(Res.string.assistant_error),
                 color = MaterialTheme.colorScheme.error,
@@ -498,7 +510,11 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         ) {
-            if (state.lines.isNotEmpty() && !state.busy) {
+            AnimatedVisibility(
+                visible = state.lines.isNotEmpty() && !state.busy,
+                enter = fadeIn() + expandHorizontally(),
+                exit = fadeOut() + shrinkHorizontally(),
+            ) {
                 TextButton(onClick = viewModel::startNew) { Text(stringResource(Res.string.assistant_new)) }
             }
             if (dictation.available && !state.busy) {
@@ -538,13 +554,14 @@ private fun Bubble(
     onRetry: () -> Unit,
     onReadAloud: (() -> Unit)? = null,
     onStopReading: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         horizontalArrangement = if (fromUser) Arrangement.End else Arrangement.Start,
     ) {
         // Wide bubbles: a long answer takes less height; yours and the assistant's may overlap in width.
