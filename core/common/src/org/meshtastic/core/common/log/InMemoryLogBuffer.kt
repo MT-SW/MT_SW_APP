@@ -18,23 +18,26 @@ package org.meshtastic.core.common.log
 
 import co.touchlab.kermit.LogWriter
 import co.touchlab.kermit.Severity
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import kotlinx.atomicfu.locks.SynchronizedObject
+import kotlinx.atomicfu.locks.synchronized
+import kotlinx.datetime.toLocalDateTime
+import org.meshtastic.core.common.util.nowInstant
+import org.meshtastic.core.common.util.systemTimeZone
 
 /**
- * A bounded in-memory ring buffer of recent Kermit log lines. Desktop has no system logcat, so install this writer at
- * startup (`Logger.setLogWriters(platformLogWriter(), InMemoryLogBuffer)`) to let the Debug screen view and export the
- * app's own logs. Lines are formatted to loosely match Android's `logcat -v time` shape (`MM-dd HH:mm:ss.SSS L/tag:
- * message`) so the same viewer/filters work on both platforms.
+ * A bounded in-memory ring buffer of recent Kermit log lines. Desktop and web have no system logcat, so their hosts
+ * install this writer at startup (`Logger.setLogWriters(platformLogWriter(), InMemoryLogBuffer)`) to let the Debug
+ * screen view and export the app's own logs. Lines are formatted to loosely match Android's `logcat -v time` shape
+ * (`MM-dd HH:mm:ss.SSS L/tag: message`, MT_SW adds the time) so the same viewer/filters work on both platforms.
  */
 object InMemoryLogBuffer : LogWriter() {
     private const val MAX_LINES = 5000
     private val lines = ArrayDeque<String>()
-    private val lineTime = SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US)
+    private val lock = SynchronizedObject()
 
     override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {
         val line = buildString {
+            append(timeStamp()).append(' ')
             append(synchronized(lines) { lineTime.format(Date()) }).append(' ')
             append(severity.name.first()) // V/D/I/W/E/A — matches the viewer's level filter
             append('/')
@@ -46,11 +49,19 @@ object InMemoryLogBuffer : LogWriter() {
                 append(throwable.stackTraceToString())
             }
         }
-        synchronized(lines) {
+        synchronized(lock) {
             lines.addLast(line)
             while (lines.size > MAX_LINES) lines.removeFirst()
         }
     }
 
-    fun snapshot(): String = synchronized(lines) { lines.joinToString("\n") }
+    fun snapshot(): String = synchronized(lock) { lines.joinToString("\n") }
+
+    /** `MM-dd HH:mm:ss.SSS` in the local time zone, the way `logcat -v time` writes it. */
+    private fun timeStamp(): String {
+        val t = nowInstant.toLocalDateTime(systemTimeZone)
+        fun two(n: Int) = n.toString().padStart(2, '0')
+        val ms = (t.nanosecond / 1_000_000).toString().padStart(3, '0')
+        return "${t.date.toString().substring(5)} ${two(t.hour)}:${two(t.minute)}:${two(t.second)}.$ms"
+    }
 }
