@@ -15,7 +15,7 @@ dependencies:
 
 settings:
   android:
-    applicationId: pl.sw.mt.fdroid.debug
+    applicationId: pl.sw.mt
     versionName: v6(2.8.6).test.1
 
 test-settings:
@@ -45,6 +45,6 @@ plugins:
   android-build-config:
     enabled: true
     flavor: foss
-    applicationId: pl.sw.mt.fdroid.debug
-    versionCode: 29326334
+    applicationId: pl.sw.mt
+    versionCode: 29326601
     versionName: v6(2.8.6).test.1
