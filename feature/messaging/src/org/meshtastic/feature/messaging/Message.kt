@@ -414,6 +414,15 @@ fun MessageScreen(
     }
     val listReady = hasPerformedInitialScroll || showAnyway
 
+    // The button to scroll down shows only once the list has stayed away from the bottom a moment, so it does not
+    // flash while a new message slides into view by itself.
+    val awayFromBottom = listState.canScrollBackward
+    var showScrollFab by remember { mutableStateOf(false) }
+    LaunchedEffect(awayFromBottom) {
+        if (awayFromBottom) delay(SCROLL_FAB_DELAY_MS)
+        showScrollFab = awayFromBottom
+    }
+
     // Find the index of the first unread message in the paged list
     val firstUnreadIndex by
         remember(pagedMessages.itemCount, firstUnreadMessageUuid) {
@@ -755,7 +764,7 @@ fun MessageScreen(
                 )
             }
             // Show FAB if we can scroll towards the newest messages (index 0).
-            if (listState.canScrollBackward) {
+            if (showScrollFab) {
                 ScrollToBottomFab(
                     coroutineScope = coroutineScope,
                     listState = listState,
@@ -1541,3 +1550,4 @@ private const val INPUT_MIN_ALPHA = 0.12f
 /** The part of the screen's entrance after which the messages start to show (the screen is mostly in by then). */
 private const val MESSAGES_SHOWN_AT = 0.4f
 private const val LIST_SHOW_FALLBACK_MS = 1200L
+private const val SCROLL_FAB_DELAY_MS = 450L
