@@ -814,16 +814,21 @@ fun MessageItem(
                                         modifier = Modifier.size(14.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
-                                    Text(
-                                        text = if (message.hopsAway >= 0) message.hopsAway.toString() else "?",
-                                        style = metadataStyle,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                    if (message.hopsAway > 0) {
-                                        HopsBars(
-                                            hops = message.hopsAway,
-                                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                    ) {
+                                        Text(
+                                            text = if (message.hopsAway >= 0) message.hopsAway.toString() else "?",
+                                            style = metadataStyle,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
+                                        if (message.hopsAway > 0) {
+                                            HopsBars(
+                                                hops = message.hopsAway,
+                                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
                                     }
                                     if (relayNode != null) {
                                         RelayedByLabel(

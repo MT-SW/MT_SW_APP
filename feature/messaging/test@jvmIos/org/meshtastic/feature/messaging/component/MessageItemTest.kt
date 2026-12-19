@@ -353,7 +353,7 @@ class MessageItemTest {
         }
 
         onNodeWithText(relay.user.short_name).assertIsDisplayed()
-        onNodeWithText("Via ", substring = true).assertDoesNotExist()
+        onNodeWithText("via ", substring = true).assertDoesNotExist()
     }
 
     @Test
@@ -362,7 +362,7 @@ class MessageItemTest {
 
         setContent { MessageStatusDialog(message = message, resendOption = false, onResend = {}, onDismiss = {}) }
 
-        onNodeWithText("Via ", substring = true).assertDoesNotExist()
+        onNodeWithText("via ", substring = true).assertDoesNotExist()
     }
 
     @Test
@@ -373,7 +373,7 @@ class MessageItemTest {
                 .copy(fromLocal = false, hopsAway = 2, relayNode = 0x5A)
         openActionsSheet(message, testNode)
 
-        onNodeWithText("Via Ridge (0x5A)").assertIsDisplayed()
+        onNodeWithText("via Ridge (0x5A)").assertIsDisplayed()
     }
 
     @Test
@@ -383,7 +383,7 @@ class MessageItemTest {
             localMessage(node = testNode, status = MessageStatus.RECEIVED).copy(hopsAway = 2, relayNode = 0x5A)
         openActionsSheet(message, testNode)
 
-        onNodeWithText("Via ", substring = true).assertDoesNotExist()
+        onNodeWithText("via ", substring = true).assertDoesNotExist()
     }
 
     private fun ComposeUiTest.openActionsSheet(message: Message, node: Node) {

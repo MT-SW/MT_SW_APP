@@ -4765,7 +4765,7 @@
     <string name="list_reorder_delay_summary">Wie oft die Knotenliste ihre Reihenfolge ändern darf, solange Pakete eintreffen. Eine längere Zeit beruhigt die Liste: Ein Knoten bewegt sich in einem sanften Schritt statt in vielen Rucken.</string>
     <string name="list_reorder_delay_off">Sofort</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
-    <string name="node_relay_via">Über %1$s</string>
+    <string name="node_relay_via">über %1$s</string>
     <string name="node_list_help_hops_title">Hops und „über“</string>
     <string name="node_list_help_hops_body">Hops ist die Anzahl der Geräte, die ein Paket durchlaufen hat, bevor es Ihr Funkgerät erreicht hat. Nur der Balken mit der Hop-Nummer leuchtet. Seine Farbe zeigt, wie weit der Knoten entfernt ist: Gelb für 1 Hop, Orange für 3, Rot für 5 und Violett für 7, die Hops dazwischen in Mischtönen. Je weiter weg, desto wärmer und violetter ist die Farbe, und desto schwächer ist die Verbindung meist. „Über“ ist das Gerät, über das das letzte Paket von diesem Knoten zu Ihnen gelangt ist, also das letzte Relais auf dem Weg.</string>
     <string name="chirpy_hop_controls_any_input">Zum Springen tippen oder klicken, zum Ducken nach unten wischen</string>

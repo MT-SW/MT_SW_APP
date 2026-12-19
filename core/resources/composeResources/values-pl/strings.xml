@@ -5588,7 +5588,7 @@
     <string name="list_reorder_delay_summary">Jak często lista węzłów może zmieniać kolejność, gdy ciągle przychodzą pakiety. Dłuższy czas uspokaja listę: węzeł przesuwa się jednym płynnym ruchem, a nie wieloma szarpnięciami.</string>
     <string name="list_reorder_delay_off">Od razu</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
-    <string name="node_relay_via">Przez %1$s</string>
+    <string name="node_relay_via">przez %1$s</string>
     <string name="node_list_help_hops_title">Skoki i „przez”</string>
     <string name="node_list_help_hops_body">Skoki to liczba urządzeń, przez które pakiet przeszedł, zanim dotarł do Twojego radia. Rząd siedmiu kresek pokazuje to samo: świeci się tylko kreska z numerem skoku. Jej kolor mówi, jak daleko jest węzeł: żółty to 1 skok, pomarańczowy 3, czerwony 5, a fioletowy 7, a skoki pośrednie mają kolory pośrednie. Im dalej, tym kolor jest cieplejszy i bardziej fioletowy, a połączenie zwykle słabsze. „Przez” to urządzenie, przez które dotarł do Ciebie ostatni pakiet od tego węzła, czyli ostatni przekaźnik na trasie.</string>
     <string name="chirpy_hop_controls_any_input">Stuknij lub kliknij, aby skoczyć, przesuń w dół, aby się schylić</string>

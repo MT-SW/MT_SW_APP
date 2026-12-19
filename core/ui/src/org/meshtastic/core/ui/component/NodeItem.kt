@@ -392,8 +392,15 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
                 }
             } else {
                 if (thatNode.hopsAway > 0) {
-                    add { HopsInfo(hops = thatNode.hopsAway, contentColor = contentColor) }
-                    add { HopsBars(hops = thatNode.hopsAway, contentColor = contentColor) }
+                    add {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(HOPS_BARS_GAP_DP.dp),
+                        ) {
+                            HopsInfo(hops = thatNode.hopsAway, contentColor = contentColor)
+                            HopsBars(hops = thatNode.hopsAway, contentColor = contentColor)
+                        }
+                    }
                     relayNode?.let { relay -> add { RelayedByLabel(relayNode = relay, color = contentColor) } }
                 } else if (thatNode.hopsAway == 0 && !thatNode.viaMqtt) {
                     val snr = thatNode.snrOrNull
@@ -780,3 +787,4 @@ fun RelayedByLabel(relayNode: Node, color: Color, modifier: Modifier = Modifier)
 }
 
 private const val RELAY_GAP_DP = 4
+private const val HOPS_BARS_GAP_DP = 2

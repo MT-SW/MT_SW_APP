@@ -55,7 +55,7 @@ class ReactionDialogTest {
             )
         }
 
-        onNodeWithText("Via Ridge (0x5A)").assertIsDisplayed()
+        onNodeWithText("via Ridge (0x5A)").assertIsDisplayed()
     }
 
     @Test
@@ -69,7 +69,7 @@ class ReactionDialogTest {
         }
 
         onNodeWithText("Me", substring = true).assertIsDisplayed()
-        onNodeWithText("Via ", substring = true).assertDoesNotExist()
+        onNodeWithText("via ", substring = true).assertDoesNotExist()
     }
 
     @Test
