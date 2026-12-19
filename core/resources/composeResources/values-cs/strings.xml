@@ -1441,10 +1441,10 @@
     <string name="regenerate_keys_confirmation">Jste si jisti, že chcete obnovit svůj soukromý klíč?\n\nUzly, které si již vyměnily klíče s tímto uzlem, budou muset odebrat tento uzel a vyměnit klíče pro obnovení bezpečné komunikace.</string>
     <string name="regenerate_private_key">Obnovit soukromý klíč</string>
     <plurals name="relays">
-        <item quantity="one">Zachyceno %1$d přeposlání</item>
-        <item quantity="few">Zachyceno %1$d přeposlání</item>
-        <item quantity="many">Zachyceno %1$d přeposlání</item>
-        <item quantity="other">Zachyceno %1$d přeposlání</item>
+        <item quantity="one">Přeposláno zařízeními: %1$d</item>
+        <item quantity="few">Přeposláno zařízeními: %1$d</item>
+        <item quantity="many">Přeposláno zařízeními: %1$d</item>
+        <item quantity="other">Přeposláno zařízeními: %1$d</item>
     </plurals>
     <!-- REMOTE -->
     <string name="remote">Vzdálený</string>

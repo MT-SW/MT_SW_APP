@@ -1214,8 +1214,8 @@
     <string name="regenerate_keys_confirmation">您确定要重新生成您的私钥吗？\n\n曾与此节点交换过密钥的节点将需要删除该节点并重新交换密钥以恢复安全通信。</string>
     <string name="regenerate_private_key">重新生成私钥</string>
     <plurals name="relays">
-        <item quantity="one">听到 %1$d 个转发</item>
-        <item quantity="other">连接到的 %1$d 中继节点</item>
+        <item quantity="one">转发的设备数：%1$d</item>
+        <item quantity="other">转发的设备数：%1$d</item>
     </plurals>
     <string name="reload">刷新</string>
     <!-- REMOTE -->

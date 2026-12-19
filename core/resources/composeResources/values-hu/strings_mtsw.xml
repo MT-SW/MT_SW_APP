@@ -3925,8 +3925,8 @@
     <string name="refresh_metadata">Metaadatok frissítése</string>
     <string name="relayed_by">Továbbította: %1$s</string>
     <plurals name="relays">
-        <item quantity="one">%1$d továbbító hallható</item>
-        <item quantity="other">%1$d továbbító hallható</item>
+        <item quantity="one">Továbbító eszközök: %1$d</item>
+        <item quantity="other">Továbbító eszközök: %1$d</item>
     </plurals>
     <string name="remote_add_to_list">Hozzáadás a listához</string>
     <string name="remote_admin_unreachable">A csomópont nem érhető el — próbáld újra, vagy menj közelebb.</string>

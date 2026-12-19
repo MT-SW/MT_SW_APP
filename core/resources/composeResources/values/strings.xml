@@ -4227,8 +4227,8 @@
     <string name="regenerate_private_key">Regenerate Private Key</string>
     <string name="relayed_by">Relayed by %1$s</string>
     <plurals name="relays">
-        <item quantity="one">Heard %1$d relay</item>
-        <item quantity="other">Heard %1$d relays</item>
+        <item quantity="one">Relayed by devices: %1$d</item>
+        <item quantity="other">Relayed by devices: %1$d</item>
     </plurals>
     <string name="reload">Reload</string>
     <!-- REMOTE -->

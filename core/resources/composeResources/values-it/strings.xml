@@ -1196,8 +1196,8 @@
     <string name="regenerate_keys_confirmation">Sei sicuro di voler rigenerare la tua chiave privata?\n\nI nodi che potrebbero aver precedentemente scambiato le chiavi con questo nodo dovranno rimuovere quel nodo ed effettuare di nuovo lo scambio di chiavi per ristabilire la sicurezza nella comunicazione.</string>
     <string name="regenerate_private_key">Rigenera Chiavi Private</string>
     <plurals name="relays">
-        <item quantity="one">Sentito %1$d relay</item>
-        <item quantity="other">Sentiti %1$d relay</item>
+        <item quantity="one">Ritrasmesso da dispositivi: %1$d</item>
+        <item quantity="other">Ritrasmesso da dispositivi: %1$d</item>
     </plurals>
     <string name="reload">Ricarica</string>
     <!-- REMOTE -->

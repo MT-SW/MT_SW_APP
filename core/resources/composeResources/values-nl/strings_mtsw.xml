@@ -4177,8 +4177,8 @@
     <string name="regenerate_private_key">Nieuwe privésleutel genereren</string>
     <string name="relayed_by">Doorgestuurd door %1$s</string>
     <plurals name="relays">
-        <item quantity="one">%1$d relay gehoord</item>
-        <item quantity="other">%1$d relays gehoord</item>
+        <item quantity="one">Doorgestuurd door apparaten: %1$d</item>
+        <item quantity="other">Doorgestuurd door apparaten: %1$d</item>
     </plurals>
     <string name="reload">Opnieuw laden</string>
     <string name="remote">Extern</string>

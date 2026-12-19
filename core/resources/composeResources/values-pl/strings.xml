@@ -2025,10 +2025,10 @@
     <string name="regenerate_keys_confirmation">Czy na pewno chcesz wygenerować nowy klucz prywatny?\n\nWęzły, które mogły wcześniej wymienić klucze z tym węzłem, będą musiały go usunąć i ponownie wymienić klucze, aby wznowić bezpieczną komunikację.</string>
     <string name="regenerate_private_key">Wygeneruj nowy klucz prywatny</string>
     <plurals name="relays">
-        <item quantity="one">Usłyszano %1$d przekaźnik</item>
-        <item quantity="few">Usłyszano %1$d przekaźniki</item>
-        <item quantity="many">Usłyszano %1$d przekaźników</item>
-        <item quantity="other">Usłyszano %1$d przekaźnika</item>
+        <item quantity="one">Przekazano dalej przez urządzenia: %1$d</item>
+        <item quantity="few">Przekazano dalej przez urządzenia: %1$d</item>
+        <item quantity="many">Przekazano dalej przez urządzenia: %1$d</item>
+        <item quantity="other">Przekazano dalej przez urządzenia: %1$d</item>
     </plurals>
     <string name="reload">Wczytaj ponownie</string>
     <!-- REMOTE -->

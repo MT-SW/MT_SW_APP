@@ -3335,8 +3335,8 @@
     <string name="red">赤</string>
     <string name="relayed_by">%1$s が中継</string>
     <plurals name="relays">
-        <item quantity="one">%1$d 個の中継を受信</item>
-        <item quantity="other">中継ノードを %1$d 台受信</item>
+        <item quantity="one">中継したデバイス: %1$d</item>
+        <item quantity="other">中継したデバイス: %1$d</item>
     </plurals>
     <string name="remote_add_to_list">一覧に追加</string>
     <string name="remote_clear_selection">選択を解除</string>

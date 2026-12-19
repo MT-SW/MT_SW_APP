@@ -4281,8 +4281,8 @@
     <string name="regenerate_private_key">Δημιουργία νέου ιδιωτικού κλειδιού</string>
     <string name="relayed_by">Μεταδόθηκε από %1$s</string>
     <plurals name="relays">
-        <item quantity="one">Ακούστηκε %1$d αναμεταδότης</item>
-        <item quantity="other">Ακούστηκαν %1$d αναμεταδότες</item>
+        <item quantity="one">Αναμετάδοση από συσκευές: %1$d</item>
+        <item quantity="other">Αναμετάδοση από συσκευές: %1$d</item>
     </plurals>
     <string name="reload">Φόρτωση ξανά</string>
     <string name="remote">Απομακρυσμένο</string>

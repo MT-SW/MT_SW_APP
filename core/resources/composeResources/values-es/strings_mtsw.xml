@@ -3927,8 +3927,8 @@
     <string name="refresh_metadata">Actualizar metadatos</string>
     <string name="relayed_by">Retransmitido por %1$s</string>
     <plurals name="relays">
-        <item quantity="one">Se escuchó %1$d retransmisor</item>
-        <item quantity="other">Se escucharon %1$d retransmisores</item>
+        <item quantity="one">Retransmitido por dispositivos: %1$d</item>
+        <item quantity="other">Retransmitido por dispositivos: %1$d</item>
     </plurals>
     <string name="remote_add_to_list">Añadir a la lista</string>
     <string name="remote_admin_unreachable">No se pudo contactar con el nodo: inténtelo de nuevo o acérquese.</string>

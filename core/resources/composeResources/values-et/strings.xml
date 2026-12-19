@@ -1338,8 +1338,8 @@
     <string name="regenerate_keys_confirmation">Kas olete kindel, et soovite oma privaatvõtit uuesti luua?\n\nSõlmed, mis võisid selle sõlmega varem võtmeid vahetanud, peavad turvalise suhtluse jätkamiseks selle sõlme eemaldama ja võtmed uuesti vahetama.</string>
     <string name="regenerate_private_key">Loo uus privaatvõti</string>
     <plurals name="relays">
-        <item quantity="one">Kuuldud vahendaja %1$d</item>
-        <item quantity="other">Kuuldud %1$d vahendajat</item>
+        <item quantity="one">Edastanud seadmed: %1$d</item>
+        <item quantity="other">Edastanud seadmed: %1$d</item>
     </plurals>
     <string name="reload">Lae uuesti</string>
     <!-- REMOTE -->

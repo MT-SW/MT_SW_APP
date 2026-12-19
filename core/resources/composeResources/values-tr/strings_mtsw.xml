@@ -4094,8 +4094,8 @@
     <string name="regenerate_private_key">Yeni özel anahtar oluştur</string>
     <string name="relayed_by">%1$s tarafından aktarıldı</string>
     <plurals name="relays">
-        <item quantity="one">%1$d aktarıcı duyuldu</item>
-        <item quantity="other">%1$d aktarıcı duyuldu</item>
+        <item quantity="one">Aktaran cihazlar: %1$d</item>
+        <item quantity="other">Aktaran cihazlar: %1$d</item>
     </plurals>
     <string name="reload">Yeniden yükle</string>
     <string name="remote">Uzak</string>

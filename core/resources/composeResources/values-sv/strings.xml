@@ -888,8 +888,8 @@
     <string name="regenerate_keys_confirmation">Är du säker på att du vill skapa ny privat nyckel?\n\nNoder som tidigare har bytt nycklar med den här noden måste ta bort den gamla anslutningen och utbyta nycklar på nytt för att kunna återuppta säker kommunikation.</string>
     <string name="regenerate_private_key">Förnya nyckel</string>
     <plurals name="relays">
-        <item quantity="one">Hört %1$d relä</item>
-        <item quantity="other">Hört %1$d reläer</item>
+        <item quantity="one">Vidarebefordrat av enheter: %1$d</item>
+        <item quantity="other">Vidarebefordrat av enheter: %1$d</item>
     </plurals>
     <!-- REMOTE -->
     <string name="remote">Fjärr</string>

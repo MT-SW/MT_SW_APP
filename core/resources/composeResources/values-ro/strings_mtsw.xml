@@ -3782,9 +3782,9 @@
     <string name="refresh_metadata">Reîmprospătați metadatele</string>
     <string name="relayed_by">Transmis de %1$s</string>
     <plurals name="relays">
-        <item quantity="one">Auzit %1$d releu</item>
-        <item quantity="few">Auzite %1$d relee</item>
-        <item quantity="other">Auzite %1$d de relee</item>
+        <item quantity="one">Retransmis de dispozitive: %1$d</item>
+        <item quantity="few">Retransmis de dispozitive: %1$d</item>
+        <item quantity="other">Retransmis de dispozitive: %1$d</item>
     </plurals>
     <string name="reload">Reîncărcați</string>
     <string name="remote_add_to_list">Adăugați în listă</string>

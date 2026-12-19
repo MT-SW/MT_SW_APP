@@ -1120,8 +1120,8 @@
     <string name="regenerate_keys_confirmation">Sind Sie sicher, dass Sie den privaten Schlüssel neu erstellen möchten?\n\nAndere Knoten, die bereits Schlüssel mit diesem Knoten ausgetauscht haben, müssen diesen entfernen und erneut austauschen, um eine sichere Kommunikation fortzusetzen.</string>
     <string name="regenerate_private_key">Privaten Schlüssel neu erstellen</string>
     <plurals name="relays">
-        <item quantity="one">Höre %1$d Relais</item>
-        <item quantity="other">Höre %1$d Relais</item>
+        <item quantity="one">Weitergeleitet von Geräten: %1$d</item>
+        <item quantity="other">Weitergeleitet von Geräten: %1$d</item>
     </plurals>
     <string name="reload">Neu laden</string>
     <!-- REMOTE -->

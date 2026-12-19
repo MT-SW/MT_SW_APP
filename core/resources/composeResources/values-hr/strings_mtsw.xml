@@ -4329,9 +4329,9 @@
     <string name="regenerate_private_key">Generiraj novi privatni ključ</string>
     <string name="relayed_by">Prosljeđeno preko: %1$s</string>
     <plurals name="relays">
-        <item quantity="one">Čuo %1$d prosljednik</item>
-        <item quantity="few">Čuo %1$d prosljednika</item>
-        <item quantity="other">Čuo %1$d prosljednika</item>
+        <item quantity="one">Proslijedili uređaji: %1$d</item>
+        <item quantity="few">Proslijedili uređaji: %1$d</item>
+        <item quantity="other">Proslijedili uređaji: %1$d</item>
     </plurals>
     <string name="reload">Ponovno učitaj</string>
     <string name="remote">Daljinski</string>

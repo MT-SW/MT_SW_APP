@@ -4181,10 +4181,10 @@
     <string name="regenerate_private_key">Vygenerovať nový súkromný kľúč</string>
     <string name="relayed_by">Prenáša %1$s</string>
     <plurals name="relays">
-        <item quantity="one">Počuté %1$d prenos</item>
-        <item quantity="few">Počuté %1$d prenosy</item>
-        <item quantity="many">Počuté %1$d prenosov</item>
-        <item quantity="other">Počuté %1$d prenosov</item>
+        <item quantity="one">Preposlané zariadeniami: %1$d</item>
+        <item quantity="few">Preposlané zariadeniami: %1$d</item>
+        <item quantity="many">Preposlané zariadeniami: %1$d</item>
+        <item quantity="other">Preposlané zariadeniami: %1$d</item>
     </plurals>
     <string name="reload">Znovu načítať</string>
     <string name="remote">Vzdialený</string>

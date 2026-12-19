@@ -3420,8 +3420,8 @@
     <string name="red">Червен</string>
     <string name="relayed_by">Препратено от %1$s</string>
     <plurals name="relays">
-        <item quantity="one">Чут е %1$d препредавател</item>
-        <item quantity="other">Чути са %1$d препредавателя</item>
+        <item quantity="one">Предадено от устройства: %1$d</item>
+        <item quantity="other">Предадено от устройства: %1$d</item>
     </plurals>
     <string name="remote_add_to_list">Добави в списъка</string>
     <string name="remote_admin_unreachable">Не можа да се свърже с възела — опитайте отново или се приближете.</string>

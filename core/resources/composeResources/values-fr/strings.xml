@@ -1055,8 +1055,8 @@
     <string name="regenerate_keys_confirmation">Êtes-vous sûr de vouloir régénérer votre clé privée ?\n\nLes nœuds qui peuvent avoir précédemment échangé des clés avec ce nœud devront supprimer ce nœud et ré-échanger des clés afin de reprendre une communication sécurisée.</string>
     <string name="regenerate_private_key">Régénérer la clé privée</string>
     <plurals name="relays">
-        <item quantity="one">Entendu par %1$d relai</item>
-        <item quantity="other">Entendu par %1$d relais</item>
+        <item quantity="one">Relayé par des appareils : %1$d</item>
+        <item quantity="other">Relayé par des appareils : %1$d</item>
     </plurals>
     <!-- REMOTE -->
     <string name="remote">Distant</string>

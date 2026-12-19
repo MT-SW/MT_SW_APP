@@ -50,7 +50,7 @@ fun DeliveryInfo(
     relayNodes: List<Node> = emptyList(),
     onConfirm: (() -> Unit) = {},
     onDismiss: () -> Unit = {},
-) = InfoWindow(title = stringResource(title), onDismiss = onDismiss) {
+) = InfoWindow(title = stringResource(title), onDismiss = onDismiss, compact = true) {
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         text?.let {
             Text(

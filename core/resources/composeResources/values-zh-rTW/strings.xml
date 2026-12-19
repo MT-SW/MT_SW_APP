@@ -917,7 +917,7 @@
     <string name="regenerate_keys_confirmation">您確定要重新產生密鑰嗎?\n\n連線過的其他節點需要刪除並重新交換金鑰後才能恢復加密通訊連線。</string>
     <string name="regenerate_private_key">重新產生私鑰</string>
     <plurals name="relays">
-        <item quantity="other">接收到 %1$d 個中繼</item>
+        <item quantity="other">轉發的裝置數：%1$d</item>
     </plurals>
     <string name="reload">重新載入</string>
     <!-- REMOTE -->

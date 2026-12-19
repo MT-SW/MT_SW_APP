@@ -962,10 +962,10 @@
     <string name="regenerate_keys_confirmation">Ви впевнені, що хочете новий закритий ключ?\n\nВузли, які, можливо, раніше обмінялись ключами з цим вузлом, повинні будуть видалити даний вузол і знову обмінятись ключами щоб відновити безпечний зв'язок.</string>
     <string name="regenerate_private_key">Згенерувати закритий ключ</string>
     <plurals name="relays">
-        <item quantity="one">Пройшло через %1$d вузол</item>
-        <item quantity="few">Пройшло через %1$d вузлів</item>
-        <item quantity="many">Пройшло через %1$d вузли</item>
-        <item quantity="other">Пройшло через %1$d вузли</item>
+        <item quantity="one">Передано далі пристроями: %1$d</item>
+        <item quantity="few">Передано далі пристроями: %1$d</item>
+        <item quantity="many">Передано далі пристроями: %1$d</item>
+        <item quantity="other">Передано далі пристроями: %1$d</item>
     </plurals>
     <string name="reload">Перезавантажити</string>
     <!-- REMOTE -->

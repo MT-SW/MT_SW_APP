@@ -3987,8 +3987,8 @@
     <string name="refresh_metadata">Atualizar metadados</string>
     <string name="relayed_by">Retransmitido por %1$s</string>
     <plurals name="relays">
-        <item quantity="one">Ouvido %1$d retransmissor</item>
-        <item quantity="other">Ouvidos %1$d retransmissores</item>
+        <item quantity="one">Retransmitido por dispositivos: %1$d</item>
+        <item quantity="other">Retransmitido por dispositivos: %1$d</item>
     </plurals>
     <string name="reload">Recarregar</string>
     <string name="remote_add_to_list">Adicionar à lista</string>
