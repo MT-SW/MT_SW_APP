@@ -135,8 +135,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         /** [PAGE_MOTION_SCALES] index of the normal speed. */
         const val PAGE_MOTION_SCALE_NORMAL = 4
 
-        /** The index the animations start at: ×2, clearly visible (the person can change every slider). */
-        const val PAGE_MOTION_SCALE_DEFAULT = 8
+        /** The index the animations start at: ×2.5, clearly visible (the person can change every slider). */
+        const val PAGE_MOTION_SCALE_DEFAULT = 10
 
         /**
          * Cards and windows that appear (a card on the map, a dialog): the scale, an index into [PAGE_MOTION_SCALES].
@@ -179,8 +179,8 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val MESSAGE_MOTION_GROW = 2
         const val MESSAGE_MOTION_FADE = 3
 
-        /** [PAGE_MOTION_SCALES] index of ×2, where the messages start. */
-        const val MESSAGE_MOTION_SCALE_DEFAULT = 8
+        /** [PAGE_MOTION_SCALES] index of ×3, where the messages start. */
+        const val MESSAGE_MOTION_SCALE_DEFAULT = 11
 
         /** The route (traceroute) on the map fading in: an index into [PAGE_MOTION_SCALES]. */
         const val ROUTE_MOTION_SCALE = "motion.routeScale"
