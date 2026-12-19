@@ -63,6 +63,7 @@ import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.compass_title
 import org.meshtastic.core.resources.getString
 import org.meshtastic.core.resources.open_compass
+import org.meshtastic.core.testing.lifecycle.TestLifecycleOwner
 import org.meshtastic.core.testing.radio.FakeRadioConfigRepository
 import org.meshtastic.core.testing.radio.FakeRadioController
 import org.meshtastic.core.ui.util.HikeImporter

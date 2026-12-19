@@ -19,9 +19,7 @@ package org.meshtastic.feature.widget
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.Configuration
-import android.os.Build
 import android.os.Bundle
-import android.util.SizeF
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -29,7 +27,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.os.BundleCompat
 import androidx.glance.LocalContext
 import androidx.glance.LocalGlanceId
 import androidx.glance.LocalSize
@@ -182,16 +179,6 @@ internal object WidgetSizes {
             ?.takeIf { !it.isEmpty } ?: LocalAppWidgetOptions.current
     }
 
-    private infix fun DpSize.fitsIn(cell: DpSize?): Boolean =
-        cell != null && width <= cell.width && height <= cell.height
-
-    // The size this breakpoint shows at isn't reported, so count for the smallest: slack, never a clip.
-    private fun List<DpSize>.smallestBounds(): DpSize? =
-        if (isEmpty()) null else DpSize(minOf { it.width }, minOf { it.height })
-
-    /** The breakpoint after [value], or [Dp.Infinity] past the last. */
-    private fun List<Dp>.nextAbove(value: Dp): Dp = firstOrNull { it > value } ?: Dp.Infinity
-
     /**
      * How many reading columns the cell holds: two from four cells up, where a label and value pair fits in each. The
      * width counts in font-scaled dp, since the labels grow with the font and a column too narrow for them clips.
@@ -259,3 +246,13 @@ private fun Bundle.reportedCells(): ReportedCells {
         landscape = if (maxWidth > 0 && minHeight > 0) DpSize(maxWidth.dp, minHeight.dp) else null,
     )
 }
+
+private infix fun DpSize.fitsIn(cell: DpSize?): Boolean =
+    cell != null && width <= cell.width && height <= cell.height
+
+// The size this breakpoint shows at isn't reported, so count for the smallest: slack, never a clip.
+private fun List<DpSize>.smallestBounds(): DpSize? =
+    if (isEmpty()) null else DpSize(minOf { it.width }, minOf { it.height })
+
+/** The breakpoint after [value], or [Dp.Infinity] past the last. */
+private fun List<Dp>.nextAbove(value: Dp): Dp = firstOrNull { it > value } ?: Dp.Infinity

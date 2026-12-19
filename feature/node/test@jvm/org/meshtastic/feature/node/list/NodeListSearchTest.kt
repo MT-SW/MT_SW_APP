@@ -46,6 +46,7 @@ import org.meshtastic.core.testing.node.FakeNodeRepository
 import org.meshtastic.core.testing.packet.FakeMeshLogRepository
 import org.meshtastic.core.testing.platform.FakeLocaleUnitsProvider
 import org.meshtastic.core.testing.prefs.FakeUiPrefs
+import org.meshtastic.core.testing.radio.FakeRadioController
 import org.meshtastic.core.testing.radio.FakeRadioInterfaceService
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.feature.node.component.NODE_FILTER_SEARCH_BAR_INPUT_FIELD_TAG
