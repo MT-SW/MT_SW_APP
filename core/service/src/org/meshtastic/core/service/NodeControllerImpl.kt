@@ -19,12 +19,19 @@ package org.meshtastic.core.service
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.meshtastic.core.common.util.handledLaunch
 import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.NodeController
+import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.RadioRequestRejectedException
+import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.AdminApi
 import org.meshtastic.sdk.AdminResult
@@ -43,7 +50,30 @@ internal class NodeControllerImpl(
     private val serviceNotifications: MeshNotificationManager,
     private val packetRepository: Lazy<PacketRepository>,
     private val scope: CoroutineScope,
+    private val nodeRepository: NodeRepository,
+    private val uiPrefs: UiPrefs,
 ) : NodeController {
+
+    init {
+        // MT_SW: removals the radio has not confirmed (the link dropped first) go out again after every connect.
+        scope.launch {
+            sessionAdmin.activeSession.collectLatest { session -> if (session != null) resumePendingRemovals() }
+        }
+    }
+
+    private suspend fun resumePendingRemovals() {
+        delay(RESUME_SETTLE_MS)
+        val myNum = withTimeoutOrNull(RESUME_WAIT_MS) { nodeManager.myNodeNum.filterNotNull().first() } ?: return
+        val pending = uiPrefs.pendingRadioRemovals(myNum)
+        if (pending.isEmpty()) return
+        Logger.i { "Pending node removals: sending ${pending.size} remove command(s) to the radio again" }
+        nodeRepository.deleteNodes(pending.toList())
+        for (nodeNum in pending) {
+            removeByNodenum(nodeNum)
+            delay(RESUME_PACING_MS)
+        }
+        Logger.i { "Pending node removals: ${pending.size} command(s) sent, waiting for the radio to confirm" }
+    }
 
     @Suppress("ReturnCount")
     override suspend fun setFavorite(nodeNum: Int, favorite: Boolean, destNum: Int?): Boolean {
@@ -109,7 +139,14 @@ internal class NodeControllerImpl(
 
     override suspend fun removeByNodenum(nodeNum: Int) {
         nodeManager.removeByNodenum(nodeNum)
-        nodeManager.myNodeNum.value ?: return
+        val myNum = nodeManager.myNodeNum.value ?: return
+        // Written down first: the radio answers slowly over Bluetooth, and a link that drops before it has handled
+        // the command must not bring the node back. Cleared again when the radio confirms.
+        uiPrefs.editPendingRadioRemovals(myNum) { it + nodeNum }
+        if (sessionAdmin.activeSession.value == null) {
+            Logger.i { "Node removal for $nodeNum kept for the next connection (no radio session)" }
+            return
+        }
         // A busy moment can make the radio link refuse the command; wait and try again, or the radio keeps the node and
         // it returns on the next connect.
         repeat(REMOVE_ATTEMPTS) { attempt ->
@@ -117,7 +154,11 @@ internal class NodeControllerImpl(
                 sessionAdmin.launch(
                     "Remove node",
                     onResult = { result ->
-                        if (result !is AdminResult.Success) nodeManager.cancelPendingRemoval(nodeNum)
+                        if (result is AdminResult.Success) {
+                            uiPrefs.editPendingRadioRemovals(myNum) { it - nodeNum }
+                        } else {
+                            nodeManager.cancelPendingRemoval(nodeNum)
+                        }
                     },
                 ) {
                     removeNode(NodeId(nodeNum))
@@ -137,3 +178,6 @@ internal class NodeControllerImpl(
 
 private const val REMOVE_ATTEMPTS = 8
 private const val REMOVE_RETRY_DELAY_MS = 100L
+private const val RESUME_SETTLE_MS = 8_000L
+private const val RESUME_WAIT_MS = 30_000L
+private const val RESUME_PACING_MS = 40L

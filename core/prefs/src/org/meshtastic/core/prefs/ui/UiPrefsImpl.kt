@@ -909,6 +909,22 @@ class UiPrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDisp
         scope.launch { dataStore.edit { it[KEY_AUTO_CLEAN_NODES_LAST_RUN] = millis } }
     }
 
+    override suspend fun pendingRadioRemovals(radioNodeNum: Int): Set<Int> =
+        decodeNodeNums(dataStore.data.first()[stringPrefsKey(pendingRemovalsKey(radioNodeNum))])
+
+    override suspend fun editPendingRadioRemovals(radioNodeNum: Int, edit: (Set<Int>) -> Set<Int>) {
+        val key = stringPrefsKey(pendingRemovalsKey(radioNodeNum))
+        dataStore.edit { prefs ->
+            val updated = edit(decodeNodeNums(prefs[key]))
+            if (updated.isEmpty()) prefs.remove(key) else prefs[key] = updated.joinToString(",")
+        }
+    }
+
+    private fun pendingRemovalsKey(radioNodeNum: Int) = "pending-radio-removals-$radioNodeNum"
+
+    private fun decodeNodeNums(text: String?): Set<Int> =
+        text.orEmpty().split(',').mapNotNull { it.trim().toIntOrNull() }.toSet()
+
     override val chirpyHopBestScore: StateFlow<Int> =
         dataStore.data.map { it[KEY_CHIRPY_HOP_BEST_SCORE] ?: 0 }.stateIn(scope, SharingStarted.Eagerly, 0)
 

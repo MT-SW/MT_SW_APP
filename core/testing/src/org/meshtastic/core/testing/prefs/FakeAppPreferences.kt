@@ -438,6 +438,15 @@ class FakeUiPrefs : UiPrefs {
         autoCleanNodesLastRunMillis.value = millis
     }
 
+    private val pendingRadioRemovalsByRadio = mutableMapOf<Int, Set<Int>>()
+
+    override suspend fun pendingRadioRemovals(radioNodeNum: Int): Set<Int> =
+        pendingRadioRemovalsByRadio[radioNodeNum].orEmpty()
+
+    override suspend fun editPendingRadioRemovals(radioNodeNum: Int, edit: (Set<Int>) -> Set<Int>) {
+        pendingRadioRemovalsByRadio[radioNodeNum] = edit(pendingRadioRemovals(radioNodeNum))
+    }
+
     override val chirpyHopBestScore = MutableStateFlow(0)
 
     override fun recordChirpyHopScore(score: Int) {

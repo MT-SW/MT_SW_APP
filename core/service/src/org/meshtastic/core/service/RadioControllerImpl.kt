@@ -163,6 +163,8 @@ class RadioControllerImpl(
         serviceNotifications,
         packetRepository,
         scope,
+        nodeRepository,
+        uiPrefs,
     ),
     QueryController by QueryControllerImpl(
         radioInterfaceService,

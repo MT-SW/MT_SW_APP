@@ -920,6 +920,26 @@ class RadioControllerImplTest {
         assertTrue(admin.commands.isEmpty())
     }
 
+    // MT_SW: a removal the radio has not confirmed stays on disk and is cleared by the radio's confirmation.
+    @Test
+    fun removeByNodenumKeepsTheRemovalOnDiskWithoutASession() = runTest {
+        val controller = editController(backgroundScope, recordingAdmin(), activeSession = null)
+
+        controller.removeByNodenum(nodeNum = 55)
+
+        assertEquals(setOf(55), uiPrefs.pendingRadioRemovals(1234))
+    }
+
+    @Test
+    fun removeByNodenumClearsTheOnDiskRemovalWhenTheRadioConfirms() = runTest {
+        val controller = editController(backgroundScope, recordingAdmin())
+
+        controller.removeByNodenum(nodeNum = 56)
+        advanceUntilIdle()
+
+        assertTrue(uiPrefs.pendingRadioRemovals(1234).isEmpty())
+    }
+
     @Test
     fun sendInputEventSendsTheSdkCommandAndIsDroppedWithoutASession() = runTest {
         val admin = recordingAdmin()

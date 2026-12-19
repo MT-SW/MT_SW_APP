@@ -641,6 +641,15 @@ interface UiPrefs {
 
     fun setAutoCleanNodesLastRunMillis(millis: Long)
 
+    /**
+     * MT_SW: node numbers the user removed in the app but whose removal the radio [radioNodeNum] has not confirmed yet.
+     * Kept on disk so a link that drops before the radio has handled every command does not bring the nodes back.
+     */
+    suspend fun pendingRadioRemovals(radioNodeNum: Int): Set<Int>
+
+    /** Changes the set of [pendingRadioRemovals] of the radio [radioNodeNum]. */
+    suspend fun editPendingRadioRemovals(radioNodeNum: Int, edit: (Set<Int>) -> Set<Int>)
+
     /** Highest Chirpy Hop score reached on this device. */
     val chirpyHopBestScore: StateFlow<Int>
 

@@ -97,8 +97,7 @@ open class CleanNodeDatabaseUseCase(
         // Run to the end even if the screen is closed meanwhile, and pace the commands: a Bluetooth link only accepts
         // a few queued writes at a time, so a burst of hundreds of removals would otherwise be mostly dropped.
         if (state != ConnectionState.Connected) {
-            Logger.w { "Clean nodes: radio not connected ($state), nodes were not removed from the radio" }
-            return
+            Logger.w { "Clean nodes: radio not connected ($state), removal is kept for the next connection" }
         }
         withContext(NonCancellable) {
             for (nodeNum in nodeNums) {
