@@ -85,10 +85,10 @@ import org.meshtastic.core.ui.util.LocalNfcEmulationSupported
 import org.meshtastic.core.ui.util.LocalNfcEmulatorProvider
 import org.meshtastic.core.ui.util.LocalNfcScannerSupported
 import org.meshtastic.core.ui.util.LocalNfcWriterProvider
+import org.meshtastic.core.ui.util.QrFormat
 import org.meshtastic.core.ui.util.SetScreenBrightness
 import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.rememberQrCodeBitmap
-import org.meshtastic.core.ui.util.QrFormat
 import org.meshtastic.core.ui.util.rememberSaveQrCode
 import org.meshtastic.core.ui.util.rememberShareTextWithImage
 import org.meshtastic.core.ui.util.shareSavesImage
@@ -245,7 +245,10 @@ fun QrDialog(
                     }
                 }
 
-                Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     QrFormat.entries.forEach { format ->
                         FilterChip(
                             selected = qrFormat == format,
@@ -257,7 +260,11 @@ fun QrDialog(
 
                 OutlinedButton(
                     onClick = {
-                        if (savesImage) saveQr(uriString, qrFormat) else shareWithImage(uriString, shareSubject, qrBitmap)
+                        if (savesImage) {
+                            saveQr(uriString, qrFormat)
+                        } else {
+                            shareWithImage(uriString, shareSubject, qrBitmap)
+                        }
                     },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 ) {

@@ -23,7 +23,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
-class QrExportTest {
+class QrFormatTest {
     @Test
     fun pngIsAValidImageWithTheQrModules() {
         val image = assertNotNull(ImageIO.read(ByteArrayInputStream(encodeQrPng("https://meshtastic.org/e/#test"))))

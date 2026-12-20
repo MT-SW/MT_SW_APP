@@ -49,8 +49,10 @@ private fun qrModules(text: String): QrModules {
     val raw = QRCode.ofSquares().withErrorCorrectionLevel(ErrorCorrectionLevel.HIGH).build(text).rawData
     val total = raw.size + QUIET_ZONE * 2
     val dark = BooleanArray(total * total)
-    for (row in raw.indices) for (col in raw.indices) {
-        if (raw[row][col].dark) dark[(row + QUIET_ZONE) * total + col + QUIET_ZONE] = true
+    for (row in raw.indices) {
+        for (col in raw.indices) {
+            if (raw[row][col].dark) dark[(row + QUIET_ZONE) * total + col + QUIET_ZONE] = true
+        }
     }
     return QrModules(total, dark)
 }
@@ -98,12 +100,16 @@ internal fun encodeQrPng(text: String): ByteArray {
     chunk("IHDR", int(px) + int(px) + byteArrayOf(1, 0, 0, 0, 0)) // 1-bit grayscale
     // zlib stream of stored blocks
     val z = ArrayList<Byte>(raw.size + 64)
-    z.add(0x78.toByte()); z.add(0x01.toByte())
+    z.add(0x78.toByte())
+    z.add(0x01.toByte())
     var pos = 0
     while (pos < raw.size) {
         val n = minOf(65535, raw.size - pos)
         z.add((if (pos + n >= raw.size) 1 else 0).toByte())
-        z.add(n.toByte()); z.add((n ushr 8).toByte()); z.add(n.inv().toByte()); z.add((n.inv() ushr 8).toByte())
+        z.add(n.toByte())
+        z.add((n ushr 8).toByte())
+        z.add(n.inv().toByte())
+        z.add((n.inv() ushr 8).toByte())
         for (i in pos until pos + n) z.add(raw[i])
         pos += n
     }
@@ -132,15 +138,14 @@ private fun adler32(data: ByteArray): Int {
 }
 
 /** The QR code for [text] in the chosen [format]. */
-internal fun encodeQr(text: String, format: QrFormat): ByteArray =
-    when (format) {
-        QrFormat.PNG -> encodeQrPng(text)
-        QrFormat.SVG -> encodeQrSvg(text)
-    }
+internal fun encodeQr(text: String, format: QrFormat): ByteArray = when (format) {
+    QrFormat.PNG -> encodeQrPng(text)
+    QrFormat.SVG -> encodeQrSvg(text)
+}
 
 /**
- * Returns a function that asks where to save the QR code of a text in the chosen format (file dialog or the system
- * save screen), then reports the result with a short message. Errors go to the log.
+ * Returns a function that asks where to save the QR code of a text in the chosen format (file dialog or the system save
+ * screen), then reports the result with a short message. Errors go to the log.
  */
 @Composable
 fun rememberSaveQrCode(): (text: String, format: QrFormat) -> Unit {
