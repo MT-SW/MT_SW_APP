@@ -19,6 +19,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- **Uloženie QR kódu do súboru (všetky verzie, 20. decembra 2026).** QR kód je možné uložiť ako obrázok PNG alebo SVG na Androide, počítači a iPhone/iPade. Formát sa vyberá v okne QR kódu.
 - **Zmeny oproti originálu (20. decembra 2026).** QR kód je možné uložiť ako obrázok PNG (počítač; na Androide a iPhone zostáva zdieľanie). MQTT na počítači dôveruje certifikátom systému. Obnovenie údajov zariadení a firmvéru už neopakuje zbytočné sťahovanie. Výber témy skrýva „Dynamickú“, ak ju systém nepodporuje.
 - **Zmeny z originálu (všetky verzie, 17. decembra 2026).** Kanál možno stlmiť na zariadení (bzučiak, LED, displej a oznámenia v telefónoch; firmvér 2.7.13 alebo novší). Pri neodoslanej správe vidno dôvod. Opakované odoslanie má plný čas na potvrdenie.
 - **Zmeny z pôvodnej aplikácie (14. decembra 2026).** Pri nezhode verejného kľúča vidno oba kľúče. Zdieľaný odkaz na kontakt alebo kanály obsahuje obrázok QR kódu (Android, iPhone/iPad). Licencovaný režim podrobnejšie opisuje podpisy.

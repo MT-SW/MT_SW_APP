@@ -19,6 +19,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- **Spremanje QR koda u datoteku (sve verzije, 20. prosinca 2026.).** QR kod može se spremiti kao slika PNG ili SVG na Androidu, računalu i iPhoneu/iPadu. Format se odabire u prozoru QR koda.
 - **Promjene u odnosu na original (20. prosinca 2026.).** QR kod može se spremiti kao PNG slika (računalo; na Androidu i iPhoneu ostaje dijeljenje). MQTT na računalu vjeruje certifikatima sustava. Osvježavanje podataka o uređajima i firmwareu više ne ponavlja nepotrebna preuzimanja. Izbornik teme skriva „Dinamičnu“ ako ga sustav ne podržava.
 - **Promjene iz originala (sve verzije, 17. prosinca 2026.).** Kanal se može utišati na uređaju (zujalica, lampica, zaslon i obavijesti na telefonima; firmware 2.7.13 ili noviji). Kod neposlane poruke vidi se razlog. Ponovno slanje ima puno vremena za potvrdu.
 - **Promjene iz originala (14. prosinca 2026.).** Kod neusklađenog javnog ključa vide se oba ključa. Dijeljena poveznica kontakta i kanala ima priloženu sliku QR koda (Android, iPhone/iPad). Način licenciranja preciznije opisuje potpise.

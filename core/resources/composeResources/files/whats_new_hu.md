@@ -19,6 +19,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **QR-kód mentése fájlba (minden verzió, 2026. december 20.).** A QR-kód PNG vagy SVG képként menthető Androidon, számítógépen és iPhone/iPad készüléken. A formátumot a QR-kód ablakában lehet kiválasztani.
 - **Változások az eredetihez képest (2026. december 20.).** A QR-kód PNG képként menthető (számítógép; Androidon és iPhone-on marad a megosztás). A számítógépes MQTT a rendszer tanúsítványaiban bízik. Az eszközadatok és a firmware frissítése már nem ismétel felesleges letöltéseket. A témaválasztó elrejti a „Dinamikus“ lehetőséget, ha a rendszer nem támogatja.
 - **Változások az eredetiből (minden verzió, 2026. december 17.).** Egy csatorna az eszközön is némítható (hangjelzés, LED, kijelző és telefonos értesítések; 2.7.13 vagy újabb firmware). Az el nem küldött üzenetnél látszik az ok. Az újraküldés teljes visszaigazolási időt kap.
 - **Változások az eredeti alkalmazásból (2026. december 14.).** Eltérő nyilvános kulcsnál mindkét kulcs látszik. A megosztott névjegy- vagy csatornahivatkozáshoz csatolva van a QR-kód képe (Android, iPhone/iPad). Az engedélyes mód részletesebben leírja az aláírásokat.

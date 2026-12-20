@@ -19,6 +19,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- **Speichern eines QR-Codes als Datei (alle Versionen, 20. Dezember 2026).** Ein QR-Code kann auf Android, dem Desktop und dem iPhone/iPad als PNG- oder SVG-Bild gespeichert werden. Das Format wird im QR-Code-Fenster gewählt.
 - **Änderungen gegenüber dem Original (20. Dezember 2026).** Ein QR-Code kann als PNG-Bild gespeichert werden (Desktop; auf Android und iPhone bleibt das Teilen erhalten). MQTT auf dem Desktop vertraut den Systemzertifikaten. Das Aktualisieren von Geräte- und Firmware-Daten wiederholt keine unnötigen Downloads mehr. Die Designauswahl blendet „Dynamisch“ aus, wenn das System es nicht unterstützt.
 - **Änderungen aus dem Original (alle Versionen, 17. Dezember 2026).** Ein Kanal lässt sich auf dem Gerät stummschalten (Summer, LED, Bildschirm und Telefonbenachrichtigungen; Firmware 2.7.13 oder neuer). Bei nicht gesendeten Nachrichten wird der Grund angezeigt. Erneutes Senden hat die volle Bestätigungszeit.
 - **Änderungen aus der Original-App (14. Dezember 2026).** Bei einem abweichenden öffentlichen Schlüssel werden beide Schlüssel angezeigt. Ein geteilter Kontakt- oder Kanallink enthält das QR-Code-Bild (Android, iPhone/iPad). Der Lizenzmodus erklärt die Signaturen genauer.

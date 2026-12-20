@@ -19,6 +19,7 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- **Salvarea codului QR într-un fișier (toate versiunile, 20 decembrie 2026).** Codul QR poate fi salvat ca imagine PNG sau SVG pe Android, pe calculator și pe iPhone/iPad. Formatul se alege în fereastra codului QR.
 - **Modificări față de original (20 decembrie 2026).** Un cod QR poate fi salvat ca imagine PNG (calculator; pe Android și iPhone rămâne partajarea). MQTT de pe calculator are încredere în certificatele sistemului. Reîmprospătarea datelor dispozitivelor și firmware-ului nu mai repetă descărcări inutile. Selectorul de teme ascunde „Dinamic“ atunci când sistemul nu îl acceptă.
 - **Modificări din original (toate versiunile, 17 decembrie 2026).** Un canal poate fi amuțit pe dispozitiv (sonerie, LED, ecran și notificările de pe telefoane; firmware 2.7.13 sau mai nou). La un mesaj netrimis se vede motivul. Retrimiterea are tot timpul de confirmare.
 - **Modificări din aplicația originală (14 decembrie 2026).** Când cheia publică nu corespunde, se văd ambele chei. Linkul partajat de contact sau de canale include imaginea codului QR (Android, iPhone/iPad). Modul cu licență explică mai bine semnăturile.

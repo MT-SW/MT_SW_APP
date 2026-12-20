@@ -19,6 +19,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **QR kodunu dosyaya kaydetme (tüm sürümler, 20 Aralık 2026).** QR kod, Android, bilgisayar ve iPhone/iPad üzerinde PNG veya SVG görseli olarak kaydedilebilir. Biçim QR kod penceresinde seçilir.
 - **Orijinalden değişiklikler (20 Aralık 2026).** QR kod PNG resmi olarak kaydedilebilir (bilgisayar; Android ve iPhone'da paylaşım korunur). Bilgisayardaki MQTT, sistem sertifikalarına güvenir. Cihaz ve firmware verilerinin yenilenmesi artık gereksiz indirmeleri tekrarlamaz. Sistem desteklemediğinde tema seçici „Dinamik“ seçeneğini gizler.
 - **Orijinalden gelen değişiklikler (tüm sürümler, 17 Aralık 2026).** Bir kanal cihazda sessize alınabilir (sesli uyarı, LED, ekran ve telefon bildirimleri; donanım yazılımı 2.7.13 veya üstü). Gönderilemeyen mesajda nedeni görünür. Yeniden gönderimde onay süresi tam olarak verilir.
 - **Özgün uygulamadan değişiklikler (14 Aralık 2026).** Genel anahtar uyuşmadığında iki anahtar da görünür. Paylaşılan kişi veya kanal bağlantısına QR kodu resmi eklenir (Android, iPhone/iPad). Lisanslı mod imzaları daha ayrıntılı anlatır.

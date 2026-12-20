@@ -19,6 +19,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- **Salvataggio di un codice QR in un file (tutte le versioni, 20 dicembre 2026).** Un codice QR può essere salvato come immagine PNG o SVG su Android, computer e iPhone/iPad. Il formato si sceglie nella finestra del codice QR.
 - **Modifiche rispetto all'originale (20 dicembre 2026).** Il codice QR può essere salvato come immagine PNG (computer; su Android e iPhone resta la condivisione). MQTT sul computer si fida dei certificati di sistema. L'aggiornamento dei dati dei dispositivi e del firmware non ripete più i download inutili. Il selettore del tema nasconde „Dinamico“ quando il sistema non lo supporta.
 - **Modifiche dall’originale (tutte le versioni, 17 dicembre 2026).** Un canale può essere silenziato sul dispositivo (cicalino, LED, schermo e notifiche dei telefoni; firmware 2.7.13 o successivo). Un messaggio non inviato mostra il motivo. Il nuovo invio ha tutto il tempo per la conferma.
 - **Modifiche dall’app originale (14 dicembre 2026).** Se la chiave pubblica non corrisponde si vedono entrambe le chiavi. Il link condiviso di contatto o canali include l’immagine del codice QR (Android, iPhone/iPad). La modalità con licenza spiega meglio le firme.

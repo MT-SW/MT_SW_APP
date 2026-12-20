@@ -19,6 +19,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- **Salvar um código QR em arquivo (todas as versões, 20 de dezembro de 2026).** Um código QR pode ser salvo como imagem PNG ou SVG no Android, no computador e no iPhone/iPad. O formato é escolhido na janela do código QR.
 - **Mudanças em relação ao original (20 de dezembro de 2026).** Um código QR pode ser salvo como imagem PNG (computador; no Android e no iPhone, o compartilhamento continua). O MQTT no computador confia nos certificados do sistema. A atualização dos dados de dispositivos e do firmware não repete mais downloads desnecessários. O seletor de tema oculta „Dinâmico“ quando o sistema não o suporta.
 - **Mudanças do original (todas as versões, 17 de dezembro de 2026).** Um canal pode ser silenciado no dispositivo (campainha, LED, tela e notificações dos telefones; firmware 2.7.13 ou mais novo). Uma mensagem não enviada mostra o motivo. O reenvio tem o tempo completo para confirmação.
 - **Mudanças do aplicativo original (14 de dezembro de 2026).** Quando a chave pública não confere, as duas chaves aparecem. O link compartilhado de contato ou canais leva a imagem do código QR (Android, iPhone/iPad). O modo licenciado explica melhor as assinaturas.
