@@ -18,6 +18,7 @@
 
 package org.meshtastic.feature.map.terrain.spatial
 
+import org.meshtastic.core.common.util.Geodesy
 import org.meshtastic.feature.map.terrain.GeoBounds
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -112,6 +113,7 @@ sealed interface SpatialTerrainAutoDecision {
 
         /**
          * [streetsTooLarge] is an area whose street map was over the per-map limit: inside it, terrain alone counts.
+         * With [terrainOnly] it counts everywhere, and only terrain is sized against [limits].
          */
         fun make(
             box: GeoBounds,
@@ -122,12 +124,14 @@ sealed interface SpatialTerrainAutoDecision {
             growOnly: Boolean = false,
             streetsTooLarge: GeoBounds? = null,
             limits: SpatialStorageLimits = SpatialStorageLimits(),
+            terrainOnly: Boolean = false,
         ): SpatialTerrainAutoDecision {
             val terrain = regions.filter { it.hasTerrain }.map { it.bounds }
             val streets = regions.filter { it.hasBasemap }.map { it.bounds }
             val hasTerrain = SpatialTerrainCoverage.fraction(box, terrain) >= COVERAGE_THRESHOLD
             val hasStreets =
-                streetsTooLarge?.contains(box) == true ||
+                terrainOnly ||
+                    streetsTooLarge?.contains(box) == true ||
                     SpatialTerrainCoverage.fraction(box, streets) >= COVERAGE_THRESHOLD
             if ((hasTerrain && hasStreets) || isBusy) return None
             // Normally one. A second is left over when the app quit mid-download, or is terrain for a bigger area kept
@@ -144,12 +148,13 @@ sealed interface SpatialTerrainAutoDecision {
                 if (it.bounds.contains(box)) it.bounds else it.bounds.union(box).expandedForTerrain()
             }
             val target =
-                listOfNotNull(grown, box.expandedForTerrain(), box).firstOrNull { fits(it, limits) }
+                listOfNotNull(grown, box.expandedForTerrain(), box).firstOrNull { fits(it, limits, terrainOnly) }
                     ?: return Blocked(SpatialTerrainBlock.TOO_LARGE)
             // Storage counts every region, less the managed ones that the download replaces.
             val totalBytes = regions.sumOf { it.totalByteCount }
             val freed = allManaged.sumOf { it.totalByteCount }
-            if (totalBytes - freed + estimatedBytes(target) > limits.maxTotalBytes) {
+            val needed = if (terrainOnly) estimatedTerrainBytes(target) else estimatedBytes(target)
+            if (totalBytes - freed + needed > limits.maxTotalBytes) {
                 return Blocked(SpatialTerrainBlock.STORAGE)
             }
             if (!backoff.allows(target, nowMillis)) return None
@@ -185,11 +190,11 @@ sealed interface SpatialTerrainAutoDecision {
         /**
          * The street map and the terrain each have to fit the per-map limit, as they do for the user's own downloads.
          */
-        private fun fits(bounds: GeoBounds, limits: SpatialStorageLimits): Boolean {
+        private fun fits(bounds: GeoBounds, limits: SpatialStorageLimits, terrainOnly: Boolean): Boolean {
             val (width, height) = bounds.sizeInMeters()
             return width <= MAX_SPAN_METERS &&
                 height <= MAX_SPAN_METERS &&
-                estimatedBasemapBytes(bounds) <= limits.maxRegionBytes &&
+                (terrainOnly || estimatedBasemapBytes(bounds) <= limits.maxRegionBytes) &&
                 estimatedTerrainBytes(bounds) <= limits.maxRegionBytes
         }
     }
@@ -235,7 +240,7 @@ data class SpatialTerrainBackoff(
 /** Width and height in meters, measured across the middle of the box. */
 fun GeoBounds.sizeInMeters(): Pair<Double, Double> {
     val frame = SpatialFrame(this)
-    return (east - west) * frame.metersPerDegreeLongitude to (north - south) * SpatialFrame.METERS_PER_DEGREE_LATITUDE
+    return (east - west) * frame.metersPerDegreeLongitude to (north - south) * Geodesy.METERS_PER_DEGREE_LATITUDE
 }
 
 fun GeoBounds.areaSquareKm(): Double {
@@ -258,7 +263,7 @@ fun GeoBounds.expandedForTerrain(ratio: Double = 0.15, minPadMeters: Double = 10
     val (width, height) = sizeInMeters()
     val frame = SpatialFrame(this)
     val padLon = max(minPadMeters, ratio * width) / frame.metersPerDegreeLongitude
-    val padLat = max(minPadMeters, ratio * height) / SpatialFrame.METERS_PER_DEGREE_LATITUDE
+    val padLat = max(minPadMeters, ratio * height) / Geodesy.METERS_PER_DEGREE_LATITUDE
     val n = 1024.0 // tiles per side at z10
     val epsilon = 1e-9
     val x0 = floor((max(west - padLon, -180.0) + 180) / 360 * n + epsilon)

@@ -311,4 +311,7 @@
     <string name="channel_8">Κανάλι 8</string>
     <string name="map_download_errors">Λήψη ολοκληρώθηκε με %1$d σφάλματα</string>
     <string name="wifi_provision_success_ip_address">IP διεύθυνση</string>
+    <string name="save_qr_image">Αποθήκευση κωδικού QR</string>
+    <string name="qr_code_saved">Ο κωδικός QR αποθηκεύτηκε</string>
+    <string name="qr_code_save_failed">Δεν ήταν δυνατή η αποθήκευση του κωδικού QR</string>
 </resources>

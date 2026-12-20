@@ -955,4 +955,7 @@
     <string name="map_cache_tiles">%1$d blocos</string>
     <string name="map_download_errors">Download concluído com %1$d erros</string>
     <string name="wifi_provision_success_ip_address">Endereço IP</string>
+    <string name="save_qr_image">Guardar código QR</string>
+    <string name="qr_code_saved">Código QR guardado</string>
+    <string name="qr_code_save_failed">Não foi possível guardar o código QR</string>
 </resources>

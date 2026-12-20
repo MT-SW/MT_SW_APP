@@ -18,8 +18,11 @@
 
 package org.meshtastic.feature.map.terrain.spatial
 
+import org.meshtastic.core.common.util.Geodesy
+import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 import kotlin.math.sqrt
 
 /**
@@ -44,6 +47,16 @@ object SpatialZoom {
         return min(max(zoom, 1.0), maximumZoom(fullRadiusMeters))
     }
 
+    /** The zoom a slider from 0 to 1 stands for: each step along it zooms by the same ratio, up to [maximumZoom]. */
+    fun zoomAt(slider: Double, fullRadiusMeters: Double): Double = maximumZoom(fullRadiusMeters).pow(slider)
+
+    /** Where that slider stands for a zoom, the inverse of [zoomAt]: 0 when the full circle cannot zoom at all. */
+    fun sliderFor(zoom: Double, fullRadiusMeters: Double): Double {
+        val most = maximumZoom(fullRadiusMeters)
+        if (most <= 1) return 0.0
+        return ln(clamp(zoom, fullRadiusMeters)) / ln(most)
+    }
+
     /**
      * The circle shown at a zoom around a center (the full circle's center when null). The center is pulled in so the
      * zoomed circle stays inside the full one, so zooming out ends on the whole mesh and the map never shows ground
@@ -55,12 +68,12 @@ object SpatialZoom {
         if (center == null || clamped <= 1) return SpatialCircle(full.latitude, full.longitude, radius)
         // Offset of the center from the full circle's center in meters east and north.
         val east = (center.longitude - full.longitude) * full.metersPerDegreeLongitude
-        val north = (center.latitude - full.latitude) * SpatialFrame.METERS_PER_DEGREE_LATITUDE
+        val north = (center.latitude - full.latitude) * Geodesy.METERS_PER_DEGREE_LATITUDE
         val distance = sqrt(east * east + north * north)
         val room = full.radiusMeters - radius
         val factor = if (distance > room && distance > 0) room / distance else 1.0
         return SpatialCircle(
-            full.latitude + north * factor / SpatialFrame.METERS_PER_DEGREE_LATITUDE,
+            full.latitude + north * factor / Geodesy.METERS_PER_DEGREE_LATITUDE,
             full.longitude + east * factor / full.metersPerDegreeLongitude,
             radius,
         )

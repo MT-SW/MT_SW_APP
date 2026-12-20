@@ -1631,4 +1631,7 @@
     <string name="mute_status_muted_for_days">%1$d 天静音， %2$s 小时</string>
     <string name="mute_status_muted_for_hours">%1$s 小时静音</string>
     <string name="wifi_provision_signal_strength">%1$d%</string>
+    <string name="save_qr_image">保存二维码</string>
+    <string name="qr_code_saved">二维码已保存</string>
+    <string name="qr_code_save_failed">无法保存二维码</string>
 </resources>

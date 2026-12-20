@@ -799,4 +799,7 @@
     <string name="mute_status_muted_for_hours">Némítva: %1$s óra</string>
     <string name="nodes_queued_for_deletion">%1$d csomópont vár törlésre:</string>
     <string name="wifi_provision_success_ip_address">IP cím</string>
+    <string name="save_qr_image">QR-kód mentése</string>
+    <string name="qr_code_saved">QR-kód elmentve</string>
+    <string name="qr_code_save_failed">A QR-kódot nem sikerült menteni</string>
 </resources>

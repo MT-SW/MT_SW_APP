@@ -327,4 +327,7 @@
     <string name="map_cache_tiles">%1$d plošče</string>
     <string name="map_download_errors">Prenos končan z %1$d napakami</string>
     <string name="wifi_provision_success_ip_address">IP naslov</string>
+    <string name="save_qr_image">Shrani kodo QR</string>
+    <string name="qr_code_saved">Koda QR shranjena</string>
+    <string name="qr_code_save_failed">Kode QR ni bilo mogoče shraniti</string>
 </resources>

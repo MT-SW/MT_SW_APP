@@ -285,4 +285,7 @@
     <string name="channel_7">القناة 7</string>
     <string name="channel_8">القناة 8</string>
     <string name="wifi_provision_success_ip_address">عنوان الـ IP</string>
+    <string name="save_qr_image">حفظ رمز QR</string>
+    <string name="qr_code_saved">تم حفظ رمز QR</string>
+    <string name="qr_code_save_failed">تعذر حفظ رمز QR</string>
 </resources>

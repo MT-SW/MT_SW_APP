@@ -1376,4 +1376,7 @@
     <string name="translation_notice_title">Traduction automatique</string>
     <string name="map_download_errors">Téléchargement terminé avec %1$d erreurs</string>
     <string name="nodes_queued_for_deletion">%1$d nœuds en attente de suppression :</string>
+    <string name="save_qr_image">Enregistrer le code QR</string>
+    <string name="qr_code_saved">Code QR enregistré</string>
+    <string name="qr_code_save_failed">Enregistrement du code QR impossible</string>
 </resources>

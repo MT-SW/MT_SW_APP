@@ -324,4 +324,7 @@
     <string name="map_cache_tiles">%1$d plytelės</string>
     <string name="map_download_errors">Atsiuntimas baigtas su %1$d klaidomis</string>
     <string name="wifi_provision_success_ip_address">IP adresas</string>
+    <string name="save_qr_image">Įrašyti QR kodą</string>
+    <string name="qr_code_saved">QR kodas įrašytas</string>
+    <string name="qr_code_save_failed">Nepavyko įrašyti QR kodo</string>
 </resources>

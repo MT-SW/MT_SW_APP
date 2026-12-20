@@ -71,6 +71,7 @@ import org.meshtastic.core.ui.theme.MODE_VERY_VIVID_LIGHT
 import org.meshtastic.core.ui.theme.MODE_VIVID
 import org.meshtastic.core.ui.theme.MODE_VIVID_DARK
 import org.meshtastic.core.ui.theme.MODE_VIVID_LIGHT
+import org.meshtastic.core.ui.theme.dynamicColorScheme
 import org.meshtastic.core.ui.theme.themePreviewColors
 
 /** Theme modes that match AppCompatDelegate constants for cross-platform use. */
@@ -115,12 +116,16 @@ fun themeSummary(mode: Int): String? =
 /** Shared dialog for picking a theme option. Used by both Android and Desktop settings screens. */
 @Composable
 fun ThemePickerDialog(currentMode: Int, onClickTheme: (Int) -> Unit, onDismiss: () -> Unit) {
+    // Dynamic is offered only where the platform has a dynamic colour scheme.
+    val dynamicSupported = dynamicColorScheme(darkTheme = false) != null
     MeshtasticDialog(
         title = stringResource(Res.string.choose_theme),
         onDismiss = onDismiss,
         text = {
             Column(modifier = Modifier.verticalScrollWithBar(rememberScrollState())) {
                 ThemeGroup.entries.forEach { group ->
+                    val options = group.options.filter { dynamicSupported || it != ThemeOption.DYNAMIC }
+                    if (options.isEmpty()) return@forEach
                     Text(
                         text = stringResource(group.title),
                         // Category headers: gold (the theme's primary colour) and larger than the options below.
@@ -128,7 +133,7 @@ fun ThemePickerDialog(currentMode: Int, onClickTheme: (Int) -> Unit, onDismiss: 
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp),
                     )
-                    group.options.forEach { option ->
+                    options.forEach { option ->
                         // The theme in use: a tick and the accent colour, so it can be seen when the list opens.
                         val selected = option.mode == currentMode
                         Row(verticalAlignment = Alignment.CenterVertically) {

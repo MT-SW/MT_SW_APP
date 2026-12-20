@@ -1256,4 +1256,7 @@
     <string name="translation_notice_body">本語言版本大部分由機器翻譯，可能有錯誤。部分文字可能仍為英文。如果翻譯造成困擾，您可以切換到可靠的英文或波蘭文。如果發現錯誤，請回報：說明哪一句有誤、應該如何表達，我們會修正。</string>
     <string name="translation_notice_report">回報錯誤</string>
     <string name="translation_notice_title">機器翻譯</string>
+    <string name="save_qr_image">儲存 QR 碼</string>
+    <string name="qr_code_saved">QR 碼已儲存</string>
+    <string name="qr_code_save_failed">無法儲存 QR 碼</string>
 </resources>

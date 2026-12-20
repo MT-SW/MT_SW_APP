@@ -1235,4 +1235,7 @@
     <string name="mute_status_muted_for_days">Tystad i %1$d dagar och %2$s timmar</string>
     <string name="mute_status_muted_for_hours">Tystad i %1$s timmar</string>
     <string name="updated">Uppdaterad</string>
+    <string name="save_qr_image">Spara QR-kod</string>
+    <string name="qr_code_saved">QR-kod sparad</string>
+    <string name="qr_code_save_failed">Det gick inte att spara QR-koden</string>
 </resources>

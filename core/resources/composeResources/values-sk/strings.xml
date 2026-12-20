@@ -493,4 +493,7 @@
     <string name="map_cache_tiles">%1$d dlaždíc</string>
     <string name="map_download_errors">Sťahovanie ukončené s %1$d chybami</string>
     <string name="wifi_provision_success_ip_address">IP adresa</string>
+    <string name="save_qr_image">Uložiť QR kód</string>
+    <string name="qr_code_saved">QR kód uložený</string>
+    <string name="qr_code_save_failed">QR kód sa nepodarilo uložiť</string>
 </resources>

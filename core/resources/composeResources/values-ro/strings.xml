@@ -1021,4 +1021,7 @@
     <string name="one_day">24 Ore</string>
     <string name="two_days">48 Ore</string>
     <string name="wifi_provision_success_ip_address">Adresa IP</string>
+    <string name="save_qr_image">Salvează codul QR</string>
+    <string name="qr_code_saved">Codul QR a fost salvat</string>
+    <string name="qr_code_save_failed">Codul QR nu a putut fi salvat</string>
 </resources>

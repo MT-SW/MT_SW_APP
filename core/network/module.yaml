@@ -17,7 +17,7 @@ repositories:
 aliases:
   - jvmAndroid: [jvm, android]
   - nonWeb: [jvm, android, iosArm64, iosSimulatorArm64]
-  - nonAndroid: [jvm, iosArm64, iosSimulatorArm64, wasmJs]
+  - iosWasm: [iosArm64, iosSimulatorArm64, wasmJs]
 
 dependencies:
   - $libs.kotlinx.serialization.core
@@ -61,6 +61,10 @@ dependencies@wasmJs:
 test-dependencies:
   - //core/testing
   - $libs.ktor.client.mock
+
+test-dependencies@jvm:
+  - $libs.bouncycastle.bcprov
+  - $libs.bouncycastle.bcpkix
 
 settings:
   publishing:

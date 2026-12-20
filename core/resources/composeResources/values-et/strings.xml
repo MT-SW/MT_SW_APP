@@ -1783,4 +1783,7 @@
     <string name="map_cache_tiles">%1$d paani</string>
     <string name="map_download_errors">Allalaadimine lõpetati %1$d veaga</string>
     <string name="nodes_queued_for_deletion">%1$d eemaldatavat sõlme nimekirjas:</string>
+    <string name="save_qr_image">Salvesta QR-kood</string>
+    <string name="qr_code_saved">QR-kood salvestatud</string>
+    <string name="qr_code_save_failed">QR-koodi ei õnnestunud salvestada</string>
 </resources>

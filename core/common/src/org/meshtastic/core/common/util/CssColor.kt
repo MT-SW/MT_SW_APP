@@ -14,12 +14,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.core.network.repository
+package org.meshtastic.core.common.util
 
-import io.ktor.network.tls.TLSConfigBuilder
+private const val RGB_MASK = 0xFFFFFF
+private const val HEX_RADIX = 16
+private const val HEX_DIGITS = 6
 
-/**
- * Desktop trusts the JDK `cacerts`, Apple's `TLSConfigBuilder` has no `trustManager`, and a browser page cannot
- * influence TLS trust, so each defers to the platform trust decision.
- */
-actual fun mqttTlsConfig(): (TLSConfigBuilder.() -> Unit)? = null
+/** The `#rrggbb` string CSS and MapLibre expressions parse, from the low 24 bits of an `@ColorInt` ARGB value. */
+fun Int.toCssHex(): String = "#" + (this and RGB_MASK).toString(HEX_RADIX).padStart(HEX_DIGITS, '0')

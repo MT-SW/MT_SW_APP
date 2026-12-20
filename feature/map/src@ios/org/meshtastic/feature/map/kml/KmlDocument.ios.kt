@@ -42,11 +42,11 @@ actual fun readKmlDocument(bytes: ByteArray): String? = if (bytes.isKmzArchive()
 
 /** The images [hrefs] points at, taken out of the KMZ; empty for a bare KML. */
 @Suppress("LoopWithTooManyJumpStatements")
-actual fun readKmlArchiveImages(bytes: ByteArray, hrefs: Set<String>): Map<String, ByteArray> {
+actual fun readKmlArchiveImages(bytes: ByteArray, hrefs: Set<String>, budgetBytes: Long): Map<String, ByteArray> {
     if (hrefs.isEmpty() || !bytes.isKmzArchive()) return emptyMap()
     return withZip(bytes) { zip ->
         val images = mutableMapOf<String, ByteArray>()
-        var budget = MAX_KMZ_INFLATED_BYTES
+        var budget = budgetBytes
         for (entry in zip.listRecursively("/".toPath())) {
             val name = entry.toString().trimStart('/')
             if (name !in hrefs || zip.metadata(entry).isDirectory) continue

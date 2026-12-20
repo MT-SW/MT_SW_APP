@@ -1857,4 +1857,7 @@
     <string name="map_cache_tiles">%1$d Laattaa</string>
     <string name="map_download_errors">Lataus valmis %1$d virheellä</string>
     <string name="nodes_queued_for_deletion">%1$d laitetta jonossa poistettavaksi:</string>
+    <string name="save_qr_image">Tallenna QR-koodi</string>
+    <string name="qr_code_saved">QR-koodi tallennettu</string>
+    <string name="qr_code_save_failed">QR-koodin tallentaminen epäonnistui</string>
 </resources>

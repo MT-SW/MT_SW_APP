@@ -702,4 +702,7 @@
     <string name="channel_8">Canal 8</string>
     <string name="low_battery_message">O nó %1$s está com bateria fraca (%2$d%)</string>
     <string name="wifi_provision_success_ip_address">Endereço IP</string>
+    <string name="save_qr_image">Salvar código QR</string>
+    <string name="qr_code_saved">Código QR salvo</string>
+    <string name="qr_code_save_failed">Não foi possível salvar o código QR</string>
 </resources>

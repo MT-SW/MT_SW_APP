@@ -5635,4 +5635,7 @@
     <string name="bluetooth_permission_ungated">MT_SW łączy się z radiem przez Bluetooth, USB lub sieć i teraz nie trzeba niczego zezwalać.</string>
     <string name="permission_state_not_required">Niewymagane na tym urządzeniu</string>
     <string name="permission_state_unavailable">Niedostępne tutaj</string>
+    <string name="save_qr_image">Zapisz kod QR</string>
+    <string name="qr_code_saved">Kod QR zapisany</string>
+    <string name="qr_code_save_failed">Nie udało się zapisać kodu QR</string>
 </resources>

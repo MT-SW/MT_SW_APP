@@ -332,4 +332,7 @@
     <string name="channel_8">Канал 8</string>
     <string name="settings">налады</string>
     <string name="wifi_provision_success_ip_address">IP-адрас</string>
+    <string name="save_qr_image">Захаваць QR-код</string>
+    <string name="qr_code_saved">QR-код захаваны</string>
+    <string name="qr_code_save_failed">Не атрымалася захаваць QR-код</string>
 </resources>

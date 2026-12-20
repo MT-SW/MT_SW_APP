@@ -1299,4 +1299,7 @@
     <string name="map_cache_tiles">%1$d плиток</string>
     <string name="map_download_errors">Завантаження завершено з %1$d помилками</string>
     <string name="wifi_provision_signal_strength">%1$d%</string>
+    <string name="save_qr_image">Зберегти QR-код</string>
+    <string name="qr_code_saved">QR-код збережено</string>
+    <string name="qr_code_save_failed">Не вдалося зберегти QR-код</string>
 </resources>

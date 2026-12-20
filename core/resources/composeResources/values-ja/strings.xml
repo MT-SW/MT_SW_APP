@@ -1586,4 +1586,7 @@
     <string name="local_stats_battery">バッテリー：%1$d%</string>
     <string name="low_battery_message">ノード %1$s のバッテリー残量が少なくなっています (%2$d%)</string>
     <string name="search_emoji">絵文字を検索…</string>
+    <string name="save_qr_image">QRコードを保存</string>
+    <string name="qr_code_saved">QRコードを保存しました</string>
+    <string name="qr_code_save_failed">QRコードを保存できませんでした</string>
 </resources>

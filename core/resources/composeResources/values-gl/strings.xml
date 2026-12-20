@@ -271,4 +271,7 @@
     <string name="map_cache_tiles">%1$d 'tiles'</string>
     <string name="map_download_errors">Descarga completada con %1$d errores</string>
     <string name="wifi_provision_success_ip_address">Enderezo IP</string>
+    <string name="save_qr_image">Gardar código QR</string>
+    <string name="qr_code_saved">Código QR gardado</string>
+    <string name="qr_code_save_failed">Non se puido gardar o código QR</string>
 </resources>

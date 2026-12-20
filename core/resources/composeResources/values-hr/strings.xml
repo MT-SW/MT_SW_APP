@@ -276,4 +276,7 @@
     <string name="map_cache_tiles">%1$d dijelova karte</string>
     <string name="map_download_errors">Preuzimanje je završeno s %1$d pogrešaka</string>
     <string name="wifi_provision_success_ip_address">IP Adresa</string>
+    <string name="save_qr_image">Spremi QR kod</string>
+    <string name="qr_code_saved">QR kod spremljen</string>
+    <string name="qr_code_save_failed">QR kod nije moguće spremiti</string>
 </resources>

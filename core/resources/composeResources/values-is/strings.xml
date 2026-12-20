@@ -236,4 +236,7 @@
     <string name="map_cache_tiles">%1$d reitar</string>
     <string name="map_download_errors">Niðurhali lauk með %1$d villum</string>
     <string name="wifi_provision_success_ip_address">IP Tala</string>
+    <string name="save_qr_image">Vista QR kóða</string>
+    <string name="qr_code_saved">QR kóði vistaður</string>
+    <string name="qr_code_save_failed">Ekki tókst að vista QR kóðann</string>
 </resources>

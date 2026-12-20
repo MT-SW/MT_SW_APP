@@ -459,4 +459,7 @@
     <string name="map_cache_tiles">%1$d tegels</string>
     <string name="map_download_errors">Download voltooid met %1$d fouten</string>
     <string name="wifi_provision_success_ip_address">IP-adres</string>
+    <string name="save_qr_image">QR-code opslaan</string>
+    <string name="qr_code_saved">QR-code opgeslagen</string>
+    <string name="qr_code_save_failed">QR-code kon niet worden opgeslagen</string>
 </resources>

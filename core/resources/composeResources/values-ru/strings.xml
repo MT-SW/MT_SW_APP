@@ -2573,4 +2573,7 @@
     <string name="translation_notice_title">Машинный перевод</string>
     <string name="map_cache_tiles">%1$d файла</string>
     <string name="map_download_errors">Скачивание завершено с %1$d ошибок</string>
+    <string name="save_qr_image">Сохранить QR-код</string>
+    <string name="qr_code_saved">QR-код сохранён</string>
+    <string name="qr_code_save_failed">Не удалось сохранить QR-код</string>
 </resources>

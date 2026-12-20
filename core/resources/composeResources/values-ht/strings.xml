@@ -304,4 +304,7 @@
     <string name="map_cache_tiles">%1$d tèk</string>
     <string name="map_download_errors">Telechajman konplè avèk %1$d erè</string>
     <string name="wifi_provision_success_ip_address">Adrès IP</string>
+    <string name="save_qr_image">Sove kòd QR la</string>
+    <string name="qr_code_saved">Kòd QR la sove</string>
+    <string name="qr_code_save_failed">Pa kapab sove kòd QR la</string>
 </resources>

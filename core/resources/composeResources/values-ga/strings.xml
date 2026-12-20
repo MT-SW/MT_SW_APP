@@ -317,4 +317,7 @@
     <string name="map_cache_tiles">%1$d tíleanna</string>
     <string name="map_download_errors">Íoslódáil críochnaithe le %1$d earráidí</string>
     <string name="wifi_provision_success_ip_address">Seoladh IP</string>
+    <string name="save_qr_image">Sábháil cód QR</string>
+    <string name="qr_code_saved">Sábháladh an cód QR</string>
+    <string name="qr_code_save_failed">Níorbh fhéidir an cód QR a shábháil</string>
 </resources>

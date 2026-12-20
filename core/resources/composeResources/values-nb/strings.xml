@@ -323,4 +323,7 @@
     <string name="map_cache_tiles">%1$d fliser</string>
     <string name="map_download_errors">Nedlasting fullført med %1$d feil</string>
     <string name="wifi_provision_success_ip_address">IP-adresse</string>
+    <string name="save_qr_image">Lagre QR-kode</string>
+    <string name="qr_code_saved">QR-kode lagret</string>
+    <string name="qr_code_save_failed">Kunne ikke lagre QR-koden</string>
 </resources>

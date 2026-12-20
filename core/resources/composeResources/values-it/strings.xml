@@ -1608,4 +1608,7 @@
     <string name="mute_status_muted_for_hours">Mutato per %1$s ore</string>
     <string name="nodes_queued_for_deletion">%1$d nodi in coda per l'eliminazione:</string>
     <string name="updated">Aggiornato</string>
+    <string name="save_qr_image">Salva codice QR</string>
+    <string name="qr_code_saved">Codice QR salvato</string>
+    <string name="qr_code_save_failed">Impossibile salvare il codice QR</string>
 </resources>

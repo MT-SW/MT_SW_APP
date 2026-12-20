@@ -280,4 +280,7 @@
     <string name="map_cache_tiles">%1$d tessel·les</string>
     <string name="map_download_errors">Descarrega completa amb %1$d errors</string>
     <string name="wifi_provision_success_ip_address">Adreça IP</string>
+    <string name="save_qr_image">Desa el codi QR</string>
+    <string name="qr_code_saved">Codi QR desat</string>
+    <string name="qr_code_save_failed">No es pot desar el codi QR</string>
 </resources>

@@ -1509,4 +1509,7 @@
     <string name="translation_notice_title">Maschinelle Übersetzung</string>
     <string name="map_download_errors">Herunterladen abgeschlossen mit %1$d Fehlern</string>
     <string name="nodes_queued_for_deletion">%1$d Knoten in der Warteschlange zum Löschen:</string>
+    <string name="save_qr_image">QR-Code speichern</string>
+    <string name="qr_code_saved">QR-Code gespeichert</string>
+    <string name="qr_code_save_failed">QR-Code konnte nicht gespeichert werden</string>
 </resources>

@@ -1439,4 +1439,7 @@
     <string name="map_download_errors">Свалянето приключи с %1$d грешки</string>
     <string name="mqtt_topic_finder_nothing_heard">По време на пробата нищо не беше чуто.</string>
     <string name="nodes_queued_for_deletion">%1$d възела са на опашка за изтриване:</string>
+    <string name="save_qr_image">Запази QR кода</string>
+    <string name="qr_code_saved">QR кодът е запазен</string>
+    <string name="qr_code_save_failed">QR кодът не можа да бъде запазен</string>
 </resources>

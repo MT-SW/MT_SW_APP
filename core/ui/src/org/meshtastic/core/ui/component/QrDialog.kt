@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.copy
 import org.meshtastic.core.resources.label_print_action
 import org.meshtastic.core.resources.okay
 import org.meshtastic.core.resources.qr_code
+import org.meshtastic.core.resources.save_qr_image
 import org.meshtastic.core.resources.share_action
 import org.meshtastic.core.resources.share_by_tap_subtext
 import org.meshtastic.core.resources.share_qr_subtext
@@ -73,6 +74,7 @@ import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Nfc
 import org.meshtastic.core.ui.icon.Print
+import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.icon.Share
 import org.meshtastic.core.ui.label.LabelPrintSheet
 import org.meshtastic.core.ui.label.LabelSpec
@@ -86,6 +88,7 @@ import org.meshtastic.core.ui.util.SetScreenBrightness
 import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.rememberQrCodeBitmap
 import org.meshtastic.core.ui.util.rememberShareTextWithImage
+import org.meshtastic.core.ui.util.shareSavesImage
 
 private const val QR_DISPLAY_SIZE = 320
 
@@ -117,6 +120,7 @@ fun QrDialog(
     val nfcSupported = LocalNfcScannerSupported.current
     val nfcWriter = LocalNfcWriterProvider.current
     val shareWithImage = rememberShareTextWithImage()
+    val savesImage = shareSavesImage()
     val hceSupported = LocalNfcEmulationSupported.current
     val nfcEmulator = LocalNfcEmulatorProvider.current
     var isWritingNfc by rememberSaveable { mutableStateOf(false) }
@@ -240,8 +244,14 @@ fun QrDialog(
                     onClick = { shareWithImage(uriString, shareSubject, qrBitmap) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 ) {
-                    Icon(imageVector = MeshtasticIcons.Share, contentDescription = null)
-                    Text(text = stringResource(Res.string.share_action), modifier = Modifier.padding(start = 8.dp))
+                    Icon(
+                        imageVector = if (savesImage) MeshtasticIcons.Save else MeshtasticIcons.Share,
+                        contentDescription = null,
+                    )
+                    Text(
+                        text = stringResource(if (savesImage) Res.string.save_qr_image else Res.string.share_action),
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
                 }
 
                 if (printable != null) {

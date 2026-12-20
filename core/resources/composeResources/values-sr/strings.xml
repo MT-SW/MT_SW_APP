@@ -515,4 +515,7 @@
     <string name="channel_8">Канал 8</string>
     <string name="low_battery_message">Чвор %1$s има низак ниво батерије (%2$d%)</string>
     <string name="wifi_provision_success_ip_address">IP адреса</string>
+    <string name="save_qr_image">Сачувај QR код</string>
+    <string name="qr_code_saved">QR код је сачуван</string>
+    <string name="qr_code_save_failed">QR код није могуће сачувати</string>
 </resources>

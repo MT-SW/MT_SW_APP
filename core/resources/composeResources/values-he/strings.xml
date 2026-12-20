@@ -254,4 +254,7 @@
     <string name="action_delete_message">מחק הודעה</string>
     <string name="map_cache_tiles">%1$d אזורי מפה</string>
     <string name="map_download_errors">ההורדה הושלמה עם %1$d שגיאות</string>
+    <string name="save_qr_image">שמור קוד QR</string>
+    <string name="qr_code_saved">קוד ה-QR נשמר</string>
+    <string name="qr_code_save_failed">לא ניתן היה לשמור את קוד ה-QR</string>
 </resources>
