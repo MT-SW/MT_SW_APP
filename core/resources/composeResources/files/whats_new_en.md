@@ -19,6 +19,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Changes from the original (20 December 2026).** A QR code can be saved as a PNG image (desktop; Android and iPhone keep sharing). MQTT on the desktop trusts the system certificates. Refreshing device and firmware data no longer repeats needless downloads. The theme picker hides "Dynamic" when the system does not support it.
 - **Changes from the original (all versions, 17 December 2026).** A channel can be muted on the radio (buzzer, LED, screen and phone notifications; firmware 2.7.13 or newer). A message that was not sent shows why. A resent message gets the full time to be confirmed.
 - **Changes from the original app (14 December 2026).** A public key mismatch now shows both keys. A shared contact or channel link carries the QR code picture (Android, iPhone/iPad). Licensed mode explains signing in more detail.
 - Computer: after a start the window returns to the saved size and position.

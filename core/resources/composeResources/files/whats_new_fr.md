@@ -19,6 +19,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- **Modifications par rapport à l'original (20 décembre 2026).** Un code QR peut être enregistré en image PNG (ordinateur ; sur Android et iPhone, le partage reste disponible). Sur l'ordinateur, MQTT fait confiance aux certificats du système. L'actualisation des données des appareils et du firmware ne répète plus les téléchargements inutiles. Le sélecteur de thème masque „Dynamique“ lorsque le système ne le prend pas en charge.
 - **Changements de l’original (toutes les versions, 17 décembre 2026).** Un canal peut être coupé sur l’appareil (buzzer, LED, écran et notifications des téléphones ; firmware 2.7.13 ou plus récent). Un message non envoyé indique la raison. Un renvoi dispose de tout le délai de confirmation.
 - **Changements de l’application d’origine (14 décembre 2026).** En cas de clé publique différente, les deux clés sont affichées. Un lien de contact ou de canaux partagé contient l’image du code QR (Android, iPhone/iPad). Le mode licencié décrit mieux les signatures.
 - Ordinateur : au démarrage, la fenêtre reprend la taille et la position enregistrées.

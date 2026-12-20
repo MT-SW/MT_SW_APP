@@ -19,6 +19,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Muutokset alkuperäiseen verrattuna (20. joulukuuta 2026).** QR-koodi voidaan tallentaa PNG-kuvana (tietokone; Androidilla ja iPhonessa jakaminen säilyy). MQTT tietokoneella luottaa järjestelmän varmenteisiin. Laitteiden ja laiteohjelmiston tietojen päivitys ei enää toista tarpeettomia latauksia. Teemanvalinta piilottaa „Dynaamisen“, jos järjestelmä ei tue sitä.
 - **Muutokset alkuperäiseen verrattuna (kaikki versiot, 17. joulukuuta 2026).** Kanavan voi mykistää laitteella (summeri, LED, näyttö ja puhelinten ilmoitukset; laiteohjelmisto 2.7.13 tai uudempi). Lähettämättömän viestin kohdalla näkyy syy. Uudelleenlähetyksellä on täysi aika vahvistukselle.
 - **Muutokset alkuperäiseen verrattuna (14. joulukuuta 2026).** Kun julkinen avain ei täsmää, näkyvät molemmat avaimet. Jaettuun kontakti- ja kanavalinkkiin on liitetty QR-koodin kuva (Android, iPhone/iPad). Lisensoitu tila kuvaa allekirjoitukset tarkemmin.
 - Tietokone: käynnistyksen jälkeen ikkuna palaa tallennettuun kokoon ja paikkaan.

@@ -19,6 +19,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- **Cambios respecto al original (20 de diciembre de 2026).** El código QR se puede guardar como imagen PNG (ordenador; en Android e iPhone se mantiene compartirlo). MQTT en el ordenador confía en los certificados del sistema. Al actualizar los datos de dispositivos y firmware ya no se repiten descargas innecesarias. El selector de tema oculta „Dinámico“ cuando el sistema no lo admite.
 - **Cambios del original (todas las versiones, 17 de diciembre de 2026).** Un canal se puede silenciar en el dispositivo (zumbador, LED, pantalla y notificaciones de los teléfonos; firmware 2.7.13 o posterior). Un mensaje no enviado muestra el motivo. El reenvío tiene todo el tiempo para confirmarse.
 - **Cambios de la aplicación original (14 de diciembre de 2026).** Si la clave pública no coincide, se ven las dos claves. El enlace compartido de contacto o canales incluye la imagen del código QR (Android, iPhone/iPad). El modo con licencia explica mejor las firmas.
 - Ordenador: al iniciar, la ventana recupera el tamaño y la posición guardados.

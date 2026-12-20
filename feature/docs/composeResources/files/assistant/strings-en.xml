@@ -2424,6 +2424,30 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <string name="import_menu_in_top_bar">Move the add / share button to the top bar</string>
 
 
@@ -4109,7 +4133,10 @@
 
 
 
+
+
     <string name="quick_chat">Quick chat options</string>
+
 
 
 

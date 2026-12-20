@@ -40,6 +40,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Zmiany z oryginału (20 grudnia 2026).** Kod QR można zapisać jako obraz PNG (komputer; na Androidzie i iPhonie zostaje udostępnianie). Połączenie MQTT na komputerze ufa certyfikatom systemu. Odświeżanie danych urządzeń i firmware nie powtarza zbędnych pobrań. Wybór motywu ukrywa „Dynamiczny”, gdy system go nie obsługuje.
 * **Zmiany z oryginału (wszystkie wersje, 17 grudnia 2026).** Kanał można wyciszyć na urządzeniu (brzęczyk, dioda, ekran i powiadomienia na telefonach; firmware 2.7.13 lub nowszy). Przy niewysłanej wiadomości widać powód. Spóźniony brak potwierdzenia nie oznacza ponownie wysłanej wiadomości jako błędnej, a ponowne wysłanie ma pełny czas na potwierdzenie, także po ponownym połączeniu. Komputer: narzędzie wiadomości dla asystentów (MCP) podaje, dlaczego wysyłanie się nie udało. Nowsze biblioteki: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
 * **Zmiany z oryginału (14 grudnia 2026).** Przy niezgodnym kluczu publicznym widać oba klucze. Udostępniany link kontaktu i kanałów ma dołączony obrazek kodu QR (Android, iPhone/iPad). Tryb licencjonowany dokładniej opisuje podpisy.
 * Komputer: po uruchomieniu okno wraca do zapisanego rozmiaru i położenia.
@@ -1207,6 +1208,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Changes from the original (20 December 2026).** A QR code can be saved as a PNG image (desktop; Android and iPhone keep sharing). MQTT on the desktop trusts the system certificates. Refreshing device and firmware data no longer repeats needless downloads. The theme picker hides "Dynamic" when the system does not support it.
 * **Changes from the original (all versions, 17 December 2026).** A channel can be muted on the radio (buzzer, LED, screen and phone notifications; firmware 2.7.13 or newer). A message that was not sent shows why. A stale missing confirmation no longer fails a resent message, and a resent message keeps the full time to be confirmed, also across a reconnect. Desktop: the message tool for assistants (MCP) reports why sending failed. Newer libraries: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
 * **Changes from the original app (14 December 2026).** A public key mismatch now shows both keys. A shared contact or channel link carries the QR code picture (Android, iPhone/iPad). Licensed mode explains signing in more detail.
 * Computer: after a start the window returns to the saved size and position.
