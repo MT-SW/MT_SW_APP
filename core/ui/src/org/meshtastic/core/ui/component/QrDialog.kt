@@ -19,6 +19,7 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -87,6 +88,8 @@ import org.meshtastic.core.ui.util.LocalNfcWriterProvider
 import org.meshtastic.core.ui.util.SetScreenBrightness
 import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.rememberQrCodeBitmap
+import org.meshtastic.core.ui.util.QrFormat
+import org.meshtastic.core.ui.util.rememberSaveQrCode
 import org.meshtastic.core.ui.util.rememberShareTextWithImage
 import org.meshtastic.core.ui.util.shareSavesImage
 
@@ -121,6 +124,8 @@ fun QrDialog(
     val nfcWriter = LocalNfcWriterProvider.current
     val shareWithImage = rememberShareTextWithImage()
     val savesImage = shareSavesImage()
+    val saveQr = rememberSaveQrCode()
+    var qrFormat by rememberSaveable { mutableStateOf(QrFormat.PNG) }
     val hceSupported = LocalNfcEmulationSupported.current
     val nfcEmulator = LocalNfcEmulatorProvider.current
     var isWritingNfc by rememberSaveable { mutableStateOf(false) }
@@ -240,8 +245,20 @@ fun QrDialog(
                     }
                 }
 
+                Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    QrFormat.entries.forEach { format ->
+                        FilterChip(
+                            selected = qrFormat == format,
+                            onClick = { qrFormat = format },
+                            label = { Text(format.label) },
+                        )
+                    }
+                }
+
                 OutlinedButton(
-                    onClick = { shareWithImage(uriString, shareSubject, qrBitmap) },
+                    onClick = {
+                        if (savesImage) saveQr(uriString, qrFormat) else shareWithImage(uriString, shareSubject, qrBitmap)
+                    },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 ) {
                     Icon(
@@ -252,6 +269,17 @@ fun QrDialog(
                         text = stringResource(if (savesImage) Res.string.save_qr_image else Res.string.share_action),
                         modifier = Modifier.padding(start = 8.dp),
                     )
+                }
+
+                // MT_SW: Android and iPhone/iPad share the image, and can also save the code as a file.
+                if (!savesImage) {
+                    OutlinedButton(
+                        onClick = { saveQr(uriString, qrFormat) },
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    ) {
+                        Icon(imageVector = MeshtasticIcons.Save, contentDescription = null)
+                        Text(text = stringResource(Res.string.save_qr_image), modifier = Modifier.padding(start = 8.dp))
+                    }
                 }
 
                 if (printable != null) {
