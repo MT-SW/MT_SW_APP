@@ -14,6 +14,10 @@ Device behavior is whatever the firmware does. Answer protocol questions from th
 In code review, weigh each finding against these priorities: how likely the problem is in real use, and what it costs the people it affects.
 </priorities>
 
+<mt_sw_fork_notes>
+This repository is the MT_SW_APP fork. The maintainer works in Polish only and keeps local, untracked working notes in the repository root: `NOTATKI_CLAUDE.md` (start here, section 00), `NOTATKI_CLAUDE_HISTORIA.md`, `NOTATKI_CLAUDE_PAMIEC_ARCHIWUM.md` and `CLAUDE.local.md`. If they exist in your checkout, read them first; they override the generic rules in this file. Do not commit them. Never push to `origin`/`upstream`, and do not build or run the test suite unless asked (the maintainer runs builds from the IDE).
+</mt_sw_fork_notes>
+
 <context_and_memory>
 - **Project Goal:** Decouple business logic from Android for multi-platform (Android, Desktop, iOS).
 - **Agent Memory:** `.agent_memory/` is local-only scratch (git-ignored) — never stage or commit it. Skim the top (most recent) entry of `.agent_memory/session_context.md` for current state — it is capped at ~5 entries; older handovers live in `session_context.archive.md` (read only if you need historical detail).
