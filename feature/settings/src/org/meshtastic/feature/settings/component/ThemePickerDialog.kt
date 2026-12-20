@@ -71,7 +71,6 @@ import org.meshtastic.core.ui.theme.MODE_VERY_VIVID_LIGHT
 import org.meshtastic.core.ui.theme.MODE_VIVID
 import org.meshtastic.core.ui.theme.MODE_VIVID_DARK
 import org.meshtastic.core.ui.theme.MODE_VIVID_LIGHT
-import org.meshtastic.core.ui.theme.dynamicColorScheme
 import org.meshtastic.core.ui.theme.themePreviewColors
 
 /** Theme modes that match AppCompatDelegate constants for cross-platform use. */
@@ -116,15 +115,14 @@ fun themeSummary(mode: Int): String? =
 /** Shared dialog for picking a theme option. Used by both Android and Desktop settings screens. */
 @Composable
 fun ThemePickerDialog(currentMode: Int, onClickTheme: (Int) -> Unit, onDismiss: () -> Unit) {
-    // Dynamic is offered only where the platform has a dynamic colour scheme.
-    val dynamicSupported = dynamicColorScheme(darkTheme = false) != null
+    // MT_SW: the Dynamic theme is never offered in the picker (a mode already saved still works).
     MeshtasticDialog(
         title = stringResource(Res.string.choose_theme),
         onDismiss = onDismiss,
         text = {
             Column(modifier = Modifier.verticalScrollWithBar(rememberScrollState())) {
                 ThemeGroup.entries.forEach { group ->
-                    val options = group.options.filter { dynamicSupported || it != ThemeOption.DYNAMIC }
+                    val options = group.options.filter { it != ThemeOption.DYNAMIC }
                     if (options.isEmpty()) return@forEach
                     Text(
                         text = stringResource(group.title),
