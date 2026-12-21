@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Sprawdza, czy autorskie funkcje forka przetrwały ostatni `git merge origin/main`.
+    Sprawdza, czy autorskie funkcje forka przetrwały ostatni `git merge oryginal/main`.
 
 .DESCRIPTION
     Git czasem po cichu (bez konfliktu, bez ostrzeżenia) gubi hunki dodane lokalnie,
@@ -8,7 +8,7 @@
     zjawisku, ale wykrywa je natychmiast po mergu, zamiast dopiero przy błędzie
     kompilacji albo -- gorzej -- przy ciszy w działającej apce.
 
-    Uruchamiaj po KAŻDYM `git merge origin/main`, PRZED commitem.
+    Uruchamiaj po KAŻDYM `git merge oryginal/main`, PRZED commitem.
 
 .USAGE
     cd C:\Kodowanie\AS\Meshtastic_Android
