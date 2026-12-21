@@ -56,6 +56,7 @@
 - **Litovský preklad (všetky verzie).** Chýbajúce texty vrátane textov našich funkcií boli preložené strojovo a môžu obsahovať chyby.
 - **Nórsky preklad (všetky verzie).** Chýbajúce texty vrátane textov našich funkcií boli preložené strojovo a môžu obsahovať chyby.
 - **Slovinský preklad (všetky verzie).** Chýbajúce texty vrátane textov našich funkcií boli preložené strojovo a môžu obsahovať chyby.
+- **Katalánsky preklad (všetky verzie).** Chýbajúce texty vrátane textov našich funkcií boli preložené strojovo a môžu obsahovať chyby.
 - Názov MT_SW_APP vo všetkých jazykoch (všetky verzie): v prekladoch už nezostáva názov pôvodnej aplikácie.
 - **Kvalita vzduchu: farebné pruhy VOC a AQI, zapamätaný výber čiar grafov (všetky verzie, 11. decembra 2026).** Z originálu: dlaždice AQI a VOC majú pruh so stupnicou, indikátory sú na začiatku zoznamu a skryté alebo zapnuté čiary grafov okolia a vzduchu zostanú aj po opätovnom otvorení. Navyše meshtastic-sdk 0.9.0 a oprava aktualizácie nRF52: keď má bootloader rovnakú adresu Bluetooth ako zariadenie, Android vymaže pamäť zariadenia a znova sa pripojí.
 - **Samočinné spomalenie pri aktualizácii firmvéru (všetky verzie).** Rýchle nastavenie zostáva vždy prvé; pomalšie kroky sa zapnú až po neúspešnom pokuse. nRF52 má teraz tri stupne spomalenia (potvrdenie každých 8, 4 a 2 balíky, veľkosť balíka) a ESP32 cez Bluetooth po neúspešnom nahrávaní začína znova a skúša menšie balíky (512, 128, 20 B). Každý krok sa zapíše do logu. Neoverené na zariadení.

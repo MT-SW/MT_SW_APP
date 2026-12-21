@@ -85,7 +85,7 @@
     <string name="filter_icon">Filtre</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Actualització de firmware necessària</string>
-    <string name="firmware_old">El firmware de la ràdio és massa antic per comunicar-se amb aquesta aplicació. Per a més informació sobre això veure <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">our Firmware Installation guide</a>.</string>
+    <string name="firmware_old">El firmware del radi és massa antic per comunicar-se amb aquesta aplicació. Per més informació, consulteu &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;la nostra guia d'instal·lació del firmware&lt;/a&gt;.</string>
     <string name="firmware_too_old">Actualització de firmware necessària.</string>
     <string name="firmware_update_failed">Actualització fallida</string>
     <!-- FORMAT -->
@@ -240,8 +240,8 @@
     <string name="swipe_action_mute">Silenciar</string>
     <!-- TAK -->
     <string name="theme">Tema</string>
-    <string name="theme_dark">Fosc</string>
-    <string name="theme_light">Clar</string>
+    <string name="theme_dark">Estàndard</string>
+    <string name="theme_light">Estàndard</string>
     <string name="theme_system">Defecte del sistema</string>
     <string name="timeout">Temps esgotat</string>
     <!-- TRACEROUTE -->

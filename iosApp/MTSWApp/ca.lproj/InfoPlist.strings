@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW es connecta amb el dispositiu LoRa (mesh) per Wi-Fi a la xarxa local.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW es connecta per Bluetooth amb el dispositiu LoRa (mesh).";
+"NSMicrophoneUsageDescription" = "MT_SW fa servir el micròfon per dictar missatges.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW mostra la teva posició al mapa i a la brúixola, la pot enviar a la xarxa mesh i, amb «Treball en segon pla» activat, manté la connexió amb el dispositiu i la recollida de dades quan l’aplicació no és en primer pla.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW mostra la teva posició al mapa i a la brúixola, i la pot enviar a la xarxa mesh.";
+"NSMotionUsageDescription" = "MT_SW llegeix la pressió de l’aire (baròmetre) i l’orientació del telèfon a la vista del terreny.";
+"NSCameraUsageDescription" = "MT_SW fa servir la càmera per escanejar codis QR (canals, contactes, codi de connexió), per a la vista del terreny (panorama) amb els nodes mesh superposats i per a fotos als missatges i a les excursions.";
+"NSHealthShareUsageDescription" = "MT_SW llegeix de l’app Salut els passos, la distància, el ritme cardíac i l’energia durant una excursió, per mostrar-los als seus detalls.";
+"NSHealthUpdateUsageDescription" = "MT_SW desa a l’app Salut una excursió acabada com a entrenament amb la seva ruta, només quan ho demanes.";
+"NSPhotoLibraryUsageDescription" = "MT_SW llegeix a Fotos el seu propi àlbum MT_SW, per afegir-hi les fotos de l’aplicació i mostrar quant espai ocupen.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW desa a Fotos les fotos de l’aplicació i la imatge de la càmera amb els nodes mesh superposats (vista del terreny).";

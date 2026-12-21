@@ -197,6 +197,12 @@
             "state" : "translated",
             "value" : "Alarm pošljete z večkratnim zaporednim dotikom pripomočka (število nastavite pod SOS v aplikaciji MT_SW, najmanj tri). Zadnji dotik odpre aplikacijo in pošlje alarm. Na voljo je tudi na zaklenjenem zaslonu (iPhone): okrogel, pravokoten in v eni vrstici."
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toqueu el giny diverses vegades seguides per enviar una alarma (el nombre es defineix a l’aplicació MT_SW, a SOS, com a mínim tres). L’últim toc obre l’aplicació i envia l’alarma. També és a la pantalla de bloqueig (iPhone): rodó, rectangular i d’una línia."
+          }
         }
       }
     },
@@ -375,6 +381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ni drugih vozlišč."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hi ha altres nodes."
           }
         }
       }
@@ -555,6 +567,12 @@
             "state" : "translated",
             "value" : "Ni priljubljenih vozlišč."
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hi ha nodes preferits."
+          }
         }
       }
     },
@@ -733,6 +751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ni vozlišč."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hi ha nodes."
           }
         }
       }
@@ -913,6 +937,12 @@
             "state" : "translated",
             "value" : "Celotno omrežje izmenično"
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tota la xarxa alternant"
+          }
         }
       }
     },
@@ -1091,6 +1121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dotaknite se še %lld-krat"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toqueu %lld vegades més"
           }
         }
       }
@@ -1271,6 +1307,12 @@
             "state" : "translated",
             "value" : "Drugo polje"
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segon camp"
+          }
         }
       }
     },
@@ -1449,6 +1491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drugo polje velikega pripomočka"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segon camp del giny gran"
           }
         }
       }
@@ -1629,6 +1677,12 @@
             "state" : "translated",
             "value" : "Drugo vozlišče omrežja"
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un altre node de la xarxa"
+          }
         }
       }
     },
@@ -1807,6 +1861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naše vozlišče"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nostre node"
           }
         }
       }
@@ -1987,6 +2047,12 @@
             "state" : "translated",
             "value" : "Za prikaz statistike odprite aplikacijo MT_SW."
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obriu l’aplicació MT_SW per veure les estadístiques."
+          }
         }
       }
     },
@@ -2165,6 +2231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Omrežje"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xarxa"
           }
         }
       }
@@ -2348,6 +2420,12 @@
             "state" : "translated",
             "value" : "Srednji pripomoček"
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giny mitjà"
+          }
         }
       }
     },
@@ -2526,6 +2604,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Srednji: naše vozlišče (ali priljubljena ali celotno omrežje izmenično). Veliki: zgoraj naše vozlišče, spodaj priljubljena ali celotno omrežje izmenično. Največji (4x6): naše vozlišče, priljubljena in celotno omrežje. Na zaklenjenem zaslonu (iPhone) so tudi trije majhni pripomočki: okrogel, pravokoten in v eni vrstici – ime našega vozlišča in koliko vozlišč je dosegljivih. Kaj prikazujejo, izberete v aplikaciji (Nastavitve → Pripomoček statistike)."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitjà: el nostre node (o els preferits, o tota la xarxa alternant). Gran: a dalt el nostre node, a sota els preferits o tota la xarxa alternant. El més gran (4x6): el nostre node, els preferits i tota la xarxa. A la pantalla de bloqueig (iPhone) també hi ha tres ginys petits: rodó, rectangular i d’una línia, amb el nom del nostre node i quants nodes hi ha en línia. Trieu què mostren a l’aplicació (Configuració → Giny d’estadístiques)."
           }
         }
       }
@@ -2706,6 +2790,12 @@
             "state" : "translated",
             "value" : "Statistika MT_SW"
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estadístiques MT_SW"
+          }
         }
       }
     },
@@ -2884,6 +2974,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Priljubljena izmenično"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preferits alternant"
           }
         }
       }
@@ -3064,6 +3160,12 @@
             "state" : "translated",
             "value" : "Priljubljeno vozlišče"
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node preferit"
+          }
         }
       }
     },
@@ -3242,6 +3344,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vozlišče omrežja"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node de la xarxa"
           }
         }
       }
@@ -3422,6 +3530,12 @@
             "state" : "translated",
             "value" : "Izberite, kaj prikazuje pripomoček. Srednji: naše vozlišče, priljubljena ali celotno omrežje izmenično. Veliki: zgoraj naše vozlišče, spodaj po izbiri priljubljena ali celotno omrežje. Največji (4x6): naše vozlišče, priljubljena in celotno omrežje."
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trieu què mostra el giny. Mitjà: el nostre node, els preferits o tota la xarxa alternant. Gran: a dalt el nostre node, a sota els preferits o tota la xarxa. El més gran (4x6): el nostre node, els preferits i tota la xarxa."
+          }
         }
       }
     },
@@ -3601,6 +3715,12 @@
             "state" : "translated",
             "value" : "Posodobljeno %@"
           }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualitzat %@"
+          }
         }
       }
     },
@@ -3779,6 +3899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vsebina"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contingut"
           }
         }
       }
