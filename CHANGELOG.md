@@ -152,7 +152,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Zmiany względem oryginału
 
-* **Budowanie zostaje przy Gradle.** Oryginał z 15 grudnia 2026 (commit 87862d4f47) przeszedł z Gradle na „Kotlin Toolchain”: bez `gradlew` i plików `build.gradle.kts`, z nowym układem katalogów w każdym module. Ta aplikacja zostaje przy Gradle, bo zmiana przenosi tysiące plików i zrywa budowanie w Android Studio oraz w Xcode. Zmiany z oryginału po 87862d4f47 wymagają przeniesienia ręcznie.
+* **Nowy system budowania.** Od 16 grudnia 2026 aplikacja buduje się tak jak oryginał, przez „Kotlin Toolchain” (`./kotlin`), zamiast Gradle: bez `gradlew` i plików `build.gradle.kts`, z nowym układem katalogów w modułach.
 * **Połączenia w tle i nasze dodatki przeniesione na nową bibliotekę.** Każde urządzenie dalej ma własne, stale otwarte połączenie.
 
 * **Kopia ustawień przed aktualizacją firmware (wszystkie wersje).** Kopia nie była robiona: obiekt kopii nie trafiał do ekranu aktualizacji. Teraz jest robiona przed każdą aktualizacją, zgodnie z ustawieniami.
@@ -1342,7 +1342,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Changes against the original
 
-* **Building stays on Gradle.** On 15 December 2026 the original (commit 87862d4f47) moved from Gradle to the “Kotlin Toolchain”: no `gradlew` and no `build.gradle.kts` files, and a new directory layout in every module. This app stays on Gradle, because the change moves thousands of files and breaks building in Android Studio and in Xcode. Changes from the original after 87862d4f47 have to be ported by hand.
+* **New build system.** Since 16 December 2026 the app builds the same way as the original, with the “Kotlin Toolchain” (`./kotlin`) instead of Gradle: no `gradlew` and no `build.gradle.kts` files, and a new directory layout in the modules.
 * **Background connections and our additions moved to the new library.** Every device still has its own, always open connection.
 
 * **Settings backup before a firmware update (all versions).** The backup was not made: the backup object never reached the update screen. It is now made before every update, as set.
