@@ -5591,4 +5591,9 @@
     <string name="permission_state_unavailable">No disponible aquí</string>
     <string name="provide_device_location_to_mesh">Compartir la ubicación de este dispositivo con la mesh</string>
     <string name="clean_nodes_progress">Eliminando de la radio: %1$d de %2$d</string>
+    <string name="desktop_menu_open_map">Abrir el mapa en una ventana nueva</string>
+    <string name="desktop_menu_window">Ventana</string>
+    <string name="desktop_tray_status_battery">Batería %1$d%</string>
+    <string name="desktop_tray_status_unread">%1$d sin leer</string>
+    <string name="xr_panel_open">Abrir en un panel</string>
 </resources>

@@ -215,6 +215,7 @@ private const val COUNTER_VISIBLE_WITHIN_BYTES = 20
  * @param navigateToQuickChatOptions Callback to navigate to the quick chat options screen.
  * @param navigateToFilterSettings Callback to navigate to the message filter settings screen.
  * @param onNavigateBack Callback to navigate back from this screen.
+ * @param onOpenInPanel Opens this conversation beside the main window; null hides the action.
  */
 @Composable
 private fun rememberAddIcon(): ImageVector = remember {
@@ -256,6 +257,7 @@ fun MessageScreen(
     navigateToFilterSettings: () -> Unit,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenInPanel: (() -> Unit)? = null,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val clipboardManager = LocalClipboard.current
@@ -621,6 +623,7 @@ fun MessageScreen(
                         focusManager.clearFocus()
                         onEvent(MessageScreenEvent.NavigateBack)
                     },
+                    onOpenInPanel = onOpenInPanel,
                     channels = channels,
                     channelIndexParam = channelIndex,
                     showQuickChat = showQuickChat,

@@ -114,6 +114,7 @@ import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticTextDialog
 import org.meshtastic.core.ui.component.NodeKeyStatusIcon
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.OpenInPanelButton
 import org.meshtastic.core.ui.component.SecurityIcon
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
@@ -414,6 +415,7 @@ fun MessageTopBar(
     onNavigateToFilterSettings: () -> Unit = {},
     onSearchClick: () -> Unit = {},
     bulk: BulkActions? = null,
+    onOpenInPanel: (() -> Unit)? = null,
 ) = TopAppBar(
     modifier = modifier,
     title = {
@@ -436,6 +438,7 @@ fun MessageTopBar(
     },
     actions = {
         SosBarAction(screen = SosBarScreen.MESSAGES)
+        OpenInPanelButton(onOpenInPanel)
         IconButton(onClick = onSearchClick) {
             Icon(
                 imageVector = MeshtasticIcons.Search,

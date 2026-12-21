@@ -6053,4 +6053,9 @@
     <string name="permission_state_unavailable">Hier niet beschikbaar</string>
     <string name="provide_device_location_to_mesh">Locatie van dit apparaat delen met het mesh-netwerk</string>
     <string name="clean_nodes_progress">Verwijderen van de radio: %1$d van %2$d</string>
+    <string name="desktop_menu_open_map">Kaart openen in nieuw venster</string>
+    <string name="desktop_menu_window">Venster</string>
+    <string name="desktop_tray_status_battery">Batterij %1$d%</string>
+    <string name="desktop_tray_status_unread">%1$d ongelezen</string>
+    <string name="xr_panel_open">Openen in paneel</string>
 </resources>

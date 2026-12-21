@@ -32,7 +32,6 @@ import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -100,7 +99,6 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.client_notification
 import org.meshtastic.core.resources.compromised_keys
 import org.meshtastic.core.resources.getStringSuspend
-import org.meshtastic.core.resources.import_pending_channels_connect
 import org.meshtastic.core.resources.import_pending_contact_connect
 import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.theme.AppFontSettings
@@ -201,24 +199,24 @@ class UIViewModel(
     val snackbarManager: SnackbarManager,
     nodeRestartTracker: NodeRestartTracker,
     localeUnitsProvider: LocaleUnitsProvider,
+    private val pendingRequests: PendingAppRequests,
 ) : ViewModel() {
 
     /** True while the connected node is expected to be mid-restart (reboot-applying config save or reboot command). */
     val nodeRestartExpected: StateFlow<Boolean> = nodeRestartTracker.restartExpected
 
-    val navigationDeepLink: SharedFlow<List<NavKey>>
-        field: MutableSharedFlow<List<NavKey>> = MutableSharedFlow(replay = 1)
+    val navigationDeepLink: SharedFlow<List<NavKey>> = pendingRequests.navigation
 
     /**
      * Clears the buffered deep link once its collector has applied it to the backstack.
      *
      * [navigationDeepLink] replays its last value so a deep link emitted before the collector subscribes (e.g. on cold
-     * start) isn't lost. But this ViewModel is Activity-scoped and survives configuration changes, while the collecting
-     * `LaunchedEffect` does not — without this, a device rotation after a deep link re-subscribes and replays the same
-     * value, duplicate-appending it onto [MultiBackstack]'s current tab.
+     * start) isn't lost. But the pending request is held app-wide and outlives configuration changes, while the
+     * collecting `LaunchedEffect` does not — without this, a device rotation after a deep link re-subscribes and
+     * replays the same value, duplicate-appending it onto [MultiBackstack]'s current tab.
      */
     fun onDeepLinkHandled() {
-        navigationDeepLink.resetReplayCache()
+        pendingRequests.clearNavigation()
     }
 
     /**
@@ -236,7 +234,7 @@ class UIViewModel(
         // Try navigation routing first
         val navKeys = DeepLinkRouter.route(uri)
         if (navKeys != null) {
-            navigationDeepLink.tryEmit(navKeys)
+            pendingRequests.navigate(navKeys)
             return
         }
 
@@ -517,11 +515,10 @@ class UIViewModel(
         Logger.d { "UIViewModel created" }
     }
 
-    val sharedContactRequested: StateFlow<SharedContact?>
-        field: MutableStateFlow<SharedContact?> = MutableStateFlow(null)
+    val sharedContactRequested: StateFlow<SharedContact?> = pendingRequests.sharedContact
 
     fun setSharedContactRequested(contact: SharedContact?) {
-        sharedContactRequested.value = contact
+        pendingRequests.setSharedContact(contact)
         if (contact != null) notifyImportPendingIfNotConnected(Res.string.import_pending_contact_connect)
     }
 
@@ -536,26 +533,27 @@ class UIViewModel(
 
     /** Clears the pending shared contact request. */
     fun clearSharedContactRequested() {
-        sharedContactRequested.value = null
+        pendingRequests.setSharedContact(null)
     }
 
     /** Canonical app-level connection state, sourced from [ServiceRepository.connectionState]. */
     val connectionState
         get() = serviceRepository.connectionState
 
-    val requestChannelSet: StateFlow<ChannelSet?>
-        field: MutableStateFlow<ChannelSet?> = MutableStateFlow(null)
+    val requestChannelSet: StateFlow<ChannelSet?> = pendingRequests.channelSet
+
+    /** Identifies the pending channel request, distinct even when the same link arrives twice. */
+    val requestChannelId: StateFlow<Int> = pendingRequests.channelRequestId
 
     fun setRequestChannelSet(channelSet: ChannelSet?) {
-        requestChannelSet.value = channelSet
-        if (channelSet != null) notifyImportPendingIfNotConnected(Res.string.import_pending_channels_connect)
+        pendingRequests.setChannelSet(channelSet)
     }
 
     val latestStableFirmwareRelease = firmwareReleaseRepository.stableRelease.mapNotNull { it?.asDeviceVersion() }
 
     /** Clears the pending channel set import request. */
     fun clearRequestChannelUrl() {
-        requestChannelSet.value = null
+        pendingRequests.setChannelSet(null)
     }
 
     override fun onCleared() {

@@ -20,26 +20,42 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import org.meshtastic.core.navigation.MapRoute
 import org.meshtastic.core.navigation.NodesRoute
+import org.meshtastic.core.navigation.PanelOpener
+import org.meshtastic.core.navigation.PanelTarget
+import org.meshtastic.core.ui.component.OpenInPanelButton
+import org.meshtastic.core.ui.component.openAction
 import org.meshtastic.feature.map.horizon.TerrainHorizonScreen
 import org.meshtastic.feature.map.hud.MeshHudScreen
 
-fun EntryProviderScope<NavKey>.mapGraph(backStack: NavBackStack<NavKey>) {
+fun EntryProviderScope<NavKey>.mapGraph(backStack: NavBackStack<NavKey>, panelOpener: PanelOpener? = null) {
     entry<MapRoute.Map> { args ->
         val mapScreen = org.meshtastic.core.ui.util.LocalMapMainScreenProvider.current
-        mapScreen(
-            { id -> backStack.add(NodesRoute.NodeDetail(id)) }, // onClickNodeChip
-            { id -> backStack.add(NodesRoute.NodeDetail(id)) }, // navigateToNodeDetails
-            args.waypointId,
-            args.plannerNodeNum,
-            args.focusNodeNum,
-            { backStack.add(MapRoute.MeshHud()) }, // onOpenMeshHud
-        )
+        Box(Modifier.fillMaxSize()) {
+            mapScreen(
+                { id -> backStack.add(NodesRoute.NodeDetail(id)) }, // onClickNodeChip
+                { id -> backStack.add(NodesRoute.NodeDetail(id)) }, // navigateToNodeDetails
+                args.waypointId,
+                args.plannerNodeNum,
+                args.focusNodeNum,
+                { backStack.add(MapRoute.MeshHud()) }, // onOpenMeshHud
+            )
+            // Each platform's map draws its own toolbars, so the action floats over the top edge's center.
+            OpenInPanelButton(
+                panelOpener.openAction(PanelTarget.Map),
+                Modifier.align(Alignment.TopCenter).statusBarsPadding(),
+            )
+        }
     }
     meshHudEntry(backStack)
 }

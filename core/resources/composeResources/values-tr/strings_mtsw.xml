@@ -5912,4 +5912,9 @@
     <string name="permission_state_unavailable">Burada kullanılamıyor</string>
     <string name="provide_device_location_to_mesh">Bu cihazın konumunu mesh ağına bildir</string>
     <string name="clean_nodes_progress">Radyodan kaldırılıyor: %1$d / %2$d</string>
+    <string name="desktop_menu_open_map">Haritayı yeni pencerede aç</string>
+    <string name="desktop_menu_window">Pencere</string>
+    <string name="desktop_tray_status_battery">Pil %1$d%</string>
+    <string name="desktop_tray_status_unread">%1$d okunmamış</string>
+    <string name="xr_panel_open">Panelde aç</string>
 </resources>

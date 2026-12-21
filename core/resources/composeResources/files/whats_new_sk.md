@@ -21,6 +21,7 @@
 ## better | Vylepšenia
 - **Uloženie QR kódu do súboru (všetky verzie, 20. decembra 2026).** QR kód je možné uložiť ako obrázok PNG alebo SVG na Androide, počítači a iPhone/iPade. Formát sa vyberá v okne QR kódu.
 - **Zmeny oproti originálu (20. decembra 2026).** QR kód je možné uložiť ako obrázok PNG (počítač; na Androide a iPhone zostáva zdieľanie). MQTT na počítači dôveruje certifikátom systému. Obnovenie údajov zariadení a firmvéru už neopakuje zbytočné sťahovanie. Výber témy skrýva „Dynamickú“, ak ju systém nepodporuje.
+- **Zmeny z originálu (počítač, 21. decembra 2026).** Na počítači možno mapu, uzol aj chat otvoriť vo vlastnom okne (tlačidlo „Otvoriť v paneli“ a ponuka Okno → Otvoriť mapu v novom okne); otvorené okná sa po reštarte vrátia na rovnaké miesto. Ikona v oznamovacej oblasti ukazuje názov pripojeného zariadenia, počet neprečítaných správ a batériu a má položku SOS.
 - **Zmeny z originálu (všetky verzie, 17. decembra 2026).** Kanál možno stlmiť na zariadení (bzučiak, LED, displej a oznámenia v telefónoch; firmvér 2.7.13 alebo novší). Pri neodoslanej správe vidno dôvod. Opakované odoslanie má plný čas na potvrdenie.
 - **Zmeny z pôvodnej aplikácie (14. decembra 2026).** Pri nezhode verejného kľúča vidno oba kľúče. Zdieľaný odkaz na kontakt alebo kanály obsahuje obrázok QR kódu (Android, iPhone/iPad). Licencovaný režim podrobnejšie opisuje podpisy.
 - Počítač: po spustení sa okno vráti na uloženú veľkosť a polohu.

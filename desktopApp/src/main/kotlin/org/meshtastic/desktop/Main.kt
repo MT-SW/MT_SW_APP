@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ApplicationScope
-import androidx.compose.ui.window.Tray
+import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
@@ -101,8 +101,6 @@ import org.meshtastic.core.navigation.rememberMultiBackstack
 import org.meshtastic.core.prefs.ui.UiPrefsDefaults
 import org.meshtastic.core.repository.SosAlarmSounds
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.desktop_tray_quit
-import org.meshtastic.core.resources.desktop_tray_show
 import org.meshtastic.core.resources.desktop_tray_tooltip
 import org.meshtastic.core.ui.component.DataNoticeScreen
 import org.meshtastic.core.ui.component.LogFolderScreen
@@ -145,12 +143,13 @@ import org.meshtastic.desktop.notification.DesktopOS
 import org.meshtastic.desktop.notification.DesktopSosAlarmSound
 import org.meshtastic.desktop.notification.NotificationClicks
 import org.meshtastic.desktop.power.DesktopScreenWakeLock
-import org.meshtastic.desktop.tray.SniTrayEffect
 import org.meshtastic.desktop.tray.TRAY_ICON_DARK
-import org.meshtastic.desktop.tray.TRAY_ICON_LIGHT
-import org.meshtastic.desktop.tray.TrayMenuItem
 import org.meshtastic.desktop.tray.canHideToTray
+import org.meshtastic.desktop.tray.rememberTrayStatusLine
 import org.meshtastic.desktop.ui.DesktopMainScreen
+import org.meshtastic.desktop.windows.SideWindows
+import org.meshtastic.desktop.windows.WindowMenu
+import org.meshtastic.desktop.windows.rememberSideWindowsState
 import org.meshtastic.feature.intro.DesktopWelcomeScreen
 import org.meshtastic.feature.map.MapScreen
 import org.meshtastic.feature.map.SharedMapViewModel
@@ -179,7 +178,7 @@ private const val DISK_CACHE_MAX_BYTES = 32L * 1024L * 1024L // 32 MiB
 private const val SKIP_CONNECT_CONFIRM_ARG = "--skip-connect-confirm"
 
 /** The window title, and the title the Linux tray item reports to its host. */
-private const val APP_WINDOW_TITLE = "MT_SW_APP"
+internal const val APP_WINDOW_TITLE = "MT_SW_APP"
 
 /**
  * Loads an SVG from JVM classpath resources and returns a [Painter].
@@ -189,7 +188,7 @@ private const val APP_WINDOW_TITLE = "MT_SW_APP"
  * raster images — not raw SVGs. Since the desktop module is a JVM-only host shell, classpath resource access is safe.
  */
 @Composable
-private fun svgPainterResource(path: String, density: Density): Painter = remember(path, density) {
+internal fun svgPainterResource(path: String, density: Density): Painter = remember(path, density) {
     val classLoader =
         requireNotNull(Thread.currentThread().contextClassLoader) {
             "Missing context class loader while loading resource: $path"
@@ -476,8 +475,6 @@ private fun ApplicationScope.MeshtasticDesktopApp(
     val appIcon = if (iconFile == null) svgPainterResource(TRAY_ICON_DARK, density) else painterResource(iconFile)
     LaunchedEffect(iconFile) { setTaskbarIcon(iconFile) }
 
-    val trayIcon = svgPainterResource(if (isSystemInDarkTheme()) TRAY_ICON_LIGHT else TRAY_ICON_DARK, density)
-
     val notificationManager = accessors.desktopNotificationManager
     val desktopPrefs = accessors.desktopPreferencesDataSource
     val windowState = rememberWindowState()
@@ -498,51 +495,34 @@ private fun ApplicationScope.MeshtasticDesktopApp(
             .collect { Logger.d(tag = "Window") { it } }
     }
 
-    // One menu model for both tray backends, so the rows cannot drift apart between platforms.
-    val trayTooltip = stringResource(Res.string.desktop_tray_tooltip)
-    val showLabel = stringResource(Res.string.desktop_tray_show)
-    val quitLabel = stringResource(Res.string.desktop_tray_quit)
-    val trayMenuItems = buildList {
-        add(TrayMenuItem(showLabel) { isAppVisible = true })
-        // Opens the SOS screen; the alarm itself is sent by holding the button there. "SOS" needs no translation.
-        add(
-            TrayMenuItem("SOS") {
+    val sideWindows = rememberSideWindowsState(accessors.desktopWindowStore)
+    val statusLine = rememberTrayStatusLine(accessors)
+    val trayMenuItems =
+        rememberTrayMenuItems(
+            statusLine = statusLine,
+            onShow = { isAppVisible = true },
+            onSos = {
                 isAppVisible = true
                 uiViewModel.handleDeepLink(CommonUri.parse("$DEEP_LINK_BASE_URI/sos")) {
                     Logger.e { "The SOS screen link was not accepted" }
                 }
             },
+            onQuit = ::exitApplication,
         )
-        add(TrayMenuItem(quitLabel) { exitApplication() })
-    }
-
     var isSniTrayRegistered by remember { mutableStateOf(false) }
 
-    if (DesktopOS.current() == DesktopOS.Linux) {
-        // AWT's tray is XEmbed, which GNOME and Plasma only proxy — and the proxy drops clicks. Speak
-        // StatusNotifierItem directly instead; Compose's Tray would just plant an inert icon here.
-        SniTrayEffect(
-            isDarkTheme = isSystemInDarkTheme(),
-            title = APP_WINDOW_TITLE,
-            tooltip = trayTooltip,
-            menuItems = trayMenuItems,
-            onActivate = { isAppVisible = true },
-            onRegistrationChange = { registered ->
-                isSniTrayRegistered = registered
-                // Losing the tray while hidden strands the window just as hiding into no tray would — a panel
-                // crash or a disabled extension gets there after the fact. Bring the window back so close quits.
-                if (!registered) isAppVisible = true
-            },
-        )
-    } else {
-        Tray(
-            state = trayState,
-            icon = trayIcon,
-            tooltip = trayTooltip,
-            onAction = { isAppVisible = true },
-            menu = { trayMenuItems.forEach { item -> Item(item.label, onClick = item.onClick) } },
-        )
-    }
+    DesktopTray(
+        trayState = trayState,
+        tooltip = statusLine ?: stringResource(Res.string.desktop_tray_tooltip),
+        menuItems = trayMenuItems,
+        onShow = { isAppVisible = true },
+        onSniRegistrationChange = { registered ->
+            isSniTrayRegistered = registered
+            // Losing the tray while hidden strands the window just as hiding into no tray would — a panel
+            // crash or a disabled extension gets there after the fact. Bring the window back so close quits.
+            if (!registered) isAppVisible = true
+        },
+    )
 
     // A start in the tray needs a tray that can bring the window back: when none shows up the window opens after all.
     LaunchedEffect(Unit) {
@@ -575,6 +555,15 @@ private fun ApplicationScope.MeshtasticDesktopApp(
             } else {
                 exitApplication()
             }
+        }
+        SideWindows(
+            state = sideWindows,
+            store = accessors.desktopWindowStore,
+            icon = appIcon,
+            appTitle = APP_WINDOW_TITLE,
+            visible = isAppVisible,
+        ) { content ->
+            MeshtasticWindowContent(uiViewModel, isDarkTheme, monochrome, saturation, accessors, content)
         }
     }
 }
@@ -674,102 +663,123 @@ private fun ApplicationScope.MeshtasticWindow(
         visible = visible,
         onPreviewKeyEvent = { event -> handleKeyboardShortcut(event, multiBackstack, ::exitApplication) },
     ) {
-        val eventEdition by uiViewModel.eventEdition.collectAsStateWithLifecycle()
-        val screenWakeLock = remember { DesktopScreenWakeLock() }
+        WindowMenu()
+        MeshtasticWindowContent(uiViewModel, isDarkTheme, monochrome, saturation, accessors, ::exitApplication) {
+            // First start: show the welcome screen once, then the app.
+            val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
+            val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
+            if (dataNoticeAcceptedAt == null) {
+                // Still reading the stored consent: show nothing rather than flash the notice.
+            } else if (dataNoticeAcceptedAt == 0L) {
+                DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
+            } else if (logFolderMissing(AppLogControls.current)) {
+                // The folder for the logs must be chosen first (every system).
+                AppLogControls.current?.let { LogFolderScreen(it) }
+            } else if (introCompleted) {
+                DesktopMainScreen(uiViewModel, multiBackstack)
+                AppUpdateDialog()
+                BridgePairingDialog()
+                StorageFolderFirstRunDialog()
+            } else {
+                DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
+            }
+        }
+    }
+}
 
-        CoilImageLoaderSetup(accessors)
-        // Provided ahead of any map, so no map attaches to a renderer its host can't use.
-        ProvideMapRendererCheck(window) {
-            // Each window hands MapLibre its own GPU context; the map composites into Compose from there.
-            ProvideMapPresentationHost(host = rememberAwtComposeMapPresentationHost(window)) {
-                CompositionLocalProvider(
-                    LocalEventBranding provides eventEdition,
-                    LocalTerminateApplication provides { exitApplication() },
-                    LocalWipeApplicationData provides
-                        {
-                            val _ = runCatching { File(desktopDataDir()).deleteRecursively() }
-                            exitProcess(0)
-                        },
-                    // Compose's keepScreenOn does nothing on desktop, so screens that keep awake hold the OS here.
-                    LocalScreenWakeLock provides screenWakeLock,
-                    LocalMapViewProvider provides desktopMapViewProvider(),
-                    LocalPlannerAvailable provides true,
-                    // mapGraph renders the Map tab through this seam, not through LocalMapViewProvider
-                    // directly; without it the tab falls back to the "Map" placeholder.
-                    LocalMapMainScreenProvider provides
-                        {
-                                onClickNodeChip,
-                                navigateToNodeDetails,
-                                waypointId,
-                                plannerNodeNum,
-                                focusNodeNum,
-                                onOpenMeshHud,
-                            ->
-                            MapScreen(
-                                viewModel = metroViewModel<SharedMapViewModel>(),
-                                onClickNodeChip = onClickNodeChip,
-                                navigateToNodeDetails = navigateToNodeDetails,
-                                waypointId = waypointId,
-                                plannerNodeNum = plannerNodeNum,
-                                focusNodeNum = focusNodeNum,
-                                onOpenMeshHud = onOpenMeshHud,
-                            )
-                        },
-                    LocalInlineMapProvider provides { node, modifier -> MapLibreInlineMap(node, modifier) },
-                    LocalNodeTrackMapProvider provides
-                        { destNum, positions, modifier, selectedPositionTime, onPositionSelect, showAttribution ->
-                            MapLibreNodeTrackMap(
-                                destNum = destNum,
-                                positions = positions,
-                                modifier = modifier,
-                                selectedPositionTime = selectedPositionTime,
-                                onPositionSelect = onPositionSelect,
-                                showAttribution = showAttribution,
-                            )
-                        },
-                    LocalNeighborMapProvider provides
-                        { centerNum, neighbors, nodeLookup, modifier ->
-                            MapLibreNeighborMap(centerNum, neighbors, nodeLookup, modifier)
-                        },
-                    LocalHorizonPickMapProvider provides
-                        { lat, lon, radiusKm, nodes, onCenterChanged, modifier ->
-                            MapLibreHorizonPickMap(lat, lon, radiusKm, nodes, onCenterChanged, modifier)
-                        },
-                    LocalDiscoveryMapProvider provides
-                        { userLatitude, userLongitude, nodes, modifier ->
-                            MapLibreDiscoveryMap(userLatitude, userLongitude, nodes, modifier)
-                        },
-                    LocalTracerouteMapProvider provides
-                        { overlay, nodePositions, onMappableCountChanged, modifier ->
-                            MapLibreTracerouteMapSlot(overlay, nodePositions, onMappableCountChanged, modifier)
-                        },
-                    // Clear of the MapLibre logo and attribution row along the bottom edge.
-                    LocalTracerouteMapOverlayInsetsProvider provides
-                        TracerouteMapOverlayInsets(overlayPadding = PaddingValues(bottom = 48.dp)),
-                ) {
-                    val uiScale by uiViewModel.uiScale.collectAsState()
-                    CompositionLocalProvider(LocalDensity provides rememberScaledDensity(percent = uiScale)) {
-                        AppTheme(darkTheme = isDarkTheme, monochrome = monochrome, saturation = saturation) {
-                            // First start: show the welcome screen once, then the app.
-                            val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
-                            val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
-                            if (dataNoticeAcceptedAt == null) {
-                                // Still reading the stored consent: show nothing rather than flash the notice.
-                            } else if (dataNoticeAcceptedAt == 0L) {
-                                DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
-                            } else if (logFolderMissing(AppLogControls.current)) {
-                                // The folder for the logs must be chosen first (every system).
-                                AppLogControls.current?.let { LogFolderScreen(it) }
-                            } else if (introCompleted) {
-                                DesktopMainScreen(uiViewModel, multiBackstack)
-                                AppUpdateDialog()
-                                BridgePairingDialog()
-                                StorageFolderFirstRunDialog()
-                            } else {
-                                DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
-                            }
-                        }
-                    }
+/**
+ * What every window wraps its content in: theme, wake lock, Coil, the map providers and its own map presentation host
+ * (the main window and every panel window use it, so they look and behave the same).
+ */
+@Suppress("ViewModelForwarding")
+@Composable
+@OptIn(ExperimentalCoilApi::class)
+private fun FrameWindowScope.MeshtasticWindowContent(
+    uiViewModel: UIViewModel,
+    isDarkTheme: Boolean,
+    monochrome: Boolean,
+    saturation: Int,
+    accessors: DesktopAppAccessors,
+    onTerminate: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val eventEdition by uiViewModel.eventEdition.collectAsStateWithLifecycle()
+    val screenWakeLock = remember { DesktopScreenWakeLock() }
+
+    CoilImageLoaderSetup(accessors)
+    // Provided ahead of any map, so no map attaches to a renderer its host can't use.
+    ProvideMapRendererCheck(window) {
+        // Each window hands MapLibre its own GPU context; the map composites into Compose from there.
+        ProvideMapPresentationHost(host = rememberAwtComposeMapPresentationHost(window)) {
+            CompositionLocalProvider(
+                LocalEventBranding provides eventEdition,
+                LocalTerminateApplication provides onTerminate,
+                LocalWipeApplicationData provides
+                    {
+                        val _ = runCatching { File(desktopDataDir()).deleteRecursively() }
+                        exitProcess(0)
+                    },
+                // Compose's keepScreenOn does nothing on desktop, so screens that keep awake hold the OS here.
+                LocalScreenWakeLock provides screenWakeLock,
+                LocalMapViewProvider provides desktopMapViewProvider(),
+                LocalPlannerAvailable provides true,
+                // mapGraph renders the Map tab through this seam, not through LocalMapViewProvider
+                // directly; without it the tab falls back to the "Map" placeholder.
+                LocalMapMainScreenProvider provides
+                    {
+                            onClickNodeChip,
+                            navigateToNodeDetails,
+                            waypointId,
+                            plannerNodeNum,
+                            focusNodeNum,
+                            onOpenMeshHud,
+                        ->
+                        MapScreen(
+                            viewModel = metroViewModel<SharedMapViewModel>(),
+                            onClickNodeChip = onClickNodeChip,
+                            navigateToNodeDetails = navigateToNodeDetails,
+                            waypointId = waypointId,
+                            plannerNodeNum = plannerNodeNum,
+                            focusNodeNum = focusNodeNum,
+                            onOpenMeshHud = onOpenMeshHud,
+                        )
+                    },
+                LocalInlineMapProvider provides { node, modifier -> MapLibreInlineMap(node, modifier) },
+                LocalNodeTrackMapProvider provides
+                    { destNum, positions, modifier, selectedPositionTime, onPositionSelect, showAttribution ->
+                        MapLibreNodeTrackMap(
+                            destNum = destNum,
+                            positions = positions,
+                            modifier = modifier,
+                            selectedPositionTime = selectedPositionTime,
+                            onPositionSelect = onPositionSelect,
+                            showAttribution = showAttribution,
+                        )
+                    },
+                LocalNeighborMapProvider provides
+                    { centerNum, neighbors, nodeLookup, modifier ->
+                        MapLibreNeighborMap(centerNum, neighbors, nodeLookup, modifier)
+                    },
+                LocalHorizonPickMapProvider provides
+                    { lat, lon, radiusKm, nodes, onCenterChanged, modifier ->
+                        MapLibreHorizonPickMap(lat, lon, radiusKm, nodes, onCenterChanged, modifier)
+                    },
+                LocalDiscoveryMapProvider provides
+                    { userLatitude, userLongitude, nodes, modifier ->
+                        MapLibreDiscoveryMap(userLatitude, userLongitude, nodes, modifier)
+                    },
+                LocalTracerouteMapProvider provides
+                    { overlay, nodePositions, onMappableCountChanged, modifier ->
+                        MapLibreTracerouteMapSlot(overlay, nodePositions, onMappableCountChanged, modifier)
+                    },
+                // Clear of the MapLibre logo and attribution row along the bottom edge.
+                LocalTracerouteMapOverlayInsetsProvider provides
+                    TracerouteMapOverlayInsets(overlayPadding = PaddingValues(bottom = 48.dp)),
+            ) {
+                val uiScale by uiViewModel.uiScale.collectAsState()
+                CompositionLocalProvider(LocalDensity provides rememberScaledDensity(percent = uiScale)) {
+                    AppTheme(darkTheme = isDarkTheme, monochrome = monochrome, saturation = saturation) {
+                    content()
                 }
             }
         }

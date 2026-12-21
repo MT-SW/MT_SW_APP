@@ -34,6 +34,8 @@ import org.meshtastic.core.service.MeshLogCleanup
 import org.meshtastic.desktop.DesktopNotificationManager
 import org.meshtastic.desktop.data.DesktopPreferencesDataSource
 import org.meshtastic.desktop.notification.NativeNotificationSender
+import org.meshtastic.desktop.tray.TrayStatusSource
+import org.meshtastic.desktop.windows.DesktopWindowStore
 import org.meshtastic.feature.docs.translation.DocTranslationService
 import org.meshtastic.feature.messaging.translation.MessageTranslationService
 
@@ -58,4 +60,6 @@ interface DesktopAppAccessors {
     val radioConfigRepository: RadioConfigRepository
     val messageTranslationService: MessageTranslationService
     val docTranslationService: DocTranslationService
+    val desktopWindowStore: DesktopWindowStore
+    val trayStatusSource: TrayStatusSource
 }

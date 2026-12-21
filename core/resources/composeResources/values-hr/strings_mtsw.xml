@@ -6333,4 +6333,9 @@
     <string name="permission_state_unavailable">Ovdje nije dostupno</string>
     <string name="provide_device_location_to_mesh">Dijeli lokaciju ovog uređaja s mesh mrežom</string>
     <string name="clean_nodes_progress">Uklanjanje s radija: %1$d od %2$d</string>
+    <string name="desktop_menu_open_map">Otvori kartu u novom prozoru</string>
+    <string name="desktop_menu_window">Prozor</string>
+    <string name="desktop_tray_status_battery">Baterija %1$d%</string>
+    <string name="desktop_tray_status_unread">Nepročitano: %1$d</string>
+    <string name="xr_panel_open">Otvori u panelu</string>
 </resources>

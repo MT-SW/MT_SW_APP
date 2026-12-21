@@ -21,6 +21,7 @@
 ## better | Improvements
 - **Saving a QR code to a file (all versions, 20 December 2026).** A QR code can be saved as a PNG or SVG image on Android, desktop and iPhone/iPad. The format is chosen in the QR code window.
 - **Changes from the original (20 December 2026).** A QR code can be saved as a PNG image (desktop; Android and iPhone keep sharing). MQTT on the desktop trusts the system certificates. Refreshing device and firmware data no longer repeats needless downloads. The theme picker hides "Dynamic" when the system does not support it.
+- **Changes from the original (desktop, 21 December 2026).** On the desktop, the map, a node and a chat can be opened in a window of their own (the “Open in panel” button and the Window → Open Map in New Window menu); open windows come back in the same place after a restart. The tray icon shows the connected device's name, the unread message count and the battery, and has an SOS item.
 - **Changes from the original (all versions, 17 December 2026).** A channel can be muted on the radio (buzzer, LED, screen and phone notifications; firmware 2.7.13 or newer). A message that was not sent shows why. A resent message gets the full time to be confirmed.
 - **Changes from the original app (14 December 2026).** A public key mismatch now shows both keys. A shared contact or channel link carries the QR code picture (Android, iPhone/iPad). Licensed mode explains signing in more detail.
 - Computer: after a start the window returns to the saved size and position.

@@ -4813,4 +4813,9 @@
     <string name="permission_state_unavailable">ここでは利用できません</string>
     <string name="provide_device_location_to_mesh">この端末の位置情報をメッシュに提供</string>
     <string name="clean_nodes_progress">無線機から削除中: %1$d / %2$d</string>
+    <string name="desktop_menu_open_map">マップを新しいウィンドウで開く</string>
+    <string name="desktop_menu_window">ウィンドウ</string>
+    <string name="desktop_tray_status_battery">バッテリー %1$d%</string>
+    <string name="desktop_tray_status_unread">未読 %1$d 件</string>
+    <string name="xr_panel_open">パネルで開く</string>
 </resources>

@@ -1434,6 +1434,10 @@
 
 
 
+
+
+
+
     <string name="device">Device</string>
 
 
@@ -5292,6 +5296,7 @@
 
 
     <string name="ui_scale">App scale</string>
+
 
 
 

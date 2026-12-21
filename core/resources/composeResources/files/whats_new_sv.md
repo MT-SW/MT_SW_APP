@@ -21,6 +21,7 @@
 ## better | Förbättringar
 - **Spara en QR-kod till en fil (alla versioner, 20 december 2026).** En QR-kod kan sparas som en PNG- eller SVG-bild på Android, dator och iPhone/iPad. Formatet väljs i QR-kodens fönster.
 - **Ändringar från originalet (20 december 2026).** En QR-kod kan sparas som PNG-bild (dator; på Android och iPhone finns fortfarande delning). MQTT på datorn litar på systemets certifikat. Uppdatering av enhets- och firmwaredata upprepar inte längre onödiga nedladdningar. Temaväljaren döljer „Dynamisk“ när systemet inte stöder det.
+- **Ändringar från originalet (dator, 21 december 2026).** På datorn kan kartan, en nod och en chatt öppnas i ett eget fönster (knappen ”Öppna i panel” och menyn Fönster → Öppna kartan i nytt fönster); öppna fönster kommer tillbaka på samma plats efter omstart. Ikonen i systemfältet visar namnet på den anslutna enheten, antal olästa meddelanden och batteri, och har ett SOS-alternativ.
 - **Ändringar från originalet (alla versioner, 17 december 2026).** En kanal kan tystas på enheten (summer, lysdiod, skärm och telefonaviseringar; firmware 2.7.13 eller nyare). Ett meddelande som inte skickats visar varför. Omsändning får hela bekräftelsetiden.
 - **Ändringar från originalet (14 december 2026).** Vid en nyckel som inte stämmer syns båda nycklarna. Den delbara länken för kontakt och kanaler har en bifogad QR-kod (Android, iPhone/iPad). Det licensierade läget beskriver signaturerna mer exakt.
 - Dator: efter start återgår fönstret till sin sparade storlek och position.

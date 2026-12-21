@@ -22,15 +22,20 @@ import androidx.navigation3.runtime.NavKey
 import org.meshtastic.core.navigation.MapRoute
 import org.meshtastic.core.navigation.MultiBackstack
 import org.meshtastic.core.navigation.NodesRoute
+import org.meshtastic.core.navigation.PanelOpener
 import org.meshtastic.core.navigation.TopLevelDestination
 import org.meshtastic.core.ui.util.LocalMapMainScreenProvider
 import org.meshtastic.core.ui.util.isDesktopPlatform
 import org.meshtastic.feature.map.navigation.meshHudEntry
 import org.meshtastic.feature.map.navigation.mapGraph as featureMapGraph
 
-internal fun EntryProviderScope<NavKey>.mapGraph(backStack: NavBackStack<NavKey>, multiBackstack: MultiBackstack) {
-    if (!isDesktopPlatform) {
-        featureMapGraph(backStack)
+internal fun EntryProviderScope<NavKey>.mapGraph(
+    backStack: NavBackStack<NavKey>,
+    multiBackstack: MultiBackstack?,
+    panelOpener: PanelOpener? = null,
+) {
+    if (!isDesktopPlatform || multiBackstack == null) {
+        featureMapGraph(backStack, panelOpener)
         return
     }
     // MT_SW, desktop only: clicking a node on the map switches to the Nodes tab and opens its detail there (back
