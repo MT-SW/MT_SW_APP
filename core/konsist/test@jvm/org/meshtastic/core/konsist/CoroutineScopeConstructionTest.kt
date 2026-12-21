@@ -78,7 +78,6 @@ class CoroutineScopeConstructionTest {
             "core/service/src/SharedRadioInterfaceService.kt",
             "core/takserver/src@jvmAndroid/TAKClientConnection.kt",
             "desktopApp/main/DesktopLogging.kt",
-            "desktopApp/main/DesktopPreferencesDataSource.kt",
             "feature/discovery/src/DiscoveryScanEngine.kt",
             "feature/docs/src/ChirpySessionHolder.kt",
             "feature/firmware/src/BleOtaTransport.kt",
