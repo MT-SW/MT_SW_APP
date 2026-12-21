@@ -191,6 +191,12 @@
             "state" : "translated",
             "value" : "Du sender en alarm ved å trykke på widgeten flere ganger på rad (antallet angir du under SOS i MT_SW-appen, minst tre). Det siste trykket åpner appen og sender alarmen. Den finnes også på låseskjermen (iPhone): rund, rektangulær og på én linje."
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarm pošljete z večkratnim zaporednim dotikom pripomočka (število nastavite pod SOS v aplikaciji MT_SW, najmanj tri). Zadnji dotik odpre aplikacijo in pošlje alarm. Na voljo je tudi na zaklenjenem zaslonu (iPhone): okrogel, pravokoten in v eni vrstici."
+          }
         }
       }
     },
@@ -363,6 +369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingen andre noder."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ni drugih vozlišč."
           }
         }
       }
@@ -537,6 +549,12 @@
             "state" : "translated",
             "value" : "Ingen favorittnoder."
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ni priljubljenih vozlišč."
+          }
         }
       }
     },
@@ -709,6 +727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingen noder."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ni vozlišč."
           }
         }
       }
@@ -883,6 +907,12 @@
             "state" : "translated",
             "value" : "Hele nettverket etter tur"
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celotno omrežje izmenično"
+          }
         }
       }
     },
@@ -1055,6 +1085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trykk %lld til"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotaknite se še %lld-krat"
           }
         }
       }
@@ -1229,6 +1265,12 @@
             "state" : "translated",
             "value" : "Andre felt"
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugo polje"
+          }
         }
       }
     },
@@ -1401,6 +1443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Andre felt i den store widgeten"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugo polje velikega pripomočka"
           }
         }
       }
@@ -1575,6 +1623,12 @@
             "state" : "translated",
             "value" : "En annen nettverksnode"
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugo vozlišče omrežja"
+          }
         }
       }
     },
@@ -1747,6 +1801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vår node"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naše vozlišče"
           }
         }
       }
@@ -1921,6 +1981,12 @@
             "state" : "translated",
             "value" : "Åpne MT_SW-appen for å se statistikken."
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za prikaz statistike odprite aplikacijo MT_SW."
+          }
         }
       }
     },
@@ -2093,6 +2159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nettverk"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omrežje"
           }
         }
       }
@@ -2270,6 +2342,12 @@
             "state" : "translated",
             "value" : "Middels widget"
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Srednji pripomoček"
+          }
         }
       }
     },
@@ -2442,6 +2520,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Middels: vår node (eller favoritter, eller hele nettverket etter tur). Stor: vår node øverst, under den favoritter eller hele nettverket etter tur. Størst (4x6): vår node, favoritter og hele nettverket. På låseskjermen (iPhone) finnes det også tre små widgeter: rund, rektangulær og på én linje – navnet på vår node og hvor mange noder som er på nett. Du velger innholdet i appen (Innstillinger → Statistikkwidget)."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Srednji: naše vozlišče (ali priljubljena ali celotno omrežje izmenično). Veliki: zgoraj naše vozlišče, spodaj priljubljena ali celotno omrežje izmenično. Največji (4x6): naše vozlišče, priljubljena in celotno omrežje. Na zaklenjenem zaslonu (iPhone) so tudi trije majhni pripomočki: okrogel, pravokoten in v eni vrstici – ime našega vozlišča in koliko vozlišč je dosegljivih. Kaj prikazujejo, izberete v aplikaciji (Nastavitve → Pripomoček statistike)."
           }
         }
       }
@@ -2616,6 +2700,12 @@
             "state" : "translated",
             "value" : "MT_SW-statistikk"
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistika MT_SW"
+          }
         }
       }
     },
@@ -2788,6 +2878,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoritter etter tur"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priljubljena izmenično"
           }
         }
       }
@@ -2962,6 +3058,12 @@
             "state" : "translated",
             "value" : "Favorittnode"
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priljubljeno vozlišče"
+          }
         }
       }
     },
@@ -3134,6 +3236,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nettverksnode"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vozlišče omrežja"
           }
         }
       }
@@ -3308,6 +3416,12 @@
             "state" : "translated",
             "value" : "Velg hva widgeten viser. Middels: vår node, favoritter eller hele nettverket etter tur. Stor: vår node øverst, under den favoritter eller hele nettverket. Størst (4x6): vår node, favoritter og hele nettverket."
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izberite, kaj prikazuje pripomoček. Srednji: naše vozlišče, priljubljena ali celotno omrežje izmenično. Veliki: zgoraj naše vozlišče, spodaj po izbiri priljubljena ali celotno omrežje. Največji (4x6): naše vozlišče, priljubljena in celotno omrežje."
+          }
         }
       }
     },
@@ -3481,6 +3595,12 @@
             "state" : "translated",
             "value" : "Oppdatert %@"
           }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posodobljeno %@"
+          }
         }
       }
     },
@@ -3653,6 +3773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Innhold"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vsebina"
           }
         }
       }

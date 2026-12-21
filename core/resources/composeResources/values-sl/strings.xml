@@ -102,7 +102,7 @@
     <string name="filter_icon">Filter</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Zastarela programska oprema</string>
-    <string name="firmware_old">Vdelana programska oprema radijskega sprejemnika je za pogovor s to aplikacijo prestara. Za več informacij o tem glejte<a href="https://meshtastic.org/docs/getting-started/flashing-firmware">naš vodnik za namestitev strojne programske opreme</a>.</string>
+    <string name="firmware_old">Programska oprema naprave je prestara, da bi se lahko povezala s to aplikacijo. Za več informacij glejte &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;naš vodnik za namestitev firmware&lt;/a&gt;.</string>
     <string name="firmware_too_old">Zastarela programska oprema.</string>
     <string name="firmware_update_failed">Posodobitev neuspešna</string>
     <!-- FORMAT -->
@@ -276,8 +276,8 @@
     <string name="swipe_action_mute">Utišaj</string>
     <!-- TAK -->
     <string name="theme">Tema</string>
-    <string name="theme_dark">Temna tema</string>
-    <string name="theme_light">Svetla tema</string>
+    <string name="theme_dark">Standardno</string>
+    <string name="theme_light">Standardno</string>
     <string name="theme_system">Privzeta sistemska</string>
     <string name="timeout">Časovna omejitev</string>
     <!-- TRACEROUTE -->
@@ -285,10 +285,10 @@
     <string name="traceroute_diff">Skokov k %1$d Skokov nazaj %2$d</string>
     <string name="traceroute_direct">Neposreden</string>
     <plurals name="traceroute_hops">
-        <item quantity="one">1 skok</item>
-        <item quantity="two">%dskoka</item>
-        <item quantity="few">%dskoki</item>
-        <item quantity="other">%dskoki</item>
+        <item quantity="one">%1$d skok</item>
+        <item quantity="two">%1$d skoka</item>
+        <item quantity="few">%1$d skoki</item>
+        <item quantity="other">%1$d skokov</item>
     </plurals>
     <string name="traceroute_log">Pot</string>
     <!-- TRAFFIC -->
