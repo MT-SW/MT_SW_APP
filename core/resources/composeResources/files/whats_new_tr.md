@@ -57,6 +57,7 @@
 - **Norveççe çeviri (tüm sürümler).** Kendi özelliklerimizinkiler dahil eksik metinler makine çevirisiyle çevrildi ve hata içerebilir.
 - **Slovence çeviri (tüm sürümler).** Kendi özelliklerimizinkiler dahil eksik metinler makine çevirisiyle çevrildi ve hata içerebilir.
 - **Katalanca çeviri (tüm sürümler).** Kendi özelliklerimizinkiler dahil eksik metinler makine çevirisiyle çevrildi ve hata içerebilir.
+- **Galiçyaca çeviri (tüm sürümler).** Kendi özelliklerimizinkiler dahil eksik metinler makine çevirisiyle çevrildi ve hata içerebilir.
 - Tüm dillerde MT_SW_APP adı (tüm sürümler): çevirilerde artık özgün uygulamanın adı kullanılmıyor.
 - **Hava kalitesi: renkli VOC ve AQI çubukları, hatırlanan grafik çizgisi seçimi (tüm sürümler, 11 Aralık 2026).** Orijinalden: AQI ve VOC kutucuklarında ölçekli çubuk var, göstergeler listenin başında ve gizlenen veya açılan çevre ve hava grafik çizgileri yeniden açıldığında kalır. Ayrıca meshtastic-sdk 0.9.0 ve nRF52 güncelleme düzeltmesi: bootloader'ın Bluetooth adresi cihazla aynıysa Android hizmet önbelleğini temizler ve yeniden bağlanır.
 - **Yazılım güncellemesinde otomatik yavaşlama (tüm sürümler).** Hızlı ayar her zaman ilk sırada kalır; daha yavaş adımlar yalnızca başarısız denemeden sonra açılır. nRF52 artık üç yavaşlama düzeyine sahip (her 8, her 4, her 2 pakette onay, küçük paketler), ESP32 Bluetooth üzerinden başarısız yüklemeden sonra yeniden bağlanır ve daha küçük paketlerle (512, 128, 20 B) dener. Her adım günlüğe yazılır. Cihazda henüz test edilmedi.

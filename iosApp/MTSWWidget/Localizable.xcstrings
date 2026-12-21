@@ -203,6 +203,12 @@
             "state" : "translated",
             "value" : "Toqueu el giny diverses vegades seguides per enviar una alarma (el nombre es defineix a l’aplicació MT_SW, a SOS, com a mínim tres). L’últim toc obre l’aplicació i envia l’alarma. També és a la pantalla de bloqueig (iPhone): rodó, rectangular i d’una línia."
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca o widget varias veces seguidas para enviar unha alarma (o número defínese na aplicación MT_SW, en SOS, polo menos tres). O último toque abre a aplicación e envía a alarma. Tamén está na pantalla de bloqueo (iPhone): redondo, rectangular e nunha liña."
+          }
         }
       }
     },
@@ -387,6 +393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hi ha altres nodes."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai outros nodos."
           }
         }
       }
@@ -573,6 +585,12 @@
             "state" : "translated",
             "value" : "No hi ha nodes preferits."
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai nodos favoritos."
+          }
         }
       }
     },
@@ -757,6 +775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hi ha nodes."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai nodos."
           }
         }
       }
@@ -943,6 +967,12 @@
             "state" : "translated",
             "value" : "Tota la xarxa alternant"
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toda a rede alternando"
+          }
         }
       }
     },
@@ -1127,6 +1157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toqueu %lld vegades més"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca %lld veces máis"
           }
         }
       }
@@ -1313,6 +1349,12 @@
             "state" : "translated",
             "value" : "Segon camp"
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundo campo"
+          }
         }
       }
     },
@@ -1497,6 +1539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segon camp del giny gran"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundo campo do widget grande"
           }
         }
       }
@@ -1683,6 +1731,12 @@
             "state" : "translated",
             "value" : "Un altre node de la xarxa"
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro nodo da rede"
+          }
         }
       }
     },
@@ -1867,6 +1921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El nostre node"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O noso nodo"
           }
         }
       }
@@ -2053,6 +2113,12 @@
             "state" : "translated",
             "value" : "Obriu l’aplicació MT_SW per veure les estadístiques."
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre a aplicación MT_SW para ver as estatísticas."
+          }
         }
       }
     },
@@ -2237,6 +2303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xarxa"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede"
           }
         }
       }
@@ -2426,6 +2498,12 @@
             "state" : "translated",
             "value" : "Giny mitjà"
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget mediano"
+          }
         }
       }
     },
@@ -2610,6 +2688,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mitjà: el nostre node (o els preferits, o tota la xarxa alternant). Gran: a dalt el nostre node, a sota els preferits o tota la xarxa alternant. El més gran (4x6): el nostre node, els preferits i tota la xarxa. A la pantalla de bloqueig (iPhone) també hi ha tres ginys petits: rodó, rectangular i d’una línia, amb el nom del nostre node i quants nodes hi ha en línia. Trieu què mostren a l’aplicació (Configuració → Giny d’estadístiques)."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediano: o noso nodo (ou os favoritos, ou toda a rede alternando). Grande: arriba o noso nodo, abaixo os favoritos ou toda a rede alternando. O máis grande (4x6): o noso nodo, os favoritos e toda a rede. Na pantalla de bloqueo (iPhone) tamén hai tres widgets pequenos: redondo, rectangular e nunha liña, co nome do noso nodo e cantos nodos hai en liña. Escolle o que mostran na aplicación (Axustes → Widget de estatísticas)."
           }
         }
       }
@@ -2796,6 +2880,12 @@
             "state" : "translated",
             "value" : "Estadístiques MT_SW"
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatísticas MT_SW"
+          }
         }
       }
     },
@@ -2980,6 +3070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preferits alternant"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos alternando"
           }
         }
       }
@@ -3166,6 +3262,12 @@
             "state" : "translated",
             "value" : "Node preferit"
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodo favorito"
+          }
         }
       }
     },
@@ -3350,6 +3452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Node de la xarxa"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodo da rede"
           }
         }
       }
@@ -3536,6 +3644,12 @@
             "state" : "translated",
             "value" : "Trieu què mostra el giny. Mitjà: el nostre node, els preferits o tota la xarxa alternant. Gran: a dalt el nostre node, a sota els preferits o tota la xarxa. El més gran (4x6): el nostre node, els preferits i tota la xarxa."
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolle o que mostra o widget. Mediano: o noso nodo, os favoritos ou toda a rede alternando. Grande: arriba o noso nodo, abaixo os favoritos ou toda a rede. O máis grande (4x6): o noso nodo, os favoritos e toda a rede."
+          }
         }
       }
     },
@@ -3721,6 +3835,12 @@
             "state" : "translated",
             "value" : "Actualitzat %@"
           }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizado %@"
+          }
         }
       }
     },
@@ -3905,6 +4025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contingut"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contido"
           }
         }
       }
