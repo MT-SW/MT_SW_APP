@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">고정 알림과 같은 통계: 메시 상태 또는 추적 중인 노드 하나</string>
+    <string name="widget_mesh_status_label">MT_SW 통계</string>
+    <string name="widget_sos_description">연속으로 빠르게 여러 번 누르면 알람이 전송됩니다(번호는 SOS에서 설정)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">전송됨</string>
+</resources>

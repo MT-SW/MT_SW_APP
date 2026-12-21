@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW는 로컬 네트워크에서 Wi-Fi로 LoRa(메시) 기기에 연결합니다.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW는 Bluetooth로 LoRa(메시) 기기에 연결합니다.";
+"NSMicrophoneUsageDescription" = "MT_SW는 마이크로 메시지를 받아씁니다.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW는 지도와 나침반에 내 위치를 표시하고 메시 네트워크로 보낼 수 있으며, „백그라운드 작동”을 켜면 앱이 화면에 없어도 기기 연결과 데이터 수집을 유지합니다.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW는 지도와 나침반에 내 위치를 표시하고 메시 네트워크로 보낼 수 있습니다.";
+"NSMotionUsageDescription" = "MT_SW는 지형 보기에서 기압(기압계)과 휴대전화의 방향을 읽습니다.";
+"NSCameraUsageDescription" = "MT_SW는 QR 코드 스캔(채널, 연락처, 연결 코드), 메시 노드를 겹쳐 보여 주는 지형 보기(파노라마), 메시지와 하이킹 사진에 카메라를 사용합니다.";
+"NSHealthShareUsageDescription" = "MT_SW는 하이킹 중의 걸음 수, 거리, 심박수, 에너지를 건강 앱에서 읽어 상세 화면에 표시합니다.";
+"NSHealthUpdateUsageDescription" = "MT_SW는 사용자가 요청할 때만 마친 하이킹을 경로와 함께 운동으로 건강 앱에 저장합니다.";
+"NSPhotoLibraryUsageDescription" = "MT_SW는 사진 앱의 MT_SW 앨범을 읽어 앱 사진을 추가하고 차지하는 용량을 표시합니다.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW는 앱 사진과 메시 노드를 겹친 카메라 이미지(지형 보기)를 사진 앱에 저장합니다.";

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="app_description">인터넷 없이 LoRa 무선으로 먼 거리에서도 안전하게 통신하는 메시 네트워크입니다.</string>
+    <string name="app_name">MT_SW_APP</string>
+    <string name="nfc_tag_emulation_service">MT_SW 연락처 및 채널 공유</string>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">영구 알림에 표시되는 것과 같은 통계: 메시 상태 또는 추적 중인 노드 하나</string>
+    <string name="widget_mesh_status_label">MT_SW 통계</string>
+    <string name="widget_sos_description">알람을 보내려면 여러 번 빠르게 연속으로 누르세요 (번호는 SOS에서 설정합니다)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">전송됨</string>
+</resources>

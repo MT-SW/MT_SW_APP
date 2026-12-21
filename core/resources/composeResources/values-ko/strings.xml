@@ -168,7 +168,7 @@
     <!-- FIRMWARE -->
     <string name="firmware">펌웨어</string>
     <string name="firmware_gate_title">펌웨어 업데이트 필요</string>
-    <string name="firmware_old">이 장치의 펌웨어가 매우 오래되어 이 앱과 호환되지않습니다. 더 자세한 정보는 <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">펌웨어 업데이트 가이드를</a> 참고해주세요.</string>
+    <string name="firmware_old">기기 펌웨어가 너무 오래되어 이 앱과 통신할 수 없습니다. 자세한 내용은 &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;펌웨어 설치 안내&lt;/a&gt;를 참고하세요.</string>
     <string name="firmware_too_old">펌웨어 업데이트가 필요합니다.</string>
     <string name="firmware_update_details">세부 정보</string>
     <string name="firmware_update_failed">업데이트 실패</string>
@@ -205,7 +205,7 @@
     <string name="info">정보</string>
     <string name="interval_unset">해제</string>
     <!-- INTRO -->
-    <string name="intro_location">위치</string>
+    <string name="intro_location">휴대폰 위치</string>
     <string name="intro_show">기능 소개</string>
     <string name="ip">IP</string>
     <string name="ip_address">IP 주소:</string>
@@ -217,7 +217,7 @@
     <string name="latitude">위도</string>
     <!-- LAYER -->
     <!-- LICENSED -->
-    <string name="licensed_amateur_radio_text">이 옵션을 활성화하면 암호화가 비활성화되며 기본 mesh 네트워크와 호환되지 않습니다.</string>
+    <string name="licensed_amateur_radio_text">이 옵션을 켜면 암호화가 비활성화되며 기본 메시 네트워크와 호환되지 않습니다.</string>
     <!-- LIVE -->
     <string name="live_update_direct">직접 연결</string>
     <!-- LOAD -->
@@ -468,8 +468,8 @@
     <string name="telemetry">텔레메트리</string>
     <string name="telemetry_config">텔레메트리 설정</string>
     <string name="theme">테마</string>
-    <string name="theme_dark">다크</string>
-    <string name="theme_light">라이트</string>
+    <string name="theme_dark">표준</string>
+    <string name="theme_light">표준</string>
     <string name="theme_system">시스템 기본값</string>
     <string name="time">시간</string>
     <string name="timeout">시간 초과</string>
@@ -481,7 +481,7 @@
     <string name="traceroute_diff">Hops towards %1$d Hops back %2$d</string>
     <string name="traceroute_direct">직접 연결</string>
     <plurals name="traceroute_hops">
-        <item quantity="other">%d hops</item>
+        <item quantity="other">%1$d홉</item>
     </plurals>
     <string name="traceroute_log">추적 루트</string>
     <!-- TRAFFIC -->
