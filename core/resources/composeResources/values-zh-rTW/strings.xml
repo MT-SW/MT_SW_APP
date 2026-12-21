@@ -104,7 +104,7 @@
     <string name="bluetooth_feature_config">設定</string>
     <string name="bluetooth_feature_config_description">無線管理你的裝置設定與頻道。</string>
     <string name="bluetooth_feature_discovery">探索</string>
-    <string name="bluetooth_feature_discovery_description">尋找並識別附近的 mesh 裝置。</string>
+    <string name="bluetooth_feature_discovery_description">尋找並辨識附近的 mesh 相容裝置。</string>
     <string name="bluetooth_permission">藍牙</string>
     <string name="bottom_nav_settings">設定</string>
     <string name="calculating">正在計算……</string>
@@ -147,9 +147,9 @@
     <string name="chirpy_error_unknown">哎呀！遇到嚴重的封包遺失或訊號干擾！📡讓我們重新傳送請求，看看能否連線成功。</string>
     <string name="chirpy_error_unsupported_flavor">我在這個應用程式版本上的頻率受到限制！🔌 請嘗試使用具備完整 AI Core 整合的版本。</string>
     <string name="chirpy_error_unsupported_platform">糟糕！我的天線似乎無法在此平台上建立連線。📡 請再次確認您的硬體相容性！</string>
-    <string name="chirpy_intro">嗨！📡 我是 Chirpy，您的裝置端 MT_SW_APP 助理！我可以協助設定、組態、疑難排解及 mesh 網路技巧。有什麼我可以幫您的嗎？</string>
+    <string name="chirpy_intro">嗨！📡 我是 Chirpy，您在裝置上的 MT_SW_APP 助理！我可以協助設定、組態、疑難排解，以及 mesh 網路的使用技巧。需要什麼協助？</string>
     <string name="chirpy_ready">詢問 Chirpy</string>
-    <string name="chirpy_search_placeholder">詢問有關 MT_SW_APP 的問題…</string>
+    <string name="chirpy_search_placeholder">詢問 MT_SW_APP</string>
     <string name="chirpy_suggested_pages_help">以下是一些可能有幫助的說明文件頁面：</string>
     <string name="chirpy_thinking">Chirpy 正在透過 mesh 路由中… 📡</string>
     <string name="choose_contrast">對比度等級</string>
@@ -190,7 +190,7 @@
     <string name="config_device_tripleClickAsAdHocPing_summary">點擊三次 User 按鈕時，向主頻道發送位置資訊。</string>
     <string name="config_device_tzdef_summary">用於設備螢幕和記錄檔日期的時區。</string>
     <string name="config_device_use_phone_tz">使用手機時區</string>
-    <string name="config_lora_modem_preset_summary">可選的預設參數組，預設值是 Long Fast。</string>
+    <string name="config_lora_modem_preset_summary">可用的數據機預設集。MT_SW_FIRMWARE 的預設預設集為 Narrow Fast（窄頻快速）。</string>
     <string name="config_lora_region_summary">請選擇您將使用無線電設備的地區。</string>
     <string name="config_network_udp_enabled_summary">允許透過本地網路上的 UDP 廣播封包。</string>
     <string name="config_security_private_key">用於與遠端設備交換密鑰。</string>
@@ -272,16 +272,16 @@
     <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">離開</string>
     <string name="desktop_tray_show">顯示 MT_SW_APP</string>
-    <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
+    <string name="desktop_tray_tooltip">MT_SW_APP</string>
     <string name="details">詳情</string>
     <string name="detection_sensor">檢測傳感器</string>
     <string name="detection_sensor_config">偵測感測器設定</string>
     <!-- DEVICE -->
     <string name="device">裝置</string>
     <string name="device_configuration">裝置設定</string>
-    <string name="device_db_cache_limit">裝置資料庫快取上限</string>
+    <string name="device_db_cache_limit">要保留多少台裝置的資料庫</string>
     <string name="device_db_cache_limit_summary">此手機保留的裝置資料庫數量上限</string>
-    <string name="radio_db_cache_limit_summary">此手機保留的裝置資料庫數量上限</string>
+    <string name="radio_db_cache_limit_summary">此應用程式同時保留幾台裝置的資料庫（每台裝置各一個，無論您是透過藍牙、Wi-Fi 還是 USB 連接）。最少為 3，因為最多可同時連接 3 台裝置；已儲存裝置的資料庫永遠不會被刪除。新增一台時，會刪除最久未使用的其他裝置的資料庫。</string>
     <string name="device_gps">裝置 GPS</string>
     <string name="device_metrics_label_value">%1$s：%2$s</string>
     <string name="device_metrics_log">裝置計量資料</string>
@@ -315,7 +315,7 @@
     <string name="distance_filters_description">根據您手機的距離，篩選節點列表和 Mesh 網路地圖。</string>
     <string name="distance_measurements">距離量測</string>
     <string name="distance_measurements_description">顯示您手機與其他有定位資訊的 mesh 節點之間的距離。</string>
-    <string name="intro_distance_measurements_description">顯示您手機與其他有定位資訊的 mesh 節點之間的距離。</string>
+    <string name="intro_distance_measurements_description">顯示您的手機與其他具有位置的 mt 相容節點之間的距離。</string>
     <!-- DOC -->
     <string name="doc_clear_search">清除搜尋結果</string>
     <string name="doc_keywords_connections">藍牙,usb,tcp,配對,序列,wifi</string>
@@ -415,10 +415,10 @@
     <string name="firmware">韌體</string>
     <string name="firmware_edition">韌體版本</string>
     <string name="firmware_gate_title">需要更新韌體</string>
-    <string name="firmware_old">無法與此應用程式通訊，無線電韌體太舊。有關詳細信息，請參閱<a href="https://meshtastic.org/docs/getting-started/flashing-firmware">我們的韌體安裝指南</a>。</string>
+    <string name="firmware_old">裝置韌體太舊，無法與本應用程式通訊。若要了解更多，請參閱 &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;我們的韌體安裝指南&lt;/a&gt;。</string>
     <string name="firmware_too_old">韌體太舊，需要更新。</string>
     <string name="firmware_update_alpha">Alpha 測試版</string>
-    <string name="firmware_update_battery_low">電量過低 (%1$d%%)，請在更新前為您的裝置充電。</string>
+    <string name="firmware_update_battery_low">電量過低（%1$d%）。更新前請先為裝置充電。</string>
     <string name="firmware_update_checking">正在檢查更新……</string>
     <string name="firmware_update_connecting_attempt">正在連線至裝置(第 %1$d / %2$d次嘗試)⋯⋯</string>
     <string name="firmware_update_details">詳細資訊</string>
@@ -531,7 +531,7 @@
     <string name="library_count">%1$d 函式庫</string>
     <!-- LICENSED -->
     <string name="licensed_amateur_radio">領有執照的業餘無線電台 (HAM)</string>
-    <string name="licensed_amateur_radio_text">啟用此選項將停用訊息加密，並與預設的 mesh 網路不相容。</string>
+    <string name="licensed_amateur_radio_text">啟用此選項會停用加密，且與預設的 MT_SW 網路不相容。</string>
     <!-- LIVE -->
     <string name="live_update_direct">直線</string>
     <string name="live_update_distance">距離 %1$s</string>
@@ -551,7 +551,7 @@
     <string name="local_stats_battery">電量：%1$d%</string>
     <string name="local_stats_diagnostics_prefix">診斷: %1$s</string>
     <string name="local_stats_dropped">已丟棄 %1$d</string>
-    <string name="local_stats_heap">堆積記憶體</string>
+    <string name="local_stats_heap">RAM</string>
     <string name="local_stats_heap_value">%1$d / %2$d</string>
     <string name="local_stats_nodes">線上 %1$d / 總計 %2$d</string>
     <string name="local_stats_noise">雜訊 %1$d dBm</string>
@@ -568,11 +568,11 @@
     <string name="lockdown_submit">提交</string>
     <string name="locked">鎖定</string>
     <!-- LOG -->
-    <string name="log_retention_days">MeshLog 保留期限</string>
+    <string name="log_retention_days">保留已接收封包的時間</string>
     <plurals name="log_retention_days_quantity">
         <item quantity="other">%1$d 天</item>
     </plurals>
-    <string name="log_retention_days_summary">選擇日誌保留時間。選擇「永不刪除」以保留所有日誌。</string>
+    <string name="log_retention_days_summary">應用程式保留已接收封包的天數，統計與圖表即依據這些封包計算。較舊的封包會被刪除。</string>
     <plurals name="log_retention_hours">
         <item quantity="other">%1$d 小時</item>
     </plurals>
@@ -716,7 +716,7 @@
     <!-- NEIGHBOR -->
     <string name="neighbor_info">相鄰設備資訊</string>
     <string name="neighbor_info_config">鄰居資訊配置</string>
-    <string name="neighbor_info_received">已接收</string>
+    <string name="neighbor_info_received">自動接收</string>
     <string name="network">網路</string>
     <string name="new_messages_below">下方有新的訊息</string>
     <string name="new_node_seen">發現新節點： %1$s</string>
@@ -796,7 +796,7 @@
     <string name="notes">備註</string>
     <!-- NOTIFICATION -->
     <string name="notification_group_mesh">網狀網路 (Mesh)</string>
-    <string name="notification_permissions_description">MT_SW_APP 使用通知功能讓您隨時了解新訊息和其他重要事件。您可以隨時在設定中更新通知權限。</string>
+    <string name="notification_permissions_description">MT_SW_APP 使用通知，讓您掌握新訊息及其他重要事件。您可以隨時在設定中更新通知權限。</string>
     <!-- NOTIFICATIONS -->
     <string name="notifications_for_channel_and_direct_messages">頻道訊息與私訊通知。</string>
     <string name="notifications_for_low_battery_alerts">已連線裝置的低電量通知。</string>
@@ -836,12 +836,12 @@
     <string name="paxcounter_config">人流計數（Paxcount）設置</string>
     <string name="periodic_position_broadcast">週期性位置廣播</string>
     <!-- PERMISSION -->
-    <string name="permission_missing_31">MT_SW_APP 應用程式需要啟用「鄰近裝置」權限，才能透過藍牙尋找並連接到裝置，可以選擇在不使用時停用。</string>
+    <string name="permission_missing_31">MT_SW_APP 需要啟用「附近的裝置」權限，才能透過藍牙尋找並連接裝置。不使用時可以關閉。</string>
     <!-- PERMISSIONS -->
     <string name="phone_location">手機定位</string>
-    <string name="intro_location">手機定位</string>
+    <string name="intro_location">手機位置</string>
     <string name="phone_location_description">MT_SW_APP 會使用您手機的定位資訊來啟用多項功能。您隨時可以在設定中修改定位權限。</string>
-    <string name="intro_location_description">MT_SW_APP 會使用您手機的定位資訊來啟用多項功能。您隨時可以在設定中修改定位權限。</string>
+    <string name="intro_location_description">MT_SW_APP 會使用您手機的位置來啟用多項功能。您可以隨時在設定中更新位置權限。</string>
     <string name="app_too_old_for_firmware">此應用程式版本過舊，無法與此無線電的韌體通訊。請更新應用程式後重新連線。</string>
     <string name="intro_distance_filters_description">依您的距離篩選節點列表與網狀網路地圖。</string>
     <string name="pin_selected">配對碼</string>
@@ -917,7 +917,7 @@
     <string name="regenerate_keys_confirmation">您確定要重新產生密鑰嗎?\n\n連線過的其他節點需要刪除並重新交換金鑰後才能恢復加密通訊連線。</string>
     <string name="regenerate_private_key">重新產生私鑰</string>
     <plurals name="relays">
-        <item quantity="other">轉發的裝置數：%1$d</item>
+        <item quantity="other">轉送裝置數：%1$d</item>
     </plurals>
     <string name="reload">重新載入</string>
     <!-- REMOTE -->
@@ -1014,14 +1014,14 @@
     <string name="security_icon_badge_warning_description">警告標誌</string>
     <string name="security_icon_description">安全性狀態</string>
     <string name="security_icon_help_dismiss">關閉</string>
-    <string name="security_icon_help_green_lock">綠色鎖頭表示該頻道已使用 128 位元或 256 位元 AES 金鑰安全加密。</string>
-    <string name="security_icon_help_red_open_lock">紅色開鎖表示該頻道未進行安全加密，啟用了精確定位資訊，且未使用任何金鑰或使用 1 位元組已知金鑰。</string>
+    <string name="security_icon_help_green_lock">金色鎖頭表示該頻道已使用 128 或 256 位元 AES 金鑰安全加密。</string>
+    <string name="security_icon_help_red_open_lock">紫色開鎖表示該頻道未安全加密，用於精確位置資料，並且完全不使用金鑰或使用 1 位元組的已知金鑰。</string>
     <string name="security_icon_help_show_all">顯示全部狀態</string>
     <string name="security_icon_help_show_less">顯示目前狀態</string>
     <string name="security_icon_help_title">頻道安全性</string>
     <string name="security_icon_help_title_all">頻道安全性説明</string>
-    <string name="security_icon_help_warning_precise_mqtt">帶有警告的紅色開鎖表示該頻道未進行安全加密，啟用了精確定位資訊，且正在透過MQTT上傳資料至網路，以及未使用任何金鑰或使用 1 位元組已知金鑰。</string>
-    <string name="security_icon_help_yellow_open_lock">黃色開鎖表示該頻道未進行安全加密，未啟用精確定位資訊，且未使用任何金鑰或使用 1 位元組已知金鑰。</string>
+    <string name="security_icon_help_warning_precise_mqtt">帶警告的紫色開鎖表示該頻道未安全加密，用於透過 MQTT 上傳至網際網路的精確位置資料，並且完全不使用金鑰或使用 1 位元組的已知金鑰。</string>
+    <string name="security_icon_help_yellow_open_lock">紅色開鎖表示該頻道未安全加密，不用於精確位置資料，並且完全不使用金鑰或使用 1 位元組的已知金鑰。</string>
     <string name="security_icon_insecure_no_precise">未加密頻道，模糊定位</string>
     <string name="security_icon_insecure_precise_only">未加密頻道，精確定位</string>
     <string name="security_icon_secure">安全性</string>
@@ -1096,8 +1096,8 @@
     <string name="telemetry_config">遙測設定</string>
     <string name="temperature">溫度</string>
     <string name="theme">主題</string>
-    <string name="theme_dark">深色</string>
-    <string name="theme_light">淺色</string>
+    <string name="theme_dark">標準</string>
+    <string name="theme_light">標準</string>
     <string name="theme_system">系統預設</string>
     <string name="time">時間</string>
     <string name="timeout">逾時</string>
@@ -1108,11 +1108,11 @@
     <string name="traceroute">路由追蹤</string>
     <string name="traceroute_diff">跳轉數 往程 %1$d 次，返程 %2$d 次</string>
     <string name="traceroute_direct">直線</string>
-    <string name="traceroute_duration">持續時間：%1$s 秒</string>
+    <string name="traceroute_duration">路徑時間：%1$s 秒</string>
     <string name="traceroute_endpoint_missing">無法顯示路由追蹤地圖，因為起點或終點節點缺少位置資訊。</string>
     <string name="traceroute_forward_hops">去程跳數</string>
     <plurals name="traceroute_hops">
-        <item quantity="other">%d 跳數</item>
+        <item quantity="other">%1$d 跳</item>
     </plurals>
     <string name="traceroute_log">路由追蹤</string>
     <string name="traceroute_map_no_data">此路由追蹤尚未包含任何可標記於地圖的節點。</string>

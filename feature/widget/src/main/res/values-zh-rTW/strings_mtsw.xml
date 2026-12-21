@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">與常駐通知相同的統計資料：網狀網路狀態或一個被追蹤的節點</string>
+    <string name="widget_mesh_status_label">MT_SW 統計</string>
+    <string name="widget_sos_description">連續快速點擊數次即可發送警報（次數在 SOS 中設定）</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">已發送</string>
+</resources>
