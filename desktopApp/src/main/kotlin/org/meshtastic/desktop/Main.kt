@@ -563,7 +563,15 @@ private fun ApplicationScope.MeshtasticDesktopApp(
             appTitle = APP_WINDOW_TITLE,
             visible = isAppVisible,
         ) { content ->
-            MeshtasticWindowContent(uiViewModel, isDarkTheme, monochrome, saturation, accessors, content)
+            MeshtasticWindowContent(
+                uiViewModel,
+                isDarkTheme,
+                monochrome,
+                saturation,
+                accessors,
+                ::exitApplication,
+                content,
+            )
         }
     }
 }
@@ -779,7 +787,8 @@ private fun FrameWindowScope.MeshtasticWindowContent(
                 val uiScale by uiViewModel.uiScale.collectAsState()
                 CompositionLocalProvider(LocalDensity provides rememberScaledDensity(percent = uiScale)) {
                     AppTheme(darkTheme = isDarkTheme, monochrome = monochrome, saturation = saturation) {
-                    content()
+                        content()
+                    }
                 }
             }
         }
