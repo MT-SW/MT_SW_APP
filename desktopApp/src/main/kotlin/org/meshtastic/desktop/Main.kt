@@ -734,14 +734,7 @@ private fun FrameWindowScope.MeshtasticWindowContent(
                 // mapGraph renders the Map tab through this seam, not through LocalMapViewProvider
                 // directly; without it the tab falls back to the "Map" placeholder.
                 LocalMapMainScreenProvider provides
-                    {
-                            onClickNodeChip,
-                            navigateToNodeDetails,
-                            waypointId,
-                            plannerNodeNum,
-                            focusNodeNum,
-                            onOpenMeshHud,
-                        ->
+                    { onClickNodeChip, navigateToNodeDetails, waypointId, plannerNodeNum, focusNodeNum, onOpenMeshHud ->
                         MapScreen(
                             viewModel = metroViewModel<SharedMapViewModel>(),
                             onClickNodeChip = onClickNodeChip,

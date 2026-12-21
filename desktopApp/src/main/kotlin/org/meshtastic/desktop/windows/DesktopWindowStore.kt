@@ -31,10 +31,7 @@ import org.meshtastic.core.navigation.PanelTarget
 import java.io.IOException
 
 /** What the desktop windows beside the main one looked like at the last quit. */
-internal data class SavedWindows(
-    val panels: List<PanelTarget>,
-    val panelBounds: Map<PanelTarget, SavedBounds>,
-)
+internal data class SavedWindows(val panels: List<PanelTarget>, val panelBounds: Map<PanelTarget, SavedBounds>)
 
 /** Persists the open panel windows and each one's geometry. */
 @SingleIn(AppScope::class)
