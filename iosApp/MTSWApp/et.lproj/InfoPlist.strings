@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW ühendub kohtvõrgus Wi-Fi kaudu LoRa (mesh) seadmega.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW ühendub Bluetoothi kaudu sinu LoRa (mesh) seadmega.";
+"NSMicrophoneUsageDescription" = "MT_SW kasutab mikrofoni sõnumite dikteerimiseks.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW näitab sinu asukohta kaardil ja kompassil, võib selle saata mesh-võrku ning kui „Töö taustal“ on sisse lülitatud, hoiab ühendust seadmega ja kogub andmeid ka siis, kui rakendus pole esiplaanil.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW näitab sinu asukohta kaardil ja kompassil ning võib selle saata mesh-võrku.";
+"NSMotionUsageDescription" = "MT_SW loeb õhurõhku (baromeeter) ja telefoni asendit maastikuvaates.";
+"NSCameraUsageDescription" = "MT_SW kasutab kaamerat QR-koodide skannimiseks (kanalid, kontaktid, ühenduskood), mesh-sõlmedega maastikuvaateks (panoraamiks) ning sõnumite ja matkade fotodeks.";
+"NSHealthShareUsageDescription" = "MT_SW loeb rakendusest Tervis matka ajal tehtud samme, vahemaad, pulssi ja energiat, et näidata neid matka üksikasjades.";
+"NSHealthUpdateUsageDescription" = "MT_SW salvestab lõpetatud matka koos marsruudiga treeninguna rakendusse Tervis ainult siis, kui sa seda palud.";
+"NSPhotoLibraryUsageDescription" = "MT_SW loeb rakenduses Fotod oma MT_SW albumit, et lisada sinna rakenduse fotosid ja näidata, kui palju ruumi need võtavad.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW salvestab rakendusse Fotod rakenduse fotod ja mesh-sõlmedega kaamerapildi (maastikuvaade).";

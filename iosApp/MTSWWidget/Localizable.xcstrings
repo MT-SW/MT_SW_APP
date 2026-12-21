@@ -161,6 +161,12 @@
             "state" : "translated",
             "value" : "連續多次點按小工具即可傳送警報（次數在 MT_SW 應用程式的 SOS 中設定，至少三次）。最後一次點按會開啟應用程式並傳送警報。鎖定畫面（iPhone）上也有：圓形、矩形和單行。"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Häire saadad, puudutades vidinat mitu korda järjest (arvu määrad MT_SW rakenduses SOS-i all, vähemalt kolm). Viimane puudutus avab rakenduse ja saadab häire. See on olemas ka lukustuskuval (iPhone): ümmargune, ristkülikukujuline ja üherealine."
+          }
         }
       }
     },
@@ -303,6 +309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "沒有其他節點。"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teisi sõlmi pole."
           }
         }
       }
@@ -447,6 +459,12 @@
             "state" : "translated",
             "value" : "沒有喜愛的節點。"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemmiksõlmi pole."
+          }
         }
       }
     },
@@ -589,6 +607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "沒有節點。"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sõlmi pole."
           }
         }
       }
@@ -733,6 +757,12 @@
             "state" : "translated",
             "value" : "整個網路輪流顯示"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kogu võrk vaheldumisi"
+          }
         }
       }
     },
@@ -875,6 +905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再點按 %lld 次"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puuduta veel %lld"
           }
         }
       }
@@ -1019,6 +1055,12 @@
             "state" : "translated",
             "value" : "第二欄位"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teine väli"
+          }
         }
       }
     },
@@ -1161,6 +1203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "大型小工具的第二欄位"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suure vidina teine väli"
           }
         }
       }
@@ -1305,6 +1353,12 @@
             "state" : "translated",
             "value" : "其他節點"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teine võrgusõlm"
+          }
         }
       }
     },
@@ -1447,6 +1501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "我們的節點"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meie sõlm"
           }
         }
       }
@@ -1591,6 +1651,12 @@
             "state" : "translated",
             "value" : "開啟 MT_SW 應用程式即可查看統計資料。"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistika nägemiseks ava MT_SW rakendus."
+          }
         }
       }
     },
@@ -1733,6 +1799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "網路"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Võrk"
           }
         }
       }
@@ -1880,6 +1952,12 @@
             "state" : "translated",
             "value" : "中型小工具"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskmine vidin"
+          }
         }
       }
     },
@@ -2022,6 +2100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中型：我們的節點（或喜愛節點，或整個網路，輪流顯示）。大型：上方為我們的節點，下方為喜愛節點或整個網路，輪流顯示。超大型 (4x6)：我們的節點、喜愛節點和整個網路。鎖定畫面（iPhone）還有三個小工具：圓形、矩形和單行 — 顯示我們節點的名稱以及上線節點數量。顯示內容可在應用程式中選擇（設定 → 統計小工具）。"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskmine: meie sõlm (või lemmikud või kogu võrk vaheldumisi). Suur: üleval meie sõlm, all lemmikud või kogu võrk vaheldumisi. Suurim (4x6): meie sõlm, lemmikud ja kogu võrk. Lukustuskuval (iPhone) on ka kolm väikest vidinat: ümmargune, ristkülikukujuline ja üherealine — meie sõlme nimi ja võrgus olevate sõlmede arv. Näidatava sisu valid rakenduses (Seaded → Statistikavidin)."
           }
         }
       }
@@ -2166,6 +2250,12 @@
             "state" : "translated",
             "value" : "MT_SW 統計"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW statistika"
+          }
         }
       }
     },
@@ -2308,6 +2398,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "喜愛節點輪流顯示"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemmikud vaheldumisi"
           }
         }
       }
@@ -2452,6 +2548,12 @@
             "state" : "translated",
             "value" : "喜愛的節點"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemmiksõlm"
+          }
         }
       }
     },
@@ -2594,6 +2696,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "網路節點"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Võrgusõlm"
           }
         }
       }
@@ -2738,6 +2846,12 @@
             "state" : "translated",
             "value" : "選擇小工具顯示的內容。中型：我們的節點，或喜愛節點，或整個網路，輪流顯示。大型：上方為我們的節點，下方可選擇喜愛節點或整個網路。超大型 (4x6)：我們的節點、喜愛節點和整個網路。"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vali, mida vidin näitab. Keskmine: meie sõlm või lemmikud või kogu võrk vaheldumisi. Suur: üleval meie sõlm, all valikul lemmikud või kogu võrk. Suurim (4x6): meie sõlm, lemmikud ja kogu võrk."
+          }
         }
       }
     },
@@ -2881,6 +2995,12 @@
             "state" : "translated",
             "value" : "已更新 %@"
           }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uuendatud %@"
+          }
         }
       }
     },
@@ -3023,6 +3143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "內容"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisu"
           }
         }
       }
