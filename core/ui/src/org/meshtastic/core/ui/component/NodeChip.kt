@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -99,10 +99,11 @@ fun NodeChip(
             shadowScale = if (compact) COMPACT_SHADOW_SHARE else 1f,
         )
 
-    // MT_SW: the mini plate has one fixed size, like the standard chip has (only the name changes in it).
+    // MT_SW: the mini plate has one fixed size, like the standard chip has (only the name changes in it); requiredSize
+    // keeps it even when the space left in a line is smaller (it was squeezed to a sliver there).
     val sizeModifier =
         if (compact) {
-            Modifier.size(COMPACT_WIDTH_DP.dp, COMPACT_HEIGHT_DP.dp).padding(horizontal = 2.dp)
+            Modifier.requiredSize(COMPACT_WIDTH_DP.dp, COMPACT_HEIGHT_DP.dp).padding(horizontal = 2.dp)
         } else {
             Modifier.width(IntrinsicSize.Min)
                 .defaultMinSize(minWidth = 64.dp, minHeight = 28.dp)

@@ -369,6 +369,9 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
     // otherwise with short labels (on our own node in the grid, on a direct node on a line of their own).
     val inHopsLine = !isThisNode && thatNode.hopsAway > 0
     val etherItems = etherInlineItems(thatNode, isThisNode, forceIconsOnly = inHopsLine)
+    // MT_SW: the hops (bars and the relay plate) are wider than one cell of the grid, so they get a line of their own,
+    // as wide as they need; in a cell they were squeezed and the relay plate shrank to a sliver.
+    val hopsItems = mutableListOf<@Composable () -> Unit>()
     val items =
         buildList<@Composable () -> Unit> {
             if (isThisNode) {
@@ -392,7 +395,7 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
                 }
             } else {
                 if (thatNode.hopsAway > 0) {
-                    add {
+                    hopsItems.add {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(HOPS_BARS_GAP_DP.dp),
@@ -435,12 +438,13 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
             if (isThisNode) addAll(etherItems)
         }
 
-    if (signalChip != null || items.isNotEmpty() || etherItems.isNotEmpty()) {
+    if (signalChip != null || hopsItems.isNotEmpty() || items.isNotEmpty() || etherItems.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             signalChip?.invoke()
             if (inHopsLine && etherItems.isNotEmpty()) {
-                HopsEtherRow(left = items, right = etherItems)
+                HopsEtherRow(left = hopsItems + items, right = etherItems)
             } else {
+                hopsItems.forEach { hops -> Row(modifier = Modifier.fillMaxWidth()) { hops() } }
                 if (items.isNotEmpty()) MetricsGrid(items)
                 if (!isThisNode && etherItems.isNotEmpty()) EtherLine(etherItems)
             }
