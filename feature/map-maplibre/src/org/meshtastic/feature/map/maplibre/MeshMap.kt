@@ -396,6 +396,7 @@ fun MeshMap(
     val scope = rememberCoroutineScope()
     DisposableEffect(mapState) { onDispose { ReturnView.forget(mapState) } }
     MapFrameStats(mapState)
+    MapSmoothnessStats(mapState)
     RoutePlaybackCamera(mapState)
     PauseGrayscaleLayer()
     val zoomRange = basemap.zoomRange()

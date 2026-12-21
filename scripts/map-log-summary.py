@@ -9,6 +9,8 @@ import sys
 FRAMES = re.compile(r"Mapa: klatek (\d+), wolnych (\d+), najdłuższa przerwa (\d+) ms(?:, pochylenie (\d+))?")
 CHIPS = re.compile(r"Mapa: nowe kafelki węzłów (\d+), razem (\d+), rysowanie (\d+) ms")
 
+MOVES = re.compile(r"Mapa: ruch (\d+) ms, klatki ekranu (\d+), wolne (\d+), najdłuższa (\d+) ms, klatki mapy (\d+)")
+
 
 def summary(path):
     with open(path, encoding="utf-8", errors="replace") as file:
@@ -24,6 +26,12 @@ def summary(path):
         print(f"  okna z pochyloną mapą: {sum(1 for f in frames if f[3] > 0)}")
     else:
         print("  brak linii o wolnych klatkach")
+    moves = [tuple(map(int, m.groups())) for m in MOVES.finditer(text)]
+    if moves:
+        seconds = sum(m[0] for m in moves) / 1000
+        print(f"  ruchy mapy: {len(moves)}, razem {seconds:.0f} s, ekran {sum(m[1] for m in moves) / seconds:.0f} kl/s, "
+              f"mapa {sum(m[4] for m in moves) / seconds:.0f} kl/s, wolne {sum(m[2] for m in moves)}, "
+              f"najdłuższa {max(m[3] for m in moves)} ms")
     chips = [(int(m[1]), int(m[3])) for m in CHIPS.finditer(text)]
     if chips:
         times = sorted(c[1] for c in chips)
