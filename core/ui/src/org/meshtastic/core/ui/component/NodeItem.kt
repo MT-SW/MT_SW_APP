@@ -444,8 +444,15 @@ private fun NodeSignalRow(thatNode: Node, isThisNode: Boolean, contentColor: Col
             if (inHopsLine && etherItems.isNotEmpty()) {
                 HopsEtherRow(left = hopsItems + items, right = etherItems)
             } else {
-                hopsItems.forEach { hops -> Row(modifier = Modifier.fillMaxWidth()) { hops() } }
-                if (items.isNotEmpty()) MetricsGrid(items)
+                // MT_SW: the hops stay in the first line next to the other readings, but take the width they
+                // need (in an equal grid cell the relay plate was squeezed to a sliver); the rest stays in the grid.
+                val firstLine = hopsItems + items.take(GRID_COLUMNS - 1)
+                if (hopsItems.isNotEmpty()) {
+                    HopsFirstLine(firstLine)
+                    if (items.size > GRID_COLUMNS - 1) MetricsGrid(items.drop(GRID_COLUMNS - 1))
+                } else if (items.isNotEmpty()) {
+                    MetricsGrid(items)
+                }
                 if (!isThisNode && etherItems.isNotEmpty()) EtherLine(etherItems)
             }
         }
@@ -542,6 +549,19 @@ private fun HopsEtherRow(left: List<@Composable () -> Unit>, right: List<@Compos
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             right.forEach { item -> item() }
         }
+    }
+}
+
+/** The first line of a relayed node: the hops (as wide as they need) and the next readings, spread over the width. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HopsFirstLine(items: List<@Composable () -> Unit>) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        items.forEach { item -> Box(contentAlignment = Alignment.CenterStart) { item() } }
     }
 }
 
