@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW kobler til LoRa-enheten (mesh) over Wi-Fi på det lokale nettverket.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW kobler til LoRa-enheten (mesh) over Bluetooth.";
+"NSMicrophoneUsageDescription" = "MT_SW bruker mikrofonen til å diktere meldinger.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW viser posisjonen din på kartet og kompasset og kan sende den til mesh-nettverket. Når «Bakgrunnsarbeid» er på, holder appen forbindelsen med enheten og datainnsamlingen i gang selv når den ikke er på skjermen.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW viser posisjonen din på kartet og kompasset og kan sende den til mesh-nettverket.";
+"NSMotionUsageDescription" = "MT_SW leser lufttrykket (barometeret) og telefonens retning i terrengvisningen.";
+"NSCameraUsageDescription" = "MT_SW bruker kameraet til å skanne QR-koder (kanaler, kontakter, tilkoblingskode), til terrengvisningen (panorama) med mesh-noder og til bilder i meldinger og på turer.";
+"NSHealthShareUsageDescription" = "MT_SW leser skritt, distanse, puls og energi fra Helse-appen for tiden en tur varer, for å vise dem i turdetaljene.";
+"NSHealthUpdateUsageDescription" = "MT_SW lagrer en fullført tur med rute i Helse-appen som treningsøkt, bare når du ber om det.";
+"NSPhotoLibraryUsageDescription" = "MT_SW leser sitt eget MT_SW-album i Bilder, for å legge til appens bilder og vise hvor mye plass de tar.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW lagrer appens bilder og kamerabildet med mesh-noder (terrengvisning) i Bilder.";

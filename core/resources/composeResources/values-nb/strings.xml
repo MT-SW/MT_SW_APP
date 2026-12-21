@@ -100,7 +100,7 @@
     <string name="filter_icon">Filter</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Firmwareoppdatering kreves</string>
-    <string name="firmware_old">Radiofirmwaren er for gammel til å snakke med denne applikasjonen. For mer informasjon om dette se <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">vår Firmware installasjonsveiledning</a>.</string>
+    <string name="firmware_old">Enhetens firmware er for gammel til å kommunisere med denne appen. For mer informasjon, se &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;vår veiledning for installasjon av firmware&lt;/a&gt;.</string>
     <string name="firmware_too_old">Firmwareoppdatering kreves.</string>
     <string name="firmware_update_failed">Oppdatering feilet</string>
     <!-- FORMAT -->
@@ -274,8 +274,8 @@
     <string name="swipe_action_mute">Demp</string>
     <!-- TAK -->
     <string name="theme">Tema</string>
-    <string name="theme_dark">Mørk</string>
-    <string name="theme_light">Lys</string>
+    <string name="theme_dark">Standard</string>
+    <string name="theme_light">Standard</string>
     <string name="theme_system">System standard</string>
     <string name="timeout">Tidsavbrudd</string>
     <!-- TRACEROUTE -->
@@ -283,8 +283,8 @@
     <string name="traceroute_diff">Hopp mot %1$d Hopper tilbake %2$d</string>
     <string name="traceroute_direct">Direkte</string>
     <plurals name="traceroute_hops">
-        <item quantity="one">1 hopp</item>
-        <item quantity="other">%d hopp</item>
+        <item quantity="one">%1$d hopp</item>
+        <item quantity="other">%1$d hopp</item>
     </plurals>
     <string name="traceroute_log">Traceroute</string>
     <!-- TRAFFIC -->

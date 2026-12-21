@@ -185,6 +185,12 @@
             "state" : "translated",
             "value" : "Aliarmą išsiųsite kelis kartus iš eilės paliesdami valdiklį (skaičių nustatysite MT_SW programoje, SOS skiltyje, mažiausiai trys). Paskutinis palietimas atveria programą ir išsiunčia aliarmą. Jis yra ir užrakinimo ekrane (iPhone): apvalus, stačiakampis ir vienos eilutės."
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du sender en alarm ved å trykke på widgeten flere ganger på rad (antallet angir du under SOS i MT_SW-appen, minst tre). Det siste trykket åpner appen og sender alarmen. Den finnes også på låseskjermen (iPhone): rund, rektangulær og på én linje."
+          }
         }
       }
     },
@@ -351,6 +357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kitų mazgų nėra."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen andre noder."
           }
         }
       }
@@ -519,6 +531,12 @@
             "state" : "translated",
             "value" : "Mėgstamų mazgų nėra."
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen favorittnoder."
+          }
         }
       }
     },
@@ -685,6 +703,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mazgų nėra."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen noder."
           }
         }
       }
@@ -853,6 +877,12 @@
             "state" : "translated",
             "value" : "Visas tinklas pakaitomis"
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hele nettverket etter tur"
+          }
         }
       }
     },
@@ -1019,6 +1049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Palieskite dar %lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trykk %lld til"
           }
         }
       }
@@ -1187,6 +1223,12 @@
             "state" : "translated",
             "value" : "Antras laukas"
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andre felt"
+          }
         }
       }
     },
@@ -1353,6 +1395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antras didelio valdiklio laukas"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andre felt i den store widgeten"
           }
         }
       }
@@ -1521,6 +1569,12 @@
             "state" : "translated",
             "value" : "Kitas tinklo mazgas"
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En annen nettverksnode"
+          }
         }
       }
     },
@@ -1687,6 +1741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mūsų mazgas"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vår node"
           }
         }
       }
@@ -1855,6 +1915,12 @@
             "state" : "translated",
             "value" : "Atverkite MT_SW programą, kad pamatytumėte statistiką."
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne MT_SW-appen for å se statistikken."
+          }
         }
       }
     },
@@ -2021,6 +2087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinklas"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettverk"
           }
         }
       }
@@ -2192,6 +2264,12 @@
             "state" : "translated",
             "value" : "Vidutinis valdiklis"
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middels widget"
+          }
         }
       }
     },
@@ -2358,6 +2436,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vidutinis: mūsų mazgas (arba mėgstami, arba visas tinklas pakaitomis). Didelis: viršuje mūsų mazgas, žemiau mėgstami arba visas tinklas pakaitomis. Didžiausias (4x6): mūsų mazgas, mėgstami ir visas tinklas. Užrakinimo ekrane (iPhone) taip pat yra trys maži valdikliai: apvalus, stačiakampis ir vienos eilutės – mūsų mazgo pavadinimas ir kiek mazgų yra prisijungę. Ką rodyti, pasirenkate programoje (Nustatymai → Statistikos valdiklis)."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middels: vår node (eller favoritter, eller hele nettverket etter tur). Stor: vår node øverst, under den favoritter eller hele nettverket etter tur. Størst (4x6): vår node, favoritter og hele nettverket. På låseskjermen (iPhone) finnes det også tre små widgeter: rund, rektangulær og på én linje – navnet på vår node og hvor mange noder som er på nett. Du velger innholdet i appen (Innstillinger → Statistikkwidget)."
           }
         }
       }
@@ -2526,6 +2610,12 @@
             "state" : "translated",
             "value" : "MT_SW statistika"
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW-statistikk"
+          }
         }
       }
     },
@@ -2692,6 +2782,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mėgstami pakaitomis"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritter etter tur"
           }
         }
       }
@@ -2860,6 +2956,12 @@
             "state" : "translated",
             "value" : "Mėgstamas mazgas"
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorittnode"
+          }
         }
       }
     },
@@ -3026,6 +3128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinklo mazgas"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettverksnode"
           }
         }
       }
@@ -3194,6 +3302,12 @@
             "state" : "translated",
             "value" : "Pasirinkite, ką rodo valdiklis. Vidutinis: mūsų mazgas, mėgstami arba visas tinklas pakaitomis. Didelis: viršuje mūsų mazgas, žemiau pasirinktinai mėgstami arba visas tinklas. Didžiausias (4x6): mūsų mazgas, mėgstami ir visas tinklas."
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg hva widgeten viser. Middels: vår node, favoritter eller hele nettverket etter tur. Stor: vår node øverst, under den favoritter eller hele nettverket. Størst (4x6): vår node, favoritter og hele nettverket."
+          }
         }
       }
     },
@@ -3361,6 +3475,12 @@
             "state" : "translated",
             "value" : "Atnaujinta %@"
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdatert %@"
+          }
         }
       }
     },
@@ -3527,6 +3647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turinys"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innhold"
           }
         }
       }
