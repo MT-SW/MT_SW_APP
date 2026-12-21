@@ -101,7 +101,7 @@
     <string name="filter_icon">Filtras</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Reikalingas įrangos Firmware atnaujinimas</string>
-    <string name="firmware_old">Radijo įrangos pfirmware yra per sena, kad galėtų bendrauti su šia programa. Daugiau informacijos apie tai rasite <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">mūsų firmware diegimo vadove</a>.</string>
+    <string name="firmware_old">Įrenginio firmware yra per senas, kad galėtų bendrauti su šia programa. Daugiau informacijos rasite &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;mūsų firmware diegimo vadove&lt;/a&gt;.</string>
     <string name="firmware_too_old">Reikalingas įrangos Firmware atnaujinimas.</string>
     <string name="firmware_update_failed">Atnaujinti nepavyko</string>
     <!-- FORMAT -->
@@ -273,8 +273,8 @@
     <string name="swipe_action_mute">Nutildyti</string>
     <!-- TAK -->
     <string name="theme">Išvaizda</string>
-    <string name="theme_dark">Tamsi</string>
-    <string name="theme_light">Šviesi</string>
+    <string name="theme_dark">Standartinis</string>
+    <string name="theme_light">Standartinis</string>
     <string name="theme_system">Sistemos numatyta</string>
     <string name="timeout">Baigėsi laikas</string>
     <!-- TRACEROUTE -->
@@ -282,10 +282,10 @@
     <string name="traceroute_diff">Persiuntimų iki %1$d persiuntimų nuo %2$d</string>
     <string name="traceroute_direct">Tiesiogiai</string>
     <plurals name="traceroute_hops">
-        <item quantity="one">Vienas</item>
-        <item quantity="few">Keli</item>
-        <item quantity="many">Daug</item>
-        <item quantity="other">Kita</item>
+        <item quantity="one">%1$d šuolis</item>
+        <item quantity="few">%1$d šuoliai</item>
+        <item quantity="many">%1$d šuolio</item>
+        <item quantity="other">%1$d šuolių</item>
     </plurals>
     <string name="traceroute_log">Žinutės kelias</string>
     <!-- TRAFFIC -->

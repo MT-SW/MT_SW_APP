@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW jungiasi prie LoRa (mesh) įrenginio per Wi-Fi vietiniame tinkle.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW jungiasi prie LoRa (mesh) įrenginio per Bluetooth.";
+"NSMicrophoneUsageDescription" = "MT_SW naudoja mikrofoną žinutėms diktuoti.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW rodo jūsų vietą žemėlapyje ir kompase ir gali ją siųsti į mesh tinklą. Įjungus „Veikimą fone“, programa palaiko ryšį su įrenginiu ir renka duomenis, net kai nėra ekrane.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW rodo jūsų vietą žemėlapyje ir kompase ir gali ją siųsti į mesh tinklą.";
+"NSMotionUsageDescription" = "MT_SW reljefo rodinyje nuskaito oro slėgį (barometrą) ir telefono padėtį.";
+"NSCameraUsageDescription" = "MT_SW naudoja kamerą QR kodams nuskaityti (kanalai, kontaktai, prisijungimo kodas), reljefo rodiniui (panoramai) su mesh mazgais ir nuotraukoms žinutėse bei žygiuose.";
+"NSHealthShareUsageDescription" = "MT_SW iš programos „Sveikata“ nuskaito žygio žingsnius, atstumą, pulsą ir energiją, kad parodytų juos žygio informacijoje.";
+"NSHealthUpdateUsageDescription" = "MT_SW įrašo baigtą žygį su maršrutu į programą „Sveikata“ kaip treniruotę tik jums paprašius.";
+"NSPhotoLibraryUsageDescription" = "MT_SW skaito savo albumą MT_SW programoje „Nuotraukos“, kad pridėtų programos nuotraukas ir parodytų, kiek vietos jos užima.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW įrašo programos nuotraukas ir kameros vaizdą su mesh mazgais (reljefo rodinys) į „Nuotraukas“.";

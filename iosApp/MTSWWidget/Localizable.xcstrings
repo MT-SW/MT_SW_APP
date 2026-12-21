@@ -179,6 +179,12 @@
             "state" : "translated",
             "value" : "위젯을 연속으로 여러 번 탭하면 경보를 보냅니다(횟수는 MT_SW 앱의 SOS에서 설정, 최소 3회). 마지막 탭에서 앱이 열리고 경보를 보냅니다. 잠금 화면(iPhone)에도 원형, 직사각형, 한 줄 형태가 있습니다."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aliarmą išsiųsite kelis kartus iš eilės paliesdami valdiklį (skaičių nustatysite MT_SW programoje, SOS skiltyje, mažiausiai trys). Paskutinis palietimas atveria programą ir išsiunčia aliarmą. Jis yra ir užrakinimo ekrane (iPhone): apvalus, stačiakampis ir vienos eilutės."
+          }
         }
       }
     },
@@ -339,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다른 노드가 없습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitų mazgų nėra."
           }
         }
       }
@@ -501,6 +513,12 @@
             "state" : "translated",
             "value" : "즐겨찾기 노드가 없습니다."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mėgstamų mazgų nėra."
+          }
         }
       }
     },
@@ -661,6 +679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "노드가 없습니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mazgų nėra."
           }
         }
       }
@@ -823,6 +847,12 @@
             "state" : "translated",
             "value" : "전체 네트워크 번갈아"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visas tinklas pakaitomis"
+          }
         }
       }
     },
@@ -983,6 +1013,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld번 더 탭하세요"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palieskite dar %lld"
           }
         }
       }
@@ -1145,6 +1181,12 @@
             "state" : "translated",
             "value" : "두 번째 칸"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antras laukas"
+          }
         }
       }
     },
@@ -1305,6 +1347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "대형 위젯의 두 번째 칸"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antras didelio valdiklio laukas"
           }
         }
       }
@@ -1467,6 +1515,12 @@
             "state" : "translated",
             "value" : "다른 네트워크 노드"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitas tinklo mazgas"
+          }
         }
       }
     },
@@ -1627,6 +1681,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "내 노드"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mūsų mazgas"
           }
         }
       }
@@ -1789,6 +1849,12 @@
             "state" : "translated",
             "value" : "통계를 보려면 MT_SW 앱을 여세요."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atverkite MT_SW programą, kad pamatytumėte statistiką."
+          }
         }
       }
     },
@@ -1949,6 +2015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "네트워크"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinklas"
           }
         }
       }
@@ -2114,6 +2186,12 @@
             "state" : "translated",
             "value" : "중형 위젯"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidutinis valdiklis"
+          }
         }
       }
     },
@@ -2274,6 +2352,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "중형: 내 노드(또는 즐겨찾기 또는 전체 네트워크를 번갈아). 대형: 위에 내 노드, 아래에 즐겨찾기 또는 전체 네트워크를 번갈아. 특대형(4x6): 내 노드, 즐겨찾기, 전체 네트워크. 잠금 화면(iPhone)에는 작은 위젯 세 가지(원형, 직사각형, 한 줄)도 있으며 내 노드 이름과 온라인 노드 수를 표시합니다. 표시할 내용은 앱에서 선택합니다(설정 → 통계 위젯)."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidutinis: mūsų mazgas (arba mėgstami, arba visas tinklas pakaitomis). Didelis: viršuje mūsų mazgas, žemiau mėgstami arba visas tinklas pakaitomis. Didžiausias (4x6): mūsų mazgas, mėgstami ir visas tinklas. Užrakinimo ekrane (iPhone) taip pat yra trys maži valdikliai: apvalus, stačiakampis ir vienos eilutės – mūsų mazgo pavadinimas ir kiek mazgų yra prisijungę. Ką rodyti, pasirenkate programoje (Nustatymai → Statistikos valdiklis)."
           }
         }
       }
@@ -2436,6 +2520,12 @@
             "state" : "translated",
             "value" : "MT_SW 통계"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW statistika"
+          }
         }
       }
     },
@@ -2596,6 +2686,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "즐겨찾기 번갈아"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mėgstami pakaitomis"
           }
         }
       }
@@ -2758,6 +2854,12 @@
             "state" : "translated",
             "value" : "즐겨찾기 노드"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mėgstamas mazgas"
+          }
         }
       }
     },
@@ -2918,6 +3020,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "네트워크 노드"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinklo mazgas"
           }
         }
       }
@@ -3080,6 +3188,12 @@
             "state" : "translated",
             "value" : "위젯에 표시할 내용을 선택하세요. 중형: 내 노드, 즐겨찾기 또는 전체 네트워크를 번갈아. 대형: 위에 내 노드, 아래에 즐겨찾기 또는 전체 네트워크. 특대형(4x6): 내 노드, 즐겨찾기, 전체 네트워크."
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasirinkite, ką rodo valdiklis. Vidutinis: mūsų mazgas, mėgstami arba visas tinklas pakaitomis. Didelis: viršuje mūsų mazgas, žemiau pasirinktinai mėgstami arba visas tinklas. Didžiausias (4x6): mūsų mazgas, mėgstami ir visas tinklas."
+          }
         }
       }
     },
@@ -3241,6 +3355,12 @@
             "state" : "translated",
             "value" : "%@에 업데이트됨"
           }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atnaujinta %@"
+          }
         }
       }
     },
@@ -3401,6 +3521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "내용"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turinys"
           }
         }
       }
