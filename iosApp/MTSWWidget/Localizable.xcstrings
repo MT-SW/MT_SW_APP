@@ -209,6 +209,12 @@
             "state" : "translated",
             "value" : "Toca o widget varias veces seguidas para enviar unha alarma (o número defínese na aplicación MT_SW, en SOS, polo menos tres). O último toque abre a aplicación e envía a alarma. Tamén está na pantalla de bloqueo (iPhone): redondo, rectangular e nunha liña."
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Націсніце віджэт некалькі разоў запар, каб адправіць трывогу (колькасць задаецца ў праграме MT_SW у раздзеле SOS, не менш за тры). Апошні націск адкрывае праграму і адпраўляе трывогу. Ёсць таксама на экране блакіроўкі (iPhone): круглы, прамавугольны і ў адзін радок."
+          }
         }
       }
     },
@@ -399,6 +405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non hai outros nodos."
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Іншых вузлоў няма."
           }
         }
       }
@@ -591,6 +603,12 @@
             "state" : "translated",
             "value" : "Non hai nodos favoritos."
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Абраных вузлоў няма."
+          }
         }
       }
     },
@@ -781,6 +799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non hai nodos."
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вузлоў няма."
           }
         }
       }
@@ -973,6 +997,12 @@
             "state" : "translated",
             "value" : "Toda a rede alternando"
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уся сетка па чарзе"
+          }
         }
       }
     },
@@ -1163,6 +1193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toca %lld veces máis"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Націсніце яшчэ %lld раз(ы)"
           }
         }
       }
@@ -1355,6 +1391,12 @@
             "state" : "translated",
             "value" : "Segundo campo"
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другое поле"
+          }
         }
       }
     },
@@ -1545,6 +1587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segundo campo do widget grande"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другое поле вялікага віджэта"
           }
         }
       }
@@ -1737,6 +1785,12 @@
             "state" : "translated",
             "value" : "Outro nodo da rede"
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Іншы вузел сеткі"
+          }
         }
       }
     },
@@ -1927,6 +1981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O noso nodo"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наш вузел"
           }
         }
       }
@@ -2119,6 +2179,12 @@
             "state" : "translated",
             "value" : "Abre a aplicación MT_SW para ver as estatísticas."
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адкрыйце праграму MT_SW, каб убачыць статыстыку."
+          }
         }
       }
     },
@@ -2309,6 +2375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rede"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сетка"
           }
         }
       }
@@ -2504,6 +2576,12 @@
             "state" : "translated",
             "value" : "Widget mediano"
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сярэдні віджэт"
+          }
         }
       }
     },
@@ -2694,6 +2772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mediano: o noso nodo (ou os favoritos, ou toda a rede alternando). Grande: arriba o noso nodo, abaixo os favoritos ou toda a rede alternando. O máis grande (4x6): o noso nodo, os favoritos e toda a rede. Na pantalla de bloqueo (iPhone) tamén hai tres widgets pequenos: redondo, rectangular e nunha liña, co nome do noso nodo e cantos nodos hai en liña. Escolle o que mostran na aplicación (Axustes → Widget de estatísticas)."
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сярэдні: наш вузел (або абраныя, або ўся сетка па чарзе). Вялікі: зверху наш вузел, знізу абраныя або ўся сетка па чарзе. Найбольшы (4x6): наш вузел, абраныя і ўся сетка. На экране блакіроўкі (iPhone) ёсць таксама тры маленькія віджэты: круглы, прамавугольны і ў адзін радок, з назвай нашага вузла і колькасцю вузлоў у сетцы. Што яны паказваюць, выбіраецца ў праграме (Налады → Віджэт статыстыкі)."
           }
         }
       }
@@ -2886,6 +2970,12 @@
             "state" : "translated",
             "value" : "Estatísticas MT_SW"
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статыстыка MT_SW"
+          }
         }
       }
     },
@@ -3076,6 +3166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoritos alternando"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Абраныя па чарзе"
           }
         }
       }
@@ -3268,6 +3364,12 @@
             "state" : "translated",
             "value" : "Nodo favorito"
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Абраны вузел"
+          }
         }
       }
     },
@@ -3458,6 +3560,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nodo da rede"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вузел сеткі"
           }
         }
       }
@@ -3650,6 +3758,12 @@
             "state" : "translated",
             "value" : "Escolle o que mostra o widget. Mediano: o noso nodo, os favoritos ou toda a rede alternando. Grande: arriba o noso nodo, abaixo os favoritos ou toda a rede. O máis grande (4x6): o noso nodo, os favoritos e toda a rede."
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберыце, што паказвае віджэт. Сярэдні: наш вузел, абраныя або ўся сетка па чарзе. Вялікі: зверху наш вузел, знізу абраныя або ўся сетка. Найбольшы (4x6): наш вузел, абраныя і ўся сетка."
+          }
         }
       }
     },
@@ -3841,6 +3955,12 @@
             "state" : "translated",
             "value" : "Actualizado %@"
           }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Абноўлена %@"
+          }
         }
       }
     },
@@ -4031,6 +4151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contido"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змест"
           }
         }
       }

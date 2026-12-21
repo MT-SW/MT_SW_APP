@@ -56,7 +56,7 @@
     <string name="schema_network_wifi_psk">Пароль</string>
     <string name="schema_network_wifi_ssid">SSID</string>
     <string name="schema_position_gpsmode_enabled">Уключана</string>
-    <string name="schema_power_is_power_saving"></string>
+    <string name="schema_power_is_power_saving">Рэжым энергазберажэння</string>
     <string name="schema_rangetest_save">Запісаць</string>
     <string name="schema_security_private_key">Прыватны ключ</string>
     <string name="schema_serial_serial_mode_proto">Протобуфы</string>
