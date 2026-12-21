@@ -167,6 +167,12 @@
             "state" : "translated",
             "value" : "Häire saadad, puudutades vidinat mitu korda järjest (arvu määrad MT_SW rakenduses SOS-i all, vähemalt kolm). Viimane puudutus avab rakenduse ja saadab häire. See on olemas ka lukustuskuval (iPhone): ümmargune, ristkülikukujuline ja üherealine."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O alarme é enviado tocando várias vezes seguidas no widget (o número define-se em SOS na aplicação MT_SW, no mínimo três). O último toque abre a aplicação e envia o alarme. Também existe no ecrã bloqueado (iPhone): redondo, retangular e numa linha."
+          }
         }
       }
     },
@@ -315,6 +321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teisi sõlmi pole."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há outros nós."
           }
         }
       }
@@ -465,6 +477,12 @@
             "state" : "translated",
             "value" : "Lemmiksõlmi pole."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há nós favoritos."
+          }
         }
       }
     },
@@ -613,6 +631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sõlmi pole."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há nós."
           }
         }
       }
@@ -763,6 +787,12 @@
             "state" : "translated",
             "value" : "Kogu võrk vaheldumisi"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toda a rede à vez"
+          }
         }
       }
     },
@@ -911,6 +941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puuduta veel %lld"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque mais %lld"
           }
         }
       }
@@ -1061,6 +1097,12 @@
             "state" : "translated",
             "value" : "Teine väli"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundo campo"
+          }
         }
       }
     },
@@ -1209,6 +1251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suure vidina teine väli"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundo campo do widget grande"
           }
         }
       }
@@ -1359,6 +1407,12 @@
             "state" : "translated",
             "value" : "Teine võrgusõlm"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro nó da rede"
+          }
         }
       }
     },
@@ -1507,6 +1561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meie sõlm"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O nosso nó"
           }
         }
       }
@@ -1657,6 +1717,12 @@
             "state" : "translated",
             "value" : "Statistika nägemiseks ava MT_SW rakendus."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra a aplicação MT_SW para ver as estatísticas."
+          }
         }
       }
     },
@@ -1805,6 +1871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Võrk"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede"
           }
         }
       }
@@ -1958,6 +2030,12 @@
             "state" : "translated",
             "value" : "Keskmine vidin"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget médio"
+          }
         }
       }
     },
@@ -2106,6 +2184,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keskmine: meie sõlm (või lemmikud või kogu võrk vaheldumisi). Suur: üleval meie sõlm, all lemmikud või kogu võrk vaheldumisi. Suurim (4x6): meie sõlm, lemmikud ja kogu võrk. Lukustuskuval (iPhone) on ka kolm väikest vidinat: ümmargune, ristkülikukujuline ja üherealine — meie sõlme nimi ja võrgus olevate sõlmede arv. Näidatava sisu valid rakenduses (Seaded → Statistikavidin)."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Médio: o nosso nó (ou favoritos, ou toda a rede à vez). Grande: o nosso nó em cima, favoritos ou toda a rede à vez em baixo. O maior (4x6): o nosso nó, favoritos e toda a rede. No ecrã bloqueado (iPhone) há também três widgets pequenos: redondo, retangular e numa linha — nome do nosso nó e número de nós online. O que mostra escolhe-se na aplicação (Definições → Widget de estatísticas)."
           }
         }
       }
@@ -2256,6 +2340,12 @@
             "state" : "translated",
             "value" : "MT_SW statistika"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatísticas MT_SW"
+          }
         }
       }
     },
@@ -2404,6 +2494,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lemmikud vaheldumisi"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos à vez"
           }
         }
       }
@@ -2554,6 +2650,12 @@
             "state" : "translated",
             "value" : "Lemmiksõlm"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nó favorito"
+          }
         }
       }
     },
@@ -2702,6 +2804,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Võrgusõlm"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nó da rede"
           }
         }
       }
@@ -2852,6 +2960,12 @@
             "state" : "translated",
             "value" : "Vali, mida vidin näitab. Keskmine: meie sõlm või lemmikud või kogu võrk vaheldumisi. Suur: üleval meie sõlm, all valikul lemmikud või kogu võrk. Suurim (4x6): meie sõlm, lemmikud ja kogu võrk."
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o que o widget mostra. Médio: o nosso nó, ou favoritos, ou toda a rede à vez. Grande: o nosso nó em cima e, em baixo, favoritos ou toda a rede. O maior (4x6): o nosso nó, favoritos e toda a rede."
+          }
         }
       }
     },
@@ -3001,6 +3115,12 @@
             "state" : "translated",
             "value" : "Uuendatud %@"
           }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizado %@"
+          }
         }
       }
     },
@@ -3149,6 +3269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sisu"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conteúdo"
           }
         }
       }

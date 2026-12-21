@@ -139,7 +139,7 @@
     <string name="bluetooth_disabled">O Bluetooth está desativado. Ative-o para procurar dispositivos próximos.</string>
     <string name="bluetooth_feature_config">Configuração</string>
     <string name="bluetooth_feature_config_description">Faça a gestão das definições e dos canais do seu dispositivo sem fios.</string>
-    <string name="bluetooth_feature_discovery_description">Encontre e identifique dispositivos mesh perto de si.</string>
+    <string name="bluetooth_feature_discovery_description">Encontre e identifique dispositivos mesh compatíveis perto de si.</string>
     <string name="bluetooth_permission">Bluetooth</string>
     <string name="bluetooth_permission_blocked_notice">O acesso a dispositivos próximos está desativado e o Android não voltará a pedir autorização. Ative-o nas definições da aplicação para estabelecer ligação por Bluetooth ou, em alternativa, ligue-se por Wi-Fi ou USB.</string>
     <string name="bluetooth_permission_blocked_notice_pre31">A permissão de localização está desativada e o Android não voltará a pedir autorização. Ative-a nas definições da aplicação para procurar dispositivos Bluetooth ou, em alternativa, ligue-se por Wi-Fi ou USB.</string>
@@ -207,9 +207,9 @@
     <string name="chirpy_hop_tap_to_start">TOQUE PARA INICIAR</string>
     <string name="chirpy_hop_update_complete">Atualização concluída</string>
     <string name="chirpy_hop_update_interrupted">Atualização interrompida</string>
-    <string name="chirpy_intro">Olá! 📡 Sou o Chirpy, o seu assistente MT_SW_APP integrado no dispositivo! Posso ajudar com a instalação, configuração, resolução de problemas e dicas sobre redes mesh. Em que posso ajudar?</string>
+    <string name="chirpy_intro">Olá! 📡 Sou o Chirpy, o seu assistente da MT_SW_APP que funciona no próprio dispositivo! Posso ajudar com a configuração, as definições, a resolução de problemas e dicas sobre a rede mesh. Em que posso ajudar?</string>
     <string name="chirpy_ready">Perguntar ao Chirpy</string>
-    <string name="chirpy_search_placeholder">Perguntar sobre o MT_SW_APP…</string>
+    <string name="chirpy_search_placeholder">Pergunte sobre a MT_SW_APP…</string>
     <string name="chirpy_suggested_pages_help">Eis algumas páginas da documentação que podem ajudar:</string>
     <string name="chirpy_thinking">O Chirpy está a encaminhar pela rede mesh… 📡</string>
     <string name="choose_contrast">Nível de contraste</string>
@@ -248,7 +248,7 @@
     <string name="config_device_tzdef_summary">Fuso horário para as datas no ecrã e no registo do dispositivo.</string>
     <string name="config_device_use_phone_tz">Utilizar o fuso horário do telemóvel</string>
     <string name="config_lora_modem_preset_licensed_summary">As predefinições desta região destinam-se apenas a operadores de radioamador licenciados. Ative a opção «Radioamador licenciado (Ham)» nas definições do utilizador para as selecionar.</string>
-    <string name="config_lora_modem_preset_summary">Predefinições de modem disponíveis. A predefinição é Long Fast.</string>
+    <string name="config_lora_modem_preset_summary">Presets de modem disponíveis. O preset predefinido para o MT_SW_FIRMWARE é Estreito rápido (Narrow Fast).</string>
     <string name="config_lora_region_summary">A região onde irá utilizar os seus rádios.</string>
     <string name="config_network_udp_enabled_summary">Ativar a transmissão de pacotes via UDP através da rede local.</string>
     <string name="config_saved_restarting">O nó está a reiniciar e ficará temporariamente inacessível.</string>
@@ -340,11 +340,11 @@
     <string name="desc_node_filter_clear">limpar filtro de nodes</string>
     <string name="description">Descrição</string>
     <!-- DESKTOP -->
-    <string name="desktop_notification_title">Meshtastic</string>
+    <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Sair</string>
-    <string name="desktop_tray_show">Mostrar MT_SW_APP</string>
+    <string name="desktop_tray_show">Mostrar o MT_SW_APP</string>
     <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
-    <string name="desktop_update_available_message">O MT_SW_APP Desktop %1$s está disponível para transferência.</string>
+    <string name="desktop_update_available_message">O MT_SW_APP Desktop %1$s está pronto para transferir.</string>
     <string name="desktop_update_available_title">Atualização da aplicação disponível</string>
     <string name="desktop_update_download">Transferir atualização %1$s</string>
     <string name="details">Detalhes</string>
@@ -353,9 +353,9 @@
     <!-- DEVICE -->
     <string name="device">Dispositivo</string>
     <string name="device_configuration">Configuração do dispositivo</string>
-    <string name="device_db_cache_limit">Limite da cache de bases de dados de dispositivos</string>
+    <string name="device_db_cache_limit">Quantas bases de dados de dispositivos guardar</string>
     <string name="device_db_cache_limit_summary">Número máximo de bases de dados de dispositivos a manter neste telemóvel</string>
-    <string name="radio_db_cache_limit_summary">Número máximo de bases de dados de dispositivos a manter neste telemóvel</string>
+    <string name="radio_db_cache_limit_summary">Quantas bases de dados de dispositivos esta aplicação guarda ao mesmo tempo (uma separada para cada dispositivo, quer se ligue por Bluetooth, Wi-Fi ou USB). O mínimo é 3, porque podem estar ligados até 3 dispositivos ao mesmo tempo; as bases de dados dos dispositivos guardados nunca são apagadas. Quando chega mais uma, é apagada a base de dados do outro dispositivo usado há mais tempo.</string>
     <string name="device_gps">GPS do Dispositivo</string>
     <string name="device_links">Ligações do dispositivo</string>
     <string name="device_links_affiliate_disclosure">As ligações para produtos podem ser ligações de afiliado — as compras podem gerar uma comissão para o Meshtastic.</string>
@@ -393,7 +393,7 @@
     <!-- DISCOVERY -->
     <string name="discovery_analysing_results">A analisar os resultados</string>
     <string name="discovery_cancelling_scan">A cancelar a pesquisa</string>
-    <string name="discovery_connection_warning">Sem ligação. Ligue-se a um dispositivo mesh para iniciar a pesquisa.</string>
+    <string name="discovery_connection_warning">Sem ligação. Ligue-se a um dispositivo mesh para começar a procurar.</string>
     <string name="discovery_delete_session">Eliminar sessão</string>
     <string name="discovery_delete_session_confirm">Tem a certeza de que pretende eliminar esta sessão de descoberta? Não é possível anular esta ação.</string>
     <string name="discovery_dwell_minutes">%1$d min</string>
@@ -435,7 +435,7 @@
     <string name="distance_filters_description">Filtrar a lista de nós e o mapa da rede mesh com base na proximidade ao seu telemóvel.</string>
     <string name="distance_measurements">Medições de distância</string>
     <string name="distance_measurements_description">Mostrar a distância entre o seu telemóvel e outros nós mesh com posição conhecida.</string>
-    <string name="intro_distance_measurements_description">Mostrar a distância entre o seu telemóvel e outros nós mesh com posição conhecida.</string>
+    <string name="intro_distance_measurements_description">Mostre a distância entre o seu telemóvel e outros nós mesh compatíveis com posições.</string>
     <!-- DOC -->
     <string name="doc_auto_translated">Traduzido automaticamente</string>
     <string name="doc_clear_search">Limpar pesquisa</string>
@@ -513,7 +513,7 @@
     <string name="filter_message_label">Filtrado</string>
     <!-- FIRMWARE -->
     <string name="firmware">Firmware</string>
-    <string name="firmware_event_ended_banner">%1$s terminou. Volte ao firmware padrão do MT_SW para repor as funcionalidades normais.</string>
+    <string name="firmware_event_ended_banner">%1$s terminou. Volte ao firmware MT_SW padrão para repor as funcionalidades normais.</string>
     <string name="firmware_event_ended_button">Atualizar Firmware</string>
     <string name="firmware_gate_message">O firmware deste rádio (%1$s) é anterior à versão mínima suportada por esta aplicação (%2$s). Atualize o firmware para continuar a utilizar a aplicação. Versão estável mais recente do firmware: %3$s</string>
     <string name="firmware_gate_title">Atualização do firmware necessária</string>
@@ -535,7 +535,7 @@
     <string name="firmware_maintenance_upgrade_bootloader_action">Atualizar bootloader</string>
     <string name="firmware_maintenance_upgrade_confirm_title">Atualizar bootloader?</string>
     <string name="firmware_maintenance_wrong_destination">Essa localização não corresponde à unidade de atualização do dispositivo, pelo que não foi gravado nada no dispositivo. Selecione a unidade amovível que aparece quando o dispositivo está em modo de atualização.</string>
-    <string name="firmware_old">Versão de firmware do rádio muito antiga para comunicar com este aplicativo. Para mais informações consultar <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">Nosso guia de instalação de firmware</a>.</string>
+    <string name="firmware_old">O firmware do dispositivo é demasiado antigo para comunicar com esta aplicação. Para mais informações, veja &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;o nosso guia de instalação do firmware&lt;/a&gt;.</string>
     <string name="firmware_recovery_banner">Concluir a atualização de %1$s</string>
     <string name="firmware_recovery_button">Retomar atualização do firmware</string>
     <string name="firmware_recovery_dismiss">Ignorar recuperação do firmware</string>
@@ -554,7 +554,7 @@
     <string name="firmware_update_no_device">Nenhum dispositivo ligado</string>
     <string name="firmware_update_node_info_missing">As informações do utilizador do nó estão em falta.</string>
     <string name="firmware_update_not_found_in_release">Não foi possível encontrar firmware para %1$s nesta versão.</string>
-    <string name="firmware_update_open_flasher">Abrir Flasher MT_SW_APP</string>
+    <string name="firmware_update_open_flasher">Abrir o MT_SW_APP Flasher</string>
     <string name="firmware_update_ota_failed">A atualização OTA falhou: %1$s</string>
     <string name="firmware_update_ota_unsupported_reason">O carregador OTA deste dispositivo rejeitou o método de atualização solicitado: %1$s</string>
     <string name="firmware_update_preparing_flash">A preparar o dispositivo: a apagar a memória flash. Este processo pode demorar até um minuto...</string>
@@ -625,7 +625,7 @@
     <!-- LAYER -->
     <string name="legacy_admin_channel">Canal de administração antigo</string>
     <!-- LICENSED -->
-    <string name="licensed_amateur_radio_text">Ativar esta opção desativa a encriptação e não é compatível com a rede mesh normal.</string>
+    <string name="licensed_amateur_radio_text">Ativar esta opção desativa a encriptação e não é compatível com a rede mesh predefinida do MT_SW.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Direto</string>
     <string name="live_update_distance">%1$s de distância</string>
@@ -675,9 +675,9 @@
     <string name="mesh_beacon_target_default">Predefinição</string>
     <string name="mesh_beacon_target_frequency_slot">Intervalo de frequência</string>
     <!-- MESHTASTIC -->
-    <string name="meshtastic">Meshtastic</string>
+    <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Notificações de alerta</string>
-    <string name="meshtastic_app_name">Meshtastic</string>
+    <string name="meshtastic_app_name">MT_SW_APP</string>
     <string name="meshtastic_low_battery_notifications">Notificação de bateria fraca</string>
     <string name="meshtastic_low_battery_temporary_remote_notifications">Notificações de bateria fraca (nodes favoritos)</string>
     <string name="meshtastic_new_nodes_notifications">Notificações de novos nodes</string>
@@ -877,8 +877,8 @@
     <string name="telemetry">Telemetria</string>
     <string name="telemetry_config">Configuração de Telemetria</string>
     <string name="theme">Tema</string>
-    <string name="theme_dark">Escuro</string>
-    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Padrão</string>
+    <string name="theme_light">Padrão</string>
     <string name="theme_system">Padrão do sistema</string>
     <string name="timeout">Timeout</string>
     <string name="timestamp">Data e hora</string>
@@ -888,7 +888,7 @@
     <string name="traceroute_direct">Direto</string>
     <plurals name="traceroute_hops">
         <item quantity="one">1 salto</item>
-        <item quantity="other">%d saltos</item>
+        <item quantity="other">%1$d saltos</item>
     </plurals>
     <string name="traceroute_log">Traçar rota</string>
     <!-- TRAFFIC -->
