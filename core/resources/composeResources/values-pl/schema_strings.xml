@@ -83,7 +83,7 @@
     <string name="schema_cannedmessage_updown1_enabled_description">Włącz wejście góra/dół/wybierz</string>
     <string name="schema_detectionsensor_detection_trigger_type">Typ wyzwalacza</string>
     <string name="schema_detectionsensor_detection_trigger_type_description">Typ zdarzenia wyzwalającego</string>
-    <string name="schema_clientnotification_notificationtype_low_entropy_key_regenerated_description">Wykryto i regenerowano skomplikowane klucze.</string>
+    <string name="schema_clientnotification_notificationtype_low_entropy_key_regenerated_description">Wykryto ujawnione klucze i wygenerowano nowe.</string>
     <string name="schema_detectionsensor_enabled">Czujnik detekcji włączony</string>
     <string name="schema_detectionsensor_enabled_description">Włącza moduł czujnika detekcji. Musi być włączony zarówno na węźle z czujnikiem, jak i na każdym węźle, który ma odbierać wiadomości tekstowe z czujnika detekcji lub przeglądać jego log i wykres.</string>
     <string name="schema_detectionsensor_minimum_broadcast_secs">Minimalny czas między rozgłoszeniami detekcji</string>
