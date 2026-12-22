@@ -14,6 +14,9 @@
     <plurals name="a11y_node_hops_count">
         <item quantity="one">%1$d léim uaim</item>
         <item quantity="other">%1$d léimeanna uaim</item>
+        <item quantity="two">%1$d léim uaim</item>
+        <item quantity="few">%1$d léimeanna uaim</item>
+        <item quantity="many">%1$d léimeanna uaim</item>
     </plurals>
     <string name="a11y_node_last_heard">cloiseadh go deireanach %1$s</string>
     <string name="a11y_node_offline">as líne</string>
@@ -716,6 +719,9 @@
     <plurals name="bluetooth_scan_too_frequent">
         <item quantity="one">Sroicheadh teorainn an scanta Bluetooth. Bain triail eile as i %1$d soicind.</item>
         <item quantity="other">Sroicheadh teorainn an scanta Bluetooth. Bain triail eile as i %1$d shoicind.</item>
+        <item quantity="two">Sroicheadh teorainn an scanta Bluetooth. Bain triail eile as i %1$d shoicind.</item>
+        <item quantity="few">Sroicheadh teorainn an scanta Bluetooth. Bain triail eile as i %1$d shoicind.</item>
+        <item quantity="many">Sroicheadh teorainn an scanta Bluetooth. Bain triail eile as i %1$d soicind.</item>
     </plurals>
     <string name="bonding_failed_permissions">Níor éirigh le péaireáil. Tabhair cead do ghléasanna in aice láimhe agus bain triail eile as.</string>
     <string name="bonding_failed_retry">Níor críochnaíodh an pheaireáil. Bain triail eile as péaireáil arís.</string>
@@ -750,6 +756,9 @@
     <plurals name="cache_limit_eviction_warning">
         <item quantity="one">Má laghdaítear an luach seo, scriosfar go buan stair shábháilte %1$d gléis.</item>
         <item quantity="other">Má laghdaítear an luach seo, scriosfar go buan stair shábháilte %1$d gléasanna.</item>
+        <item quantity="two">Má laghdaítear an luach seo, scriosfar go buan stair shábháilte %1$d ghléas.</item>
+        <item quantity="few">Má laghdaítear an luach seo, scriosfar go buan stair shábháilte %1$d ghléasanna.</item>
+        <item quantity="many">Má laghdaítear an luach seo, scriosfar go buan stair shábháilte %1$d ngléasanna.</item>
     </plurals>
     <string name="call_sign">Comhartha glaoch</string>
     <string name="call_sign_summary">Do chomhartha glaoch raidió amaitéarach, suas go 8 gcarachtar</string>
@@ -780,6 +789,9 @@
     <plurals name="channel_already_on_radio">
         <item quantity="one">Tá %1$d cainéal san nasc seo ar do ghléas cheana agus fágadh ar lár é.</item>
         <item quantity="other">Tá %1$d chainéal san nasc seo ar do ghléas cheana agus fágadh ar lár iad.</item>
+        <item quantity="two">Tá %1$d chainéal san nasc seo ar do ghléas cheana agus fágadh ar lár iad.</item>
+        <item quantity="few">Tá %1$d chainéal san nasc seo ar do ghléas cheana agus fágadh ar lár iad.</item>
+        <item quantity="many">Tá %1$d gcainéal san nasc seo ar do ghléas cheana agus fágadh ar lár iad.</item>
     </plurals>
     <string name="channel_description">Cur síos ar an gcainéal (sa aip seo amháin)</string>
     <string name="channel_description_summary">Do nóta féin faoin gcainéal seo, suas go 200 carachtar. Fanann sé ar an bhfón seo agus ní sheoltar chuig an ngléas ná chuig daoine eile é. Nuair a bhíonn "Taispeáin cur síos an chainéil sa liosta" ar siúl i "Gnéithe MT_SW", taispeánann liosta na gcomhrá an cur síos seo in ionad na teachtaireachta deiridh (fanann na deilbhíní agus na comhaireamháin taobh leis amháin); murab ea, taispeántar an teachtaireacht dheireanach mar is gnách.</string>
@@ -795,6 +807,9 @@
     <plurals name="channel_import_removes_existing">
         <item quantity="one">Bainfear %1$d cainéal atá ar do ghléas cheana.</item>
         <item quantity="other">Bainfear %1$d chainéal atá ar do ghléas cheana.</item>
+        <item quantity="two">Bainfear %1$d chainéal atá ar do ghléas cheana.</item>
+        <item quantity="few">Bainfear %1$d chainéal atá ar do ghléas cheana.</item>
+        <item quantity="many">Bainfear %1$d gcainéal atá ar do ghléas cheana.</item>
     </plurals>
     <string name="channel_import_replace_description">Baineann sé na cainéil de do ghléas agus cuireann sé na cainéil agus na socruithe LoRa thíos i bhfeidhm.</string>
     <string name="channel_import_title">Iompórtáil cainéil</string>
@@ -803,10 +818,16 @@
     <plurals name="channel_slots_full">
         <item quantity="one">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d cainéal chun spás a dhéanamh. Má bhaintear an tic de chainéal atá ar do ghléas cheana, bainfear é den ghléas.</item>
         <item quantity="other">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d cainéal chun spás a dhéanamh. Má bhaintear an tic de chainéal atá ar do ghléas cheana, bainfear é den ghléas.</item>
+        <item quantity="two">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d chainéal chun spás a dhéanamh. Má bhaintear an tic de chainéal atá ar do ghléas cheana, bainfear é den ghléas.</item>
+        <item quantity="few">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d chainéal chun spás a dhéanamh. Má bhaintear an tic de chainéal atá ar do ghléas cheana, bainfear é den ghléas.</item>
+        <item quantity="many">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d gcainéal chun spás a dhéanamh. Má bhaintear an tic de chainéal atá ar do ghléas cheana, bainfear é den ghléas.</item>
     </plurals>
     <plurals name="channel_slots_uncheck_new">
         <item quantity="one">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d cainéal nua chun spás a dhéanamh.</item>
         <item quantity="other">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d cainéal nua chun spás a dhéanamh.</item>
+        <item quantity="two">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d chainéal nua chun spás a dhéanamh.</item>
+        <item quantity="few">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d chainéal nua chun spás a dhéanamh.</item>
+        <item quantity="many">Tá spás do %2$d cainéal ar do ghléas. Bain an tic de %1$d gcainéal nua chun spás a dhéanamh.</item>
     </plurals>
     <string name="channel_slots_used">Sloc cainéal in úsáid: %1$d as %2$d</string>
     <string name="channel_update_failed">Níorbh fhéidir cainéil do ghléis a nuashonrú.</string>
@@ -1000,6 +1021,9 @@
     <plurals name="connection_retry_in">
         <item quantity="one">Ag athdhéanamh i %1$d shoicind (iarracht %2$d)</item>
         <item quantity="other">Ag athdhéanamh i %1$d shoicind (iarracht %2$d)</item>
+        <item quantity="two">Ag athdhéanamh i %1$d shoicind (iarracht %2$d)</item>
+        <item quantity="few">Ag athdhéanamh i %1$d shoicind (iarracht %2$d)</item>
+        <item quantity="many">Ag athdhéanamh i %1$d soicind (iarracht %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Ag athdhéanamh anois (iarracht %1$d)</string>
     <string name="connection_status">Naisc reatha:</string>
@@ -1488,6 +1512,9 @@
     <plurals name="discovery_unique_nodes_count">
         <item quantity="one">%1$d nód uathúil</item>
         <item quantity="other">%1$d nóid uathúla</item>
+        <item quantity="two">%1$d nód uathúil</item>
+        <item quantity="few">%1$d nód uathúla</item>
+        <item quantity="many">%1$d nód uathúla</item>
     </plurals>
     <string name="discovery_view_map">Féach ar an léarscáil</string>
     <string name="disk_free_indexed">Spás saor ar an diosca %1$d</string>
@@ -2410,6 +2437,9 @@
     <plurals name="label_print_adds_channels">
         <item quantity="one">Cuireann %1$d chainéal leis</item>
         <item quantity="other">Cuireann %1$d chainéal leis</item>
+        <item quantity="two">Cuireann %1$d chainéal leis</item>
+        <item quantity="few">Cuireann %1$d chainéal leis</item>
+        <item quantity="many">Cuireann %1$d gcainéal leis</item>
     </plurals>
     <string name="label_print_band_channel">TEACHT ISTEACH SA MHESH</string>
     <string name="label_print_band_connect">SCAN CHUN NASC</string>
@@ -2643,11 +2673,17 @@
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d lá</item>
         <item quantity="other">%1$d lá</item>
+        <item quantity="two">%1$d lá</item>
+        <item quantity="few">%1$d lá</item>
+        <item quantity="many">%1$d lá</item>
     </plurals>
     <string name="log_retention_days_summary">Ar feadh cad iad na laethanta a choinníonn an aip na frámaí a fhaightear, a bhfuil na staitisticí agus na cairteacha bunaithe orthu. Scriostar na cinn níos sine.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d uair an chloig</item>
         <item quantity="other">%1$d uair an chloig</item>
+        <item quantity="two">%1$d uair an chloig</item>
+        <item quantity="few">%1$d huaire an chloig</item>
+        <item quantity="many">%1$d n-uaireanta an chloig</item>
     </plurals>
     <string name="log_retention_never">Ná scrios na logaí riamh</string>
     <string name="long_name">Ainm fada</string>
@@ -2867,6 +2903,9 @@
     <plurals name="mesh_hud_track_points">
         <item quantity="one">%1$d phointe</item>
         <item quantity="other">%1$d pointe</item>
+        <item quantity="two">%1$d phointe</item>
+        <item quantity="few">%1$d phointe</item>
+        <item quantity="many">%1$d bpointe</item>
     </plurals>
     <string name="mesh_hud_track_summary">%1$s thar %2$s · is nua %3$s</string>
     <string name="mesh_hud_turn_left">Cas ar chlé %1$d°</string>
@@ -3205,6 +3244,9 @@
     <plurals name="new_nodes_seen_count">
         <item quantity="one">%1$d nód nua aimsithe</item>
         <item quantity="other">%1$d nóid nua aimsithe</item>
+        <item quantity="two">%1$d nód nua aimsithe</item>
+        <item quantity="few">%1$d nód nua aimsithe</item>
+        <item quantity="many">%1$d nód nua aimsithe</item>
     </plurals>
     <string name="next">Ar aghaidh</string>
     <string name="nfc_disabled">Tá NFC múchta. Cas air i socruithe an chórais.</string>
@@ -3637,6 +3679,9 @@
     <plurals name="permissions_need_attention">
         <item quantity="one">Teastaíonn aird ó %1$d</item>
         <item quantity="other">Teastaíonn aird ó %1$d</item>
+        <item quantity="two">Teastaíonn aird ó %1$d</item>
+        <item quantity="few">Teastaíonn aird ó %1$d</item>
+        <item quantity="many">Teastaíonn aird ó %1$d</item>
     </plurals>
     <string name="permissions_nothing_needed">Níl aon rud ag teastáil aird</string>
     <string name="permissions_show">Taispeáin ceadanna</string>
@@ -4072,18 +4117,30 @@
     <plurals name="plurals_hours">
         <item quantity="one">%1$d uair an chloig</item>
         <item quantity="other">%1$d uair an chloig</item>
+        <item quantity="two">%1$d uair an chloig</item>
+        <item quantity="few">%1$d huaire an chloig</item>
+        <item quantity="many">%1$d n-uaireanta an chloig</item>
     </plurals>
     <plurals name="plurals_milliseconds">
         <item quantity="one">%1$d milliseicond</item>
         <item quantity="other">%1$d milliseicond</item>
+        <item quantity="two">%1$d milliseicond</item>
+        <item quantity="few">%1$d milliseicond</item>
+        <item quantity="many">%1$d milliseicond</item>
     </plurals>
     <plurals name="plurals_minutes">
         <item quantity="one">%1$d nóim.</item>
         <item quantity="other">%1$d nóim.</item>
+        <item quantity="two">%1$d nóim.</item>
+        <item quantity="few">%1$d nóim.</item>
+        <item quantity="many">%1$d nóim.</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d soicind</item>
         <item quantity="other">%1$d soicind</item>
+        <item quantity="two">%1$d shoicind</item>
+        <item quantity="few">%1$d shoicind</item>
+        <item quantity="many">%1$d soicind</item>
     </plurals>
     <string name="pm10">PM10</string>
     <string name="pm1_0">PM1.0</string>
@@ -4373,6 +4430,9 @@
     <plurals name="relays">
         <item quantity="one">Curtha ar aghaidh ag gléasanna: %1$d</item>
         <item quantity="other">Curtha ar aghaidh ag gléasanna: %1$d</item>
+        <item quantity="two">Curtha ar aghaidh ag gléasanna: %1$d</item>
+        <item quantity="few">Curtha ar aghaidh ag gléasanna: %1$d</item>
+        <item quantity="many">Curtha ar aghaidh ag gléasanna: %1$d</item>
     </plurals>
     <string name="reload">Atlódáil arís</string>
     <string name="remote">Cianda</string>
@@ -4475,6 +4535,9 @@
     <plurals name="remove_nodes_text">
         <item quantity="one">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uaidh arís.</item>
         <item quantity="other">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uathu arís.</item>
+        <item quantity="two">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uathu arís.</item>
+        <item quantity="few">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uathu arís.</item>
+        <item quantity="many">%1$d nód bainfear den liosta, go dtí go bhfaighidh do nód sonraí uathu arís.</item>
     </plurals>
     <string name="reply">Freagair</string>
     <string name="replying_to">Ag freagairt do %1$s</string>
@@ -5341,17 +5404,26 @@
     <plurals name="signal_survey_readings">
         <item quantity="one">%1$d léamh</item>
         <item quantity="other">%1$d léamh</item>
+        <item quantity="two">%1$d léamh</item>
+        <item quantity="few">%1$d léamh</item>
+        <item quantity="many">%1$d léamh</item>
     </plurals>
     <string name="signal_survey_record">Taifead</string>
     <plurals name="signal_survey_senders">
         <item quantity="one">Cloiseadh %1$d nód</item>
         <item quantity="other">Cloiseadh %1$d nód</item>
+        <item quantity="two">Cloiseadh %1$d nód</item>
+        <item quantity="few">Cloiseadh %1$d nód</item>
+        <item quantity="many">Cloiseadh %1$d nód</item>
     </plurals>
     <string name="signal_survey_summary">Éisteacht amháin: logálann sé neart comhartha gach paicéid a chloiseann do ghléas, le suíomh an ghléis seo, agus tarraingíonn sé ar an léarscáil é. Ní sheoltar aon rud, agus fanann an log ar an ngléas seo.</string>
     <string name="signal_survey_title">Suirbhé comhartha</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">Fós %1$d nód cloiste go díreach nach roinneann suíomh</item>
         <item quantity="other">Fós %1$d nód cloiste go díreach nach roinneann suíomh</item>
+        <item quantity="two">Fós %1$d nód cloiste go díreach nach roinneann suíomh</item>
+        <item quantity="few">Fós %1$d nód cloiste go díreach nach roinneann suíomh</item>
+        <item quantity="many">Fós %1$d nód cloiste go díreach nach roinneann suíomh</item>
     </plurals>
     <string name="single_instance_summary">De réir réamhshocraithe ritheann an clár i gcóip amháin: nuair a thosaíonn tú arís é, taispeánfar fuinneog na chéad chóipe, ionas nach gcomhraic dhá chóip ar rochtain ar an nód céanna. Cas air má theastaíonn uait roinnt cóipeanna ag rith ag an am céanna (mar shampla do roinnt radiónna). Tiocfaidh an athrú i bhfeidhm ón gcéad tosú eile den chlár.</string>
     <string name="single_instance_switch">Ceadaigh cóip dhara in aice léi</string>
@@ -5623,6 +5695,9 @@
     <plurals name="tak_server_status_connected">
         <item quantity="one">%1$d nasc cliant áitiúil</item>
         <item quantity="other">%1$d nasc cliant áitiúil</item>
+        <item quantity="two">%1$d nasc cliant áitiúil</item>
+        <item quantity="few">%1$d nasc cliant áitiúil</item>
+        <item quantity="many">%1$d nasc cliant áitiúil</item>
     </plurals>
     <string name="tak_server_status_failed">Níorbh fhéidir freastalaí TAK a thosú. Cas as agus cas air arís chun triail eile a bhaint as.</string>
     <string name="tak_server_status_not_running">Níl freastalaí TAK ag rith</string>

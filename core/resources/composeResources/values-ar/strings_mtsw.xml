@@ -14,6 +14,10 @@
     <plurals name="a11y_node_hops_count">
         <item quantity="one">على بعد %1$d قفزة</item>
         <item quantity="other">على بعد %1$d قفزات</item>
+        <item quantity="zero">على بعد %1$d قفزة</item>
+        <item quantity="two">على بعد %1$d قفزتين</item>
+        <item quantity="few">على بعد %1$d قفزات</item>
+        <item quantity="many">على بعد %1$d قفزة</item>
     </plurals>
     <string name="a11y_node_last_heard">آخر استماع %1$s</string>
     <string name="a11y_node_offline">غير متصل</string>
@@ -715,6 +719,10 @@
     <plurals name="bluetooth_scan_too_frequent">
         <item quantity="one">بلغت حد البحث عبر Bluetooth. حاول مرة أخرى بعد %1$d ثانية.</item>
         <item quantity="other">بلغت حد البحث عبر Bluetooth. حاول مرة أخرى بعد %1$d ثوانٍ.</item>
+        <item quantity="zero">بلغت حد البحث عبر Bluetooth. حاول مرة أخرى بعد %1$d ثانية.</item>
+        <item quantity="two">بلغت حد البحث عبر Bluetooth. حاول مرة أخرى بعد %1$d ثانيتين.</item>
+        <item quantity="few">بلغت حد البحث عبر Bluetooth. حاول مرة أخرى بعد %1$d ثوانٍ.</item>
+        <item quantity="many">بلغت حد البحث عبر Bluetooth. حاول مرة أخرى بعد %1$d ثانية.</item>
     </plurals>
     <string name="bonding_failed_permissions">فشل الاقتران. امنح أذونات الأجهزة القريبة وحاول مرة أخرى.</string>
     <string name="bonding_failed_retry">لم يكتمل الاقتران. حاول الاقتران مرة أخرى.</string>
@@ -748,6 +756,10 @@
     <plurals name="cache_limit_eviction_warning">
         <item quantity="one">خفض هذه القيمة سيحذف نهائيًا السجل المحفوظ لـ %1$d جهاز.</item>
         <item quantity="other">خفض هذه القيمة سيحذف نهائيًا السجل المحفوظ لـ %1$d أجهزة.</item>
+        <item quantity="zero">خفض هذه القيمة سيحذف نهائيًا السجل المحفوظ لـ %1$d جهاز.</item>
+        <item quantity="two">خفض هذه القيمة سيحذف نهائيًا السجل المحفوظ لـ %1$d جهازين.</item>
+        <item quantity="few">خفض هذه القيمة سيحذف نهائيًا السجل المحفوظ لـ %1$d أجهزة.</item>
+        <item quantity="many">خفض هذه القيمة سيحذف نهائيًا السجل المحفوظ لـ %1$d جهازًا.</item>
     </plurals>
     <string name="call_sign">علامة النداء</string>
     <string name="call_sign_summary">علامة النداء الخاصة بك كهاوٍ للراديو، حتى 8 أحرف</string>
@@ -774,6 +786,10 @@
     <plurals name="channel_already_on_radio">
         <item quantity="other">%1$d قنوات من هذا الرابط موجودة بالفعل في جهازك وقد تم تخطيها.</item>
         <item quantity="one">%1$d قناة في هذا الرابط موجودة بالفعل في جهازك وتم تخطيها.</item>
+        <item quantity="zero">%1$d قناة في هذا الرابط موجودة بالفعل في جهازك وتم تخطيها.</item>
+        <item quantity="two">%1$d قناتان في هذا الرابط موجودتان بالفعل في جهازك وتم تخطيهما.</item>
+        <item quantity="few">%1$d قنوات من هذا الرابط موجودة بالفعل في جهازك وقد تم تخطيها.</item>
+        <item quantity="many">%1$d قناة من هذا الرابط موجودة بالفعل في جهازك وقد تم تخطيها.</item>
     </plurals>
     <string name="channel_description">وصف القناة (في هذا التطبيق فقط)</string>
     <string name="channel_description_summary">ملاحظتك الخاصة عن هذه القناة، حتى 200 حرف. تبقى على هذا الهاتف ولا تُرسل إلى الجهاز ولا إلى أشخاص آخرين. عند تفعيل "عرض وصف القناة في القائمة" في "ميزات MT_SW"، تعرض قائمة المحادثات هذا الوصف بدلًا من آخر رسالة (تبقى الأيقونات والعدّادات بجانبه فقط)؛ وإلا تظهر آخر رسالة كالمعتاد.</string>
@@ -789,6 +805,10 @@
     <plurals name="channel_import_removes_existing">
         <item quantity="one">سيُحذف %1$d قناة موجودة بالفعل في جهازك.</item>
         <item quantity="other">سيُحذف %1$d قنوات موجودة بالفعل في جهازك.</item>
+        <item quantity="zero">سيُحذف %1$d قناة موجودة بالفعل في جهازك.</item>
+        <item quantity="two">سيُحذف %1$d قناتان موجودتان بالفعل في جهازك.</item>
+        <item quantity="few">سيُحذف %1$d قنوات موجودة بالفعل في جهازك.</item>
+        <item quantity="many">سيُحذف %1$d قناة موجودة بالفعل في جهازك.</item>
     </plurals>
     <string name="channel_import_replace_description">يزيل القنوات من جهازك ويطبّق القنوات وإعدادات LoRa المذكورة أدناه.</string>
     <string name="channel_import_title">استيراد القنوات</string>
@@ -798,10 +818,18 @@
     <plurals name="channel_slots_full">
         <item quantity="one">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قناة لإفساح مكان. إلغاء تحديد قناة موجودة بالفعل في جهازك يحذفها.</item>
         <item quantity="other">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قنوات لإفساح مكان. إلغاء تحديد قناة موجودة بالفعل في جهازك يحذفها.</item>
+        <item quantity="zero">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قناة لإفساح مكان. إلغاء تحديد قناة موجودة بالفعل في جهازك يحذفها.</item>
+        <item quantity="two">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قناتين لإفساح مكان. إلغاء تحديد قناة موجودة بالفعل في جهازك يحذفها.</item>
+        <item quantity="few">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قنوات لإفساح مكان. إلغاء تحديد قناة موجودة بالفعل في جهازك يحذفها.</item>
+        <item quantity="many">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قناة لإفساح مكان. إلغاء تحديد قناة موجودة بالفعل في جهازك يحذفها.</item>
     </plurals>
     <plurals name="channel_slots_uncheck_new">
         <item quantity="one">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قناة جديدة لإفساح مكان.</item>
         <item quantity="other">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قنوات جديدة لإفساح مكان.</item>
+        <item quantity="zero">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قناة جديدة لإفساح مكان.</item>
+        <item quantity="two">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قناتين جديدتين لإفساح مكان.</item>
+        <item quantity="few">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قنوات جديدة لإفساح مكان.</item>
+        <item quantity="many">يتسع جهازك لـ %2$d قناة. ألغِ تحديد %1$d قناة جديدة لإفساح مكان.</item>
     </plurals>
     <string name="channel_slots_used">مساحات القنوات المستخدمة: %1$d من %2$d</string>
     <string name="channel_update_failed">تعذّر تحديث القنوات في جهازك.</string>
@@ -995,6 +1023,10 @@
     <plurals name="connection_retry_in">
         <item quantity="one">إعادة المحاولة بعد %1$d ثانية (المحاولة %2$d)</item>
         <item quantity="other">إعادة المحاولة بعد %1$d ثوانٍ (المحاولة %2$d)</item>
+        <item quantity="zero">إعادة المحاولة بعد %1$d ثانية (المحاولة %2$d)</item>
+        <item quantity="two">إعادة المحاولة بعد %1$d ثانيتين (المحاولة %2$d)</item>
+        <item quantity="few">إعادة المحاولة بعد %1$d ثوانٍ (المحاولة %2$d)</item>
+        <item quantity="many">إعادة المحاولة بعد %1$d ثانية (المحاولة %2$d)</item>
     </plurals>
     <string name="connection_retry_now">إعادة المحاولة الآن (المحاولة %1$d)</string>
     <string name="connection_status">الاتصالات الحالية:</string>
@@ -1326,6 +1358,10 @@
     <plurals name="delete_messages">
         <item quantity="one">هل تريد حذف الرسالة؟</item>
         <item quantity="other">هل تريد حذف %1$s من الرسائل؟</item>
+        <item quantity="zero">هل تريد حذف %1$s من الرسائل؟</item>
+        <item quantity="two">هل تريد حذف %1$s من الرسالتين؟</item>
+        <item quantity="few">هل تريد حذف %1$s من الرسائل؟</item>
+        <item quantity="many">هل تريد حذف %1$s رسالة؟</item>
     </plurals>
     <string name="delete_messages_title">حذف الرسائل؟</string>
     <string name="delete_selection">حذف المحدد</string>
@@ -1487,6 +1523,10 @@
     <plurals name="discovery_unique_nodes_count">
         <item quantity="one">%1$d عقدة فريدة</item>
         <item quantity="other">%1$d عقدة فريدة</item>
+        <item quantity="zero">%1$d عقدة فريدة</item>
+        <item quantity="two">%1$d عقدتان فريدتان</item>
+        <item quantity="few">%1$d عقد فريدة</item>
+        <item quantity="many">%1$d عقدة فريدة</item>
     </plurals>
     <string name="discovery_view_map">عرض الخريطة</string>
     <string name="disk_free_indexed">المساحة الحرة على القرص %1$d</string>
@@ -2410,6 +2450,10 @@
     <plurals name="label_print_adds_channels">
         <item quantity="one">يضيف %1$d قناة</item>
         <item quantity="other">يضيف %1$d قنوات</item>
+        <item quantity="zero">يضيف %1$d قناة</item>
+        <item quantity="two">يضيف %1$d قناتان</item>
+        <item quantity="few">يضيف %1$d قنوات</item>
+        <item quantity="many">يضيف %1$d قناة</item>
     </plurals>
     <string name="label_print_band_channel">انضم إلى شبكتي</string>
     <string name="label_print_band_connect">امسح للاتصال</string>
@@ -2643,11 +2687,19 @@
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d يوم</item>
         <item quantity="other">%1$d يومًا</item>
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="two">%1$d يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
     </plurals>
     <string name="log_retention_days_summary">عدد الأيام التي يحتفظ فيها التطبيق بالحزم المستقبلة التي تُبنى عليها الإحصاءات والرسوم البيانية. تُحذف الأقدم.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d ساعة</item>
         <item quantity="other">%1$d ساعات</item>
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="two">%1$d ساعتان</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
     </plurals>
     <string name="log_retention_never">لا تحذف السجلات أبدًا</string>
     <string name="long_name">الاسم الطويل</string>
@@ -2875,6 +2927,10 @@
     <plurals name="mesh_hud_track_points">
         <item quantity="one">%1$d نقطة</item>
         <item quantity="other">%1$d نقاط</item>
+        <item quantity="zero">%1$d نقطة</item>
+        <item quantity="two">%1$d نقطتان</item>
+        <item quantity="few">%1$d نقاط</item>
+        <item quantity="many">%1$d نقطة</item>
     </plurals>
     <string name="mesh_hud_track_summary">%1$s خلال %2$s · الأحدث %3$s</string>
     <string name="mesh_hud_turn_left">انعطف يسارًا %1$d°</string>
@@ -3211,6 +3267,10 @@
     <plurals name="new_nodes_seen_count">
         <item quantity="one">تم رصد %1$d عقدة جديدة</item>
         <item quantity="other">تم رصد %1$d عقد جديدة</item>
+        <item quantity="zero">تم رصد %1$d عقدة جديدة</item>
+        <item quantity="two">تم رصد %1$d عقدتان جديدتان</item>
+        <item quantity="few">تم رصد %1$d عقد جديدة</item>
+        <item quantity="many">تم رصد %1$d عقدة جديدة</item>
     </plurals>
     <string name="next">التالي</string>
     <string name="nfc_disabled">NFC معطّل. فعّله في إعدادات النظام.</string>
@@ -3643,6 +3703,10 @@
     <plurals name="permissions_need_attention">
         <item quantity="one">%1$d تحتاج إلى انتباه</item>
         <item quantity="other">%1$d تحتاج إلى انتباه</item>
+        <item quantity="zero">%1$d تحتاج إلى انتباه</item>
+        <item quantity="two">%1$d يحتاجان إلى انتباه</item>
+        <item quantity="few">%1$d تحتاج إلى انتباه</item>
+        <item quantity="many">%1$d تحتاج إلى انتباه</item>
     </plurals>
     <string name="permissions_nothing_needed">لا شيء يحتاج إلى انتباهك</string>
     <string name="permissions_show">عرض الأذونات</string>
@@ -4078,18 +4142,34 @@
     <plurals name="plurals_hours">
         <item quantity="one">%1$d ساعة</item>
         <item quantity="other">%1$d ساعات</item>
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="two">%1$d ساعتان</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
     </plurals>
     <plurals name="plurals_milliseconds">
         <item quantity="one">%1$d ملي ثانية</item>
         <item quantity="other">%1$d ملي ثانية</item>
+        <item quantity="zero">%1$d ملي ثانية</item>
+        <item quantity="two">%1$d ملي ثانيتان</item>
+        <item quantity="few">%1$d ملي ثانية</item>
+        <item quantity="many">%1$d ملي ثانية</item>
     </plurals>
     <plurals name="plurals_minutes">
         <item quantity="one">%1$d د</item>
         <item quantity="other">%1$d د</item>
+        <item quantity="zero">%1$d د</item>
+        <item quantity="two">%1$d د</item>
+        <item quantity="few">%1$d د</item>
+        <item quantity="many">%1$d د</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d ثانية</item>
         <item quantity="other">%1$d ثانية</item>
+        <item quantity="zero">%1$d ثانية</item>
+        <item quantity="two">%1$d ثانيتان</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
     </plurals>
     <string name="pm10">PM10</string>
     <string name="pm1_0">PM1.0</string>
@@ -4386,6 +4466,10 @@
     <plurals name="relays">
         <item quantity="one">تم تمريره بواسطة الأجهزة: %1$d</item>
         <item quantity="other">تم تمريره بواسطة الأجهزة: %1$d</item>
+        <item quantity="zero">تم تمريره بواسطة الأجهزة: %1$d</item>
+        <item quantity="two">تم تمريره بواسطة الجهازين: %1$d</item>
+        <item quantity="few">تم تمريره بواسطة الأجهزة: %1$d</item>
+        <item quantity="many">تم تمريره بواسطة الأجهزة: %1$d</item>
     </plurals>
     <string name="reload">إعادة التحميل</string>
     <string name="remote">عن بُعد</string>
@@ -4491,6 +4575,10 @@
     <plurals name="remove_nodes_text">
         <item quantity="one">ستُزال %1$d عقدة من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
         <item quantity="other">ستُزال %1$d عقد من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
+        <item quantity="zero">ستُزال %1$d عقدة من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
+        <item quantity="two">ستُزال %1$d عقدتان من قائمتك حتى يستلم جهازك بياناتهما من جديد.</item>
+        <item quantity="few">ستُزال %1$d عقد من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
+        <item quantity="many">ستُزال %1$d عقدة من قائمتك حتى يستلم جهازك بياناتها من جديد.</item>
     </plurals>
     <string name="reply">رد</string>
     <string name="replying_to">الرد على %1$s</string>
@@ -5361,17 +5449,29 @@
     <plurals name="signal_survey_readings">
         <item quantity="one">قراءة %1$d</item>
         <item quantity="other">قراءات %1$d</item>
+        <item quantity="zero">قراءات %1$d</item>
+        <item quantity="two">قراءتان %1$d</item>
+        <item quantity="few">قراءات %1$d</item>
+        <item quantity="many">قراءة %1$d</item>
     </plurals>
     <string name="signal_survey_record">تسجيل</string>
     <plurals name="signal_survey_senders">
         <item quantity="one">سُمعت %1$d عقدة</item>
         <item quantity="other">سُمعت %1$d عقد</item>
+        <item quantity="zero">سُمعت %1$d عقدة</item>
+        <item quantity="two">سُمعت %1$d عقدتان</item>
+        <item quantity="few">سُمعت %1$d عقد</item>
+        <item quantity="many">سُمعت %1$d عقدة</item>
     </plurals>
     <string name="signal_survey_summary">للاستماع فقط: يسجّل إشارة كل حزمة يسمعها جهازك مع موقع هذا الجهاز، ويرسمها على الخريطة. لا يُرسل شيء، وتبقى السجلات على هذا الجهاز.</string>
     <string name="signal_survey_title">مسح الإشارة</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">ما زالت %1$d عقدة مسموعة مباشرةً بدون موقع</item>
         <item quantity="other">ما زالت %1$d عقد مسموعة مباشرةً بدون موقع</item>
+        <item quantity="zero">ما زالت %1$d عقدة مسموعة مباشرةً بدون موقع</item>
+        <item quantity="two">ما زالت %1$d عقدتان مسموعتان مباشرةً بدون موقع</item>
+        <item quantity="few">ما زالت %1$d عقد مسموعة مباشرةً بدون موقع</item>
+        <item quantity="many">ما زالت %1$d عقدة مسموعة مباشرةً بدون موقع</item>
     </plurals>
     <string name="single_instance_summary">افتراضيًا يعمل البرنامج في نسخة واحدة فقط: عند تشغيله مرة ثانية تظهر نافذة النسخة الأولى، حتى لا تتنازع نسختان على الوصول إلى العقدة. فعّل هذا الخيار إذا أردت تشغيل عدة نسخ معًا (مثلًا لعدة أجهزة). يسري التغيير من التشغيل التالي للبرنامج.</string>
     <string name="single_instance_switch">السماح بنسخة ثانية بجانبها</string>
@@ -5645,6 +5745,10 @@
     <plurals name="tak_server_status_connected">
         <item quantity="one">%1$d اتصال عميل محلي</item>
         <item quantity="other">%1$d اتصالات عملاء محليين</item>
+        <item quantity="zero">%1$d اتصال عميل محلي</item>
+        <item quantity="two">%1$d اتصالان عميلان محليان</item>
+        <item quantity="few">%1$d اتصالات عملاء محليين</item>
+        <item quantity="many">%1$d اتصال عميل محلي</item>
     </plurals>
     <string name="tak_server_status_failed">تعذّر تشغيل خادم TAK. أوقفه ثم شغّله مجدداً للمحاولة من جديد.</string>
     <string name="tak_server_status_not_running">خادم TAK غير قيد التشغيل</string>
@@ -5763,6 +5867,10 @@
     <plurals name="traceroute_hops">
         <item quantity="one">قفزة واحدة</item>
         <item quantity="other">%1$d قفزات</item>
+        <item quantity="zero">%1$d قفزة</item>
+        <item quantity="two">%1$d قفزتان</item>
+        <item quantity="few">%1$d قفزات</item>
+        <item quantity="many">%1$d قفزة</item>
     </plurals>
     <string name="traceroute_log">عرض المسار</string>
     <string name="traceroute_map_no_data">هذا المسار لا يحتوي بعد على عقد يمكن رسمها على الخريطة.</string>

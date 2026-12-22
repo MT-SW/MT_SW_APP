@@ -14,6 +14,7 @@
     <plurals name="a11y_node_hops_count">
         <item quantity="one">%1$d скок одавде</item>
         <item quantity="other">%1$d скокова одавде</item>
+        <item quantity="few">%1$d скока одавде</item>
     </plurals>
     <string name="a11y_node_last_heard">последњи пут чуо %1$s</string>
     <string name="a11y_node_offline">офлајн</string>
@@ -694,6 +695,7 @@
     <plurals name="bluetooth_scan_too_frequent">
         <item quantity="one">Достигнут је лимит Bluetooth скенирања. Покушајте поново за %1$d секунду.</item>
         <item quantity="other">Достигнут је лимит Bluetooth скенирања. Покушајте поново за %1$d секунде.</item>
+        <item quantity="few">Достигнут је лимит Bluetooth скенирања. Покушајте поново за %1$d секунде.</item>
     </plurals>
     <string name="bonding_failed_permissions">Упаривање није успело. Одобрите дозволе за уређаје у близини и покушајте поново.</string>
     <string name="bonding_failed_retry">Упаривање није завршено. Покушајте поново да се упарите.</string>
@@ -727,6 +729,7 @@
     <plurals name="cache_limit_eviction_warning">
         <item quantity="one">Смањење ове вредности трајно ће обрисати сачувану историју за %1$d уређај.</item>
         <item quantity="other">Смањење ове вредности трајно ће обрисати сачувану историју за %1$d уређаја.</item>
+        <item quantity="few">Смањење ове вредности трајно ће обрисати сачувану историју за %1$d уређаја.</item>
     </plurals>
     <string name="call_sign">Позивни знак</string>
     <string name="call_sign_summary">Ваш радиоаматорски позивни знак, до 8 знакова</string>
@@ -749,6 +752,7 @@
     <plurals name="channel_already_on_radio">
         <item quantity="one">%1$d канал са овог линка је већ у вашем уређају и изостављен је.</item>
         <item quantity="other">%1$d канала са овог линка већ су у вашем уређају и изостављени су.</item>
+        <item quantity="few">%1$d канала са овог линка већ су у вашем уређају и изостављени су.</item>
     </plurals>
     <string name="channel_description">Опис канала (само у овој апликацији)</string>
     <string name="channel_description_summary">Ваша лична белешка о овом каналу, до 200 знакова. Остаје на овом телефону и не шаље се уређају нити другима. Када у „MT_SW функције” укључите „Приказуј опис канала на листи”, листа разговора приказује овај опис уместо последње поруке (поред њега остају само иконице и бројачи); у супротном се последња порука приказује као и обично.</string>
@@ -764,6 +768,7 @@
     <plurals name="channel_import_removes_existing">
         <item quantity="one">%1$d канал који је већ у вашем уређају биће уклоњен.</item>
         <item quantity="other">%1$d канала који су већ у вашем уређају биће уклоњени.</item>
+        <item quantity="few">%1$d канала који су већ у вашем уређају биће уклоњени.</item>
     </plurals>
     <string name="channel_import_replace_description">Уклања канале са вашег уређаја и примењује канале и LoRa подешавања наведена испод.</string>
     <string name="channel_import_title">Увези канале</string>
@@ -772,10 +777,12 @@
     <plurals name="channel_slots_full">
         <item quantity="one">Ваш уређај може да прими %2$d канала. Одзначите %1$d канал да бисте направили место. Одзначавање канала који је већ у уређају га уклања.</item>
         <item quantity="other">Ваш уређај може да прими %2$d канала. Одзначите %1$d канала да бисте направили место. Одзначавање канала који је већ у уређају га уклања.</item>
+        <item quantity="few">Ваш уређај може да прими %2$d канала. Одзначите %1$d канала да бисте направили место. Одзначавање канала који је већ у уређају га уклања.</item>
     </plurals>
     <plurals name="channel_slots_uncheck_new">
         <item quantity="one">Ваш уређај може да прими %2$d канала. Одзначите %1$d нови канал да бисте направили место.</item>
         <item quantity="other">Ваш уређај може да прими %2$d канала. Одзначите %1$d нова канала да бисте направили место.</item>
+        <item quantity="few">Ваш уређај може да прими %2$d канала. Одзначите %1$d нова канала да бисте направили место.</item>
     </plurals>
     <string name="channel_slots_used">Заузета места за канале: %1$d од %2$d</string>
     <string name="channel_update_failed">Канали у вашем уређају нису могли да се ажурирају.</string>
@@ -960,6 +967,7 @@
     <plurals name="connection_retry_in">
         <item quantity="one">Понавља се за %1$d секунду (покушај %2$d)</item>
         <item quantity="other">Понавља се за %1$d секунде (покушај %2$d)</item>
+        <item quantity="few">Понавља се за %1$d секунде (покушај %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Понавља се одмах (покушај %1$d)</string>
     <string name="connection_status">Тренутне везе:</string>
@@ -1428,6 +1436,7 @@
     <plurals name="discovery_unique_nodes_count">
         <item quantity="one">%1$d јединствен чвор</item>
         <item quantity="other">%1$d јединствених чворова</item>
+        <item quantity="few">%1$d јединствена чвора</item>
     </plurals>
     <string name="discovery_view_map">Погледај мапу</string>
     <string name="disk_free_indexed">Слободно место на диску %1$d</string>
@@ -2321,6 +2330,7 @@
     <plurals name="label_print_adds_channels">
         <item quantity="one">Додаје %1$d канал</item>
         <item quantity="other">Додаје %1$d канала</item>
+        <item quantity="few">Додаје %1$d канала</item>
     </plurals>
     <string name="label_print_band_channel">ПРИДРУЖИТЕ СЕ МОЈОЈ МРЕЖИ</string>
     <string name="label_print_band_connect">СКЕНИРАЈТЕ ДА БИСТЕ СЕ ПОВЕЗАЛИ</string>
@@ -2552,11 +2562,13 @@
     <plurals name="log_retention_days_quantity">
         <item quantity="one">%1$d дан</item>
         <item quantity="other">%1$d дана</item>
+        <item quantity="few">%1$d дана</item>
     </plurals>
     <string name="log_retention_days_summary">Колико дана апликација чува примљене оквире, из којих се рачунају статистике и графикони. Старији се бришу.</string>
     <plurals name="log_retention_hours">
         <item quantity="one">%1$d сат</item>
         <item quantity="other">%1$d сати</item>
+        <item quantity="few">%1$d сата</item>
     </plurals>
     <string name="log_retention_never">Никад не брисати логове</string>
     <string name="look_advanced">Напредна подешавања</string>
@@ -2761,6 +2773,7 @@
     <plurals name="mesh_hud_track_points">
         <item quantity="one">%1$d тачка</item>
         <item quantity="other">%1$d тачке</item>
+        <item quantity="few">%1$d тачке</item>
     </plurals>
     <string name="mesh_hud_track_summary">%1$s у току %2$s · најновија %3$s</string>
     <string name="mesh_hud_turn_left">Скрени лево %1$d°</string>
@@ -3085,6 +3098,7 @@
     <plurals name="new_nodes_seen_count">
         <item quantity="one">Откривен %1$d нови чвор</item>
         <item quantity="other">Откривено %1$d нових чворова</item>
+        <item quantity="few">Откривено %1$d нова чвора</item>
     </plurals>
     <string name="next">Даље</string>
     <string name="nfc_disabled">NFC је искључен. Укључите га у системским подешавањима.</string>
@@ -3507,6 +3521,7 @@
     <plurals name="permissions_need_attention">
         <item quantity="one">%1$d захтева пажњу</item>
         <item quantity="other">%1$d захтевају пажњу</item>
+        <item quantity="few">%1$d захтева пажњу</item>
     </plurals>
     <string name="permissions_nothing_needed">Ништа не захтева вашу пажњу</string>
     <string name="permissions_show">Прикажи дозволе</string>
@@ -3942,18 +3957,22 @@
     <plurals name="plurals_hours">
         <item quantity="one">%1$d сат</item>
         <item quantity="other">%1$d сати</item>
+        <item quantity="few">%1$d сата</item>
     </plurals>
     <plurals name="plurals_milliseconds">
         <item quantity="one">%1$d милисекунда</item>
         <item quantity="other">%1$d милисекунди</item>
+        <item quantity="few">%1$d милисекунде</item>
     </plurals>
     <plurals name="plurals_minutes">
         <item quantity="one">%1$d мин</item>
         <item quantity="other">%1$d мин</item>
+        <item quantity="few">%1$d мин</item>
     </plurals>
     <plurals name="plurals_seconds">
         <item quantity="one">%1$d секунда</item>
         <item quantity="other">%1$d секунди</item>
+        <item quantity="few">%1$d секунде</item>
     </plurals>
     <string name="pm10">PM10</string>
     <string name="pm1_0">PM1.0</string>
@@ -4231,6 +4250,7 @@
     <plurals name="relays">
         <item quantity="one">Проследили уређаји: %1$d</item>
         <item quantity="other">Проследили уређаји: %1$d</item>
+        <item quantity="few">Проследили уређаји: %1$d</item>
     </plurals>
     <string name="reload">Учитај поново</string>
     <string name="remote">Удаљено</string>
@@ -4330,6 +4350,7 @@
     <plurals name="remove_nodes_text">
         <item quantity="one">%1$d чвор ће бити уклоњен са вашег списка, док ваш чвор поново не прими податке од њега.</item>
         <item quantity="other">%1$d чвора ће бити уклоњено са вашег списка, док ваш чвор поново не прими податке од њих.</item>
+        <item quantity="few">%1$d чвора ће бити уклоњено са вашег списка, док ваш чвор поново не прими податке од њих.</item>
     </plurals>
     <string name="replying_to">Одговарање на %1$s</string>
     <string name="report_done_computer">Пакет (%1$s KB) је сачуван у: %2$s (обично у Преузимањима). Отворио се фолдер с изабраном датотеком и група: превуците датотеку тамо или је прикачите сами.</string>
@@ -4985,17 +5006,20 @@
     <plurals name="signal_survey_readings">
         <item quantity="one">%1$d очитавање</item>
         <item quantity="other">%1$d очитавања</item>
+        <item quantity="few">%1$d очитавања</item>
     </plurals>
     <string name="signal_survey_record">Снимај</string>
     <plurals name="signal_survey_senders">
         <item quantity="one">Чујен %1$d чвор</item>
         <item quantity="other">Чујена %1$d чвора</item>
+        <item quantity="few">Чујена %1$d чвора</item>
     </plurals>
     <string name="signal_survey_summary">Само слуша: бележи сигнал сваког пакета који чује ваш уређај, с локацијом овог уређаја, и црта га на мапи. Ништа се не шаље, а запис остаје на овом уређају.</string>
     <string name="signal_survey_title">Мерење сигнала</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">Још %1$d чујен директно чвор нема позицију</item>
         <item quantity="other">Још %1$d чујена директно чвора немају позицију</item>
+        <item quantity="few">Још %1$d чујена директно чвора немају позицију</item>
     </plurals>
     <string name="single_instance_summary">Програм подразумевано ради само у једној копији: кад га покренете други пут, приказаће се прозор прве, па две копије не отимају исти чвор. Укључите ако желите да покрећете више копија истовремено (на пример за више уређаја). Промена важи од следећег покретања програма.</string>
     <string name="single_instance_switch">Дозволи другу копију поред ње</string>
@@ -5263,6 +5287,7 @@
     <plurals name="tak_server_status_connected">
         <item quantity="one">%1$d локална веза клијента</item>
         <item quantity="other">%1$d локалне везе клијента</item>
+        <item quantity="few">%1$d локалне везе клијента</item>
     </plurals>
     <string name="tak_server_status_failed">Није могуће покренути TAK сервер. Искључите га и укључите да бисте покушали поново.</string>
     <string name="tak_server_status_not_running">TAK сервер није покренут</string>
