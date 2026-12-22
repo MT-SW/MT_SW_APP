@@ -224,7 +224,11 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                     radioWaves(centre(radio), cell * 1.3f, time, colors.primary)
                     glow(centre(radio), cell * 0.8f, colors.primary)
                 }
-                mast(centre(radio), cell, if (radio in reached) colors.primary else Color(0xFF8A9099))
+                when (radio) {
+                    level.from -> sendingRadio(centre(radio), cell)
+                    level.to -> receivingHouse(centre(radio), cell)
+                    else -> mast(centre(radio), cell, if (radio in reached) colors.primary else Color(0xFF8A9099))
+                }
             }
             // Our logo stands for a relay, the letters for the two ends.
             for (relay in relays) {
@@ -236,9 +240,10 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
             }
             for ((square, label, badge) in
                 listOf(Triple(level.from, sender, SenderColor), Triple(level.to, receiver, ReceiverColor))) {
-                val at = centre(square) + Offset(0f, cell * 0.24f)
+                val below = centre(square) + Offset(0f, cell * 0.55f)
                 val text = measurer.measure(label, TextStyle(Color.White, 10.sp, FontWeight.Bold))
                 val half = Offset(text.size.width / 2f, text.size.height / 2f)
+                val at = Offset(below.x, below.y.coerceAtMost(size.height - half.y))
                 val pad = cell * 0.08f
                 drawRoundRect(
                     badge,
@@ -246,7 +251,6 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                     size = Size(text.size.width + pad * 2, text.size.height.toFloat()),
                     cornerRadius = CornerRadius(cell * 0.12f),
                 )
-                drawCircle(badge, cell * 0.46f, centre(square), style = Stroke(cell * 0.07f))
                 drawText(text, topLeft = at - half)
             }
             drawRect(

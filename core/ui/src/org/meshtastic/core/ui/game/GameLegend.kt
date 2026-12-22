@@ -105,8 +105,8 @@ internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier) {
 
             MtswGame.LINK ->
                 listOf(
-                    Entry(Res.string.game_legend_link_sender) { mastBadge(SenderColor) },
-                    Entry(Res.string.game_legend_link_receiver) { mastBadge(ReceiverColor) },
+                    Entry(Res.string.game_legend_link_sender) { sendingRadio(center, size.width * 1.05f) },
+                    Entry(Res.string.game_legend_link_receiver) { receivingHouse(center, size.width * 1.05f) },
                     Entry(Res.string.game_legend_link_relay) { mastBadge(primary) },
                     Entry(Res.string.game_legend_link_mountain) { mountain(0, 0, size.width, seed = 3) },
                     Entry(Res.string.game_legend_link_path) {

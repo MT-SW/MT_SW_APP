@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.ui.game
 
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -116,6 +117,47 @@ internal fun DrawScope.mountain(x: Int, y: Int, cell: Float, seed: Int) {
 }
 
 /** A mast with a lamp on top: how a radio stands on the map. */
+internal fun DrawScope.sendingRadio(at: Offset, cell: Float) {
+    val dark = Color(0xFF1B2028)
+    val top = at.y - cell * 0.16f
+    drawLine(dark, Offset(at.x + cell * 0.12f, top), Offset(at.x + cell * 0.12f, at.y - cell * 0.46f), cell * 0.08f, StrokeCap.Round)
+    drawCircle(SenderColor, cell * 0.06f, Offset(at.x + cell * 0.12f, at.y - cell * 0.46f))
+    val corner = CornerRadius(cell * 0.09f)
+    drawRoundRect(SenderColor, Offset(at.x - cell * 0.23f, top), Size(cell * 0.46f, cell * 0.56f), corner)
+    drawRoundRect(Color.White, Offset(at.x - cell * 0.23f, top), Size(cell * 0.46f, cell * 0.56f), corner, style = Stroke(cell * 0.035f))
+    drawRoundRect(dark, Offset(at.x - cell * 0.16f, top + cell * 0.07f), Size(cell * 0.32f, cell * 0.2f), CornerRadius(cell * 0.03f))
+    for (i in 0..2) {
+        val tall = cell * (0.05f + 0.04f * i)
+        drawRect(Color(0xFF7CF7B0), Offset(at.x - cell * 0.11f + i * cell * 0.09f, top + cell * 0.24f - tall), Size(cell * 0.05f, tall))
+    }
+    for (i in -1..1) drawCircle(dark, cell * 0.035f, Offset(at.x + i * cell * 0.11f, top + cell * 0.4f))
+}
+
+internal fun DrawScope.receivingHouse(at: Offset, cell: Float) {
+    val dark = Color(0xFF1B2028)
+    val eaves = at.y - cell * 0.04f
+    val mastX = at.x + cell * 0.2f
+    drawLine(dark, Offset(mastX, eaves), Offset(mastX, at.y - cell * 0.46f), cell * 0.06f, StrokeCap.Round)
+    for (step in 0..1) {
+        val y = at.y - cell * (0.42f - 0.1f * step)
+        drawLine(dark, Offset(mastX - cell * 0.09f, y), Offset(mastX + cell * 0.09f, y), cell * 0.04f, StrokeCap.Round)
+    }
+    drawRect(Color(0xFFF3E9D2), Offset(at.x - cell * 0.28f, eaves), Size(cell * 0.56f, cell * 0.4f))
+    val roof =
+        Path().apply {
+            moveTo(at.x - cell * 0.38f, eaves)
+            lineTo(at.x, at.y - cell * 0.32f)
+            lineTo(at.x + cell * 0.38f, eaves)
+            close()
+        }
+    drawPath(roof, ReceiverColor)
+    drawPath(roof, Color.White, style = Stroke(cell * 0.03f))
+    drawRect(Color(0xFF7A4A2B), Offset(at.x - cell * 0.06f, at.y + cell * 0.12f), Size(cell * 0.13f, cell * 0.24f))
+    for (side in listOf(-0.21f, 0.11f)) {
+        drawRect(Color(0xFFFFD36B), Offset(at.x + cell * side, at.y + cell * 0.08f), Size(cell * 0.1f, cell * 0.1f))
+    }
+}
+
 internal fun DrawScope.mast(at: Offset, cell: Float, lamp: Color) {
     val top = at - Offset(0f, cell * 0.42f)
     val foot = at.y + cell * 0.34f

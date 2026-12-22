@@ -127,10 +127,12 @@ private fun DrawScope.holyCross(time: Float) {
             fun to(x1: Float, y1: Float, x2: Float, y2: Float, x: Float, y: Float) = cubicTo(
                 x1 * size.width, y1 * size.height, x2 * size.width, y2 * size.height, x * size.width, y * size.height,
             )
-            to(0.1f, 0.7f, 0.14f, 0.6f, 0.24f, 0.6f)
-            to(0.34f, 0.6f, 0.38f, 0.69f, 0.46f, 0.68f)
-            to(0.56f, 0.67f, 0.56f, 0.55f, 0.68f, 0.55f)
-            to(0.82f, 0.55f, 0.86f, 0.68f, 1f, 0.65f)
+            to(0.07f, 0.7f, 0.11f, 0.64f, 0.19f, 0.64f)
+            to(0.26f, 0.64f, 0.27f, 0.68f, 0.32f, 0.67f)
+            // Łysa Góra: a long, nearly level top, so what stands on it stands firmly.
+            to(0.39f, 0.65f, 0.4f, 0.6f, 0.48f, 0.6f)
+            to(0.6f, 0.597f, 0.7f, 0.597f, 0.8f, 0.6f)
+            to(0.9f, 0.604f, 0.92f, 0.68f, 1f, 0.69f)
         }
     val body =
         Path().apply {
@@ -146,31 +148,58 @@ private fun DrawScope.holyCross(time: Float) {
     repeat(BOULDERS) {
         val down = random.nextFloat()
         val spread = 0.02f + down * 0.07f
-        val x = 0.8f + down * 0.05f + (random.nextFloat() - 0.5f) * spread
-        drawCircle(Rock, size.width * (0.006f + random.nextFloat() * 0.008f), at(x, 0.605f + down * 0.11f))
+        val x = 0.85f + down * 0.05f + (random.nextFloat() - 0.5f) * spread
+        drawCircle(Rock, size.width * (0.006f + random.nextFloat() * 0.008f), at(x, 0.625f + down * 0.1f))
     }
-    // The red and white mast with its lamps.
-    val part = 0.026f
+    // The red and white mast with its lamps: by far the tallest thing on the mountain.
+    val part = 0.031f
     repeat(MAST_PARTS) { i ->
         val color = if (i % 2 == 0) Color(0xFFE5484D) else Color.White
-        val y = 0.55f - i * part
-        drawLine(color, at(0.74f, y), at(0.74f, y - part), strokeWidth = size.width * (0.022f - i * 0.002f))
+        val y = SUMMIT - i * part
+        drawLine(color, at(MAST_X, y), at(MAST_X, y - part), strokeWidth = size.width * (0.024f - i * 0.0022f))
     }
     val blink = 0.35f + 0.65f * sin(time * 3).coerceAtLeast(0f)
-    drawCircle(Color(0xFFFF4D4D).copy(alpha = blink), size.width * 0.016f, at(0.74f, 0.55f - MAST_PARTS * part))
-    // The abbey: a long light building and two towers with green copper cupolas.
-    drawRect(Stone, at(0.52f, 0.535f), Size(size.width * 0.17f, size.height * 0.035f))
-    drawRect(Color(0xFF9C5A48), at(0.52f, 0.522f), Size(size.width * 0.17f, size.height * 0.015f))
-    for (x in listOf(0.53f, 0.645f)) {
-        drawRect(Stone, at(x, 0.488f), Size(size.width * 0.038f, size.height * 0.082f))
-        val middle = x + 0.019f
-        drawCircle(Copper, size.width * 0.024f, at(middle, 0.486f))
-        drawLine(Copper, at(middle, 0.486f), at(middle, 0.446f), strokeWidth = size.width * 0.007f)
-        drawRect(SkyTop, at(middle - 0.006f, 0.502f), Size(size.width * 0.012f, size.height * 0.016f))
+    drawCircle(Color(0xFFFF4D4D).copy(alpha = blink), size.width * 0.016f, at(MAST_X, SUMMIT - MAST_PARTS * part))
+    abbey()
+    // Trees right up to the walls, so the buildings grow out of the summit instead of floating over it.
+    for (i in 0..SUMMIT_TREES) {
+        val x = 0.45f + i * 0.34f / SUMMIT_TREES
+        pine(at(x, SUMMIT + 0.016f + 0.006f * sin(i * 1.9f)), size.width * (0.034f + 0.012f * sin(i * 2.3f)))
     }
+}
+
+/** The abbey of Święty Krzyż: low wings with red roofs and one tall tower with a copper dome in the middle. */
+private fun DrawScope.abbey() {
+    fun at(x: Float, y: Float) = Offset(x * size.width, y * size.height)
+    fun wide(x: Float, y: Float) = Size(x * size.width, y * size.height)
+    drawRect(Stone, at(0.49f, SUMMIT - 0.033f), wide(0.16f, 0.045f))
+    val roof =
+        Path().apply {
+            moveTo(0.482f * size.width, (SUMMIT - 0.033f) * size.height)
+            lineTo(0.5f * size.width, (SUMMIT - 0.052f) * size.height)
+            lineTo(0.64f * size.width, (SUMMIT - 0.052f) * size.height)
+            lineTo(0.658f * size.width, (SUMMIT - 0.033f) * size.height)
+            close()
+        }
+    drawPath(roof, Color(0xFF9C5A48))
     for (i in 0 until ABBEY_WINDOWS) {
-        drawRect(Window, at(0.578f + i * 0.022f, 0.546f), Size(size.width * 0.009f, size.height * 0.012f))
+        drawRect(Window, at(0.502f + i * 0.025f, SUMMIT - 0.022f), wide(0.009f, 0.012f))
     }
+    // The tower.
+    val middle = 0.57f
+    drawRect(Stone, at(middle - 0.022f, SUMMIT - 0.105f), wide(0.044f, 0.117f))
+    drawRect(Color(0xFFB8AB95), at(middle - 0.027f, SUMMIT - 0.108f), wide(0.054f, 0.007f))
+    for (y in listOf(0.09f, 0.062f)) drawRect(Window, at(middle - 0.006f, SUMMIT - y), wide(0.012f, 0.016f))
+    drawCircle(Copper, size.width * 0.027f, at(middle, SUMMIT - 0.115f))
+    drawRect(Stone, at(middle - 0.009f, SUMMIT - 0.145f), wide(0.018f, 0.018f))
+    drawCircle(Copper, size.width * 0.013f, at(middle, SUMMIT - 0.147f))
+    drawLine(Copper, at(middle, SUMMIT - 0.15f), at(middle, SUMMIT - 0.175f), strokeWidth = size.width * 0.006f)
+    drawLine(
+        Copper,
+        at(middle - 0.012f, SUMMIT - 0.167f),
+        at(middle + 0.012f, SUMMIT - 0.167f),
+        strokeWidth = size.width * 0.005f,
+    )
 }
 
 private fun DrawScope.pine(foot: Offset, height: Float) {
@@ -186,8 +215,11 @@ private fun DrawScope.pine(foot: Offset, height: Float) {
 
 private const val TREES = 34
 private const val BOULDERS = 70
-private const val MAST_PARTS = 8
-private const val ABBEY_WINDOWS = 3
+private const val MAST_PARTS = 9
+private const val MAST_X = 0.73f
+private const val SUMMIT = 0.6f
+private const val SUMMIT_TREES = 17
+private const val ABBEY_WINDOWS = 6
 
 private fun DrawScope.town(time: Float) {
     for ((index, house) in Town.withIndex()) {
