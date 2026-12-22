@@ -130,6 +130,8 @@ fun MtswGameDialog(
                             }
                         }
                     }
+                    // Read here: inside the column below this scope is no longer the implicit one.
+                    val legendMax = maxHeight * LEGEND_SHARE
                     if (maxWidth >= WIDE_DP.dp) {
                         // The board takes only its own width, so the legend stands right beside it.
                         Row(
@@ -143,7 +145,7 @@ fun MtswGameDialog(
                     } else {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             board(Modifier.weight(1f).fillMaxWidth())
-                            GameLegend(game, Modifier.fillMaxWidth().heightIn(max = maxHeight * 0.35f))
+                            GameLegend(game, Modifier.fillMaxWidth().heightIn(max = legendMax))
                         }
                     }
                 }
@@ -154,3 +156,4 @@ fun MtswGameDialog(
 
 private const val WIDE_DP = 640
 private const val LEGEND_DP = 300
+private const val LEGEND_SHARE = 0.35f
