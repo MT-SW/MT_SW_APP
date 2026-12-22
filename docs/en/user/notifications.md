@@ -2,7 +2,7 @@
 title: Notifications
 parent: User Guide
 nav_order: 18
-last_updated: 2026-11-04
+last_updated: 2026-12-22
 description: What each Meshtastic notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
 aliases:
   - notifications
@@ -28,7 +28,7 @@ On iPhone/iPad this row is called **Notifications (in iPhone settings)** and ope
 | Messages | Reaction notifications | An emoji reaction to a message in one of your conversations | The conversation |
 | Messages | Waypoint notifications | A waypoint shared on the mesh, or a geofence crossing | The waypoint on the map |
 | Messages | Alert notifications | A critical alert from a node | The conversation |
-| Mesh | New node notifications | A node heard for the first time | The node's details |
+| Mesh | New node notifications | A node heard for the first time | The node's details, or the node list when several are new |
 | Mesh | Node watchdog | A node silent for longer than set for it in the watchdog | The node's details |
 | Mesh | Mesh invitation notifications | An invitation to join a nearby mesh | Local Mesh Discovery |
 | Mesh | Low battery notifications (favorite nodes) | A favorite node's battery running low | The node's details |
@@ -40,6 +40,8 @@ On iPhone/iPad this row is called **Notifications (in iPhone settings)** and ope
 By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
 
 Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+
+New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
 
 The service notification stays in the shade while Meshtastic is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [adaptive notification](connections#adaptive-notifications) that shows your mesh or one node in the status bar.
 
@@ -53,7 +55,7 @@ One notification collects each conversation's recent messages. Whether a new mes
 - **In the app, on another screen:** the notification updates without a sound.
 - **Anywhere else:** the notification updates and alerts you as its category is set to.
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it.
+Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
 
 ## Acting from a notification
 

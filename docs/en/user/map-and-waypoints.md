@@ -2,7 +2,7 @@
 title: Map & Waypoints
 parent: User Guide
 nav_order: 6
-last_updated: 2026-11-15
+last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
 aliases:
   - map
@@ -19,6 +19,8 @@ aliases:
 # Map & Waypoints
 
 The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+
+In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you close the browser tab, and `.kmz` files can't be imported. Offline maps and terrain downloads are in the Android and desktop apps only.
 
 ## Map View
 
@@ -128,7 +130,7 @@ Imported layers are listed with a toggle to show/hide each one and an option to 
 - **Simulation Options**: **Max range (km)**, from 1 to 150.
 - **Display**: **Color palette**.
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, and Desktop alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
 
 ### Signal Survey
 

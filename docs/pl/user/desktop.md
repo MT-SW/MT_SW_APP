@@ -103,7 +103,12 @@ Skróty używają **⌘** (Command) w macOS oraz **Ctrl** w Windows i Linuxie. (
 
 - **Zmiana rozmiaru okna** — układ dostosowuje się do wymiarów okna
 - **Zasobnik systemowy** — zamknięcie okna minimalizuje aplikację do zasobnika systemowego, aby sieć mesh działała w tle, pod warunkiem że ikonę w zasobniku można kliknąć, aby przywrócić okno. W Linuxie wymaga to środowiska graficznego z zasobnikiem StatusNotifierItem. Tam, gdzie takiego zasobnika nie ma, zamknięcie okna zamyka aplikację
-- **Menu zasobnika** — kliknij prawym przyciskiem ikonę w zasobniku, aby wybrać **Pokaż** lub **Zakończ**
+- **Menu zasobnika** — kliknij prawym przyciskiem ikonę w zasobniku, aby wybrać **Pokaż** lub **Zakończ**. Gdy węzeł jest połączony, menu pokazuje też jego nazwę, nieprzeczytane wiadomości i poziom baterii
+- **Licznik nieprzeczytanych** — w macOS ikona w Docku pokazuje liczbę nieprzeczytanych wiadomości
+- **Więcej okien** — z menu **Okno** otworzysz mapę w nowym oknie; przycisk otwarcia w panelu na górze rozmowy lub szczegółów węzła robi to samo dla tego ekranu
+- **Przypięte tablice** — z menu **Okno** przypniesz telemetrię, śledzenie węzła lub traceroute jako małe okno zawsze na wierzchu. Przyciskami u góry wyłączysz „zawsze na wierzchu”, zmniejszysz krycie do 40% i zamkniesz okno
+- **Zapamiętany układ** — otwarte okna i tablice wracają po ponownym uruchomieniu w to samo miejsce
+- **Uśpienie** — komputer nie zasypia podczas aktualizacji firmware oraz wyszukiwania sieci, które ma utrzymywać urządzenie wybudzone
 - **Obsługa myszą** — podświetlanie po najechaniu i standardowa nawigacja jak na komputerze
 
 ### Preferencje powiadomień

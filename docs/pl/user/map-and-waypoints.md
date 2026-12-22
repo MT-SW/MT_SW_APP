@@ -62,6 +62,8 @@ Dotknij przycisku widoku sieci (**Otwórz widok sieci**) wśród przycisków map
 
 Gdy pozycja telefonu nie ma wysokości, cele są na Twoim poziomie, a widok informuje, że wysokość jest przybliżona. Bez dostępu do aparatu lub gdy telefon jest zbyt gorący, widok działa dalej jako kompas.
 
+W przeglądarce działają mapa, mapy węzłów, ślady, mapa traceroute, mapa wyszukiwania sieci, planer i warstwy mapy. Zaimportowane pliki i wyliczone zasięgi znikają po zamknięciu karty, a plików `.kmz` nie można importować. Mapy offline i pobieranie terenu są tylko na Androidzie i komputerze.
+
 ## Punkty trasy
 
 Punkty trasy to udostępnione miejsca warte uwagi, widoczne dla wszystkich w Twojej sieci mesh.

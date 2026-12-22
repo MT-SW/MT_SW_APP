@@ -28,7 +28,7 @@ Na iPhonie/iPadzie ten wiersz nazywa się **Powiadomienia (w ustawieniach iPhone
 | Wiadomości | Powiadomienia o reakcjach | Reakcja emoji na wiadomość w jednej z Twoich rozmów | Rozmowę |
 | Wiadomości | Powiadomienia punktów orientacyjnych | Punkt trasy udostępniony w sieci mesh lub przekroczenie geofence | Punkt trasy na mapie |
 | Wiadomości | Powiadomienia alertowe | Krytyczny alert z węzła | Rozmowę |
-| Mesh | Powiadomienia o nowych węzłach | Węzeł usłyszany po raz pierwszy | Szczegóły węzła |
+| Mesh | Powiadomienia o nowych węzłach | Węzeł usłyszany po raz pierwszy | Szczegóły węzła, a przy kilku nowych lista węzłów |
 | Mesh | Strażnik węzła | Węzeł milczy dłużej, niż ustawiono dla niego w strażniku | Szczegóły węzła |
 | Mesh | Powiadomienia o zaproszeniach do sieci mesh | Zaproszenie do dołączenia do pobliskiej sieci mesh | Odkrywanie lokalnej sieci mesh |
 | Mesh | Powiadomienia o niskim poziomie baterii (ulubione węzły) | Kończąca się bateria ulubionego węzła | Szczegóły węzła |
@@ -53,7 +53,9 @@ Jedno powiadomienie zbiera ostatnie wiadomości każdej rozmowy. To, czy nowa wi
 - **W aplikacji, na innym ekranie:** powiadomienie aktualizuje się bez dźwięku.
 - **Gdziekolwiek indziej:** powiadomienie aktualizuje się i alarmuje Cię tak, jak ustawiono jego kategorię.
 
-Wyciszenie rozmowy lub kanału zatrzymuje jego powiadomienia, z wyjątkiem wiadomości, która wspomina o Tobie. Wyciszenie węzła zatrzymuje jego powiadomienia, nawet gdy wspomina o Tobie. Jak wyciszać, opisano w [Wiadomości i kanały](messages-and-channels). Krytyczny alert nadal Cię powiadamia, gdy czytasz jego rozmowę, i tylko wyciszenie go uciszy.
+Wyciszenie rozmowy lub kanału zatrzymuje jego powiadomienia, z wyjątkiem wiadomości, która wspomina o Tobie. Wyciszenie węzła zatrzymuje jego powiadomienia, nawet gdy wspomina o Tobie. Jak wyciszać, opisano w [Wiadomości i kanały](messages-and-channels). Krytyczny alert nadal Cię powiadamia, gdy czytasz jego rozmowę, i tylko wyciszenie go uciszy. Kanał wyciszony w radiu jest też cichy w telefonie, z wyjątkiem alertu krytycznego i wiadomości, która wspomina o Tobie.
+
+Nowe węzły mają jedno wspólne powiadomienie, które je liczy i pokazuje pięć ostatnich. Sygnał pojawia się najwyżej raz na 15 minut, a w przerwach powiadomienie odświeża się po cichu.
 
 ## Działania z powiadomienia
 

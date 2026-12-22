@@ -91,6 +91,10 @@ Sekcja pokazuje *Wszystkie dozwolone*, gdy każde uprawnienie jest przyznane, *N
 
 Najbardziej liczy się to przy powiadomieniach. Jeśli odmówisz ich podczas konfiguracji, ten wiersz jest drogą powrotną: Android przestaje pokazywać okno, gdy odmówisz stanowczo (drugie odrzucenie), i wtedy ten wiersz przełącza się na **Zablokowane** i kieruje Cię do strony ustawień systemowych. Okno z prośbą o powiadomienia istnieje tylko w Androidzie 13 i nowszym — w starszych wersjach powiadomienia są domyślnie włączone i zarządza się nimi z ustawień Androida.
 
+## Na telewizorze z Google TV
+
+Aplikacja działa na telewizorze i wystarcza sam pilot. Konfiguracja kończy się po kroku z Bluetooth. Zaznaczony element ma obwódkę, a listy węzłów i kontaktów otwierają się na pierwszym wierszu. **Wstecz** z treści ekranu przenosi na aktywną kartę, a drugie **Wstecz** wraca na ekran główny. Na mapie **OK** włącza przesuwanie strzałkami, ponowne **OK** przybliża, przytrzymanie oddala, a **Wstecz** wychodzi. Na ekranie kanałów każdy kanał ma przyciski przesunięcia w górę, w dół i usunięcia.
+
 ## Po konfiguracji
 
 Po przyznaniu uprawnień aplikacja otwiera główny interfejs. Pierwszą rzeczą powinno być połączenie z węzłem Meshtastic — zobacz [Połączenia](connections), aby poznać szczegóły. Węzeł, który nie ma jeszcze regionu LoRa, otwiera prowadzoną konfigurację przy pierwszym połączeniu — zobacz [Po pierwszym połączeniu](connections#po-pierwszym-połączeniu).

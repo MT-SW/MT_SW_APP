@@ -99,6 +99,8 @@ Dla lepszej prywatności i kontroli możesz uruchomić własny broker MQTT:
 
 Skonfiguruj węzeł tak, aby łączył się z Twoim prywatnym brokerem z odpowiednimi danymi logowania.
 
+Na komputerze broker z certyfikatem od prywatnego urzędu certyfikacji działa, gdy system operacyjny ufa temu urzędowi.
+
 ## Raportowanie na mapę
 
 Gdy **Raportowanie mapy** jest włączone, Twój węzeł okresowo publikuje w brokerze raport dla mapy. Raport jest wysyłany bez szyfrowania, niezależnie od kluczy Twoich kanałów, i zawiera identyfikator węzła, długą i krótką nazwę, przybliżoną lokalizację, model sprzętu, rolę, wersję firmware, region LoRa, preset modemu i nazwę kanału głównego.

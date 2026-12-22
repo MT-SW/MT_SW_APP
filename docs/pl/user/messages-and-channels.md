@@ -48,7 +48,7 @@ Sama długość klucza nie zmienia ikony: klucz 128-bitowy i 256-bitowy pokazuj�
 6. Dotknij **Wyślij** na dole listy kanałów, aby zapisać zmiany w węźle. **Anuluj** albo opuszczenie ekranu bez dotknięcia **Wyślij** odrzuca zmiany.
 7. Opcjonalnie: udostępnij kanały osobom, które potrzebują dostępu — zobacz [Udostępnianie i importowanie kanałów](#udostępnianie-i-importowanie-kanałów).
 
-Dotknięcie istniejącego kanału otwiera ten sam edytor, w którym możesz zmienić nazwę, PSK, wysyłanie i pobieranie przez MQTT oraz dokładność pozycji. Na kanale, który nie jest bezpiecznie szyfrowany, **Precyzyjna lokalizacja** jest wyłączona, a suwak dokładności zatrzymuje się na 15 bitach. Każda zmiana na tym ekranie — dodanie, edycja, usunięcie lub przeciągnięcie kanału w nowe miejsce — czeka na **Wyślij** w ten sam sposób.
+Dotknięcie istniejącego kanału otwiera ten sam edytor, w którym możesz zmienić nazwę, PSK, wysyłanie i pobieranie przez MQTT oraz dokładność pozycji. Na kanale, który nie jest bezpiecznie szyfrowany, **Precyzyjna lokalizacja** jest wyłączona, a suwak dokładności zatrzymuje się na 15 bitach. Każda zmiana na tym ekranie — dodanie, edycja, usunięcie lub przeciągnięcie kanału w nowe miejsce — czeka na **Wyślij** w ten sam sposób. Na firmware 2.7.13 lub nowszym edytor ma też wyciszenie kanału w radiu (dla własnego węzła i przez zdalne zarządzanie). Wycisza ono brzęczyk, diodę i ekran radia oraz powiadomienia w każdej połączonej z nim aplikacji, z wyjątkiem alertu krytycznego i wiadomości, która wspomina o Tobie. Udostępniony kod kanału nigdy nie przenosi wyciszenia. Na Androidzie udostępniony link kanałów ma dołączony obrazek kodu QR, a na komputerze kod można zapisać jako plik PNG.
 
 ### Udostępnianie i importowanie kanałów
 

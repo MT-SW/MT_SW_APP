@@ -182,7 +182,7 @@ Jeśli dotkniesz i przytrzymasz **własny węzeł**, dostaniesz osobne menu, tyl
 
 ## Udostępnianie kontaktu
 
-Na ekranie szczegółów węzła dotknij **Udostępnij kontakt**, aby uzyskać link i kod QR tego węzła. W tym samym oknie **Udostępnij link** otwiera systemowe menu udostępniania Androida (na komputerze zamiast tego kopiuje link), **Zapisz na tagu NFC** zapisuje go na zapisywalnym tagu NFC, a **Kopiuj** umieszcza go w schowku. Gdy to okno jest otwarte i przed Tobą, telefon oferuje też ten sam link każdemu czytnikowi NFC, więc ktoś może przejąć kontakt, przykładając swój telefon do Twojego, bez żadnego tagu.
+Na ekranie szczegółów węzła dotknij **Udostępnij kontakt**, aby uzyskać link i kod QR tego węzła. W tym samym oknie **Udostępnij link** otwiera systemowe menu udostępniania Androida z dołączonym obrazkiem kodu QR (na komputerze kod można zapisać jako plik PNG), **Zapisz na tagu NFC** zapisuje go na zapisywalnym tagu NFC, a **Kopiuj** umieszcza go w schowku. Gdy to okno jest otwarte i przed Tobą, telefon oferuje też ten sam link każdemu czytnikowi NFC, więc ktoś może przejąć kontakt, przykładając swój telefon do Twojego, bez żadnego tagu.
 
 Udostępnienie w ten sposób własnego kontaktu oznacza go jako zweryfikowany osobiście, więc osoba, która go zaimportuje, zobaczy ikonę **Zweryfikowany kontakt**, a nie ikonę podpisanego węzła. Przekazanie cudzego kontaktu dalej przekazuje tylko to, co Twoja aplikacja już o nim zapisała.
 

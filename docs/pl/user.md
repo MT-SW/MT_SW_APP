@@ -17,6 +17,14 @@ Dokumentacja korzystania z aplikacji MT_SW_APP na Androida i komputery stacjonar
 Keep the last 5–8 entries and archive older ones by removing them.
 -->
 
+**Grudzień 2026** — [Aplikacja na komputer](user/desktop) — Mapa, rozmowa lub węzeł otwierają się w osobnym oknie, a tablice można przypiąć na wierzchu.
+
+**Grudzień 2026** — [Powiadomienia](user/notifications) — Nowe węzły mają jedno wspólne powiadomienie, z sygnałem najwyżej raz na 15 minut.
+
+**Grudzień 2026** — [Wiadomości i kanały](user/messages-and-channels) — Wyciszenie kanału w radiu działa w każdej połączonej z nim aplikacji.
+
+**Grudzień 2026** — [Pierwsze kroki](user/onboarding) — Aplikacja działa na Google TV z samym pilotem.
+
 **Listopad 2026** — [Widżet ekranu głównego](user/widget) — Widżet Telemetria pokazuje odczyty środowiska, jakości powietrza i zasilania jednego węzła jako kafelki.
 
 **Listopad 2026** — [MQTT](user/mqtt) — Główny temat może zawierać litery w dowolnym alfabecie, a pole podaje reguły, przez które radio odrzuciłoby temat.
