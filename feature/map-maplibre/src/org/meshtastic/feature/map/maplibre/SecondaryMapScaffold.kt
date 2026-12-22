@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
+import kotlin.time.Duration
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.interaction.MapInteractions
 import org.maplibre.compose.map.CameraConstraints
@@ -36,6 +37,7 @@ import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.MapUiOptions
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.rememberMapState
+import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 import org.maplibre.compose.overlay.include
 import org.maplibre.compose.util.MaplibreComposable
 import org.maplibre.spatialk.geojson.BoundingBox
@@ -53,7 +55,6 @@ import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.toBaseStyle
 import org.meshtastic.feature.map.maplibre.style.zoomRange
 import org.meshtastic.feature.map.maplibre.tiles.InstallRadarSmoothing
-import org.maplibre.compose.overlay.MapOverlay as MaplibreOverlay
 
 /**
  * The map state the maps outside the main one all share.
@@ -186,6 +187,7 @@ internal fun FitBoundsOnceVisible(
     mapState: MapState,
     key: Any?,
     padding: PaddingValues = SecondaryMapFitPadding,
+    duration: Duration? = null,
     bounds: () -> BoundingBox?,
 ) {
     // The effect restarts on [key], not on `bounds`, so it must read the current lambda rather than the one captured
@@ -199,6 +201,6 @@ internal fun FitBoundsOnceVisible(
     val fitPadding = padding.toDpPadding(LocalLayoutDirection.current)
     LaunchedEffect(key, hasViewport) {
         if (!hasViewport) return@LaunchedEffect
-        currentBounds()?.let { mapState.frameBounds(it, padding = fitPadding) }
+        currentBounds()?.let { mapState.frameBounds(it, padding = fitPadding, duration = duration) }
     }
 }

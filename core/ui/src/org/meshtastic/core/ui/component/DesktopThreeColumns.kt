@@ -46,6 +46,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -61,8 +62,8 @@ import androidx.navigation3.scene.Scene
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
 import co.touchlab.kermit.Logger
-import org.meshtastic.core.model.UiOptions
 import kotlin.math.roundToInt
+import org.meshtastic.core.model.UiOptions
 
 /**
  * Which column a screen takes in the list / detail / extra layout. The library's own layout draws its width slider only
@@ -314,6 +315,8 @@ private fun Columns(
                         LaunchedEffect(anim) {
                             if (anim.value < 1f) {
                                 Logger.d { "Columns: a screen ${reveal.kindName(entry.contentKey)}" }
+                                // Built first, then moved: the slow first frame would otherwise eat the start.
+                                withFrameNanos {}
                                 anim.animateTo(
                                     1f,
                                     tween((COLUMN_REVEAL_MS * motionScale).roundToInt(), easing = ColumnEase),
@@ -467,12 +470,12 @@ private fun columnWidthsFor(
 }
 
 /** How long a screen takes to open beside the others at scale 1 (the screen-transition slider multiplies it). */
-private const val COLUMN_REVEAL_MS = 320
+private const val COLUMN_REVEAL_MS = 440
 
 /** How far a screen replaced by another one slides. */
 private const val COLUMN_SWAP_SHIFT_DP = 48
 
-private const val COLUMN_FADE_FROM = 0.35f
+private const val COLUMN_FADE_FROM = 0f
 
 private val ColumnEase = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
 

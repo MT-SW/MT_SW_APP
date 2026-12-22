@@ -206,7 +206,8 @@ fun MapLibreNodeTrackMap(
     // Frame the whole track, not just its midpoint: a fixed zoom on the centre cropped long tracks at both ends. Keyed
     // on the *unfiltered* track, so tightening the age filter does not yank the camera around under the user.
     // A compared track is framed with it, so choosing one brings both routes into view.
-    FitBoundsOnceVisible(mapState = mapState, key = allPoints to compareAll) {
+    // The same slow glide as the opening of the main map.
+    FitBoundsOnceVisible(mapState = mapState, key = allPoints to compareAll, duration = OPENING_FRAME_DURATION) {
         positionsBoundingBox((allPoints + compareAll).map { it.first })
     }
 
