@@ -502,7 +502,9 @@ class MeshDataHandlerImpl(
                 time = arrival,
                 from = dataPacket.from.orEmpty(),
                 packetId = dataPacket.id,
-                senderName = getSenderName(dataPacket),
+                // Without the string resource for an unknown name: this runs outside a coroutine.
+                senderName = nodeManager.getNodeById(dataPacket.from.orEmpty())?.effectiveLongName
+                    ?: dataPacket.from.orEmpty(),
                 direct = dataPacket.destination !is NodeAddress.Broadcast,
                 contactKey = dataPacket.contactKey(myNodeNum),
                 text = text,
