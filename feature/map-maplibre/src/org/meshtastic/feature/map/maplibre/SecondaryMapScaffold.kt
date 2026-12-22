@@ -134,6 +134,7 @@ internal fun SecondaryMapSurface(
                 },
                 interactions = interactions,
                 uiOptions = uiOptions,
+                renderOptions = MapRenderOptions,
                 // The library's default, spelled out so the collapsed branch stays a narrowing of it.
                 overlay = {
                     WithFloatingBarInset {

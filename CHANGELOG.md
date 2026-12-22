@@ -40,6 +40,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Mapa rysuje najwyżej 60 klatek na sekundę (wszystkie wersje).** Próba zmniejszenia obciążenia sprzętu i zacinania mapy. Reszta aplikacji bez ograniczenia. Niesprawdzone na urządzeniu.
 * **Zapis kodu QR do pliku (wszystkie wersje, 20 grudnia 2026).** Kod QR można zapisać jako obraz PNG albo SVG na Androidzie, komputerze i iPhonie/iPadzie. Format wybiera się w oknie kodu QR.
 * **Zmiany z oryginału (20 grudnia 2026).** Kod QR można zapisać jako obraz PNG. Połączenie MQTT na komputerze ufa certyfikatom systemu. Odświeżanie danych urządzeń i firmware nie powtarza zbędnych pobrań. Wybór motywu ukrywa „Dynamiczny”, gdy system go nie obsługuje.
 * **Zmiany z oryginału (wszystkie wersje, 17 grudnia 2026).** Kanał można wyciszyć na urządzeniu (brzęczyk, dioda, ekran i powiadomienia na telefonach; firmware 2.7.13 lub nowszy). Przy niewysłanej wiadomości widać powód. Spóźniony brak potwierdzenia nie oznacza ponownie wysłanej wiadomości jako błędnej, a ponowne wysłanie ma pełny czas na potwierdzenie, także po ponownym połączeniu. Komputer: narzędzie wiadomości dla asystentów (MCP) podaje, dlaczego wysyłanie się nie udało. Nowsze biblioteki: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
@@ -305,6 +306,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Mapa rysuje najwyżej 60 klatek na sekundę (wszystkie wersje).** Próba zmniejszenia obciążenia sprzętu i zacinania mapy. Reszta aplikacji bez ograniczenia. Niesprawdzone na urządzeniu.
 * **Zmiany z oryginału (komputer, 21 grudnia 2026).** Na komputerze mapę, węzeł i czat można otworzyć w osobnym oknie (przycisk „Otwórz w panelu” oraz menu Okno → Otwórz mapę w nowym oknie); otwarte okna wracają po ponownym uruchomieniu w tym samym miejscu. Ikona w zasobniku pokazuje nazwę podłączonego urządzenia, liczbę nieprzeczytanych wiadomości i baterię oraz ma pozycję SOS.
 * **Zmiany z oryginału (wszystkie wersje, 19 grudnia 2026).** Ekran ustawień jest teraz jeden wspólny dla Androida, komputera, iPhone'a/iPada i wersji przeglądarkowej (wersja przeglądarkowa dostała m.in. uprawnienia, prywatność, eksport danych i filtry). Nasze dodatki w ustawieniach zostają. Dźwięk dzwonka alertu można odsłuchać także na iPhonie/iPadzie. Widżety (stan sieci, SOS) używają wspólnego motywu kolorów i pokazują czytelny komunikat zamiast pustego pola przy błędzie. Pasek przewijania list jest wspólny dla komputera i wersji przeglądarkowej. Czyszczenie węzłów: usunięcia, których radio nie potwierdziło (np. po zerwaniu Bluetooth), są zapamiętane i ponawiane po każdym połączeniu; kilka usunięć idzie naraz, a ekran pokazuje postęp. Komputer nie zasypia, gdy ekran o to prosi.
 * **Mapa na emulatorze (Android).** APK zawiera też biblioteki x86_64, więc emulator nie musi tłumaczyć bibliotek ARM (na takim emulatorze otwarcie mapy zamykało aplikację).
@@ -1242,6 +1244,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **The map draws at most 60 frames a second (all versions).** An attempt to lower the load on the hardware and the stutter of the map. The rest of the app is not limited. Not checked on a device.
 * **Saving a QR code to a file (all versions, 20 December 2026).** A QR code can be saved as a PNG or SVG image on Android, desktop and iPhone/iPad. The format is chosen in the QR code window.
 * **Changes from the original (20 December 2026).** A QR code can be saved as a PNG image. MQTT on the desktop trusts the system certificates. Refreshing device and firmware data no longer repeats needless downloads. The theme picker hides "Dynamic" when the system does not support it.
 * **Changes from the original (all versions, 17 December 2026).** A channel can be muted on the radio (buzzer, LED, screen and phone notifications; firmware 2.7.13 or newer). A message that was not sent shows why. A stale missing confirmation no longer fails a resent message, and a resent message keeps the full time to be confirmed, also across a reconnect. Desktop: the message tool for assistants (MCP) reports why sending failed. Newer libraries: meshtastic-sdk 0.9.2, takpacket-sdk 0.11.4, protobufs 2.8.3.58.
@@ -1507,6 +1510,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **The map draws at most 60 frames a second (all versions).** An attempt to lower the load on the hardware and the stutter of the map. The rest of the app is not limited. Not checked on a device.
 * **Changes from the original (desktop, 21 December 2026).** On the desktop, the map, a node and a chat can be opened in a window of their own (the “Open in panel” button and the Window → Open Map in New Window menu); open windows come back in the same place after a restart. The tray icon shows the connected device's name, the unread message count and the battery, and has an SOS item.
 * **Changes from the original (all versions, 19 December 2026).** The settings screen is now one shared screen for Android, desktop, iPhone/iPad and the browser version (the browser version gained permissions, privacy, data export and filter rows, among others). Our settings additions stay. The alert ringtone can now be previewed on iPhone/iPad too. The widgets (mesh status, SOS) use a shared colour theme and show a readable message instead of an empty box on error. The list scrollbar is shared by desktop and the browser version. Node clean-up: removals the radio has not confirmed (e.g. after a Bluetooth drop) are remembered and sent again after every connect; several removals run at once and the screen shows progress. The computer stays awake while a screen asks for it.
 * **Map on an emulator (Android).** The APK also carries x86_64 libraries, so an emulator does not have to translate the ARM ones (opening the map closed the app on such an emulator).

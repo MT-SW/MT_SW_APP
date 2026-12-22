@@ -102,7 +102,7 @@
     <string name="filter_icon">Filtrimi</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Përditësimi i firmware kërkohet</string>
-    <string name="firmware_old">Firmware radio është shumë i vjetër për të komunikuar me këtë aplikacion. Për më shumë informacion rreth kësaj, shikoni <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">udhëzuesin tonë për instalimin e firmware</a>.</string>
+    <string name="firmware_old">Firmware-i i pajisjes është shumë i vjetër për të komunikuar me këtë aplikacion. Për më shumë informacion shih &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;udhëzuesin tonë të instalimit të firmware-it&lt;/a&gt;.</string>
     <string name="firmware_too_old">Përditësimi i firmware kërkohet.</string>
     <string name="firmware_update_failed">Përditësimi dështoi</string>
     <!-- FORMAT -->
@@ -270,8 +270,8 @@
     <string name="swipe_action_mute">Hesht</string>
     <!-- TAK -->
     <string name="theme">Temë</string>
-    <string name="theme_dark">Errësirë</string>
-    <string name="theme_light">Dritë</string>
+    <string name="theme_dark">Standarde</string>
+    <string name="theme_light">Standarde</string>
     <string name="theme_system">Parazgjedhje sistemi</string>
     <string name="timeout">Koha e skaduar</string>
     <!-- TRACEROUTE -->

@@ -73,6 +73,7 @@ import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.MapUiOptions
 import org.maplibre.compose.map.MaplibreMap
+import org.maplibre.compose.map.RenderOptions
 import org.maplibre.compose.map.rememberMapState
 import org.maplibre.compose.material3.LocationIndicatorDefaults
 import org.maplibre.compose.material3.LocationIndicatorLayer
@@ -416,6 +417,7 @@ fun MeshMap(
                 },
                 state = mapState,
                 uiOptions = MeshMapUiOptions,
+                renderOptions = MapRenderOptions,
                 // Honour what the source can actually serve, as the OSMdroid map did.
                 cameraConstraints =
                 CameraConstraints {
@@ -823,6 +825,13 @@ private const val PITCH_LOG_STEP_DEGREES = 5
 private val MeshMapUiOptions = MapUiOptions { bindings { transform { pitch { startSlop = PITCH_START_DP.dp } } } }
 
 private const val PITCH_START_DP = 6
+
+/**
+ * MT_SW: the map draws at most this often. Unlimited it follows the screen (120 times a second on many phones), which
+ * costs power and heat for a map that could not keep that pace anyway. The rest of the app is not limited.
+ */
+internal val MapRenderOptions = RenderOptions { maximumFps = MAP_MAXIMUM_FPS }
+private const val MAP_MAXIMUM_FPS = 60
 private const val FRAME_WINDOW = 60
 private const val SLOW_FRAME_MS = 32
 private const val FRAME_IDLE_GAP_MS = 250
