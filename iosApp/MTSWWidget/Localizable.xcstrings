@@ -245,6 +245,12 @@
             "state" : "translated",
             "value" : "ترسل الإنذار بالنقر على الأداة عدة مرات متتالية (اضبط العدد في SOS داخل تطبيق MT_SW، ثلاث مرات على الأقل). النقرة الأخيرة تفتح التطبيق وترسل الإنذار. وهي موجودة أيضًا على شاشة القفل (iPhone): دائرية ومستطيلة وفي سطر واحد."
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seolann tú an comhartha éigeantais trí ghreamú ar an nGiuirléid roinnt uaireanta as a chéile (socraigh an líon in SOS san aip MT_SW, trí cinn ar a laghad). Osclaíonn an greamú deiridh an aip agus seolann sé an comhartha. Tá sé ar scáileán glasa freisin (iPhone): ciorclach, dronuilleogach agus i líne amháin."
+          }
         }
       }
     },
@@ -471,6 +477,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد عقد أخرى."
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gan nóid eile."
           }
         }
       }
@@ -699,6 +711,12 @@
             "state" : "translated",
             "value" : "لا توجد عقد مفضلة."
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gan nóid is fearr leat."
+          }
         }
       }
     },
@@ -925,6 +943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد عقد."
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gan nóid."
           }
         }
       }
@@ -1153,6 +1177,12 @@
             "state" : "translated",
             "value" : "الشبكة كاملة بالتناوب"
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An líonra iomlán ina seasamh"
+          }
         }
       }
     },
@@ -1379,6 +1409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "انقر %lld مرات أخرى"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Greamaigh %lld eile"
           }
         }
       }
@@ -1607,6 +1643,12 @@
             "state" : "translated",
             "value" : "المنطقة الثانية"
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dara limistéar"
+          }
         }
       }
     },
@@ -1833,6 +1875,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المنطقة الثانية للأداة الكبيرة"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dara limistéar na giuirléide móire"
           }
         }
       }
@@ -2061,6 +2109,12 @@
             "state" : "translated",
             "value" : "عقدة أخرى"
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nód eile"
+          }
         }
       }
     },
@@ -2287,6 +2341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "عقدتنا"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ár nód"
           }
         }
       }
@@ -2515,6 +2575,12 @@
             "state" : "translated",
             "value" : "افتح تطبيق MT_SW لرؤية الإحصاءات."
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oscail an aip MT_SW chun na staitisticí a fheiceáil."
+          }
         }
       }
     },
@@ -2741,6 +2807,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الشبكة"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Líonra"
           }
         }
       }
@@ -2972,6 +3044,12 @@
             "state" : "translated",
             "value" : "أداة متوسطة"
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giuirléid mheánmhéide"
+          }
         }
       }
     },
@@ -3198,6 +3276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "متوسطة: عقدتنا (أو المفضلة، أو الشبكة كاملة بالتناوب). كبيرة: عقدتنا في الأعلى، وأسفلها المفضلة أو الشبكة كاملة بالتناوب. كبيرة جدًا (4x6): عقدتنا والمفضلة والشبكة كاملة. شاشة القفل (iPhone) فيها أيضًا ثلاث أدوات صغيرة: دائرية ومستطيلة وفي سطر واحد — اسم عقدتنا وعدد العقد المتصلة. ما تعرضه تختاره في التطبيق (الإعدادات ← أداة الإحصاءات)."
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meán: ár nód (nó na nóid is fearr leat, nó an líonra iomlán ina seasamh). Mór: ár nód ar barr, faoi bhun na nóid is fearr leat nó an líonra iomlán ina seasamh. An-mhór (4x6): ár nód, na nóid is fearr leat agus an líonra iomlán. Tá trí ghiuirléid bheag ar an scáileán glasa freisin (iPhone): ciorclach, dronuilleogach agus i líne amháin — ainm ár nóid agus cé mhéad nód atá ar líne. Roghnaíonn tú san aip cad a thaispeánann sí (Socruithe → Giuirléid staitisticí)."
           }
         }
       }
@@ -3426,6 +3510,12 @@
             "state" : "translated",
             "value" : "إحصاءات MT_SW"
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staitisticí MT_SW"
+          }
         }
       }
     },
@@ -3652,6 +3742,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المفضلة بالتناوب"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na nóid is fearr leat ina seasamh"
           }
         }
       }
@@ -3880,6 +3976,12 @@
             "state" : "translated",
             "value" : "عقدة مفضلة"
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nód is fearr leat"
+          }
         }
       }
     },
@@ -4106,6 +4208,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "عقدة الشبكة"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nód líonra"
           }
         }
       }
@@ -4334,6 +4442,12 @@
             "state" : "translated",
             "value" : "اختر ما تعرضه الأداة. متوسطة: عقدتنا، أو المفضلة، أو الشبكة كاملة بالتناوب. كبيرة: عقدتنا في الأعلى، وأسفلها اختيارك من المفضلة أو الشبكة كاملة. كبيرة جدًا (4x6): عقدتنا والمفضلة والشبكة كاملة."
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roghnaigh cad a thaispeánann an ghiuirléid. Meán: ár nód, nó na nóid is fearr leat, nó an líonra iomlán ina seasamh. Mór: ár nód ar barr, faoi bhun do rogha de na nóid is fearr leat nó den líonra iomlán. An-mhór (4x6): ár nód, na nóid is fearr leat agus an líonra iomlán."
+          }
         }
       }
     },
@@ -4561,6 +4675,12 @@
             "state" : "translated",
             "value" : "تم التحديث %@"
           }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuashonraithe %@"
+          }
         }
       }
     },
@@ -4787,6 +4907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المحتوى"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ábhar"
           }
         }
       }

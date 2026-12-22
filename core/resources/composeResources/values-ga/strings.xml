@@ -100,7 +100,7 @@
     <string name="filter_icon">Scagaire</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Nuashonrú teastaíonn ar an gcórais</string>
-    <string name="firmware_old">Tá an firmware raidió ró-aoiseach chun cumarsáid a dhéanamh leis an aip seo. Chun tuilleadh eolais a fháil, féach <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">ár gCúnamh Suiteála Firmware</a>.</string>
+    <string name="firmware_old">Tá firmware an radio ró-sean chun cumarsáid a dhéanamh leis an aip seo. Chun tuilleadh eolais faoi seo féach ar an &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;treoir suiteála firmware&lt;/a&gt; againn.</string>
     <string name="firmware_too_old">Nuashonrú teastaíonn ar an gcórais.</string>
     <string name="firmware_update_failed">Nuacht nuashonraithe</string>
     <!-- FORMAT -->
@@ -267,8 +267,8 @@
     <string name="swipe_action_mute">Ciúin</string>
     <!-- TAK -->
     <string name="theme">Téama</string>
-    <string name="theme_dark">Dorcha</string>
-    <string name="theme_light">Solas</string>
+    <string name="theme_dark">Caighdeánach</string>
+    <string name="theme_light">Caighdeánach</string>
     <string name="theme_system">Réamhshocrú córas</string>
     <string name="timeout">Am tráth</string>
     <!-- TRACEROUTE -->

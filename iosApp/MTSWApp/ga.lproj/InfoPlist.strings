@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "Nascann MT_SW leis do ghléas LoRa (mesh) trí Wi-Fi ar an líonra áitiúil.";
+"NSBluetoothAlwaysUsageDescription" = "Nascann MT_SW leis do ghléas LoRa (mesh) trí Bluetooth.";
+"NSMicrophoneUsageDescription" = "Úsáideann MT_SW an micreafón chun teachtaireachtaí a dhictiú.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Taispeánann MT_SW do shuíomh ar an léarscáil agus ar an gcompás, agus is féidir leis é a sheoladh chuig an líonra mesh. Nuair a bhíonn „Obair sa chúlra“ casta air, coinníonn sé an nasc leis an ngléas agus bailiú sonraí ag rith nuair nach bhfuil an aip ar thosaigh.";
+"NSLocationWhenInUseUsageDescription" = "Taispeánann MT_SW do shuíomh ar an léarscáil agus ar an gcompás, agus is féidir leis é a sheoladh chuig an líonra mesh.";
+"NSMotionUsageDescription" = "Léann MT_SW brú an aeir (baraiméadar) agus treoshuíomh an fhóin san amharc ar an tír.";
+"NSCameraUsageDescription" = "Úsáideann MT_SW an ceamara chun cóid QR a scanadh (cainéil, teagmhálaithe, cód nasctha), don amharc ar an tír (panóráma) le nóid mesh thar a chéile, agus do ghrianghraif i dteachtaireachtaí agus ar thurais.";
+"NSHealthShareUsageDescription" = "Léann MT_SW céimeanna, fad, buille croí agus fuinneamh ón aip Sláinte le haghaidh am an turais, chun iad a thaispeáint ina shonraí.";
+"NSHealthUpdateUsageDescription" = "Sábhálann MT_SW turas críochnaithe san aip Sláinte mar chleachtadh lena bhealach, ach amháin nuair a iarrann tú air.";
+"NSPhotoLibraryUsageDescription" = "Léann MT_SW a albam féin MT_SW sna Grianghraif, chun grianghraif na haipe a chur leis agus chun a thaispeáint cé mhéad spáis a ghlacann siad.";
+"NSPhotoLibraryAddUsageDescription" = "Sábhálann MT_SW grianghraif na haipe agus íomhá an cheamara le nóid mesh thar a chéile (amharc ar an tír) sna Grianghraif.";
