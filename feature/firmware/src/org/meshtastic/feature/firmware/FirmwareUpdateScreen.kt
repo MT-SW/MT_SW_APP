@@ -18,10 +18,14 @@
 
 package org.meshtastic.feature.firmware
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -68,7 +72,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -733,15 +736,38 @@ private fun FirmwareUpdateContent(
         held.ready = null
     }
     val previous = held.ready.takeIf { checking }
+    val duration = (CHANGE_MS * rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)).roundToInt()
+    val lineAlpha by
+        animateFloatAsState(if (previous != null) 1f else 0f, tween(duration / 2), label = "firmwareLine")
     Box(Modifier.fillMaxWidth().height(4.dp)) {
-        if (previous != null) IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
+        if (previous != null || lineAlpha > 0f) {
+            IndeterminateProgressLine(modifier = Modifier.fillMaxWidth().graphicsLayer { alpha = lineAlpha })
+        }
     }
-    FirmwareContentColumn(
-        state = previous ?: state,
-        selectedReleaseType = if (previous != null) held.type else selectedReleaseType,
-        actions = actions,
-        waiting = previous != null,
-    )
+    // The old content melts into the new one (and the height follows), at the speed of going between tabs.
+    AnimatedContent(
+        targetState =
+        FirmwarePage(
+            state = previous ?: state,
+            type = if (previous != null) held.type else selectedReleaseType,
+            waiting = previous != null,
+        ),
+        transitionSpec = {
+            (fadeIn(tween(duration)) togetherWith fadeOut(tween(duration))) using
+                SizeTransform(clip = false) { _, _ -> tween(duration) }
+        },
+        contentAlignment = Alignment.TopCenter,
+        contentKey = { it.key() },
+        label = "firmwareContent",
+    ) { page ->
+        FirmwareContentColumn(
+            state = page.state,
+            selectedReleaseType = page.type,
+            actions = actions,
+            waiting = page.waiting,
+            fadeMillis = duration,
+        )
+    }
 }
 
 private class HeldReady {
@@ -749,20 +775,20 @@ private class HeldReady {
     var type = FirmwareReleaseType.STABLE
 }
 
-/** The new content fades in from nothing whenever [key] changes, instead of replacing the old one at once. */
-@Composable
-private fun Modifier.fadeInOn(key: Any): Modifier {
-    val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
-    if (scale <= 0f) return this
-    val alpha = remember(key) { Animatable(0f) }
-    LaunchedEffect(key) {
-        withFrameNanos {}
-        alpha.animateTo(1f, tween((CONTENT_FADE_MS * scale).roundToInt()))
+private data class FirmwarePage(val state: FirmwareUpdateState, val type: FirmwareReleaseType, val waiting: Boolean) {
+    /** What counts as another page. The steps of a running update are one page, so its opened parts stay open. */
+    fun key(): Any = when (state) {
+        is FirmwareUpdateState.Ready -> listOf("ready", type, state.release?.id, state.deviceHardware)
+        is FirmwareUpdateState.ChoosePort -> "port"
+        FirmwareUpdateState.Idle,
+        FirmwareUpdateState.Checking,
+        -> "checking"
+        else -> "run"
     }
-    return graphicsLayer { this.alpha = alpha.value }
 }
 
-private const val CONTENT_FADE_MS = 150
+/** The length of one change of the content at animation scale 1, the same as going between tabs. */
+private const val CHANGE_MS = 300
 private const val WAITING_ALPHA = 0.45f
 
 @Composable
@@ -771,14 +797,13 @@ private fun FirmwareContentColumn(
     selectedReleaseType: FirmwareReleaseType,
     actions: FirmwareUpdateActions,
     waiting: Boolean,
+    fadeMillis: Int,
 ) {
-    val dim by animateFloatAsState(if (waiting) WAITING_ALPHA else 1f, label = "firmwareWaiting")
-    val ready = state as? FirmwareUpdateState.Ready
-    val contentKey = listOf(state::class, selectedReleaseType, ready?.release?.id, ready?.deviceHardware)
+    val dim by
+        animateFloatAsState(if (waiting) WAITING_ALPHA else 1f, tween(fadeMillis), label = "firmwareWaiting")
     Column(
         modifier =
         Modifier.fillMaxWidth()
-            .fadeInOn(contentKey)
             .graphicsLayer { alpha = dim }
             .pointerInput(waiting) {
                 if (waiting) {
