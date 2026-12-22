@@ -91,15 +91,15 @@ internal fun DrawScope.mountain(x: Int, y: Int, cell: Float, seed: Int) {
     val shoulder = at(0.8f + jitter(0.06f), 0.42f + jitter(0.12f))
     val right = at(1.18f, 0.95f)
     val foot = at(0.6f, 0.95f)
-    fun shape(vararg points: Offset) = Path().apply {
+    fun shape(points: List<Offset>) = Path().apply {
         moveTo(points[0].x, points[0].y)
         for (point in points.drop(1)) lineTo(point.x, point.y)
         close()
     }
-    drawPath(shape(left, side, dip, summit, shoulder, right), RockLight)
+    drawPath(shape(listOf(left, side, dip, summit, shoulder, right)), RockLight)
     // The shaded side: from the summit down its spine to the right foot.
     val spine = at(0.5f + jitter(0.12f), 0.45f)
-    drawPath(shape(summit, shoulder, right, foot, spine), RockDark)
+    drawPath(shape(listOf(summit, shoulder, right, foot, spine)), RockDark)
     fun toward(a: Offset, b: Offset, part: Float) = a + (b - a) * part
     val snowLeft = toward(summit, dip, 0.55f)
     val snowRight = toward(summit, shoulder, 0.6f)
