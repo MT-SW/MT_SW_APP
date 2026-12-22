@@ -46,6 +46,8 @@ internal fun SecondaryMapControls(
     basemaps: BasemapSelection,
     modifier: Modifier = Modifier,
     filterMenu: (@Composable (expanded: Boolean, onDismissRequest: () -> Unit) -> Unit)? = null,
+    /** MT_SW: the places button of this map. */
+    sitesContent: @Composable () -> Unit = {},
 ) {
     var filterMenuExpanded by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -60,6 +62,7 @@ internal fun SecondaryMapControls(
             scope.launch { mapState.animateCamera(CameraUpdate(bearing = 0.0), CameraAnimation.Ease.Standard) }
         },
         mapTypeContent = { BasemapButton(selection = basemaps) },
+        hikesContent = sitesContent,
         onToggleLocationTracking = null,
     )
 }

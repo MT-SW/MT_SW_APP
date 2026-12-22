@@ -159,6 +159,8 @@ internal fun BoxScope.SecondaryMapChrome(
     mapState: MapState,
     basemaps: BasemapSelection,
     filterMenu: (@Composable (expanded: Boolean, onDismissRequest: () -> Unit) -> Unit)? = null,
+    /** MT_SW: the places button of this map, in the toolbar. */
+    sitesContent: @Composable () -> Unit = {},
 ) {
     MapZoom(mapState = mapState, basemap = basemaps.current)
     SecondaryMapControls(
@@ -166,6 +168,7 @@ internal fun BoxScope.SecondaryMapChrome(
         basemaps = basemaps,
         modifier = Modifier.align(Alignment.TopCenter).padding(top = TOOLBAR_INSET.dp),
         filterMenu = filterMenu,
+        sitesContent = sitesContent,
     )
 }
 

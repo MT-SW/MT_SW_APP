@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m from the device, bearing %3$d°</string>
+    <string name="planner_sites_cover">Reaches %1$d% of the area</string>
+    <string name="planner_sites_more">%1$d% of the area more than now</string>
+    <string name="planner_sites_less">%1$d% of the area less than now</string>
+    <string name="planner_sites_about">Each pin is a place from which the radio would reach further. The app judges by the shape of the terrain only (it does not see buildings or trees). “Reaches 40% of the area” means the signal from there gets to 40% of the surroundings. The comparison says how much more or less that is than from where the node stands now. Number 1 is the best place; tap a row to see it on the map.</string>
+</resources>

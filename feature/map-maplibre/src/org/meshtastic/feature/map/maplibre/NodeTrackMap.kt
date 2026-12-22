@@ -88,6 +88,7 @@ import org.meshtastic.feature.map.maplibre.layers.TripStopsOnTrack
 import org.meshtastic.feature.map.maplibre.layers.rememberImportedLayerSet
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.MapColors
+import org.meshtastic.feature.map.planner.ui.SitePinsButton
 import org.meshtastic.feature.map.planner.ui.SitePinsOverlay
 import org.meshtastic.feature.map.trackFadeAlpha
 import org.meshtastic.feature.map.trackRecency
@@ -215,6 +216,7 @@ fun MapLibreNodeTrackMap(
         SecondaryMapSurface(mapState = mapState, basemaps = basemaps, showAttribution = showAttribution)
         SecondaryMapChrome(
             mapState = mapState,
+            sitesContent = { SitePinsButton(nodeNum = destNum, onSearch = { chooseRadius = true }) },
             basemaps = basemaps,
             filterMenu = { expanded, onDismissRequest ->
                 NodeTrackFilterMenu(
@@ -236,8 +238,9 @@ fun MapLibreNodeTrackMap(
                     )
                 }
             },
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = PLACES_TOP.dp, end = CARD_INSET.dp),
-            onSearch = { chooseRadius = true },
+            modifier =
+            Modifier.align(Alignment.BottomCenter)
+                .padding(start = CARD_INSET.dp, end = PLACES_END.dp, bottom = ORNAMENT_CLEARANCE.dp),
         )
 
         if (chooseRadius) {
@@ -298,7 +301,8 @@ fun MapLibreNodeTrackMap(
     }
 }
 
-private const val PLACES_TOP = 72
+/** Room left at the right edge for the zoom buttons. */
+private const val PLACES_END = 64
 private const val PLACES_ZOOM = 15.0
 private const val METERS_PER_KM = 1000.0
 

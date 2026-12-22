@@ -90,12 +90,12 @@ import org.meshtastic.feature.map.maplibre.style.MapOverlays
 import org.meshtastic.feature.map.planner.ui.PlannerMapBridge
 import org.meshtastic.feature.map.planner.ui.PlannerMapPickBanner
 import org.meshtastic.feature.map.planner.ui.PlannerSheet
+import org.meshtastic.feature.map.planner.ui.SitePinsButton
 import org.meshtastic.feature.map.planner.ui.SitePinsOverlay
 import org.meshtastic.feature.map.survey.SignalSurveyCellInfo
 import org.meshtastic.feature.map.survey.SignalSurveyViewModel
 
 private const val SITES_ZOOM = 15.0
-private const val SITES_TOP = 72
 
 /**
  * MapLibre implementation of [MapViewProvider], shared by the FOSS flavor and the desktop app.
@@ -252,7 +252,7 @@ class MapLibreMapViewProvider(
                         )
                     }
                 },
-                modifier = Modifier.align(Alignment.TopStart).padding(start = 8.dp, top = SITES_TOP.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).padding(start = 8.dp, end = 64.dp, bottom = 96.dp),
             )
 
             PlannerSheet(
@@ -553,7 +553,10 @@ private fun BoxScope.MapToolbar(
                 extra = layersSheetExtra,
             )
         },
-        hikesContent = { if (onPlannerClick != null) HikesMapButton() },
+        hikesContent = {
+            SitePinsButton(nodeNum = null)
+            if (onPlannerClick != null) HikesMapButton()
+        },
         onPlannerClick = onPlannerClick,
         isLocationTrackingEnabled = location.following,
         onToggleLocationTracking = location.onToggleFollow,

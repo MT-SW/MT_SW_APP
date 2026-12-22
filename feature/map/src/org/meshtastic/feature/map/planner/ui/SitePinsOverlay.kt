@@ -16,14 +16,19 @@
  */
 package org.meshtastic.feature.map.planner.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,22 +48,26 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.planner_cancel
 import org.meshtastic.core.resources.planner_site_near_node
-import org.meshtastic.core.resources.planner_sites_better
+import org.meshtastic.core.resources.planner_sites_about
 import org.meshtastic.core.resources.planner_sites_button
-import org.meshtastic.core.resources.planner_sites_legend
+import org.meshtastic.core.resources.planner_sites_cover
+import org.meshtastic.core.resources.planner_sites_item
+import org.meshtastic.core.resources.planner_sites_less
+import org.meshtastic.core.resources.planner_sites_more
 import org.meshtastic.core.resources.planner_sites_none
 import org.meshtastic.core.resources.planner_sites_remove
-import org.meshtastic.core.resources.planner_sites_row
 import org.meshtastic.core.resources.planner_sites_same
 import org.meshtastic.core.resources.planner_sites_searching
 import org.meshtastic.core.resources.planner_sites_title
-import org.meshtastic.core.resources.planner_sites_worse
-import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.util.BestSiteRequest
@@ -70,38 +79,61 @@ import org.meshtastic.feature.map.planner.state.PlannerViewModel
 
 private const val NODE_WAIT_MS = 5_000L
 
-/** One place in words: its number, how far and which way, what it reaches and how that compares with the start. */
+/** One place in words: how far and which way, what it reaches and how that compares with the start. */
 @Composable
 internal fun sitePlaceText(number: Int, site: SiteCandidate): String {
     val percent = (site.gain * 100).roundToInt()
     val compared =
         when {
-            percent > 0 -> stringResource(Res.string.planner_sites_better, percent)
-            percent < 0 -> stringResource(Res.string.planner_sites_worse, abs(percent))
+            percent > 0 -> stringResource(Res.string.planner_sites_more, percent)
+            percent < 0 -> stringResource(Res.string.planner_sites_less, abs(percent))
             else -> stringResource(Res.string.planner_sites_same)
         }
     val row =
-        stringResource(
-            Res.string.planner_sites_row,
-            number,
-            site.distanceM.roundToInt(),
-            site.bearingDeg.roundToInt(),
-            (site.share * 100).roundToInt(),
-        )
-    return "$row\n$compared"
+        stringResource(Res.string.planner_sites_item, number, site.distanceM.roundToInt(), site.bearingDeg.roundToInt())
+    val cover = stringResource(Res.string.planner_sites_cover, (site.share * 100).roundToInt())
+    return "$row\n$cover, $compared"
 }
 
 /**
- * What the map shows for the places asked from a node: the search itself (when [nodeNum] is set and a search is waiting),
- * its progress, and then a button that opens the numbered list, which is the legend of the pins.
+ * The places button of a map's top toolbar. With places found it opens their list; with none it starts a search
+ * ([onSearch]) or, on a map without one, is not there at all.
+ */
+@Composable
+fun SitePinsButton(nodeNum: Int?, onSearch: (() -> Unit)? = null) {
+    val allPins by SitePins.shown.collectAsState()
+    val owner by SitePins.owner.collectAsState()
+    val count = if (owner == nodeNum) allPins.size else 0
+    if (count == 0 && onSearch == null) return
+    MapButton(
+        icon = MeshtasticIcons.PinDrop,
+        contentDescription =
+        if (count > 0) {
+            stringResource(Res.string.planner_sites_button, count)
+        } else {
+            stringResource(Res.string.planner_site_near_node)
+        },
+        onClick = {
+            if (count > 0) {
+                Logger.i { "Miejsca: lista ${if (SitePins.listOpen.value) "zamknięta" else "otwarta"}" }
+                SitePins.listOpen.value = !SitePins.listOpen.value
+            } else {
+                onSearch?.invoke()
+            }
+        },
+        iconTint = if (count > 0) MaterialTheme.colorScheme.primary else null,
+    )
+}
+
+/**
+ * What lies over the map for the places: the search asked from a node ([nodeNum]), its progress as a long bar at the
+ * foot of the map, and the narrow numbered list at the right edge, which is the legend of the pins.
  */
 @Composable
 fun SitePinsOverlay(
     nodeNum: Int?,
     onFocus: (lat: Double, lon: Double) -> Unit,
     modifier: Modifier = Modifier,
-    /** Starts a search from this map; without it the button shows up only once there are places. */
-    onSearch: (() -> Unit)? = null,
     vm: PlannerViewModel = metroViewModel(),
 ) {
     val state by vm.uiState.collectAsState()
@@ -135,64 +167,90 @@ fun SitePinsOverlay(
     }
 
     val progress = state.siteProgress
-    when {
-        asked && progress != null ->
-            Surface(modifier = modifier.widthIn(max = 320.dp), shape = MaterialTheme.shapes.large) {
-                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(Res.string.planner_sites_searching))
-                    ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
-                    OutlinedButton(onClick = { vm.cancelSiteSearch() }) {
-                        Text(stringResource(Res.string.planner_cancel))
-                    }
+    Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.BottomEnd) {
+        when {
+            asked && progress != null -> SiteSearchBar(progress, onCancel = vm::cancelSiteSearch)
+
+            listOpen && pins.isNotEmpty() ->
+                SiteList(
+                    pins = pins,
+                    onFocus = onFocus,
+                    onRemove = {
+                        Logger.i { "Miejsca: pinezki usunięte" }
+                        SitePins.listOpen.value = false
+                        vm.clearSites()
+                        SitePins.shown.value = emptyList()
+                    },
+                )
+
+            asked && state.coverageError != null ->
+                StyledCard {
+                    Text(stringResource(Res.string.planner_sites_none), modifier = Modifier.padding(12.dp))
                 }
-            }
-
-        pins.isNotEmpty() ->
-            MapButton(
-                icon = MeshtasticIcons.PinDrop,
-                contentDescription = stringResource(Res.string.planner_sites_button, pins.size),
-                onClick = { SitePins.listOpen.value = true },
-                modifier = modifier,
-                iconTint = MaterialTheme.colorScheme.primary,
-            )
-
-        asked && state.coverageError != null ->
-            Surface(modifier = modifier.widthIn(max = 320.dp), shape = MaterialTheme.shapes.large) {
-                Text(stringResource(Res.string.planner_sites_none), modifier = Modifier.padding(12.dp))
-            }
-
-        onSearch != null ->
-            MapButton(
-                icon = MeshtasticIcons.PinDrop,
-                contentDescription = stringResource(Res.string.planner_site_near_node),
-                onClick = onSearch,
-                modifier = modifier,
-            )
-    }
-
-    if (listOpen && pins.isNotEmpty()) {
-        MeshtasticDialog(
-            title = stringResource(Res.string.planner_sites_title),
-            text = {
-                Column(
-                    modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    horizontalAlignment = Alignment.Start,
-                ) {
-                    Text(stringResource(Res.string.planner_sites_legend), style = MaterialTheme.typography.bodySmall)
-                    pins.forEachIndexed { index, site -> Text(sitePlaceText(index + 1, site)) }
-                    OutlinedButton(
-                        onClick = {
-                            SitePins.listOpen.value = false
-                            vm.clearSites()
-                            SitePins.shown.value = emptyList()
-                        },
-                    ) {
-                        Text(stringResource(Res.string.planner_sites_remove))
-                    }
-                }
-            },
-            onDismiss = { SitePins.listOpen.value = false },
-        )
+        }
     }
 }
+
+/** The search in progress: a long grey bar along the foot of the map. */
+@Composable
+private fun SiteSearchBar(progress: Float, onCancel: () -> Unit) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
+        Row(modifier = Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(Res.string.planner_sites_searching),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ProgressLine(
+                    progress = progress,
+                    modifier = Modifier.fillMaxWidth(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(onClick = onCancel) {
+                Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.planner_cancel))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SiteList(pins: List<SiteCandidate>, onFocus: (lat: Double, lon: Double) -> Unit, onRemove: () -> Unit) {
+    StyledCard(modifier = Modifier.widthIn(max = LIST_WIDTH.dp)) {
+        Column(modifier = Modifier.padding(start = 12.dp, end = 4.dp, bottom = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(Res.string.planner_sites_title),
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                InfoButton(Res.string.planner_sites_title, Res.string.planner_sites_about)
+                IconButton(onClick = { SitePins.listOpen.value = false }) {
+                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                }
+            }
+            Column(
+                modifier =
+                Modifier.heightIn(max = LIST_HEIGHT.dp)
+                    .verticalScrollWithBar(rememberScrollState())
+                    .padding(end = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pins.forEachIndexed { index, site ->
+                    Text(
+                        sitePlaceText(index + 1, site),
+                        modifier = Modifier.fillMaxWidth().clickable { onFocus(site.point.lat, site.point.lon) },
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+            OutlinedButton(onClick = onRemove, modifier = Modifier.align(Alignment.End).padding(end = 8.dp, top = 8.dp)) {
+                Text(stringResource(Res.string.planner_sites_remove))
+            }
+        }
+    }
+}
+
+private const val LIST_WIDTH = 260
+private const val LIST_HEIGHT = 200

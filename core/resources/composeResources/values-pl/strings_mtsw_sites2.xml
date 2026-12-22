@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m od urządzenia, kierunek %3$d°</string>
+    <string name="planner_sites_cover">Zasięg: %1$d% okolicy</string>
+    <string name="planner_sites_more">o %1$d% okolicy więcej niż teraz</string>
+    <string name="planner_sites_less">o %1$d% okolicy mniej niż teraz</string>
+    <string name="planner_sites_about">Każda pinezka to miejsce, z którego radio miałoby większy zasięg. Aplikacja liczy to tylko z ukształtowania terenu (nie widzi budynków ani drzew). „Zasięg 40% okolicy” znaczy, że stamtąd sygnał dociera na 40% terenu dookoła. Porównanie mówi, o ile to więcej albo mniej niż z miejsca, w którym węzeł stoi teraz. Numer 1 to najlepsze miejsce; dotknij wiersza, żeby zobaczyć je na mapie.</string>
+</resources>
