@@ -16,8 +16,6 @@
  */
 package org.meshtastic.core.ui.label
 
-import kotlin.math.roundToInt
-
 internal const val DOTS_PER_MM = 8
 
 /** Rows held back from a die-cut label's length so the raster never overruns the gap. */
@@ -69,9 +67,9 @@ sealed interface LabelOp {
 
 /**
  * A label in reading orientation. It is [width] dots along the feed and [height] across the head, and turns a quarter
- * to print, unless it reads [acrossHead]: then [width] runs across the head and it prints as drawn. Text
- * is held inside the margins of 12 mm stock unless the layout keeps its own and draws [inkToEdge]. A round label
- * prints nothing but the QR outside [clipRadius] of its center.
+ * to print, unless it reads [acrossHead]: then [width] runs across the head and it prints as drawn. Text is held inside
+ * the margins of 12 mm stock unless the layout keeps its own and draws [inkToEdge]. A round label prints nothing but
+ * the QR outside [clipRadius] of its center.
  */
 data class LabelLayout(
     val width: Int,
@@ -225,9 +223,9 @@ private const val NARROW_NAME_FALLBACK = 18
 private const val NARROW_NAME_LINES = 3
 
 /**
- * Labeltastic's name tag (`render_compact`): the QR, a band over the names from 40 mm up, the node ID on
- * the bottom row. An emoji-only short name sits on the right like a pin and the long name becomes the big line.
- * [alwaysBand] keeps the band on 30 mm too, and [footers], longest first, take the node ID's place on the bottom row.
+ * Labeltastic's name tag (`render_compact`): the QR, a band over the names from 40 mm up, the node ID on the bottom
+ * row. An emoji-only short name sits on the right like a pin and the long name becomes the big line. [alwaysBand] keeps
+ * the band on 30 mm too, and [footers], longest first, take the node ID's place on the bottom row.
  */
 internal fun nameTagLayout(
     content: NameTagContent,

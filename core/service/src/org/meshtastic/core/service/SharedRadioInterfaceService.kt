@@ -314,14 +314,8 @@ class SharedRadioInterfaceService(
             active.connected = true
             active.shownReason = null
         }
-        // A USB device without our protocol never answers, and the client would retry it without end.
-        if (
-            state is ConnectionState.Reconnecting &&
-            !active.connected &&
-            state.attempt >= SERIAL_ATTEMPT_LIMIT &&
-            active.address.startsWith(InterfaceId.SERIAL.id)
-        ) {
-            Logger.w { "USB device did not answer ${state.attempt} attempts, giving up until the next connect" }
+        if (isSilentSerial(active, state)) {
+            Logger.w { "USB device did not answer $SERIAL_ATTEMPT_LIMIT attempts, giving up until the next connect" }
             giveUp(active, SERIAL_SILENT_STAGE)
             return
         }
@@ -330,6 +324,13 @@ class SharedRadioInterfaceService(
         active.shownReason = reason
         connectionErrorReasons.trySend(reason to active.address)
     }
+
+    /** A USB device without our protocol never answers, and the client would retry it without end. */
+    private fun isSilentSerial(active: ActiveLink, state: ConnectionState): Boolean =
+        state is ConnectionState.Reconnecting &&
+            !active.connected &&
+            state.attempt >= SERIAL_ATTEMPT_LIMIT &&
+            active.address.startsWith(InterfaceId.SERIAL.id)
 
     /** Opens the selected radio's link and starts its client. Must be called under [linkMutex]. */
     private fun openLinkLocked() {

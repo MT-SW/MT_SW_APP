@@ -46,7 +46,8 @@ object BestSite {
     ): List<SiteCandidate> {
         val spacing = radiusM / GRID_HALF
         val offsets =
-            (-GRID_HALF..GRID_HALF).flatMap { x -> (-GRID_HALF..GRID_HALF).map { y -> x * spacing to y * spacing } }
+            (-GRID_HALF..GRID_HALF)
+                .flatMap { x -> (-GRID_HALF..GRID_HALF).map { y -> x * spacing to y * spacing } }
                 .filter { (x, y) -> hypot(x, y) <= radiusM + 1.0 }
         return offsets
             .mapIndexed { index, (east, north) ->
@@ -80,7 +81,9 @@ object BestSite {
         val all = result.ringsM.sum() * result.radials
         if (all <= 0.0) return 0.0
         val reached =
-            result.marginDb.sumOf { radial -> radial.indices.sumOf { if (radial[it] >= 0f) result.ringsM[it] else 0.0 } }
+            result.marginDb.sumOf { radial ->
+                radial.indices.sumOf { if (radial[it] >= 0f) result.ringsM[it] else 0.0 }
+            }
         return reached / all
     }
 }

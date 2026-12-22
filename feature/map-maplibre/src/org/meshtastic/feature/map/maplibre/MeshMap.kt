@@ -95,7 +95,6 @@ import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.theme.PauseGrayscaleLayer
 import org.meshtastic.core.ui.theme.WithSystemDensity
 import org.meshtastic.core.ui.util.MapViewReset
-import org.meshtastic.feature.map.trip.TripViewRequest
 import org.meshtastic.feature.map.BaseMapViewModel
 import org.meshtastic.feature.map.MapLink
 import org.meshtastic.feature.map.MapNodePolicy
@@ -146,6 +145,7 @@ import org.meshtastic.feature.map.maplibre.tiles.InstallRadarSmoothing
 import org.meshtastic.feature.map.propagation.PropagationController
 import org.meshtastic.feature.map.survey.SurveyCellUi
 import org.meshtastic.feature.map.survey.SurveyLink
+import org.meshtastic.feature.map.trip.TripViewRequest
 import kotlin.math.floor
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
@@ -660,7 +660,10 @@ private fun FlyToTripMoment(mapState: MapState) {
     LaunchedEffect(moment, hasViewport) {
         if (moment == null || !hasViewport) return@LaunchedEffect
         mapState.animateCamera(
-            CameraUpdate(center = Position(longitude = moment.longitude, latitude = moment.latitude), zoom = FOCUS_ZOOM),
+            CameraUpdate(
+                center = Position(longitude = moment.longitude, latitude = moment.latitude),
+                zoom = FOCUS_ZOOM,
+            ),
             CameraAnimation.Ease.Standard,
         )
     }

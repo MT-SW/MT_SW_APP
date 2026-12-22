@@ -419,7 +419,6 @@ class PlannerComputer(
         cachedKey = null
     }
 
-    private fun round2(v: Double): Long = kotlin.math.round(v * 100.0).toLong()
 
     private fun atmosphericLossDb(fMHz: Double, c: PropagationConditions?, distKm: Double): Double {
         if (fMHz < 1000.0) return 0.0
@@ -499,3 +498,6 @@ private fun elevationDeg(
     val rise = (otherGroundM + other.antennaHeightM) - (groundM + end.antennaHeightM)
     return atan2(rise, distance) * RAD_TO_DEG
 }
+
+/** Hundredths, so a cache key does not change with the last digits of a coordinate. */
+private fun round2(v: Double): Long = kotlin.math.round(v * 100.0).toLong()

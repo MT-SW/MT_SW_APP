@@ -42,9 +42,9 @@ private const val ROUND_BOTTOM_SIZE = 16
 private const val ROUND_BOTTOM_Y = 366
 
 /**
- * What every round label shares: a black cap across the top of the circle with the band's words low in it,
- * where the circle is wide enough for them, and the QR in the middle. Each line of text is centered and fitted to the
- * chord of the circle at its height.
+ * What every round label shares: a black cap across the top of the circle with the band's words low in it, where the
+ * circle is wide enough for them, and the QR in the middle. Each line of text is centered and fitted to the chord of
+ * the circle at its height.
  */
 private class RoundBuilder(qr: FittedQr, bandText: String, val type: LabelTypesetter) {
     val ops = mutableListOf<LabelOp>()

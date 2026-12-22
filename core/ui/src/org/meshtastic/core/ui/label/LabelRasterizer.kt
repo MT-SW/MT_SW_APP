@@ -133,7 +133,7 @@ class LabelRasterizer(
                             is LabelOp.Qr -> Unit
                             is LabelOp.Band -> drawBand(op)
                             is LabelOp.Text -> drawRuns(op)
-                                                    }
+                        }
                     }
                 }
             }

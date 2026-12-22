@@ -125,7 +125,6 @@ import org.meshtastic.core.resources.icon_style
 import org.meshtastic.core.resources.import_menu_in_top_bar
 import org.meshtastic.core.resources.input_hold_buzz
 import org.meshtastic.core.resources.intro_mtsw_planner_title
-import org.meshtastic.core.resources.planner_site_find
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.list_motion_scale
 import org.meshtastic.core.resources.list_motion_style
@@ -160,6 +159,7 @@ import org.meshtastic.core.resources.own_interval_save
 import org.meshtastic.core.resources.page_motion_scale
 import org.meshtastic.core.resources.page_motion_style
 import org.meshtastic.core.resources.photo_folder_title
+import org.meshtastic.core.resources.planner_site_find
 import org.meshtastic.core.resources.pop_motion_scale
 import org.meshtastic.core.resources.pop_motion_style
 import org.meshtastic.core.resources.presence_ask_now_favorites

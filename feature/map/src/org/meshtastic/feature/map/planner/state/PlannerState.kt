@@ -23,13 +23,13 @@ import org.meshtastic.core.model.antenna.FeederBuilder
 import org.meshtastic.core.model.antenna.FeederConfig
 import org.meshtastic.core.model.antenna.FeederResult
 import org.meshtastic.core.model.antenna.PatternKind
-import org.meshtastic.feature.map.planner.SiteCandidate
 import org.meshtastic.feature.map.planner.CoverageResult
 import org.meshtastic.feature.map.planner.GeoPoint
 import org.meshtastic.feature.map.planner.Geodesy
 import org.meshtastic.feature.map.planner.LinkResult
 import org.meshtastic.feature.map.planner.PlannerBands
 import org.meshtastic.feature.map.planner.ProfileSeries
+import org.meshtastic.feature.map.planner.SiteCandidate
 import org.meshtastic.feature.map.planner.data.ClutterHeights
 import org.meshtastic.feature.map.planner.data.ClutterProgress
 import org.meshtastic.feature.map.planner.data.ClutterStats

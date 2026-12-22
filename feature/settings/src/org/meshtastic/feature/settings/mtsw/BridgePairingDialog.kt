@@ -103,4 +103,3 @@ private fun PinDialog(onAnswer: (String?) -> Unit) {
 /** The code the helper sends when the system wants the PIN typed rather than a code confirmed. */
 private const val ASK_FOR_PIN = "?"
 private const val PIN_DIGITS = 6
-

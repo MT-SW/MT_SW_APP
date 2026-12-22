@@ -89,7 +89,8 @@ internal class CardSize private constructor(val width: Int, val height: Int, val
 }
 
 /**
- * What every card shares, as labeltastic's `card_band` and `_card` place it: a black band across the top, the QR on the right under it, and a text column on the left.
+ * What every card shares, as labeltastic's `card_band` and `_card` place it: a black band across the top, the QR on the
+ * right under it, and a text column on the left.
  */
 private class CardBuilder(val size: CardSize, qr: FittedQr, bandText: String, val type: LabelTypesetter) {
     val ops = mutableListOf<LabelOp>()

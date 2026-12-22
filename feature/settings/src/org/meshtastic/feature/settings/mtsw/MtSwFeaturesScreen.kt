@@ -134,9 +134,6 @@ import org.meshtastic.core.resources.mt_sw_other_sos_title
 import org.meshtastic.core.resources.mt_sw_other_summary
 import org.meshtastic.core.resources.mt_sw_other_title
 import org.meshtastic.core.resources.mt_sw_planner_open_summary
-import org.meshtastic.core.ui.util.BestSiteRequest
-import org.meshtastic.core.resources.planner_site_hint
-import org.meshtastic.core.resources.planner_site_find
 import org.meshtastic.core.resources.mt_sw_terrain_open_summary
 import org.meshtastic.core.resources.network_report_setting
 import org.meshtastic.core.resources.node_color_pick
@@ -144,6 +141,8 @@ import org.meshtastic.core.resources.node_color_summary
 import org.meshtastic.core.resources.node_color_title
 import org.meshtastic.core.resources.node_layout_section_title
 import org.meshtastic.core.resources.own_interval_title
+import org.meshtastic.core.resources.planner_site_find
+import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.resources.presence_device_switch
 import org.meshtastic.core.resources.presence_more_summary
 import org.meshtastic.core.resources.presence_more_title
@@ -203,6 +202,7 @@ import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.Upload
 import org.meshtastic.core.ui.icon.Warning
+import org.meshtastic.core.ui.util.BestSiteRequest
 import org.meshtastic.feature.settings.SettingsViewModel
 import org.meshtastic.feature.settings.component.AiSettings
 import org.meshtastic.feature.settings.component.AiStorageRow

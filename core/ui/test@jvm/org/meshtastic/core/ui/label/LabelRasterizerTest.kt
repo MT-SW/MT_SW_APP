@@ -83,10 +83,7 @@ class LabelRasterizerTest {
             LabelLayout(
                 width = 384,
                 height = 236,
-                ops =
-                listOf(
-                    LabelOp.Band(0, 0, 384, 40, text = "MMMM", size = 24, side = 78, condensed = false),
-                ),
+                ops = listOf(LabelOp.Band(0, 0, 384, 40, text = "MMMM", size = 24, side = 78, condensed = false)),
                 headDots = 384,
                 acrossHead = true,
                 inkToEdge = true,

@@ -18,12 +18,6 @@
 
 package org.meshtastic.feature.node.component
 
-import org.meshtastic.core.resources.planner_site_near_node
-import org.meshtastic.core.resources.planner_site_hint
-import org.meshtastic.core.resources.cancel
-import org.meshtastic.core.ui.component.MeshtasticDialog
-import org.meshtastic.core.resources.planner_site_radius
-import org.meshtastic.core.ui.util.BestSiteRequest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -58,14 +52,18 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.util.toDistanceString
 import org.meshtastic.core.navigation.MapRoute
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.mesh_hud_open
 import org.meshtastic.core.resources.node_show_on_map
 import org.meshtastic.core.resources.open_compass
+import org.meshtastic.core.resources.planner_site_hint
+import org.meshtastic.core.resources.planner_site_near_node
+import org.meshtastic.core.resources.planner_site_radius
 import org.meshtastic.core.resources.planner_title
 import org.meshtastic.core.resources.trips_title
 import org.meshtastic.core.ui.component.FilledTonalButton
+import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.icon.CellTower
-import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.icon.CenterFocusStrong
 import org.meshtastic.core.ui.icon.Compass
 import org.meshtastic.core.ui.icon.Distance
@@ -73,6 +71,8 @@ import org.meshtastic.core.ui.icon.Hiking
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Map
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.PinDrop
+import org.meshtastic.core.ui.util.BestSiteRequest
 import org.meshtastic.core.ui.util.HikeImportRequest
 import org.meshtastic.core.ui.util.HikeImporter
 import org.meshtastic.core.ui.util.LocalInlineMapProvider
@@ -222,7 +222,7 @@ internal fun PositionInlineContent(
                     "$meters m" to
                         {
                             chooseRadius = false
-                            BestSiteRequest.radiusKm.value = meters / 1000.0
+                            BestSiteRequest.radiusKm.value = meters / METERS_PER_KM
                             onAction(NodeDetailAction.Navigate(MapRoute.Map(plannerNodeNum = node.num)))
                         }
                 },
@@ -246,6 +246,9 @@ internal fun PositionInlineContent(
     }
 }
 
+private const val METERS_PER_KM = 1000.0
+
+@Suppress("MagicNumber")
 private val NEARBY_RADII_M = listOf(100, 200, 300, 500, 750, 1000)
 
 @Composable
