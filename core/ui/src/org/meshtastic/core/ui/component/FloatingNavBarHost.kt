@@ -64,6 +64,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -113,7 +114,19 @@ class FloatingBarState {
      * The width in pixels of the conversations list when it stands beside an open conversation (0 when it does not).
      * The bar then moves under that list, so it does not cover the message field of the conversation.
      */
-    var sideWidthPx by mutableIntStateOf(0)
+    val sideWidthPx: Int
+        get() = sideWidths.values.maxOrNull() ?: 0
+
+    // One entry per screen: the one leaving a transition is disposed after the new one has set its width.
+    private val sideWidths = mutableStateMapOf<Any, Int>()
+
+    fun setSideWidth(owner: Any, widthPx: Int) {
+        sideWidths[owner] = widthPx
+    }
+
+    fun clearSideWidth(owner: Any) {
+        sideWidths.remove(owner)
+    }
 }
 
 internal val LocalFloatingBar = staticCompositionLocalOf<FloatingBarState?> { null }
