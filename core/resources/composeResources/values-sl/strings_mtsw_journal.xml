@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Prejeto v zadnjih 24 urah</string>
+    <string name="journal_summary">Sporočila, kakor so prispela z radia</string>
+    <string name="journal_info">Vsako prejeto sporočilo se tukaj zabeleži v trenutku, ko pride z radia, za 24 ur. Če se aplikacija zapre, preden sporočilo pride do pogovora, ga lahko še vedno preberete tukaj. Shranjeno je samo v pomnilniku aplikacije in ni del varnostnih kopij.</string>
+    <string name="journal_empty">V zadnjih 24 urah ni bilo prejetega ničesar.</string>
+    <string name="journal_direct">Neposredno sporočilo</string>
+    <string name="journal_channel">Kanal</string>
+    <string name="journal_clear">Počisti zgodovino</string>
+</resources>

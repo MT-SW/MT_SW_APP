@@ -79,6 +79,8 @@ import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.folders_title
 import org.meshtastic.core.resources.import_menu_in_top_bar
 import org.meshtastic.core.resources.intro_mtsw_planner_title
+import org.meshtastic.core.resources.journal_summary
+import org.meshtastic.core.resources.journal_title
 import org.meshtastic.core.resources.kb_summary
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.local_stats_title
@@ -183,6 +185,7 @@ import org.meshtastic.core.ui.icon.BarChart
 import org.meshtastic.core.ui.icon.BugReport
 import org.meshtastic.core.ui.icon.CellTower
 import org.meshtastic.core.ui.icon.CenterFocusStrong
+import org.meshtastic.core.ui.icon.Conversations
 import org.meshtastic.core.ui.icon.DisplaySettings
 import org.meshtastic.core.ui.icon.FilterList
 import org.meshtastic.core.ui.icon.FilterListOff
@@ -385,6 +388,13 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     leadingIcon = MeshtasticIcons.Warning,
                 ) {
                     onNavigate(SettingsRoute.Sos)
+                }
+                ListItem(
+                    text = stringResource(Res.string.journal_title),
+                    supportingText = stringResource(Res.string.journal_summary),
+                    leadingIcon = MeshtasticIcons.Conversations,
+                ) {
+                    onNavigate(SettingsRoute.ReceivedHistory)
                 }
                 PresenceSettings(options = options, onChange = onChange)
                 PresenceManualAsk()

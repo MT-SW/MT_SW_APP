@@ -125,6 +125,7 @@ import org.meshtastic.core.resources.icon_style
 import org.meshtastic.core.resources.import_menu_in_top_bar
 import org.meshtastic.core.resources.input_hold_buzz
 import org.meshtastic.core.resources.intro_mtsw_planner_title
+import org.meshtastic.core.resources.journal_title
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.list_motion_scale
 import org.meshtastic.core.resources.list_motion_style
@@ -135,9 +136,9 @@ import org.meshtastic.core.resources.log_retention_days
 import org.meshtastic.core.resources.look_backup_title
 import org.meshtastic.core.resources.look_presets_title
 import org.meshtastic.core.resources.message_motion_scale
-import org.meshtastic.core.resources.message_reveal
 import org.meshtastic.core.resources.message_motion_style
 import org.meshtastic.core.resources.message_pulse_scale
+import org.meshtastic.core.resources.message_reveal
 import org.meshtastic.core.resources.mt_sw_features_title
 import org.meshtastic.core.resources.mt_sw_other_title
 import org.meshtastic.core.resources.nav_bar_haptics
@@ -404,6 +405,7 @@ object SettingsSearchCatalog {
             Res.string.node_silence_alert to SettingsRoute.MtSwOtherFeatures,
             Res.string.notification_test_title to SettingsRoute.DataAndLogs,
             Res.string.whats_new_title to SettingsRoute.MtSwFeatures,
+            Res.string.journal_title to SettingsRoute.ReceivedHistory,
             Res.string.sos_title to SettingsRoute.Sos,
             Res.string.sos_section_nodes to SettingsRoute.Sos,
             Res.string.sos_section_bar to SettingsRoute.Sos,

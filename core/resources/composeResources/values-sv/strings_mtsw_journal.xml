@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Mottaget under de senaste 24 timmarna</string>
+    <string name="journal_summary">Meddelanden så som de kom från radion</string>
+    <string name="journal_info">Varje mottaget meddelande antecknas här i samma ögonblick som det kommer från radion, i 24 timmar. Om appen stängs innan ett meddelande har nått konversationen kan du ändå läsa det här. Det sparas bara i appens minne och ingår inte i säkerhetskopiorna.</string>
+    <string name="journal_empty">Inget har mottagits under de senaste 24 timmarna.</string>
+    <string name="journal_direct">Direktmeddelande</string>
+    <string name="journal_channel">Kanal</string>
+    <string name="journal_clear">Rensa historiken</string>
+</resources>

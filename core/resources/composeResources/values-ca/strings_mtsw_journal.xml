@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Rebudes en les darreres 24 hores</string>
+    <string name="journal_summary">Missatges tal com han arribat de la ràdio</string>
+    <string name="journal_info">Cada missatge rebut es registra aquí en el moment que arriba de la ràdio, durant 24 hores. Si l’aplicació es tanca abans que un missatge arribi a la conversa, encara el podeu llegir aquí. Només es guarda a la memòria de l’aplicació i no forma part de les còpies de seguretat.</string>
+    <string name="journal_empty">No s’ha rebut res en les darreres 24 hores.</string>
+    <string name="journal_direct">Missatge directe</string>
+    <string name="journal_channel">Canal</string>
+    <string name="journal_clear">Esborra l’historial</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Primite în ultimele 24 de ore</string>
+    <string name="journal_summary">Mesaje așa cum au venit de la radio</string>
+    <string name="journal_info">Fiecare mesaj primit este notat aici în momentul în care sosește de la radio, timp de 24 de ore. Dacă aplicația se închide înainte ca mesajul să ajungă în conversație, îl puteți citi și aici. Este păstrat doar în memoria aplicației și nu face parte din copiile de rezervă.</string>
+    <string name="journal_empty">Nimic nu a fost primit în ultimele 24 de ore.</string>
+    <string name="journal_direct">Mesaj direct</string>
+    <string name="journal_channel">Canal</string>
+    <string name="journal_clear">Șterge istoricul</string>
+</resources>

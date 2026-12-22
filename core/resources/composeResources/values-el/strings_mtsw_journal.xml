@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Ελήφθησαν τις τελευταίες 24 ώρες</string>
+    <string name="journal_summary">Μηνύματα όπως έφτασαν από το ραδιόφωνο</string>
+    <string name="journal_info">Κάθε μήνυμα που λαμβάνεται καταγράφεται εδώ τη στιγμή που έρχεται από το ραδιόφωνο, για 24 ώρες. Αν η εφαρμογή κλείσει πριν φτάσει ένα μήνυμα στη συνομιλία, μπορείτε να το διαβάσετε και εδώ. Αποθηκεύεται μόνο στη μνήμη της εφαρμογής και δεν περιλαμβάνεται στα αντίγραφα ασφαλείας.</string>
+    <string name="journal_empty">Δεν ελήφθη τίποτα τις τελευταίες 24 ώρες.</string>
+    <string name="journal_direct">Ιδιωτικό μήνυμα</string>
+    <string name="journal_channel">Κανάλι</string>
+    <string name="journal_clear">Διαγραφή ιστορικού</string>
+</resources>

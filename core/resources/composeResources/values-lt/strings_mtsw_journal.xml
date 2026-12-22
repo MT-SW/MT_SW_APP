@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Gauta per paskutines 24 valandas</string>
+    <string name="journal_summary">Pranešimai taip, kaip jie atkeliavo iš radijo</string>
+    <string name="journal_info">Kiekvienas gautas pranešimas čia įrašomas tą akimirką, kai ateina iš radijo, 24 valandas. Jei programa užsidaro dar prieš tai, kol pranešimas pasiekia pokalbį, jį vis tiek galite perskaityti čia. Jis saugomas tik programos atmintyje ir nėra atsarginių kopijų dalis.</string>
+    <string name="journal_empty">Per paskutines 24 valandas nieko negauta.</string>
+    <string name="journal_direct">Tiesioginis pranešimas</string>
+    <string name="journal_channel">Kanalas</string>
+    <string name="journal_clear">Išvalyti istoriją</string>
+</resources>

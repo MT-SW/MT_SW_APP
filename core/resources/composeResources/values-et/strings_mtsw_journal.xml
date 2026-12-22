@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Viimase 24 tunni jooksul vastu võetud</string>
+    <string name="journal_summary">Sõnumid täpselt sellisena, nagu need raadiost tulid</string>
+    <string name="journal_info">Iga vastuvõetud sõnum kirjutatakse siia kohe, kui see raadiost tuleb, ja hoitakse 24 tundi. Kui rakendus suletakse enne, kui sõnum jõuab vestlusse, saate selle siit siiski lugeda. See hoitakse ainult rakenduse mälus ega kuulu varukoopiatesse.</string>
+    <string name="journal_empty">Viimase 24 tunni jooksul ei ole midagi vastu võetud.</string>
+    <string name="journal_direct">Otsesõnum</string>
+    <string name="journal_channel">Kanal</string>
+    <string name="journal_clear">Tühjenda ajalugu</string>
+</resources>

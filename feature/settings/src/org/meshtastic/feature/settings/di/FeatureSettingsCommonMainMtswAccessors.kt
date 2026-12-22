@@ -30,6 +30,7 @@ import org.meshtastic.core.repository.MessageArchivePrefs
 import org.meshtastic.core.repository.MessageArchiver
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioConfigRepository
+import org.meshtastic.core.repository.ReceivedJournal
 import org.meshtastic.core.repository.SosAcks
 import org.meshtastic.core.repository.SosAlarmCenter
 import org.meshtastic.core.repository.SosController
@@ -55,6 +56,7 @@ interface FeatureSettingsCommonMainMtswAccessors {
     val sosAcks: SosAcks
     val sosAlarmCenter: SosAlarmCenter
     val sosController: SosController
+    val receivedJournal: ReceivedJournal
     val sosHistory: SosHistory
     val sosPrefs: SosPrefs
     val uiPrefs: UiPrefs

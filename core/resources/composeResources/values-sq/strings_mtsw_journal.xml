@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Të marra në 24 orët e fundit</string>
+    <string name="journal_summary">Mesazhet ashtu siç erdhën nga radio</string>
+    <string name="journal_info">Çdo mesazh i marrë regjistrohet këtu në momentin që vjen nga radio, për 24 orë. Nëse aplikacioni mbyllet para se mesazhi të arrijë në bisedë, ju mund ta lexoni prapë këtu. Ruhet vetëm në memorien e aplikacionit dhe nuk është pjesë e kopjeve rezervë.</string>
+    <string name="journal_empty">Asgjë nuk është marrë në 24 orët e fundit.</string>
+    <string name="journal_direct">Mesazh direkt</string>
+    <string name="journal_channel">Kanali</string>
+    <string name="journal_clear">Pastro historikun</string>
+</resources>

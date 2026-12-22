@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">المستلَم خلال آخر 24 ساعة</string>
+    <string name="journal_summary">الرسائل كما وصلت من الراديو</string>
+    <string name="journal_info">يُسجَّل هنا كل رسالة مستلمة لحظة وصولها من الراديو، لمدة 24 ساعة. إذا أُغلق التطبيق قبل أن تصل رسالة إلى المحادثة، يمكنك قراءتها هنا. تُحفظ فقط في ذاكرة التطبيق ولا تدخل ضمن النسخ الاحتياطية.</string>
+    <string name="journal_empty">لم يُستلم شيء خلال آخر 24 ساعة.</string>
+    <string name="journal_direct">رسالة خاصة</string>
+    <string name="journal_channel">القناة</string>
+    <string name="journal_clear">مسح السجل</string>
+</resources>

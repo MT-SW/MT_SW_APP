@@ -169,6 +169,7 @@ class MeshDataHandlerTest {
     fun setUp() {
         handler =
             MeshDataHandlerImpl(
+                receivedJournal = mock(MockMode.autofill),
                 gpioReplies = GpioReplies(),
                 nodeManager = nodeManager,
                 serviceStateWriter = serviceRepository,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Recibidos en las últimas 24 horas</string>
+    <string name="journal_summary">Mensajes tal como llegaron desde la radio</string>
+    <string name="journal_info">Cada mensaje recibido se anota aquí en el momento en que llega desde la radio, durante 24 horas. Si la aplicación se cierra antes de que un mensaje llegue a la conversación, puede leerlo aquí. Se guarda solo en la memoria de la aplicación y no forma parte de las copias de seguridad.</string>
+    <string name="journal_empty">No se ha recibido nada en las últimas 24 horas.</string>
+    <string name="journal_direct">Mensaje directo</string>
+    <string name="journal_channel">Canal</string>
+    <string name="journal_clear">Borrar el historial</string>
+</resources>

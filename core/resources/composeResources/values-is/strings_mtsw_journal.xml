@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Móttekið síðasta sólarhringinn</string>
+    <string name="journal_summary">Skilaboð eins og þau bárust frá útvarpinu</string>
+    <string name="journal_info">Sérhvert móttekið skilaboð er skráð hér um leið og það berst frá útvarpinu, í 24 klukkustundir. Ef forritinu er lokað áður en skilaboðin ná í samtalið, er hægt að lesa þau hér samt. Þau eru aðeins geymd í minni forritsins og eru ekki hluti af öryggisafritum.</string>
+    <string name="journal_empty">Ekkert hefur borist síðasta sólarhringinn.</string>
+    <string name="journal_direct">Bein skilaboð</string>
+    <string name="journal_channel">Rás</string>
+    <string name="journal_clear">Hreinsa feril</string>
+</resources>

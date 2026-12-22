@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Odebrane z 24 godzin</string>
+    <string name="journal_summary">Wiadomości tak, jak przyszły z radia</string>
+    <string name="journal_info">Każda odebrana wiadomość jest tu zapisywana od razu po przyjściu z radia, na 24 godziny. Gdy aplikacja wyłączy się, zanim wiadomość trafi do rozmowy, nadal przeczytasz ją tutaj. Zapis zostaje tylko w pamięci aplikacji i nie trafia do kopii zapasowych.</string>
+    <string name="journal_empty">Nic nie przyszło w ostatnich 24 godzinach.</string>
+    <string name="journal_direct">Wiadomość bezpośrednia</string>
+    <string name="journal_channel">Kanał</string>
+    <string name="journal_clear">Wyczyść historię</string>
+</resources>

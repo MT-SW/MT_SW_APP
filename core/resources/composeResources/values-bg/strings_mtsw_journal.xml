@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Получени за последните 24 часа</string>
+    <string name="journal_summary">Съобщения такива, каквито са дошли от радиото</string>
+    <string name="journal_info">Всяко получено съобщение се записва тук в момента, в който пристигне от радиото, за 24 часа. Ако приложението се затвори, преди съобщението да стигне до разговора, пак можете да го прочетете тук. Съхранява се само в паметта на приложението и не е част от резервните копия.</string>
+    <string name="journal_empty">Нищо не е получено през последните 24 часа.</string>
+    <string name="journal_direct">Лично съобщение</string>
+    <string name="journal_channel">Канал</string>
+    <string name="journal_clear">Изчисти историята</string>
+</resources>

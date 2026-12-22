@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">過去24時間に受信</string>
+    <string name="journal_summary">無線から届いたとおりのメッセージ</string>
+    <string name="journal_info">受信したすべてのメッセージは、無線から届いた瞬間にここに記録され、24時間保存されます。メッセージが会話に表示される前にアプリが終了しても、ここで読むことができます。データはアプリのメモリにのみ保存され、バックアップには含まれません。</string>
+    <string name="journal_empty">過去24時間に受信したものはありません。</string>
+    <string name="journal_direct">ダイレクトメッセージ</string>
+    <string name="journal_channel">チャンネル</string>
+    <string name="journal_clear">履歴を消去</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Mottatt de siste 24 timene</string>
+    <string name="journal_summary">Meldinger slik de kom fra radioen</string>
+    <string name="journal_info">Hver mottatt melding blir notert her i det øyeblikket den kommer fra radioen, i 24 timer. Hvis appen lukkes før en melding har nådd samtalen, kan du likevel lese den her. Den lagres bare i appens minne og er ikke en del av sikkerhetskopiene.</string>
+    <string name="journal_empty">Ingenting er mottatt de siste 24 timene.</string>
+    <string name="journal_direct">Direktemelding</string>
+    <string name="journal_channel">Kanal</string>
+    <string name="journal_clear">Tøm historikken</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Resevwa nan dènye 24 èdtan yo</string>
+    <string name="journal_summary">Mesaj jan yo te rive soti nan radyo a</string>
+    <string name="journal_info">Chak mesaj ki resevwa yo note isit la nan moman li rive soti nan radyo a, pandan 24 èdtan. Si aplikasyon an fèmen anvan yon mesaj rive nan konvèsasyon an, ou ka toujou li l isit la. Li sèlman sove nan memwa aplikasyon an e li pa fè pati sovgad yo.</string>
+    <string name="journal_empty">Pa gen anyen ki resevwa nan dènye 24 èdtan yo.</string>
+    <string name="journal_direct">Mesaj dirèk</string>
+    <string name="journal_channel">Kanal</string>
+    <string name="journal_clear">Efase istwa a</string>
+</resources>

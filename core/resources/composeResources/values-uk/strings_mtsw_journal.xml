@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Отримано за останні 24 години</string>
+    <string name="journal_summary">Повідомлення такими, якими вони надійшли з радіо</string>
+    <string name="journal_info">Кожне отримане повідомлення записується тут одразу, як надходить із радіо, і зберігається 24 години. Якщо застосунок закриється раніше, ніж повідомлення потрапить у розмову, ви зможете прочитати його тут. Воно зберігається лише в пам’яті застосунку і не входить до резервних копій.</string>
+    <string name="journal_empty">За останні 24 години нічого не отримано.</string>
+    <string name="journal_direct">Особисте повідомлення</string>
+    <string name="journal_channel">Канал</string>
+    <string name="journal_clear">Очистити історію</string>
+</resources>

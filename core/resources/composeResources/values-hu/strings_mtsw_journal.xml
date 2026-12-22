@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Az elmúlt 24 órában érkezett</string>
+    <string name="journal_summary">Az üzenetek úgy, ahogy a rádióból érkeztek</string>
+    <string name="journal_info">Minden beérkezett üzenet a rádióból való érkezés pillanatában itt rögzítésre kerül, 24 órán át. Ha az alkalmazás bezárul, mielőtt az üzenet eljutna a beszélgetésbe, itt továbbra is elolvashatja. Csak az alkalmazás memóriájában tárolódik, és nem része a biztonsági mentéseknek.</string>
+    <string name="journal_empty">Az elmúlt 24 órában nem érkezett semmi.</string>
+    <string name="journal_direct">Közvetlen üzenet</string>
+    <string name="journal_channel">Csatorna</string>
+    <string name="journal_clear">Előzmények törlése</string>
+</resources>

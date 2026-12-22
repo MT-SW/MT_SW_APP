@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">התקבלו ב-24 השעות האחרונות</string>
+    <string name="journal_summary">הודעות כפי שהגיעו מהרדיו</string>
+    <string name="journal_info">כל הודעה שהתקבלה נרשמת כאן ברגע שהיא מגיעה מהרדיו, למשך 24 שעות. אם האפליקציה נסגרת לפני שהודעה מגיעה לשיחה, אפשר עדיין לקרוא אותה כאן. היא נשמרת רק בזיכרון של האפליקציה ואינה חלק מהגיבויים.</string>
+    <string name="journal_empty">לא התקבל דבר ב-24 השעות האחרונות.</string>
+    <string name="journal_direct">הודעה ישירה</string>
+    <string name="journal_channel">ערוץ</string>
+    <string name="journal_clear">ניקוי היסטוריה</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">过去 24 小时内接收的消息</string>
+    <string name="journal_summary">按无线电原样传来的消息</string>
+    <string name="journal_info">每条接收到的消息都会在从无线电到达的那一刻记录在此处，保存 24 小时。如果应用在消息送达会话之前关闭，您仍可以在此处查看。这些内容仅保存在应用内存中，不包含在备份中。</string>
+    <string name="journal_empty">过去 24 小时内没有收到任何消息。</string>
+    <string name="journal_direct">私聊消息</string>
+    <string name="journal_channel">频道</string>
+    <string name="journal_clear">清除历史记录</string>
+</resources>

@@ -40,6 +40,7 @@ import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlin.reflect.KClass
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.navigation.NodesRoute
@@ -70,6 +71,7 @@ import org.meshtastic.feature.settings.mtsw.ElementLookScreen
 import org.meshtastic.feature.settings.mtsw.MessageArchiveScreen
 import org.meshtastic.feature.settings.mtsw.MtSwFeaturesScreen
 import org.meshtastic.feature.settings.mtsw.MtSwOtherFeaturesScreen
+import org.meshtastic.feature.settings.mtsw.ReceivedHistoryScreen
 import org.meshtastic.feature.settings.mtsw.SmartFeaturesScreen
 import org.meshtastic.feature.settings.mtsw.SosScreen
 import org.meshtastic.feature.settings.radio.CleanNodeDatabaseScreen
@@ -107,7 +109,6 @@ import org.meshtastic.feature.settings.sniffer.SnifferLogViewModel
 import org.meshtastic.feature.settings.sniffer.SnifferPanelViewModel
 import org.meshtastic.feature.settings.sniffer.SnifferSettingsScreen
 import org.meshtastic.feature.settings.sniffer.mqtt.MqttSnifferLogViewModel
-import kotlin.reflect.KClass
 
 /**
  * Identifies whether the active back stack is outside settings, local settings, or remote settings for one node.
@@ -558,6 +559,9 @@ fun EntryProviderScope<NavKey>.settingsGraph(
     }
     entry<SettingsRoute.MessageArchive> {
         MessageArchiveScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() })
+    }
+    entry<SettingsRoute.ReceivedHistory> {
+        ReceivedHistoryScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() })
     }
     entry<SettingsRoute.Sos> { SosScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() }) }
     entry<SettingsRoute.MtSwOtherFeatures> {

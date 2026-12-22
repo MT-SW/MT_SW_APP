@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">過去 24 小時內接收的訊息</string>
+    <string name="journal_summary">依無線電原樣傳來的訊息</string>
+    <string name="journal_info">每則接收到的訊息會在從無線電抵達的那一刻記錄於此，保存 24 小時。若應用程式在訊息送達對話前關閉，您仍可在此查看。這些內容只保存在應用程式記憶體中，不包含在備份內。</string>
+    <string name="journal_empty">過去 24 小時內沒有收到任何訊息。</string>
+    <string name="journal_direct">私人訊息</string>
+    <string name="journal_channel">頻道</string>
+    <string name="journal_clear">清除紀錄</string>
+</resources>

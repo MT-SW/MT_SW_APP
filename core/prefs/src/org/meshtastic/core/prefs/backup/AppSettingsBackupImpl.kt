@@ -269,6 +269,8 @@ class AppSettingsBackupImpl(
         /** One-time marks, warning timers, the chosen connection and AI model choices stay with their installation. */
         val EXCLUDED_KEYS =
             setOf(
+                // The one-day journal of received messages stays in the app's own memory.
+                "received_journal",
                 "whats_new_seen_build",
                 "whats_new_seen_stable",
                 "whats_new_full_pending",

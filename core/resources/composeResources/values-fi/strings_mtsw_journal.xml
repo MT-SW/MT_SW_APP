@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Vastaanotetut viimeisen 24 tunnin aikana</string>
+    <string name="journal_summary">Viestit sellaisina kuin ne tulivat radiosta</string>
+    <string name="journal_info">Jokainen vastaanotettu viesti kirjataan tänne heti, kun se tulee radiosta, 24 tunnin ajan. Jos sovellus suljetaan ennen kuin viesti ehtii keskusteluun, voit lukea sen silti täältä. Tieto säilytetään vain sovelluksen muistissa, eikä se kuulu varmuuskopioihin.</string>
+    <string name="journal_empty">Viimeisen 24 tunnin aikana ei ole vastaanotettu mitään.</string>
+    <string name="journal_direct">Yksityisviesti</string>
+    <string name="journal_channel">Kanava</string>
+    <string name="journal_clear">Tyhjennä historia</string>
+</resources>

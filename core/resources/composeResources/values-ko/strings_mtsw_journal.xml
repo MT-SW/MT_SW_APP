@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">최근 24시간 동안 수신</string>
+    <string name="journal_summary">무선으로 받은 그대로의 메시지</string>
+    <string name="journal_info">받은 모든 메시지는 무선으로 도착하는 순간 여기에 기록되며, 24시간 동안 보관됩니다. 메시지가 대화에 나타나기 전에 앱이 종료되더라도 여기에서 읽을 수 있습니다. 앱 메모리에만 저장되며 백업에는 포함되지 않습니다.</string>
+    <string name="journal_empty">최근 24시간 동안 수신한 내용이 없습니다.</string>
+    <string name="journal_direct">개인 메시지</string>
+    <string name="journal_channel">채널</string>
+    <string name="journal_clear">기록 지우기</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Recibidas nas últimas 24 horas</string>
+    <string name="journal_summary">Mensaxes tal e como chegaron desde a radio</string>
+    <string name="journal_info">Cada mensaxe recibida anótase aquí no momento en que chega desde a radio, durante 24 horas. Se a aplicación se pecha antes de que unha mensaxe chegue á conversa, aínda podes lela aquí. Gárdase só na memoria da aplicación e non forma parte das copias de seguranza.</string>
+    <string name="journal_empty">Nas últimas 24 horas non se recibiu nada.</string>
+    <string name="journal_direct">Mensaxe directa</string>
+    <string name="journal_channel">Canal</string>
+    <string name="journal_clear">Borrar o historial</string>
+</resources>

@@ -21,6 +21,7 @@ import co.touchlab.kermit.Severity
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlin.time.Instant
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.firstOrNull
 import okio.ByteString.Companion.toByteString
@@ -65,6 +66,8 @@ import org.meshtastic.core.repository.PlatformAnalytics
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.RadioSessionContext
+import org.meshtastic.core.repository.ReceivedJournal
+import org.meshtastic.core.repository.ReceivedJournalEntry
 import org.meshtastic.core.repository.RemoteShellHandler
 import org.meshtastic.core.repository.SenderMutePrefs
 import org.meshtastic.core.repository.ServiceStateWriter
@@ -93,7 +96,6 @@ import org.meshtastic.proto.StatusMessage
 import org.meshtastic.proto.Waypoint
 import org.meshtastic.sdk.MeshEvent
 import org.meshtastic.sdk.isExpired
-import kotlin.time.Instant
 
 /**
  * Implementation of [MeshDataHandler] that decodes and routes incoming mesh data packets.
@@ -129,6 +131,7 @@ class MeshDataHandlerImpl(
     private val activeConversationTracker: ActiveConversationTracker,
     private val senderMutePrefs: SenderMutePrefs,
     private val sosAlarm: SosAlarmCenter,
+    private val receivedJournal: ReceivedJournal,
     private val scope: ServiceScope,
 ) : MeshDataHandler {
 
@@ -484,9 +487,27 @@ class MeshDataHandlerImpl(
         if (dataPacket.dataType !in PERSISTED_DATA_PORT_NUMBERS) return
         // Taken here, while packets still come one by one: the saves below run in parallel and finish in any order.
         val arrival = nextArrivalTime()
+        noteReceived(dataPacket, myNodeNum, arrival)
         radioInterfaceService.launchSessionWork(scope, session) {
             persistDataPacket(dataPacket, myNodeNum, updateNotification, arrival)
         }
+    }
+
+    /** Written before anything else is done with the message, so it is not lost when saving it fails. */
+    private fun noteReceived(dataPacket: DataPacket, myNodeNum: Int, arrival: Long) {
+        if (dataPacket.dataType != PortNum.TEXT_MESSAGE_APP.value || dataPacket.isFromLocal(myNodeNum)) return
+        val text = dataPacket.text ?: return
+        receivedJournal.add(
+            ReceivedJournalEntry(
+                time = arrival,
+                from = dataPacket.from.orEmpty(),
+                packetId = dataPacket.id,
+                senderName = getSenderName(dataPacket),
+                direct = dataPacket.destination !is NodeAddress.Broadcast,
+                contactKey = dataPacket.contactKey(myNodeNum),
+                text = text,
+            ),
+        )
     }
 
     private var lastArrival = 0L

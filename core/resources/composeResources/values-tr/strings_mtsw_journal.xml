@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Son 24 saatte alınanlar</string>
+    <string name="journal_summary">Mesajlar radyodan geldikleri şekliyle</string>
+    <string name="journal_info">Alınan her mesaj, radyodan geldiği anda burada 24 saat boyunca kaydedilir. Mesaj sohbete ulaşmadan uygulama kapanırsa, mesajı yine de burada okuyabilirsiniz. Yalnızca uygulamanın belleğinde tutulur ve yedeklemelere dahil edilmez.</string>
+    <string name="journal_empty">Son 24 saatte hiçbir şey alınmadı.</string>
+    <string name="journal_direct">Doğrudan mesaj</string>
+    <string name="journal_channel">Kanal</string>
+    <string name="journal_clear">Geçmişi temizle</string>
+</resources>

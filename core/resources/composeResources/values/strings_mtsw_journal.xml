@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Received in the last 24 hours</string>
+    <string name="journal_summary">Messages as they came from the radio</string>
+    <string name="journal_info">Every received message is noted here the moment it comes from the radio, for 24 hours. If the app closes before a message reaches the conversation, you can still read it here. It is kept only in the memory of the app and is not part of the backups.</string>
+    <string name="journal_empty">Nothing received in the last 24 hours.</string>
+    <string name="journal_direct">Direct message</string>
+    <string name="journal_channel">Channel</string>
+    <string name="journal_clear">Clear the history</string>
+</resources>

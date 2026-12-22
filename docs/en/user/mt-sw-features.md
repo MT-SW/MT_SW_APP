@@ -143,6 +143,8 @@ When "Start with the computer" is on, a "Start in the tray" switch appears under
 
 **Our firmware.** In the update screen choose “MT_SW”: the file for your board is downloaded from the MT_SW_FIRMWARE releases on GitHub and checked against its checksum. The newest version is taken by default and any other can be picked from the version list; the screen shows whether it is newer than the one on the device. In the file choice you can also pick a version from the list (original or ours) instead of your own file. The board model can be changed too (only within the same chip family, so foreign firmware is not written). “Original” holds the usual channels (stable, alpha, local file). Internet is needed.
 
+**Received in the last 24 hours.** “MT_SW features” → “Received in the last 24 hours” shows messages as they came from the radio, even when the app closed before they reached the conversation. They disappear after 24 hours; they are in no file and in no backup.
+
 ## SOS
 
 While the SOS button is held, a large pulsing button appears in the middle of the screen; the white line runs on it in step with the one on the button under the finger.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Атрыманыя за апошнія 24 гадзіны</string>
+    <string name="journal_summary">Паведамленні такімі, якімі яны прыйшлі з радыё</string>
+    <string name="journal_info">Кожнае атрыманае паведамленне запісваецца тут адразу, як прыходзіць з радыё, на 24 гадзіны. Калі праграма закрыецца, перш чым паведамленне трапіць у размову, яго можна будзе прачытаць тут. Захоўваецца толькі ў памяці праграмы і не ўваходзіць у рэзервовыя копіі.</string>
+    <string name="journal_empty">За апошнія 24 гадзіны нічога не атрымана.</string>
+    <string name="journal_direct">Асабістае паведамленне</string>
+    <string name="journal_channel">Канал</string>
+    <string name="journal_clear">Ачысціць гісторыю</string>
+</resources>

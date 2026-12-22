@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Přijaté za posledních 24 hodin</string>
+    <string name="journal_summary">Zprávy tak, jak přišly z rádia</string>
+    <string name="journal_info">Každá přijatá zpráva se sem zapíše ve chvíli, kdy přijde z rádia, a to na 24 hodin. Pokud se aplikace zavře dřív, než zpráva dorazí do konverzace, můžete si ji přečíst tady. Uchovává se jen v paměti aplikace a není součástí záloh.</string>
+    <string name="journal_empty">Za posledních 24 hodin nic přijato nebylo.</string>
+    <string name="journal_direct">Přímá zpráva</string>
+    <string name="journal_channel">Kanál</string>
+    <string name="journal_clear">Vymazat historii</string>
+</resources>

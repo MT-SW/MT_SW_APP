@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">In den letzten 24 Stunden empfangen</string>
+    <string name="journal_summary">Nachrichten so, wie sie vom Funkgerät kamen</string>
+    <string name="journal_info">Jede empfangene Nachricht wird hier im Moment des Eingangs vom Funkgerät 24 Stunden lang festgehalten. Wenn die App geschlossen wird, bevor eine Nachricht in der Unterhaltung ankommt, können Sie sie hier trotzdem lesen. Sie wird nur im Speicher der App gehalten und ist nicht Teil der Sicherungen.</string>
+    <string name="journal_empty">In den letzten 24 Stunden wurde nichts empfangen.</string>
+    <string name="journal_direct">Direktnachricht</string>
+    <string name="journal_channel">Kanal</string>
+    <string name="journal_clear">Verlauf löschen</string>
+</resources>

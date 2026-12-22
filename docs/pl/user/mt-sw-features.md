@@ -143,6 +143,8 @@ Gdy włączysz „Uruchamiaj z komputerem”, pod spodem pojawia się przełącz
 
 **Nasze oprogramowanie.** Na ekranie aktualizacji wybierz „Nasze MT_SW”, a plik dla Twojej płytki pobierze się z wydań MT_SW_FIRMWARE na GitHubie i zostanie sprawdzony sumą kontrolną. Domyślnie brana jest najnowsza wersja, a z listy „wersja” wybierzesz dowolną inną; ekran pokazuje, czy jest nowsza od tej w urządzeniu. Przy wyborze pliku możesz też zamiast własnego pliku wskazać wersję z listy (oryginalną lub naszą). Model płytki też można zmienić (tylko w tej samej rodzinie układów, żeby nie wgrać obcego oprogramowania). „Oryginalne” to dawne kanały (stabilne, alpha, plik lokalny). Potrzebny internet.
 
+**Odebrane z 24 godzin.** „Funkcje MT_SW” → „Odebrane z 24 godzin” pokazuje wiadomości tak, jak przyszły z radia, nawet gdy aplikacja wyłączyła się, zanim trafiły do rozmowy. Po 24 godzinach znikają; nie ma ich w plikach ani w kopiach zapasowych.
+
 ## SOS
 
 Podczas przytrzymywania przycisku SOS na środku ekranu pojawia się duży, pulsujący przycisk; biała linia biegnie na nim równo z tą na przycisku pod palcem.

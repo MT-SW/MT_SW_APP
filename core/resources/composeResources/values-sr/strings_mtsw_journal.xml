@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Примљено у последња 24 сата</string>
+    <string name="journal_summary">Поруке онакве како су стигле са радија</string>
+    <string name="journal_info">Свака примљена порука се овде бележи у тренутку када стигне са радија, 24 сата. Ако се апликација затвори пре него што порука стигне до разговора, и даље можете да је прочитате овде. Чува се само у меморији апликације и није део резервних копија.</string>
+    <string name="journal_empty">Ништа није примљено у последња 24 сата.</string>
+    <string name="journal_direct">Директна порука</string>
+    <string name="journal_channel">Канал</string>
+    <string name="journal_clear">Обриши историју</string>
+</resources>

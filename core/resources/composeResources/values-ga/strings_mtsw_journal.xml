@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Faighte le 24 uair an chloig anuas</string>
+    <string name="journal_summary">Teachtaireachtaí mar a tháinig siad ón raidió</string>
+    <string name="journal_info">Taifeadtar gach teachtaireacht a fhaightear anseo an nóiméad a thagann sí ón raidió, ar feadh 24 uair an chloig. Má dhúntar an aip sula sroicheann teachtaireacht an comhrá, is féidir leat í a léamh anseo fós. Ní stóráiltear ach i gcuimhne na haipe í, agus ní chuimsítear í sna cúltacaí.</string>
+    <string name="journal_empty">Ní bhfuarthas rud ar bith sna 24 uair an chloig anuas.</string>
+    <string name="journal_direct">Teachtaireacht dhíreach</string>
+    <string name="journal_channel">Cainéal</string>
+    <string name="journal_clear">Glan an stair</string>
+</resources>

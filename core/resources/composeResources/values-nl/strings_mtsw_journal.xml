@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">In de afgelopen 24 uur ontvangen</string>
+    <string name="journal_summary">Berichten zoals ze van de radio kwamen</string>
+    <string name="journal_info">Elk ontvangen bericht wordt hier genoteerd op het moment dat het van de radio komt, gedurende 24 uur. Als de app wordt afgesloten voordat een bericht in het gesprek verschijnt, kunt u het hier toch lezen. Het wordt alleen in het geheugen van de app bewaard en maakt geen deel uit van de back-ups.</string>
+    <string name="journal_empty">In de afgelopen 24 uur is niets ontvangen.</string>
+    <string name="journal_direct">Direct bericht</string>
+    <string name="journal_channel">Kanaal</string>
+    <string name="journal_clear">Geschiedenis wissen</string>
+</resources>
