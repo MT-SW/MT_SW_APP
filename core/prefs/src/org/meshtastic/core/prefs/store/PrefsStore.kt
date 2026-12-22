@@ -60,7 +60,7 @@ interface PrefsSnapshot {
 
     /**
      * Every stored value by its key. MT_SW: lets a setting family with a dynamic key prefix (channel descriptions, the
-     * appearance options) be read back; the browser store, which our app does not use, returns nothing.
+     * appearance options) be read back, and the settings backup read every value.
      */
     fun asMap(): Map<PrefsKey<*>, Any> = emptyMap()
 

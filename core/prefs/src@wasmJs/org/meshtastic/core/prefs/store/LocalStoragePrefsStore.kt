@@ -51,6 +51,8 @@ private class LocalStorageSnapshot(private val namespace: String) : PrefsSnapsho
     override fun <T> get(key: PrefsKey<T>): T? = decode(localStorage.getItem(storageKey(namespace, key)), key.type)
 
     override fun contains(key: PrefsKey<*>): Boolean = localStorage.getItem(storageKey(namespace, key)) != null
+
+    override fun asMap(): Map<PrefsKey<*>, Any> = readAll(namespace)
 }
 
 private class LocalStorageEditor(private val namespace: String) : PrefsSnapshot.Editor {
@@ -60,14 +62,36 @@ private class LocalStorageEditor(private val namespace: String) : PrefsSnapshot.
 
     override fun <T> set(key: PrefsKey<T>, value: T) {
         localStorage.setItem(storageKey(namespace, key), encode(value, key.type))
+        localStorage.setItem(typeKey(namespace, key.name), key.type.name)
     }
 
     override fun <T> remove(key: PrefsKey<T>) {
         localStorage.removeItem(storageKey(namespace, key))
+        localStorage.removeItem(typeKey(namespace, key.name))
     }
+
+    override fun asMap(): Map<PrefsKey<*>, Any> = readAll(namespace)
 }
 
 private fun storageKey(namespace: String, key: PrefsKey<*>): String = "$namespace:${key.name}"
+
+// localStorage holds only text, so each value's type is kept beside it for [readAll] (settings backups, key families).
+private fun typeKey(namespace: String, name: String): String = "type!$namespace:$name"
+
+private fun readAll(namespace: String): Map<PrefsKey<*>, Any> {
+    val prefix = "$namespace:"
+    val names = (0 until localStorage.length).mapNotNull { localStorage.key(it) }.filter { it.startsWith(prefix) }
+    return buildMap {
+        for (stored in names) {
+            val name = stored.removePrefix(prefix)
+            val saved = localStorage.getItem(typeKey(namespace, name))
+            val type = PrefsKeyType.entries.firstOrNull { it.name == saved } ?: PrefsKeyType.STRING
+            val key = PrefsKey<Any>(name, type)
+            val value: Any? = decode(localStorage.getItem(stored), type)
+            if (value != null) put(key, value)
+        }
+    }
+}
 
 // Matches the '|'-joined convention UiPrefsImpl's own firmwareUpdateNotificationKeys already uses for a
 // Set<String>-shaped preference — reusing it here rather than inventing a new serialization format. As there, a set
