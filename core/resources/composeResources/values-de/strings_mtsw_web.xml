@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Helfen, Fehler zu finden?</string>
+    <string name="web_diag_body">Warnungen und Fehler werden zusammen mit der App-Version, dem Browser, dem Gerätemodell und der Firmware an unseren Server gesendet. Nachrichten, Namen, Positionen, Adressen und Schlüssel werden vor dem Senden entfernt.</string>
+    <string name="web_diag_yes">Senden</string>
+    <string name="web_diag_no">Nicht senden</string>
+    <string name="web_diag_switch">Diagnose senden</string>
+    <string name="web_ble_pick_title">Gerät im Update-Modus wählen</string>
+    <string name="web_ble_pick_body">Das Gerät hat für das Update neu gestartet, und der Browser sieht es als neues Gerät. Wähle es im Browserfenster, das sich öffnet.</string>
+    <string name="web_ble_pick_button">Gerät wählen</string>
+    <string name="web_data_notice">Das ist die Browserversion. Die Datenbank deines Geräts, Nachrichten, Einstellungen und Sicherungen bleiben nur in diesem Browser und in den Dateien, die du selbst herunterlädst. Unser Server stellt nur die Anwendung bereit. Das Einzige, was wir erfassen, und nur mit deiner Zustimmung, ist ein Protokoll von Warnungen und Fehlern ohne deine Daten.</string>
+</resources>

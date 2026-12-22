@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Ou vle ede nou jwenn erè yo?</string>
+    <string name="web_diag_body">Avètisman ak erè yo voye sou sèvè nou an, ansanm ak vèsyon aplikasyon an, navigatè a, modèl aparèy la ak firmware a. Mesaj, non, pozisyon, adrès ak kle yo retire anvan yo voye.</string>
+    <string name="web_diag_yes">Voye</string>
+    <string name="web_diag_no">Pa voye</string>
+    <string name="web_diag_switch">Voye dyagnostik</string>
+    <string name="web_ble_pick_title">Chwazi aparèy la nan mòd mizajou</string>
+    <string name="web_ble_pick_body">Aparèy la rekòmanse pou mizajou an, epi navigatè a wè li kòm yon nouvo aparèy. Chwazi li nan fenèt navigatè ki pral louvri a.</string>
+    <string name="web_ble_pick_button">Chwazi aparèy</string>
+    <string name="web_data_notice">Sa a se vèsyon navigatè a. Baz done aparèy ou an, mesaj yo, paramèt yo ak kopi sekirite yo rete sèlman nan navigatè sa a ak nan fichye ou telechaje tèt ou. Sèvè nou an sèlman bay aplikasyon an. Sèl bagay nou kolekte, e sèlman ak konsantman ou, se yon jounal avètisman ak erè san done ou yo.</string>
+</resources>

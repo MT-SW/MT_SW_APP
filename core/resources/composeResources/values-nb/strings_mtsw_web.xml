@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Hjelpe med å finne feil?</string>
+    <string name="web_diag_body">Advarsler og feil sendes til serveren vår, sammen med appversjon, nettleser, enhetsmodell og firmware. Meldinger, navn, posisjoner, adresser og nøkler fjernes før sending.</string>
+    <string name="web_diag_yes">Send</string>
+    <string name="web_diag_no">Ikke send</string>
+    <string name="web_diag_switch">Send diagnostikk</string>
+    <string name="web_ble_pick_title">Velg enheten i oppdateringsmodus</string>
+    <string name="web_ble_pick_body">Enheten startet på nytt for oppdateringen, og nettleseren ser den som en ny enhet. Velg den i nettleservinduet som åpnes.</string>
+    <string name="web_ble_pick_button">Velg enhet</string>
+    <string name="web_data_notice">Dette er nettleserversjonen. Enhetens database, meldinger, innstillinger og kopier blir bare i denne nettleseren og i filene du laster ned selv. Serveren vår leverer bare appen. Det eneste vi samler inn, og bare med ditt samtykke, er en logg over advarsler og feil uten dine data.</string>
+</resources>

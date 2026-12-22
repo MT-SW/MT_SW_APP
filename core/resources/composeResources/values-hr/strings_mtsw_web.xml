@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Pomoći u pronalaženju grešaka?</string>
+    <string name="web_diag_body">Upozorenja i greške šalju se na naš poslužitelj, zajedno s verzijom aplikacije, preglednikom, modelom uređaja i firmwareom. Poruke, imena, pozicije, adrese i ključevi uklanjaju se prije slanja.</string>
+    <string name="web_diag_yes">Šalji</string>
+    <string name="web_diag_no">Ne šalji</string>
+    <string name="web_diag_switch">Šalji dijagnostiku</string>
+    <string name="web_ble_pick_title">Odaberi uređaj u načinu ažuriranja</string>
+    <string name="web_ble_pick_body">Uređaj se ponovno pokrenuo za ažuriranje i preglednik ga vidi kao novi. Odaberi ga u prozoru preglednika koji će se otvoriti.</string>
+    <string name="web_ble_pick_button">Odaberi uređaj</string>
+    <string name="web_data_notice">Ovo je verzija za preglednik. Baza podataka tvog uređaja, poruke, postavke i sigurnosne kopije ostaju samo u ovom pregledniku i u datotekama koje ćeš sam preuzeti. Naš poslužitelj samo isporučuje aplikaciju. Jedino što prikupljamo, i to samo uz tvoj pristanak, dnevnik upozorenja i grešaka bez tvojih podataka.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Pomagaš pri iskanju napak?</string>
+    <string name="web_diag_body">Opozorila in napake pošiljamo na naš strežnik skupaj z različico aplikacije, brskalnikom, modelom naprave in vdelano programsko opremo. Sporočila, imena, položaji, naslovi in ključi se pred pošiljanjem odstranijo.</string>
+    <string name="web_diag_yes">Pošlji</string>
+    <string name="web_diag_no">Ne pošiljaj</string>
+    <string name="web_diag_switch">Pošlji diagnostiko</string>
+    <string name="web_ble_pick_title">Izberi napravo v načinu posodobitve</string>
+    <string name="web_ble_pick_body">Naprava se je za posodobitev znova zagnala in brskalnik jo vidi kot novo. Izberi jo v oknu brskalnika, ki se bo odprl.</string>
+    <string name="web_ble_pick_button">Izberi napravo</string>
+    <string name="web_data_notice">To je različica za brskalnik. Podatkovna zbirka tvoje naprave, sporočila, nastavitve in varnostne kopije ostanejo samo v tem brskalniku in v datotekah, ki jih prenašaš sam. Naš strežnik samo zagotavlja aplikacijo. Edino, kar zbiramo, in le s tvojim soglasjem, je dnevnik opozoril in napak brez tvojih podatkov.</string>
+</resources>

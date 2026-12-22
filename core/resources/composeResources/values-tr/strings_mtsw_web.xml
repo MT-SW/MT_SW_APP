@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Hata bulmaya yardım eder misin?</string>
+    <string name="web_diag_body">Uyarılar ve hatalar; uygulama sürümü, tarayıcı, cihaz modeli ve firmware ile birlikte sunucumuza gönderilir. Mesajlar, adlar, konumlar, adresler ve anahtarlar gönderilmeden önce kaldırılır.</string>
+    <string name="web_diag_yes">Gönder</string>
+    <string name="web_diag_no">Gönderme</string>
+    <string name="web_diag_switch">Tanılamayı gönder</string>
+    <string name="web_ble_pick_title">Güncelleme modundaki cihazı seçin</string>
+    <string name="web_ble_pick_body">Cihaz güncelleme için yeniden başladı ve tarayıcı onu yeni bir cihaz olarak görüyor. Açılacak tarayıcı penceresinde onu seçin.</string>
+    <string name="web_ble_pick_button">Cihazı seç</string>
+    <string name="web_data_notice">Bu, tarayıcı sürümüdür. Cihazının veritabanı, mesajlar, ayarlar ve yedekler yalnızca bu tarayıcıda ve kendi indirdiğin dosyalarda kalır. Sunucumuz yalnızca uygulamayı sunar. Topladığımız tek şey, yalnızca senin onayınla, verilerin olmadan bir uyarı ve hata günlüğüdür.</string>
+</resources>

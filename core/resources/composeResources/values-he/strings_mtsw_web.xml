@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">לעזור למצוא שגיאות?</string>
+    <string name="web_diag_body">אזהרות ושגיאות נשלחות לשרת שלנו, יחד עם גרסת האפליקציה, הדפדפן, דגם המכשיר והקושחה. הודעות, שמות, מיקומים, כתובות ומפתחות מוסרים לפני השליחה.</string>
+    <string name="web_diag_yes">שלח</string>
+    <string name="web_diag_no">אל תשלח</string>
+    <string name="web_diag_switch">שלח אבחון</string>
+    <string name="web_ble_pick_title">בחר את המכשיר במצב עדכון</string>
+    <string name="web_ble_pick_body">המכשיר הופעל מחדש לעדכון, והדפדפן רואה בו מכשיר חדש. בחר אותו בחלון הדפדפן שייפתח.</string>
+    <string name="web_ble_pick_button">בחר מכשיר</string>
+    <string name="web_data_notice">זוהי גרסת הדפדפן. מסד הנתונים של המכשיר שלך, ההודעות, ההגדרות והגיבויים נשארים רק בדפדפן הזה ובקבצים שתוריד בעצמך. השרת שלנו רק מספק את האפליקציה. הדבר היחיד שאנו אוספים, ורק באישורך, הוא יומן של אזהרות ושגיאות ללא הנתונים שלך.</string>
+</resources>

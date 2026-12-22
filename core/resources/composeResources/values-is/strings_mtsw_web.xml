@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Viltu hjálpa til við að finna villur?</string>
+    <string name="web_diag_body">Viðvaranir og villur eru sendar á þjóninn okkar, ásamt útgáfu forritsins, vafranum, gerð tækisins og fastbúnaði. Skilaboð, nöfn, staðsetningar, heimilisföng og lyklar eru fjarlægð áður en þau eru send.</string>
+    <string name="web_diag_yes">Senda</string>
+    <string name="web_diag_no">Ekki senda</string>
+    <string name="web_diag_switch">Senda greiningar</string>
+    <string name="web_ble_pick_title">Veldu tækið í uppfærsluham</string>
+    <string name="web_ble_pick_body">Tækið endurræsti sig vegna uppfærslunnar og vafrinn sér það sem nýtt tæki. Veldu það í vafragluggann sem opnast.</string>
+    <string name="web_ble_pick_button">Velja tæki</string>
+    <string name="web_data_notice">Þetta er vafraútgáfan. Gagnagrunnur tækisins þíns, skilaboð, stillingar og afrit haldast eingöngu í þessum vafra og í skrám sem þú sækir sjálf. Þjónninn okkar sér aðeins um að afhenda forritið. Það eina sem við söfnum, og aðeins með þínu samþykki, er skrá yfir viðvaranir og villur án gagna þinna.</string>
+</resources>

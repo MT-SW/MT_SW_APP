@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">오류를 찾는 데 도움을 주시겠어요?</string>
+    <string name="web_diag_body">경고와 오류는 앱 버전, 브라우저, 기기 모델, 펌웨어와 함께 당사 서버로 전송됩니다. 메시지, 이름, 위치, 주소, 키는 전송 전에 삭제됩니다.</string>
+    <string name="web_diag_yes">보내기</string>
+    <string name="web_diag_no">보내지 않기</string>
+    <string name="web_diag_switch">진단 정보 보내기</string>
+    <string name="web_ble_pick_title">업데이트 모드의 기기를 선택하세요</string>
+    <string name="web_ble_pick_body">기기가 업데이트를 위해 다시 시작되었고 브라우저에서는 새 기기로 보입니다. 열리는 브라우저 창에서 선택하세요.</string>
+    <string name="web_ble_pick_button">기기 선택</string>
+    <string name="web_data_notice">이것은 브라우저 버전입니다. 기기의 데이터베이스, 메시지, 설정, 백업은 이 브라우저와 직접 다운로드한 파일에만 남습니다. 당사 서버는 앱만 제공합니다. 동의하신 경우에만 수집하는 것은 사용자 데이터가 없는 경고 및 오류 로그뿐입니다.</string>
+</resources>

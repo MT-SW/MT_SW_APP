@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Aiutare a trovare errori?</string>
+    <string name="web_diag_body">Avvisi ed errori vengono inviati al nostro server, insieme alla versione dell\'app, al browser, al modello del dispositivo e al firmware. Messaggi, nomi, posizioni, indirizzi e chiavi vengono rimossi prima dell\'invio.</string>
+    <string name="web_diag_yes">Invia</string>
+    <string name="web_diag_no">Non inviare</string>
+    <string name="web_diag_switch">Invia diagnostica</string>
+    <string name="web_ble_pick_title">Scegli il dispositivo in modalità aggiornamento</string>
+    <string name="web_ble_pick_body">Il dispositivo si è riavviato per l\'aggiornamento e il browser lo vede come nuovo. Sceglilo nella finestra del browser che si aprirà.</string>
+    <string name="web_ble_pick_button">Scegli dispositivo</string>
+    <string name="web_data_notice">Questa è la versione per browser. Il database del tuo dispositivo, i messaggi, le impostazioni e le copie restano solo in questo browser e nei file che scarichi tu stesso. Il nostro server si limita a fornire l\'app. L\'unica cosa che raccogliamo, e solo con il tuo consenso, è un registro di avvisi ed errori senza i tuoi dati.</string>
+</resources>

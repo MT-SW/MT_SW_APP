@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Helpen fouten te vinden?</string>
+    <string name="web_diag_body">Waarschuwingen en fouten worden naar onze server gestuurd, samen met de appversie, de browser, het apparaatmodel en de firmware. Berichten, namen, posities, adressen en sleutels worden voor het verzenden verwijderd.</string>
+    <string name="web_diag_yes">Verzenden</string>
+    <string name="web_diag_no">Niet verzenden</string>
+    <string name="web_diag_switch">Diagnose verzenden</string>
+    <string name="web_ble_pick_title">Kies het apparaat in updatemodus</string>
+    <string name="web_ble_pick_body">Het apparaat is voor de update opnieuw gestart en de browser ziet het als een nieuw apparaat. Kies het in het browservenster dat opent.</string>
+    <string name="web_ble_pick_button">Apparaat kiezen</string>
+    <string name="web_data_notice">Dit is de browserversie. De database van je apparaat, berichten, instellingen en back-ups blijven alleen in deze browser en in de bestanden die je zelf downloadt. Onze server levert alleen de app. Het enige wat we verzamelen, en alleen met je toestemming, is een logboek van waarschuwingen en fouten zonder jouw gegevens.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">幫忙找出錯誤嗎？</string>
+    <string name="web_diag_body">警告與錯誤會連同應用程式版本、瀏覽器、裝置型號和韌體一起傳送至我們的伺服器。訊息、名稱、位置、地址和金鑰會在傳送前移除。</string>
+    <string name="web_diag_yes">傳送</string>
+    <string name="web_diag_no">不傳送</string>
+    <string name="web_diag_switch">傳送診斷資訊</string>
+    <string name="web_ble_pick_title">選擇處於更新模式的裝置</string>
+    <string name="web_ble_pick_body">裝置為了更新而重新啟動，瀏覽器會將它視為新裝置。請在開啟的瀏覽器視窗中選擇它。</string>
+    <string name="web_ble_pick_button">選擇裝置</string>
+    <string name="web_data_notice">這是瀏覽器版本。裝置的資料庫、訊息、設定和備份只會保存在此瀏覽器以及您自行下載的檔案中。我們的伺服器只提供應用程式。我們唯一收集的（且僅在您同意時），是不含您資料的警告與錯誤日誌。</string>
+</resources>

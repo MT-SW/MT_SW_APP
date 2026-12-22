@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Ajudar a trobar errors?</string>
+    <string name="web_diag_body">Els avisos i els errors s\'envien al nostre servidor, amb la versió de l\'aplicació, el navegador, el model del dispositiu i el firmware. Missatges, noms, posicions, adreces i claus s\'eliminen abans d\'enviar-los.</string>
+    <string name="web_diag_yes">Envia</string>
+    <string name="web_diag_no">No enviïs</string>
+    <string name="web_diag_switch">Envia diagnòstic</string>
+    <string name="web_ble_pick_title">Tria el dispositiu en mode d\'actualització</string>
+    <string name="web_ble_pick_body">El dispositiu s\'ha reiniciat per a l\'actualització i el navegador el veu com un dispositiu nou. Tria\'l a la finestra del navegador que s\'obrirà.</string>
+    <string name="web_ble_pick_button">Tria el dispositiu</string>
+    <string name="web_data_notice">Aquesta és la versió del navegador. La base de dades del dispositiu, els missatges, la configuració i les còpies només es queden en aquest navegador i en els fitxers que baixis tu mateix. El nostre servidor només serveix l\'aplicació. L\'única cosa que recollim, i només si hi estàs d\'acord, és un registre d\'avisos i errors sense les teves dades.</string>
+</resources>

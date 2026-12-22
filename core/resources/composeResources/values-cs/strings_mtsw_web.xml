@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Pomoci najít chyby?</string>
+    <string name="web_diag_body">Na náš server se odesílají varování a chyby spolu s verzí aplikace, prohlížečem, modelem zařízení a firmwarem. Zprávy, názvy, pozice, adresy a klíče se před odesláním odstraní.</string>
+    <string name="web_diag_yes">Odesílat</string>
+    <string name="web_diag_no">Neodesílat</string>
+    <string name="web_diag_switch">Odesílat diagnostiku</string>
+    <string name="web_ble_pick_title">Vyberte zařízení v režimu aktualizace</string>
+    <string name="web_ble_pick_body">Zařízení se kvůli aktualizaci restartovalo a prohlížeč ho vidí jako nové. Vyberte ho v okně prohlížeče, které se otevře.</string>
+    <string name="web_ble_pick_button">Vybrat zařízení</string>
+    <string name="web_data_notice">Toto je verze pro prohlížeč. Databáze zařízení, zprávy, nastavení a zálohy zůstávají jen v tomto prohlížeči a v souborech, které si sami stáhnete. Náš server pouze poskytuje aplikaci. Jediné, co sbíráme, a to jen s vaším souhlasem, je protokol varování a chyb bez vašich dat.</string>
+</resources>

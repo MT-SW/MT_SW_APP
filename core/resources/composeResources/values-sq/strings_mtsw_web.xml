@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Të ndihmosh në gjetjen e gabimeve?</string>
+    <string name="web_diag_body">Paralajmërimet dhe gabimet dërgohen te serveri ynë, bashkë me versionin e aplikacionit, shfletuesin, modelin e pajisjes dhe firmware-in. Mesazhet, emrat, pozicionet, adresat dhe çelësat hiqen para dërgimit.</string>
+    <string name="web_diag_yes">Dërgo</string>
+    <string name="web_diag_no">Mos dërgo</string>
+    <string name="web_diag_switch">Dërgo diagnostikimin</string>
+    <string name="web_ble_pick_title">Zgjidhe pajisjen në modalitetin e përditësimit</string>
+    <string name="web_ble_pick_body">Pajisja u rinis për përditësimin dhe shfletuesi e sheh si një pajisje të re. Zgjidheni në dritaren e shfletuesit që do të hapet.</string>
+    <string name="web_ble_pick_button">Zgjidh pajisjen</string>
+    <string name="web_data_notice">Ky është versioni për shfletues. Baza e të dhënave të pajisjes sate, mesazhet, cilësimet dhe kopjet mbeten vetëm në këtë shfletues dhe në skedarët që shkarkon vetë. Serveri ynë vetëm ofron aplikacionin. E vetmja gjë që mbledhim, dhe vetëm me pëlqimin tënd, është një regjistër paralajmërimesh dhe gabimesh pa të dhënat e tua.</string>
+</resources>

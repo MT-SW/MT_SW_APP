@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">エラーの発見にご協力いただけますか？</string>
+    <string name="web_diag_body">警告とエラーは、アプリのバージョン、ブラウザ、機器のモデル、ファームウェアとともに当社のサーバーに送信されます。メッセージ、名前、位置、住所、鍵は送信前に削除されます。</string>
+    <string name="web_diag_yes">送信する</string>
+    <string name="web_diag_no">送信しない</string>
+    <string name="web_diag_switch">診断情報を送信</string>
+    <string name="web_ble_pick_title">更新モードの機器を選択</string>
+    <string name="web_ble_pick_body">機器は更新のために再起動し、ブラウザでは新しい機器として表示されます。開いたブラウザのウィンドウで選択してください。</string>
+    <string name="web_ble_pick_button">機器を選択</string>
+    <string name="web_data_notice">これはブラウザ版です。機器のデータベース、メッセージ、設定、バックアップは、このブラウザと、ご自身でダウンロードしたファイルにのみ保存されます。当社のサーバーはアプリを配信するだけです。同意いただいた場合にのみ収集するのは、ご自身のデータを含まない警告とエラーのログだけです。</string>
+</resources>

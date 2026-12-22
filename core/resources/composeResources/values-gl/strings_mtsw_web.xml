@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Axudar a atopar erros?</string>
+    <string name="web_diag_body">Os avisos e erros envíanse ao noso servidor, coa versión da aplicación, o navegador, o modelo do dispositivo e o firmware. As mensaxes, nomes, posicións, enderezos e chaves elimínanse antes de enviar.</string>
+    <string name="web_diag_yes">Enviar</string>
+    <string name="web_diag_no">Non enviar</string>
+    <string name="web_diag_switch">Enviar diagnóstico</string>
+    <string name="web_ble_pick_title">Escolle o dispositivo en modo de actualización</string>
+    <string name="web_ble_pick_body">O dispositivo reiniciouse para a actualización e o navegador o ve como un novo. Escóllao na xanela do navegador que se abrirá.</string>
+    <string name="web_ble_pick_button">Escoller dispositivo</string>
+    <string name="web_data_notice">Esta é a versión para navegador. A base de datos do teu dispositivo, as mensaxes, os axustes e as copias quedan só neste navegador e nos ficheiros que descargues ti mesmo. O noso servidor só serve a aplicación. A única cousa que recollemos, e só co teu consentimento, é un rexistro de avisos e erros sen os teus datos.</string>
+</resources>

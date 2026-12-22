@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Ajuți la găsirea erorilor?</string>
+    <string name="web_diag_body">Avertismentele și erorile sunt trimise serverului nostru, împreună cu versiunea aplicației, browserul, modelul dispozitivului și firmware-ul. Mesajele, numele, pozițiile, adresele și cheile sunt eliminate înainte de trimitere.</string>
+    <string name="web_diag_yes">Trimite</string>
+    <string name="web_diag_no">Nu trimite</string>
+    <string name="web_diag_switch">Trimite diagnosticarea</string>
+    <string name="web_ble_pick_title">Alege dispozitivul în modul de actualizare</string>
+    <string name="web_ble_pick_body">Dispozitivul a repornit pentru actualizare, iar browserul îl vede ca fiind nou. Alege-l în fereastra browserului care se va deschide.</string>
+    <string name="web_ble_pick_button">Alege dispozitivul</string>
+    <string name="web_data_notice">Aceasta este versiunea pentru browser. Baza de date a dispozitivului tău, mesajele, setările și copiile de siguranță rămân doar în acest browser și în fișierele pe care le descarci singur. Serverul nostru doar livrează aplicația. Singurul lucru pe care îl colectăm, și doar cu acordul tău, este un jurnal de avertismente și erori fără datele tale.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">An gcabhróidh tú linn earráidí a aimsiú?</string>
+    <string name="web_diag_body">Seolfar rabhaidh agus earráidí chuig ár bhfreastalaí, mar aon le leagan na haipe, an brabhsálaí, samhail an ghléis agus an firmware. Scriosfar teachtaireachtaí, ainmneacha, suímh, seoltaí agus eochracha sula seolfar iad.</string>
+    <string name="web_diag_yes">Seol</string>
+    <string name="web_diag_no">Ná seol</string>
+    <string name="web_diag_switch">Seol diagnóstic</string>
+    <string name="web_ble_pick_title">Roghnaigh an gléas i mód nuashonraithe</string>
+    <string name="web_ble_pick_body">Atosaigh an gléas don nuashonrú, agus feiceann an brabhsálaí mar ghléas nua é. Roghnaigh é sa fhuinneog brabhsálaí a osclófar.</string>
+    <string name="web_ble_pick_button">Roghnaigh gléas</string>
+    <string name="web_data_notice">Is é seo leagan an bhrabhsálaí. Fanann bunachar sonraí do ghléis, teachtaireachtaí, socruithe agus cóipeanna sa bhrabhsálaí seo amháin agus sna comhaid a íoslódálann tú féin. Ní sholáthraíonn ár bhfreastalaí ach an aip. Is é an t-aon rud a bhailímid, agus ach le do thoiliú, ná logáil rabhaidh agus earráidí gan do chuid sonraí.</string>
+</resources>

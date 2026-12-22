@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">帮忙找出错误吗？</string>
+    <string name="web_diag_body">警告和错误会连同应用版本、浏览器、设备型号和固件一起发送到我们的服务器。消息、名称、位置、地址和密钥会在发送前被删除。</string>
+    <string name="web_diag_yes">发送</string>
+    <string name="web_diag_no">不发送</string>
+    <string name="web_diag_switch">发送诊断信息</string>
+    <string name="web_ble_pick_title">选择处于更新模式的设备</string>
+    <string name="web_ble_pick_body">设备为更新而重新启动，浏览器会将其视为新设备。请在打开的浏览器窗口中选择它。</string>
+    <string name="web_ble_pick_button">选择设备</string>
+    <string name="web_data_notice">这是浏览器版本。设备的数据库、消息、设置和备份只保存在此浏览器以及您自行下载的文件中。我们的服务器只提供应用。我们唯一收集的（且仅在您同意时），是不含您数据的警告和错误日志。</string>
+</resources>

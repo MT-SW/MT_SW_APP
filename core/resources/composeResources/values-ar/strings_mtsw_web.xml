@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">هل تساعد في العثور على الأخطاء؟</string>
+    <string name="web_diag_body">تُرسل التحذيرات والأخطاء إلى خادمنا، مع إصدار التطبيق والمتصفح وطراز الجهاز والبرنامج الثابت. تُزال الرسائل والأسماء والمواقع والعناوين والمفاتيح قبل الإرسال.</string>
+    <string name="web_diag_yes">إرسال</string>
+    <string name="web_diag_no">عدم الإرسال</string>
+    <string name="web_diag_switch">إرسال التشخيص</string>
+    <string name="web_ble_pick_title">اختر الجهاز في وضع التحديث</string>
+    <string name="web_ble_pick_body">أعاد الجهاز التشغيل للتحديث، ويراه المتصفح كجهاز جديد. اختره في نافذة المتصفح التي ستفتح.</string>
+    <string name="web_ble_pick_button">اختيار الجهاز</string>
+    <string name="web_data_notice">هذه نسخة المتصفح. تبقى قاعدة الجهاز والرسائل والإعدادات والنسخ الاحتياطية في هذا المتصفح فقط وفي الملفات التي تنزّلها بنفسك. يكتفي خادمنا بتقديم التطبيق. الشيء الوحيد الذي نجمعه، وبموافقتك فقط، هو سجلّ التحذيرات والأخطاء دون بياناتك.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Hjälpa till att hitta fel?</string>
+    <string name="web_diag_body">Varningar och fel skickas till vår server tillsammans med appversionen, webbläsaren, enhetsmodellen och firmware. Meddelanden, namn, positioner, adresser och nycklar tas bort innan de skickas.</string>
+    <string name="web_diag_yes">Skicka</string>
+    <string name="web_diag_no">Skicka inte</string>
+    <string name="web_diag_switch">Skicka diagnostik</string>
+    <string name="web_ble_pick_title">Välj enheten i uppdateringsläge</string>
+    <string name="web_ble_pick_body">Enheten startade om för uppdateringen och webbläsaren ser den som en ny enhet. Välj den i webbläsarfönstret som öppnas.</string>
+    <string name="web_ble_pick_button">Välj enhet</string>
+    <string name="web_data_notice">Det här är webbläsarversionen. Din enhets databas, meddelanden, inställningar och säkerhetskopior stannar bara i den här webbläsaren och i de filer som du laddar ner själv. Vår server tillhandahåller bara appen. Det enda vi samlar in, och bara med ditt samtycke, är en logg över varningar och fel utan dina uppgifter.</string>
+</resources>

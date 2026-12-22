@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Segítesz hibákat keresni?</string>
+    <string name="web_diag_body">A figyelmeztetések és hibák a verziószámmal, a böngészővel, az eszközmodellel és a firmware-rel együtt kerülnek a szerverünkre. Az üzeneteket, neveket, pozíciókat, címeket és kulcsokat a küldés előtt eltávolítjuk.</string>
+    <string name="web_diag_yes">Küldés</string>
+    <string name="web_diag_no">Ne küldd</string>
+    <string name="web_diag_switch">Diagnosztika küldése</string>
+    <string name="web_ble_pick_title">Válaszd ki az eszközt frissítési módban</string>
+    <string name="web_ble_pick_body">Az eszköz a frissítéshez újraindult, a böngésző pedig újként látja. Válaszd ki a megnyíló böngészőablakban.</string>
+    <string name="web_ble_pick_button">Eszköz kiválasztása</string>
+    <string name="web_data_notice">Ez a böngészős változat. Az eszközöd adatbázisa, üzenetei, beállításai és mentései csak ebben a böngészőben maradnak, illetve azokban a fájlokban, amelyeket saját magad töltesz le. A szerverünk csak az alkalmazást szolgáltatja. Az egyetlen adat, amit – csak a hozzájárulásoddal – gyűjtünk, a figyelmeztetések és hibák naplója az adataid nélkül.</string>
+</resources>

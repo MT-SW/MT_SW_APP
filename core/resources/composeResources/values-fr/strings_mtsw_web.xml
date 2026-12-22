@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Aider à trouver des erreurs ?</string>
+    <string name="web_diag_body">Les avertissements et erreurs sont envoyés à notre serveur, avec la version de l\'application, le navigateur, le modèle de l\'appareil et le firmware. Les messages, noms, positions, adresses et clés sont supprimés avant l\'envoi.</string>
+    <string name="web_diag_yes">Envoyer</string>
+    <string name="web_diag_no">Ne pas envoyer</string>
+    <string name="web_diag_switch">Envoyer le diagnostic</string>
+    <string name="web_ble_pick_title">Choisis l\'appareil en mode mise à jour</string>
+    <string name="web_ble_pick_body">L\'appareil a redémarré pour la mise à jour et le navigateur le voit comme un nouvel appareil. Choisis-le dans la fenêtre du navigateur qui s\'ouvrira.</string>
+    <string name="web_ble_pick_button">Choisir l\'appareil</string>
+    <string name="web_data_notice">Ceci est la version navigateur. La base de données de ton appareil, les messages, les réglages et les sauvegardes restent uniquement dans ce navigateur et dans les fichiers que tu télécharges toi-même. Notre serveur ne fournit que l\'application. Seul un journal d\'avertissements et d\'erreurs, sans tes données, est collecté, et uniquement avec ton accord.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Kas aitame vigu leida?</string>
+    <string name="web_diag_body">Hoiatused ja vead saadetakse meie serverisse koos rakenduse versiooni, brauseri, seadme mudeli ja püsivaraga. Sõnumid, nimed, asukohad, aadressid ja võtmed eemaldatakse enne saatmist.</string>
+    <string name="web_diag_yes">Saada</string>
+    <string name="web_diag_no">Ära saada</string>
+    <string name="web_diag_switch">Saada diagnostika</string>
+    <string name="web_ble_pick_title">Vali uuendusrežiimis seade</string>
+    <string name="web_ble_pick_body">Seade taaskäivitus uuenduse jaoks ja brauser näeb seda uue seadmena. Vali see avanevas brauseriaknas.</string>
+    <string name="web_ble_pick_button">Vali seade</string>
+    <string name="web_data_notice">See on brauseriversioon. Sinu seadme andmebaas, sõnumid, seaded ja varukoopiad jäävad ainult sellesse brauserisse ning failidesse, mille ise alla laadid. Meie server ainult pakub rakendust. Ainus, mida koguvad, ja ainult sinu nõusolekul, on hoiatuste ja vigade logi ilma sinu andmeteta.</string>
+</resources>

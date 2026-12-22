@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Autatko löytämään virheitä?</string>
+    <string name="web_diag_body">Varoitukset ja virheet lähetetään palvelimellemme yhdessä sovellusversion, selaimen, laitemallin ja laiteohjelmiston kanssa. Viestit, nimet, sijainnit, osoitteet ja avaimet poistetaan ennen lähettämistä.</string>
+    <string name="web_diag_yes">Lähetä</string>
+    <string name="web_diag_no">Älä lähetä</string>
+    <string name="web_diag_switch">Lähetä diagnostiikka</string>
+    <string name="web_ble_pick_title">Valitse laite päivitystilassa</string>
+    <string name="web_ble_pick_body">Laite käynnistyi uudelleen päivitystä varten, ja selain näkee sen uutena laitteena. Valitse se avautuvasta selainikkunasta.</string>
+    <string name="web_ble_pick_button">Valitse laite</string>
+    <string name="web_data_notice">Tämä on selainversio. Laitteesi tietokanta, viestit, asetukset ja varmuuskopiot pysyvät vain tässä selaimessa ja tiedostoissa, jotka lataat itse. Palvelimemme vain tarjoaa sovelluksen. Ainoa, mitä keräämme, ja vain suostumuksellasi, on varoitusten ja virheiden loki ilman tietojasi.</string>
+</resources>

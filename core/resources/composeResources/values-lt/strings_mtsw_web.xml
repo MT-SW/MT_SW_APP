@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_title">Padėti rasti klaidas?</string>
+    <string name="web_diag_body">Įspėjimai ir klaidos siunčiami į mūsų serverį kartu su programos versija, naršykle, įrenginio modeliu ir programine įranga. Žinutės, pavadinimai, pozicijos, adresai ir raktai prieš siuntimą pašalinami.</string>
+    <string name="web_diag_yes">Siųsti</string>
+    <string name="web_diag_no">Nesiųsti</string>
+    <string name="web_diag_switch">Siųsti diagnostiką</string>
+    <string name="web_ble_pick_title">Pasirinkite įrenginį atnaujinimo režimu</string>
+    <string name="web_ble_pick_body">Įrenginys perkrautas atnaujinimui, o naršyklė jį mato kaip naują. Pasirinkite jį atsidariusiame naršyklės lange.</string>
+    <string name="web_ble_pick_button">Pasirinkti įrenginį</string>
+    <string name="web_data_notice">Tai naršyklės versija. Jūsų įrenginio duomenų bazė, žinutės, nustatymai ir kopijos lieka tik šioje naršyklėje ir failuose, kuriuos patys atsisiunčiate. Mūsų serveris tik teikia programą. Vienintelis dalykas, kurį renkame ir tik su jūsų sutikimu, – įspėjimų ir klaidų žurnalas be jūsų duomenų.</string>
+</resources>
