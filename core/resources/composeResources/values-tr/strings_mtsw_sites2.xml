@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. Cihazdan %2$d m, yön %3$d°</string>
+    <string name="planner_sites_cover">Çevrenin %1$d% kadarına ulaşır</string>
+    <string name="planner_sites_more">şimdikinden çevrenin %1$d% kadarı fazla</string>
+    <string name="planner_sites_less">şimdikinden çevrenin %1$d% kadarı az</string>
+    <string name="planner_sites_about">Her iğne, telsizin daha uzağa ulaşacağı bir yerdir. Uygulama yalnızca arazi şekline bakar (binaları ve ağaçları görmez). 1 numara en iyi yerdir; haritada görmek için bir satıra dokunun.</string>
+</resources>

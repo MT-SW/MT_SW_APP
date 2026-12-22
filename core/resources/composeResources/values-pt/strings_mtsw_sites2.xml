@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. A %2$d m do dispositivo, rumo %3$d°</string>
+    <string name="planner_sites_cover">Cobre %1$d% da área</string>
+    <string name="planner_sites_more">mais %1$d% da área do que agora</string>
+    <string name="planner_sites_less">menos %1$d% da área do que agora</string>
+    <string name="planner_sites_about">Cada alfinete é um local de onde o rádio chegaria mais longe. A aplicação avalia apenas o relevo (não vê edifícios nem árvores). O número 1 é o melhor local; toque numa linha para o ver no mapa.</string>
+</resources>

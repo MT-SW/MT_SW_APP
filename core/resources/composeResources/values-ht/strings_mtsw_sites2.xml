@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m de aparèy la, direksyon %3$d°</string>
+    <string name="planner_sites_cover">Li kouvri %1$d% zòn nan</string>
+    <string name="planner_sites_more">%1$d% zòn nan plis pase kounye a</string>
+    <string name="planner_sites_less">%1$d% zòn nan mwens pase kounye a</string>
+    <string name="planner_sites_about">Chak epeng se yon kote radyo a ta rive pi lwen. Aplikasyon an gade sèlman fòm tè a (li pa wè kay ni pyebwa). Nimewo 1 se pi bon kote a; peze yon liy pou wè li sou kat la.</string>
+</resources>

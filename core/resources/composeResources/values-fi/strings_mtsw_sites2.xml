@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m laitteesta, suunta %3$d°</string>
+    <string name="planner_sites_cover">Kattaa %1$d% alueesta</string>
+    <string name="planner_sites_more">%1$d% alueesta enemmän kuin nyt</string>
+    <string name="planner_sites_less">%1$d% alueesta vähemmän kuin nyt</string>
+    <string name="planner_sites_about">Jokainen nasta on paikka, josta radio kantaisi pidemmälle. Sovellus arvioi vain maaston muotoa (se ei näe rakennuksia eikä puita). Numero 1 on paras paikka; napauta riviä nähdäksesi sen kartalla.</string>
+</resources>

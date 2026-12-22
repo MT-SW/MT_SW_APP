@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m od zariadenia, smer %3$d°</string>
+    <string name="planner_sites_cover">Pokryje %1$d% okolia</string>
+    <string name="planner_sites_more">o %1$d% okolia viac než teraz</string>
+    <string name="planner_sites_less">o %1$d% okolia menej než teraz</string>
+    <string name="planner_sites_about">Každý špendlík je miesto, odkiaľ by rádio dosiahlo ďalej. Aplikácia posudzuje len tvar terénu (nevidí budovy ani stromy). Číslo 1 je najlepšie miesto; ťuknutím na riadok ho zobrazíte na mape.</string>
+</resources>

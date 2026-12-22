@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. 機器から %2$d m、方位 %3$d°</string>
+    <string name="planner_sites_cover">周辺の %1$d% に届く</string>
+    <string name="planner_sites_more">現在より周辺の %1$d% 多い</string>
+    <string name="planner_sites_less">現在より周辺の %1$d% 少ない</string>
+    <string name="planner_sites_about">各ピンは、無線がより遠くまで届く場所です。アプリは地形の形だけで判断します（建物や木は考慮しません）。1 番が最も良い場所です。行をタップすると地図で表示します。</string>
+</resources>

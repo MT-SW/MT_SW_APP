@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. À %2$d m de l’appareil, cap %3$d°</string>
+    <string name="planner_sites_cover">Couvre %1$d% de la zone</string>
+    <string name="planner_sites_more">%1$d% de la zone de plus que maintenant</string>
+    <string name="planner_sites_less">%1$d% de la zone de moins que maintenant</string>
+    <string name="planner_sites_about">Chaque épingle est un endroit d’où la radio porterait plus loin. L’application ne juge que le relief (elle ne voit ni bâtiments ni arbres). Le numéro 1 est le meilleur endroit ; touchez une ligne pour le voir sur la carte.</string>
+</resources>

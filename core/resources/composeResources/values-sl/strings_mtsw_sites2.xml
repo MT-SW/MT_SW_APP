@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m od naprave, smer %3$d°</string>
+    <string name="planner_sites_cover">Pokriva %1$d% okolice</string>
+    <string name="planner_sites_more">%1$d% okolice več kot zdaj</string>
+    <string name="planner_sites_less">%1$d% okolice manj kot zdaj</string>
+    <string name="planner_sites_about">Vsaka bucika je mesto, od koder bi radio segel dlje. Aplikacija presoja samo obliko terena (ne vidi stavb in dreves). Številka 1 je najboljše mesto; tapnite vrstico, da ga vidite na zemljevidu.</string>
+</resources>

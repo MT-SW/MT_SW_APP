@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. 장치에서 %2$d m, 방위 %3$d°</string>
+    <string name="planner_sites_cover">주변의 %1$d% 도달</string>
+    <string name="planner_sites_more">지금보다 주변의 %1$d% 더 넓음</string>
+    <string name="planner_sites_less">지금보다 주변의 %1$d% 더 좁음</string>
+    <string name="planner_sites_about">각 핀은 무선이 더 멀리 닿는 위치입니다. 앱은 지형만으로 판단합니다(건물과 나무는 보지 못합니다). 1번이 가장 좋은 곳이며, 줄을 누르면 지도에서 볼 수 있습니다.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m fra enheten, retning %3$d°</string>
+    <string name="planner_sites_cover">Dekker %1$d% av området</string>
+    <string name="planner_sites_more">%1$d% av området mer enn nå</string>
+    <string name="planner_sites_less">%1$d% av området mindre enn nå</string>
+    <string name="planner_sites_about">Hver nål er et sted der radioen ville nå lenger. Appen vurderer bare terrengformen (den ser ikke bygninger eller trær). Nummer 1 er det beste stedet; trykk på en linje for å se det på kartet.</string>
+</resources>

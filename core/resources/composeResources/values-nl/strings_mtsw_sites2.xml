@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m van het apparaat, richting %3$d°</string>
+    <string name="planner_sites_cover">Bereikt %1$d% van de omgeving</string>
+    <string name="planner_sites_more">%1$d% van de omgeving meer dan nu</string>
+    <string name="planner_sites_less">%1$d% van de omgeving minder dan nu</string>
+    <string name="planner_sites_about">Elke speld is een plek van waaruit de radio verder zou reiken. De app kijkt alleen naar de vorm van het terrein (gebouwen en bomen ziet hij niet). Nummer 1 is de beste plek; tik op een regel om die op de kaart te zien.</string>
+</resources>

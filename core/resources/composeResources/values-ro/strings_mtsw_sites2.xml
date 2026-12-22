@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. La %2$d m de dispozitiv, direcția %3$d°</string>
+    <string name="planner_sites_cover">Acoperă %1$d% din zonă</string>
+    <string name="planner_sites_more">cu %1$d% din zonă mai mult decât acum</string>
+    <string name="planner_sites_less">cu %1$d% din zonă mai puțin decât acum</string>
+    <string name="planner_sites_about">Fiecare piuneză este un loc din care radioul ar ajunge mai departe. Aplicația judecă doar după relief (nu vede clădiri sau copaci). Numărul 1 este cel mai bun loc; atingeți un rând pentru a-l vedea pe hartă.</string>
+</resources>

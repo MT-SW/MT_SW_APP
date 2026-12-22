@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d м од уређаја, смер %3$d°</string>
+    <string name="planner_sites_cover">Покрива %1$d% околине</string>
+    <string name="planner_sites_more">%1$d% околине више него сада</string>
+    <string name="planner_sites_less">%1$d% околине мање него сада</string>
+    <string name="planner_sites_about">Свака чиода је место са ког би радио досезао даље. Апликација процењује само облик терена (не види зграде ни дрвеће). Број 1 је најбоље место; додирните ред да га видите на мапи.</string>
+</resources>

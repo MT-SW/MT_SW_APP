@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m od uređaja, smjer %3$d°</string>
+    <string name="planner_sites_cover">Pokriva %1$d% okolice</string>
+    <string name="planner_sites_more">%1$d% okolice više nego sada</string>
+    <string name="planner_sites_less">%1$d% okolice manje nego sada</string>
+    <string name="planner_sites_about">Svaka pribadača je mjesto s kojeg bi radio dosezao dalje. Aplikacija procjenjuje samo oblik terena (ne vidi zgrade ni drveće). Broj 1 je najbolje mjesto; dodirnite redak da ga vidite na karti.</string>
+</resources>

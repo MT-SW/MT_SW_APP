@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. A %2$d m del dispositiu, rumb %3$d°</string>
+    <string name="planner_sites_cover">Cobreix el %1$d% de la zona</string>
+    <string name="planner_sites_more">un %1$d% de la zona més que ara</string>
+    <string name="planner_sites_less">un %1$d% de la zona menys que ara</string>
+    <string name="planner_sites_about">Cada agulla és un lloc des d’on la ràdio arribaria més lluny. L’aplicació només té en compte el relleu (no veu edificis ni arbres). El número 1 és el millor lloc; toqueu una fila per veure’l al mapa.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. A %2$d m dal dispositivo, direzione %3$d°</string>
+    <string name="planner_sites_cover">Copre il %1$d% della zona</string>
+    <string name="planner_sites_more">%1$d% della zona in più di ora</string>
+    <string name="planner_sites_less">%1$d% della zona in meno di ora</string>
+    <string name="planner_sites_about">Ogni puntina è un luogo da cui la radio arriverebbe più lontano. L’app valuta solo la forma del terreno (non vede edifici né alberi). Il numero 1 è il luogo migliore; tocca una riga per vederlo sulla mappa.</string>
+</resources>

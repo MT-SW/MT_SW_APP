@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m frá tækinu, stefna %3$d°</string>
+    <string name="planner_sites_cover">Nær til %1$d% af svæðinu</string>
+    <string name="planner_sites_more">%1$d% af svæðinu meira en nú</string>
+    <string name="planner_sites_less">%1$d% af svæðinu minna en nú</string>
+    <string name="planner_sites_about">Hver pinni er staður þaðan sem talstöðin næði lengra. Forritið metur aðeins landslagið (sér hvorki byggingar né tré). Númer 1 er besti staðurinn; ýttu á línu til að sjá hann á kortinu.</string>
+</resources>

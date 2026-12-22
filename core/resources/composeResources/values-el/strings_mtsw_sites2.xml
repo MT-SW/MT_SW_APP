@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m από τη συσκευή, κατεύθυνση %3$d°</string>
+    <string name="planner_sites_cover">Καλύπτει το %1$d% της περιοχής</string>
+    <string name="planner_sites_more">%1$d% της περιοχής περισσότερο από τώρα</string>
+    <string name="planner_sites_less">%1$d% της περιοχής λιγότερο από τώρα</string>
+    <string name="planner_sites_about">Κάθε πινέζα είναι μια θέση από την οποία ο ασύρματος θα έφτανε πιο μακριά. Η εφαρμογή κρίνει μόνο από το ανάγλυφο (δεν βλέπει κτίρια ή δέντρα). Το 1 είναι η καλύτερη θέση· πατήστε μια γραμμή για να τη δείτε στον χάρτη.</string>
+</resources>

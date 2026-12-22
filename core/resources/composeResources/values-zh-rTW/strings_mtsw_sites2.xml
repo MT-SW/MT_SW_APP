@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. 距裝置 %2$d 公尺，方位 %3$d°</string>
+    <string name="planner_sites_cover">涵蓋周邊 %1$d%</string>
+    <string name="planner_sites_more">比現在多涵蓋周邊 %1$d%</string>
+    <string name="planner_sites_less">比現在少涵蓋周邊 %1$d%</string>
+    <string name="planner_sites_about">每個圖釘是一個無線電能傳得更遠的位置。應用程式僅依地形判斷（不考慮建築與樹木）。1 號是最佳位置；點按某一列可在地圖上查看。</string>
+</resources>

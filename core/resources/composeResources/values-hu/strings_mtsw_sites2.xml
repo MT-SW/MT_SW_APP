@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m az eszköztől, irány %3$d°</string>
+    <string name="planner_sites_cover">A környék %1$d%-át éri el</string>
+    <string name="planner_sites_more">a környék %1$d%-ával több, mint most</string>
+    <string name="planner_sites_less">a környék %1$d%-ával kevesebb, mint most</string>
+    <string name="planner_sites_about">Minden tű olyan hely, ahonnan a rádió messzebbre érne. Az alkalmazás csak a domborzatot veszi figyelembe (épületeket és fákat nem lát). Az 1-es a legjobb hely; koppintson egy sorra, hogy lássa a térképen.</string>
+</resources>

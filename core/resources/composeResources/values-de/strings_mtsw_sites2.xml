@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. %2$d m vom Gerät, Richtung %3$d°</string>
+    <string name="planner_sites_cover">Erreicht %1$d% der Umgebung</string>
+    <string name="planner_sites_more">%1$d% der Umgebung mehr als jetzt</string>
+    <string name="planner_sites_less">%1$d% der Umgebung weniger als jetzt</string>
+    <string name="planner_sites_about">Jede Nadel ist ein Ort, von dem das Funkgerät weiter reichen würde. Die App beurteilt nur die Geländeform (Gebäude und Bäume sieht sie nicht). Nummer 1 ist der beste Ort; tippe auf eine Zeile, um ihn auf der Karte zu sehen.</string>
+</resources>

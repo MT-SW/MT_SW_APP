@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. A %2$d m del dispositivo, rumbo %3$d°</string>
+    <string name="planner_sites_cover">Cubre el %1$d% de la zona</string>
+    <string name="planner_sites_more">un %1$d% de la zona más que ahora</string>
+    <string name="planner_sites_less">un %1$d% de la zona menos que ahora</string>
+    <string name="planner_sites_about">Cada chincheta es un lugar desde el que la radio llegaría más lejos. La aplicación solo tiene en cuenta el relieve (no ve edificios ni árboles). El número 1 es el mejor lugar; toque una fila para verlo en el mapa.</string>
+</resources>

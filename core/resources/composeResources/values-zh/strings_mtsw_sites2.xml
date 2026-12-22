@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. 距设备 %2$d 米，方位 %3$d°</string>
+    <string name="planner_sites_cover">覆盖周边 %1$d%</string>
+    <string name="planner_sites_more">比现在多覆盖周边 %1$d%</string>
+    <string name="planner_sites_less">比现在少覆盖周边 %1$d%</string>
+    <string name="planner_sites_about">每个图钉是一个无线电能传得更远的位置。应用仅根据地形判断（不考虑建筑和树木）。1 号是最佳位置；点按某一行可在地图上查看。</string>
+</resources>

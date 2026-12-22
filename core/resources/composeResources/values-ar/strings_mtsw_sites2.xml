@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_item">%1$d. على بعد %2$d م من الجهاز، الاتجاه %3$d°</string>
+    <string name="planner_sites_cover">يغطي %1$d% من المنطقة</string>
+    <string name="planner_sites_more">أكثر من الآن بمقدار %1$d% من المنطقة</string>
+    <string name="planner_sites_less">أقل من الآن بمقدار %1$d% من المنطقة</string>
+    <string name="planner_sites_about">كل دبوس مكان يصل منه الراديو إلى أبعد. يحكم التطبيق على شكل التضاريس فقط (لا يرى المباني أو الأشجار). الرقم 1 هو أفضل مكان؛ اضغط على سطر لرؤيته على الخريطة.</string>
+</resources>
