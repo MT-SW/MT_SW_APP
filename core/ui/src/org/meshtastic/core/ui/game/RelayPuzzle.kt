@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +39,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.lerp
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -55,6 +58,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.sin
+import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
@@ -89,16 +94,36 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
             if (square in relays) {
                 relays - square
             } else if (relays.size < level.relays) {
+                fx.burst((square.x + 0.5f) / level.columns, (square.y + 0.5f) / level.lines, colors.primary, 14)
                 relays + square
             } else {
                 relays
             }
     }
+    val fx = remember(number) { GameFx() }
+    var sinceFirework by remember(number) { mutableFloatStateOf(0f) }
+    val clock =
+        rememberGameClock(number) { seconds ->
+            fx.step(seconds)
+            if (won) {
+                sinceFirework += seconds
+                if (sinceFirework > FIREWORK_EVERY) {
+                    sinceFirework = 0f
+                    val color = listOf(colors.primary, colors.tertiary, colors.error).random()
+                    fx.burst(Random.nextFloat(), Random.nextFloat() * 0.7f, color)
+                }
+            }
+        }
     LaunchedEffect(number) { focus.requestFocus() }
-    LaunchedEffect(won) { if (won) onSolved(number + 1) }
+    LaunchedEffect(won) {
+        if (won) {
+            fx.burst((level.to.x + 0.5f) / level.columns, (level.to.y + 0.5f) / level.lines, colors.primary, 60)
+            onSolved(number + 1)
+        }
+    }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(Res.string.game_link_level, number + 1, level.name))
+        GameStat(stringResource(Res.string.game_link_level, number + 1, level.name))
         Text(
             if (won) {
                 stringResource(Res.string.game_link_won)
@@ -110,6 +135,7 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
         Canvas(
             Modifier.weight(1f, fill = false)
                 .aspectRatio(level.columns.toFloat() / level.lines, matchHeightConstraintsFirst = true)
+                .gameBoard()
                 .focusRequester(focus)
                 .onKeyEvent { event ->
                     val (dx, dy) =
@@ -149,7 +175,8 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
         ) {
             val cell = size.width / level.columns
             fun centre(s: Square) = Offset((s.x + 0.5f) * cell, (s.y + 0.5f) * cell)
-            drawRect(colors.surfaceContainer)
+            val time = clock.value
+            backdrop(time, colors.onSurface)
             for (y in 0 until level.lines) {
                 for (x in 0 until level.columns) {
                     if (!level.isMountain(Square(x, y))) {
@@ -163,7 +190,16 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                             lineTo((x + 1) * cell, (y + 1) * cell)
                             close()
                         }
-                    drawPath(peak, colors.outline)
+                    val rock = listOf(colors.outline, colors.outlineVariant)
+                    drawPath(peak, Brush.verticalGradient(rock, y * cell, (y + 1) * cell))
+                    val snow =
+                        Path().apply {
+                            moveTo((x + 0.5f) * cell, (y + 0.1f) * cell)
+                            lineTo((x + 0.67f) * cell, (y + 0.42f) * cell)
+                            lineTo((x + 0.33f) * cell, (y + 0.42f) * cell)
+                            close()
+                        }
+                    drawPath(snow, colors.onSurface)
                 }
             }
             // The range of the radio under the cursor, so the player sees what it would cover.
@@ -184,10 +220,20 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                             centre(b),
                             strokeWidth = cell * 0.09f,
                         )
+                        // Packets travel along the links that carry the message.
+                        if (live) {
+                            val at = lerp(centre(a), centre(b), (time * 0.8f + (a.x + a.y) * 0.13f) % 1f)
+                            glow(at, cell * 0.35f, colors.onSurface)
+                            drawCircle(colors.onSurface, radius = cell * 0.07f, center = at)
+                        }
                     }
                 }
             }
             for (radio in radios) {
+                if (radio in reached) {
+                    radioWaves(centre(radio), cell * 1.3f, time, colors.primary)
+                    glow(centre(radio), cell * 0.8f, colors.primary)
+                }
                 drawCircle(
                     if (radio in reached) colors.primary else colors.surfaceVariant,
                     radius = cell * 0.42f,
@@ -215,7 +261,9 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                 topLeft = Offset(cursor.x * cell, cursor.y * cell),
                 size = Size(cell, cell),
                 style = Stroke(cell * 0.06f),
+                alpha = 0.6f + 0.4f * sin(time * 5),
             )
+            with(fx) { draw(measurer) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (number > 0) {
@@ -230,3 +278,5 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
         }
     }
 }
+
+private const val FIREWORK_EVERY = 0.45f

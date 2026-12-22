@@ -21,11 +21,12 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,19 +35,22 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.vector.VectorPainter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -54,36 +58,40 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
+import kotlin.math.sin
 import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.game_again
-import org.meshtastic.core.resources.game_over
+import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
 import org.meshtastic.core.resources.ic_meshtastic
-import org.meshtastic.core.ui.component.Button
 
-private enum class Falling {
+internal enum class Falling {
     MESSAGE,
     SOS,
     NOISE,
 }
 
-private class Packet(val kind: Falling, val x: Float, var y: Float)
+internal class Packet(val kind: Falling, val x: Float, var y: Float)
 
 /** The rules of the catching game, in a field one wide and one high. */
-private class CatchField {
+internal class CatchField {
     var antenna = 0.5f
     var score = 0
     var lives = START_LIVES
     val packets = mutableListOf<Packet>()
+
+    /** What was caught or lost in the last step, with whether it cost a life. */
+    val events = mutableListOf<Pair<Packet, Boolean>>()
     private var sinceLast = 0f
 
     fun move(x: Float) {
@@ -107,6 +115,7 @@ private class CatchField {
             packet.y += seconds * speed
             val caught = before < CATCH_Y && packet.y >= CATCH_Y && abs(packet.x - antenna) <= HALF_ANTENNA
             if (caught) {
+                events += packet to (packet.kind == Falling.NOISE)
                 when (packet.kind) {
                     Falling.MESSAGE -> score++
                     Falling.SOS -> score += SOS_POINTS
@@ -115,7 +124,10 @@ private class CatchField {
                 all.remove()
             } else if (packet.y > 1f) {
                 // An SOS must not be let through.
-                if (packet.kind == Falling.SOS) lives--
+                if (packet.kind == Falling.SOS) {
+                    lives--
+                    events += packet to true
+                }
                 all.remove()
             }
         }
@@ -135,92 +147,146 @@ private class CatchField {
 }
 
 private const val KEY_STEP = 0.08f
-private const val MAX_FRAME = 0.05f
-private const val NANOS = 1_000_000_000f
 
 @Composable
 internal fun PacketCatcher(onScore: (Int) -> Unit) {
     var field by remember { mutableStateOf(CatchField()) }
-    var frame by remember { mutableIntStateOf(0) }
-    var antenna by remember { mutableFloatStateOf(field.antenna) }
+    val fx = remember(field) { GameFx() }
+    var score by remember(field) { mutableIntStateOf(0) }
+    var lives by remember(field) { mutableIntStateOf(CatchField.START_LIVES) }
+    var shown by remember(field) { mutableFloatStateOf(field.antenna) }
     val focus = remember { FocusRequester() }
     val measurer = rememberTextMeasurer()
     val logo = rememberVectorPainter(vectorResource(Res.drawable.ic_meshtastic))
     val colors = MaterialTheme.colorScheme
-    fun move(x: Float) {
-        field.move(x)
-        antenna = field.antenna
-    }
-    LaunchedEffect(field) {
-        focus.requestFocus()
-        var last = withFrameNanos { it }
-        while (field.lives > 0) {
-            val now = withFrameNanos { it }
-            field.step(((now - last) / NANOS).coerceAtMost(MAX_FRAME))
-            last = now
-            frame++
-        }
-        onScore(field.score)
-    }
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        // Reading the frame counter here redraws the numbers together with the field.
-        Text(stringResource(Res.string.game_score_lives, field.score + 0 * frame, field.lives.coerceAtLeast(0)))
-        if (field.lives <= 0) {
-            Text(stringResource(Res.string.game_over), style = MaterialTheme.typography.titleLarge)
-            Button(onClick = { field = CatchField() }) { Text(stringResource(Res.string.game_again)) }
-        }
-        Canvas(
-            Modifier.weight(1f, fill = false)
-                .aspectRatio(FIELD_RATIO, matchHeightConstraintsFirst = true)
-                .fillMaxWidth()
-                .clipToBounds()
-                .focusRequester(focus)
-                .onKeyEvent { event ->
-                    val step =
-                        when (event.key) {
-                            Key.DirectionLeft -> -KEY_STEP
-                            Key.DirectionRight -> KEY_STEP
-                            else -> return@onKeyEvent false
-                        }
-                    if (event.type == KeyEventType.KeyDown) move(field.antenna + step)
-                    true
-                }
-                .focusable()
-                .pointerInput(field) { detectTapGestures { move(it.x / size.width) } }
-                .pointerInput(field) { detectDragGestures { change, _ -> move(change.position.x / size.width) } },
-        ) {
-            if (frame < 0) return@Canvas
-            drawRect(colors.surfaceContainer)
-            for (packet in field.packets) {
-                val at = Offset(packet.x * size.width, packet.y * size.height)
-                when (packet.kind) {
-                    Falling.MESSAGE -> envelope(at, colors.primary, colors.onPrimary)
-                    Falling.NOISE -> noise(at, colors.outline)
-                    Falling.SOS -> {
-                        drawCircle(colors.error, radius = size.width * SOS_RADIUS, center = at)
-                        val label =
-                            measurer.measure("SOS", TextStyle(colors.onError, 12.sp, FontWeight.Bold))
-                        drawText(label, topLeft = at - Offset(label.size.width / 2f, label.size.height / 2f))
+    val clock =
+        rememberGameClock(field) { seconds ->
+            val alive = field.lives > 0
+            field.step(seconds)
+            for ((packet, lost) in field.events) {
+                val color =
+                    when {
+                        lost -> colors.error
+                        packet.kind == Falling.SOS -> colors.tertiary
+                        else -> colors.primary
                     }
+                val y = packet.y.coerceAtMost(CatchField.CATCH_Y)
+                fx.burst(packet.x, y, color)
+                if (lost) {
+                    fx.hit(colors.error)
+                } else {
+                    fx.popup(packet.x, y - 0.07f, if (packet.kind == Falling.SOS) "+3" else "+1", color)
                 }
             }
-            // The antenna is our logo over a bar as wide as it catches.
-            val width = CatchField.HALF_ANTENNA * 2 * size.width
-            val left = antenna * size.width - width / 2
-            val top = CatchField.CATCH_Y * size.height
-            drawRoundRect(
-                colors.primary,
-                topLeft = Offset(left, top),
-                size = Size(width, size.height * BAR_HEIGHT),
-                cornerRadius = CornerRadius(size.height * BAR_HEIGHT),
-            )
-            val logoSize = width * LOGO_PART
-            translate(antenna * size.width - logoSize / 2, top + size.height * BAR_HEIGHT) {
-                with(logo) { draw(Size(logoSize, logoSize), colorFilter = ColorFilter.tint(colors.onSurface)) }
+            field.events.clear()
+            fx.step(seconds)
+            // The antenna glides to where the finger is instead of jumping there.
+            shown += (field.antenna - shown) * (seconds * GLIDE).coerceAtMost(1f)
+            score = field.score
+            lives = field.lives.coerceAtLeast(0)
+            if (alive && field.lives <= 0) onScore(field.score)
+        }
+    LaunchedEffect(field) { focus.requestFocus() }
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        GameStat(stringResource(Res.string.game_score_lives, score, lives))
+        Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
+            Canvas(
+                Modifier.aspectRatio(FIELD_RATIO, matchHeightConstraintsFirst = true)
+                    .fillMaxWidth()
+                    .gameBoard()
+                    .focusRequester(focus)
+                    .onKeyEvent { event ->
+                        val step =
+                            when (event.key) {
+                                Key.DirectionLeft -> -KEY_STEP
+                                Key.DirectionRight -> KEY_STEP
+                                else -> return@onKeyEvent false
+                            }
+                        if (event.type == KeyEventType.KeyDown) field.move(field.antenna + step)
+                        true
+                    }
+                    .focusable()
+                    .pointerInput(field) { detectTapGestures { field.move(it.x / size.width) } }
+                    .pointerInput(field) {
+                        detectDragGestures { change, _ -> field.move(change.position.x / size.width) }
+                    },
+            ) {
+                val time = clock.value
+                val shake = fx.shake(size.width)
+                backdrop(time, colors.onSurface)
+                translate(shake.x, shake.y) {
+                    for (packet in field.packets) {
+                        falling(packet, time, measurer, colors)
+                    }
+                    antenna(shown, time, colors, logo)
+                    with(fx) { draw(measurer) }
+                }
+            }
+            if (lives <= 0) {
+                GameOverCard(stringResource(Res.string.game_score, score), onAgain = { field = CatchField() })
             }
         }
     }
 }
+
+private fun DrawScope.falling(packet: Packet, time: Float, measurer: TextMeasurer, colors: ColorScheme) {
+    val at = Offset(packet.x * size.width, packet.y * size.height)
+    val color =
+        when (packet.kind) {
+            Falling.MESSAGE -> colors.primary
+            Falling.SOS -> colors.error
+            Falling.NOISE -> colors.outline
+        }
+    // The trail behind it.
+    drawLine(
+        Brush.verticalGradient(listOf(Color.Transparent, color.copy(alpha = 0.6f)), at.y - size.height * TRAIL, at.y),
+        at - Offset(0f, size.height * TRAIL),
+        at,
+        strokeWidth = size.width * 0.035f,
+        cap = StrokeCap.Round,
+    )
+    val beat = 1f + 0.12f * sin(time * PULSE + packet.x * PULSE)
+    glow(at, size.width * GLOW * beat, color)
+    when (packet.kind) {
+        Falling.MESSAGE -> rotate(sin(time * 3 + packet.x * PULSE) * 9f, at) { envelope(at, color, colors.onPrimary) }
+        Falling.NOISE -> rotate(time * 220f, at) { noise(at, color) }
+        Falling.SOS -> {
+            drawCircle(color, radius = size.width * SOS_RADIUS * beat, center = at)
+            drawCircle(colors.onError, size.width * SOS_RADIUS * beat, at, style = Stroke(size.width * 0.008f))
+            val label = measurer.measure("SOS", TextStyle(colors.onError, 12.sp, FontWeight.Bold))
+            drawText(label, topLeft = at - Offset(label.size.width / 2f, label.size.height / 2f))
+        }
+    }
+}
+
+/** A glowing bar as wide as it catches, sending waves, with our logo under it. */
+private fun DrawScope.antenna(x: Float, time: Float, colors: ColorScheme, logo: VectorPainter) {
+    val width = CatchField.HALF_ANTENNA * 2 * size.width
+    val height = size.height * BAR_HEIGHT
+    val top = CatchField.CATCH_Y * size.height
+    val centre = Offset(x * size.width, top)
+    radioWaves(centre, width, time, colors.primary)
+    glow(centre, width * 0.8f, colors.primary)
+    drawRoundRect(
+        Brush.horizontalGradient(
+            listOf(colors.primary, colors.onSurface, colors.primary),
+            centre.x - width / 2,
+            centre.x + width / 2,
+        ),
+        topLeft = Offset(centre.x - width / 2, top),
+        size = Size(width, height),
+        cornerRadius = CornerRadius(height),
+    )
+    val logoSize = width * LOGO_PART
+    translate(centre.x - logoSize / 2, top + height) {
+        with(logo) { draw(Size(logoSize, logoSize), colorFilter = ColorFilter.tint(colors.onSurface)) }
+    }
+}
+
+private const val GLIDE = 18f
+private const val TRAIL = 0.13f
+private const val PULSE = 7f
+private const val GLOW = 0.11f
 
 private const val FIELD_RATIO = 0.7f
 private const val SOS_RADIUS = 0.055f

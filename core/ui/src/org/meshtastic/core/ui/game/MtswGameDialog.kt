@@ -57,6 +57,7 @@ import org.meshtastic.core.resources.game_snake
 import org.meshtastic.core.resources.game_snake_info
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -88,22 +89,24 @@ fun MtswGameDialog(
     ) {
         Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.safeDrawingPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        vectorResource(Res.drawable.ic_meshtastic),
-                        contentDescription = null,
-                        modifier = Modifier.size(32.dp),
-                    )
-                    Column(Modifier.weight(1f).padding(start = 8.dp)) {
-                        Text(stringResource(game.title), style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            stringResource(Res.string.game_best, best[game.id] ?: 0),
-                            style = MaterialTheme.typography.bodySmall,
+                StyledCard(modifier = Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            vectorResource(Res.drawable.ic_meshtastic),
+                            contentDescription = null,
+                            modifier = Modifier.size(32.dp),
                         )
-                    }
-                    InfoButton(game.title, game.info)
-                    IconButton(onClick = onClose) {
-                        Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                        Column(Modifier.weight(1f).padding(start = 8.dp)) {
+                            Text(stringResource(game.title), style = MaterialTheme.typography.titleLarge)
+                            Text(
+                                stringResource(Res.string.game_best, best[game.id] ?: 0),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                        InfoButton(game.title, game.info)
+                        IconButton(onClick = onClose) {
+                            Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                        }
                     }
                 }
                 if (status != null) {
