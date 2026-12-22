@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">En SOS skickas om du inte bekräftar att du är tillbaka</string>
+    <string name="guard_info">Innan du går ut, ställ in när du är tillbaka. 15 minuter innan och vid den tiden påminner appen dig. Om du inte trycker på ”Jag mår bra” inom 10 minuter efter det, skickar appen din SOS med platsen till mottagarna i SOS-inställningarna. Den fungerar utan internet, men bara medan telefonen är på, appen körs och radion är ansluten; en telefon i energisparläge kan skicka den sent, och en iPhone kanske inte skickar förrän appen öppnas. Lita inte bara på den som ditt enda skydd.</string>
+    <string name="guard_until">Jag är tillbaka senast</string>
+    <string name="guard_note">Vart du åker (läggs till i SOS:en)</string>
+    <string name="guard_who">SOS:en skickas till mottagarna som är inställda i SOS-inställningarna.</string>
+    <string name="guard_start">Starta vakten</string>
+    <string name="guard_armed">Vakten är på. Var tillbaka senast %1$s.</string>
+    <string name="guard_sent">Tiden %1$s passerade utan bekräftelse och SOS:en skickades.</string>
+    <string name="guard_ok">Jag mår bra</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 t</string>
+    <string name="guard_wait_send">Skicka när hörs</string>
+    <string name="guard_wait_info">Meddelandet väntar i den här telefonen och skickas av sig självt när radion hör den här personen igen. Appen måste vara igång och ansluten till radion. Efter 7 dagar tas det bort. Att höra någon garanterar inte leverans: kontrollera meddelandets status.</string>
+    <string name="guard_wait_item">Väntar: %1$s</string>
+</resources>

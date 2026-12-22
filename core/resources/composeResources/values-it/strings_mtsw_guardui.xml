@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Viene inviato un SOS se non confermi il rientro</string>
+    <string name="guard_info">Prima di uscire, imposta a che ora rientrerai. 15 minuti prima e a quell\'ora l\'app te lo ricorda. Se entro 10 minuti dopo non tocchi «Sto bene», l\'app invia il tuo SOS con la posizione ai destinatari delle impostazioni SOS. Funziona senza internet, ma solo finché il telefono è acceso, l\'app è in funzione e la radio è connessa; un telefono in risparmio energetico può inviarlo in ritardo e un iPhone potrebbe non inviarlo finché l\'app non viene aperta. Non affidarti solo a questo.</string>
+    <string name="guard_until">Sarò di ritorno entro</string>
+    <string name="guard_note">Dove vai (aggiunto all\'SOS)</string>
+    <string name="guard_who">L\'SOS viene inviato ai destinatari impostati nelle impostazioni SOS.</string>
+    <string name="guard_start">Avvia la guardia</string>
+    <string name="guard_armed">Guardia attiva. Rientra entro le %1$s.</string>
+    <string name="guard_sent">L\'orario %1$s è passato senza conferma e l\'SOS è stato inviato.</string>
+    <string name="guard_ok">Sto bene</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Invia quando sentito</string>
+    <string name="guard_wait_info">Il messaggio resta in attesa su questo telefono e parte da solo quando la radio sente di nuovo questa persona. L\'app deve essere attiva e connessa alla radio. Dopo 7 giorni viene eliminato. Sentire qualcuno non garantisce la consegna: controlla lo stato del messaggio.</string>
+    <string name="guard_wait_item">In attesa: %1$s</string>
+</resources>

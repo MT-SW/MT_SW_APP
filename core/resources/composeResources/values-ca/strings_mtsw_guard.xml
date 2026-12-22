@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Guàrdia de retorn</string>
+    <string name="guard_message">No he tornat per %1$s.</string>
+    <string name="guard_notify_soon">Has de tornar d\'aquí a 15 minuts. Confirma a l\'aplicació que estàs bé.</string>
+    <string name="guard_notify_due">És hora de tornar. Sense confirmació, l\'SOS s\'enviarà d\'aquí a 10 minuts.</string>
+    <string name="guard_notify_sent">Sense confirmació: l\'SOS s\'ha enviat.</string>
+    <string name="guard_notify_expired">L\'hora de tornada ja fa temps que ha passat; no s\'ha enviat cap SOS.</string>
+</resources>

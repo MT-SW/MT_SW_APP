@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Rückkehr-Wache</string>
+    <string name="guard_message">Ich bin nicht bis %1$s zurückgekehrt.</string>
+    <string name="guard_notify_soon">Du solltest in 15 Minuten zurück sein. Bestätige in der App, dass alles in Ordnung ist.</string>
+    <string name="guard_notify_due">Zeit zurückzukehren. Ohne Bestätigung wird in 10 Minuten ein SOS gesendet.</string>
+    <string name="guard_notify_sent">Keine Bestätigung: Das SOS wurde gesendet.</string>
+    <string name="guard_notify_expired">Die Rückkehrzeit ist längst vorbei; es wurde kein SOS gesendet.</string>
+</resources>

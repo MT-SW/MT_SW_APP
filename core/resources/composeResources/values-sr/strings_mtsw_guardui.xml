@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Šalje se SOS ako ne potvrdite povratak</string>
+    <string name="guard_info">Pre polaska podesite kada ćete se vratiti. 15 minuta pre toga i u to vreme aplikacija vas podseti. Ako u roku od 10 minuta posle toga ne dodirnete „Dobro sam“, aplikacija šalje vaš SOS sa lokacijom primaocima iz podešavanja SOS-a. Radi bez interneta, ali samo dok je telefon uključen, aplikacija radi i radio je povezan; telefon u režimu uštede može poslati sa zakašnjenjem, a iPhone možda neće poslati dok se aplikacija ne otvori. Ne oslanjajte se na to kao na jedinu zaštitu.</string>
+    <string name="guard_until">Vratiću se do</string>
+    <string name="guard_note">Kuda idete (dodaje se u SOS)</string>
+    <string name="guard_who">SOS se šalje primaocima podešenim u podešavanjima SOS-a.</string>
+    <string name="guard_start">Pokreni stražu</string>
+    <string name="guard_armed">Straža je uključena. Vratite se do %1$s.</string>
+    <string name="guard_sent">Vreme %1$s je prošlo bez potvrde i SOS je poslat.</string>
+    <string name="guard_ok">Dobro sam</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Pošalji kad se čuje</string>
+    <string name="guard_wait_info">Poruka čeka na ovom telefonu i sama odlazi kada radio ponovo čuje ovu osobu. Aplikacija mora da radi i bude povezana sa radiom. Posle 7 dana se briše. To što se neko čuje ne garantuje isporuku: proverite status poruke.</string>
+    <string name="guard_wait_item">Čeka: %1$s</string>
+</resources>

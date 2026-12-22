@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">حارس العودة</string>
+    <string name="guard_message">لم أعد بحلول %1$s.</string>
+    <string name="guard_notify_soon">يجب أن تعود خلال 15 دقيقة. أكّد في التطبيق أنك بخير.</string>
+    <string name="guard_notify_due">حان وقت العودة. بدون تأكيد ستُرسل إشارة SOS خلال 10 دقائق.</string>
+    <string name="guard_notify_sent">لا يوجد تأكيد: تم إرسال إشارة SOS.</string>
+    <string name="guard_notify_expired">انتهى وقت العودة منذ زمن طويل؛ لم تُرسل إشارة SOS.</string>
+</resources>

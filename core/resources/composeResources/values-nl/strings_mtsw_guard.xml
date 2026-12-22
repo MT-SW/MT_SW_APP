@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Terugkeerwacht</string>
+    <string name="guard_message">Ik ben niet voor %1$s terug.</string>
+    <string name="guard_notify_soon">Je moet over 15 minuten terug zijn. Bevestig in de app dat het goed met je gaat.</string>
+    <string name="guard_notify_due">Het is tijd om terug te komen. Zonder bevestiging wordt over 10 minuten een SOS verstuurd.</string>
+    <string name="guard_notify_sent">Geen bevestiging: de SOS is verstuurd.</string>
+    <string name="guard_notify_expired">De terugkeertijd is al lang voorbij; er is geen SOS verstuurd.</string>
+</resources>

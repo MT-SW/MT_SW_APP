@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Yo voye yon SOS si ou pa konfime retou ou</string>
+    <string name="guard_info">Anvan ou sòti, fikse ki lè ou pral retounen. 15 minit anvan epi nan lè sa a, aplikasyon an raple ou. Si ou pa peze « Mwen byen » nan 10 minit apre sa, aplikasyon an voye SOS ou ak pozisyon an bay moun ki nan paramèt SOS yo. Li mache san entènèt, men sèlman pandan telefòn nan limen, aplikasyon an ap travay epi radyo a konekte; yon telefòn ki ap ekonomize batri ka voye l an reta, epi yon iPhone ka pa voye l jiska aplikasyon an louvri. Pa konte sou sa kòm sèl pwoteksyon ou.</string>
+    <string name="guard_until">Mwen pral retounen anvan</string>
+    <string name="guard_note">Kote ou prale (ajoute nan SOS la)</string>
+    <string name="guard_who">SOS la ale bay moun ki nan paramèt SOS yo.</string>
+    <string name="guard_start">Kòmanse gad la</string>
+    <string name="guard_armed">Gad la aktive. Retounen anvan %1$s.</string>
+    <string name="guard_sent">Lè %1$s pase san konfimasyon e yo voye SOS la.</string>
+    <string name="guard_ok">Mwen byen</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 è</string>
+    <string name="guard_wait_send">Voye lè yo tande</string>
+    <string name="guard_wait_info">Mesaj la ap tann sou telefòn sa a epi li ale poukont li lè radyo a tande moun sa a ankò. Aplikasyon an dwe ap kouri e konekte ak radyo a. Apre 7 jou yo efase l. Tande yon moun pa garanti livrezon: tcheke eta mesaj la.</string>
+    <string name="guard_wait_item">Ap tann: %1$s</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">若未確認返回，將發送 SOS</string>
+    <string name="guard_info">出門前請設定預計返回的時間。在該時間前 15 分鐘及該時間，應用程式會提醒您。若之後 10 分鐘內未點選「我平安」，應用程式會將附有位置的 SOS 發送給 SOS 設定中的收件人。無網路也能運作，但僅限於手機開機、應用程式執行中且無線電已連線時；省電模式的手機可能延遲發送，iPhone 則可能要等開啟應用程式後才發送。請勿將其視為唯一保護。</string>
+    <string name="guard_until">預計返回時間</string>
+    <string name="guard_note">前往地點（會加入 SOS）</string>
+    <string name="guard_who">SOS 會發送給 SOS 設定中指定的收件人。</string>
+    <string name="guard_start">開始守護</string>
+    <string name="guard_armed">守護已開啟。請於 %1$s 前返回。</string>
+    <string name="guard_sent">%1$s 已過且未確認，已發送 SOS。</string>
+    <string name="guard_ok">我平安</string>
+    <string name="guard_sub_minutes">−15 分</string>
+    <string name="guard_add_minutes">+15 分</string>
+    <string name="guard_add_hour">+1 小時</string>
+    <string name="guard_wait_send">聽到時發送</string>
+    <string name="guard_wait_info">訊息會在此手機等待，並在無線電再次聽到此人時自動發出。應用程式必須執行中並連接無線電。7 天後刪除。聽到某人並不保證送達，請查看訊息狀態。</string>
+    <string name="guard_wait_item">等待中：%1$s</string>
+</resources>

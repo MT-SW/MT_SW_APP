@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Gardă de întoarcere</string>
+    <string name="guard_message">Nu m-am întors până la %1$s.</string>
+    <string name="guard_notify_soon">Ar trebui să fiți înapoi în 15 minute. Confirmați în aplicație că sunteți bine.</string>
+    <string name="guard_notify_due">E timpul să vă întoarceți. Fără confirmare, un SOS va fi trimis în 10 minute.</string>
+    <string name="guard_notify_sent">Fără confirmare: SOS-ul a fost trimis.</string>
+    <string name="guard_notify_expired">Ora întoarcerii a trecut de mult; nu s-a trimis niciun SOS.</string>
+</resources>

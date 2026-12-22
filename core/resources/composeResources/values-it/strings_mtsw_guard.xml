@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Guardia del ritorno</string>
+    <string name="guard_message">Non sono rientrato entro le %1$s.</string>
+    <string name="guard_notify_soon">Dovresti rientrare tra 15 minuti. Conferma nell\'app che stai bene.</string>
+    <string name="guard_notify_due">È ora di rientrare. Senza conferma, tra 10 minuti verrà inviato un SOS.</string>
+    <string name="guard_notify_sent">Nessuna conferma: l\'SOS è stato inviato.</string>
+    <string name="guard_notify_expired">L\'orario di rientro è passato da tempo; nessun SOS è stato inviato.</string>
+</resources>

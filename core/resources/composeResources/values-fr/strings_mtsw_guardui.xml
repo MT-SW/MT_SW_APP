@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Un SOS part si vous ne confirmez pas votre retour</string>
+    <string name="guard_info">Avant de partir, indiquez à quelle heure vous rentrerez. 15 minutes avant, puis à cette heure-là, l\'application vous le rappelle. Si vous n\'appuyez pas sur « Je vais bien » dans les 10 minutes qui suivent, l\'application envoie votre SOS avec la position aux destinataires des réglages SOS. Cela fonctionne sans internet, mais seulement si le téléphone est allumé, l\'application ouverte et la radio connectée ; un téléphone en économie d\'énergie peut l\'envoyer en retard, et un iPhone peut ne pas l\'envoyer tant que l\'application n\'est pas ouverte. Ne vous y fiez pas comme seule protection.</string>
+    <string name="guard_until">Je serai rentré avant</string>
+    <string name="guard_note">Où vous allez (ajouté au SOS)</string>
+    <string name="guard_who">Le SOS est envoyé aux destinataires définis dans les réglages SOS.</string>
+    <string name="guard_start">Démarrer la garde</string>
+    <string name="guard_armed">Garde activée. Rentrez avant %1$s.</string>
+    <string name="guard_sent">L\'heure %1$s est passée sans confirmation et le SOS a été envoyé.</string>
+    <string name="guard_ok">Je vais bien</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Envoyer à l\'écoute</string>
+    <string name="guard_wait_info">Le message attend sur ce téléphone et part tout seul quand la radio entend de nouveau cette personne. L\'application doit être ouverte et connectée à la radio. Après 7 jours, il est supprimé. Entendre quelqu\'un ne garantit pas la remise : vérifiez l\'état du message.</string>
+    <string name="guard_wait_item">En attente : %1$s</string>
+</resources>

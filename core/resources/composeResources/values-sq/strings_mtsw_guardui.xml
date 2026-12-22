@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Dërgohet një SOS nëse nuk konfirmoni kthimin</string>
+    <string name="guard_info">Para se të dilni, caktoni kur do tëktheheni. 15 minuta më parë dhe në atë kohë aplikacioni ju kujton. Nëse nuk prekni «Jam mirë» brenda 10 minutash pas kësaj, aplikacioni dërgon SOS-in tuaj me pozicionin te marrësit nga cilësimet e SOS. Funksionon pa internet, por vetëm ndërsa telefoni është i ndezur, aplikacioni është në punë dhe radio është e lidhur; një telefon në kursim energjie mund ta dërgojë me vonesë, dhe një iPhone mund të mos e dërgojë derisa të hapet aplikacioni. Mos u mbështetni vetëm në këtë si mbrojtjen tuaj të vetme.</string>
+    <string name="guard_until">Do të kthehem deri në</string>
+    <string name="guard_note">Ku po shkoni (shtohet te SOS)</string>
+    <string name="guard_who">SOS dërgohet te marrësit e caktuar në cilësimet e SOS.</string>
+    <string name="guard_start">Nis rojen</string>
+    <string name="guard_armed">Roja është aktive. Kthehuni deri në %1$s.</string>
+    <string name="guard_sent">Koha %1$s kaloi pa konfirmim dhe SOS u dërgua.</string>
+    <string name="guard_ok">Jam mirë</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 orë</string>
+    <string name="guard_wait_send">Dërgo kur dëgjohet</string>
+    <string name="guard_wait_info">Mesazhi pret në këtë telefon dhe del vetë kur radio e dëgjon sërish këtë person. Aplikacioni duhet të jetë në punë dhe i lidhur me radion. Pas 7 ditësh fshihet. Dëgjimi i dikujt nuk garanton dorëzimin: kontrolloni gjendjen e mesazhit.</string>
+    <string name="guard_wait_item">Në pritje: %1$s</string>
+</resources>

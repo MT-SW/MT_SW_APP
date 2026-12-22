@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">帰宅を確認しないとSOSを送信します</string>
+    <string name="guard_info">外出前に戻る時刻を設定してください。その15分前と時刻になったときにアプリがお知らせします。その後10分以内に「無事です」をタップしないと、アプリは位置情報付きのSOSをSOS設定で指定した宛先に送信します。インターネットがなくても動作しますが、スマートフォンの電源が入っていて、アプリが動作し、無線機が接続されている間だけです。省電力モードのスマートフォンでは送信が遅れることがあり、iPhoneはアプリを開くまで送信しないことがあります。これだけに頼らないでください。</string>
+    <string name="guard_until">戻る予定時刻</string>
+    <string name="guard_note">行き先（SOSに追加されます）</string>
+    <string name="guard_who">SOSはSOS設定で指定した宛先に送信されます。</string>
+    <string name="guard_start">見守りを開始</string>
+    <string name="guard_armed">見守り中です。%1$s までに戻ってください。</string>
+    <string name="guard_sent">%1$s を過ぎても確認がなかったため、SOSを送信しました。</string>
+    <string name="guard_ok">無事です</string>
+    <string name="guard_sub_minutes">−15分</string>
+    <string name="guard_add_minutes">+15分</string>
+    <string name="guard_add_hour">+1時間</string>
+    <string name="guard_wait_send">受信時に送信</string>
+    <string name="guard_wait_info">メッセージはこのスマートフォンで待機し、無線機が再びこの人を受信したときに自動で送信されます。アプリが動作していて無線機に接続されている必要があります。7日後に削除されます。誰かを受信しても配信は保証されません。メッセージの状態を確認してください。</string>
+    <string name="guard_wait_item">待機中: %1$s</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS будзе адпраўлены, калі вы не пацвердзіце вяртанне</string>
+    <string name="guard_info">Перад выхадам задайце, калі вернецеся. За 15 хвілін да гэтага часу і ў гэты час праграма напамінае вам. Калі вы не націснеце «Ва ўсім парадку» на працягу 10 хвілін пасля гэтага, праграма адправіць ваш SOS з месцазнаходжаннем атрымальнікам з налад SOS. Гэта працуе без інтэрнэту, але толькі пакуль тэлефон уключаны, праграма працуе і радыё падключана; тэлефон у рэжыме эканоміі можа адправіць з затрымкай, а iPhone можа не адправіць, пакуль праграма не будзе адкрыта. Не разлічвайце на гэта як на адзіную абарону.</string>
+    <string name="guard_until">Вярнуся да</string>
+    <string name="guard_note">Куды вы едзеце (дадаецца да SOS)</string>
+    <string name="guard_who">SOS адпраўляецца атрымальнікам, зададзеным у наладах SOS.</string>
+    <string name="guard_start">Запусціць ахоўніка</string>
+    <string name="guard_armed">Ахоўнік уключаны. Вярніцеся да %1$s.</string>
+    <string name="guard_sent">Час %1$s мінуў без пацверджання, і SOS адпраўлены.</string>
+    <string name="guard_ok">Ва ўсім парадку</string>
+    <string name="guard_sub_minutes">−15 хв</string>
+    <string name="guard_add_minutes">+15 хв</string>
+    <string name="guard_add_hour">+1 г</string>
+    <string name="guard_wait_send">Адправіць пры прыёме</string>
+    <string name="guard_wait_info">Паведамленне чакае на гэтым тэлефоне і адправіцца само, калі радыё зноў пачуе гэтага чалавека. Праграма павінна працаваць і быць падключанай да радыё. Праз 7 дзён яно выдаляецца. Прыём ад гэтага чалавека не гарантуе дастаўку: праверце статус паведамлення.</string>
+    <string name="guard_wait_item">Чакае: %1$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Охорона повернення</string>
+    <string name="guard_message">Я не повернувся до %1$s.</string>
+    <string name="guard_notify_soon">Вам потрібно повернутися за 15 хвилин. Підтвердьте в застосунку, що у вас все добре.</string>
+    <string name="guard_notify_due">Час повертатися. Без підтвердження SOS буде надіслано через 10 хвилин.</string>
+    <string name="guard_notify_sent">Підтвердження немає: SOS надіслано.</string>
+    <string name="guard_notify_expired">Час повернення давно минув; SOS не надсилався.</string>
+</resources>

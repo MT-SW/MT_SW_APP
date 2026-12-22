@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Seoltar SOS mura ndeimhníonn tú d\'fhilleadh</string>
+    <string name="guard_info">Sula rachaidh amach, socraigh cén t-am a bheidh tú ar ais. 15 nóiméad roimhe sin agus ag an am sin, cuireann an aip meabhrúchán chugat. Mura dtapaíonn tú «Tá mé slán» laistigh de 10 nóiméad ina dhiaidh sin, seolann an aip d\'SOS leis an suíomh chuig na faighteoirí ó shocruithe SOS. Oibríonn sé gan idirlíon, ach amháin nuair a bhíonn an fón ar siúl, an aip ag rith agus an raidió ceangailte; d\'fhéadfadh fón a bhfuil sé ag sábháil cumhachta é a sheoladh go déanach, agus d\'fhéadfadh nach seolfadh iPhone é go dtí go n-osclófar an aip. Ná bí ag brath air mar do chosaint amháin.</string>
+    <string name="guard_until">Beidh mé ar ais faoi</string>
+    <string name="guard_note">Cá bhfuil tú ag dul (cuirtear leis an SOS)</string>
+    <string name="guard_who">Seoltar an SOS chuig na faighteoirí ó shocruithe SOS.</string>
+    <string name="guard_start">Tosaigh an garda</string>
+    <string name="guard_armed">Garda ar siúl. Bí ar ais faoi %1$s.</string>
+    <string name="guard_sent">Tharla an t-am %1$s gan deimhniú agus seoladh an SOS.</string>
+    <string name="guard_ok">Tá mé slán</string>
+    <string name="guard_sub_minutes">−15 nóim</string>
+    <string name="guard_add_minutes">+15 nóim</string>
+    <string name="guard_add_hour">+1 u</string>
+    <string name="guard_wait_send">Seol nuair a chloistear</string>
+    <string name="guard_wait_info">Fanann an teachtaireacht ar an bhfón seo agus imíonn sí leis féin nuair a chloiseann an raidió an duine seo arís. Caithfidh an aip a bheith ag rith agus ceangailte leis an raidió. Tar éis 7 lá scriosfar í. Ní ráthaíonn duine a chloisteáil seachadadh: seiceáil stádas na teachtaireachta.</string>
+    <string name="guard_wait_item">Ag fanacht: %1$s</string>
+</resources>

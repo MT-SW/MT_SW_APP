@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Roja e kthimit</string>
+    <string name="guard_message">Nuk uktheva deri në %1$s.</string>
+    <string name="guard_notify_soon">Duhet të jeni kthyer brenda 15 minutash. Konfirmoni në aplikacion që jeni mirë.</string>
+    <string name="guard_notify_due">Koha për t\'u kthyer. Pa konfirmim, SOS dërgohet pas 10 minutash.</string>
+    <string name="guard_notify_sent">Pa konfirmim: SOS u dërgua.</string>
+    <string name="guard_notify_expired">Koha e kthimit kaloi prej kohësh; nuk u dërgua asnjë SOS.</string>
+</resources>

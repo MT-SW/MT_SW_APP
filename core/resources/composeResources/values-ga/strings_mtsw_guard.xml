@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Garda filleadh</string>
+    <string name="guard_message">Níor fhill mé faoi %1$s.</string>
+    <string name="guard_notify_soon">Ba chóir duit a bheith ar ais i gceann 15 nóiméad. Deimhnigh san aip go bhfuil tú slán.</string>
+    <string name="guard_notify_due">Am filleadh. Gan deimhniú, seolfar SOS i gceann 10 nóiméad.</string>
+    <string name="guard_notify_sent">Gan deimhniú: seoladh an SOS.</string>
+    <string name="guard_notify_expired">Tá am an fhilleadh imithe ar aghaidh le fada; níor seoladh SOS.</string>
+</resources>

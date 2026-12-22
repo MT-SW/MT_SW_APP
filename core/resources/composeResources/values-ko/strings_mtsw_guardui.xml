@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">귀가를 확인하지 않으면 SOS를 보냅니다</string>
+    <string name="guard_info">외출하기 전에 돌아올 시간을 정하세요. 그 15분 전과 그 시간에 앱이 알려 줍니다. 그 후 10분 안에 「무사합니다」를 누르지 않으면, 앱은 위치가 담긴 SOS를 SOS 설정의 수신자에게 보냅니다. 인터넷이 없어도 작동하지만, 휴대폰이 켜져 있고 앱이 실행 중이며 무전기가 연결되어 있을 때만 가능합니다. 절전 모드의 휴대폰은 늦게 보낼 수 있고, iPhone은 앱을 열기 전에는 보내지 않을 수 있습니다. 이것만을 유일한 보호 수단으로 믿지 마세요.</string>
+    <string name="guard_until">돌아올 예정 시각</string>
+    <string name="guard_note">가는 곳 (SOS에 추가됩니다)</string>
+    <string name="guard_who">SOS는 SOS 설정에서 정한 수신자에게 보냅니다.</string>
+    <string name="guard_start">감시 시작</string>
+    <string name="guard_armed">감시 중입니다. %1$s까지 돌아오세요.</string>
+    <string name="guard_sent">%1$s이(가) 지나도록 확인이 없어 SOS를 보냈습니다.</string>
+    <string name="guard_ok">무사합니다</string>
+    <string name="guard_sub_minutes">−15분</string>
+    <string name="guard_add_minutes">+15분</string>
+    <string name="guard_add_hour">+1시간</string>
+    <string name="guard_wait_send">수신 시 보내기</string>
+    <string name="guard_wait_info">메시지는 이 휴대폰에서 기다리다가 무전기가 이 사람을 다시 들으면 자동으로 전송됩니다. 앱이 실행 중이고 무전기에 연결되어 있어야 합니다. 7일 후에는 삭제됩니다. 누군가를 수신했다고 전달이 보장되지는 않으니 메시지 상태를 확인하세요.</string>
+    <string name="guard_wait_item">대기 중: %1$s</string>
+</resources>

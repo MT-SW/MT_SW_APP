@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Страж возвращения</string>
+    <string name="guard_message">Я не вернулся до %1$s.</string>
+    <string name="guard_notify_soon">Вам нужно вернуться через 15 минут. Подтвердите в приложении, что всё в порядке.</string>
+    <string name="guard_notify_due">Пора возвращаться. Без подтверждения SOS будет отправлен через 10 минут.</string>
+    <string name="guard_notify_sent">Подтверждения нет: SOS отправлен.</string>
+    <string name="guard_notify_expired">Время возвращения давно прошло; SOS не отправлялся.</string>
+</resources>

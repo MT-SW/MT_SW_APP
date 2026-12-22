@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Tagasitulekuvalve</string>
+    <string name="guard_message">Ma ei ole tagasi jõudnud %1$s-ks.</string>
+    <string name="guard_notify_soon">Peaksite olema tagasi 15 minuti pärast. Kinnitage rakenduses, et olete korras.</string>
+    <string name="guard_notify_due">Aeg tagasi tulla. Ilma kinnituseta saadetakse SOS 10 minuti pärast.</string>
+    <string name="guard_notify_sent">Kinnitust pole: SOS saadeti.</string>
+    <string name="guard_notify_expired">Tagasitulekuaeg on ammu möödas; SOS-i ei saadetud.</string>
+</resources>

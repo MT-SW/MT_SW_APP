@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Ахоўнік вяртання</string>
+    <string name="guard_message">Я не вярнуўся да %1$s.</string>
+    <string name="guard_notify_soon">Вы павінны вярнуцца за 15 хвілін. Пацвердзіце ў праграме, што ўсё добра.</string>
+    <string name="guard_notify_due">Час вяртацца. Без пацверджання SOS будзе адпраўлены праз 10 хвілін.</string>
+    <string name="guard_notify_sent">Пацверджання няма: SOS адпраўлены.</string>
+    <string name="guard_notify_expired">Час вяртання даўно мінуў; SOS не адпраўлены.</string>
+</resources>

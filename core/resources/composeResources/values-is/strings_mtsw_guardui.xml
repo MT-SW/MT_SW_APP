@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS er sent ef þú staðfestir ekki heimkomuna</string>
+    <string name="guard_info">Áður en þú ferð út skaltu stilla hvenær þú kemur til baka. 15 mínútum áður og á þeim tíma minnir appið þig á. Ef þú ýtir ekki á „Mér líður vel“ innan 10 mínútna eftir það sendir appið SOS-skilaboðin þín með staðsetningunni til viðtakenda úr SOS-stillingunum. Það virkar án nettengingar, en aðeins á meðan síminn er kveiktur, appið er í gangi og útvarpið er tengt; sími í orkusparnaði gæti sent það seint og iPhone gæti ekki sent það fyrr en appið er opnað. Treystu ekki á þetta sem einu vörnina.</string>
+    <string name="guard_until">Ég verð kominn til baka fyrir</string>
+    <string name="guard_note">Hvert þú ferð (bætt við SOS)</string>
+    <string name="guard_who">SOS fer til viðtakenda sem stilltir eru í SOS-stillingum.</string>
+    <string name="guard_start">Ræsa gæslu</string>
+    <string name="guard_armed">Gæsla virk. Vertu kominn til baka fyrir %1$s.</string>
+    <string name="guard_sent">Tíminn %1$s leið án staðfestingar og SOS var sent.</string>
+    <string name="guard_ok">Mér líður vel</string>
+    <string name="guard_sub_minutes">−15 mín</string>
+    <string name="guard_add_minutes">+15 mín</string>
+    <string name="guard_add_hour">+1 klst</string>
+    <string name="guard_wait_send">Senda þegar heyrist</string>
+    <string name="guard_wait_info">Skilaboðin bíða í þessum síma og fara sjálf þegar útvarpið heyrir þessa manneskju aftur. Appið þarf að vera í gangi og tengt við útvarpið. Eftir 7 daga er þeim eytt. Að heyra í einhverjum tryggir ekki afhendingu: athugaðu stöðu skilaboðanna.</string>
+    <string name="guard_wait_item">Bíður: %1$s</string>
+</resources>

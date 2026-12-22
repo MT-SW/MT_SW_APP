@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Gad retounen</string>
+    <string name="guard_message">Mwen pa retounen anvan %1$s.</string>
+    <string name="guard_notify_soon">Ou dwe retounen nan 15 minit. Konfime nan aplikasyon an ke ou byen.</string>
+    <string name="guard_notify_due">Li lè pou retounen. San konfimasyon, yo pral voye SOS nan 10 minit.</string>
+    <string name="guard_notify_sent">Pa gen konfimasyon: yo voye SOS la.</string>
+    <string name="guard_notify_expired">Lè pou retounen an pase depi lontan; yo pa voye okenn SOS.</string>
+</resources>

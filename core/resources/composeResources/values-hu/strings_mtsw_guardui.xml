@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS-t küld, ha nem erősíti meg a visszatérést</string>
+    <string name="guard_info">Indulás előtt állítsa be, mikorra ér vissza. 15 perccel előtte és abban az időben az alkalmazás emlékeztet. Ha az ezt követő 10 percben nem koppint a „Jól vagyok” gombra, az alkalmazás elküldi az SOS-ját a pozícióval az SOS-beállításokban megadott címzetteknek. Internet nélkül is működik, de csak akkor, ha a telefon be van kapcsolva, az alkalmazás fut és a rádió csatlakozva van; az energiatakarékos telefon késve küldheti el, és iPhone-on előfordulhat, hogy csak az alkalmazás megnyitása után küldi el. Ne ezt tekintse az egyetlen védelmének.</string>
+    <string name="guard_until">Visszaérek eddig:</string>
+    <string name="guard_note">Hová megy (az SOS-hoz csatolódik)</string>
+    <string name="guard_who">Az SOS az SOS-beállításokban megadott címzettekhez megy.</string>
+    <string name="guard_start">Őrség indítása</string>
+    <string name="guard_armed">Őrség bekapcsolva. Térjen vissza %1$s-ig.</string>
+    <string name="guard_sent">A(z) %1$s idő megerősítés nélkül eltelt, és az SOS elküldve.</string>
+    <string name="guard_ok">Jól vagyok</string>
+    <string name="guard_sub_minutes">−15 perc</string>
+    <string name="guard_add_minutes">+15 perc</string>
+    <string name="guard_add_hour">+1 óra</string>
+    <string name="guard_wait_send">Küldés hallásra</string>
+    <string name="guard_wait_info">Az üzenet ezen a telefonon vár, és magától elmegy, amikor a rádió újra hallja ezt a személyt. Az alkalmazásnak futnia kell és csatlakoznia kell a rádióhoz. 7 nap után törlődik. Valaki hallása nem garantálja a kézbesítést: ellenőrizze az üzenet állapotát.</string>
+    <string name="guard_wait_item">Várakozik: %1$s</string>
+</resources>

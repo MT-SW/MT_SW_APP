@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">שמירת חזרה</string>
+    <string name="guard_message">לא חזרתי עד %1$s.</string>
+    <string name="guard_notify_soon">אתה אמור לחזור בעוד 15 דקות. אשר באפליקציה שאתה בסדר.</string>
+    <string name="guard_notify_due">הגיע הזמן לחזור. בלי אישור, יישלח SOS בעוד 10 דקות.</string>
+    <string name="guard_notify_sent">אין אישור: ה-SOS נשלח.</string>
+    <string name="guard_notify_expired">זמן החזרה עבר מזמן; לא נשלח SOS.</string>
+</resources>

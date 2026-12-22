@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">귀가 감시</string>
+    <string name="guard_message">%1$s까지 돌아오지 않았습니다.</string>
+    <string name="guard_notify_soon">15분 안에 돌아오셔야 합니다. 앱에서 무사하다고 확인해 주세요.</string>
+    <string name="guard_notify_due">돌아올 시간입니다. 확인하지 않으면 10분 후 SOS가 전송됩니다.</string>
+    <string name="guard_notify_sent">확인이 없어 SOS를 전송했습니다.</string>
+    <string name="guard_notify_expired">돌아올 시간이 오래 지나 SOS를 전송하지 않았습니다.</string>
+</resources>

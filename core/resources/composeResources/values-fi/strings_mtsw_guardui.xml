@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS lähtee, jos et vahvista paluutasi</string>
+    <string name="guard_info">Ennen lähtöä aseta, milloin palaat. 15 minuuttia ennen sitä ja sen hetkellä sovellus muistuttaa sinua. Jos et napauta ”Olen kunnossa” 10 minuutin kuluessa sen jälkeen, sovellus lähettää SOS-viestisi sijainteineen SOS-asetuksissa valituille vastaanottajille. Se toimii ilman nettiä, mutta vain kun puhelin on päällä, sovellus käy ja radio on yhdistetty; virransäästötila voi viivästyttää sitä, ja iPhone ei ehkä lähetä sitä ennen kuin sovellus avataan. Älä luota siihen ainoana suojana.</string>
+    <string name="guard_until">Palaan viimeistään</string>
+    <string name="guard_note">Minne menet (lisätään SOS-viestiin)</string>
+    <string name="guard_who">SOS-viesti menee SOS-asetuksissa valituille vastaanottajille.</string>
+    <string name="guard_start">Käynnistä vartija</string>
+    <string name="guard_armed">Vartija päällä. Palaa viimeistään %1$s.</string>
+    <string name="guard_sent">Aika %1$s kului ilman vahvistusta, ja SOS lähetettiin.</string>
+    <string name="guard_ok">Olen kunnossa</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 t</string>
+    <string name="guard_wait_send">Lähetä kuultaessa</string>
+    <string name="guard_wait_info">Viesti odottaa tässä puhelimessa ja lähtee itsestään, kun radio kuulee tämän henkilön uudelleen. Sovelluksen täytyy olla käynnissä ja yhdistettynä radioon. Seitsemän päivän kuluttua viesti poistetaan. Jonkun kuuleminen ei takaa perillemenoa: tarkista viestin tila.</string>
+    <string name="guard_wait_item">Odottaa: %1$s</string>
+</resources>

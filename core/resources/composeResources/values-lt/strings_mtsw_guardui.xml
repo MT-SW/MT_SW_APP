@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS išsiunčiamas, jei nepatvirtinate grįžimo</string>
+    <string name="guard_info">Prieš išeidami nustatykite, kada grįšite. Likus 15 minučių iki to laiko ir tuo metu programa jums primins. Jei per 10 minučių po to nepaspausite „Viskas gerai“, programa išsiųs jūsų SOS su vieta SOS nustatymuose nurodytiems gavėjams. Tai veikia be interneto, bet tik tuo metu, kai telefonas įjungtas, programa veikia ir radijas prijungtas; telefonas taupymo režimu gali išsiųsti pavėluotai, o iPhone gali neišsiųsti, kol programa neatidaryta. Nepasikliaukite tuo kaip vienintele apsauga.</string>
+    <string name="guard_until">Grįšiu iki</string>
+    <string name="guard_note">Kur einate (pridedama prie SOS)</string>
+    <string name="guard_who">SOS siunčiamas SOS nustatymuose nurodytiems gavėjams.</string>
+    <string name="guard_start">Paleisti sargybą</string>
+    <string name="guard_armed">Sargyba įjungta. Grįžkite iki %1$s.</string>
+    <string name="guard_sent">Laikas %1$s praėjo be patvirtinimo ir SOS išsiųstas.</string>
+    <string name="guard_ok">Viskas gerai</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 val</string>
+    <string name="guard_wait_send">Siųsti išgirdus</string>
+    <string name="guard_wait_info">Žinutė laukia šiame telefone ir išsiunčiama pati, kai radijas vėl išgirsta šį asmenį. Programa turi veikti ir būti prijungta prie radijo. Po 7 dienų ji ištrinama. Išgirdus asmenį pristatymas negarantuojamas: patikrinkite žinutės būseną.</string>
+    <string name="guard_wait_item">Laukia: %1$s</string>
+</resources>

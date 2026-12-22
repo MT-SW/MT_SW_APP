@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Ein SOS wird gesendet, wenn du deine Rückkehr nicht bestätigst</string>
+    <string name="guard_info">Stelle vor dem Losgehen ein, wann du zurück bist. 15 Minuten vorher und zu dieser Zeit erinnert dich die App. Wenn du innerhalb von 10 Minuten danach nicht auf „Mir geht es gut“ tippst, sendet die App dein SOS mit der Position an die Empfänger aus den SOS-Einstellungen. Es funktioniert ohne Internet, aber nur, solange das Telefon eingeschaltet ist, die App läuft und das Funkgerät verbunden ist; ein Energiesparmodus kann es verzögern, und ein iPhone sendet es womöglich erst, wenn die App geöffnet wird. Verlass dich nicht allein darauf als Schutz.</string>
+    <string name="guard_until">Ich bin zurück bis</string>
+    <string name="guard_note">Wohin du gehst (wird dem SOS beigefügt)</string>
+    <string name="guard_who">Das SOS geht an die Empfänger aus den SOS-Einstellungen.</string>
+    <string name="guard_start">Wache starten</string>
+    <string name="guard_armed">Wache aktiv. Zurück bis %1$s.</string>
+    <string name="guard_sent">Die Zeit %1$s ist ohne Bestätigung abgelaufen und das SOS wurde gesendet.</string>
+    <string name="guard_ok">Mir geht es gut</string>
+    <string name="guard_sub_minutes">−15 Min</string>
+    <string name="guard_add_minutes">+15 Min</string>
+    <string name="guard_add_hour">+1 Std</string>
+    <string name="guard_wait_send">Bei Empfang senden</string>
+    <string name="guard_wait_info">Die Nachricht wartet auf diesem Telefon und wird von selbst gesendet, sobald das Funkgerät diese Person wieder hört. Die App muss laufen und mit dem Funkgerät verbunden sein. Nach 7 Tagen wird sie gelöscht. Das Hören einer Person garantiert keine Zustellung: Prüfe den Status der Nachricht.</string>
+    <string name="guard_wait_item">Wartet: %1$s</string>
+</resources>

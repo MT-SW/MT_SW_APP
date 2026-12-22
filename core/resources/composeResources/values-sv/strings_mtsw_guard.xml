@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Återkomstvakt</string>
+    <string name="guard_message">Jag har inte kommit tillbaka före %1$s.</string>
+    <string name="guard_notify_soon">Du ska vara tillbaka om 15 minuter. Bekräfta i appen att allt är bra.</string>
+    <string name="guard_notify_due">Dags att komma tillbaka. Utan bekräftelse skickas en SOS om 10 minuter.</string>
+    <string name="guard_notify_sent">Ingen bekräftelse: SOS:en skickades.</string>
+    <string name="guard_notify_expired">Återkomsttiden passerade för länge sedan; ingen SOS skickades.</string>
+</resources>

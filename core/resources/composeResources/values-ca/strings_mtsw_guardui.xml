@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">S\'envia un SOS si no confirmes que has tornat</string>
+    <string name="guard_info">Abans de sortir, indica quan tornaràs. 15 minuts abans i a aquella hora l\'aplicació te\'n recorda. Si no toques «Estic bé» en 10 minuts després d\'aquella hora, l\'aplicació envia el teu SOS amb la posició als destinataris de la configuració de SOS. Funciona sense internet, però només mentre el telèfon estigui encès, l\'aplicació s\'estigui executant i la ràdio connectada; un telèfon que estalvia bateria pot enviar-lo tard, i un iPhone pot no enviar-lo fins que s\'obri l\'aplicació. No hi confiïs com a única protecció.</string>
+    <string name="guard_until">Tornaré abans de</string>
+    <string name="guard_note">On vas (s\'afegeix a l\'SOS)</string>
+    <string name="guard_who">L\'SOS s\'envia als destinataris de la configuració de SOS.</string>
+    <string name="guard_start">Inicia la guàrdia</string>
+    <string name="guard_armed">Guàrdia activada. Torna abans de %1$s.</string>
+    <string name="guard_sent">L\'hora %1$s ha passat sense confirmació i s\'ha enviat l\'SOS.</string>
+    <string name="guard_ok">Estic bé</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Envia en sentir</string>
+    <string name="guard_wait_info">El missatge espera en aquest telèfon i s\'envia sol quan la ràdio torni a sentir aquesta persona. L\'aplicació ha d\'estar en marxa i connectada a la ràdio. Després de 7 dies s\'esborra. Sentir algú no garanteix el lliurament: comprova l\'estat del missatge.</string>
+    <string name="guard_wait_item">En espera: %1$s</string>
+</resources>

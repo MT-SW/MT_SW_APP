@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Dönüş koruması</string>
+    <string name="guard_message">%1$s itibarıyla geri dönmedim.</string>
+    <string name="guard_notify_soon">15 dakika içinde dönmelisiniz. Uygulamada iyi olduğunuzu onaylayın.</string>
+    <string name="guard_notify_due">Dönme zamanı. Onaylanmazsa 10 dakika içinde SOS gönderilecek.</string>
+    <string name="guard_notify_sent">Onay yok: SOS gönderildi.</string>
+    <string name="guard_notify_expired">Dönüş saati çoktan geçti; SOS gönderilmedi.</string>
+</resources>

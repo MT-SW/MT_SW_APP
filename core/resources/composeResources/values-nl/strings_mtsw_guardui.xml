@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Er wordt een SOS verstuurd als je je terugkeer niet bevestigt</string>
+    <string name="guard_info">Stel voor je weggaat in wanneer je terug bent. 15 minuten ervoor en op dat tijdstip herinnert de app je eraan. Als je binnen 10 minuten daarna niet op „Het gaat goed” tikt, stuurt de app je SOS met de positie naar de ontvangers uit de SOS-instellingen. Het werkt zonder internet, maar alleen zolang de telefoon aan staat, de app draait en de radio verbonden is; een telefoon in energiezuinige modus kan het later sturen en een iPhone stuurt het misschien pas als de app is geopend. Vertrouw er niet alleen op als je enige bescherming.</string>
+    <string name="guard_until">Ik ben terug voor</string>
+    <string name="guard_note">Waar je naartoe gaat (wordt aan de SOS toegevoegd)</string>
+    <string name="guard_who">De SOS gaat naar de ontvangers die in de SOS-instellingen zijn ingesteld.</string>
+    <string name="guard_start">Start de wacht</string>
+    <string name="guard_armed">Wacht aan. Ben terug voor %1$s.</string>
+    <string name="guard_sent">De tijd %1$s is zonder bevestiging verstreken en de SOS is verstuurd.</string>
+    <string name="guard_ok">Het gaat goed</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 u</string>
+    <string name="guard_wait_send">Verstuur bij horen</string>
+    <string name="guard_wait_info">Het bericht wacht op deze telefoon en gaat vanzelf weg wanneer de radio deze persoon weer hoort. De app moet draaien en verbonden zijn met de radio. Na 7 dagen wordt het verwijderd. Iemand horen garandeert geen aflevering: controleer de status van het bericht.</string>
+    <string name="guard_wait_item">Wacht: %1$s</string>
+</resources>

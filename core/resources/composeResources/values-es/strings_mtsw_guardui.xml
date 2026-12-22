@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Se envía un SOS si no confirmas que has vuelto</string>
+    <string name="guard_info">Antes de salir, indica a qué hora volverás. 15 minutos antes y a esa hora la aplicación te lo recuerda. Si no pulsas «Estoy bien» en los 10 minutos siguientes, la aplicación envía tu SOS con la posición a los destinatarios de los ajustes de SOS. Funciona sin internet, pero solo mientras el teléfono esté encendido, la aplicación esté en marcha y la radio conectada; un teléfono que ahorra batería puede enviarlo tarde, y un iPhone puede no enviarlo hasta que se abra la aplicación. No dependas solo de esto.</string>
+    <string name="guard_until">Volveré antes de</string>
+    <string name="guard_note">A dónde vas (se añade al SOS)</string>
+    <string name="guard_who">El SOS se envía a los destinatarios de los ajustes de SOS.</string>
+    <string name="guard_start">Iniciar la guardia</string>
+    <string name="guard_armed">Guardia activada. Vuelve antes de %1$s.</string>
+    <string name="guard_sent">Pasó la hora %1$s sin confirmación y se envió el SOS.</string>
+    <string name="guard_ok">Estoy bien</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Enviar al oírlo</string>
+    <string name="guard_wait_info">El mensaje espera en este teléfono y se envía solo cuando la radio vuelva a oír a esta persona. La aplicación debe estar en marcha y conectada a la radio. Pasados 7 días se elimina. Oír a alguien no garantiza la entrega: revisa el estado del mensaje.</string>
+    <string name="guard_wait_item">En espera: %1$s</string>
+</resources>

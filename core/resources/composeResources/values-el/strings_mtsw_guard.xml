@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Φρουρός επιστροφής</string>
+    <string name="guard_message">Δεν επέστρεψα μέχρι τις %1$s.</string>
+    <string name="guard_notify_soon">Πρέπει να επιστρέψετε σε 15 λεπτά. Επιβεβαιώστε στην εφαρμογή ότι είστε καλά.</string>
+    <string name="guard_notify_due">Ώρα να επιστρέψετε. Χωρίς επιβεβαίωση, το SOS στέλνεται σε 10 λεπτά.</string>
+    <string name="guard_notify_sent">Καμία επιβεβαίωση: το SOS στάλθηκε.</string>
+    <string name="guard_notify_expired">Ο χρόνος επιστροφής πέρασε πριν από πολύ καιρό· δεν στάλθηκε SOS.</string>
+</resources>

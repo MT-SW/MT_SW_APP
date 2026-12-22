@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">تُرسل إشارة SOS إذا لم تؤكد عودتك</string>
+    <string name="guard_info">قبل أن تخرج حدّد وقت عودتك. قبلها بـ15 دقيقة وفي ذلك الوقت يذكّرك التطبيق. إذا لم تضغط «أنا بخير» خلال 10 دقائق بعد ذلك الوقت، يرسل التطبيق إشارة SOS مع الموقع إلى المستلمين من إعدادات SOS. يعمل بدون إنترنت، لكن فقط عندما يكون الهاتف مشغّلًا والتطبيق يعمل والراديو متصلًا؛ قد يرسلها الهاتف الموفّر للطاقة متأخرة، وقد لا يرسلها iPhone حتى يُفتح التطبيق. لا تعتمد عليه كحماية وحيدة لك.</string>
+    <string name="guard_until">سأعود بحلول</string>
+    <string name="guard_note">إلى أين تذهب (يُضاف إلى SOS)</string>
+    <string name="guard_who">ترسل إشارة SOS إلى المستلمين المحددين في إعدادات SOS.</string>
+    <string name="guard_start">ابدأ الحارس</string>
+    <string name="guard_armed">الحارس مفعّل. عُد بحلول %1$s.</string>
+    <string name="guard_sent">مرّ الوقت %1$s دون تأكيد، وأُرسلت إشارة SOS.</string>
+    <string name="guard_ok">أنا بخير</string>
+    <string name="guard_sub_minutes">−15 د</string>
+    <string name="guard_add_minutes">+15 د</string>
+    <string name="guard_add_hour">+1 س</string>
+    <string name="guard_wait_send">أرسل عند السماع</string>
+    <string name="guard_wait_info">الرسالة تنتظر على هذا الهاتف وتُرسل وحدها عندما يسمع الراديو هذا الشخص مرة أخرى. يجب أن يعمل التطبيق ويكون متصلًا بالراديو. بعد 7 أيام تُحذف. سماع شخص لا يضمن الوصول: تحقّق من حالة الرسالة.</string>
+    <string name="guard_wait_item">بانتظار: %1$s</string>
+</resources>

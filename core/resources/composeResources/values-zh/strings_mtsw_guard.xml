@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">返程守护</string>
+    <string name="guard_message">我未能在 %1$s 前返回。</string>
+    <string name="guard_notify_soon">您应在 15 分钟内返回。请在应用中确认您平安。</string>
+    <string name="guard_notify_due">该回来了。未确认的话，10 分钟后将发送 SOS。</string>
+    <string name="guard_notify_sent">未收到确认：已发送 SOS。</string>
+    <string name="guard_notify_expired">返回时间早已过去；未发送 SOS。</string>
+</resources>

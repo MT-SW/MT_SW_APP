@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Dönüşünüzü onaylamazsanız SOS gönderilir</string>
+    <string name="guard_info">Dışarı çıkmadan önce ne zaman döneceğinizi ayarlayın. Bundan 15 dakika önce ve o saatte uygulama sizi hatırlatır. Bundan sonraki 10 dakika içinde “İyiyim” düğmesine dokunmazsanız uygulama, konumunuzla birlikte SOS mesajınızı SOS ayarlarındaki alıcılara gönderir. İnternet olmadan da çalışır; ancak yalnızca telefon açıkken, uygulama çalışırken ve radyo bağlıyken. Pil tasarrufundaki bir telefon geç gönderebilir, iPhone ise uygulama açılana kadar göndermeyebilir. Bunu tek koruma olarak görmeyin.</string>
+    <string name="guard_until">Şu saate kadar dönerim</string>
+    <string name="guard_note">Nereye gidiyorsunuz (SOS\'a eklenir)</string>
+    <string name="guard_who">SOS, SOS ayarlarında belirlenen alıcılara gider.</string>
+    <string name="guard_start">Korumayı başlat</string>
+    <string name="guard_armed">Koruma açık. %1$s itibarıyla dönün.</string>
+    <string name="guard_sent">%1$s saati onaysız geçti ve SOS gönderildi.</string>
+    <string name="guard_ok">İyiyim</string>
+    <string name="guard_sub_minutes">−15 dk</string>
+    <string name="guard_add_minutes">+15 dk</string>
+    <string name="guard_add_hour">+1 sa</string>
+    <string name="guard_wait_send">Duyulunca gönder</string>
+    <string name="guard_wait_info">Mesaj bu telefonda bekler ve radyo bu kişiyi yeniden duyduğunda kendiliğinden gider. Uygulama çalışıyor ve radyoya bağlı olmalıdır. 7 gün sonra silinir. Birinin duyulması iletimi garanti etmez: mesajın durumunu kontrol edin.</string>
+    <string name="guard_wait_item">Bekliyor: %1$s</string>
+</resources>

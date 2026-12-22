@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Returvakt</string>
+    <string name="guard_message">Jeg har ikke kommet tilbake innen %1$s.</string>
+    <string name="guard_notify_soon">Du skal være tilbake om 15 minutter. Bekreft i appen at du har det bra.</string>
+    <string name="guard_notify_due">På tide å komme tilbake. Uten bekreftelse sendes en SOS om 10 minutter.</string>
+    <string name="guard_notify_sent">Ingen bekreftelse: SOS ble sendt.</string>
+    <string name="guard_notify_expired">Returtiden er for lengst passert; ingen SOS ble sendt.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Visszatérési őrség</string>
+    <string name="guard_message">Nem tértem vissza %1$s-ig.</string>
+    <string name="guard_notify_soon">15 percen belül vissza kell érnie. Az alkalmazásban erősítse meg, hogy jól van.</string>
+    <string name="guard_notify_due">Ideje visszatérni. Megerősítés nélkül 10 perc múlva SOS-t küldünk.</string>
+    <string name="guard_notify_sent">Nincs megerősítés: az SOS elküldve.</string>
+    <string name="guard_notify_expired">A visszatérési idő régen lejárt; nem küldtünk SOS-t.</string>
+</resources>

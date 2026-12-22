@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">נשלח SOS אם לא תאשר שחזרת</string>
+    <string name="guard_info">לפני היציאה, קבע מתי תחזור. 15 דקות לפני כן וברגע הזה האפליקציה מזכירה לך. אם לא תלחץ על „אני בסדר“ תוך 10 דקות אחרי, האפליקציה שולחת את ה-SOS שלך עם המיקום לנמעני הגדרות ה-SOS. זה עובד בלי אינטרנט, אבל רק כשהטלפון דלוק, האפליקציה פועלת והרדיו מחובר; טלפון במצב חיסכון עלול לשלוח באיחור, ו-iPhone עלול לא לשלוח עד שפותחים את האפליקציה. אל תסתמך על זה כהגנה היחידה שלך.</string>
+    <string name="guard_until">אחזור עד</string>
+    <string name="guard_note">לאן אתה הולך (מתווסף ל-SOS)</string>
+    <string name="guard_who">ה-SOS נשלח לנמענים שהוגדרו בהגדרות ה-SOS.</string>
+    <string name="guard_start">הפעל שמירה</string>
+    <string name="guard_armed">השמירה פעילה. חזור עד %1$s.</string>
+    <string name="guard_sent">השעה %1$s עברה בלי אישור, וה-SOS נשלח.</string>
+    <string name="guard_ok">אני בסדר</string>
+    <string name="guard_sub_minutes">−15 דק׳</string>
+    <string name="guard_add_minutes">+15 דק׳</string>
+    <string name="guard_add_hour">+שעה</string>
+    <string name="guard_wait_send">שלח כששומעים</string>
+    <string name="guard_wait_info">ההודעה ממתינה בטלפון הזה ותצא לבד כשהרדיו ישמע שוב את האדם הזה. האפליקציה חייבת לפעול ולהיות מחוברת לרדיו. אחרי 7 ימים היא נמחקת. שמיעה של מישהו לא מבטיחה מסירה: בדוק את מצב ההודעה.</string>
+    <string name="guard_wait_item">ממתין: %1$s</string>
+</resources>

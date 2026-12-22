@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS се изпраща, ако не потвърдите връщането си</string>
+    <string name="guard_info">Преди да тръгнете, задайте кога ще се върнете. 15 минути преди това и в този момент приложението ви напомня. Ако в рамките на 10 минути след това не натиснете „Добре съм“, приложението изпраща вашия SOS с местоположението до получателите от настройките на SOS. Работи без интернет, но само докато телефонът е включен, приложението работи и радиото е свързано; телефон в режим на икономия може да го изпрати със закъснение, а iPhone може да не го изпрати, докато приложението не се отвори. Не разчитайте на него като единствена защита.</string>
+    <string name="guard_until">Ще се върна до</string>
+    <string name="guard_note">Къде отивате (добавя се към SOS)</string>
+    <string name="guard_who">SOS се изпраща до получателите, зададени в настройките на SOS.</string>
+    <string name="guard_start">Стартирай охраната</string>
+    <string name="guard_armed">Охраната е включена. Върнете се до %1$s.</string>
+    <string name="guard_sent">Времето %1$s мина без потвърждение и SOS е изпратен.</string>
+    <string name="guard_ok">Добре съм</string>
+    <string name="guard_sub_minutes">−15 мин</string>
+    <string name="guard_add_minutes">+15 мин</string>
+    <string name="guard_add_hour">+1 ч</string>
+    <string name="guard_wait_send">Изпрати при чуване</string>
+    <string name="guard_wait_info">Съобщението чака на този телефон и се изпраща само, когато радиото отново чуе този човек. Приложението трябва да работи и да е свързано с радиото. След 7 дни се изтрива. Чуването на някого не гарантира доставка: проверете статуса на съобщението.</string>
+    <string name="guard_wait_item">Чака: %1$s</string>
+</resources>

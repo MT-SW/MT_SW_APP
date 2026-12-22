@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Straža povratka</string>
+    <string name="guard_message">Nisam se vratio do %1$s.</string>
+    <string name="guard_notify_soon">Trebalo bi da se vratite za 15 minuta. U aplikaciji potvrdite da ste dobro.</string>
+    <string name="guard_notify_due">Vreme je za povratak. Bez potvrde, SOS se šalje za 10 minuta.</string>
+    <string name="guard_notify_sent">Nema potvrde: SOS je poslat.</string>
+    <string name="guard_notify_expired">Vreme povratka je odavno prošlo; SOS nije poslat.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Se trimite un SOS dacă nu confirmați întoarcerea</string>
+    <string name="guard_info">Înainte de plecare, stabiliți când veți fi înapoi. Cu 15 minute înainte și la ora respectivă, aplicația vă reamintește. Dacă nu atingeți „Sunt bine” în 10 minute după aceea, aplicația trimite SOS-ul cu poziția destinatarilor din setările SOS. Funcționează fără internet, dar doar cât telefonul este pornit, aplicația rulează și radioul este conectat; un telefon în mod economisire poate trimite cu întârziere, iar un iPhone poate să nu trimită până nu se deschide aplicația. Nu vă bazați doar pe asta ca unică protecție.</string>
+    <string name="guard_until">Mă întorc până la</string>
+    <string name="guard_note">Unde mergeți (se adaugă la SOS)</string>
+    <string name="guard_who">SOS-ul se trimite destinatarilor setați în setările SOS.</string>
+    <string name="guard_start">Pornește garda</string>
+    <string name="guard_armed">Gardă activată. Întoarceți-vă până la %1$s.</string>
+    <string name="guard_sent">Ora %1$s a trecut fără confirmare și SOS-ul a fost trimis.</string>
+    <string name="guard_ok">Sunt bine</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Trimite la auzire</string>
+    <string name="guard_wait_info">Mesajul așteaptă pe acest telefon și pleacă singur când radioul aude din nou această persoană. Aplicația trebuie să ruleze și să fie conectată la radio. După 7 zile este șters. Auzirea cuiva nu garantează livrarea: verificați starea mesajului.</string>
+    <string name="guard_wait_item">În așteptare: %1$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Paluvartija</string>
+    <string name="guard_message">En ole palannut %1$s mennessä.</string>
+    <string name="guard_notify_soon">Sinun pitäisi olla takaisin 15 minuutin kuluttua. Vahvista sovelluksessa, että olet kunnossa.</string>
+    <string name="guard_notify_due">On aika palata. Ilman vahvistusta SOS lähtee 10 minuutin kuluttua.</string>
+    <string name="guard_notify_sent">Vahvistusta ei tullut: SOS lähetettiin.</string>
+    <string name="guard_notify_expired">Paluuaika on mennyt jo kauan sitten; SOS-viestiä ei lähetetty.</string>
+</resources>

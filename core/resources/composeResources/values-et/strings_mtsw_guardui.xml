@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS saadetakse, kui te tagasitulekut ei kinnita</string>
+    <string name="guard_info">Enne väljumist määrake, millal tagasi tulete. 15 minutit enne seda ja sel ajal tuletab rakendus teile meelde. Kui te ei puuduta 10 minuti jooksul pärast seda nuppu „Olen korras“, saadab rakendus teie SOS-i asukohaga SOS-i seadetes määratud saajatele. See töötab ilma internetita, kuid ainult siis, kui telefon on sees, rakendus töötab ja raadio on ühendatud; energiasäästurežiimis telefon võib saata hiljem ja iPhone ei pruugi saata enne, kui rakendus avatakse. Ärge tuginege sellele ainsa kaitsena.</string>
+    <string name="guard_until">Tulen tagasi enne</string>
+    <string name="guard_note">Kuhu lähete (lisatakse SOS-ile)</string>
+    <string name="guard_who">SOS saadetakse SOS-i seadetes määratud saajatele.</string>
+    <string name="guard_start">Käivita valve</string>
+    <string name="guard_armed">Valve on sees. Olge tagasi enne %1$s.</string>
+    <string name="guard_sent">Aeg %1$s möödus kinnituseta ja SOS saadeti.</string>
+    <string name="guard_ok">Olen korras</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 t</string>
+    <string name="guard_wait_send">Saada kuulmisel</string>
+    <string name="guard_wait_info">Sõnum ootab selles telefonis ja saadetakse ise, kui raadio seda inimest uuesti kuuleb. Rakendus peab töötama ja olema raadioga ühendatud. Pärast 7 päeva kustutatakse see. Kellegi kuulmine ei taga kohaletoimetamist: kontrollige sõnumi olekut.</string>
+    <string name="guard_wait_item">Ootel: %1$s</string>
+</resources>

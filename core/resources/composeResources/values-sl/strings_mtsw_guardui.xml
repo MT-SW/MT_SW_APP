@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS se pošlje, če ne potrdite vrnitve</string>
+    <string name="guard_info">Pred odhodom nastavite, kdaj se boste vrnili. 15 minut prej in ob tem času vas aplikacija opomni. Če v 10 minutah po tem ne tapnete »Sem v redu«, aplikacija pošlje vaš SOS z lokacijo prejemnikom iz nastavitev SOS. Deluje brez interneta, vendar le, dokler je telefon vklopljen, aplikacija teče in je radio povezan; telefon v varčevanju z energijo ga lahko pošlje pozno, iPhone pa ga morda ne bo poslal, dokler aplikacija ni odprta. Ne zanašajte se nanj kot na edino zaščito.</string>
+    <string name="guard_until">Vrnil se bom do</string>
+    <string name="guard_note">Kam greste (doda se k SOS)</string>
+    <string name="guard_who">SOS gre prejemnikom, nastavljenim v nastavitvah SOS.</string>
+    <string name="guard_start">Zaženi stražo</string>
+    <string name="guard_armed">Straža vklopljena. Vrnite se do %1$s.</string>
+    <string name="guard_sent">Čas %1$s je minil brez potrditve in SOS je bil poslan.</string>
+    <string name="guard_ok">Sem v redu</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Pošlji ob slišanju</string>
+    <string name="guard_wait_info">Sporočilo čaka na tem telefonu in odide samo, ko radio ponovno sliši to osebo. Aplikacija mora teči in biti povezana z radiom. Po 7 dneh se izbriše. Slišanje nekoga ne zagotavlja dostave: preverite stanje sporočila.</string>
+    <string name="guard_wait_item">Čaka: %1$s</string>
+</resources>

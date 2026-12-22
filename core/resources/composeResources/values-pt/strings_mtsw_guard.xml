@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Guarda de regresso</string>
+    <string name="guard_message">Não regressei até %1$s.</string>
+    <string name="guard_notify_soon">Deve regressar dentro de 15 minutos. Confirme na aplicação que está tudo bem.</string>
+    <string name="guard_notify_due">Hora de regressar. Sem confirmação, um SOS será enviado dentro de 10 minutos.</string>
+    <string name="guard_notify_sent">Sem confirmação: o SOS foi enviado.</string>
+    <string name="guard_notify_expired">A hora de regresso já passou há muito tempo; nenhum SOS foi enviado.</string>
+</resources>

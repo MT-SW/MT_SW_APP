@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Strážca návratu</string>
+    <string name="guard_message">Nevrátil som sa do %1$s.</string>
+    <string name="guard_notify_soon">Mali by ste sa vrátiť o 15 minút. V aplikácii potvrďte, že ste v poriadku.</string>
+    <string name="guard_notify_due">Čas sa vrátiť. Bez potvrdenia sa o 10 minút odošle SOS.</string>
+    <string name="guard_notify_sent">Bez potvrdenia: SOS bol odoslaný.</string>
+    <string name="guard_notify_expired">Čas návratu dávno uplynul; SOS sa neodoslal.</string>
+</resources>

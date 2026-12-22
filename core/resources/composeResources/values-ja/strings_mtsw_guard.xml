@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">帰宅見守り</string>
+    <string name="guard_message">%1$s までに戻りませんでした。</string>
+    <string name="guard_notify_soon">15分以内に戻る予定です。アプリで無事を確認してください。</string>
+    <string name="guard_notify_due">戻る時間です。確認しないと10分後にSOSが送信されます。</string>
+    <string name="guard_notify_sent">確認がなかったため、SOSを送信しました。</string>
+    <string name="guard_notify_expired">戻る時間から大分過ぎているため、SOSは送信されませんでした。</string>
+</resources>

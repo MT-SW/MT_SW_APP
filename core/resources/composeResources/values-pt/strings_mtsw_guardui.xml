@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">É enviado um SOS se não confirmar o regresso</string>
+    <string name="guard_info">Antes de sair, defina a hora a que regressa. 15 minutos antes e nesse momento a aplicação lembra-o. Se não tocar em “Estou bem” nos 10 minutos seguintes, a aplicação envia o seu SOS com a localização aos destinatários das definições de SOS. Funciona sem internet, mas apenas enquanto o telemóvel estiver ligado, a aplicação estiver em execução e o rádio estiver ligado; um telemóvel em poupança de energia pode enviá-lo atrasado, e um iPhone pode não o enviar até a aplicação ser aberta. Não confie apenas nisto como única proteção.</string>
+    <string name="guard_until">Regresso até</string>
+    <string name="guard_note">Para onde vai (acrescentado ao SOS)</string>
+    <string name="guard_who">O SOS é enviado aos destinatários definidos nas definições de SOS.</string>
+    <string name="guard_start">Iniciar a guarda</string>
+    <string name="guard_armed">Guarda ativada. Regresse até %1$s.</string>
+    <string name="guard_sent">A hora %1$s passou sem confirmação e o SOS foi enviado.</string>
+    <string name="guard_ok">Estou bem</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Enviar ao ouvir</string>
+    <string name="guard_wait_info">A mensagem fica à espera neste telemóvel e sai sozinha quando o rádio voltar a ouvir esta pessoa. A aplicação tem de estar em execução e ligada ao rádio. Após 7 dias é eliminada. Ouvir alguém não garante a entrega: verifique o estado da mensagem.</string>
+    <string name="guard_wait_item">À espera: %1$s</string>
+</resources>

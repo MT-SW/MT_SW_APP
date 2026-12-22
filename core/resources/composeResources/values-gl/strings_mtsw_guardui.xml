@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Envíase un SOS se non confirmas o regreso</string>
+    <string name="guard_info">Antes de saír, indica a que hora volverás. 15 minutos antes e a esa hora a aplicación lembrácho. Se non tocas «Estou ben» nos 10 minutos seguintes, a aplicación envía o teu SOS coa posición aos destinatarios dos axustes de SOS. Funciona sen internet, pero só mentres o teléfono estea acendido, a aplicación en marcha e a radio conectada; un teléfono que aforra batería pode envialo tarde, e un iPhone pode non envialo ata que se abra a aplicación. Non confíes só niso.</string>
+    <string name="guard_until">Volverei antes das</string>
+    <string name="guard_note">Onde vas (engádese ao SOS)</string>
+    <string name="guard_who">O SOS envíase aos destinatarios dos axustes de SOS.</string>
+    <string name="guard_start">Iniciar a garda</string>
+    <string name="guard_armed">Garda activada. Volve antes das %1$s.</string>
+    <string name="guard_sent">Pasou a hora %1$s sen confirmación e enviouse o SOS.</string>
+    <string name="guard_ok">Estou ben</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Enviar ao escoitar</string>
+    <string name="guard_wait_info">A mensaxe agarda neste teléfono e sae soa cando a radio volva escoitar esta persoa. A aplicación debe estar en marcha e conectada á radio. Despois de 7 días elimínase. Escoitar a alguén non garante a entrega: comproba o estado da mensaxe.</string>
+    <string name="guard_wait_item">Agardando: %1$s</string>
+</resources>

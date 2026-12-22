@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Grįžimo sargyba</string>
+    <string name="guard_message">Iki %1$s negrįžau.</string>
+    <string name="guard_notify_soon">Turėtumėte grįžti per 15 minučių. Programoje patvirtinkite, kad viskas gerai.</string>
+    <string name="guard_notify_due">Laikas grįžti. Be patvirtinimo SOS bus išsiųstas po 10 minučių.</string>
+    <string name="guard_notify_sent">Patvirtinimo nėra: SOS išsiųstas.</string>
+    <string name="guard_notify_expired">Grįžimo laikas seniai praėjo; SOS nebuvo išsiųstas.</string>
+</resources>

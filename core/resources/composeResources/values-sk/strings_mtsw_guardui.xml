@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Ak nepotvrdíte návrat, odošle sa SOS</string>
+    <string name="guard_info">Pred odchodom nastavte, kedy sa vrátite. 15 minút pred tým a v ten čas vás aplikácia upozorní. Ak do 10 minút po tom neklepnete na „Som v poriadku“, aplikácia odošle váš SOS s polohou príjemcom z nastavení SOS. Funguje bez internetu, ale len kým je telefón zapnutý, aplikácia beží a rádio je pripojené; telefón v úspornom režime ho môže odoslať neskoro a iPhone ho nemusí odoslať, kým sa aplikácia neotvorí. Nespoliehajte sa na to ako na jedinú ochranu.</string>
+    <string name="guard_until">Vrátim sa do</string>
+    <string name="guard_note">Kam idete (pridá sa k SOS)</string>
+    <string name="guard_who">SOS sa odošle príjemcom nastaveným v nastaveniach SOS.</string>
+    <string name="guard_start">Spustiť strážcu</string>
+    <string name="guard_armed">Strážca zapnutý. Vráťte sa do %1$s.</string>
+    <string name="guard_sent">Čas %1$s uplynul bez potvrdenia a SOS bol odoslaný.</string>
+    <string name="guard_ok">Som v poriadku</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Odoslať pri počutí</string>
+    <string name="guard_wait_info">Správa čaká v tomto telefóne a odíde sama, keď rádio znovu počuje túto osobu. Aplikácia musí bežať a byť pripojená k rádiu. Po 7 dňoch sa vymaže. Počutie niekoho nezaručuje doručenie: skontrolujte stav správy.</string>
+    <string name="guard_wait_item">Čaká: %1$s</string>
+</resources>

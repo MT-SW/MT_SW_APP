@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Gæsla við heimkomu</string>
+    <string name="guard_message">Ég er ekki kominn heim fyrir %1$s.</string>
+    <string name="guard_notify_soon">Þú átt að vera kominn til baka eftir 15 mínútur. Staðfestu í appinu að allt sé í lagi.</string>
+    <string name="guard_notify_due">Kominn tími til að koma til baka. Án staðfestingar verður SOS sent eftir 10 mínútur.</string>
+    <string name="guard_notify_sent">Engin staðfesting: SOS var sent.</string>
+    <string name="guard_notify_expired">Heimkomutíminn er löngu liðinn; ekkert SOS var sent.</string>
+</resources>
