@@ -36,8 +36,7 @@ private const val DEFAULT_LANGUAGE = "pl"
 /** The browser's first language, read before the app overrides it. */
 internal fun browserLanguage(): String = js("(navigator.language || '')")
 
-private fun nativeName(tag: String): String =
-    js("new Intl.DisplayNames([tag], { type: 'language' }).of(tag)")
+private fun nativeName(tag: String): String = js("new Intl.DisplayNames([tag], { type: 'language' }).of(tag)")
 
 /**
  * The first visit's language question: Polish by default, the browser's language offered beside it, and the full list

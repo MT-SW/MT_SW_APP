@@ -33,7 +33,8 @@ actual fun pbkdf2Sha256(password: ByteArray, salt: ByteArray, iterations: Int, k
     var block = 1
     var offset = 0
     while (offset < keyBytes) {
-        val index = byteArrayOf((block ushr 24).toByte(), (block ushr 16).toByte(), (block ushr 8).toByte(), block.toByte())
+        val index =
+            byteArrayOf((block ushr 24).toByte(), (block ushr 16).toByte(), (block ushr 8).toByte(), block.toByte())
         var u = (salt + index).toByteString().hmacSha256(key)
         val sum = u.toByteArray()
         repeat(iterations - 1) {

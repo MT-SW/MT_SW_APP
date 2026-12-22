@@ -593,7 +593,9 @@ private fun ModelRow(
             .alpha(if (model.offeredFor(role)) 1f else NOT_OFFERED_ALPHA),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (state == TranslatorModelState.Ready && model.offeredFor(role)) RadioButton(selected = inUse, onClick = onUse)
+            if (state == TranslatorModelState.Ready && model.offeredFor(role)) {
+                RadioButton(selected = inUse, onClick = onUse)
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = model.name, style = MaterialTheme.typography.bodyLarge)
                 Text(

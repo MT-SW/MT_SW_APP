@@ -71,8 +71,8 @@ class WebFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
         }
 
     /**
-     * The same file through `fw` next to the page: the release hosts answer browsers from their own origins only, so our
-     * server passes public firmware files on. Nothing of the user's goes with the request.
+     * The same file through `fw` next to the page: the release hosts answer browsers from their own origins only, so
+     * our server passes public firmware files on. Nothing of the user's goes with the request.
      */
     private fun relay(url: String): String = "fw?u=${CommonUri.encode(url)}"
 

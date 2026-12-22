@@ -48,6 +48,8 @@ import org.meshtastic.core.ui.navigation.startDestination
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.theme.ProvideEventTheme
 import org.meshtastic.core.ui.theme.isDarkTheme
+import org.meshtastic.core.ui.util.DiagnosticsConsent
+import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
 import org.meshtastic.core.ui.util.LocalEventBranding
 import org.meshtastic.core.ui.util.LocalWipeApplicationData
 import org.meshtastic.core.ui.viewmodel.UIViewModel
@@ -57,8 +59,6 @@ import org.meshtastic.web.lifecycle.TabHandoff
 import org.meshtastic.web.map.webMapProviders
 import org.meshtastic.web.navigation.isWebDeepLink
 import org.meshtastic.web.platform.NotificationClicks
-import org.meshtastic.core.ui.util.DiagnosticsConsent
-import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
 import org.meshtastic.web.platform.WebDiagnostics
 import org.meshtastic.web.platform.cacheLoadedResources
 import org.meshtastic.web.platform.requestPersistentStorage
@@ -67,11 +67,11 @@ import org.meshtastic.web.ui.DatabaseUnavailable
 import org.meshtastic.web.ui.DiagnosticsQuestion
 import org.meshtastic.web.ui.FirmwareDevicePickDialog
 import org.meshtastic.web.ui.FirstRunLanguage
-import org.meshtastic.web.ui.browserLanguage
 import org.meshtastic.web.ui.MovedToAnotherTab
 import org.meshtastic.web.ui.PreloadEmojiFont
 import org.meshtastic.web.ui.WebLoading
 import org.meshtastic.web.ui.WebMainScreen
+import org.meshtastic.web.ui.browserLanguage
 
 /**
  * A DOMException the browser rejects a promise with from its own callback, as Web Bluetooth's `gatt.connect()` does,
@@ -191,8 +191,8 @@ private fun WebShell(uiViewModel: UIViewModel = metroViewModel()) {
 }
 
 /**
- * The installed-app side of the shell, once the database is open: keeps the origin's
- * storage from eviction, hands the service worker what this page loaded, and opens notification clicks.
+ * The installed-app side of the shell, once the database is open: keeps the origin's storage from eviction, hands the
+ * service worker what this page loaded, and opens notification clicks.
  */
 @Suppress("ViewModelForwarding")
 @Composable
@@ -249,7 +249,9 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
                     when (dataNoticeAcceptedAt) {
                         // Still reading the stored consent: show nothing rather than flash the notice.
                         null -> Unit
+
                         0L -> DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
+
                         else -> {
                             val introDone by uiViewModel.appIntroCompleted.collectAsState()
                             AppIntroGate(introDone, uiViewModel::onAppIntroCompleted) {

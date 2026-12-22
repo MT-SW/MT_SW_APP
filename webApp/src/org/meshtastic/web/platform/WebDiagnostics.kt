@@ -99,6 +99,5 @@ object WebDiagnostics : LogWriter() {
 
 /** A lost report is not worth a retry, so failures are ignored. */
 @Suppress("UnusedParameter") // read by name inside the js() body
-private fun post(body: String): Unit = js(
-    """{ fetch('diag', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body }).catch(() => {}); }""",
-)
+private fun post(body: String): Unit =
+    js("""{ fetch('diag', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body }).catch(() => {}); }""")

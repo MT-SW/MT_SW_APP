@@ -61,9 +61,9 @@ private val WHISPER_REPOS =
 
 /**
  * The language models of the browser version: llama.cpp compiled to WebAssembly (wllama, MIT licence) runs them on the
- * user's computer, so no text leaves the browser. Dictation runs on Whisper with
- * transformers.js (Apache-2.0). The libraries are loaded from jsDelivr and the model files from Hugging Face the first
- * time they are used; the models stay in the browser's own storage. Only some of the app's models are offered.
+ * user's computer, so no text leaves the browser. Dictation runs on Whisper with transformers.js (Apache-2.0). The
+ * libraries are loaded from jsDelivr and the model files from Hugging Face the first time they are used; the models
+ * stay in the browser's own storage. Only some of the app's models are offered.
  */
 @Suppress("TooManyFunctions")
 class BrowserAi(private val uiPrefs: UiPrefs) :
@@ -89,9 +89,14 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
 
     private val modelStates =
         MutableStateFlow<Map<String, TranslatorModelState>>(
-            localStorage.getItem(DOWNLOADED_KEY).orEmpty().split(',').filter { it.isNotEmpty() }.associateWith {
-                TranslatorModelState.Ready
-            },
+            localStorage
+                .getItem(DOWNLOADED_KEY)
+                .orEmpty()
+                .split(',')
+                .filter { it.isNotEmpty() }
+                .associateWith {
+                    TranslatorModelState.Ready
+                },
         )
     override val states: StateFlow<Map<String, TranslatorModelState>> = modelStates
 
@@ -159,7 +164,14 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
     }
 
     override val activeBackend: String
-        get() = if (loaded.value.isEmpty()) "" else if (hasWebGpu()) "GPU (WebGPU)" else "CPU"
+        get() =
+            if (loaded.value.isEmpty()) {
+                ""
+            } else if (hasWebGpu()) {
+                "GPU (WebGPU)"
+            } else {
+                "CPU"
+            }
 
     override fun contextTokens(modelId: String): Int = CONTEXT_TOKENS
 

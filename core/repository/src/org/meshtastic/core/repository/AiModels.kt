@@ -209,8 +209,8 @@ object AiModels {
     @Volatile var unavailableEngines: Set<AiEngine> = emptySet()
 
     /**
-     * Ids of the only models that can be taken for each function; the others are greyed out. Null: all of them. Set once
-     * at start.
+     * Ids of the only models that can be taken for each function; the others are greyed out. Null: all of them. Set
+     * once at start.
      */
     @Volatile var limitedTo: Map<AiRole, Set<String>>? = null
 

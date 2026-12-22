@@ -1681,7 +1681,10 @@ class LlamaAssistantService(
                 loop@ for (words in listOf(intent.text, question).filter { it.isNotBlank() && collector.size() == 0 }) {
                     for (
                     find in
-                    listOf<suspend (String) -> Unit>({ guideTools.showSetting(it) }, { guideTools.openScreen(it) })
+                    listOf<suspend (String) -> Unit>(
+                        { guideTools.showSetting(it) },
+                        { guideTools.openScreen(it) },
+                    )
                     ) {
                         find(words)
                         if (collector.size() > 0) break@loop

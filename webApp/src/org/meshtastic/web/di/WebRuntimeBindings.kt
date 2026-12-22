@@ -37,8 +37,8 @@ import org.meshtastic.web.WebBuildConfig
 import org.meshtastic.web.platform.WebNotificationManager
 
 /**
- * Web runtime wiring: the browser's notifications and HTTP. The service state, message queue and
- * notification dispatch are shared with desktop from `core:service`'s `jvmWasm` source set.
+ * Web runtime wiring: the browser's notifications and HTTP. The service state, message queue and notification dispatch
+ * are shared with desktop from `core:service`'s `jvmWasm` source set.
  */
 @ContributesTo(AppScope::class)
 @BindingContainer

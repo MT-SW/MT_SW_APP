@@ -238,7 +238,8 @@ class AssistantGuideTools(private val data: AssistantDataProvider, private val c
 
     suspend fun openScreen(screen: String): String = execute("open_screen") {
         val target =
-            bestMatch(SCREENS, screen) ?: return@execute "No such screen. Available: " + SCREENS.joinToString { it.key }
+            bestMatch(SCREENS, screen)
+                ?: return@execute "No such screen. Available: " + SCREENS.joinToString { it.key }
         val title = aiString(target.title)
         collector.add(AssistantAction(title, "$DEEP_LINK_BASE_URI/${target.path}"))
         "A button \"$title\" was added under the answer. Tell the user to tap it."
@@ -294,11 +295,11 @@ class AssistantGuideTools(private val data: AssistantDataProvider, private val c
         }
 
     suspend fun openLinkPlanner(node: String): String = execute("open_link_planner") {
-            val num = data.nodeNumFor(node) ?: return@execute "No node called \"$node\" is known."
-            val name = data.nodeNameFor(num).ifBlank { node }
-            collector.add(AssistantAction(data.plannerLabel(num), "$DEEP_LINK_BASE_URI/map/planner/$num"))
-            "A button that opens the link planner for $name was added. Tell the user to tap it."
-        }
+        val num = data.nodeNumFor(node) ?: return@execute "No node called \"$node\" is known."
+        val name = data.nodeNameFor(num).ifBlank { node }
+        collector.add(AssistantAction(data.plannerLabel(num), "$DEEP_LINK_BASE_URI/map/planner/$num"))
+        "A button that opens the link planner for $name was added. Tell the user to tap it."
+    }
 
     @AiTool(
         description =

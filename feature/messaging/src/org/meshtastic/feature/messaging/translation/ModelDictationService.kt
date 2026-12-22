@@ -48,8 +48,10 @@ class ModelDictationService(
      * rewritten).
      */
     private fun pick(states: Map<String, TranslatorModelState>, id: String): String? {
-        fun usable(model: org.meshtastic.core.repository.AiModelInfo) =
-            model.canDo(AiRole.DICTATION) && model.engineReady && model.offeredFor(AiRole.DICTATION) && states[model.id] == TranslatorModelState.Ready
+        fun usable(model: org.meshtastic.core.repository.AiModelInfo) = model.canDo(AiRole.DICTATION) &&
+            model.engineReady &&
+            model.offeredFor(AiRole.DICTATION) &&
+            states[model.id] == TranslatorModelState.Ready
         AiModels.byId(id)
             ?.takeIf { usable(it) }
             ?.let {
