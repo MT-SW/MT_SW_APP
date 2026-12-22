@@ -23,7 +23,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.feature.map.maplibre.MapLibreMapViewProvider
+import org.meshtastic.feature.map.maplibre.component.CustomTileSourcesMenuItem
 import org.meshtastic.feature.map.maplibre.component.ImportedLayersSlot
+import org.meshtastic.feature.map.maplibre.component.customRasterBasemaps
 import org.meshtastic.feature.map.maplibre.layers.rememberRenderableLayers
 import org.meshtastic.feature.map.survey.SignalSurveySection
 import org.meshtastic.ios.di.IosMapAccessors
@@ -45,6 +47,9 @@ internal fun iosMapViewProvider(): MapLibreMapViewProvider = MapLibreMapViewProv
         HorizontalDivider()
         SignalSurveySection()
     },
+    // Local MBTiles maps, as on Android: the picker and the way back to the stored file.
+    customBasemaps = { customRasterBasemaps(resolveLocalArchive = ::iosTileArchivePath) },
+    basemapMenuExtra = { CustomTileSourcesMenuItem(onAddLocalMbTiles = rememberIosMbTilesImport()) },
     // MapLibre Native on iPhone and iPad downloads offline packs the same way as on Android.
     offlineMapsSupported = true,
 )
