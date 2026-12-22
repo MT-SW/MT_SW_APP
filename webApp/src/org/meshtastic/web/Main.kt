@@ -57,10 +57,14 @@ import org.meshtastic.web.lifecycle.TabHandoff
 import org.meshtastic.web.map.webMapProviders
 import org.meshtastic.web.navigation.isWebDeepLink
 import org.meshtastic.web.platform.NotificationClicks
+import org.meshtastic.core.ui.util.DiagnosticsConsent
+import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
+import org.meshtastic.web.platform.WebDiagnostics
 import org.meshtastic.web.platform.cacheLoadedResources
 import org.meshtastic.web.platform.requestPersistentStorage
 import org.meshtastic.web.ui.DatabaseBusy
 import org.meshtastic.web.ui.DatabaseUnavailable
+import org.meshtastic.web.ui.DiagnosticsQuestion
 import org.meshtastic.web.ui.MovedToAnotherTab
 import org.meshtastic.web.ui.PreloadEmojiFont
 import org.meshtastic.web.ui.WebLoading
@@ -124,7 +128,8 @@ fun main() {
     val appGraph = createGraph<WebAppGraph>()
     AppGraphHolder.graph = appGraph
     // The console, plus the buffer the Debug screen views and exports.
-    Logger.setLogWriters(listOf(platformLogWriter(), InMemoryLogBuffer))
+    Logger.setLogWriters(listOf(platformLogWriter(), InMemoryLogBuffer, WebDiagnostics))
+    WebDiagnostics.start()
     Logger.i { "Meshtastic Web — Starting" }
 
     ComposeViewport("webApp") {
@@ -209,6 +214,12 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
     val eventThemeEnabled by uiViewModel.eventThemeEnabled.collectAsState()
     chooseLanguage(languagePref)
 
+    val diagnosticsAnswer by WebDiagnostics.answer.collectAsState()
+    val myNodeInfo by uiViewModel.myNodeInfo.collectAsState()
+    LaunchedEffect(myNodeInfo?.model, myNodeInfo?.firmwareVersion, diagnosticsAnswer) {
+        WebDiagnostics.describe(WebBuildConfig.VERSION_NAME, myNodeInfo?.model, myNodeInfo?.firmwareVersion)
+    }
+
     val multiBackstack = rememberMultiBackstack(startDestination(uiViewModel.currentDeviceAddressFlow.value))
 
     PreloadEmojiFont()
@@ -220,6 +231,7 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
             *webMapProviders(),
             LocalEventBranding provides eventEdition,
             LocalWipeApplicationData provides ::wipeSiteData,
+            LocalDiagnosticsConsent provides DiagnosticsConsent(diagnosticsAnswer == true, WebDiagnostics::choose),
         ) {
             ProvideEventTheme(eventEdition, eventThemeEnabled, uiViewModel::setEventThemeEnabled) {
                 AppTheme(darkTheme = isDarkTheme(themePref)) {
@@ -228,7 +240,10 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
                         // Still reading the stored consent: show nothing rather than flash the notice.
                         null -> Unit
                         0L -> DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
-                        else -> AppIntroGate(uiViewModel) { WebMainScreen(uiViewModel, multiBackstack) }
+                        else -> {
+                            AppIntroGate(uiViewModel) { WebMainScreen(uiViewModel, multiBackstack) }
+                            if (diagnosticsAnswer == null) DiagnosticsQuestion(onAnswer = WebDiagnostics::choose)
+                        }
                     }
                 }
             }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_diag_body">Na nasz serwer trafiają ostrzeżenia i błędy, wersja aplikacji, przeglądarka, model urządzenia i firmware. Wiadomości, nazwy, pozycje, adresy i klucze są usuwane przed wysłaniem.</string>
+    <string name="web_diag_no">Nie wysyłaj</string>
+    <string name="web_diag_switch">Wysyłaj diagnostykę</string>
+    <string name="web_diag_title">Pomóc znaleźć błędy?</string>
+    <string name="web_diag_yes">Wysyłaj</string>
+</resources>

@@ -5414,6 +5414,11 @@
     <string name="web_database_other_tab_silent">The other tab did not answer. Close it, or every other MT_SW tab, and this one continues on its own.</string>
     <string name="web_database_unavailable">This browser does not let MT_SW store its data here. Private windows often block it; try a regular window.</string>
     <string name="web_database_use_here">Use here</string>
+    <string name="web_diag_body">Warnings and errors are sent to our server, with the app version, browser, device model and firmware. Messages, names, positions, addresses and keys are removed before sending.</string>
+    <string name="web_diag_no">Do not send</string>
+    <string name="web_diag_switch">Send diagnostics</string>
+    <string name="web_diag_title">Help find errors?</string>
+    <string name="web_diag_yes">Send</string>
     <string name="web_serial_unsupported">This browser has no USB serial access. USB works in Chrome, Edge and Opera on a computer.</string>
     <string name="web_transports_unsupported">This browser has no Bluetooth or USB serial access, so it reaches a radio only over the network. Bluetooth and USB work in Chrome, Edge and Opera on a computer, and Bluetooth also in Chrome on Android.</string>
     <string name="website">Website</string>

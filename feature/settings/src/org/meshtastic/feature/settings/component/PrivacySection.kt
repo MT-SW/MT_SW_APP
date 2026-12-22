@@ -33,11 +33,14 @@ import org.meshtastic.core.resources.location_permission
 import org.meshtastic.core.resources.location_precise_blocked_toast
 import org.meshtastic.core.resources.location_precise_rationale
 import org.meshtastic.core.resources.provide_device_location_to_mesh
+import org.meshtastic.core.resources.web_diag_body
+import org.meshtastic.core.resources.web_diag_switch
 import org.meshtastic.core.ui.component.PermissionRationaleDialog
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.icon.BugReport
 import org.meshtastic.core.ui.icon.LocationOn
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
 import org.meshtastic.core.ui.util.PermissionGateAction
 import org.meshtastic.core.ui.util.isGpsDisabled
 import org.meshtastic.core.ui.util.permissionGateAction
@@ -65,6 +68,16 @@ internal fun ColumnScope.PrivacySettingsContent(
             checked = analyticsEnabled,
             leadingIcon = MeshtasticIcons.BugReport,
             onClick = onToggleAnalytics,
+        )
+    }
+
+    LocalDiagnosticsConsent.current?.let { consent ->
+        SwitchListItem(
+            text = stringResource(Res.string.web_diag_switch),
+            checked = consent.enabled,
+            supportingText = stringResource(Res.string.web_diag_body),
+            leadingIcon = MeshtasticIcons.BugReport,
+            onClick = { consent.onChange(!consent.enabled) },
         )
     }
 
