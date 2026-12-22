@@ -239,11 +239,12 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { snake.turn(Left) }) { Text("←") }
             OutlinedButton(onClick = { snake.turn(Up) }) { Text("↑") }
+            // Start and Stop in the middle: two arrows for each thumb.
+            Button(onClick = { running = !running }, enabled = !over) {
+                Text(stringResource(if (running) Res.string.game_halt else Res.string.game_run))
+            }
             OutlinedButton(onClick = { snake.turn(Down) }) { Text("↓") }
             OutlinedButton(onClick = { snake.turn(Right) }) { Text("→") }
-        }
-        Button(onClick = { running = !running }, enabled = !over) {
-            Text(stringResource(if (running) Res.string.game_halt else Res.string.game_run))
         }
     }
 }

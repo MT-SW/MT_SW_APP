@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -72,6 +71,7 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Delete
@@ -177,7 +177,7 @@ fun MtswGameDialog(
                     } else {
                         // A small screen: the board takes nearly all of it, how to play is scrolled to below.
                         Column(
-                            Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                            Modifier.fillMaxSize().verticalScrollWithBar(rememberScrollState()),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {

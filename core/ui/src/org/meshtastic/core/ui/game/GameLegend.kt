@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -67,6 +66,7 @@ import org.meshtastic.core.resources.game_legend_snake_module
 import org.meshtastic.core.resources.game_legend_snake_turn
 import org.meshtastic.core.resources.game_legend_title
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.verticalScrollWithBar
 
 /** One line of a legend: the thing as it looks on the board and what it means. */
 private class Entry(val text: StringResource, val picture: DrawScope.() -> Unit)
@@ -127,7 +127,7 @@ internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier, scrolls: 
     StyledCard(modifier = modifier) {
         Column(
             // Inside a page that scrolls as a whole (a small screen) it must not scroll by itself.
-            (if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(12.dp),
+            (if (scrolls) Modifier.verticalScrollWithBar(rememberScrollState()) else Modifier).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(stringResource(Res.string.game_how_title), style = MaterialTheme.typography.titleSmall)
