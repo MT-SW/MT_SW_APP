@@ -39,6 +39,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -264,7 +265,7 @@ fun SosBarChip(
     SosBarSlot(modifier) { SosChip(onClick = onClick, holdSeconds = holdSeconds, onHoldComplete = onHoldComplete) }
 }
 
-private val SosRed = Color(0xFFD32F2F)
+internal val SosRed = Color(0xFFD32F2F)
 private val SosGold = Color(0xFFF5C839)
 private val SosGrey = Color(0xFF757575)
 
@@ -307,6 +308,10 @@ fun SosChip(
             progress.snapTo(0f)
         }
     }
+    // While held, a big pulsing copy in the middle of the screen shows the same line; a short tap does not flash it.
+    val showBig by
+        remember(holdSeconds) { derivedStateOf { progress.value * holdSeconds > SOS_HOLD_POPUP_DELAY_SECONDS } }
+    if (pressed && enabled && showBig) SosHoldPopup { progress.value }
     val corner = if (large) LARGE_CORNER else SMALL_CORNER
     val stroke = if (large) LARGE_STROKE else SMALL_STROKE
     val shape = RoundedCornerShape(corner)
@@ -396,7 +401,7 @@ fun SosBarAction(screen: SosBarScreen = SosBarScreen.OTHER, modifier: Modifier =
 }
 
 /** The gold border of the button, and while it is held the white line that traces it around ([progress] 0..1). */
-private fun DrawScope.drawSosRing(progress: Float, strokePx: Float, cornerPx: Float) {
+internal fun DrawScope.drawSosRing(progress: Float, strokePx: Float, cornerPx: Float) {
     val half = strokePx / 2f
     val radius = CornerRadius((cornerPx - half).coerceAtLeast(0f))
     val path = Path().apply { addRoundRect(RoundRect(half, half, size.width - half, size.height - half, radius)) }
