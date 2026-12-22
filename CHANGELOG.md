@@ -34,7 +34,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * Przy wyborze pliku lokalnego dla nRF52 aplikacja podpowiada, jaki plik wybrać (Bluetooth: OTA .zip, USB: .uf2), a żółte „i” opisuje oba rodzaje.
 * Kopia ustawień urządzenia przed aktualizacją firmware (nazwy, konfiguracja, moduły, kanały, klucze): domyślnie włączona, z przyciskiem przywracania i opcją samoczynnego przywrócenia po wyczyszczeniu (domyślnie wyłączona).
 * **Odczyt zdalnych ulubionych i ignorowanych (wszystkie wersje).** W oknie „Zdalne kontakty i listy” widać, kto jest na listach urządzenia z MT_SW_FIRMWARE v3, i można zaznaczone węzły od razu usunąć.
-* **Etykiety na drukarce Niimbot D110 i B1 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką.
+* **Etykiety na drukarce Niimbot D110 i B1 (Android, komputer, iPhone/iPad).** Przy udostępnianiu kontaktu i kanałów oraz na karcie połączonego urządzenia jest „Drukuj etykietę” (kod QR). W oryginale tylko na Androidzie. Na komputerze i iPhonie nie sprawdzone jeszcze z drukarką. Etykiety nie mają znaku „Ms” (M-PWRD) z oryginału.
 * **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 * **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 
@@ -1242,7 +1242,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * When picking a local file for nRF52, the app says which file to choose (Bluetooth: OTA .zip, USB: .uf2), and a yellow "i" describes both types.
 * Copy of the device settings before a firmware update (names, configuration, modules, channels, keys): on by default, with a restore button and an optional automatic restore after a wipe (off by default).
 * **Reading remote favorites and ignored (all versions).** The "Remote contacts and lists" window shows who is on the lists of a device with MT_SW_FIRMWARE v3, and marked nodes can be removed right there.
-* **Labels on Niimbot D110 and B1 printers (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone.
+* **Labels on Niimbot D110 and B1 printers (Android, desktop, iPhone/iPad).** “Print label” (QR code) when sharing a contact or channels and on the connected device card. Android only in the original. Not yet tried with a printer on desktop and iPhone. Labels do not carry the original app's M-PWRD "Ms" mark.
 * **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 * **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 
