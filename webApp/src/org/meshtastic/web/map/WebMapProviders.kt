@@ -17,43 +17,57 @@
 package org.meshtastic.web.map
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.ProvidedValue
 import androidx.compose.ui.unit.dp
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.core.ui.util.LocalDiscoveryMapProvider
+import org.meshtastic.core.ui.util.LocalHorizonPickMapProvider
 import org.meshtastic.core.ui.util.LocalInlineMapProvider
 import org.meshtastic.core.ui.util.LocalMapMainScreenProvider
 import org.meshtastic.core.ui.util.LocalMapViewProvider
+import org.meshtastic.core.ui.util.LocalNeighborMapProvider
 import org.meshtastic.core.ui.util.LocalNodeTrackMapProvider
-import org.meshtastic.core.ui.util.LocalSitePlannerAvailable
+import org.meshtastic.core.ui.util.LocalPlannerAvailable
 import org.meshtastic.core.ui.util.LocalTracerouteMapOverlayInsetsProvider
 import org.meshtastic.core.ui.util.LocalTracerouteMapProvider
 import org.meshtastic.core.ui.util.TracerouteMapOverlayInsets
 import org.meshtastic.feature.map.MapScreen
 import org.meshtastic.feature.map.SharedMapViewModel
 import org.meshtastic.feature.map.maplibre.MapLibreDiscoveryMap
+import org.meshtastic.feature.map.maplibre.MapLibreHorizonPickMap
 import org.meshtastic.feature.map.maplibre.MapLibreInlineMap
 import org.meshtastic.feature.map.maplibre.MapLibreMapViewProvider
+import org.meshtastic.feature.map.maplibre.MapLibreNeighborMap
 import org.meshtastic.feature.map.maplibre.MapLibreNodeTrackMap
 import org.meshtastic.feature.map.maplibre.MapLibreTracerouteMapSlot
+import org.meshtastic.feature.map.maplibre.component.ImportedLayersSlot
 import org.meshtastic.feature.map.maplibre.layers.rememberImportedRenderableLayers
+import org.meshtastic.feature.map.survey.SignalSurveySection
 
-/** The MapLibre map surfaces web renders through MapLibre GL JS, mirroring the desktop host. */
+/** The MapLibre map surfaces web renders through MapLibre GL JS, the same set as the desktop host. */
 fun webMapProviders(): Array<ProvidedValue<*>> = arrayOf(
-    LocalSitePlannerAvailable provides true,
+    LocalPlannerAvailable provides true,
     LocalMapViewProvider provides
         MapLibreMapViewProvider(
             customLayers = { rememberImportedRenderableLayers() },
-            sitePlanner = { session -> WebSitePlannerSlot(session) },
+            // The signal survey sits under the imported layers, as on Android.
+            layersSheetExtra = {
+                ImportedLayersSlot()
+                HorizontalDivider()
+                SignalSurveySection()
+            },
         ),
     LocalMapMainScreenProvider provides
-        { onClickNodeChip, navigateToNodeDetails, waypointId, sitePlannerNodeNum, _ ->
+        { onClickNodeChip, navigateToNodeDetails, waypointId, plannerNodeNum, focusNodeNum, onOpenMeshHud ->
             MapScreen(
                 viewModel = metroViewModel<SharedMapViewModel>(),
                 onClickNodeChip = onClickNodeChip,
                 navigateToNodeDetails = navigateToNodeDetails,
                 waypointId = waypointId,
-                sitePlannerNodeNum = sitePlannerNodeNum,
+                plannerNodeNum = plannerNodeNum,
+                focusNodeNum = focusNodeNum,
+                onOpenMeshHud = onOpenMeshHud,
             )
         },
     LocalInlineMapProvider provides { node, modifier -> MapLibreInlineMap(node, modifier) },
@@ -67,6 +81,14 @@ fun webMapProviders(): Array<ProvidedValue<*>> = arrayOf(
                 onPositionSelect = onPositionSelect,
                 showAttribution = showAttribution,
             )
+        },
+    LocalNeighborMapProvider provides
+        { centerNum, neighbors, nodeLookup, modifier ->
+            MapLibreNeighborMap(centerNum, neighbors, nodeLookup, modifier)
+        },
+    LocalHorizonPickMapProvider provides
+        { lat, lon, radiusKm, nodes, onCenterChanged, modifier ->
+            MapLibreHorizonPickMap(lat, lon, radiusKm, nodes, onCenterChanged, modifier)
         },
     LocalDiscoveryMapProvider provides
         { userLatitude, userLongitude, nodes, modifier ->

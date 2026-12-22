@@ -34,7 +34,6 @@ import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.appshell.MeshServiceLifecycle
 import org.meshtastic.core.common.di.AppGraphHolder
-import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.log.InMemoryLogBuffer
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.database.WebDatabaseAccess
@@ -43,6 +42,7 @@ import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.navigation.rememberMultiBackstack
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.web_database_unavailable
+import org.meshtastic.core.ui.component.DataNoticeScreen
 import org.meshtastic.core.ui.di.MeshtasticDiRoot
 import org.meshtastic.core.ui.navigation.startDestination
 import org.meshtastic.core.ui.theme.AppTheme
@@ -50,7 +50,6 @@ import org.meshtastic.core.ui.theme.ProvideEventTheme
 import org.meshtastic.core.ui.theme.isDarkTheme
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.feature.intro.AppIntroGate
-import org.meshtastic.web.di.WebAppAccessors
 import org.meshtastic.web.di.WebAppGraph
 import org.meshtastic.web.lifecycle.TabHandoff
 import org.meshtastic.web.map.webMapProviders
@@ -166,18 +165,15 @@ private fun WebShell(uiViewModel: UIViewModel = metroViewModel()) {
 }
 
 /**
- * The installed-app side of the shell, once the database is open: keeps the origin's storage from eviction, puts the
- * unread count on the app icon, hands the service worker what this page loaded, and opens notification clicks.
+ * The installed-app side of the shell, once the database is open: keeps the origin's storage from eviction, hands the service worker what this page loaded, and opens notification clicks.
  */
 @Suppress("ViewModelForwarding")
 @Composable
 private fun AppShellServices(uiViewModel: UIViewModel) {
-    val unreadBadgeSync = remember { graphAccessor<WebAppAccessors>().unreadBadgeSync }
     LaunchedEffect(Unit) {
         requestPersistentStorage()
         cacheLoadedResources()
     }
-    LaunchedEffect(unreadBadgeSync) { unreadBadgeSync.run() }
     LaunchedEffect(uiViewModel) {
         NotificationClicks.deepLinks.collect { deepLink ->
             if (isWebDeepLink(deepLink)) {
@@ -209,7 +205,13 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
         CompositionLocalProvider(*webMapProviders()) {
             ProvideEventTheme(eventEdition, eventThemeEnabled, uiViewModel::setEventThemeEnabled) {
                 AppTheme(darkTheme = isDarkTheme(themePref)) {
-                    AppIntroGate(uiViewModel) { WebMainScreen(uiViewModel, multiBackstack) }
+                    val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
+                    when (dataNoticeAcceptedAt) {
+                        // Still reading the stored consent: show nothing rather than flash the notice.
+                        null -> Unit
+                        0L -> DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
+                        else -> AppIntroGate(uiViewModel) { WebMainScreen(uiViewModel, multiBackstack) }
+                    }
                 }
             }
         }

@@ -22,7 +22,7 @@ import dev.zacsweers.metrox.viewmodel.ViewModelGraph
 
 /**
  * The Web app's dependency graph, the counterpart of `DesktopAppGraph`. Every contributed declaration on the wasmJs
- * classpath aggregates into it, including the web binding containers in this package and [WebAppAccessors].
+ * classpath aggregates into it, including the web binding containers in this package.
  */
 @DependencyGraph(AppScope::class)
 interface WebAppGraph : ViewModelGraph

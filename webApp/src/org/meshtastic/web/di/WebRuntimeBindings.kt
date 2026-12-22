@@ -31,15 +31,13 @@ import org.meshtastic.core.common.di.PROCESS_LIFECYCLE
 import org.meshtastic.core.network.installApiDefaults
 import org.meshtastic.core.network.service.ApiService
 import org.meshtastic.core.network.service.ApiServiceImpl
-import org.meshtastic.core.repository.AppIconBadge
 import org.meshtastic.core.repository.NotificationManager
 import org.meshtastic.core.repository.NotificationPrefs
 import org.meshtastic.web.WebBuildConfig
-import org.meshtastic.web.platform.WebAppIconBadge
 import org.meshtastic.web.platform.WebNotificationManager
 
 /**
- * Web runtime wiring: the browser's notifications, icon badge and HTTP. The service state, message queue and
+ * Web runtime wiring: the browser's notifications and HTTP. The service state, message queue and
  * notification dispatch are shared with desktop from `core:service`'s `jvmWasm` source set.
  */
 @ContributesTo(AppScope::class)
@@ -52,10 +50,6 @@ object WebRuntimeBindings {
         prefs: NotificationPrefs,
         @Named(PROCESS_LIFECYCLE) processLifecycle: Lifecycle,
     ): NotificationManager = WebNotificationManager(prefs, processLifecycle.coroutineScope)
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun provideAppIconBadge(): AppIconBadge = WebAppIconBadge()
 
     @Provides
     @SingleIn(AppScope::class)
