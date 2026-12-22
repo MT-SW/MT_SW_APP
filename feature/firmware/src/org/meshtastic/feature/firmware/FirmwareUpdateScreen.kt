@@ -806,8 +806,8 @@ private data class FirmwarePage(val state: FirmwareUpdateState, val type: Firmwa
 }
 
 /** How long the old content takes to go and the new one to come, at animation scale 1. */
-private const val FADE_OUT_MS = 150
-private const val FADE_IN_MS = 260
+private const val FADE_OUT_MS = 280
+private const val FADE_IN_MS = 500
 private const val SETTLE_MILLIS = 60L
 private const val WAITING_ALPHA = 0.3f
 private const val STALE_ALPHA = 0.4f
