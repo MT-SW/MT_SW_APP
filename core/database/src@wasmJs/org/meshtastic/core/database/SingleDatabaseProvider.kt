@@ -50,6 +50,9 @@ class SingleDatabaseProvider : DatabaseProvider {
 
     private fun open(name: String): MeshtasticDatabase = opened.getOrPut(name) { getDatabaseBuilder(name).build() }
 
+    /** The database [name], opened when needed, whether or not it is the shown one. */
+    fun database(name: String): MeshtasticDatabase = open(name)
+
     fun switchTo(name: String) {
         if (name == currentName) return
         currentName = name

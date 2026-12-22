@@ -136,11 +136,13 @@ internal fun pendingRouteDbNames(preferences: Preferences): Set<String> = prefer
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<DatabaseProvider>())
 @ContributesBinding(AppScope::class, binding = binding<SharedDatabaseManager>())
+@ContributesBinding(AppScope::class, binding = binding<DeviceDatabases>())
 @Suppress("TooManyFunctions", "LargeClass")
 @OptIn(ExperimentalCoroutinesApi::class)
 open class DatabaseManager(private val datastore: DatabaseDataStore, private val dispatchers: CoroutineDispatchers) :
     DatabaseProvider,
-    SharedDatabaseManager {
+    SharedDatabaseManager,
+    DeviceDatabases {
 
     private val managerScope = CoroutineScope(SupervisorJob() + dispatchers.default)
     private val managerJobLock = SynchronizedObject()
@@ -309,7 +311,7 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
     /** Addresses of the saved devices; their databases are protected from the cache limit (MT_SW). */
     private val protectedAddresses = MutableStateFlow<Set<String>>(emptySet())
 
-    fun setProtectedAddresses(addresses: Set<String>) {
+    override fun setProtectedAddresses(addresses: Set<String>) {
         protectedAddresses.value = addresses
     }
 
@@ -383,10 +385,10 @@ open class DatabaseManager(private val datastore: DatabaseDataStore, private val
      * [createIfMissing] a radio that has no database yet gets one (the background collection of a radio that was never
      * shown in the app), exactly the database the app would create for it when it is selected.
      */
-    suspend fun <T> withDeviceDb(
+    override suspend fun <T> withDeviceDb(
         address: String,
-        includeActive: Boolean = false,
-        createIfMissing: Boolean = false,
+        includeActive: Boolean,
+        createIfMissing: Boolean,
         block: suspend (MeshtasticDatabase) -> T,
     ): T? = withManagerOperation {
         withContext(dispatchers.io) {

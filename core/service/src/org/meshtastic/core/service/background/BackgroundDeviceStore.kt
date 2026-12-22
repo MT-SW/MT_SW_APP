@@ -19,7 +19,7 @@ package org.meshtastic.core.service.background
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.channels.ReceiveChannel
 import org.meshtastic.core.common.util.nowSeconds
-import org.meshtastic.core.database.DatabaseManager
+import org.meshtastic.core.database.DeviceDatabases
 import org.meshtastic.core.database.entity.ChannelSetEntity
 import org.meshtastic.core.database.entity.MyNodeEntity
 import org.meshtastic.core.database.entity.NodeEntity
@@ -42,7 +42,7 @@ import org.meshtastic.sdk.ConnectionState
  */
 internal class BackgroundDeviceStore(
     private val address: String,
-    private val databaseManager: DatabaseManager,
+    private val databaseManager: DeviceDatabases,
     private val onProgress: (String?) -> Unit = {},
     private val onPhase: (ConnectionState) -> Unit = {},
 ) {

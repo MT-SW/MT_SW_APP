@@ -45,7 +45,7 @@ import okio.ByteString.Companion.toByteString
 import org.meshtastic.core.common.util.isValidDeviceAddress
 import org.meshtastic.core.common.util.normalizeAddress
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.core.database.DatabaseManager
+import org.meshtastic.core.database.DeviceDatabases
 import org.meshtastic.core.database.entity.MeshLog
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.DeviceBadge
@@ -80,7 +80,7 @@ class BackgroundRadioCollector(
     private val uiPrefs: UiPrefs,
     private val radioLinks: RadioLinks,
     private val pool: RadioTransportPool,
-    private val databaseManager: DatabaseManager,
+    private val databaseManager: DeviceDatabases,
     private val notifier: MeshNotificationManager,
     private val bridge: RadioBridgeMonitor,
     private val senderMutePrefs: SenderMutePrefs,

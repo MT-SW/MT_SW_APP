@@ -20,7 +20,6 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
-import kotlinx.atomicfu.atomic
 import kotlinx.browser.window
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,13 +61,23 @@ class WebRadioLinks(
 
     override val isRawTcpSupported: Boolean = false
 
-    /** A radio by IP: the WebSocket link, or firmware's HTTP API where the radio has no WebSocket. */
+    /** One transport per radio, shared by the app view and the background collection. */
     override fun createTransport(address: String): RadioTransport? {
-        if (!address.startsWith(InterfaceId.WEBSOCKET.id)) return super.createTransport(address)
         val rest = address.drop(1)
-        val url = normalizeWebSocketUrl(rest) ?: rest
-        val webSocket = WebSocketTransport(url)
-        return WebLanTransport(webSocket, HttpPhoneTransport(httpCandidates(url), webSocket.identity))
+        return when {
+            address.startsWith(InterfaceId.BLUETOOTH.id) || address.startsWith("!") -> bleTransport(rest)
+
+            address.startsWith(InterfaceId.SERIAL.id) -> WebSerialTransport(rest, serialPorts)
+
+            // A radio by IP: the WebSocket link, or firmware's HTTP API where the radio has no WebSocket.
+            address.startsWith(InterfaceId.WEBSOCKET.id) -> {
+                val url = normalizeWebSocketUrl(rest) ?: rest
+                val webSocket = WebSocketTransport(url)
+                WebLanTransport(webSocket, HttpPhoneTransport(httpCandidates(url), webSocket.identity))
+            }
+
+            else -> super.createTransport(address)
+        }
     }
 
     override val browserPage: BrowserPage
@@ -81,35 +90,23 @@ class WebRadioLinks(
     // No bundled capture asset ships on web.
     override val isReplayTransportAvailable: Boolean = false
 
-    /** The browser keeps one tab's connection, so Bluetooth and serial are not shared with a background collector. */
-    override fun openBle(address: String, scope: CoroutineScope): RadioLink {
-        val device = address.drop(1)
-        val transport = atomic<BleTransport?>(null)
-        return pipeline.link(
-            identity = TransportIdentity.of(TransportSpec.Ble(device)),
-            ble = true,
-            scope = scope,
-            provider = { _, _ ->
-                transport.value
-                    ?: run {
-                        val peripheral =
-                            checkNotNull(scanner.grantedPeripheral(device)) {
-                                "Web Bluetooth device is no longer granted"
-                            }
-                        BleTransport(peripheral, device, scope.coroutineContext).also { transport.value = it }
-                    }
-            },
-            close = { transport.value?.shutdown() },
-        )
-    }
+    override fun openBle(address: String, scope: CoroutineScope): RadioLink? = sharedLink(address, scope, ble = true)
 
-    override fun openSerial(address: String, scope: CoroutineScope): RadioLink {
-        val port = address.drop(1)
-        return pipeline.link(
-            identity = TransportIdentity("serial-web:$port"),
-            ble = false,
-            scope = scope,
-            provider = { _, _ -> WebSerialTransport(port, serialPorts) },
-        )
+    override fun openSerial(address: String, scope: CoroutineScope): RadioLink? =
+        sharedLink(address, scope, ble = false)
+
+    /** The page asks the browser for the granted device at every connect, as the grant is read asynchronously. */
+    private fun bleTransport(device: String): RadioTransport =
+        DeferredRadioTransport(TransportIdentity.of(TransportSpec.Ble(device))) {
+            val peripheral =
+                checkNotNull(scanner.grantedPeripheral(device)) { "Web Bluetooth device is no longer granted" }
+            ShutdownOnDisconnect(BleTransport(peripheral, device))
+        }
+}
+
+private class ShutdownOnDisconnect(private val ble: BleTransport) : RadioTransport by ble {
+    override suspend fun disconnect() {
+        ble.disconnect()
+        ble.shutdown()
     }
 }

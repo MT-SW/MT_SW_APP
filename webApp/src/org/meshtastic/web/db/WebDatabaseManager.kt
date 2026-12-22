@@ -21,6 +21,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.database.DatabaseConstants
+import org.meshtastic.core.database.DeviceDatabases
+import org.meshtastic.core.database.MeshtasticDatabase
 import org.meshtastic.core.database.SingleDatabaseProvider
 import org.meshtastic.core.database.buildDbName
 
@@ -34,7 +36,9 @@ private const val FIRST_KEY = "mtsw-db-first"
  * [DatabaseManager] over [SingleDatabaseProvider]: one database per radio, named after its address. The same radio
  * reached another way takes over its earlier database from the next connection on; nothing is merged.
  */
-class WebDatabaseManager(private val provider: SingleDatabaseProvider) : DatabaseManager {
+class WebDatabaseManager(private val provider: SingleDatabaseProvider) :
+    DatabaseManager,
+    DeviceDatabases {
     // Every radio's database is kept; nothing is evicted.
     override val cacheLimit: StateFlow<Int> = MutableStateFlow(DatabaseConstants.MAX_CACHE_LIMIT)
 
@@ -81,6 +85,27 @@ class WebDatabaseManager(private val provider: SingleDatabaseProvider) : Databas
             localStorage.setItem(ADDRESS_KEY + buildDbName(address), claimed)
         }
     }
+
+    override suspend fun <T> withDeviceDb(
+        address: String,
+        includeActive: Boolean,
+        createIfMissing: Boolean,
+        block: suspend (MeshtasticDatabase) -> T,
+    ): T? {
+        val key = buildDbName(address)
+        if (key == DatabaseConstants.DEFAULT_DB_NAME) return null
+        // Only a radio that is shown takes over the database from before there was one per radio.
+        val name =
+            localStorage.getItem(ADDRESS_KEY + key)
+                ?: key.takeIf { createIfMissing }?.also { localStorage.setItem(ADDRESS_KEY + key, it) }
+        if (name == null || (!includeActive && name == provider.currentName)) return null
+        return block(provider.database(name))
+    }
+
+    // Statistics are not copied between the databases in the browser, and no database is ever removed.
+    override fun requestStatsSync(reason: String) = Unit
+
+    override fun setProtectedAddresses(addresses: Set<String>) = Unit
 
     override fun hasDatabaseFor(address: String?): Boolean =
         localStorage.getItem(ADDRESS_KEY + buildDbName(address)) != null

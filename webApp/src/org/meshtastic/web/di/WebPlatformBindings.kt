@@ -26,6 +26,7 @@ import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.di.PROCESS_LIFECYCLE
+import org.meshtastic.core.database.DeviceDatabases
 import org.meshtastic.core.database.SingleDatabaseProvider
 import org.meshtastic.web.WebBuildConfig
 import org.meshtastic.web.db.WebDatabaseManager
@@ -60,5 +61,9 @@ object WebPlatformBindings {
     /** One database per radio; see [WebDatabaseManager]. */
     @Provides
     @SingleIn(AppScope::class)
-    fun provideDatabaseManager(provider: SingleDatabaseProvider): DatabaseManager = WebDatabaseManager(provider)
+    fun provideWebDatabaseManager(provider: SingleDatabaseProvider): WebDatabaseManager = WebDatabaseManager(provider)
+
+    @Provides fun provideDatabaseManager(manager: WebDatabaseManager): DatabaseManager = manager
+
+    @Provides fun provideDeviceDatabases(manager: WebDatabaseManager): DeviceDatabases = manager
 }
