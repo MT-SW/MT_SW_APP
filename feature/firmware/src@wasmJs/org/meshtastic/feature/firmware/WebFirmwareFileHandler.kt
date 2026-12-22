@@ -60,12 +60,19 @@ class WebFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
         if (file.isTemporary) files.remove(file.uri.toString())
     }
 
-    override suspend fun checkUrlExists(url: String): Boolean = client.urlExists(url)
+    override suspend fun checkUrlExists(url: String): Boolean = client.urlExists(url) || client.urlExists(relay(url))
 
-    override suspend fun fetchText(url: String): String? = client.fetchTextOrNull(url)
+    override suspend fun fetchText(url: String): String? =
+        client.fetchTextOrNull(url) ?: client.fetchTextOrNull(relay(url))
 
     override suspend fun downloadFile(url: String, fileName: String, onProgress: (Float) -> Unit): FirmwareArtifact? =
-        fetchBytes(url, onProgress)?.let { store(it, fileName.substringAfterLast('/')) }
+        (fetchBytes(url, onProgress) ?: fetchBytes(relay(url), onProgress))?.let { store(it, fileName.substringAfterLast('/')) }
+
+    /**
+     * The same file through `fw` next to the page: the release hosts answer browsers from their own origins only, so our
+     * server passes public firmware files on. Nothing of the user's goes with the request.
+     */
+    private fun relay(url: String): String = "fw?u=${CommonUri.encode(url)}"
 
     private suspend fun fetchBytes(url: String, onProgress: (Float) -> Unit): ByteArray? = try {
         val response =

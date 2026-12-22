@@ -20,8 +20,37 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
+import org.meshtastic.core.network.serial.WebRawSerialPort
+import org.meshtastic.core.network.serial.WebSerialPortRegistry
+import org.meshtastic.feature.firmware.esp32usb.Esp32SerialPort
 
-/** The browser's [FirmwareUsbManager]: Web Serial asks for its port in the picker, and no volume can be vetted. */
+private const val BOOTLOADER_BAUD = 115_200
+
+/**
+ * The browser's [FirmwareUsbManager]. ESP32 chips are flashed over Web Serial, on ports the user already granted to the
+ * page; no bootloader drive can be vetted, so the UF2 maintenance operations stay hidden.
+ */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<FirmwareUsbManager>())
-class WebFirmwareUsbManager : NoMaintenanceFirmwareUsbManager()
+class WebFirmwareUsbManager(private val registry: WebSerialPortRegistry) : NoMaintenanceFirmwareUsbManager() {
+
+    override val supportsEsp32Usb: Boolean = true
+
+    override suspend fun serialPortChoices(): List<SerialPortChoice> =
+        registry.refreshGrantedPorts().map { SerialPortChoice(key = it.id, label = "USB ${it.id}") }
+
+    override suspend fun openEsp32Port(portKey: String): Esp32SerialPort? {
+        val port = WebRawSerialPort.open(registry, portKey, BOOTLOADER_BAUD) ?: return null
+        return object : Esp32SerialPort {
+            override suspend fun write(data: ByteArray) = port.write(data)
+
+            override suspend fun read(timeoutMs: Long): ByteArray = port.read(timeoutMs)
+
+            override suspend fun setControlLines(dtr: Boolean, rts: Boolean) = port.setControlLines(dtr, rts)
+
+            override suspend fun setBaudRate(baud: Int) = port.setBaudRate(baud)
+
+            override fun close() = port.close()
+        }
+    }
+}
