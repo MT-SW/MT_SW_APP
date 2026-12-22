@@ -19,12 +19,15 @@ package org.meshtastic.core.prefs.backup
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.flow.first
+import org.meshtastic.core.datastore.CoreValues
 
-/** The browser has no core preference store; its part of a backup made elsewhere is left alone. */
+/** The browser's core values, in the same place of the backup file as the core store elsewhere. */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
-class NoCoreBackupStore : CoreBackupStore {
-    override suspend fun read(): Map<String, Any> = emptyMap()
+class WebCoreBackupStore(private val store: CoreValues) : CoreBackupStore {
+    override suspend fun read(): Map<String, Any> = store.values.first()
 
-    override suspend fun write(removeWhen: ((String) -> Boolean)?, values: Map<String, Any>) = Unit
+    // Nothing here belongs to the look, so there is never anything to remove first.
+    override suspend fun write(removeWhen: ((String) -> Boolean)?, values: Map<String, Any>) = store.putAll(values)
 }

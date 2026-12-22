@@ -21,12 +21,13 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.meshtastic.core.datastore.DataStoreCoreValues
 import org.meshtastic.core.datastore.LocalStatsExtendedDataSource
 import org.meshtastic.core.datastore.di.asCorePreferencesDataStore
 
 /** A test double for [LocalStatsExtendedDataSource] that keeps the values in memory instead of a file. */
 class FakeLocalStatsExtendedDataSource :
-    LocalStatsExtendedDataSource(InMemoryPreferences().asCorePreferencesDataStore())
+    LocalStatsExtendedDataSource(DataStoreCoreValues(InMemoryPreferences().asCorePreferencesDataStore()))
 
 private class InMemoryPreferences : DataStore<Preferences> {
     private val state = MutableStateFlow(emptyPreferences())

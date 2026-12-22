@@ -16,16 +16,11 @@
  */
 package org.meshtastic.core.datastore
 
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.longPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import org.meshtastic.core.datastore.di.CorePreferencesDataStore
 
 /**
  * Which sniffer (if any) is currently feeding the combined Sniffer Log panel (`feature/settings/sniffer`). Only one can
@@ -62,18 +57,18 @@ enum class SnifferBufferOverflowPolicy {
  */
 @SingleIn(AppScope::class)
 @Inject
-open class SnifferLogPrefs(private val dataStore: CorePreferencesDataStore) {
+open class SnifferLogPrefs(private val store: CoreValues) {
     private object PreferencesKeys {
-        val ACTIVE_SOURCE = stringPreferencesKey("sniffer-active-source")
-        val LAST_REAL_SOURCE = stringPreferencesKey("sniffer-last-real-source")
-        val CLEARED_AT_MILLIS = longPreferencesKey("sniffer-cleared-at-millis")
-        val GROUP_BY_GATEWAY = booleanPreferencesKey("sniffer-group-by-gateway")
-        val AUTO_SCROLL = booleanPreferencesKey("sniffer-auto-scroll")
-        val DECRYPT_PAYLOADS = booleanPreferencesKey("sniffer-decrypt-payloads")
-        val EXPORT_FORMAT = stringPreferencesKey("sniffer-export-format")
-        val BUFFER_OVERFLOW_POLICY = stringPreferencesKey("sniffer-buffer-overflow-policy")
-        val HIDE_ONDEMAND_CHANNEL0 = booleanPreferencesKey("sniffer-hide-ondemand-channel0")
-        val HIDE_OWN_FRAMES = booleanPreferencesKey("sniffer-hide-own-frames")
+        const val ACTIVE_SOURCE = "sniffer-active-source"
+        const val LAST_REAL_SOURCE = "sniffer-last-real-source"
+        const val CLEARED_AT_MILLIS = "sniffer-cleared-at-millis"
+        const val GROUP_BY_GATEWAY = "sniffer-group-by-gateway"
+        const val AUTO_SCROLL = "sniffer-auto-scroll"
+        const val DECRYPT_PAYLOADS = "sniffer-decrypt-payloads"
+        const val EXPORT_FORMAT = "sniffer-export-format"
+        const val BUFFER_OVERFLOW_POLICY = "sniffer-buffer-overflow-policy"
+        const val HIDE_ONDEMAND_CHANNEL0 = "sniffer-hide-ondemand-channel0"
+        const val HIDE_OWN_FRAMES = "sniffer-hide-own-frames"
     }
 
     companion object {
@@ -82,13 +77,14 @@ open class SnifferLogPrefs(private val dataStore: CorePreferencesDataStore) {
     }
 
     open val activeSource: Flow<SnifferSource> =
-        dataStore.data.map { prefs ->
-            prefs[PreferencesKeys.ACTIVE_SOURCE]?.let { raw -> runCatching { SnifferSource.valueOf(raw) }.getOrNull() }
-                ?: SnifferSource.OFF
+        store.values.map { prefs ->
+            (prefs[PreferencesKeys.ACTIVE_SOURCE] as? String)?.let { raw ->
+                runCatching { SnifferSource.valueOf(raw) }.getOrNull()
+            } ?: SnifferSource.OFF
         }
 
     open suspend fun setActiveSource(source: SnifferSource) {
-        dataStore.edit { it[PreferencesKeys.ACTIVE_SOURCE] = source.name }
+        store.putAll(mapOf(PreferencesKeys.ACTIVE_SOURCE to source.name))
     }
 
     /**
@@ -98,14 +94,14 @@ open class SnifferLogPrefs(private val dataStore: CorePreferencesDataStore) {
      * appearing to vanish just from navigating away and back. Null only when no source has ever been selected.
      */
     open val lastRealSource: Flow<SnifferSource?> =
-        dataStore.data.map { prefs ->
-            prefs[PreferencesKeys.LAST_REAL_SOURCE]?.let { raw ->
+        store.values.map { prefs ->
+            (prefs[PreferencesKeys.LAST_REAL_SOURCE] as? String)?.let { raw ->
                 runCatching { SnifferSource.valueOf(raw) }.getOrNull()
             }
         }
 
     open suspend fun setLastRealSource(source: SnifferSource) {
-        dataStore.edit { it[PreferencesKeys.LAST_REAL_SOURCE] = source.name }
+        store.putAll(mapOf(PreferencesKeys.LAST_REAL_SOURCE to source.name))
     }
 
     /**
@@ -120,42 +116,43 @@ open class SnifferLogPrefs(private val dataStore: CorePreferencesDataStore) {
      * started. [org.meshtastic.feature.settings.sniffer.SnifferLogViewModel.sniffedPackets] queries from this watermark
      * directly, treating 0L (nothing captured yet) as "show nothing" rather than "show everything".
      */
-    open val clearedAtMillis: Flow<Long> = dataStore.data.map { it[PreferencesKeys.CLEARED_AT_MILLIS] ?: 0L }
+    open val clearedAtMillis: Flow<Long> = store.values.map { (it[PreferencesKeys.CLEARED_AT_MILLIS] as? Long) ?: 0L }
 
     open suspend fun setClearedAtMillis(millis: Long) {
-        dataStore.edit { it[PreferencesKeys.CLEARED_AT_MILLIS] = millis }
+        store.putAll(mapOf(PreferencesKeys.CLEARED_AT_MILLIS to millis))
     }
 
     /** Merge packets seen from several gateways/nodes for the same over-the-air transmission into one entry. */
-    open val groupByGateway: Flow<Boolean> = dataStore.data.map { it[PreferencesKeys.GROUP_BY_GATEWAY] ?: true }
+    open val groupByGateway: Flow<Boolean> = store.values.map { (it[PreferencesKeys.GROUP_BY_GATEWAY] as? Boolean) ?: true }
 
     open suspend fun setGroupByGateway(enabled: Boolean) {
-        dataStore.edit { it[PreferencesKeys.GROUP_BY_GATEWAY] = enabled }
+        store.putAll(mapOf(PreferencesKeys.GROUP_BY_GATEWAY to enabled))
     }
 
     /** Keep the list scrolled to the newest packet as new ones arrive. */
-    open val autoScroll: Flow<Boolean> = dataStore.data.map { it[PreferencesKeys.AUTO_SCROLL] ?: true }
+    open val autoScroll: Flow<Boolean> = store.values.map { (it[PreferencesKeys.AUTO_SCROLL] as? Boolean) ?: true }
 
     open suspend fun setAutoScroll(enabled: Boolean) {
-        dataStore.edit { it[PreferencesKeys.AUTO_SCROLL] = enabled }
+        store.putAll(mapOf(PreferencesKeys.AUTO_SCROLL to enabled))
     }
 
     /** Attempt to decode/decrypt payloads with already-known channel keys. Off shows raw hex for every packet. */
-    open val decryptPayloads: Flow<Boolean> = dataStore.data.map { it[PreferencesKeys.DECRYPT_PAYLOADS] ?: true }
+    open val decryptPayloads: Flow<Boolean> =
+        store.values.map { (it[PreferencesKeys.DECRYPT_PAYLOADS] as? Boolean) ?: true }
 
     open suspend fun setDecryptPayloads(enabled: Boolean) {
-        dataStore.edit { it[PreferencesKeys.DECRYPT_PAYLOADS] = enabled }
+        store.putAll(mapOf(PreferencesKeys.DECRYPT_PAYLOADS to enabled))
     }
 
     open val exportFormat: Flow<SnifferLogFormat> =
-        dataStore.data.map { prefs ->
-            prefs[PreferencesKeys.EXPORT_FORMAT]?.let { raw ->
+        store.values.map { prefs ->
+            (prefs[PreferencesKeys.EXPORT_FORMAT] as? String)?.let { raw ->
                 runCatching { SnifferLogFormat.valueOf(raw) }.getOrNull()
             } ?: SnifferLogFormat.TXT
         }
 
     open suspend fun setExportFormat(format: SnifferLogFormat) {
-        dataStore.edit { it[PreferencesKeys.EXPORT_FORMAT] = format.name }
+        store.putAll(mapOf(PreferencesKeys.EXPORT_FORMAT to format.name))
     }
 
     /**
@@ -163,14 +160,14 @@ open class SnifferLogPrefs(private val dataStore: CorePreferencesDataStore) {
      * [SnifferBufferOverflowPolicy.STOP].
      */
     open val bufferOverflowPolicy: Flow<SnifferBufferOverflowPolicy> =
-        dataStore.data.map { prefs ->
-            prefs[PreferencesKeys.BUFFER_OVERFLOW_POLICY]?.let { raw ->
+        store.values.map { prefs ->
+            (prefs[PreferencesKeys.BUFFER_OVERFLOW_POLICY] as? String)?.let { raw ->
                 runCatching { SnifferBufferOverflowPolicy.valueOf(raw) }.getOrNull()
             } ?: SnifferBufferOverflowPolicy.STOP
         }
 
     open suspend fun setBufferOverflowPolicy(policy: SnifferBufferOverflowPolicy) {
-        dataStore.edit { it[PreferencesKeys.BUFFER_OVERFLOW_POLICY] = policy.name }
+        store.putAll(mapOf(PreferencesKeys.BUFFER_OVERFLOW_POLICY to policy.name))
     }
 
     /**
@@ -180,19 +177,20 @@ open class SnifferLogPrefs(private val dataStore: CorePreferencesDataStore) {
      * exists for anyone who specifically wants to watch that traffic.
      */
     open val hideOnDemandChannel0: Flow<Boolean> =
-        dataStore.data.map { it[PreferencesKeys.HIDE_ONDEMAND_CHANNEL0] ?: true }
+        store.values.map { (it[PreferencesKeys.HIDE_ONDEMAND_CHANNEL0] as? Boolean) ?: true }
 
     open suspend fun setHideOnDemandChannel0(enabled: Boolean) {
-        dataStore.edit { it[PreferencesKeys.HIDE_ONDEMAND_CHANNEL0] = enabled }
+        store.putAll(mapOf(PreferencesKeys.HIDE_ONDEMAND_CHANNEL0 to enabled))
     }
 
     /**
      * Hide frames sent by the locally connected node itself from the Radio sniffer. The directly connected node reports
      * its own traffic live and in large amounts, which can crowd out what other nodes are sending. Defaults to shown.
      */
-    open val hideOwnFrames: Flow<Boolean> = dataStore.data.map { it[PreferencesKeys.HIDE_OWN_FRAMES] ?: false }
+    open val hideOwnFrames: Flow<Boolean> =
+        store.values.map { (it[PreferencesKeys.HIDE_OWN_FRAMES] as? Boolean) ?: false }
 
     open suspend fun setHideOwnFrames(enabled: Boolean) {
-        dataStore.edit { it[PreferencesKeys.HIDE_OWN_FRAMES] = enabled }
+        store.putAll(mapOf(PreferencesKeys.HIDE_OWN_FRAMES to enabled))
     }
 }
