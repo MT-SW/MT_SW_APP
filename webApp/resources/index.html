@@ -61,21 +61,40 @@
             text-align: center;
         }
 
-        #loading .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid color-mix(in srgb, var(--primary) 25%, transparent);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
+        /* Our logo with a thin line running under it, in the colour of the text. */
+        #loading .logo {
+            width: 96px;
+            height: 96px;
+            background-color: var(--on-surface);
+            -webkit-mask: url(favicon.svg) center / contain no-repeat;
+            mask: url(favicon.svg) center / contain no-repeat;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        #loading .line {
+            width: 160px;
+            height: 3px;
+            overflow: hidden;
+            border-radius: 2px;
+            background-color: color-mix(in srgb, var(--on-surface) 18%, transparent);
+        }
+
+        #loading .line::after {
+            content: "";
+            display: block;
+            width: 40%;
+            height: 100%;
+            border-radius: 2px;
+            background-color: var(--on-surface);
+            animation: run 1.4s ease-in-out infinite;
+        }
+
+        @keyframes run {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(250%); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            #loading .spinner { animation-duration: 3s; }
+            #loading .line::after { animation-duration: 3s; }
         }
 
         #unsupported h1 {
@@ -99,7 +118,7 @@
 <body>
 <div id="webApp"></div>
 <!-- Removed by the app once Compose draws its first frame. -->
-<div id="loading" role="progressbar" aria-label="Ładowanie MT_SW_APP"><div class="spinner"></div></div>
+<div id="loading" role="progressbar" aria-label="Ładowanie MT_SW_APP"><div class="logo"></div><div class="line"></div></div>
 <div id="unsupported" hidden>
     <h1>MT_SW_APP nie może się tu uruchomić</h1>
     <p id="unsupported-reason"></p>

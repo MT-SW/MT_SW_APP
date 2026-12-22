@@ -16,14 +16,19 @@
  */
 package org.meshtastic.web.ui
 
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -37,27 +42,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.resources.web_database_asking_other_tab
 import org.meshtastic.core.resources.web_database_busy
 import org.meshtastic.core.resources.web_database_moved
 import org.meshtastic.core.resources.web_database_other_tab_silent
 import org.meshtastic.core.resources.web_database_use_here
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.theme.AppTheme
-import kotlin.time.Duration.Companion.seconds
+
+private const val WAITING_MS = 1400
 
 /** A holder that answers reloads within a second or two; past this the asking tab stops waiting on it. */
 private val HOLDER_ANSWER_TIMEOUT = 6.seconds
 
 /** Shown while the database worker starts, before this tab knows whether it holds the database. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun WebLoading() {
-    StartupSurface { LoadingIndicator() }
+    StartupSurface { WaitingMark() }
 }
 
 /** Shown instead of the app while this tab cannot hold the database; nothing has opened it yet. */
@@ -70,7 +79,6 @@ internal fun DatabaseUnavailable(message: StringResource) {
  * Another tab holds the database. This tab gets it on its own once that tab closes; "Use here" asks that tab to let go
  * now, and if it does not answer, says to close it. [alreadyAsked] is true when the user asked from an earlier screen.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun DatabaseBusy(alreadyAsked: Boolean, onUseHere: () -> Unit) {
     var asked by remember { mutableStateOf(alreadyAsked) }
@@ -86,7 +94,7 @@ internal fun DatabaseBusy(alreadyAsked: Boolean, onUseHere: () -> Unit) {
             unanswered -> StartupMessage(Res.string.web_database_other_tab_silent)
 
             asked -> {
-                LoadingIndicator()
+                WaitingMark()
                 StartupMessage(Res.string.web_database_asking_other_tab)
             }
 
@@ -112,6 +120,21 @@ internal fun MovedToAnotherTab(onUseHere: () -> Unit) {
         StartupMessage(Res.string.web_database_moved)
         Button(onClick = onUseHere) { Text(stringResource(Res.string.web_database_use_here)) }
     }
+}
+
+/** Our logo with a thin line filling under it, the same as the page shows before the app draws. */
+@Composable
+private fun WaitingMark() {
+    val fill by
+        rememberInfiniteTransition(label = "waiting")
+            .animateFloat(0f, 1f, infiniteRepeatable(tween(WAITING_MS)), label = "waitingLine")
+    Icon(
+        vectorResource(Res.drawable.ic_meshtastic),
+        contentDescription = null,
+        modifier = Modifier.size(96.dp),
+        tint = MaterialTheme.colorScheme.onSurface,
+    )
+    ProgressLine(progress = fill, modifier = Modifier.width(160.dp), color = MaterialTheme.colorScheme.onSurface)
 }
 
 @Composable
