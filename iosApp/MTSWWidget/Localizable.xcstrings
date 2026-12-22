@@ -251,6 +251,12 @@
             "state" : "translated",
             "value" : "Seolann tú an comhartha éigeantais trí ghreamú ar an nGiuirléid roinnt uaireanta as a chéile (socraigh an líon in SOS san aip MT_SW, trí cinn ar a laghad). Osclaíonn an greamú deiridh an aip agus seolann sé an comhartha. Tá sé ar scáileán glasa freisin (iPhone): ciorclach, dronuilleogach agus i líne amháin."
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou voye alam nan lè ou tape sou widget la plizyè fwa dapre (mete nimewo a nan SOS nan aplikasyon MT_SW la, omwen twa). Dènye tap la louvri aplikasyon an epi voye alam nan. Li sou ekran verouyaj la tou (iPhone): won, rektang ak sou yon sèl liy."
+          }
         }
       }
     },
@@ -483,6 +489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gan nóid eile."
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pa gen lòt nœud."
           }
         }
       }
@@ -717,6 +729,12 @@
             "state" : "translated",
             "value" : "Gan nóid is fearr leat."
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pa gen nœud favori."
+          }
         }
       }
     },
@@ -949,6 +967,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gan nóid."
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pa gen nœud."
           }
         }
       }
@@ -1183,6 +1207,12 @@
             "state" : "translated",
             "value" : "An líonra iomlán ina seasamh"
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout rezo a alènen"
+          }
         }
       }
     },
@@ -1415,6 +1445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Greamaigh %lld eile"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tape %lld ankò"
           }
         }
       }
@@ -1649,6 +1685,12 @@
             "state" : "translated",
             "value" : "Dara limistéar"
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dezyèm zòn"
+          }
         }
       }
     },
@@ -1881,6 +1923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dara limistéar na giuirléide móire"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dezyèm zòn widget gwo a"
           }
         }
       }
@@ -2115,6 +2163,12 @@
             "state" : "translated",
             "value" : "Nód eile"
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lòt nœud"
+          }
         }
       }
     },
@@ -2347,6 +2401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ár nód"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nœud nou an"
           }
         }
       }
@@ -2581,6 +2641,12 @@
             "state" : "translated",
             "value" : "Oscail an aip MT_SW chun na staitisticí a fheiceáil."
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Louvri aplikasyon MT_SW la pou wè estatistik yo."
+          }
         }
       }
     },
@@ -2813,6 +2879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Líonra"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezo"
           }
         }
       }
@@ -3050,6 +3122,12 @@
             "state" : "translated",
             "value" : "Giuirléid mheánmhéide"
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget mwayen"
+          }
         }
       }
     },
@@ -3282,6 +3360,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meán: ár nód (nó na nóid is fearr leat, nó an líonra iomlán ina seasamh). Mór: ár nód ar barr, faoi bhun na nóid is fearr leat nó an líonra iomlán ina seasamh. An-mhór (4x6): ár nód, na nóid is fearr leat agus an líonra iomlán. Tá trí ghiuirléid bheag ar an scáileán glasa freisin (iPhone): ciorclach, dronuilleogach agus i líne amháin — ainm ár nóid agus cé mhéad nód atá ar líne. Roghnaíonn tú san aip cad a thaispeánann sí (Socruithe → Giuirléid staitisticí)."
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mwayen: nœud nou an (oswa favori yo, oswa tout rezo a alènen). Gwo: nœud nou an anwo, anba li favori yo oswa tout rezo a alènen. Pi gwo (4x6): nœud nou an, favori yo ak tout rezo a. Ekran verouyaj la (iPhone) gen tou twa piti widget: won, rektang ak sou yon sèl liy — non nœud nou an ak konbyen nœud ki online. Ou chwazi nan aplikasyon an sa l ap montre (Paramèt → Widget estatistik)."
           }
         }
       }
@@ -3516,6 +3600,12 @@
             "state" : "translated",
             "value" : "Staitisticí MT_SW"
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatistik MT_SW"
+          }
         }
       }
     },
@@ -3748,6 +3838,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Na nóid is fearr leat ina seasamh"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori alènen"
           }
         }
       }
@@ -3982,6 +4078,12 @@
             "state" : "translated",
             "value" : "Nód is fearr leat"
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nœud favori"
+          }
         }
       }
     },
@@ -4214,6 +4316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nód líonra"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nœud rezo"
           }
         }
       }
@@ -4448,6 +4556,12 @@
             "state" : "translated",
             "value" : "Roghnaigh cad a thaispeánann an ghiuirléid. Meán: ár nód, nó na nóid is fearr leat, nó an líonra iomlán ina seasamh. Mór: ár nód ar barr, faoi bhun do rogha de na nóid is fearr leat nó den líonra iomlán. An-mhór (4x6): ár nód, na nóid is fearr leat agus an líonra iomlán."
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chwazi sa widget la montre. Mwayen: nœud nou an, oswa favori yo, oswa tout rezo a alènen. Gwo: nœud nou an anwo, anba chwa ou nan favori yo oswa tout rezo a. Pi gwo (4x6): nœud nou an, favori yo ak tout rezo a."
+          }
         }
       }
     },
@@ -4681,6 +4795,12 @@
             "state" : "translated",
             "value" : "Nuashonraithe %@"
           }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mete ajou %@"
+          }
         }
       }
     },
@@ -4913,6 +5033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ábhar"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontni"
           }
         }
       }

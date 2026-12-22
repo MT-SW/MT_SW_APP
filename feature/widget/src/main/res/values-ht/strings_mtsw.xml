@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">Menm estatistik ak notifikasyon ki rete a: eta rezo a oswa yon sèl ne ki swiv</string>
+    <string name="widget_mesh_status_label">Estatistik MT_SW</string>
+    <string name="widget_sos_description">Tape l vit plizyè fwa youn apre lòt pou voye alam nan (nimewo a mete nan SOS)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">Voye</string>
+</resources>

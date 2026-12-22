@@ -97,7 +97,7 @@
     <string name="filter_icon">Filtre</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">Nouvo mizajou mikwo lojisyèl obligatwa</string>
-    <string name="firmware_old">Mikwo lojisyèl radyo a twò ansyen pou li kominike ak aplikasyon sa a. Pou plis enfòmasyon sou sa, gade <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">gid enstalasyon mikwo lojisyèl nou an</a>.</string>
+    <string name="firmware_old">Firmware aparèy la twò ansyen pou pale ak aplikasyon sa a. Pou plis enfòmasyon sou sa, gade &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;gid enstalasyon firmware nou an&lt;/a&gt;.</string>
     <string name="firmware_too_old">Nouvo mizajou mikwo lojisyèl obligatwa.</string>
     <string name="firmware_update_failed">Mizajou echwe</string>
     <!-- FORMAT -->
@@ -263,8 +263,8 @@
     <string name="swipe_action_mute">Fèmen son</string>
     <!-- TAK -->
     <string name="theme">Tèm</string>
-    <string name="theme_dark">Fènwa</string>
-    <string name="theme_light">Limen</string>
+    <string name="theme_dark">Estanda</string>
+    <string name="theme_light">Estanda</string>
     <string name="theme_system">Sistèm default</string>
     <string name="timeout">Tan pase</string>
     <!-- TRACEROUTE -->

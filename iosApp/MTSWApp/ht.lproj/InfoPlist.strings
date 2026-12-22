@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW konekte ak aparèy LoRa (mesh) ou a sou Wi-Fi nan rezo lokal la.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW konekte ak aparèy LoRa (mesh) ou a sou Bluetooth.";
+"NSMicrophoneUsageDescription" = "MT_SW itilize mikwo a pou dikte mesaj yo.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW montre pozisyon ou sou kat la ak konpa a epi li ka voye l nan rezo mesh la. Lè “Travay nan background” aktive, li kenbe koneksyon ak aparèy la ak rasanbleman done a ap mache lè aplikasyon an pa nan premye plan.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW montre pozisyon ou sou kat la ak konpa a epi li ka voye l nan rezo mesh la.";
+"NSMotionUsageDescription" = "MT_SW li presyon lè a (barometre) ak oryantasyon telefòn nan nan vi tè a.";
+"NSCameraUsageDescription" = "MT_SW itilize kamera a pou eskane kòd QR (kanal, kontak, kòd koneksyon), pou vi tè a (panorama) ak nœud mesh yo sou li, epi pou foto nan mesaj yo ak nan randonnen.";
+"NSHealthShareUsageDescription" = "MT_SW li pa, distans, batman kè ak enèji nan aplikasyon Sante a pou tan randonnen an, pou montre yo nan detay yo.";
+"NSHealthUpdateUsageDescription" = "MT_SW sove yon randonnen ki fini nan aplikasyon Sante a kòm yon antrenman ak wout li, sèlman lè ou mande l.";
+"NSPhotoLibraryUsageDescription" = "MT_SW li pwòp album MT_SW li nan Foto yo, pou ajoute foto aplikasyon an nan li epi montre konbyen espas yo pran.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW sove foto aplikasyon an ak imaj kamera a ak nœud mesh yo sou li (vi tè a) nan Foto yo.";
