@@ -55,8 +55,8 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val POP_MS = 320
-private const val POP_FROM_SCALE = 0.95f
-private const val POP_RISE_DP = 10
+private const val POP_FROM_SCALE = 0.85f
+private const val POP_RISE_DP = 24
 private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
 private const val CHART_STEPS = 8

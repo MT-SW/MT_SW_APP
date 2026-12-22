@@ -91,6 +91,11 @@ internal class NavMotionTracker {
 }
 
 private const val MAP_ROUTE_PREFIX = "MapRoute"
+/**
+ * The new screen is built during this moment, still invisible. Without it the time ran while it was being built, and it
+ * showed up already part of the way through the animation, which looked like a jerk.
+ */
+private const val START_DELAY_MS = 90
 private const val ENTER_MS = 380
 private const val EXIT_MS = 240
 private const val TAB_ENTER_MS = 300
@@ -103,6 +108,7 @@ private const val RISE_SHARE = 0.14f
 private const val DEPTH_IN = 0.12f
 private const val DEPTH_OUT = 0.06f
 private const val SOFT_IN = 0.06f
+private const val TAB_IN = 0.05f
 private const val DISTANCE_MIN = 0.5f
 private const val DISTANCE_MAX = 1f
 
@@ -115,12 +121,12 @@ private class PageSpecs(val scale: Float, tab: Boolean) {
     val distance = scale.coerceIn(DISTANCE_MIN, DISTANCE_MAX)
     private val enterMs = ms(if (tab) TAB_ENTER_MS else ENTER_MS)
     private val exitMs = ms(if (tab) TAB_EXIT_MS else EXIT_MS)
-    val fadeIn = tween<Float>(enterMs, easing = EmphasizedDecelerate)
-    val fadeOut = tween<Float>(exitMs, easing = FastOutLinearInEasing)
-    val moveIn = tween<androidx.compose.ui.unit.IntOffset>(enterMs, easing = EmphasizedDecelerate)
-    val moveOut = tween<androidx.compose.ui.unit.IntOffset>(exitMs, easing = EmphasizedAccelerate)
-    val zoomIn = tween<Float>(enterMs, easing = EmphasizedDecelerate)
-    val zoomOut = tween<Float>(exitMs, easing = EmphasizedAccelerate)
+    val fadeIn = tween<Float>(enterMs, START_DELAY_MS, easing = EmphasizedDecelerate)
+    val fadeOut = tween<Float>(exitMs, START_DELAY_MS, easing = FastOutLinearInEasing)
+    val moveIn = tween<androidx.compose.ui.unit.IntOffset>(enterMs, START_DELAY_MS, easing = EmphasizedDecelerate)
+    val moveOut = tween<androidx.compose.ui.unit.IntOffset>(exitMs, START_DELAY_MS, easing = EmphasizedAccelerate)
+    val zoomIn = tween<Float>(enterMs, START_DELAY_MS, easing = EmphasizedDecelerate)
+    val zoomOut = tween<Float>(exitMs, START_DELAY_MS, easing = EmphasizedAccelerate)
 
     fun ms(base: Int) = (base * scale).roundToInt().coerceAtLeast(1)
 }
@@ -131,8 +137,8 @@ private fun fadeTransition(style: Int, specs: PageSpecs, originalFade: FiniteAni
         ContentTransform(fadeIn(originalFade), fadeOut(originalFade))
     } else {
         ContentTransform(
-            fadeIn(tween(specs.ms(FADE_ENTER_MS), easing = EmphasizedDecelerate)),
-            fadeOut(tween(specs.ms(FADE_EXIT_MS), easing = FastOutLinearInEasing)),
+            fadeIn(tween(specs.ms(FADE_ENTER_MS), START_DELAY_MS, easing = EmphasizedDecelerate)),
+            fadeOut(tween(specs.ms(FADE_EXIT_MS), START_DELAY_MS, easing = FastOutLinearInEasing)),
         )
     }
 
@@ -150,9 +156,11 @@ private fun tabTransition(style: Int, d: PageSpecs): ContentTransform = when (st
             fadeOut(d.fadeOut),
         )
 
-    // Fading only: the change starts from exactly what is on the screen, with nothing set up in advance (a screen
-    // that started a bit smaller looked like a jump).
-    else -> ContentTransform(fadeIn(d.fadeIn), fadeOut(d.fadeOut))
+    else ->
+        ContentTransform(
+            scaleIn(d.zoomIn, initialScale = 1f - TAB_IN * d.distance) + fadeIn(d.fadeIn),
+            fadeOut(d.fadeOut),
+        )
 }
 
 private fun slideTransition(back: Boolean, d: PageSpecs): ContentTransform = if (back) {
