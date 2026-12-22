@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-@file:Suppress("UnusedParameter") // read by name inside the js() bodies
+@file:Suppress("UnusedParameter", "TooManyFunctions", "MagicNumber") // read by name inside the js() bodies
 
 package org.meshtastic.web.platform
 

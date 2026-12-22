@@ -588,6 +588,7 @@ private fun languageOptions(): List<Pair<String, String>> {
     return (listOf("") + supportedLocaleTags).map { tag -> tag to (overrides[tag] ?: nativeLanguageName(tag)) }
 }
 
+@Suppress("ModifierMissing") // a dialog has no place in the layout to modify
 @Composable
 fun LanguagePickerDialog(onSelectLanguage: (String) -> Unit, onDismiss: () -> Unit) {
     MeshtasticDialog(

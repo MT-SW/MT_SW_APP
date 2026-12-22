@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 import org.meshtastic.core.ui.util.readWebFile
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 
+@Suppress("ParameterNaming") // the name is the one of the common declaration
 @Composable
 actual fun rememberImagePickerLauncher(onImagePicked: (bytes: ByteArray, mimeType: String) -> Unit): () -> Unit {
     val scope = rememberCoroutineScope()

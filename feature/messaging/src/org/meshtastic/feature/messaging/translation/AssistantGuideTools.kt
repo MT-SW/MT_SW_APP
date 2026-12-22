@@ -112,7 +112,7 @@ import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.theme
 import org.meshtastic.core.resources.translator_title
 import org.meshtastic.core.resources.ui_scale
-import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.CancellationException
 
 /** Collects the buttons the assistant wants to show under its next answer. */
 class AssistantActionCollector {

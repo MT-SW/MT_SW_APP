@@ -53,6 +53,7 @@ import org.meshtastic.web.stub.SessionAssistantHistoryStore
 /** The assistant and translator run on [BrowserAi]; dictation on its Whisper models. */
 @ContributesTo(AppScope::class)
 @BindingContainer
+@Suppress("TooManyFunctions") // one function per thing the graph provides
 object WebAiBindings {
     @Provides
     @SingleIn(AppScope::class)

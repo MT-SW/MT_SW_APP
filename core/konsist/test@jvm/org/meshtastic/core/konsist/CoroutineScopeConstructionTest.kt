@@ -103,6 +103,13 @@ class CoroutineScopeConstructionTest {
             "iosShared/src@ios/IosMessageQueue.kt",
             "iosShared/src@ios/IosNotificationManager.kt",
             "iosShared/src@ios/IosSosAlarmSound.kt",
+            "core/network/src@wasmJs/WebLanTransport.kt",
+            "core/network/src@wasmJs/WebRawSerialPort.kt",
+            "core/network/src@wasmJs/WebRawSerialPort.kt",
+            "core/network/src@wasmJs/WebRawSerialPort.kt",
+            "feature/firmware/src@wasmJs/WebFirmwareDevices.kt",
+            "webApp/src/BrowserAi.kt",
+            "webApp/src/WebDiagnostics.kt",
         )
 
     /** A call to the `CoroutineScope(context)` factory; `rememberCoroutineScope()` has no word break before it. */

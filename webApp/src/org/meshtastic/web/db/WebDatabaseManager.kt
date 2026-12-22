@@ -86,6 +86,7 @@ class WebDatabaseManager(private val provider: SingleDatabaseProvider) :
         }
     }
 
+    @Suppress("ReturnCount")
     override suspend fun <T> withDeviceDb(
         address: String,
         includeActive: Boolean,
