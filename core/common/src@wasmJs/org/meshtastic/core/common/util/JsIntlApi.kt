@@ -78,6 +78,13 @@ internal fun unitIntegerFormatter(locale: String, unit: String): JsNumberFormat 
 internal fun dateOnlyFormatter(locale: String, style: String): JsDateTimeFormat =
     newDateTimeFormat(locale, dateStyleOptions(style))
 
+/** A day and the full month name, optionally with the year. */
+internal fun dayMonthFormatter(locale: String, withYear: Boolean): JsDateTimeFormat =
+    newDateTimeFormat(locale, dayMonthOptions(withYear))
+
+private fun dayMonthOptions(withYear: Boolean): JsAny =
+    js("({ day: 'numeric', month: 'long', year: withYear ? 'numeric' : undefined })")
+
 /** A time-only formatter at the given `Intl.DateTimeFormat` `timeStyle`. */
 internal fun timeOnlyFormatter(locale: String, style: String): JsDateTimeFormat =
     newDateTimeFormat(locale, timeStyleOptions(style))

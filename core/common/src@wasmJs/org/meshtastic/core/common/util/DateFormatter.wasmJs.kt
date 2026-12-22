@@ -61,6 +61,9 @@ actual object DateFormatter {
     actual fun formatDate(timestampMillis: Long): String =
         dateOnlyFormatter(browserLanguage(), "short").format(timestampMillis.toDouble())
 
+    actual fun formatDayMonth(timestampMillis: Long, withYear: Boolean): String =
+        dayMonthFormatter(browserLanguage(), withYear).format(timestampMillis.toDouble())
+
     actual fun formatDateTimeShort(timestampMillis: Long): String =
         dateTimeFormatter(browserLanguage(), "short", "medium").format(timestampMillis.toDouble())
 
