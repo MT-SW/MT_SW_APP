@@ -1154,7 +1154,7 @@ class FirmwareUpdateViewModel(
     fun loadFirmwareToSave() {
         viewModelScope.launch {
             val releases =
-                listOf(FirmwareReleaseType.STABLE, FirmwareReleaseType.ALPHA).flatMap { type ->
+                listOf(FirmwareReleaseType.STABLE, FirmwareReleaseType.ALPHA, FirmwareReleaseType.MTSW).flatMap { type ->
                     safeCatching { firmwareReleaseRepository.listReleases(type) }.getOrDefault(emptyList())
                 }
             Logger.i { "Saved firmware: ${releases.size} release(s) to choose from" }

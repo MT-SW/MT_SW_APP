@@ -24,7 +24,7 @@ import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
 
-/** How many official firmware releases can be saved for use without internet. */
+/** How many firmware releases, original or ours, can be saved for use without internet. */
 internal const val MAX_SAVED_FIRMWARE = 5
 
 private const val INDEX_NAME = "saved-firmware.json"
@@ -32,7 +32,7 @@ private const val INDEX_NAME = "saved-firmware.json"
 /** Name under which a saved firmware file is kept. */
 internal fun savedFirmwareFile(fileName: String) = "savedfw-$fileName"
 
-/** One official release saved for one model. */
+/** One release saved for one model. */
 @Serializable
 data class SavedFirmware(
     val target: String,
@@ -42,12 +42,23 @@ data class SavedFirmware(
     val zipUrl: String,
     val channel: String,
     val files: List<String>,
+    /** Our own releases: where their files are and their digests, so a saved one can still be used. */
+    val downloadBase: String = "",
+    val assets: Map<String, String> = emptyMap(),
 ) {
     val releaseType: FirmwareReleaseType
         get() = FirmwareReleaseType.entries.firstOrNull { it.name == channel } ?: FirmwareReleaseType.STABLE
 
     fun toRelease() =
-        FirmwareRelease(id = version, title = title, zipUrl = zipUrl, releaseNotes = "", releaseType = releaseType)
+        FirmwareRelease(
+            id = version,
+            title = title,
+            zipUrl = zipUrl,
+            releaseNotes = "",
+            releaseType = releaseType,
+            downloadBase = downloadBase,
+            assets = assets,
+        )
 }
 
 /** What the saved firmware part of the dialog shows. */
@@ -112,6 +123,8 @@ internal class SavedFirmwareStore(
                 zipUrl = release.zipUrl,
                 channel = release.releaseType.name,
                 files = files,
+                downloadBase = release.downloadBase,
+                assets = release.assets,
             )
         write(others + entry)
         Logger.i { "Saved firmware: $target ${release.id} saved, ${files.size} file(s)" }
