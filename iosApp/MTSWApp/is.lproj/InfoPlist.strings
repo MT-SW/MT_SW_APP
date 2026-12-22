@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW tengist LoRa (mesh) tækinu þínu í gegnum Wi-Fi á staðarnetinu.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW tengist LoRa (mesh) tækinu þínu um Bluetooth.";
+"NSMicrophoneUsageDescription" = "MT_SW notar hljóðnemann til að dikta skilaboð.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW sýnir staðsetningu þína á korti og áttavita og getur sent hana á mesh-netið. Með „Bakgrunnsvinna“ kveikt heldur forritið tengingunni við tækið og gagnasöfnun gangandi þegar það er ekki í forgrunni.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW sýnir staðsetningu þína á korti og áttavita og getur sent hana á mesh-netið.";
+"NSMotionUsageDescription" = "MT_SW les loftþrýsting (loftvog) og stefnu símans í landslagssýninni.";
+"NSCameraUsageDescription" = "MT_SW notar myndavélina til að skanna QR-kóða (rásir, tengiliði, tengikóða), fyrir landslagssýnina (víðmynd) með mesh-hnútum yfirlagðum og fyrir myndir í skilaboðum og á gönguferðum.";
+"NSHealthShareUsageDescription" = "MT_SW les skref, vegalengd, hjartslátt og orku úr Heilsu-forritinu á meðan gönguferð stendur, til að sýna það í upplýsingunum.";
+"NSHealthUpdateUsageDescription" = "MT_SW vistar lokna gönguferð í Heilsu-forritinu sem æfingu ásamt leiðinni, en aðeins þegar þú biður um það.";
+"NSPhotoLibraryUsageDescription" = "MT_SW les sitt eigið MT_SW albúm í Myndum, til að bæta myndum forritsins í það og sýna hversu mikið pláss þær taka.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW vistar myndir forritsins og myndavélarmyndina með mesh-hnútum yfirlagðum (landslagssýn) í Myndir.";

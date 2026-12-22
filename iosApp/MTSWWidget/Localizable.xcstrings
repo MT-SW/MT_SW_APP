@@ -215,6 +215,12 @@
             "state" : "translated",
             "value" : "Націсніце віджэт некалькі разоў запар, каб адправіць трывогу (колькасць задаецца ў праграме MT_SW у раздзеле SOS, не менш за тры). Апошні націск адкрывае праграму і адпраўляе трывогу. Ёсць таксама на экране блакіроўкі (iPhone): круглы, прамавугольны і ў адзін радок."
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Þú sendir neyðarboð með því að snerta græjuna nokkrum sinnum í röð (stilltu fjöldann í SOS í MT_SW forritinu, að minnsta kosti þrjú). Síðasta snertingin opnar forritið og sendir boðið. Það er líka á læsiskjánum (iPhone): kringlótt, rétthyrnt og í einni línu."
+          }
         }
       }
     },
@@ -411,6 +417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Іншых вузлоў няма."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engir aðrir hnútar."
           }
         }
       }
@@ -609,6 +621,12 @@
             "state" : "translated",
             "value" : "Абраных вузлоў няма."
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engir uppáhaldshnútar."
+          }
         }
       }
     },
@@ -805,6 +823,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вузлоў няма."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engir hnútar."
           }
         }
       }
@@ -1003,6 +1027,12 @@
             "state" : "translated",
             "value" : "Уся сетка па чарзе"
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allt netið til skiptis"
+          }
         }
       }
     },
@@ -1199,6 +1229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Націсніце яшчэ %lld раз(ы)"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snertu %lld til viðbótar"
           }
         }
       }
@@ -1397,6 +1433,12 @@
             "state" : "translated",
             "value" : "Другое поле"
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annað svæði"
+          }
         }
       }
     },
@@ -1593,6 +1635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Другое поле вялікага віджэта"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annað svæði stórrar græju"
           }
         }
       }
@@ -1791,6 +1839,12 @@
             "state" : "translated",
             "value" : "Іншы вузел сеткі"
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annar hnútur"
+          }
         }
       }
     },
@@ -1987,6 +2041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Наш вузел"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okkar hnútur"
           }
         }
       }
@@ -2185,6 +2245,12 @@
             "state" : "translated",
             "value" : "Адкрыйце праграму MT_SW, каб убачыць статыстыку."
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnaðu MT_SW forritið til að sjá tölfræðina."
+          }
         }
       }
     },
@@ -2381,6 +2447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сетка"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Net"
           }
         }
       }
@@ -2582,6 +2654,12 @@
             "state" : "translated",
             "value" : "Сярэдні віджэт"
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miðlungs græja"
+          }
         }
       }
     },
@@ -2778,6 +2856,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сярэдні: наш вузел (або абраныя, або ўся сетка па чарзе). Вялікі: зверху наш вузел, знізу абраныя або ўся сетка па чарзе. Найбольшы (4x6): наш вузел, абраныя і ўся сетка. На экране блакіроўкі (iPhone) ёсць таксама тры маленькія віджэты: круглы, прамавугольны і ў адзін радок, з назвай нашага вузла і колькасцю вузлоў у сетцы. Што яны паказваюць, выбіраецца ў праграме (Налады → Віджэт статыстыкі)."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miðlungs: okkar hnútur (eða uppáhalds, eða allt netið til skiptis). Stór: okkar hnútur efst, fyrir neðan uppáhalds eða allt netið til skiptis. Mjög stór (4x6): okkar hnútur, uppáhalds og allt netið. Læsiskjárinn (iPhone) hefur líka þrjár litlar græjur: kringlótta, rétthyrnda og í einni línu — nafn okkar hnúts og hversu margir hnútar eru nettengdir. Hvað hún sýnir er valið í forritinu (Stillingar → Tölfræðigræja)."
           }
         }
       }
@@ -2976,6 +3060,12 @@
             "state" : "translated",
             "value" : "Статыстыка MT_SW"
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW tölfræði"
+          }
         }
       }
     },
@@ -3172,6 +3262,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Абраныя па чарзе"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppáhalds til skiptis"
           }
         }
       }
@@ -3370,6 +3466,12 @@
             "state" : "translated",
             "value" : "Абраны вузел"
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppáhaldshnútur"
+          }
         }
       }
     },
@@ -3566,6 +3668,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вузел сеткі"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netshnútur"
           }
         }
       }
@@ -3764,6 +3872,12 @@
             "state" : "translated",
             "value" : "Выберыце, што паказвае віджэт. Сярэдні: наш вузел, абраныя або ўся сетка па чарзе. Вялікі: зверху наш вузел, знізу абраныя або ўся сетка. Найбольшы (4x6): наш вузел, абраныя і ўся сетка."
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veldu hvað græjan sýnir. Miðlungs: okkar hnútur, eða uppáhalds, eða allt netið til skiptis. Stór: okkar hnútur efst, fyrir neðan valið um uppáhalds eða allt netið. Mjög stór (4x6): okkar hnútur, uppáhalds og allt netið."
+          }
         }
       }
     },
@@ -3961,6 +4075,12 @@
             "state" : "translated",
             "value" : "Абноўлена %@"
           }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppfært %@"
+          }
         }
       }
     },
@@ -4157,6 +4277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Змест"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efni"
           }
         }
       }
