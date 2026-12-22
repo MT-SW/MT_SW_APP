@@ -95,6 +95,7 @@ import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.theme.PauseGrayscaleLayer
 import org.meshtastic.core.ui.theme.WithSystemDensity
 import org.meshtastic.core.ui.util.MapViewReset
+import org.meshtastic.feature.map.trip.TripViewRequest
 import org.meshtastic.feature.map.BaseMapViewModel
 import org.meshtastic.feature.map.MapLink
 import org.meshtastic.feature.map.MapNodePolicy
@@ -131,6 +132,7 @@ import org.meshtastic.feature.map.maplibre.layers.SignalSurveyLayer
 import org.meshtastic.feature.map.maplibre.layers.SignalSurveyLinkLayer
 import org.meshtastic.feature.map.maplibre.layers.TerrainLayers
 import org.meshtastic.feature.map.maplibre.layers.TrackLineLayer
+import org.meshtastic.feature.map.maplibre.layers.TripMomentLayer
 import org.meshtastic.feature.map.maplibre.layers.TripsLayer
 import org.meshtastic.feature.map.maplibre.layers.WaypointLayers
 import org.meshtastic.feature.map.maplibre.layers.nodeTapAt
@@ -278,6 +280,7 @@ fun rememberMeshMapState(
             CustomLayers(customLayers, layerOpacity)
             TrackLineLayer()
             TripsLayer()
+            TripMomentLayer()
             RoutePlaybackLayer()
             CoverageLayer(coverage, layerOpacity[COVERAGE_LAYER_ID] ?: COVERAGE_DEFAULT_OPACITY)
             SignalSurveyLayer(surveyCells, surveyColors, onSurveyCellClick)
@@ -463,6 +466,7 @@ fun MeshMap(
         MapRenderFailureOverlay(mapState)
         TripsHost()
         TripViewHost()
+        FlyToTripMoment(mapState)
         HikeHealthAuto()
         RoutePlaybackControls(
             Modifier.align(Alignment.BottomStart)
@@ -645,6 +649,20 @@ private fun ResetViewOnTabPress(nodes: List<Node>, mapState: MapState) {
             }
             Logger.i { "Map: starting view restored" }
         }
+    }
+}
+
+/** MT_SW: brings the moment picked on a hike's charts to the middle of the map. */
+@Composable
+private fun FlyToTripMoment(mapState: MapState) {
+    val moment = TripViewRequest.moment.collectAsStateWithLifecycle().value
+    val hasViewport = mapState.viewport != null
+    LaunchedEffect(moment, hasViewport) {
+        if (moment == null || !hasViewport) return@LaunchedEffect
+        mapState.animateCamera(
+            CameraUpdate(center = Position(longitude = moment.longitude, latitude = moment.latitude), zoom = FOCUS_ZOOM),
+            CameraAnimation.Ease.Standard,
+        )
     }
 }
 

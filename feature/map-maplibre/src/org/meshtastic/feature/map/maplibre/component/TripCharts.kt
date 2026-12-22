@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,6 +61,7 @@ import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.node_show_on_map
 import org.meshtastic.core.resources.trips_chart_climbed
 import org.meshtastic.core.resources.trips_chart_distance
 import org.meshtastic.core.resources.trips_chart_height
@@ -103,7 +105,7 @@ private class Sample(val t: Long, val v: Double)
  */
 @Suppress("LongMethod", "UnnecessaryLaunchedEffect") // the log line is written once per hike
 @Composable
-internal fun TripCharts(trip: Trip) {
+internal fun TripCharts(trip: Trip, onShowOnMap: (Long) -> Unit) {
     val start = trip.points.firstOrNull()?.t ?: return
     val end = trip.points.lastOrNull()?.t ?: return
     val heights =
@@ -206,6 +208,9 @@ internal fun TripCharts(trip: Trip) {
         Chart(stringResource(Res.string.trips_chart_signal), signal, "dBm", 0, secondary, from, to, selectedT) {
             selectedT = it
         }
+    }
+    selectedT?.let { moment ->
+        TextButton(onClick = { onShowOnMap(moment) }) { Text(stringResource(Res.string.node_show_on_map)) }
     }
 }
 

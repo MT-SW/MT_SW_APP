@@ -21,4 +21,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 /** MT_SW: asks the map to open a hike's stop (a tap on a drop on the map): the hike's id and the stop's id. */
 object TripViewRequest {
     val stop = MutableStateFlow<Pair<String, String>?>(null)
+
+    /** The place of the moment picked on a hike's charts, to mark on the map; null when nothing is marked. */
+    val moment = MutableStateFlow<TripPlace?>(null)
+}
+
+/** A place to mark on the map. */
+data class TripPlace(val latitude: Double, val longitude: Double) {
+    override fun toString(): String = "TripPlace"
 }

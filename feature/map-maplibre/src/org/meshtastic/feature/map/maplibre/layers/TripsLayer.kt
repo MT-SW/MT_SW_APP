@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
@@ -46,6 +47,7 @@ import org.maplibre.compose.expressions.value.LineCap
 import org.maplibre.compose.expressions.value.LineJoin
 import org.maplibre.compose.expressions.value.SymbolAnchor
 import org.maplibre.compose.interaction.ClickResult
+import org.maplibre.compose.layers.CircleLayer
 import org.maplibre.compose.layers.LineLayer
 import org.maplibre.compose.layers.SymbolLayer
 import org.maplibre.spatialk.geojson.Feature
@@ -63,6 +65,36 @@ private const val KEY_STOP = "sid"
 private const val MAX_DROPS = 60
 private const val MILLIS_PER_SECOND = 1000
 private const val NEAR_DEGREES = 0.002
+
+/** MT_SW: the ring at the moment picked on a hike's charts. A tap on it takes it off the map. */
+@Composable
+internal fun TripMomentLayer() {
+    val place = TripViewRequest.moment.collectAsStateWithLifecycle().value ?: return
+    val source =
+        rememberFeatureSource(place.latitude to place.longitude) {
+            FeatureCollection(
+                listOf(
+                    Feature<Point, JsonObject?>(
+                        geometry = Point(Position(longitude = place.longitude, latitude = place.latitude)),
+                        properties = null,
+                    ),
+                ),
+            )
+        }
+    CircleLayer(
+        id = "trip-moment",
+        source = source,
+        color = const(Color.White),
+        radius = const(MOMENT_RADIUS_DP.dp),
+        strokeColor = const(TRIP_COLOR),
+        strokeWidth = const(TRIP_WIDTH_DP.dp),
+        onClick = {
+            Logger.i { "Wędrówki: znacznik chwili zdjęty z mapy" }
+            TripViewRequest.moment.value = null
+            ClickResult.Consume
+        },
+    )
+}
 
 /** MT_SW: the saved hikes switched on in the Hikes window: their routes, and a drop with the picture at each stop. */
 @Composable
@@ -201,5 +233,6 @@ private fun rememberDrops(stops: List<Pair<String, org.meshtastic.feature.map.tr
 }
 
 private const val TRIP_WIDTH_DP = 4
+private const val MOMENT_RADIUS_DP = 8
 private const val TRIP_OPACITY = 0.9f
 private val TRIP_COLOR = Color(0xFF43A047)

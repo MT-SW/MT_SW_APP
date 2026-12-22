@@ -144,6 +144,7 @@ import org.meshtastic.core.ui.util.ChatDraftRequest
 import org.meshtastic.core.ui.util.HealthRoutePoint
 import org.meshtastic.core.ui.util.HikeImportRequest
 import org.meshtastic.core.ui.util.HikeLinks
+import org.meshtastic.core.ui.util.TripsWindowRequest
 import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.readExif
 import org.meshtastic.core.ui.util.rememberCameraLauncher
@@ -154,6 +155,7 @@ import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.playback.RoutePlayback
 import org.meshtastic.feature.map.trip.Trip
 import org.meshtastic.feature.map.trip.TripHealth
+import org.meshtastic.feature.map.trip.TripPlace
 import org.meshtastic.feature.map.trip.TripShare
 import org.meshtastic.feature.map.trip.TripStop
 import org.meshtastic.feature.map.trip.TripStore
@@ -267,7 +269,14 @@ internal fun TripDetailWindow(tripId: String, focusStopId: String? = null, onDis
                 text = stringResource(Res.string.trips_stats_counts, trip.points.size, trip.photoCount),
                 style = MaterialTheme.typography.bodySmall,
             )
-            TripCharts(trip)
+            TripCharts(trip) { moment ->
+                val point = trip.points.minByOrNull { abs(it.t - moment) } ?: return@TripCharts
+                Logger.i { "Wędrówki: pokazanie na mapie chwili z wykresu" }
+                store.setVisible(trip.id, true)
+                TripViewRequest.moment.value = TripPlace(point.lat, point.lon)
+                TripsWindowRequest.requested.value = false
+                onDismiss()
+            }
             val tripShare: TripShare = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().tripShare }
             val exportJson = rememberFileExporter(content = { tripShare.exportJson(tripId)?.encodeToByteArray() })
             TextButton(
