@@ -52,6 +52,15 @@ class GameScoresImpl(private val dataStore: UiDataStore, dispatchers: CoroutineD
         }
     }
 
+    override fun reset(game: String) {
+        Logger.i { "Game $game: progress deleted" }
+        scope.launch {
+            dataStore.edit { prefs ->
+                prefs[KEY] = (decode(prefs[KEY]) - game).entries.joinToString(";") { "${it.key}=${it.value}" }
+            }
+        }
+    }
+
     private fun decode(text: String?): Map<String, Int> = text.orEmpty().split(';').mapNotNull { entry ->
         val value = entry.substringAfter('=', "").toIntOrNull()
         value?.let { entry.substringBefore('=') to it }

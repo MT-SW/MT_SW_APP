@@ -63,6 +63,7 @@ import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.game_best
 import org.meshtastic.core.resources.game_legend_receiver
 import org.meshtastic.core.resources.game_legend_sender
 import org.meshtastic.core.resources.game_link_clear
@@ -79,6 +80,8 @@ import org.meshtastic.core.ui.component.OutlinedButton
 @Composable
 internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
     var number by remember { mutableIntStateOf(solved.coerceAtMost(RelayLevels.lastIndex)) }
+    // Progress deleted: back to the first level.
+    LaunchedEffect(solved) { if (solved == 0) number = 0 }
     val level = RelayLevels[number]
     var relays by remember(number) { mutableStateOf(emptySet<Square>()) }
     var cursor by remember(number) { mutableStateOf(Square(level.from.x, level.from.y - 1)) }
@@ -128,7 +131,8 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        GameStat(stringResource(Res.string.game_link_level, number + 1, level.name))
+        val record = stringResource(Res.string.game_best, solved)
+        GameStat(stringResource(Res.string.game_link_level, number + 1, level.name) + "  ·  " + record)
         Text(
             if (won) {
                 stringResource(Res.string.game_link_won)

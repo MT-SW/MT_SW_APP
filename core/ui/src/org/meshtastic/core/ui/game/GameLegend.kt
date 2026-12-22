@@ -76,7 +76,7 @@ private const val ZOOM = 6.5f
 
 /** What is what on the board, next to the game so nobody has to open the description. */
 @Composable
-internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier) {
+internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier, scrolls: Boolean = true) {
     val primary = MaterialTheme.colorScheme.primary
     val tertiary = MaterialTheme.colorScheme.tertiary
     val ink = MaterialTheme.colorScheme.onSurface
@@ -126,7 +126,8 @@ internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier) {
         }
     StyledCard(modifier = modifier) {
         Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(12.dp),
+            // Inside a page that scrolls as a whole (a small screen) it must not scroll by itself.
+            (if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(stringResource(Res.string.game_how_title), style = MaterialTheme.typography.titleSmall)

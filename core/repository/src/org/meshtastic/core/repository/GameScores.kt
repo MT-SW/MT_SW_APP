@@ -24,4 +24,7 @@ interface GameScores {
 
     /** Keeps [score] when it beats what [game] had. */
     fun record(game: String, score: Int)
+
+    /** Deletes the best result of [game] (the puzzle's solved levels with it). */
+    fun reset(game: String)
 }

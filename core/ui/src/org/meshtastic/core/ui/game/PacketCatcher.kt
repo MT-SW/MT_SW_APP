@@ -72,6 +72,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.game_best
 import org.meshtastic.core.resources.game_halt
 import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
@@ -154,14 +155,14 @@ internal class CatchField {
 private const val MOVE_SPEED = 1.3f
 
 @Composable
-internal fun PacketCatcher(onScore: (Int) -> Unit) {
+internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
     var field by remember { mutableStateOf(CatchField()) }
     val fx = remember(field) { GameFx() }
     var score by remember(field) { mutableIntStateOf(0) }
     var lives by remember(field) { mutableIntStateOf(CatchField.START_LIVES) }
     var shown by remember(field) { mutableFloatStateOf(field.antenna) }
     // Nothing falls until Start, and Stop holds everything where it is.
-    var running by remember { mutableStateOf(false) }
+    var running by remember(field) { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     val measurer = rememberTextMeasurer()
     val colors = MaterialTheme.colorScheme
@@ -221,7 +222,8 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        GameStat(stringResource(Res.string.game_score_lives, score, lives))
+        val record = stringResource(Res.string.game_best, maxOf(best, score))
+        GameStat(stringResource(Res.string.game_score_lives, score, lives) + "  ·  " + record)
         Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
             Canvas(
                 Modifier.aspectRatio(FIELD_RATIO, matchHeightConstraintsFirst = true)

@@ -65,8 +65,12 @@ import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.game_best
+import org.meshtastic.core.resources.game_halt
+import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.ic_meshtastic
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
 
 private const val COLUMNS = 13
@@ -137,13 +141,15 @@ private class Snake {
 }
 
 @Composable
-internal fun MeshSnake(onScore: (Int) -> Unit) {
+internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
     var snake by remember { mutableStateOf(Snake()) }
     val fx = remember(snake) { GameFx() }
     var score by remember(snake) { mutableIntStateOf(0) }
     var over by remember(snake) { mutableStateOf(false) }
     var since by remember(snake) { mutableFloatStateOf(0f) }
     var part by remember(snake) { mutableFloatStateOf(1f) }
+    // Nothing moves until Start, and Stop holds it: time to read how to play.
+    var running by remember(snake) { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     val measurer = rememberTextMeasurer()
     val logo = rememberVectorPainter(vectorResource(Res.drawable.ic_meshtastic))
@@ -151,7 +157,7 @@ internal fun MeshSnake(onScore: (Int) -> Unit) {
     val clock =
         rememberGameClock(snake) { seconds ->
             fx.step(seconds)
-            if (snake.over) return@rememberGameClock
+            if (snake.over || !running) return@rememberGameClock
             val wait = (SLOWEST_MS - snake.score * SPEED_UP_MS).coerceAtLeast(FASTEST_MS) / MILLIS
             since += seconds
             if (since >= wait) {
@@ -182,6 +188,10 @@ internal fun MeshSnake(onScore: (Int) -> Unit) {
         modifier =
         Modifier.focusRequester(focus)
             .onPreviewKeyEvent { event ->
+                if (event.key == Key.Spacebar) {
+                    if (event.type == KeyEventType.KeyDown) running = !running
+                    return@onPreviewKeyEvent true
+                }
                 val to =
                     when (event.key) {
                         Key.DirectionUp, Key.W -> Up
@@ -198,7 +208,8 @@ internal fun MeshSnake(onScore: (Int) -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        GameStat(stringResource(Res.string.game_score, score))
+        val record = stringResource(Res.string.game_best, maxOf(best, score))
+        GameStat(stringResource(Res.string.game_score, score) + "  ·  " + record)
         Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
             Canvas(
                 Modifier.aspectRatio(COLUMNS.toFloat() / ROWS, matchHeightConstraintsFirst = true)
@@ -230,6 +241,9 @@ internal fun MeshSnake(onScore: (Int) -> Unit) {
             OutlinedButton(onClick = { snake.turn(Up) }) { Text("↑") }
             OutlinedButton(onClick = { snake.turn(Down) }) { Text("↓") }
             OutlinedButton(onClick = { snake.turn(Right) }) { Text("→") }
+        }
+        Button(onClick = { running = !running }, enabled = !over) {
+            Text(stringResource(if (running) Res.string.game_halt else Res.string.game_run))
         }
     }
 }
