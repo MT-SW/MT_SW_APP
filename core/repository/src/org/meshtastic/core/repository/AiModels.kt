@@ -139,6 +139,10 @@ data class AiModelInfo(
     val activeFiles: List<AiModelFile>
         get() = if (AiModels.platform != AiPlatform.DESKTOP) phoneFiles ?: files else files
 
+    /** False for a model that is listed but cannot be taken here (the browser test version). */
+    val offered: Boolean
+        get() = AiModels.limitedTo?.contains(id) != false
+
     fun canDo(role: AiRole): Boolean = role in roles
 }
 
@@ -200,6 +204,9 @@ object AiModels {
      * Engines that cannot run on this particular system (for example the speech program on a Mac); set once at start.
      */
     @Volatile var unavailableEngines: Set<AiEngine> = emptySet()
+
+    /** Ids of the only models that can be taken; the others are greyed out. Null: all of them. Set once at start. */
+    @Volatile var limitedTo: Set<String>? = null
 
     private const val HF = "https://huggingface.co/"
 

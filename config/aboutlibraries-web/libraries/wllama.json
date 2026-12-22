@@ -1,0 +1,19 @@
+{
+  "uniqueId": "npm:@wllama/wllama",
+  "artifactVersion": "4.1.0",
+  "name": "wllama",
+  "description": "llama.cpp in the browser (WebAssembly), loaded from jsDelivr by the web version.",
+  "website": "https://github.com/ngxson/wllama",
+  "developers": [
+    {
+      "name": "ngxson and the wllama authors"
+    }
+  ],
+  "scm": {
+    "url": "https://github.com/ngxson/wllama"
+  },
+  "licenses": [
+    "MIT"
+  ],
+  "openSource": true
+}

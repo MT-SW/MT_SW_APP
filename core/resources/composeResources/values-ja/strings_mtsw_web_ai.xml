@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_model_web_limit">ブラウザー内のテスト版：このモデルはここでは選べません。</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_model_web_limit">Testovacia verzia v prehliadači: tento model tu nie je možné vybrať.</string>
+</resources>

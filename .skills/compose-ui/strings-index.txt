@@ -186,6 +186,7 @@ ai_model_translate_only_confirm
 ai_model_translate_only_title
 ai_model_translator_title
 ai_model_use
+ai_model_web_limit
 ai_models_advice_assistant
 ai_models_advice_assistant_warning
 ai_models_advice_dictation
@@ -1728,6 +1729,7 @@ favorite_add
 favorite_remove
 feature_credits_description
 feature_credits_title
+feature_credits_web_ai
 file_entry
 file_open_title
 file_save_title

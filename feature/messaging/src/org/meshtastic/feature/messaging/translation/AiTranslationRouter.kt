@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import org.meshtastic.core.repository.AiModelInfo
+import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
 import org.meshtastic.core.repository.AiRole
 import org.meshtastic.core.repository.TranslatorModelManager
@@ -40,7 +41,7 @@ import org.meshtastic.core.repository.UiPrefs
  */
 class AiTranslationRouter(
     private val gemma: GemmaTranslator,
-    private val store: AiModelStoreImpl,
+    private val store: AiModelStore,
     private val uiPrefs: UiPrefs,
 ) : MessageTranslationService,
     TranslatorModelManager {
@@ -113,7 +114,7 @@ class AiTranslationRouter(
     // endregion
 
     private fun activeModel(): AiModelInfo =
-        AiModels.byId(activeId(store.states.value, uiPrefs.translatorModelId.value)) ?: AiModels.G4E2b
+        AiModels.byId(activeId(store.states.value, uiPrefs.translatorModelId.value)) ?: fallback()
 
     /** The chosen model; if it is not on the device but another translator model is, that one is used instead. */
     private fun activeId(states: Map<String, TranslatorModelState>, selected: String): String {
@@ -123,8 +124,12 @@ class AiTranslationRouter(
             AiModels.all.firstOrNull {
                 it.canDo(AiRole.TRANSLATOR) && it.engineReady && states[it.id] == TranslatorModelState.Ready
             }
-        return (other ?: chosen ?: AiModels.G4E2b).id
+        return (other ?: chosen?.takeIf { it.offered } ?: fallback()).id
     }
+
+    /** The model offered for download when none is chosen. */
+    private fun fallback(): AiModelInfo =
+        AiModels.G4E2b.takeIf { it.offered } ?: AiModels.forRole(AiRole.TRANSLATOR).first { it.offered }
 
     private companion object {
         const val TAG = "AiTranslationRouter"

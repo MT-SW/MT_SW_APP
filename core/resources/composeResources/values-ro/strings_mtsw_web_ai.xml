@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_model_web_limit">Versiune de test în browser: acest model nu poate fi ales aici.</string>
+</resources>

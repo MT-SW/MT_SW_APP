@@ -50,8 +50,6 @@ import org.meshtastic.feature.docs.translation.DocTranslationService
 import org.meshtastic.feature.docs.translation.NoOpDocTranslator
 import org.meshtastic.feature.map.hud.CameraPoseProvider
 import org.meshtastic.feature.map.hud.PhonePressureProvider
-import org.meshtastic.feature.messaging.translation.MessageTranslationService
-import org.meshtastic.web.platform.BrowserTranslator
 import org.meshtastic.feature.node.compass.CompassHeadingProvider
 import org.meshtastic.web.platform.WebCompassHeadingProvider
 import org.meshtastic.web.platform.WebFileService
@@ -141,10 +139,6 @@ object WebStubsBindings {
     @SingleIn(AppScope::class)
     fun provideDatabaseBackupOperations(provider: DatabaseProvider): DatabaseBackupOperations =
         WebDatabaseBackupService(provider)
-
-    @Provides
-    @SingleIn(AppScope::class)
-    fun provideMessageTranslationService(): MessageTranslationService = BrowserTranslator()
 
     @Provides
     @SingleIn(AppScope::class)

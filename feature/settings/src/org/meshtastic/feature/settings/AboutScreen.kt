@@ -62,6 +62,7 @@ import org.meshtastic.core.resources.data_wipe_settings_title
 import org.meshtastic.core.resources.documentation
 import org.meshtastic.core.resources.feature_credits_description
 import org.meshtastic.core.resources.feature_credits_title
+import org.meshtastic.core.resources.feature_credits_web_ai
 import org.meshtastic.core.resources.github_repository
 import org.meshtastic.core.resources.license
 import org.meshtastic.core.resources.license_notice
@@ -291,7 +292,10 @@ private fun DataNoticeSection(acceptedAt: Long?, modifier: Modifier = Modifier) 
 private fun FeatureCreditsSection(modifier: Modifier = Modifier) {
     ExpressiveSection(title = stringResource(Res.string.feature_credits_title), modifier = modifier) {
         Text(
-            text = stringResource(Res.string.feature_credits_description),
+            text =
+            stringResource(Res.string.feature_credits_description) +
+                "\n\n" +
+                stringResource(Res.string.feature_credits_web_ai),
             modifier = Modifier.padding(16.dp),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

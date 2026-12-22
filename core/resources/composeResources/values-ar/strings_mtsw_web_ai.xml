@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_model_web_limit">نسخة الاختبار في المتصفح: لا يمكن اختيار هذا النموذج هنا.</string>
+</resources>

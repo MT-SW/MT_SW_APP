@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_model_web_limit">Versió de prova al navegador: aquest model no es pot triar aquí.</string>
+</resources>

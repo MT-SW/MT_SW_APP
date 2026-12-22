@@ -39,6 +39,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
@@ -108,6 +109,7 @@ import org.meshtastic.core.resources.ai_model_page
 import org.meshtastic.core.resources.ai_model_recommended
 import org.meshtastic.core.resources.ai_model_soon
 import org.meshtastic.core.resources.ai_model_specs
+import org.meshtastic.core.resources.ai_model_web_limit
 import org.meshtastic.core.resources.ai_models_advice_assistant
 import org.meshtastic.core.resources.ai_models_advice_assistant_warning
 import org.meshtastic.core.resources.ai_models_advice_dictation
@@ -554,6 +556,8 @@ private val aiDescriptions: Map<String, StringResource> =
             Res.string.ai_desc_20,
     )
 
+private const val NOT_OFFERED_ALPHA = 0.5f
+
 @Composable
 private fun ModelRow(
     model: AiModelInfo,
@@ -576,7 +580,12 @@ private fun ModelRow(
         } else {
             model.descriptionEn.ifBlank { model.descriptionPl }
         }
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+    Column(
+        modifier =
+        Modifier.fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .alpha(if (model.offered) 1f else NOT_OFFERED_ALPHA),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (state == TranslatorModelState.Ready) RadioButton(selected = inUse, onClick = onUse)
             Column(modifier = Modifier.weight(1f)) {
@@ -620,6 +629,9 @@ private fun ModelRow(
             }
         }
         when {
+            !model.offered ->
+                Text(stringResource(Res.string.ai_model_web_limit), style = MaterialTheme.typography.bodySmall)
+
             !model.engineReady ->
                 Text(stringResource(Res.string.ai_model_soon), style = MaterialTheme.typography.bodySmall)
 
