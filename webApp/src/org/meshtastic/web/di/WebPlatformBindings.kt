@@ -26,6 +26,7 @@ import dev.zacsweers.metro.SingleIn
 import org.meshtastic.core.common.BuildConfigProvider
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.common.di.PROCESS_LIFECYCLE
+import org.meshtastic.core.database.SingleDatabaseProvider
 import org.meshtastic.web.WebBuildConfig
 import org.meshtastic.web.db.WebDatabaseManager
 import org.meshtastic.web.lifecycle.WebProcessLifecycleOwner
@@ -56,8 +57,8 @@ object WebPlatformBindings {
     @Named(PROCESS_LIFECYCLE)
     fun provideProcessLifecycle(owner: WebProcessLifecycleOwner): Lifecycle = owner.lifecycle
 
-    /** One OPFS database serves every device, so there is nothing to switch, evict or associate. */
+    /** One database per radio; see [WebDatabaseManager]. */
     @Provides
     @SingleIn(AppScope::class)
-    fun provideDatabaseManager(): DatabaseManager = WebDatabaseManager()
+    fun provideDatabaseManager(provider: SingleDatabaseProvider): DatabaseManager = WebDatabaseManager(provider)
 }

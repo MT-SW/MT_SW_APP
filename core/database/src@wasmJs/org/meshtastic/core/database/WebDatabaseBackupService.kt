@@ -29,8 +29,9 @@ import org.meshtastic.core.database.DatabaseBackup.Validation
  */
 class WebDatabaseBackupService(private val provider: DatabaseProvider) : DatabaseBackupOperations {
 
-    /** Web keeps one database for every device. */
-    override suspend fun backupTargetName(): String = DatabaseConstants.DEFAULT_DB_NAME
+    /** The database of the radio shown now. */
+    override suspend fun backupTargetName(): String =
+        (provider as? SingleDatabaseProvider)?.currentName ?: DatabaseConstants.DEFAULT_DB_NAME
 
     /** Holding Room's only connection keeps an open transaction from leaving the copied file half-written. */
     override suspend fun export(dbName: String, sink: BufferedSink): Long {

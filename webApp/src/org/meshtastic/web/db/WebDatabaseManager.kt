@@ -16,32 +16,72 @@
  */
 package org.meshtastic.web.db
 
+import kotlinx.browser.localStorage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.core.common.database.DatabaseManager
 import org.meshtastic.core.database.DatabaseConstants
+import org.meshtastic.core.database.SingleDatabaseProvider
+import org.meshtastic.core.database.buildDbName
+
+private const val ADDRESS_KEY = "mtsw-db:"
+private const val NODE_KEY = "mtsw-node:"
+
+/** The database a radio connected before there was one per radio keeps: the first address seen claims it. */
+private const val FIRST_KEY = "mtsw-db-first"
 
 /**
- * [DatabaseManager] over the one OPFS database `SingleDatabaseProvider` opens: nothing to switch, evict or associate.
+ * [DatabaseManager] over [SingleDatabaseProvider]: one database per radio, named after its address. The same radio
+ * reached another way takes over its earlier database from the next connection on; nothing is merged.
  */
-class WebDatabaseManager : DatabaseManager {
-    // The one database is the whole cache, which is the smallest limit the preference offers.
-    override val cacheLimit: StateFlow<Int> = MutableStateFlow(DatabaseConstants.MIN_CACHE_LIMIT)
+class WebDatabaseManager(private val provider: SingleDatabaseProvider) : DatabaseManager {
+    // Every radio's database is kept; nothing is evicted.
+    override val cacheLimit: StateFlow<Int> = MutableStateFlow(DatabaseConstants.MAX_CACHE_LIMIT)
 
-    override fun getCurrentCacheLimit(): Int = DatabaseConstants.MIN_CACHE_LIMIT
+    override fun getCurrentCacheLimit(): Int = DatabaseConstants.MAX_CACHE_LIMIT
 
     override fun setCacheLimit(limit: Int) = Unit
 
-    override suspend fun cachedDeviceDbCount(): Int = 1
+    override suspend fun cachedDeviceDbCount(): Int = (0 until localStorage.length)
+        .mapNotNull { localStorage.key(it) }
+        .filter { it.startsWith(ADDRESS_KEY) }
+        .mapNotNull { localStorage.getItem(it) }
+        .distinct()
+        .size
+        .coerceAtLeast(1)
 
-    override suspend fun switchActiveDatabase(address: String?) = Unit
+    override suspend fun switchActiveDatabase(address: String?) {
+        val key = buildDbName(address)
+        // Disconnecting keeps the last radio's data on screen.
+        if (key == DatabaseConstants.DEFAULT_DB_NAME) return
+        val name =
+            localStorage.getItem(ADDRESS_KEY + key)
+                ?: run {
+                    val first = localStorage.getItem(FIRST_KEY)
+                    val fresh = if (first == null) DatabaseConstants.DEFAULT_DB_NAME else key
+                    if (first == null) localStorage.setItem(FIRST_KEY, key)
+                    localStorage.setItem(ADDRESS_KEY + key, fresh)
+                    fresh
+                }
+        provider.switchTo(name)
+    }
 
     override suspend fun associateDevice(
         address: String,
         nodeNum: Int,
         deviceId: String?,
         isSessionActive: () -> Boolean,
-    ) = Unit
+    ) {
+        if (!isSessionActive()) return
+        val device = NODE_KEY + (deviceId?.takeIf { it.isNotBlank() } ?: nodeNum.toString())
+        val claimed = localStorage.getItem(device)
+        if (claimed == null) {
+            localStorage.setItem(device, provider.currentName)
+        } else if (claimed != provider.currentName) {
+            localStorage.setItem(ADDRESS_KEY + buildDbName(address), claimed)
+        }
+    }
 
-    override fun hasDatabaseFor(address: String?): Boolean = true
+    override fun hasDatabaseFor(address: String?): Boolean =
+        localStorage.getItem(ADDRESS_KEY + buildDbName(address)) != null
 }

@@ -14,8 +14,8 @@ const LOCK_NAME = "meshtastic-sqlite";
 const RELOAD_GRACE_MS = 3000;
 const INSTALL_ATTEMPTS = 10;
 const INSTALL_RETRY_MS = 300;
-// Room's database and its journal, a staged restore, a restore being validated and an export snapshot.
-const MIN_POOL_CAPACITY = 10;
+// A database and its journal per radio, a staged restore, a restore being validated and an export snapshot.
+const MIN_POOL_CAPACITY = 40;
 // Must equal DatabaseBackup.STAGED_SUFFIX.
 const STAGED_SUFFIX = ".restore";
 const MEMORY = ":memory:";

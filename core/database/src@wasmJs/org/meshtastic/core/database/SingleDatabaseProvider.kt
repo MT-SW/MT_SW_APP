@@ -19,28 +19,48 @@ package org.meshtastic.core.database
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 
 /**
- * wasmJs [DatabaseProvider]: one persistent, OPFS-backed database for every device, with no per-device switching,
- * legacy-database migration or cross-transport merge. `DatabaseManager`, which does those on the other platforms, is
- * built on `DataStore<Preferences>`, which has no wasmJs variant.
+ * wasmJs [DatabaseProvider]: one OPFS-backed database per radio, switched by the web `DatabaseManager`. There is no
+ * cross-transport merge or eviction: `DatabaseManager` of the other platforms is built on `DataStore<Preferences>`,
+ * which has no wasmJs variant. A database once opened stays open, so a write still running on it is never cut off.
  *
- * The database opens on first access, not when the graph constructs this singleton.
+ * A database opens on first access, not when the graph constructs this singleton.
  */
 @SingleIn(AppScope::class)
-@ContributesBinding(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<DatabaseProvider>())
 class SingleDatabaseProvider : DatabaseProvider {
 
-    private val database: MeshtasticDatabase by lazy { getDatabaseBuilder(DatabaseConstants.DEFAULT_DB_NAME).build() }
+    private val opened = mutableMapOf<String, MeshtasticDatabase>()
 
-    override val currentDb: StateFlow<MeshtasticDatabase> by lazy { MutableStateFlow(database) }
+    /** The name of the database in [currentDb]. */
+    var currentName: String = DatabaseConstants.DEFAULT_DB_NAME
+        private set
 
-    override fun <T> observeCurrentDb(name: String?, query: (MeshtasticDatabase) -> Flow<T>): Flow<T> = query(database)
+    private val current: MutableStateFlow<MeshtasticDatabase> by lazy { MutableStateFlow(open(currentName)) }
 
-    override suspend fun <T> withReadDb(block: suspend (MeshtasticDatabase) -> T): T = block(database)
+    override val currentDb: StateFlow<MeshtasticDatabase>
+        get() = current
 
-    override suspend fun <T> withDb(block: suspend (MeshtasticDatabase) -> T): T? = block(database)
+    private fun open(name: String): MeshtasticDatabase = opened.getOrPut(name) { getDatabaseBuilder(name).build() }
+
+    fun switchTo(name: String) {
+        if (name == currentName) return
+        currentName = name
+        current.value = open(name)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    override fun <T> observeCurrentDb(name: String?, query: (MeshtasticDatabase) -> Flow<T>): Flow<T> =
+        current.flatMapLatest(query)
+
+    override suspend fun <T> withReadDb(block: suspend (MeshtasticDatabase) -> T): T = block(current.value)
+
+    override suspend fun <T> withDb(block: suspend (MeshtasticDatabase) -> T): T? = block(current.value)
 }
