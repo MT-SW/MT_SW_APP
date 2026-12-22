@@ -203,9 +203,10 @@ private const val MAX_LINES = 3
 /** Room left under the message field, so it does not sit on the bottom edge. */
 private val INPUT_BOTTOM_GAP = 20.dp
 
-// Minimum draft length before the markdown formatting toolbar appears (matches the iOS client).
 private val COMPOSER_ROW_MIN_HEIGHT = 44.dp
-private const val FORMATTING_TOOLBAR_MIN_CHARS = 3
+
+// The formatting toolbar appears with the first letter, together with the translate button.
+private const val FORMATTING_TOOLBAR_MIN_CHARS = 1
 
 // Byte counter appears only once the draft is within this much of the limit.
 private const val COUNTER_VISIBLE_WITHIN_BYTES = 20
