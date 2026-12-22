@@ -83,7 +83,7 @@
     <string name="filter_icon">פילטר</string>
     <!-- FIRMWARE -->
     <string name="firmware_gate_title">נדרש עדכון קושחה</string>
-    <string name="firmware_old">קושחת המכשיר ישנה מידי בכדי לתקשר עם האפליקציה. למידע נוסף בקר ב<a href="https://meshtastic.org/docs/getting-started/flashing-firmware">מדריך התקנת קושחה</a>.</string>
+    <string name="firmware_old">הקושחה של המכשיר ישנה מדי כדי לתקשר עם אפליקציה זו. לפרטים נוספים ראה &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;את המדריך שלנו להתקנת קושחה&lt;/a&gt;.</string>
     <string name="firmware_too_old">נדרש עדכון קושחה.</string>
     <string name="firmware_update_failed">העדכון נכשל</string>
     <!-- FORMAT -->
@@ -219,8 +219,8 @@
     <string name="swipe_action_delete">מחק</string>
     <!-- TAK -->
     <string name="theme">ערכת נושא</string>
-    <string name="theme_dark">כהה</string>
-    <string name="theme_light">בהיר</string>
+    <string name="theme_dark">רגיל</string>
+    <string name="theme_light">רגיל</string>
     <string name="theme_system">ברירות מחדל</string>
     <!-- TRACEROUTE -->
     <string name="traceroute">בדיקת מסלול</string>
