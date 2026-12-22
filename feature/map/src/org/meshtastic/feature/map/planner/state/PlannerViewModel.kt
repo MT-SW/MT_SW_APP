@@ -32,8 +32,6 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import kotlin.math.max
-import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -73,6 +71,8 @@ import org.meshtastic.feature.map.planner.export.PlannerProfileImage
 import org.meshtastic.feature.map.planner.export.PlannerReport
 import org.meshtastic.feature.map.planner.plannerRadioFromPreset
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
+import kotlin.math.max
+import kotlin.math.roundToInt
 
 /**
  * State holder of the native MT_SW Planner. Register scope: the host screen (Koin viewModel), so the state survives the

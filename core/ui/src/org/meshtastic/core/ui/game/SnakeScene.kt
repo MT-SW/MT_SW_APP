@@ -42,9 +42,10 @@ internal fun DrawScope.circuitBoard(columns: Int, rows: Int, time: Float) {
     val cell = size.width / columns
     drawRect(Brush.radialGradient(listOf(Board, BoardEdge), center = center, radius = size.height * 0.7f))
     val random = Random(5)
-    val traces = List(26) {
-        Trace(random.nextInt(columns), random.nextInt(rows), random.nextInt(-4, 5), random.nextInt(-4, 5))
-    }
+    val traces =
+        List(26) {
+            Trace(random.nextInt(columns), random.nextInt(rows), random.nextInt(-4, 5), random.nextInt(-4, 5))
+        }
     traces.forEachIndexed { index, trace ->
         val from = Offset((trace.x + 0.5f) * cell, (trace.y + 0.5f) * cell)
         val corner = from + Offset(trace.along * cell, 0f)
@@ -83,7 +84,18 @@ internal fun DrawScope.radioModule(at: Offset, cell: Float, time: Float) {
         drawLine(Copper, corner + Offset(-cell * 0.13f, step), corner + Offset(side + cell * 0.13f, step), cell * 0.07f)
     }
     drawRoundRect(ChipMetal, corner, Size(side, side), CornerRadius(side * 0.18f))
-    drawRoundRect(Part, corner + Offset(side * 0.14f, side * 0.14f), Size(side * 0.72f, side * 0.72f), CornerRadius(side * 0.1f))
+    drawRoundRect(
+        Part,
+        corner + Offset(side * 0.14f, side * 0.14f),
+        Size(side * 0.72f, side * 0.72f),
+        CornerRadius(side * 0.1f),
+    )
     drawCircle(Color(0xFFFF5B5B).copy(alpha = 0.55f + 0.45f * sin(time * 8)), side * 0.13f, at)
-    drawCircle(Color(0xFFFFFFFF).copy(alpha = 0.5f), side * 0.6f, at, style = Stroke(cell * 0.03f), blendMode = androidx.compose.ui.graphics.BlendMode.Overlay)
+    drawCircle(
+        Color(0xFFFFFFFF).copy(alpha = 0.5f),
+        side * 0.6f,
+        at,
+        style = Stroke(cell * 0.03f),
+        blendMode = androidx.compose.ui.graphics.BlendMode.Overlay,
+    )
 }

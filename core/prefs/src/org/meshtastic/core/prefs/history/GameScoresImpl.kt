@@ -61,10 +61,13 @@ class GameScoresImpl(private val dataStore: UiDataStore, dispatchers: CoroutineD
         }
     }
 
-    private fun decode(text: String?): Map<String, Int> = text.orEmpty().split(';').mapNotNull { entry ->
-        val value = entry.substringAfter('=', "").toIntOrNull()
-        value?.let { entry.substringBefore('=') to it }
-    }
+    private fun decode(text: String?): Map<String, Int> = text
+        .orEmpty()
+        .split(';')
+        .mapNotNull { entry ->
+            val value = entry.substringAfter('=', "").toIntOrNull()
+            value?.let { entry.substringBefore('=') to it }
+        }
         .toMap()
 
     private companion object {

@@ -68,7 +68,6 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.QuickChatAction
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.alert_bell_text
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.cancel_reply
@@ -91,6 +90,7 @@ import org.meshtastic.core.resources.messages_read_visible
 import org.meshtastic.core.resources.messages_translate_all
 import org.meshtastic.core.resources.messages_translate_visible
 import org.meshtastic.core.resources.navigate_back
+import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.new_messages_below
 import org.meshtastic.core.resources.overflow_menu
 import org.meshtastic.core.resources.quick_chat
@@ -119,11 +119,11 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SecurityIcon
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
-import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.ArrowDownward
 import org.meshtastic.core.ui.icon.ChatBubbleOutline
 import org.meshtastic.core.ui.icon.Close
+import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Copy
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.FilterList
@@ -143,11 +143,11 @@ import org.meshtastic.core.ui.icon.Unmuted
 import org.meshtastic.core.ui.icon.Visibility
 import org.meshtastic.core.ui.icon.VisibilityOff
 import org.meshtastic.core.ui.icon.VolumeUp
+import org.meshtastic.feature.messaging.DeliveryInfo
 import org.meshtastic.feature.messaging.InternetHeardButton
 import org.meshtastic.feature.messaging.InternetHeardSection
-import org.meshtastic.feature.messaging.canCheckInternet
-import org.meshtastic.feature.messaging.DeliveryInfo
 import org.meshtastic.feature.messaging.TranslationDialogState
+import org.meshtastic.feature.messaging.canCheckInternet
 import org.meshtastic.proto.ChannelSet
 
 // region ── ScrollToBottomFab ──

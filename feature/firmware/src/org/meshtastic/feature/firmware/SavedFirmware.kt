@@ -49,16 +49,15 @@ data class SavedFirmware(
     val releaseType: FirmwareReleaseType
         get() = FirmwareReleaseType.entries.firstOrNull { it.name == channel } ?: FirmwareReleaseType.STABLE
 
-    fun toRelease() =
-        FirmwareRelease(
-            id = version,
-            title = title,
-            zipUrl = zipUrl,
-            releaseNotes = "",
-            releaseType = releaseType,
-            downloadBase = downloadBase,
-            assets = assets,
-        )
+    fun toRelease() = FirmwareRelease(
+        id = version,
+        title = title,
+        zipUrl = zipUrl,
+        releaseNotes = "",
+        releaseType = releaseType,
+        downloadBase = downloadBase,
+        assets = assets,
+    )
 }
 
 /** What the saved firmware part of the dialog shows. */

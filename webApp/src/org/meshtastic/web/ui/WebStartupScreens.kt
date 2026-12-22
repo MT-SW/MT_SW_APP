@@ -42,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -57,6 +56,7 @@ import org.meshtastic.core.resources.web_database_use_here
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.theme.AppTheme
+import kotlin.time.Duration.Companion.seconds
 
 private const val WAITING_MS = 1400
 

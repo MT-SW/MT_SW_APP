@@ -25,7 +25,13 @@ import org.meshtastic.core.model.TRANSPORT_INTERNET_HISTORY
 import org.meshtastic.proto.PortNum
 
 /** The kinds of public pages that give out past channel messages. */
-enum class HistorySourceType { MESHVIEW, LORASTATS, MESHMAP, POTATOMESH, MQTT }
+enum class HistorySourceType {
+    MESHVIEW,
+    LORASTATS,
+    MESHMAP,
+    POTATOMESH,
+    MQTT,
+}
 
 /** One place to read from: its address, for lorastats.pl the name of the area, for MQTT the hours to keep. */
 data class HistorySource(val type: HistorySourceType, val address: String) {
@@ -50,8 +56,7 @@ data class HistoryMessage(
 
 /** The kinds of pages that say which gateways received a packet. */
 val HistorySourceType.tellsGateways: Boolean
-    get() =
-        this == HistorySourceType.MESHVIEW || this == HistorySourceType.LORASTATS || this == HistorySourceType.MQTT
+    get() = this == HistorySourceType.MESHVIEW || this == HistorySourceType.LORASTATS || this == HistorySourceType.MQTT
 
 /** The pages the person added; the chat shows its download button only when there is at least one. */
 interface HistorySourcePrefs {

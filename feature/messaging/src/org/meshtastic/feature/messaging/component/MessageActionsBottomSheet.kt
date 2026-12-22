@@ -44,7 +44,6 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.getAckProofStatusRes
-import org.meshtastic.core.resources.netcheck_title
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.action_copy_message
 import org.meshtastic.core.resources.action_delete_message
@@ -61,6 +60,7 @@ import org.meshtastic.core.resources.device_metrics_label_value
 import org.meshtastic.core.resources.message_delivery_status
 import org.meshtastic.core.resources.more_reactions
 import org.meshtastic.core.resources.mute_sender_action
+import org.meshtastic.core.resources.netcheck_title
 import org.meshtastic.core.resources.node_relay_via
 import org.meshtastic.core.resources.read_aloud
 import org.meshtastic.core.resources.reply
@@ -74,7 +74,6 @@ import org.meshtastic.core.resources.show_translation
 import org.meshtastic.core.resources.timestamp
 import org.meshtastic.core.resources.translate
 import org.meshtastic.core.resources.unmute_sender_action
-import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.AddReaction
 import org.meshtastic.core.ui.icon.Copy
 import org.meshtastic.core.ui.icon.Dangerous
@@ -83,6 +82,7 @@ import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.HopCount
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.KeyOff
+import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.LockOpen
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.More

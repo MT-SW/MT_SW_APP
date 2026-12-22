@@ -68,8 +68,14 @@ internal fun FirstRunLanguage(browserTag: String, onChoose: (String) -> Unit) {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { choose(DEFAULT_LANGUAGE) }, modifier = Modifier.fillMaxWidth()) { Text("Polski") }
-                suggested?.let { tag -> OutlinedButton(onClick = { choose(tag) }, modifier = Modifier.fillMaxWidth()) { Text(nativeName(tag)) } }
-                OutlinedButton(onClick = { showAll = true }, modifier = Modifier.fillMaxWidth()) { Text("Inny · Other…") }
+                suggested?.let { tag ->
+                    OutlinedButton(onClick = { choose(tag) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(nativeName(tag))
+                    }
+                }
+                OutlinedButton(onClick = { showAll = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Inny · Other…")
+                }
             }
         },
         confirmButton = {},

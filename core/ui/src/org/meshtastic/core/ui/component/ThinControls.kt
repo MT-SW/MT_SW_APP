@@ -30,27 +30,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Checkbox as MaterialCheckbox
 import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip as MaterialFilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton as MaterialRadioButton
 import androidx.compose.material3.RadioButtonColors
 import androidx.compose.material3.RadioButtonDefaults
-import androidx.compose.material3.SegmentedButton as MaterialSegmentedButton
 import androidx.compose.material3.SegmentedButtonColors
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SelectableChipColors
 import androidx.compose.material3.SelectableChipElevation
 import androidx.compose.material3.SingleChoiceSegmentedButtonRowScope
-import androidx.compose.material3.Slider as MaterialSlider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
-import androidx.compose.material3.Switch as MaterialSwitch
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -76,6 +70,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
+import androidx.compose.material3.Checkbox as MaterialCheckbox
+import androidx.compose.material3.FilterChip as MaterialFilterChip
+import androidx.compose.material3.RadioButton as MaterialRadioButton
+import androidx.compose.material3.SegmentedButton as MaterialSegmentedButton
+import androidx.compose.material3.Slider as MaterialSlider
+import androidx.compose.material3.Switch as MaterialSwitch
 
 /**
  * MT_SW: sliders, switches and check boxes of the app. With the thin look (the default, like on the iPhone) every one

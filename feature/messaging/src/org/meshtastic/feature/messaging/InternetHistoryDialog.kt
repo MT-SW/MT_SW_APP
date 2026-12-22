@@ -88,8 +88,10 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
     val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
     val scope = rememberCoroutineScope()
     var hours by remember {
-        mutableStateOf(atLeastHours?.let { wanted -> HistoryHours.FILL.firstOrNull { it >= wanted } ?: HistoryHours.FILL.last() }
-                ?: graph.historySourcePrefs.fillHours.value)
+        mutableStateOf(
+            atLeastHours?.let { wanted -> HistoryHours.FILL.firstOrNull { it >= wanted } ?: HistoryHours.FILL.last() }
+                ?: graph.historySourcePrefs.fillHours.value,
+        )
     }
     var busy by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<List<HistoryMessage>?>(null) }
@@ -102,13 +104,12 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
     fun load() = scope.launch {
         busy = true
         val from = since()
-        found =
-            coroutineScope {
-                graph.historySourcePrefs.sources.value
-                    .map { async { graph.internetHistory.fetch(it, from) } }
-                    .awaitAll()
-                    .flatten()
-            }
+        found = coroutineScope {
+            graph.historySourcePrefs.sources.value
+                .map { async { graph.internetHistory.fetch(it, from) } }
+                .awaitAll()
+                .flatten()
+        }
         names = channelNames(graph, found.orEmpty())
         busy = false
     }
@@ -145,10 +146,12 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
                 val result = added
                 when {
                     busy -> CircularProgressIndicator()
+
                     result != null -> {
                         Text(stringResource(Res.string.nethistory_added, result.size))
                         SosFound(result, graph.nodeRepository.nodeDBbyNum.value)
                     }
+
                     list == null -> {
                         Text(stringResource(Res.string.nethistory_how_far))
                         FlowRow(
@@ -168,7 +171,9 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
                             }
                         }
                     }
+
                     list.isEmpty() -> Text(stringResource(Res.string.nethistory_nothing))
+
                     else -> ChannelList(list, names, channelName) { take(it) }
                 }
             }
@@ -214,10 +219,9 @@ private suspend fun channelNames(
             val name =
                 newest.firstNotNullOfOrNull { byPacket[it.packetId] }
                     ?: newest.firstNotNullOfOrNull { message ->
-                        graph.packetRepository
-                            .findPacketsWithId(message.packetId)
-                            .firstOrNull()
-                            ?.let { myNames.getOrNull(it.channel) }
+                        graph.packetRepository.findPacketsWithId(message.packetId).firstOrNull()?.let {
+                            myNames.getOrNull(it.channel)
+                        }
                     }
             name?.let { key to it }
         }
@@ -252,7 +256,12 @@ private fun ChannelList(
                     style = MaterialTheme.typography.titleSmall,
                 )
                 Text(newest.source.label, style = MaterialTheme.typography.bodySmall)
-                Text(newest.text, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    newest.text,
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

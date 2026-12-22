@@ -49,13 +49,25 @@ internal fun DrawScope.landscape(columns: Int, rows: Int) {
         val middle = Offset(random.nextFloat() * size.width, random.nextFloat() * size.height)
         for (i in 1..4) {
             val wide = cell * i * 1.1f
-            drawOval(Contour, middle - Offset(wide / 2, wide * 0.32f), Size(wide, wide * 0.64f), style = Stroke(cell * 0.02f))
+            drawOval(
+                Contour,
+                middle - Offset(wide / 2, wide * 0.32f),
+                Size(wide, wide * 0.64f),
+                style = Stroke(cell * 0.02f),
+            )
         }
     }
     val river = Path()
     val start = size.height * (0.25f + random.nextFloat() * 0.5f)
     river.moveTo(0f, start)
-    river.cubicTo(size.width * 0.3f, start - cell * 1.5f, size.width * 0.6f, start + cell * 1.8f, size.width, start + cell * 0.4f)
+    river.cubicTo(
+        size.width * 0.3f,
+        start - cell * 1.5f,
+        size.width * 0.6f,
+        start + cell * 1.8f,
+        size.width,
+        start + cell * 0.4f,
+    )
     drawPath(river, River.copy(alpha = 0.55f), style = Stroke(cell * 0.28f, cap = StrokeCap.Round))
     drawPath(river, Color(0x66FFFFFF), style = Stroke(cell * 0.05f, cap = StrokeCap.Round))
     repeat(columns * rows / 4) {
@@ -107,8 +119,16 @@ internal fun DrawScope.mountain(x: Int, y: Int, cell: Float, seed: Int) {
     val snowLeft = toward(summit, dip, 0.55f)
     val snowRight = toward(summit, shoulder, 0.6f)
     drawPath(
-        shape(listOf(summit, snowRight, toward(snowRight, spine, 0.5f) + Offset(0f, cell * 0.06f), spine - Offset(0f, cell * 0.14f),
-            toward(spine, snowLeft, 0.5f) + Offset(0f, cell * 0.08f), snowLeft)),
+        shape(
+            listOf(
+                summit,
+                snowRight,
+                toward(snowRight, spine, 0.5f) + Offset(0f, cell * 0.06f),
+                spine - Offset(0f, cell * 0.14f),
+                toward(spine, snowLeft, 0.5f) + Offset(0f, cell * 0.08f),
+                snowLeft,
+            ),
+        ),
         Snow,
     )
     drawLine(Color(0x88000000), dip, at(0.38f, 0.9f), strokeWidth = cell * 0.025f)
@@ -120,15 +140,36 @@ internal fun DrawScope.mountain(x: Int, y: Int, cell: Float, seed: Int) {
 internal fun DrawScope.sendingRadio(at: Offset, cell: Float) {
     val dark = Color(0xFF1B2028)
     val top = at.y - cell * 0.16f
-    drawLine(dark, Offset(at.x + cell * 0.12f, top), Offset(at.x + cell * 0.12f, at.y - cell * 0.46f), cell * 0.08f, StrokeCap.Round)
+    drawLine(
+        dark,
+        Offset(at.x + cell * 0.12f, top),
+        Offset(at.x + cell * 0.12f, at.y - cell * 0.46f),
+        cell * 0.08f,
+        StrokeCap.Round,
+    )
     drawCircle(SenderColor, cell * 0.06f, Offset(at.x + cell * 0.12f, at.y - cell * 0.46f))
     val corner = CornerRadius(cell * 0.09f)
     drawRoundRect(SenderColor, Offset(at.x - cell * 0.23f, top), Size(cell * 0.46f, cell * 0.56f), corner)
-    drawRoundRect(Color.White, Offset(at.x - cell * 0.23f, top), Size(cell * 0.46f, cell * 0.56f), corner, style = Stroke(cell * 0.035f))
-    drawRoundRect(dark, Offset(at.x - cell * 0.16f, top + cell * 0.07f), Size(cell * 0.32f, cell * 0.2f), CornerRadius(cell * 0.03f))
+    drawRoundRect(
+        Color.White,
+        Offset(at.x - cell * 0.23f, top),
+        Size(cell * 0.46f, cell * 0.56f),
+        corner,
+        style = Stroke(cell * 0.035f),
+    )
+    drawRoundRect(
+        dark,
+        Offset(at.x - cell * 0.16f, top + cell * 0.07f),
+        Size(cell * 0.32f, cell * 0.2f),
+        CornerRadius(cell * 0.03f),
+    )
     for (i in 0..2) {
         val tall = cell * (0.05f + 0.04f * i)
-        drawRect(Color(0xFF7CF7B0), Offset(at.x - cell * 0.11f + i * cell * 0.09f, top + cell * 0.24f - tall), Size(cell * 0.05f, tall))
+        drawRect(
+            Color(0xFF7CF7B0),
+            Offset(at.x - cell * 0.11f + i * cell * 0.09f, top + cell * 0.24f - tall),
+            Size(cell * 0.05f, tall),
+        )
     }
     for (i in -1..1) drawCircle(dark, cell * 0.035f, Offset(at.x + i * cell * 0.11f, top + cell * 0.4f))
 }

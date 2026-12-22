@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.paging.compose.LazyPagingItems
 import co.touchlab.kermit.Logger
-import kotlin.math.max
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -54,6 +53,7 @@ import org.meshtastic.core.ui.component.popupRim
 import org.meshtastic.core.ui.icon.ArrowDownward
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import kotlin.math.max
 
 /** The list settles on its first place before scrolls count as the person's own. */
 private const val SETTLE_MS = 600L
@@ -70,8 +70,8 @@ private const val PILL_ALPHA = 0.82f
 
 /**
  * MT_SW: new messages of an open conversation do not appear all at once (nor wait behind an arrow): they are held back
- * and let in one after another from the bottom, only while the app is in front of the person and the list is at its end.
- * Somebody reading older messages is left alone; a small pill then says how many are waiting.
+ * and let in one after another from the bottom, only while the app is in front of the person and the list is at its
+ * end. Somebody reading older messages is left alone; a small pill then says how many are waiting.
  */
 @Stable
 class MessageRevealState {
@@ -88,8 +88,7 @@ class MessageRevealState {
 
     fun holds(message: Message): Boolean = cutoff?.let { !message.fromLocal && message.receivedTime > it } ?: false
 
-    fun held(messages: LazyPagingItems<Message>): List<Message> =
-        messages.itemSnapshotList.items.filter { holds(it) }
+    fun held(messages: LazyPagingItems<Message>): List<Message> = messages.itemSnapshotList.items.filter { holds(it) }
 
     /** Goes back to the last message shown; from there the waiting ones slide in one by one. */
     suspend fun resume(listState: LazyListState, messages: LazyPagingItems<Message>) {

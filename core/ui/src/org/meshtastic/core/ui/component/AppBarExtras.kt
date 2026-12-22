@@ -439,6 +439,7 @@ private val LARGE_STROKE = 7.dp
 private val LARGE_MIN_WIDTH = 240.dp
 private val LARGE_MIN_HEIGHT = 130.dp
 private const val MILLIS = 1000
+
 /** The most one frame adds to a hold, so a frozen screen does not count as holding. */
 private const val LONGEST_STEP_MS = 100L
 private const val DIM_ALPHA = 0.35f

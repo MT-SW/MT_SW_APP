@@ -87,6 +87,7 @@ class FieldGuardMonitorImpl(
                 prefs.setPlan(null)
                 notify(getStringSuspend(Res.string.guard_notify_expired))
             }
+
             // The SOS needs the radio; without it this waits and tries again.
             now >= plan.deadline + ReturnPlan.GRACE_MS -> {
                 if (connection.connectionState.value !is ConnectionState.Connected || sos.state.value.running) return
@@ -103,10 +104,12 @@ class FieldGuardMonitorImpl(
                 prefs.setPlan(plan.copy(sent = true))
                 notify(getStringSuspend(Res.string.guard_notify_sent))
             }
+
             now >= plan.deadline && plan.reminded < 2 -> {
                 prefs.setPlan(plan.copy(reminded = 2))
                 notify(getStringSuspend(Res.string.guard_notify_due))
             }
+
             plan.isDue(now) && plan.reminded < 1 -> {
                 prefs.setPlan(plan.copy(reminded = 1))
                 notify(getStringSuspend(Res.string.guard_notify_soon))

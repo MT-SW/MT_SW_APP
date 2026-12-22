@@ -53,7 +53,10 @@ private class Star(val x: Float, val y: Float, val size: Float, val phase: Float
 
 private class Building(val x: Float, val width: Float, val height: Float, val lit: List<Boolean>)
 
-private val Stars = Random(7).let { r -> List(STARS) { Star(r.nextFloat(), r.nextFloat() * 0.75f, 0.6f + r.nextFloat(), r.nextFloat() * TURN) } }
+private val Stars =
+    Random(7).let { r ->
+        List(STARS) { Star(r.nextFloat(), r.nextFloat() * 0.75f, 0.6f + r.nextFloat(), r.nextFloat() * TURN) }
+    }
 
 private val Town =
     Random(11).let { r ->
@@ -102,7 +105,10 @@ internal fun DrawScope.nightSky(time: Float) {
         center = moon,
     )
     drawCircle(Moon, radius = size.width * 0.07f, center = moon)
-    for ((dx, dy, r) in listOf(Triple(-0.02f, -0.015f, 0.016f), Triple(0.025f, 0.01f, 0.011f), Triple(-0.005f, 0.035f, 0.008f))) {
+    for (
+    (dx, dy, r) in
+    listOf(Triple(-0.02f, -0.015f, 0.016f), Triple(0.025f, 0.01f, 0.011f), Triple(-0.005f, 0.035f, 0.008f))
+    ) {
         drawCircle(Color(0xFFD9D5B0), size.width * r, moon + Offset(size.width * dx, size.width * dy))
     }
     holyCross(time)
@@ -126,7 +132,12 @@ private fun DrawScope.holyCross(time: Float) {
         Path().apply {
             moveTo(0f, size.height * 0.7f)
             fun to(x1: Float, y1: Float, x2: Float, y2: Float, x: Float, y: Float) = cubicTo(
-                x1 * size.width, y1 * size.height, x2 * size.width, y2 * size.height, x * size.width, y * size.height,
+                x1 * size.width,
+                y1 * size.height,
+                x2 * size.width,
+                y2 * size.height,
+                x * size.width,
+                y * size.height,
             )
             // Łysica on the left, a rounded top for its cross.
             to(0.07f, 0.7f, 0.12f, 0.625f, 0.2f, 0.625f)

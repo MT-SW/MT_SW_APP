@@ -98,7 +98,6 @@ import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.firmware_dfu_use_nordic
 import org.meshtastic.core.resources.firmware_dfu_wait
 import org.meshtastic.core.resources.firmware_dfu_weak_signal
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow

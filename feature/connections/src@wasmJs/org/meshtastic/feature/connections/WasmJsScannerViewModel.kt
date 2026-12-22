@@ -100,4 +100,5 @@ class WasmJsScannerViewModel(
         Res.string.web_bluetooth_firefox_hint.takeIf { !webBluetoothAvailable() && isFirefoxBased() }
 }
 
-private fun isFirefoxBased(): Boolean = js("typeof navigator !== 'undefined' && navigator.userAgent.includes('Firefox/')")
+private fun isFirefoxBased(): Boolean =
+    js("typeof navigator !== 'undefined' && navigator.userAgent.includes('Firefox/')")

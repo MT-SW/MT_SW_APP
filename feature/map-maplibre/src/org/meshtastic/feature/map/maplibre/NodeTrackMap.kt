@@ -54,7 +54,6 @@ import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
 import org.maplibre.spatialk.geojson.Point
-import org.maplibre.spatialk.geojson.Position as GeoPosition
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.resources.Res
@@ -92,8 +91,9 @@ import org.meshtastic.feature.map.planner.ui.SitePinsButton
 import org.meshtastic.feature.map.planner.ui.SitePinsOverlay
 import org.meshtastic.feature.map.trackFadeAlpha
 import org.meshtastic.feature.map.trackRecency
-import org.meshtastic.proto.Position as ProtoPosition
 import org.meshtastic.sdk.PositionUtils
+import org.maplibre.spatialk.geojson.Position as GeoPosition
+import org.meshtastic.proto.Position as ProtoPosition
 
 private const val TRACK_POINT_KEY = "positionTime"
 

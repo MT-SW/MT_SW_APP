@@ -111,13 +111,19 @@ private fun GameCard(game: MtswGame, best: Int, onPlay: () -> Unit) {
                 Box(
                     Modifier.size(64.dp)
                         .clip(RoundedCornerShape(20.dp))
-                        .background(Brush.verticalGradient(listOf(primary.copy(alpha = 0.35f), primary.copy(alpha = 0.08f))))
+                        .background(
+                            Brush.verticalGradient(listOf(primary.copy(alpha = 0.35f), primary.copy(alpha = 0.08f))),
+                        )
                         .border(1.dp, primary, RoundedCornerShape(20.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(icon, contentDescription = null, modifier = Modifier.size(32.dp), tint = primary)
                 }
-                Text(stringResource(game.info), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Text(
+                    stringResource(game.info),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

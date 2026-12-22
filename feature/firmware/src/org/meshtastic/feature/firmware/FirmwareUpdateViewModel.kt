@@ -23,8 +23,6 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -125,6 +123,8 @@ import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.dfu.parseDfuZipEntries
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
 private val DEVICE_DETACH_TIMEOUT = 60.seconds
@@ -1154,9 +1154,14 @@ class FirmwareUpdateViewModel(
     fun loadFirmwareToSave() {
         viewModelScope.launch {
             val releases =
-                listOf(FirmwareReleaseType.STABLE, FirmwareReleaseType.ALPHA, FirmwareReleaseType.MTSW).flatMap { type ->
-                    safeCatching { firmwareReleaseRepository.listReleases(type) }.getOrDefault(emptyList())
-                }
+                listOf(
+                    FirmwareReleaseType.STABLE,
+                    FirmwareReleaseType.ALPHA,
+                    FirmwareReleaseType.MTSW,
+                )
+                    .flatMap { type ->
+                        safeCatching { firmwareReleaseRepository.listReleases(type) }.getOrDefault(emptyList())
+                    }
             Logger.i { "Saved firmware: ${releases.size} release(s) to choose from" }
             savedFirmware.value = savedFirmware.value.copy(releases = releases)
         }

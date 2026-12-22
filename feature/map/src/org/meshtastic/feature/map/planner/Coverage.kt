@@ -96,9 +96,10 @@ object Coverage {
      *   to the terrain of the in-between samples only: the centre's neighbourhood
      *   ([PlannerClutter.CLEAR_AROUND_ANTENNA_M]) and the receiving point itself stay on the ground.
      */
+
     /**
-     * The margin (dB) of the single link from the station of [input] to [to], over the bare terrain; 0 or more means the
-     * two should hear each other. Null when the model cannot work the path out.
+     * The margin (dB) of the single link from the station of [input] to [to], over the bare terrain; 0 or more means
+     * the two should hear each other. Null when the model cannot work the path out.
      */
     fun marginTo(input: CoverageInput, to: GeoPoint, elevationAt: (lat: Double, lon: Double) -> Double): Float? {
         val distance = Geodesy.distanceM(input.center, to)
@@ -106,10 +107,11 @@ object Coverage {
         val bearing = Geodesy.bearingDeg(input.center, to)
         val n = min(MAX_PROFILE_SAMPLES, max(3, ceil(distance / max(1.0, input.stepM)).toInt()))
         val step = distance / n
-        val ground = DoubleArray(n + 1) { i ->
-            val p = if (i == 0) input.center else Geodesy.destination(input.center, bearing, i * step)
-            elevationAt(p.lat, p.lon)
-        }
+        val ground =
+            DoubleArray(n + 1) { i ->
+                val p = if (i == 0) input.center else Geodesy.destination(input.center, bearing, i * step)
+                elevationAt(p.lat, p.lon)
+            }
         val res =
             Itm.pointToPoint(
                 elevationsM = ground,
@@ -131,8 +133,7 @@ object Coverage {
                 0.0
             }
         val sens = Sensitivity.dbm(input.bandwidthKhz, input.spreadingFactor, input.noiseFigureDb)
-        val eirp =
-            input.txPowerDbm + input.antennaGainDbi - input.feederLossDb + input.rxGainDbi - input.extraLossDb
+        val eirp = input.txPowerDbm + input.antennaGainDbi - input.feederLossDb + input.rxGainDbi - input.extraLossDb
         val tilt = tiltLossDb(input, ground, n, distance)
         return (eirp - patternLoss - tilt - res.lossDb + reflectionAt(input, distance) - sens).toFloat()
     }

@@ -42,8 +42,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import kotlin.math.abs
-import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
@@ -78,6 +76,8 @@ import org.meshtastic.feature.map.planner.SiteCandidate
 import org.meshtastic.feature.map.planner.SitePins
 import org.meshtastic.feature.map.planner.state.PlannerSide
 import org.meshtastic.feature.map.planner.state.PlannerViewModel
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private const val NODE_WAIT_MS = 5_000L
 
@@ -258,7 +258,10 @@ private fun SiteList(pins: List<SiteCandidate>, onFocus: (lat: Double, lon: Doub
                     )
                 }
             }
-            OutlinedButton(onClick = onRemove, modifier = Modifier.align(Alignment.End).padding(end = 8.dp, top = 8.dp)) {
+            OutlinedButton(
+                onClick = onRemove,
+                modifier = Modifier.align(Alignment.End).padding(end = 8.dp, top = 8.dp),
+            ) {
                 Text(stringResource(Res.string.planner_sites_remove))
             }
         }

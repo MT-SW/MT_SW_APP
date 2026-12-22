@@ -58,8 +58,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.sin
-import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
@@ -75,6 +73,8 @@ import org.meshtastic.core.resources.game_link_won
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
+import kotlin.math.sin
+import kotlin.random.Random
 
 /** Place relays so that the message gets from A to B past the mountains. [solved] levels open the next ones. */
 @Composable
@@ -150,10 +150,18 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                     val (dx, dy) =
                         when (event.key) {
                             Key.DirectionUp -> 0 to -1
+
                             Key.DirectionDown -> 0 to 1
+
                             Key.DirectionLeft -> -1 to 0
+
                             Key.DirectionRight -> 1 to 0
-                            Key.Enter, Key.DirectionCenter, Key.Spacebar -> 0 to 0
+
+                            Key.Enter,
+                            Key.DirectionCenter,
+                            Key.Spacebar,
+                            -> 0 to 0
+
                             else -> return@onKeyEvent false
                         }
                     if (event.type == KeyEventType.KeyDown) {
@@ -242,8 +250,10 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                     with(logo) { draw(Size(cell * 0.3f, cell * 0.3f), colorFilter = ColorFilter.tint(Color.White)) }
                 }
             }
-            for ((square, label, badge) in
-                listOf(Triple(level.from, sender, SenderColor), Triple(level.to, receiver, ReceiverColor))) {
+            for (
+            (square, label, badge) in
+            listOf(Triple(level.from, sender, SenderColor), Triple(level.to, receiver, ReceiverColor))
+            ) {
                 val below = centre(square) + Offset(0f, cell * 0.55f)
                 val text = measurer.measure(label, TextStyle(Color.White, 10.sp, FontWeight.Bold))
                 val half = Offset(text.size.width / 2f, text.size.height / 2f)

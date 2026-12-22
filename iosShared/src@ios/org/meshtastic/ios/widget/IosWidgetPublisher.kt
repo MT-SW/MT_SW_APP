@@ -17,9 +17,6 @@
 package org.meshtastic.ios.widget
 
 import co.touchlab.kermit.Logger
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.delay
@@ -45,6 +42,9 @@ import platform.Foundation.NSURL
 import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.create
 import platform.Foundation.writeToURL
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /** The shared folder of the app and its widget (App Group). */
 internal const val WIDGET_APP_GROUP = "group.pl.sw.mt"
@@ -105,8 +105,11 @@ class IosWidgetPublisher(
                     // The classic widgets (local stats, node tracker, telemetry) read their own part of the same file.
                     write(
                         body.dropLast(1) +
-                            ",\"classic\":" + classic.json() +
-                            ",\"extra\":" + extraJson(inputs.extra) + "}",
+                            ",\"classic\":" +
+                            classic.json() +
+                            ",\"extra\":" +
+                            extraJson(inputs.extra) +
+                            "}",
                     )
                 }
                     .onFailure { Logger.w(it) { "Could not publish the widget statistics" } }
@@ -171,7 +174,8 @@ private fun extraJson(data: ExtraWidgetsData): String {
         }
     fun hops(hops: List<WidgetHop>) = hops.joinToString(",") {
         "{\"name\":${jsonQuote(it.name)},\"color\":${it.color.toUInt()},\"textColor\":${it.textColor.toUInt()}" +
-            (it.snr?.let { snr -> ",\"snr\":$snr" } ?: "") + "}"
+            (it.snr?.let { snr -> ",\"snr\":$snr" } ?: "") +
+            "}"
     }
     val nodes =
         data.nodes.joinToString(",") {

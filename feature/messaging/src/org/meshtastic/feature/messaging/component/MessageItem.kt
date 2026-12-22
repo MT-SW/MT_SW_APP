@@ -96,7 +96,6 @@ import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
-import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -105,19 +104,18 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.core.model.TRANSPORT_INTERNET_HISTORY
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.Reaction
+import org.meshtastic.core.model.TRANSPORT_INTERNET_HISTORY
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.isAckProofForged
 import org.meshtastic.core.repository.MuteDurations
 import org.meshtastic.core.repository.tellsGateways
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.nethistory_mark
 import org.meshtastic.core.resources.a11y_message_from
 import org.meshtastic.core.resources.action_react_with_emoji
 import org.meshtastic.core.resources.action_select_message
@@ -138,6 +136,7 @@ import org.meshtastic.core.resources.mute_always
 import org.meshtastic.core.resources.mute_sender_info
 import org.meshtastic.core.resources.mute_sender_marker
 import org.meshtastic.core.resources.mute_sender_title
+import org.meshtastic.core.resources.nethistory_mark
 import org.meshtastic.core.resources.reply
 import org.meshtastic.core.resources.security_channel_key_message
 import org.meshtastic.core.resources.security_signed_verified
@@ -169,8 +168,8 @@ import org.meshtastic.core.ui.component.pressSpring
 import org.meshtastic.core.ui.component.styledControl
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.emoji.EmojiPickerDialog
-import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Close
+import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.FormatQuote
 import org.meshtastic.core.ui.icon.HopCount
 import org.meshtastic.core.ui.icon.Icon
@@ -197,6 +196,7 @@ import org.meshtastic.feature.messaging.receivedRelayNode
 import org.meshtastic.feature.messaging.rememberImageSaver
 import org.meshtastic.feature.messaging.rememberSpeaker
 import org.meshtastic.feature.messaging.toImageFileExtension
+import kotlin.time.Clock
 
 internal const val MESSAGE_STATUS_LABEL_TEST_TAG = "message_status_label"
 
@@ -292,8 +292,9 @@ fun MessageItem(
         ),
 ) {
     var activeSheet by remember { mutableStateOf<ActiveSheet?>(null) }
-    val historyPrefs =
-        remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.historySourcePrefs }
+    val historyPrefs = remember {
+        graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.historySourcePrefs
+    }
     var checkInternet by remember { mutableStateOf(false) }
     if (checkInternet) {
         InternetHeardDialog(packetId = message.packetId, onDismiss = { checkInternet = false })
@@ -861,7 +862,8 @@ fun MessageItem(
                                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                                         ) {
                                             Text(
-                                                text = if (message.hopsAway >= 0) message.hopsAway.toString() else "?",
+                                                text =
+                                                if (message.hopsAway >= 0) message.hopsAway.toString() else "?",
                                                 style = metadataStyle,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )

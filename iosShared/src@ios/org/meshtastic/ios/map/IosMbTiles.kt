@@ -40,9 +40,7 @@ import platform.Foundation.NSURL
 import platform.Foundation.NSUserDomainMask
 import kotlin.uuid.Uuid
 
-/**
- * Stored instead of a full path: iPhone moves the app's folder on an update, so only the file name stays valid.
- */
+/** Stored instead of a full path: iPhone moves the app's folder on an update, so only the file name stays valid. */
 private const val PREFIX = "mbtiles:"
 
 /** An MBTiles archive is an SQLite database; anything else would crash the map, so it is not accepted. */
@@ -74,29 +72,28 @@ private fun copyArchive(source: Path, target: Path): Boolean {
 @Composable
 internal fun rememberIosMbTilesImport(viewModel: BasemapViewModel = metroViewModel()): () -> Unit {
     val scope = rememberCoroutineScope()
-    val open =
-        rememberOpenFileLauncher { uri ->
-            val path = uri?.let { NSURL.URLWithString(it.toString())?.path } ?: return@rememberOpenFileLauncher
-            scope.launch {
-                val fileName = "mbtiles_${Uuid.random()}.mbtiles"
-                val copied =
-                    withContext(ioDispatcher) {
-                        safeCatching { copyArchive(path.toPath(), mbTilesFolder() / fileName) }
-                            .onFailure { Logger.w(it) { "Could not copy the picked MBTiles file" } }
-                            .getOrDefault(false)
-                    }
-                if (copied) {
-                    viewModel.addCustomTileProvider(
-                        CustomTileProviderConfig(
-                            name = path.substringAfterLast('/').substringBeforeLast('.'),
-                            urlTemplate = "",
-                            localUri = PREFIX + fileName,
-                        ),
-                    )
-                } else {
-                    Logger.w { "The picked file is not an MBTiles archive" }
+    val open = rememberOpenFileLauncher { uri ->
+        val path = uri?.let { NSURL.URLWithString(it.toString())?.path } ?: return@rememberOpenFileLauncher
+        scope.launch {
+            val fileName = "mbtiles_${Uuid.random()}.mbtiles"
+            val copied =
+                withContext(ioDispatcher) {
+                    safeCatching { copyArchive(path.toPath(), mbTilesFolder() / fileName) }
+                        .onFailure { Logger.w(it) { "Could not copy the picked MBTiles file" } }
+                        .getOrDefault(false)
                 }
+            if (copied) {
+                viewModel.addCustomTileProvider(
+                    CustomTileProviderConfig(
+                        name = path.substringAfterLast('/').substringBeforeLast('.'),
+                        urlTemplate = "",
+                        localUri = PREFIX + fileName,
+                    ),
+                )
+            } else {
+                Logger.w { "The picked file is not an MBTiles archive" }
             }
         }
+    }
     return { open("*/*") }
 }

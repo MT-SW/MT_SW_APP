@@ -40,7 +40,6 @@ import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import kotlin.reflect.KClass
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.navigation.NodesRoute
@@ -112,6 +111,7 @@ import org.meshtastic.feature.settings.sniffer.SnifferLogViewModel
 import org.meshtastic.feature.settings.sniffer.SnifferPanelViewModel
 import org.meshtastic.feature.settings.sniffer.SnifferSettingsScreen
 import org.meshtastic.feature.settings.sniffer.mqtt.MqttSnifferLogViewModel
+import kotlin.reflect.KClass
 
 /**
  * Identifies whether the active back stack is outside settings, local settings, or remote settings for one node.

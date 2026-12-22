@@ -115,38 +115,38 @@ private fun ColumnScope.Gateways(packetId: Int) {
     val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
     var gateways by remember { mutableStateOf<List<Node>?>(null) }
     LaunchedEffect(packetId) {
-        val numbers =
-            coroutineScope {
-                graph.historySourcePrefs.sources.value
-                    .filter { it.type.tellsGateways }
-                    .map { async { graph.internetHistory.heardBy(it, packetId) } }
-                    .awaitAll()
-                    .flatten()
-                    .distinct()
-            }
+        val numbers = coroutineScope {
+            graph.historySourcePrefs.sources.value
+                .filter { it.type.tellsGateways }
+                .map { async { graph.internetHistory.heardBy(it, packetId) } }
+                .awaitAll()
+                .flatten()
+                .distinct()
+        }
         Logger.i { "Who received: ${numbers.size} gateways found" }
         val known = graph.nodeRepository.nodeDBbyNum.value
-        gateways =
-            numbers.map { num ->
-                known[num]?.takeIf { it.user.short_name.isNotEmpty() }
-                    ?: Node(
-                        num = num,
-                        user =
-                        User.Builder()
-                            .also { it.short_name = NodeAddress.numToDefaultId(num).takeLast(SHORT_ID) }
-                            .build(),
-                    )
-            }
+        gateways = numbers.map { num ->
+            known[num]?.takeIf { it.user.short_name.isNotEmpty() }
+                ?: Node(
+                    num = num,
+                    user =
+                    User.Builder()
+                        .also { it.short_name = NodeAddress.numToDefaultId(num).takeLast(SHORT_ID) }
+                        .build(),
+                )
+        }
     }
     val found = gateways
     when {
         found == null -> CircularProgressIndicator()
+
         found.isEmpty() ->
             Text(
                 stringResource(Res.string.netcheck_none),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium,
             )
+
         else -> {
             Text(
                 stringResource(Res.string.netcheck_received, found.size),

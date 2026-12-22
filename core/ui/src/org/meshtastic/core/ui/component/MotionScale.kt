@@ -49,10 +49,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
+import kotlin.math.roundToInt
 
 private const val POP_MS = 320
 private const val POP_FROM_SCALE = 0.85f
@@ -235,7 +235,10 @@ fun Modifier.arriveIn(
     LaunchedEffect(key, scale) {
         running(true)
         try {
-            progress.animateTo(1f, tween((ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = FastOutSlowInEasing))
+            progress.animateTo(
+                1f,
+                tween((ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = FastOutSlowInEasing),
+            )
         } finally {
             running(false)
         }

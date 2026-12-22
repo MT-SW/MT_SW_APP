@@ -37,9 +37,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
-import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.repository.ReturnPlan
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.guard_add_hour

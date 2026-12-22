@@ -95,7 +95,12 @@ internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier, scrolls: 
                     Entry(Res.string.game_legend_snake_module) { radioModule(center, size.width * 1.2f, 0f) },
                     Entry(Res.string.game_legend_snake_chain) {
                         val y = size.height / 2
-                        drawLine(tertiary, Offset(size.width * 0.2f, y), Offset(size.width * 0.8f, y), size.width * 0.14f)
+                        drawLine(
+                            tertiary,
+                            Offset(size.width * 0.2f, y),
+                            Offset(size.width * 0.8f, y),
+                            size.width * 0.14f,
+                        )
                         drawCircle(primary, size.width * 0.22f, Offset(size.width * 0.2f, y))
                         drawCircle(tertiary, size.width * 0.16f, Offset(size.width * 0.8f, y))
                     },
@@ -111,7 +116,13 @@ internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier, scrolls: 
                     Entry(Res.string.game_legend_link_mountain) { mountain(0, 0, size.width, seed = 3) },
                     Entry(Res.string.game_legend_link_path) {
                         val y = size.height / 2
-                        drawLine(Color(0xFFFFD54A), Offset(0f, y), Offset(size.width, y), size.width * 0.14f, StrokeCap.Round)
+                        drawLine(
+                            Color(0xFFFFD54A),
+                            Offset(0f, y),
+                            Offset(size.width, y),
+                            size.width * 0.14f,
+                            StrokeCap.Round,
+                        )
                     },
                 )
         }
@@ -119,10 +130,11 @@ internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier, scrolls: 
         when (game) {
             MtswGame.CATCH ->
                 listOf(Res.string.game_how_catch_1, Res.string.game_how_catch_2, Res.string.game_how_catch_3)
+
             MtswGame.SNAKE ->
                 listOf(Res.string.game_how_snake_1, Res.string.game_how_snake_2, Res.string.game_how_snake_3)
-            MtswGame.LINK ->
-                listOf(Res.string.game_how_link_1, Res.string.game_how_link_2, Res.string.game_how_link_3)
+
+            MtswGame.LINK -> listOf(Res.string.game_how_link_1, Res.string.game_how_link_2, Res.string.game_how_link_3)
         }
     StyledCard(modifier = modifier) {
         Column(
@@ -168,7 +180,13 @@ private fun DrawScope.arrows(color: Color) {
         )
         for (side in listOf(-1f, 1f)) {
             val end = Offset(x + tip, y)
-            drawLine(color, end, end - Offset(tip * 0.8f, side * size.height * 0.2f), size.width * 0.1f, StrokeCap.Round)
+            drawLine(
+                color,
+                end,
+                end - Offset(tip * 0.8f, side * size.height * 0.2f),
+                size.width * 0.1f,
+                StrokeCap.Round,
+            )
         }
     }
 }

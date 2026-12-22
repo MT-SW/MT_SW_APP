@@ -84,14 +84,13 @@ fun ReceivedHistoryScreen(onBack: () -> Unit) {
     val nodes by graph.nodeRepository.nodeDBbyNum.collectAsStateWithLifecycle()
     var filter by rememberSaveable { mutableStateOf(JournalFilter.ALL) }
     val byId = remember(nodes) { nodes.values.associateBy { it.user.id } }
-    val shown =
-        entries.filter {
-            when (filter) {
-                JournalFilter.ALL -> true
-                JournalFilter.PRIVATE -> it.direct
-                JournalFilter.CHANNELS -> !it.direct
-            }
+    val shown = entries.filter {
+        when (filter) {
+            JournalFilter.ALL -> true
+            JournalFilter.PRIVATE -> it.direct
+            JournalFilter.CHANNELS -> !it.direct
         }
+    }
     Scaffold(
         topBar = {
             MainAppBar(

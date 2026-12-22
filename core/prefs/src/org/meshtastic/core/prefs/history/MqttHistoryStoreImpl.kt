@@ -62,8 +62,7 @@ class MqttHistoryStoreImpl(private val dataStore: UiDataStore, dispatchers: Coro
                 dataStore.edit { prefs ->
                     val kept = decode(prefs[KEY]).filter { it.time >= nowMillis - keepMs }
                     val old = kept.firstOrNull { it.packetId == message.packetId && it.from == message.from }
-                    val merged =
-                        old?.copy(gateways = (old.gateways + message.gateways).distinct()) ?: message
+                    val merged = old?.copy(gateways = (old.gateways + message.gateways).distinct()) ?: message
                     val others = if (old == null) kept else kept - old
                     prefs[KEY] = encode((others + merged).sortedBy { it.time }.takeLast(MAX_MESSAGES))
                 }

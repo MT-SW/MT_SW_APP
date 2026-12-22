@@ -45,7 +45,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.chirpy_hop_back_to_update
@@ -56,7 +55,6 @@ import org.meshtastic.core.resources.chirpy_hop_update_interrupted
 import org.meshtastic.core.resources.game_play
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Dialog
-import org.meshtastic.core.ui.component.ElevatedCard
 import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ProgressLine
@@ -68,6 +66,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PlayArrow
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.util.keepScreenOnWhile
+import kotlin.math.roundToInt
 
 private const val PERCENT = 100
 

@@ -105,7 +105,6 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import co.touchlab.kermit.Logger
 import com.mikepenz.markdown.m3.Markdown
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -275,7 +274,6 @@ import org.meshtastic.core.resources.skip
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.resources.unknown_device
 import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
@@ -336,6 +334,7 @@ import org.meshtastic.feature.firmware.game.ChirpyHopPlayButton
 import org.meshtastic.feature.firmware.game.ChirpyHopUpdatePhase
 import org.meshtastic.feature.firmware.game.LocalOurGame
 import org.meshtastic.feature.firmware.game.toChirpyHopStatus
+import kotlin.math.roundToInt
 
 /**
  * Flashing instructions for the OTAFIX 2.1 bootloader, which lifts the BLE DFU MTU cap (20-byte → 244-byte packets,
@@ -767,8 +766,10 @@ private fun FirmwareUpdateContent(
         fun millis(base: Int) = (base * scale).roundToInt()
         when {
             key == shown.key() -> alpha.animateTo(1f, tween(millis(FADE_IN_MS)))
+
             // Only ever down: a page already half gone does not come back while the check runs.
             checking -> alpha.animateTo(minOf(alpha.value, WAITING_ALPHA), tween(millis(FADE_OUT_MS)))
+
             else -> {
                 alpha.animateTo(0f, tween(millis(FADE_OUT_MS)))
                 delay(SETTLE_MILLIS)
@@ -802,10 +803,13 @@ private data class FirmwarePage(val state: FirmwareUpdateState, val type: Firmwa
     /** What counts as another page. The steps of a running update are one page, so its opened parts stay open. */
     fun key(): Any = when (state) {
         is FirmwareUpdateState.Ready -> listOf("ready", type, state.release?.id, state.deviceHardware)
+
         is FirmwareUpdateState.ChoosePort -> "port"
+
         FirmwareUpdateState.Idle,
         FirmwareUpdateState.Checking,
         -> "checking"
+
         else -> "run"
     }
 }
@@ -829,14 +833,13 @@ private fun FirmwareContentColumn(
 ) {
     Column(
         modifier =
-        Modifier.fillMaxWidth()
-            .pointerInput(waiting) {
-                if (waiting) {
-                    awaitPointerEventScope {
-                        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-                    }
+        Modifier.fillMaxWidth().pointerInput(waiting) {
+            if (waiting) {
+                awaitPointerEventScope {
+                    while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
                 }
-            },
+            }
+        },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top,
     ) {
@@ -1584,8 +1587,9 @@ private fun VersionPicker(
     modifier: Modifier = Modifier,
 ) {
     // Both sources can share a list: ours are marked, the version numbers alone would not tell.
-    val mixed = releases.any { it.releaseType == FirmwareReleaseType.MTSW } &&
-        releases.any { it.releaseType != FirmwareReleaseType.MTSW }
+    val mixed =
+        releases.any { it.releaseType == FirmwareReleaseType.MTSW } &&
+            releases.any { it.releaseType != FirmwareReleaseType.MTSW }
     fun label(release: FirmwareRelease): String {
         val version = release.versionLabel
         return if (mixed && release.releaseType == FirmwareReleaseType.MTSW) "MT_SW $version" else version
@@ -1597,11 +1601,12 @@ private fun VersionPicker(
             value =
             selected?.let(::label)
                 ?: stringResource(
-                    emptyLabel ?: if (loading) {
-                        Res.string.firmware_update_models_loading
-                    } else {
-                        Res.string.firmware_update_version_none
-                    },
+                    emptyLabel
+                        ?: if (loading) {
+                            Res.string.firmware_update_models_loading
+                        } else {
+                            Res.string.firmware_update_version_none
+                        },
                 ),
             enabled = releases.isNotEmpty(),
             onClick = { versionMenu = true },

@@ -52,7 +52,6 @@ import org.meshtastic.core.resources.device_backup_save
 import org.meshtastic.core.resources.device_backup_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.StyledCard

@@ -86,7 +86,8 @@ private class WebLinkConnection : LinkConnection {
                     fwConnect(address) {
                         Logger.i { "Web Bluetooth firmware link: the device dropped the link" }
                         state.value = LinkState.Disconnected("Connection lost")
-                    }.awaitOrThrowException()
+                    }
+                        .awaitOrThrowException()
                 }
             } catch (e: CancellationException) {
                 throw e

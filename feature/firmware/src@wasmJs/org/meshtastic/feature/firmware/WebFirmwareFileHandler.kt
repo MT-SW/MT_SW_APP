@@ -27,8 +27,8 @@ import io.ktor.client.statement.bodyAsBytes
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.network.webRelayUrl
 import org.meshtastic.core.model.DeviceHardware
+import org.meshtastic.core.network.webRelayUrl
 import org.meshtastic.core.ui.util.readWebFile
 import org.meshtastic.core.ui.util.writeWebFile
 

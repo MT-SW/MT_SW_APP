@@ -19,10 +19,6 @@
 package org.meshtastic.core.data.radio
 
 import co.touchlab.kermit.Logger
-import kotlin.io.encoding.Base64
-import kotlin.js.Promise
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +35,10 @@ import org.meshtastic.sdk.RadioTransport
 import org.meshtastic.sdk.TransportIdentity
 import org.meshtastic.sdk.TransportState
 import org.meshtastic.sdk.WireFraming
+import kotlin.io.encoding.Base64
+import kotlin.js.Promise
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The phone API over Web Bluetooth, written against the browser's GATT calls. Kable's web connect does not link here:

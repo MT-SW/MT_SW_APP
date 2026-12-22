@@ -226,13 +226,7 @@ class NodeMapWidget : ExtraWidget(R.string.widget_node_map_label, "/map") {
 }
 
 /** Our node in the middle, the others around it, north at the top, with a ring that says how far its edge is. */
-private fun drawNodes(
-    ourName: String,
-    nodes: List<WidgetMapNode>,
-    width: Int,
-    height: Int,
-    density: Float,
-): Bitmap {
+private fun drawNodes(ourName: String, nodes: List<WidgetMapNode>, width: Int, height: Int, density: Float): Bitmap {
     // A widget update is limited in size, so the picture is never larger than this.
     val scale = min(1f, MAP_MAX_PX.toFloat() / max(width, height))
     val w = (width * scale).toInt().coerceAtLeast(1)

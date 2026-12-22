@@ -21,7 +21,6 @@ import co.touchlab.kermit.Severity
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
-import kotlin.time.Instant
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.firstOrNull
 import okio.ByteString.Companion.toByteString
@@ -96,6 +95,7 @@ import org.meshtastic.proto.StatusMessage
 import org.meshtastic.proto.Waypoint
 import org.meshtastic.sdk.MeshEvent
 import org.meshtastic.sdk.isExpired
+import kotlin.time.Instant
 
 /**
  * Implementation of [MeshDataHandler] that decodes and routes incoming mesh data packets.
@@ -503,8 +503,8 @@ class MeshDataHandlerImpl(
                 from = dataPacket.from.orEmpty(),
                 packetId = dataPacket.id,
                 // Without the string resource for an unknown name: this runs outside a coroutine.
-                senderName = nodeManager.getNodeById(dataPacket.from.orEmpty())?.effectiveLongName
-                    ?: dataPacket.from.orEmpty(),
+                senderName =
+                nodeManager.getNodeById(dataPacket.from.orEmpty())?.effectiveLongName ?: dataPacket.from.orEmpty(),
                 direct = dataPacket.destination !is NodeAddress.Broadcast,
                 contactKey = dataPacket.contactKey(myNodeNum),
                 text = text,

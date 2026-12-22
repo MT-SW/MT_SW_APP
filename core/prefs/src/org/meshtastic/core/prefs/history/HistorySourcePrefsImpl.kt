@@ -108,9 +108,11 @@ class HistorySourcePrefsImpl(
         val address = line.substringAfter('|', "")
         when {
             type == null || address.isBlank() -> null
+
             // Longer times could be chosen earlier; a day is the most now.
             type == HistorySourceType.MQTT ->
                 HistorySource(type, (address.toIntOrNull() ?: 1).coerceAtMost(HistoryHours.KEEP.last()).toString())
+
             else -> HistorySource(type, address)
         }
     }

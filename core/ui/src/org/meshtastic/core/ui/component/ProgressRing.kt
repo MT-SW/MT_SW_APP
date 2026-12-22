@@ -59,12 +59,12 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.ui.theme.rememberUiOptions
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
-import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val START_ANGLE = -90f
 private const val FULL_CIRCLE = 360f

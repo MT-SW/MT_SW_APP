@@ -154,15 +154,13 @@ class ExtraWidgetsFeed(
     /** The nearest nodes with a position, placed around ours. */
     private fun mapNodes(our: Node?, all: Collection<Node>): List<WidgetMapNode> {
         val origin = our?.takeIf { it.validPosition != null } ?: return emptyList()
-        return all
-            .asSequence()
+        return all.asSequence()
             .filter { it.num != origin.num && !it.isIgnored && it.validPosition != null }
             .map { node ->
-                val meters =
-                    Geodesy.distanceMeters(origin.latitude, origin.longitude, node.latitude, node.longitude)
+                val meters = Geodesy.distanceMeters(origin.latitude, origin.longitude, node.latitude, node.longitude)
                 val angle =
-                    Geodesy.bearingDegrees(origin.latitude, origin.longitude, node.latitude, node.longitude) *
-                        PI / HALF_TURN_DEGREES
+                    Geodesy.bearingDegrees(origin.latitude, origin.longitude, node.latitude, node.longitude) * PI /
+                        HALF_TURN_DEGREES
                 val colors = node.colors
                 meters to
                     WidgetMapNode(

@@ -107,7 +107,14 @@ private class PinPainter(private val number: String, private val measurer: TextM
         val drop =
             Path().apply {
                 moveTo(tip.x, tip.y)
-                cubicTo(head.x - radius * 0.2f, tip.y - radius, head.x - radius, head.y + radius * 0.8f, head.x - radius, head.y)
+                cubicTo(
+                    head.x - radius * 0.2f,
+                    tip.y - radius,
+                    head.x - radius,
+                    head.y + radius * 0.8f,
+                    head.x - radius,
+                    head.y,
+                )
                 arcTo(Rect(head, radius), startAngleDegrees = 180f, sweepAngleDegrees = 180f, forceMoveTo = false)
                 cubicTo(head.x + radius, head.y + radius * 0.8f, head.x + radius * 0.2f, tip.y - radius, tip.x, tip.y)
                 close()

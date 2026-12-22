@@ -67,7 +67,9 @@ class IosClassicWidgetData(private val nodes: NodeRepository, private val units:
                 .sortedWith(compareByDescending<Node> { it.isFavorite }.thenByDescending { it.lastHeard })
                 .take(MAX_WIDGET_NODES)
         val cards = shown.map { card(it, now) }
-        return "{\"local\":${lines(local(our, db.values))},\"our\":${our?.num?.let { jsonQuote(it.toString()) } ?: "null"}," +
+        return "{\"local\":${lines(local(our, db.values))},\"our\":${our?.num?.let {
+            jsonQuote(it.toString())
+        } ?: "null"}," +
             "\"nodes\":[${cards.joinToString(",")}]}"
     }
 
@@ -100,15 +102,21 @@ class IosClassicWidgetData(private val nodes: NodeRepository, private val units:
         val fahrenheit = units.temperatureUnit.value == TemperatureUnit.FAHRENHEIT
         val telemetry = buildList {
             val env = node.environmentMetrics
-            env.temperature?.takeIf { it.isFinite() }?.let {
-                add(line(Res.string.temperature, MetricFormatter.temperature(it, fahrenheit)))
-            }
-            env.relative_humidity?.takeIf { it.isFinite() }?.let {
-                add(line(Res.string.humidity, MetricFormatter.humidity(it)))
-            }
-            env.barometric_pressure?.takeIf { it.isFinite() }?.let {
-                add(line(Res.string.pressure, MetricFormatter.pressure(it)))
-            }
+            env.temperature
+                ?.takeIf { it.isFinite() }
+                ?.let {
+                    add(line(Res.string.temperature, MetricFormatter.temperature(it, fahrenheit)))
+                }
+            env.relative_humidity
+                ?.takeIf { it.isFinite() }
+                ?.let {
+                    add(line(Res.string.humidity, MetricFormatter.humidity(it)))
+                }
+            env.barometric_pressure
+                ?.takeIf { it.isFinite() }
+                ?.let {
+                    add(line(Res.string.pressure, MetricFormatter.pressure(it)))
+                }
             env.iaq?.let { add(line(Res.string.iaq, it.toString())) }
             node.voltage?.takeIf { it.isFinite() }?.let { add(line(Res.string.voltage, MetricFormatter.voltage(it))) }
             env.current?.takeIf { it.isFinite() }?.let { add(line(Res.string.current, MetricFormatter.current(it))) }
@@ -120,8 +128,7 @@ class IosClassicWidgetData(private val nodes: NodeRepository, private val units:
             "\"tracker\":${lines(tracker)},\"telemetry\":${lines(telemetry)}}"
     }
 
-    private fun battery(level: Int): String =
-        if (level > FULL_BATTERY) "USB" else MetricFormatter.percent(level)
+    private fun battery(level: Int): String = if (level > FULL_BATTERY) "USB" else MetricFormatter.percent(level)
 
     private suspend fun line(label: StringResource, value: String): String = "${getStringSuspend(label)}: $value"
 

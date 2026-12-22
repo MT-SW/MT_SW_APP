@@ -96,10 +96,11 @@ class MqttHistoryMonitorImpl(
                     sources.firstOrNull { it.type == HistorySourceType.MQTT }?.address?.toIntOrNull()
                         ?: return@combine null
                 val keys =
-                    channels.settings.associate { settings ->
-                        val channel = Channel(settings, channels.lora_config ?: Channel.default.loraConfig)
-                        channel.name to ByteArrayKey(channel.psk.toByteArray().toList())
-                    }
+                    channels.settings
+                        .associate { settings ->
+                            val channel = Channel(settings, channels.lora_config ?: Channel.default.loraConfig)
+                            channel.name to ByteArrayKey(channel.psk.toByteArray().toList())
+                        }
                         .filterKeys(MqttRootTopic::isSubscribableChannelName)
                 Setup(hours, module.mqtt, keys)
             }
@@ -109,10 +110,12 @@ class MqttHistoryMonitorImpl(
                 .collectLatest { (setup, sniffing) ->
                     when {
                         setup == null || setup.keys.isEmpty() -> Unit
+
                         sniffing -> {
                             Logger.i { "MQTT history: taking the Sniffer's traffic" }
                             mqttRepository.sniffed.collect { keep(it, setup) }
                         }
+
                         else -> listen(setup)
                     }
                 }

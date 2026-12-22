@@ -77,20 +77,24 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
         val url =
             when (source.type) {
                 HistorySourceType.MESHVIEW -> "${base(source)}/api/packets_seen/$id"
+
                 HistorySourceType.LORASTATS ->
                     "https://lorastats.pl/API/${source.address}/PacketReports/JSON" +
                         "?packet=${id.toString(HEX).padStart(PACKET_DIGITS, '0')}"
+
                 else -> return@safeCatching emptyList()
             }
         val body = read(url) ?: return@safeCatching emptyList()
         val root = Json.parseToJsonElement(body)
         val meshView = source.type == HistorySourceType.MESHVIEW
         val rows = (if (meshView) (root as? JsonObject)?.get("seen") else root) as? JsonArray
-        rows.orEmpty().mapNotNull { row ->
-            val field = (row as? JsonObject)?.get(if (meshView) "node_id" else "Gateway") as? JsonPrimitive
-            val value = field?.content
-            (if (meshView) value?.toLongOrNull() else value?.toLongOrNull(HEX))?.toInt()
-        }
+        rows
+            .orEmpty()
+            .mapNotNull { row ->
+                val field = (row as? JsonObject)?.get(if (meshView) "node_id" else "Gateway") as? JsonPrimitive
+                val value = field?.content
+                (if (meshView) value?.toLongOrNull() else value?.toLongOrNull(HEX))?.toInt()
+            }
             .distinct()
     }
         .onFailure { Logger.w { "Internet history ${source.type}: gateways not read (${it::class.simpleName})" } }
@@ -108,12 +112,16 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
         val base = base(source)
         return when (source.type) {
             HistorySourceType.MESHVIEW -> "$base/api/packets?portnum=1&limit=1000&since=${since * MICROS}"
+
             HistorySourceType.LORASTATS -> "https://lorastats.pl/API/${source.address}/PacketsParsed/JSON"
+
             HistorySourceType.MESHMAP -> {
                 val only = channel?.let { "&channel_id=${it.replace(" ", "%20")}" }.orEmpty()
                 "$base/api/v1/text-messages?order=desc&count=2000&to=$BROADCAST$only"
             }
+
             HistorySourceType.POTATOMESH -> "$base/api/messages?limit=1000&since=${since / SECOND_MS}"
+
             HistorySourceType.MQTT -> error("MQTT is read from the buffer")
         }
     }
@@ -149,6 +157,7 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
         fun nodeId(name: String): Long? = text(name)?.removePrefix("!")?.toLongOrNull(HEX)
         return when (source.type) {
             HistorySourceType.MQTT -> null
+
             HistorySourceType.MESHVIEW -> {
                 if (number("to_node_id") != BROADCAST) return null
                 HistoryMessage(
@@ -160,6 +169,7 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
                     source = source,
                 )
             }
+
             HistorySourceType.LORASTATS -> {
                 // Text messages to everybody only; direct ones are never taken.
                 if (number("PortNum") != 1L || text("ToNode") != null) return null
@@ -172,6 +182,7 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
                     source = source,
                 )
             }
+
             HistorySourceType.MESHMAP -> {
                 if (number("to") != BROADCAST) return null
                 HistoryMessage(
@@ -183,6 +194,7 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
                     source = source,
                 )
             }
+
             HistorySourceType.POTATOMESH -> {
                 // The same page also records another kind of mesh; only ours is taken.
                 if (text("protocol") != "meshtastic" || text("to_id") != "^all") return null
@@ -199,6 +211,8 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
     }
 
     /** ISO time; lorastats.pl leaves the zone out for some rows, and those are its local (Polish) time. */
-    private fun time(value: String): Long = safeCatching { Instant.parse(value).toEpochMilliseconds() }
+    private fun time(value: String): Long = safeCatching {
+        Instant.parse(value).toEpochMilliseconds()
+    }
         .getOrElse { LocalDateTime.parse(value).toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds() }
 }

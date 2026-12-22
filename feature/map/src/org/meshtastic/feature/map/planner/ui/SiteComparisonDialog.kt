@@ -42,7 +42,8 @@ import kotlin.math.roundToInt
 
 private const val UNKNOWN = "—"
 
-private fun decibels(value: Float?): String = value?.roundToInt()?.let { if (it > 0) "+$it dB" else "$it dB" } ?: UNKNOWN
+private fun decibels(value: Float?): String =
+    value?.roundToInt()?.let { if (it > 0) "+$it dB" else "$it dB" } ?: UNKNOWN
 
 /** The links to the nodes around: from the suggested place, from the starting point, and what was really received. */
 @Composable

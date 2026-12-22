@@ -71,7 +71,6 @@ import org.meshtastic.core.resources.firmware_esp_usb_remove_file
 import org.meshtastic.core.resources.firmware_esp_usb_title
 import org.meshtastic.core.resources.firmware_esp_usb_wipe
 import org.meshtastic.core.resources.firmware_esp_usb_wipe_confirm
-import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow

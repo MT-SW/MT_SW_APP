@@ -67,9 +67,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.abs
-import kotlin.math.sin
-import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.game_best
@@ -79,6 +76,9 @@ import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
+import kotlin.math.abs
+import kotlin.math.sin
+import kotlin.random.Random
 
 internal enum class Falling {
     MESSAGE,
@@ -110,7 +110,14 @@ internal class CatchField {
         if (sinceLast >= SPACING) {
             sinceLast = 0f
             val roll = Random.nextFloat()
-            val kind = if (roll < SOS_SHARE) Falling.SOS else if (roll < NOISE_SHARE) Falling.NOISE else Falling.MESSAGE
+            val kind =
+                if (roll < SOS_SHARE) {
+                    Falling.SOS
+                } else if (roll < NOISE_SHARE) {
+                    Falling.NOISE
+                } else {
+                    Falling.MESSAGE
+                }
             packets += Packet(kind, HALF_ANTENNA + Random.nextFloat() * (1f - 2 * HALF_ANTENNA), 0f)
         }
         val all = packets.iterator()
@@ -210,9 +217,16 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
             .onPreviewKeyEvent { event ->
                 val down = event.type == KeyEventType.KeyDown
                 when (event.key) {
-                    Key.DirectionLeft, Key.A -> keyLeft = down
-                    Key.DirectionRight, Key.D -> keyRight = down
+                    Key.DirectionLeft,
+                    Key.A,
+                    -> keyLeft = down
+
+                    Key.DirectionRight,
+                    Key.D,
+                    -> keyRight = down
+
                     Key.Spacebar -> if (down) running = !running
+
                     else -> return@onPreviewKeyEvent false
                 }
                 true
@@ -279,7 +293,9 @@ private fun DrawScope.falling(packet: Packet, time: Float, measurer: TextMeasure
     glow(at, size.width * GLOW * beat, color)
     when (packet.kind) {
         Falling.MESSAGE -> rotate(sin(time * 3 + packet.x * PULSE) * 9f, at) { envelope(at, color) }
+
         Falling.NOISE -> stormCloud(at, time + packet.x * PULSE)
+
         Falling.SOS -> {
             drawCircle(color, radius = size.width * SOS_RADIUS * beat, center = at)
             drawCircle(Color.White, size.width * SOS_RADIUS * beat, at, style = Stroke(size.width * 0.008f))

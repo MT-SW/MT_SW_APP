@@ -189,7 +189,10 @@ fun InternetHistoryScreen(onBack: () -> Unit) {
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        for (option in HistorySourceType.entries - HistorySourceType.LORASTATS - HistorySourceType.MQTT) {
+                        for (
+                        option in
+                        HistorySourceType.entries - HistorySourceType.LORASTATS - HistorySourceType.MQTT
+                        ) {
                             GlassChoiceChip(onClick = { type = option }, selected = option == type) {
                                 Text(typeName(option))
                             }

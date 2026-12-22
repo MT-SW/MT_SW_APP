@@ -57,7 +57,6 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.close
-import org.meshtastic.core.resources.game_best
 import org.meshtastic.core.resources.game_catch
 import org.meshtastic.core.resources.game_catch_info
 import org.meshtastic.core.resources.game_link
@@ -121,7 +120,10 @@ fun MtswGameDialog(
         Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.safeDrawingPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 StyledCard(modifier = Modifier.fillMaxWidth()) {
-                    Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Icon(
                             vectorResource(Res.drawable.ic_meshtastic),
                             contentDescription = null,

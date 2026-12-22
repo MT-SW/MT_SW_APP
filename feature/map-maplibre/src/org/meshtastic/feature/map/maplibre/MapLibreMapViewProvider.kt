@@ -373,7 +373,6 @@ private class MapScreenState {
     var plannerNodeNum by mutableStateOf<Int?>(null)
     var overlays by mutableStateOf(MapOverlays.all)
 
-
     /** The node "Show on map" asked to centre on and draw above the others; null for a plain visit to the map. */
     var focusNodeNum by mutableStateOf<Int?>(null)
 }

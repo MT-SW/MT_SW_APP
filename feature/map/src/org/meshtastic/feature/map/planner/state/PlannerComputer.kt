@@ -26,9 +26,6 @@
 
 package org.meshtastic.feature.map.planner.state
 
-import kotlin.math.atan2
-import kotlin.math.max
-import kotlin.math.min
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -63,6 +60,9 @@ import org.meshtastic.feature.map.planner.data.PlannerElevationSource
 import org.meshtastic.feature.map.planner.data.PlannerWeatherResult
 import org.meshtastic.feature.map.planner.data.PlannerWeatherSource
 import org.meshtastic.feature.map.planner.data.PropagationConditions
+import kotlin.math.atan2
+import kotlin.math.max
+import kotlin.math.min
 
 /** Output of [PlannerComputer.compute]; the ViewModel merges it into [PlannerUiState]. */
 data class PlannerResults(
@@ -315,8 +315,7 @@ class PlannerComputer(
      * point, judged by the reach over the bare terrain.
      */
     suspend fun findBestSites(state: PlannerUiState, onProgress: (Float) -> Unit = {}): List<SiteCandidate> {
-        val center =
-            state.end(state.coverageSide).point ?: throw IllegalArgumentException("coverage side has no point")
+        val center = state.end(state.coverageSide).point ?: throw IllegalArgumentException("coverage side has no point")
         val range = min(state.coverageMaxRangeKm, MAX_SITE_RANGE_KM)
         val sampler = elevation.prepareArea(center, state.siteRadiusKm + range)
         val input = siteInput(state, center, range)
@@ -326,8 +325,8 @@ class PlannerComputer(
     }
 
     /**
-     * How the [nodes] around compare from [site] and from [start]: the predicted margins of both, next to what was really
-     * received from them. Only the [MAX_NEIGHBOURS] nearest within the planner's range.
+     * How the [nodes] around compare from [site] and from [start]: the predicted margins of both, next to what was
+     * really received from them. Only the [MAX_NEIGHBOURS] nearest within the planner's range.
      */
     suspend fun compareSite(
         state: PlannerUiState,

@@ -57,32 +57,30 @@ object BestSite {
             (-GRID_HALF..GRID_HALF)
                 .flatMap { x -> (-GRID_HALF..GRID_HALF).map { y -> x * spacing to y * spacing } }
                 .filter { (x, y) -> hypot(x, y) <= radiusM + 1.0 }
-        val all = offsets
-            .mapIndexed { index, (east, north) ->
-                val moved = Geodesy.destination(template.center, 90.0, east)
-                val point = Geodesy.destination(moved, 0.0, north)
-                val result =
-                    Coverage.compute(
-                        template.copy(
-                            center = point,
-                            groundAltM = elevationAt(point.lat, point.lon),
-                            radials = RADIALS,
-                            rangeSteps = RINGS,
-                            stepM = template.maxRangeKm * 1000.0 / STEPS,
-                        ),
-                        elevationAt,
-                    )
-                onProgress((index + 1).toFloat() / offsets.size)
-                SiteCandidate(
-                    point = point,
-                    distanceM = Geodesy.distanceM(template.center, point),
-                    bearingDeg = Geodesy.bearingDeg(template.center, point),
-                    share = reachedShare(result),
+        val all = offsets.mapIndexed { index, (east, north) ->
+            val moved = Geodesy.destination(template.center, 90.0, east)
+            val point = Geodesy.destination(moved, 0.0, north)
+            val result =
+                Coverage.compute(
+                    template.copy(
+                        center = point,
+                        groundAltM = elevationAt(point.lat, point.lon),
+                        radials = RADIALS,
+                        rangeSteps = RINGS,
+                        stepM = template.maxRangeKm * 1000.0 / STEPS,
+                    ),
+                    elevationAt,
                 )
-            }
+            onProgress((index + 1).toFloat() / offsets.size)
+            SiteCandidate(
+                point = point,
+                distanceM = Geodesy.distanceM(template.center, point),
+                bearingDeg = Geodesy.bearingDeg(template.center, point),
+                share = reachedShare(result),
+            )
+        }
         val here = all.minByOrNull { it.distanceM }?.share ?: 0.0
-        return all
-            .map { it.copy(gain = it.share - here) }
+        return all.map { it.copy(gain = it.share - here) }
             .sortedWith(compareByDescending<SiteCandidate> { it.share }.thenBy { it.distanceM })
             .take(results)
     }

@@ -55,9 +55,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToInt
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -112,6 +109,9 @@ import org.meshtastic.core.ui.theme.SATURATION_VERY_VIVID
 import org.meshtastic.core.ui.theme.SATURATION_VIVID
 import org.meshtastic.core.ui.theme.saturated
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 private data class VanityColorOption(val name: String, val rgb: Int)
 

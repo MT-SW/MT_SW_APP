@@ -93,13 +93,13 @@ import androidx.compose.ui.unit.sp
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
-import kotlin.math.roundToInt
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.ElementStyle
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.util.hideKeyboardOnTapOrScroll
 import org.meshtastic.core.ui.util.rememberTapHaptic
+import kotlin.math.roundToInt
 
 /** What the floating bar tells the screens drawn next to it. */
 @Stable
@@ -286,7 +286,11 @@ internal fun FloatingNavBarHost(
     // The bar narrows and widens gradually, as fast as the screens change, instead of jumping to the new width.
     var fullWidthPx by remember { mutableIntStateOf(0) }
     val widthShare =
-        if (state.sideWidthPx > 0 && fullWidthPx > 0) (state.sideWidthPx.toFloat() / fullWidthPx).coerceAtMost(1f) else 1f
+        if (state.sideWidthPx > 0 && fullWidthPx > 0) {
+            (state.sideWidthPx.toFloat() / fullWidthPx).coerceAtMost(1f)
+        } else {
+            1f
+        }
     val pageScale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val barShare by
         animateFloatAsState(
@@ -332,7 +336,8 @@ internal fun FloatingNavBarHost(
             }
             AnimatedVisibility(
                 visible = visible,
-                // From the left: at the full width the bar is centred inside, and it glides under the list as it narrows.
+                // From the left: at the full width the bar is centred inside, and it glides under the list as it
+                // narrows.
                 modifier = Modifier.align(Alignment.BottomStart),
                 enter = slideInVertically { it } + fadeIn(),
                 exit = slideOutVertically { it } + fadeOut(),

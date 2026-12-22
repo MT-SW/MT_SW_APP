@@ -91,6 +91,7 @@ internal class NavMotionTracker {
 }
 
 private const val MAP_ROUTE_PREFIX = "MapRoute"
+
 /**
  * The new screen is built during this moment, still invisible. Without it the time ran while it was being built, and it
  * showed up already part of the way through the animation, which looked like a jerk.

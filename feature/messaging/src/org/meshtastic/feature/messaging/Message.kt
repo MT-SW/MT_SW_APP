@@ -443,8 +443,7 @@ fun MessageScreen(
     }
     val listReady = hasPerformedInitialScroll || showAnyway
 
-    val gradualMessages =
-        rememberUiOptions()[UiOptions.MESSAGE_REVEAL] == UiOptions.MESSAGE_REVEAL_GRADUAL
+    val gradualMessages = rememberUiOptions()[UiOptions.MESSAGE_REVEAL] == UiOptions.MESSAGE_REVEAL_GRADUAL
     val reveal =
         rememberMessageReveal(
             contactKey = contactKey,
@@ -852,13 +851,15 @@ fun MessageScreen(
                     modifier = Modifier.align(Alignment.TopCenter),
                 )
             }
-            returnPlan?.takeIf { !it.sent && it.isDue(nowMillis) }?.let { plan ->
-                ReturnDueBar(
-                    plan = plan,
-                    onConfirm = { fieldGuard.setPlan(null) },
-                    modifier = Modifier.align(Alignment.TopCenter),
-                )
-            }
+            returnPlan
+                ?.takeIf { !it.sent && it.isDue(nowMillis) }
+                ?.let { plan ->
+                    ReturnDueBar(
+                        plan = plan,
+                        onConfirm = { fieldGuard.setPlan(null) },
+                        modifier = Modifier.align(Alignment.TopCenter),
+                    )
+                }
             // Show FAB if we can scroll towards the newest messages (index 0).
             if (reveal != null && pendingCount > 0 && !reveal.following) {
                 PendingMessagesPill(
@@ -1322,8 +1323,7 @@ internal fun MessageInput(
             if (!isFocused) toolsShown = false
             if (showTools) toolsShown = true
         }
-        val rowHeight =
-            if (isFocused && toolsShown) Modifier.heightIn(min = COMPOSER_ROW_MIN_HEIGHT) else Modifier
+        val rowHeight = if (isFocused && toolsShown) Modifier.heightIn(min = COMPOSER_ROW_MIN_HEIGHT) else Modifier
         Row(modifier = Modifier.fillMaxWidth().then(rowHeight), verticalAlignment = Alignment.CenterVertically) {
             OutgoingTranslateAction(
                 textFieldState = textFieldState,

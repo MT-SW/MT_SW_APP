@@ -21,8 +21,8 @@ import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
 import io.ktor.client.HttpClient
-import org.meshtastic.core.service.stats.ExtraWidgetsFeed
 import org.meshtastic.core.common.state.LaunchOptions
+import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.network.update.AppUpdateService
 import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.NodeRepository
@@ -34,7 +34,7 @@ import org.meshtastic.core.repository.SosPrefs
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.service.MeshLogCleanup
 import org.meshtastic.core.service.MeshServiceOrchestrator
-import org.meshtastic.core.common.util.LocaleUnitsProvider
+import org.meshtastic.core.service.stats.ExtraWidgetsFeed
 import org.meshtastic.core.service.stats.MeshStatsFeed
 import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.ios.worker.IosNodeCleanupScheduler

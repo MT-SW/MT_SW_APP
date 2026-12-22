@@ -70,7 +70,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
-import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -166,6 +165,7 @@ import org.meshtastic.feature.map.trip.coverageCsv
 import org.meshtastic.feature.map.trip.coverageGeoJson
 import org.meshtastic.feature.map.trip.formatDuration
 import org.meshtastic.feature.map.trip.stats
+import kotlin.math.abs
 
 /** Shows the details of a hike while a stop is asked for from the map (a tap on a drop). */
 @Composable

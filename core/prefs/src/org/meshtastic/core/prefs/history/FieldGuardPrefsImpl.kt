@@ -62,10 +62,11 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
         scope.launch {
             dataStore.edit { prefs ->
                 prefs[PLAN] =
-                    plan?.let {
-                        listOf(it.deadline, it.reminded, if (it.sent) 1 else 0, it.note.filterNot(::isSeparator))
-                            .joinToString("$FIELD")
-                    }
+                    plan
+                        ?.let {
+                            listOf(it.deadline, it.reminded, if (it.sent) 1 else 0, it.note.filterNot(::isSeparator))
+                                .joinToString("$FIELD")
+                        }
                         .orEmpty()
             }
         }

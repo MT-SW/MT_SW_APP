@@ -42,7 +42,8 @@ class NoAssistantMemory : AssistantMemory {
 class BrowserAssistantHistoryStore : AssistantHistoryStore {
     private val json = Json { ignoreUnknownKeys = true }
     private var chats: List<StoredChat> =
-        localStorage.getItem(CHATS_KEY)
+        localStorage
+            .getItem(CHATS_KEY)
             ?.let { saved -> runCatching { json.decodeFromString<List<StoredChat>>(saved) }.getOrNull() }
             .orEmpty()
 

@@ -48,7 +48,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.vector.VectorPainter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
@@ -59,9 +58,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import kotlin.math.abs
-import kotlin.math.sin
-import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
@@ -72,6 +68,10 @@ import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
+import kotlin.math.abs
+import kotlin.math.sin
+import kotlin.random.Random
+import androidx.compose.ui.graphics.lerp as lerpColor
 
 private const val COLUMNS = 13
 private const val ROWS = 17
@@ -105,6 +105,7 @@ private class Snake {
         private set
 
     private var heading = Up
+
     /** Turns pressed faster than the snake steps wait their turn, instead of the last one winning. */
     private val turns = ArrayDeque<Cell>()
 
@@ -194,10 +195,22 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
                 }
                 val to =
                     when (event.key) {
-                        Key.DirectionUp, Key.W -> Up
-                        Key.DirectionDown, Key.S -> Down
-                        Key.DirectionLeft, Key.A -> Left
-                        Key.DirectionRight, Key.D -> Right
+                        Key.DirectionUp,
+                        Key.W,
+                        -> Up
+
+                        Key.DirectionDown,
+                        Key.S,
+                        -> Down
+
+                        Key.DirectionLeft,
+                        Key.A,
+                        -> Left
+
+                        Key.DirectionRight,
+                        Key.D,
+                        -> Right
+
                         else -> return@onPreviewKeyEvent false
                     }
                 if (event.type == KeyEventType.KeyDown) snake.turn(to)

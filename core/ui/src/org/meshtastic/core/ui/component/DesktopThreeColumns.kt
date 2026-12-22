@@ -63,8 +63,8 @@ import androidx.navigation3.scene.Scene
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
 import co.touchlab.kermit.Logger
-import kotlin.math.roundToInt
 import org.meshtastic.core.model.UiOptions
+import kotlin.math.roundToInt
 
 /**
  * Which column a screen takes in the list / detail / extra layout. The library's own layout draws its width slider only
@@ -365,11 +365,10 @@ private fun Columns(
         val keys = columns.map { it.contentKey }
         val places = motion.places(keys, targets, leaving, p, width, swapPx)
         fun place(index: Int) = places[index]
-        val placeables =
-            measurables.mapIndexed { index, measurable ->
-                val w = if (index < places.size) place(index).width else handlePx
-                measurable.measure(Constraints(minWidth = w, maxWidth = w, minHeight = height, maxHeight = height))
-            }
+        val placeables = measurables.mapIndexed { index, measurable ->
+            val w = if (index < places.size) place(index).width else handlePx
+            measurable.measure(Constraints(minWidth = w, maxWidth = w, minHeight = height, maxHeight = height))
+        }
         layout(width, height) {
             // The ones going out first (underneath), then the columns, then the handles on top of everything.
             val order = (keys.size until places.size) + keys.indices
@@ -537,10 +536,14 @@ private class ColumnMotion {
                 val replaces = i < oldKeys.size && oldKeys[i] !in keys
                 when {
                     p >= 1f || generation == 0 -> to
+
                     old != null -> ColumnPlace(between(old.x, to.x), between(old.width, to.width))
+
                     // A list that comes back returns from the left, another screen arrives from the right edge.
                     moves && i == 0 -> ColumnPlace(between(-to.width, to.x), to.width, p)
+
                     moves && !replaces -> ColumnPlace(between(total, to.x), to.width, p)
+
                     // Another screen in the same place: the old one goes first, the new one then rises into view.
                     else -> {
                         val shown = if (replaces) phase(p, SWAP_OUT_SHARE, 1f) else p
