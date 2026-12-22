@@ -25,9 +25,9 @@ class LogSanitizerTest {
     fun removesWhatIdentifiesAPersonOrARadio() {
         val line =
             "to 192.168.1.20 AA:BB:CC:DD:EE:FF node !a1b2c3d4 at 50.87031,20.62752 name \"Jan Kowalski\" " +
-                "mail jan@example.com key 1PG7OiApB1nwvP+rz05pAQ== num 3735928559"
+                "mail jan@example.com key 1PG7OiApB1nwvP+rz05pAQ== num 3735928559 hex 0xdeadbeef id 9f8e7d6c"
         val clean = LogSanitizer.sanitize(line)
-        listOf("192.168", "AA:BB", "a1b2c3d4", "50.87", "Kowalski", "example.com", "1PG7", "3735928559").forEach {
+        listOf("192.168", "AA:BB", "a1b2c3d4", "50.87", "Kowalski", "example.com", "1PG7", "3735928559", "deadbeef", "9f8e7d6c").forEach {
             assertFalse(it in clean, "$it left in: $clean")
         }
     }

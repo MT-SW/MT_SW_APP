@@ -30,6 +30,9 @@ object LogSanitizer {
             Regex("""(?i)\b[0-9a-f]{0,4}::[0-9a-f:]*[0-9a-f]\b""") to "<ip>",
             Regex("""(?i)\b(wss?|https?)://[^\s/]+[^\s]*""") to "$1://<host>",
             Regex("""![0-9a-fA-F]{8}\b""") to "!<node>",
+            // Node and device numbers written without the "!": 0x1a2b3c4d or a1b2c3d4.
+            Regex("""\b0x[0-9a-fA-F]{6,}\b""") to "<id>",
+            Regex("""\b(?=[0-9a-f]*\d)(?=\d*[a-f])[0-9a-f]{8}\b""") to "<id>",
             Regex(""""[^"\n]*"|'[^'\n]*'|„[^”\n]*”""") to "<text>",
             Regex("""-?\d{1,3}\.\d{4,}""") to "<coord>",
             Regex("""(?<![\w/+=])(?=[A-Za-z0-9+/_-]*\d)[A-Za-z0-9+/_-]{16,}={0,2}""") to "<key>",
