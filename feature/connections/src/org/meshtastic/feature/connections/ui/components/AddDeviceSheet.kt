@@ -105,6 +105,8 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
     val webSocketScheme = bareHostWebSocketScheme()
     val defaultPort = if (webSocketScheme == null) NetworkConstants.SERVICE_PORT.toString() else ""
     val portState = rememberTextFieldState(defaultPort)
+    // An empty field on web still says which port will be used.
+    val portPlaceholder = defaultPort.ifEmpty { if (webSocketScheme == "wss") "443" else FIRMWARE_PLAIN_PORT.toString() }
     val webSocket = isWebSocketEntry(addressState.text.toString())
     val portOutOfRange = !webSocket && portState.text.toString().toIntOrNull()?.let { it !in VALID_PORTS } ?: false
     val portProblem =
@@ -140,7 +142,7 @@ internal fun AddDeviceForm(onCancel: () -> Unit, onClickAdd: (address: String, f
             OutlinedTextField(
                 state = portState,
                 labelPosition = TextFieldLabelPosition.Above(),
-                placeholder = { Text(defaultPort) },
+                placeholder = { Text(portPlaceholder) },
                 lineLimits = TextFieldLineLimits.SingleLine,
                 label = { Text(stringResource(Res.string.ip_port)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
