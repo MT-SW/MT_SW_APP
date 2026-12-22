@@ -207,11 +207,15 @@ internal const val MESSAGE_STATUS_LABEL_TEST_TAG = "message_status_label"
  */
 private val FIRST_URL_REGEX =
     Regex(
-        """(?:https?://|www\.)[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_+.~#?&//=]*)""",
+        """(?:https?://|www\.)[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_+.~#?&//=]|,(?=[a-zA-Z0-9-]))*""",
         RegexOption.IGNORE_CASE,
     )
 
-private fun firstUrl(text: String): String? = FIRST_URL_REGEX.find(text)?.value
+// A link to a map (every SOS carries one) is never a picture, so it is not fetched at all.
+private val MAP_LINK_REGEX = Regex("""//(www\.)?(maps\.google\.|google\.[a-z.]+/maps|openstreetmap\.org)""")
+
+private fun firstUrl(text: String): String? =
+    FIRST_URL_REGEX.find(text)?.value?.takeUnless { MAP_LINK_REGEX.containsMatchIn(it) }
 
 /** Selects the persisted compact label or formats the raw display instant with platform date/time conventions. */
 internal fun formatMessageTimestamp(
