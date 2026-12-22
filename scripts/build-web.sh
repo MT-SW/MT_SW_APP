@@ -3,7 +3,7 @@
 # of webApp/import-map.json into the site's import map. A release build also optimizes the wasm module. The site is
 # left in build/tasks/_webApp_buildWasmJsAppWasmJs<Release|Debug>, which this script prints on its last line.
 #
-#   scripts/build-web.sh [--debug]      release (Binaryen, Linux x64 only) unless --debug
+#   scripts/build-web.sh [--debug]      release unless --debug; Binaryen runs on Linux x64 only
 #
 # The Toolchain does not run Binaryen, which cuts the wasm module roughly in half; skiko.wasm is the library's own
 # build and is shipped as is. The build goes through scripts/kotlin-wasm.sh for its npm .bin retry.
@@ -25,6 +25,12 @@ scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v "$variant"
 "$root/scripts/merge-web-import-map.py" "$site" >&2
 
 if [ "$variant" = debug ]; then
+  echo "$site"
+  exit 0
+fi
+
+# Binaryen is downloaded as a Linux x64 binary; elsewhere the site is built without this size optimization.
+if [ "$(uname -s)-$(uname -m)" != Linux-x86_64 ]; then
   echo "$site"
   exit 0
 fi
