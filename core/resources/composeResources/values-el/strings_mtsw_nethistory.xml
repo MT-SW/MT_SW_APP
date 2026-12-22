@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Συμπλήρωση από το internet</string>
+    <string name="nethistory_summary">Χαμένα μηνύματα καναλιού από δημόσιες σελίδες, μόνο όταν το ζητήσετε</string>
+    <string name="nethistory_info">Ο πομπός χάνει μερικές φορές ένα μήνυμα. Προσθέστε μια σελίδα που καταγράφει μηνύματα και δίπλα στην αναζήτηση στο κανάλι εμφανίζεται ένα κουμπί με σύννεφο. Επιλέγετε πόσο πίσω και ποιο κανάλι. Προστίθενται μόνο τα χαμένα μηνύματα του καναλιού (ποτέ τα ιδιωτικά), με σήμανση «από το internet», χωρίς ειδοποιήσεις. Η σελίδα ερωτάται μόνο όταν πατήσετε. Πόσο πίσω φτάνει εξαρτάται από τη σελίδα: το lorastats.pl κρατά τις τελευταίες 24 ώρες (δεδομένα: lorastats.pl). Στον περιηγητή λειτουργούν μόνο οι σελίδες των παραδειγμάτων.</string>
+    <string name="nethistory_mine">Οι πηγές σας</string>
+    <string name="nethistory_none">Δεν έχει προστεθεί ακόμη πηγή.</string>
+    <string name="nethistory_own">Η δική σας διεύθυνση</string>
+    <string name="nethistory_address">Διεύθυνση σελίδας</string>
+    <string name="nethistory_add">Προσθήκη</string>
+    <string name="nethistory_remove">Αφαίρεση</string>
+    <string name="nethistory_examples">Παραδείγματα</string>
+    <string name="nethistory_how_far">Πόσο πίσω;</string>
+    <string name="nethistory_hours">%1$d ώρ.</string>
+    <string name="nethistory_days">%1$d ημέρες</string>
+    <string name="nethistory_fetch">Λήψη</string>
+    <string name="nethistory_pick">Επιλέξτε το κανάλι για αυτή τη συνομιλία:</string>
+    <string name="nethistory_count">μηνύματα: %1$d</string>
+    <string name="nethistory_added">Προστέθηκαν μηνύματα: %1$d</string>
+    <string name="nethistory_nothing">Δεν βρέθηκε τίποτα.</string>
+    <string name="nethistory_mark">από το internet</string>
+    <string name="nethistory_credits">• Συμπλήρωση από το internet: παλιά μηνύματα καναλιού που διαβάζονται κατόπιν αιτήματος από δημόσιες σελίδες τρίτων: lorastats.pl, διακομιστές MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net και potatomesh.net. Δεν χρησιμοποιείται κώδικας τους.</string>
+</resources>

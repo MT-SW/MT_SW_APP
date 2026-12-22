@@ -247,6 +247,8 @@ sealed interface SettingsRoute : Route {
 
     @Serializable data object ReceivedHistory : SettingsRoute
 
+    @Serializable data object InternetHistory : SettingsRoute
+
     @Serializable data object MessageArchive : SettingsRoute
 
     @Serializable data object Console : SettingsRoute

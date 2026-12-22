@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Дополнить из интернета</string>
+    <string name="nethistory_summary">Пропущенные сообщения канала с публичных страниц, только по вашему запросу</string>
+    <string name="nethistory_info">Радио иногда пропускает сообщение. Добавьте страницу, которая записывает сообщения, и рядом с поиском по каналу появится кнопка с облаком. Вы выбираете, насколько далеко назад и какой канал. Добавляются только пропущенные сообщения канала (никогда личные), с отметкой «из интернета», без уведомлений. Страница опрашивается только по нажатию. Насколько далеко она охватывает, зависит от страницы: lorastats.pl хранит последние 24 часа (данные: lorastats.pl). В браузере работают только страницы из примеров.</string>
+    <string name="nethistory_mine">Ваши источники</string>
+    <string name="nethistory_none">Источник пока не добавлен.</string>
+    <string name="nethistory_own">Ваш адрес</string>
+    <string name="nethistory_address">Адрес страницы</string>
+    <string name="nethistory_add">Добавить</string>
+    <string name="nethistory_remove">Удалить</string>
+    <string name="nethistory_examples">Примеры</string>
+    <string name="nethistory_how_far">Как далеко назад?</string>
+    <string name="nethistory_hours">%1$d ч</string>
+    <string name="nethistory_days">%1$d дн.</string>
+    <string name="nethistory_fetch">Загрузить</string>
+    <string name="nethistory_pick">Выберите канал, который добавить в этот разговор:</string>
+    <string name="nethistory_count">сообщений: %1$d</string>
+    <string name="nethistory_added">Добавлено сообщений: %1$d</string>
+    <string name="nethistory_nothing">Ничего не найдено.</string>
+    <string name="nethistory_mark">из интернета</string>
+    <string name="nethistory_credits">• Дополнить из интернета: прошлые сообщения канала, читаемые по запросу с публичных страниц других: lorastats.pl, серверы MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net и potatomesh.net. Их код не используется.</string>
+</resources>

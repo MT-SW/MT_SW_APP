@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Completează din internet</string>
+    <string name="nethistory_summary">Mesaje lipsă de pe canal din pagini publice, doar când ceri</string>
+    <string name="nethistory_info">Radioul ratează uneori un mesaj. Adaugă o pagină care înregistrează mesajele și lângă căutarea din canal apare un buton cu nor. Alegi până unde în urmă și ce canal. Se adaugă doar mesajele lipsă de pe canal (niciodată cele private), marcate „din internet”, fără notificări. Pagina este interogată doar la apăsare. Cât de departe ajunge depinde de pagină: lorastats.pl păstrează ultimele 24 de ore (date: lorastats.pl). În browser funcționează doar paginile din exemple.</string>
+    <string name="nethistory_mine">Sursele tale</string>
+    <string name="nethistory_none">Nicio sursă adăugată încă.</string>
+    <string name="nethistory_own">Propria ta adresă</string>
+    <string name="nethistory_address">Adresa paginii</string>
+    <string name="nethistory_add">Adaugă</string>
+    <string name="nethistory_remove">Elimină</string>
+    <string name="nethistory_examples">Exemple</string>
+    <string name="nethistory_how_far">Până unde în urmă?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d zile</string>
+    <string name="nethistory_fetch">Descarcă</string>
+    <string name="nethistory_pick">Alege canalul de inclus în această conversație:</string>
+    <string name="nethistory_count">mesaje: %1$d</string>
+    <string name="nethistory_added">Mesaje adăugate: %1$d</string>
+    <string name="nethistory_nothing">Nu s-a găsit nimic.</string>
+    <string name="nethistory_mark">din internet</string>
+    <string name="nethistory_credits">• Completează din internet: mesaje vechi de pe canal citite la cerere din paginile publice ale altora: lorastats.pl, serverele MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net și potatomesh.net. Nu se folosește niciun cod de-al lor.</string>
+</resources>

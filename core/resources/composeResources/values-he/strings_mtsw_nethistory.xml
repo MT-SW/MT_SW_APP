@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">מילוי מהאינטרנט</string>
+    <string name="nethistory_summary">הודעות חסרות מהערוץ מדפים ציבוריים, רק כשמבקשים</string>
+    <string name="nethistory_info">הרדיו לפעמים מפספס הודעה. הוסיפו דף שמתעד הודעות, וליד החיפוש בערוץ יופיע כפתור ענן. בוחרים כמה לאחור ואיזה ערוץ. נוספות רק הודעות חסרות מהערוץ (לעולם לא פרטיות), מסומנות „מהאינטרנט“, בלי התראות. הדף נשאל רק בלחיצה. עד כמה הוא מגיע תלוי בדף: lorastats.pl שומר את 24 השעות האחרונות (נתונים: lorastats.pl). בדפדפן עובדים רק הדפים מהדוגמאות.</string>
+    <string name="nethistory_mine">המקורות שלכם</string>
+    <string name="nethistory_none">עדיין לא נוסף מקור.</string>
+    <string name="nethistory_own">הכתובת שלכם</string>
+    <string name="nethistory_address">כתובת הדף</string>
+    <string name="nethistory_add">הוספה</string>
+    <string name="nethistory_remove">הסרה</string>
+    <string name="nethistory_examples">דוגמאות</string>
+    <string name="nethistory_how_far">כמה לאחור?</string>
+    <string name="nethistory_hours">%1$d ש׳</string>
+    <string name="nethistory_days">%1$d ימים</string>
+    <string name="nethistory_fetch">הורדה</string>
+    <string name="nethistory_pick">בחרו את הערוץ להכניס לשיחה הזו:</string>
+    <string name="nethistory_count">הודעות: %1$d</string>
+    <string name="nethistory_added">הודעות שנוספו: %1$d</string>
+    <string name="nethistory_nothing">לא נמצא דבר.</string>
+    <string name="nethistory_mark">מהאינטרנט</string>
+    <string name="nethistory_credits">• מילוי מהאינטרנט: הודעות ישנות מהערוץ הנקראות לפי בקשה מדפים ציבוריים של אחרים: lorastats.pl, שרתי MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net ו-potatomesh.net. לא נעשה שימוש בקוד שלהם.</string>
+</resources>

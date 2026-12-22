@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Completar desde internet</string>
+    <string name="nethistory_summary">Mensajes perdidos del canal desde páginas públicas, solo si lo pides</string>
+    <string name="nethistory_info">La radio a veces pierde un mensaje. Añade una página que registre mensajes y aparecerá un botón de nube junto a la búsqueda del canal. Tú eliges hasta cuándo y qué canal. Solo se añaden los mensajes perdidos del canal (nunca los privados), marcados como «desde internet», sin notificaciones. La página se consulta solo al pulsar. Hasta dónde llega depende de la página: lorastats.pl guarda las últimas 24 horas (datos: lorastats.pl). En el navegador solo funcionan las páginas de los ejemplos.</string>
+    <string name="nethistory_mine">Tus fuentes</string>
+    <string name="nethistory_none">Todavía no hay ninguna fuente.</string>
+    <string name="nethistory_own">Tu propia dirección</string>
+    <string name="nethistory_address">Dirección de la página</string>
+    <string name="nethistory_add">Añadir</string>
+    <string name="nethistory_remove">Quitar</string>
+    <string name="nethistory_examples">Ejemplos</string>
+    <string name="nethistory_how_far">¿Hasta cuándo atrás?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d días</string>
+    <string name="nethistory_fetch">Descargar</string>
+    <string name="nethistory_pick">Elige el canal que quieres incluir en esta conversación:</string>
+    <string name="nethistory_count">mensajes: %1$d</string>
+    <string name="nethistory_added">Mensajes añadidos: %1$d</string>
+    <string name="nethistory_nothing">No se encontró nada.</string>
+    <string name="nethistory_mark">desde internet</string>
+    <string name="nethistory_credits">• Completar desde internet: mensajes antiguos del canal leídos a petición desde páginas públicas de terceros: lorastats.pl, servidores MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net y potatomesh.net. No se usa su código.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">从网络补全</string>
+    <string name="nethistory_summary">从公开网页补回频道缺失的消息，仅在您要求时</string>
+    <string name="nethistory_info">无线电有时会漏掉消息。添加一个记录消息的网页后，频道搜索旁会出现云端按钮。您可以选择向前追溯多久、哪个频道。只会添加频道中缺失的消息（绝不包含私信），并标注为“来自网络”，不发送通知。只有点击时才会查询网页。能追溯多远取决于网页：lorastats.pl 保存最近 24 小时（数据：lorastats.pl）。浏览器中只有示例中的网页可用。</string>
+    <string name="nethistory_mine">您的来源</string>
+    <string name="nethistory_none">尚未添加任何来源。</string>
+    <string name="nethistory_own">您自己的地址</string>
+    <string name="nethistory_address">网页地址</string>
+    <string name="nethistory_add">添加</string>
+    <string name="nethistory_remove">移除</string>
+    <string name="nethistory_examples">示例</string>
+    <string name="nethistory_how_far">向前追溯多久？</string>
+    <string name="nethistory_hours">%1$d 小时</string>
+    <string name="nethistory_days">%1$d 天</string>
+    <string name="nethistory_fetch">下载</string>
+    <string name="nethistory_pick">选择要加入此对话的频道：</string>
+    <string name="nethistory_count">消息：%1$d</string>
+    <string name="nethistory_added">已添加消息：%1$d</string>
+    <string name="nethistory_nothing">未找到任何内容。</string>
+    <string name="nethistory_mark">来自网络</string>
+    <string name="nethistory_credits">• 从网络补全：按请求从他人的公开网页读取的历史频道消息：lorastats.pl、MeshView 服务器（pablorevilla-meshtastic/meshview）、meshtastic.liamcottle.net、potatomesh.net。未使用其任何代码。</string>
+</resources>

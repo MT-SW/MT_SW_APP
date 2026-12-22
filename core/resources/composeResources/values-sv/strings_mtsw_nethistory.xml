@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Fyll på från internet</string>
+    <string name="nethistory_summary">Saknade kanalmeddelanden från offentliga sidor, bara när du ber om det</string>
+    <string name="nethistory_info">Radion missar ibland ett meddelande. Lägg till en sida som registrerar meddelanden så dyker en molnknapp upp bredvid sökningen i kanalen. Du väljer hur långt bakåt och vilken kanal. Endast saknade kanalmeddelanden läggs till (aldrig privata), märkta ”från internet”, utan aviseringar. Sidan frågas bara vid klick. Hur långt bakåt den når beror på sidan: lorastats.pl sparar de senaste 24 timmarna (data: lorastats.pl). I webbläsaren fungerar bara sidorna i exemplen.</string>
+    <string name="nethistory_mine">Dina källor</string>
+    <string name="nethistory_none">Ingen källa har lagts till ännu.</string>
+    <string name="nethistory_own">Din egen adress</string>
+    <string name="nethistory_address">Sidadress</string>
+    <string name="nethistory_add">Lägg till</string>
+    <string name="nethistory_remove">Ta bort</string>
+    <string name="nethistory_examples">Exempel</string>
+    <string name="nethistory_how_far">Hur långt bakåt?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d dagar</string>
+    <string name="nethistory_fetch">Hämta</string>
+    <string name="nethistory_pick">Välj kanalen som ska läggas till i den här konversationen:</string>
+    <string name="nethistory_count">meddelanden: %1$d</string>
+    <string name="nethistory_added">Tillagda meddelanden: %1$d</string>
+    <string name="nethistory_nothing">Inget hittades.</string>
+    <string name="nethistory_mark">från internet</string>
+    <string name="nethistory_credits">• Fyll på från internet: äldre kanalmeddelanden som läses på begäran från andras offentliga sidor: lorastats.pl, MeshView-servrar (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net och potatomesh.net. Ingen av deras kod används.</string>
+</resources>

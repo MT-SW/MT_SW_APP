@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Kiegészítés az internetről</string>
+    <string name="nethistory_summary">A csatorna hiányzó üzenetei nyilvános oldalakról, csak kérésre</string>
+    <string name="nethistory_info">A rádió néha lemarad egy üzenetről. Adjon hozzá egy oldalt, amely rögzíti az üzeneteket, és a csatornakeresés mellett megjelenik egy felhős gomb. Ön választja ki, milyen messzire visszamenőleg és melyik csatorna. Csak a csatorna hiányzó üzenetei kerülnek hozzá (soha nem a privát üzenetek), „az internetről” jelöléssel, értesítés nélkül. Az oldal csak kattintásra kerül lekérdezésre. Hogy meddig megy vissza, az oldaltól függ: a lorastats.pl az utolsó 24 órát tartja meg (adatok: lorastats.pl). A böngészőben csak a példák oldalai működnek.</string>
+    <string name="nethistory_mine">Saját forrásai</string>
+    <string name="nethistory_none">Még nincs forrás hozzáadva.</string>
+    <string name="nethistory_own">Saját címe</string>
+    <string name="nethistory_address">Oldal címe</string>
+    <string name="nethistory_add">Hozzáadás</string>
+    <string name="nethistory_remove">Eltávolítás</string>
+    <string name="nethistory_examples">Példák</string>
+    <string name="nethistory_how_far">Meddig visszamenőleg?</string>
+    <string name="nethistory_hours">%1$d ó</string>
+    <string name="nethistory_days">%1$d nap</string>
+    <string name="nethistory_fetch">Letöltés</string>
+    <string name="nethistory_pick">Válassza ki a beszélgetéshez adandó csatornát:</string>
+    <string name="nethistory_count">üzenet: %1$d</string>
+    <string name="nethistory_added">Hozzáadott üzenetek: %1$d</string>
+    <string name="nethistory_nothing">Nincs találat.</string>
+    <string name="nethistory_mark">az internetről</string>
+    <string name="nethistory_credits">• Kiegészítés az internetről: a csatorna régebbi üzenetei, amelyeket kérésre olvasunk mások nyilvános oldalairól: lorastats.pl, MeshView-szerverek (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net és potatomesh.net. Kódjukat nem használjuk.</string>
+</resources>

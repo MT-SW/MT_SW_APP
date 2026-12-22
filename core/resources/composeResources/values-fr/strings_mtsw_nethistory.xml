@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Compléter depuis internet</string>
+    <string name="nethistory_summary">Messages manquants du canal depuis des pages publiques, seulement si vous le demandez</string>
+    <string name="nethistory_info">La radio rate parfois un message. Ajoutez une page qui enregistre les messages et un bouton nuage apparaît à côté de la recherche dans le canal. Vous choisissez la durée et le canal. Seuls les messages manquants du canal (jamais les privés) sont ajoutés, marqués « depuis internet », sans notification. La page est interrogée uniquement au clic. La durée dépend de la page : lorastats.pl garde les dernières 24 heures (données : lorastats.pl). Dans le navigateur, seules les pages des exemples fonctionnent.</string>
+    <string name="nethistory_mine">Vos sources</string>
+    <string name="nethistory_none">Aucune source ajoutée pour le moment.</string>
+    <string name="nethistory_own">Votre propre adresse</string>
+    <string name="nethistory_address">Adresse de la page</string>
+    <string name="nethistory_add">Ajouter</string>
+    <string name="nethistory_remove">Supprimer</string>
+    <string name="nethistory_examples">Exemples</string>
+    <string name="nethistory_how_far">Sur quelle durée ?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d jours</string>
+    <string name="nethistory_fetch">Télécharger</string>
+    <string name="nethistory_pick">Choisissez le canal à intégrer à cette conversation :</string>
+    <string name="nethistory_count">messages : %1$d</string>
+    <string name="nethistory_added">Messages ajoutés : %1$d</string>
+    <string name="nethistory_nothing">Rien trouvé.</string>
+    <string name="nethistory_mark">depuis internet</string>
+    <string name="nethistory_credits">• Compléter depuis internet : anciens messages du canal lus sur demande depuis des pages publiques de tiers : lorastats.pl, serveurs MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net et potatomesh.net. Leurs codes ne sont pas repris.</string>
+</resources>

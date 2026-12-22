@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Recuperació de la xarxa</string>
+    <string name="nethistory_summary">Missatges del canal que falten de pàgines públiques, només quan ho demanes</string>
+    <string name="nethistory_info">La ràdio de vegades perd un missatge. Afegeix una pàgina que registri missatges i al costat de la cerca del canal apareixerà un botó de núvol. Tu tries fins on enrere i quin canal. Entren només missatges del canal que falten (mai els privats), marcats com a «de la xarxa», sense notificacions. La pàgina es consulta només en fer clic. Fins on arriba depèn de la pàgina: lorastats.pl guarda les últimes 24 hores (dades: lorastats.pl). Al navegador només funcionen les pàgines dels exemples.</string>
+    <string name="nethistory_mine">Les teves fonts</string>
+    <string name="nethistory_none">Encara no hi ha cap font.</string>
+    <string name="nethistory_own">La teva adreça</string>
+    <string name="nethistory_address">Adreça de la pàgina</string>
+    <string name="nethistory_add">Afegeix</string>
+    <string name="nethistory_remove">Elimina</string>
+    <string name="nethistory_examples">Exemples</string>
+    <string name="nethistory_how_far">Fins on enrere?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d dies</string>
+    <string name="nethistory_fetch">Descarrega</string>
+    <string name="nethistory_pick">Tria el canal per afegir a aquesta conversa:</string>
+    <string name="nethistory_count">missatges: %1$d</string>
+    <string name="nethistory_added">Missatges afegits: %1$d</string>
+    <string name="nethistory_nothing">Res trobat.</string>
+    <string name="nethistory_mark">de la xarxa</string>
+    <string name="nethistory_credits">• Recuperació de la xarxa: missatges antics del canal, llegits a petició de pàgines públiques de tercers: lorastats.pl, servidors MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net i potatomesh.net. No es fa servir cap codi seu.</string>
+</resources>

@@ -143,6 +143,8 @@ When "Start with the computer" is on, a "Start in the tray" switch appears under
 
 **Our firmware.** In the update screen choose “MT_SW”: the file for your board is downloaded from the MT_SW_FIRMWARE releases on GitHub and checked against its checksum. The newest version is taken by default and any other can be picked from the version list; the screen shows whether it is newer than the one on the device. In the file choice you can also pick a version from the list (original or ours) instead of your own file. The board model can be changed too (only within the same chip family, so foreign firmware is not written). “Original” holds the usual channels (stable, alpha, local file). Internet is needed.
 
+**Fill in from the internet.** When the radio misses something, add a page that records messages in “MT_SW features” → “Fill in from the internet”. A cloud button appears next to search in a channel: you choose how far back and which channel. Only missing channel messages are added, marked “from the internet”, without notifications. lorastats.pl keeps the last 24 hours. In the browser the pages from the examples work.
+
 **Received in the last 24 hours.** “MT_SW features” → “Received in the last 24 hours” shows messages as they came from the radio, even when the app closed before they reached the conversation. They disappear after 24 hours; they are in no file and in no backup.
 
 ## SOS

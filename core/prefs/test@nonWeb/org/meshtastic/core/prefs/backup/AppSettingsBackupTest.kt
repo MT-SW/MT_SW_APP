@@ -137,6 +137,16 @@ class AppSettingsBackupTest {
     }
 
     @Test
+    fun `the pages for filling in messages are saved`() = scope.runTest {
+        val from = stores("from")
+        from.ui.edit { it[stringPreferencesKey("history_sources")] = "MESHVIEW|meshview.mt-sw.pl" }
+
+        val json = from.export(SettingsBackupScope.All).decodeToString()
+
+        assertEquals(true, "history_sources" in json)
+    }
+
+    @Test
     fun `settings that belong to one installation are not saved`() = scope.runTest {
         val from = stores("from")
         from.ui.edit {

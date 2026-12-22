@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Completar desde internet</string>
+    <string name="nethistory_summary">Mensaxes do canal que faltan de páxinas públicas, só cando o pidas</string>
+    <string name="nethistory_info">A radio ás veces perde unha mensaxe. Engade unha páxina que rexistre mensaxes e aparecerá un botón de nube xunto á busca do canal. Ti escolles ata cando e que canal. Engádense só as mensaxes que faltan do canal (nunca as privadas), marcadas como «desde internet», sen avisos. A páxina consúltase só ao premer. Ata onde chega depende da páxina: lorastats.pl garda as últimas 24 horas (datos: lorastats.pl). No navegador só funcionan as páxinas dos exemplos.</string>
+    <string name="nethistory_mine">As túas fontes</string>
+    <string name="nethistory_none">Aínda non se engadiu ningunha fonte.</string>
+    <string name="nethistory_own">O teu propio enderezo</string>
+    <string name="nethistory_address">Enderezo da páxina</string>
+    <string name="nethistory_add">Engadir</string>
+    <string name="nethistory_remove">Quitar</string>
+    <string name="nethistory_examples">Exemplos</string>
+    <string name="nethistory_how_far">Ata cando atrás?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d días</string>
+    <string name="nethistory_fetch">Descargar</string>
+    <string name="nethistory_pick">Escolle o canal para incluír nesta conversa:</string>
+    <string name="nethistory_count">mensaxes: %1$d</string>
+    <string name="nethistory_added">Mensaxes engadidas: %1$d</string>
+    <string name="nethistory_nothing">Non se atopou nada.</string>
+    <string name="nethistory_mark">desde internet</string>
+    <string name="nethistory_credits">• Completar desde internet: mensaxes antigas do canal lidas a petición de páxinas públicas de terceiros: lorastats.pl, servidores MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net e potatomesh.net. Non se usa o seu código.</string>
+</resources>

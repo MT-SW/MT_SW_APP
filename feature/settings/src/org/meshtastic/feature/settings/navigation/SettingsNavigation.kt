@@ -71,6 +71,7 @@ import org.meshtastic.feature.settings.mtsw.ElementLookScreen
 import org.meshtastic.feature.settings.mtsw.MessageArchiveScreen
 import org.meshtastic.feature.settings.mtsw.MtSwFeaturesScreen
 import org.meshtastic.feature.settings.mtsw.MtSwOtherFeaturesScreen
+import org.meshtastic.feature.settings.mtsw.InternetHistoryScreen
 import org.meshtastic.feature.settings.mtsw.ReceivedHistoryScreen
 import org.meshtastic.feature.settings.mtsw.SmartFeaturesScreen
 import org.meshtastic.feature.settings.mtsw.SosScreen
@@ -560,6 +561,10 @@ fun EntryProviderScope<NavKey>.settingsGraph(
     entry<SettingsRoute.MessageArchive> {
         MessageArchiveScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() })
     }
+    entry<SettingsRoute.InternetHistory> {
+        InternetHistoryScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() })
+    }
+
     entry<SettingsRoute.ReceivedHistory> {
         ReceivedHistoryScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() })
     }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Fyll inn fra internett</string>
+    <string name="nethistory_summary">Manglende kanalmeldinger fra offentlige sider, bare når du ber om det</string>
+    <string name="nethistory_info">Radioen mister noen ganger en melding. Legg til en side som registrerer meldinger, så dukker det opp en skyknapp ved siden av søket i kanalen. Du velger hvor langt tilbake og hvilken kanal. Bare manglende kanalmeldinger legges til (aldri private), merket «fra internett», uten varsler. Siden spørres bare når du klikker. Hvor langt den rekker, avhenger av siden: lorastats.pl lagrer de siste 24 timene (data: lorastats.pl). I nettleseren fungerer bare sidene fra eksemplene.</string>
+    <string name="nethistory_mine">Dine kilder</string>
+    <string name="nethistory_none">Ingen kilde er lagt til ennå.</string>
+    <string name="nethistory_own">Din egen adresse</string>
+    <string name="nethistory_address">Sideadresse</string>
+    <string name="nethistory_add">Legg til</string>
+    <string name="nethistory_remove">Fjern</string>
+    <string name="nethistory_examples">Eksempler</string>
+    <string name="nethistory_how_far">Hvor langt tilbake?</string>
+    <string name="nethistory_hours">%1$d t</string>
+    <string name="nethistory_days">%1$d dager</string>
+    <string name="nethistory_fetch">Last ned</string>
+    <string name="nethistory_pick">Velg kanalen som skal legges inn i denne samtalen:</string>
+    <string name="nethistory_count">meldinger: %1$d</string>
+    <string name="nethistory_added">Meldinger lagt til: %1$d</string>
+    <string name="nethistory_nothing">Fant ingenting.</string>
+    <string name="nethistory_mark">fra internett</string>
+    <string name="nethistory_credits">• Fyll inn fra internett: eldre kanalmeldinger som leses på forespørsel fra andres offentlige sider: lorastats.pl, MeshView-servere (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net og potatomesh.net. Ingen av deres kode brukes.</string>
+</resources>

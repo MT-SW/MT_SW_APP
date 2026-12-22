@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Fill in from the internet</string>
+    <string name="nethistory_summary">Missing channel messages from public pages, only when you ask</string>
+    <string name="nethistory_info">The radio sometimes misses a message. Add a page that records messages and a cloud button appears next to search in a channel. You choose how far back and which channel. Only missing channel messages are added (never private ones), marked “from the internet”, without notifications. A page is asked only when you click. How far back it reaches depends on the page: lorastats.pl keeps the last 24 hours (data: lorastats.pl). In the browser only the pages from the examples work.</string>
+    <string name="nethistory_mine">Your sources</string>
+    <string name="nethistory_none">No source added yet.</string>
+    <string name="nethistory_own">Your own address</string>
+    <string name="nethistory_address">Page address</string>
+    <string name="nethistory_add">Add</string>
+    <string name="nethistory_remove">Remove</string>
+    <string name="nethistory_examples">Examples</string>
+    <string name="nethistory_how_far">How far back?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d days</string>
+    <string name="nethistory_fetch">Download</string>
+    <string name="nethistory_pick">Pick the channel to put into this conversation:</string>
+    <string name="nethistory_count">messages: %1$d</string>
+    <string name="nethistory_added">Messages added: %1$d</string>
+    <string name="nethistory_nothing">Nothing found.</string>
+    <string name="nethistory_mark">from the internet</string>
+    <string name="nethistory_credits">• Fill in from the internet: past channel messages read on request from public pages of others: lorastats.pl, MeshView servers (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net and potatomesh.net. No code of theirs is used.</string>
+</resources>

@@ -27,6 +27,7 @@ import io.ktor.client.statement.bodyAsBytes
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import org.meshtastic.core.common.util.CommonUri
+import org.meshtastic.core.network.webRelayUrl
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.ui.util.readWebFile
 import org.meshtastic.core.ui.util.writeWebFile
@@ -74,7 +75,7 @@ class WebFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
      * The same file through `fw` next to the page: the release hosts answer browsers from their own origins only, so
      * our server passes public firmware files on. Nothing of the user's goes with the request.
      */
-    private fun relay(url: String): String = "fw?u=${CommonUri.encode(url)}"
+    private fun relay(url: String): String = webRelayUrl(url) ?: url
 
     private suspend fun fetchBytes(url: String, onProgress: (Float) -> Unit): ByteArray? = try {
         val response =

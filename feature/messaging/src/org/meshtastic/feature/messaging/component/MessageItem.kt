@@ -105,6 +105,7 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.model.TRANSPORT_INTERNET_HISTORY
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.MessageStatus
@@ -115,6 +116,7 @@ import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.isAckProofForged
 import org.meshtastic.core.repository.MuteDurations
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.nethistory_mark
 import org.meshtastic.core.resources.a11y_message_from
 import org.meshtastic.core.resources.action_react_with_emoji
 import org.meshtastic.core.resources.action_select_message
@@ -166,6 +168,7 @@ import org.meshtastic.core.ui.component.pressSpring
 import org.meshtastic.core.ui.component.styledControl
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.emoji.EmojiPickerDialog
+import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.FormatQuote
 import org.meshtastic.core.ui.icon.HopCount
@@ -798,42 +801,56 @@ fun MessageItem(
                                         tint = MaterialTheme.colorScheme.StatusDisconnected,
                                     )
                                 }
-                                TransportIcon(
-                                    transport = message.transportMechanism,
-                                    viaMqtt = message.viaMqtt,
-                                    modifier = Modifier.size(14.dp),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                if (message.hopsAway == 0 && !message.viaMqtt) {
-                                    Snr(message.snr)
-                                    Rssi(message.rssi, displayOffset = LocalLnaCorrection.current.localGain)
-                                } else {
+                                if (message.transportMechanism == TRANSPORT_INTERNET_HISTORY) {
                                     Icon(
-                                        imageVector = MeshtasticIcons.HopCount,
+                                        imageVector = MeshtasticIcons.CloudDownload,
                                         contentDescription = null,
                                         modifier = Modifier.size(14.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    ) {
-                                        Text(
-                                            text = if (message.hopsAway >= 0) message.hopsAway.toString() else "?",
-                                            style = metadataStyle,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    Text(
+                                        text = stringResource(Res.string.nethistory_mark),
+                                        style = metadataStyle,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                } else {
+                                    TransportIcon(
+                                        transport = message.transportMechanism,
+                                        viaMqtt = message.viaMqtt,
+                                        modifier = Modifier.size(14.dp),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    if (message.hopsAway == 0 && !message.viaMqtt) {
+                                        Snr(message.snr)
+                                        Rssi(message.rssi, displayOffset = LocalLnaCorrection.current.localGain)
+                                    } else {
+                                        Icon(
+                                            imageVector = MeshtasticIcons.HopCount,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(14.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
-                                        if (message.hopsAway > 0) {
-                                            HopsBars(
-                                                hops = message.hopsAway,
-                                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            )
-                                        }
-                                        if (relayNode != null) {
-                                            RelayedByLabel(
-                                                relayNode = relayNode,
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        ) {
+                                            Text(
+                                                text = if (message.hopsAway >= 0) message.hopsAway.toString() else "?",
+                                                style = metadataStyle,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
+                                            if (message.hopsAway > 0) {
+                                                HopsBars(
+                                                    hops = message.hopsAway,
+                                                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
+                                            if (relayNode != null) {
+                                                RelayedByLabel(
+                                                    relayNode = relayNode,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
                                         }
                                     }
                                 }

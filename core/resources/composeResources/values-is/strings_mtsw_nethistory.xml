@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Fylla inn af netinu</string>
+    <string name="nethistory_summary">Vantar skilaboð rásar af opinberum síðum, aðeins þegar þú biður um það</string>
+    <string name="nethistory_info">Útvarpið missir stundum af skilaboðum. Bættu við síðu sem skráir skilaboð og við hlið leitarinnar í rásinni birtist skýjahnappur. Þú velur hversu langt aftur og hvaða rás. Aðeins vantar skilaboð rásarinnar eru bætt við (aldrei einkaskilaboð), merkt „af netinu“, án tilkynninga. Síðan er spurð aðeins við smell. Hversu langt hún nær fer eftir síðunni: lorastats.pl geymir síðustu 24 klukkustundirnar (gögn: lorastats.pl). Í vafranum virka aðeins síðurnar úr dæmunum.</string>
+    <string name="nethistory_mine">Heimildirnar þínar</string>
+    <string name="nethistory_none">Engin heimild hefur verið bætt við enn.</string>
+    <string name="nethistory_own">Þitt eigið vistfang</string>
+    <string name="nethistory_address">Vistfang síðu</string>
+    <string name="nethistory_add">Bæta við</string>
+    <string name="nethistory_remove">Fjarlægja</string>
+    <string name="nethistory_examples">Dæmi</string>
+    <string name="nethistory_how_far">Hversu langt aftur?</string>
+    <string name="nethistory_hours">%1$d klst.</string>
+    <string name="nethistory_days">%1$d dagar</string>
+    <string name="nethistory_fetch">Sækja</string>
+    <string name="nethistory_pick">Veldu rásina sem á að setja inn í þetta samtal:</string>
+    <string name="nethistory_count">skilaboð: %1$d</string>
+    <string name="nethistory_added">Skilaboð bætt við: %1$d</string>
+    <string name="nethistory_nothing">Ekkert fannst.</string>
+    <string name="nethistory_mark">af netinu</string>
+    <string name="nethistory_credits">• Fylla inn af netinu: eldri skilaboð rásar sem eru lesin eftir beiðni af opinberum síðum annarra: lorastats.pl, MeshView-netþjónar (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net og potatomesh.net. Enginn kóði frá þeim er notaður.</string>
+</resources>

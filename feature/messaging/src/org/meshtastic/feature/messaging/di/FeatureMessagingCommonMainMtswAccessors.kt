@@ -19,6 +19,10 @@ package org.meshtastic.feature.messaging.di
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import org.meshtastic.core.repository.FileService
+import org.meshtastic.core.repository.HistorySourcePrefs
+import org.meshtastic.core.repository.InternetHistory
+import org.meshtastic.core.repository.NodeRepository
+import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.SenderMutePrefs
 import org.meshtastic.core.repository.TranslatorModelManager
 import org.meshtastic.core.repository.UiPrefs
@@ -30,6 +34,10 @@ import org.meshtastic.feature.messaging.translation.MessageTranslationService
 @ContributesTo(AppScope::class)
 interface FeatureMessagingCommonMainMtswAccessors {
     val dictationService: DictationService
+    val historySourcePrefs: HistorySourcePrefs
+    val internetHistory: InternetHistory
+    val nodeRepository: NodeRepository
+    val packetRepository: PacketRepository
     val fileService: FileService
     val hikeImporter: HikeImporter
     val messageTranslationService: MessageTranslationService

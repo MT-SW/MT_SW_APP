@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Ranpli soti sou entènèt</string>
+    <string name="nethistory_summary">Mesaj kanal ki manke nan paj piblik yo, sèlman lè ou mande</string>
+    <string name="nethistory_info">Radyo a pafwa rate yon mesaj. Ajoute yon paj ki anrejistre mesaj yo epi yon bouton nyaj ap parèt akote rechèch kanal la. Ou chwazi jiska ki dat ak ki kanal. Yo ajoute sèlman mesaj kanal ki manke yo (pa janm mesaj prive), make ak “soti sou entènèt”, san notifikasyon. Yo mande paj la sèlman lè ou klike. Jiska ki kote li ale depann de paj la: lorastats.pl kenbe 24 èdtan ki pi resan yo (done: lorastats.pl). Nan navigatè a sèlman paj yo nan egzanp yo mache.</string>
+    <string name="nethistory_mine">Sous ou yo</string>
+    <string name="nethistory_none">Poko gen okenn sous ajoute.</string>
+    <string name="nethistory_own">Pwòp adrès ou</string>
+    <string name="nethistory_address">Adrès paj la</string>
+    <string name="nethistory_add">Ajoute</string>
+    <string name="nethistory_remove">Retire</string>
+    <string name="nethistory_examples">Egzanp</string>
+    <string name="nethistory_how_far">Jiska ki dat?</string>
+    <string name="nethistory_hours">%1$d è</string>
+    <string name="nethistory_days">%1$d jou</string>
+    <string name="nethistory_fetch">Telechaje</string>
+    <string name="nethistory_pick">Chwazi kanal ki pou mete nan konvèsasyon sa a:</string>
+    <string name="nethistory_count">mesaj: %1$d</string>
+    <string name="nethistory_added">Mesaj ajoute: %1$d</string>
+    <string name="nethistory_nothing">Pa gen anyen ki jwenn.</string>
+    <string name="nethistory_mark">soti sou entènèt</string>
+    <string name="nethistory_credits">• Ranpli soti sou entènèt: ansyen mesaj kanal yo ki li sou demann nan paj piblik lòt moun yo: lorastats.pl, sèvè MeshView yo (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net ak potatomesh.net. Yo pa itilize kòd yo.</string>
+</resources>

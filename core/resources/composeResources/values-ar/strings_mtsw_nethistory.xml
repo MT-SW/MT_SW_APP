@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">املأ من الإنترنت</string>
+    <string name="nethistory_summary">رسائل القناة المفقودة من الصفحات العامة، فقط عند طلبك</string>
+    <string name="nethistory_info">أحيانًا يفوّت الراديو رسالة. أضف صفحة تسجّل الرسائل فيظهر زر السحابة بجانب البحث في القناة. أنت تختار المدة والقناة. تُضاف رسائل القناة المفقودة فقط (لا الخاصة أبدًا)، وتُعلَّم “من الإنترنت” دون إشعارات. تُطلب الصفحة فقط عند النقر. المدة التي تصل إليها تعتمد على الصفحة: يحتفظ lorastats.pl بآخر 24 ساعة (البيانات: lorastats.pl). في المتصفح تعمل فقط الصفحات الواردة في الأمثلة.</string>
+    <string name="nethistory_mine">مصادرك</string>
+    <string name="nethistory_none">لم تُضف أي مصدر بعد.</string>
+    <string name="nethistory_own">عنوانك الخاص</string>
+    <string name="nethistory_address">عنوان الصفحة</string>
+    <string name="nethistory_add">إضافة</string>
+    <string name="nethistory_remove">حذف</string>
+    <string name="nethistory_examples">أمثلة</string>
+    <string name="nethistory_how_far">إلى متى للخلف؟</string>
+    <string name="nethistory_hours">%1$d س</string>
+    <string name="nethistory_days">%1$d أيام</string>
+    <string name="nethistory_fetch">تنزيل</string>
+    <string name="nethistory_pick">اختر القناة لإدراجها في هذه المحادثة:</string>
+    <string name="nethistory_count">الرسائل: %1$d</string>
+    <string name="nethistory_added">الرسائل المضافة: %1$d</string>
+    <string name="nethistory_nothing">لم يُعثر على شيء.</string>
+    <string name="nethistory_mark">من الإنترنت</string>
+    <string name="nethistory_credits">• الملء من الإنترنت: رسائل القناة القديمة التي تُقرأ عند الطلب من الصفحات العامة للآخرين: lorastats.pl، وخوادم MeshView (pablorevilla-meshtastic/meshview)، وmeshtastic.liamcottle.net وpotatomesh.net. لا يُستخدم أي كود منها.</string>
+</resources>

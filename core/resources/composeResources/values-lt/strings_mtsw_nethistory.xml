@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Papildyti iš interneto</string>
+    <string name="nethistory_summary">Trūkstami kanalo pranešimai iš viešų puslapių, tik kai paprašysite</string>
+    <string name="nethistory_info">Radijas kartais praleidžia pranešimą. Pridėkite puslapį, kuris įrašo pranešimus, ir šalia paieškos kanale atsiras debesies mygtukas. Pasirenkate, kiek laiko atgal ir kurį kanalą. Pridedami tik trūkstami kanalo pranešimai (niekada privatūs), pažymėti „iš interneto“, be pranešimų. Puslapis klausiamas tik paspaudus. Kiek toli siekia, priklauso nuo puslapio: lorastats.pl saugo paskutines 24 valandas (duomenys: lorastats.pl). Naršyklėje veikia tik pavyzdžių puslapiai.</string>
+    <string name="nethistory_mine">Jūsų šaltiniai</string>
+    <string name="nethistory_none">Šaltinis dar nepridėtas.</string>
+    <string name="nethistory_own">Jūsų adresas</string>
+    <string name="nethistory_address">Puslapio adresas</string>
+    <string name="nethistory_add">Pridėti</string>
+    <string name="nethistory_remove">Pašalinti</string>
+    <string name="nethistory_examples">Pavyzdžiai</string>
+    <string name="nethistory_how_far">Kiek laiko atgal?</string>
+    <string name="nethistory_hours">%1$d val.</string>
+    <string name="nethistory_days">%1$d d.</string>
+    <string name="nethistory_fetch">Atsisiųsti</string>
+    <string name="nethistory_pick">Pasirinkite kanalą, kurį įtraukti į šį pokalbį:</string>
+    <string name="nethistory_count">pranešimų: %1$d</string>
+    <string name="nethistory_added">Pridėta pranešimų: %1$d</string>
+    <string name="nethistory_nothing">Nieko nerasta.</string>
+    <string name="nethistory_mark">iš interneto</string>
+    <string name="nethistory_credits">• Papildyti iš interneto: senesni kanalo pranešimai, skaitomi pagal prašymą iš kitų viešų puslapių: lorastats.pl, MeshView serveriai (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net ir potatomesh.net. Jų kodas nenaudojamas.</string>
+</resources>

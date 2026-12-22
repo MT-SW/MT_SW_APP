@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">從網路補齊</string>
+    <string name="nethistory_summary">從公開網頁補回頻道遺漏的訊息，僅在您要求時</string>
+    <string name="nethistory_info">無線電有時會漏掉訊息。新增一個會記錄訊息的網頁後，頻道搜尋旁會出現雲端按鈕。您可以選擇往前追溯多久、哪個頻道。只會加入頻道中遺漏的訊息（絕不包含私訊），並標示為「來自網路」，不會發出通知。只有在點擊時才會查詢網頁。能追溯多遠取決於網頁：lorastats.pl 保存最近 24 小時（資料：lorastats.pl）。瀏覽器中只有範例中的網頁可用。</string>
+    <string name="nethistory_mine">您的來源</string>
+    <string name="nethistory_none">尚未新增任何來源。</string>
+    <string name="nethistory_own">您自己的位址</string>
+    <string name="nethistory_address">網頁位址</string>
+    <string name="nethistory_add">新增</string>
+    <string name="nethistory_remove">移除</string>
+    <string name="nethistory_examples">範例</string>
+    <string name="nethistory_how_far">要往前追溯多久？</string>
+    <string name="nethistory_hours">%1$d 小時</string>
+    <string name="nethistory_days">%1$d 天</string>
+    <string name="nethistory_fetch">下載</string>
+    <string name="nethistory_pick">選擇要放入此對話的頻道：</string>
+    <string name="nethistory_count">訊息：%1$d</string>
+    <string name="nethistory_added">已加入訊息：%1$d</string>
+    <string name="nethistory_nothing">找不到任何內容。</string>
+    <string name="nethistory_mark">來自網路</string>
+    <string name="nethistory_credits">• 從網路補齊：依請求從他人的公開網頁讀取的過往頻道訊息：lorastats.pl、MeshView 伺服器（pablorevilla-meshtastic/meshview）、meshtastic.liamcottle.net、potatomesh.net。未使用其任何程式碼。</string>
+</resources>

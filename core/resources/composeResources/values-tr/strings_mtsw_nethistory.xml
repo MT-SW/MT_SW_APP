@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">İnternetten tamamla</string>
+    <string name="nethistory_summary">Herkese açık sayfalardan eksik kanal mesajları, yalnızca istediğinizde</string>
+    <string name="nethistory_info">Telsiz bazen bir mesajı kaçırır. Mesajları kaydeden bir sayfa ekleyin; kanal aramasının yanında bir bulut düğmesi belirir. Ne kadar geriye gidileceğini ve hangi kanalın seçileceğini siz belirlersiniz. Yalnızca kanalın eksik mesajları eklenir (özel mesajlar hiçbir zaman), “internetten” olarak işaretlenir, bildirim gelmez. Sayfa yalnızca tıklandığında sorgulanır. Ne kadar geriye gittiği sayfaya bağlıdır: lorastats.pl son 24 saati tutar (veriler: lorastats.pl). Tarayıcıda yalnızca örnekteki sayfalar çalışır.</string>
+    <string name="nethistory_mine">Kaynaklarınız</string>
+    <string name="nethistory_none">Henüz kaynak eklenmedi.</string>
+    <string name="nethistory_own">Kendi adresiniz</string>
+    <string name="nethistory_address">Sayfa adresi</string>
+    <string name="nethistory_add">Ekle</string>
+    <string name="nethistory_remove">Kaldır</string>
+    <string name="nethistory_examples">Örnekler</string>
+    <string name="nethistory_how_far">Ne kadar geriye?</string>
+    <string name="nethistory_hours">%1$d sa</string>
+    <string name="nethistory_days">%1$d gün</string>
+    <string name="nethistory_fetch">İndir</string>
+    <string name="nethistory_pick">Bu sohbete eklenecek kanalı seçin:</string>
+    <string name="nethistory_count">mesaj: %1$d</string>
+    <string name="nethistory_added">Eklenen mesaj: %1$d</string>
+    <string name="nethistory_nothing">Hiçbir şey bulunamadı.</string>
+    <string name="nethistory_mark">internetten</string>
+    <string name="nethistory_credits">• İnternetten tamamla: başkalarının herkese açık sayfalarından istek üzerine okunan eski kanal mesajları: lorastats.pl, MeshView sunucuları (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net ve potatomesh.net. Onların kodu kullanılmaz.</string>
+</resources>

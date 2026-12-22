@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Doplnit z internetu</string>
+    <string name="nethistory_summary">Chybějící zprávy kanálu z veřejných stránek, jen když si to vyžádáte</string>
+    <string name="nethistory_info">Rádio občas zprávu mine. Přidejte stránku, která zprávy zaznamenává, a vedle hledání v kanálu se objeví tlačítko s oblakem. Sami zvolíte, jak daleko zpět a který kanál. Přidají se jen chybějící zprávy kanálu (nikdy soukromé), označené „z internetu“, bez upozornění. Stránka se dotazuje jen po kliknutí. Jak daleko sahá, závisí na stránce: lorastats.pl uchovává posledních 24 hodin (data: lorastats.pl). V prohlížeči fungují jen stránky z příkladů.</string>
+    <string name="nethistory_mine">Vaše zdroje</string>
+    <string name="nethistory_none">Zatím nebyl přidán žádný zdroj.</string>
+    <string name="nethistory_own">Vaše adresa</string>
+    <string name="nethistory_address">Adresa stránky</string>
+    <string name="nethistory_add">Přidat</string>
+    <string name="nethistory_remove">Odebrat</string>
+    <string name="nethistory_examples">Příklady</string>
+    <string name="nethistory_how_far">Jak daleko zpět?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d dní</string>
+    <string name="nethistory_fetch">Stáhnout</string>
+    <string name="nethistory_pick">Vyberte kanál, který chcete přidat do této konverzace:</string>
+    <string name="nethistory_count">zpráv: %1$d</string>
+    <string name="nethistory_added">Přidáno zpráv: %1$d</string>
+    <string name="nethistory_nothing">Nic nebylo nalezeno.</string>
+    <string name="nethistory_mark">z internetu</string>
+    <string name="nethistory_credits">• Doplnění z internetu: starší zprávy kanálu čtené na žádost z veřejných stránek jiných: lorastats.pl, servery MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net a potatomesh.net. Jejich kód se nepoužívá.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Líon isteach ón idirlíon</string>
+    <string name="nethistory_summary">Teachtaireachtaí cainéil atá ar iarraidh ó leathanaigh phoiblí, ach amháin nuair a iarrann tú</string>
+    <string name="nethistory_info">Uaireanta cailleann an raidió teachtaireacht. Cuir leathanach leis a thaifeadann teachtaireachtaí agus beidh cnaipe scamall le feiceáil in aice leis an gcuardach cainéil. Roghnaíonn tú cé chomh fada siar agus cén cainéal. Ní chuirtear leis ach teachtaireachtaí ar iarraidh ó chainéal (riamh na príobháideacha), marcáilte „ón idirlíon“, gan fógraí. Ní iarrtar an leathanach ach nuair a chliceáil tú. Cé chomh fada siar a théann sé, braitheann sé ar an leathanach: coimeádann lorastats.pl na 24 uair an chloig is déanaí (sonraí: lorastats.pl). Sa bhrabhsálaí ní oibríonn ach leathanaigh na samplaí.</string>
+    <string name="nethistory_mine">Do fhoinsí</string>
+    <string name="nethistory_none">Níl foinse ar bith curtha leis go fóill.</string>
+    <string name="nethistory_own">Do sheoladh féin</string>
+    <string name="nethistory_address">Seoladh an leathanaigh</string>
+    <string name="nethistory_add">Cuir leis</string>
+    <string name="nethistory_remove">Bain</string>
+    <string name="nethistory_examples">Samplaí</string>
+    <string name="nethistory_how_far">Cé chomh fada siar?</string>
+    <string name="nethistory_hours">%1$d u</string>
+    <string name="nethistory_days">%1$d lá</string>
+    <string name="nethistory_fetch">Íosluchtaigh</string>
+    <string name="nethistory_pick">Roghnaigh an cainéal le cur sa chomhrá seo:</string>
+    <string name="nethistory_count">teachtaireachtaí: %1$d</string>
+    <string name="nethistory_added">Teachtaireachtaí curtha leis: %1$d</string>
+    <string name="nethistory_nothing">Níor aimsíodh faic.</string>
+    <string name="nethistory_mark">ón idirlíon</string>
+    <string name="nethistory_credits">• Líon isteach ón idirlíon: seanteachtaireachtaí cainéil a léitear ar iarraidh ó leathanaigh phoiblí daoine eile: lorastats.pl, freastalaithe MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net agus potatomesh.net. Ní úsáidtear a gcód.</string>
+</resources>

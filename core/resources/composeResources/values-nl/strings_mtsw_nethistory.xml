@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Aanvullen van internet</string>
+    <string name="nethistory_summary">Ontbrekende kanaalberichten van openbare sites, alleen als je erom vraagt</string>
+    <string name="nethistory_info">De radio mist soms een bericht. Voeg een pagina toe die berichten vastlegt, dan verschijnt naast het zoeken in het kanaal een wolkknop. Je kiest hoe ver terug en welk kanaal. Alleen ontbrekende kanaalberichten worden toegevoegd (nooit privéberichten), gemarkeerd als «van internet», zonder meldingen. De pagina wordt alleen bevraagd bij klikken. Hoe ver die teruggaat, hangt van de pagina af: lorastats.pl bewaart de laatste 24 uur (gegevens: lorastats.pl). In de browser werken alleen de sites uit de voorbeelden.</string>
+    <string name="nethistory_mine">Jouw bronnen</string>
+    <string name="nethistory_none">Nog geen bron toegevoegd.</string>
+    <string name="nethistory_own">Jouw eigen adres</string>
+    <string name="nethistory_address">Paginaadres</string>
+    <string name="nethistory_add">Toevoegen</string>
+    <string name="nethistory_remove">Verwijderen</string>
+    <string name="nethistory_examples">Voorbeelden</string>
+    <string name="nethistory_how_far">Hoe ver terug?</string>
+    <string name="nethistory_hours">%1$d u</string>
+    <string name="nethistory_days">%1$d dagen</string>
+    <string name="nethistory_fetch">Downloaden</string>
+    <string name="nethistory_pick">Kies het kanaal om in dit gesprek op te nemen:</string>
+    <string name="nethistory_count">berichten: %1$d</string>
+    <string name="nethistory_added">Toegevoegde berichten: %1$d</string>
+    <string name="nethistory_nothing">Niets gevonden.</string>
+    <string name="nethistory_mark">van internet</string>
+    <string name="nethistory_credits">• Aanvullen van internet: oudere kanaalberichten die op verzoek worden gelezen van openbare sites van anderen: lorastats.pl, MeshView-servers (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net en potatomesh.net. Er wordt geen code van hen gebruikt.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Dopolni iz interneta</string>
+    <string name="nethistory_summary">Manjkajoča sporočila kanala z javnih strani, samo ko zahtevate</string>
+    <string name="nethistory_info">Radio včasih zgreši sporočilo. Dodajte stran, ki beleži sporočila, in poleg iskanja v kanalu se pojavi gumb z oblakom. Sami izberete, kako daleč nazaj in kateri kanal. Dodajo se samo manjkajoča sporočila kanala (nikoli zasebna), označena kot »z interneta«, brez obvestil. Stran se poizveduje šele ob kliku. Kako daleč sega, je odvisno od strani: lorastats.pl hrani zadnjih 24 ur (podatki: lorastats.pl). V brskalniku delujejo le strani iz primerov.</string>
+    <string name="nethistory_mine">Vaši viri</string>
+    <string name="nethistory_none">Vir še ni dodan.</string>
+    <string name="nethistory_own">Vaš naslov</string>
+    <string name="nethistory_address">Naslov strani</string>
+    <string name="nethistory_add">Dodaj</string>
+    <string name="nethistory_remove">Odstrani</string>
+    <string name="nethistory_examples">Primeri</string>
+    <string name="nethistory_how_far">Kako daleč nazaj?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d dni</string>
+    <string name="nethistory_fetch">Prenesi</string>
+    <string name="nethistory_pick">Izberite kanal, ki ga želite dodati v ta pogovor:</string>
+    <string name="nethistory_count">sporočil: %1$d</string>
+    <string name="nethistory_added">Dodanih sporočil: %1$d</string>
+    <string name="nethistory_nothing">Ni najdeno ničesar.</string>
+    <string name="nethistory_mark">z interneta</string>
+    <string name="nethistory_credits">• Dopolni iz interneta: starejša sporočila kanala, prebrana na zahtevo z javnih strani drugih: lorastats.pl, strežniki MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net in potatomesh.net. Njihova koda se ne uporablja.</string>
+</resources>

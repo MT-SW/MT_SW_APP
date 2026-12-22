@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Plotëso nga interneti</string>
+    <string name="nethistory_summary">Mesazhet e munguara të kanalit nga faqe publike, vetëm kur kërkoni</string>
+    <string name="nethistory_info">Radio ndonjëherë humbet një mesazh. Shtoni një faqe që regjistron mesazhet dhe pranë kërkimit në kanal shfaqet një buton me re. Ju zgjidhni sa larg prapa dhe cilin kanal. Shtohen vetëm mesazhet e munguara të kanalit (kurrë ato private), të shënuara si „nga interneti“, pa njoftime. Faqja kërkohet vetëm me klikim. Sa larg shkon varet nga faqja: lorastats.pl mban 24 orët e fundit (të dhënat: lorastats.pl). Në shfletues funksionojnë vetëm faqet e shembujve.</string>
+    <string name="nethistory_mine">Burimet tuaja</string>
+    <string name="nethistory_none">Ende nuk është shtuar asnjë burim.</string>
+    <string name="nethistory_own">Adresa juaj</string>
+    <string name="nethistory_address">Adresa e faqes</string>
+    <string name="nethistory_add">Shto</string>
+    <string name="nethistory_remove">Hiq</string>
+    <string name="nethistory_examples">Shembuj</string>
+    <string name="nethistory_how_far">Sa larg prapa?</string>
+    <string name="nethistory_hours">%1$d o</string>
+    <string name="nethistory_days">%1$d ditë</string>
+    <string name="nethistory_fetch">Shkarko</string>
+    <string name="nethistory_pick">Zgjidhni kanalin për ta futur në këtë bisedë:</string>
+    <string name="nethistory_count">mesazhe: %1$d</string>
+    <string name="nethistory_added">Mesazhe të shtuara: %1$d</string>
+    <string name="nethistory_nothing">Nuk u gjet asgjë.</string>
+    <string name="nethistory_mark">nga interneti</string>
+    <string name="nethistory_credits">• Plotëso nga interneti: mesazhe të vjetra të kanalit të lexuara me kërkesë nga faqe publike të të tjerëve: lorastats.pl, serverët MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net dhe potatomesh.net. Kodi i tyre nuk përdoret.</string>
+</resources>

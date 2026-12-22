@@ -25,6 +25,7 @@ import org.meshtastic.core.domain.usecase.settings.NodePresenceUseCase
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AssistantMemory
 import org.meshtastic.core.repository.FileService
+import org.meshtastic.core.repository.HistorySourcePrefs
 import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.MessageArchivePrefs
 import org.meshtastic.core.repository.MessageArchiver
@@ -45,6 +46,7 @@ interface FeatureSettingsCommonMainMtswAccessors {
     val applicationCoroutineScope: ApplicationCoroutineScope
     val assistantMemory: AssistantMemory
     val fileService: FileService
+    val historySourcePrefs: HistorySourcePrefs
     val generateVanityKeyUseCase: GenerateVanityKeyUseCase
     val hiddenFeaturesUnlock: HiddenFeaturesUnlock
     val meshNotificationManager: MeshNotificationManager

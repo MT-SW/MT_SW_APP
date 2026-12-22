@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Täydennä internetistä</string>
+    <string name="nethistory_summary">Kanavan puuttuvat viestit julkisilta sivuilta, vain pyydettäessä</string>
+    <string name="nethistory_info">Radio joskus missaa viestin. Lisää sivu, joka tallentaa viestejä, niin kanavan haun viereen ilmestyy pilvipainike. Valitset, kuinka pitkälle taaksepäin ja mikä kanava. Lisätään vain kanavan puuttuvat viestit (ei koskaan yksityisiä), merkittyinä ”internetistä”, ilman ilmoituksia. Sivu kysytään vain painalluksesta. Kuinka pitkälle se ulottuu, riippuu sivusta: lorastats.pl säilyttää viimeiset 24 tuntia (tiedot: lorastats.pl). Selaimessa toimivat vain esimerkkien sivut.</string>
+    <string name="nethistory_mine">Lähteesi</string>
+    <string name="nethistory_none">Lähdettä ei ole vielä lisätty.</string>
+    <string name="nethistory_own">Oma osoitteesi</string>
+    <string name="nethistory_address">Sivun osoite</string>
+    <string name="nethistory_add">Lisää</string>
+    <string name="nethistory_remove">Poista</string>
+    <string name="nethistory_examples">Esimerkit</string>
+    <string name="nethistory_how_far">Kuinka pitkälle taakse?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d päivää</string>
+    <string name="nethistory_fetch">Lataa</string>
+    <string name="nethistory_pick">Valitse keskusteluun lisättävä kanava:</string>
+    <string name="nethistory_count">viestejä: %1$d</string>
+    <string name="nethistory_added">Lisätty viestejä: %1$d</string>
+    <string name="nethistory_nothing">Ei löytynyt mitään.</string>
+    <string name="nethistory_mark">internetistä</string>
+    <string name="nethistory_credits">• Täydennä internetistä: kanavan aiemmat viestit, jotka luetaan pyynnöstä muiden julkisilta sivuilta: lorastats.pl, MeshView-palvelimet (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net ja potatomesh.net. Niiden koodia ei käytetä.</string>
+</resources>

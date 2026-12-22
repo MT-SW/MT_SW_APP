@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Uzupełnij z sieci</string>
+    <string name="nethistory_summary">Brakujące wiadomości kanału z publicznych stron, tylko na Twoje żądanie</string>
+    <string name="nethistory_info">Radio czasem czegoś nie złapie. Dodaj stronę, która zapisuje wiadomości, a w kanale obok lupy pojawi się chmurka. Po kliknięciu wybierasz, jak daleko wstecz i który kanał. Dodawane są tylko brakujące wiadomości do kanałów (nigdy prywatne), z dopiskiem „z internetu”, bez powiadomień. Strona jest odpytywana tylko na Twoje kliknięcie. Jak daleko wstecz sięga, zależy od strony: lorastats.pl ma ostatnie 24 godziny (dane: lorastats.pl). W przeglądarce działają tylko strony z listy przykładów.</string>
+    <string name="nethistory_mine">Twoje źródła</string>
+    <string name="nethistory_none">Nie dodano jeszcze żadnego źródła.</string>
+    <string name="nethistory_own">Własny adres</string>
+    <string name="nethistory_address">Adres strony</string>
+    <string name="nethistory_add">Dodaj</string>
+    <string name="nethistory_remove">Usuń</string>
+    <string name="nethistory_examples">Przykłady</string>
+    <string name="nethistory_how_far">Jak daleko wstecz?</string>
+    <string name="nethistory_hours">%1$d godz.</string>
+    <string name="nethistory_days">%1$d dni</string>
+    <string name="nethistory_fetch">Pobierz</string>
+    <string name="nethistory_pick">Wybierz kanał, który ma trafić do tej rozmowy:</string>
+    <string name="nethistory_count">wiadomości: %1$d</string>
+    <string name="nethistory_added">Dodano wiadomości: %1$d</string>
+    <string name="nethistory_nothing">Nic nie znaleziono.</string>
+    <string name="nethistory_mark">z internetu</string>
+    <string name="nethistory_credits">• Uzupełnij z sieci: dawne wiadomości kanałów czytane na żądanie z publicznych stron innych osób: lorastats.pl, serwery MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net i potatomesh.net. Nie używamy ich kodu.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Completar a partir da internet</string>
+    <string name="nethistory_summary">Mensagens do canal em falta de páginas públicas, só quando pedir</string>
+    <string name="nethistory_info">O rádio às vezes perde uma mensagem. Adicione uma página que registe mensagens e aparece um botão de nuvem junto à pesquisa no canal. Escolhe até quando recuar e qual canal. Só são adicionadas as mensagens em falta do canal (nunca as privadas), marcadas como «da internet», sem notificações. A página só é consultada ao clicar. Até onde recua depende da página: o lorastats.pl guarda as últimas 24 horas (dados: lorastats.pl). No navegador só funcionam as páginas dos exemplos.</string>
+    <string name="nethistory_mine">As suas fontes</string>
+    <string name="nethistory_none">Ainda não foi adicionada nenhuma fonte.</string>
+    <string name="nethistory_own">O seu próprio endereço</string>
+    <string name="nethistory_address">Endereço da página</string>
+    <string name="nethistory_add">Adicionar</string>
+    <string name="nethistory_remove">Remover</string>
+    <string name="nethistory_examples">Exemplos</string>
+    <string name="nethistory_how_far">Até quando recuar?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d dias</string>
+    <string name="nethistory_fetch">Transferir</string>
+    <string name="nethistory_pick">Escolha o canal a incluir nesta conversa:</string>
+    <string name="nethistory_count">mensagens: %1$d</string>
+    <string name="nethistory_added">Mensagens adicionadas: %1$d</string>
+    <string name="nethistory_nothing">Nada encontrado.</string>
+    <string name="nethistory_mark">da internet</string>
+    <string name="nethistory_credits">• Completar a partir da internet: mensagens antigas do canal lidas a pedido de páginas públicas de terceiros: lorastats.pl, servidores MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net e potatomesh.net. Não é usado nenhum código deles.</string>
+</resources>

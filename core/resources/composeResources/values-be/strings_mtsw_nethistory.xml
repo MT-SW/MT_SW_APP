@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Запоўніць з інтэрнэту</string>
+    <string name="nethistory_summary">Адсутныя паведамленні канала з публічных старонак, толькі калі вы просіце</string>
+    <string name="nethistory_info">Радыё часам прапускае паведамленне. Дадайце старонку, якая запісвае паведамленні, і побач з пошукам у канале будзе кнопка з хмарай. Вы выбіраеце, як далёка назад і які канал. Дадаюцца толькі адсутныя паведамленні канала (ніколі прыватныя), пазначаныя “з інтэрнэту”, без апавяшчэнняў. Старонка запытваецца толькі пры націску. Як далёка яна сягае, залежыць ад старонкі: lorastats.pl захоўвае апошнія 24 гадзіны (даныя: lorastats.pl). У браўзеры працуюць толькі старонкі з прыкладаў.</string>
+    <string name="nethistory_mine">Вашы крыніцы</string>
+    <string name="nethistory_none">Крыніца яшчэ не дададзена.</string>
+    <string name="nethistory_own">Ваш уласны адрас</string>
+    <string name="nethistory_address">Адрас старонкі</string>
+    <string name="nethistory_add">Дадаць</string>
+    <string name="nethistory_remove">Выдаліць</string>
+    <string name="nethistory_examples">Прыклады</string>
+    <string name="nethistory_how_far">Як далёка назад?</string>
+    <string name="nethistory_hours">%1$d г.</string>
+    <string name="nethistory_days">%1$d дн.</string>
+    <string name="nethistory_fetch">Загрузіць</string>
+    <string name="nethistory_pick">Выберыце канал для гэтай размовы:</string>
+    <string name="nethistory_count">паведамленняў: %1$d</string>
+    <string name="nethistory_added">Дададзена паведамленняў: %1$d</string>
+    <string name="nethistory_nothing">Нічога не знойдзена.</string>
+    <string name="nethistory_mark">з інтэрнэту</string>
+    <string name="nethistory_credits">• Запаўненне з інтэрнэту: старыя паведамленні канала, якія чытаюцца па запыце з публічных старонак іншых: lorastats.pl, серверы MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net і potatomesh.net. Іх код не выкарыстоўваецца.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Täienda internetist</string>
+    <string name="nethistory_summary">Puuduvad kanali sõnumid avalikelt lehtedelt, ainult siis, kui küsid</string>
+    <string name="nethistory_info">Raadio jätab mõnikord sõnumi vahele. Lisa leht, mis salvestab sõnumeid, ja kanali otsingu kõrvale ilmub pilvenupp. Sa valid, kui kaugele tagasi ja millist kanalit. Lisatakse ainult kanali puuduvad sõnumid (mitte kunagi privaatsed), märgitud „internetist“, ilma teavitusteta. Lehte päritakse ainult nupule vajutades. Kui kaugele see ulatub, sõltub lehest: lorastats.pl hoiab viimased 24 tundi (andmed: lorastats.pl). Brauseris töötavad ainult näidete lehed.</string>
+    <string name="nethistory_mine">Sinu allikad</string>
+    <string name="nethistory_none">Allikat pole veel lisatud.</string>
+    <string name="nethistory_own">Sinu oma aadress</string>
+    <string name="nethistory_address">Lehe aadress</string>
+    <string name="nethistory_add">Lisa</string>
+    <string name="nethistory_remove">Eemalda</string>
+    <string name="nethistory_examples">Näited</string>
+    <string name="nethistory_how_far">Kui kaugele tagasi?</string>
+    <string name="nethistory_hours">%1$d t</string>
+    <string name="nethistory_days">%1$d päeva</string>
+    <string name="nethistory_fetch">Laadi alla</string>
+    <string name="nethistory_pick">Vali kanal, mis sellesse vestlusse lisada:</string>
+    <string name="nethistory_count">sõnumeid: %1$d</string>
+    <string name="nethistory_added">Lisatud sõnumeid: %1$d</string>
+    <string name="nethistory_nothing">Midagi ei leitud.</string>
+    <string name="nethistory_mark">internetist</string>
+    <string name="nethistory_credits">• Täienda internetist: kanali varasemad sõnumid, mis loetakse nõudmisel teiste avalikelt lehtedelt: lorastats.pl, MeshView serverid (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net ja potatomesh.net. Nende koodi ei kasutata.</string>
+</resources>

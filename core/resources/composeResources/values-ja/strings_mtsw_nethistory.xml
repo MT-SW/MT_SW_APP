@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">インターネットから補完</string>
+    <string name="nethistory_summary">公開ページからチャンネルの不足メッセージを、要求したときだけ取得</string>
+    <string name="nethistory_info">無線機はときどきメッセージを取りこぼします。メッセージを記録するページを追加すると、チャンネル検索の横にクラウドボタンが表示されます。さかのぼる期間とチャンネルを選べます。チャンネルの不足メッセージだけが（個人宛てのものは含まず）「インターネットから」と表示され、通知なしで追加されます。ページへの問い合わせはボタンを押したときだけ行われます。さかのぼれる期間はページによって異なり、lorastats.pl は直近24時間を保存します（データ: lorastats.pl）。ブラウザでは例のページだけが動作します。</string>
+    <string name="nethistory_mine">あなたのソース</string>
+    <string name="nethistory_none">まだソースが追加されていません。</string>
+    <string name="nethistory_own">自分のアドレス</string>
+    <string name="nethistory_address">ページのアドレス</string>
+    <string name="nethistory_add">追加</string>
+    <string name="nethistory_remove">削除</string>
+    <string name="nethistory_examples">例</string>
+    <string name="nethistory_how_far">どこまでさかのぼりますか？</string>
+    <string name="nethistory_hours">%1$d時間</string>
+    <string name="nethistory_days">%1$d日</string>
+    <string name="nethistory_fetch">ダウンロード</string>
+    <string name="nethistory_pick">この会話に入れるチャンネルを選んでください:</string>
+    <string name="nethistory_count">メッセージ: %1$d</string>
+    <string name="nethistory_added">追加されたメッセージ: %1$d</string>
+    <string name="nethistory_nothing">見つかりませんでした。</string>
+    <string name="nethistory_mark">インターネットから</string>
+    <string name="nethistory_credits">• インターネットから補完: 他者の公開ページからリクエストに応じて読み取る過去のチャンネルメッセージ: lorastats.pl、MeshViewサーバー（pablorevilla-meshtastic/meshview）、meshtastic.liamcottle.net、potatomesh.net。それらのコードは使用していません。</string>
+</resources>

@@ -126,6 +126,7 @@ import org.meshtastic.core.resources.import_menu_in_top_bar
 import org.meshtastic.core.resources.input_hold_buzz
 import org.meshtastic.core.resources.intro_mtsw_planner_title
 import org.meshtastic.core.resources.journal_title
+import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.list_motion_scale
 import org.meshtastic.core.resources.list_motion_style
@@ -406,6 +407,7 @@ object SettingsSearchCatalog {
             Res.string.notification_test_title to SettingsRoute.DataAndLogs,
             Res.string.whats_new_title to SettingsRoute.MtSwFeatures,
             Res.string.journal_title to SettingsRoute.ReceivedHistory,
+            Res.string.nethistory_title to SettingsRoute.InternetHistory,
             Res.string.sos_title to SettingsRoute.Sos,
             Res.string.sos_section_nodes to SettingsRoute.Sos,
             Res.string.sos_section_bar to SettingsRoute.Sos,

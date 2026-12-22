@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">인터넷에서 채우기</string>
+    <string name="nethistory_summary">공개 페이지에서 채널의 누락된 메시지를 요청할 때만 가져옵니다</string>
+    <string name="nethistory_info">무전기가 가끔 메시지를 놓칩니다. 메시지를 기록하는 페이지를 추가하면 채널 검색 옆에 구름 버튼이 나타납니다. 얼마나 거슬러 올라갈지와 채널을 선택합니다. 채널의 누락된 메시지만 추가되며(개인 메시지는 제외), “인터넷에서”로 표시되고 알림은 없습니다. 페이지는 버튼을 누를 때만 조회됩니다. 얼마나 거슬러 올라가는지는 페이지에 따라 다릅니다. lorastats.pl은 최근 24시간을 보관합니다(데이터: lorastats.pl). 브라우저에서는 예시 페이지만 작동합니다.</string>
+    <string name="nethistory_mine">내 출처</string>
+    <string name="nethistory_none">아직 추가된 출처가 없습니다.</string>
+    <string name="nethistory_own">내 주소</string>
+    <string name="nethistory_address">페이지 주소</string>
+    <string name="nethistory_add">추가</string>
+    <string name="nethistory_remove">삭제</string>
+    <string name="nethistory_examples">예시</string>
+    <string name="nethistory_how_far">얼마나 거슬러 올라갈까요?</string>
+    <string name="nethistory_hours">%1$d시간</string>
+    <string name="nethistory_days">%1$d일</string>
+    <string name="nethistory_fetch">다운로드</string>
+    <string name="nethistory_pick">이 대화에 넣을 채널을 선택하세요:</string>
+    <string name="nethistory_count">메시지: %1$d</string>
+    <string name="nethistory_added">추가된 메시지: %1$d</string>
+    <string name="nethistory_nothing">찾은 항목이 없습니다.</string>
+    <string name="nethistory_mark">인터넷에서</string>
+    <string name="nethistory_credits">• 인터넷에서 채우기: 다른 사람들의 공개 페이지에서 요청 시 읽는 과거 채널 메시지: lorastats.pl, MeshView 서버(pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net, potatomesh.net. 이들의 코드는 사용하지 않습니다.</string>
+</resources>

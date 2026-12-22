@@ -143,6 +143,8 @@ Gdy włączysz „Uruchamiaj z komputerem”, pod spodem pojawia się przełącz
 
 **Nasze oprogramowanie.** Na ekranie aktualizacji wybierz „Nasze MT_SW”, a plik dla Twojej płytki pobierze się z wydań MT_SW_FIRMWARE na GitHubie i zostanie sprawdzony sumą kontrolną. Domyślnie brana jest najnowsza wersja, a z listy „wersja” wybierzesz dowolną inną; ekran pokazuje, czy jest nowsza od tej w urządzeniu. Przy wyborze pliku możesz też zamiast własnego pliku wskazać wersję z listy (oryginalną lub naszą). Model płytki też można zmienić (tylko w tej samej rodzinie układów, żeby nie wgrać obcego oprogramowania). „Oryginalne” to dawne kanały (stabilne, alpha, plik lokalny). Potrzebny internet.
 
+**Uzupełnij z sieci.** Gdy radio czegoś nie złapie, dodaj w „Funkcje MT_SW” → „Uzupełnij z sieci” stronę zapisującą wiadomości. W kanale obok lupy pojawi się chmurka: wybierasz, jak daleko wstecz i który kanał. Dodawane są tylko brakujące wiadomości kanałów, z dopiskiem „z internetu” i bez powiadomień. lorastats.pl ma ostatnie 24 godziny. W przeglądarce działają strony z listy przykładów.
+
 **Odebrane z 24 godzin.** „Funkcje MT_SW” → „Odebrane z 24 godzin” pokazuje wiadomości tak, jak przyszły z radia, nawet gdy aplikacja wyłączyła się, zanim trafiły do rozmowy. Po 24 godzinach znikają; nie ma ich w plikach ani w kopiach zapasowych.
 
 ## SOS

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Допуни са интернета</string>
+    <string name="nethistory_summary">Недостајуће поруке канала са јавних страница, само кад затражите</string>
+    <string name="nethistory_info">Радио понекад прескочи поруку. Додајте страницу која бележи поруке, па ће поред претраге канала да се појави дугме са облаком. Ви бирате колико уназад и који канал. Додају се само недостајуће поруке канала (никад приватне), означене као „са интернета“, без обавештења. Страница се прозива тек на клик. Колико далеко досеже, зависи од странице: lorastats.pl чува последња 24 сата (подаци: lorastats.pl). У прегледачу раде само странице из примера.</string>
+    <string name="nethistory_mine">Ваши извори</string>
+    <string name="nethistory_none">Још није додат извор.</string>
+    <string name="nethistory_own">Ваша адреса</string>
+    <string name="nethistory_address">Адреса странице</string>
+    <string name="nethistory_add">Додај</string>
+    <string name="nethistory_remove">Уклони</string>
+    <string name="nethistory_examples">Примери</string>
+    <string name="nethistory_how_far">Колико уназад?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d дана</string>
+    <string name="nethistory_fetch">Преузми</string>
+    <string name="nethistory_pick">Изаберите канал који ћете додати у овај разговор:</string>
+    <string name="nethistory_count">порука: %1$d</string>
+    <string name="nethistory_added">Додато порука: %1$d</string>
+    <string name="nethistory_nothing">Ништа није пронађено.</string>
+    <string name="nethistory_mark">са интернета</string>
+    <string name="nethistory_credits">• Допуни са интернета: старије поруке канала које се читају на захтев са јавних страница других: lorastats.pl, MeshView сервери (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net и potatomesh.net. Њихов код се не користи.</string>
+</resources>

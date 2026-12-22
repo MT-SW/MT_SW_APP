@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Доповнити з інтернету</string>
+    <string name="nethistory_summary">Пропущені повідомлення каналу з публічних сторінок, лише на ваш запит</string>
+    <string name="nethistory_info">Радіо інколи пропускає повідомлення. Додайте сторінку, яка записує повідомлення, і поруч із пошуком у каналі буде кнопка з хмаркою. Ви обираєте, наскільки далеко назад і який канал. Додаються лише пропущені повідомлення каналу (ніколи приватні), позначені «з інтернету», без сповіщень. Сторінка опитується лише після натискання. Наскільки далеко вона сягає, залежить від сторінки: lorastats.pl зберігає останні 24 години (дані: lorastats.pl). У браузері працюють лише сторінки з прикладів.</string>
+    <string name="nethistory_mine">Ваші джерела</string>
+    <string name="nethistory_none">Джерело ще не додано.</string>
+    <string name="nethistory_own">Ваша адреса</string>
+    <string name="nethistory_address">Адреса сторінки</string>
+    <string name="nethistory_add">Додати</string>
+    <string name="nethistory_remove">Видалити</string>
+    <string name="nethistory_examples">Приклади</string>
+    <string name="nethistory_how_far">Наскільки далеко назад?</string>
+    <string name="nethistory_hours">%1$d год</string>
+    <string name="nethistory_days">%1$d дн.</string>
+    <string name="nethistory_fetch">Завантажити</string>
+    <string name="nethistory_pick">Оберіть канал, який додати до цієї розмови:</string>
+    <string name="nethistory_count">повідомлень: %1$d</string>
+    <string name="nethistory_added">Додано повідомлень: %1$d</string>
+    <string name="nethistory_nothing">Нічого не знайдено.</string>
+    <string name="nethistory_mark">з інтернету</string>
+    <string name="nethistory_credits">• Доповнити з інтернету: минулі повідомлення каналу, що читаються за запитом з публічних сторінок інших: lorastats.pl, сервери MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net і potatomesh.net. Їхній код не використовується.</string>
+</resources>

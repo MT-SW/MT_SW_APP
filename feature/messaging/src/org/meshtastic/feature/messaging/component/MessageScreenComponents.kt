@@ -68,6 +68,7 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.QuickChatAction
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.alert_bell_text
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.cancel_reply
@@ -118,6 +119,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SecurityIcon
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.ArrowDownward
 import org.meshtastic.core.ui.icon.ChatBubbleOutline
@@ -414,6 +416,7 @@ fun MessageTopBar(
     onToggleShowFiltered: () -> Unit = {},
     onNavigateToFilterSettings: () -> Unit = {},
     onSearchClick: () -> Unit = {},
+    onInternetHistory: (() -> Unit)? = null,
     bulk: BulkActions? = null,
     onOpenInPanel: (() -> Unit)? = null,
 ) = TopAppBar(
@@ -439,6 +442,14 @@ fun MessageTopBar(
     actions = {
         SosBarAction(screen = SosBarScreen.MESSAGES)
         OpenInPanelButton(onOpenInPanel)
+        onInternetHistory?.let {
+            IconButton(onClick = it) {
+                Icon(
+                    imageVector = MeshtasticIcons.CloudDownload,
+                    contentDescription = stringResource(Res.string.nethistory_title),
+                )
+            }
+        }
         IconButton(onClick = onSearchClick) {
             Icon(
                 imageVector = MeshtasticIcons.Search,

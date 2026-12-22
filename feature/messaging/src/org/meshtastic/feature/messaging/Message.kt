@@ -279,6 +279,9 @@ fun MessageScreen(
     val quickChatActions by viewModel.quickChatActions.collectAsStateWithLifecycle(initialValue = emptyList())
     val pagedMessages = viewModel.getMessagesFromPaged(contactKey).collectAsLazyPagingItems()
     val senderMutePrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().senderMutePrefs }
+    val historySourcePrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().historySourcePrefs }
+    val historySources by historySourcePrefs.sources.collectAsStateWithLifecycle()
+    var showInternetHistory by remember { mutableStateOf(false) }
     val senderMutes by senderMutePrefs.mutes.collectAsStateWithLifecycle()
     val contactSettings by viewModel.contactSettings.collectAsStateWithLifecycle(initialValue = emptyMap())
     val homoglyphEncodingEnabled by viewModel.homoglyphEncodingEnabled.collectAsStateWithLifecycle(initialValue = false)
@@ -353,6 +356,11 @@ fun MessageScreen(
     // A retired channel has no slot to look a name up in — its own stored label is all that is left of it.
     val retiredName = contactSettings[contactKey]?.displayName.orEmpty()
     val channelName = rawChannelName ?: retiredName.ifEmpty { unknownChannelText }
+    val isChannelChat =
+        channelIndex != null &&
+            channelIndex != NodeAddress.PKC_CHANNEL_INDEX &&
+            nodeId == NodeAddress.ID_BROADCAST &&
+            rawChannelName != null
 
     val title =
         remember(nodeId, channelName, viewModel, nodes) {
@@ -563,6 +571,14 @@ fun MessageScreen(
             ::handle
         }
 
+    if (showInternetHistory && channelIndex != null) {
+        InternetHistoryDialog(
+            channelIndex = channelIndex,
+            channelName = channelName,
+            onDismiss = { showInternetHistory = false },
+        )
+    }
+
     if (showDeleteDialog) {
         DeleteMessageDialog(
             count = selectedMessageIds.value.size,
@@ -660,6 +676,8 @@ fun MessageScreen(
                     onToggleShowFiltered = viewModel::toggleShowFiltered,
                     onNavigateToFilterSettings = navigateToFilterSettings,
                     onSearchClick = viewModel::toggleSearch,
+                    onInternetHistory =
+                    if (historySources.isNotEmpty() && isChannelChat) ({ showInternetHistory = true }) else null,
                     bulk =
                     BulkActions(
                         reading = readingAloud,

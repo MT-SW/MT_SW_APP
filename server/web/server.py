@@ -32,6 +32,19 @@ KEEP_DAYS = 30
 MAX_RELAY = 300 * 1024 * 1024
 RELAY_HOSTS = {
     "api.meshtastic.org",
+    # Past channel messages ("Uzupełnij z sieci"): the example pages of the app.
+    "meshview.mt-sw.pl",
+    "lorastats.pl",
+    "meshview.format.ovh",
+    "meshtastic.liamcottle.net",
+    "potatomesh.net",
+    "meshview.nyme.sh",
+    "my.meshview.world",
+    "meshview.lsinfra.de",
+    "map.cromesh.eu",
+    "mv.canadaverse.org",
+    "meshview.bayme.sh",
+    "meshview.meshcolombia.co",
     "release.meshtastic.org",
     "meshtastic.github.io",
     "github.com",

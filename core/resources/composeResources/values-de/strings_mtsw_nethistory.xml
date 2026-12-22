@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Aus dem Internet ergänzen</string>
+    <string name="nethistory_summary">Fehlende Kanalnachrichten aus öffentlichen Seiten, nur auf Anfrage</string>
+    <string name="nethistory_info">Das Funkgerät verpasst manchmal eine Nachricht. Fügen Sie eine Seite hinzu, die Nachrichten aufzeichnet, dann erscheint neben der Suche im Kanal eine Wolke-Schaltfläche. Sie wählen, wie weit zurück und welcher Kanal. Es werden nur fehlende Kanalnachrichten hinzugefügt (nie private), mit der Markierung „aus dem Internet“, ohne Benachrichtigungen. Eine Seite wird nur bei einem Klick abgefragt. Wie weit sie zurückreicht, hängt von der Seite ab: lorastats.pl speichert die letzten 24 Stunden (Daten: lorastats.pl). Im Browser funktionieren nur die Seiten aus den Beispielen.</string>
+    <string name="nethistory_mine">Ihre Quellen</string>
+    <string name="nethistory_none">Noch keine Quelle hinzugefügt.</string>
+    <string name="nethistory_own">Ihre eigene Adresse</string>
+    <string name="nethistory_address">Seitenadresse</string>
+    <string name="nethistory_add">Hinzufügen</string>
+    <string name="nethistory_remove">Entfernen</string>
+    <string name="nethistory_examples">Beispiele</string>
+    <string name="nethistory_how_far">Wie weit zurück?</string>
+    <string name="nethistory_hours">%1$d Std.</string>
+    <string name="nethistory_days">%1$d Tage</string>
+    <string name="nethistory_fetch">Herunterladen</string>
+    <string name="nethistory_pick">Kanal auswählen, der in dieses Gespräch aufgenommen werden soll:</string>
+    <string name="nethistory_count">Nachrichten: %1$d</string>
+    <string name="nethistory_added">Hinzugefügte Nachrichten: %1$d</string>
+    <string name="nethistory_nothing">Nichts gefunden.</string>
+    <string name="nethistory_mark">aus dem Internet</string>
+    <string name="nethistory_credits">• Aus dem Internet ergänzen: ältere Kanalnachrichten, die auf Anfrage von öffentlichen Seiten Dritter gelesen werden: lorastats.pl, MeshView-Server (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net und potatomesh.net. Deren Code wird nicht verwendet.</string>
+</resources>

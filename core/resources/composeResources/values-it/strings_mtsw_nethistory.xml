@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Completa da internet</string>
+    <string name="nethistory_summary">Messaggi del canale mancanti da pagine pubbliche, solo se lo chiedi</string>
+    <string name="nethistory_info">La radio a volte perde un messaggio. Aggiungi una pagina che registra i messaggi e accanto alla ricerca nel canale comparirà un pulsante a nuvola. Scegli fino a quando indietro e quale canale. Vengono aggiunti solo i messaggi mancanti del canale (mai quelli privati), contrassegnati come «da internet», senza notifiche. La pagina viene interrogata solo al clic. Fino a dove arriva dipende dalla pagina: lorastats.pl conserva le ultime 24 ore (dati: lorastats.pl). Nel browser funzionano solo le pagine degli esempi.</string>
+    <string name="nethistory_mine">Le tue fonti</string>
+    <string name="nethistory_none">Nessuna fonte ancora aggiunta.</string>
+    <string name="nethistory_own">Il tuo indirizzo</string>
+    <string name="nethistory_address">Indirizzo della pagina</string>
+    <string name="nethistory_add">Aggiungi</string>
+    <string name="nethistory_remove">Rimuovi</string>
+    <string name="nethistory_examples">Esempi</string>
+    <string name="nethistory_how_far">Fino a quando indietro?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d giorni</string>
+    <string name="nethistory_fetch">Scarica</string>
+    <string name="nethistory_pick">Scegli il canale da inserire in questa conversazione:</string>
+    <string name="nethistory_count">messaggi: %1$d</string>
+    <string name="nethistory_added">Messaggi aggiunti: %1$d</string>
+    <string name="nethistory_nothing">Nessun risultato.</string>
+    <string name="nethistory_mark">da internet</string>
+    <string name="nethistory_credits">• Completa da internet: messaggi vecchi del canale letti su richiesta da pagine pubbliche di terzi: lorastats.pl, server MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net e potatomesh.net. Non viene usato alcun loro codice.</string>
+</resources>

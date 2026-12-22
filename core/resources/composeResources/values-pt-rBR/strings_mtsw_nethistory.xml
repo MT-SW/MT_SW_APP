@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_title">Completar da internet</string>
+    <string name="nethistory_summary">Mensagens do canal que faltam de páginas públicas, só quando você pedir</string>
+    <string name="nethistory_info">O rádio às vezes perde uma mensagem. Adicione uma página que registre mensagens e um botão de nuvem aparece ao lado da busca no canal. Você escolhe até quando voltar e qual canal. Só as mensagens que faltam do canal são adicionadas (nunca as privadas), marcadas como “da internet”, sem notificações. A página é consultada só ao clicar. Até onde ela volta depende da página: o lorastats.pl guarda as últimas 24 horas (dados: lorastats.pl). No navegador só funcionam as páginas dos exemplos.</string>
+    <string name="nethistory_mine">Suas fontes</string>
+    <string name="nethistory_none">Nenhuma fonte adicionada ainda.</string>
+    <string name="nethistory_own">Seu próprio endereço</string>
+    <string name="nethistory_address">Endereço da página</string>
+    <string name="nethistory_add">Adicionar</string>
+    <string name="nethistory_remove">Remover</string>
+    <string name="nethistory_examples">Exemplos</string>
+    <string name="nethistory_how_far">Até quando voltar?</string>
+    <string name="nethistory_hours">%1$d h</string>
+    <string name="nethistory_days">%1$d dias</string>
+    <string name="nethistory_fetch">Baixar</string>
+    <string name="nethistory_pick">Escolha o canal para incluir nesta conversa:</string>
+    <string name="nethistory_count">mensagens: %1$d</string>
+    <string name="nethistory_added">Mensagens adicionadas: %1$d</string>
+    <string name="nethistory_nothing">Nada encontrado.</string>
+    <string name="nethistory_mark">da internet</string>
+    <string name="nethistory_credits">• Completar da internet: mensagens antigas do canal lidas sob pedido de páginas públicas de terceiros: lorastats.pl, servidores MeshView (pablorevilla-meshtastic/meshview), meshtastic.liamcottle.net e potatomesh.net. Nenhum código deles é usado.</string>
+</resources>

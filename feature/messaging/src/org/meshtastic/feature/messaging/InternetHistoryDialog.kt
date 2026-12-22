@@ -1,0 +1,179 @@
+/*
+ * Copyright (c) 2026 Meshtastic LLC
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.meshtastic.feature.messaging
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.repository.HistoryMessage
+import org.meshtastic.core.repository.HistorySourceType
+import org.meshtastic.core.repository.addFromInternet
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.cancel
+import org.meshtastic.core.resources.close
+import org.meshtastic.core.resources.nethistory_added
+import org.meshtastic.core.resources.nethistory_count
+import org.meshtastic.core.resources.nethistory_days
+import org.meshtastic.core.resources.nethistory_fetch
+import org.meshtastic.core.resources.nethistory_hours
+import org.meshtastic.core.resources.nethistory_how_far
+import org.meshtastic.core.resources.nethistory_nothing
+import org.meshtastic.core.resources.nethistory_pick
+import org.meshtastic.core.resources.nethistory_title
+import org.meshtastic.core.ui.component.AssistChip
+import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
+
+private const val HOUR_MS = 60 * 60 * 1000L
+private val HOURS = listOf(1, 3, 6, 12, 24, 72)
+private const val DEFAULT_HOURS = 6
+private const val DAY_HOURS = 24
+
+/**
+ * Asks how far back, reads the chosen pages once, lists every channel they have and puts the picked one into the open
+ * conversation. [channelName] puts the channel of the same name at the top.
+ */
+@Composable
+fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () -> Unit) {
+    val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
+    val scope = rememberCoroutineScope()
+    var hours by remember { mutableStateOf(DEFAULT_HOURS) }
+    var busy by remember { mutableStateOf(false) }
+    var found by remember { mutableStateOf<List<HistoryMessage>?>(null) }
+    var added by remember { mutableStateOf<Int?>(null) }
+
+    fun since() = nowMillis - hours * HOUR_MS
+
+    fun load() = scope.launch {
+        busy = true
+        val from = since()
+        found =
+            coroutineScope {
+                graph.historySourcePrefs.sources.value
+                    .map { async { graph.internetHistory.fetch(it, from) } }
+                    .awaitAll()
+                    .flatten()
+            }
+        busy = false
+    }
+
+    fun take(channel: List<HistoryMessage>) = scope.launch {
+        busy = true
+        val first = channel.first()
+        // This page answers with the newest of all channels; asked for one, it reaches much further back.
+        val messages =
+            if (first.source.type == HistorySourceType.MESHMAP) {
+                graph.internetHistory.fetch(first.source, since(), first.channel).ifEmpty { channel }
+            } else {
+                channel
+            }
+        val myNodeNum = graph.nodeRepository.myNodeInfo.value?.myNodeNum ?: 0
+        added = graph.packetRepository.addFromInternet(messages, channelIndex, myNodeNum)
+        Logger.i { "Internet history: ${messages.size} read, $added added" }
+        busy = false
+    }
+
+    val list = found
+    MeshtasticDialog(
+        title = stringResource(Res.string.nethistory_title),
+        dismissText = stringResource(if (added == null) Res.string.cancel else Res.string.close),
+        onDismiss = onDismiss,
+        confirmText = if (list == null && !busy) stringResource(Res.string.nethistory_fetch) else null,
+        onConfirm = if (list == null && !busy) ({ load() }) else null,
+        text = {
+            Column(
+                modifier = Modifier.heightIn(max = 420.dp).verticalScrollWithBar(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                val result = added
+                when {
+                    busy -> CircularProgressIndicator()
+                    result != null -> Text(stringResource(Res.string.nethistory_added, result))
+                    list == null -> {
+                        Text(stringResource(Res.string.nethistory_how_far))
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            for (option in HOURS) {
+                                val name =
+                                    if (option > DAY_HOURS) {
+                                        stringResource(Res.string.nethistory_days, option / DAY_HOURS)
+                                    } else {
+                                        stringResource(Res.string.nethistory_hours, option)
+                                    }
+                                AssistChip(
+                                    onClick = { hours = option },
+                                    label = { Text(if (option == hours) "✓ $name" else name) },
+                                )
+                            }
+                        }
+                    }
+                    list.isEmpty() -> Text(stringResource(Res.string.nethistory_nothing))
+                    else -> ChannelList(list, channelName) { take(it) }
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun ChannelList(messages: List<HistoryMessage>, current: String, onPick: (List<HistoryMessage>) -> Unit) {
+    val channels =
+        remember(messages, current) {
+            messages
+                .groupBy { it.source to it.channel }
+                .values
+                .sortedWith(
+                    compareByDescending<List<HistoryMessage>> { it.first().channel.equals(current, true) }
+                        .thenByDescending { it.size },
+                )
+        }
+    Text(stringResource(Res.string.nethistory_pick))
+    for (channel in channels) {
+        val newest = channel.maxBy { it.time }
+        TextButton(onClick = { onPick(channel) }, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth()) {
+                Text("${newest.channel} · ${stringResource(Res.string.nethistory_count, channel.size)}")
+                Text(newest.source.label, style = MaterialTheme.typography.bodySmall)
+                Text(newest.text, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
