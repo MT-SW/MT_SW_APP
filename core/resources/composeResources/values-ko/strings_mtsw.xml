@@ -1952,6 +1952,7 @@
     <string name="firmware_update_verification_failed">검증 시간이 초과되었습니다. 기기가 제시간에 다시 연결되지 않았습니다.</string>
     <string name="firmware_update_verifying">업데이트 검증 중...</string>
     <string name="firmware_update_version_available">버전 %1$s 사용 가능</string>
+    <string name="firmware_update_version_older">버전 %1$s은(는) 이 펌웨어보다 이전 버전입니다</string>
     <string name="firmware_update_version_none">선택할 버전이 없습니다</string>
     <string name="firmware_update_version_title">펌웨어 버전</string>
     <string name="firmware_update_waiting_reboot">기기가 OTA 모드로 다시 시작되기를 기다리는 중...</string>

@@ -2019,6 +2019,7 @@
     <string name="firmware_update_verification_failed">Έληξε το χρονικό όριο επαλήθευσης. Η συσκευή δεν επανήλθε στον χρόνο της.</string>
     <string name="firmware_update_verifying">Επαλήθευση ενημέρωσης...</string>
     <string name="firmware_update_version_available">Είναι διαθέσιμη η έκδοση %1$s</string>
+    <string name="firmware_update_version_older">Η έκδοση %1$s είναι παλαιότερη από αυτό το υλικολογισμικό</string>
     <string name="firmware_update_version_none">Δεν υπάρχουν εκδόσεις για επιλογή</string>
     <string name="firmware_update_version_title">Έκδοση υλικολογισμικού</string>
     <string name="firmware_update_waiting_reboot">Αναμονή για επανεκκίνηση της συσκευής σε λειτουργία OTA...</string>

@@ -2067,6 +2067,7 @@
     <string name="firmware_update_verification_failed">انتهت مهلة التحقق. لم يتصل الجهاز مرة أخرى في الوقت المحدد.</string>
     <string name="firmware_update_verifying">جارٍ التحقق من التحديث...</string>
     <string name="firmware_update_version_available">الإصدار %1$s متاح</string>
+    <string name="firmware_update_version_older">الإصدار %1$s أقدم من هذا البرنامج الثابت</string>
     <string name="firmware_update_version_none">لا توجد إصدارات للاختيار</string>
     <string name="firmware_update_version_title">إصدار firmware</string>
     <string name="firmware_update_waiting_reboot">جارٍ انتظار إعادة تشغيل الجهاز في وضع OTA...</string>

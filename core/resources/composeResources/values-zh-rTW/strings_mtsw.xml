@@ -1681,6 +1681,7 @@
     <string name="firmware_update_usb_unsupported">此裝置不支援透過 USB 連線。</string>
     <string name="firmware_update_verifying">正在驗證更新……</string>
     <string name="firmware_update_version_available">可用版本：%1$s</string>
+    <string name="firmware_update_version_older">版本 %1$s 比目前的韌體舊</string>
     <string name="firmware_update_version_none">沒有可選擇的版本</string>
     <string name="firmware_update_version_title">韌體版本</string>
     <string name="firmware_update_wipe_ble_detail">更新驗證完成後，會將裝置恢復為原廠設定。所有設定與藍牙配對都會被移除。</string>

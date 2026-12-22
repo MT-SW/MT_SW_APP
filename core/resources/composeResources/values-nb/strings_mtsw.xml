@@ -2027,6 +2027,7 @@
     <string name="firmware_update_verification_failed">Tidsfristen for verifisering gikk ut. Enheten koblet seg ikke til igjen i tide.</string>
     <string name="firmware_update_verifying">Verifiserer oppdateringen...</string>
     <string name="firmware_update_version_available">Versjon %1$s er tilgjengelig</string>
+    <string name="firmware_update_version_older">Versjon %1$s er eldre enn denne fastvaren</string>
     <string name="firmware_update_version_none">Ingen versjoner å velge mellom</string>
     <string name="firmware_update_version_title">Fastvareversjon</string>
     <string name="firmware_update_waiting_reboot">Venter på at enheten starter på nytt i OTA-modus...</string>

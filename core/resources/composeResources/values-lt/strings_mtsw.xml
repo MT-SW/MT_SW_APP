@@ -2046,6 +2046,7 @@
     <string name="firmware_update_verification_failed">Patikra baigėsi laiku. Įrenginys per nustatytą laiką vėl neprisijungė.</string>
     <string name="firmware_update_verifying">Tikrinamas atnaujinimas...</string>
     <string name="firmware_update_version_available">Galima versija %1$s</string>
+    <string name="firmware_update_version_older">Versija %1$s senesnė už šią programinę įrangą</string>
     <string name="firmware_update_version_none">Nėra versijų pasirinkimui</string>
     <string name="firmware_update_version_title">Programinės įrangos versija</string>
     <string name="firmware_update_waiting_reboot">Laukiama, kol įrenginys bus paleistas iš naujo OTA režimu...</string>

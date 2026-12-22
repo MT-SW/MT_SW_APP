@@ -1871,6 +1871,7 @@
     <string name="firmware_update_verification_failed">Az ellenőrzés időtúllépést szenvedett. Az eszköz nem csatlakozott vissza időben.</string>
     <string name="firmware_update_verifying">Frissítés ellenőrzése...</string>
     <string name="firmware_update_version_available">%1$s verzió elérhető</string>
+    <string name="firmware_update_version_older">A %1$s verzió régebbi ennél a firmware-nél</string>
     <string name="firmware_update_version_none">Nincs választható verzió</string>
     <string name="firmware_update_version_title">Firmware-verzió</string>
     <string name="firmware_update_waiting_reboot">Várakozás az eszköz újraindítására OTA módban...</string>

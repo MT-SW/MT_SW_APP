@@ -1561,6 +1561,7 @@
     <string name="firmware_update_usb_unsupported">Dieses Gerät unterstützt keine Verbindung über USB.</string>
     <string name="firmware_update_verifying">Update wird überprüft...</string>
     <string name="firmware_update_version_available">Version %1$s ist verfügbar</string>
+    <string name="firmware_update_version_older">Version %1$s ist älter als diese Firmware</string>
     <string name="firmware_update_version_none">Keine Versionen zur Auswahl</string>
     <string name="firmware_update_version_title">Firmware-Version</string>
     <string name="firmware_update_wipe_ble_detail">Setzt das Gerät nach der Überprüfung des Updates auf Werkseinstellungen zurück. Alle Einstellungen und die Bluetooth-Kopplung werden entfernt.</string>

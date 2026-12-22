@@ -1596,6 +1596,7 @@
     <string name="firmware_update_usb_unsupported">Това устройство не поддържа връзка през USB.</string>
     <string name="firmware_update_verifying">Проверка на актуализацията...</string>
     <string name="firmware_update_version_available">Налична е версия %1$s</string>
+    <string name="firmware_update_version_older">Версия %1$s е по-стара от този фърмуер</string>
     <string name="firmware_update_version_none">Няма версии за избор</string>
     <string name="firmware_update_version_title">Версия на фърмуера</string>
     <string name="firmware_update_wipe_ble_detail">Възстановява фабричните настройки на устройството, след като актуализацията бъде проверена. Всички настройки и сдвояването по Bluetooth се премахват.</string>

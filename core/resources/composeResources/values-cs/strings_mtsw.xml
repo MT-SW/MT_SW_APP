@@ -1455,6 +1455,7 @@
     <string name="firmware_update_usb_unsupported">Toto zařízení nepodporuje připojení přes USB.</string>
     <string name="firmware_update_verifying">Ověřování aktualizace…</string>
     <string name="firmware_update_version_available">K dispozici je verze %1$s</string>
+    <string name="firmware_update_version_older">Verze %1$s je starší než tento firmware</string>
     <string name="firmware_update_version_none">Žádné verze k výběru</string>
     <string name="firmware_update_version_title">Verze firmwaru</string>
     <string name="firmware_update_wipe_confirm_button">Vymazat a aktualizovat</string>

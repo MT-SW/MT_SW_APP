@@ -1465,6 +1465,7 @@
     <string name="firmware_update_usb_unsupported">See seade ei toeta ühendust USB kaudu.</string>
     <string name="firmware_update_verifying">Uuenduse kontrollimine...</string>
     <string name="firmware_update_version_available">Versioon %1$s on saadaval</string>
+    <string name="firmware_update_version_older">Versioon %1$s on sellest püsivarast vanem</string>
     <string name="firmware_update_version_none">Valida pole ühtegi versiooni</string>
     <string name="firmware_update_version_title">Püsivara versioon</string>
     <string name="firmware_update_wipe_confirm_button">Kustuta ja uuenda</string>

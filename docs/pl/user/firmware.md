@@ -18,7 +18,7 @@ Utrzymuj firmware swojego radia w aktualnej wersji, aby mieć nowe funkcje, popr
 ## Sprawdzanie aktualizacji
 
 1. Otwórz **Ustawienia** połączonego radia i w sekcji **Zaawansowane** dotknij **Aktualizacja oprogramowania**. Pozycja pojawia się tylko dla radiów obsługujących OTA.
-2. Na górze ekranu jest karta urządzenia: zdjęcie, nazwa, zainstalowane firmware oraz **Aktualne** albo **Dostępna wersja X** dla wybranego wydania. **Zaawansowane** na karcie pokazuje cel PlatformIO i architekturę.
+2. Na górze ekranu jest karta urządzenia: zdjęcie, nazwa, zainstalowane firmware oraz porównanie z wybranym wydaniem: **Aktualne**, **Dostępna wersja X** albo **Wersja X jest starsza niż to oprogramowanie** (instalacja cofnie wersję). **Zaawansowane** na karcie pokazuje cel PlatformIO i architekturę.
 3. Pod kartą wybierz kanał wydań. Informacje o wybranym wydaniu są pod przyciskiem **Aktualizuj**.
 
 Aplikacja mówi też, gdy połączone radio ma starsze firmware niż najnowsze wydanie stabilne. Zakładka **Połącz** pokazuje wtedy kartę **Dostępna aktualizacja firmware** z zainstalowaną i stabilną wersją, a powiadomienie mówi to samo raz dla każdego radia i wydania. Jej przycisk to **Aktualizuj**, gdy aplikacja może zaktualizować radio przez obecne połączenie, albo **Otwórz MT_SW_APP Flasher**, gdy nie może.

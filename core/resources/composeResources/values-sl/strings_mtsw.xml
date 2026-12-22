@@ -2045,6 +2045,7 @@
     <string name="firmware_update_verification_failed">Časovna omejitev preverjanja je potekla. Naprava se ni pravočasno znova povezala.</string>
     <string name="firmware_update_verifying">Preverjanje posodobitve...</string>
     <string name="firmware_update_version_available">Na voljo je različica %1$s</string>
+    <string name="firmware_update_version_older">Različica %1$s je starejša od te strojne programske opreme</string>
     <string name="firmware_update_version_none">Ni različic za izbiro</string>
     <string name="firmware_update_version_title">Različica firmware</string>
     <string name="firmware_update_waiting_reboot">Čakanje, da se naprava znova zažene v načinu OTA...</string>

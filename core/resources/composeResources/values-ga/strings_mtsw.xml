@@ -2057,6 +2057,7 @@
     <string name="firmware_update_verification_failed">Sáraíodh an teorainn ama fíoraithe. Níor cheangail an gléas arís in am.</string>
     <string name="firmware_update_verifying">Nuashonrú á fhíorú...</string>
     <string name="firmware_update_version_available">Tá leagan %1$s ar fáil</string>
+    <string name="firmware_update_version_older">Tá leagan %1$s níos sine ná an dochtearraí seo</string>
     <string name="firmware_update_version_none">Níl aon leaganacha le roghnú</string>
     <string name="firmware_update_version_title">Leagan firmware</string>
     <string name="firmware_update_waiting_reboot">Ag fanacht leis an ngléas le atosú sa mhód OTA...</string>

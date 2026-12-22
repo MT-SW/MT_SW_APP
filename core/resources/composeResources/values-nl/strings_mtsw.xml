@@ -1978,6 +1978,7 @@
     <string name="firmware_update_verification_failed">Verificatie is verlopen. Het apparaat heeft zich niet op tijd opnieuw verbonden.</string>
     <string name="firmware_update_verifying">Update wordt geverifieerd...</string>
     <string name="firmware_update_version_available">Versie %1$s is beschikbaar</string>
+    <string name="firmware_update_version_older">Versie %1$s is ouder dan deze firmware</string>
     <string name="firmware_update_version_none">Geen versies om uit te kiezen</string>
     <string name="firmware_update_version_title">Firmwareversie</string>
     <string name="firmware_update_waiting_reboot">Wachten tot het apparaat opnieuw opstart in OTA-modus...</string>

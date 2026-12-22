@@ -1797,6 +1797,7 @@
     <string name="firmware_update_usb_unsupported">Acest dispozitiv nu acceptă conexiunea prin USB.</string>
     <string name="firmware_update_verifying">Se verifică actualizarea...</string>
     <string name="firmware_update_version_available">Versiunea %1$s este disponibilă</string>
+    <string name="firmware_update_version_older">Versiunea %1$s este mai veche decât acest firmware</string>
     <string name="firmware_update_version_none">Nu există versiuni din care să alegeți</string>
     <string name="firmware_update_version_title">Versiunea firmware-ului</string>
     <string name="firmware_update_wipe_ble_detail">Readuce dispozitivul la setările din fabrică după ce actualizarea a fost verificată. Toate setările și asocierea Bluetooth vor fi eliminate.</string>

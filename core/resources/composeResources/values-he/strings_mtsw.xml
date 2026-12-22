@@ -2054,6 +2054,7 @@
     <string name="firmware_update_verification_failed">פג הזמן לאימות. המכשיר לא התחבר מחדש בזמן.</string>
     <string name="firmware_update_verifying">מאמת את העדכון...</string>
     <string name="firmware_update_version_available">גרסה %1$s זמינה</string>
+    <string name="firmware_update_version_older">גרסה %1$s ישנה יותר מהקושחה הזו</string>
     <string name="firmware_update_version_none">אין גרסאות לבחירה</string>
     <string name="firmware_update_version_title">גרסת firmware</string>
     <string name="firmware_update_waiting_reboot">ממתין להפעלה מחדש של המכשיר במצב OTA...</string>

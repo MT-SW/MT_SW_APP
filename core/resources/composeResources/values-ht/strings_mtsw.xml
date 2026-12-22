@@ -2030,6 +2030,7 @@
     <string name="firmware_update_verification_failed">Verifikasyon an depase delè a. Aparèy la pa rekonekte alè.</string>
     <string name="firmware_update_verifying">Ap verifye mizajou a...</string>
     <string name="firmware_update_version_available">Vèsyon %1$s disponib</string>
+    <string name="firmware_update_version_older">Vèsyon %1$s pi ansyen pase firmware sa a</string>
     <string name="firmware_update_version_none">Pa gen vèsyon pou chwazi</string>
     <string name="firmware_update_version_title">Vèsyon firmware</string>
     <string name="firmware_update_waiting_reboot">Ap tann aparèy la redemare nan mòd OTA...</string>

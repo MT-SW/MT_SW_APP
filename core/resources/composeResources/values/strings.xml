@@ -2151,6 +2151,7 @@
     <string name="firmware_update_verifying">Verifying update...</string>
     <string name="firmware_update_version_available">Version %1$s is available</string>
     <string name="firmware_update_version_none">No versions to choose from</string>
+    <string name="firmware_update_version_older">Version %1$s is older than this firmware</string>
     <string name="firmware_update_version_title">Firmware version</string>
     <string name="firmware_update_waiting_reboot">Waiting for device to reboot into OTA mode...</string>
     <string name="firmware_update_wipe_ble_detail">Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed.</string>

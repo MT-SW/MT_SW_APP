@@ -2041,6 +2041,7 @@
     <string name="firmware_update_verification_failed">Esgotouse o tempo de verificación. O dispositivo non se volveu conectar a tempo.</string>
     <string name="firmware_update_verifying">Verificando a actualización...</string>
     <string name="firmware_update_version_available">Está dispoñible a versión %1$s</string>
+    <string name="firmware_update_version_older">A versión %1$s é máis antiga ca este firmware</string>
     <string name="firmware_update_version_none">Non hai versións para escoller</string>
     <string name="firmware_update_version_title">Versión do firmware</string>
     <string name="firmware_update_waiting_reboot">Agardando a que o dispositivo se reinicie en modo OTA...</string>

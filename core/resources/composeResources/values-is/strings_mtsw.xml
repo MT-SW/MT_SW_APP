@@ -2051,6 +2051,7 @@
     <string name="firmware_update_verification_failed">Tímamörk staðfestingar runnu út. Tækið tengdist ekki aftur í tæka tíð.</string>
     <string name="firmware_update_verifying">Staðfesti uppfærsluna...</string>
     <string name="firmware_update_version_available">Útgáfa %1$s er tiltæk</string>
+    <string name="firmware_update_version_older">Útgáfa %1$s er eldri en þessi fastbúnaður</string>
     <string name="firmware_update_version_none">Engar útgáfur til að velja úr</string>
     <string name="firmware_update_version_title">Firmware-útgáfa</string>
     <string name="firmware_update_waiting_reboot">Bíð eftir að tækið endurræsist í OTA-ham...</string>

@@ -2046,6 +2046,7 @@
     <string name="firmware_update_verification_failed">Istekao je rok za provjeru. Uređaj se nije ponovno povezao na vrijeme.</string>
     <string name="firmware_update_verifying">Provjera ažuriranja...</string>
     <string name="firmware_update_version_available">Dostupna je verzija %1$s</string>
+    <string name="firmware_update_version_older">Verzija %1$s starija je od ovog firmvera</string>
     <string name="firmware_update_version_none">Nema verzija za odabir</string>
     <string name="firmware_update_version_title">Verzija firmwarea</string>
     <string name="firmware_update_waiting_reboot">Čeka se ponovno pokretanje uređaja u način OTA...</string>

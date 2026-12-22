@@ -1726,6 +1726,7 @@
     <string name="firmware_update_usb_unsupported">Цей пристрій не підтримує підключення через USB.</string>
     <string name="firmware_update_verifying">Перевірка оновлення...</string>
     <string name="firmware_update_version_available">Доступна версія %1$s</string>
+    <string name="firmware_update_version_older">Версія %1$s старіша за цю прошивку</string>
     <string name="firmware_update_version_none">Немає версій для вибору</string>
     <string name="firmware_update_version_title">Версія firmware</string>
     <string name="firmware_update_waiting_reboot">Очікування перезавантаження пристрою в режим OTA...</string>

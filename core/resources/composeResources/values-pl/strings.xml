@@ -5194,6 +5194,7 @@
     <string name="firmware_update_running">Firmware %1$s</string>
     <string name="firmware_update_up_to_date">Aktualne</string>
     <string name="firmware_update_version_available">Dostępna wersja %1$s</string>
+    <string name="firmware_update_version_older">Wersja %1$s jest starsza niż to oprogramowanie</string>
     <string name="firmware_usb_choose_drive">Wybierz dysk</string>
     <string name="firmware_usb_choose_drive_bootloader">Wskaż dysk urządzenia w oknie wyboru plików. Aplikacja odczytuje z dysku model płytki i nigdy nie zapisuje bootloadera od innej płytki.</string>
     <string name="firmware_usb_choose_drive_erase">Wskaż dysk urządzenia w oknie wyboru plików. Kasowanie zaczyna się od razu po wskazaniu, plikiem pasującym do tego, co podaje dysk.</string>

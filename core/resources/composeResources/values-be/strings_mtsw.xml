@@ -2038,6 +2038,7 @@
     <string name="firmware_update_verification_failed">Скончыўся час праверкі. Прылада не падключылася паўторна ўчас.</string>
     <string name="firmware_update_verifying">Праверка абнаўлення...</string>
     <string name="firmware_update_version_available">Даступная версія %1$s</string>
+    <string name="firmware_update_version_older">Версія %1$s старэйшая за гэтую прашыўку</string>
     <string name="firmware_update_version_none">Няма версій для выбару</string>
     <string name="firmware_update_version_title">Версія прашыўкі</string>
     <string name="firmware_update_waiting_reboot">Чаканне перазапуску прылады ў рэжыме OTA...</string>

@@ -1939,6 +1939,7 @@
     <string name="firmware_update_verification_failed">Doğrulama zaman aşımına uğradı. Cihaz zamanında yeniden bağlanmadı.</string>
     <string name="firmware_update_verifying">Güncelleme doğrulanıyor...</string>
     <string name="firmware_update_version_available">%1$s sürümü mevcut</string>
+    <string name="firmware_update_version_older">%1$s sürümü bu yazılımdan daha eski</string>
     <string name="firmware_update_version_none">Seçilecek sürüm yok</string>
     <string name="firmware_update_version_title">Firmware sürümü</string>
     <string name="firmware_update_waiting_reboot">Cihazın OTA modunda yeniden başlaması bekleniyor...</string>

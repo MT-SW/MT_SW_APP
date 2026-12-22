@@ -1514,6 +1514,7 @@
     <string name="firmware_update_usb_unsupported">此设备不支持通过USB连接。</string>
     <string name="firmware_update_verifying">正在验证更新…</string>
     <string name="firmware_update_version_available">可用版本%1$s</string>
+    <string name="firmware_update_version_older">版本%1$s比当前固件旧</string>
     <string name="firmware_update_version_none">没有可选择的版本</string>
     <string name="firmware_update_version_title">固件版本</string>
     <string name="firmware_update_wipe_ble_detail">验证更新后将恢复设备的出厂设置。所有设置和蓝牙配对都将被删除。</string>

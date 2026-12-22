@@ -1530,6 +1530,7 @@
     <string name="firmware_update_usb_unsupported">このデバイスはUSB接続に対応していません。</string>
     <string name="firmware_update_verifying">アップデートを検証中...</string>
     <string name="firmware_update_version_available">バージョン %1$s が利用可能です</string>
+    <string name="firmware_update_version_older">バージョン %1$s はこのファームウェアより古いです</string>
     <string name="firmware_update_version_none">選択できるバージョンがありません</string>
     <string name="firmware_update_version_title">ファームウェアのバージョン</string>
     <string name="firmware_update_wipe_ble_detail">アップデートの検証後、デバイスを工場出荷時の設定に戻します。すべての設定とBluetoothのペアリングが削除されます。</string>

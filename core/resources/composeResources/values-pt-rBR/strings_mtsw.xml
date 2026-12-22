@@ -1879,6 +1879,7 @@
     <string name="firmware_update_verification_failed">Tempo limite da verificação esgotado. O dispositivo não reconectou a tempo.</string>
     <string name="firmware_update_verifying">Verificando a atualização...</string>
     <string name="firmware_update_version_available">Versão %1$s disponível</string>
+    <string name="firmware_update_version_older">A versão %1$s é mais antiga que este firmware</string>
     <string name="firmware_update_version_none">Nenhuma versão para escolher</string>
     <string name="firmware_update_version_title">Versão do firmware</string>
     <string name="firmware_update_waiting_reboot">Aguardando o dispositivo reiniciar no modo OTA...</string>

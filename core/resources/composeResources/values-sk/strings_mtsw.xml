@@ -1985,6 +1985,7 @@
     <string name="firmware_update_verification_failed">Čas na overenie vypršal. Zariadenie sa včas znova nepripojilo.</string>
     <string name="firmware_update_verifying">Overovanie aktualizácie...</string>
     <string name="firmware_update_version_available">Dostupná je verzia %1$s</string>
+    <string name="firmware_update_version_older">Verzia %1$s je staršia ako tento firmvér</string>
     <string name="firmware_update_version_none">Žiadne verzie na výber</string>
     <string name="firmware_update_version_title">Verzia firmvéru</string>
     <string name="firmware_update_waiting_reboot">Čakanie, kým sa zariadenie reštartuje do režimu OTA...</string>

@@ -2025,6 +2025,7 @@
     <string name="firmware_update_verification_failed">Koha e verifikimit mbaroi. Pajisja nuk u rilidh në kohë.</string>
     <string name="firmware_update_verifying">Po verifikohet përditësimi...</string>
     <string name="firmware_update_version_available">Versioni %1$s është i disponueshëm</string>
+    <string name="firmware_update_version_older">Versioni %1$s është më i vjetër se ky firmware</string>
     <string name="firmware_update_version_none">Nuk ka versione për të zgjedhur</string>
     <string name="firmware_update_version_title">Versioni i firmware-it</string>
     <string name="firmware_update_waiting_reboot">Po pritet që pajisja të rinisë në modalitetin OTA...</string>

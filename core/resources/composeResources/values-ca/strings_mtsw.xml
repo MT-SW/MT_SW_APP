@@ -2042,6 +2042,7 @@
     <string name="firmware_update_verification_failed">S'ha superat el temps de verificació. El dispositiu no s'ha tornat a connectar a temps.</string>
     <string name="firmware_update_verifying">Verificant l'actualització...</string>
     <string name="firmware_update_version_available">La versió %1$s està disponible</string>
+    <string name="firmware_update_version_older">La versió %1$s és més antiga que aquest microprogramari</string>
     <string name="firmware_update_version_none">No hi ha versions per triar</string>
     <string name="firmware_update_version_title">Versió del firmware</string>
     <string name="firmware_update_waiting_reboot">Esperant que el dispositiu es reiniciï en mode OTA...</string>
