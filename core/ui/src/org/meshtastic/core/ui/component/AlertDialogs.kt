@@ -29,14 +29,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -47,6 +46,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -96,8 +96,6 @@ const val DIALOG_DISMISS_BUTTON_TAG = "dialog_dismiss_button"
  * @param onDismiss Callback for when the dialog is dismissed or the dismiss button is clicked.
  * @param choices If provided, displays a list of buttons instead of the standard confirm/dismiss actions.
  * @param dismissable Whether the dialog can be dismissed by clicking outside or pressing back.
- * @param styledButtons MT_SW: draws the two action buttons as the app's own buttons (outlined and filled) instead of
- *   plain text buttons.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -121,7 +119,6 @@ fun MeshtasticDialog(
     choices: Map<String, () -> Unit> = emptyMap(),
     dismissable: Boolean = true,
     compact: Boolean = false,
-    styledButtons: Boolean = false,
 ) {
     val titleText = title ?: titleRes?.let { stringResource(it) } ?: ""
     val messageText = message ?: messageRes?.let { stringResource(it) }
@@ -193,6 +190,9 @@ fun MeshtasticDialog(
                     .popupRim(RoundedCornerShape(28.dp)),
                 shape = RoundedCornerShape(28.dp),
                 color = AlertDialogDefaults.containerColor.copy(alpha = dialogFade),
+                // A see-through fill is no longer a theme colour, so the text colour is not found from it (it came
+                // out black, unreadable on a dark theme).
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 tonalElevation = AlertDialogDefaults.TonalElevation,
             ) {
                 Column(modifier = Modifier.padding(24.dp)) {
@@ -247,56 +247,23 @@ fun MeshtasticDialog(
                             modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
                             horizontalArrangement = Arrangement.End,
                         ) {
-                            if (styledButtons) {
-                                if (onDismiss != null) {
-                                    OutlinedButton(
-                                        onClick = onDismiss,
-                                        modifier = Modifier.testTag(DIALOG_DISMISS_BUTTON_TAG),
-                                    ) {
-                                        Text(text = dismissButtonText ?: stringResource(Res.string.cancel))
-                                    }
-                                }
-                                if (onConfirm != null) {
-                                    Button(
-                                        onClick = onConfirm,
-                                        modifier = Modifier.padding(start = 8.dp).testTag(DIALOG_CONFIRM_BUTTON_TAG),
-                                    ) {
-                                        Text(text = confirmButtonText ?: stringResource(Res.string.okay))
-                                    }
-                                }
-                            }
-                            if (!styledButtons && onDismiss != null) {
-                                TextButton(
+                            // A remote starts on the safe button: the dismiss one, or the only one there is.
+                            val remoteStart = if (tvMode) Modifier.focusRequester(initialFocus) else Modifier
+                            if (onDismiss != null) {
+                                OutlinedButton(
                                     onClick = onDismiss,
-                                    modifier =
-                                    Modifier.padding(horizontal = 16.dp)
-                                        .testTag(DIALOG_DISMISS_BUTTON_TAG)
-                                        .then(if (tvMode) Modifier.focusRequester(initialFocus) else Modifier),
-                                    colors =
-                                    ButtonDefaults.textButtonColors(
-                                        contentColor = MaterialTheme.colorScheme.onSurface,
-                                    ),
+                                    modifier = Modifier.testTag(DIALOG_DISMISS_BUTTON_TAG).then(remoteStart),
                                 ) {
                                     Text(text = dismissButtonText ?: stringResource(Res.string.cancel))
                                 }
                             }
-                            if (!styledButtons && onConfirm != null) {
-                                TextButton(
+                            if (onConfirm != null) {
+                                Button(
                                     onClick = onConfirm,
                                     modifier =
-                                    Modifier.padding(horizontal = 16.dp)
+                                    Modifier.padding(start = 8.dp)
                                         .testTag(DIALOG_CONFIRM_BUTTON_TAG)
-                                        .then(
-                                            if (tvMode && onDismiss == null) {
-                                                Modifier.focusRequester(initialFocus)
-                                            } else {
-                                                Modifier
-                                            },
-                                        ),
-                                    colors =
-                                    ButtonDefaults.textButtonColors(
-                                        contentColor = MaterialTheme.colorScheme.onSurface,
-                                    ),
+                                        .then(if (onDismiss == null) remoteStart else Modifier),
                                 ) {
                                     Text(text = confirmButtonText ?: stringResource(Res.string.okay))
                                 }
@@ -406,6 +373,7 @@ fun AlertDialog(
                 modifier = Modifier.widthIn(min = ALERT_MIN_WIDTH_DP.dp, max = ALERT_MAX_WIDTH_DP.dp),
                 shape = shape,
                 color = containerColor.copy(alpha = containerColor.alpha * fade),
+                contentColor = contentColorFor(containerColor).takeOrElse { MaterialTheme.colorScheme.onSurface },
                 tonalElevation = tonalElevation,
             ) {
                 Column(modifier = Modifier.padding(ALERT_PADDING_DP.dp)) {

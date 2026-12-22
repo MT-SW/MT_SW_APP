@@ -163,6 +163,8 @@ fun ModalBottomSheet(
                 .semantics { dismiss { onDismissRequest().let { true } } },
             shape = windowShape,
             color = Color.Transparent,
+            // A clear surface gives no text colour of its own (it came out black, unreadable on a dark theme).
+            contentColor = MaterialTheme.colorScheme.onSurface,
         ) {
             // Rows such as ListItem paint the theme's surface colour by default, which would hide the window's
             // gradient behind a flat fill. Inside the window that colour is transparent, so the whole window has
