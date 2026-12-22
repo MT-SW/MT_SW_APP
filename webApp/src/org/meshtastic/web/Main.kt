@@ -251,7 +251,10 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
                         null -> Unit
                         0L -> DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
                         else -> {
-                            AppIntroGate(uiViewModel) { WebMainScreen(uiViewModel, multiBackstack) }
+                            val introDone by uiViewModel.appIntroCompleted.collectAsState()
+                            AppIntroGate(introDone, uiViewModel::onAppIntroCompleted) {
+                                WebMainScreen(uiViewModel, multiBackstack)
+                            }
                             FirmwareDevicePickDialog()
                             if (diagnosticsAnswer == null) DiagnosticsQuestion(onAnswer = WebDiagnostics::choose)
                         }
