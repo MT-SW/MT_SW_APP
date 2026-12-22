@@ -373,9 +373,9 @@ private fun Columns(
             order.forEach { index ->
                 val at = place(index)
                 if (at.alpha >= 1f) {
-                    placeables[index].placeRelative(at.x, 0)
+                    placeables[index].placeRelative(at.x, at.y)
                 } else {
-                    placeables[index].placeRelativeWithLayer(at.x, 0) { alpha = at.alpha }
+                    placeables[index].placeRelativeWithLayer(at.x, at.y) { alpha = at.alpha }
                 }
             }
             placeables.drop(places.size).forEachIndexed { index, handle ->
@@ -464,14 +464,17 @@ private fun columnWidthsFor(
 /** How long a change of the columns takes at scale 1 (the screen-transition slider multiplies it), as between tabs. */
 private const val COLUMN_CHANGE_MS = 300
 
-/** How far a screen that replaces another one slides. */
-private const val COLUMN_SWAP_SHIFT_DP = 48
+/** How far a screen that replaces another one rises into its place. */
+private const val COLUMN_SWAP_SHIFT_DP = 20
+
+/** The part of a change in which the replaced screen fades out, before the new one appears. */
+private const val SWAP_OUT_SHARE = 0.4f
 
 private val ColumnEase = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
 
 private class ColumnContent(val key: Any, val content: @Composable () -> Unit)
 
-private class ColumnPlace(val x: Int, val width: Int, val alpha: Float = 1f)
+private class ColumnPlace(val x: Int, val width: Int, val alpha: Float = 1f, val y: Int = 0)
 
 /** Remembers which screens were in the columns and where, so a change can be animated from there. */
 private class ColumnMotion {
@@ -515,6 +518,7 @@ private class ColumnMotion {
         swapPx: Int,
     ): List<ColumnPlace> {
         fun between(a: Int, b: Int) = a + ((b - a) * p).roundToInt()
+        fun phase(value: Float, start: Float, end: Float) = ((value - start) / (end - start)).coerceIn(0f, 1f)
         // Whether a screen that stays moves or changes its width: then a new or closed one travels with it.
         val moves =
             keys.indices.any { i ->
@@ -532,7 +536,11 @@ private class ColumnMotion {
                     // A list that comes back returns from the left, another screen arrives from the right edge.
                     moves && i == 0 -> ColumnPlace(between(-to.width, to.x), to.width, p)
                     moves && !replaces -> ColumnPlace(between(total, to.x), to.width, p)
-                    else -> ColumnPlace(between(to.x + swapPx, to.x), to.width, p)
+                    // Another screen in the same place: the old one goes first, the new one then rises into view.
+                    else -> {
+                        val shown = if (replaces) phase(p, SWAP_OUT_SHARE, 1f) else p
+                        ColumnPlace(to.x, to.width, shown, ((1f - shown) * swapPx).roundToInt())
+                    }
                 }
             }
         gone.forEach { column ->
@@ -542,7 +550,7 @@ private class ColumnMotion {
                 when {
                     moves && wasFirst -> ColumnPlace(between(old.x, -old.width), old.width, 1f - p)
                     moves -> ColumnPlace(between(old.x, total), old.width, 1f - p)
-                    else -> ColumnPlace(old.x, old.width, 1f - p)
+                    else -> ColumnPlace(old.x, old.width, 1f - phase(p, 0f, SWAP_OUT_SHARE))
                 }
             result += place
         }
