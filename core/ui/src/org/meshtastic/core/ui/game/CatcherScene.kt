@@ -128,10 +128,11 @@ private fun DrawScope.holyCross(time: Float) {
             fun to(x1: Float, y1: Float, x2: Float, y2: Float, x: Float, y: Float) = cubicTo(
                 x1 * size.width, y1 * size.height, x2 * size.width, y2 * size.height, x * size.width, y * size.height,
             )
-            to(0.07f, 0.7f, 0.11f, 0.64f, 0.19f, 0.64f)
-            to(0.26f, 0.64f, 0.27f, 0.68f, 0.32f, 0.67f)
+            // Łysica on the left, a rounded top for its cross.
+            to(0.07f, 0.7f, 0.12f, 0.625f, 0.2f, 0.625f)
+            to(0.27f, 0.625f, 0.29f, 0.675f, 0.34f, 0.67f)
             // Łysa Góra: a broad, rounded summit, so it reads as a mountain.
-            to(0.39f, 0.66f, 0.45f, 0.6f, 0.57f, 0.6f)
+            to(0.41f, 0.66f, 0.45f, 0.6f, 0.57f, 0.6f)
             to(0.7f, 0.6f, 0.8f, 0.69f, 0.92f, 0.69f)
             to(0.95f, 0.69f, 0.97f, 0.68f, 1f, 0.69f)
         }
@@ -144,6 +145,7 @@ private fun DrawScope.holyCross(time: Float) {
         }
     drawPath(body, FarHill)
     drawPath(ridge, Rim, style = Stroke(size.width * 0.007f))
+    summitCross()
     // Gołoborze: grey boulders spilling down the slope.
     val random = Random(5)
     repeat(BOULDERS) {
@@ -169,6 +171,23 @@ private fun DrawScope.holyCross(time: Float) {
         val away = (x - ABBEY_MIDDLE) / 0.2f
         val y = SUMMIT + 0.016f + 0.05f * away * away + 0.005f * sin(i * 1.9f)
         pine(at(x, y), size.width * (0.032f + 0.01f * sin(i * 2.3f)))
+    }
+}
+
+/** The cross on the top of Łysica: dark wood with a lit edge, so it shows against the evening sky. */
+private fun DrawScope.summitCross() {
+    fun at(x: Float, y: Float) = Offset(x * size.width, y * size.height)
+    val foot = at(LYSICA_X, LYSICA_TOP + 0.01f)
+    val top = at(LYSICA_X, LYSICA_TOP - 0.075f)
+    val left = at(LYSICA_X - 0.026f, LYSICA_TOP - 0.052f)
+    val right = at(LYSICA_X + 0.026f, LYSICA_TOP - 0.052f)
+    for ((color, width) in listOf(Rim to 0.017f, House to 0.01f)) {
+        drawLine(color, foot, top, strokeWidth = size.width * width)
+        drawLine(color, left, right, strokeWidth = size.width * width)
+    }
+    // Trees at its foot, as on the real summit.
+    for (dx in listOf(-0.06f, -0.035f, 0.035f, 0.065f)) {
+        pine(at(LYSICA_X + dx, LYSICA_TOP + 0.022f), size.width * 0.035f)
     }
 }
 
@@ -224,6 +243,8 @@ private const val MAST_X = 0.625f
 private const val ABBEY_MIDDLE = 0.57f
 private const val ABBEY_SCALE = 0.78f
 private const val SUMMIT = 0.6f
+private const val LYSICA_X = 0.2f
+private const val LYSICA_TOP = 0.625f
 private const val SUMMIT_TREES = 14
 private const val ABBEY_WINDOWS = 6
 
