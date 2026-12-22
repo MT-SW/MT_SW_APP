@@ -80,7 +80,7 @@ import kotlin.random.Random
 
 /** Place relays so that the message gets from A to B past the mountains. [solved] levels open the next ones. */
 @Composable
-@Suppress("CyclomaticComplexMethod", "LambdaParameterInRestartingEffect", "LongMethod", "ParameterNaming")
+@Suppress("CyclomaticComplexMethod", "LambdaParameterInRestartableEffect", "LongMethod", "ParameterNaming")
 internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
     var number by remember { mutableIntStateOf(solved.coerceAtMost(RelayLevels.lastIndex)) }
     // Progress deleted: back to the first level.

@@ -134,7 +134,7 @@ fun SitePinsButton(nodeNum: Int?, onSearch: (() -> Unit)? = null) {
  * foot of the map, and the narrow numbered list at the right edge, which is the legend of the pins.
  */
 @Composable
-@Suppress("LambdaParameterInRestartingEffect")
+@Suppress("LambdaParameterInRestartableEffect")
 fun SitePinsOverlay(
     nodeNum: Int?,
     onFocus: (lat: Double, lon: Double) -> Unit,
