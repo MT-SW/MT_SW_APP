@@ -18,6 +18,7 @@
 
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -29,21 +30,27 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Checkbox as MaterialCheckbox
 import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip as MaterialFilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton as MaterialRadioButton
 import androidx.compose.material3.RadioButtonColors
 import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.SegmentedButton as MaterialSegmentedButton
 import androidx.compose.material3.SegmentedButtonColors
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SelectableChipColors
 import androidx.compose.material3.SelectableChipElevation
 import androidx.compose.material3.SingleChoiceSegmentedButtonRowScope
+import androidx.compose.material3.Slider as MaterialSlider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
+import androidx.compose.material3.Switch as MaterialSwitch
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -69,12 +76,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
-import androidx.compose.material3.Checkbox as MaterialCheckbox
-import androidx.compose.material3.FilterChip as MaterialFilterChip
-import androidx.compose.material3.RadioButton as MaterialRadioButton
-import androidx.compose.material3.SegmentedButton as MaterialSegmentedButton
-import androidx.compose.material3.Slider as MaterialSlider
-import androidx.compose.material3.Switch as MaterialSwitch
 
 /**
  * MT_SW: sliders, switches and check boxes of the app. With the thin look (the default, like on the iPhone) every one
@@ -85,6 +86,7 @@ import androidx.compose.material3.Switch as MaterialSwitch
 @Composable
 fun rememberThinControls(): Boolean = rememberUiOptions()[UiOptions.CONTROL_STYLE] == UiOptions.CONTROL_STYLE_THIN
 
+private const val CHOICE_FADE_MS = 450
 private const val STROKE_DP = 1.5f
 private const val DISABLED_ALPHA = 0.38f
 private const val SWITCH_ANIMATION_MILLIS = 180
@@ -443,8 +445,30 @@ fun SingleChoiceSegmentedButtonRowScope.SegmentedButton(
     icon: @Composable () -> Unit = { SegmentedButtonDefaults.Icon(selected) },
     label: @Composable () -> Unit,
 ) {
-    if (rememberThinControls()) {
-        val scheme = MaterialTheme.colorScheme
+    // The choice melts from one button to another instead of jumping.
+    val thin = rememberThinControls()
+    val scheme = MaterialTheme.colorScheme
+    val container by
+        animateColorAsState(
+            when {
+                thin -> themeAccent().copy(alpha = if (selected) ON_TINT_ALPHA else 0f)
+                selected -> colors.activeContainerColor
+                else -> colors.inactiveContainerColor
+            },
+            tween(CHOICE_FADE_MS),
+            label = "choiceFill",
+        )
+    val content by
+        animateColorAsState(
+            when {
+                thin -> if (selected) themeAccent() else scheme.onSurface
+                selected -> colors.activeContentColor
+                else -> colors.inactiveContentColor
+            },
+            tween(CHOICE_FADE_MS),
+            label = "choiceText",
+        )
+    if (thin) {
         MaterialSegmentedButton(
             selected = selected,
             onClick = onClick,
@@ -453,10 +477,10 @@ fun SingleChoiceSegmentedButtonRowScope.SegmentedButton(
             enabled = enabled,
             colors =
             SegmentedButtonDefaults.colors(
-                activeContainerColor = themeAccent().copy(alpha = ON_TINT_ALPHA),
-                activeContentColor = themeAccent(),
-                inactiveContainerColor = Color.Transparent,
-                inactiveContentColor = scheme.onSurface,
+                activeContainerColor = container,
+                activeContentColor = content,
+                inactiveContainerColor = container,
+                inactiveContentColor = content,
             ),
             border = thinChoiceBorder(selected, enabled),
             interactionSource = interactionSource,
@@ -470,7 +494,13 @@ fun SingleChoiceSegmentedButtonRowScope.SegmentedButton(
             shape = shape,
             modifier = modifier,
             enabled = enabled,
-            colors = colors,
+            colors =
+            colors.copy(
+                activeContainerColor = container,
+                activeContentColor = content,
+                inactiveContainerColor = container,
+                inactiveContentColor = content,
+            ),
             interactionSource = interactionSource,
             icon = icon,
             label = label,

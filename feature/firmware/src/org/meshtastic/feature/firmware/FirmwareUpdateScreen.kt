@@ -18,10 +18,15 @@
 
 package org.meshtastic.feature.firmware
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -811,6 +816,8 @@ private const val FADE_IN_MS = 500
 private const val SETTLE_MILLIS = 60L
 private const val WAITING_ALPHA = 0.3f
 private const val STALE_ALPHA = 0.4f
+private const val STATUS_OUT_MS = 250
+private const val STATUS_IN_MS = 400
 
 @Composable
 private fun FirmwareContentColumn(
@@ -2322,26 +2329,38 @@ internal fun DeviceInfoCard(
             }
             val shown = fresh ?: lastStatus.takeIf { keepUpdateStatus }
             val statusAlpha by animateFloatAsState(if (fresh != null) 1f else STALE_ALPHA, label = "firmwareStatus")
-            if (shown != null) {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text =
-                    when (shown) {
-                        RadioUpdateStatus.UpToDate -> stringResource(Res.string.firmware_update_up_to_date)
+            // The old words fade out whole, then the new ones fade in; the card's height follows.
+            val pace = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
+            val out = (STATUS_OUT_MS * pace).roundToInt()
+            AnimatedContent(
+                targetState = shown,
+                transitionSpec = {
+                    (fadeIn(tween((STATUS_IN_MS * pace).roundToInt(), out)) togetherWith fadeOut(tween(out))) using
+                        SizeTransform(clip = false) { _, _ -> tween(out * 2) }
+                },
+                contentAlignment = Alignment.TopCenter,
+                label = "firmwareStatusLine",
+            ) { line ->
+                if (line != null) {
+                    Text(
+                        text =
+                        when (line) {
+                            RadioUpdateStatus.UpToDate -> stringResource(Res.string.firmware_update_up_to_date)
 
-                        is RadioUpdateStatus.Available ->
-                            stringResource(Res.string.firmware_update_version_available, shown.version)
+                            is RadioUpdateStatus.Available ->
+                                stringResource(Res.string.firmware_update_version_available, line.version)
 
-                        is RadioUpdateStatus.Older ->
-                            stringResource(Res.string.firmware_update_version_older, shown.version)
+                            is RadioUpdateStatus.Older ->
+                                stringResource(Res.string.firmware_update_version_older, line.version)
 
-                        RadioUpdateStatus.LocalFile -> stringResource(Res.string.firmware_update_source_local)
-                    },
-                    modifier = Modifier.graphicsLayer { alpha = statusAlpha },
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    textAlign = TextAlign.Center,
-                )
+                            RadioUpdateStatus.LocalFile -> stringResource(Res.string.firmware_update_source_local)
+                        },
+                        modifier = Modifier.padding(top = 4.dp).graphicsLayer { alpha = statusAlpha },
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center,
+                    )
+                }
             }
             bootloader?.let { BootloaderVersionLines(it) }
             AdvancedDetails(deviceHardware)
