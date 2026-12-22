@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Rádio nebylo připojeno asi %1$d h. Některé zprávy mohou chybět.</string>
+    <string name="nethistory_gap_info">Tento pruh se zobrazí, když rádio nebylo připojeno 2 hodiny nebo déle. Nic se nestahuje, dokud nepoklepete na „Doplnit z internetu“ a nevyberete kanál. Křížek ho skryje až do další dlouhé přestávky.</string>
+</resources>

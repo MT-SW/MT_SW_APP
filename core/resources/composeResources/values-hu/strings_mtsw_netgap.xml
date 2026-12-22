@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Kb. %1$d órája nincs rádió. Előfordulhat, hogy hiányoznak üzenetek.</string>
+    <string name="nethistory_gap_info">Ez a sáv akkor jelenik meg, ha a rádió legalább 2 órán át nem volt csatlakoztatva. Semmi nem töltődik le, amíg meg nem nyomja a „Kiegészítés az internetről” gombot és nem választ csatornát. A kereszt a következő hosszú szünetig elrejti.</string>
+</resources>

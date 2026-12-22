@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Ingen radio på ungefär %1$d tim. Vissa meddelanden kan saknas.</string>
+    <string name="nethistory_gap_info">Den här raden visas efter att radion inte har varit ansluten i 2 timmar eller längre. Inget laddas ner förrän du trycker på ”Komplettera från internet” och väljer en kanal. Krysset döljer den till nästa långa paus.</string>
+</resources>

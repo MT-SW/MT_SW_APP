@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Radijo ryšio nebuvo apie %1$d val. Kai kurie pranešimai gali trūkti.</string>
+    <string name="nethistory_gap_info">Ši juosta rodoma, kai radijas nebuvo prijungtas 2 valandas ar ilgiau. Nieko neatsisiunčiama, kol nepaspausite „Užpildyti iš interneto“ ir nepasirinksite kanalo. Kryžiuke ją slepiate iki kitos ilgos pertraukos.</string>
+</resources>

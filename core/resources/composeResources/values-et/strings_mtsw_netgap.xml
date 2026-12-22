@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Raadiot pole olnud umbes %1$d tundi. Mõni sõnum võib puududa.</string>
+    <string name="nethistory_gap_info">See riba ilmub pärast seda, kui raadio on olnud ühenduseta 2 tundi või kauem. Midagi ei laadita alla enne, kui puudutate „Täida internetist“ ja valite kanali. Rist peidab selle kuni järgmise pika katkestuseni.</string>
+</resources>

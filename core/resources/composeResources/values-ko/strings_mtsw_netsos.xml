@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_sos">추가된 메시지 중 SOS: %1$d개</string>
+</resources>

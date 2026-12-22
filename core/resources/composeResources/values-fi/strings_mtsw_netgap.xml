@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Radiota ei ole ollut noin %1$d h. Joitakin viestejä saattaa puuttua.</string>
+    <string name="nethistory_gap_info">Tämä palkki näkyy, kun radio ei ole ollut yhteydessä 2 tuntia tai pidempään. Mitään ei ladata, ennen kuin napautat „Täydennä internetistä“ ja valitset kanavan. Rasti piilottaa palkin seuraavaan pitkään taukoon asti.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">约 %1$d 小时未连接电台，部分消息可能缺失。</string>
+    <string name="nethistory_gap_info">电台断开连接 2 小时或以上后会显示此条。在您点击“从网络补全”并选择频道之前，不会下载任何内容。点击叉号可在下一次长时间中断前将其隐藏。</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">約 %1$d 小時未連線電台。部分訊息可能遺失。</string>
+    <string name="nethistory_gap_info">電台斷線 2 小時以上後會顯示此列。在您點選「從網路補齊」並選擇頻道之前，不會下載任何內容。按叉號可將其隱藏，直到下一次長時間中斷。</string>
+</resources>

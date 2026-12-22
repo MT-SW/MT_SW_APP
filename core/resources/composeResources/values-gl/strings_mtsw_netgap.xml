@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Sen radio durante uns %1$d h. Pode que falten algunhas mensaxes.</string>
+    <string name="nethistory_gap_info">Esta barra aparece despois de que a radio estivese desconectada 2 horas ou máis. Non se descarga nada ata que toque en «Completar desde internet» e escolla un canal. A cruz oculta a barra ata a seguinte pausa longa.</string>
+</resources>

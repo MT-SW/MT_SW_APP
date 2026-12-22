@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Fără radio de aproximativ %1$d h. Unele mesaje pot lipsi.</string>
+    <string name="nethistory_gap_info">Această bară apare după ce radioul nu a fost conectat timp de 2 ore sau mai mult. Nimic nu se descarcă până nu apăsați „Completează de pe internet” și nu alegeți un canal. Crucea o ascunde până la următoarea pauză lungă.</string>
+</resources>

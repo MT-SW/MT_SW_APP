@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">약 %1$d시간 동안 라디오가 연결되지 않았습니다. 일부 메시지가 누락되었을 수 있습니다.</string>
+    <string name="nethistory_gap_info">이 막대는 라디오가 2시간 이상 연결되지 않은 뒤에 표시됩니다. “인터넷에서 채우기”를 누르고 채널을 선택하기 전까지는 아무것도 내려받지 않습니다. X 표시를 누르면 다음 긴 중단 때까지 막대가 숨겨집니다.</string>
+</resources>

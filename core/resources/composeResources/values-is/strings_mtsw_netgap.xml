@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Ekkert útvarp í um %1$d klst. Sum skilaboð kunna að vanta.</string>
+    <string name="nethistory_gap_info">Þessi stika birtist eftir að útvarpið hefur ekki verið tengt í 2 klukkustundir eða lengur. Ekkert er sótt fyrr en ýtt er á „Fylla inn af netinu“ og rás valin. Krossinn felur hana þar til næsta langa hlé.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">約%1$d時間、無線機に接続されていません。一部のメッセージが欠けている可能性があります。</string>
+    <string name="nethistory_gap_info">このバーは、無線機が2時間以上接続されていなかった後に表示されます。「インターネットから補完」をタップしてチャンネルを選ぶまで、何もダウンロードされません。バツ印を押すと、次の長い中断まで非表示になります。</string>
+</resources>

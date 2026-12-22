@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Geen radio gedurende ongeveer %1$d u. Sommige berichten ontbreken mogelijk.</string>
+    <string name="nethistory_gap_info">Deze balk verschijnt nadat de radio 2 uur of langer niet verbonden was. Er wordt niets gedownload totdat je op „Aanvullen via internet” tikt en een kanaal kiest. Het kruisje verbergt de balk tot de volgende lange onderbreking.</string>
+</resources>

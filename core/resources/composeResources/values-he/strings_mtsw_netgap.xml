@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">אין רדיו במשך כ-%1$d שעות. ייתכן שחלק מההודעות חסרות.</string>
+    <string name="nethistory_gap_info">פס זה מוצג אחרי שהרדיו לא היה מחובר במשך שעתיים או יותר. שום דבר לא מורד עד שתלחצו על „השלמה מהאינטרנט“ ותבחרו ערוץ. הצלב מסתיר אותו עד ההפסקה הארוכה הבאה.</string>
+</resources>

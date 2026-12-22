@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Nema radija oko %1$d h. Neke poruke možda nedostaju.</string>
+    <string name="nethistory_gap_info">Ova traka prikazuje se nakon što radio nije bio povezan 2 sata ili duže. Ništa se ne preuzima dok ne dodirnete „Dopuni s interneta“ i ne odaberete kanal. Križić je skriva do sljedeće duge stanke.</string>
+</resources>

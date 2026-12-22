@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_sos">SOS entre los mensajes añadidos: %1$d</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Radio ni bil priključen približno %1$d ur. Nekatera sporočila morda manjkajo.</string>
+    <string name="nethistory_gap_info">Ta vrstica se prikaže, potem ko radio 2 uri ali dlje ni bil priključen. Nič se ne prenese, dokler ne tapnete »Dopolni iz interneta« in ne izberete kanala. Križec jo skrije do naslednjega dolgega premora.</string>
+</resources>

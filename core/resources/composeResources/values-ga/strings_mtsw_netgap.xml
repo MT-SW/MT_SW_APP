@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Gan raidió ar feadh thart ar %1$d uair. Féadfaidh roinnt teachtaireachtaí a bheith ar iarraidh.</string>
+    <string name="nethistory_gap_info">Taispeánann an barra seo tar éis nach raibh an raidió ceangailte ar feadh 2 uair an chloig nó níos mó. Ní íoslódáiltear aon rud go dtí go dtapálann tú “Líon ón idirlíon” agus go roghnaíonn tú cainéal. Folaíonn an crois é go dtí an chéad sos fada eile.</string>
+</resources>

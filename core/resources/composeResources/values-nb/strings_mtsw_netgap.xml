@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Ingen radio i omtrent %1$d t. Noen meldinger kan mangle.</string>
+    <string name="nethistory_gap_info">Denne linjen vises etter at radioen ikke har vært tilkoblet i 2 timer eller mer. Ingenting lastes ned før du trykker «Fyll inn fra internett» og velger en kanal. Krysset skjuler den til neste lange pause.</string>
+</resources>

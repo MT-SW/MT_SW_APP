@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Pas de radio depuis environ %1$d h. Certains messages peuvent manquer.</string>
+    <string name="nethistory_gap_info">Cette barre s\'affiche après une absence de connexion radio de 2 heures ou plus. Rien n\'est téléchargé tant que vous n\'appuyez pas sur « Compléter depuis Internet » et que vous ne choisissez pas un canal. La croix la masque jusqu\'à la prochaine longue pause.</string>
+</resources>

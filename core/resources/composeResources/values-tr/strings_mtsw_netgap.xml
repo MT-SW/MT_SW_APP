@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Yaklaşık %1$d saattir radyo yok. Bazı mesajlar eksik olabilir.</string>
+    <string name="nethistory_gap_info">Bu çubuk, radyo 2 saat veya daha uzun süre bağlı olmadıktan sonra görünür. “İnternetten tamamla” düğmesine dokunup bir kanal seçene kadar hiçbir şey indirilmez. Çarpı, bir sonraki uzun kesintiye kadar çubuğu gizler.</string>
+</resources>

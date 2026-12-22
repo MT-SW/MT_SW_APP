@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_sos">新增訊息中的 SOS：%1$d 則</string>
+</resources>
