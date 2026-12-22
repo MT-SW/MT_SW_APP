@@ -68,7 +68,7 @@ class LabelLayoutTest {
     }
 
     @Test
-    fun `text and the mark keep 2 dots from the top and bottom and 3 from each end`() {
+    fun `text keeps 2 dots from the top and bottom and 3 from each end`() {
         val channel = ChannelLabelContent("Hiking", "US · LongFast", "Adds 2 channels")
         val layouts =
             listOf(30, 40).flatMap { millimeters ->
@@ -101,8 +101,6 @@ class LabelLayoutTest {
                                 op.x + type.width(op.text, op.size) <= layout.width - 3 &&
                                 op.yCenter - op.size / 2 >= 2 &&
                                 op.yCenter + op.size / 2 <= 94
-
-                        is LabelOp.Mark -> op.right == layout.width - 3 && op.bottom == 94
                     }
                 }
             assertTrue(inside, "outside the margins: ${layout.ops.filterNot { it is LabelOp.Qr }}")
@@ -135,7 +133,7 @@ class LabelLayoutTest {
     }
 
     @Test
-    fun `an emoji-only short name is a pin above the mark on 40 mm and the long name is the big line`() {
+    fun `an emoji-only short name is a pin above the bottom row on 40 mm and the long name is the big line`() {
         assertEquals(
             listOf(
                 LabelOp.Text("🐛", x = 267, yCenter = 48, size = 46),
@@ -164,11 +162,11 @@ class LabelLayoutTest {
     }
 
     @Test
-    fun `an emoji-only short name sits between the node ID and the mark on 30 mm`() {
+    fun `an emoji-only short name sits after the node ID on 30 mm`() {
         assertEquals(
             listOf(
-                LabelOp.Text("🐛", x = 174, yCenter = 82, size = 20),
-                LabelOp.Text("!deadbeef", x = 103, yCenter = 83, size = 12),
+                LabelOp.Text("🐛", x = 213, yCenter = 82, size = 20),
+                LabelOp.Text("!deadbeef", x = 103, yCenter = 83, size = 16),
                 LabelOp.Text("Wandering", x = 103, yCenter = 14, size = 20),
                 LabelOp.Text("Packet", x = 103, yCenter = 36, size = 20),
                 LabelOp.Text("Goblin", x = 103, yCenter = 58, size = 20),
@@ -288,7 +286,7 @@ class LabelLayoutTest {
                 LabelOp.Text("WPG", x = 103, yCenter = 35, size = 22),
                 LabelOp.Text("Wandering Packet", x = 103, yCenter = 51, size = 13),
                 LabelOp.Text("Goblin", x = 103, yCenter = 64, size = 13),
-                LabelOp.Text("Bluetooth · PIN", x = 103, yCenter = 85, size = 9),
+                LabelOp.Text("Bluetooth · PIN", x = 103, yCenter = 85, size = 14),
             ),
             layout.texts(),
         )
@@ -297,7 +295,7 @@ class LabelLayoutTest {
     @Test
     fun `a connect label without the PIN puts the node ID beside the network where both fit`() {
         assertEquals(
-            LabelOp.Text("!deadbeef · Bluetooth", x = 103, yCenter = 85, size = 13),
+            LabelOp.Text("!deadbeef · Bluetooth", x = 103, yCenter = 85, size = 16),
             connectTag(wanderer, 40, pin = false).texts().last(),
         )
     }
@@ -306,8 +304,8 @@ class LabelLayoutTest {
     fun `an emoji-only connect label on 30 mm says how it connects beside the pin`() {
         assertEquals(
             listOf(
-                LabelOp.Text("🐛", x = 174, yCenter = 82, size = 20),
-                LabelOp.Text("Bluetooth", x = 103, yCenter = 83, size = 12),
+                LabelOp.Text("🐛", x = 213, yCenter = 82, size = 20),
+                LabelOp.Text("Bluetooth", x = 103, yCenter = 83, size = 16),
                 LabelOp.Text("Wandering", x = 103, yCenter = 38, size = 16),
                 LabelOp.Text("Packet Goblin", x = 103, yCenter = 56, size = 16),
             ),

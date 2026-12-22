@@ -17,7 +17,6 @@
 package org.meshtastic.core.ui.label
 
 import org.meshtastic.core.ble.niimbot.NiimbotModel
-import kotlin.math.roundToInt
 
 /** The card labeltastic lays out: 30 mm of feed on 50 mm wide stock, read across the head. */
 internal const val CARD_LENGTH_MM = 30
@@ -31,8 +30,6 @@ private const val CARD_BAND_TEXT_SIZE = 24
 private const val CARD_MARGIN_DOTS = 16
 private const val CARD_QR_INSET_DOTS = 4
 private const val CARD_QR_GAP_DOTS = 8
-private const val CARD_MARK_DOTS = 28
-private const val CARD_MARK_GAP_DOTS = 8
 private const val CARD_MIN_TEXT_SIZE = 12
 
 /** A card's QR has the room for 3 dots per module, so a dense code is refused rather than printed finer. */
@@ -92,8 +89,7 @@ internal class CardSize private constructor(val width: Int, val height: Int, val
 }
 
 /**
- * What every card shares, as labeltastic's `card_band` and `_card` place it: a black band across the top with the mark
- * in white at its left, the QR on the right under it, and a text column on the left.
+ * What every card shares, as labeltastic's `card_band` and `_card` place it: a black band across the top, the QR on the right under it, and a text column on the left.
  */
 private class CardBuilder(val size: CardSize, qr: FittedQr, bandText: String, val type: LabelTypesetter) {
     val ops = mutableListOf<LabelOp>()
@@ -102,8 +98,6 @@ private class CardBuilder(val size: CardSize, qr: FittedQr, bandText: String, va
 
     init {
         val band = size.dots(CARD_BAND_DOTS)
-        val mark = size.dots(CARD_MARK_DOTS)
-        val markWidth = (MARK_UNITS_WIDE / MARK_UNITS_TALL * mark).roundToInt()
         ops +=
             LabelOp.Band(
                 x = 0,
@@ -112,11 +106,9 @@ private class CardBuilder(val size: CardSize, qr: FittedQr, bandText: String, va
                 height = band,
                 text = bandText,
                 size = size.dots(CARD_BAND_TEXT_SIZE),
-                // The words are centered on the card and stay clear of the mark.
-                side = x + markWidth + size.dots(CARD_MARK_GAP_DOTS),
+                side = x,
                 condensed = false,
             )
-        ops += LabelOp.Mark(right = x + markWidth, bottom = (band + mark) / 2, height = mark, white = true)
         val box = size.width - x - size.qrSide
         val inset = (size.qrSide - qr.modules.size * qr.dotsPerModule) / 2
         ops += LabelOp.Qr(qr.modules, box + inset, band + size.dots(CARD_QR_INSET_DOTS) + inset, qr.dotsPerModule)

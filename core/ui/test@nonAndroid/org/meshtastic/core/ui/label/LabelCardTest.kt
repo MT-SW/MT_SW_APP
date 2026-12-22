@@ -33,7 +33,7 @@ class LabelCardTest {
     private fun LabelLayout.texts() = ops.filterIsInstance<LabelOp.Text>()
 
     @Test
-    fun `a name card has the band and mark on top the QR on the right and the names and node ID on the left`() {
+    fun `a name card has the band on top the QR on the right and the names and node ID on the left`() {
         val layout = nameCardLayout(wanderer, keyedQr, "HELLO MY NODE IS", FixedWidthMeasurer)
 
         assertEquals(
@@ -42,8 +42,7 @@ class LabelCardTest {
         )
         assertEquals(
             listOf(
-                LabelOp.Band(0, 0, 384, 40, "HELLO MY NODE IS", size = 24, side = 78, condensed = false),
-                LabelOp.Mark(right = 70, bottom = 34, height = 28, white = true),
+                LabelOp.Band(0, 0, 384, 40, "HELLO MY NODE IS", size = 24, side = 16, condensed = false),
                 LabelOp.Qr(keyedQr.modules, x = 184, y = 48, dotsPerModule = 4),
                 LabelOp.Text("WPG", x = 16, yCenter = 92, size = 56),
                 LabelOp.Text("Wandering", x = 16, yCenter = 146, size = 20),
@@ -68,8 +67,7 @@ class LabelCardTest {
                 height = 384,
                 ops =
                 listOf(
-                    LabelOp.Band(0, 0, 636, 65, "HELLO MY NODE IS", size = 39, side = 127, condensed = false),
-                    LabelOp.Mark(right = 114, bottom = 55, height = 46, white = true),
+                    LabelOp.Band(0, 0, 636, 65, "HELLO MY NODE IS", size = 39, side = 26, condensed = false),
                     LabelOp.Qr(qr.modules, x = 322, y = 89, dotsPerModule = 6),
                     LabelOp.Text("WPG", x = 26, yCenter = 150, size = 91),
                     LabelOp.Text("Wandering", x = 26, yCenter = 237, size = 33),

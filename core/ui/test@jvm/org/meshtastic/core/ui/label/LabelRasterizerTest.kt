@@ -61,7 +61,6 @@ class LabelRasterizerTest {
                     LabelOp.Text("MMMMMMMMMMMMMMMM", x = -4, yCenter = 4, size = 30),
                     LabelOp.Text("MMMMMMMMMMMMMMMM", x = 0, yCenter = 92, size = 30),
                     LabelOp.Band(x = 0, y = 40, width = 120, height = 22, text = "MMMM", size = 21),
-                    LabelOp.Mark(right = 122, bottom = 97, height = 18),
                 ),
             )
 
@@ -76,18 +75,17 @@ class LabelRasterizerTest {
         assertEquals(2 to 93, inkedRows.first() to inkedRows.last(), "the text itself is drawn up to the margin")
     }
 
-    // labeltastic's `card_band`: black from edge to edge of the head, the mark in white inside it, and its `_card`
+    // labeltastic's `card_band`: black from edge to edge of the head, its words in white inside it, and its `_card`
     // canvas is already in printer orientation.
     @Test
-    fun `a card prints as drawn with its band from edge to edge and the mark in white`() {
+    fun `a card prints as drawn with its band from edge to edge and its words in white`() {
         val layout =
             LabelLayout(
                 width = 384,
                 height = 236,
                 ops =
                 listOf(
-                    LabelOp.Band(0, 0, 384, 40, text = "", size = 24, side = 78, condensed = false),
-                    LabelOp.Mark(right = 70, bottom = 34, height = 28, white = true),
+                    LabelOp.Band(0, 0, 384, 40, text = "MMMM", size = 24, side = 78, condensed = false),
                 ),
                 headDots = 384,
                 acrossHead = true,
@@ -99,7 +97,7 @@ class LabelRasterizerTest {
         assertEquals(384 to 236, bitmap.width to bitmap.height)
         val white =
             (0 until 40).flatMap { y -> (0 until 384).filterNot { x -> bitmap.isInk(x, y) }.map { x -> x to y } }
-        assertEquals(true, white.isNotEmpty() && white.all { (x, y) -> x in 16 until 70 && y in 6 until 34 })
+        assertEquals(true, white.isNotEmpty() && white.all { (x, y) -> x in 78 until 306 && y in 0 until 40 })
         assertEquals(emptyList(), (40 until 236).filter { y -> (0 until 384).any { x -> bitmap.isInk(x, y) } })
     }
 

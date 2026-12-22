@@ -139,7 +139,6 @@ class LabelQrTest {
         assertEquals(
             listOf(
                 LabelOp.Band(x = 103, y = 2, width = 210, height = 22, text = "SCAN TO CONNECT", size = 21),
-                LabelOp.Mark(right = 313, bottom = 94, height = 18),
                 LabelOp.Text("WPG", x = 103, yCenter = 39, size = 32),
                 LabelOp.Text("Wandering Packet Goblin", x = 103, yCenter = 64, size = 15),
                 LabelOp.Text("Bluetooth · PIN", x = 103, yCenter = 85, size = 16),

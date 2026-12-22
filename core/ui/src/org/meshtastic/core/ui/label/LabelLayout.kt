@@ -33,7 +33,6 @@ internal const val LABEL_EDGE_DOTS = 2
 private const val NARROW_COLUMN_DOTS = 180
 private const val BAND_DOTS = 22
 private const val BAND_TEXT_SIZE = 21
-private const val MARK_DOTS = 18
 
 /** Black kept on each side of a band's text, unless the band asks for more. */
 internal const val BAND_SIDE_DOTS = 4
@@ -41,10 +40,6 @@ internal const val BAND_SIDE_DOTS = 4
 /** White kept on each side of a name tag's QR, which labeltastic leaves when it crops the code to its width. */
 private const val NAME_TAG_QR_QUIET_DOTS = 2
 private const val QR_GAP_DOTS = 6
-
-/** The bare Ms of the M-PWRD mark in meshtastic/design's M-PWRD_BW_Border.svg, in that file's units. */
-internal const val MARK_UNITS_WIDE = 1.76724f
-internal const val MARK_UNITS_TALL = 0.91943f
 
 /** The feed length of a die-cut label [millimeters] long, as labeltastic's `with_label_length` sizes it. */
 fun labelLengthDots(millimeters: Int): Int = millimeters * DOTS_PER_MM - DIE_SLACK_DOTS
@@ -70,15 +65,12 @@ sealed interface LabelOp {
 
     /** Text starting at [x] with its vertical middle at [yCenter]. */
     data class Text(val text: String, val x: Int, val yCenter: Int, val size: Int) : LabelOp
-
-    /** The M-PWRD mark's Ms, [height] dots tall, with its right and bottom edges at the given dots. */
-    data class Mark(val right: Int, val bottom: Int, val height: Int, val white: Boolean = false) : LabelOp
 }
 
 /**
  * A label in reading orientation. It is [width] dots along the feed and [height] across the head, and turns a quarter
- * to print, unless it reads [acrossHead]: then [width] runs across the head and it prints as drawn. Text and the mark
- * are held inside the margins of 12 mm stock unless the layout keeps its own and draws [inkToEdge]. A round label
+ * to print, unless it reads [acrossHead]: then [width] runs across the head and it prints as drawn. Text
+ * is held inside the margins of 12 mm stock unless the layout keeps its own and draws [inkToEdge]. A round label
  * prints nothing but the QR outside [clipRadius] of its center.
  */
 data class LabelLayout(
@@ -99,7 +91,7 @@ data class ChannelLabelContent(val title: String, val radio: String, val action:
 
 /**
  * The parts every label shares: the QR on the left with [quietDots] of white on each side, the band over a wide text
- * column, and the mark.
+ * column.
  */
 private class LabelBuilder(
     val length: Int,
@@ -110,7 +102,6 @@ private class LabelBuilder(
     alwaysBand: Boolean = false,
 ) {
     val ops = mutableListOf<LabelOp>()
-    val markWidth = (MARK_UNITS_WIDE / MARK_UNITS_TALL * MARK_DOTS).roundToInt()
     val x: Int
     val width: Int
     val narrow: Boolean
@@ -129,7 +120,6 @@ private class LabelBuilder(
         banded = alwaysBand || !narrow
         top = if (banded) LABEL_EDGE_DOTS + BAND_DOTS else LABEL_EDGE_DOTS
         if (banded) ops += LabelOp.Band(x, LABEL_EDGE_DOTS, width, BAND_DOTS, bandText, BAND_TEXT_SIZE)
-        ops += LabelOp.Mark(length - LABEL_END_DOTS, LABEL_HEAD_DOTS - LABEL_EDGE_DOTS, MARK_DOTS)
     }
 
     fun text(text: String, yCenter: Int, size: Int, x: Int = this.x) {
@@ -220,9 +210,12 @@ private const val NODE_ID_SIZE = 16
 private const val FOOTER_FIT_SIZE = 12
 private const val LINE_GAP = 2
 
-/** Height of the bottom row on a 30 mm label that carries the node ID, the emoji and the mark. */
+/** Height of the bottom row on a 30 mm label that carries the node ID and the emoji. */
 private const val FLAIR_ROW_DOTS = 22
 private const val FLAIR_GAP = 4
+
+/** Kept free under the emoji for the bottom row. */
+private const val FLAIR_BOTTOM_DOTS = 22
 private const val FLAIR_MIN_SIZE = 26
 private const val FLAIR_COLUMN_SHARE = 4
 private const val FLAIR_TEXT_GAP = 6
@@ -230,10 +223,9 @@ private const val NARROW_NAME_MAX = 34
 private const val NARROW_NAME_MIN = 12
 private const val NARROW_NAME_FALLBACK = 18
 private const val NARROW_NAME_LINES = 3
-private const val MARK_GAP = 6
 
 /**
- * Labeltastic's name tag (`render_compact`): the QR, a band over the names from 40 mm up, the node ID and the mark on
+ * Labeltastic's name tag (`render_compact`): the QR, a band over the names from 40 mm up, the node ID on
  * the bottom row. An emoji-only short name sits on the right like a pin and the long name becomes the big line.
  * [alwaysBand] keeps the band on 30 mm too, and [footers], longest first, take the node ID's place on the bottom row.
  */
@@ -259,19 +251,19 @@ internal fun nameTagLayout(
         val textWidth = if (flair.isEmpty()) label.width else label.width - label.flair(flair) - FLAIR_TEXT_GAP
         if (letters.isEmpty()) label.longNameAlone(long, textWidth) else label.names(letters, long, textWidth)
         // The node ID is what people copy down, so it stays readable.
-        label.text(label.bottomRow(footers, content.nodeId, label.width - label.markWidth - MARK_GAP), label.bottomRowY)
+        label.text(label.bottomRow(footers, content.nodeId, label.width), label.bottomRowY)
     }
     return label.layout()
 }
 
 internal const val FALLBACK_SHORT_LENGTH = 4
 
-/** 30 mm is too narrow to share: the long name takes the column, and the emoji sits between the ID and the mark. */
+/** 30 mm is too narrow to share: the long name takes the column, and the emoji sits after the ID. */
 private fun LabelBuilder.narrowFlairTag(flair: String, long: String, nodeId: String, footers: List<String>) {
     val rowY = LABEL_HEAD_DOTS - LABEL_EDGE_DOTS - FLAIR_ROW_DOTS / 2
     // A dot under the row's height and a dot up: emoji reach below the baseline further than text does.
     val flairSize = FLAIR_ROW_DOTS - 2
-    val flairX = length - LABEL_END_DOTS - markWidth - FLAIR_GAP - type.width(flair, flairSize).toInt()
+    val flairX = length - LABEL_END_DOTS - type.width(flair, flairSize).toInt()
     text(flair, rowY - 1, flairSize, x = flairX)
     text(bottomRow(footers, nodeId, flairX - x - FLAIR_GAP), rowY)
 
@@ -290,13 +282,13 @@ private fun LabelBuilder.narrowFlairTag(flair: String, long: String, nodeId: Str
     }
 }
 
-/** Draws the emoji above the mark, at most a quarter of the column wide, and returns the width it took. */
+/** Draws the emoji above the bottom row, at most a quarter of the column wide, and returns the width it took. */
 private fun LabelBuilder.flair(flair: String): Int {
-    val markTop = LABEL_HEAD_DOTS - LABEL_EDGE_DOTS - MARK_DOTS - FLAIR_GAP
-    var size = markTop - top - 2
+    val flairBottom = LABEL_HEAD_DOTS - LABEL_EDGE_DOTS - FLAIR_BOTTOM_DOTS
+    var size = flairBottom - top - 2
     while (size > FLAIR_MIN_SIZE && type.width(flair, size) > maxOf(FLAIR_MIN_SIZE, width / FLAIR_COLUMN_SHARE)) size--
     val flairWidth = type.width(flair, size).toInt()
-    text(flair, (top + markTop) / 2, size, x = length - LABEL_END_DOTS - flairWidth)
+    text(flair, (top + flairBottom) / 2, size, x = length - LABEL_END_DOTS - flairWidth)
     return flairWidth
 }
 
@@ -341,7 +333,7 @@ private const val CHANNEL_ACTION_SIZE = 14
 
 /**
  * The channel label Meshtastic-Apple prints: the QR, a band from 40 mm up, the channel's name big with region and
- * preset under it, and on the bottom row what scanning does, beside the mark.
+ * preset under it, and on the bottom row what scanning does.
  */
 internal fun channelLabelLayout(
     content: ChannelLabelContent,
@@ -362,7 +354,7 @@ internal fun channelLabelLayout(
         val blockTop = top + (bottomRowY - LabelBuilder.BOTTOM_ROW_HALF - top - block) / 2
         text(title, blockTop + title.size / 2)
         text(radio, blockTop + title.size + CHANNEL_BLOCK_GAP + radio.size / 2)
-        text(type.fit(content.action, width - markWidth - MARK_GAP, CHANNEL_ACTION_SIZE), bottomRowY)
+        text(type.fit(content.action, width, CHANNEL_ACTION_SIZE), bottomRowY)
     }
     return label.layout()
 }
