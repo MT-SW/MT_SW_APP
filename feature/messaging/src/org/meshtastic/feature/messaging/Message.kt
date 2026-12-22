@@ -1276,7 +1276,8 @@ internal fun MessageInput(
                     val isEnterNoShift =
                         keyEvent.key == Key.Enter && !keyEvent.isShiftPressed && !keyEvent.isFromSoftKeyboard()
                     if (isEnterNoShift) {
-                        if (keyEvent.type == KeyEventType.KeyUp) onSendAction()
+                        // On the press: a browser's text field never passes the release on to Compose.
+                        if (keyEvent.type == KeyEventType.KeyDown) onSendAction()
                         true // consume both KeyDown and KeyUp so Ctrl+Enter doesn't also add a newline
                     } else {
                         false

@@ -495,7 +495,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
             Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, BubbleShape).onPreviewKeyEvent { event ->
                 // Computers: Enter sends, Shift+Enter makes a new line. The phone keeps its normal behaviour.
                 if (isDesktopPlatform && event.key == Key.Enter && !event.isShiftPressed) {
-                    if (event.type == KeyEventType.KeyUp && !state.busy && state.input.isNotBlank()) {
+                    if (event.type == KeyEventType.KeyDown && !state.busy && state.input.isNotBlank()) {
                         viewModel.send()
                     }
                     true
