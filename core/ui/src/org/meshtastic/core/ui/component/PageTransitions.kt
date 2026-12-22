@@ -103,9 +103,8 @@ private const val RISE_SHARE = 0.14f
 private const val DEPTH_IN = 0.12f
 private const val DEPTH_OUT = 0.06f
 private const val SOFT_IN = 0.06f
-private const val TAB_IN = 0.05f
 private const val DISTANCE_MIN = 0.5f
-private const val DISTANCE_MAX = 3f
+private const val DISTANCE_MAX = 1f
 
 // The same gentle start as the cards (MotionScale.kt): a screen comes in from nothing instead of jumping in at once.
 private val EmphasizedDecelerate = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
@@ -151,11 +150,9 @@ private fun tabTransition(style: Int, d: PageSpecs): ContentTransform = when (st
             fadeOut(d.fadeOut),
         )
 
-    else ->
-        ContentTransform(
-            scaleIn(d.zoomIn, initialScale = 1f - TAB_IN * d.distance) + fadeIn(d.fadeIn),
-            fadeOut(d.fadeOut),
-        )
+    // Fading only: the change starts from exactly what is on the screen, with nothing set up in advance (a screen
+    // that started a bit smaller looked like a jump).
+    else -> ContentTransform(fadeIn(d.fadeIn), fadeOut(d.fadeOut))
 }
 
 private fun slideTransition(back: Boolean, d: PageSpecs): ContentTransform = if (back) {

@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
@@ -54,8 +55,8 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val POP_MS = 320
-private const val POP_FROM_SCALE = 0.85f
-private const val POP_RISE_DP = 24
+private const val POP_FROM_SCALE = 0.95f
+private const val POP_RISE_DP = 10
 private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
 private const val CHART_STEPS = 8
@@ -95,6 +96,9 @@ fun Modifier.popIn(key: Any? = Unit): Modifier {
     val style = rememberUiOptions()[UiOptions.POP_MOTION_STYLE]
     val progress = remember(key) { Animatable(0f) }
     LaunchedEffect(key, scale) {
+        // The first frame of something new is the slow one: let it be drawn at the start before time begins to run,
+        // or the animation shows up already part of the way through.
+        withFrameNanos {}
         progress.animateTo(1f, tween((POP_MS * scale).roundToInt().coerceAtLeast(1), easing = Decelerate))
     }
     return graphicsLayer {
