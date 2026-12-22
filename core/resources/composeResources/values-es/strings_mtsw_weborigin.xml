@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="schema_network_web_allowed_origin">Dirección web adicional</string>
+    <string name="schema_network_web_allowed_origin_description">Otro sitio web autorizado a controlar este nodo desde el navegador, además de los clientes web oficiales, p. ej. http://192.168.1.10:8080</string>
+</resources>

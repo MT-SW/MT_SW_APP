@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="schema_network_web_allowed_origin">Dodatkowy adres strony WWW</string>
+    <string name="schema_network_web_allowed_origin_description">Inna strona, która może sterować tym węzłem z przeglądarki, oprócz oficjalnych klientów WWW, np. http://192.168.1.10:8080</string>
+</resources>

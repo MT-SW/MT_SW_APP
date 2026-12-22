@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="schema_network_web_allowed_origin">Дополнительный веб-адрес</string>
+    <string name="schema_network_web_allowed_origin_description">Другой сайт, которому разрешено управлять этим узлом из браузера, помимо официальных веб-клиентов, напр. http://192.168.1.10:8080</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="schema_network_web_allowed_origin">附加網頁來源</string>
+    <string name="schema_network_web_allowed_origin_description">除官方網頁用戶端外，另一個允許透過瀏覽器控制本節點的網站，例如 http://192.168.1.10:8080</string>
+</resources>

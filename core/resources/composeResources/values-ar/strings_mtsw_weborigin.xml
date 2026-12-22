@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="schema_network_web_allowed_origin">عنوان ويب إضافي</string>
+    <string name="schema_network_web_allowed_origin_description">موقع آخر مسموح له بالتحكم في هذه العقدة من المتصفح إلى جانب عملاء الويب الرسميين، مثل http://192.168.1.10:8080</string>
+</resources>

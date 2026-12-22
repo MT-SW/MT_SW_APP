@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="schema_network_web_allowed_origin">추가 웹 주소</string>
+    <string name="schema_network_web_allowed_origin_description">공식 웹 클라이언트 외에 브라우저에서 이 노드를 제어할 수 있는 다른 사이트입니다. 예: http://192.168.1.10:8080</string>
+</resources>

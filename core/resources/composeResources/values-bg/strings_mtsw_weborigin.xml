@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="schema_network_web_allowed_origin">Допълнителен уеб адрес</string>
+    <string name="schema_network_web_allowed_origin_description">Друг сайт, който може да управлява този възел от браузър, освен официалните уеб клиенти, напр. http://192.168.1.10:8080</string>
+</resources>
