@@ -1730,6 +1730,7 @@ favorite_remove
 feature_credits_description
 feature_credits_title
 feature_credits_web_ai
+feature_credits_widgets
 file_entry
 file_open_title
 file_save_title

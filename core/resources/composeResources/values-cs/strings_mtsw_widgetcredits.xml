@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="feature_credits_widgets">• Widgety místních statistik, sledování uzlu a telemetrie: Meshtastic-Android, Meshtastic-Apple (GPL-3.0).</string>
+</resources>
