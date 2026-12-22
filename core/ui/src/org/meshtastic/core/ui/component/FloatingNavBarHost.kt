@@ -26,6 +26,7 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -91,6 +92,7 @@ import androidx.compose.ui.unit.sp
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import kotlin.math.roundToInt
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.ElementStyle
 import org.meshtastic.core.model.UiOptions
@@ -183,6 +185,7 @@ private const val BAR_PADDING_DP = 6
 private const val ITEM_SIDE_PADDING_DP = 1
 private const val MIN_STEP_PX = 1f
 private const val CONTENT_ROOM_MS = 320
+private const val BAR_WIDTH_MS = 300
 
 /**
  * The floating navigation bar over the screen: the content fills the whole area (and is what the glass blurs), the bar
@@ -250,6 +253,13 @@ internal fun FloatingNavBarHost(
     // Beside an open conversation the bar stands under the conversations list only (the list's width), at the left.
     val sideWidth = if (state.sideWidthPx > 0) with(density) { state.sideWidthPx.toDp() } else null
     var barHeightPx by remember { mutableIntStateOf(0) }
+    // The bar narrows and widens gradually, as fast as the screens change, instead of jumping to the new width.
+    var fullWidthPx by remember { mutableIntStateOf(0) }
+    val widthShare =
+        if (state.sideWidthPx > 0 && fullWidthPx > 0) (state.sideWidthPx.toFloat() / fullWidthPx).coerceAtMost(1f) else 1f
+    val pageScale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
+    val barShare by
+        animateFloatAsState(widthShare, tween((BAR_WIDTH_MS * pageScale).roundToInt()), label = "BarWidth")
     val inset by animateDpAsState(if (visible) with(density) { barHeightPx.toDp() } else 0.dp, label = "BarInset")
     // Where the bar moves under the conversations list (or a screen runs under it), the content's bottom room changes:
     // it follows smoothly, so a field at the bottom of the screen does not jump.
@@ -265,7 +275,7 @@ internal fun FloatingNavBarHost(
         color = NavigationSuiteScaffoldDefaults.containerColor,
         contentColor = NavigationSuiteScaffoldDefaults.contentColor,
     ) {
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().onSizeChanged { fullWidthPx = it.width }) {
             // The content is the source the glass blurs; it runs under the bar only for screens that say so.
             Box(
                 Modifier.fillMaxSize()
@@ -283,7 +293,8 @@ internal fun FloatingNavBarHost(
             }
             AnimatedVisibility(
                 visible = visible,
-                modifier = Modifier.align(if (sideWidth != null) Alignment.BottomStart else Alignment.BottomCenter),
+                // From the left: at the full width the bar is centred inside, and it glides under the list as it narrows.
+                modifier = Modifier.align(Alignment.BottomStart),
                 enter = slideInVertically { it } + fadeIn(),
                 exit = slideOutVertically { it } + fadeOut(),
             ) {
@@ -299,7 +310,7 @@ internal fun FloatingNavBarHost(
                     UiOptions.RIM_STEPS_DP[
                         options[UiOptions.NAV_RIM].coerceIn(0, UiOptions.RIM_STEPS_DP.lastIndex),
                     ],
-                    sideWidth = sideWidth,
+                    widthShare = barShare,
                     bottomMargin = if (barHeight != null) barBottomGap + BAR_LIFT_DP.dp else BAR_MARGIN_DP.dp,
                     onSelect = { entry ->
                         if (vibrate && !entry.selected) tapHaptic()
@@ -322,7 +333,7 @@ private fun FloatingNavBar(
     rimDp: Float,
     shadow: Boolean,
     selectStyle: Int,
-    sideWidth: Dp?,
+    widthShare: Float,
     bottomMargin: Dp,
     onSelect: (NavEntry) -> Unit,
     modifier: Modifier = Modifier,
@@ -331,7 +342,7 @@ private fun FloatingNavBar(
     Box(
         modifier =
         modifier
-            .then(if (sideWidth != null) Modifier.width(sideWidth) else Modifier.fillMaxWidth())
+            .fillMaxWidth(widthShare)
             .navigationBarsPadding()
             .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = bottomMargin),
         contentAlignment = Alignment.Center,
