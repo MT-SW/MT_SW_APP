@@ -104,8 +104,8 @@ internal fun DrawScope.mountain(x: Int, y: Int, cell: Float, seed: Int) {
     val snowLeft = toward(summit, dip, 0.55f)
     val snowRight = toward(summit, shoulder, 0.6f)
     drawPath(
-        shape(summit, snowRight, toward(snowRight, spine, 0.5f) + Offset(0f, cell * 0.06f), spine - Offset(0f, cell * 0.14f),
-            toward(spine, snowLeft, 0.5f) + Offset(0f, cell * 0.08f), snowLeft),
+        shape(listOf(summit, snowRight, toward(snowRight, spine, 0.5f) + Offset(0f, cell * 0.06f), spine - Offset(0f, cell * 0.14f),
+            toward(spine, snowLeft, 0.5f) + Offset(0f, cell * 0.08f), snowLeft)),
         Snow,
     )
     drawLine(Color(0x88000000), dip, at(0.38f, 0.9f), strokeWidth = cell * 0.025f)
