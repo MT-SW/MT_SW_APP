@@ -29,6 +29,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -80,7 +81,8 @@ class HttpPhoneTransport(private val baseUrls: List<String>, override val identi
                 Logger.w { "HTTP radio link refused: ${response?.status?.value ?: "timeout"}" }
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
+                // A failed browser fetch is a kotlin.Error, not an Exception: the next address must still be tried.
                 Logger.w { "HTTP radio link failed over ${candidate.substringBefore(':')}: ${e::class.simpleName}" }
                 lastFailure = e
             }
@@ -103,7 +105,8 @@ class HttpPhoneTransport(private val baseUrls: List<String>, override val identi
                         check(response.status.isSuccess()) { "HTTP ${response.status.value}" }
                         response.bodyAsBytes()
                     }
-                } catch (e: Exception) {
+                } catch (e: Throwable) {
+                    // A failed browser fetch is a kotlin.Error, not an Exception.
                     // A timeout is a CancellationException too: only a closed transport ends the flow quietly.
                     if (client == null) break
                     failures++
@@ -142,7 +145,8 @@ class HttpPhoneTransport(private val baseUrls: List<String>, override val identi
                     }
                 check(response.status.isSuccess()) { "HTTP ${response.status.value}" }
             }
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
+            if (e is CancellationException && e !is TimeoutCancellationException) throw e
             throw MeshtasticException.Transport("HTTP radio send failed: ${e::class.simpleName}", e)
         }
     }
