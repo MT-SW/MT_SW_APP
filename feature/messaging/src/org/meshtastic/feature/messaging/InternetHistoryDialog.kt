@@ -31,19 +31,27 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.model.Channel
+import org.meshtastic.core.model.Node
+import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.repository.HistoryMessage
+import org.meshtastic.core.repository.HistorySource
 import org.meshtastic.core.repository.HistorySourceType
+import org.meshtastic.core.repository.SosMarker
 import org.meshtastic.core.repository.addFromInternet
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
@@ -56,6 +64,7 @@ import org.meshtastic.core.resources.nethistory_hours
 import org.meshtastic.core.resources.nethistory_how_far
 import org.meshtastic.core.resources.nethistory_nothing
 import org.meshtastic.core.resources.nethistory_pick
+import org.meshtastic.core.resources.nethistory_sos
 import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.MeshtasticDialog
@@ -67,19 +76,24 @@ private const val HOUR_MS = 60 * 60 * 1000L
 private val HOURS = listOf(1, 3, 6, 12, 24, 72)
 private const val DEFAULT_HOURS = 6
 private const val DAY_HOURS = 24
+private const val NAME_PROBES = 20
 
 /**
  * Asks how far back, reads the chosen pages once, lists every channel they have and puts the picked one into the open
  * conversation. [channelName] puts the channel of the same name at the top.
  */
 @Composable
-fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () -> Unit) {
+fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () -> Unit, atLeastHours: Int? = null) {
     val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
     val scope = rememberCoroutineScope()
-    var hours by remember { mutableStateOf(DEFAULT_HOURS) }
+    var hours by remember {
+        mutableStateOf(atLeastHours?.let { wanted -> HOURS.firstOrNull { it >= wanted } ?: HOURS.last() } ?: DEFAULT_HOURS)
+    }
     var busy by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<List<HistoryMessage>?>(null) }
-    var added by remember { mutableStateOf<Int?>(null) }
+    var added by remember { mutableStateOf<List<HistoryMessage>?>(null) }
+    // lorastats.pl numbers its channels; the names come from packets seen elsewhere too.
+    var names by remember { mutableStateOf<Map<Pair<HistorySource, String>, String>>(emptyMap()) }
 
     fun since() = nowMillis - hours * HOUR_MS
 
@@ -93,6 +107,7 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
                     .awaitAll()
                     .flatten()
             }
+        names = channelNames(graph, found.orEmpty())
         busy = false
     }
 
@@ -108,7 +123,8 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
             }
         val myNodeNum = graph.nodeRepository.myNodeInfo.value?.myNodeNum ?: 0
         added = graph.packetRepository.addFromInternet(messages, channelIndex, myNodeNum)
-        Logger.i { "Internet history: ${messages.size} read, $added added" }
+        graph.historySourcePrefs.dismissGap()
+        Logger.i { "Internet history: ${messages.size} read, ${added?.size} added" }
         busy = false
     }
 
@@ -127,7 +143,10 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
                 val result = added
                 when {
                     busy -> CircularProgressIndicator()
-                    result != null -> Text(stringResource(Res.string.nethistory_added, result))
+                    result != null -> {
+                        Text(stringResource(Res.string.nethistory_added, result.size))
+                        SosFound(result, graph.nodeRepository.nodeDBbyNum.value)
+                    }
                     list == null -> {
                         Text(stringResource(Res.string.nethistory_how_far))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -146,22 +165,76 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
                         }
                     }
                     list.isEmpty() -> Text(stringResource(Res.string.nethistory_nothing))
-                    else -> ChannelList(list, channelName) { take(it) }
+                    else -> ChannelList(list, names, channelName) { take(it) }
                 }
             }
         },
     )
 }
 
+/** SOS calls among the added messages: they came in without an alarm, so they are named here, in red. */
 @Composable
-private fun ChannelList(messages: List<HistoryMessage>, current: String, onPick: (List<HistoryMessage>) -> Unit) {
+private fun SosFound(added: List<HistoryMessage>, nodes: Map<Int, Node>) {
+    val calls = added.filter { SosMarker.isSos(it.text) }
+    if (calls.isEmpty()) return
+    val red = MaterialTheme.colorScheme.error
+    Text(
+        stringResource(Res.string.nethistory_sos, calls.size),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = red,
+    )
+    for (call in calls) {
+        val who = nodes[call.from]?.user?.long_name?.ifEmpty { null } ?: NodeAddress.numToDefaultId(call.from)
+        Text("$who · ${DateFormatter.formatDateTime(call.time)}", color = red, fontWeight = FontWeight.Bold)
+        Text(SosMarker.clean(call.text), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+/**
+ * The names of channels a page only numbers: a packet of such a channel found under a name at another page, or in the
+ * conversations here, gives the name to the whole channel.
+ */
+private suspend fun channelNames(
+    graph: FeatureMessagingCommonMainMtswAccessors,
+    messages: List<HistoryMessage>,
+): Map<Pair<HistorySource, String>, String> {
+    val (numbered, named) = messages.partition { it.source.type == HistorySourceType.LORASTATS }
+    val byPacket = named.associate { it.packetId to it.channel }
+    val mine = graph.radioConfigRepository.channelSetFlow.first()
+    val myNames = mine.settings.map { Channel(it, mine.lora_config ?: Channel.default.loraConfig).name }
+    return numbered
+        .groupBy { it.source to it.channel }
+        .mapNotNull { (key, channel) ->
+            val newest = channel.sortedByDescending { it.time }.take(NAME_PROBES)
+            val name =
+                newest.firstNotNullOfOrNull { byPacket[it.packetId] }
+                    ?: newest.firstNotNullOfOrNull { message ->
+                        graph.packetRepository
+                            .findPacketsWithId(message.packetId)
+                            .firstOrNull()
+                            ?.let { myNames.getOrNull(it.channel) }
+                    }
+            name?.let { key to it }
+        }
+        .toMap()
+}
+
+@Composable
+private fun ChannelList(
+    messages: List<HistoryMessage>,
+    names: Map<Pair<HistorySource, String>, String>,
+    current: String,
+    onPick: (List<HistoryMessage>) -> Unit,
+) {
+    fun nameOf(message: HistoryMessage) = names[message.source to message.channel] ?: message.channel
     val channels =
-        remember(messages, current) {
+        remember(messages, names, current) {
             messages
                 .groupBy { it.source to it.channel }
                 .values
                 .sortedWith(
-                    compareByDescending<List<HistoryMessage>> { it.first().channel.equals(current, true) }
+                    compareByDescending<List<HistoryMessage>> { nameOf(it.first()).equals(current, true) }
                         .thenByDescending { it.size },
                 )
         }
@@ -170,7 +243,7 @@ private fun ChannelList(messages: List<HistoryMessage>, current: String, onPick:
         val newest = channel.maxBy { it.time }
         TextButton(onClick = { onPick(channel) }, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth()) {
-                Text("${newest.channel} · ${stringResource(Res.string.nethistory_count, channel.size)}")
+                Text("${nameOf(newest)} · ${stringResource(Res.string.nethistory_count, channel.size)}")
                 Text(newest.source.label, style = MaterialTheme.typography.bodySmall)
                 Text(newest.text, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

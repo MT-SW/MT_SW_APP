@@ -60,6 +60,14 @@ interface HistorySourcePrefs {
     fun add(source: HistorySource)
 
     fun remove(source: HistorySource)
+
+    /** When the radio was last connected before a break of hours; null when there is nothing to offer. */
+    val gapSince: StateFlow<Long?>
+
+    /** Called while the radio is connected; a long silence before this call becomes [gapSince]. */
+    fun noteConnected()
+
+    fun dismissGap()
 }
 
 /** MT_SW: reads past channel messages from a public page, only when the person asks for it. */
@@ -76,10 +84,14 @@ interface InternetHistory {
 
 /**
  * Puts the messages the conversation does not have yet into it, at the times they were sent. They are marked as coming
- * from the internet, already read, and raise no notification. Returns how many were added.
+ * from the internet, already read, and raise no notification. Returns the ones that were added.
  */
-suspend fun PacketRepository.addFromInternet(messages: List<HistoryMessage>, channel: Int, myNodeNum: Int): Int {
-    var added = 0
+suspend fun PacketRepository.addFromInternet(
+    messages: List<HistoryMessage>,
+    channel: Int,
+    myNodeNum: Int,
+): List<HistoryMessage> {
+    val added = mutableListOf<HistoryMessage>()
     for (message in messages.distinctBy { it.packetId }.sortedBy { it.time }) {
         if (findPacketsWithId(message.packetId).isNotEmpty()) continue
         val packet =
@@ -96,7 +108,7 @@ suspend fun PacketRepository.addFromInternet(messages: List<HistoryMessage>, cha
                 transportMechanism = TRANSPORT_INTERNET_HISTORY,
             )
         insert(packet, myNodeNum, "$channel${NodeAddress.ID_BROADCAST}", message.time, read = true)
-        added++
+        added += message
     }
     return added
 }

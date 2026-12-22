@@ -37,6 +37,7 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.Channel
 import org.meshtastic.core.network.mqtt.MqttRootTopic
 import org.meshtastic.core.repository.BufferedMqttMessage
+import org.meshtastic.core.repository.ConnectionStateProvider
 import org.meshtastic.core.repository.HistorySourcePrefs
 import org.meshtastic.core.repository.HistorySourceType
 import org.meshtastic.core.repository.MqttHistoryMonitor
@@ -49,6 +50,7 @@ import org.meshtastic.proto.Data
 import org.meshtastic.proto.ModuleConfig
 import org.meshtastic.proto.PortNum
 import org.meshtastic.proto.ServiceEnvelope
+import org.meshtastic.sdk.ConnectionState
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
@@ -66,6 +68,7 @@ class MqttHistoryMonitorImpl(
     private val sourcePrefs: HistorySourcePrefs,
     private val store: MqttHistoryStore,
     private val radioConfigRepository: RadioConfigRepository,
+    private val connectionStates: ConnectionStateProvider,
 ) : MqttHistoryMonitor {
     private data class Setup(val hours: Int, val mqtt: ModuleConfig.MQTTConfig?, val keys: Map<String, ByteArrayKey>)
 
@@ -73,6 +76,15 @@ class MqttHistoryMonitorImpl(
     private data class ByteArrayKey(val bytes: List<Byte>)
 
     override fun start(scope: CoroutineScope) {
+        // How long the radio was away, for the "fill in?" bar of a channel.
+        scope.launch {
+            connectionStates.connectionState.collectLatest { state ->
+                while (state == ConnectionState.Connected) {
+                    sourcePrefs.noteConnected()
+                    delay(5.minutes)
+                }
+            }
+        }
         scope.launch {
             combine(
                 sourcePrefs.sources,

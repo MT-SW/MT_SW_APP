@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nethistory_gap">Brak radia przez ok. %1$d godz. Mogło zabraknąć wiadomości.</string>
+    <string name="nethistory_gap_info">Ten pasek pojawia się, gdy radio nie było połączone co najmniej 2 godziny. Nic się nie pobiera, dopóki nie naciśniesz „Uzupełnij z sieci” i nie wybierzesz kanału. Krzyżyk chowa pasek do następnej długiej przerwy.</string>
+</resources>

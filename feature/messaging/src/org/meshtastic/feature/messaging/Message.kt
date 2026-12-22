@@ -112,6 +112,7 @@ import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.HomoglyphCharacterStringTransformer
 import org.meshtastic.core.model.ContactKey
@@ -282,6 +283,8 @@ fun MessageScreen(
     val historySourcePrefs = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().historySourcePrefs }
     val historySources by historySourcePrefs.sources.collectAsStateWithLifecycle()
     var showInternetHistory by remember { mutableStateOf(false) }
+    val gapSince by historySourcePrefs.gapSince.collectAsStateWithLifecycle()
+    val gapHours = gapSince?.let { ((nowMillis - it) / (60 * 60 * 1000L)).toInt() + 1 }
     val senderMutes by senderMutePrefs.mutes.collectAsStateWithLifecycle()
     val contactSettings by viewModel.contactSettings.collectAsStateWithLifecycle(initialValue = emptyMap())
     val homoglyphEncodingEnabled by viewModel.homoglyphEncodingEnabled.collectAsStateWithLifecycle(initialValue = false)
@@ -576,6 +579,7 @@ fun MessageScreen(
             channelIndex = channelIndex,
             channelName = channelName,
             onDismiss = { showInternetHistory = false },
+            atLeastHours = gapHours,
         )
     }
 
@@ -804,6 +808,14 @@ fun MessageScreen(
                         },
                     ),
                     quickEmojis = viewModel.frequentEmojis,
+                )
+            }
+            if (gapHours != null && historySources.isNotEmpty() && isChannelChat) {
+                InternetGapBar(
+                    hours = gapHours,
+                    onFill = { showInternetHistory = true },
+                    onDismiss = historySourcePrefs::dismissGap,
+                    modifier = Modifier.align(Alignment.TopCenter),
                 )
             }
             // Show FAB if we can scroll towards the newest messages (index 0).

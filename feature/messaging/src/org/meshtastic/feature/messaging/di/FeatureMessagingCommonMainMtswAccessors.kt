@@ -23,6 +23,7 @@ import org.meshtastic.core.repository.HistorySourcePrefs
 import org.meshtastic.core.repository.InternetHistory
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.PacketRepository
+import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.SenderMutePrefs
 import org.meshtastic.core.repository.TranslatorModelManager
 import org.meshtastic.core.repository.UiPrefs
@@ -38,6 +39,7 @@ interface FeatureMessagingCommonMainMtswAccessors {
     val internetHistory: InternetHistory
     val nodeRepository: NodeRepository
     val packetRepository: PacketRepository
+    val radioConfigRepository: RadioConfigRepository
     val fileService: FileService
     val hikeImporter: HikeImporter
     val messageTranslationService: MessageTranslationService

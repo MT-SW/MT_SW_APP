@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.UiDataStore
 import org.meshtastic.core.prefs.store.stringPrefsKey
@@ -46,6 +47,24 @@ class HistorySourcePrefsImpl(
 
     override val sources: StateFlow<List<HistorySource>> =
         dataStore.data.map { decode(it[KEY]) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+    override val gapSince: StateFlow<Long?> =
+        dataStore.data.map { it[GAP]?.toLongOrNull() }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    override fun noteConnected() {
+        scope.launch {
+            dataStore.edit { prefs ->
+                val now = nowMillis
+                val last = prefs[LAST]?.toLongOrNull()
+                if (last != null && now - last >= GAP_MS) prefs[GAP] = last.toString()
+                prefs[LAST] = now.toString()
+            }
+        }
+    }
+
+    override fun dismissGap() {
+        scope.launch { dataStore.edit { it[GAP] = "" } }
+    }
 
     // There is one MQTT source: choosing another number of hours replaces it.
     override fun add(source: HistorySource) = change { list ->
@@ -75,5 +94,8 @@ class HistorySourcePrefsImpl(
 
     private companion object {
         val KEY = stringPrefsKey("history_sources")
+        val LAST = stringPrefsKey("history_last_connected")
+        val GAP = stringPrefsKey("history_gap_since")
+        const val GAP_MS = 2 * 60 * 60 * 1000L
     }
 }

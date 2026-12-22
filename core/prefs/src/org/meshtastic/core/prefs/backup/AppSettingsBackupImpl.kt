@@ -273,6 +273,9 @@ class AppSettingsBackupImpl(
                 "received_journal",
                 // Messages heard over MQTT for the last hours: the same rule.
                 "history_mqtt_buffer",
+                // When this installation last saw its radio.
+                "history_last_connected",
+                "history_gap_since",
                 "whats_new_seen_build",
                 "whats_new_seen_stable",
                 "whats_new_full_pending",
