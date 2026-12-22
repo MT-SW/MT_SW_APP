@@ -579,12 +579,12 @@ class PlannerViewModel(
         val snapshot = _uiState.value
         val start = snapshot.siteCenter ?: return
         compareJob?.cancel()
-        _uiState.update { it.copy(comparing = true, comparison = null) }
+        _uiState.update { it.copy(comparing = true, siteComparison = null) }
         compareJob = viewModelScope.launch {
             try {
                 val links = computer.compareSite(snapshot, site.point, start, nodesWithPosition.value)
                 Logger.i { "Planner: compared ${links.size} links for a place" }
-                _uiState.update { it.copy(comparing = false, comparison = SiteComparison(number, links)) }
+                _uiState.update { it.copy(comparing = false, siteComparison = SiteComparison(number, links)) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) { // out of memory is not an Exception
@@ -596,7 +596,7 @@ class PlannerViewModel(
 
     fun closeComparison() {
         compareJob?.cancel()
-        _uiState.update { it.copy(comparing = false, comparison = null) }
+        _uiState.update { it.copy(comparing = false, siteComparison = null) }
     }
 
     /** Puts the station in [site] and draws its coverage, keeping the list of places and their pins. */

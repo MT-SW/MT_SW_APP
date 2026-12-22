@@ -296,7 +296,7 @@ private fun BestSiteSearch(state: PlannerUiState, vm: PlannerViewModel) {
                 }
             }
         }
-        state.comparison?.let { SiteComparisonDialog(it, onDismiss = { vm.closeComparison() }) }
+        state.siteComparison?.let { SiteComparisonDialog(it, onDismiss = { vm.closeComparison() }) }
     }
 }
 

@@ -319,7 +319,7 @@ data class PlannerUiState(
     val siteCount: Int = 3,
     /** The point the places were searched around. */
     val siteCenter: GeoPoint? = null,
-    val comparison: SiteComparison? = null,
+    val siteComparison: SiteComparison? = null,
     val comparing: Boolean = false,
     /** 0..1 while the search runs, null otherwise. */
     val siteProgress: Float? = null,
