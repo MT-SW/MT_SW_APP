@@ -77,6 +77,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Galicyjskie tłumaczenie (wszystkie wersje).** Brakujące teksty po galicyjsku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Białoruskie tłumaczenie (wszystkie wersje).** Brakujące teksty po białorusku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Nowe tłumaczenia (wszystkie wersje).** Islandzki, albański, serbski, hebrajski, arabski, irlandzki i kreolski haitański: brakujące teksty, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
+* **Dokończone tłumaczenia (wszystkie wersje).** Uzupełnione brakujące teksty we wszystkich językach, także ustawienia powiadomień i skróty w iPhonie, oraz poprawione błędne opisy.
 * **Greckie tłumaczenie (wszystkie wersje).** Brakujące teksty po grecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Niderlandzkie tłumaczenie (wszystkie wersje).** Brakujące teksty po niderlandzku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Słowackie tłumaczenie (wszystkie wersje).** Brakujące teksty po słowacku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
@@ -359,6 +360,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 * **Galicyjskie tłumaczenie (wszystkie wersje).** Brakujące teksty po galicyjsku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Białoruskie tłumaczenie (wszystkie wersje).** Brakujące teksty po białorusku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Nowe tłumaczenia (wszystkie wersje).** Islandzki, albański, serbski, hebrajski, arabski, irlandzki i kreolski haitański: brakujące teksty, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
+* **Dokończone tłumaczenia (wszystkie wersje).** Uzupełnione brakujące teksty we wszystkich językach, także ustawienia powiadomień i skróty w iPhonie, oraz poprawione błędne opisy.
 * **Greckie tłumaczenie (wszystkie wersje).** Brakujące teksty po grecku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Niderlandzkie tłumaczenie (wszystkie wersje).** Brakujące teksty po niderlandzku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
 * **Słowackie tłumaczenie (wszystkie wersje).** Brakujące teksty po słowacku, w tym nasze funkcje, zostały przetłumaczone maszynowo i mogą zawierać błędy.
@@ -1283,6 +1285,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Galician translation (all versions).** The missing Galician texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Belarusian translation (all versions).** The missing Belarusian texts, including those of our own features, were translated by machine and may contain mistakes.
 * **New translations (all versions).** Icelandic, Albanian, Serbian, Hebrew, Arabic, Irish and Haitian Creole: the missing texts, including those of our own features, were translated by machine and may contain mistakes.
+* **Translations completed (all versions).** Missing texts were filled in for every language, including the iPhone notification settings and shortcuts, and wrong descriptions were corrected.
 * **Greek translation (all versions).** The missing Greek texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Dutch translation (all versions).** The missing Dutch texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Slovak translation (all versions).** The missing Slovak texts, including those of our own features, were translated by machine and may contain mistakes.
@@ -1565,6 +1568,7 @@ Every new change goes under the heading of the current version.
 * **Galician translation (all versions).** The missing Galician texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Belarusian translation (all versions).** The missing Belarusian texts, including those of our own features, were translated by machine and may contain mistakes.
 * **New translations (all versions).** Icelandic, Albanian, Serbian, Hebrew, Arabic, Irish and Haitian Creole: the missing texts, including those of our own features, were translated by machine and may contain mistakes.
+* **Translations completed (all versions).** Missing texts were filled in for every language, including the iPhone notification settings and shortcuts, and wrong descriptions were corrected.
 * **Greek translation (all versions).** The missing Greek texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Dutch translation (all versions).** The missing Dutch texts, including those of our own features, were translated by machine and may contain mistakes.
 * **Slovak translation (all versions).** The missing Slovak texts, including those of our own features, were translated by machine and may contain mistakes.
