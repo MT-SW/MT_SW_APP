@@ -77,7 +77,11 @@ class WebBleScanner(private val loggingConfig: BleLoggingConfig) : BleScanner {
             }
             return null
         }
-        val options = Options { filters { match { services = listOf(serviceUuid) } } }
+        val options = Options {
+            filters { match { services = listOf(serviceUuid) } }
+            // A later firmware update restarts the radio through these; the browser grants only what was listed.
+            optionalServices = FIRMWARE_UPDATE_SERVICES
+        }
         // The handler fires only after a connection subscribes, long after the pick has named the device.
         var picked: String? = null
         return try {
@@ -133,6 +137,12 @@ class WebBleScanner(private val loggingConfig: BleLoggingConfig) : BleScanner {
 @OptIn(ExperimentalKableApi::class)
 private fun Peripheral.toBleDevice(): BleDevice =
     MeshtasticBleDevice(address = identifier, name = name, isBonded = false)
+
+private val FIRMWARE_UPDATE_SERVICES =
+    listOf(
+        Uuid.parse("0000fe59-0000-1000-8000-00805f9b34fb"),
+        Uuid.parse("00001530-1212-efde-1523-785feabcd123"),
+    )
 
 private const val ADVERTISEMENT_WAIT_MS = 3_000
 private const val WATCH_WINDOW_MS = 10_000

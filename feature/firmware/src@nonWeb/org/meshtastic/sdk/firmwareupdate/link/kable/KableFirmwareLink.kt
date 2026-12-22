@@ -47,21 +47,8 @@ private const val MAX_SCAN_START_FAILURE_CAUSE_DEPTH = 10
 /** How soon to retry a scan BlueZ refused because another was still running. */
 private val SCAN_IN_PROGRESS_RETRY = 1.seconds
 
-/** A device a Kable scan found. [advertisement] is kept so a connect to it can use the advertisement that was seen. */
-class KableLinkPeripheral(
-    override val address: String,
-    override val name: String?,
-    val advertisement: Advertisement?,
-) : LinkPeripheral {
-    override val rssi: Int
-        get() = advertisement?.rssi ?: Int.MIN_VALUE
-}
-
 /** A scan result as the link reads it, apart from Kable's [Advertisement] so the scan can be driven in tests. */
 data class KableScanResult(val identifier: String, val name: String?, val advertisement: Advertisement?)
-
-/** Builds the Kable peripheral for a connect: from the scan's advertisement when there is one, else by address. */
-typealias PeripheralFactory = (address: String, advertisement: Advertisement?, autoConnect: () -> Boolean) -> Peripheral
 
 /**
  * The firmware update engine's [FirmwareLink], implemented directly on Kable. [setup] is what the host application

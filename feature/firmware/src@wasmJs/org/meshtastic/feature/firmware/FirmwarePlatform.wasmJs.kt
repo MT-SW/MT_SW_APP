@@ -16,4 +16,4 @@
  */
 package org.meshtastic.feature.firmware
 
-internal actual val bluetoothFirmwareUpdateSupported: Boolean = false
+internal actual val bluetoothFirmwareUpdateSupported: Boolean = true

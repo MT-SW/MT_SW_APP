@@ -65,6 +65,7 @@ import org.meshtastic.web.platform.requestPersistentStorage
 import org.meshtastic.web.ui.DatabaseBusy
 import org.meshtastic.web.ui.DatabaseUnavailable
 import org.meshtastic.web.ui.DiagnosticsQuestion
+import org.meshtastic.web.ui.FirmwareDevicePickDialog
 import org.meshtastic.web.ui.MovedToAnotherTab
 import org.meshtastic.web.ui.PreloadEmojiFont
 import org.meshtastic.web.ui.WebLoading
@@ -242,6 +243,7 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
                         0L -> DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
                         else -> {
                             AppIntroGate(uiViewModel) { WebMainScreen(uiViewModel, multiBackstack) }
+                            FirmwareDevicePickDialog()
                             if (diagnosticsAnswer == null) DiagnosticsQuestion(onAnswer = WebDiagnostics::choose)
                         }
                     }

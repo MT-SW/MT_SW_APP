@@ -5,4 +5,7 @@
     <string name="web_diag_switch">Wysyłaj diagnostykę</string>
     <string name="web_diag_title">Pomóc znaleźć błędy?</string>
     <string name="web_diag_yes">Wysyłaj</string>
+    <string name="web_ble_pick_title">Wskaż urządzenie w trybie aktualizacji</string>
+    <string name="web_ble_pick_body">Urządzenie uruchomiło się ponownie do aktualizacji i przeglądarka widzi je jako nowe. Wybierz je w oknie przeglądarki, które się otworzy.</string>
+    <string name="web_ble_pick_button">Wybierz urządzenie</string>
 </resources>

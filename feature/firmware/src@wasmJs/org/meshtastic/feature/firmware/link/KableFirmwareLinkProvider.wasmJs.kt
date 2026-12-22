@@ -16,6 +16,10 @@
  */
 package org.meshtastic.feature.firmware.link
 
+import com.juul.kable.ExperimentalKableApi
+import com.juul.kable.Peripheral
+import com.juul.kable.PeripheralBuilder
+import com.juul.kable.ScannerBuilder
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -25,20 +29,58 @@ import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.link.FirmwareLink
 import org.meshtastic.sdk.firmwareupdate.link.LinkConnection
 import org.meshtastic.sdk.firmwareupdate.link.LinkPeripheral
+import org.meshtastic.sdk.firmwareupdate.link.LinkState
+import org.meshtastic.sdk.firmwareupdate.link.kable.KableLinkConnection
+import org.meshtastic.sdk.firmwareupdate.link.kable.KableLinkPeripheral
+import org.meshtastic.sdk.firmwareupdate.link.kable.KableLinkSetup
+import org.meshtastic.sdk.firmwareupdate.link.kable.ScanStartReason
+import org.meshtastic.sdk.firmwareupdate.link.kable.WebFirmwareDevices
+import org.meshtastic.sdk.firmwareupdate.link.kable.createKablePeripheral
 import kotlin.time.Duration
 import kotlin.uuid.Uuid
 
-// The browser has no Bluetooth firmware update (bluetoothFirmwareUpdateSupported is false), so nothing reaches this
-// link.
 internal actual fun createKableFirmwareLink(
     bleLogging: BleLoggingConfig,
     ioDispatcher: CoroutineDispatcher,
     log: LogSink,
-): FirmwareLink = object : FirmwareLink {
+): FirmwareLink = WebFirmwareLink(ioDispatcher, log)
+
+/** The update's Bluetooth link in a browser, where a "scan" is the user choosing the device. */
+private class WebFirmwareLink(private val ioDispatcher: CoroutineDispatcher, private val log: LogSink) : FirmwareLink {
+    @OptIn(ExperimentalKableApi::class)
     override fun scan(serviceUuid: Uuid?, timeout: Duration): Flow<LinkPeripheral> = flow {
-        error("Bluetooth firmware update is not available in the browser")
+        val service = serviceUuid ?: return@flow
+        val device = WebFirmwareDevices.pickedFor(service) ?: WebFirmwareDevices.ask(service)
+        if (device != null) emit(KableLinkPeripheral(device.identifier, device.name, advertisement = null))
     }
 
-    override fun open(scope: CoroutineScope, tag: String): LinkConnection =
-        error("Bluetooth firmware update is not available in the browser")
+    override fun open(scope: CoroutineScope, tag: String): LinkConnection {
+        val link =
+            KableLinkConnection(scope, WebLinkSetup, ioDispatcher, log) { address, _, _ ->
+                createKablePeripheral(address) {}
+            }
+        return object : LinkConnection by link {
+            override suspend fun connectAndAwait(address: String, timeout: Duration): LinkState {
+                WebFirmwareDevices.restore(address)
+                return link.connectAndAwait(address, timeout)
+            }
+
+            override suspend fun connectAndAwait(peripheral: LinkPeripheral, timeout: Duration): LinkState =
+                link.connectAndAwait(peripheral, timeout)
+        }
+    }
+}
+
+private object WebLinkSetup : KableLinkSetup {
+    override fun configureScanner(builder: ScannerBuilder) = Unit
+
+    override fun configurePeripheral(builder: PeripheralBuilder, address: String, autoConnect: () -> Boolean) = Unit
+
+    override fun connectionOpened(peripheral: Peripheral, address: String) = Unit
+
+    override fun connectionClosed(peripheral: Peripheral) = Unit
+
+    override fun scanStartCause(reason: ScanStartReason, cause: Throwable, retryAfterMillis: Long?): Throwable = cause
+
+    override fun bluetoothUnsupported(error: IllegalStateException): Throwable? = null
 }
