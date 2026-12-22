@@ -2747,11 +2747,26 @@ private fun ReleaseTypeSelector(
     }
     val ours = selectedReleaseType == FirmwareReleaseType.MTSW
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        // Which firmware first: the original one (with its channels and own file) or ours from GitHub.
+        // First where the firmware comes from (a channel on the internet or a file), then whose it is. Ours has one
+        // channel only, the one marked as stable.
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            types.forEachIndexed { index, (type, label) ->
+                val stableOfOurs = ours && type == FirmwareReleaseType.STABLE
+                SegmentedButton(
+                    selected = selectedReleaseType == type || stableOfOurs,
+                    onClick = { if (!stableOfOurs) onReleaseTypeSelect(type) },
+                    enabled = !ours || type == FirmwareReleaseType.STABLE || type == FirmwareReleaseType.LOCAL,
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = types.size),
+                ) {
+                    Text(stringResource(label))
+                }
+            }
+        }
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            val original = !ours && selectedReleaseType != FirmwareReleaseType.LOCAL
             SegmentedButton(
-                selected = !ours,
-                onClick = { if (ours) onReleaseTypeSelect(FirmwareReleaseType.STABLE) },
+                selected = original,
+                onClick = { if (!original) onReleaseTypeSelect(FirmwareReleaseType.STABLE) },
                 shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             ) {
                 Text(stringResource(Res.string.firmware_source_original))
@@ -2762,19 +2777,6 @@ private fun ReleaseTypeSelector(
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
             ) {
                 Text(stringResource(Res.string.firmware_source_mtsw))
-            }
-        }
-        if (!ours) {
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                types.forEachIndexed { index, (type, label) ->
-                    SegmentedButton(
-                        selected = selectedReleaseType == type,
-                        onClick = { onReleaseTypeSelect(type) },
-                        shape = SegmentedButtonDefaults.itemShape(index = index, count = types.size),
-                    ) {
-                        Text(stringResource(label))
-                    }
-                }
             }
         }
     }

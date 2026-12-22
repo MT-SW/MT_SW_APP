@@ -21,8 +21,10 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -35,9 +37,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -47,6 +49,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
@@ -237,8 +240,7 @@ fun Modifier.arriveIn(
     val distancePx = with(density) { (ARRIVE_RISE_DP * scale.coerceAtMost(ARRIVE_MAX_SCALE)).dp.toPx() }
     val side = if (fromLocal) 1f else -1f
     // The row grows from nothing, so the older ones are pushed up by the same steps: one movement, no jumps.
-    // Clipped to the growing row, so a message never shows over the box below it before its place is made.
-    return clipToBounds().layout { measurable, constraints ->
+    return layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
         val height = (placeable.height * progress.value).roundToInt()
         layout(placeable.width, height) { placeable.place(0, 0) }
@@ -275,4 +277,32 @@ fun LazyItemScope.motionItem(): Modifier {
         placementSpec = if (style == UiOptions.LIST_MOTION_FADE) null else tween(slideMs, easing = Decelerate),
         fadeOutSpec = if (style == UiOptions.LIST_MOTION_SLIDE) null else tween(fadeMs),
     )
+}
+
+private const val SETTLE_HEIGHT_MS = 150
+
+/**
+ * Changes of height happen gradually, without cutting anything off: the Material `animateContentSize` clips to its
+ * bounds, which took the shadows of messages and of the message box with it.
+ */
+@Composable
+fun Modifier.smoothHeight(): Modifier {
+    val scale = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
+    if (scale <= 0f) return this
+    val scope = rememberCoroutineScope()
+    val holder = remember { HeightHolder() }
+    return layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        val height =
+            holder.animation ?: Animatable(placeable.height, Int.VectorConverter).also { holder.animation = it }
+        if (height.targetValue != placeable.height) {
+            val millis = (SETTLE_HEIGHT_MS * scale).roundToInt().coerceAtLeast(1)
+            scope.launch { height.animateTo(placeable.height, tween(millis)) }
+        }
+        layout(placeable.width, height.value) { placeable.place(0, 0) }
+    }
+}
+
+private class HeightHolder {
+    var animation: Animatable<Int, AnimationVector1D>? = null
 }

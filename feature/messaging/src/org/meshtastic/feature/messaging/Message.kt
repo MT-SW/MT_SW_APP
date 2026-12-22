@@ -19,7 +19,6 @@
 package org.meshtastic.feature.messaging
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -162,6 +161,7 @@ import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.holdBuzz
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.smartScrollToIndex
+import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.History
 import org.meshtastic.core.ui.icon.Icon
@@ -1300,7 +1300,7 @@ internal fun MessageInput(
     val tvMode = LocalTvMode.current
 
     // Sending empties the box and takes the row above it away: the list follows that height smoothly.
-    Column(modifier = modifier.fillMaxWidth().animateContentSize()) {
+    Column(modifier = modifier.fillMaxWidth().smoothHeight()) {
         val imageUpload by ChatImageUploader.state.collectAsState()
         ImageUploadBar(imageUpload)
         if (mentionActive) {

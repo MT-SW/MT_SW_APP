@@ -18,7 +18,6 @@
 
 package org.meshtastic.feature.messaging
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -74,6 +73,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.arriveIn
 import org.meshtastic.core.ui.component.motionItem
+import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.feature.messaging.component.DateSeparator
 import org.meshtastic.feature.messaging.component.MessageItem
 import org.meshtastic.feature.messaging.component.MessageStatusDialog
@@ -410,7 +410,7 @@ private fun MessageListPagedContent(
                     // marks move down); that happens gradually too, not in one frame.
                     val settling =
                         if (enableAnimations && itemAnimations && !isNewMessage) {
-                            baseModifier.animateContentSize()
+                            baseModifier.smoothHeight()
                         } else {
                             baseModifier
                         }

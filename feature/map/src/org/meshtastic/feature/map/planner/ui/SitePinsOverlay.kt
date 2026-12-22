@@ -47,6 +47,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.planner_cancel
@@ -62,10 +63,11 @@ import org.meshtastic.core.resources.planner_sites_remove
 import org.meshtastic.core.resources.planner_sites_same
 import org.meshtastic.core.resources.planner_sites_searching
 import org.meshtastic.core.resources.planner_sites_title
+import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
-import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.StyledSurface
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -184,7 +186,7 @@ fun SitePinsOverlay(
                 )
 
             asked && state.coverageError != null ->
-                StyledCard {
+                MapPane {
                     Text(stringResource(Res.string.planner_sites_none), modifier = Modifier.padding(12.dp))
                 }
         }
@@ -194,19 +196,18 @@ fun SitePinsOverlay(
 /** The search in progress: a long grey bar along the foot of the map. */
 @Composable
 private fun SiteSearchBar(progress: Float, onCancel: () -> Unit) {
-    StyledCard(modifier = Modifier.fillMaxWidth()) {
+    // The same pane as the map's buttons, so it reads as a part of the map.
+    MapPane(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    stringResource(Res.string.planner_sites_searching),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                ProgressLine(
-                    progress = progress,
-                    modifier = Modifier.fillMaxWidth(),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Text(stringResource(Res.string.planner_sites_searching), style = MaterialTheme.typography.bodyMedium)
+                // The terrain is fetched first and says nothing about how far it is: the bar slides until the
+                // places start to be counted, then it fills.
+                if (progress > 0f) {
+                    ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
+                } else {
+                    IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
+                }
             }
             IconButton(onClick = onCancel) {
                 Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.planner_cancel))
@@ -216,8 +217,20 @@ private fun SiteSearchBar(progress: Float, onCancel: () -> Unit) {
 }
 
 @Composable
+private fun MapPane(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    StyledSurface(
+        group = UiOptions.GROUP_MAP,
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier,
+        baseColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        floating = true,
+        content = content,
+    )
+}
+
+@Composable
 private fun SiteList(pins: List<SiteCandidate>, onFocus: (lat: Double, lon: Double) -> Unit, onRemove: () -> Unit) {
-    StyledCard(modifier = Modifier.widthIn(max = LIST_WIDTH.dp)) {
+    MapPane(modifier = Modifier.widthIn(max = LIST_WIDTH.dp)) {
         Column(modifier = Modifier.padding(start = 12.dp, end = 4.dp, bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

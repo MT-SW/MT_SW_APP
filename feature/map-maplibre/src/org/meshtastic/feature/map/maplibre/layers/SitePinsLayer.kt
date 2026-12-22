@@ -19,15 +19,32 @@ package org.meshtastic.feature.map.maplibre.layers
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.maplibre.compose.expressions.dsl.asString
+import org.maplibre.compose.expressions.dsl.case
 import org.maplibre.compose.expressions.dsl.const
 import org.maplibre.compose.expressions.dsl.feature
+import org.maplibre.compose.expressions.dsl.image
+import org.maplibre.compose.expressions.dsl.switch
+import org.maplibre.compose.expressions.value.SymbolAnchor
 import org.maplibre.compose.interaction.ClickResult
-import org.maplibre.compose.layers.CircleLayer
 import org.maplibre.compose.layers.SymbolLayer
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
@@ -37,8 +54,7 @@ import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.feature.map.planner.SitePins
 
 private const val NUMBER = "number"
-private const val PIN_RADIUS_DP = 14
-private const val PIN_RIM_DP = 3
+private val PIN_SIZE = DpSize(34.dp, 46.dp)
 private val PIN_COLOR = Color(0xFFD32F2F)
 
 /** The numbered pins of the suggested places; a tap on one opens their list. */
@@ -58,25 +74,48 @@ internal fun SitePinsLayer(ofNode: Int? = null) {
                 },
             )
         }
-    CircleLayer(
+    if (sites.isEmpty()) return
+    val measurer = rememberTextMeasurer()
+    val pins = remember(sites.size, measurer) { List(sites.size) { PinPainter("${it + 1}", measurer) } }
+    SymbolLayer(
         id = "site-pins",
         source = source,
-        color = const(PIN_COLOR),
-        radius = const(PIN_RADIUS_DP.dp),
-        strokeColor = const(Color.White),
-        strokeWidth = const(PIN_RIM_DP.dp),
+        iconImage =
+        switch(
+            input = feature[NUMBER].asString(const("")),
+            *pins.mapIndexed { index, pin -> case("${index + 1}", image(pin, PIN_SIZE)) }.toTypedArray(),
+            fallback = image(pins.first(), PIN_SIZE),
+        ),
+        // The tip of the pin is the place.
+        iconAnchor = const(SymbolAnchor.Bottom),
+        iconAllowOverlap = const(true),
         onClick = {
             SitePins.listOpen.value = true
             ClickResult.Consume
         },
     )
-    SymbolLayer(
-        id = "site-pins-number",
-        source = source,
-        textField = feature[NUMBER].asString(),
-        textColor = const(Color.White),
-        textFont = const(listOf("Noto Sans Regular")),
-        textAllowOverlap = const(true),
-        textIgnorePlacement = const(true),
-    )
+}
+
+/** A map pin with the number of the place in its head. */
+private class PinPainter(private val number: String, private val measurer: TextMeasurer) : Painter() {
+    override val intrinsicSize: Size = Size.Unspecified
+
+    override fun DrawScope.onDraw() {
+        val radius = size.width * 0.42f
+        val head = Offset(size.width / 2, radius + size.width * 0.06f)
+        val tip = Offset(size.width / 2, size.height)
+        val drop =
+            Path().apply {
+                moveTo(tip.x, tip.y)
+                cubicTo(head.x - radius * 0.2f, tip.y - radius, head.x - radius, head.y + radius * 0.8f, head.x - radius, head.y)
+                arcTo(Rect(head, radius), startAngleDegrees = 180f, sweepAngleDegrees = 180f, forceMoveTo = false)
+                cubicTo(head.x + radius, head.y + radius * 0.8f, head.x + radius * 0.2f, tip.y - radius, tip.x, tip.y)
+                close()
+            }
+        drawPath(drop, PIN_COLOR)
+        drawPath(drop, Color.White, style = Stroke(size.width * 0.07f))
+        drawCircle(Color.White, radius = radius * 0.62f, center = head)
+        val text = measurer.measure(number, TextStyle(PIN_COLOR, (radius * 0.85f).toSp(), FontWeight.Bold))
+        drawText(text, topLeft = head - Offset(text.size.width / 2f, text.size.height / 2f))
+    }
 }
