@@ -1309,9 +1309,17 @@ internal fun MessageInput(
             MentionSuggestions(suggestions = suggestions, onPick = ::insertMention)
         }
         // One row above the field: the translate chip on the left, the formatting buttons on the right edge.
-        // While writing, the row keeps its height when it empties on sending: the list would otherwise drop by it
-        // and be pushed up again by the new message a moment later.
-        val rowHeight = if (isFocused) Modifier.heightIn(min = COMPOSER_ROW_MIN_HEIGHT) else Modifier
+        // The row takes no room until its icons are there (a tap in the field alone left an empty strip). Once they
+        // were shown, it keeps its height while writing: on sending it empties, and the list would otherwise drop by
+        // it and be pushed up again by the new message a moment later.
+        val showTools = isEnabled && isFocused && currentText.length >= FORMATTING_TOOLBAR_MIN_CHARS
+        var toolsShown by remember { mutableStateOf(false) }
+        SideEffect {
+            if (!isFocused) toolsShown = false
+            if (showTools) toolsShown = true
+        }
+        val rowHeight =
+            if (isFocused && toolsShown) Modifier.heightIn(min = COMPOSER_ROW_MIN_HEIGHT) else Modifier
         Row(modifier = Modifier.fillMaxWidth().then(rowHeight), verticalAlignment = Alignment.CenterVertically) {
             OutgoingTranslateAction(
                 textFieldState = textFieldState,
@@ -1332,7 +1340,7 @@ internal fun MessageInput(
             }
             // Markdown formatting toolbar — shown once the field is focused and holds enough text to format.
             AnimatedVisibility(
-                visible = isEnabled && isFocused && currentText.length >= FORMATTING_TOOLBAR_MIN_CHARS,
+                visible = showTools,
                 enter = fadeIn() + expandHorizontally(expandFrom = Alignment.End) + slideInVertically { it / 2 },
                 exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.End),
             ) {
