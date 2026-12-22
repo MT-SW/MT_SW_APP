@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.random.Random
@@ -129,10 +130,10 @@ private fun DrawScope.holyCross(time: Float) {
             )
             to(0.07f, 0.7f, 0.11f, 0.64f, 0.19f, 0.64f)
             to(0.26f, 0.64f, 0.27f, 0.68f, 0.32f, 0.67f)
-            // Łysa Góra: a long, nearly level top, so what stands on it stands firmly.
-            to(0.39f, 0.65f, 0.4f, 0.6f, 0.48f, 0.6f)
-            to(0.6f, 0.597f, 0.7f, 0.597f, 0.8f, 0.6f)
-            to(0.9f, 0.604f, 0.92f, 0.68f, 1f, 0.69f)
+            // Łysa Góra: a broad, rounded summit, so it reads as a mountain.
+            to(0.39f, 0.66f, 0.45f, 0.6f, 0.57f, 0.6f)
+            to(0.7f, 0.6f, 0.8f, 0.69f, 0.92f, 0.69f)
+            to(0.95f, 0.69f, 0.97f, 0.68f, 1f, 0.69f)
         }
     val body =
         Path().apply {
@@ -148,8 +149,8 @@ private fun DrawScope.holyCross(time: Float) {
     repeat(BOULDERS) {
         val down = random.nextFloat()
         val spread = 0.02f + down * 0.07f
-        val x = 0.85f + down * 0.05f + (random.nextFloat() - 0.5f) * spread
-        drawCircle(Rock, size.width * (0.006f + random.nextFloat() * 0.008f), at(x, 0.625f + down * 0.1f))
+        val x = 0.75f + down * 0.09f + (random.nextFloat() - 0.5f) * spread
+        drawCircle(Rock, size.width * (0.006f + random.nextFloat() * 0.008f), at(x, 0.65f + down * 0.08f))
     }
     // The red and white mast with its lamps: by far the tallest thing on the mountain.
     val part = 0.031f
@@ -160,11 +161,14 @@ private fun DrawScope.holyCross(time: Float) {
     }
     val blink = 0.35f + 0.65f * sin(time * 3).coerceAtLeast(0f)
     drawCircle(Color(0xFFFF4D4D).copy(alpha = blink), size.width * 0.016f, at(MAST_X, SUMMIT - MAST_PARTS * part))
-    abbey()
-    // Trees right up to the walls, so the buildings grow out of the summit instead of floating over it.
+    // The abbey stands in front of the mast, smaller than the mountain under it.
+    scale(ABBEY_SCALE, pivot = at(ABBEY_MIDDLE, SUMMIT + 0.012f)) { abbey() }
+    // Trees right up to the walls, following the round of the summit.
     for (i in 0..SUMMIT_TREES) {
-        val x = 0.45f + i * 0.34f / SUMMIT_TREES
-        pine(at(x, SUMMIT + 0.016f + 0.006f * sin(i * 1.9f)), size.width * (0.034f + 0.012f * sin(i * 2.3f)))
+        val x = 0.45f + i * 0.24f / SUMMIT_TREES
+        val away = (x - ABBEY_MIDDLE) / 0.2f
+        val y = SUMMIT + 0.016f + 0.05f * away * away + 0.005f * sin(i * 1.9f)
+        pine(at(x, y), size.width * (0.032f + 0.01f * sin(i * 2.3f)))
     }
 }
 
@@ -216,9 +220,11 @@ private fun DrawScope.pine(foot: Offset, height: Float) {
 private const val TREES = 34
 private const val BOULDERS = 70
 private const val MAST_PARTS = 9
-private const val MAST_X = 0.73f
+private const val MAST_X = 0.625f
+private const val ABBEY_MIDDLE = 0.57f
+private const val ABBEY_SCALE = 0.78f
 private const val SUMMIT = 0.6f
-private const val SUMMIT_TREES = 17
+private const val SUMMIT_TREES = 14
 private const val ABBEY_WINDOWS = 6
 
 private fun DrawScope.town(time: Float) {
