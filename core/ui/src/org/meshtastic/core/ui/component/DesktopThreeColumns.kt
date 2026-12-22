@@ -272,6 +272,15 @@ private class ColumnsScene(
     override fun hashCode(): Int = 31 * (31 * entries.hashCode() + previousEntries.hashCode()) + layout.hashCode()
 }
 
+/**
+ * The way the screens beside the list leave. They cannot be animated after they are gone from the back stack, so
+ * whoever closes them all (the button of the open tab pressed again) lets them go out first and closes them then.
+ */
+internal object ColumnsClosing {
+    /** Set by the columns on the screen when they have something to close; runs the animation, then [then]. */
+    var closer: (suspend (then: () -> Unit) -> Unit)? = null
+}
+
 @Composable
 private fun Columns(
     columns: List<NavEntry<NavKey>>,
@@ -286,6 +295,19 @@ private fun Columns(
     val motionScale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val reveal = remember { ColumnReveal() }
     reveal.update(columns.map { it.contentKey }, animate = motionScale > 0f)
+    val closed = remember { Animatable(0f) }
+    DisposableEffect(columns.size, motionScale) {
+        val close: suspend (() -> Unit) -> Unit = { then ->
+            closed.animateTo(1f, tween((COLUMN_CLOSE_MS * motionScale).roundToInt(), easing = ColumnEase))
+            then()
+            // Two frames for the new set of columns to take its place before anything is made visible again.
+            withFrameNanos {}
+            withFrameNanos {}
+            closed.snapTo(0f)
+        }
+        if (columns.size > 1 && motionScale > 0f) ColumnsClosing.closer = close
+        onDispose { if (ColumnsClosing.closer === close) ColumnsClosing.closer = null }
+    }
     val handlePx = with(density) { HANDLE_WIDTH.roundToPx() }
     val minPanePx = with(density) { ThreeColumnWidths.MIN_PANE_DP.dp.roundToPx() }
     val narrowList =
@@ -377,7 +399,13 @@ private fun Columns(
             placeables.take(columnWidths.size).forEachIndexed { index, placeable ->
                 val p = progress[index]
                 val isWidth = reveal.isWidth(keys[index])
-                if (p >= 1f) {
+                val leaving = if (MeshtasticPanes.isList(columns[index])) 0f else closed.value
+                if (leaving > 0f) {
+                    placeable.placeRelativeWithLayer(x, 0) {
+                        alpha = 1f - leaving
+                        translationX = leaving * swapPx * 2
+                    }
+                } else if (p >= 1f) {
                     placeable.placeRelative(x, 0)
                 } else if (isWidth) {
                     val start = if (index == 0) effective[index] - placeable.width else x
@@ -474,6 +502,8 @@ private const val COLUMN_REVEAL_MS = 440
 
 /** How far a screen replaced by another one slides. */
 private const val COLUMN_SWAP_SHIFT_DP = 48
+
+private const val COLUMN_CLOSE_MS = 260
 
 private const val COLUMN_FADE_FROM = 0f
 

@@ -59,6 +59,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -74,6 +75,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.window.core.layout.WindowSizeClass
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.model.DeviceType
@@ -154,6 +156,7 @@ fun MeshtasticNavigationSuite(
     val layoutType = navigationSuiteLayoutType(adaptiveInfo)
     val showLabels = layoutType == NavigationSuiteType.NavigationRail
 
+    val scope = rememberCoroutineScope()
     val entries = shownDestinations.map { destination ->
         val isSelected = destination == topLevelDestination
         val labelText =
@@ -167,7 +170,16 @@ fun MeshtasticNavigationSuite(
             )
         NavEntry(
             selected = isSelected,
-            onClick = { handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel) },
+            onClick = {
+                val closer = ColumnsClosing.closer.takeIf { destination == topLevelDestination }
+                if (closer == null) {
+                    handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel)
+                } else {
+                    scope.launch {
+                        closer { handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel) }
+                    }
+                }
+            },
             icon = {
                 Box(modifier = Modifier.monochromeLayer()) {
                     NavigationIconContent(
