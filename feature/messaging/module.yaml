@@ -51,6 +51,10 @@ dependencies@android:
   - $libs.ktor.client.core
   - $libs.ktor.client.okhttp
 
+dependencies@wasmJs:
+  - $libs.ktor.client.core
+  - $libs.ktor.client.js
+
 dependencies@jvm:
   - $libs.ktor.client.core
   - $libs.ktor.client.okhttp
