@@ -20,6 +20,8 @@ krok ./kotlin check detekt lint
 krok ./kotlin build -p jvm -p android
 krok ./kotlin test -p jvm -p android
 krok bash scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v release
+# Testy w przeglądarce oczekują liczb z kropką. Testowy Chrome (osobny od zwykłego) dostaje język angielski.
+if command -v defaults >/dev/null; then defaults write com.google.chrome.for.testing AppleLanguages '("en-US")'; fi
 krok bash scripts/kotlin-wasm.sh test -p wasmJs
 echo
 if [ ${#bledy[@]} -eq 0 ]; then echo "WSZYSTKO PRZESZŁO"; else
