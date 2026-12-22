@@ -18,8 +18,8 @@ package org.meshtastic.feature.settings.mtsw
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -33,40 +33,48 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.repository.HistoryHours
 import org.meshtastic.core.repository.HistorySource
 import org.meshtastic.core.repository.HistorySourceType
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.nethistory_add
 import org.meshtastic.core.resources.nethistory_address
+import org.meshtastic.core.resources.nethistory_days
 import org.meshtastic.core.resources.nethistory_examples
+import org.meshtastic.core.resources.nethistory_fill_hint
+import org.meshtastic.core.resources.nethistory_fill_title
 import org.meshtastic.core.resources.nethistory_hours
 import org.meshtastic.core.resources.nethistory_info
 import org.meshtastic.core.resources.nethistory_mine
 import org.meshtastic.core.resources.nethistory_none
 import org.meshtastic.core.resources.nethistory_own
-import org.meshtastic.core.resources.nethistory_remove
 import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.netmqtt_info
+import org.meshtastic.core.resources.netmqtt_off
 import org.meshtastic.core.resources.netmqtt_text
 import org.meshtastic.core.resources.netmqtt_title
-import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InputFieldShape
+import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MainAppBar
-import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.core.ui.icon.Add
+import org.meshtastic.core.ui.icon.CloudDownload
+import org.meshtastic.core.ui.icon.Delete
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.feature.settings.component.ExpressiveSection
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
-
-private val mqttHours = listOf(6, 12, 24, 48, 72)
 
 private fun meshView(address: String) = HistorySource(HistorySourceType.MESHVIEW, address)
 
@@ -109,6 +117,9 @@ fun InternetHistoryScreen(onBack: () -> Unit) {
     var type by rememberSaveable { mutableStateOf(HistorySourceType.MESHVIEW) }
     var address by rememberSaveable { mutableStateOf("") }
     val language = Locale.current.language
+    val fillHours by prefs.fillHours.collectAsStateWithLifecycle()
+    val kept = sources.firstOrNull { it.type == HistorySourceType.MQTT }
+    val pages = sources.filterNot { it.type == HistorySourceType.MQTT }
     Scaffold(
         topBar = {
             MainAppBar(
@@ -128,63 +139,126 @@ fun InternetHistoryScreen(onBack: () -> Unit) {
                 .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
                 .padding(16.dp)
                 .floatingBarEndPadding(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Heading(stringResource(Res.string.nethistory_mine))
-            if (sources.isEmpty()) {
-                Text(stringResource(Res.string.nethistory_none), style = MaterialTheme.typography.bodyMedium)
-            }
-            for (source in sources) {
-                SourceRow(source, stringResource(Res.string.nethistory_remove)) { prefs.remove(source) }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Heading(stringResource(Res.string.netmqtt_title))
-                InfoButton(Res.string.netmqtt_title, Res.string.netmqtt_info)
-            }
-            Text(stringResource(Res.string.netmqtt_text), style = MaterialTheme.typography.bodyMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (hours in mqttHours) {
-                    val source = HistorySource(HistorySourceType.MQTT, hours.toString())
-                    val name = stringResource(Res.string.nethistory_hours, hours)
-                    AssistChip(
-                        onClick = { prefs.add(source) },
-                        label = { Text(if (source in sources) "✓ $name" else name) },
-                    )
+            ExpressiveSection(title = stringResource(Res.string.nethistory_fill_title)) {
+                Padded {
+                    HourChips(HistoryHours.FILL, fillHours, prefs::setFillHours)
+                    Hint(stringResource(Res.string.nethistory_fill_hint))
                 }
             }
-            Heading(stringResource(Res.string.nethistory_own))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (option in HistorySourceType.entries - HistorySourceType.LORASTATS - HistorySourceType.MQTT) {
-                    val name = typeName(option)
-                    AssistChip(
-                        onClick = { type = option },
-                        label = { Text(if (option == type) "✓ $name" else name) },
-                    )
+            ExpressiveSection(title = stringResource(Res.string.nethistory_mine)) {
+                if (pages.isEmpty()) Padded { Hint(stringResource(Res.string.nethistory_none)) }
+                for (source in pages) {
+                    ListItem(
+                        text = source.label,
+                        supportingText = typeName(source.type),
+                        leadingIcon = MeshtasticIcons.CloudDownload,
+                        trailingIcon = MeshtasticIcons.Delete,
+                    ) {
+                        prefs.remove(source)
+                    }
                 }
             }
-            OutlinedTextField(
-                value = address,
-                onValueChange = { address = it },
-                label = { Text(stringResource(Res.string.nethistory_address)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Button(
-                onClick = {
-                    prefs.add(HistorySource(type, address.trim()))
-                    address = ""
-                },
-                enabled = address.isNotBlank(),
+            ExpressiveSection(
+                title = stringResource(Res.string.netmqtt_title),
+                titleAction = { InfoButton(Res.string.netmqtt_title, Res.string.netmqtt_info) },
             ) {
-                Text(stringResource(Res.string.nethistory_add))
+                Padded {
+                    Hint(stringResource(Res.string.netmqtt_text))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        GlassChoiceChip(onClick = { kept?.let(prefs::remove) }, selected = kept == null) {
+                            Text(stringResource(Res.string.netmqtt_off))
+                        }
+                        for (hours in HistoryHours.KEEP) {
+                            val source = HistorySource(HistorySourceType.MQTT, hours.toString())
+                            GlassChoiceChip(onClick = { prefs.add(source) }, selected = source == kept) {
+                                Text(stringResource(Res.string.nethistory_hours, hours))
+                            }
+                        }
+                    }
+                }
             }
-            Heading(stringResource(Res.string.nethistory_examples))
-            for (source in examples(language).filterNot { it in sources }) {
-                SourceRow(source, stringResource(Res.string.nethistory_add)) { prefs.add(source) }
+            ExpressiveSection(title = stringResource(Res.string.nethistory_own)) {
+                Padded {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        for (option in HistorySourceType.entries - HistorySourceType.LORASTATS - HistorySourceType.MQTT) {
+                            GlassChoiceChip(onClick = { type = option }, selected = option == type) {
+                                Text(typeName(option))
+                            }
+                        }
+                    }
+                    OutlinedTextField(
+                        value = address,
+                        onValueChange = { address = it },
+                        placeholder = { Text(stringResource(Res.string.nethistory_address)) },
+                        singleLine = true,
+                        shape = InputFieldShape,
+                        colors = inputFieldColors(),
+                        modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
+                    )
+                    Button(
+                        onClick = {
+                            prefs.add(HistorySource(type, address.trim()))
+                            address = ""
+                        },
+                        enabled = address.isNotBlank(),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(Res.string.nethistory_add))
+                    }
+                }
+            }
+            ExpressiveSection(title = stringResource(Res.string.nethistory_examples)) {
+                for (source in examples(language).filterNot { it in sources }) {
+                    ListItem(
+                        text = source.label,
+                        supportingText = typeName(source.type),
+                        leadingIcon = MeshtasticIcons.CloudDownload,
+                        trailingIcon = MeshtasticIcons.Add,
+                    ) {
+                        prefs.add(source)
+                    }
+                }
             }
         }
     }
 }
+
+@Composable
+private fun Padded(content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+}
+
+@Composable
+private fun Hint(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun HourChips(options: List<Int>, chosen: Int, onPick: (Int) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (hours in options) {
+            GlassChoiceChip(onClick = { onPick(hours) }, selected = hours == chosen) {
+                Text(
+                    if (hours > DAY_HOURS) {
+                        stringResource(Res.string.nethistory_days, hours / DAY_HOURS)
+                    } else {
+                        stringResource(Res.string.nethistory_hours, hours)
+                    },
+                )
+            }
+        }
+    }
+}
+
+private const val DAY_HOURS = 24
 
 private fun typeName(type: HistorySourceType): String = when (type) {
     HistorySourceType.MESHVIEW -> "MeshView"
@@ -192,17 +266,4 @@ private fun typeName(type: HistorySourceType): String = when (type) {
     HistorySourceType.MESHMAP -> "MeshMap"
     HistorySourceType.POTATOMESH -> "PotatoMesh"
     HistorySourceType.MQTT -> "MQTT"
-}
-
-@Composable
-private fun Heading(text: String) {
-    Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-}
-
-@Composable
-private fun SourceRow(source: HistorySource, action: String, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(source.label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        OutlinedButton(onClick = onClick) { Text(action) }
-    }
 }

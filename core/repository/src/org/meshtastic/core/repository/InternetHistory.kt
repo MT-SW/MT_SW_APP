@@ -68,6 +68,18 @@ interface HistorySourcePrefs {
     fun noteConnected()
 
     fun dismissGap()
+
+    /** How many hours back the filling in starts with, one of [HistoryHours.FILL]. */
+    val fillHours: StateFlow<Int>
+
+    fun setFillHours(hours: Int)
+}
+
+/** MT_SW: the hours the person chooses from, the same in the settings and in the channel. */
+object HistoryHours {
+    val FILL = listOf(1, 2, 3, 6, 12, 24, 48, 72, 168)
+    val KEEP = listOf(1, 2, 3, 6, 12, 24)
+    const val FILL_DEFAULT = 6
 }
 
 /** MT_SW: reads past channel messages from a public page, only when the person asks for it. */

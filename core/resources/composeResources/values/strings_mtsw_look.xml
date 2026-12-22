@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_play">Play</string>
+    <string name="journal_filter_all">All</string>
+    <string name="journal_filter_private">Private</string>
+    <string name="journal_filter_channel">From channels</string>
+    <string name="netmqtt_off">Off</string>
+    <string name="nethistory_fill_title">How far back to fill in</string>
+    <string name="nethistory_fill_hint">This will be preselected when you press the cloud in a channel; you can still choose otherwise there.</string>
+</resources>

@@ -31,6 +31,7 @@ import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.UiDataStore
 import org.meshtastic.core.prefs.store.stringPrefsKey
+import org.meshtastic.core.repository.HistoryHours
 import org.meshtastic.core.repository.HistorySource
 import org.meshtastic.core.repository.HistorySourcePrefs
 import org.meshtastic.core.repository.HistorySourceType
@@ -51,6 +52,16 @@ class HistorySourcePrefsImpl(
 
     override val gapSince: StateFlow<Long?> =
         dataStore.data.map { it[GAP]?.toLongOrNull() }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    override val fillHours: StateFlow<Int> =
+        dataStore.data
+            .map { it[FILL]?.toIntOrNull() ?: HistoryHours.FILL_DEFAULT }
+            .stateIn(scope, SharingStarted.Eagerly, HistoryHours.FILL_DEFAULT)
+
+    override fun setFillHours(hours: Int) {
+        Logger.i { "Internet history: filling in set to $hours h" }
+        scope.launch { dataStore.edit { it[FILL] = hours.toString() } }
+    }
 
     override fun noteConnected() {
         scope.launch {
@@ -95,13 +106,20 @@ class HistorySourcePrefsImpl(
     private fun decode(text: String?): List<HistorySource> = text.orEmpty().lines().mapNotNull { line ->
         val type = HistorySourceType.entries.firstOrNull { it.name == line.substringBefore('|') }
         val address = line.substringAfter('|', "")
-        if (type == null || address.isBlank()) null else HistorySource(type, address)
+        when {
+            type == null || address.isBlank() -> null
+            // Longer times could be chosen earlier; a day is the most now.
+            type == HistorySourceType.MQTT ->
+                HistorySource(type, (address.toIntOrNull() ?: 1).coerceAtMost(HistoryHours.KEEP.last()).toString())
+            else -> HistorySource(type, address)
+        }
     }
 
     private companion object {
         val KEY = stringPrefsKey("history_sources")
         val LAST = stringPrefsKey("history_last_connected")
         val GAP = stringPrefsKey("history_gap_since")
+        val FILL = stringPrefsKey("history_fill_hours")
         const val GAP_MS = 2 * 60 * 60 * 1000L
     }
 }

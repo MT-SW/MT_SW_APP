@@ -16,11 +16,13 @@
  */
 package org.meshtastic.feature.messaging
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -31,15 +33,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
@@ -48,6 +50,7 @@ import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.model.Channel
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
+import org.meshtastic.core.repository.HistoryHours
 import org.meshtastic.core.repository.HistoryMessage
 import org.meshtastic.core.repository.HistorySource
 import org.meshtastic.core.repository.HistorySourceType
@@ -66,15 +69,13 @@ import org.meshtastic.core.resources.nethistory_nothing
 import org.meshtastic.core.resources.nethistory_pick
 import org.meshtastic.core.resources.nethistory_sos
 import org.meshtastic.core.resources.nethistory_title
-import org.meshtastic.core.ui.component.AssistChip
+import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.MeshtasticDialog
-import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 
 private const val HOUR_MS = 60 * 60 * 1000L
-private val HOURS = listOf(1, 3, 6, 12, 24, 72)
-private const val DEFAULT_HOURS = 6
 private const val DAY_HOURS = 24
 private const val NAME_PROBES = 20
 
@@ -87,7 +88,8 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
     val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
     val scope = rememberCoroutineScope()
     var hours by remember {
-        mutableStateOf(atLeastHours?.let { wanted -> HOURS.firstOrNull { it >= wanted } ?: HOURS.last() } ?: DEFAULT_HOURS)
+        mutableStateOf(atLeastHours?.let { wanted -> HistoryHours.FILL.firstOrNull { it >= wanted } ?: HistoryHours.FILL.last() }
+                ?: graph.historySourcePrefs.fillHours.value)
     }
     var busy by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<List<HistoryMessage>?>(null) }
@@ -149,18 +151,20 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
                     }
                     list == null -> {
                         Text(stringResource(Res.string.nethistory_how_far))
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            for (option in HOURS) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            for (option in HistoryHours.FILL) {
                                 val name =
                                     if (option > DAY_HOURS) {
                                         stringResource(Res.string.nethistory_days, option / DAY_HOURS)
                                     } else {
                                         stringResource(Res.string.nethistory_hours, option)
                                     }
-                                AssistChip(
-                                    onClick = { hours = option },
-                                    label = { Text(if (option == hours) "✓ $name" else name) },
-                                )
+                                GlassChoiceChip(onClick = { hours = option }, selected = option == hours) {
+                                    Text(name)
+                                }
                             }
                         }
                     }
@@ -241,9 +245,12 @@ private fun ChannelList(
     Text(stringResource(Res.string.nethistory_pick))
     for (channel in channels) {
         val newest = channel.maxBy { it.time }
-        TextButton(onClick = { onPick(channel) }, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth()) {
-                Text("${nameOf(newest)} · ${stringResource(Res.string.nethistory_count, channel.size)}")
+        StyledCard(modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().clickable { onPick(channel) }.padding(12.dp)) {
+                Text(
+                    "${nameOf(newest)} · ${stringResource(Res.string.nethistory_count, channel.size)}",
+                    style = MaterialTheme.typography.titleSmall,
+                )
                 Text(newest.source.label, style = MaterialTheme.typography.bodySmall)
                 Text(newest.text, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
