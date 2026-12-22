@@ -26,6 +26,10 @@ data class FirmwareRelease(
     val zipUrl: String = "",
     val lastUpdated: Long = nowMillis,
     val releaseType: FirmwareReleaseType = FirmwareReleaseType.STABLE,
+    /** MT_SW_FIRMWARE only: the folder on GitHub holding the files of this release. */
+    val downloadBase: String = "",
+    /** MT_SW_FIRMWARE only: the files of this release and their SHA-256 (empty when GitHub gives none). */
+    val assets: Map<String, String> = emptyMap(),
 )
 
 fun FirmwareRelease.asDeviceVersion(): DeviceVersion = DeviceVersion(id.substringBeforeLast(".").replace("v", ""))
@@ -37,4 +41,7 @@ enum class FirmwareReleaseType {
     /** Nightly preview from the nightly host's root; gated behind the modules unlock. */
     NIGHTLY,
     LOCAL,
+
+    /** Our own MT_SW_FIRMWARE, read from the releases on GitHub. */
+    MTSW,
 }

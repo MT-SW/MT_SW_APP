@@ -17,6 +17,7 @@
 package org.meshtastic.core.repository
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
 
@@ -32,6 +33,10 @@ interface FirmwareReleaseRepository {
      * host rather than the API server, and surfaced only behind the hidden-features unlock.
      */
     val nightlyRelease: Flow<FirmwareRelease?>
+
+    /** The newest MT_SW_FIRMWARE release, or null when the list cannot be had. */
+    val mtswRelease: Flow<FirmwareRelease?>
+        get() = flow { emit(listReleases(FirmwareReleaseType.MTSW).firstOrNull()) }
 
     /**
      * Fetches the authoritative firmware board targets from a release's manifest URL. Returns null when the manifest

@@ -28,6 +28,7 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
+import org.meshtastic.core.model.MTSW_FIRMWARE_PREFIX
 import org.meshtastic.core.network.HttpClientDefaults
 import org.meshtastic.sdk.firmwareupdate.FirmwareHashUtil
 
@@ -354,6 +355,8 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         hardware: DeviceHardware,
         onProgress: (Float) -> Unit,
     ): ManifestResolution {
+        // Our releases publish no manifest; the file names and digests are enough.
+        if (release.releaseType == FirmwareReleaseType.MTSW) return ManifestResolution.Unavailable
         val manifestUrl = "${release.artifactBaseUrl}/firmware-$target-$version.mt.json"
 
         val text = fileHandler.fetchText(manifestUrl)
@@ -430,11 +433,15 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
     ): FirmwareArtifact? {
         val version = release.id.removePrefix("v")
         val target = hardware.platformioTarget.ifEmpty { hardware.hwModelSlug }
-        val filename = preferredFilename ?: "firmware-$target-$version$fileSuffix"
+        val ours = release.releaseType == FirmwareReleaseType.MTSW
+        val plain = preferredFilename ?: "firmware-$target-$version$fileSuffix"
+        val filename = if (ours) "$MTSW_FIRMWARE_PREFIX$plain" else plain
         savedFirmware(filename)?.let {
             return it
         }
         val directUrl = "${release.artifactBaseUrl}/$filename"
+        // Our releases list their files with digests: nothing else is asked for, and a wrong file is refused.
+        if (ours) return release.assets[filename]?.let { downloadChecked(directUrl, filename, it, onProgress) }
 
         if (fileHandler.checkUrlExists(directUrl)) {
             try {
@@ -469,6 +476,29 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         }
     }
 
+    private suspend fun downloadChecked(
+        url: String,
+        fileName: String,
+        sha256: String,
+        onProgress: (Float) -> Unit,
+    ): FirmwareArtifact? {
+        val artifact =
+            try {
+                fileHandler.downloadFile(url, fileName, onProgress)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                Logger.w(e) { "Download of $fileName failed" }
+                null
+            } ?: return null
+        if (sha256.isNotBlank() && !sha256Of(fileHandler.readBytes(artifact)).equals(sha256, ignoreCase = true)) {
+            Logger.e { "MT_SW_FIRMWARE file $fileName digest mismatch (expected $sha256)" }
+            fileHandler.deleteFile(artifact)
+            return null
+        }
+        return artifact
+    }
+
     /** A copy saved by the user for use without internet. */
     private suspend fun savedFirmware(fileName: String): FirmwareArtifact? = safeCatching {
         fileHandler.keptFile(savedFirmwareFile(fileName))?.let { uri ->
@@ -489,7 +519,9 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
      */
     private val FirmwareRelease.artifactBaseUrl: String
         get() =
-            if (releaseType == FirmwareReleaseType.NIGHTLY) {
+            if (releaseType == FirmwareReleaseType.MTSW) {
+                downloadBase
+            } else if (releaseType == FirmwareReleaseType.NIGHTLY) {
                 HttpClientDefaults.NIGHTLY_BASE_URL
             } else {
                 "${HttpClientDefaults.RELEASE_BASE_URL}/${id.removePrefix("v")}"

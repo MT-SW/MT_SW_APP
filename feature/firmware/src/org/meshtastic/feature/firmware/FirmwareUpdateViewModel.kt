@@ -2843,6 +2843,7 @@ private fun FirmwareReleaseRepository.getReleaseFlow(type: FirmwareReleaseType):
     FirmwareReleaseType.ALPHA -> alphaRelease
     FirmwareReleaseType.NIGHTLY -> nightlyRelease
     FirmwareReleaseType.LOCAL -> flowOf(null)
+    FirmwareReleaseType.MTSW -> mtswRelease
 }
 
 /** The transport mechanism used to deliver firmware to the device, determined by the active radio connection. */

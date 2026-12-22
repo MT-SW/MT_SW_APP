@@ -197,6 +197,7 @@ private fun FirmwareReleaseType.wireName(): String = when (this) {
     FirmwareReleaseType.ALPHA -> "alpha"
     FirmwareReleaseType.NIGHTLY -> "nightly"
     FirmwareReleaseType.LOCAL -> "local"
+    FirmwareReleaseType.MTSW -> "mtsw"
 }
 
 internal const val KEY_BOARD_ID = "board_id"

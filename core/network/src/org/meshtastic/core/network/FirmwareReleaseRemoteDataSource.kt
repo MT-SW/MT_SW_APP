@@ -22,6 +22,7 @@ import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.FirmwareReleaseManifest
+import org.meshtastic.core.model.GithubRelease
 import org.meshtastic.core.model.NetworkFirmwareNightly
 import org.meshtastic.core.model.NetworkFirmwareReleases
 import org.meshtastic.core.network.service.ApiService
@@ -34,6 +35,9 @@ class FirmwareReleaseRemoteDataSource(
 ) {
     suspend fun getFirmwareReleases(): NetworkFirmwareReleases =
         withContext(dispatchers.io) { apiService.getFirmwareReleases() }
+
+    suspend fun getMtswFirmwareReleases(): List<GithubRelease> =
+        withContext(dispatchers.io) { apiService.getMtswFirmwareReleases() }
 
     suspend fun getFirmwareReleaseManifest(manifestUrl: String): FirmwareReleaseManifest =
         withContext(dispatchers.io) { apiService.getFirmwareReleaseManifest(manifestUrl) }

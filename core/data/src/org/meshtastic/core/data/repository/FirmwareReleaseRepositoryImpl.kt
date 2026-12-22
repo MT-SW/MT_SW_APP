@@ -20,6 +20,7 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -42,10 +43,12 @@ import org.meshtastic.core.model.NetworkFirmwareRelease
 import org.meshtastic.core.model.NetworkFirmwareReleases
 import org.meshtastic.core.model.asDeviceVersion
 import org.meshtastic.core.model.asFirmwareRelease
+import org.meshtastic.core.model.asMtswRelease
 import org.meshtastic.core.model.util.TimeConstants
 import org.meshtastic.core.network.FirmwareReleaseRemoteDataSource
 import org.meshtastic.core.repository.FirmwareReleaseRepository
-import kotlin.concurrent.Volatile
+
+private const val MTSW_CACHE_MS = 10 * 60 * 1000L
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
@@ -137,6 +140,7 @@ open class FirmwareReleaseRepositoryImpl(
     )
 
     override suspend fun listReleases(type: FirmwareReleaseType): List<FirmwareRelease> {
+        if (type == FirmwareReleaseType.MTSW) return listMtswReleases()
         if (type != FirmwareReleaseType.STABLE && type != FirmwareReleaseType.ALPHA) return emptyList()
         // The network list first; the bundled snapshot when the network does not answer.
         val listed =
@@ -157,7 +161,24 @@ open class FirmwareReleaseRepositoryImpl(
             .also { Logger.i { "FirmwareReleaseRepository: ${it.size} $type releases listed" } }
     }
 
+    /** Kept in memory only: GitHub allows few questions per hour from one address. */
+    private var mtswReleases: List<FirmwareRelease> = emptyList()
+    private var mtswFetchedAt = 0L
+
+    private suspend fun listMtswReleases(): List<FirmwareRelease> {
+        if (mtswReleases.isNotEmpty() && nowMillis - mtswFetchedAt < MTSW_CACHE_MS) return mtswReleases
+        safeCatching { remoteDataSource.getMtswFirmwareReleases().mapNotNull { it.asMtswRelease() } }
+            .onSuccess {
+                mtswReleases = it
+                mtswFetchedAt = nowMillis
+                Logger.i { "FirmwareReleaseRepository: ${it.size} MT_SW_FIRMWARE releases listed" }
+            }
+            .onFailure { Logger.w(it) { "FirmwareReleaseRepository: MT_SW_FIRMWARE list not fetched" } }
+        return mtswReleases
+    }
+
     override suspend fun invalidateCache() {
+        mtswFetchedAt = 0L
         localDataSource.deleteAllFirmwareReleases()
     }
 

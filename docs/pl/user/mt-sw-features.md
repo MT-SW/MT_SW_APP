@@ -141,6 +141,8 @@ Po aktualizacji aplikacja sama pokazuje okno „Nowości w aplikacji” z listą
 
 Gdy włączysz „Uruchamiaj z komputerem”, pod spodem pojawia się przełącznik „Start w zasobniku”. Wtedy przy starcie razem z komputerem okno się nie otwiera, a aplikacja czeka w zasobniku (ikona przy zegarze) i dalej zbiera dane z radia; okno otworzysz ikoną. Gdy zasobnika nie ma, okno otworzy się po 10 sekundach. Ręczne uruchomienie programu zawsze pokazuje okno. Odebrany SOS także wyciąga okno z zasobnika.
 
+**Nasze oprogramowanie.** Na ekranie aktualizacji wybierz „Nasze MT_SW”, a plik dla Twojej płytki pobierze się z wydań MT_SW_FIRMWARE na GitHubie i zostanie sprawdzony sumą kontrolną. „Oryginalne” to dawne kanały (stabilne, alpha, plik lokalny). Potrzebny internet.
+
 ## SOS
 
 Podczas przytrzymywania przycisku SOS na środku ekranu pojawia się duży, pulsujący przycisk; biała linia biegnie na nim równo z tą na przycisku pod palcem.

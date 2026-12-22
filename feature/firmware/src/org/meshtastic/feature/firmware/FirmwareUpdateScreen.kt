@@ -132,6 +132,8 @@ import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_title
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.resources.firmware_recovery_button
 import org.meshtastic.core.resources.firmware_recovery_explanation
+import org.meshtastic.core.resources.firmware_source_mtsw
+import org.meshtastic.core.resources.firmware_source_original
 import org.meshtastic.core.resources.firmware_standalone_esp_ota_body
 import org.meshtastic.core.resources.firmware_standalone_esp_ota_title
 import org.meshtastic.core.resources.firmware_update_alpha
@@ -2650,14 +2652,36 @@ private fun ReleaseTypeSelector(
         if (showNightly) add(FirmwareReleaseType.NIGHTLY to Res.string.firmware_update_nightly)
         add(FirmwareReleaseType.LOCAL to Res.string.firmware_update_local_file)
     }
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        types.forEachIndexed { index, (type, label) ->
+    val ours = selectedReleaseType == FirmwareReleaseType.MTSW
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Which firmware first: the original one (with its channels and own file) or ours from GitHub.
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             SegmentedButton(
-                selected = selectedReleaseType == type,
-                onClick = { onReleaseTypeSelect(type) },
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = types.size),
+                selected = !ours,
+                onClick = { if (ours) onReleaseTypeSelect(FirmwareReleaseType.STABLE) },
+                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             ) {
-                Text(stringResource(label))
+                Text(stringResource(Res.string.firmware_source_original))
+            }
+            SegmentedButton(
+                selected = ours,
+                onClick = { if (!ours) onReleaseTypeSelect(FirmwareReleaseType.MTSW) },
+                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+            ) {
+                Text(stringResource(Res.string.firmware_source_mtsw))
+            }
+        }
+        if (!ours) {
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                types.forEachIndexed { index, (type, label) ->
+                    SegmentedButton(
+                        selected = selectedReleaseType == type,
+                        onClick = { onReleaseTypeSelect(type) },
+                        shape = SegmentedButtonDefaults.itemShape(index = index, count = types.size),
+                    ) {
+                        Text(stringResource(label))
+                    }
+                }
             }
         }
     }

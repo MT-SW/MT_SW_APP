@@ -29,6 +29,7 @@ import kotlinx.serialization.json.Json
 import org.meshtastic.core.model.BootloaderOtaQuirksResponse
 import org.meshtastic.core.model.EventFirmwareResponse
 import org.meshtastic.core.model.FirmwareReleaseManifest
+import org.meshtastic.core.model.GithubRelease
 import org.meshtastic.core.model.MaintenanceUf2Manifest
 import org.meshtastic.core.model.MqttRootsResponse
 import org.meshtastic.core.model.NetworkDeviceHardware
@@ -59,6 +60,8 @@ private val firmwareJson = Json {
  */
 internal fun decodeFirmwareReleaseManifest(body: String): FirmwareReleaseManifest = firmwareJson.decodeFromString(body)
 
+private const val MTSW_RELEASES_URL = "https://api.github.com/repos/MT-SW/MT_SW_FIRMWARE/releases?per_page=30"
+
 /** Client for the Meshtastic public API (device hardware catalog and firmware releases). */
 interface ApiService {
     /** Fetches the device hardware catalog from the Meshtastic API. */
@@ -69,6 +72,9 @@ interface ApiService {
 
     /** Fetches the list of available firmware releases from the Meshtastic API. */
     suspend fun getFirmwareReleases(): NetworkFirmwareReleases
+
+    /** The releases of our MT_SW_FIRMWARE on GitHub, newest first. */
+    suspend fun getMtswFirmwareReleases(): List<GithubRelease> = emptyList()
 
     /** Fetches the target manifest referenced by a firmware release's `zip_url`. */
     suspend fun getFirmwareReleaseManifest(manifestUrl: String): FirmwareReleaseManifest
@@ -119,6 +125,9 @@ class ApiServiceImpl(private val client: HttpClient) : ApiService {
     override suspend fun getDeviceLinks(): NetworkDeviceLinksResponse = client.get("resource/deviceLinks").body()
 
     override suspend fun getFirmwareReleases(): NetworkFirmwareReleases = client.get("github/firmware/list").body()
+
+    override suspend fun getMtswFirmwareReleases(): List<GithubRelease> =
+        firmwareJson.decodeFromString(client.get(MTSW_RELEASES_URL).bodyAsText())
 
     override suspend fun getFirmwareReleaseManifest(manifestUrl: String): FirmwareReleaseManifest =
         decodeFirmwareReleaseManifest(client.get(manifestUrl).bodyAsText())

@@ -141,6 +141,8 @@ After an update the app shows the "What's new in the app" window by itself, with
 
 When "Start with the computer" is on, a "Start in the tray" switch appears under it. Then, when the app starts with the computer, its window stays closed and the app waits in the tray (the icon by the clock) and goes on collecting data from the radio; you open the window with the icon. Where there is no tray the window opens after 10 seconds. Starting the program by hand always shows the window. A received SOS also pulls the window out of the tray.
 
+**Our firmware.** In the update screen choose “MT_SW”: the file for your board is downloaded from the MT_SW_FIRMWARE releases on GitHub and checked against its checksum. “Original” holds the usual channels (stable, alpha, local file). Internet is needed.
+
 ## SOS
 
 While the SOS button is held, a large pulsing button appears in the middle of the screen; the white line runs on it in step with the one on the button under the finger.
