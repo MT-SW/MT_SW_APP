@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Lokal statistik</string>
+    <string name="widget_orig_node_tracker_label">Nodspårning</string>
+    <string name="widget_orig_telemetry_label">Telemetri</string>
+    <string name="widget_orig_local_stats_description">Kanalanvändning, batteri, noder online och drifttid för den anslutna radion</string>
+    <string name="widget_orig_node_tracker_description">Batteri, signal och senaste aktivitet för en nod du väljer</string>
+    <string name="widget_orig_telemetry_description">Miljö-, luftkvalitets- och strömvärden från en nod</string>
+</resources>

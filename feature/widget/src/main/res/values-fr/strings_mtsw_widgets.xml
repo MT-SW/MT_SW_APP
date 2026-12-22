@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Statistiques locales</string>
+    <string name="widget_orig_node_tracker_label">Suivi de nœud</string>
+    <string name="widget_orig_telemetry_label">Télémétrie</string>
+    <string name="widget_orig_local_stats_description">Utilisation du canal, batterie, nœuds en ligne et durée de fonctionnement de la radio connectée</string>
+    <string name="widget_orig_node_tracker_description">Batterie, signal et dernière activité du nœud choisi</string>
+    <string name="widget_orig_telemetry_description">Mesures environnementales, qualité de l’air et alimentation d’un nœud</string>
+</resources>

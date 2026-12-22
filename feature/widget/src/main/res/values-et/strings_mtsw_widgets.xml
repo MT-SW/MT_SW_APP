@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Kohalik statistika</string>
+    <string name="widget_orig_node_tracker_label">Sõlme jälgimine</string>
+    <string name="widget_orig_telemetry_label">Telemeetria</string>
+    <string name="widget_orig_local_stats_description">Ühendatud raadio kanalikasutus, aku, võrgus olevad sõlmed ja tööaeg</string>
+    <string name="widget_orig_node_tracker_description">Valitud sõlme aku, signaal ja viimane aktiivsus</string>
+    <string name="widget_orig_telemetry_description">Ühe sõlme keskkonna, õhukvaliteedi ja toite näidud</string>
+</resources>

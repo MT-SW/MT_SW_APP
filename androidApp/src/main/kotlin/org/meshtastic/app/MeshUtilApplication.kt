@@ -25,6 +25,7 @@ import android.os.StrictMode
 import androidx.annotation.RequiresApi
 import androidx.collection.intSetOf
 import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.work.Configuration
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
@@ -56,7 +57,10 @@ import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.service.AndroidSosAlarmFeedback
 import org.meshtastic.core.service.worker.MeshLogCleanupWorker
 import org.meshtastic.core.ui.theme.MODE_VIVID
+import org.meshtastic.feature.widget.LocalStatsWidgetReceiver
 import org.meshtastic.feature.widget.MeshStatusWidgetReceiver
+import org.meshtastic.feature.widget.TelemetryWidgetReceiver
+import kotlin.reflect.KClass
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.toJavaDuration
 
@@ -173,13 +177,13 @@ open class MeshUtilApplication :
         // Generate and publish widget preview for Android 15+ widget picker
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
             applicationScope.launch {
-                suspend fun pushPreview() {
+                suspend fun pushPreview(receiver: KClass<out GlanceAppWidgetReceiver>) {
                     try {
                         Logger.i { "Pushing generated widget preview..." }
                         val result =
                             GlanceAppWidgetManager(this@MeshUtilApplication)
                                 .setWidgetPreviews(
-                                    MeshStatusWidgetReceiver::class,
+                                    receiver,
                                     intSetOf(AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN),
                                 )
                         Logger.i { "setWidgetPreviews result: $result" }
@@ -190,7 +194,9 @@ open class MeshUtilApplication :
                     }
                 }
 
-                pushPreview()
+                pushPreview(MeshStatusWidgetReceiver::class)
+                pushPreview(LocalStatsWidgetReceiver::class)
+                pushPreview(TelemetryWidgetReceiver::class)
             }
         }
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">本機統計</string>
+    <string name="widget_orig_node_tracker_label">節點追蹤</string>
+    <string name="widget_orig_telemetry_label">遙測</string>
+    <string name="widget_orig_local_stats_description">所連電台的頻道使用率、電量、線上節點與運行時間</string>
+    <string name="widget_orig_node_tracker_description">所選節點的電量、訊號與最後收到時間</string>
+    <string name="widget_orig_telemetry_description">單一節點的環境、空氣品質與電源讀數</string>
+</resources>

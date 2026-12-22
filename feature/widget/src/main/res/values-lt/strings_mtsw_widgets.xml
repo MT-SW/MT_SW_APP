@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Vietinė statistika</string>
+    <string name="widget_orig_node_tracker_label">Mazgo stebėjimas</string>
+    <string name="widget_orig_telemetry_label">Telemetrija</string>
+    <string name="widget_orig_local_stats_description">Kanalo naudojimas, baterija, prisijungę mazgai ir prijungto įrenginio veikimo laikas</string>
+    <string name="widget_orig_node_tracker_description">Pasirinkto mazgo baterija, signalas ir paskutinis aktyvumas</string>
+    <string name="widget_orig_telemetry_description">Vieno mazgo aplinkos, oro kokybės ir maitinimo rodmenys</string>
+</resources>

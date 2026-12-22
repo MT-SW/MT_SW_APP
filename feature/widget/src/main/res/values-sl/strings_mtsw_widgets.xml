@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Lokalna statistika</string>
+    <string name="widget_orig_node_tracker_label">Sledenje vozlišču</string>
+    <string name="widget_orig_telemetry_label">Telemetrija</string>
+    <string name="widget_orig_local_stats_description">Uporaba kanala, baterija, vozlišča na spletu in čas delovanja povezane naprave</string>
+    <string name="widget_orig_node_tracker_description">Baterija, signal in zadnja dejavnost izbranega vozlišča</string>
+    <string name="widget_orig_telemetry_description">Meritve okolja, kakovosti zraka in napajanja z enega vozlišča</string>
+</resources>

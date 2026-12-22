@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">本机统计</string>
+    <string name="widget_orig_node_tracker_label">节点追踪</string>
+    <string name="widget_orig_telemetry_label">遥测</string>
+    <string name="widget_orig_local_stats_description">所连电台的信道使用率、电量、在线节点和运行时间</string>
+    <string name="widget_orig_node_tracker_description">所选节点的电量、信号和最后收到时间</string>
+    <string name="widget_orig_telemetry_description">单个节点的环境、空气质量和电源读数</string>
+</resources>

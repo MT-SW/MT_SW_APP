@@ -19,7 +19,9 @@ package org.meshtastic.feature.widget
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
+import android.util.SizeF
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -27,6 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.os.BundleCompat
 import androidx.glance.LocalContext
 import androidx.glance.LocalGlanceId
 import androidx.glance.LocalSize
@@ -122,6 +125,55 @@ internal object WidgetSizes {
     val previewSizeMode: PreviewSizeMode =
         SizeMode.Responsive(setOf(ROW, SQUARE, TALL, PIXEL_2X2, EMULATOR_2X2, BIG, TWO_COLUMNS))
 
+    /**
+     * The Telemetry widget's three sizes from meshtastic/design#179: one tile narrower than two columns, four in a row
+     * when wide but under two rows, and a paged 2x2 grid from two columns by two rows. Its layouts fill whatever cell
+     * they are shown in by weight, so it needs no cell measurement and only these breakpoints.
+     */
+    val TELEMETRY_ONE = DpSize(40.dp, ONE_ROW_HEIGHT)
+    val TELEMETRY_ONE_TALL = DpSize(40.dp, COMPACT_HEIGHT)
+    val TELEMETRY_ROW = DpSize(TWO_TILE_WIDTH, ONE_ROW_HEIGHT)
+    val TELEMETRY_ROW_TALL = DpSize(TWO_TILE_WIDTH, COMPACT_HEIGHT)
+    val TELEMETRY_WIDE_ROW = DpSize(TWO_COLUMN_WIDTH, ONE_ROW_HEIGHT)
+    val TELEMETRY_WIDE_ROW_TALL = DpSize(TWO_COLUMN_WIDTH, COMPACT_HEIGHT)
+    val TELEMETRY_GRID = DpSize(TWO_TILE_WIDTH, SHORT_TWO_ROWS_HEIGHT)
+
+    /**
+     * The host picks the fitting breakpoint nearest the cell, so a wide two-row cell needs a grid nearer than the row.
+     */
+    val TELEMETRY_WIDE_GRID = DpSize(TWO_COLUMN_WIDTH, SHORT_TWO_ROWS_HEIGHT)
+
+    // A full two-row cell picks these over the short grids, so only a shortened one trims its tile padding.
+    private val TELEMETRY_FULL_GRID = DpSize(TWO_TILE_WIDTH, TWO_ROWS_HEIGHT)
+    private val TELEMETRY_WIDE_FULL_GRID = DpSize(TWO_COLUMN_WIDTH, TWO_ROWS_HEIGHT)
+
+    /**
+     * The layout reads its size from the breakpoint, so the small sizes each have a one-row and a taller variant, and
+     * the row a four-cell variant: four tiles in a two-cell row show nothing but icons, so a row narrower than four
+     * cells shows two.
+     */
+    val telemetrySizeMode: SizeMode =
+        SizeMode.Responsive(
+            setOf(
+                TELEMETRY_ONE,
+                TELEMETRY_ONE_TALL,
+                TELEMETRY_ROW,
+                TELEMETRY_ROW_TALL,
+                TELEMETRY_WIDE_ROW,
+                TELEMETRY_WIDE_ROW_TALL,
+                TELEMETRY_GRID,
+                TELEMETRY_WIDE_GRID,
+                TELEMETRY_FULL_GRID,
+                TELEMETRY_WIDE_FULL_GRID,
+            ),
+        )
+
+    /** The picker preview adds the two measured 2x2 cells, so it shows the grid filling its frame. */
+    val telemetryPreviewSizeMode: PreviewSizeMode =
+        SizeMode.Responsive(
+            setOf(TELEMETRY_ONE_TALL, TELEMETRY_ROW, TELEMETRY_ROW_TALL, TELEMETRY_GRID, PIXEL_2X2, EMULATOR_2X2),
+        )
+
     fun isOneRow(size: DpSize): Boolean = size.height < COMPACT_HEIGHT
 
     fun isCompact(size: DpSize): Boolean = size.height < TWO_ROWS_HEIGHT
@@ -145,17 +197,9 @@ internal object WidgetSizes {
     @Composable
     @ReadOnlyComposable
     fun cell(): DpSize {
-        val breakpoint = LocalSize.current
         val context = LocalContext.current
         val landscape = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        val reported = currentOptions(context).reportedCells()
-        val preferred = if (landscape) reported.landscape else reported.portrait
-        val other = if (landscape) reported.portrait else reported.landscape
-        val cell = preferred.takeIf { breakpoint fitsIn it } ?: other.takeIf { breakpoint fitsIn it } ?: breakpoint
-        return DpSize(
-            cell.width.coerceAtMost(WIDTHS.nextAbove(breakpoint.width)),
-            cell.height.coerceAtMost(HEIGHTS.nextAbove(breakpoint.height)),
-        )
+        return Fit.cellFor(LocalSize.current, landscape, currentOptions(context).reportedCells())
     }
 
     /**
@@ -179,30 +223,53 @@ internal object WidgetSizes {
             ?.takeIf { !it.isEmpty } ?: LocalAppWidgetOptions.current
     }
 
-    /**
-     * How many reading columns the cell holds: two from four cells up, where a label and value pair fits in each. The
-     * width counts in font-scaled dp, since the labels grow with the font and a column too narrow for them clips.
-     */
+    private infix fun DpSize.fitsIn(cell: DpSize?): Boolean =
+        cell != null && width <= cell.width && height <= cell.height
+
+    // The size this breakpoint shows at isn't reported, so count for the smallest: slack, never a clip.
+    private fun List<DpSize>.smallestBounds(): DpSize? =
+        if (isEmpty()) null else DpSize(minOf { it.width }, minOf { it.height })
+
+    /** The breakpoint after [value], or [Dp.Infinity] past the last. */
+    private fun List<Dp>.nextAbove(value: Dp): Dp = firstOrNull { it > value } ?: Dp.Infinity
+
     @Composable @ReadOnlyComposable
-    fun columns(): Int = if (cell().width / fontScale() >= TWO_COLUMN_WIDTH) 2 else 1
+    fun fontScale(): Float = LocalContext.current.resources.configuration.fontScale
 
-    /**
-     * How many [StatRow] lines fit in the cell under [fixed] chrome (headers, gaps, padding) and [text] chrome (rows
-     * that grow with the font). The text chrome and the lines scale with the font, the fixed chrome does not, so a
-     * large font counts fewer lines rather than clipping the last or, scaled wholesale, none. The heights in [Heights]
-     * sit on the high side: a line left over is a gap, a line counted but clipped is a lost reading.
-     */
-    @Composable
-    @ReadOnlyComposable
-    fun lines(fixed: Dp, text: Dp): Int {
-        val fontScale = fontScale()
-        val available = cell().height - fixed - text * fontScale
-        return (available / (Heights.line * fontScale)).toInt().coerceAtLeast(0)
+    /** The arithmetic behind [cell], [columns] and [lines], with no composition in it. */
+    object Fit {
+        fun cellFor(breakpoint: DpSize, landscape: Boolean, reported: ReportedCells): DpSize {
+            val preferred = if (landscape) reported.landscape else reported.portrait
+            val other = if (landscape) reported.portrait else reported.landscape
+            val cell =
+                reported.sizes.filter { breakpoint fitsIn it }.smallestBounds()
+                    ?: preferred.takeIf { breakpoint fitsIn it }
+                    ?: other.takeIf { breakpoint fitsIn it }
+                    ?: breakpoint
+            return DpSize(
+                cell.width.coerceAtMost(WIDTHS.nextAbove(breakpoint.width)),
+                cell.height.coerceAtMost(HEIGHTS.nextAbove(breakpoint.height)),
+            )
+        }
+
+        /**
+         * How many reading columns the cell holds: two from four cells up, where a label and value pair fits in each.
+         * The width counts in font-scaled dp, since the labels grow with the font and a column too narrow for them
+         * clips.
+         */
+        fun columnsFor(cell: DpSize, fontScale: Float): Int = if (cell.width / fontScale >= TWO_COLUMN_WIDTH) 2 else 1
+
+        /**
+         * How many [StatRow] lines fit in [cell] under [fixed] chrome (headers, gaps, padding) and [text] chrome (rows
+         * that grow with the font). The text chrome and the lines scale with the font, the fixed chrome does not, so a
+         * large font counts fewer lines rather than clipping the last or, scaled wholesale, none. The heights in
+         * [Heights] sit on the high side: a line left over is a gap, a line counted but clipped is a lost reading.
+         */
+        fun linesFor(cell: DpSize, fontScale: Float, fixed: Dp, text: Dp): Int {
+            val available = cell.height - fixed - text * fontScale
+            return (available / (Heights.line * fontScale)).toInt().coerceAtLeast(0)
+        }
     }
-
-    @Composable
-    @ReadOnlyComposable
-    private fun fontScale(): Float = LocalContext.current.resources.configuration.fontScale
 
     /** The space each piece of a tall layout takes at font scale 1, for [lines]. */
     object Heights {
@@ -229,29 +296,32 @@ internal object WidgetSizes {
     }
 }
 
-/** The cell in each orientation as the launcher last reported it; null until it has reported one. */
-private data class ReportedCells(val portrait: DpSize?, val landscape: DpSize?)
+/**
+ * The cell in each orientation as the launcher last reported it, null until it has reported one, and from API 31 the
+ * exact sizes it shows the widget at, which [WidgetSizes.Fit.cellFor] prefers: a foldable or tablet can have more than
+ * two, and the min and max bounds then only bracket them.
+ */
+internal data class ReportedCells(val portrait: DpSize?, val landscape: DpSize?, val sizes: List<DpSize> = emptyList())
 
 /**
  * What every launcher puts in the widget options: the portrait cell as min width by max height and the landscape cell
  * as max width by min height, plus the exact sizes from API 31.
  */
-private fun Bundle.reportedCells(): ReportedCells {
-    val minWidth = getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
-    val maxWidth = getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0)
-    val minHeight = getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
-    val maxHeight = getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
-    return ReportedCells(
-        portrait = if (minWidth > 0 && maxHeight > 0) DpSize(minWidth.dp, maxHeight.dp) else null,
-        landscape = if (maxWidth > 0 && minHeight > 0) DpSize(maxWidth.dp, minHeight.dp) else null,
-    )
+private fun Bundle.reportedCells(): ReportedCells = reportedCellsOf(
+    minWidth = getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0),
+    maxWidth = getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0),
+    minHeight = getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0),
+    maxHeight = getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0),
+)
+    .copy(sizes = exactSizes())
+
+private fun Bundle.exactSizes(): List<DpSize> {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return emptyList()
+    val sizes = BundleCompat.getParcelableArrayList(this, AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
+    return sizes.orEmpty().filter { it.width > 0 && it.height > 0 }.map { DpSize(it.width.dp, it.height.dp) }
 }
 
-private infix fun DpSize.fitsIn(cell: DpSize?): Boolean = cell != null && width <= cell.width && height <= cell.height
-
-// The size this breakpoint shows at isn't reported, so count for the smallest: slack, never a clip.
-private fun List<DpSize>.smallestBounds(): DpSize? =
-    if (isEmpty()) null else DpSize(minOf { it.width }, minOf { it.height })
-
-/** The breakpoint after [value], or [Dp.Infinity] past the last. */
-private fun List<Dp>.nextAbove(value: Dp): Dp = firstOrNull { it > value } ?: Dp.Infinity
+internal fun reportedCellsOf(minWidth: Int, maxWidth: Int, minHeight: Int, maxHeight: Int) = ReportedCells(
+    portrait = if (minWidth > 0 && maxHeight > 0) DpSize(minWidth.dp, maxHeight.dp) else null,
+    landscape = if (maxWidth > 0 && minHeight > 0) DpSize(maxWidth.dp, minHeight.dp) else null,
+)

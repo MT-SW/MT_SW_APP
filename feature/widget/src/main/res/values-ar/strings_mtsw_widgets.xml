@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">الإحصاءات المحلية</string>
+    <string name="widget_orig_node_tracker_label">تتبع العقدة</string>
+    <string name="widget_orig_telemetry_label">القياسات</string>
+    <string name="widget_orig_local_stats_description">استخدام القناة والبطارية والعقد المتصلة ومدة تشغيل جهازك المتصل</string>
+    <string name="widget_orig_node_tracker_description">البطارية والإشارة وآخر ظهور لعقدة تختارها</string>
+    <string name="widget_orig_telemetry_description">قراءات البيئة وجودة الهواء والطاقة من عقدة واحدة</string>
+</resources>

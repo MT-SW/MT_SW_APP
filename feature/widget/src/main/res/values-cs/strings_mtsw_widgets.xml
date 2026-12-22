@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Místní statistiky</string>
+    <string name="widget_orig_node_tracker_label">Sledování uzlu</string>
+    <string name="widget_orig_telemetry_label">Telemetrie</string>
+    <string name="widget_orig_local_stats_description">Využití kanálu, baterie, uzly online a doba běhu připojeného zařízení</string>
+    <string name="widget_orig_node_tracker_description">Baterie, signál a poslední aktivita vybraného uzlu</string>
+    <string name="widget_orig_telemetry_description">Údaje o prostředí, kvalitě vzduchu a napájení z jednoho uzlu</string>
+</resources>

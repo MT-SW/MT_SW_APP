@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">로컬 통계</string>
+    <string name="widget_orig_node_tracker_label">노드 추적</string>
+    <string name="widget_orig_telemetry_label">텔레메트리</string>
+    <string name="widget_orig_local_stats_description">연결된 무선기의 채널 사용률, 배터리, 온라인 노드, 가동 시간</string>
+    <string name="widget_orig_node_tracker_description">선택한 노드의 배터리, 신호, 마지막 수신</string>
+    <string name="widget_orig_telemetry_description">한 노드의 환경, 공기질, 전원 측정값</string>
+</resources>

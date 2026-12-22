@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">ローカル統計</string>
+    <string name="widget_orig_node_tracker_label">ノード追跡</string>
+    <string name="widget_orig_telemetry_label">テレメトリ</string>
+    <string name="widget_orig_local_stats_description">接続中の無線機のチャンネル使用率、バッテリー、オンラインノード数、稼働時間</string>
+    <string name="widget_orig_node_tracker_description">選んだノードのバッテリー、信号、最終受信</string>
+    <string name="widget_orig_telemetry_description">1つのノードの環境、空気質、電源の測定値</string>
+</resources>

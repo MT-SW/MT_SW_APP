@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Staitisticí áitiúla</string>
+    <string name="widget_orig_node_tracker_label">Rianú nóid</string>
+    <string name="widget_orig_telemetry_label">Teiliméadracht</string>
+    <string name="widget_orig_local_stats_description">Úsáid cainéil, ceallra, nóid ar líne agus aga fónaimh do raidió ceangailte</string>
+    <string name="widget_orig_node_tracker_description">Ceallra, comhartha agus gníomhaíocht is déanaí nóid a roghnaíonn tú</string>
+    <string name="widget_orig_telemetry_description">Léamha comhshaoil, cáilíochta aeir agus cumhachta ó nód amháin</string>
+</resources>

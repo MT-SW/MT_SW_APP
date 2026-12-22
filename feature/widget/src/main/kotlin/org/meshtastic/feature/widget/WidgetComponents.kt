@@ -14,12 +14,9 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-@file:Suppress("TooManyFunctions")
-
 package org.meshtastic.feature.widget
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -37,6 +34,7 @@ import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
+import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
@@ -48,6 +46,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.app.R
 
 /** A node's chip as on the map: its colour with its short name on it. Nothing is drawn without a short name. */
@@ -76,8 +75,6 @@ internal fun WidgetMark(size: Dp) {
         modifier = GlanceModifier.size(size).semantics { testTag = WIDGET_MARK_TEST_TAG },
     )
 }
-
-internal const val WIDGET_MARK_TEST_TAG = "widget_mark"
 
 /**
  * The brand header both widgets carry from two cells tall up: the mark and the widget's name, with an optional trailing
@@ -145,11 +142,6 @@ internal fun IdentityRow(
 }
 
 @Composable
-@ReadOnlyComposable
-internal fun valueColor(isStale: Boolean): ColorProvider =
-    if (isStale) GlanceTheme.colors.outline else GlanceTheme.colors.onSurface
-
-@Composable
 private fun HeroText(text: String, isWord: Boolean, description: String?, isStale: Boolean) {
     Text(
         text = text,
@@ -163,9 +155,6 @@ private fun HeroText(text: String, isWord: Boolean, description: String?, isStal
         modifier = description?.let { GlanceModifier.semantics { contentDescription = it } } ?: GlanceModifier,
     )
 }
-
-/** One labeled reading, the unit a [StatGrid] lays out. */
-internal data class Reading(val label: String, val value: String)
 
 /** A label on the left and its value on the right, the one reading row both widgets use. */
 @Composable
@@ -195,7 +184,7 @@ internal fun StatRow(
  */
 @Composable
 internal fun StatGrid(
-    readings: List<Reading>,
+    readings: List<ReadingSpec>,
     columns: Int,
     lines: Int,
     modifier: GlanceModifier = GlanceModifier,
@@ -211,7 +200,12 @@ internal fun StatGrid(
                     if (reading == null) {
                         Spacer(GlanceModifier.defaultWeight())
                     } else {
-                        StatRow(reading.label, reading.value, GlanceModifier.defaultWeight(), isStale)
+                        StatRow(
+                            stringResource(reading.label),
+                            reading.value.resolve(),
+                            GlanceModifier.defaultWeight(),
+                            isStale,
+                        )
                     }
                 }
             }
@@ -220,6 +214,16 @@ internal fun StatGrid(
 }
 
 private val GRID_GUTTER = 12.dp
+
+/** A [StatRow] over a 0..1 bar, for utilization. */
+@Composable
+internal fun BarRow(label: String, value: String, progress: Float, modifier: GlanceModifier = GlanceModifier) {
+    Column(modifier = modifier) {
+        StatRow(label, value)
+        Spacer(GlanceModifier.height(2.dp))
+        WidgetProgressBar(progress)
+    }
+}
 
 /**
  * An inline label and value that size to their text, for rows that hold two readings; [label] null shows the value

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Lokale statistieken</string>
+    <string name="widget_orig_node_tracker_label">Node volgen</string>
+    <string name="widget_orig_telemetry_label">Telemetrie</string>
+    <string name="widget_orig_local_stats_description">Kanaalgebruik, batterij, nodes online en uptime van uw verbonden radio</string>
+    <string name="widget_orig_node_tracker_description">Batterij, signaal en laatste activiteit van een gekozen node</string>
+    <string name="widget_orig_telemetry_description">Omgevings-, luchtkwaliteits- en stroomwaarden van één node</string>
+</resources>

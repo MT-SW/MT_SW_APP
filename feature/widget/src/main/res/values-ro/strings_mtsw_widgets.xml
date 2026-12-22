@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Statistici locale</string>
+    <string name="widget_orig_node_tracker_label">Urmărire nod</string>
+    <string name="widget_orig_telemetry_label">Telemetrie</string>
+    <string name="widget_orig_local_stats_description">Utilizarea canalului, baterie, noduri online și timp de funcționare al radioului conectat</string>
+    <string name="widget_orig_node_tracker_description">Bateria, semnalul și ultima activitate a nodului ales</string>
+    <string name="widget_orig_telemetry_description">Citiri de mediu, calitatea aerului și alimentare de la un nod</string>
+</resources>

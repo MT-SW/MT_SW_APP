@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Lokalna statistika</string>
+    <string name="widget_orig_node_tracker_label">Praćenje čvora</string>
+    <string name="widget_orig_telemetry_label">Telemetrija</string>
+    <string name="widget_orig_local_stats_description">Iskorištenost kanala, baterija, čvorovi na mreži i vrijeme rada povezanog uređaja</string>
+    <string name="widget_orig_node_tracker_description">Baterija, signal i zadnja aktivnost odabranog čvora</string>
+    <string name="widget_orig_telemetry_description">Očitanja okoliša, kvalitete zraka i napajanja s jednog čvora</string>
+</resources>

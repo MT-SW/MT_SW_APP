@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Τοπικά στατιστικά</string>
+    <string name="widget_orig_node_tracker_label">Παρακολούθηση κόμβου</string>
+    <string name="widget_orig_telemetry_label">Τηλεμετρία</string>
+    <string name="widget_orig_local_stats_description">Χρήση καναλιού, μπαταρία, κόμβοι online και χρόνος λειτουργίας της συνδεδεμένης συσκευής</string>
+    <string name="widget_orig_node_tracker_description">Μπαταρία, σήμα και τελευταία δραστηριότητα ενός κόμβου που επιλέγετε</string>
+    <string name="widget_orig_telemetry_description">Μετρήσεις περιβάλλοντος, ποιότητας αέρα και ισχύος από έναν κόμβο</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Miestne štatistiky</string>
+    <string name="widget_orig_node_tracker_label">Sledovanie uzla</string>
+    <string name="widget_orig_telemetry_label">Telemetria</string>
+    <string name="widget_orig_local_stats_description">Využitie kanála, batéria, uzly online a čas behu pripojeného zariadenia</string>
+    <string name="widget_orig_node_tracker_description">Batéria, signál a posledná aktivita vybraného uzla</string>
+    <string name="widget_orig_telemetry_description">Údaje o prostredí, kvalite vzduchu a napájaní z jedného uzla</string>
+</resources>

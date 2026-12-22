@@ -16,5 +16,9 @@
  */
 package org.meshtastic.feature.widget
 
-/** The app's main activity, opened by the widgets when no launcher intent is found. */
-internal const val MAIN_ACTIVITY_CLASS = "org.meshtastic.app.MainActivity"
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
+
+class TelemetryWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = TelemetryWidget()
+}

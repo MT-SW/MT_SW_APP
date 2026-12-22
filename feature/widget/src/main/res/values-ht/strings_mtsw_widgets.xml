@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Estatistik lokal</string>
+    <string name="widget_orig_node_tracker_label">Swiv yon nœud</string>
+    <string name="widget_orig_telemetry_label">Telemetri</string>
+    <string name="widget_orig_local_stats_description">Itilizasyon kanal, batri, nœud ki sou entènèt ak tan aparèy konekte a ap mache</string>
+    <string name="widget_orig_node_tracker_description">Batri, siyal ak dènye aktivite yon nœud ou chwazi</string>
+    <string name="widget_orig_telemetry_description">Mezi anviwònman, kalite lè ak kouran ki soti nan yon sèl nœud</string>
+</resources>

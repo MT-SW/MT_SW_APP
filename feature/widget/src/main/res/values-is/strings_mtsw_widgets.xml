@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Staðbundin tölfræði</string>
+    <string name="widget_orig_node_tracker_label">Hnútavöktun</string>
+    <string name="widget_orig_telemetry_label">Fjarmælingar</string>
+    <string name="widget_orig_local_stats_description">Rásarnotkun, rafhlaða, hnútar á netinu og uppitími tengda tækisins</string>
+    <string name="widget_orig_node_tracker_description">Rafhlaða, merki og síðasta virkni hnúts sem þú velur</string>
+    <string name="widget_orig_telemetry_description">Umhverfis-, loftgæða- og aflmælingar frá einum hnút</string>
+</resources>

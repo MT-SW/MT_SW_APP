@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Локална статистика</string>
+    <string name="widget_orig_node_tracker_label">Проследяване на възел</string>
+    <string name="widget_orig_telemetry_label">Телеметрия</string>
+    <string name="widget_orig_local_stats_description">Използване на канала, батерия, възли онлайн и време на работа на свързаното устройство</string>
+    <string name="widget_orig_node_tracker_description">Батерия, сигнал и последна активност на избран възел</string>
+    <string name="widget_orig_telemetry_description">Показания за околна среда, качество на въздуха и захранване от един възел</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Statystyki lokalne</string>
+    <string name="widget_orig_node_tracker_label">Śledzenie węzła</string>
+    <string name="widget_orig_telemetry_label">Telemetria</string>
+    <string name="widget_orig_local_stats_description">Użycie kanału, bateria, węzły online i czas pracy podłączonego urządzenia</string>
+    <string name="widget_orig_node_tracker_description">Bateria, sygnał i ostatnia aktywność wybranego węzła</string>
+    <string name="widget_orig_telemetry_description">Odczyty otoczenia, jakości powietrza i zasilania z jednego węzła</string>
+</resources>

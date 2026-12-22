@@ -23,4 +23,10 @@
     <string name="widget_sos_label">SOS</string>
     <string name="widget_sos_description">Tap it quickly several times in a row to send the alarm (the number is set in SOS)</string>
     <string name="widget_sos_sent">Sent</string>
+    <string name="widget_orig_local_stats_label">Local stats</string>
+    <string name="widget_orig_local_stats_description">Channel use, battery, nodes online and uptime for your connected radio</string>
+    <string name="widget_orig_node_tracker_label">Node tracker</string>
+    <string name="widget_orig_node_tracker_description">Battery, signal and last heard for one node you pick</string>
+    <string name="widget_orig_telemetry_label">Telemetry</string>
+    <string name="widget_orig_telemetry_description">Environment, air quality and power readings from one node</string>
 </resources>

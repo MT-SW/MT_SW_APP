@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Paikalliset tilastot</string>
+    <string name="widget_orig_node_tracker_label">Solmun seuranta</string>
+    <string name="widget_orig_telemetry_label">Telemetria</string>
+    <string name="widget_orig_local_stats_description">Kanavan käyttö, akku, solmut verkossa ja yhdistetyn laitteen käyttöaika</string>
+    <string name="widget_orig_node_tracker_description">Valitsemasi solmun akku, signaali ja viimeisin yhteys</string>
+    <string name="widget_orig_telemetry_description">Yhden solmun ympäristö-, ilmanlaatu- ja tehoarvot</string>
+</resources>

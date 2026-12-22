@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_orig_local_stats_label">Estadísticas locales</string>
+    <string name="widget_orig_node_tracker_label">Seguimiento de nodo</string>
+    <string name="widget_orig_telemetry_label">Telemetría</string>
+    <string name="widget_orig_local_stats_description">Uso del canal, batería, nodos en línea y tiempo activo de la radio conectada</string>
+    <string name="widget_orig_node_tracker_description">Batería, señal y última actividad del nodo que elija</string>
+    <string name="widget_orig_telemetry_description">Lecturas de ambiente, calidad del aire y energía de un nodo</string>
+</resources>
