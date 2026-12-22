@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Messages, traceroute and node map widgets, modelled on Meshtastic-Apple (GPL-3.0).
+// Messages, traceroute and node map widgets, and the Control Center buttons, modelled on Meshtastic-Apple (GPL-3.0).
 // The app writes their content into the "extra" part of the widget file.
 
 import AppIntents
@@ -236,5 +236,42 @@ struct MTSWNodeMapWidget: Widget {
             .configurationDisplayName("Mapa węzłów")
             .description("Węzły wokół Ciebie z odległością")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    }
+}
+
+// MARK: - Control Center, Lock Screen and Action button (iOS 18)
+
+@available(iOS 18.0, *)
+struct MTSWMessagesControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "MTSWOpenMessages") {
+            ControlWidgetButton(action: OpenMessagesIntent()) { Label("Wiadomości", systemImage: "message.fill") }
+        }
+        .displayName("Wiadomości")
+        .description("Otwiera wiadomości w MT_SW")
+    }
+}
+
+@available(iOS 18.0, *)
+struct MTSWConnectControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "MTSWOpenConnect") {
+            ControlWidgetButton(action: OpenConnectionsIntent()) {
+                Label("Połącz", systemImage: "antenna.radiowaves.left.and.right")
+            }
+        }
+        .displayName("Połącz")
+        .description("Otwiera połączenia w MT_SW")
+    }
+}
+
+@available(iOS 18.0, *)
+struct MTSWMapControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "MTSWOpenMap") {
+            ControlWidgetButton(action: OpenMapIntent()) { Label("Mapa", systemImage: "map.fill") }
+        }
+        .displayName("Mapa")
+        .description("Otwiera mapę w MT_SW")
     }
 }

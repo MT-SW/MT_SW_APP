@@ -53,6 +53,7 @@ targets:
     platform: iOS
     sources:
       - path: MTSWApp
+      - path: Shared
       # The bundled JSON assets (firmware releases, device list ...), the same files the Android app reads.
       - path: ../androidApp/src/main/assets
         includes:
@@ -184,6 +185,7 @@ targets:
       - path: MTSWWidget
         excludes:
           - "*.entitlements"
+      - path: Shared
     info:
       path: MTSWWidget/Info.plist
       properties:

@@ -30,6 +30,9 @@ struct MTSWApp: App {
         NordicDfuBridge.shared.install()
 
         // Kotlin zapisuje nowe statystyki i daje znać tym powiadomieniem: widżet odświeża się od razu.
+        NotificationCenter.default.addObserver(forName: Notification.Name("MTSWOpenPendingLink"), object: nil, queue: .main) { _ in
+            openPendingLink()
+        }
         NotificationCenter.default.addObserver(forName: Notification.Name("MTSWWidgetRefresh"), object: nil, queue: .main) { _ in
             WidgetCenter.shared.reloadAllTimelines()
         }
