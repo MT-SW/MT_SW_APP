@@ -24,7 +24,6 @@ import coil3.decode.ImageSource
 import coil3.fetch.SourceFetchResult
 import coil3.request.Options
 import okio.Buffer
-import okio.FileSystem
 
 /**
  * Makes SVG pictures that colour their shapes with CSS classes (`.cls-1{fill:#fff}`, as the device pictures from the
@@ -41,7 +40,7 @@ class CssInliningDecoderFactory(private val delegate: Decoder.Factory) : Decoder
         val fixed = inlineSvgCss(bytes.decodeToString()).encodeToByteArray()
         val newResult =
             SourceFetchResult(
-                source = ImageSource(source = Buffer().write(fixed), fileSystem = FileSystem.SYSTEM),
+                source = ImageSource(source = Buffer().write(fixed), fileSystem = options.fileSystem),
                 mimeType = result.mimeType,
                 dataSource = result.dataSource,
             )

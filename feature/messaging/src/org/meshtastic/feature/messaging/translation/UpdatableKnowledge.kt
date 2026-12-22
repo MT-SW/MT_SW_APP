@@ -53,7 +53,7 @@ class UpdatableKnowledge(
 ) : AssistantKnowledge {
 
     private val directory: Path = directoryPath.toPath()
-    private val fs = FileSystem.SYSTEM
+    private val fs = knowledgeFileSystem()
     private val lock = SynchronizedObject()
 
     private fun file(name: String): Path = directory / name
@@ -250,3 +250,6 @@ class UpdatableKnowledge(
         val ENTRY_SHA = Regex("\"sha\"\\s*:\\s*\"([0-9a-f]{40})\"")
     }
 }
+
+/** The disk of this device, where the refreshed knowledge is kept. A browser has none, and does not use it. */
+internal expect fun knowledgeFileSystem(): FileSystem
