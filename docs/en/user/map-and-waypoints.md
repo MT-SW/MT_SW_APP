@@ -20,7 +20,7 @@ aliases:
 
 The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you close the browser tab, and `.kmz` files can't be imported. Offline maps and terrain downloads are in the Android and desktop apps only.
+In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline maps and terrain downloads are in the Android and desktop apps only.
 
 ## Map View
 

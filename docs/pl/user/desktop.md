@@ -108,7 +108,7 @@ Skróty używają **⌘** (Command) w macOS oraz **Ctrl** w Windows i Linuxie. (
 - **Więcej okien** — z menu **Okno** otworzysz mapę w nowym oknie; przycisk otwarcia w panelu na górze rozmowy lub szczegółów węzła robi to samo dla tego ekranu
 - **Przypięte tablice** — z menu **Okno** przypniesz telemetrię, śledzenie węzła lub traceroute jako małe okno zawsze na wierzchu. Przyciskami u góry wyłączysz „zawsze na wierzchu”, zmniejszysz krycie do 40% i zamkniesz okno
 - **Zapamiętany układ** — otwarte okna i tablice wracają po ponownym uruchomieniu w to samo miejsce
-- **Uśpienie** — komputer nie zasypia podczas aktualizacji firmware oraz wyszukiwania sieci, które ma utrzymywać urządzenie wybudzone
+- **Uśpienie** — komputer nie zasypia podczas aktualizacji firmware oraz wyszukiwania sieci, które ma utrzymywać urządzenie wybudzone, tak długo jak otwarty jest ekran wyszukiwania
 - **Obsługa myszą** — podświetlanie po najechaniu i standardowa nawigacja jak na komputerze
 
 ### Preferencje powiadomień

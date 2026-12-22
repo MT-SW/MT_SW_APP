@@ -99,7 +99,7 @@ Dla lepszej prywatności i kontroli możesz uruchomić własny broker MQTT:
 
 Skonfiguruj węzeł tak, aby łączył się z Twoim prywatnym brokerem z odpowiednimi danymi logowania.
 
-Na komputerze broker z certyfikatem od prywatnego urzędu certyfikacji działa, gdy system operacyjny ufa temu urzędowi.
+Na komputerze broker z certyfikatem od prywatnego urzędu certyfikacji działa, gdy system operacyjny ufa temu urzędowi. Po dodaniu urzędu uruchom aplikację ponownie.
 
 ## Raportowanie na mapę
 
