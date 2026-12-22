@@ -39,19 +39,31 @@ import org.meshtastic.core.common.util.awaitOrThrowException
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
 import org.meshtastic.core.repository.AiPlatform
+import org.meshtastic.core.repository.AiRole
 import org.meshtastic.core.repository.TranslatorModelState
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.feature.messaging.translation.AiTextEngine
+import org.meshtastic.feature.messaging.translation.DictationLanguage
 import kotlin.js.Promise
 import kotlin.time.Duration.Companion.minutes
 
 private const val DOWNLOADED_KEY = "mtsw-ai-models"
 private const val CONTEXT_TOKENS = 4096
+private const val WAV_HEADER = 44
+private const val SAMPLE_SCALE = 32_768f
+
+/** The same Whisper models as elsewhere, in the ONNX form the browser library reads. */
+private val WHISPER_REPOS =
+    mapOf(
+        AiModels.WHISPER_SMALL_Q8 to "onnx-community/whisper-small",
+        AiModels.WHISPER_MEDIUM_Q8 to "onnx-community/whisper-medium-ONNX",
+    )
 
 /**
  * The language models of the browser version: llama.cpp compiled to WebAssembly (wllama, MIT licence) runs them on the
- * user's computer, so no text leaves the browser. The library is loaded from jsDelivr and the model files from Hugging
- * Face the first time they are used; the model stays in the browser's own storage. Only the smallest models are offered.
+ * user's computer, so no text leaves the browser. Dictation runs on Whisper with
+ * transformers.js (Apache-2.0). The libraries are loaded from jsDelivr and the model files from Hugging Face the first
+ * time they are used; the models stay in the browser's own storage. Only some of the app's models are offered.
  */
 @Suppress("TooManyFunctions")
 class BrowserAi(private val uiPrefs: UiPrefs) :
@@ -65,7 +77,14 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
     init {
         AiModels.platform = AiPlatform.DESKTOP
         // Every model stays on the list; the ones outside this set are greyed out and cannot be downloaded or run.
-        AiModels.limitedTo = setOf(AiModels.QWEN_08B, AiModels.BIELIK_15B)
+        val text = setOf(AiModels.QWEN_08B, AiModels.BIELIK_15B, AiModels.G4_E2B)
+        AiModels.limitedTo =
+            mapOf(
+                AiRole.ASSISTANT to text,
+                AiRole.TRANSLATOR to text,
+                // Gemma can hear too, but only Whisper is wired to the microphone here.
+                AiRole.DICTATION to setOf(AiModels.WHISPER_SMALL_Q8, AiModels.WHISPER_MEDIUM_Q8),
+            )
     }
 
     private val modelStates =
@@ -83,17 +102,23 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
 
     @Suppress("TooGenericExceptionCaught")
     override suspend fun download(id: String) {
-        val url = url(id) ?: return
+        val whisper = WHISPER_REPOS[id]
+        val url = whisper ?: url(id) ?: return
         if (downloads.containsKey(id)) return
         val abort = newAbort()
         downloads[id] = abort
         setState(id, TranslatorModelState.Downloading(0f))
         try {
-            downloadModel(url, abort) { fraction ->
-                setState(id, TranslatorModelState.Downloading(fraction.toFloat()))
+            val progress: (Double) -> Unit = { fraction ->
+                if (!isAborted(abort)) setState(id, TranslatorModelState.Downloading(fraction.toFloat()))
             }
-                .awaitOrThrowException<JsAny?>()
-            setState(id, TranslatorModelState.Ready)
+            if (whisper != null) {
+                loadWhisper(whisper, progress).awaitOrThrowException<JsAny?>()
+            } else {
+                downloadModel(url, abort, progress).awaitOrThrowException<JsAny?>()
+            }
+            // The speech library has no way to stop a download, so a cancelled one only is not counted.
+            setState(id, TranslatorModelState.Ready.takeUnless { isAborted(abort) })
         } catch (e: CancellationException) {
             abortNow(abort)
             setState(id, null)
@@ -113,10 +138,12 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
 
     @Suppress("TooGenericExceptionCaught")
     override suspend fun delete(id: String) {
-        val url = url(id) ?: return
+        val whisper = WHISPER_REPOS[id]
+        val url = whisper ?: url(id) ?: return
         if (id in loaded.value) unloadModels()
         try {
-            removeModel(url).awaitOrThrowException<JsAny?>()
+            val removal = if (whisper != null) removeWhisper(whisper) else removeModel(url)
+            removal.awaitOrThrowException<JsAny?>()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -169,8 +196,27 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
         }
     }
 
-    override suspend fun transcribe(modelId: String, wav: ByteArray): String =
-        error("Dictation is not available in the browser")
+    /** [wav] is what the app records: a 44 byte header, then 16 kHz mono 16 bit samples. */
+    override suspend fun transcribe(modelId: String, wav: ByteArray): String = oneAtATime.withLock {
+        val repo = checkNotNull(WHISPER_REPOS[modelId]) { "This model cannot hear in the browser" }
+        idle?.cancel()
+        val count = (wav.size - WAV_HEADER) / 2
+        val samples = newSamples(count)
+        for (i in 0 until count) {
+            val low = wav[WAV_HEADER + 2 * i].toInt() and 0xFF
+            val high = wav[WAV_HEADER + 2 * i + 1].toInt()
+            setSample(samples, i, ((high shl 8) or low) / SAMPLE_SCALE)
+        }
+        // The library cannot tell the language by itself, so "any language" falls back to the language of the browser.
+        val language = DictationLanguage.hint.takeIf { it != "auto" } ?: browserLanguageCode()
+        try {
+            loadWhisper(repo) {}.awaitOrThrowException<JsAny?>()
+            loaded.value += modelId
+            hear(repo, samples, language).awaitOrThrowException<JsString>().toString().trim()
+        } finally {
+            unloadLater()
+        }
+    }
 
     private fun unloadLater() {
         val wait = uiPrefs.aiIdleUnloadMinutes.value
@@ -183,6 +229,7 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
 
     override suspend fun unloadModels() {
         unload().awaitOrThrowException<JsAny?>()
+        unloadWhisper().awaitOrThrowException<JsAny?>()
         loaded.value = emptySet()
     }
 
@@ -268,6 +315,58 @@ private fun unload(): Promise<JsAny?> = js(
     """(async () => {
         const ai = globalThis.mtswAi;
         if (ai) { ai.url = null; await ai.engine.exit(); }
+        return null;
+    })()""",
+)
+
+private fun isAborted(controller: JsAny): Boolean = js("controller.signal.aborted")
+
+private fun newSamples(count: Int): JsAny = js("new Float32Array(count)")
+
+private fun setSample(samples: JsAny, index: Int, value: Float): Unit = js("{ samples[index] = value; }")
+
+private fun browserLanguageCode(): String = js("(navigator.language || 'en').slice(0, 2).toLowerCase()")
+
+// One speech model at a time, kept in globalThis.mtswEar; its files stay in the browser's "transformers-cache".
+private fun loadWhisper(repo: String, onProgress: (Double) -> Unit): Promise<JsAny?> = js(
+    """(async () => {
+        if (globalThis.mtswEar?.repo === repo) return null;
+        const lib = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
+        await globalThis.mtswEar?.run.dispose();
+        globalThis.mtswEar = null;
+        const files = {};
+        const run = await lib.pipeline('automatic-speech-recognition', repo, {
+            dtype: 'q8',
+            progress_callback: (p) => {
+                if (p.status !== 'progress' || !p.total) return;
+                files[p.file] = [p.loaded, p.total];
+                const all = Object.values(files);
+                const sum = (i) => all.reduce((a, f) => a + f[i], 0);
+                onProgress(sum(0) / sum(1));
+            },
+        });
+        globalThis.mtswEar = { repo, run };
+        return null;
+    })()""",
+)
+
+private fun hear(repo: String, samples: JsAny, language: String): Promise<JsString> =
+    js("globalThis.mtswEar.run(samples, { language, task: 'transcribe' }).then((out) => out.text)")
+
+private fun unloadWhisper(): Promise<JsAny?> = js(
+    """(async () => {
+        await globalThis.mtswEar?.run.dispose();
+        globalThis.mtswEar = null;
+        return null;
+    })()""",
+)
+
+private fun removeWhisper(repo: String): Promise<JsAny?> = js(
+    """(async () => {
+        const cache = await caches.open('transformers-cache');
+        for (const request of await cache.keys()) {
+            if (request.url.includes('/' + repo + '/')) await cache.delete(request);
+        }
         return null;
     })()""",
 )

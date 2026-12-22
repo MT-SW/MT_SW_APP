@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Assistant et traducteur dans la version navigateur : la bibliothèque wllama (ngxson, licence MIT), qui exécute llama.cpp sur votre ordinateur.</string>
+    <string name="feature_credits_web_ai">• Assistant et traducteur dans la version navigateur : la bibliothèque wllama (ngxson, licence MIT), qui exécute llama.cpp sur votre ordinateur ; dictée : Transformers.js (Hugging Face, licence Apache-2.0).</string>
 </resources>

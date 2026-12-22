@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Aðstoðarmaður og þýðandi í vafraútgáfunni: wllama-safnið (ngxson, MIT-leyfi), sem keyrir llama.cpp á tölvunni þinni.</string>
+    <string name="feature_credits_web_ai">• Aðstoðarmaður og þýðandi í vafraútgáfunni: wllama-bókasafnið (ngxson, MIT-leyfi), sem keyrir llama.cpp í tölvunni þinni; diktun: Transformers.js (Hugging Face, Apache-2.0-leyfi).</string>
 </resources>

@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Avustaja ja kääntäjä selainversiossa: wllama-kirjasto (ngxson, MIT-lisenssi), joka suorittaa llama.cpp:n tietokoneellasi.</string>
+    <string name="feature_credits_web_ai">• Avustaja ja kääntäjä selainversiossa: wllama-kirjasto (ngxson, MIT-lisenssi), joka suorittaa llama.cpp:n tietokoneellasi; sanelu: Transformers.js (Hugging Face, Apache-2.0-lisenssi).</string>
 </resources>

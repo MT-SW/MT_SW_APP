@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Asistent și traducător în versiunea pentru browser: biblioteca wllama (ngxson, licență MIT), care rulează llama.cpp pe calculatorul dumneavoastră.</string>
+    <string name="feature_credits_web_ai">• Asistent și traducător în versiunea pentru browser: biblioteca wllama (ngxson, licență MIT), care rulează llama.cpp pe computerul dvs.; dictare: Transformers.js (Hugging Face, licență Apache-2.0).</string>
 </resources>

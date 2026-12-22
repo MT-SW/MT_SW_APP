@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Asistan ak tradiktè nan vèsyon navigatè a: bibliyotèk wllama (ngxson, lisans MIT), ki fè llama.cpp mache sou òdinatè ou.</string>
+    <string name="feature_credits_web_ai">• Asistan ak tradiktè nan vèsyon navigatè a: bibliyotèk wllama (ngxson, lisans MIT), ki fè llama.cpp mache sou òdinatè w; dikte: Transformers.js (Hugging Face, lisans Apache-2.0).</string>
 </resources>

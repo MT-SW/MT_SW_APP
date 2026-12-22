@@ -48,46 +48,6 @@ import java.nio.ByteOrder
 import java.util.UUID
 
 /**
- * The language dictation is expected in. With a fixed language Whisper skips the pass that first guesses the language
- * (a whole extra run of the model), which makes short dictations clearly faster. "auto" lets Whisper guess.
- */
-object DictationLanguage {
-    @Volatile var hint: String = "auto"
-
-    private val SUPPORTED =
-        setOf(
-            "pl",
-            "en",
-            "de",
-            "fr",
-            "es",
-            "it",
-            "cs",
-            "sk",
-            "uk",
-            "ru",
-            "nl",
-            "pt",
-            "sv",
-            "no",
-            "da",
-            "fi",
-            "hu",
-            "ro",
-            "bg",
-            "hr",
-            "sl",
-            "lt",
-            "lv",
-            "et",
-            "tr",
-        )
-
-    /** The language of the app's interface when Whisper knows it, otherwise "auto". */
-    fun ofApp(): String = java.util.Locale.getDefault().language.lowercase().takeIf { it in SUPPORTED } ?: "auto"
-}
-
-/**
  * Dictation with Whisper models through the official `whisper-server` program of whisper.cpp (started on this computer,
  * reachable only from the computer itself). The recording is sent to it as a WAV file and the text comes back. Like the
  * language model, the speech model is loaded on first use (or as soon as it is chosen) and stays in memory while it is

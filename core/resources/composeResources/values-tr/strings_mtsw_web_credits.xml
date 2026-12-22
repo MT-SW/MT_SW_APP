@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Tarayıcı sürümünde asistan ve çevirmen: bilgisayarınızda llama.cpp çalıştıran wllama kitaplığı (ngxson, MIT lisansı).</string>
+    <string name="feature_credits_web_ai">• Tarayıcı sürümünde asistan ve çevirmen: bilgisayarınızda llama.cpp çalıştıran wllama kütüphanesi (ngxson, MIT lisansı); ses ile yazma: Transformers.js (Hugging Face, Apache-2.0 lisansı).</string>
 </resources>

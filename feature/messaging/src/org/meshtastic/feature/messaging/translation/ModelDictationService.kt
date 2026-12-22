@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
 import org.meshtastic.core.repository.AiRole
 import org.meshtastic.core.repository.TranslatorModelState
@@ -36,7 +37,7 @@ import org.meshtastic.core.repository.UiPrefs
  */
 class ModelDictationService(
     private val engine: AiTextEngine,
-    private val store: AiModelStoreImpl,
+    private val store: AiModelStore,
     private val uiPrefs: UiPrefs,
 ) : DictationService {
 
@@ -48,7 +49,7 @@ class ModelDictationService(
      */
     private fun pick(states: Map<String, TranslatorModelState>, id: String): String? {
         fun usable(model: org.meshtastic.core.repository.AiModelInfo) =
-            model.canDo(AiRole.DICTATION) && model.engineReady && states[model.id] == TranslatorModelState.Ready
+            model.canDo(AiRole.DICTATION) && model.engineReady && model.offeredFor(AiRole.DICTATION) && states[model.id] == TranslatorModelState.Ready
         AiModels.byId(id)
             ?.takeIf { usable(it) }
             ?.let {

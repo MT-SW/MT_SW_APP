@@ -1,0 +1,19 @@
+{
+  "uniqueId": "npm:@huggingface/transformers",
+  "artifactVersion": "4.3.2",
+  "name": "Transformers.js",
+  "description": "Runs the Whisper dictation models in the web version, loaded from jsDelivr.",
+  "website": "https://github.com/huggingface/transformers.js",
+  "developers": [
+    {
+      "name": "Hugging Face"
+    }
+  ],
+  "scm": {
+    "url": "https://github.com/huggingface/transformers.js"
+  },
+  "licenses": [
+    "Apache-2.0"
+  ],
+  "openSource": true
+}

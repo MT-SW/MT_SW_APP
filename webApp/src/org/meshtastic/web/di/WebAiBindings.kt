@@ -42,15 +42,15 @@ import org.meshtastic.feature.messaging.translation.DictationService
 import org.meshtastic.feature.messaging.translation.GemmaTranslator
 import org.meshtastic.feature.messaging.translation.LlamaAssistantService
 import org.meshtastic.feature.messaging.translation.MessageTranslationService
+import org.meshtastic.feature.messaging.translation.ModelDictationService
 import org.meshtastic.web.platform.BrowserAi
 import org.meshtastic.web.platform.BrowserTranslator
 import org.meshtastic.web.platform.WebFolderService
 import org.meshtastic.web.platform.WebTranslationRouter
 import org.meshtastic.web.stub.NoAssistantMemory
-import org.meshtastic.web.stub.NoDictationService
 import org.meshtastic.web.stub.SessionAssistantHistoryStore
 
-/** The assistant and translator run on [BrowserAi]; dictation has no engine in a browser. */
+/** The assistant and translator run on [BrowserAi]; dictation on its Whisper models. */
 @ContributesTo(AppScope::class)
 @BindingContainer
 object WebAiBindings {
@@ -105,7 +105,8 @@ object WebAiBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun dictationService(): DictationService = NoDictationService()
+    fun dictationService(engine: AiTextEngine, store: AiModelStore, uiPrefs: UiPrefs): DictationService =
+        ModelDictationService(engine, store, uiPrefs)
 
     @Provides
     @SingleIn(AppScope::class)

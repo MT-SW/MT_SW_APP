@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Assistent ja tõlkija brauseriversioonis: teek wllama (ngxson, MIT litsents), mis käivitab llama.cpp teie arvutis.</string>
+    <string name="feature_credits_web_ai">• Assistent ja tõlkija brauseriversioonis: teek wllama (ngxson, MIT litsents), mis käivitab llama.cpp teie arvutis; diktaat: Transformers.js (Hugging Face, Apache-2.0 litsents).</string>
 </resources>

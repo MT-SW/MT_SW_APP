@@ -174,14 +174,14 @@ internal fun AiSettings() {
 
     fun isReady(id: String) = states[id] == TranslatorModelState.Ready
 
-    fun readyFor(role: AiRole) = AiModels.forRole(role).filter { isReady(it.id) }
+    fun readyFor(role: AiRole) = AiModels.forRole(role).filter { it.offeredFor(role) && isReady(it.id) }
 
     fun downloadingFor(role: AiRole) = AiModels.forRole(role).any { states[it.id] is TranslatorModelState.Downloading }
 
     val assistantPossible = AiModels.ASSISTANT_SCREEN_READY && AiModels.forRole(AiRole.ASSISTANT).isNotEmpty()
 
     // False where no model that can hear may be taken (the browser version).
-    val dictationPossible = AiModels.forRole(AiRole.DICTATION).any { it.offered }
+    val dictationPossible = AiModels.forRole(AiRole.DICTATION).any { it.offeredFor(AiRole.DICTATION) }
 
     // The model in use for a function: the stored choice when it is installed, otherwise the first installed one.
     fun effectiveFor(role: AiRole, stored: String): AiModelInfo? {
@@ -590,10 +590,10 @@ private fun ModelRow(
         modifier =
         Modifier.fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp)
-            .alpha(if (model.offered) 1f else NOT_OFFERED_ALPHA),
+            .alpha(if (model.offeredFor(role)) 1f else NOT_OFFERED_ALPHA),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (state == TranslatorModelState.Ready) RadioButton(selected = inUse, onClick = onUse)
+            if (state == TranslatorModelState.Ready && model.offeredFor(role)) RadioButton(selected = inUse, onClick = onUse)
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = model.name, style = MaterialTheme.typography.bodyLarge)
                 Text(
@@ -635,7 +635,7 @@ private fun ModelRow(
             }
         }
         when {
-            !model.offered ->
+            !model.offeredFor(role) ->
                 Text(stringResource(Res.string.ai_model_web_limit), style = MaterialTheme.typography.bodySmall)
 
             !model.engineReady ->

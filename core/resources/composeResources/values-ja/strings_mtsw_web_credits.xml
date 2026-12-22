@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• ブラウザ版のアシスタントと翻訳: wllama ライブラリ（ngxson、MITライセンス）が、お使いのコンピューターで llama.cpp を動かします。</string>
+    <string name="feature_credits_web_ai">• ブラウザ版のアシスタントと翻訳：wllama ライブラリ（ngxson、MIT ライセンス）が、お使いのコンピューター上で llama.cpp を動かします。音声入力：Transformers.js（Hugging Face、Apache-2.0 ライセンス）。</string>
 </resources>

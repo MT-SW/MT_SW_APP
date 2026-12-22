@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Asszisztens és fordító a böngészős változatban: a wllama könyvtár (ngxson, MIT licenc), amely a llama.cpp-t futtatja az Ön számítógépén.</string>
+    <string name="feature_credits_web_ai">• Asszisztens és fordító a böngészős verzióban: a wllama könyvtár (ngxson, MIT licenc), amely a llama.cpp-t futtatja a számítógépén; diktálás: Transformers.js (Hugging Face, Apache-2.0 licenc).</string>
 </resources>

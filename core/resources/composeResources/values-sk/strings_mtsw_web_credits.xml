@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Asistent a prekladateľ vo verzii pre prehliadač: knižnica wllama (ngxson, licencia MIT), ktorá spúšťa llama.cpp na vašom počítači.</string>
+    <string name="feature_credits_web_ai">• Asistent a prekladateľ vo verzii pre prehliadač: knižnica wllama (ngxson, licencia MIT), ktorá spúšťa llama.cpp na vašom počítači; diktovanie: Transformers.js (Hugging Face, licencia Apache-2.0).</string>
 </resources>

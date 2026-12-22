@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.core.repository.AssistantMemory
 import org.meshtastic.core.repository.MemoryNote
 import org.meshtastic.feature.messaging.translation.AssistantHistoryStore
-import org.meshtastic.feature.messaging.translation.DictationService
 import org.meshtastic.feature.messaging.translation.StoredChat
 
 class NoAssistantMemory : AssistantMemory {
@@ -49,11 +48,4 @@ class SessionAssistantHistoryStore : AssistantHistoryStore {
     override suspend fun delete(id: String) {
         chats.remove(id)
     }
-}
-
-class NoDictationService : DictationService {
-    override val available: StateFlow<Boolean> = MutableStateFlow(false)
-    override val translatorAvailable: StateFlow<Boolean> = MutableStateFlow(false)
-
-    override suspend fun transcribe(wav: ByteArray, translator: Boolean): String = ""
 }

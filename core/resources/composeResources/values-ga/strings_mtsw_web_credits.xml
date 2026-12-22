@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Cúntóir agus aistritheoir sa leagan brabhsálaí: an leabharlann wllama (ngxson, ceadúnas MIT), a reáchtálann llama.cpp ar do ríomhaire.</string>
+    <string name="feature_credits_web_ai">• Cúntóir agus aistritheoir sa leagan brabhsálaí: leabharlann wllama (ngxson, ceadúnas MIT), a reáchtálann llama.cpp ar do ríomhaire; dictéis: Transformers.js (Hugging Face, ceadúnas Apache-2.0).</string>
 </resources>

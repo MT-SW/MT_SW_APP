@@ -141,7 +141,10 @@ data class AiModelInfo(
 
     /** False for a model that is listed but cannot be taken here (the browser test version). */
     val offered: Boolean
-        get() = AiModels.limitedTo?.contains(id) != false
+        get() = AiModels.limitedTo?.values?.any { id in it } != false
+
+    /** Like [offered], for one function: a model may be taken for text and still not for dictation. */
+    fun offeredFor(role: AiRole): Boolean = AiModels.limitedTo?.let { id in it[role].orEmpty() } ?: true
 
     fun canDo(role: AiRole): Boolean = role in roles
 }
@@ -205,8 +208,11 @@ object AiModels {
      */
     @Volatile var unavailableEngines: Set<AiEngine> = emptySet()
 
-    /** Ids of the only models that can be taken; the others are greyed out. Null: all of them. Set once at start. */
-    @Volatile var limitedTo: Set<String>? = null
+    /**
+     * Ids of the only models that can be taken for each function; the others are greyed out. Null: all of them. Set once
+     * at start.
+     */
+    @Volatile var limitedTo: Map<AiRole, Set<String>>? = null
 
     private const val HF = "https://huggingface.co/"
 

@@ -17,6 +17,8 @@
 package org.meshtastic.web.platform
 
 import org.meshtastic.core.repository.AiModelStore
+import org.meshtastic.core.repository.AiModels
+import org.meshtastic.core.repository.AiRole
 import org.meshtastic.core.repository.TranslatorModelState
 import org.meshtastic.feature.messaging.translation.AiTranslationRouter
 import org.meshtastic.feature.messaging.translation.DownloadResult
@@ -33,7 +35,15 @@ class WebTranslationRouter(
     private val store: AiModelStore,
 ) : MessageTranslationService {
     private val chosen: MessageTranslationService
-        get() = if (store.states.value.values.any { it == TranslatorModelState.Ready }) model else browser
+        get() {
+            // A downloaded speech model cannot translate, so only the translator's models count.
+            val states = store.states.value
+            val ready =
+                AiModels.forRole(AiRole.TRANSLATOR).any {
+                    it.offeredFor(AiRole.TRANSLATOR) && states[it.id] == TranslatorModelState.Ready
+                }
+            return if (ready) model else browser
+        }
 
     override suspend fun translate(text: String, targetLocale: String): TranslationResult =
         chosen.translate(text, targetLocale)

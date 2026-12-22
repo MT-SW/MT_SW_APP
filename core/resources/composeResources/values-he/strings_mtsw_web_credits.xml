@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• עוזר ומתרגם בגרסת הדפדפן: ספריית wllama (ngxson, רישיון MIT), שמריצה את llama.cpp במחשב שלך.</string>
+    <string name="feature_credits_web_ai">• עוזר ומתרגם בגרסת הדפדפן: ספריית wllama (ngxson, רישיון MIT), שמריצה את llama.cpp על המחשב שלך; הכתבה: Transformers.js (Hugging Face, רישיון Apache-2.0).</string>
 </resources>

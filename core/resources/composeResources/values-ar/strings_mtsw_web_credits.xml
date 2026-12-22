@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• المساعد والمترجم في نسخة المتصفح: مكتبة wllama (ngxson، رخصة MIT)، التي تشغّل llama.cpp على جهاز الكمبيوتر الخاص بك.</string>
+    <string name="feature_credits_web_ai">• المساعد والمترجم في نسخة المتصفح: مكتبة wllama (ngxson، ترخيص MIT)، التي تشغّل llama.cpp على جهاز الكمبيوتر الخاص بك؛ الإملاء: Transformers.js (Hugging Face، ترخيص Apache-2.0).</string>
 </resources>

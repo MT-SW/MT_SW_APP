@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Asistent i prevodilac u verziji za pregledač: biblioteka wllama (ngxson, licenca MIT), koja pokreće llama.cpp na vašem računaru.</string>
+    <string name="feature_credits_web_ai">• Асистент и преводилац у верзији за прегледач: библиотека wllama (ngxson, лиценца MIT), која покреће llama.cpp на вашем рачунару; диктирање: Transformers.js (Hugging Face, лиценца Apache-2.0).</string>
 </resources>

@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• Асистент и преводач във версията за браузър: библиотеката wllama (ngxson, лиценз MIT), която стартира llama.cpp на вашия компютър.</string>
+    <string name="feature_credits_web_ai">• Асистент и преводач във версията за браузър: библиотеката wllama (ngxson, лиценз MIT), която стартира llama.cpp на вашия компютър; диктуване: Transformers.js (Hugging Face, лиценз Apache-2.0).</string>
 </resources>

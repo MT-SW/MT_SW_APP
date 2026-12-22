@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_credits_web_ai">• 浏览器版中的助手和翻译器：wllama 库（ngxson，MIT 许可证），可在您的计算机上运行 llama.cpp。</string>
+    <string name="feature_credits_web_ai">• 浏览器版本中的助手和翻译：wllama 库（ngxson，MIT 许可证），在您的电脑上运行 llama.cpp；听写：Transformers.js（Hugging Face，Apache-2.0 许可证）。</string>
 </resources>
