@@ -5309,6 +5309,7 @@ web_ble_pick_body
 web_ble_pick_button
 web_ble_pick_title
 web_bluetooth_unsupported
+web_data_notice
 web_database_asking_other_tab
 web_database_busy
 web_database_moved

@@ -64,6 +64,8 @@ import org.meshtastic.core.resources.data_wipe_body
 import org.meshtastic.core.resources.data_wipe_confirm
 import org.meshtastic.core.resources.data_wipe_confirm_wait
 import org.meshtastic.core.resources.data_wipe_title
+import org.meshtastic.core.resources.web_data_notice
+import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
 import org.meshtastic.core.ui.util.LocalWipeApplicationData
 import org.meshtastic.core.ui.util.createClipEntry
 
@@ -117,7 +119,7 @@ fun DataNoticeScreen(onAccept: () -> Unit, modifier: Modifier = Modifier) {
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    text = stringResource(Res.string.data_notice_body),
+                    text = dataNoticeBody(),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f).verticalScrollWithBar(scroll),
                 )
@@ -203,13 +205,13 @@ fun DataNoticeReadDialog(onClose: () -> Unit) {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val title = stringResource(Res.string.data_notice_title)
-    val body = stringResource(Res.string.data_notice_body)
+    val body = dataNoticeBody()
     AlertDialog(
         onDismissRequest = onClose,
         title = { Text(stringResource(Res.string.data_notice_title)) },
         text = {
             Text(
-                text = stringResource(Res.string.data_notice_body),
+                text = dataNoticeBody(),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.verticalScrollWithBar(rememberScrollState()),
             )
@@ -221,4 +223,12 @@ fun DataNoticeReadDialog(onClose: () -> Unit) {
             }
         },
     )
+}
+
+/** The notice, with where the data lives added in the browser build (the one that asks about diagnostics). */
+@Composable
+private fun dataNoticeBody(): String {
+    val body = stringResource(Res.string.data_notice_body)
+    val web = stringResource(Res.string.web_data_notice)
+    return if (LocalDiagnosticsConsent.current != null) "$web\n\n$body" else body
 }

@@ -8,4 +8,5 @@
     <string name="web_ble_pick_title">Wskaż urządzenie w trybie aktualizacji</string>
     <string name="web_ble_pick_body">Urządzenie uruchomiło się ponownie do aktualizacji i przeglądarka widzi je jako nowe. Wybierz je w oknie przeglądarki, które się otworzy.</string>
     <string name="web_ble_pick_button">Wybierz urządzenie</string>
+    <string name="web_data_notice">To wersja w przeglądarce. Baza urządzenia, wiadomości, ustawienia i kopie zostają wyłącznie w tej przeglądarce oraz w plikach, które sam pobierzesz. Nasz serwer tylko udostępnia aplikację. Jedyne, co zbieramy, i tylko za Twoją zgodą, to log ostrzeżeń i błędów bez Twoich danych.</string>
 </resources>
