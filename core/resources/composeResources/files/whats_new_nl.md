@@ -1,6 +1,7 @@
 # 6 | Versie v6 (2.8.6)
 ## new | Nieuwe functies
 - **De widgets van de originele app zijn terug (Android, iPhone/iPad).** Lokale statistieken, Node volgen, Telemetrie.
+- Widgets: Berichten, Routetracering, Knooppuntenkaart (Android, iPhone/iPad). Verbinden, Kaart: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Beste plek zoeken (MT_SW Planner).** Zoekt rond het punt de plek met het grootste bereik (alleen het terrein). Beste plek in de buurt.
 - **Vloeiende animaties (alle versies).** Instellingen → Uiterlijk: overgangen tussen schermen, kaarten en vensters die verschijnen, lijstrijen en berichten die schuiven, de route op de kaart, een ring op de kaart rond een knooppunt dat een bericht heeft verzonden, grafieken die worden getekend (ook bij Netwerkgezondheid), vloeiende wijzigingen van kleuren en getallen (signaalkwaliteit, batterij) en secties die uitklappen. Elk type heeft een eigen stijl om uit te kiezen en een eigen schuifregelaar voor de schaal van uit tot ×4 in kleine stappen. Bij overgangen vervaagt de kaart alleen, zodat verschuiven vloeiend blijft. Niet op een apparaat gecontroleerd.
 - Gegevensinterval in ‘Gegevens, logboeken en diagnostiek’: metingen in grafieken en opslaan van eigen gegevens elke 1, 5, 15, 30 of 60 minuten. Alleen voor het verbonden apparaat.

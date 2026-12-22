@@ -1,6 +1,7 @@
 # 6 | Različica v6 (2.8.6)
 ## new | Nove funkcije
 - **Gradniki izvirne aplikacije so se vrnili (Android, iPhone/iPad).** Lokalna statistika, Sledenje vozlišču, Telemetrija.
+- Widgets: Sporočila, Sledenje poti, Zemljevid vozlišč (Android, iPhone/iPad). Poveži, Zemljevid: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Poišči najboljše mesto (MT_SW Planner).** Okoli točke išče mesto z največjim dosegom (samo teren). Najboljše mesto v bližini.
 - **Tekoče animacije (vse različice).** Nastavitve → Videz: prehodi med zasloni, pojavljanje kartic in oken, premikanje vrstic seznamov in sporočil, pot na zemljevidu, obroč na zemljevidu okoli vozlišča, ki je poslalo sporočilo, risanje grafikonov (tudi v Zdravju omrežja), tekoča sprememba barv in številk (kakovost signala, baterija) ter razširjanje oddelkov. Vsaka vrsta ima svoj slog za izbiro in svoj drsnik merila od izklopljeno do ×4 v majhnih korakih. Pri prehodih zemljevid samo prosojno prehaja, da je njegovo premikanje tekoče. Ni preizkušeno na napravi.
 - Pogostost podatkov v „Podatki, dnevniki in diagnostika“: odčitki na grafikonih in zapisovanje podatkov lastne naprave vsakih 1, 5, 15, 30 ali 60 minut. Samo za napravo, s katero si povezan.

@@ -20,6 +20,11 @@ On Android, iPhone and iPad, MT_SW provides home screen **widgets**:
 - **Local stats** (from the original app): battery, channel and airtime use, nodes online, uptime and packets of the connected radio.
 - **Node tracker** (from the original app): one chosen node — last heard, battery, hops and signal.
 - **Telemetry** (from the original app): environment, air quality and power readings of one node.
+- **Messages**: the latest conversations and unread counts.
+- **Traceroute**: the latest traced route there and back, with signal.
+- **Node map**: the nearest nodes around your position (no map background), north at the top.
+
+Add the **Messages** and **Map** tiles in Android quick settings, and the **Messages**, **Connect** and **Map** buttons in the iPhone Control Center (iOS 18). On iPhone a connected radio is also shown on the lock screen (Live Activity; turn it off in the iPhone settings of the app).
 
 For the last two you choose the node when adding the widget (on iPhone with "Edit Widget"). On iPhone and iPad they are simpler than on Android: they show a list of readings.
 

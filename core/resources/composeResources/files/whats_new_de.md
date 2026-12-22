@@ -1,6 +1,7 @@
 # 6 | Version v6 (2.8.6)
 ## new | Neue Funktionen
 - **Die Widgets der Original-App sind zurück (Android, iPhone/iPad).** Lokale Statistik, Knotenverfolgung, Telemetrie.
+- Widgets: Nachrichten, Routenverfolgung, Knotenkarte (Android, iPhone/iPad). Verbinden, Karte: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Besten Standort finden (MT_SW Planner).** Sucht um den Punkt den Ort mit der größten Reichweite (nur Gelände). Bester Standort in der Nähe.
 - **Flüssige Animationen (alle Versionen).** Einstellungen → Aussehen: Übergänge zwischen Bildschirmen, das Erscheinen von Karten und Fenstern, das Gleiten von Zeilen und Nachrichten in Listen, die Route auf der Karte, ein Ring auf der Karte um einen Knoten, der eine Nachricht gesendet hat, das Zeichnen der Diagramme (auch unter Netzwerkzustand), sanfte Wechsel von Farben und Zahlen (Signalqualität, Akku) und das Aufklappen von Abschnitten. Jede Art hat einen eigenen Stil zur Auswahl und einen eigenen Skalenregler von aus bis ×4 in kleinen Schritten. Bei Übergängen blendet die Karte nur über, damit das Verschieben flüssig bleibt. Auf einem Gerät nicht geprüft.
 - Datenintervall unter „Daten, Logs und Diagnose“: Messwerte in Diagrammen und Speichern der eigenen Gerätedaten alle 1, 5, 15, 30 oder 60 Minuten. Nur für das verbundene Gerät.

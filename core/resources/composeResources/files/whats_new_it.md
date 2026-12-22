@@ -1,6 +1,7 @@
 # 6 | Versione v6 (2.8.6)
 ## new | Nuove funzioni
 - **Tornano i widget dell’app originale (Android, iPhone/iPad).** Statistiche locali, Monitoraggio nodo, Telemetria.
+- Widgets: Messaggi, Tracciamento percorso, Mappa dei nodi (Android, iPhone/iPad). Connetti, Mappa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Trova il posto migliore (MT_SW Planner).** Cerca intorno al punto il posto con la portata maggiore (solo il terreno). Posto migliore vicino.
 - **Animazioni fluide (tutte le versioni).** Impostazioni → Aspetto: transizioni tra le schermate, comparsa di schede e finestre, scorrimento di righe e messaggi nelle liste, percorso sulla mappa, anello sulla mappa attorno a un nodo che ha inviato un messaggio, disegno dei grafici (anche in Salute della rete), cambi fluidi di colori e numeri (qualità del segnale, batteria) ed espansione delle sezioni. Ogni tipo ha il proprio stile da scegliere e il proprio cursore di scala da disattivato a ×4 con piccoli passi. Nelle transizioni la mappa si limita a dissolversi, così lo spostamento resta fluido. Non verificato su un dispositivo.
 - Frequenza dei dati in «Dati, log e diagnostica»: letture nei grafici e salvataggio dei dati del proprio dispositivo ogni 1, 5, 15, 30 o 60 minuti. Solo per il dispositivo connesso.

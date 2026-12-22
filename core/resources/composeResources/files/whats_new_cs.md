@@ -1,6 +1,7 @@
 # 6 | Verze v6 (2.8.6)
 ## new | Nové funkce
 - **Widgety z původní aplikace jsou zpět (Android, iPhone/iPad).** Místní statistiky, Sledování uzlu, Telemetrie.
+- Widgets: Zprávy, Sledování trasy, Mapa uzlů (Android, iPhone/iPad). Připojit, Mapa: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Najít nejlepší místo (MT_SW Planner).** Hledá kolem bodu místo s největším dosahem (jen podle terénu). Nejlepší místo poblíž.
 - **Plynulé animace (všechny verze).** Nastavení → Vzhled: přechody mezi obrazovkami, zjevování karet a oken, posouvání řádků a zpráv v seznamech, trasa na mapě, kruh na mapě kolem uzlu, který odeslal zprávu, kreslení grafů (i v Zdraví sítě), plynulá změna barev a čísel (kvalita signálu, baterie) a rozbalování sekcí. Každý druh má vlastní styl k výběru a vlastní posuvník měřítka od vypnuto do ×4 v malých krocích. U přechodů mapa pouze prolíná, aby posouvání zůstalo plynulé. Nebylo ověřeno na zařízení.
 - Četnost dat ve „Data, logy a diagnostika“: odečty v grafech a ukládání dat vlastního zařízení po 1, 5, 15, 30 nebo 60 minutách. Jen pro připojené zařízení.

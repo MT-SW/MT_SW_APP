@@ -20,6 +20,11 @@ Na Androidzie oraz na iPhonie i iPadzie MT_SW udostępnia **widżety** ekranu g�
 - **Statystyki lokalne** (z oryginału): bateria, użycie kanału i czasu antenowego, węzły online, czas pracy i pakiety podłączonego urządzenia.
 - **Śledzenie węzła** (z oryginału): jeden wybrany węzeł — ostatnia aktywność, bateria, skoki i sygnał.
 - **Telemetria** (z oryginału): odczyty otoczenia, powietrza i zasilania z jednego węzła.
+- **Wiadomości**: ostatnie rozmowy i liczba nieprzeczytanych.
+- **Trasa**: ostatnia sprawdzona trasa (traceroute) tam i z powrotem, z sygnałem.
+- **Mapa węzłów**: najbliższe węzły wokół Twojej pozycji (bez podkładu mapy), północ u góry.
+
+Szybkie przyciski **Wiadomości** i **Mapa** dodasz w szybkich ustawieniach Androida, a **Wiadomości**, **Połącz** i **Mapa** w Centrum sterowania iPhone’a (iOS 18). Na iPhonie, gdy radio jest połączone, stan widać też na ekranie blokady (Live Activity; wyłączysz go w ustawieniach iPhone’a dla aplikacji).
 
 W dwóch ostatnich węzeł wybierasz przy dodawaniu widżetu (na iPhonie przez „Edytuj widżet”). Na iPhonie i iPadzie widżety te są prostsze niż na Androidzie: pokazują listę odczytów.
 

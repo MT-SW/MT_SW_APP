@@ -1,6 +1,7 @@
 # 6 | v6 sürümü (2.8.6)
 ## new | Yeni özellikler
 - **Özgün uygulamanın araçları geri döndü (Android, iPhone/iPad).** Yerel istatistikler, Düğüm takibi, Telemetri.
+- Widgets: Mesajlar, Rota izleme, Düğüm haritası (Android, iPhone/iPad). Bağlan, Harita: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **En iyi yeri bul (MT_SW Planner).** Noktanın çevresinde en geniş kapsama sahip yeri arar (yalnızca arazi). Yakındaki en iyi yer.
 - **Akıcı animasyonlar (tüm sürümler).** Ayarlar → Görünüm: ekranlar arası geçişler, kartların ve pencerelerin belirmesi, listelerde satırların ve mesajların kayması, haritadaki rota, mesaj gönderen bir düğümün etrafındaki harita halkası, grafiklerin çizilmesi (Ağ sağlığı'nda da), renk ve sayıların akıcı değişimi (sinyal kalitesi, pil) ve bölümlerin genişlemesi. Her türün seçilebilecek kendi stili ve kapalıdan ×4'e kadar küçük adımlarla kendi ölçek kaydırıcısı var. Geçişlerde harita yalnızca solar, böylece kaydırma akıcı kalır. Bir cihazda kontrol edilmedi.
 - „Veriler, günlükler ve tanılama” bölümünde veri sıklığı: grafiklerdeki okumalar ve kendi cihazınızın verilerinin kaydı 1, 5, 15, 30 veya 60 dakikada bir. Yalnızca bağlı olduğunuz cihaz için.

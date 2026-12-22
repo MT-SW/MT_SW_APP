@@ -63,6 +63,7 @@ import org.meshtastic.core.resources.documentation
 import org.meshtastic.core.resources.feature_credits_description
 import org.meshtastic.core.resources.feature_credits_title
 import org.meshtastic.core.resources.feature_credits_web_ai
+import org.meshtastic.core.resources.feature_credits_apple
 import org.meshtastic.core.resources.feature_credits_widgets
 import org.meshtastic.core.resources.nethistory_credits
 import org.meshtastic.core.resources.github_repository
@@ -302,6 +303,7 @@ private fun FeatureCreditsSection(modifier: Modifier = Modifier) {
                 stringResource(Res.string.nethistory_credits) +
                 "\n" +
                 stringResource(Res.string.feature_credits_widgets),
+                stringResource(Res.string.feature_credits_apple),
             modifier = Modifier.padding(16.dp),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

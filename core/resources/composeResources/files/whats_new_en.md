@@ -1,6 +1,7 @@
 # 6 | Version v6 (2.8.6)
 ## new | New features
 - **The widgets of the original app are back (Android, iPhone/iPad).** Local stats, Node tracker, Telemetry.
+- Widgets: Messages, Traceroute, Node map (Android, iPhone/iPad). Connect, Map: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Find the best place (MT_SW Planner).** Looks around the point for the spot that reaches the most ground (terrain only). Best place nearby.
 - **Smooth animations (all versions).** Settings → Look: screen transitions, cards and windows appearing, list rows and messages sliding, the route on the map, a ring on the map around a node that sent a message, charts drawing themselves (also in Network health), smooth colour and number changes (signal quality, battery) and sections expanding. Each kind has its own style to choose and its own scale slider from off to ×4 in small steps. For transitions the map only fades, so panning stays smooth. Not checked on a device.
 - Data interval in "Data, logs and diagnostics": chart readings and saving your own device's data every 1, 5, 15, 30 or 60 minutes. Only for the device you are connected to.

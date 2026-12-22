@@ -1727,6 +1727,8 @@ fallback_node_name
 favorite
 favorite_add
 favorite_remove
+### FEATURE ###
+feature_credits_apple
 feature_credits_description
 feature_credits_title
 feature_credits_web_ai

@@ -1,6 +1,7 @@
 # 6 | Versiunea v6 (2.8.6)
 ## new | Funcții noi
 - **Widgeturile aplicației originale s-au întors (Android, iPhone/iPad).** Statistici locale, Urmărire nod, Telemetrie.
+- Widgets: Mesaje, Urmărire rută, Harta nodurilor (Android, iPhone/iPad). Conectează-te, Hartă: Control Center / Quick Settings. Live Activity, MBTiles (iPhone/iPad).
 - **Găsește cel mai bun loc (MT_SW Planner).** Caută în jurul punctului locul cu cea mai mare acoperire (doar relieful). Cel mai bun loc din apropiere.
 - **Animații fluide (toate versiunile).** Setări → Aspect: tranziții între ecrane, apariția cardurilor și ferestrelor, glisarea rândurilor și a mesajelor din liste, ruta de pe hartă, un inel pe hartă în jurul unui nod care a trimis un mesaj, desenarea graficelor (și în Sănătatea rețelei), schimbări line de culori și cifre (calitatea semnalului, bateria) și extinderea secțiunilor. Fiecare tip are propriul stil de ales și propriul glisor de scară, de la oprit până la ×4, în pași mici. La tranziții, harta doar se estompează, ca deplasarea să rămână fluidă. Nu a fost verificat pe dispozitiv.
 - Frecvența datelor în „Date, jurnale și diagnostic”: citiri pe grafice și salvarea datelor dispozitivului propriu la fiecare 1, 5, 15, 30 sau 60 de minute. Doar pentru dispozitivul la care sunteți conectat.
