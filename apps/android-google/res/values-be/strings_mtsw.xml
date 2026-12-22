@@ -1,17 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  SPDX-License-Identifier: GPL-3.0-or-later
-  MT_SW translations (largely machine made). Kept apart from the files of the original app.
-  Check with: python3 scripts/check-translations.py
--->
-<resources>
-    <string name="app_description">Сетка mesh без інтэрнэту для бяспечнай сувязі на вялікія адлегласці праз радыё LoRa.</string>
-    <string name="app_name">MT_SW_APP</string>
-    <string name="nfc_tag_emulation_service">Абмен контактамі і каналамі MT_SW</string>
-    <string name="widget_local_stats_label">MT_SW_APP</string>
-    <string name="widget_mesh_status_description">Тыя самыя статыстыкі, што і ў пастаянным апавяшчэнні: стан сеткі або адзін адсочваны вузел</string>
-    <string name="widget_mesh_status_label">Статыстыка MT_SW</string>
-    <string name="widget_sos_description">Націсніце некалькі разоў запар, каб адправіць трывогу (колькасць нумара задайце ў SOS)</string>
-    <string name="widget_sos_label">SOS</string>
-    <string name="widget_sos_sent">Адпраўлена</string>
-</resources>
+../../../../androidApp/src/main/res/values-be/strings_mtsw.xml

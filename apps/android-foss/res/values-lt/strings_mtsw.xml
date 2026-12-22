@@ -1,17 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  SPDX-License-Identifier: GPL-3.0-or-later
-  MT_SW translations (largely machine made). Kept apart from the files of the original app.
-  Check with: python3 scripts/check-translations.py
--->
-<resources>
-    <string name="app_description">Mesh tinklas be interneto saugiam ryšiui dideliais atstumais per LoRa radijo ryšį.</string>
-    <string name="app_name">MT_SW_APP</string>
-    <string name="nfc_tag_emulation_service">MT_SW kontaktų ir kanalų bendrinimas</string>
-    <string name="widget_local_stats_label">MT_SW_APP</string>
-    <string name="widget_mesh_status_description">Tos pačios statistikos kaip nuolatiniame pranešime: tinklo būsena arba vienas stebimas mazgas</string>
-    <string name="widget_mesh_status_label">MT_SW statistika</string>
-    <string name="widget_sos_description">Keletą kartų iš eilės greitai palieskite, kad išsiųstumėte signalą (numerį nustatysite skiltyje SOS)</string>
-    <string name="widget_sos_label">SOS</string>
-    <string name="widget_sos_sent">Išsiųsta</string>
-</resources>
+../../../../androidApp/src/main/res/values-lt/strings_mtsw.xml

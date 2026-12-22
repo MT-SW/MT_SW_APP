@@ -1,17 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  SPDX-License-Identifier: GPL-3.0-or-later
-  MT_SW translations (largely machine made). Kept apart from the files of the original app.
-  Check with: python3 scripts/check-translations.py
--->
-<resources>
-    <string name="app_description">شبكة mesh بلا إنترنت للاتصالات الآمنة وبعيدة المدى عبر راديو LoRa.</string>
-    <string name="app_name">MT_SW_APP</string>
-    <string name="nfc_tag_emulation_service">مشاركة جهات الاتصال والقنوات في MT_SW</string>
-    <string name="widget_local_stats_label">MT_SW_APP</string>
-    <string name="widget_mesh_status_description">نفس الإحصاءات الموجودة في الإشعار الدائم: حالة الشبكة أو عقدة واحدة متتبَّعة</string>
-    <string name="widget_mesh_status_label">إحصاءات MT_SW</string>
-    <string name="widget_sos_description">اضغط عليه بسرعة عدة مرات متتالية لإرسال الإنذار (يُضبط الرقم في SOS)</string>
-    <string name="widget_sos_label">SOS</string>
-    <string name="widget_sos_sent">تم الإرسال</string>
-</resources>
+../../../../androidApp/src/main/res/values-ar/strings_mtsw.xml

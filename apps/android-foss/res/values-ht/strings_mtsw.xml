@@ -1,17 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  SPDX-License-Identifier: GPL-3.0-or-later
-  MT_SW translations (largely machine made). Kept apart from the files of the original app.
-  Check with: python3 scripts/check-translations.py
--->
-<resources>
-    <string name="app_description">Rezo mesh san entènèt pou kominikasyon an sekirite ak long distans atravè radyo LoRa.</string>
-    <string name="app_name">MT_SW_APP</string>
-    <string name="nfc_tag_emulation_service">Pataje kontak ak kanal MT_SW</string>
-    <string name="widget_local_stats_label">MT_SW_APP</string>
-    <string name="widget_mesh_status_description">Menm estatistik ki nan notifikasyon fiks la: eta rezo a oswa yon sèl ne ou swiv</string>
-    <string name="widget_mesh_status_label">Estatistik MT_SW</string>
-    <string name="widget_sos_description">Tape sou li plizyè fwa dèyè dèyè pou voye alam nan (ou chwazi nimewo a nan SOS)</string>
-    <string name="widget_sos_label">SOS</string>
-    <string name="widget_sos_sent">Voye</string>
-</resources>
+../../../../androidApp/src/main/res/values-ht/strings_mtsw.xml

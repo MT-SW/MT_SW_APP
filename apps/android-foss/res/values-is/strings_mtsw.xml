@@ -1,17 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  SPDX-License-Identifier: GPL-3.0-or-later
-  MT_SW translations (largely machine made). Kept apart from the files of the original app.
-  Check with: python3 scripts/check-translations.py
--->
-<resources>
-    <string name="app_description">Net án nettengingar fyrir örugg samskipti á löngum vegalengdum um LoRa-radíó.</string>
-    <string name="app_name">MT_SW_APP</string>
-    <string name="nfc_tag_emulation_service">Deiling tengiliða og rása í MT_SW</string>
-    <string name="widget_local_stats_label">MT_SW_APP</string>
-    <string name="widget_mesh_status_description">Sama tölfræði og í varanlegu tilkynningunni: staða netsins eða einn rakinn hnútur</string>
-    <string name="widget_mesh_status_label">Tölfræði MT_SW</string>
-    <string name="widget_sos_description">Ýttu nokkrum sinnum hratt í röð til að senda viðvörun (númerið er stillt í SOS)</string>
-    <string name="widget_sos_label">SOS</string>
-    <string name="widget_sos_sent">Sent</string>
-</resources>
+../../../../androidApp/src/main/res/values-is/strings_mtsw.xml
