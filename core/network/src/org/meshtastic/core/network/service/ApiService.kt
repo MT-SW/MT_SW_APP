@@ -131,8 +131,8 @@ class ApiServiceImpl(private val client: HttpClient) : ApiService {
         firmwareJson.decodeFromString(client.get(MTSW_RELEASES_URL).bodyAsText())
 
     override suspend fun getFirmwareReleaseManifest(manifestUrl: String): FirmwareReleaseManifest =
-        // The browser may only read it through our server; elsewhere the address is used as it is.
-        decodeFirmwareReleaseManifest(client.get(webRelayUrl(manifestUrl) ?: manifestUrl).bodyAsText())
+        // GitHub does not let a browser read its files, so in the browser those come through our server.
+        decodeFirmwareReleaseManifest(client.get(relayedIfGithub(manifestUrl)).bodyAsText())
 
     override suspend fun getNightlyFirmware(): NetworkFirmwareNightly? {
         val response = client.get(NIGHTLY_INDEX_URL)
@@ -153,3 +153,6 @@ class ApiServiceImpl(private val client: HttpClient) : ApiService {
 
     override suspend fun getMqttRoots(): MqttRootsResponse = client.get("resource/mqttRoots").body()
 }
+
+private fun relayedIfGithub(url: String): String =
+    if (url.startsWith("https://github.com/")) webRelayUrl(url) ?: url else url
