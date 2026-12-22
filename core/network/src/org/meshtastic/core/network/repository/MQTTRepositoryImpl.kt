@@ -30,6 +30,7 @@ import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -37,7 +38,9 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
@@ -79,6 +82,8 @@ import kotlin.uuid.Uuid
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
+private const val SNIFFED_BUFFER = 256
+
 // The SUBACK-refusal handling (subscribe()) added one more small, cohesive helper than detekt allows per class;
 // splitting connection-lifecycle helpers into another class would hurt readability more than it would help.
 @Suppress("TooManyFunctions")
@@ -141,8 +146,21 @@ class MQTTRepositoryImpl(
         closeSession(takeActiveSession())
     }
 
+    override fun proxyMessageFlow(subscribeAllChannels: Boolean): Flow<MqttClientProxyMessage> {
+        val traffic = brokerFlow(subscribeAllChannels)
+        if (!subscribeAllChannels) return traffic
+        return traffic
+            .onStart { sniffing.value = true }
+            .onEach { message -> message.data_?.let { sniffed.tryEmit(it.toByteArray()) } }
+            .onCompletion { sniffing.value = false }
+    }
+
+    override val sniffing = MutableStateFlow(false)
+
+    override val sniffed = MutableSharedFlow<ByteArray>(extraBufferCapacity = SNIFFED_BUFFER)
+
     @OptIn(ExperimentalSerializationApi::class)
-    override fun proxyMessageFlow(subscribeAllChannels: Boolean): Flow<MqttClientProxyMessage> = callbackFlow {
+    private fun brokerFlow(subscribeAllChannels: Boolean): Flow<MqttClientProxyMessage> = callbackFlow {
         // Append a per-connection random id. myId identifies the *node* (and is null →
         // "unknown" before the local node record loads), so it is not unique per client:
         // clients sharing a node id — and the whole "unknown" pool on the public broker —

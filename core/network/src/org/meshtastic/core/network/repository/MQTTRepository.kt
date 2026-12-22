@@ -17,6 +17,9 @@
 package org.meshtastic.core.network.repository
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.mqtt.ConnectionState
 import org.meshtastic.mqtt.MqttException
@@ -39,6 +42,14 @@ interface MQTTRepository {
      *   channels, not just what would actually be relayed back to it.
      */
     fun proxyMessageFlow(subscribeAllChannels: Boolean = false): Flow<MqttClientProxyMessage>
+
+    /** True while the Sniffer listens; others that want the same traffic take [sniffed] and open nothing of theirs. */
+    val sniffing: StateFlow<Boolean>
+        get() = MutableStateFlow(false)
+
+    /** The payloads the Sniffer receives. */
+    val sniffed: Flow<ByteArray>
+        get() = emptyFlow()
 
     /**
      * Publishes a message to the given MQTT topic.

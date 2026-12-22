@@ -69,6 +69,7 @@ class MqttHistoryMonitorImpl(
     private val store: MqttHistoryStore,
     private val radioConfigRepository: RadioConfigRepository,
     private val connectionStates: ConnectionStateProvider,
+    private val mqttRepository: MQTTRepository,
 ) : MqttHistoryMonitor {
     private data class Setup(val hours: Int, val mqtt: ModuleConfig.MQTTConfig?, val keys: Map<String, ByteArrayKey>)
 
@@ -103,7 +104,18 @@ class MqttHistoryMonitorImpl(
                 Setup(hours, module.mqtt, keys)
             }
                 .distinctUntilChanged()
-                .collectLatest { setup -> if (setup != null && setup.keys.isNotEmpty()) listen(setup) }
+                // While the Sniffer listens, its traffic fills the buffer too and no second connection is opened.
+                .combine(mqttRepository.sniffing) { setup, sniffing -> setup to sniffing }
+                .collectLatest { (setup, sniffing) ->
+                    when {
+                        setup == null || setup.keys.isEmpty() -> Unit
+                        sniffing -> {
+                            Logger.i { "MQTT history: taking the Sniffer's traffic" }
+                            mqttRepository.sniffed.collect { keep(it, setup) }
+                        }
+                        else -> listen(setup)
+                    }
+                }
         }
     }
 
