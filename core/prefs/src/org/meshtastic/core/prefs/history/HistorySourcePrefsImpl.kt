@@ -32,20 +32,32 @@ import org.meshtastic.core.prefs.store.stringPrefsKey
 import org.meshtastic.core.repository.HistorySource
 import org.meshtastic.core.repository.HistorySourcePrefs
 import org.meshtastic.core.repository.HistorySourceType
+import org.meshtastic.core.repository.MqttHistoryStore
 
 /** One "TYPE|address" per line. They are the person's own choices, so they go into the settings backup. */
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
-class HistorySourcePrefsImpl(private val dataStore: UiDataStore, dispatchers: CoroutineDispatchers) :
-    HistorySourcePrefs {
+class HistorySourcePrefsImpl(
+    private val dataStore: UiDataStore,
+    private val store: MqttHistoryStore,
+    dispatchers: CoroutineDispatchers,
+) : HistorySourcePrefs {
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
 
     override val sources: StateFlow<List<HistorySource>> =
         dataStore.data.map { decode(it[KEY]) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
-    override fun add(source: HistorySource) = change { (it - source) + source }
+    // There is one MQTT source: choosing another number of hours replaces it.
+    override fun add(source: HistorySource) = change { list ->
+        list.filterNot { it == source || (source.type == HistorySourceType.MQTT && it.type == source.type) } + source
+    }
 
-    override fun remove(source: HistorySource) = change { it - source }
+    override fun remove(source: HistorySource) {
+        change { it - source }
+        // Switching MQTT off also forgets what was kept. Done here, not by watching the list: at start it is empty
+        // until it loads, and that must not wipe anything.
+        if (source.type == HistorySourceType.MQTT) store.clear()
+    }
 
     private fun change(transform: (List<HistorySource>) -> List<HistorySource>) {
         scope.launch {

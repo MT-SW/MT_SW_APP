@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Aus MQTT behalten</string>
+    <string name="netmqtt_text">Die App hört auf den MQTT-Server, der im Gerät eingestellt ist, und behält Kanalnachrichten für die gewählte Zeit. Sie gelangen nur in den Chat, wenn Sie die Wolken-Schaltfläche antippen. Verbraucht etwas Daten und Akku; auf dem iPhone und im Browser funktioniert es nur, solange die App geöffnet ist. Zum Ausschalten entfernen Sie sie aus den Quellen.</string>
+</resources>

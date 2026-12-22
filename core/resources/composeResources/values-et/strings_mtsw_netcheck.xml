@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Kontroll internetis</string>
+    <string name="netcheck_received">Väravad, mis selle vastu võtsid ja internetti edastasid: %1$d</string>
+    <string name="netcheck_none">Ühelgi su lehel pole seda sõnumit.</string>
+    <string name="netcheck_info">Väravad on seadmed, mis edastavad sõnumid raadiost internetti. Nimekiri tuleb sinu lehtedelt (MeshView ja lorastats.pl) ja seda küsitakse ainult selle akna avamisel. Kui väravat nimekirjas pole, ei tähenda see, et keegi sõnumit ei saanud: seda võib omada keegi ilma internetita. Nelja märgiga sildid on seadmed, mida sinu raadio ei tunne.</string>
+</resources>

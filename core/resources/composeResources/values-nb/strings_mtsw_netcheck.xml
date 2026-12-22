@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Sjekk på internett</string>
+    <string name="netcheck_received">Gatewayer som mottok den og sendte den til internett: %1$d</string>
+    <string name="netcheck_none">Ingen av sidene dine har denne meldingen.</string>
+    <string name="netcheck_info">Gatewayer er enheter som sender meldinger fra radioen til internett. Listen kommer fra sidene dine (MeshView og lorastats.pl) og hentes bare når du åpner dette vinduet. At en gateway ikke står på listen betyr ikke at ingen har mottatt meldingen: noen uten internett kan ha den. Brikker med fire tegn er enheter radioen din ikke kjenner.</string>
+</resources>

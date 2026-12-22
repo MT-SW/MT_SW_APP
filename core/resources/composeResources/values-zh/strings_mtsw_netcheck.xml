@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">在网络上查询</string>
+    <string name="netcheck_received">接收并转发到网络的网关：%1$d</string>
+    <string name="netcheck_none">你的页面中都没有这条消息。</string>
+    <string name="netcheck_info">网关是将无线电消息转发到网络的设备。列表来自你的页面（MeshView 和 lorastats.pl），仅在你打开此窗口时才会查询。列表中没有网关，并不代表没有人收到这条消息：没有网络的人可能已经收到。四个字符的标牌是你的电台不认识的设备。</string>
+</resources>

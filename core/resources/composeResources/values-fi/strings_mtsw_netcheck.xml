@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Tarkista internetistä</string>
+    <string name="netcheck_received">Yhdyskäytävät, jotka vastaanottivat sen ja välittivät internetiin: %1$d</string>
+    <string name="netcheck_none">Yksikään sivuistasi ei sisällä tätä viestiä.</string>
+    <string name="netcheck_info">Yhdyskäytävät ovat laitteita, jotka välittävät viestejä radiosta internetiin. Luettelo tulee sivuiltasi (MeshView ja lorastats.pl) ja se haetaan vasta, kun avaat tämän ikkunan. Jos yhdyskäytävää ei ole luettelossa, se ei tarkoita, ettei kukaan vastaanottanut viestiä: joku ilman internetiä on voinut saada sen. Neljän merkin laatat ovat laitteita, joita radiosi ei tunne.</string>
+</resources>

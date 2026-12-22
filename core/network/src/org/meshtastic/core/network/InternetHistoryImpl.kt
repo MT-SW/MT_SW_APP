@@ -41,6 +41,7 @@ import org.meshtastic.core.repository.HistoryMessage
 import org.meshtastic.core.repository.HistorySource
 import org.meshtastic.core.repository.HistorySourceType
 import org.meshtastic.core.repository.InternetHistory
+import org.meshtastic.core.repository.MqttHistoryStore
 import kotlin.time.Instant
 
 private const val BROADCAST = 0xFFFFFFFFL
@@ -48,15 +49,17 @@ private const val REUSE_MS = 60_000L
 private const val MICROS = 1000L
 private const val SECOND_MS = 1000L
 private const val HEX = 16
+private const val PACKET_DIGITS = 8
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
-class InternetHistoryImpl(private val client: HttpClient) : InternetHistory {
+class InternetHistoryImpl(private val client: HttpClient, private val mqtt: MqttHistoryStore) : InternetHistory {
     // The same answer is used again for a minute, so repeated clicks do not load somebody's page.
     private val recent = mutableMapOf<String, Pair<Long, String>>()
 
     override suspend fun fetch(source: HistorySource, since: Long, channel: String?): List<HistoryMessage> =
         safeCatching {
+            if (source.type == HistorySourceType.MQTT) return@safeCatching buffered(source, since, channel)
             val body = read(url(source, since, channel)) ?: return@safeCatching emptyList()
             parse(source, Json.parseToJsonElement(body)).filter {
                 it.time >= since && it.text.isNotBlank() && (channel == null || it.channel == channel)
@@ -66,8 +69,43 @@ class InternetHistoryImpl(private val client: HttpClient) : InternetHistory {
             .onFailure { Logger.w { "Internet history ${source.type}: not read (${it::class.simpleName})" } }
             .getOrDefault(emptyList())
 
+    override suspend fun heardBy(source: HistorySource, packetId: Int): List<Int> = safeCatching {
+        if (source.type == HistorySourceType.MQTT) {
+            return@safeCatching mqtt.messages.value.firstOrNull { it.packetId == packetId }?.gateways.orEmpty()
+        }
+        val id = packetId.toUInt()
+        val url =
+            when (source.type) {
+                HistorySourceType.MESHVIEW -> "${base(source)}/api/packets_seen/$id"
+                HistorySourceType.LORASTATS ->
+                    "https://lorastats.pl/API/${source.address}/PacketReports/JSON" +
+                        "?packet=${id.toString(HEX).padStart(PACKET_DIGITS, '0')}"
+                else -> return@safeCatching emptyList()
+            }
+        val body = read(url) ?: return@safeCatching emptyList()
+        val root = Json.parseToJsonElement(body)
+        val meshView = source.type == HistorySourceType.MESHVIEW
+        val rows = (if (meshView) (root as? JsonObject)?.get("seen") else root) as? JsonArray
+        rows.orEmpty().mapNotNull { row ->
+            val field = (row as? JsonObject)?.get(if (meshView) "node_id" else "Gateway") as? JsonPrimitive
+            val value = field?.content
+            (if (meshView) value?.toLongOrNull() else value?.toLongOrNull(HEX))?.toInt()
+        }
+            .distinct()
+    }
+        .onFailure { Logger.w { "Internet history ${source.type}: gateways not read (${it::class.simpleName})" } }
+        .getOrDefault(emptyList())
+
+    private fun buffered(source: HistorySource, since: Long, channel: String?): List<HistoryMessage> =
+        mqtt.messages.value
+            .filter { it.time >= since && (channel == null || it.channel == channel) }
+            .map { HistoryMessage(it.packetId, it.from, it.time, it.channel, it.text, source) }
+
+    private fun base(source: HistorySource): String =
+        source.address.trim().trimEnd('/').let { if ("://" in it) it else "https://$it" }
+
     private fun url(source: HistorySource, since: Long, channel: String?): String {
-        val base = source.address.trim().trimEnd('/').let { if ("://" in it) it else "https://$it" }
+        val base = base(source)
         return when (source.type) {
             HistorySourceType.MESHVIEW -> "$base/api/packets?portnum=1&limit=1000&since=${since * MICROS}"
             HistorySourceType.LORASTATS -> "https://lorastats.pl/API/${source.address}/PacketsParsed/JSON"
@@ -76,6 +114,7 @@ class InternetHistoryImpl(private val client: HttpClient) : InternetHistory {
                 "$base/api/v1/text-messages?order=desc&count=2000&to=$BROADCAST$only"
             }
             HistorySourceType.POTATOMESH -> "$base/api/messages?limit=1000&since=${since / SECOND_MS}"
+            HistorySourceType.MQTT -> error("MQTT is read from the buffer")
         }
     }
 
@@ -109,6 +148,7 @@ class InternetHistoryImpl(private val client: HttpClient) : InternetHistory {
         fun number(name: String): Long? = text(name)?.toLongOrNull()
         fun nodeId(name: String): Long? = text(name)?.removePrefix("!")?.toLongOrNull(HEX)
         return when (source.type) {
+            HistorySourceType.MQTT -> null
             HistorySourceType.MESHVIEW -> {
                 if (number("to_node_id") != BROADCAST) return null
                 HistoryMessage(

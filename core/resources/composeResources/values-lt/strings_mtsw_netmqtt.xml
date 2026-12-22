@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Saugoti iš MQTT</string>
+    <string name="netmqtt_text">Programa klauso jūsų įrenginyje nustatyto MQTT serverio ir pasirinktą laiką saugo kanalo žinutes. Jos pasiekia pokalbį tik tada, kai paspaudžiate debesies mygtuką. Naudoja šiek tiek duomenų ir baterijos; iPhone ir naršyklėje veikia tik tol, kol programa atidaryta. Norėdami ją išjungti, pašalinkite ją iš šaltinių.</string>
+</resources>

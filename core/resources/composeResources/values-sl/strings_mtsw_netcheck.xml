@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Preveri na internetu</string>
+    <string name="netcheck_received">Prehodi, ki so jo prejeli in poslali na internet: %1$d</string>
+    <string name="netcheck_none">Nobena od vaših strani nima tega sporočila.</string>
+    <string name="netcheck_info">Prehodi so naprave, ki sporočila z radia pošiljajo na internet. Seznam prihaja z vaših strani (MeshView in lorastats.pl) in se zahteva samo, ko odprete to okno. Prehod, ki ni na seznamu, ne pomeni, da sporočila ni prejel nihče: nekdo brez interneta ga lahko ima. Oznake s štirimi znaki so naprave, ki jih vaš radio ne pozna.</string>
+</resources>

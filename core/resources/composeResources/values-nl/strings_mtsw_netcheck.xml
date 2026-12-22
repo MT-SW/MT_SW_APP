@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Controleren op internet</string>
+    <string name="netcheck_received">Gateways die het ontvingen en naar internet doorstuurden: %1$d</string>
+    <string name="netcheck_none">Geen van je pagina\'s heeft dit bericht.</string>
+    <string name="netcheck_info">Gateways zijn apparaten die berichten van de radio naar internet doorgeven. De lijst komt van je pagina\'s (MeshView en lorastats.pl) en wordt alleen opgevraagd wanneer je dit venster opent. Een gateway die niet op de lijst staat, betekent niet dat niemand het bericht heeft ontvangen: iemand zonder internet kan het hebben. Plaatjes met vier tekens zijn apparaten die je radio niet kent.</string>
+</resources>

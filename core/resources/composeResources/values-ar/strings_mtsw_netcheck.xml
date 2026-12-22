@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">التحقق من الإنترنت</string>
+    <string name="netcheck_received">البوابات التي استقبلتها ونقلتها إلى الإنترنت: %1$d</string>
+    <string name="netcheck_none">لا توجد أي من صفحاتك على هذه الرسالة.</string>
+    <string name="netcheck_info">البوابات أجهزة تنقل الرسائل من الراديو إلى الإنترنت. القائمة تأتي من صفحاتك (MeshView وlorastats.pl) وتُطلب فقط عند فتح هذه النافذة. عدم وجود بوابة في القائمة لا يعني أن أحدًا لم يستقبل الرسالة، فقد يكون لدى شخص بلا إنترنت. اللوحات ذات الأحرف الأربعة هي أجهزة لا يعرفها الراديو لديك.</string>
+</resources>

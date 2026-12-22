@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">インターネットで確認</string>
+    <string name="netcheck_received">受信してインターネットへ転送したゲートウェイ: %1$d</string>
+    <string name="netcheck_none">あなたのページにこのメッセージはありません。</string>
+    <string name="netcheck_info">ゲートウェイは、無線からインターネットへメッセージを中継する機器です。リストはあなたのページ（MeshViewとlorastats.pl）から取得し、このウィンドウを開いたときだけ問い合わせます。リストにゲートウェイがないからといって、誰も受信していないとは限りません。インターネットのない人が受信している可能性があります。4文字のプレートは、あなたの無線機が知らない機器です。</string>
+</resources>

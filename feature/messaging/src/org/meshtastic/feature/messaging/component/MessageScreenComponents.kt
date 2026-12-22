@@ -143,6 +143,9 @@ import org.meshtastic.core.ui.icon.Unmuted
 import org.meshtastic.core.ui.icon.Visibility
 import org.meshtastic.core.ui.icon.VisibilityOff
 import org.meshtastic.core.ui.icon.VolumeUp
+import org.meshtastic.feature.messaging.InternetHeardButton
+import org.meshtastic.feature.messaging.InternetHeardSection
+import org.meshtastic.feature.messaging.canCheckInternet
 import org.meshtastic.feature.messaging.DeliveryInfo
 import org.meshtastic.feature.messaging.TranslationDialogState
 import org.meshtastic.proto.ChannelSet
@@ -781,6 +784,8 @@ fun MessageStatusDialog(
     relayNodes: List<Node> = emptyList(),
 ) {
     val (title, text) = message.getStatusStringRes(isDirectMessage)
+    val checkInternet = !isDirectMessage && canCheckInternet()
+    var asked by remember(message.packetId) { mutableStateOf(false) }
     DeliveryInfo(
         title = title,
         resendOption = resendOption,
@@ -790,6 +795,8 @@ fun MessageStatusDialog(
         relayNodes = relayNodes,
         onConfirm = onResend,
         onDismiss = onDismiss,
+        info = if (checkInternet) ({ InternetHeardButton(onClick = { asked = true }) }) else null,
+        extra = if (checkInternet && asked) ({ InternetHeardSection(message.packetId) }) else null,
     )
 }
 

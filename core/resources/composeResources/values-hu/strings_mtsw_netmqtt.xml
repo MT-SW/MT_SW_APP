@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Megtartás MQTT-ből</string>
+    <string name="netmqtt_text">Az alkalmazás figyeli az eszközön beállított MQTT-kiszolgálót, és a kiválasztott ideig megőrzi a csatorna üzeneteit. A csevegésbe csak akkor kerülnek be, ha megnyomja a felhő gombot. Kevés adatot és akkumulátort használ; iPhone-on és böngészőben csak nyitott alkalmazás mellett működik. Kikapcsolásához távolítsa el a forrásai közül.</string>
+</resources>

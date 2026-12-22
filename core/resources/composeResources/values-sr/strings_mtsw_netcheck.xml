@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Provera na internetu</string>
+    <string name="netcheck_received">Prolazi koji su je primili i prosledili na internet: %1$d</string>
+    <string name="netcheck_none">Nijedna vaša stranica nema ovu poruku.</string>
+    <string name="netcheck_info">Prolazi su uređaji koji prosleđuju poruke sa radija na internet. Spisak dolazi sa vaših stranica (MeshView i lorastats.pl) i traži se tek kada otvorite ovaj prozor. Prolaz koji nije na spisku ne znači da poruku nije primio niko: neko bez interneta je možda ima. Oznake sa četiri znaka su uređaji koje vaš radio ne poznaje.</string>
+</resources>

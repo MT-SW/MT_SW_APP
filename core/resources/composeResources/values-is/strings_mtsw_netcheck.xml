@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Athuga á netinu</string>
+    <string name="netcheck_received">Hliðar sem tóku við henni og sendu á netið: %1$d</string>
+    <string name="netcheck_none">Engin af síðunum þínum hefur þessi skilaboð.</string>
+    <string name="netcheck_info">Hliðar eru tæki sem senda skilaboð frá rádíóinu á netið. Listinn kemur frá síðunum þínum (MeshView og lorastats.pl) og er aðeins sóttur þegar þú opnar þennan glugga. Að hlið sé ekki á listanum þýðir ekki að enginn hafi fengið skilaboðin: einhver án nets gæti hafa fengið þau. Merki með fjórum stöfum eru tæki sem rádíóið þitt þekkir ekki.</string>
+</resources>

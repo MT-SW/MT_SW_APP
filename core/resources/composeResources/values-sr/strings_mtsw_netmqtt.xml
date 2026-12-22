@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Čuvaj iz MQTT-a</string>
+    <string name="netmqtt_text">Aplikacija osluškuje MQTT server podešen na vašem uređaju i čuva poruke kanala za izabrano vreme. One stižu u ćaskanje tek kada dodirnete dugme sa oblakom. Troši malo podataka i baterije; na iPhoneu i u pregledaču radi samo dok je aplikacija otvorena. Da biste je isključili, uklonite je iz izvora.</string>
+</resources>

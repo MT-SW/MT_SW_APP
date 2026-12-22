@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Sprawdź w sieci</string>
+    <string name="netcheck_received">Bramki, które ją odebrały i przekazały do internetu: %1$d</string>
+    <string name="netcheck_none">Żadna z Twoich stron nie ma tej wiadomości.</string>
+    <string name="netcheck_info">Bramki to urządzenia, które przekazują wiadomości z radia do internetu. Lista pochodzi z Twoich stron (MeshView i lorastats.pl) i jest pobierana tylko po otwarciu tego okna. Brak bramki na liście nie znaczy, że nikt nie odebrał wiadomości: mógł ją dostać ktoś bez internetu. Plakietki z czterema znakami to urządzenia, których Twoje radio nie zna.</string>
+</resources>

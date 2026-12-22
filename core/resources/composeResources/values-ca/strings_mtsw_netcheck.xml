@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Comprova a Internet</string>
+    <string name="netcheck_received">Passarel·les que l\'han rebut i l\'han passat a Internet: %1$d</string>
+    <string name="netcheck_none">Cap de les vostres pàgines no té aquest missatge.</string>
+    <string name="netcheck_info">Les passarel·les són dispositius que passen els missatges de la ràdio a Internet. La llista ve de les vostres pàgines (MeshView i lorastats.pl) i es demana només quan obriu aquesta finestra. Que una passarel·la no sigui a la llista no vol dir que ningú no hagi rebut el missatge: algú sense Internet el pot tenir. Les plaques de quatre caràcters són dispositius que la vostra ràdio no coneix.</string>
+</resources>

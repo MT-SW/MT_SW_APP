@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">MQTT에서 보관</string>
+    <string name="netmqtt_text">앱은 기기에 설정된 MQTT 서버를 수신하고, 선택한 시간 동안 채널 메시지를 보관합니다. 구름 버튼을 누를 때만 채팅에 표시됩니다. 데이터와 배터리를 일부 사용하며, iPhone과 브라우저에서는 앱이 열려 있는 동안에만 작동합니다. 끄려면 소스에서 제거하십시오.</string>
+</resources>

@@ -50,7 +50,11 @@ fun DeliveryInfo(
     relayNodes: List<Node> = emptyList(),
     onConfirm: (() -> Unit) = {},
     onDismiss: () -> Unit = {},
-) = InfoWindow(title = stringResource(title), onDismiss = onDismiss, compact = true) {
+    /** MT_SW: shown under the relays, above the resend button. */
+    extra: (@Composable () -> Unit)? = null,
+    /** MT_SW: buttons on the title line, next to the closing cross. */
+    info: (@Composable () -> Unit)? = null,
+) = InfoWindow(title = stringResource(title), onDismiss = onDismiss, compact = true, info = info) {
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         text?.let {
             Text(
@@ -86,6 +90,7 @@ fun DeliveryInfo(
                 }
             }
         }
+        extra?.invoke()
         if (resendOption) {
             Button(onClick = onConfirm, modifier = Modifier.padding(top = 16.dp)) {
                 Text(stringResource(Res.string.resend))

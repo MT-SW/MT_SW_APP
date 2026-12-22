@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Gardar desde MQTT</string>
+    <string name="netmqtt_text">A aplicación escoita o servidor MQTT configurado no seu dispositivo e garda as mensaxes do canal durante o tempo escollido. Chegan ao chat só cando preme o botón da nube. Consume uns datos e batería; no iPhone e no navegador funciona só mentres a aplicación está aberta. Para desactivala, elimínea das fontes.</string>
+</resources>

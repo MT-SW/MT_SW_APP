@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Desa des de MQTT</string>
+    <string name="netmqtt_text">L\'aplicació escolta el servidor MQTT configurat al dispositiu i guarda els missatges del canal durant el temps escollit. Arriben al xat només quan premeu el botó del núvol. Consumeix una mica de dades i bateria; a l\'iPhone i al navegador funciona només mentre l\'aplicació és oberta. Per desactivar-ho, traieu-lo de les fonts.</string>
+</resources>

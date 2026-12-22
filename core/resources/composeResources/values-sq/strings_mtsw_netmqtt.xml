@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Mbaj nga MQTT</string>
+    <string name="netmqtt_text">Aplikacioni dëgjon serverin MQTT të vendosur në pajisjen tuaj dhe i mban mesazhet e kanalit për kohën e zgjedhur. Ato arrijnë në bisedë vetëm kur shtypni butonin me re. Përdor pak të dhëna dhe bateri; në iPhone dhe në shfletues funksionon vetëm ndërsa aplikacioni është i hapur. Për ta çaktivizuar, hiqeni nga burimet tuaja.</string>
+</resources>

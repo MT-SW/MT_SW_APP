@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Kontrola na internetu</string>
+    <string name="netcheck_received">Brány, které ji přijaly a předaly na internet: %1$d</string>
+    <string name="netcheck_none">Žádná z vašich stránek tuto zprávu nemá.</string>
+    <string name="netcheck_info">Brány jsou zařízení, která předávají zprávy z rádia na internet. Seznam pochází z vašich stránek (MeshView a lorastats.pl) a načítá se jen při otevření tohoto okna. Brána, která v seznamu není, neznamená, že zprávu nikdo nepřijal: může ji mít někdo bez internetu. Štítky se čtyřmi znaky jsou zařízení, která vaše rádio nezná.</string>
+</resources>

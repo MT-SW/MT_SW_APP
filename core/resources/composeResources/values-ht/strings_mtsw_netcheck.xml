@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Verifye sou entènèt</string>
+    <string name="netcheck_received">Pòtay ki resevwa l epi voye l sou entènèt: %1$d</string>
+    <string name="netcheck_none">Okenn nan paj ou yo pa gen mesaj sa a.</string>
+    <string name="netcheck_info">Pòtay yo se aparèy ki pase mesaj ki soti nan radyo a rive sou entènèt. Lis la soti nan paj ou yo (MeshView ak lorastats.pl) epi yo mande l sèlman lè w ouvri fenèt sa a. Si yon pòtay pa nan lis la, sa pa vle di pa gen pesonn ki resevwa mesaj la: yon moun ki pa gen entènèt ka genyen l. Plak ak kat karaktè yo se aparèy radyo ou a pa konnen.</string>
+</resources>

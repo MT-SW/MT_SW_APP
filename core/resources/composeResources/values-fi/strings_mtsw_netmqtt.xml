@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Säilytä MQTT:stä</string>
+    <string name="netmqtt_text">Sovellus kuuntelee laitteeseen asetettua MQTT-palvelinta ja säilyttää kanavaviestit valitun ajan. Viestit tulevat keskusteluun vasta, kun napautat pilvipainiketta. Käyttää hieman dataa ja akkua; iPhonessa ja selaimessa toimii vain, kun sovellus on auki. Poistaaksesi sen käytöstä poista se lähteistä.</string>
+</resources>

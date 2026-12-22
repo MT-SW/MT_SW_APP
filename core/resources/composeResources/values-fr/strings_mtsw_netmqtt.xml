@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Conserver depuis MQTT</string>
+    <string name="netmqtt_text">L\'application écoute le serveur MQTT défini sur votre appareil et conserve les messages du canal pendant la durée choisie. Ils n\'arrivent dans le chat que lorsque vous appuyez sur le bouton nuage. Utilise un peu de données et de batterie ; sur iPhone et dans le navigateur, cela ne fonctionne que tant que l\'application est ouverte. Pour la désactiver, retirez-la de vos sources.</string>
+</resources>

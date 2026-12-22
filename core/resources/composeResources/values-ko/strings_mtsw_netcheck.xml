@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">인터넷에서 확인</string>
+    <string name="netcheck_received">메시지를 받아 인터넷으로 전달한 게이트웨이: %1$d</string>
+    <string name="netcheck_none">내 페이지 중 어디에도 이 메시지가 없습니다.</string>
+    <string name="netcheck_info">게이트웨이는 무선 메시지를 인터넷으로 전달하는 기기입니다. 목록은 내 페이지(MeshView 및 lorastats.pl)에서 가져오며, 이 창을 열 때만 요청합니다. 목록에 게이트웨이가 없다고 해서 아무도 메시지를 받지 않은 것은 아닙니다. 인터넷이 없는 누군가가 받았을 수 있습니다. 네 글자짜리 표시는 내 라디오가 모르는 기기입니다.</string>
+</resources>

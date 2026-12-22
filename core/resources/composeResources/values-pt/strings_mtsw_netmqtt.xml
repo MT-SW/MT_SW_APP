@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Manter do MQTT</string>
+    <string name="netmqtt_text">A aplicação escuta o servidor MQTT configurado no seu dispositivo e guarda as mensagens do canal durante o tempo escolhido. Chegam ao chat apenas quando toca no botão da nuvem. Consome alguns dados e bateria; no iPhone e no navegador funciona apenas enquanto a aplicação está aberta. Para a desligar, remova-a das fontes.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Seiceáil ar an idirlíon</string>
+    <string name="netcheck_received">Geataí a fuair é agus a chuir chun an idirlín é: %1$d</string>
+    <string name="netcheck_none">Níl an teachtaireacht seo ag aon cheann de do leathanaigh.</string>
+    <string name="netcheck_info">Is gléasanna iad geataí a thugann teachtaireachtaí ón raidió chuig an idirlíon. Tagann an liosta ó do leathanaigh (MeshView agus lorastats.pl) agus iarrtar é ach amháin nuair a osclaíonn tú an fhuinneog seo. Ní chiallaíonn geata nach bhfuil ar an liosta nach bhfuair duine ar bith an teachtaireacht: d\'fhéadfadh duine gan idirlíon a bheith aige. Is gléasanna nach n-aithníonn do raidió iad plátaí le ceithre charachtar.</string>
+</resources>

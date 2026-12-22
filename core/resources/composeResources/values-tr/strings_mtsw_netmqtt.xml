@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">MQTT kaynağından sakla</string>
+    <string name="netmqtt_text">Uygulama cihazınızda ayarlanan MQTT sunucusunu dinler ve kanal mesajlarını seçilen süre boyunca saklar. Mesajlar yalnızca bulut düğmesine dokunduğunuzda sohbete ulaşır. Biraz veri ve pil kullanır; iPhone\'da ve tarayıcıda yalnızca uygulama açıkken çalışır. Kapatmak için kaynaklarınızdan kaldırın.</string>
+</resources>

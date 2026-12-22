@@ -40,6 +40,7 @@ import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.DeviceAddress
+import org.meshtastic.core.repository.MqttHistoryMonitor
 import org.meshtastic.core.repository.ConnectionStateProvider
 import org.meshtastic.core.repository.MeshConnectionManager
 import org.meshtastic.core.repository.MeshNotificationManager
@@ -94,6 +95,7 @@ class MeshServiceOrchestrator(
     private val messageArchiveMonitor: MessageArchiveMonitor,
     private val radioBridge: RadioBridgeMonitor,
     private val radioBackground: RadioBackgroundMonitor,
+    private val mqttHistory: MqttHistoryMonitor,
     private val connectionStates: ConnectionStateProvider,
 ) {
     // Per-start coroutine scope. A fresh scope is created on each start() and cancelled on stop(), so all collectors
@@ -236,6 +238,8 @@ class MeshServiceOrchestrator(
         messageArchiveMonitor.start(newScope)
         radioBridge.start(newScope)
         radioBackground.start(newScope)
+        // "Fill in from the internet": keeps what MQTT brings while its source is on.
+        mqttHistory.start(newScope)
     }
 
     /**

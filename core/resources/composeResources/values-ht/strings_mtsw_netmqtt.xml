@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Kenbe nan MQTT</string>
+    <string name="netmqtt_text">Aplikasyon an koute sèvè MQTT ki make sou aparèy ou a epi li kenbe mesaj kanal yo pandan tan ou chwazi a. Yo rive nan chat la sèlman lè ou peze bouton nwaj la. Li itilize kèk done ak batri; sou iPhone ak nan navigatè a, li mache sèlman pandan aplikasyon an louvri. Pou etenn li, retire l nan sous ou yo.</string>
+</resources>

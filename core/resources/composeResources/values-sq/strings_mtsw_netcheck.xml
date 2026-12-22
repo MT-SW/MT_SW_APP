@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Kontrollo në internet</string>
+    <string name="netcheck_received">Portat që e morën dhe e dërguan në internet: %1$d</string>
+    <string name="netcheck_none">Asnjë nga faqet tuaja nuk e ka këtë mesazh.</string>
+    <string name="netcheck_info">Portat janë pajisje që i dërgojnë mesazhet nga radioja në internet. Lista vjen nga faqet tuaja (MeshView dhe lorastats.pl) dhe kërkohet vetëm kur hapni këtë dritare. Një portë që nuk është në listë nuk do të thotë se askush nuk e ka marrë mesazhin: dikush pa internet mund ta ketë. Pllakat me katër karaktere janë pajisje që radioja juaj nuk i njeh.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Păstrare din MQTT</string>
+    <string name="netmqtt_text">Aplicația ascultă serverul MQTT setat pe dispozitivul dvs. și păstrează mesajele canalului pentru perioada aleasă. Ajung în chat doar când apăsați butonul cu nor. Consumă puține date și baterie; pe iPhone și în browser funcționează doar cât timp aplicația este deschisă. Pentru a o dezactiva, scoateți-o din surse.</string>
+</resources>

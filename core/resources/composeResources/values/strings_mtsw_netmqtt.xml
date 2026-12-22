@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Keep from MQTT</string>
+    <string name="netmqtt_text">The app listens to the MQTT server set in your device and keeps channel messages for the chosen time. They reach the chat only when you tap the cloud button. Uses some data and battery; on iPhone and in the browser it works only while the app is open. To switch it off, remove it from your sources.</string>
+</resources>

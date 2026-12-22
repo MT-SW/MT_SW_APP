@@ -25,12 +25,17 @@ import org.meshtastic.core.model.TRANSPORT_INTERNET_HISTORY
 import org.meshtastic.proto.PortNum
 
 /** The kinds of public pages that give out past channel messages. */
-enum class HistorySourceType { MESHVIEW, LORASTATS, MESHMAP, POTATOMESH }
+enum class HistorySourceType { MESHVIEW, LORASTATS, MESHMAP, POTATOMESH, MQTT }
 
-/** One page to read from: its address, or for lorastats.pl the name of the area. */
+/** One place to read from: its address, for lorastats.pl the name of the area, for MQTT the hours to keep. */
 data class HistorySource(val type: HistorySourceType, val address: String) {
     val label: String
-        get() = if (type == HistorySourceType.LORASTATS) "lorastats.pl ($address)" else address
+        get() =
+            when (type) {
+                HistorySourceType.LORASTATS -> "lorastats.pl ($address)"
+                HistorySourceType.MQTT -> "MQTT ($address h)"
+                else -> address
+            }
 }
 
 /** One public channel message as a page recorded it. */
@@ -42,6 +47,11 @@ data class HistoryMessage(
     val text: String,
     val source: HistorySource,
 )
+
+/** The kinds of pages that say which gateways received a packet. */
+val HistorySourceType.tellsGateways: Boolean
+    get() =
+        this == HistorySourceType.MESHVIEW || this == HistorySourceType.LORASTATS || this == HistorySourceType.MQTT
 
 /** The pages the person added; the chat shows its download button only when there is at least one. */
 interface HistorySourcePrefs {
@@ -56,6 +66,12 @@ interface HistorySourcePrefs {
 interface InternetHistory {
     /** The messages since [since], of one [channel] when given. Empty when the page could not be read. */
     suspend fun fetch(source: HistorySource, since: Long, channel: String? = null): List<HistoryMessage>
+
+    /**
+     * The numbers of the gateways that received the packet and passed it to the page. Only MeshView and lorastats.pl
+     * tell this; empty for the others, and when the page does not have the packet or could not be read.
+     */
+    suspend fun heardBy(source: HistorySource, packetId: Int): List<Int>
 }
 
 /**

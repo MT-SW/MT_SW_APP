@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Im Internet prüfen</string>
+    <string name="netcheck_received">Gateways, die sie empfangen und ins Internet weitergeleitet haben: %1$d</string>
+    <string name="netcheck_none">Keine Ihrer Seiten enthält diese Nachricht.</string>
+    <string name="netcheck_info">Gateways sind Geräte, die Nachrichten vom Funk ins Internet weitergeben. Die Liste stammt von Ihren Seiten (MeshView und lorastats.pl) und wird nur abgerufen, wenn Sie dieses Fenster öffnen. Ein fehlendes Gateway in der Liste heißt nicht, dass niemand die Nachricht empfangen hat: Jemand ohne Internet kann sie haben. Plaketten mit vier Zeichen sind Geräte, die Ihr Funkgerät nicht kennt.</string>
+</resources>

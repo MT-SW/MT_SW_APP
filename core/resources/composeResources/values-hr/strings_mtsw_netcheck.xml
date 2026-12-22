@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Provjeri na internetu</string>
+    <string name="netcheck_received">Pristupnici koji su je primili i proslijedili na internet: %1$d</string>
+    <string name="netcheck_none">Nijedna vaša stranica nema ovu poruku.</string>
+    <string name="netcheck_info">Pristupnici su uređaji koji prosljeđuju poruke s radija na internet. Popis dolazi s vaših stranica (MeshView i lorastats.pl) i traži se tek kad otvorite ovaj prozor. Pristupnik koji nije na popisu ne znači da poruku nitko nije primio: netko bez interneta je možda ima. Pločice s četiri znaka su uređaji koje vaš radio ne poznaje.</string>
+</resources>

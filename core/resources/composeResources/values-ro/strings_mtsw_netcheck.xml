@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Verifică pe internet</string>
+    <string name="netcheck_received">Gateway-uri care au primit-o și au trimis-o pe internet: %1$d</string>
+    <string name="netcheck_none">Niciuna dintre paginile tale nu are acest mesaj.</string>
+    <string name="netcheck_info">Gateway-urile sunt dispozitive care trimit mesajele de la radio pe internet. Lista vine din paginile tale (MeshView și lorastats.pl) și se cere doar când deschizi această fereastră. Un gateway care nu este în listă nu înseamnă că nimeni nu a primit mesajul: cineva fără internet poate să îl aibă. Plăcuțele cu patru caractere sunt dispozitive pe care radioul tău nu le cunoaște.</string>
+</resources>

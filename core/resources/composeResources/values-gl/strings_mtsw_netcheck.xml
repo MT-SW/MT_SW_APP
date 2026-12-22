@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Comprobar en internet</string>
+    <string name="netcheck_received">Pasarelas que o recibiron e o pasaron a internet: %1$d</string>
+    <string name="netcheck_none">Ningunha das túas páxinas ten esta mensaxe.</string>
+    <string name="netcheck_info">As pasarelas son dispositivos que pasan as mensaxes da radio a internet. A lista vén das túas páxinas (MeshView e lorastats.pl) e pídese só ao abrir esta xanela. Que unha pasarela non estea na lista non quere dicir que ninguén recibise a mensaxe: alguén sen internet pode telo. As placas de catro caracteres son dispositivos que a túa radio non coñece.</string>
+</resources>

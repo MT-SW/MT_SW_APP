@@ -47,12 +47,15 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.nethistory_add
 import org.meshtastic.core.resources.nethistory_address
 import org.meshtastic.core.resources.nethistory_examples
+import org.meshtastic.core.resources.nethistory_hours
 import org.meshtastic.core.resources.nethistory_info
 import org.meshtastic.core.resources.nethistory_mine
 import org.meshtastic.core.resources.nethistory_none
 import org.meshtastic.core.resources.nethistory_own
 import org.meshtastic.core.resources.nethistory_remove
 import org.meshtastic.core.resources.nethistory_title
+import org.meshtastic.core.resources.netmqtt_text
+import org.meshtastic.core.resources.netmqtt_title
 import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InfoButton
@@ -61,6 +64,8 @@ import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
+
+private val mqttHours = listOf(6, 12, 24, 48, 72)
 
 private fun meshView(address: String) = HistorySource(HistorySourceType.MESHVIEW, address)
 
@@ -131,9 +136,21 @@ fun InternetHistoryScreen(onBack: () -> Unit) {
             for (source in sources) {
                 SourceRow(source, stringResource(Res.string.nethistory_remove)) { prefs.remove(source) }
             }
+            Heading(stringResource(Res.string.netmqtt_title))
+            Text(stringResource(Res.string.netmqtt_text), style = MaterialTheme.typography.bodyMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (hours in mqttHours) {
+                    val source = HistorySource(HistorySourceType.MQTT, hours.toString())
+                    val name = stringResource(Res.string.nethistory_hours, hours)
+                    AssistChip(
+                        onClick = { prefs.add(source) },
+                        label = { Text(if (source in sources) "✓ $name" else name) },
+                    )
+                }
+            }
             Heading(stringResource(Res.string.nethistory_own))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (option in HistorySourceType.entries - HistorySourceType.LORASTATS) {
+                for (option in HistorySourceType.entries - HistorySourceType.LORASTATS - HistorySourceType.MQTT) {
                     val name = typeName(option)
                     AssistChip(
                         onClick = { type = option },
@@ -170,6 +187,7 @@ private fun typeName(type: HistorySourceType): String = when (type) {
     HistorySourceType.LORASTATS -> "lorastats.pl"
     HistorySourceType.MESHMAP -> "MeshMap"
     HistorySourceType.POTATOMESH -> "PotatoMesh"
+    HistorySourceType.MQTT -> "MQTT"
 }
 
 @Composable

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Ellenőrzés az interneten</string>
+    <string name="netcheck_received">Átjárók, amelyek megkapták és továbbították az internetre: %1$d</string>
+    <string name="netcheck_none">Egyik oldaladon sincs meg ez az üzenet.</string>
+    <string name="netcheck_info">Az átjárók olyan eszközök, amelyek a rádióból az internetre továbbítják az üzeneteket. A lista az oldalaidról származik (MeshView és lorastats.pl), és csak akkor kérdezi le, ha megnyitod ezt az ablakot. Ha egy átjáró nincs a listán, az nem jelenti, hogy senki nem kapta meg az üzenetet: lehet, hogy valaki internet nélkül megkapta. A négy karakteres táblák olyan eszközök, amelyeket a rádiód nem ismer.</string>
+</resources>

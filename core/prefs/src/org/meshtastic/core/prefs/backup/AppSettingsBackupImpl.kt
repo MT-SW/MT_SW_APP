@@ -271,6 +271,8 @@ class AppSettingsBackupImpl(
             setOf(
                 // The one-day journal of received messages stays in the app's own memory.
                 "received_journal",
+                // Messages heard over MQTT for the last hours: the same rule.
+                "history_mqtt_buffer",
                 "whats_new_seen_build",
                 "whats_new_seen_stable",
                 "whats_new_full_pending",

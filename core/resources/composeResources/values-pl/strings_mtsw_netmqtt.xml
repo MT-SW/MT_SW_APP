@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Zbieraj z MQTT</string>
+    <string name="netmqtt_text">Aplikacja słucha serwera MQTT ustawionego w Twoim urządzeniu i przechowuje wiadomości kanałów przez wybrany czas. Do czatu trafiają dopiero po naciśnięciu chmurki. Zużywa trochę danych i baterii; na iPhonie i w przeglądarce działa tylko przy otwartej aplikacji. Aby wyłączyć, usuń je ze swoich źródeł.</string>
+</resources>

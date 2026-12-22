@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Patikrinti internete</string>
+    <string name="netcheck_received">Šliuzai, kurie tai gavo ir perdavė į internetą: %1$d</string>
+    <string name="netcheck_none">Nė viename iš tavo puslapių nėra šios žinutės.</string>
+    <string name="netcheck_info">Šliuzai yra įrenginiai, perduodantys žinutes iš radijo į internetą. Sąrašas gaunamas iš tavo puslapių (MeshView ir lorastats.pl) ir užklausiamas tik atidarius šį langą. Tai, kad šliuzo sąraše nėra, nereiškia, kad žinutės niekas negavo: ją gali turėti kas nors be interneto. Keturių simbolių žymos – tai įrenginiai, kurių tavo radijas nepažįsta.</string>
+</resources>

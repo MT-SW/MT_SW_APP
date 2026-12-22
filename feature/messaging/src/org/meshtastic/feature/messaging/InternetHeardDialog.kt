@@ -1,0 +1,163 @@
+/*
+ * Copyright (c) 2026 Meshtastic LLC
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.meshtastic.feature.messaging
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.di.graphAccessorOrNull
+import org.meshtastic.core.model.Node
+import org.meshtastic.core.model.NodeAddress
+import org.meshtastic.core.repository.tellsGateways
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.netcheck_info
+import org.meshtastic.core.resources.netcheck_none
+import org.meshtastic.core.resources.netcheck_received
+import org.meshtastic.core.resources.netcheck_title
+import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.NodeChip
+import org.meshtastic.core.ui.icon.CloudDownload
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
+import org.meshtastic.proto.User
+
+private const val SHORT_ID = 4
+
+/** Whether any of the person's pages can tell who received a message. */
+@Composable
+internal fun canCheckInternet(): Boolean {
+    val prefs = remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.historySourcePrefs }
+    val sources = prefs?.sources?.collectAsStateWithLifecycle()?.value.orEmpty()
+    return sources.any { it.type.tellsGateways }
+}
+
+/** The same answer in a window of its own, for a received message, which has no status window. */
+@Composable
+internal fun InternetHeardDialog(packetId: Int, onDismiss: () -> Unit) {
+    InfoWindow(
+        title = stringResource(Res.string.netcheck_title),
+        onDismiss = onDismiss,
+        compact = true,
+        info = { InfoButton(Res.string.netcheck_title, Res.string.netcheck_info) },
+    ) {
+        Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Gateways(packetId)
+        }
+    }
+}
+
+/** The cloud on the title line of a sent message's status window, next to the closing cross. */
+@Composable
+internal fun InternetHeardButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(MeshtasticIcons.CloudDownload, contentDescription = stringResource(Res.string.netcheck_title))
+    }
+    InfoButton(Res.string.netcheck_title, Res.string.netcheck_info)
+}
+
+/** Under the relays, once the cloud was pressed. */
+@Composable
+internal fun InternetHeardSection(packetId: Int) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Gateways(packetId)
+    }
+}
+
+/**
+ * Which gateways received this channel message, asked of the person's pages once, when shown. Known nodes show their
+ * own plates; an unknown one shows the last characters of its id.
+ */
+@Composable
+private fun ColumnScope.Gateways(packetId: Int) {
+    val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
+    var gateways by remember { mutableStateOf<List<Node>?>(null) }
+    LaunchedEffect(packetId) {
+        val numbers =
+            coroutineScope {
+                graph.historySourcePrefs.sources.value
+                    .filter { it.type.tellsGateways }
+                    .map { async { graph.internetHistory.heardBy(it, packetId) } }
+                    .awaitAll()
+                    .flatten()
+                    .distinct()
+            }
+        val known = graph.nodeRepository.nodeDBbyNum.value
+        gateways =
+            numbers.map { num ->
+                known[num]?.takeIf { it.user.short_name.isNotEmpty() }
+                    ?: Node(
+                        num = num,
+                        user =
+                        User.Builder()
+                            .also { it.short_name = NodeAddress.numToDefaultId(num).takeLast(SHORT_ID) }
+                            .build(),
+                    )
+            }
+    }
+    val found = gateways
+    when {
+        found == null -> CircularProgressIndicator()
+        found.isEmpty() ->
+            Text(
+                stringResource(Res.string.netcheck_none),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        else -> {
+            Text(
+                stringResource(Res.string.netcheck_received, found.size),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            FlowRow(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                found.forEach { node -> NodeChip(node = node) }
+            }
+        }
+    }
+}

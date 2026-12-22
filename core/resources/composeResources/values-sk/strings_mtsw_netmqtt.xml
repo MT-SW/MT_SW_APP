@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Uchovávať z MQTT</string>
+    <string name="netmqtt_text">Aplikácia počúva MQTT server nastavený vo vašom zariadení a uchováva správy kanála na zvolený čas. Do chatu sa dostanú až vtedy, keď stlačíte tlačidlo s oblakom. Spotrebúva trochu dát a batérie; na iPhone a v prehliadači funguje len pri otvorenej aplikácii. Ak ju chcete vypnúť, odstráňte ju zo zdrojov.</string>
+</resources>

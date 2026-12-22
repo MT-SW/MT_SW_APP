@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">בדיקה באינטרנט</string>
+    <string name="netcheck_received">שערים שקיבלו אותה והעבירו לאינטרנט: %1$d</string>
+    <string name="netcheck_none">אף אחד מהדפים שלך לא מכיל את ההודעה הזו.</string>
+    <string name="netcheck_info">שערים הם מכשירים שמעבירים הודעות מהרדיו לאינטרנט. הרשימה מגיעה מהדפים שלך (MeshView ו-lorastats.pl) ומתבקשת רק כשפותחים את החלון הזה. שער שאינו ברשימה לא אומר שאיש לא קיבל את ההודעה: מישהו בלי אינטרנט עשוי לקבל אותה. תוויות בארבעה תווים הן מכשירים שהרדיו שלך לא מכיר.</string>
+</resources>

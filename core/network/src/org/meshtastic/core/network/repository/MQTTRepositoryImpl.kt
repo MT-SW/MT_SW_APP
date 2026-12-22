@@ -617,7 +617,7 @@ private class DefaultMqttClientSession(private val delegate: MqttClient) : MqttC
     }
 }
 
-private fun defaultMqttClientFactory(setup: MqttClientSetup): MqttClientSession = DefaultMqttClientSession(
+internal fun defaultMqttClientFactory(setup: MqttClientSetup): MqttClientSession = DefaultMqttClientSession(
     MqttClient(setup.ownerId) {
         // mqtt-client 0.4.0 makes transport a required SPI: the client throws at connect if unset.
         // TCP/TLS (the default) + WebSocket off web, WebSocket only on web; all get the same private-CA trust

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">在網路上查詢</string>
+    <string name="netcheck_received">收到並轉發到網路的閘道器：%1$d</string>
+    <string name="netcheck_none">你的頁面都沒有這則訊息。</string>
+    <string name="netcheck_info">閘道器是把無線電訊息轉送到網路的裝置。清單來自你的頁面（MeshView 和 lorastats.pl），只在你打開此視窗時才會查詢。清單上沒有閘道器，並不代表沒有人收到這則訊息：沒有網路的人可能已經收到。四個字元的標牌是你的無線電不認識的裝置。</string>
+</resources>

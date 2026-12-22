@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">从 MQTT 保留</string>
+    <string name="netmqtt_text">应用会监听您设备上设置的 MQTT 服务器，并在所选时间内保留频道消息。只有在您点击云按钮时，这些消息才会进入聊天。会消耗一些流量和电量；在 iPhone 和浏览器上，只有应用打开时才会工作。要关闭，请从您的来源中移除。</string>
+</resources>

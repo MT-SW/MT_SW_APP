@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">İnternette kontrol et</string>
+    <string name="netcheck_received">Mesajı alıp internete ileten geçitler: %1$d</string>
+    <string name="netcheck_none">Sayfalarınızın hiçbirinde bu mesaj yok.</string>
+    <string name="netcheck_info">Geçitler, mesajları radyodan internete ileten cihazlardır. Liste sayfalarınızdan (MeshView ve lorastats.pl) gelir ve yalnızca bu pencereyi açtığınızda istenir. Listede geçit olmaması kimsenin mesajı almadığı anlamına gelmez: internetsiz biri almış olabilir. Dört karakterli plakalar, radyonuzun tanımadığı cihazlardır.</string>
+</resources>

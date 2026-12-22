@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">MQTTから保持</string>
+    <string name="netmqtt_text">アプリは端末に設定されたMQTTサーバーを待ち受け、選んだ時間だけチャンネルのメッセージを保持します。雲のボタンを押したときだけチャットに届きます。データとバッテリーを少し使います。iPhoneとブラウザではアプリを開いている間だけ動作します。オフにするには、ソースから削除してください。</string>
+</resources>

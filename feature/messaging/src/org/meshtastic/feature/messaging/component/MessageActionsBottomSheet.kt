@@ -44,6 +44,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.getAckProofStatusRes
+import org.meshtastic.core.resources.netcheck_title
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.action_copy_message
 import org.meshtastic.core.resources.action_delete_message
@@ -73,6 +74,7 @@ import org.meshtastic.core.resources.show_translation
 import org.meshtastic.core.resources.timestamp
 import org.meshtastic.core.resources.translate
 import org.meshtastic.core.resources.unmute_sender_action
+import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.AddReaction
 import org.meshtastic.core.ui.icon.Copy
 import org.meshtastic.core.ui.icon.Dangerous
@@ -121,6 +123,8 @@ fun MessageActionsContent(
     senderMuted: Boolean = false,
     /** Null hides the row; otherwise it reads the message aloud. */
     onReadAloud: (() -> Unit)? = null,
+    /** Null hides the row: private chats, and no page that tells who received a message. */
+    onCheckInternet: (() -> Unit)? = null,
 ) {
     Column {
         // An archived conversation shows no reaction affordances: the send path refuses them, so offering the row
@@ -200,6 +204,14 @@ fun MessageActionsContent(
                     role = Role.Button,
                     onClick = onStatus,
                 ),
+            )
+        }
+
+        if (onCheckInternet != null) {
+            ListItem(
+                content = { Text(stringResource(Res.string.netcheck_title)) },
+                leadingContent = { Icon(MeshtasticIcons.Language, contentDescription = null) },
+                modifier = Modifier.clickable(role = Role.Button, onClick = onCheckInternet),
             )
         }
 

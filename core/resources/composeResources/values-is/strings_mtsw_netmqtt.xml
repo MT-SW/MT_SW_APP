@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Geyma úr MQTT</string>
+    <string name="netmqtt_text">Forritið hlustar á MQTT-þjóninn sem stilltur er í tækinu og geymir skilaboð rásarinnar í valinn tíma. Þau berast í spjallið aðeins þegar þú ýtir á skýjahnappinn. Notar nokkur gögn og rafhlöðu; á iPhone og í vafranum virkar það aðeins meðan forritið er opið. Til að slökkva á því skaltu fjarlægja það úr heimildunum.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Vérifier sur internet</string>
+    <string name="netcheck_received">Passerelles qui l\'ont reçu et transmis à internet : %1$d</string>
+    <string name="netcheck_none">Aucune de vos pages ne contient ce message.</string>
+    <string name="netcheck_info">Les passerelles sont des appareils qui transmettent les messages de la radio vers internet. La liste provient de vos pages (MeshView et lorastats.pl) et n\'est demandée que lorsque vous ouvrez cette fenêtre. Une passerelle absente de la liste ne signifie pas que personne n\'a reçu le message : quelqu\'un sans internet peut l\'avoir. Les plaques à quatre caractères sont des appareils que votre radio ne connaît pas.</string>
+</resources>

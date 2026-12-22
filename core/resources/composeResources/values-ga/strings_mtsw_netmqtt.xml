@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Coinnigh ó MQTT</string>
+    <string name="netmqtt_text">Éisteann an aip leis an bhfreastalaí MQTT atá socraithe ar do ghléas agus coinníonn sí teachtaireachtaí an chainéil ar feadh an ama roghnaithe. Ní shroicheann siad an comhrá ach nuair a bhrúnn tú cnaipe an scamaill. Úsáideann sí beagán sonraí agus cadhnra; ar iPhone agus sa bhrabhsálaí oibríonn sí ach fad is atá an aip oscailte. Chun í a mhúchadh, bain as do chuid foinsí í.</string>
+</resources>

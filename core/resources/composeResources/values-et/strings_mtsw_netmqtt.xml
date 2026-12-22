@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Hoia MQTT-st</string>
+    <string name="netmqtt_text">Rakendus kuulab sinu seadmes seadistatud MQTT serverit ja hoiab kanalisõnumeid valitud aja. Need jõuavad vestlusse alles siis, kui puudutad pilvenuppu. Kasutab natuke andmeid ja akut; iPhone\'is ja brauseris töötab ainult siis, kui rakendus on avatud. Väljalülitamiseks eemalda see allikatest.</string>
+</resources>

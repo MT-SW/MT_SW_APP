@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Bewaren van MQTT</string>
+    <string name="netmqtt_text">De app luistert naar de MQTT-server die op uw apparaat is ingesteld en bewaart kanaalberichten voor de gekozen tijd. Ze komen alleen in de chat terecht als u op de wolkknop tikt. Gebruikt wat data en batterij; op iPhone en in de browser werkt het alleen zolang de app open is. Om het uit te schakelen, verwijdert u het uit uw bronnen.</string>
+</resources>

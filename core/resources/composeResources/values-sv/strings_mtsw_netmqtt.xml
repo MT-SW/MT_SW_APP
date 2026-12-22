@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Behåll från MQTT</string>
+    <string name="netmqtt_text">Appen lyssnar på MQTT-servern som är inställd i din enhet och sparar kanalmeddelanden under vald tid. De når chatten först när du trycker på molnknappen. Använder lite data och batteri; på iPhone och i webbläsaren fungerar den bara medan appen är öppen. För att stänga av den, ta bort den från dina källor.</string>
+</resources>

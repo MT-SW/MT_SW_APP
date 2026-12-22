@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Shranjuj iz MQTT</string>
+    <string name="netmqtt_text">Aplikacija posluša MQTT strežnik, nastavljen v vaši napravi, in shranjuje sporočila kanala za izbrani čas. V klepet pridejo šele, ko tapnete gumb z oblakom. Porabi nekaj podatkov in baterije; na iPhoneu in v brskalniku deluje le, dokler je aplikacija odprta. Za izklop jo odstranite iz virov.</string>
+</resources>

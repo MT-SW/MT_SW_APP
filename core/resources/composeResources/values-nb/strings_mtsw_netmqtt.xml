@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_title">Behold fra MQTT</string>
+    <string name="netmqtt_text">Appen lytter etter MQTT-serveren som er satt på enheten din, og beholder kanalmeldinger i valgt tid. De kommer bare til chatten når du trykker på skyknappen. Bruker litt data og batteri; på iPhone og i nettleseren fungerer den bare mens appen er åpen. For å slå den av, fjern den fra kildene dine.</string>
+</resources>

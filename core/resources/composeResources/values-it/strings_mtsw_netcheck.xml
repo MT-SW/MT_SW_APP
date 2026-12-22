@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netcheck_title">Verifica su internet</string>
+    <string name="netcheck_received">Gateway che l\'hanno ricevuto e inoltrato a internet: %1$d</string>
+    <string name="netcheck_none">Nessuna delle tue pagine contiene questo messaggio.</string>
+    <string name="netcheck_info">I gateway sono dispositivi che inoltrano i messaggi dalla radio a internet. L\'elenco arriva dalle tue pagine (MeshView e lorastats.pl) e viene richiesto solo quando apri questa finestra. Un gateway che non è nell\'elenco non significa che nessuno abbia ricevuto il messaggio: qualcuno senza internet potrebbe averlo. Le targhette a quattro caratteri sono dispositivi che la tua radio non conosce.</string>
+</resources>

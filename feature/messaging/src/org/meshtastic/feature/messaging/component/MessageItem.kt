@@ -115,6 +115,7 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.isAckProofForged
 import org.meshtastic.core.repository.MuteDurations
+import org.meshtastic.core.repository.tellsGateways
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.nethistory_mark
 import org.meshtastic.core.resources.a11y_message_from
@@ -188,6 +189,7 @@ import org.meshtastic.core.ui.util.HikeImporter
 import org.meshtastic.core.ui.util.HikeLinks
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.createClipEntry
+import org.meshtastic.feature.messaging.InternetHeardDialog
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.feature.messaging.downloadImageBytes
 import org.meshtastic.feature.messaging.isOwnImageHost
@@ -286,6 +288,12 @@ fun MessageItem(
         ),
 ) {
     var activeSheet by remember { mutableStateOf<ActiveSheet?>(null) }
+    val historyPrefs =
+        remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>()?.historySourcePrefs }
+    var checkInternet by remember { mutableStateOf(false) }
+    if (checkInternet) {
+        InternetHeardDialog(packetId = message.packetId, onDismiss = { checkInternet = false })
+    }
     var fullScreenImageUrl by remember { mutableStateOf<String?>(null) }
     val clipboardManager = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
@@ -376,6 +384,20 @@ fun MessageItem(
                                     onToggleTranslation()
                                 },
                                 senderMuted = senderMuted,
+                                // Asked at the moment the sheet opens: the list of pages rarely changes.
+                                onCheckInternet =
+                                if (
+                                    !isLocal &&
+                                    !isDirectMessage &&
+                                    historyPrefs?.sources?.value.orEmpty().any { it.type.tellsGateways }
+                                ) {
+                                    {
+                                        activeSheet = null
+                                        checkInternet = true
+                                    }
+                                } else {
+                                    null
+                                },
                                 onReadAloud = {
                                     activeSheet = null
                                     speaker.speak(bodyText)
