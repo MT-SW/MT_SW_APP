@@ -67,6 +67,7 @@ private const val DEFAULT_AWAY_MS = 2 * HOUR_MS
 
 /** "I will be back by": set the time, confirm on return; without that the SOS goes out by itself. */
 @Composable
+@Suppress("LongMethod", "ModifierMissing")
 fun ReturnGuardScreen(onBack: () -> Unit) {
     val graph = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>() }
     val plan by graph.fieldGuardPrefs.plan.collectAsStateWithLifecycle()

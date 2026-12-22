@@ -121,7 +121,7 @@ class MessageRevealState {
 }
 
 /** Null when the person chose the old way (the arrow to the new messages). */
-@Suppress("LongParameterList", "CyclomaticComplexMethod")
+@Suppress("LongParameterList", "CyclomaticComplexMethod", "LoopWithTooManyJumpStatements")
 @Composable
 internal fun rememberMessageReveal(
     contactKey: String,

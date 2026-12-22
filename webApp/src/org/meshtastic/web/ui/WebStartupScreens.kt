@@ -124,6 +124,7 @@ internal fun MovedToAnotherTab(onUseHere: () -> Unit) {
 
 /** Our logo with a thin line filling under it, the same as the page shows before the app draws. */
 @Composable
+@Suppress("MultipleEmitters")
 private fun WaitingMark() {
     val fill by
         rememberInfiniteTransition(label = "waiting")

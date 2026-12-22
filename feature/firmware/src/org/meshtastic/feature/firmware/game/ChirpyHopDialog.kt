@@ -72,6 +72,7 @@ private const val PERCENT = 100
 
 /** Offers the game from an update's progress view. */
 @Composable
+@Suppress("CompositionLocalAllowlist")
 fun ChirpyHopPlayButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     FilledTonalButton(onClick = onClick, modifier = modifier) {
         Icon(MeshtasticIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))

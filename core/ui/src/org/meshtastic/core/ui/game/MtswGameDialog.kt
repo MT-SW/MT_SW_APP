@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MatchingDeclarationName")
+
 package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.layout.Arrangement
@@ -87,6 +89,7 @@ enum class MtswGame(val id: String, val title: StringResource, val info: StringR
  * view; closing the game never touches the update.
  */
 @Composable
+@Suppress("LongMethod")
 fun MtswGameDialog(
     game: MtswGame,
     onClose: () -> Unit,

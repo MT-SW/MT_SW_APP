@@ -92,12 +92,6 @@ object Coverage {
     private const val ERROR_MARGIN_DB = -200f
 
     /**
-     * @param clutterAt height (m above ground) of buildings and trees at a point, or null for bare terrain. It is added
-     *   to the terrain of the in-between samples only: the centre's neighbourhood
-     *   ([PlannerClutter.CLEAR_AROUND_ANTENNA_M]) and the receiving point itself stay on the ground.
-     */
-
-    /**
      * The margin (dB) of the single link from the station of [input] to [to], over the bare terrain; 0 or more means
      * the two should hear each other. Null when the model cannot work the path out.
      */
@@ -138,6 +132,11 @@ object Coverage {
         return (eirp - patternLoss - tilt - res.lossDb + reflectionAt(input, distance) - sens).toFloat()
     }
 
+    /**
+     * @param clutterAt height (m above ground) of buildings and trees at a point, or null for bare terrain. It is added
+     *   to the terrain of the in-between samples only: the centre's neighbourhood
+     *   ([PlannerClutter.CLEAR_AROUND_ANTENNA_M]) and the receiving point itself stay on the ground.
+     */
     fun compute(
         input: CoverageInput,
         elevationAt: (lat: Double, lon: Double) -> Double,

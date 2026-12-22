@@ -78,6 +78,7 @@ private enum class JournalFilter(val label: StringResource) {
 
 /** What came in during the last day, one card for a message. */
 @Composable
+@Suppress("ModifierMissing")
 fun ReceivedHistoryScreen(onBack: () -> Unit) {
     val graph = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>() }
     val entries by graph.receivedJournal.entries.collectAsStateWithLifecycle()

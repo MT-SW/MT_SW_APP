@@ -126,6 +126,7 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
         }
     }
 
+    @Suppress("ReturnCount")
     private suspend fun read(url: String): String? {
         recent[url]?.let { (at, body) -> if (nowMillis - at < REUSE_MS) return body }
         // In a browser the pages refuse other origins, so our server passes the request on.
@@ -151,6 +152,7 @@ class InternetHistoryImpl(private val client: HttpClient, private val mqtt: Mqtt
         return list.mapNotNull { (it as? JsonObject)?.let { o -> safeCatching { message(source, o) }.getOrNull() } }
     }
 
+    @Suppress("ReturnCount")
     private fun message(source: HistorySource, o: JsonObject): HistoryMessage? {
         fun text(name: String): String? = (o[name] as? JsonPrimitive)?.takeUnless { it is JsonNull }?.content
         fun number(name: String): Long? = text(name)?.toLongOrNull()

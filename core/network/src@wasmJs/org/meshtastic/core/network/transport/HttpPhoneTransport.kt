@@ -130,7 +130,7 @@ class HttpPhoneTransport(private val baseUrls: List<String>, override val identi
         }
     }
 
-    @Suppress("TooGenericExceptionCaught")
+    @Suppress("TooGenericExceptionCaught", "ThrowsCount")
     override suspend fun send(frame: Frame) {
         val http = client
         val url = base

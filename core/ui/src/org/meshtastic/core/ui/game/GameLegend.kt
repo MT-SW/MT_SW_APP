@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MagicNumber")
+
 package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.Canvas
@@ -76,6 +78,7 @@ private const val ZOOM = 6.5f
 
 /** What is what on the board, next to the game so nobody has to open the description. */
 @Composable
+@Suppress("LongMethod")
 internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier, scrolls: Boolean = true) {
     val primary = MaterialTheme.colorScheme.primary
     val tertiary = MaterialTheme.colorScheme.tertiary

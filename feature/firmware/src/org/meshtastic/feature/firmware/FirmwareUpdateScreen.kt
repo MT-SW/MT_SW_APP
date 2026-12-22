@@ -824,6 +824,7 @@ private const val STATUS_OUT_MS = 250
 private const val STATUS_IN_MS = 400
 
 @Composable
+@Suppress("ModifierNaming")
 private fun FirmwareContentColumn(
     state: FirmwareUpdateState,
     selectedReleaseType: FirmwareReleaseType,
@@ -1578,6 +1579,7 @@ private fun ModelPicker(
 
 /** The button with the chosen version; it opens the list of all versions, grouped by series. */
 @Composable
+@Suppress("ComposableParamOrder")
 private fun VersionPicker(
     releases: List<FirmwareRelease>,
     selected: FirmwareRelease?,

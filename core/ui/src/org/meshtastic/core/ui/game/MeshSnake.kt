@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MagicNumber")
+
 package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.Canvas
@@ -142,6 +144,7 @@ private class Snake {
 }
 
 @Composable
+@Suppress("LongMethod")
 internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
     var snake by remember { mutableStateOf(Snake()) }
     val fx = remember(snake) { GameFx() }

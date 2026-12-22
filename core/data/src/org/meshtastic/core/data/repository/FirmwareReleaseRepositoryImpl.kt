@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("TooManyFunctions")
+
 package org.meshtastic.core.data.repository
 
 import co.touchlab.kermit.Logger
@@ -139,6 +141,7 @@ open class FirmwareReleaseRepositoryImpl(
         tag = "FirmwareReleaseRepository",
     )
 
+    @Suppress("ReturnCount")
     override suspend fun listReleases(type: FirmwareReleaseType): List<FirmwareRelease> {
         if (type == FirmwareReleaseType.MTSW) return listMtswReleases()
         if (type != FirmwareReleaseType.STABLE && type != FirmwareReleaseType.ALPHA) return emptyList()

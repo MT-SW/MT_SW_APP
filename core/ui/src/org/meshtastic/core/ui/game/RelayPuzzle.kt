@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MagicNumber")
+
 package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.Canvas
@@ -78,6 +80,7 @@ import kotlin.random.Random
 
 /** Place relays so that the message gets from A to B past the mountains. [solved] levels open the next ones. */
 @Composable
+@Suppress("CyclomaticComplexMethod", "LambdaParameterInRestartingEffect", "LongMethod", "ParameterNaming")
 internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
     var number by remember { mutableIntStateOf(solved.coerceAtMost(RelayLevels.lastIndex)) }
     // Progress deleted: back to the first level.

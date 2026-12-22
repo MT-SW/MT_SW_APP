@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-@file:Suppress("UnusedParameter") // read by name inside the js() bodies
+@file:Suppress("UnusedParameter", "MagicNumber") bodies
 
 package org.meshtastic.core.data.radio
 
@@ -93,7 +93,7 @@ internal class WebGattTransport(private val device: String, override val identit
         }
     }
 
-    @Suppress("TooGenericExceptionCaught")
+    @Suppress("TooGenericExceptionCaught", "ThrowsCount")
     override suspend fun send(frame: Frame) {
         if (!open) throw MeshtasticException.Transport("Bluetooth link is closed")
         val bytes = frame.bytes.toByteArray()

@@ -64,6 +64,7 @@ import org.meshtastic.feature.settings.component.ExpressiveSection
 
 /** Our three games. */
 @Composable
+@Suppress("ModifierMissing")
 fun GamesScreen(onBack: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<MtswGame?>(null) }
     val scores = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().gameScores }

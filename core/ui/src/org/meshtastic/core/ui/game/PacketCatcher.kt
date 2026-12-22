@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MagicNumber")
+
 package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.Canvas
@@ -162,6 +164,7 @@ internal class CatchField {
 private const val MOVE_SPEED = 1.3f
 
 @Composable
+@Suppress("LongMethod")
 internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
     var field by remember { mutableStateOf(CatchField()) }
     val fx = remember(field) { GameFx() }

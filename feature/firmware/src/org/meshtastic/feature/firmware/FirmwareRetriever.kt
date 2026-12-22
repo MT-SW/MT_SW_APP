@@ -476,6 +476,7 @@ open class FirmwareRetriever(private val fileHandler: FirmwareFileHandler) {
         }
     }
 
+    @Suppress("ReturnCount")
     private suspend fun downloadChecked(
         url: String,
         fileName: String,

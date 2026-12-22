@@ -163,6 +163,7 @@ class MqttHistoryMonitorImpl(
     }
 
     /** Anything unreadable, private, or not a text to a channel is dropped. */
+    @Suppress("ReturnCount")
     private fun keep(payload: ByteArray, setup: Setup) {
         safeCatching {
             val envelope = ServiceEnvelope.ADAPTER.decode(payload)

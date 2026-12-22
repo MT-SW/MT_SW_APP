@@ -84,6 +84,7 @@ private const val NAME_PROBES = 20
  * conversation. [channelName] puts the channel of the same name at the top.
  */
 @Composable
+@Suppress("ModifierMissing")
 fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () -> Unit, atLeastHours: Int? = null) {
     val graph = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>() }
     val scope = rememberCoroutineScope()
@@ -183,6 +184,7 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
 
 /** SOS calls among the added messages: they came in without an alarm, so they are named here, in red. */
 @Composable
+@Suppress("MultipleEmitters")
 private fun SosFound(added: List<HistoryMessage>, nodes: Map<Int, Node>) {
     val calls = added.filter { SosMarker.isSos(it.text) }
     if (calls.isEmpty()) return
@@ -229,6 +231,7 @@ private suspend fun channelNames(
 }
 
 @Composable
+@Suppress("MultipleEmitters")
 private fun ChannelList(
     messages: List<HistoryMessage>,
     names: Map<Pair<HistorySource, String>, String>,

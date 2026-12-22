@@ -77,6 +77,7 @@ class FieldGuardMonitorImpl(
         }
     }
 
+    @Suppress("ReturnCount")
     private suspend fun checkPlan() {
         val plan = prefs.plan.value ?: return
         if (plan.sent) return

@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MagicNumber")
+
 package org.meshtastic.feature.map.planner.ui
 
 import androidx.compose.foundation.clickable
@@ -132,6 +134,7 @@ fun SitePinsButton(nodeNum: Int?, onSearch: (() -> Unit)? = null) {
  * foot of the map, and the narrow numbered list at the right edge, which is the legend of the pins.
  */
 @Composable
+@Suppress("LambdaParameterInRestartingEffect")
 fun SitePinsOverlay(
     nodeNum: Int?,
     onFocus: (lat: Double, lon: Double) -> Unit,

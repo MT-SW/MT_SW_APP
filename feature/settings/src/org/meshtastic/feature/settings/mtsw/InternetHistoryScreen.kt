@@ -112,6 +112,7 @@ private fun examples(language: String): List<HistorySource> {
 
 /** The pages past channel messages are read from, when the person asks in a channel. */
 @Composable
+@Suppress("LongMethod", "ModifierMissing")
 fun InternetHistoryScreen(onBack: () -> Unit) {
     val prefs = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().historySourcePrefs }
     val sources by prefs.sources.collectAsStateWithLifecycle()

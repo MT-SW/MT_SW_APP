@@ -58,6 +58,7 @@ val FirmwareRelease.versionLabel: String
         }
 
 /** Null for a release without firmware files (nothing to install from it). */
+@Suppress("ReturnCount")
 fun GithubRelease.asMtswRelease(): FirmwareRelease? {
     if (draft) return null
     val version =
