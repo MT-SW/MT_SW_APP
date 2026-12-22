@@ -51,6 +51,7 @@ import org.meshtastic.core.common.util.isDesktopPlatform
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.util.toDistanceString
 import org.meshtastic.core.navigation.MapRoute
+import org.meshtastic.core.navigation.NodeDetailRoute
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.mesh_hud_open
 import org.meshtastic.core.resources.node_show_on_map
@@ -238,7 +239,8 @@ internal fun PositionInlineContent(
                             BestSiteRequest.radiusKm.value = meters / METERS_PER_KM
                             BestSiteRequest.count.value = count
                             BestSiteRequest.pinsOnly.value = true
-                            onAction(NodeDetailAction.Navigate(MapRoute.Map(plannerNodeNum = node.num)))
+                            // The places are shown on this node's own map, next to where its positions are kept.
+                            onAction(NodeDetailAction.Navigate(NodeDetailRoute.PositionLog(node.num)))
                         }
                 },
                 onDismiss = { chosenRadius = null },

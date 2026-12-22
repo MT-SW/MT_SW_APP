@@ -22,6 +22,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 object SitePins {
     val shown = MutableStateFlow<List<SiteCandidate>>(emptyList())
 
+    /** The node whose map asked for the places; null when the planner on the main map did. */
+    val owner = MutableStateFlow<Int?>(null)
+
     /** Set by a tap on a pin: the list of the places is to be shown. */
     val listOpen = MutableStateFlow(false)
 }

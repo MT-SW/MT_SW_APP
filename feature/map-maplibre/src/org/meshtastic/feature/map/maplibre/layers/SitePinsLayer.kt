@@ -43,8 +43,10 @@ private val PIN_COLOR = Color(0xFFD32F2F)
 
 /** The numbered pins of the suggested places; a tap on one opens their list. */
 @Composable
-internal fun SitePinsLayer() {
-    val sites by SitePins.shown.collectAsState()
+internal fun SitePinsLayer(ofNode: Int? = null) {
+    val all by SitePins.shown.collectAsState()
+    val owner by SitePins.owner.collectAsState()
+    val sites = if (owner == ofNode) all else emptyList()
     val source =
         rememberFeatureSource(sites) {
             FeatureCollection(

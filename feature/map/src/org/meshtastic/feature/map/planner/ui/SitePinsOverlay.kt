@@ -44,6 +44,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.planner_cancel
+import org.meshtastic.core.resources.planner_site_near_node
 import org.meshtastic.core.resources.planner_sites_better
 import org.meshtastic.core.resources.planner_sites_button
 import org.meshtastic.core.resources.planner_sites_legend
@@ -54,12 +55,14 @@ import org.meshtastic.core.resources.planner_sites_same
 import org.meshtastic.core.resources.planner_sites_searching
 import org.meshtastic.core.resources.planner_sites_title
 import org.meshtastic.core.resources.planner_sites_worse
-import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.util.BestSiteRequest
+import org.meshtastic.feature.map.component.MapButton
 import org.meshtastic.feature.map.planner.SiteCandidate
 import org.meshtastic.feature.map.planner.SitePins
 import org.meshtastic.feature.map.planner.state.PlannerSide
@@ -97,17 +100,21 @@ fun SitePinsOverlay(
     nodeNum: Int?,
     onFocus: (lat: Double, lon: Double) -> Unit,
     modifier: Modifier = Modifier,
+    /** Starts a search from this map; without it the button shows up only once there are places. */
+    onSearch: (() -> Unit)? = null,
     vm: PlannerViewModel = metroViewModel(),
 ) {
     val state by vm.uiState.collectAsState()
-    val pins by SitePins.shown.collectAsState()
+    val allPins by SitePins.shown.collectAsState()
+    val owner by SitePins.owner.collectAsState()
+    val pins = if (owner == nodeNum) allPins else emptyList()
+    val requested by BestSiteRequest.radiusKm.collectAsState()
     val listOpen by SitePins.listOpen.collectAsState()
     var asked by remember { mutableStateOf(false) }
 
-    LaunchedEffect(nodeNum) {
+    LaunchedEffect(nodeNum, requested) {
         val radius = BestSiteRequest.radiusKm.value
         if (nodeNum == null || radius == null || !BestSiteRequest.pinsOnly.value) return@LaunchedEffect
-        BestSiteRequest.radiusKm.value = null
         BestSiteRequest.pinsOnly.value = false
         val found = withTimeoutOrNull(NODE_WAIT_MS) { vm.nodesWithPosition.first { l -> l.any { it.num == nodeNum } } }
         val node = found?.firstOrNull { it.num == nodeNum }
@@ -122,7 +129,9 @@ fun SitePinsOverlay(
         vm.setSiteCount(BestSiteRequest.count.value)
         onFocus(node.lat, node.lon)
         asked = true
-        vm.findBestSites()
+        vm.findBestSites(forNode = nodeNum)
+        // Cleared last: it is a key of this effect.
+        BestSiteRequest.radiusKm.value = null
     }
 
     val progress = state.siteProgress
@@ -139,14 +148,26 @@ fun SitePinsOverlay(
             }
 
         pins.isNotEmpty() ->
-            Button(onClick = { SitePins.listOpen.value = true }, modifier = modifier) {
-                Text(stringResource(Res.string.planner_sites_button, pins.size))
-            }
+            MapButton(
+                icon = MeshtasticIcons.PinDrop,
+                contentDescription = stringResource(Res.string.planner_sites_button, pins.size),
+                onClick = { SitePins.listOpen.value = true },
+                modifier = modifier,
+                iconTint = MaterialTheme.colorScheme.primary,
+            )
 
         asked && state.coverageError != null ->
             Surface(modifier = modifier.widthIn(max = 320.dp), shape = MaterialTheme.shapes.large) {
                 Text(stringResource(Res.string.planner_sites_none), modifier = Modifier.padding(12.dp))
             }
+
+        onSearch != null ->
+            MapButton(
+                icon = MeshtasticIcons.PinDrop,
+                contentDescription = stringResource(Res.string.planner_site_near_node),
+                onClick = onSearch,
+                modifier = modifier,
+            )
     }
 
     if (listOpen && pins.isNotEmpty()) {

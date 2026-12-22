@@ -22,16 +22,23 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import org.jetbrains.compose.resources.stringResource
+import org.maplibre.compose.camera.CameraAnimation
+import org.maplibre.compose.camera.CameraUpdate
 import org.maplibre.compose.expressions.dsl.asNumber
 import org.maplibre.compose.expressions.dsl.const
 import org.maplibre.compose.expressions.dsl.feature
@@ -47,9 +54,16 @@ import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
 import org.maplibre.spatialk.geojson.Point
+import org.maplibre.spatialk.geojson.Position as GeoPosition
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.Node
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.planner_site_hint
+import org.meshtastic.core.resources.planner_site_radius
+import org.meshtastic.core.resources.planner_sites_count
+import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.theme.monoSafe
+import org.meshtastic.core.ui.util.BestSiteRequest
 import org.meshtastic.core.ui.util.LocalTrackOverlay
 import org.meshtastic.core.ui.util.SNR_LEGEND
 import org.meshtastic.core.ui.util.SNR_UNKNOWN_RGB
@@ -68,14 +82,15 @@ import org.meshtastic.feature.map.maplibre.geojson.lenientInt
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.feature.map.maplibre.geojson.toNodeChip
 import org.meshtastic.feature.map.maplibre.layers.NodeChipLayer
+import org.meshtastic.feature.map.maplibre.layers.SitePinsLayer
 import org.meshtastic.feature.map.maplibre.layers.TripStopsOnTrack
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.MapColors
+import org.meshtastic.feature.map.planner.ui.SitePinsOverlay
 import org.meshtastic.feature.map.trackFadeAlpha
 import org.meshtastic.feature.map.trackRecency
-import org.meshtastic.sdk.PositionUtils
-import org.maplibre.spatialk.geojson.Position as GeoPosition
 import org.meshtastic.proto.Position as ProtoPosition
+import org.meshtastic.sdk.PositionUtils
 
 private const val TRACK_POINT_KEY = "positionTime"
 
@@ -143,6 +158,9 @@ fun MapLibreNodeTrackMap(
 
     if (allPoints.isEmpty()) return
 
+    var chooseRadius by remember { mutableStateOf(false) }
+    var chosenRadius by remember { mutableStateOf<Int?>(null) }
+
     // The colour the rest of the app draws this node in. The track used to be a flat blue, which said nothing about
     // whose track it was — the Google flavor fades the node's own colour along it, and so does this now.
     val trackColor = node?.let { Color(it.colors.second).monoSafe() } ?: MapColors.Slate
@@ -151,12 +169,14 @@ fun MapLibreNodeTrackMap(
     val compareColor =
         compareNode?.let { Color(it.colors.second).monoSafe() }?.takeIf { it != trackColor } ?: MapColors.Highlight
 
+    val scope = rememberCoroutineScope()
     val mapState =
         rememberSecondaryMapState(basemaps) {
             // A LineString needs two coordinates; a filter tight enough to leave one point would otherwise throw.
             if (points.size > 1) TrackLineLayer(points = points, color = trackColor, snrByTime = snrByTime)
             // MT_SW: the pictures of the hikes that went along this track.
             TripStopsOnTrack(allPoints)
+            SitePinsLayer(ofNode = destNum)
             if (comparePoints.size > 1) CompareTrackLayer(points = comparePoints, color = compareColor)
             if (points.isNotEmpty()) {
                 TrackPointLayer(
@@ -201,6 +221,45 @@ fun MapLibreNodeTrackMap(
             },
         )
 
+        SitePinsOverlay(
+            nodeNum = destNum,
+            onFocus = { lat, lon ->
+                scope.launch {
+                    mapState.animateCamera(
+                        CameraUpdate(center = GeoPosition(longitude = lon, latitude = lat), zoom = PLACES_ZOOM),
+                        CameraAnimation.Ease.Standard,
+                    )
+                }
+            },
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = PLACES_TOP.dp, end = CARD_INSET.dp),
+            onSearch = { chooseRadius = true },
+        )
+
+        if (chooseRadius) {
+            // Around a node the search stays close by; wider areas are for the planner itself.
+            MeshtasticDialog(
+                title = stringResource(Res.string.planner_site_radius),
+                message = stringResource(Res.string.planner_site_hint),
+                choices = NEARBY_RADII_M.associate { meters -> "$meters m" to { chosenRadius = meters } },
+                onDismiss = { chooseRadius = false },
+            )
+        }
+        chosenRadius?.let { meters ->
+            MeshtasticDialog(
+                title = stringResource(Res.string.planner_sites_count),
+                choices =
+                BestSiteRequest.COUNTS.associate { count ->
+                    "$count" to
+                        {
+                            BestSiteRequest.count.value = count
+                            BestSiteRequest.pinsOnly.value = true
+                            BestSiteRequest.radiusKm.value = meters / METERS_PER_KM
+                        }
+                },
+                onDismiss = { chosenRadius = null },
+            )
+        }
+
         if (snrByTime != null || compare != null) {
             TrackLegend(
                 showSnr = snrByTime != null,
@@ -233,6 +292,13 @@ fun MapLibreNodeTrackMap(
         )
     }
 }
+
+private const val PLACES_TOP = 72
+private const val PLACES_ZOOM = 15.0
+private const val METERS_PER_KM = 1000.0
+
+@Suppress("MagicNumber")
+private val NEARBY_RADII_M = listOf(100, 200, 300, 500, 750, 1000)
 
 private fun ProtoPosition.toTrackPoint(): TrackPoint? {
     // Both axes required — one absent ordinate substituted as 0 dragged the track to the equator or the prime

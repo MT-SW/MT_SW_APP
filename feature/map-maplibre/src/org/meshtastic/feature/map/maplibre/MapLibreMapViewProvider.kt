@@ -54,7 +54,6 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.antenna.PlannerHandoff
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.Quality
-import org.meshtastic.core.ui.util.BestSiteRequest
 import org.meshtastic.core.ui.util.MapViewProvider
 import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.feature.map.MapLinksViewModel
@@ -244,7 +243,7 @@ class MapLibreMapViewProvider(
             }
 
             SitePinsOverlay(
-                nodeNum = screen.sitesNodeNum,
+                nodeNum = null,
                 onFocus = { lat, lon ->
                     scope.launch {
                         mapState.animateCamera(
@@ -374,8 +373,6 @@ private class MapScreenState {
     var plannerNodeNum by mutableStateOf<Int?>(null)
     var overlays by mutableStateOf(MapOverlays.all)
 
-    /** The node whose surroundings are to be searched for better places. */
-    var sitesNodeNum by mutableStateOf<Int?>(null)
 
     /** The node "Show on map" asked to centre on and draw above the others; null for a plain visit to the map. */
     var focusNodeNum by mutableStateOf<Int?>(null)
@@ -392,13 +389,8 @@ private fun rememberMapScreenState(waypointId: Int?, plannerNodeNum: Int?, focus
         state.focusNodeNum = focusNodeNum
         waypointId?.let { state.infoWaypointId = it }
         if (plannerNodeNum != null) {
-            // Places asked from a node are only pinned on the map; everything else opens the planner.
-            if (BestSiteRequest.pinsOnly.value) {
-                state.sitesNodeNum = plannerNodeNum
-            } else {
-                state.plannerNodeNum = plannerNodeNum
-                state.plannerOpen = true
-            }
+            state.plannerNodeNum = plannerNodeNum
+            state.plannerOpen = true
         }
     }
     return state

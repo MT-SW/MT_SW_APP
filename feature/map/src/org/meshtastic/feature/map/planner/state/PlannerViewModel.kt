@@ -615,7 +615,8 @@ class PlannerViewModel(
     }
 
     /** Looks for better places around the point of the coverage side. */
-    fun findBestSites() {
+    fun findBestSites(forNode: Int? = null) {
+        SitePins.owner.value = forNode
         val snapshot = _uiState.value
         if (!snapshot.end(snapshot.coverageSide).isComplete) {
             _uiState.update { it.copy(coverageError = PlannerError.COVERAGE_NEEDS_POINT) }
