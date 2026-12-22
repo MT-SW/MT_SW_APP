@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Тестна верзија у прегледачу: овај модел овде није могуће изабрати.</string>
+    <string name="ai_model_web_limit">Није све могуће користити, јер апликација ради у прегледачу.</string>
 </resources>

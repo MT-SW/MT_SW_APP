@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Testovací verze v prohlížeči: tento model zde nelze vybrat.</string>
+    <string name="ai_model_web_limit">Ne všechno lze použít, protože aplikace běží v prohlížeči.</string>
 </resources>

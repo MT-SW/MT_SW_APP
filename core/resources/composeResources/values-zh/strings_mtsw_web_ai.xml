@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">浏览器测试版：此模型无法在此处选择。</string>
+    <string name="ai_model_web_limit">由于应用在浏览器中运行，并非所有功能都可以使用。</string>
 </resources>

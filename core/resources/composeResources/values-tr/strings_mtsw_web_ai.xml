@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Tarayıcıda test sürümü: bu model burada seçilemez.</string>
+    <string name="ai_model_web_limit">Uygulama tarayıcıda çalıştığı için her şey kullanılamaz.</string>
 </resources>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Vèsyon tès nan navigatè a: model sa a pa ka chwazi isit la.</string>
+    <string name="ai_model_web_limit">Se pa tout bagay ki ka itilize, paske aplikasyon an mache nan yon navigatè.</string>
 </resources>

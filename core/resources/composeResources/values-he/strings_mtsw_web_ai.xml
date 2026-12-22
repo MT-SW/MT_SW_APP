@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">גרסת בדיקה בדפדפן: אי אפשר לבחור כאן את המודל הזה.</string>
+    <string name="ai_model_web_limit">לא הכול ניתן לשימוש, כי האפליקציה פועלת בדפדפן.</string>
 </resources>

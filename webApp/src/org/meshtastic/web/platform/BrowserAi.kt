@@ -36,7 +36,6 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.meshtastic.core.common.util.awaitOrThrowException
-import org.meshtastic.core.repository.AiEngine
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
 import org.meshtastic.core.repository.AiPlatform
@@ -65,7 +64,7 @@ class BrowserAi(private val uiPrefs: UiPrefs) :
 
     init {
         AiModels.platform = AiPlatform.DESKTOP
-        AiModels.unavailableEngines = setOf(AiEngine.WHISPER_CPP)
+        // Every model stays on the list; the ones outside this set are greyed out and cannot be downloaded or run.
         AiModels.limitedTo = setOf(AiModels.QWEN_08B, AiModels.BIELIK_15B)
     }
 

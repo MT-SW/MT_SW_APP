@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Тестова версія в браузері: цю модель тут не можна вибрати.</string>
+    <string name="ai_model_web_limit">Не все можна використовувати, оскільки застосунок працює у браузері.</string>
 </resources>

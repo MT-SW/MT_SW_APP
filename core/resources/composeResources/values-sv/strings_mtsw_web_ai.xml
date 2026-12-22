@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Testversion i webbläsaren: den här modellen går inte att välja här.</string>
+    <string name="ai_model_web_limit">Allt kan inte användas, eftersom appen körs i webbläsaren.</string>
 </resources>

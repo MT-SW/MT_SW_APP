@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">브라우저 테스트 버전: 이 모델은 여기에서 선택할 수 없습니다.</string>
+    <string name="ai_model_web_limit">앱이 브라우저에서 실행되므로 모든 기능을 사용할 수는 없습니다.</string>
 </resources>

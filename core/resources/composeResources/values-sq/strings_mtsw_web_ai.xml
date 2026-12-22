@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Version testues në shfletues: ky model nuk mund të zgjidhet këtu.</string>
+    <string name="ai_model_web_limit">Nuk gjithçka mund të përdoret, sepse aplikacioni funksionon në shfletues.</string>
 </resources>

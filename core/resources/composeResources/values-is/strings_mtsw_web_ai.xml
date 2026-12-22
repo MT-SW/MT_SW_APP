@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Prófunarútgáfa í vafra: ekki er hægt að velja þessa gerð hér.</string>
+    <string name="ai_model_web_limit">Ekki er hægt að nota allt, því forritið keyrir í vafra.</string>
 </resources>

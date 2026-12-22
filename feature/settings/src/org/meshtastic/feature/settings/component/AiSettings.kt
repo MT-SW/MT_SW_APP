@@ -180,6 +180,9 @@ internal fun AiSettings() {
 
     val assistantPossible = AiModels.ASSISTANT_SCREEN_READY && AiModels.forRole(AiRole.ASSISTANT).isNotEmpty()
 
+    // False where no model that can hear may be taken (the browser version).
+    val dictationPossible = AiModels.forRole(AiRole.DICTATION).any { it.offered }
+
     // The model in use for a function: the stored choice when it is installed, otherwise the first installed one.
     fun effectiveFor(role: AiRole, stored: String): AiModelInfo? {
         val ready = readyFor(role)
@@ -380,9 +383,12 @@ internal fun AiSettings() {
         )
         SwitchPreference(
             title = stringResource(Res.string.dictation_enabled_title),
-            summary = stringResource(Res.string.dictation_enabled_summary),
-            checked = dictationOn,
-            enabled = true,
+            summary =
+            stringResource(
+                if (dictationPossible) Res.string.dictation_enabled_summary else Res.string.ai_model_web_limit,
+            ),
+            checked = dictationOn && dictationPossible,
+            enabled = dictationPossible,
             onCheckedChange = { uiPrefs.setDictationEnabled(it) },
         )
         val externalMic by uiPrefs.dictationExternalMic.collectAsStateWithLifecycle()
@@ -390,7 +396,7 @@ internal fun AiSettings() {
             title = stringResource(Res.string.dictation_external_mic_title),
             summary = stringResource(Res.string.dictation_external_mic_summary),
             checked = externalMic,
-            enabled = true,
+            enabled = dictationPossible,
             onCheckedChange = { uiPrefs.setDictationExternalMic(it) },
         )
     }

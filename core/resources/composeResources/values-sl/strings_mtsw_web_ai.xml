@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Preizkusna različica v brskalniku: tega modela tukaj ni mogoče izbrati.</string>
+    <string name="ai_model_web_limit">Ni vse mogoče uporabiti, ker aplikacija deluje v brskalniku.</string>
 </resources>

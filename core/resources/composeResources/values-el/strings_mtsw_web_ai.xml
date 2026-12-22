@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Δοκιμαστική έκδοση στο πρόγραμμα περιήγησης: αυτό το μοντέλο δεν μπορεί να επιλεγεί εδώ.</string>
+    <string name="ai_model_web_limit">Δεν είναι όλα διαθέσιμα προς χρήση, επειδή η εφαρμογή λειτουργεί στο πρόγραμμα περιήγησης.</string>
 </resources>

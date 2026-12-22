@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <resources>
-    <string name="ai_model_web_limit">Leagan tástála sa bhrowsálaí: ní féidir an tsamhail seo a roghnú anseo.</string>
+    <string name="ai_model_web_limit">Ní féidir gach rud a úsáid, mar tá an aip ag rith i brabhsálaí.</string>
 </resources>
