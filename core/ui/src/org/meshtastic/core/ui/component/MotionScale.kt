@@ -37,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -236,7 +237,8 @@ fun Modifier.arriveIn(
     val distancePx = with(density) { (ARRIVE_RISE_DP * scale.coerceAtMost(ARRIVE_MAX_SCALE)).dp.toPx() }
     val side = if (fromLocal) 1f else -1f
     // The row grows from nothing, so the older ones are pushed up by the same steps: one movement, no jumps.
-    return layout { measurable, constraints ->
+    // Clipped to the growing row, so a message never shows over the box below it before its place is made.
+    return clipToBounds().layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
         val height = (placeable.height * progress.value).roundToInt()
         layout(placeable.width, height) { placeable.place(0, 0) }

@@ -19,6 +19,7 @@
 package org.meshtastic.feature.messaging
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -1298,7 +1299,8 @@ internal fun MessageInput(
     // D-pad focus search looks beyond the focused field's edge, so a trailing icon inside the field is unreachable.
     val tvMode = LocalTvMode.current
 
-    Column(modifier = modifier.fillMaxWidth()) {
+    // Sending empties the box and takes the row above it away: the list follows that height smoothly.
+    Column(modifier = modifier.fillMaxWidth().animateContentSize()) {
         val imageUpload by ChatImageUploader.state.collectAsState()
         ImageUploadBar(imageUpload)
         if (mentionActive) {

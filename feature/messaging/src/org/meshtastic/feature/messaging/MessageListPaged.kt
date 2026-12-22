@@ -18,6 +18,7 @@
 
 package org.meshtastic.feature.messaging
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -403,10 +404,18 @@ private fun MessageListPagedContent(
                     val isNewMessage =
                         message.receivedTime > (state.reveal?.startedAt ?: listOpenedAt) && message.uuid !in arrived
                     // While one grows, the others must follow it exactly, not with a movement of their own.
-                    val moves = enableAnimations && itemAnimations && arriving == 0
+                    val moves = enableAnimations && itemAnimations && arriving == 0 && !isNewMessage
                     val baseModifier = if (moves) motionItem() else Modifier
+                    // The message above changes its height when the next one of the same person lands (its time and
+                    // marks move down); that happens gradually too, not in one frame.
+                    val settling =
+                        if (enableAnimations && itemAnimations && !isNewMessage) {
+                            baseModifier.animateContentSize()
+                        } else {
+                            baseModifier
+                        }
                     val itemModifier =
-                        baseModifier.arriveIn(isNewMessage, message.fromLocal, message.uuid) { running ->
+                        settling.arriveIn(isNewMessage, message.fromLocal, message.uuid) { running ->
                             arriving += if (running) 1 else -1
                             if (!running) arrived += message.uuid
                         }
