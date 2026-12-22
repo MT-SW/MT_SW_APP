@@ -25,6 +25,7 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -117,7 +118,16 @@ class FloatingBarState {
      * The bar then moves under that list, so it does not cover the message field of the conversation.
      */
     val sideWidthPx: Int
-        get() = sideWidths.values.maxOrNull() ?: 0
+        get() = sideWidths.filterKeys { it !in leftBehind }.values.maxOrNull() ?: 0
+
+    // Screens of the tab just left: they stay for the length of the transition, but the bar no longer waits for them.
+    private val leftBehind = mutableStateMapOf<Any, Unit>()
+    private var tab: Any? = null
+
+    fun onTab(key: Any?) {
+        if (tab != null && tab != key) sideWidths.keys.toList().forEach { leftBehind[it] = Unit }
+        tab = key
+    }
 
     // One entry per screen: the one leaving a transition is disposed after the new one has set its width.
     private val sideWidths = mutableStateMapOf<Any, Int>()
@@ -128,6 +138,7 @@ class FloatingBarState {
 
     fun clearSideWidth(owner: Any) {
         sideWidths.remove(owner)
+        leftBehind.remove(owner)
     }
 }
 
@@ -185,7 +196,7 @@ private const val BAR_PADDING_DP = 6
 private const val ITEM_SIDE_PADDING_DP = 1
 private const val MIN_STEP_PX = 1f
 private const val CONTENT_ROOM_MS = 320
-private const val BAR_WIDTH_MS = 300
+private const val BAR_WIDTH_MS = 180
 
 /**
  * The floating navigation bar over the screen: the content fills the whole area (and is what the glass blurs), the bar
@@ -205,6 +216,7 @@ internal fun FloatingNavBarHost(
     val hazeState = rememberHazeState()
     val density = LocalDensity.current
     val state = remember { FloatingBarState() }
+    state.onTab(destinationKey)
     val keyboardUp = WindowInsets.ime.getBottom(density) > 0
     val hideStep = options[UiOptions.NAV_HIDE]
     val showStep = options[UiOptions.NAV_SHOW]
@@ -259,7 +271,12 @@ internal fun FloatingNavBarHost(
         if (state.sideWidthPx > 0 && fullWidthPx > 0) (state.sideWidthPx.toFloat() / fullWidthPx).coerceAtMost(1f) else 1f
     val pageScale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val barShare by
-        animateFloatAsState(widthShare, tween((BAR_WIDTH_MS * pageScale).roundToInt()), label = "BarWidth")
+        animateFloatAsState(
+            widthShare,
+            // Starts at full speed, so it answers the moment the tab is pressed.
+            tween((BAR_WIDTH_MS * pageScale).roundToInt(), easing = LinearOutSlowInEasing),
+            label = "BarWidth",
+        )
     val inset by animateDpAsState(if (visible) with(density) { barHeightPx.toDp() } else 0.dp, label = "BarInset")
     // Where the bar moves under the conversations list (or a screen runs under it), the content's bottom room changes:
     // it follows smoothly, so a field at the bottom of the screen does not jump.
