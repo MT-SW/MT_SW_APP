@@ -115,8 +115,8 @@ object WebFirmwareDevices {
 }
 
 /** The link closes its peripheral after each connect; a granted web device has to survive that for the next one. */
+@OptIn(ExperimentalKableApi::class)
 private class Reusable(private val device: Peripheral) : Peripheral by device {
-    @OptIn(ExperimentalKableApi::class)
     override val name: String?
         get() = device.name
 

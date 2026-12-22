@@ -191,7 +191,8 @@ private fun WebShell(uiViewModel: UIViewModel = metroViewModel()) {
 }
 
 /**
- * The installed-app side of the shell, once the database is open: keeps the origin's storage from eviction, hands the service worker what this page loaded, and opens notification clicks.
+ * The installed-app side of the shell, once the database is open: keeps the origin's
+ * storage from eviction, hands the service worker what this page loaded, and opens notification clicks.
  */
 @Suppress("ViewModelForwarding")
 @Composable

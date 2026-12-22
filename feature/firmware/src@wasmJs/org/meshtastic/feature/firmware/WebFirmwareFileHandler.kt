@@ -66,7 +66,9 @@ class WebFirmwareFileHandler(private val client: HttpClient) : FirmwareFileHandl
         client.fetchTextOrNull(url) ?: client.fetchTextOrNull(relay(url))
 
     override suspend fun downloadFile(url: String, fileName: String, onProgress: (Float) -> Unit): FirmwareArtifact? =
-        (fetchBytes(url, onProgress) ?: fetchBytes(relay(url), onProgress))?.let { store(it, fileName.substringAfterLast('/')) }
+        (fetchBytes(url, onProgress) ?: fetchBytes(relay(url), onProgress))?.let {
+            store(it, fileName.substringAfterLast('/'))
+        }
 
     /**
      * The same file through `fw` next to the page: the release hosts answer browsers from their own origins only, so our

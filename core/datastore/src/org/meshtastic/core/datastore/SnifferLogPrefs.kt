@@ -123,7 +123,8 @@ open class SnifferLogPrefs(private val store: CoreValues) {
     }
 
     /** Merge packets seen from several gateways/nodes for the same over-the-air transmission into one entry. */
-    open val groupByGateway: Flow<Boolean> = store.values.map { (it[PreferencesKeys.GROUP_BY_GATEWAY] as? Boolean) ?: true }
+    open val groupByGateway: Flow<Boolean> =
+        store.values.map { (it[PreferencesKeys.GROUP_BY_GATEWAY] as? Boolean) ?: true }
 
     open suspend fun setGroupByGateway(enabled: Boolean) {
         store.putAll(mapOf(PreferencesKeys.GROUP_BY_GATEWAY to enabled))

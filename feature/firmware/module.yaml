@@ -21,6 +21,7 @@ aliases:
 dependencies:
   - $libs.kotlinx.serialization.core
   - //core/ble
+  - $libs.kable.core
   - //core/common
   - //core/datastore
   - //core/di
@@ -45,7 +46,6 @@ dependencies@android:
   - $libs.nordic.dfu
 
 dependencies@nonWeb:
-  - $libs.kable.core
   - $libs.ktor.network
   - $libs.meshtastic.sdk.transport.ble
 

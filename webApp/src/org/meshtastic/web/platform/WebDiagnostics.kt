@@ -61,7 +61,8 @@ object WebDiagnostics : LogWriter() {
 
     /** What the lines are about: app version, and the radio's model and firmware once known. */
     fun describe(appVersion: String, hardware: String?, firmware: String?) {
-        environment = "app=$appVersion browser=\"${window.navigator.userAgent}\" hw=${hardware ?: "-"} fw=${firmware ?: "-"}"
+        val browser = window.navigator.userAgent
+        environment = "app=$appVersion browser=\"$browser\" hw=${hardware ?: "-"} fw=${firmware ?: "-"}"
         add("env $environment")
     }
 
