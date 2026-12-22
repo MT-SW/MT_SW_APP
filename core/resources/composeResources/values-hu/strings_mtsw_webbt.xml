@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">Firefoxban és a rá épülő böngészőkben (pl. Waterfox) hozzáadható a Bluetooth: telepítse a WebBT for Firefox bővítményt és annak WebBT Server programját is, majd indítsa újra a böngészőt. A program nélkül nem működik. Független projekt, saját felelősségre telepíti: https://github.com/stevennyman/webbt</string>
+</resources>

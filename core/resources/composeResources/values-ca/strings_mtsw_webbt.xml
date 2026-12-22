@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">Al Firefox i als navegadors que s'hi basen (com el Waterfox) es pot afegir Bluetooth: instal·leu el complement WebBT for Firefox i també el seu programa WebBT Server, i reinicieu el navegador. Sense el programa no funcionarà. És un projecte independent; l'instal·leu sota la vostra responsabilitat: https://github.com/stevennyman/webbt</string>
+</resources>

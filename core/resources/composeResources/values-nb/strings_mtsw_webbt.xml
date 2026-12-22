@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">I Firefox og nettlesere basert på den (f.eks. Waterfox) kan du legge til Bluetooth: installer tillegget WebBT for Firefox og også programmet WebBT Server, og start nettleseren på nytt. Uten programmet virker det ikke. Det er et uavhengig prosjekt, installasjon skjer på eget ansvar: https://github.com/stevennyman/webbt</string>
+</resources>

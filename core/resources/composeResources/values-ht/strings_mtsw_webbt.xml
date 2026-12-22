@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">Nan Firefox ak navigatè ki baze sou li (tankou Waterfox) ou ka ajoute Bluetooth: enstale ekstansyon WebBT for Firefox ak pwogram li a WebBT Server, epi rekòmanse navigatè a. San pwogram nan li pap mache. Se yon pwojè endepandan, w ap enstale li sou pwòp responsablite ou: https://github.com/stevennyman/webbt</string>
+</resources>

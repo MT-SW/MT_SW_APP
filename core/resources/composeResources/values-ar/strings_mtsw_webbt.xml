@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">في Firefox والمتصفحات المبنية عليه (مثل Waterfox) يمكنك إضافة البلوتوث: ثبّت إضافة WebBT for Firefox وبرنامجها WebBT Server، ثم أعد تشغيل المتصفح. لن يعمل بدون البرنامج. إنه مشروع مستقل، وتثبّته على مسؤوليتك: https://github.com/stevennyman/webbt</string>
+</resources>

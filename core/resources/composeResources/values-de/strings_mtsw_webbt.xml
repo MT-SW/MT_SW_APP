@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">In Firefox und darauf aufbauenden Browsern (z. B. Waterfox) lässt sich Bluetooth nachrüsten: Installiere das Add-on WebBT for Firefox und dazu das Programm WebBT Server, dann starte den Browser neu. Ohne das Programm funktioniert es nicht. Es ist ein unabhängiges Projekt, Installation auf eigene Gefahr: https://github.com/stevennyman/webbt</string>
+</resources>

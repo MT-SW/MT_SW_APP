@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">Në Firefox dhe shfletuesit e bazuar në të (p.sh. Waterfox) mund të shtoni Bluetooth: instaloni shtesën WebBT for Firefox dhe programin e saj WebBT Server, pastaj rinisni shfletuesin. Pa programin nuk funksionon. Është projekt i pavarur, e instaloni me përgjegjësinë tuaj: https://github.com/stevennyman/webbt</string>
+</resources>

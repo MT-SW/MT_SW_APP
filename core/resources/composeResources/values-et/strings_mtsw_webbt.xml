@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">Firefoxis ja sellel põhinevates brauserites (nt Waterfox) saab Bluetoothi lisada: paigalda lisand WebBT for Firefox ja ka selle programm WebBT Server, seejärel taaskäivita brauser. Ilma programmita see ei tööta. See on sõltumatu projekt, paigaldad omal vastutusel: https://github.com/stevennyman/webbt</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">У Firefox-у и прегледачима заснованим на њему (нпр. Waterfox) може се додати Bluetooth: инсталирајте додатак WebBT for Firefox и његов програм WebBT Server, затим поново покрените прегледач. Без програма неће радити. То је независан пројекат, инсталирате на сопствену одговорност: https://github.com/stevennyman/webbt</string>
+</resources>

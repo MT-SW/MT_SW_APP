@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">Firefox ir jos pagrindu sukurtose naršyklėse (pvz., Waterfox) galima pridėti Bluetooth: įdiekite priedą WebBT for Firefox ir jo programą WebBT Server, tada paleiskite naršyklę iš naujo. Be programos neveiks. Tai nepriklausomas projektas, diegiate savo atsakomybe: https://github.com/stevennyman/webbt</string>
+</resources>

@@ -206,6 +206,9 @@ open class ScannerViewModel(
     /** A card naming which transports this platform lacks and where to find them, or null when it needs none. */
     open val unsupportedTransportNotice: StringResource? = null
 
+    /** A second card saying how this platform can get a missing transport after all, or null when it cannot. */
+    open val unsupportedTransportHint: StringResource? = null
+
     /** The transport panes this platform can use, in selector order. Empty when none can reach a radio. */
     val availableTransports: List<DeviceType> by lazy {
         DeviceType.entries.filter {

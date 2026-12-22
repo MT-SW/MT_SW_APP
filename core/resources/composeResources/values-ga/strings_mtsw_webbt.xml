@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">In Firefox agus sna brabhsálaithe atá bunaithe air (m.sh. Waterfox) is féidir Bluetooth a chur leis: suiteáil an breiseán WebBT for Firefox agus a chlár WebBT Server freisin, ansin atosaigh an brabhsálaí. Ní oibreoidh sé gan an clár. Tionscadal neamhspleách é, suiteálann tú ar do phriacal féin é: https://github.com/stevennyman/webbt</string>
+</resources>

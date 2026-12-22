@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">在 Firefox 及以它為基礎的瀏覽器（如 Waterfox）中可以加入藍牙功能：安裝擴充元件 WebBT for Firefox 以及搭配程式 WebBT Server，然後重新啟動瀏覽器。沒有該程式將無法運作。這是獨立專案，安裝風險自負： https://github.com/stevennyman/webbt</string>
+</resources>

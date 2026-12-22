@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">Firefoxとそれを基にしたブラウザー（Waterfoxなど）ではBluetoothを追加できます。アドオン「WebBT for Firefox」とプログラム「WebBT Server」の両方をインストールして、ブラウザーを再起動してください。プログラムがないと動きません。独立したプロジェクトのため、自己責任でインストールしてください： https://github.com/stevennyman/webbt</string>
+</resources>

@@ -33,6 +33,7 @@ import org.meshtastic.core.repository.RadioPrefs
 import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.web_bluetooth_firefox_hint
 import org.meshtastic.core.resources.web_bluetooth_unsupported
 import org.meshtastic.core.resources.web_serial_unsupported
 import org.meshtastic.core.resources.web_transports_unsupported
@@ -93,4 +94,10 @@ class WasmJsScannerViewModel(
             !webSerialAvailable() -> Res.string.web_serial_unsupported
             else -> null
         }
+
+    // Gecko has no Web Bluetooth of its own, but an add-on can provide it.
+    override val unsupportedTransportHint: StringResource? =
+        Res.string.web_bluetooth_firefox_hint.takeIf { !webBluetoothAvailable() && isFirefoxBased() }
 }
+
+private fun isFirefoxBased(): Boolean = js("typeof navigator !== 'undefined' && navigator.userAgent.includes('Firefox/')")

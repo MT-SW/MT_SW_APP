@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="web_bluetooth_firefox_hint">Firefox ve ona dayanan tarayıcılarda (ör. Waterfox) Bluetooth eklenebilir: WebBT for Firefox eklentisini ve ayrıca WebBT Server programını kurun, ardından tarayıcıyı yeniden başlatın. Program olmadan çalışmaz. Bağımsız bir projedir, kurulum sorumluluğu size aittir: https://github.com/stevennyman/webbt</string>
+</resources>

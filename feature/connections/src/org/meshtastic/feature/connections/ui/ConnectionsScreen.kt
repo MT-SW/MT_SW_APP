@@ -854,6 +854,7 @@ fun ConnectionsScreen(
                 )
             }
             scanModel.unsupportedTransportNotice?.let { TransportUnsupportedCard(message = stringResource(it)) }
+            scanModel.unsupportedTransportHint?.let { TransportUnsupportedCard(message = stringResource(it)) }
 
             // Adapter-off hints: shown only when the relevant permission is granted but the radio/network
             // is unavailable, so they don't overlap the permission-recovery flow on the scan toggles.
