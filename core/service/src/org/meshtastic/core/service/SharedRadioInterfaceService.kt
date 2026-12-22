@@ -319,8 +319,7 @@ class SharedRadioInterfaceService(
             giveUp(active, SERIAL_SILENT_STAGE)
             return
         }
-        val reason = active.failureReason(state) ?: return
-        if (reason == active.shownReason) return
+        val reason = active.failureReason(state)?.takeIf { it != active.shownReason } ?: return
         active.shownReason = reason
         connectionErrorReasons.trySend(reason to active.address)
     }
