@@ -20,6 +20,10 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.DurationUnit
 import kotlinx.atomicfu.atomic
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -42,6 +46,7 @@ import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.model.InterfaceId
+import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.TelemetryType
 import org.meshtastic.core.model.util.decodeLocalStatsExtended
 import org.meshtastic.core.repository.AppWidgetUpdater
@@ -64,6 +69,7 @@ import org.meshtastic.core.repository.RadioInterfaceService
 import org.meshtastic.core.repository.RadioRequestRejectedException
 import org.meshtastic.core.repository.RadioSessionContext
 import org.meshtastic.core.repository.ServiceRepository
+import org.meshtastic.core.repository.SosMarker
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.proto.LocalStats
 import org.meshtastic.proto.MeshPacket
@@ -76,10 +82,9 @@ import org.meshtastic.sdk.MeshtasticException
 import org.meshtastic.sdk.NodeId
 import org.meshtastic.sdk.RadioClient
 import org.meshtastic.sdk.send
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.DurationUnit
+
+/** How long a written SOS may wait for the radio and still be sent. */
+private const val QUEUED_SOS_MAX_AGE_MS = 15 * 60_000L
 
 @Suppress("LongParameterList", "TooManyFunctions")
 @SingleIn(AppScope::class)
@@ -261,6 +266,13 @@ class MeshConnectionManagerImpl(
         scope.handledLaunch {
             val queuedPackets = packetRepository.getQueuedPackets()
             queuedPackets.forEach { packet ->
+                // An SOS that could not go out long ago is not sent by itself now: it would be a false alarm.
+                if (SosMarker.isSos(packet.packet.text) && nowMillis - packet.packet.time > QUEUED_SOS_MAX_AGE_MS) {
+                    Logger.w { "SOS: an old message waiting since before is not sent" }
+                    packetRepository.updateMessageStatus(packet.id, MessageStatus.ERROR)
+                    return@forEach
+                }
+                if (SosMarker.isSos(packet.packet.text)) Logger.w { "SOS: sending a message that was waiting" }
                 try {
                     workerManager.enqueueSendMessage(packet.id)
                 } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
