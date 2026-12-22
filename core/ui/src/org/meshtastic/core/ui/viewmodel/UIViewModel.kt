@@ -306,6 +306,8 @@ class UIViewModel(
 
     val locale: StateFlow<String> = uiPrefs.locale
 
+    fun setLocale(languageTag: String) = uiPrefs.setLocale(languageTag)
+
     val measurementSystem: StateFlow<MeasurementSystem> = localeUnitsProvider.measurementSystem
 
     /** The connected device's active modem preset; distinct so it only changes when the preset itself does. */

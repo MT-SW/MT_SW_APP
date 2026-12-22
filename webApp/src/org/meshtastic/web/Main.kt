@@ -66,6 +66,8 @@ import org.meshtastic.web.ui.DatabaseBusy
 import org.meshtastic.web.ui.DatabaseUnavailable
 import org.meshtastic.web.ui.DiagnosticsQuestion
 import org.meshtastic.web.ui.FirmwareDevicePickDialog
+import org.meshtastic.web.ui.FirstRunLanguage
+import org.meshtastic.web.ui.browserLanguage
 import org.meshtastic.web.ui.MovedToAnotherTab
 import org.meshtastic.web.ui.PreloadEmojiFont
 import org.meshtastic.web.ui.WebLoading
@@ -104,6 +106,8 @@ private fun installLanguageOverride(): Unit = js(
 @Suppress("UnusedParameter") // read by name inside the js() body
 private fun chooseLanguage(tag: String): Unit = js("{ globalThis.__meshtasticLanguage = tag || null; }")
 
+private var firstBrowserLanguage = ""
+
 /** Erases settings, the database files and cached resources of this site, then loads the page afresh. */
 private fun wipeSiteData(): Unit = js(
     """{
@@ -123,7 +127,9 @@ private fun removeStaticLoader(): Unit =
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
     giveDomExceptionsAStack()
+    val browserTag = browserLanguage()
     installLanguageOverride()
+    firstBrowserLanguage = browserTag
     // Before Compose: the navigation shell rewrites the address, and a notification may have opened this page.
     NotificationClicks.start()
     val appGraph = createGraph<WebAppGraph>()
@@ -237,6 +243,8 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
             ProvideEventTheme(eventEdition, eventThemeEnabled, uiViewModel::setEventThemeEnabled) {
                 AppTheme(darkTheme = isDarkTheme(themePref)) {
                     val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
+                    // Ahead of the notice, so the notice is read in the chosen language.
+                    FirstRunLanguage(firstBrowserLanguage, uiViewModel::setLocale)
                     when (dataNoticeAcceptedAt) {
                         // Still reading the stored consent: show nothing rather than flash the notice.
                         null -> Unit
