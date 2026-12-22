@@ -66,6 +66,14 @@ class BundledSqliteGuardTest {
             add("org.meshtastic.core.nfc.MeshtasticHostApduService")
             add("org.meshtastic.feature.widget.MeshStatusWidgetReceiver")
             add("org.meshtastic.feature.widget.SosWidgetReceiver")
+            add("org.meshtastic.core.service.MessagesQuickSettingsTileService")
+            add("org.meshtastic.core.service.MapQuickSettingsTileService")
+            add("org.meshtastic.feature.widget.LocalStatsWidgetReceiver")
+            add("org.meshtastic.feature.widget.NodeTrackerWidgetReceiver")
+            add("org.meshtastic.feature.widget.TelemetryWidgetReceiver")
+            add("org.meshtastic.feature.widget.MessagesWidgetReceiver")
+            add("org.meshtastic.feature.widget.TracerouteWidgetReceiver")
+            add("org.meshtastic.feature.widget.NodeMapWidgetReceiver")
         }
 
         val declared =
