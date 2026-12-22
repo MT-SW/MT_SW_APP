@@ -704,7 +704,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Torna all'aggiornamento</string>
     <string name="chirpy_hop_best">RECORD %1$s</string>
-    <string name="chirpy_hop_controls">Tocca per saltare, scorri verso il basso per abbassarti</string>
     <string name="chirpy_hop_game_over">GAME OVER</string>
     <string name="chirpy_hop_play">Gioca a Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Gioca di nuovo</string>
@@ -797,7 +796,6 @@
         <item quantity="other">Nuovo tentativo tra %1$d secondi (tentativo %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Nuovo tentativo adesso (tentativo %1$d)</string>
-    <string name="connection_stopped_retrying">Tentativi interrotti. Tocca Connetti per riprovare.</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1524,7 +1522,6 @@
     <string name="firmware_usb_step_choose_drive">Scegli il disco del dispositivo</string>
     <string name="firmware_usb_step_install_bootloader">Installa il bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Prima di scrivere qualcosa vedi la versione installata e quella più recente.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Non viene scritto nulla finché non tocchi "Installa bootloader". "Salta" reinstalla il firmware senza di esso.</string>
     <string name="firmware_usb_step_save">Salva il firmware sul dispositivo</string>
     <string name="firmware_usb_step_save_text">Nella finestra di scelta dei file, scegli il disco del dispositivo e salva lì il file. Il dispositivo lo installa e si riavvia.</string>
     <string name="firmware_usb_step_update_mode">Metti il dispositivo in modalità aggiornamento</string>
@@ -1706,7 +1703,7 @@
     <string name="hl_119">valore</string>
     <string name="hl_120">Online</string>
     <string name="hl_121">Offline</string>
-    <string name="hl_122">Non nascondere lo stato della rete durante lo scorrimento dell\'elenco</string>
+    <string name="hl_122">Non nascondere lo stato della rete durante lo scorrimento dell'elenco</string>
     <string name="iaq_level_excellent">Eccellente</string>
     <string name="iaq_level_extremely_polluted">Estremamente inquinata</string>
     <string name="iaq_level_heavily_polluted">Fortemente inquinata</string>
@@ -2172,14 +2169,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · fotogramma #%3$d</string>
     <string name="mirror_hint_keyboard_active">Frecce · Invio = OK · Esc = indietro</string>
     <string name="mirror_hint_tap_keyboard">Clicca sullo schermo per il controllo da tastiera, oppure scorri per navigare</string>
-    <string name="mirror_hint_tap_touch">Tocca lo schermo per toccare il dispositivo, oppure scorri per navigare</string>
     <string name="mirror_key_down">Giù</string>
     <string name="mirror_key_left">Sinistra</string>
     <string name="mirror_key_ok_long_press">Invia pressione lunga</string>
     <string name="mirror_key_right">Destra</string>
     <string name="mirror_key_up">Su</string>
     <string name="mirror_keyboard">Tastiera</string>
-    <string name="mirror_no_frame">Nessun fotogramma ricevuto. Attiva la visualizzazione o tocca Aggiorna.</string>
     <string name="mirror_not_connected">Nessun collegamento con un dispositivo.</string>
     <string name="mirror_off">Anteprima disattivata</string>
     <string name="mirror_unsupported">L'anteprima dello schermo richiede un firmware più recente</string>
@@ -2219,7 +2214,6 @@
     <string name="mqtt_topic_finder_failed_error">Il campione si è fermato per un errore imprevisto.</string>
     <string name="mqtt_topic_finder_failed_filters">Il broker non consente questi filtri di topic.</string>
     <string name="mqtt_topic_finder_finished">Ricevuti %1$d messaggi su %2$d topic</string>
-    <string name="mqtt_topic_finder_footer">Ascolta %1$s per un minuto e non pubblica nulla. Il broker vede il tuo indirizzo IP e un ID client casuale, non il tuo nodo. La tua posizione non arriva mai al broker: il geocoder del telefono la trasforma nei nomi di paese, regione e città delle righe. Scegliere un topic compila il campo Topic radice, e nulla arriva al dispositivo finché non salvi.</string>
     <string name="mqtt_topic_finder_geocode_failed">Impossibile trovare il nome del luogo per la tua posizione.</string>
     <string name="mqtt_topic_finder_level_city">Città</string>
     <string name="mqtt_topic_finder_level_community">Rete della comunità</string>
@@ -2654,8 +2648,6 @@
     <string name="permission_notifications_summary">Avvisa per messaggi, nuovi nodi e batteria scarica</string>
     <string name="permission_state_allowed">Consentito</string>
     <string name="permission_state_approximate_only">Solo approssimativa. Condividere la posizione con la mesh richiede la posizione precisa.</string>
-    <string name="permission_state_blocked">Bloccato — tocca per aprire le impostazioni di sistema</string>
-    <string name="permission_state_denied">Negato — tocca per consentire</string>
     <string name="permission_state_not_asked">Non ancora richiesto</string>
     <string name="permissions">Permessi</string>
     <string name="permissions_all_allowed">Tutti consentiti</string>
@@ -3311,7 +3303,6 @@
     <string name="radio_setup_region_body">Scegli la regione in cui usi questo dispositivo. Determina le frequenze e la potenza che il dispositivo può usare.</string>
     <string name="radio_setup_region_none">Nessuna regione corrisponde.</string>
     <string name="radio_setup_region_search">Cerca regioni</string>
-    <string name="radio_setup_region_suggested">Proposto in base alla regione del telefono. Confermalo o scegline un altro.</string>
     <string name="radio_setup_restart_notice">Il dispositivo si riavvia dopo il salvataggio. La configurazione prosegue una volta riconnesso.</string>
     <string name="radio_setup_title">Configura il dispositivo</string>
     <string name="radio_slot_background">Connesso in background</string>
@@ -4349,7 +4340,6 @@
     <string name="translator_warning_title">Attivare il traduttore offline?</string>
     <string name="transmit_disabled">La trasmissione è disattivata</string>
     <string name="transmit_disabled_summary">Questo dispositivo può ricevere ma non invierà nulla via LoRa.</string>
-    <string name="transparent_mode_banner_summary">Messaggi e aggiornamenti dei nodi non funzioneranno. Tocca per i dettagli.</string>
     <string name="transparent_mode_banner_title">La modalità trasparente è attiva</string>
     <string name="transparent_mode_enable_confirm">Attiva</string>
     <string name="transparent_mode_enable_title">Attivare la modalità trasparente?</string>
@@ -4675,7 +4665,6 @@
     <string name="message_send_error_radio_rejected">Il dispositivo non ha accettato il messaggio</string>
     <string name="message_send_error_radio_rejected_detail">Il dispositivo ha rifiutato di mettere in coda il messaggio, che quindi non è stato inviato. Riprova.</string>
     <string name="mute_on_radio">Silenzia sul dispositivo</string>
-    <string name="mute_on_radio_summary">Silenzia cicalino, LED e avvisi sullo schermo di questo canale sul dispositivo, e le notifiche su ogni telefono collegato</string>
     <string name="muted_on_radio">Silenziato sul dispositivo</string>
     <string name="page_motion_style">Transizioni tra schermate</string>
     <string name="page_motion_style_summary">Come una schermata cede il posto a un’altra. La mappa si dissolve sempre soltanto, così lo scorrimento resta fluido.</string>
@@ -4714,23 +4703,23 @@
     <string name="chart_motion_style_bottom">Salita dal basso</string>
     <string name="chart_motion_style_fade">Dissolvenza in entrata</string>
     <string name="chart_motion_style_right">Dai dati più recenti (destra)</string>
-    <string name="chart_motion_style_center">Dal centro verso l\'esterno</string>
+    <string name="chart_motion_style_center">Dal centro verso l'esterno</string>
     <string name="chart_motion_style_steps">A passi</string>
-    <string name="value_motion_scale">Scala dell\'animazione di cambio colore</string>
-    <string name="message_pulse_scale">Scala dell\'anello dei messaggi sulla mappa</string>
+    <string name="value_motion_scale">Scala dell'animazione di cambio colore</string>
+    <string name="message_pulse_scale">Scala dell'anello dei messaggi sulla mappa</string>
     <string name="list_reorder_delay">Riordino dell’elenco dei nodi</string>
     <string name="list_reorder_delay_summary">Con quale frequenza l’elenco dei nodi può cambiare ordine mentre arrivano pacchetti. Un tempo più lungo rende l’elenco più calmo: un nodo si sposta con un solo movimento fluido invece di molti scatti.</string>
     <string name="list_reorder_delay_off">Subito</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">tramite %1$s</string>
     <string name="node_list_help_hops_title">Salti e «tramite»</string>
-    <string name="node_list_help_hops_body">I salti sono il numero di dispositivi attraversati da un pacchetto prima di raggiungere la radio. Si accende solo la barra con il numero del salto. Il suo colore indica quanto è lontano il nodo: giallo per 1 salto, arancione per 3, rosso per 5 e viola per 7, mentre i salti intermedi hanno tonalità miste. Più il nodo è lontano, più il colore è caldo e tende al viola, e di solito più debole è il collegamento. «Tramite» è il dispositivo attraverso cui è arrivato l\'ultimo pacchetto da questo nodo, cioè l\'ultimo ripetitore lungo il percorso.</string>
+    <string name="node_list_help_hops_body">I salti sono il numero di dispositivi attraversati da un pacchetto prima di raggiungere la radio. Si accende solo la barra con il numero del salto. Il suo colore indica quanto è lontano il nodo: giallo per 1 salto, arancione per 3, rosso per 5 e viola per 7, mentre i salti intermedi hanno tonalità miste. Più il nodo è lontano, più il colore è caldo e tende al viola, e di solito più debole è il collegamento. «Tramite» è il dispositivo attraverso cui è arrivato l'ultimo pacchetto da questo nodo, cioè l'ultimo ripetitore lungo il percorso.</string>
     <string name="chirpy_hop_controls_any_input">Tocca o clicca per saltare, scorri verso il basso per accovacciarti</string>
     <string name="config_device_use_device_tz">Usa il fuso orario di questo dispositivo</string>
     <string name="connection_stopped_retrying_select">Tentativi interrotti. Selezioni Connetti per riprovare.</string>
     <string name="discovery_keep_awake_description">Mantiene attivo questo dispositivo, così una scansione lunga non perde i pacchetti radio. Consigliato.</string>
     <string name="firmware_usb_step_install_bootloader_body">Non viene scritto nulla finché non seleziona Installa bootloader. Salta reinstalla il firmware senza di esso.</string>
-    <string name="geofence_box_corners_hint">Selezioni due angoli per definire l\'area</string>
+    <string name="geofence_box_corners_hint">Selezioni due angoli per definire l'area</string>
     <string name="mirror_hint_select_touch">Tocchi o clicchi sullo schermo per toccare il dispositivo, oppure scorra per navigare</string>
     <string name="mirror_no_frame_yet">Nessun fotogramma ricevuto. Attivi lo specchio o selezioni Aggiorna.</string>
     <string name="mqtt_topic_finder_footer_local">Ascolta %1$s per un minuto e non pubblica nulla. Il broker vede il suo indirizzo IP e un ID client casuale, non il suo nodo. La sua posizione non raggiunge mai il broker; i nomi dei luoghi nelle righe provengono dal geocoder di questo dispositivo, che può cercarli online. Scegliendo un argomento si compila il campo Argomento radice, e nulla raggiunge la radio finché non salva.</string>
@@ -4739,10 +4728,10 @@
     <string name="permission_state_blocked_settings">Bloccato — selezioni per aprire le impostazioni di sistema</string>
     <string name="permission_state_denied_allow">Negato — selezioni per consentire</string>
     <string name="position_config_set_fixed_from_device">Imposta dalla posizione di questo dispositivo</string>
-    <string name="radio_setup_region_suggested_locale">Suggerito in base alle impostazioni di lingua e regione. Confermi o scelga un\'altra opzione.</string>
+    <string name="radio_setup_region_suggested_locale">Suggerito in base alle impostazioni di lingua e regione. Confermi o scelga un'altra opzione.</string>
     <string name="signal_survey_summary">Solo ascolto: registra il segnale di ogni pacchetto che la radio riceve, con la posizione di questo dispositivo, e lo disegna sulla mappa. Non viene inviato nulla e il registro resta su questo dispositivo.</string>
     <string name="transparent_mode_banner_details">Messaggi e aggiornamenti dei nodi non funzioneranno. Selezioni per i dettagli.</string>
-    <string name="bluetooth_permission_ungated">MT_SW si connette alla radio tramite Bluetooth, USB o rete, e al momento non c\'è nulla da consentire.</string>
+    <string name="bluetooth_permission_ungated">MT_SW si connette alla radio tramite Bluetooth, USB o rete, e al momento non c'è nulla da consentire.</string>
     <string name="permission_state_not_required">Non richiesto su questo dispositivo</string>
     <string name="permission_state_unavailable">Non disponibile qui</string>
     <string name="provide_device_location_to_mesh">Condividi la posizione di questo dispositivo nella mesh</string>

@@ -684,7 +684,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Zpět k aktualizaci</string>
     <string name="chirpy_hop_best">REKORD %1$s</string>
-    <string name="chirpy_hop_controls">Klepnutím skočíte, přejetím dolů se sehnete</string>
     <string name="chirpy_hop_game_over">KONEC HRY</string>
     <string name="chirpy_hop_play">Hrát Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Hrát znovu</string>
@@ -771,7 +770,6 @@
         <item quantity="other">Opakování za %1$d s (pokus %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Opakování nyní (pokus %1$d)</string>
-    <string name="connection_stopped_retrying">Opakování zastaveno. Klepněte na Připojit a zkuste to znovu.</string>
     <string name="console_arg_channel">kanál</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1420,7 +1418,6 @@
     <string name="firmware_update_stage_sending_message">Nechte aplikaci otevřenou a zůstaňte připojeni k zařízení.</string>
     <string name="firmware_update_stage_stopping">Zastavování aktualizace</string>
     <string name="firmware_update_start_timed_out">Aktualizace se nestihla spustit včas. Spusťte ji znovu.</string>
-    <string name="firmware_update_stop">Zastavit</string>
     <string name="firmware_update_stop_text">Pokud je zařízení uprostřed aktualizace, zůstane v režimu aktualizace, dokud ji nedokončíte nebo zařízení neobnovíte.</string>
     <string name="firmware_update_stop_title">Zastavit aktualizaci?</string>
     <string name="firmware_update_stopping">Zastavování aktualizace…</string>
@@ -1456,7 +1453,6 @@
     <string name="firmware_usb_step_choose_drive">Vyberte disk zařízení</string>
     <string name="firmware_usb_step_install_bootloader">Nainstalovat bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Před zápisem uvidíte nainstalovanou a nejnovější verzi.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Nic se nezapíše, dokud neklepnete na „Nainstalovat bootloader“. „Přeskočit“ znovu nainstaluje firmware bez něj.</string>
     <string name="firmware_usb_step_save">Uložit firmware do zařízení</string>
     <string name="firmware_usb_step_save_text">V okně pro výběr souboru vyberte disk zařízení a uložte tam soubor. Zařízení ho nainstaluje a restartuje se.</string>
     <string name="firmware_usb_step_update_mode">Přepnout zařízení do režimu aktualizace</string>
@@ -1944,7 +1940,6 @@
     <string name="mesh_beacon_offer_join">Připojit</string>
     <string name="mesh_beacon_offer_preset_setting">Nabízený preset</string>
     <string name="mesh_beacon_offer_region_setting">Nabízený region</string>
-    <string name="mesh_beacon_offer_title">Pozvánka do meshe</string>
     <string name="mesh_beacon_on_region">Region vysílání</string>
     <string name="mesh_beacon_region_required">Před nastavením beaconu nastavte region svého zařízení.</string>
     <string name="mesh_beacon_send_as_node">Vysílat jako číslo uzlu (0 = tento uzel)</string>
@@ -2023,14 +2018,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · snímek #%3$d</string>
     <string name="mirror_hint_keyboard_active">Šipky · Enter = OK · Esc = zpět</string>
     <string name="mirror_hint_tap_keyboard">Klepněte na obrazovku pro ovládání klávesnicí, nebo po ní přejeďte prstem pro navigaci</string>
-    <string name="mirror_hint_tap_touch">Dotkněte se obrazovky pro dotyk zařízení, nebo po ní přejeďte prstem pro navigaci</string>
     <string name="mirror_key_down">Dolů</string>
     <string name="mirror_key_left">Vlevo</string>
     <string name="mirror_key_ok_long_press">Odeslat dlouhým stisknutím</string>
     <string name="mirror_key_right">Vpravo</string>
     <string name="mirror_key_up">Nahoru</string>
     <string name="mirror_keyboard">Klávesnice</string>
-    <string name="mirror_no_frame">Zatím nebyl přijat žádný snímek. Zapněte zrcadlení nebo klepněte na Obnovit.</string>
     <string name="mirror_not_connected">Není připojeno k zařízení.</string>
     <string name="mirror_off">Zrcadlení vypnuto</string>
     <string name="mirror_unsupported">Zrcadlení obrazovky vyžaduje novější firmware</string>
@@ -2071,7 +2064,6 @@
     <string name="mqtt_topic_finder_failed_connect">Nepodařilo se připojit k brokeru.</string>
     <string name="mqtt_topic_finder_failed_error">Vzorkování se zastavilo kvůli neočekávané chybě.</string>
     <string name="mqtt_topic_finder_failed_filters">Broker nepovoluje tyto filtry témat.</string>
-    <string name="mqtt_topic_finder_footer">Naslouchá %1$s jednu minutu a nic nepublikuje. Broker vidí vaši IP adresu a náhodné ID klienta, ne váš uzel. Vaše poloha na broker nikdy nedorazí; geokodér telefonu ji převede na názvy země, státu a města v řádcích. Výběr tématu vyplní pole Kořenové téma a nic se nedostane do zařízení, dokud neuložíte.</string>
     <string name="mqtt_topic_finder_geocode_failed">Název místa pro vaši polohu se nepodařilo zjistit.</string>
     <string name="mqtt_topic_finder_level_city">Město</string>
     <string name="mqtt_topic_finder_level_community">Komunitní mesh</string>
@@ -2174,7 +2166,6 @@
     <string name="nbw_title">Úzký kanál: co to je a co přináší</string>
     <string name="neighbor_count">Sousedé</string>
     <string name="neighbor_count_description">Kolik uzlů tento uzel slyšel přímo, tak jak je sám nahlásil.</string>
-    <string name="neighbor_info_received">Přijato automaticky</string>
     <string name="neighbor_info_requested">Vyžádáno ručně</string>
     <string name="neighbor_mean_snr">Průměrný SNR sousedů</string>
     <string name="neighbor_mean_snr_description">Průměrný SNR, při kterém tento uzel slyšel nahlášené sousedy.</string>
@@ -3114,7 +3105,6 @@
     <string name="radio_setup_intro_headline">Nastavte zařízení</string>
     <string name="radio_setup_preset_custom">Toto zařízení používá vlastní nastavení modemu. Zůstanou, dokud nevyberete preset.</string>
     <string name="radio_setup_region_none">Žádný region neodpovídá.</string>
-    <string name="radio_setup_region_suggested">Navrženo podle regionu telefonu. Potvrďte ho nebo vyberte jiný.</string>
     <string name="radio_setup_restart_notice">Zařízení se po uložení restartuje. Nastavení bude pokračovat po opětovném připojení.</string>
     <string name="radio_slot_background">Připojeno na pozadí</string>
     <string name="radio_slot_empty">Prázdné místo pro zařízení. Vyberte zařízení ze seznamu níže a bude uloženo sem.</string>
@@ -3124,7 +3114,6 @@
     <string name="radio_status_connecting">Připojování…</string>
     <string name="radio_status_disconnected">Odpojeno</string>
     <string name="read_aloud">Přečíst nahlas</string>
-    <string name="reconnecting">Opětovné připojování…</string>
     <string name="red">Červená</string>
     <string name="relayed_by">Přeposlal(a) %1$s</string>
     <string name="reload">Znovu načíst</string>
@@ -3270,12 +3259,7 @@
     <string name="route_playback_relay">Přes přeposílač</string>
     <string name="route_playback_start">Přehrát tuto trasu znovu</string>
     <string name="route_playback_stop">Zavřít</string>
-    <string name="routing_error_admin_bad_session_key">Platnost relace správce vypršela</string>
-    <string name="routing_error_bad_request">Neplatný požadavek</string>
     <string name="routing_error_duty_cycle_limit">Dosažen limit vysílání pro tento region</string>
-    <string name="routing_error_no_channel">Chybí kanál</string>
-    <string name="routing_error_no_interface">Chybí rozhraní</string>
-    <string name="routing_error_no_response">Žádná odpověď</string>
     <string name="salinity">Salinita</string>
     <string name="save_csv_in_storage_esp32_only">Uložit .CSV do paměti (jen ESP32)</string>
     <string name="save_log_to_file">Uložit log do souboru</string>
@@ -3445,7 +3429,6 @@
     <string name="schema_detectionsensor_triggertype_either_edge_active_high">Libovolná hrana, vysoký stav</string>
     <string name="schema_detectionsensor_triggertype_either_edge_active_low">Libovolná hrana, nízký stav</string>
     <string name="schema_detectionsensor_triggertype_falling_edge">Sestupná hrana</string>
-    <string name="schema_detectionsensor_triggertype_logic_low">Nízký</string>
     <string name="schema_detectionsensor_triggertype_rising_edge">Náběžná hrana</string>
     <string name="schema_detectionsensor_use_pullup">Použít vnitřní pull-up</string>
     <string name="schema_detectionsensor_use_pullup_description">Zapnout vnitřní pull-up rezistor na sledovaném pinu.</string>
@@ -4205,7 +4188,6 @@
     <string name="translator_warning_body">Překladač potřebuje jednorázové stažení modelu (asi %1$d MB) a při překladu používá asi %2$d MB paměti RAM. Na slabších telefonech může aplikaci zpomalit nebo ji zavřít. Překlady mohou být nepřesné, zejména názvy, proto je původní text vždy vidět.</string>
     <string name="translator_warning_enable">Zapnout a stáhnout</string>
     <string name="translator_warning_title">Zapnout offline překladač?</string>
-    <string name="transparent_mode_banner_summary">Zprávy a aktualizace uzlů nebudou fungovat. Klepněte pro podrobnosti.</string>
     <string name="transparent_mode_banner_title">Průhledný režim je zapnutý</string>
     <string name="transparent_mode_enable_confirm">Zapnout</string>
     <string name="transparent_mode_enable_title">Zapnout průhledný režim?</string>
@@ -4500,7 +4482,6 @@
     <string name="message_send_error_radio_rejected">Zařízení zprávu nepřijalo</string>
     <string name="message_send_error_radio_rejected_detail">Zařízení odmítlo zařadit zprávu do fronty, proto nebyla odeslána. Zkuste to znovu.</string>
     <string name="mute_on_radio">Ztlumit na zařízení</string>
-    <string name="mute_on_radio_summary">Ztlumí bzučák, LED a upozornění na displeji pro tento kanál na zařízení i oznámení na každém připojeném telefonu</string>
     <string name="muted_on_radio">Ztlumeno na zařízení</string>
     <string name="page_motion_style">Přechody mezi obrazovkami</string>
     <string name="page_motion_style_summary">Jak jedna obrazovka ustupuje druhé. Mapa se vždy jen prolíná, aby posouvání zůstalo plynulé.</string>

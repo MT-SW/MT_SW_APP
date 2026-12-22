@@ -679,7 +679,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Takaisin päivitykseen</string>
     <string name="chirpy_hop_best">ENNÄTYS %1$s</string>
-    <string name="chirpy_hop_controls">Napauta hyppääksesi, pyyhkäise alas kyykistyäksesi</string>
     <string name="chirpy_hop_game_over">PELI PÄTTYI</string>
     <string name="chirpy_hop_play">Pelaa Chirpy Hopia</string>
     <string name="chirpy_hop_play_again">Pelaa uudelleen</string>
@@ -761,7 +760,6 @@
         <item quantity="other">Yritetään uudelleen %1$d sekunnin kuluttua (yritys %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Yritetään nyt uudelleen (yritys %1$d)</string>
-    <string name="connection_stopped_retrying">Uudelleenyritys lopetettiin. Yritä uudelleen napauttamalla Yhdistä.</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1445,7 +1443,6 @@
     <string name="firmware_usb_step_choose_drive">Valitse laitteen asema</string>
     <string name="firmware_usb_step_install_bootloader">Asenna bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Ennen kirjoittamista näet asennetun ja uusimman version.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Mitään ei kirjoiteta, ennen kuin napautat ”Asenna bootloader”. ”Ohita” asentaa laiteohjelmiston uudelleen ilman sitä.</string>
     <string name="firmware_usb_step_save">Tallenna laiteohjelmisto laitteelle</string>
     <string name="firmware_usb_step_save_text">Valitse tiedostoselaimessa laitteen asema ja tallenna tiedosto sinne. Laite asentaa sen ja käynnistyy uudelleen.</string>
     <string name="firmware_usb_step_update_mode">Siirrä laite päivitystilaan</string>
@@ -2030,14 +2027,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · kehys #%3$d</string>
     <string name="mirror_hint_keyboard_active">Nuolet · Enter = OK · Esc = takaisin</string>
     <string name="mirror_hint_tap_keyboard">Napsauta näyttöä, jos haluat ohjata sitä näppäimistöllä, tai pyyhkäise sitä navigoidaksesi.</string>
-    <string name="mirror_hint_tap_touch">Napauta näyttöä koskettaaksesi laitetta tai pyyhkäise navigoidaksesi.</string>
     <string name="mirror_key_down">Alas</string>
     <string name="mirror_key_left">Vasemmalle</string>
     <string name="mirror_key_ok_long_press">Lähetä pitkä painallus</string>
     <string name="mirror_key_right">Oikealle</string>
     <string name="mirror_key_up">Ylös</string>
     <string name="mirror_keyboard">Näppäimistö</string>
-    <string name="mirror_no_frame">Kehystä ei ole vielä vastaanotettu. Ota peilaus käyttöön tai napauta Päivitä.</string>
     <string name="mirror_not_connected">Ei yhteyttä laitteeseen.</string>
     <string name="mirror_off">Peilaus pois päältä</string>
     <string name="mirror_unsupported">Näytön peilaus vaatii uudemman laiteohjelmiston</string>
@@ -2073,7 +2068,6 @@
     <string name="mqtt_topic_finder_failed_error">Näyte pysähtyi odottamattomaan virheeseen.</string>
     <string name="mqtt_topic_finder_failed_filters">Välittäjä ei salli näitä aihesuodattimia.</string>
     <string name="mqtt_topic_finder_finished">Kuultiin %1$d viestiä %2$d aiheessa</string>
-    <string name="mqtt_topic_finder_footer">Kuuntelee %1$s minuutin ajan eikä julkaise mitään. Välittäjä näkee IP-osoitteesi ja satunnaisen asiakastunnuksen, ei solmuasi. Sijaintisi ei koskaan päädy välittäjälle; puhelimen paikannin muuttaa sen maan, lääni- tai osavaltion ja kaupungin nimiksi riveille. Aiheen valitseminen täyttää juuriaiheen kentän, eikä mitään lähde laitteeseen ennen kuin tallennat.</string>
     <string name="mqtt_topic_finder_geocode_failed">Sijaintisi paikannimeä ei saatu haettua.</string>
     <string name="mqtt_topic_finder_level_city">Kaupunki</string>
     <string name="mqtt_topic_finder_level_community">Yhteisön mesh</string>
@@ -2151,7 +2145,6 @@
     <string name="mute_2_days">2 päivää</string>
     <string name="mute_2_weeks">2 viikkoa</string>
     <string name="mute_on_radio">Hiljennä laitteella</string>
-    <string name="mute_on_radio_summary">Hiljentää tämän kanavan summerin, LED-valon ja näytön hälytykset laitteella sekä sen ilmoitukset jokaisella siihen yhdistetyllä puhelimella</string>
     <string name="mute_sender_action">Hiljennä viestit tältä laitteelta tällä kanavalla</string>
     <string name="mute_sender_info">Viestit tallentuvat edelleen ja ovat näkyvissä. Pois ovat vain ilmoitukset ja ääni, ja vain tällä kanavalla.</string>
     <string name="mute_sender_marker">Hiljennetty tällä kanavalla</string>
@@ -3131,7 +3124,6 @@
     <string name="radio_setup_region_body">Valitse alue, jossa käytät tätä laitetta. Se määrittää taajuudet ja tehon, jota laite saa käyttää.</string>
     <string name="radio_setup_region_none">Yksikään alue ei vastaa.</string>
     <string name="radio_setup_region_search">Hae alueita</string>
-    <string name="radio_setup_region_suggested">Ehdotettu puhelimen alueen mukaan. Vahvista se tai valitse toinen.</string>
     <string name="radio_setup_restart_notice">Laite käynnistyy uudelleen tallennuksen jälkeen. Määritys jatkuu, kun laite yhdistyy uudelleen.</string>
     <string name="radio_setup_title">Määritä laite</string>
     <string name="radio_slot_background">Yhdistetty taustalla</string>
@@ -4131,7 +4123,6 @@
     <string name="translator_warning_body">Kääntäjä tarvitsee kertaluonteisen mallin latauksen (noin %1$d MB), ja käännöksen aikana se vie noin %2$d MB RAM-muistia. Heikommilla puhelimilla tämä voi hidastaa sovellusta tai sulkea sen. Käännökset voivat olla epätarkkoja, varsinkin nimet, joten alkuperäinen pysyy aina näkyvissä.</string>
     <string name="translator_warning_enable">Kytke päälle ja lataa</string>
     <string name="translator_warning_title">Kytketäänkö offline-kääntäjä päälle?</string>
-    <string name="transparent_mode_banner_summary">Viestit ja solmujen päivitykset eivät toimi. Napauta nähdäksesi lisätiedot.</string>
     <string name="transparent_mode_banner_title">Läpinäkyvä tila on päällä</string>
     <string name="transparent_mode_enable_confirm">Kytke päälle</string>
     <string name="transparent_mode_enable_title">Kytketäänkö läpinäkyvä tila päälle?</string>

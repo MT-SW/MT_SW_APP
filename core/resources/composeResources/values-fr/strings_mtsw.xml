@@ -694,7 +694,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Retour à la mise à jour</string>
     <string name="chirpy_hop_best">SALUT %1$s</string>
-    <string name="chirpy_hop_controls">Touchez pour sauter, glissez vers le bas pour vous accroupir</string>
     <string name="chirpy_hop_game_over">FIN DE PARTIE</string>
     <string name="chirpy_hop_play">Jouer à Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Rejouer</string>
@@ -787,7 +786,6 @@
         <item quantity="other">Nouvelle tentative dans %1$d secondes (essai %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Nouvelle tentative maintenant (essai %1$d)</string>
-    <string name="connection_stopped_retrying">Nouvelles tentatives arrêtées. Touchez Connecter pour réessayer.</string>
     <string name="console_arg_channel">canal</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1181,7 +1179,6 @@
     <string name="doc_title_settings_radio">Réglages — Radio &amp; utilisateur</string>
     <string name="doc_title_signal_meter">Indicateur de signal</string>
     <string name="doc_title_telemetry">Télémétrie &amp; capteurs</string>
-    <string name="doc_title_translate">Traduire l'application</string>
     <string name="doc_title_units">Unités &amp; localisation</string>
     <string name="doc_title_widget">Widget de l'écran d'accueil</string>
     <string name="downlink_enabled">Réception MQTT activée</string>
@@ -1552,7 +1549,6 @@
     <string name="firmware_usb_step_done">Terminé</string>
     <string name="firmware_usb_step_install_bootloader">Installer le bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Avant toute écriture, vous voyez la version installée et la dernière version.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Rien n'est écrit tant que vous n'appuyez pas sur « Installer le bootloader ». « Ignorer » réinstalle le firmware sans lui.</string>
     <string name="firmware_usb_step_save">Enregistrer le firmware sur l'appareil</string>
     <string name="firmware_usb_step_save_text">Dans la fenêtre de sélection de fichiers, choisissez le disque de l'appareil et enregistrez-y le fichier. L'appareil l'installe puis redémarre.</string>
     <string name="firmware_usb_step_update_mode">Passer l'appareil en mode mise à jour</string>
@@ -1580,7 +1576,6 @@
     <string name="gas_index_moderate">Modéré</string>
     <string name="gas_index_normal">Normal</string>
     <string name="gas_index_very_high">Très élevé</string>
-    <string name="geofence_box_author_hint">Touchez deux coins pour définir la zone</string>
     <string name="geofence_box_author_hint_viewport">Déplacez la carte pour cadrer la zone, puis touchez Confirmer la zone</string>
     <string name="geofence_box_use_view">Utiliser la vue actuelle</string>
     <string name="geofence_edit_area">Modifier la zone</string>
@@ -1747,7 +1742,7 @@
     <string name="hl_119">valeur</string>
     <string name="hl_120">En ligne</string>
     <string name="hl_121">Hors ligne</string>
-    <string name="hl_122">Ne pas masquer l\'état du réseau lors du défilement de la liste</string>
+    <string name="hl_122">Ne pas masquer l'état du réseau lors du défilement de la liste</string>
     <string name="hop_histogram_empty">Aucun nœud entendu dans cette fenêtre</string>
     <string name="hop_histogram_title">Nœuds par saut</string>
     <string name="iaq_level_excellent">Excellente</string>
@@ -2276,7 +2271,6 @@
     <string name="mirror_frame_info">%1$d×%2$d · image n° %3$d</string>
     <string name="mirror_hint_keyboard_active">Flèches · Entrée = OK · Échap = retour</string>
     <string name="mirror_hint_tap_keyboard">Cliquez sur l'écran pour le contrôler au clavier, ou faites-le glisser pour naviguer</string>
-    <string name="mirror_hint_tap_touch">Touchez l'écran pour toucher l'appareil, ou faites glisser pour naviguer</string>
     <string name="mirror_key_down">Bas</string>
     <string name="mirror_key_left">Gauche</string>
     <string name="mirror_key_ok">OK</string>
@@ -2284,7 +2278,6 @@
     <string name="mirror_key_right">Droite</string>
     <string name="mirror_key_up">Haut</string>
     <string name="mirror_keyboard">Clavier</string>
-    <string name="mirror_no_frame">Aucune image reçue pour l'instant. Activez l'aperçu ou touchez Actualiser.</string>
     <string name="mirror_not_connected">Non connecté à un appareil.</string>
     <string name="mirror_off">Aperçu désactivé</string>
     <string name="mirror_unsupported">L'aperçu de l'écran nécessite un firmware plus récent</string>
@@ -2327,7 +2320,6 @@
     <string name="mqtt_topic_finder_failed_error">L'échantillon s'est arrêté à cause d'une erreur inattendue.</string>
     <string name="mqtt_topic_finder_failed_filters">Le broker n'autorise pas ces filtres de sujets.</string>
     <string name="mqtt_topic_finder_finished">%1$d messages entendus sur %2$d sujets</string>
-    <string name="mqtt_topic_finder_footer">Écoute %1$s pendant une minute et ne publie rien. Le broker voit votre adresse IP et un identifiant client aléatoire, et non votre nœud. Votre position n'atteint jamais le broker ; le géocodeur du téléphone la convertit en noms de pays, de région et de ville dans les lignes. Choisir un sujet remplit le champ Sujet racine, et rien n'est envoyé à l'appareil avant que vous enregistriez.</string>
     <string name="mqtt_topic_finder_geocode_failed">Impossible de déterminer le nom du lieu pour votre position.</string>
     <string name="mqtt_topic_finder_level_city">Ville</string>
     <string name="mqtt_topic_finder_level_community">Réseau communautaire</string>
@@ -2798,8 +2790,6 @@
     <string name="permission_notifications_summary">Vous alerter des messages, des nouveaux nœuds et d'une batterie faible</string>
     <string name="permission_state_allowed">Autorisé</string>
     <string name="permission_state_approximate_only">Approximative uniquement. Le partage de la position avec le maillage nécessite une localisation précise.</string>
-    <string name="permission_state_blocked">Bloqué — touchez pour ouvrir les réglages système</string>
-    <string name="permission_state_denied">Refusé — touchez pour autoriser</string>
     <string name="permission_state_not_asked">Pas encore demandé</string>
     <string name="permissions">Autorisations</string>
     <string name="permissions_all_allowed">Tout autorisé</string>
@@ -3461,7 +3451,6 @@
     <string name="radio_setup_region_body">Choisissez la région où cet appareil est utilisé. Elle définit les fréquences et la puissance que l’appareil peut utiliser.</string>
     <string name="radio_setup_region_none">Aucune région ne correspond.</string>
     <string name="radio_setup_region_search">Rechercher des régions</string>
-    <string name="radio_setup_region_suggested">Proposée d’après la région de votre téléphone. Confirmez-la ou choisissez-en une autre.</string>
     <string name="radio_setup_restart_notice">L’appareil redémarre après l’enregistrement. La configuration se poursuit une fois la reconnexion effectuée.</string>
     <string name="radio_setup_title">Configurer l’appareil</string>
     <string name="radio_slot_background">Connecté en arrière-plan</string>
@@ -4358,7 +4347,6 @@
     <string name="tak_server_regenerate_certs_done">Nouveaux certificats émis. Exportez à nouveau le paquet de données et réimportez-le dans ATAK.</string>
     <string name="tak_server_regenerate_certs_failed">Impossible de régénérer les certificats TAK.</string>
     <string name="tak_server_regenerate_certs_message">ATAK ne pourra pas se connecter tant que vous n’aurez pas réexporté le paquet de données et ne l’aurez pas réimporté. Chaque paquet exporté auparavant cesse de fonctionner.</string>
-    <string name="tak_server_status">Statut</string>
     <plurals name="tak_server_status_connected">
         <item quantity="one">%1$d connexion cliente locale</item>
         <item quantity="other">%1$d connexions clientes locales</item>
@@ -4549,7 +4537,6 @@
     <string name="translator_warning_title">Activer le traducteur hors ligne ?</string>
     <string name="transmit_disabled">L’émission est désactivée</string>
     <string name="transmit_disabled_summary">Cet appareil peut recevoir, mais n’enverra rien par LoRa.</string>
-    <string name="transparent_mode_banner_summary">Les messages et les mises à jour des nœuds ne fonctionneront pas. Touchez pour les détails.</string>
     <string name="transparent_mode_banner_title">Le mode transparent est activé</string>
     <string name="transparent_mode_enable_confirm">Activer</string>
     <string name="transparent_mode_enable_title">Activer le mode transparent ?</string>
@@ -4893,7 +4880,6 @@
     <string name="message_send_error_radio_rejected">L’appareil n’a pas accepté le message</string>
     <string name="message_send_error_radio_rejected_detail">Votre appareil a refusé de mettre ce message en file d’attente, il n’a donc pas été envoyé. Réessayez.</string>
     <string name="mute_on_radio">Couper le son sur l’appareil</string>
-    <string name="mute_on_radio_summary">Coupe le buzzer, la LED et les alertes à l’écran de ce canal sur l’appareil, ainsi que les notifications sur tous les téléphones connectés</string>
     <string name="muted_on_radio">Son coupé sur l’appareil</string>
     <string name="page_motion_style">Transitions entre écrans</string>
     <string name="page_motion_style_summary">Comment un écran cède la place à un autre. La carte ne fait toujours que s’estomper, pour que le déplacement reste fluide.</string>
@@ -4932,35 +4918,35 @@
     <string name="chart_motion_style_bottom">Montée depuis le bas</string>
     <string name="chart_motion_style_fade">Apparition en fondu</string>
     <string name="chart_motion_style_right">Des données les plus récentes (à droite)</string>
-    <string name="chart_motion_style_center">Du centre vers l\'extérieur</string>
+    <string name="chart_motion_style_center">Du centre vers l'extérieur</string>
     <string name="chart_motion_style_steps">Par étapes</string>
-    <string name="value_motion_scale">Échelle de l\'animation de changement de couleur</string>
-    <string name="message_pulse_scale">Échelle de l\'anneau de message sur la carte</string>
+    <string name="value_motion_scale">Échelle de l'animation de changement de couleur</string>
+    <string name="message_pulse_scale">Échelle de l'anneau de message sur la carte</string>
     <string name="list_reorder_delay">Réorganisation de la liste des nœuds</string>
     <string name="list_reorder_delay_summary">À quelle fréquence la liste des nœuds peut changer d’ordre pendant l’arrivée des paquets. Un délai plus long calme la liste : un nœud se déplace en un seul mouvement fluide plutôt qu’en plusieurs saccades.</string>
     <string name="list_reorder_delay_off">Immédiatement</string>
     <string name="list_reorder_delay_seconds">%1$s s</string>
     <string name="node_relay_via">via %1$s</string>
     <string name="node_list_help_hops_title">Sauts et « via »</string>
-    <string name="node_list_help_hops_body">Les sauts correspondent au nombre d\'appareils par lesquels un paquet est passé avant d\'atteindre votre radio. Seule la barre correspondant au numéro du saut est allumée. Sa couleur indique à quelle distance se trouve le nœud : jaune pour 1 saut, orange pour 3, rouge pour 5 et violet pour 7, les sauts intermédiaires ayant des teintes mélangées. Plus le nœud est loin, plus la couleur est chaude et violette, et plus la liaison est généralement faible. « Via » est l\'appareil par lequel le dernier paquet de ce nœud vous est parvenu, c\'est-à-dire le dernier relais sur le trajet.</string>
+    <string name="node_list_help_hops_body">Les sauts correspondent au nombre d'appareils par lesquels un paquet est passé avant d'atteindre votre radio. Seule la barre correspondant au numéro du saut est allumée. Sa couleur indique à quelle distance se trouve le nœud : jaune pour 1 saut, orange pour 3, rouge pour 5 et violet pour 7, les sauts intermédiaires ayant des teintes mélangées. Plus le nœud est loin, plus la couleur est chaude et violette, et plus la liaison est généralement faible. « Via » est l'appareil par lequel le dernier paquet de ce nœud vous est parvenu, c'est-à-dire le dernier relais sur le trajet.</string>
     <string name="chirpy_hop_controls_any_input">Appuyez ou cliquez pour sauter, faites glisser vers le bas pour vous accroupir</string>
     <string name="config_device_use_device_tz">Utiliser le fuseau horaire de cet appareil</string>
     <string name="connection_stopped_retrying_select">Nouvelles tentatives arrêtées. Sélectionnez Connecter pour réessayer.</string>
-    <string name="discovery_keep_awake_description">Empêche cet appareil de se mettre en veille afin qu\'un long scan ne manque pas de paquets radio. Recommandé.</string>
-    <string name="firmware_usb_step_install_bootloader_body">Rien n\'est écrit tant que vous ne sélectionnez pas Installer le bootloader. Ignorer réinstalle le firmware sans celui-ci.</string>
+    <string name="discovery_keep_awake_description">Empêche cet appareil de se mettre en veille afin qu'un long scan ne manque pas de paquets radio. Recommandé.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Rien n'est écrit tant que vous ne sélectionnez pas Installer le bootloader. Ignorer réinstalle le firmware sans celui-ci.</string>
     <string name="geofence_box_corners_hint">Sélectionnez deux coins pour définir la zone</string>
-    <string name="mirror_hint_select_touch">Appuyez ou cliquez sur l\'écran pour toucher l\'appareil, ou faites glisser pour naviguer</string>
+    <string name="mirror_hint_select_touch">Appuyez ou cliquez sur l'écran pour toucher l'appareil, ou faites glisser pour naviguer</string>
     <string name="mirror_no_frame_yet">Aucune image reçue pour le moment. Activez la mise en miroir ou sélectionnez Actualiser.</string>
-    <string name="mqtt_topic_finder_footer_local">Écoute %1$s pendant une minute sans rien publier. Le broker voit votre adresse IP et un identifiant client aléatoire, pas votre nœud. Votre position n\'atteint jamais le broker ; les noms de lieux sur les lignes proviennent du géocodeur de cet appareil, qui peut les rechercher en ligne. Choisir un sujet remplit le champ Sujet racine, et rien n\'est envoyé à la radio avant l\'enregistrement.</string>
-    <string name="mute_on_radio_description">Coupe le buzzer, la LED et les alertes d\'écran de ce canal sur la radio, ainsi que ses notifications dans toutes les applications qui y sont connectées</string>
+    <string name="mqtt_topic_finder_footer_local">Écoute %1$s pendant une minute sans rien publier. Le broker voit votre adresse IP et un identifiant client aléatoire, pas votre nœud. Votre position n'atteint jamais le broker ; les noms de lieux sur les lignes proviennent du géocodeur de cet appareil, qui peut les rechercher en ligne. Choisir un sujet remplit le champ Sujet racine, et rien n'est envoyé à la radio avant l'enregistrement.</string>
+    <string name="mute_on_radio_description">Coupe le buzzer, la LED et les alertes d'écran de ce canal sur la radio, ainsi que ses notifications dans toutes les applications qui y sont connectées</string>
     <string name="open_source_libraries_intro">MT_SW est développé avec les bibliothèques open source suivantes. Sélectionnez une bibliothèque pour afficher sa licence.</string>
     <string name="permission_state_blocked_settings">Bloqué — sélectionnez pour ouvrir les paramètres système</string>
     <string name="permission_state_denied_allow">Refusé — sélectionnez pour autoriser</string>
     <string name="position_config_set_fixed_from_device">Définir à partir de la position de cet appareil</string>
-    <string name="radio_setup_region_suggested_locale">Suggéré d\'après vos paramètres de langue et de région. Confirmez ou choisissez une autre option.</string>
-    <string name="signal_survey_summary">Écoute uniquement : enregistre le signal de chaque paquet reçu par votre radio, avec la position de cet appareil, et le trace sur la carte. Rien n\'est envoyé, et le journal reste sur cet appareil.</string>
+    <string name="radio_setup_region_suggested_locale">Suggéré d'après vos paramètres de langue et de région. Confirmez ou choisissez une autre option.</string>
+    <string name="signal_survey_summary">Écoute uniquement : enregistre le signal de chaque paquet reçu par votre radio, avec la position de cet appareil, et le trace sur la carte. Rien n'est envoyé, et le journal reste sur cet appareil.</string>
     <string name="transparent_mode_banner_details">Les messages et les mises à jour des nœuds ne fonctionneront pas. Sélectionnez pour plus de détails.</string>
-    <string name="bluetooth_permission_ungated">MT_SW se connecte à votre radio par Bluetooth, USB ou réseau, et il n\'y a rien à autoriser pour le moment.</string>
+    <string name="bluetooth_permission_ungated">MT_SW se connecte à votre radio par Bluetooth, USB ou réseau, et il n'y a rien à autoriser pour le moment.</string>
     <string name="permission_state_not_required">Non requis sur cet appareil</string>
     <string name="permission_state_unavailable">Non disponible ici</string>
     <string name="provide_device_location_to_mesh">Transmettre la position de cet appareil au mesh</string>

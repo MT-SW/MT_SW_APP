@@ -407,7 +407,7 @@
     <string name="firmware_update_method_usb">Передача файлів через USB</string>
     <string name="firmware_update_no_device">Немає під'єднаних пристроїв</string>
     <string name="firmware_update_not_found_in_release">Не вдалося знайти прошивку %1$s в релізі.</string>
-    <string name="firmware_update_open_flasher">Відкрити Meshtastic Flasher</string>
+    <string name="firmware_update_open_flasher">Відкрити MT_SW_APP Flasher</string>
     <string name="firmware_update_ota_failed">Помилка оновлення ОТА: %1$s</string>
     <string name="firmware_update_release_notes">Примітки до релізу</string>
     <string name="firmware_update_retrieval_failed">Не вдалося отримати файл прошивки.</string>
@@ -1259,7 +1259,7 @@
     <string name="website">Вебсайт</string>
     <!-- WEBSOCKET -->
     <string name="weight">Вага</string>
-    <string name="what_is_meshtastic">Що таке Meshtastic?</string>
+    <string name="what_is_meshtastic">Що таке MT_SW?</string>
     <!-- WIDGET -->
     <string name="widget_packets_bad">Поганий</string>
     <string name="widget_relays_canceled">Скасовано ретрансляцій</string>

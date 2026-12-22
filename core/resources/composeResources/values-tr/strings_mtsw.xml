@@ -807,7 +807,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Güncellemeye dön</string>
     <string name="chirpy_hop_best">REKOR %1$s</string>
-    <string name="chirpy_hop_controls">Zıplamak için dokunun, eğilmek için aşağı kaydırın</string>
     <string name="chirpy_hop_game_over">OYUN BİTTİ</string>
     <string name="chirpy_hop_play">Chirpy Hop oyna</string>
     <string name="chirpy_hop_play_again">Tekrar oyna</string>
@@ -895,7 +894,6 @@
     <string name="compromised_keys">Çoğaltılmış anahtarlar tespit edildi, yeniden oluşturmak için TAMAM'ı seçin.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Kullanıcı düğmesine üç kez basıldığında ana kanalda konum gönder.</string>
     <string name="config_device_tzdef_summary">Cihaz ekranı ve günlükteki tarihler için saat dilimi.</string>
-    <string name="config_device_use_phone_tz">Telefonun saat dilimini kullan</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Kodlama oranı geçersiz kılma (Coding Rate Override)</string>
     <string name="config_lora_coding_rate_override_max_summary">Bu preset zaten en yüksek kodlama oranını kullanıyor.</string>
@@ -949,7 +947,6 @@
     </plurals>
     <string name="connection_retry_now">Şimdi yeniden deneniyor (deneme %1$d)</string>
     <string name="connection_status">Mevcut bağlantılar:</string>
-    <string name="connection_stopped_retrying">Yeniden deneme durduruldu. Tekrar denemek için Bağlan'a dokunun.</string>
     <string name="connections">Bağlantı</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1352,7 +1349,6 @@
     <string name="discovery_history">Keşif geçmişi</string>
     <string name="discovery_interrupted_scan_restored">Kesintiye uğrayan keşif taramasının ardından cihaz ana yapılandırmaya (%1$s) geri yüklendi</string>
     <string name="discovery_keep_screen_awake">Ekranı açık tut</string>
-    <string name="discovery_keep_screen_awake_description">Uzun taramalar sırasında Android Doze modunun cihaz paketlerini düşürmesini önler. Önerilir.</string>
     <string name="discovery_local_mesh">Yerel mesh ağı keşfi</string>
     <string name="discovery_lora_presets">LoRa presetleri</string>
     <string name="discovery_lora_presets_description">Taranacak bir veya daha fazla preset seçin</string>
@@ -1414,7 +1410,6 @@
     <string name="display_name">Görünen ad</string>
     <string name="display_name_hint">Yalnızca bu cihazda görünür. Paylaşım ve dışa aktarma düğümün gerçek adını kullanır.</string>
     <string name="dissolved_oxygen">Çözünmüş O₂</string>
-    <string name="distance_filters_description">Düğüm listesini ve mesh haritasını telefonunuza olan mesafeye göre filtreleyin.</string>
     <string name="distance_measurements_description">Telefonunuz ile konumu olan diğer mesh düğümleri arasındaki mesafeyi gösterin.</string>
     <string name="intro_distance_measurements_description">Telefonunuz ile konumu olan diğer mesh düğümleri arasındaki mesafeyi gösterin.</string>
     <string name="dns">DNS</string>
@@ -1456,7 +1451,6 @@
     <string name="doc_section_developer">Geliştirici kılavuzu</string>
     <string name="doc_section_user">Kullanıcı kılavuzu</string>
     <string name="doc_title_app_functions">Uygulama işlevleri</string>
-    <string name="doc_title_debug_logs">Hata ayıklama günlükleri</string>
     <string name="doc_title_desktop">Masaüstü uygulaması</string>
     <string name="doc_title_dev_adding_feature_module">Özellik modülü ekleme</string>
     <string name="doc_title_dev_architecture">Mimari</string>
@@ -1949,7 +1943,6 @@
     <string name="firmware_usb_step_done">Tamamlandı</string>
     <string name="firmware_usb_step_install_bootloader">Bootloader'ı kurun</string>
     <string name="firmware_usb_step_install_bootloader_pending">Hiçbir şey yazılmadan önce kurulu ve en yeni sürümü görürsünüz.</string>
-    <string name="firmware_usb_step_install_bootloader_text">"Bootloader'ı yükle" düğmesine dokunana kadar hiçbir şey yazılmaz. "Atla" firmware'i bootloader olmadan yeniden yükler.</string>
     <string name="firmware_usb_step_save">Firmware'i cihaza kaydedin</string>
     <string name="firmware_usb_step_save_text">Dosya seçicide cihazın sürücüsünü seçin ve dosyayı oraya kaydedin. Cihaz kurar ve yeniden başlar.</string>
     <string name="firmware_usb_step_update_mode">Cihazı güncelleme moduna alın</string>
@@ -1990,7 +1983,6 @@
     <string name="geofence_alerts_opt_in">Geçişlerde bana bildir</string>
     <string name="geofence_alerts_opt_in_desc">Düğümler bu geofence alanına girdiğinde veya çıktığında uyarı alın</string>
     <string name="geofence_box_author_confirm">Alanı onayla</string>
-    <string name="geofence_box_author_hint">Alanı belirlemek için iki köşeye dokunun</string>
     <string name="geofence_box_author_hint_viewport">Alanı çerçevelemek için haritayı kaydırın, ardından "Alanı onayla"ya dokunun</string>
     <string name="geofence_box_use_view">Geçerli görünümü kullan</string>
     <string name="geofence_edit_area">Alanı düzenle</string>
@@ -2788,14 +2780,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · kare #%3$d</string>
     <string name="mirror_hint_keyboard_active">Oklar · Enter = Tamam · Esc = geri</string>
     <string name="mirror_hint_tap_keyboard">Klavye kontrolü için ekrana tıklayın veya gezinmek için kaydırın</string>
-    <string name="mirror_hint_tap_touch">Cihaza dokunmak için ekrana dokunun veya gezinmek için kaydırın</string>
     <string name="mirror_key_down">Aşağı</string>
     <string name="mirror_key_left">Sola</string>
     <string name="mirror_key_ok_long_press">Uzun basışı gönder</string>
     <string name="mirror_key_right">Sağa</string>
     <string name="mirror_key_up">Yukarı</string>
     <string name="mirror_keyboard">Klavye</string>
-    <string name="mirror_no_frame">Henüz kare alınmadı. Önizlemeyi açın veya Yenile'ye dokunun.</string>
     <string name="mirror_not_connected">Bir cihaza bağlı değil.</string>
     <string name="mirror_off">Önizleme kapalı</string>
     <string name="mirror_unsupported">Ekran önizlemesi daha yeni firmware gerektirir</string>
@@ -2855,7 +2845,6 @@
     <string name="mqtt_topic_finder_failed_error">Örnekleme beklenmeyen bir hata nedeniyle durdu.</string>
     <string name="mqtt_topic_finder_failed_filters">Broker bu konu filtrelerine izin vermiyor.</string>
     <string name="mqtt_topic_finder_finished">%2$d konuda %1$d mesaj duyuldu</string>
-    <string name="mqtt_topic_finder_footer">%1$s konusunu bir dakika dinler ve hiçbir şey yayınlamaz. Broker IP adresinizi ve rastgele bir istemci kimliğini görür, düğümünüzü değil. Konumunuz brokere hiçbir zaman ulaşmaz; telefonun coğrafi kodlayıcısı bunu satırlardaki ülke, eyalet ve şehir adlarına dönüştürür. Bir konu seçmek Kök konu alanını doldurur ve siz kaydedene kadar hiçbir şey cihaza gitmez.</string>
     <string name="mqtt_topic_finder_geocode_failed">Konumunuz için yer adı bulunamadı.</string>
     <string name="mqtt_topic_finder_level_city">Şehir</string>
     <string name="mqtt_topic_finder_level_community">Topluluk mesh'i</string>
@@ -3394,8 +3383,6 @@
     <string name="permission_notifications_summary">Mesajlar, yeni düğümler ve düşük pil hakkında sizi bilgilendirin</string>
     <string name="permission_state_allowed">İzin verildi</string>
     <string name="permission_state_approximate_only">Yalnızca yaklaşık. Konumunuzu mesh ağıyla paylaşmak için kesin konum gerekir.</string>
-    <string name="permission_state_blocked">Engellendi — sistem ayarlarını açmak için dokunun</string>
-    <string name="permission_state_denied">Reddedildi — izin vermek için dokunun</string>
     <string name="permission_state_not_asked">Henüz sorulmadı</string>
     <string name="permissions">İzinler</string>
     <string name="permissions_all_allowed">Hepsi izinli</string>
@@ -3407,7 +3394,6 @@
     <string name="permissions_nothing_needed">Dikkatinizi gerektiren bir şey yok</string>
     <string name="permissions_show">İzinleri göster</string>
     <string name="phone_location">Telefon konumu</string>
-    <string name="intro_location">Telefon konumu</string>
     <string name="phone_location_description">MT_SW_APP, bazı özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
     <string name="intro_location_description">MT_SW_APP, bazı özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
     <string name="app_too_old_for_firmware">Bu uygulama, bu cihazın yazılımıyla iletişim kurmak için çok eski. Uygulamayı güncelleyin ve yeniden bağlanın.</string>
@@ -3916,7 +3902,6 @@
     <string name="port_name_unknown">Port</string>
     <string name="port_name_waypoint">Harita Noktası</string>
     <string name="port_name_zps">ZPS</string>
-    <string name="position_config_set_fixed_from_phone">Geçerli telefon konumundan ayarla</string>
     <string name="position_location_blocked">Bu site için konum engellendi. Tarayıcınızın site ayarlarından izin verin.</string>
     <string name="position_location_unavailable">Tarayıcı konumu alamadı.</string>
     <string name="position_packet">Konum paketi</string>
@@ -4092,7 +4077,6 @@
     <string name="radio_setup_region_body">Bu cihazın kullanıldığı bölgeyi seçin. Cihazın kullanabileceği frekansları ve gücü belirler.</string>
     <string name="radio_setup_region_none">Eşleşen bölge yok.</string>
     <string name="radio_setup_region_search">Bölge ara</string>
-    <string name="radio_setup_region_suggested">Telefonunuzun bölgesine göre önerildi. Onaylayın ya da başka birini seçin.</string>
     <string name="radio_setup_restart_notice">Kaydettikten sonra cihaz yeniden başlar. Yeniden bağlandığında kurulum devam eder.</string>
     <string name="radio_setup_title">Cihazı kur</string>
     <string name="radio_slot_background">Arka planda bağlandı</string>
@@ -5442,7 +5426,6 @@
     <string name="translator_warning_title">Çevrimdışı çevirmen açılsın mı?</string>
     <string name="transmit_disabled">Yayın devre dışı</string>
     <string name="transmit_disabled_summary">Bu cihaz alabilir ama LoRa üzerinden hiçbir şey göndermeyecek.</string>
-    <string name="transparent_mode_banner_summary">Mesajlaşma ve düğüm güncellemeleri çalışmayacak. Ayrıntılar için dokunun.</string>
     <string name="transparent_mode_banner_title">Şeffaf mod açık</string>
     <string name="transparent_mode_enable_confirm">Aç</string>
     <string name="transparent_mode_enable_title">Şeffaf mod açılsın mı?</string>
@@ -5840,7 +5823,6 @@
     <string name="message_send_error_radio_rejected">Cihaz mesajı kabul etmedi</string>
     <string name="message_send_error_radio_rejected_detail">Cihazınız bu mesajı kuyruğa almayı reddetti, bu yüzden gönderilmedi. Tekrar deneyin.</string>
     <string name="mute_on_radio">Cihazda sessize al</string>
-    <string name="mute_on_radio_summary">Bu kanalın cihazdaki sesli uyarısını, LED’ini ve ekran uyarılarını, ayrıca bağlı tüm telefonlardaki bildirimlerini kapatır</string>
     <string name="muted_on_radio">Cihazda sessize alındı</string>
     <string name="page_motion_style">Ekran geçişleri</string>
     <string name="page_motion_style_summary">Bir ekranın diğerine nasıl yol verdiği. Harita her zaman yalnızca solar, böylece kaydırma akıcı kalır.</string>
@@ -5894,12 +5876,12 @@
     <string name="config_device_use_device_tz">Bu cihazın saat dilimini kullan</string>
     <string name="connection_stopped_retrying_select">Yeniden deneme durduruldu. Tekrar denemek için Bağlan seçeneğini belirleyin.</string>
     <string name="discovery_keep_awake_description">Uzun bir taramanın radyo paketlerini kaçırmaması için bu cihazı uyanık tutar. Önerilir.</string>
-    <string name="firmware_usb_step_install_bootloader_body">Bootloader\'ı yükle seçeneğini belirleyene kadar hiçbir şey yazılmaz. Atla, önyükleyici olmadan yazılımı yeniden yükler.</string>
+    <string name="firmware_usb_step_install_bootloader_body">Bootloader'ı yükle seçeneğini belirleyene kadar hiçbir şey yazılmaz. Atla, önyükleyici olmadan yazılımı yeniden yükler.</string>
     <string name="geofence_box_corners_hint">Bölgeyi tanımlamak için iki köşe seçin</string>
     <string name="mirror_hint_select_touch">Cihaza dokunmak için ekrana dokunun veya tıklayın ya da gezinmek için kaydırın</string>
     <string name="mirror_no_frame_yet">Henüz kare alınmadı. Yansıtmayı etkinleştirin veya Yenile seçeneğini belirleyin.</string>
     <string name="mqtt_topic_finder_footer_local">%1$s dinler bir dakika boyunca ve hiçbir şey yayımlamaz. Broker IP adresinizi ve rastgele bir istemci kimliğini görür, düğümünüzü değil. Konumunuz asla brokera ulaşmaz; satırlardaki yer adları bu cihazın coğrafi kodlayıcısından gelir ve bu kodlayıcı bunları çevrimiçi arayabilir. Bir konu seçmek Kök konu alanını doldurur ve kaydedene kadar hiçbir şey radyoya gönderilmez.</string>
-    <string name="mute_on_radio_description">Bu kanalın radyodaki zil sesini, LED\'ini ve ekran uyarılarını, ayrıca ona bağlı tüm uygulamalardaki bildirimlerini sessize alır</string>
+    <string name="mute_on_radio_description">Bu kanalın radyodaki zil sesini, LED'ini ve ekran uyarılarını, ayrıca ona bağlı tüm uygulamalardaki bildirimlerini sessize alır</string>
     <string name="open_source_libraries_intro">MT_SW, aşağıdaki açık kaynaklı kitaplıklarla oluşturulmuştur. Lisansını görüntülemek için bir kitaplık seçin.</string>
     <string name="permission_state_blocked_settings">Engellendi — sistem ayarlarını açmak için seçin</string>
     <string name="permission_state_denied_allow">Reddedildi — izin vermek için seçin</string>

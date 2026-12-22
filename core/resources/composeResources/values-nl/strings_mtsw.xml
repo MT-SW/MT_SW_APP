@@ -819,7 +819,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Terug naar update</string>
     <string name="chirpy_hop_best">RECORD %1$s</string>
-    <string name="chirpy_hop_controls">Tik om te springen, veeg omlaag om te bukken</string>
     <string name="chirpy_hop_game_over">GAME OVER</string>
     <string name="chirpy_hop_play">Speel Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Opnieuw spelen</string>
@@ -907,7 +906,6 @@
     <string name="compromised_keys">Gedupliceerde sleutels gevonden, kies OK om ze opnieuw te genereren.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Stuur een positie op het hoofdkanaal wanneer de gebruikersknop drie keer wordt aangeklikt.</string>
     <string name="config_device_tzdef_summary">Tijdzone voor datums op het scherm van het apparaat en in het logboek.</string>
-    <string name="config_device_use_phone_tz">Tijdzone van de telefoon gebruiken</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Overschrijven van Coding Rate</string>
     <string name="config_lora_coding_rate_override_max_summary">Deze preset gebruikt al de hoogste Coding Rate.</string>
@@ -964,7 +962,6 @@
     </plurals>
     <string name="connection_retry_now">Nu opnieuw proberen (poging %1$d)</string>
     <string name="connection_status">Huidige verbindingen:</string>
-    <string name="connection_stopped_retrying">Opnieuw proberen gestopt. Tik op Verbinden om het opnieuw te proberen.</string>
     <string name="connections">Verbinding</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1378,7 +1375,6 @@
     <string name="discovery_history">Ontdekkingsgeschiedenis</string>
     <string name="discovery_interrupted_scan_restored">Apparaat na een onderbroken ontdekkingsscan hersteld naar thuisconfiguratie (%1$s)</string>
     <string name="discovery_keep_screen_awake">Scherm wakker houden</string>
-    <string name="discovery_keep_screen_awake_description">Voorkomt dat de Android Doze-modus radiopakketten laat vallen tijdens lange scans. Aanbevolen.</string>
     <string name="discovery_local_mesh">Lokale mesh-ontdekking</string>
     <string name="discovery_lora_presets">LoRa-presets</string>
     <string name="discovery_lora_presets_description">Selecteer een of meer presets om te scannen</string>
@@ -1443,7 +1439,6 @@
     <string name="display_name_hint">Alleen op dit apparaat zichtbaar. Delen en exporteren gebruiken de echte naam van de node.</string>
     <string name="dissolved_oxygen">Opgelost O₂</string>
     <string name="distance_filters">Afstandsfilters</string>
-    <string name="distance_filters_description">Filter de nodelijst en mesh-kaart op basis van de nabijheid van uw telefoon.</string>
     <string name="distance_measurements">Afstandsmetingen</string>
     <string name="distance_measurements_description">Toon de afstand tussen uw telefoon en andere mt-compatibele nodes met posities.</string>
     <string name="intro_distance_measurements_description">Toon de afstand tussen uw telefoon en andere mt-compatibele nodes met posities.</string>
@@ -1987,7 +1982,6 @@
     <string name="firmware_usb_step_done">Gereed</string>
     <string name="firmware_usb_step_install_bootloader">Bootloader installeren</string>
     <string name="firmware_usb_step_install_bootloader_pending">U ziet de geïnstalleerde en de nieuwste versie voordat er iets wordt geschreven.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Er wordt niets geschreven totdat u op „Bootloader installeren” tikt. „Overslaan” installeert de firmware opnieuw zonder bootloader.</string>
     <string name="firmware_usb_step_save">Firmware op het apparaat opslaan</string>
     <string name="firmware_usb_step_save_text">Kies in het bestandsvenster het station van het apparaat en sla het bestand daar op. Het apparaat installeert het en start opnieuw op.</string>
     <string name="firmware_usb_step_update_mode">Apparaat in updatemodus zetten</string>
@@ -2030,7 +2024,6 @@
     <string name="geofence_alerts_opt_in">Meld me overschrijdingen</string>
     <string name="geofence_alerts_opt_in_desc">Ontvang een melding wanneer nodes deze geofence binnengaan of verlaten</string>
     <string name="geofence_box_author_confirm">Gebied bevestigen</string>
-    <string name="geofence_box_author_hint">Tik op twee hoeken om het gebied te bepalen</string>
     <string name="geofence_box_author_hint_viewport">Verschuif de kaart om het gebied in beeld te brengen en tik daarna op Gebied bevestigen</string>
     <string name="geofence_box_use_view">Huidige weergave gebruiken</string>
     <string name="geofence_edit_area">Gebied bewerken</string>
@@ -2769,7 +2762,6 @@
     <string name="mesh_hud_waiting_sensor">Wachten op de oriëntatiesensor</string>
     <string name="mesh_hud_watch_step">Let op waar u loopt</string>
     <string name="mesh_map_location">Locatie op de meshkaart</string>
-    <string name="mesh_map_location_description">Schakelt de blauwe locatiestip van uw telefoon op de meshkaart in.</string>
     <string name="intro_map_location_description">Schakelt de blauwe locatiestip van uw telefoon op de meshkaart in.</string>
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications_description">Kritieke waarschuwingen die door nodes in het mesh worden verzonden.</string>
@@ -2855,14 +2847,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · frame #%3$d</string>
     <string name="mirror_hint_keyboard_active">Pijltjes · Enter = OK · Esc = terug</string>
     <string name="mirror_hint_tap_keyboard">Klik op het scherm voor toetsenbordbediening, of veeg erover om te navigeren</string>
-    <string name="mirror_hint_tap_touch">Tik op het scherm om het apparaat aan te raken, of veeg om te navigeren</string>
     <string name="mirror_key_down">Omlaag</string>
     <string name="mirror_key_left">Links</string>
     <string name="mirror_key_ok_long_press">Lang indrukken verzenden</string>
     <string name="mirror_key_right">Rechts</string>
     <string name="mirror_key_up">Omhoog</string>
     <string name="mirror_keyboard">Toetsenbord</string>
-    <string name="mirror_no_frame">Nog geen frame ontvangen. Schakel spiegelen in of tik op Vernieuwen.</string>
     <string name="mirror_not_connected">Niet verbonden met een apparaat.</string>
     <string name="mirror_off">Spiegelen uit</string>
     <string name="mirror_unsupported">Schermspiegeling vereist nieuwere firmware</string>
@@ -2922,7 +2912,6 @@
     <string name="mqtt_topic_finder_failed_error">De steekproef is gestopt door een onverwachte fout.</string>
     <string name="mqtt_topic_finder_failed_filters">De broker staat deze onderwerpfilters niet toe.</string>
     <string name="mqtt_topic_finder_finished">%1$d berichten gehoord op %2$d onderwerpen</string>
-    <string name="mqtt_topic_finder_footer">Luistert één minuut naar %1$s en publiceert niets. De broker ziet uw IP-adres en een willekeurige client-ID, niet uw node. Uw locatie bereikt de broker nooit; de geocoder van de telefoon zet deze om in de namen van land, regio en stad in de rijen. Als u een onderwerp kiest, wordt het veld Hoofdonderwerp ingevuld en pas bij opslaan gaat er iets naar het apparaat.</string>
     <string name="mqtt_topic_finder_geocode_failed">De plaatsnaam voor uw locatie kon niet worden opgezocht.</string>
     <string name="mqtt_topic_finder_level_city">Stad</string>
     <string name="mqtt_topic_finder_level_community">Gemeenschapsmesh</string>
@@ -3471,8 +3460,6 @@
     <string name="permission_notifications_summary">Waarschuw u voor berichten, nieuwe nodes en een lage batterij</string>
     <string name="permission_state_allowed">Toegestaan</string>
     <string name="permission_state_approximate_only">Alleen bij benadering. Het delen van uw positie met het mesh vereist een nauwkeurige locatie.</string>
-    <string name="permission_state_blocked">Geblokkeerd — tik om systeeminstellingen te openen</string>
-    <string name="permission_state_denied">Geweigerd — tik om toe te staan</string>
     <string name="permission_state_not_asked">Nog niet gevraagd</string>
     <string name="permissions">Rechten</string>
     <string name="permissions_all_allowed">Alles toegestaan</string>
@@ -3994,7 +3981,6 @@
     <string name="port_name_unknown">Poort</string>
     <string name="port_name_waypoint">Waypoint</string>
     <string name="port_name_zps">ZPS</string>
-    <string name="position_config_set_fixed_from_phone">Instellen vanaf de huidige telefoonlocatie</string>
     <string name="position_location_blocked">Locatie is geblokkeerd voor deze site. Sta deze toe in de sitinstellingen van de browser.</string>
     <string name="position_location_unavailable">De browser kon geen locatie ophalen.</string>
     <string name="position_packet">Positiepakket</string>
@@ -4174,7 +4160,6 @@
     <string name="radio_setup_region_body">Kies de regio waarin u dit apparaat gebruikt. Die bepaalt de frequenties en het vermogen dat het apparaat mag gebruiken.</string>
     <string name="radio_setup_region_none">Geen enkele regio komt overeen.</string>
     <string name="radio_setup_region_search">Regio's zoeken</string>
-    <string name="radio_setup_region_suggested">Voorgesteld op basis van de regio van uw telefoon. Bevestig die of kies een andere.</string>
     <string name="radio_setup_restart_notice">Het apparaat start opnieuw op na het opslaan. De instelling gaat verder zodra het opnieuw verbonden is.</string>
     <string name="radio_setup_title">Apparaat instellen</string>
     <string name="radio_slot_background">Verbonden op de achtergrond</string>
@@ -5582,7 +5567,6 @@
     <string name="translator_warning_title">De offline vertaler inschakelen?</string>
     <string name="transmit_disabled">Zenden is uitgeschakeld</string>
     <string name="transmit_disabled_summary">Dit apparaat kan ontvangen, maar verstuurt niets via LoRa.</string>
-    <string name="transparent_mode_banner_summary">Berichten en updates van nodes werken niet. Tik voor details.</string>
     <string name="transparent_mode_banner_title">Transparante modus is ingeschakeld</string>
     <string name="transparent_mode_enable_confirm">Inschakelen</string>
     <string name="transparent_mode_enable_title">Transparante modus inschakelen?</string>
@@ -5981,7 +5965,6 @@
     <string name="message_send_error_radio_rejected">Apparaat accepteerde het bericht niet</string>
     <string name="message_send_error_radio_rejected_detail">Je apparaat weigerde dit bericht in de wachtrij te zetten, dus het is niet verzonden. Probeer het opnieuw.</string>
     <string name="mute_on_radio">Dempen op apparaat</string>
-    <string name="mute_on_radio_summary">Dempt de zoemer, led en schermmeldingen van dit kanaal op het apparaat, en de meldingen op elke verbonden telefoon</string>
     <string name="muted_on_radio">Gedempt op apparaat</string>
     <string name="page_motion_style">Schermovergangen</string>
     <string name="page_motion_style_summary">Hoe het ene scherm plaatsmaakt voor het andere. De kaart vervaagt altijd alleen, zodat het verschuiven soepel blijft.</string>

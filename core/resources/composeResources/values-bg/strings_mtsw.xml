@@ -724,7 +724,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Назад към актуализацията</string>
     <string name="chirpy_hop_best">РЕКОРД %1$s</string>
-    <string name="chirpy_hop_controls">Докоснете, за да скочите, плъзнете надолу, за да се сгушите</string>
     <string name="chirpy_hop_play">Играйте Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Играйте отново</string>
     <string name="chirpy_hop_tap_to_start">ДОКОСНЕТЕ, ЗА ДА ЗАПОЧНЕТЕ</string>
@@ -821,7 +820,6 @@
         <item quantity="other">Нов опит след %1$d секунди (опит %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Опит сега (опит %1$d)</string>
-    <string name="connection_stopped_retrying">Опитите са спрени. Натиснете Свързване, за да опитате отново.</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1165,7 +1163,6 @@
     <string name="discovery_export_report">Експортирай отчет</string>
     <string name="discovery_history">История на откриванията</string>
     <string name="discovery_interrupted_scan_restored">Устройството е върнато към домашната конфигурация (%1$s) след прекъснато сканиране за откриване</string>
-    <string name="discovery_keep_screen_awake_description">Предотвратява отхвърлянето на устройство пакети от режима Doze на Android при дълги сканирания. Препоръчително.</string>
     <string name="discovery_local_mesh">Откриване на локална mesh мрежа</string>
     <string name="discovery_lora_presets">LoRa пресети</string>
     <string name="discovery_lora_presets_description">Изберете един или повече пресети за сканиране</string>
@@ -1202,7 +1199,6 @@
     <string name="display_name_hint">Показва се само на това устройство. Споделянето и експортът използват истинското име на възела.</string>
     <string name="dissolved_oxygen">Разтв. O₂</string>
     <string name="distance_filters">Филтри за разстояние</string>
-    <string name="distance_filters_description">Филтрирайте списъка с възли и картата на mesh мрежата според близостта до вашия телефон.</string>
     <string name="dns">DNS</string>
     <string name="doc_keywords_android_auto">android auto,кола,мултимедия,шофиране,свободни ръце,съобщения</string>
     <string name="doc_keywords_app_functions">system ai,gemini,асистент,функции,автоматизация,глас</string>
@@ -1600,7 +1596,6 @@
     <string name="firmware_usb_step_choose_drive">Избери диска на устройството</string>
     <string name="firmware_usb_step_install_bootloader">Инсталирай bootloader-а</string>
     <string name="firmware_usb_step_install_bootloader_pending">Преди да се запише нещо, виждаш инсталираната и най-новата версия.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Нищо не се записва, докато не докоснеш „Инсталирай bootloader". „Пропусни" презаписва фърмуера без него.</string>
     <string name="firmware_usb_step_save">Запази фърмуера в устройството</string>
     <string name="firmware_usb_step_save_text">В избора на файлове посочи диска на устройството и запази файла там. Устройството го инсталира и се рестартира.</string>
     <string name="firmware_usb_step_update_mode">Пусни устройството в режим на актуализация</string>
@@ -1631,7 +1626,6 @@
     <string name="geofence_alerts_opt_in">Уведомявай ме при преминаване</string>
     <string name="geofence_alerts_opt_in_desc">Получавай известие, когато възли влизат или излизат от този geofence</string>
     <string name="geofence_box_author_confirm">Потвърди областта</string>
-    <string name="geofence_box_author_hint">Докосни два ъгъла, за да определиш областта</string>
     <string name="geofence_box_author_hint_viewport">Премести картата, за да обхванеш областта, после докосни „Потвърди областта"</string>
     <string name="geofence_entered_body">%1$s влезе в %2$s</string>
     <string name="geofence_entered_title">Влезе в %1$s</string>
@@ -2277,13 +2271,11 @@
     <string name="mirror_frame_info">%1$d×%2$d · кадър №%3$d</string>
     <string name="mirror_hint_keyboard_active">Стрелки · Enter = OK · Esc = назад</string>
     <string name="mirror_hint_tap_keyboard">Щракнете върху екрана, за да управлявате с клавиатура, или плъзнете по него, за да навигирате</string>
-    <string name="mirror_hint_tap_touch">Докоснете екрана, за да докоснете устройството, или плъзнете, за да навигирате</string>
     <string name="mirror_key_down">Надолу</string>
     <string name="mirror_key_left">Наляво</string>
     <string name="mirror_key_ok_long_press">Изпрати дълго натискане</string>
     <string name="mirror_key_right">Надясно</string>
     <string name="mirror_key_up">Нагоре</string>
-    <string name="mirror_no_frame">Още не е получен кадър. Включете огледалния режим или докоснете Опресняване.</string>
     <string name="mirror_not_connected">Няма връзка с устройство.</string>
     <string name="mirror_off">Огледалният режим е изключен</string>
     <string name="mirror_unsupported">Огледалното показване на екрана изисква по-нов фърмуер</string>
@@ -2327,7 +2319,6 @@
     <string name="mqtt_topic_finder_failed_error">Пробата спря поради неочаквана грешка.</string>
     <string name="mqtt_topic_finder_failed_filters">Брокерът не разрешава тези филтри за теми.</string>
     <string name="mqtt_topic_finder_finished">Чути %1$d съобщения в %2$d теми</string>
-    <string name="mqtt_topic_finder_footer">Слуша %1$s една минута и не публикува нищо. Брокерът вижда вашия IP адрес и случаен идентификатор на клиента, а не вашия възел. Вашето местоположение никога не стига до брокера; геокодерът на телефона превръща го в имената на държавата, областта и града в редовете. Избирането на тема попълва полето Коренна тема, а към устройството нищо не се изпраща, докато не запазите.</string>
     <string name="mqtt_topic_finder_geocode_failed">Не успя да се определи името на мястото за вашето местоположение.</string>
     <string name="mqtt_topic_finder_level_community">Общностна мрежа</string>
     <string name="mqtt_topic_finder_listening">Слушане…</string>
@@ -2400,7 +2391,6 @@
     <string name="mute_2_days">2 дни</string>
     <string name="mute_2_weeks">2 седмици</string>
     <string name="mute_on_radio">Заглушаване на устройството</string>
-    <string name="mute_on_radio_summary">Заглушава звуковия сигнал, светодиода и екранните сигнали на този канал на устройството, както и известията на всеки телефон, свързан към него</string>
     <string name="mute_selected">Заглушаване на избраните</string>
     <string name="mute_sender_action">Заглушаване на съобщенията от това устройство в този канал</string>
     <string name="mute_sender_info">Съобщенията пак се запазват и са видими. Изключват се само известията и звукът, и то само в този канал.</string>
@@ -2771,8 +2761,6 @@
     <string name="permission_notifications_summary">Уведомявай за съобщения, нови възли и ниска батерия</string>
     <string name="permission_state_allowed">Разрешено</string>
     <string name="permission_state_approximate_only">Само приблизително. Споделянето на позицията в mesh мрежата изисква точно местоположение.</string>
-    <string name="permission_state_blocked">Блокирано — докоснете, за да отворите системните настройки</string>
-    <string name="permission_state_denied">Отказано — докоснете, за да разрешите</string>
     <string name="permission_state_not_asked">Още не е питано</string>
     <plurals name="permissions_need_attention">
         <item quantity="one">%1$d се нуждае от внимание</item>
@@ -3428,7 +3416,6 @@
     <string name="radio_setup_region_body">Изберете региона, в който се използва това устройство. Той определя честотите и мощността, които устройството може да използва.</string>
     <string name="radio_setup_region_none">Няма съвпадащ регион.</string>
     <string name="radio_setup_region_search">Търсене на региони</string>
-    <string name="radio_setup_region_suggested">Предложено според региона на телефона ви. Потвърдете го или изберете друг.</string>
     <string name="radio_setup_restart_notice">Устройството се рестартира след запис. Конфигурацията продължава, след като се свърже отново.</string>
     <string name="radio_setup_title">Конфигуриране на устройството</string>
     <string name="radio_slot_background">Свързано на фона</string>
@@ -4491,7 +4478,6 @@
     <string name="translator_warning_enable">Включи и изтегли</string>
     <string name="translator_warning_title">Да се включи ли офлайн преводачът?</string>
     <string name="transmit_disabled_summary">Това устройство може да получава, но няма да изпраща нищо през LoRa.</string>
-    <string name="transparent_mode_banner_summary">Съобщенията и обновяванията на възлите няма да работят. Докоснете за подробности.</string>
     <string name="transparent_mode_banner_title">Прозрачният режим е включен</string>
     <string name="transparent_mode_enable_confirm">Включи</string>
     <string name="transparent_mode_enable_title">Да се включи ли прозрачният режим?</string>

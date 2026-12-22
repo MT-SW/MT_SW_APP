@@ -558,7 +558,7 @@
     <string name="low_battery_message">%1$s Düğümünün pili düşük (%2$d%)</string>
     <string name="map_cache_tiles">%1$d harita parçası</string>
     <string name="map_download_errors">İndirme %1$d hata ile tamamlandı</string>
-    <string name="intro_location">Konum</string>
+    <string name="intro_location">Telefon konumu</string>
     <string name="save_qr_image">QR kodunu kaydet</string>
     <string name="qr_code_saved">QR kodu kaydedildi</string>
     <string name="qr_code_save_failed">QR kodu kaydedilemedi</string>

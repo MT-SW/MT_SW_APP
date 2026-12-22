@@ -7,9 +7,6 @@
 <resources>
     <string name="a11y_node_battery">電池 %1$d%</string>
     <string name="a11y_node_channel">頻道 %1$d</string>
-    <plurals name="a11y_node_hops_count">
-        <item quantity="one">距離 %1$d 跳</item>
-    </plurals>
     <string name="a11y_nodes_at_hop">第 %1$d 跳：%2$d 個節點</string>
     <string name="ack_relayed_by">確認由 %1$s 轉送</string>
     <string name="action_more_message_actions">更多訊息操作</string>
@@ -1141,9 +1138,6 @@
     <string name="delete_key_backup">刪除金鑰備份</string>
     <string name="delete_key_backup_confirmation">刪除儲存在此裝置上的加密金鑰備份。此操作無法復原。</string>
     <string name="delete_key_backup_pick">選擇要從此裝置刪除的加密金鑰備份。此操作無法復原。</string>
-    <plurals name="delete_messages">
-        <item quantity="one">要刪除訊息嗎？</item>
-    </plurals>
     <string name="demo_mode_replay">示範模式（重播）</string>
     <string name="desktop_menu_open_map">在新視窗中開啟地圖</string>
     <string name="desktop_menu_window">視窗</string>
@@ -2208,12 +2202,6 @@
     <string name="log_insights_none">尚未記錄任何異常。</string>
     <string name="log_insights_since">自 %1$d 分鐘前開始計算（自應用程式啟動起）</string>
     <string name="log_insights_title">紀錄摘要</string>
-    <plurals name="log_retention_days_quantity">
-        <item quantity="one">%1$d 天</item>
-    </plurals>
-    <plurals name="log_retention_hours">
-        <item quantity="one">%1$d 小時</item>
-    </plurals>
     <string name="look_advanced">進階設定</string>
     <string name="look_advanced_summary">分別設定應用程式各部分的外觀、強度與模糊程度，以及玻璃的顏色與邊緣。</string>
     <string name="look_all">全部一起設定</string>
@@ -3444,18 +3432,9 @@
     <string name="planner_weather_ready">條件：%1$s · k = %2$s · 資料時間 %3$s UTC · %4$s</string>
     <string name="planner_weather_refresh">重新整理天氣</string>
     <string name="planner_yes">是</string>
-    <plurals name="plurals_hours">
-        <item quantity="one">%1$d 小時</item>
-    </plurals>
     <plurals name="plurals_milliseconds">
         <item quantity="one">%1$d 毫秒</item>
         <item quantity="other">%1$d 毫秒</item>
-    </plurals>
-    <plurals name="plurals_minutes">
-        <item quantity="one">%1$d 分鐘</item>
-    </plurals>
-    <plurals name="plurals_seconds">
-        <item quantity="one">%1$d 秒</item>
     </plurals>
     <string name="pm10">PM10</string>
     <string name="pm1_0">PM1.0</string>
@@ -3698,9 +3677,6 @@
     <string name="reboot_into_dfu_warning">節點會停留在其開機載入程式中，並離開網狀網路，直到韌體被重新燒錄或被重設。</string>
     <string name="red">紅色</string>
     <string name="relayed_by">由 %1$s 轉送</string>
-    <plurals name="relays">
-        <item quantity="one">轉送裝置數：%1$d</item>
-    </plurals>
     <string name="remote_add_to_list">加入清單</string>
     <string name="remote_clear_selection">清除選取</string>
     <string name="remote_command_no_response">遠端無線電沒有回應——可能仍會送達。</string>
@@ -4656,9 +4632,6 @@
     <string name="theme_vivid_light">飽和</string>
     <string name="tls_enabled_public_broker_summary">本應用程式轉送 MQTT 時，一律透過 TLS 連接 mqtt.meshtastic.org。此設定適用於無線電透過其自身的 Wi-Fi 或乙太網路連接代理伺服器的情況。</string>
     <string name="traceroute_available_in">路徑追蹤於 %1$d 秒內完成</string>
-    <plurals name="traceroute_hops">
-        <item quantity="one">1 跳</item>
-    </plurals>
     <string name="traceroute_observed">已觀察到</string>
     <string name="traceroute_probably_hop">可能為：%1$s</string>
     <string name="traceroute_rate_limited">已限速：無線電每 10 秒發送一次路徑追蹤</string>

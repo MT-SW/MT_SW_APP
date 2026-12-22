@@ -710,7 +710,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">更新に戻る</string>
     <string name="chirpy_hop_best">ハイスコア %1$s</string>
-    <string name="chirpy_hop_controls">タップでジャンプ、下にスワイプでしゃがむ</string>
     <string name="chirpy_hop_game_over">ゲームオーバー</string>
     <string name="chirpy_hop_play">Chirpy Hop をプレイ</string>
     <string name="chirpy_hop_play_again">もう一度プレイ</string>
@@ -799,7 +798,6 @@
         <item quantity="other">%1$d 秒後に再試行します（%2$d 回目）</item>
     </plurals>
     <string name="connection_retry_now">今すぐ再試行します（%1$d 回目）</string>
-    <string name="connection_stopped_retrying">再試行を停止しました。もう一度試すには「接続」をタップしてください。</string>
     <string name="console_arg_channel">チャンネル</string>
     <string name="console_arg_channel_fields">名前,psk,送信,受信,有効</string>
     <string name="console_arg_confirm">確認</string>
@@ -1533,7 +1531,6 @@
     <string name="firmware_usb_step_choose_drive">デバイスのドライブを選択</string>
     <string name="firmware_usb_step_install_bootloader">ブートローダーをインストール</string>
     <string name="firmware_usb_step_install_bootloader_pending">何かを書き込む前に、インストール済みのバージョンと最新のバージョンが表示されます。</string>
-    <string name="firmware_usb_step_install_bootloader_text">「ブートローダーをインストール」をタップするまで何も書き込まれません。「スキップ」を選ぶと、ブートローダーなしでファームウェアだけを再インストールします。</string>
     <string name="firmware_usb_step_save">デバイスにファームウェアを保存</string>
     <string name="firmware_usb_step_save_text">ファイル選択画面でデバイスのドライブを選び、そこにファイルを保存してください。デバイスがファイルをインストールして再起動します。</string>
     <string name="firmware_usb_step_update_mode">デバイスをアップデートモードにする</string>
@@ -2194,14 +2191,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · フレーム #%3$d</string>
     <string name="mirror_hint_keyboard_active">矢印キー · Enter = OK · Esc = 戻る</string>
     <string name="mirror_hint_tap_keyboard">画面をクリックするとキーボードで操作でき、スワイプして移動することもできます</string>
-    <string name="mirror_hint_tap_touch">画面をタップしてデバイスを操作するか、スワイプして移動します</string>
     <string name="mirror_key_down">下</string>
     <string name="mirror_key_left">左</string>
     <string name="mirror_key_ok_long_press">長押しを送信</string>
     <string name="mirror_key_right">右</string>
     <string name="mirror_key_up">上</string>
     <string name="mirror_keyboard">キーボード</string>
-    <string name="mirror_no_frame">まだフレームを受信していません。ミラー表示を有効にするか、「更新」をタップしてください。</string>
     <string name="mirror_not_connected">デバイスに接続されていません。</string>
     <string name="mirror_off">ミラー表示オフ</string>
     <string name="mirror_unsupported">画面のミラー表示には、より新しいファームウェアが必要です</string>
@@ -2237,7 +2232,6 @@
     <string name="mqtt_topic_finder_failed_error">予期しないエラーでサンプリングが停止しました。</string>
     <string name="mqtt_topic_finder_failed_filters">ブローカーはこれらのトピックフィルターを許可していません。</string>
     <string name="mqtt_topic_finder_finished">%2$d 個のトピックで %1$d 件のメッセージを受信</string>
-    <string name="mqtt_topic_finder_footer">%1$s を1分間受信し、何も発行しません。ブローカーから見えるのは、あなたの IP アドレスとランダムなクライアント ID で、ノードは見えません。位置情報がブローカーに送られることはありません。スマートフォンのジオコーダーが位置を、一覧に表示される国、州、市の名前に変換します。トピックを選ぶと「ルートトピック」欄に入力されますが、保存するまでデバイスには何も送信されません。</string>
     <string name="mqtt_topic_finder_geocode_failed">現在地の地名を調べられませんでした。</string>
     <string name="mqtt_topic_finder_level_city">市</string>
     <string name="mqtt_topic_finder_level_community">コミュニティメッシュ</string>
@@ -2673,8 +2667,6 @@
     <string name="permission_notifications_summary">メッセージ、新しいノード、バッテリー残量の低下をお知らせ</string>
     <string name="permission_state_allowed">許可</string>
     <string name="permission_state_approximate_only">おおよその位置のみ。メッシュで位置を共有するには、正確な位置情報が必要です。</string>
-    <string name="permission_state_blocked">ブロック中 — タップしてシステム設定を開く</string>
-    <string name="permission_state_denied">拒否 — タップして許可</string>
     <string name="permission_state_not_asked">まだ確認していません</string>
     <string name="permissions_all_allowed">すべて許可済み</string>
     <string name="permissions_hide">権限を隠す</string>
@@ -3342,7 +3334,6 @@
     <string name="radio_setup_region_body">このデバイスを使う地域を選んでください。使用できる周波数と送信出力が決まります。</string>
     <string name="radio_setup_region_none">一致する地域がありません。</string>
     <string name="radio_setup_region_search">地域を検索</string>
-    <string name="radio_setup_region_suggested">スマートフォンの地域に基づいて提案されています。確認するか、別の地域を選んでください。</string>
     <string name="radio_setup_restart_notice">保存後にデバイスが再起動します。再接続されると、設定が続行されます。</string>
     <string name="radio_setup_title">デバイスを設定</string>
     <string name="radio_slot_background">バックグラウンドで接続済み</string>
@@ -4409,7 +4400,6 @@
     <string name="translator_warning_title">オフラインの翻訳機能をオンにしますか？</string>
     <string name="transmit_disabled">送信は無効です</string>
     <string name="transmit_disabled_summary">このデバイスは受信はできますが、LoRaで何も送信しません。</string>
-    <string name="transparent_mode_banner_summary">メッセージとノードの更新は機能しません。詳細はタップしてください。</string>
     <string name="transparent_mode_banner_title">透過モードがオンです</string>
     <string name="transparent_mode_enable_confirm">オンにする</string>
     <string name="transparent_mode_enable_title">透過モードをオンにしますか？</string>
@@ -4741,7 +4731,6 @@
     <string name="message_send_error_radio_rejected">デバイスがメッセージを受け付けませんでした</string>
     <string name="message_send_error_radio_rejected_detail">デバイスがこのメッセージをキューに入れるのを拒否したため、送信されませんでした。もう一度お試しください。</string>
     <string name="mute_on_radio">デバイスでミュート</string>
-    <string name="mute_on_radio_summary">このチャンネルのブザー、LED、画面通知をデバイスでミュートし、接続しているすべてのスマートフォンの通知もオフにします</string>
     <string name="muted_on_radio">デバイスでミュート中</string>
     <string name="page_motion_style">画面の切り替え効果</string>
     <string name="page_motion_style_summary">ある画面から別の画面へ切り替わる方法です。地図は常にフェードのみで切り替わり、スクロールが滑らかなままになります。</string>

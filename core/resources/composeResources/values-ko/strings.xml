@@ -112,6 +112,7 @@
     <string name="delete_for_everyone">모두에게서 삭제</string>
     <string name="delete_for_me">나에게서 삭제</string>
     <plurals name="delete_messages">
+        <item quantity="one">메시지를 삭제할까요?</item>
         <item quantity="other">%1$s개의 메세지를 삭제하시겠습니까?</item>
     </plurals>
     <string name="delivery_confirmed">발송 확인 됨</string>
@@ -481,6 +482,7 @@
     <string name="traceroute_diff">Hops towards %1$d Hops back %2$d</string>
     <string name="traceroute_direct">직접 연결</string>
     <plurals name="traceroute_hops">
+        <item quantity="one">홉 1개</item>
         <item quantity="other">%1$d홉</item>
     </plurals>
     <string name="traceroute_log">추적 루트</string>

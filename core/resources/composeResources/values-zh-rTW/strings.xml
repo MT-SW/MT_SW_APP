@@ -23,6 +23,7 @@
     <string name="a11y_node_distance_away">距離 %1$s</string>
     <string name="a11y_node_favorite">最愛</string>
     <plurals name="a11y_node_hops_count">
+        <item quantity="one">距離 %1$d 跳</item>
         <item quantity="other">距離 %1$d 跳</item>
     </plurals>
     <string name="a11y_node_last_heard">最後收到 %1$s</string>
@@ -259,6 +260,7 @@
     <string name="delete_for_everyone">也從所有人的聊天紀錄中刪除</string>
     <string name="delete_for_me">從我的聊天紀錄中刪除</string>
     <plurals name="delete_messages">
+        <item quantity="one">要刪除訊息嗎？</item>
         <item quantity="other">刪除 %1$s 訊息?</item>
     </plurals>
     <string name="delete_messages_title">確認刪除訊息？</string>
@@ -570,10 +572,12 @@
     <!-- LOG -->
     <string name="log_retention_days">保留已接收封包的時間</string>
     <plurals name="log_retention_days_quantity">
+        <item quantity="one">%1$d 天</item>
         <item quantity="other">%1$d 天</item>
     </plurals>
     <string name="log_retention_days_summary">應用程式保留已接收封包的天數，統計與圖表即依據這些封包計算。較舊的封包會被刪除。</string>
     <plurals name="log_retention_hours">
+        <item quantity="one">%1$d 小時</item>
         <item quantity="other">%1$d 小時</item>
     </plurals>
     <string name="log_retention_never">永不刪除日誌</string>
@@ -847,12 +851,15 @@
     <string name="pin_selected">配對碼</string>
     <string name="play">播放</string>
     <plurals name="plurals_hours">
+        <item quantity="one">%1$d 小時</item>
         <item quantity="other">%1$d 小時</item>
     </plurals>
     <plurals name="plurals_minutes">
         <item quantity="other">%1$d 分鐘</item>
+        <item quantity="one">%1$d 分鐘</item>
     </plurals>
     <plurals name="plurals_seconds">
+        <item quantity="one">%1$d 秒</item>
         <item quantity="other">%1$d 秒</item>
     </plurals>
     <!-- PM -->
@@ -918,6 +925,7 @@
     <string name="regenerate_private_key">重新產生私鑰</string>
     <plurals name="relays">
         <item quantity="other">轉送裝置數：%1$d</item>
+        <item quantity="one">轉送裝置數：%1$d</item>
     </plurals>
     <string name="reload">重新載入</string>
     <!-- REMOTE -->
@@ -1112,6 +1120,7 @@
     <string name="traceroute_endpoint_missing">無法顯示路由追蹤地圖，因為起點或終點節點缺少位置資訊。</string>
     <string name="traceroute_forward_hops">去程跳數</string>
     <plurals name="traceroute_hops">
+        <item quantity="one">1 跳</item>
         <item quantity="other">%1$d 跳</item>
     </plurals>
     <string name="traceroute_log">路由追蹤</string>

@@ -1151,7 +1151,7 @@
     <!-- NEIGHBOR -->
     <string name="neighbor_info">Informace o sousedech</string>
     <string name="neighbor_info_config">Nastavení informace o sousedech</string>
-    <string name="neighbor_info_received">Přijato</string>
+    <string name="neighbor_info_received">Přijato automaticky</string>
     <string name="network">Síť</string>
     <string name="new_messages_below">Nové zprávy</string>
     <string name="new_node_seen">Nově objevený uzel: %1$s</string>

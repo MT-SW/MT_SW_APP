@@ -702,7 +702,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">返回更新</string>
     <string name="chirpy_hop_best">最高分 %1$s</string>
-    <string name="chirpy_hop_controls">点按跳跃，向下滑动蹲下</string>
     <string name="chirpy_hop_game_over">游戏结束</string>
     <string name="chirpy_hop_play">玩 Chirpy Hop</string>
     <string name="chirpy_hop_play_again">再玩一次</string>
@@ -795,7 +794,6 @@
         <item quantity="other">%1$d 秒后重试（第 %2$d 次尝试）</item>
     </plurals>
     <string name="connection_retry_now">正在立即重试（第 %1$d 次尝试）</string>
-    <string name="connection_stopped_retrying">已停止重试。点击“连接”再次尝试。</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1517,7 +1515,6 @@
     <string name="firmware_usb_step_choose_drive">选择设备的磁盘</string>
     <string name="firmware_usb_step_install_bootloader">安装bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">写入前，您将看到已安装的版本和最新版本。</string>
-    <string name="firmware_usb_step_install_bootloader_text">在您点击“安装bootloader”之前，不会写入任何内容。“跳过”会在不含bootloader的情况下重新安装固件。</string>
     <string name="firmware_usb_step_save">将固件保存到设备上</string>
     <string name="firmware_usb_step_save_text">在文件选择器中，选择设备的磁盘并将文件保存到那里。设备会安装该文件并重启。</string>
     <string name="firmware_usb_step_update_mode">将设备置于更新模式</string>
@@ -2164,10 +2161,8 @@
     <string name="mirror_frame_info">%1$d×%2$d · 第 %3$d 帧</string>
     <string name="mirror_hint_keyboard_active">方向键 · Enter = 确定 · Esc = 返回</string>
     <string name="mirror_hint_tap_keyboard">点击屏幕可用键盘控制，或滑动屏幕进行导航</string>
-    <string name="mirror_hint_tap_touch">点击屏幕以触摸设备，或滑动屏幕进行导航</string>
     <string name="mirror_key_ok_long_press">发送长按</string>
     <string name="mirror_keyboard">键盘</string>
-    <string name="mirror_no_frame">尚未收到画面。请开启镜像或点击刷新。</string>
     <string name="mirror_not_connected">未连接到设备。</string>
     <string name="mirror_off">镜像已关闭</string>
     <string name="mirror_unsupported">屏幕镜像需要更新的固件</string>
@@ -2203,7 +2198,6 @@
     <string name="mqtt_topic_finder_failed_error">采样因意外错误而停止。</string>
     <string name="mqtt_topic_finder_failed_filters">代理不允许这些主题过滤器。</string>
     <string name="mqtt_topic_finder_finished">在 %2$d 个主题上听到 %1$d 条消息</string>
-    <string name="mqtt_topic_finder_footer">在 %1$s 上监听一分钟，且不发布任何内容。代理会看到您的 IP 地址和随机客户端 ID，而不是您的节点。您的位置永远不会发送给代理；手机的地理编码器会将其转换为列表行中的国家、州和城市名称。选择一个主题会填入根主题字段，在您保存之前，任何内容都不会发送到设备。</string>
     <string name="mqtt_topic_finder_geocode_failed">无法查询您所在位置的地名。</string>
     <string name="mqtt_topic_finder_level_city">城市</string>
     <string name="mqtt_topic_finder_level_community">社区 Mesh</string>
@@ -2639,8 +2633,6 @@
     <string name="permission_notifications_summary">在有新消息、新节点或低电量时提醒您</string>
     <string name="permission_state_allowed">已允许</string>
     <string name="permission_state_approximate_only">仅为大致位置。与 mesh 网络共享位置需要精确定位。</string>
-    <string name="permission_state_blocked">已阻止：点击以打开系统设置</string>
-    <string name="permission_state_denied">已拒绝：点击以允许</string>
     <string name="permission_state_not_asked">尚未询问</string>
     <string name="permissions">权限</string>
     <string name="permissions_all_allowed">全部已允许</string>
@@ -3295,7 +3287,6 @@
     <string name="radio_setup_region_body">请选择您使用此设备的区域。它决定设备可以使用的频率和功率。</string>
     <string name="radio_setup_region_none">没有匹配的区域。</string>
     <string name="radio_setup_region_search">搜索区域</string>
-    <string name="radio_setup_region_suggested">根据您手机的区域推荐。请确认，或选择其他区域。</string>
     <string name="radio_setup_restart_notice">保存后设备会重新启动。重新连接后设置将继续。</string>
     <string name="radio_setup_title">设置设备</string>
     <string name="radio_slot_background">已在后台连接</string>
@@ -4320,7 +4311,6 @@
     <string name="translator_warning_title">开启离线翻译器？</string>
     <string name="transmit_disabled">发送已禁用</string>
     <string name="transmit_disabled_summary">此设备只能接收，不会通过 LoRa 发送任何内容。</string>
-    <string name="transparent_mode_banner_summary">消息和节点更新将无法工作。点击查看详情。</string>
     <string name="transparent_mode_banner_title">透明模式已开启</string>
     <string name="transparent_mode_enable_confirm">开启</string>
     <string name="transparent_mode_enable_title">开启透明模式？</string>
@@ -4643,7 +4633,6 @@
     <string name="message_send_error_radio_rejected">设备未接受该消息</string>
     <string name="message_send_error_radio_rejected_detail">您的设备拒绝将此消息加入队列，因此未发送。请重试。</string>
     <string name="mute_on_radio">在设备上静音</string>
-    <string name="mute_on_radio_summary">在设备上关闭此频道的蜂鸣器、指示灯和屏幕提醒，并关闭每部已连接手机上的通知</string>
     <string name="muted_on_radio">已在设备上静音</string>
     <string name="page_motion_style">屏幕切换效果</string>
     <string name="page_motion_style_summary">一个屏幕如何让位给另一个屏幕。地图始终只做淡入淡出，以保证滑动流畅。</string>

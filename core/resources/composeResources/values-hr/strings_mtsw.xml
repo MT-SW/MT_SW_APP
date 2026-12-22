@@ -855,7 +855,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Natrag na ažuriranje</string>
     <string name="chirpy_hop_best">REKORD %1$s</string>
-    <string name="chirpy_hop_controls">Dodirnite za skok, prijeđite prstom prema dolje za čučanj</string>
     <string name="chirpy_hop_game_over">KRAJ IGRE</string>
     <string name="chirpy_hop_play">Igraj Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Igraj ponovno</string>
@@ -946,7 +945,6 @@
     <string name="config_device_ledHeartbeatEnabled_summary">Upravlja treperenjem LED-a na uređaju. Za većinu uređaja to će upravljati jednom od najviše 4 LED-a; LED-ovi punjača i GPS-a ne mogu se upravljati.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Pošalji poziciju na glavnom kanalu kad se gumb korisnika tri puta klikne.</string>
     <string name="config_device_tzdef_summary">Vremenska zona za datume na zaslonu uređaja i u dnevniku.</string>
-    <string name="config_device_use_phone_tz">Koristi vremensku zonu telefona</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Nadjačavanje brzine kodiranja (Coding Rate)</string>
     <string name="config_lora_coding_rate_override_max_summary">Ovaj preset već koristi najveću brzinu kodiranja.</string>
@@ -1007,7 +1005,6 @@
     </plurals>
     <string name="connection_retry_now">Ponovni pokušaj sada (pokušaj %1$d)</string>
     <string name="connection_status">Trenutne veze:</string>
-    <string name="connection_stopped_retrying">Ponavljanje je zaustavljeno. Dodirnite Poveži da biste pokušali ponovno.</string>
     <string name="connections">Veza</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1428,7 +1425,6 @@
     <string name="discovery_history">Povijest otkrivanja</string>
     <string name="discovery_interrupted_scan_restored">Uređaj je vraćen na domaću konfiguraciju (%1$s) nakon prekinutog skeniranja otkrivanja</string>
     <string name="discovery_keep_screen_awake">Ne gasi zaslon</string>
-    <string name="discovery_keep_screen_awake_description">Sprječava da način mirovanja Androida (Doze) odbacuje radijske pakete tijekom dugih skeniranja. Preporučeno.</string>
     <string name="discovery_local_mesh">Otkrivanje lokalne mesh mreže</string>
     <string name="discovery_lora_presets">LoRa presetovi</string>
     <string name="discovery_lora_presets_description">Odaberite jedan ili više presetova za skeniranje</string>
@@ -1497,7 +1493,6 @@
     <string name="display_name_hint">Vidljivo samo na ovom uređaju. Dijeljenje i izvoz koriste stvarni naziv čvora.</string>
     <string name="dissolved_oxygen">Otopljeni O₂</string>
     <string name="distance_filters">Filtri udaljenosti</string>
-    <string name="distance_filters_description">Filtrirajte popis čvorova i mesh kartu prema udaljenosti od vašeg telefona.</string>
     <string name="distance_measurements">Mjerenja udaljenosti</string>
     <string name="distance_measurements_description">Prikazuje udaljenost između vašeg telefona i drugih mesh čvorova s pozicijom.</string>
     <string name="intro_distance_measurements_description">Prikazuje udaljenost između vašeg telefona i drugih mesh čvorova s pozicijom.</string>
@@ -2055,7 +2050,6 @@
     <string name="firmware_usb_step_done">Gotovo</string>
     <string name="firmware_usb_step_install_bootloader">Instaliraj bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Prije zapisivanja vidjet ćete instaliranu i najnoviju verziju.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Ništa se neće zapisati dok ne dodirnete „Instaliraj bootloader”. „Preskoči” ponovno instalira firmware bez njega.</string>
     <string name="firmware_usb_step_save">Zapišite firmware na uređaj</string>
     <string name="firmware_usb_step_save_text">U prozoru za odabir datoteka odaberite disk uređaja i spremite datoteku tamo. Uređaj će je instalirati i ponovno pokrenuti se.</string>
     <string name="firmware_usb_step_update_mode">Prebacite uređaj u način ažuriranja</string>
@@ -2099,7 +2093,6 @@
     <string name="geofence_alerts_opt_in">Obavijesti me o prijelazima</string>
     <string name="geofence_alerts_opt_in_desc">Primite upozorenje kad čvorovi uđu ili izađu iz ovog geofencea</string>
     <string name="geofence_box_author_confirm">Potvrdi područje</string>
-    <string name="geofence_box_author_hint">Dodirnite dva kuta da biste odredili područje</string>
     <string name="geofence_box_author_hint_viewport">Pomaknite kartu da uokvirite područje, zatim dodirnite Potvrdi područje</string>
     <string name="geofence_box_use_view">Upotrijebi trenutni prikaz</string>
     <string name="geofence_edit_area">Uredi područje</string>
@@ -2876,7 +2869,6 @@
     <string name="mesh_hud_waiting_sensor">Čekam senzor orijentacije</string>
     <string name="mesh_hud_watch_step">Pazite kamo idete</string>
     <string name="mesh_map_location">Lokacija na mesh karti</string>
-    <string name="mesh_map_location_description">Uključuje plavu točku lokacije vašeg telefona na mesh karti.</string>
     <string name="intro_map_location_description">Uključuje plavu točku lokacije vašeg telefona na mesh karti.</string>
     <string name="meshtastic_alerts_notifications">Obavijesti o upozorenjima</string>
     <string name="meshtastic_alerts_notifications_description">Kritična upozorenja koja šalju čvorovi u mesh mreži.</string>
@@ -2971,14 +2963,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · okvir #%3$d</string>
     <string name="mirror_hint_keyboard_active">Strelice · Enter = OK · Esc = natrag</string>
     <string name="mirror_hint_tap_keyboard">Kliknite zaslon za upravljanje tipkovnicom ili ga prevucite za navigaciju</string>
-    <string name="mirror_hint_tap_touch">Dodirnite zaslon da dodirnete uređaj ili ga prevucite za navigaciju</string>
     <string name="mirror_key_down">Dolje</string>
     <string name="mirror_key_left">Lijevo</string>
     <string name="mirror_key_ok_long_press">Pošalji dugi pritisak</string>
     <string name="mirror_key_right">Desno</string>
     <string name="mirror_key_up">Gore</string>
     <string name="mirror_keyboard">Tipkovnica</string>
-    <string name="mirror_no_frame">Okvir još nije primljen. Uključite zrcaljenje ili dodirnite Osvježi.</string>
     <string name="mirror_not_connected">Nema veze s uređajem.</string>
     <string name="mirror_off">Zrcaljenje isključeno</string>
     <string name="mirror_unsupported">Zrcaljenje zaslona zahtijeva noviji firmware</string>
@@ -3041,7 +3031,6 @@
     <string name="mqtt_topic_finder_failed_error">Uzorkovanje se zaustavilo zbog neočekivane greške.</string>
     <string name="mqtt_topic_finder_failed_filters">Broker ne dopušta ove filtre tema.</string>
     <string name="mqtt_topic_finder_finished">Čuto %1$d poruka u %2$d tema</string>
-    <string name="mqtt_topic_finder_footer">Osluškuje %1$s jednu minutu i ništa ne objavljuje. Broker vidi vašu IP adresu i nasumični identifikator klijenta, a ne vaš čvor. Vaša lokacija nikad ne dolazi do brokera; geokoder telefona pretvara je u nazive države, pokrajine i grada u redovima. Odabir teme popunjava polje Korijenska tema, a ništa ne ide na uređaj dok ne spremite.</string>
     <string name="mqtt_topic_finder_geocode_failed">Nije bilo moguće dohvatiti naziv mjesta za vašu lokaciju.</string>
     <string name="mqtt_topic_finder_level_city">Grad</string>
     <string name="mqtt_topic_finder_level_community">Zajednička mesh mreža</string>
@@ -3120,7 +3109,6 @@
     <string name="mute_2_weeks">2 tjedna</string>
     <string name="mute_add">Isključiti obavijesti za '%1$s'?</string>
     <string name="mute_on_radio">Isključi na uređaju</string>
-    <string name="mute_on_radio_summary">Utišava zujalicu, LED i upozorenja na zaslonu ovog kanala na uređaju te obavijesti na svakom telefonu povezanom s njim</string>
     <string name="mute_remove">Uključiti obavijesti za '%1$s'?</string>
     <string name="mute_selected">Isključi odabrane</string>
     <string name="mute_sender_action">Isključi poruke s ovog uređaja na ovom kanalu</string>
@@ -3606,8 +3594,6 @@
     <string name="permission_notifications_summary">Obavještavaj o porukama, novim čvorovima i niskoj razini baterije</string>
     <string name="permission_state_allowed">Dopušteno</string>
     <string name="permission_state_approximate_only">Samo približno. Dijeljenje položaja s mesh mrežom zahtijeva preciznu lokaciju.</string>
-    <string name="permission_state_blocked">Blokirano — dodirnite za otvaranje sistemskih postavki</string>
-    <string name="permission_state_denied">Odbijeno — dodirnite za dopuštenje</string>
     <string name="permission_state_not_asked">Još nije traženo</string>
     <string name="permissions">Dopuštenja</string>
     <string name="permissions_all_allowed">Sva dopuštena</string>
@@ -4135,7 +4121,6 @@
     <string name="port_name_waypoint">Točka na karti</string>
     <string name="port_name_zps">ZPS</string>
     <string name="position">Položaj</string>
-    <string name="position_config_set_fixed_from_phone">Postavi iz trenutačnog položaja telefona</string>
     <string name="position_enabled">Položaj uključen</string>
     <string name="position_location_blocked">Lokacija je za ovu stranicu blokirana. Dopustite je u postavkama stranice u pregledniku.</string>
     <string name="position_location_unavailable">Preglednik nije mogao dohvatiti lokaciju.</string>
@@ -4325,7 +4310,6 @@
     <string name="radio_setup_region_body">Odaberite regiju u kojoj koristite ovaj uređaj. Ona određuje frekvencije i snagu koje uređaj smije koristiti.</string>
     <string name="radio_setup_region_none">Nijedna regija ne odgovara.</string>
     <string name="radio_setup_region_search">Pretraži regije</string>
-    <string name="radio_setup_region_suggested">Predloženo prema regiji vašeg telefona. Potvrdite je ili odaberite drugu.</string>
     <string name="radio_setup_restart_notice">Uređaj se nakon spremanja ponovno pokreće. Postavljanje se nastavlja nakon ponovnog povezivanja.</string>
     <string name="radio_setup_title">Postavi uređaj</string>
     <string name="radio_slot_background">Povezano u pozadini</string>
@@ -5851,7 +5835,6 @@
     <string name="translator_warning_title">Uključiti offline prevoditelj?</string>
     <string name="transmit_disabled">Odašiljanje je isključeno</string>
     <string name="transmit_disabled_summary">Ovaj uređaj može primati, ali neće ništa slati putem LoRa.</string>
-    <string name="transparent_mode_banner_summary">Poruke i ažuriranja čvorova neće raditi. Dodirnite za pojedinosti.</string>
     <string name="transparent_mode_banner_title">Prozirni način rada je uključen</string>
     <string name="transparent_mode_enable_confirm">Uključi</string>
     <string name="transparent_mode_enable_title">Uključiti prozirni način rada?</string>

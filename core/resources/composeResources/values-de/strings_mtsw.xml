@@ -705,7 +705,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Zurück zum Update</string>
     <string name="chirpy_hop_best">REKORD %1$s</string>
-    <string name="chirpy_hop_controls">Zum Springen tippen, zum Ducken nach unten wischen</string>
     <string name="chirpy_hop_game_over">GAME OVER</string>
     <string name="chirpy_hop_play">Chirpy Hop spielen</string>
     <string name="chirpy_hop_play_again">Nochmal spielen</string>
@@ -800,7 +799,6 @@
         <item quantity="other">Neuer Versuch in %1$d Sekunden (Versuch %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Neuer Versuch jetzt (Versuch %1$d)</string>
-    <string name="connection_stopped_retrying">Wiederholung beendet. Tippen Sie auf Verbinden, um es erneut zu versuchen.</string>
     <string name="console_arg_channel">Kanal</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1136,7 +1134,6 @@
     <string name="discovery_history">Erkennungsverlauf</string>
     <string name="discovery_interrupted_scan_restored">Radio nach einem unterbrochenen Erkennungsscan auf die Heimkonfiguration (%1$s) zurückgesetzt</string>
     <string name="discovery_keep_screen_awake">Bildschirm wach halten</string>
-    <string name="discovery_keep_screen_awake_description">Verhindert, dass der Android-Ruhemodus Funkpakete während langer Scans verwirft. Empfohlen.</string>
     <string name="discovery_local_mesh">Lokales Mesh-Erkennen</string>
     <string name="discovery_map">Erkennungskarte</string>
     <string name="discovery_paused">Pausiert: %1$s</string>
@@ -1565,7 +1562,6 @@
     <string name="firmware_usb_step_choose_drive">Laufwerk des Geräts wählen</string>
     <string name="firmware_usb_step_install_bootloader">Bootloader installieren</string>
     <string name="firmware_usb_step_install_bootloader_pending">Vor dem Schreiben sehen Sie die installierte und die neueste Version.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Es wird nichts geschrieben, bis Sie auf „Bootloader installieren“ tippen. „Überspringen“ installiert die Firmware ohne ihn neu.</string>
     <string name="firmware_usb_step_save">Firmware auf dem Gerät speichern</string>
     <string name="firmware_usb_step_save_text">Wählen Sie im Dateidialog das Laufwerk des Geräts und speichern Sie die Datei dort. Das Gerät installiert sie und startet neu.</string>
     <string name="firmware_usb_step_update_mode">Gerät in den Update-Modus versetzen</string>
@@ -1602,7 +1598,6 @@
     <string name="geofence_alerts_opt_in">Über Grenzübertritte benachrichtigen</string>
     <string name="geofence_alerts_opt_in_desc">Erhalten Sie eine Meldung, wenn Knoten diesen Geofence betreten oder verlassen</string>
     <string name="geofence_box_author_confirm">Bereich bestätigen</string>
-    <string name="geofence_box_author_hint">Tippen Sie auf zwei Ecken, um den Bereich festzulegen</string>
     <string name="geofence_box_author_hint_viewport">Verschieben Sie die Karte, um den Bereich einzurahmen, und tippen Sie dann auf „Bereich bestätigen“</string>
     <string name="geofence_box_use_view">Aktuelle Ansicht verwenden</string>
     <string name="geofence_edit_area">Bereich bearbeiten</string>
@@ -2260,10 +2255,8 @@
     <string name="mirror_frame_info">%1$d×%2$d · Bild #%3$d</string>
     <string name="mirror_hint_keyboard_active">Pfeiltasten · Enter = OK · Esc = zurück</string>
     <string name="mirror_hint_tap_keyboard">Klicken Sie auf den Bildschirm, um ihn per Tastatur zu steuern, oder wischen Sie darüber, um zu navigieren</string>
-    <string name="mirror_hint_tap_touch">Tippen Sie auf den Bildschirm, um das Gerät zu berühren, oder wischen Sie, um zu navigieren</string>
     <string name="mirror_key_ok_long_press">Langes Drücken senden</string>
     <string name="mirror_keyboard">Tastatur</string>
-    <string name="mirror_no_frame">Noch kein Bild empfangen. Aktivieren Sie die Spiegelung oder tippen Sie auf Aktualisieren.</string>
     <string name="mirror_not_connected">Nicht mit einem Gerät verbunden.</string>
     <string name="mirror_off">Spiegelung aus</string>
     <string name="mirror_unsupported">Bildschirmspiegelung benötigt neuere Firmware</string>
@@ -2300,7 +2293,6 @@
     <string name="mqtt_topic_finder_failed_error">Die Stichprobe wurde wegen eines unerwarteten Fehlers beendet.</string>
     <string name="mqtt_topic_finder_failed_filters">Der Broker erlaubt diese Topic-Filter nicht.</string>
     <string name="mqtt_topic_finder_finished">%1$d Nachrichten in %2$d Topics empfangen</string>
-    <string name="mqtt_topic_finder_footer">Hört eine Minute lang auf %1$s und veröffentlicht nichts. Der Broker sieht Ihre IP-Adresse und eine zufällige Client-ID, nicht Ihren Knoten. Ihr Standort erreicht den Broker nie; der Geocoder des Telefons wandelt ihn in die Namen von Land, Bundesland und Stadt in den Zeilen um. Wenn Sie ein Topic wählen, wird das Feld Root-Topic ausgefüllt; an das Funkgerät geht erst beim Speichern etwas.</string>
     <string name="mqtt_topic_finder_geocode_failed">Der Ortsname für Ihren Standort konnte nicht ermittelt werden.</string>
     <string name="mqtt_topic_finder_level_city">Stadt</string>
     <string name="mqtt_topic_finder_level_community">Community-Mesh</string>
@@ -2740,8 +2732,6 @@
     <string name="permission_notifications_summary">Über Nachrichten, neue Knoten und niedrige Batterie informieren</string>
     <string name="permission_state_allowed">Erlaubt</string>
     <string name="permission_state_approximate_only">Nur ungefähr. Das Teilen der Position im Mesh erfordert den genauen Standort.</string>
-    <string name="permission_state_blocked">Blockiert — tippen, um die Systemeinstellungen zu öffnen</string>
-    <string name="permission_state_denied">Abgelehnt — tippen, um zu erlauben</string>
     <string name="permission_state_not_asked">Noch nicht gefragt</string>
     <string name="permissions">Berechtigungen</string>
     <string name="permissions_all_allowed">Alle erlaubt</string>
@@ -3397,7 +3387,6 @@
     <string name="radio_setup_region_body">Wählen Sie die Region, in der Sie dieses Funkgerät nutzen. Sie legt die Frequenzen und die Leistung fest, die das Funkgerät verwenden darf.</string>
     <string name="radio_setup_region_none">Keine Region passt.</string>
     <string name="radio_setup_region_search">Regionen suchen</string>
-    <string name="radio_setup_region_suggested">Aus dem Gebiet Ihres Telefons vorgeschlagen. Bestätigen Sie es oder wählen Sie einen anderen.</string>
     <string name="radio_setup_restart_notice">Das Funkgerät startet nach dem Speichern neu. Die Einrichtung wird fortgesetzt, sobald es sich wieder verbunden hat.</string>
     <string name="radio_setup_title">Funkgerät einrichten</string>
     <string name="radio_slot_background">Im Hintergrund verbunden</string>
@@ -4417,7 +4406,6 @@
     <string name="translator_warning_title">Offline-Übersetzer einschalten?</string>
     <string name="transmit_disabled">Senden ist deaktiviert</string>
     <string name="transmit_disabled_summary">Dieses Gerät kann empfangen, wird aber nichts über LoRa senden.</string>
-    <string name="transparent_mode_banner_summary">Nachrichten und Knotenaktualisierungen funktionieren nicht. Tippen Sie für Details.</string>
     <string name="transparent_mode_banner_title">Transparenter Modus ist eingeschaltet</string>
     <string name="transparent_mode_enable_confirm">Einschalten</string>
     <string name="transparent_mode_enable_title">Transparenten Modus einschalten?</string>
@@ -4741,7 +4729,6 @@
     <string name="message_send_error_radio_rejected">Gerät hat die Nachricht nicht angenommen</string>
     <string name="message_send_error_radio_rejected_detail">Dein Gerät hat die Nachricht nicht in die Warteschlange aufgenommen, sie wurde nicht gesendet. Versuche es erneut.</string>
     <string name="mute_on_radio">Auf dem Gerät stummschalten</string>
-    <string name="mute_on_radio_summary">Schaltet Summer, LED und Bildschirmhinweise dieses Kanals auf dem Gerät stumm, ebenso die Benachrichtigungen auf jedem verbundenen Telefon</string>
     <string name="muted_on_radio">Auf dem Gerät stummgeschaltet</string>
     <string name="page_motion_style">Bildschirmübergänge</string>
     <string name="page_motion_style_summary">Wie ein Bildschirm dem anderen Platz macht. Die Karte blendet immer nur ein und aus, damit das Verschieben flüssig bleibt.</string>

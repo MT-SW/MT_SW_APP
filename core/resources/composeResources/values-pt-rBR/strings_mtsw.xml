@@ -773,7 +773,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Voltar à atualização</string>
     <string name="chirpy_hop_best">RECORDE %1$s</string>
-    <string name="chirpy_hop_controls">Toque para pular, deslize para baixo para se abaixar</string>
     <string name="chirpy_hop_game_over">FIM DE JOGO</string>
     <string name="chirpy_hop_play">Jogar Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Jogar novamente</string>
@@ -850,7 +849,6 @@
     <string name="compat_tips_title">Você sabia que…</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Envie uma localização no canal principal quando o botão do usuário for clicado três vezes.</string>
     <string name="config_device_tzdef_summary">Fuso horário para as datas na tela do dispositivo e no log.</string>
-    <string name="config_device_use_phone_tz">Usar o fuso horário do celular</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Substituição do Coding Rate</string>
     <string name="config_lora_coding_rate_override_max_summary">Este preset já usa a maior taxa de codificação.</string>
@@ -905,7 +903,6 @@
     </plurals>
     <string name="connection_retry_now">Tentando novamente agora (tentativa %1$d)</string>
     <string name="connection_status">Conexões atuais:</string>
-    <string name="connection_stopped_retrying">Parou de tentar novamente. Toque em Conectar para tentar de novo.</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1248,7 +1245,6 @@
     <string name="device_links_affiliate_disclosure">Os links de produtos podem ser links de afiliado — compras podem render uma comissão para a Meshtastic.</string>
     <string name="device_links_i_want_one">Quero um</string>
     <string name="device_links_open_in_browser">Abrir no navegador</string>
-    <string name="device_metrics_label_value">%1$s: %2$s</string>
     <string name="device_metrics_log">Métricas do dispositivo</string>
     <string name="device_metrics_numeric_value">%1$s</string>
     <string name="device_metrics_percent_value">%1$s: %2$s%%</string>
@@ -1297,7 +1293,6 @@
     <string name="discovery_history">Histórico de descoberta</string>
     <string name="discovery_interrupted_scan_restored">Rádio restaurado para a configuração de casa (%1$s) após uma varredura de descoberta interrompida</string>
     <string name="discovery_keep_screen_awake">Manter a tela ligada</string>
-    <string name="discovery_keep_screen_awake_description">Impede que o modo de suspensão do Android descarte pacotes de rádio durante varreduras longas. Recomendado.</string>
     <string name="discovery_local_mesh">Descoberta de mesh local</string>
     <string name="discovery_lora_presets">Presets LoRa</string>
     <string name="discovery_lora_presets_description">Selecione um ou mais presets para varrer</string>
@@ -1398,7 +1393,6 @@
     <string name="doc_section_developer">Guia do desenvolvedor</string>
     <string name="doc_section_user">Guia do usuário</string>
     <string name="doc_title_app_functions">Funções do aplicativo</string>
-    <string name="doc_title_debug_logs">Registros de depuração</string>
     <string name="doc_title_desktop">Aplicativo para computador</string>
     <string name="doc_title_dev_adding_feature_module">Adicionando um módulo de função</string>
     <string name="doc_title_dev_architecture">Arquitetura</string>
@@ -1888,7 +1882,6 @@
     <string name="firmware_usb_step_choose_drive">Escolha o disco do dispositivo</string>
     <string name="firmware_usb_step_install_bootloader">Instalar o bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Antes de qualquer gravação, você vê a versão instalada e a mais recente.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Nada é gravado até você tocar em “Instalar bootloader”. “Pular” reinstala o firmware sem ele.</string>
     <string name="firmware_usb_step_save">Salvar o firmware no dispositivo</string>
     <string name="firmware_usb_step_save_text">Na janela de arquivos, escolha o disco do dispositivo e salve o arquivo ali. O dispositivo o instala e reinicia.</string>
     <string name="firmware_usb_step_update_mode">Colocar o dispositivo no modo de atualização</string>
@@ -1929,7 +1922,6 @@
     <string name="geofence_alerts_opt_in">Notificar travessias</string>
     <string name="geofence_alerts_opt_in_desc">Receba um alerta quando nós entrarem ou saírem desta geofence</string>
     <string name="geofence_box_author_confirm">Confirmar área</string>
-    <string name="geofence_box_author_hint">Toque em dois cantos para definir a área</string>
     <string name="geofence_box_author_hint_viewport">Mova o mapa para enquadrar a área e toque em Confirmar área</string>
     <string name="geofence_box_use_view">Usar a visualização atual</string>
     <string name="geofence_edit_area">Editar área</string>
@@ -2708,14 +2700,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · quadro #%3$d</string>
     <string name="mirror_hint_keyboard_active">Setas · Enter = OK · Esc = voltar</string>
     <string name="mirror_hint_tap_keyboard">Clique na tela para controlar pelo teclado, ou deslize sobre ela para navegar</string>
-    <string name="mirror_hint_tap_touch">Toque na tela para tocar no dispositivo, ou deslize para navegar</string>
     <string name="mirror_key_down">Para baixo</string>
     <string name="mirror_key_left">Para a esquerda</string>
     <string name="mirror_key_ok_long_press">Enviar toque longo</string>
     <string name="mirror_key_right">Para a direita</string>
     <string name="mirror_key_up">Para cima</string>
     <string name="mirror_keyboard">Teclado</string>
-    <string name="mirror_no_frame">Nenhum quadro recebido ainda. Ative o espelhamento ou toque em Atualizar.</string>
     <string name="mirror_not_connected">Não conectado a um dispositivo.</string>
     <string name="mirror_off">Espelhamento desativado</string>
     <string name="mirror_unsupported">O espelhamento de tela precisa de um firmware mais novo</string>
@@ -2774,7 +2764,6 @@
     <string name="mqtt_topic_finder_failed_error">A amostra parou por um erro inesperado.</string>
     <string name="mqtt_topic_finder_failed_filters">O broker não permite estes filtros de tópico.</string>
     <string name="mqtt_topic_finder_finished">Ouvidas %1$d mensagens em %2$d tópicos</string>
-    <string name="mqtt_topic_finder_footer">Escuta %1$s por um minuto e não publica nada. O broker vê o seu endereço IP e um ID de cliente aleatório, não o seu nó. Sua localização nunca chega ao broker; o geocodificador do telefone a converte nos nomes de país, estado e cidade das linhas. Ao escolher um tópico, o campo Tópico raiz é preenchido, e nada é enviado ao rádio até você salvar.</string>
     <string name="mqtt_topic_finder_geocode_failed">Não foi possível encontrar o nome do lugar para a sua localização.</string>
     <string name="mqtt_topic_finder_level_city">Cidade</string>
     <string name="mqtt_topic_finder_level_community">Rede da comunidade</string>
@@ -3299,8 +3288,6 @@
     <string name="permission_notifications_summary">Avisar sobre mensagens, novos nós e bateria baixa</string>
     <string name="permission_state_allowed">Permitido</string>
     <string name="permission_state_approximate_only">Apenas aproximada. Compartilhar sua posição na rede mesh exige localização precisa.</string>
-    <string name="permission_state_blocked">Bloqueado — toque para abrir as configurações do sistema</string>
-    <string name="permission_state_denied">Negado — toque para permitir</string>
     <string name="permission_state_not_asked">Ainda não solicitada</string>
     <string name="permissions">Permissões</string>
     <string name="permissions_all_allowed">Todas permitidas</string>
@@ -3989,7 +3976,6 @@
     <string name="radio_setup_region_body">Escolha a região onde este dispositivo é usado. Ela define as frequências e a potência que o dispositivo pode usar.</string>
     <string name="radio_setup_region_none">Nenhuma região corresponde.</string>
     <string name="radio_setup_region_search">Pesquisar regiões</string>
-    <string name="radio_setup_region_suggested">Sugerida com base na região do seu celular. Confirme ou escolha outra.</string>
     <string name="radio_setup_restart_notice">O dispositivo reinicia após salvar. A configuração continua quando ele se reconectar.</string>
     <string name="radio_setup_title">Configurar dispositivo</string>
     <string name="radio_slot_background">Conectado em segundo plano</string>
@@ -5321,7 +5307,6 @@
     <string name="translator_warning_title">Ativar o tradutor offline?</string>
     <string name="transmit_disabled">A transmissão está desativada</string>
     <string name="transmit_disabled_summary">Este dispositivo só pode receber e não enviará nada pelo LoRa.</string>
-    <string name="transparent_mode_banner_summary">Mensagens e atualizações de nós não vão funcionar. Toque para ver detalhes.</string>
     <string name="transparent_mode_banner_title">O modo transparente está ativado</string>
     <string name="transparent_mode_enable_confirm">Ativar</string>
     <string name="transparent_mode_enable_title">Ativar o modo transparente?</string>
@@ -5708,7 +5693,6 @@
     <string name="message_send_error_radio_rejected">O dispositivo não aceitou a mensagem</string>
     <string name="message_send_error_radio_rejected_detail">Seu dispositivo se recusou a colocar a mensagem na fila, por isso ela não foi enviada. Tente novamente.</string>
     <string name="mute_on_radio">Silenciar no dispositivo</string>
-    <string name="mute_on_radio_summary">Silencia a campainha, o LED e os alertas na tela deste canal no dispositivo, e as notificações em todos os telefones conectados</string>
     <string name="muted_on_radio">Silenciado no dispositivo</string>
     <string name="page_motion_style">Transições de tela</string>
     <string name="page_motion_style_summary">Como uma tela dá lugar a outra. O mapa sempre apenas esmaece, para que a movimentação continue suave.</string>

@@ -795,7 +795,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Volver a la actualización</string>
     <string name="chirpy_hop_best">RÉCORD %1$s</string>
-    <string name="chirpy_hop_controls">Pulse para saltar, deslice hacia abajo para agacharse</string>
     <string name="chirpy_hop_game_over">FIN DEL JUEGO</string>
     <string name="chirpy_hop_play">Jugar a Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Jugar de nuevo</string>
@@ -915,7 +914,6 @@
         <item quantity="other">Reintentando en %1$d segundos (intento %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Reintentando ahora (intento %1$d)</string>
-    <string name="connection_stopped_retrying">Se dejó de reintentar. Toque Conectar para intentarlo de nuevo.</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1297,7 +1295,6 @@
     <string name="discovery_history">Historial de descubrimiento</string>
     <string name="discovery_interrupted_scan_restored">El dispositivo se restauró a la configuración de inicio (%1$s) tras interrumpirse el escaneo de descubrimiento</string>
     <string name="discovery_keep_screen_awake">Mantener la pantalla encendida</string>
-    <string name="discovery_keep_screen_awake_description">Evita que el modo de reposo de Android descarte paquetes de radio durante escaneos largos. Recomendado.</string>
     <string name="discovery_local_mesh">Descubrimiento de la red mesh local</string>
     <string name="discovery_lora_presets">Presets LoRa</string>
     <string name="discovery_lora_presets_description">Seleccione uno o más presets para escanear</string>
@@ -1398,7 +1395,6 @@
     <string name="doc_section_developer">Guía del desarrollador</string>
     <string name="doc_section_user">Guía del usuario</string>
     <string name="doc_title_app_functions">Funciones de la aplicación</string>
-    <string name="doc_title_debug_logs">Registros de depuración</string>
     <string name="doc_title_desktop">Aplicación de escritorio</string>
     <string name="doc_title_dev_adding_feature_module">Añadir un módulo de funciones</string>
     <string name="doc_title_dev_architecture">Arquitectura</string>
@@ -1871,7 +1867,6 @@
     <string name="firmware_usb_step_choose_drive">Elija la unidad del dispositivo</string>
     <string name="firmware_usb_step_install_bootloader">Instalar el bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Verá la versión instalada y la más reciente antes de grabar nada.</string>
-    <string name="firmware_usb_step_install_bootloader_text">No se graba nada hasta que pulse «Instalar bootloader». «Omitir» vuelve a instalar el firmware sin él.</string>
     <string name="firmware_usb_step_save">Guardar el firmware en el dispositivo</string>
     <string name="firmware_usb_step_save_text">En la ventana de archivos, elija la unidad del dispositivo y guarde allí el archivo. El dispositivo lo instalará y se reiniciará.</string>
     <string name="firmware_usb_step_update_mode">Poner el dispositivo en modo de actualización</string>
@@ -1910,7 +1905,6 @@
     <string name="geofence_alerts_opt_in">Avisarme de los cruces</string>
     <string name="geofence_alerts_opt_in_desc">Reciba una alerta cuando los nodos entren o salgan de esta geocerca</string>
     <string name="geofence_box_author_confirm">Confirmar área</string>
-    <string name="geofence_box_author_hint">Toque dos esquinas para definir el área</string>
     <string name="geofence_box_author_hint_viewport">Mueva el mapa para encuadrar el área y luego toque Confirmar área</string>
     <string name="geofence_box_use_view">Usar la vista actual</string>
     <string name="geofence_edit_area">Editar área</string>
@@ -2674,14 +2668,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · fotograma n.º %3$d</string>
     <string name="mirror_hint_keyboard_active">Flechas · Intro = OK · Esc = atrás</string>
     <string name="mirror_hint_tap_keyboard">Haga clic en la pantalla para controlar con el teclado, o deslícela para navegar</string>
-    <string name="mirror_hint_tap_touch">Toque la pantalla para tocar el dispositivo, o deslice el dedo para navegar</string>
     <string name="mirror_key_down">Abajo</string>
     <string name="mirror_key_left">Izquierda</string>
     <string name="mirror_key_ok_long_press">Enviar pulsación larga</string>
     <string name="mirror_key_right">Derecha</string>
     <string name="mirror_key_up">Arriba</string>
     <string name="mirror_keyboard">Teclado</string>
-    <string name="mirror_no_frame">Aún no se ha recibido ningún fotograma. Active el reflejo o toque Actualizar.</string>
     <string name="mirror_not_connected">No conectado a un dispositivo.</string>
     <string name="mirror_off">Reflejo desactivado</string>
     <string name="mirror_unsupported">El reflejo de pantalla requiere un firmware más reciente</string>
@@ -2738,7 +2730,6 @@
     <string name="mqtt_topic_finder_failed_error">La muestra se detuvo por un error inesperado.</string>
     <string name="mqtt_topic_finder_failed_filters">El bróker no permite estos filtros de temas.</string>
     <string name="mqtt_topic_finder_finished">Se oyeron %1$d mensajes en %2$d temas</string>
-    <string name="mqtt_topic_finder_footer">Escucha %1$s durante un minuto y no publica nada. El bróker ve su dirección IP y un ID de cliente aleatorio, no su nodo. Su ubicación nunca llega al bróker; el geocodificador del teléfono la convierte en los nombres de país, estado y ciudad de las filas. Elegir un tema rellena el campo Tema raíz, y nada llega al dispositivo hasta que guarde.</string>
     <string name="mqtt_topic_finder_geocode_failed">No se pudo obtener el nombre del lugar de su ubicación.</string>
     <string name="mqtt_topic_finder_level_city">Ciudad</string>
     <string name="mqtt_topic_finder_level_community">Malla comunitaria</string>
@@ -3247,8 +3238,6 @@
     <string name="permission_notifications_summary">Avísele de mensajes, nuevos nodos y batería baja</string>
     <string name="permission_state_allowed">Permitido</string>
     <string name="permission_state_approximate_only">Solo aproximada. Compartir su posición con la malla requiere ubicación precisa.</string>
-    <string name="permission_state_blocked">Bloqueado: toque para abrir los ajustes del sistema</string>
-    <string name="permission_state_denied">Denegado: toque para permitir</string>
     <string name="permission_state_not_asked">Aún no se ha preguntado</string>
     <string name="permissions">Permisos</string>
     <string name="permissions_all_allowed">Todos permitidos</string>
@@ -3929,7 +3918,6 @@
     <string name="radio_setup_region_body">Elija la región en la que se usa este dispositivo. Define las frecuencias y la potencia que puede usar.</string>
     <string name="radio_setup_region_none">Ninguna región coincide.</string>
     <string name="radio_setup_region_search">Buscar regiones</string>
-    <string name="radio_setup_region_suggested">Sugerida según la región de su teléfono. Confírmela o elija otra.</string>
     <string name="radio_setup_restart_notice">El dispositivo se reiniciará al guardar. La configuración continuará cuando se vuelva a conectar.</string>
     <string name="radio_setup_title">Configurar el dispositivo</string>
     <string name="radio_slot_background">Conectado en segundo plano</string>
@@ -5139,7 +5127,6 @@
     <string name="translator_warning_title">¿Activar el traductor sin conexión?</string>
     <string name="transmit_disabled">La transmisión está desactivada</string>
     <string name="transmit_disabled_summary">Este dispositivo puede recibir, pero no enviará nada por LoRa.</string>
-    <string name="transparent_mode_banner_summary">Los mensajes y las actualizaciones de nodos no funcionarán. Toque para ver los detalles.</string>
     <string name="transparent_mode_banner_title">El modo transparente está activado</string>
     <string name="transparent_mode_enable_confirm">Activar</string>
     <string name="transparent_mode_enable_title">¿Activar el modo transparente?</string>
@@ -5519,7 +5506,6 @@
     <string name="message_send_error_radio_rejected">El dispositivo no aceptó el mensaje</string>
     <string name="message_send_error_radio_rejected_detail">Tu dispositivo se negó a poner el mensaje en cola, así que no se envió. Inténtalo de nuevo.</string>
     <string name="mute_on_radio">Silenciar en el dispositivo</string>
-    <string name="mute_on_radio_summary">Silencia el zumbador, el LED y los avisos en pantalla de este canal en el dispositivo, y sus notificaciones en todos los teléfonos conectados</string>
     <string name="muted_on_radio">Silenciado en el dispositivo</string>
     <string name="page_motion_style">Transiciones de pantalla</string>
     <string name="page_motion_style_summary">Cómo una pantalla cede paso a otra. El mapa siempre solo se desvanece, para que desplazarlo siga siendo fluido.</string>

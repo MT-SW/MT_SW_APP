@@ -834,7 +834,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Επιστροφή στην ενημέρωση</string>
     <string name="chirpy_hop_best">ΡΕΚΟΡ %1$s</string>
-    <string name="chirpy_hop_controls">Αγγίξτε για να πηδήξετε, σύρετε προς τα κάτω για να σκύψετε</string>
     <string name="chirpy_hop_game_over">ΤΕΛΟΣ ΠΑΙΧΝΙΔΙΟΥ</string>
     <string name="chirpy_hop_play">Παίξτε Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Παίξτε ξανά</string>
@@ -925,7 +924,6 @@
     <string name="config_device_ledHeartbeatEnabled_summary">Ελέγχει την αναβοσβήνουσα λυχνία LED της συσκευής. Στις περισσότερες συσκευές ελέγχει μία από τις έως 4 λυχνίες LED· η λυχνία φόρτισης και οι λυχνίες GPS δεν ελέγχονται.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Στείλτε τη θέση στο κύριο κανάλι όταν το κουμπί χρήστη πατηθεί τρεις φορές.</string>
     <string name="config_device_tzdef_summary">Ζώνη ώρας για τις ημερομηνίες στην οθόνη της συσκευής και στο αρχείο καταγραφής.</string>
-    <string name="config_device_use_phone_tz">Χρήση της ζώνης ώρας του τηλεφώνου</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Παράκαμψη ρυθμού κωδικοποίησης (Coding Rate)</string>
     <string name="config_lora_coding_rate_override_max_summary">Αυτό το preset ήδη χρησιμοποιεί τον υψηλότερο ρυθμό κωδικοποίησης.</string>
@@ -985,7 +983,6 @@
     </plurals>
     <string name="connection_retry_now">Νέα προσπάθεια τώρα (προσπάθεια %1$d)</string>
     <string name="connection_status">Τρέχουσες συνδέσεις:</string>
-    <string name="connection_stopped_retrying">Η επανάληψη σταμάτησε. Πατήστε Σύνδεση, για να δοκιμάσετε ξανά.</string>
     <string name="connections">Σύνδεση</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1407,7 +1404,6 @@
     <string name="discovery_history">Ιστορικό εντοπισμού</string>
     <string name="discovery_interrupted_scan_restored">Επαναφέρθηκε η αρχική διαμόρφωση της συσκευής (%1$s) μετά από διακοπή της σάρωσης εντοπισμού</string>
     <string name="discovery_keep_screen_awake">Να μην σβήνεται η οθόνη</string>
-    <string name="discovery_keep_screen_awake_description">Αποτρέπει την απόρριψη των ραδιοπακέτων από τη λειτουργία αδράνειας του Android κατά τις μεγάλες σαρώσεις. Συνιστάται.</string>
     <string name="discovery_local_mesh">Εντοπισμός τοπικού δικτύου mesh</string>
     <string name="discovery_lora_presets">Presets LoRa</string>
     <string name="discovery_lora_presets_description">Επιλέξτε ένα ή περισσότερα presets για σάρωση</string>
@@ -1473,7 +1469,6 @@
     <string name="display_name_hint">Εμφανίζεται μόνο σε αυτή τη συσκευή. Η κοινοποίηση και η εξαγωγή χρησιμοποιούν το πραγματικό όνομα του κόμβου.</string>
     <string name="dissolved_oxygen">Διαλυμένο O₂</string>
     <string name="distance_filters">Φίλτρα απόστασης</string>
-    <string name="distance_filters_description">Φιλτράρετε τη λίστα κόμβων και τον χάρτη του δικτύου mesh ανάλογα με την απόσταση από τη συσκευή σας.</string>
     <string name="distance_measurements">Μετρήσεις απόστασης</string>
     <string name="distance_measurements_description">Εμφανίζει την απόσταση ανάμεσα στη συσκευή σας και άλλων κόμβων mesh με καθορισμένη θέση.</string>
     <string name="intro_distance_measurements_description">Εμφανίζει την απόσταση ανάμεσα στη συσκευή σας και άλλων κόμβων mesh με καθορισμένη θέση.</string>
@@ -2027,7 +2022,6 @@
     <string name="firmware_usb_step_done">Ολοκληρώθηκε</string>
     <string name="firmware_usb_step_install_bootloader">Εγκατάσταση του bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Πριν γραφτεί οτιδήποτε, βλέπετε την εγκατεστημένη έκδοση και την τελευταία έκδοση.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Τίποτα δεν γράφεται έως ότου πατήσετε «Εγκατάσταση bootloader». Η «Παράλειψη» επανεγκαθιστά το υλικολογισμικό χωρίς αυτό.</string>
     <string name="firmware_usb_step_save">Αποθηκεύστε το υλικολογισμικό στη συσκευή</string>
     <string name="firmware_usb_step_save_text">Στο παράθυρο επιλογής αρχείων, επιλέξτε τον δίσκο της συσκευής και αποθηκεύστε εκεί το αρχείο. Η συσκευή το εγκαθιστά και επανεκκινείται.</string>
     <string name="firmware_usb_step_update_mode">Θέστε τη συσκευή σε λειτουργία ενημέρωσης</string>
@@ -2071,7 +2065,6 @@
     <string name="geofence_alerts_opt_in">Ειδοποίηση για διελεύσεις</string>
     <string name="geofence_alerts_opt_in_desc">Λάβετε ειδοποίηση όταν κόμβοι εισέρχονται ή εξέρχονται από αυτό το geofence</string>
     <string name="geofence_box_author_confirm">Επιβεβαίωση περιοχής</string>
-    <string name="geofence_box_author_hint">Πατήστε δύο γωνίες για να ορίσετε την περιοχή</string>
     <string name="geofence_box_author_hint_viewport">Μετακινήστε τον χάρτη για να εντοπίσετε την περιοχή στο κάδρο και πατήστε «Επιβεβαίωση περιοχής»</string>
     <string name="geofence_box_use_view">Χρήση της τρέχουσας προβολής</string>
     <string name="geofence_edit_area">Επεξεργασία περιοχής</string>
@@ -2843,7 +2836,6 @@
     <string name="mesh_hud_waiting_sensor">Αναμονή για τον αισθητήρα προσανατολισμού</string>
     <string name="mesh_hud_watch_step">Προσέχετε πού περπατάτε</string>
     <string name="mesh_map_location">Θέση στον χάρτη δικτύου</string>
-    <string name="mesh_map_location_description">Ενεργοποιεί τη μπλε τελεία θέσης του τηλεφώνου σας στον χάρτη δικτύου.</string>
     <string name="intro_map_location_description">Ενεργοποιεί τη μπλε τελεία θέσης του τηλεφώνου σας στον χάρτη δικτύου.</string>
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications">Ειδοποιήσεις συναγερμού</string>
@@ -2933,14 +2925,12 @@
     <string name="mirror_frame_info">%1$d×%2$d · καρέ #%3$d</string>
     <string name="mirror_hint_keyboard_active">Βέλη · Enter = OK · Esc = πίσω</string>
     <string name="mirror_hint_tap_keyboard">Κάντε κλικ στην οθόνη για έλεγχο με το πληκτρολόγιο ή σύρετέ την για πλοήγηση</string>
-    <string name="mirror_hint_tap_touch">Αγγίξτε την οθόνη για να αγγίξετε τη συσκευή ή σύρετέ την για πλοήγηση</string>
     <string name="mirror_key_down">Κάτω</string>
     <string name="mirror_key_left">Αριστερά</string>
     <string name="mirror_key_ok_long_press">Αποστολή παρατεταμένου πατήματος</string>
     <string name="mirror_key_right">Δεξιά</string>
     <string name="mirror_key_up">Πάνω</string>
     <string name="mirror_keyboard">Πληκτρολόγιο</string>
-    <string name="mirror_no_frame">Δεν έχει ληφθεί ακόμα καρέ. Ενεργοποιήστε την προβολή ή πατήστε Ανανέωση.</string>
     <string name="mirror_not_connected">Δεν υπάρχει σύνδεση με συσκευή.</string>
     <string name="mirror_off">Η προβολή είναι απενεργοποιημένη</string>
     <string name="mirror_unsupported">Η προβολή οθόνης απαιτεί νεότερο υλικολογισμικό</string>
@@ -3002,7 +2992,6 @@
     <string name="mqtt_topic_finder_failed_error">Η δειγματοληψία σταμάτησε λόγω μη αναμενόμενου σφάλματος.</string>
     <string name="mqtt_topic_finder_failed_filters">Ο broker δεν επιτρέπει αυτά τα φίλτρα θεμάτων.</string>
     <string name="mqtt_topic_finder_finished">Ακούστηκαν %1$d μηνύματα σε %2$d θέματα</string>
-    <string name="mqtt_topic_finder_footer">Ακούει το %1$s για ένα λεπτό και δεν δημοσιεύει τίποτα. Ο broker βλέπει τη διεύθυνση IP σας και ένα τυχαίο αναγνωριστικό πελάτη, όχι τον κόμβο σας. Η τοποθεσία σας δεν φτάνει ποτέ στον broker· ο γεωκωδικοποιητής του τηλεφώνου τη μετατρέπει σε ονόματα χώρας, περιφέρειας και πόλης στις γραμμές. Επιλέγοντας ένα θέμα συμπληρώνεται το πεδίο Ριζικό θέμα, και τίποτα δεν φτάνει στη συσκευή μέχρι να αποθηκεύσετε.</string>
     <string name="mqtt_topic_finder_geocode_failed">Δεν ήταν δυνατή η εύρεση του ονόματος της τοποθεσίας σας.</string>
     <string name="mqtt_topic_finder_level_city">Πόλη</string>
     <string name="mqtt_topic_finder_level_community">Δίκτυο κοινότητας</string>
@@ -3566,8 +3555,6 @@
     <string name="permission_notifications_summary">Ενημερώνει για μηνύματα, νέους κόμβους και χαμηλή στάθμη μπαταρίας</string>
     <string name="permission_state_allowed">Επιτρέπεται</string>
     <string name="permission_state_approximate_only">Μόνο κατά προσέγγιση. Η κοινοποίηση θέσης στο mesh απαιτεί ακριβή τοποθεσία.</string>
-    <string name="permission_state_blocked">Αποκλεισμένο — πατήστε για να ανοίξετε τις ρυθμίσεις συστήματος</string>
-    <string name="permission_state_denied">Αρνήθηκε — πατήστε για να επιτρέψετε</string>
     <string name="permission_state_not_asked">Δεν έχει ζητηθεί ακόμη</string>
     <string name="permissions">Δικαιώματα</string>
     <string name="permissions_all_allowed">Όλα επιτρέπονται</string>
@@ -4089,7 +4076,6 @@
     <string name="port_name_unknown">Θύρα</string>
     <string name="port_name_waypoint">Σημείο χάρτη</string>
     <string name="port_name_zps">ZPS</string>
-    <string name="position_config_set_fixed_from_phone">Ορισμός από την τρέχουσα τοποθεσία του τηλεφώνου</string>
     <string name="position_enabled">Τοποθεσία ενεργή</string>
     <string name="position_location_blocked">Η τοποθεσία είναι αποκλεισμένη για αυτόν τον ιστότοπο. Επιτρέψτε την στις ρυθμίσεις ιστότοπου του προγράμματος περιήγησης.</string>
     <string name="position_location_unavailable">Το πρόγραμμα περιήγησης δεν μπόρεσε να προσδιορίσει την τοποθεσία.</string>
@@ -4277,7 +4263,6 @@
     <string name="radio_setup_region_body">Επιλέξτε την περιοχή όπου χρησιμοποιείτε αυτή τη συσκευή. Ορίζει τις συχνότητες και την ισχύ που μπορεί να χρησιμοποιεί η συσκευή.</string>
     <string name="radio_setup_region_none">Καμία περιοχή δεν ταιριάζει.</string>
     <string name="radio_setup_region_search">Αναζήτηση περιοχών</string>
-    <string name="radio_setup_region_suggested">Προτάθηκε με βάση την περιοχή του τηλεφώνου σας. Επιβεβαιώστε την ή επιλέξτε άλλη.</string>
     <string name="radio_setup_restart_notice">Η συσκευή επανεκκινείται μετά την αποθήκευση. Η ρύθμιση συνεχίζεται μόλις επανασυνδεθεί.</string>
     <string name="radio_setup_title">Ρύθμιση συσκευής</string>
     <string name="radio_slot_background">Συνδεδεμένη στο παρασκήνιο</string>
@@ -5775,7 +5760,6 @@
     <string name="translator_warning_title">Ενεργοποίηση του μεταφραστή εκτός σύνδεσης;</string>
     <string name="transmit_disabled">Η αποστολή είναι απενεργοποιημένη</string>
     <string name="transmit_disabled_summary">Αυτή η συσκευή μπορεί να λαμβάνει, αλλά δεν θα στέλνει τίποτα μέσω LoRa.</string>
-    <string name="transparent_mode_banner_summary">Τα μηνύματα και οι ενημερώσεις κόμβων δεν θα λειτουργούν. Πατήστε για λεπτομέρειες.</string>
     <string name="transparent_mode_banner_title">Η διαφανής λειτουργία είναι ενεργή</string>
     <string name="transparent_mode_enable_confirm">Ενεργοποίηση</string>
     <string name="transparent_mode_enable_title">Ενεργοποίηση διαφανούς λειτουργίας;</string>
@@ -6189,7 +6173,6 @@
     <string name="message_send_error_radio_rejected">Η συσκευή δεν δέχτηκε το μήνυμα</string>
     <string name="message_send_error_radio_rejected_detail">Η συσκευή αρνήθηκε να βάλει το μήνυμα στην ουρά, οπότε δεν στάλθηκε. Δοκιμάστε ξανά.</string>
     <string name="mute_on_radio">Σίγαση στη συσκευή</string>
-    <string name="mute_on_radio_summary">Σιγάζει τον βομβητή, το LED και τις ειδοποιήσεις οθόνης αυτού του καναλιού στη συσκευή, καθώς και τις ειδοποιήσεις σε κάθε συνδεδεμένο τηλέφωνο</string>
     <string name="muted_on_radio">Σε σίγαση στη συσκευή</string>
     <string name="page_motion_style">Μεταβάσεις οθόνης</string>
     <string name="page_motion_style_summary">Πώς μια οθόνη παραχωρεί τη θέση της σε μια άλλη. Ο χάρτης μόνο ξεθωριάζει πάντα, ώστε η μετακίνησή του να μένει ομαλή.</string>

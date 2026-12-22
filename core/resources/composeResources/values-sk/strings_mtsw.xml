@@ -832,7 +832,6 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Späť na aktualizáciu</string>
     <string name="chirpy_hop_best">REKORD %1$s</string>
-    <string name="chirpy_hop_controls">Ťuknutím skočíte, potiahnutím nadol sa skrčíte</string>
     <string name="chirpy_hop_game_over">KONIEC HRY</string>
     <string name="chirpy_hop_play">Hrať Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Hrať znova</string>
@@ -978,7 +977,6 @@
     </plurals>
     <string name="connection_retry_now">Opakujem teraz (pokus %1$d)</string>
     <string name="connection_status">Aktuálne pripojenia:</string>
-    <string name="connection_stopped_retrying">Opakovanie zastavené. Stlačte Pripojiť, aby ste to skúsili znova.</string>
     <string name="connections">Pripojenie</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1381,7 +1379,6 @@
     <string name="discovery_history">História odkrývania</string>
     <string name="discovery_interrupted_scan_restored">Zariadenie vrátené do domácej konfigurácie (%1$s) po prerušenom skenovaní odkrývania</string>
     <string name="discovery_keep_screen_awake">Nevypínať obrazovku</string>
-    <string name="discovery_keep_screen_awake_description">Zabraňuje tomu, aby režim spánku Androidu počas dlhých skenovaní zahadzoval rádiové pakety. Odporúčané.</string>
     <string name="discovery_local_mesh">Odkrývanie lokálnej siete mesh</string>
     <string name="discovery_lora_presets">Presety LoRa</string>
     <string name="discovery_lora_presets_description">Vyberte jeden alebo viac presetov na skenovanie</string>
@@ -1448,7 +1445,6 @@
     <string name="display_name_hint">Zobrazuje sa len na tomto zariadení. Zdieľanie a export používajú skutočný názov uzla.</string>
     <string name="dissolved_oxygen">Rozpustený O₂</string>
     <string name="distance_filters">Filtre vzdialenosti</string>
-    <string name="distance_filters_description">Filtrujte zoznam uzlov a mapu siete mesh podľa vzdialenosti od vášho telefónu.</string>
     <string name="distance_measurements">Merania vzdialenosti</string>
     <string name="distance_measurements_description">Zobrazovať vzdialenosť medzi vaším telefónom a ostatnými kompatibilnými uzlami mesh s pozíciou.</string>
     <string name="intro_distance_measurements_description">Zobrazovať vzdialenosť medzi vaším telefónom a ostatnými kompatibilnými uzlami mesh s pozíciou.</string>
@@ -1993,7 +1989,6 @@
     <string name="firmware_usb_step_done">Done</string>
     <string name="firmware_usb_step_install_bootloader">Nainštalovať bootloader</string>
     <string name="firmware_usb_step_install_bootloader_pending">Pred zápisom uvidíte nainštalovanú a najnovšiu verziu.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Kým neklepnete na tlačidlo Nainštalovať bootloader, nič sa nezapíše. Preskočiť nainštaluje firmvér znova bez bootloadera.</string>
     <string name="firmware_usb_step_save">Uložte firmvér do zariadenia</string>
     <string name="firmware_usb_step_save_text">V dialógu výberu súborov vyberte disk zariadenia a uložte tam súbor. Zariadenie ho nainštaluje a reštartuje sa.</string>
     <string name="firmware_usb_step_update_mode">Prepnúť zariadenie do režimu aktualizácie</string>
@@ -2036,7 +2031,6 @@
     <string name="geofence_alerts_opt_in">Upozorniť ma na prechody</string>
     <string name="geofence_alerts_opt_in_desc">Dostanete upozornenie, keď uzly vstúpia do tohto geofencu alebo ho opustia</string>
     <string name="geofence_box_author_confirm">Potvrdiť oblasť</string>
-    <string name="geofence_box_author_hint">Klepnutím na dva rohy určite oblasť</string>
     <string name="geofence_box_author_hint_viewport">Posunutím mapy ohraničte oblasť a potom klepnite na Potvrdiť oblasť</string>
     <string name="geofence_box_use_view">Použiť aktuálne zobrazenie</string>
     <string name="geofence_edit_area">Upraviť oblasť</string>
@@ -2777,7 +2771,6 @@
     <string name="mesh_hud_waiting_sensor">Čaká sa na senzor orientácie</string>
     <string name="mesh_hud_watch_step">Dávajte pozor, kam kráčate</string>
     <string name="mesh_map_location">Poloha na mape siete</string>
-    <string name="mesh_map_location_description">Zapína modrú bodku polohy vášho telefónu na mape siete.</string>
     <string name="intro_map_location_description">Zapína modrú bodku polohy vášho telefónu na mape siete.</string>
     <string name="meshtastic_alerts_notifications_description">Kritické upozornenia odosielané uzlami v sieti mesh.</string>
     <string name="meshtastic_broadcast_notifications">Upozornenia na vysielané správy</string>
@@ -2860,7 +2853,6 @@
     <string name="mirror_frame_info">%1$d×%2$d · snímka #%3$d</string>
     <string name="mirror_hint_keyboard_active">Šípky · Enter = OK · Esc = späť</string>
     <string name="mirror_hint_tap_keyboard">Kliknutím na obrazovku ovládajte klávesnicou alebo ju posúvajte na navigáciu.</string>
-    <string name="mirror_hint_tap_touch">Ťuknutím na obrazovku sa dotknete zariadenia alebo posúvaním navigujte.</string>
     <string name="mirror_key_down">Dole</string>
     <string name="mirror_key_left">Vľavo</string>
     <string name="mirror_key_ok">OK</string>
@@ -2868,7 +2860,6 @@
     <string name="mirror_key_right">Vpravo</string>
     <string name="mirror_key_up">Hore</string>
     <string name="mirror_keyboard">Klávesnica</string>
-    <string name="mirror_no_frame">Zatiaľ nebola prijatá žiadna snímka. Zapnite zrkadlenie alebo ťuknite na Obnoviť.</string>
     <string name="mirror_not_connected">Nie je pripojené žiadne zariadenie.</string>
     <string name="mirror_off">Zrkadlenie vypnuté</string>
     <string name="mirror_unsupported">Zrkadlenie obrazovky vyžaduje novší firmvér</string>
@@ -2929,7 +2920,6 @@
     <string name="mqtt_topic_finder_failed_error">Vzorka sa zastavila pre neočakávanú chybu.</string>
     <string name="mqtt_topic_finder_failed_filters">Broker nepovoľuje tieto filtre tém.</string>
     <string name="mqtt_topic_finder_finished">Zachytených %1$d správ v %2$d témach</string>
-    <string name="mqtt_topic_finder_footer">Počúva %1$s počas jednej minúty a nič nepublikuje. Broker vidí vašu IP adresu a náhodné ID klienta, nie váš uzol. Vaša poloha sa k brokeru nedostane; geokodér telefónu ju premení na názvy krajiny, štátu a mesta v riadkoch. Výber témy vyplní pole Koreňová téma a nič sa nepošle do zariadenia, kým neuložíte.</string>
     <string name="mqtt_topic_finder_geocode_failed">Nepodarilo sa zistiť názov miesta pre vašu polohu.</string>
     <string name="mqtt_topic_finder_level_city">Mesto</string>
     <string name="mqtt_topic_finder_level_community">Komunitná sieť mesh</string>
@@ -3472,8 +3462,6 @@
     <string name="permission_notifications_summary">Upozorniť na správy, nové uzly a nízku úroveň batérie</string>
     <string name="permission_state_allowed">Povolené</string>
     <string name="permission_state_approximate_only">Iba približná. Zdieľanie polohy so sieťou mesh vyžaduje presnú polohu.</string>
-    <string name="permission_state_blocked">Zablokované — dotknite sa, ak chcete otvoriť systémové nastavenia</string>
-    <string name="permission_state_denied">Odmietnuté — dotknite sa, ak chcete povoliť</string>
     <string name="permission_state_not_asked">Ešte sa nepýtalo</string>
     <string name="permissions">Oprávnenia</string>
     <string name="permissions_all_allowed">Všetky povolené</string>
@@ -3997,7 +3985,6 @@
     <string name="port_name_unknown">Port</string>
     <string name="port_name_waypoint">Bod na mape</string>
     <string name="port_name_zps">ZPS</string>
-    <string name="position_config_set_fixed_from_phone">Nastaviť z aktuálnej polohy telefónu</string>
     <string name="position_location_blocked">Poloha je pre túto stránku zablokovaná. Povoľte ju v nastaveniach stránky v prehliadači.</string>
     <string name="position_location_unavailable">Prehliadač nemohol zistiť polohu.</string>
     <string name="potassium">Draslík</string>
@@ -4178,7 +4165,6 @@
     <string name="radio_setup_region_body">Vyberte región, v ktorom zariadenie používate. Určuje frekvencie a výkon, ktoré zariadenie smie používať.</string>
     <string name="radio_setup_region_none">Žiadny región nezodpovedá.</string>
     <string name="radio_setup_region_search">Hľadať regióny</string>
-    <string name="radio_setup_region_suggested">Navrhnuté podľa regiónu vášho telefónu. Potvrďte ho alebo vyberte iný.</string>
     <string name="radio_setup_restart_notice">Zariadenie sa po uložení reštartuje. Nastavenie pokračuje po opätovnom pripojení.</string>
     <string name="radio_setup_title">Nastavenie zariadenia</string>
     <string name="radio_slot_background">Pripojené na pozadí</string>
@@ -5586,7 +5572,6 @@
     <string name="translator_warning_title">Zapnúť offline prekladač?</string>
     <string name="transmit_disabled">Vysielanie je vypnuté</string>
     <string name="transmit_disabled_summary">Toto zariadenie dokáže prijímať, ale cez LoRa nič neodošle.</string>
-    <string name="transparent_mode_banner_summary">Správy a aktualizácie uzlov nebudú fungovať. Ťuknutím zobrazíte podrobnosti.</string>
     <string name="transparent_mode_banner_title">Transparentný režim je zapnutý</string>
     <string name="transparent_mode_enable_confirm">Zapnúť</string>
     <string name="transparent_mode_enable_title">Zapnúť transparentný režim?</string>
@@ -5988,7 +5973,6 @@
     <string name="message_send_error_radio_rejected">Zariadenie správu neprijalo</string>
     <string name="message_send_error_radio_rejected_detail">Zariadenie odmietlo zaradiť správu do frontu, preto nebola odoslaná. Skúste to znova.</string>
     <string name="mute_on_radio">Stlmiť na zariadení</string>
-    <string name="mute_on_radio_summary">Stlmí bzučiak, LED a upozornenia na displeji pre tento kanál na zariadení aj oznámenia na každom pripojenom telefóne</string>
     <string name="muted_on_radio">Stlmené na zariadení</string>
     <string name="page_motion_style">Prechody medzi obrazovkami</string>
     <string name="page_motion_style_summary">Ako jedna obrazovka ustupuje druhej. Mapa sa vždy len prelína, aby posúvanie zostalo plynulé.</string>

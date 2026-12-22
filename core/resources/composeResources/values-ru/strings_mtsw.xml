@@ -594,12 +594,6 @@
     <string name="button_style_summary">Вид кнопок. «Обводка и стекло» (по умолчанию): тонкая обводка на прозрачной стеклянной панели; работающая кнопка имеет мягкое свечение цвета темы, выключенная — серая. «Заполненное стекло»: цветные глянцевые кнопки, светлее сверху и темнее снизу. «Классические»: обычные простые кнопки. Градиент ниже (мягкий объём 3D) работает со всеми видами.</string>
     <string name="channel_description">Описание канала (только в этом приложении)</string>
     <string name="channel_description_summary">Ваша собственная заметка об этом канале, до 200 символов. Она хранится на этом телефоне и не отправляется на устройство или другим людям. Если в «Функции MT_SW» включено «Показывать описание канала в списке», в списке бесед вместо последнего сообщения показывается это описание (рядом остаются только значки и счётчики); иначе показывается последнее сообщение, как обычно.</string>
-    <plurals name="channel_import_removes_existing">
-        <item quantity="one">%1$d канал, который уже есть на вашем устройстве, будет удалён.</item>
-        <item quantity="few">%1$d канала, которые уже есть на вашем устройстве, будут удалены.</item>
-        <item quantity="many">%1$d каналов, которые уже есть на вашем устройстве, будут удалены.</item>
-        <item quantity="other">%1$d каналов, которые уже есть на вашем устройстве, будут удалены.</item>
-    </plurals>
     <string name="chart_style">Стиль графиков</string>
     <string name="chart_style_flat">Плоский (как раньше)</string>
     <string name="chart_style_glass">3D-стекло (градиент и блик)</string>
@@ -1235,7 +1229,6 @@
     <string name="firmware_usb_step_choose_drive">Выберите диск устройства</string>
     <string name="firmware_usb_step_install_bootloader">Установить загрузчик</string>
     <string name="firmware_usb_step_install_bootloader_pending">Перед записью вы увидите установленную и последнюю версии.</string>
-    <string name="firmware_usb_step_install_bootloader_text">Ничего не записывается, пока вы не нажмёте «Установить загрузчик». «Пропустить» переустанавливает прошивку без него.</string>
     <string name="firmware_usb_step_save">Сохранить прошивку на устройство</string>
     <string name="firmware_usb_step_save_text">В окне выбора файлов укажите диск устройства и сохраните там файл. Устройство его установит и перезапустится.</string>
     <string name="firmware_usb_step_update_mode">Перевести устройство в режим обновления</string>
@@ -2834,7 +2827,6 @@
     <string name="schema_detectionsensor_state_broadcast_secs_description">Как часто отправлять состояние датчика обнаружения в mesh-сеть, независимо от того, было ли что-то обнаружено. 0 — отправка только при обнаружении.</string>
     <string name="schema_detectionsensor_use_pullup">Использовать внутренний подтягивающий резистор (INPUT_PULLUP)</string>
     <string name="schema_detectionsensor_use_pullup_description">Включить внутренний подтягивающий резистор на контакте monitor.</string>
-    <string name="schema_device_led_heartbeat_disabled">Отключить индикатор «пульса» LED</string>
     <string name="schema_device_led_heartbeat_disabled_description">Выключает мигающий светодиод на устройстве. На большинстве устройств это один из до 4 светодиодов; светодиоды зарядки и GPS не управляются.</string>
     <string name="schema_device_node_info_broadcast_secs_description">Как часто отправляется информация об узле. По умолчанию 3 часа, минимум 1 час.</string>
     <string name="schema_device_rebroadcastmode_all_description">Ретранслировать любое наблюдаемое сообщение, если оно было на нашем приватном канале или из другого канала с теми же параметрами LoRa.</string>
@@ -3408,7 +3400,6 @@
     <string name="translator_warning_body">Переводчику нужна однократная загрузка модели (около %1$d МБ), а во время перевода он использует около %2$d МБ оперативной памяти. На более слабых телефонах это может замедлить приложение или закрыть его. Переводы могут быть неточными, особенно имена, поэтому оригинал всегда остаётся на экране.</string>
     <string name="translator_warning_enable">Включить и загрузить</string>
     <string name="translator_warning_title">Включить офлайн-переводчик?</string>
-    <string name="transparent_mode_banner_summary">Сообщения и обновления узлов не будут работать. Нажмите, чтобы узнать подробнее.</string>
     <string name="transparent_mode_banner_title">Прозрачный режим включён</string>
     <string name="transparent_mode_enable_confirm">Включить</string>
     <string name="transparent_mode_enable_title">Включить прозрачный режим?</string>
@@ -3669,7 +3660,6 @@
     <string name="message_send_error_radio_rejected">Устройство не приняло сообщение</string>
     <string name="message_send_error_radio_rejected_detail">Устройство отказалось поставить сообщение в очередь, поэтому оно не отправлено. Повторите попытку.</string>
     <string name="mute_on_radio">Отключить звук на устройстве</string>
-    <string name="mute_on_radio_summary">Отключает зуммер, светодиод и экранные оповещения этого канала на устройстве, а также уведомления на всех подключённых телефонах</string>
     <string name="muted_on_radio">Звук отключён на устройстве</string>
     <string name="page_motion_style">Переходы между экранами</string>
     <string name="page_motion_style_summary">Как один экран уступает место другому. Карта всегда только плавно появляется и исчезает, чтобы её перемещение оставалось плавным.</string>
