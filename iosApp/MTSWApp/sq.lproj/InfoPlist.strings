@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW lidhet me pajisjen tuaj LoRa (mesh) përmes Wi-Fi në rrjetin lokal.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW lidhet me pajisjen tuaj LoRa (mesh) përmes Bluetooth.";
+"NSMicrophoneUsageDescription" = "MT_SW përdor mikrofonin për të diktuar mesazhe.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW shfaq pozicionin tuaj në hartë dhe busull dhe mund ta dërgojë në rrjetin mesh. Me „Punë në sfond“ të ndezur, mban lidhjen me pajisjen dhe mbledhjen e të dhënave aktive kur aplikacioni nuk është në plan të parë.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW shfaq pozicionin tuaj në hartë dhe busull dhe mund ta dërgojë në rrjetin mesh.";
+"NSMotionUsageDescription" = "MT_SW lexon presionin e ajrit (barometrin) dhe orientimin e telefonit në pamjen e terrenit.";
+"NSCameraUsageDescription" = "MT_SW përdor kamerën për të skanuar kode QR (kanale, kontakte, kodi i lidhjes), për pamjen e terrenit (panoramë) me nyjet mesh të vendosura mbi të, dhe për foto në mesazhe dhe në ecje me këmbë.";
+"NSHealthShareUsageDescription" = "MT_SW lexon hapat, distancën, rrahjet e zemrës dhe energjinë nga aplikacioni Shëndeti për kohën e ecjes, për t’i shfaqur në detajet e tij.";
+"NSHealthUpdateUsageDescription" = "MT_SW ruan një ecje të përfunduar në aplikacionin Shëndeti si stërvitje me rrugën e saj, vetëm kur ta kërkoni ju.";
+"NSPhotoLibraryUsageDescription" = "MT_SW lexon albumin e vet MT_SW në Foto, për të shtuar fotot e aplikacionit në të dhe për të shfaqur sa hapësirë zënë ato.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW ruan në Foto fotot e aplikacionit dhe imazhin e kamerës me nyjet mesh të vendosura mbi të (pamja e terrenit).";

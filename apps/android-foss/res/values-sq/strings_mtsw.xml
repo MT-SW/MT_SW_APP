@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <string name="app_description">Rrjet mesh pa internet për komunikim të sigurt dhe në distancë të gjatë përmes radios LoRa.</string>
+    <string name="app_name">MT_SW_APP</string>
+    <string name="nfc_tag_emulation_service">Ndarja e kontakteve dhe kanaleve të MT_SW</string>
+    <string name="widget_local_stats_label">MT_SW_APP</string>
+    <string name="widget_mesh_status_description">Të njëjtat statistika si në njoftimin e përhershëm: gjendja e rrjetit ose një nyje e ndjekur</string>
+    <string name="widget_mesh_status_label">Statistikat e MT_SW</string>
+    <string name="widget_sos_description">Prekeni disa herë radhazi për të dërguar alarmin (numrin e vendosni te SOS)</string>
+    <string name="widget_sos_label">SOS</string>
+    <string name="widget_sos_sent">U dërgua</string>
+</resources>
