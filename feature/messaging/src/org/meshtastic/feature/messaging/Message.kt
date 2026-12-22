@@ -152,6 +152,7 @@ import org.meshtastic.core.resources.unknown_channel
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.BottomBarEntrance
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.FloatingBarAbove
 import org.meshtastic.core.ui.component.InlineStyle
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ProgressLine
@@ -267,6 +268,8 @@ fun MessageScreen(
     modifier: Modifier = Modifier,
     onOpenInPanel: (() -> Unit)? = null,
 ) {
+    // The message field stands above the floating bar from the start of the change of screens.
+    FloatingBarAbove()
     val coroutineScope = rememberCoroutineScope()
     val clipboardManager = LocalClipboard.current
     val focusManager = LocalFocusManager.current

@@ -113,6 +113,9 @@ class FloatingBarState {
     /** How many screens (the map) ask for a somewhat darker bar, see [FloatingBarDarker]. */
     var darkerCount by mutableIntStateOf(0)
 
+    /** How many screens (an open conversation) must stand above the bar, see [FloatingBarAbove]. */
+    var aboveCount by mutableIntStateOf(0)
+
     /**
      * The width in pixels of the conversations list when it stands beside an open conversation (0 when it does not).
      * The bar then moves under that list, so it does not cover the message field of the conversation.
@@ -164,6 +167,20 @@ fun FloatingBarDarker() {
 }
 
 /**
+ * Called by a screen with a field at its bottom (a conversation). The room for the bar is then made as soon as that
+ * screen comes in, even while the list it came from (which runs under the bar) is still going out; without this the
+ * field jumped up only after the change of screens had ended.
+ */
+@Composable
+fun FloatingBarAbove() {
+    val state = LocalFloatingBar.current
+    DisposableEffect(state) {
+        state?.let { it.aboveCount++ }
+        onDispose { state?.let { it.aboveCount-- } }
+    }
+}
+
+/**
  * Called by a scrolling screen to let its content run under the floating bar (so it shows through the glass): the
  * screen then pads the end of its lists with [LocalFloatingBarInset]. A screen that does not call this simply ends
  * above the bar.
@@ -195,8 +212,8 @@ private const val LABEL_SIDE_ROOM_DP = 6
 private const val BAR_PADDING_DP = 6
 private const val ITEM_SIDE_PADDING_DP = 1
 private const val MIN_STEP_PX = 1f
-private const val CONTENT_ROOM_MS = 320
-private const val BAR_WIDTH_MS = 180
+private const val CONTENT_ROOM_MS = 600
+private const val BAR_WIDTH_MS = 360
 
 /**
  * The floating navigation bar over the screen: the content fills the whole area (and is what the glass blurs), the bar
@@ -280,9 +297,11 @@ internal fun FloatingNavBarHost(
     val inset by animateDpAsState(if (visible) with(density) { barHeightPx.toDp() } else 0.dp, label = "BarInset")
     // Where the bar moves under the conversations list (or a screen runs under it), the content's bottom room changes:
     // it follows smoothly, so a field at the bottom of the screen does not jump.
+    // Beside the list (a wide window) the bar is not under the conversation, so nothing has to stand above it.
+    val runsUnder = sideWidth != null || (state.underlapCount > 0 && state.aboveCount == 0)
     val contentBottom by
         animateDpAsState(
-            if (state.underlapCount > 0 || sideWidth != null) 0.dp else inset,
+            if (runsUnder) 0.dp else inset,
             animationSpec = tween(CONTENT_ROOM_MS),
             label = "BarContentRoom",
         )
@@ -303,7 +322,7 @@ internal fun FloatingNavBarHost(
                     .then(if (visible) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier),
             ) {
                 // Only a screen that runs under the bar pads its own list ends; the others end above it (padded below).
-                val padInset = if (state.underlapCount > 0 || sideWidth != null) inset else 0.dp
+                val padInset = if (runsUnder) inset else 0.dp
                 CompositionLocalProvider(LocalFloatingBar provides state, LocalFloatingBarInset provides padInset) {
                     Row(Modifier.fillMaxSize()) { content() }
                 }
