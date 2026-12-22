@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sprawdzenie, czy buduje się Android (foss i google), komputer i iPhone.
+# Sprawdzenie, czy buduje się Android (foss i google, także telewizor), komputer, iPhone i wersja w przeglądarce.
 cd "$(dirname "$0")/.." || exit 1
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
 # The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
@@ -16,6 +16,7 @@ echo "Wynik zapisuje się w build/logs/testBuild.log"
 bledy=()
 krok() { echo; echo "=== $* ==="; "$@" || bledy+=("$*"); }
 krok ./kotlin build -m android-foss -m android-google -m desktopApp
+krok bash scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v release
 if [ "$(uname -s)" = Darwin ]; then bash scripts/ios-stability-config.sh; krok ./kotlin build -m iosShared -p iosSimulatorArm64; else echo "iPhone: pominięty (tylko na Macu)"; fi
 echo
 if [ ${#bledy[@]} -eq 0 ]; then echo "WSZYSTKO PRZESZŁO"; else

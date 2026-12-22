@@ -19,6 +19,8 @@ krok ./kotlin do lintFormat
 krok ./kotlin check detekt lint
 krok ./kotlin build -p jvm -p android
 krok ./kotlin test -p jvm -p android
+krok bash scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v release
+krok bash scripts/kotlin-wasm.sh test -p wasmJs
 echo
 if [ ${#bledy[@]} -eq 0 ]; then echo "WSZYSTKO PRZESZŁO"; else
   sleep 2 # tee dopisuje log z małym opóźnieniem
