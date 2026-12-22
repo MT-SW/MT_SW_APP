@@ -61,6 +61,7 @@ import org.meshtastic.web.lifecycle.TabHandoff
 import org.meshtastic.web.map.webMapProviders
 import org.meshtastic.web.navigation.isWebDeepLink
 import org.meshtastic.web.platform.NotificationClicks
+import org.meshtastic.web.platform.SetUpWebImages
 import org.meshtastic.web.platform.WebDiagnostics
 import org.meshtastic.web.platform.cacheLoadedResources
 import org.meshtastic.web.platform.requestPersistentStorage
@@ -142,6 +143,7 @@ fun main() {
     Logger.i { "Meshtastic Web — Starting" }
 
     ComposeViewport("webApp") {
+        SetUpWebImages()
         MeshtasticDiRoot(appGraph.metroViewModelFactory) {
             // Compose has drawn by the time effects run, so index.html's static spinner can go.
             LaunchedEffect(Unit) { removeStaticLoader() }
