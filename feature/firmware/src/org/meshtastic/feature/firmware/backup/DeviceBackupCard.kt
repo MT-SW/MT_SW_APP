@@ -55,6 +55,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.History
@@ -70,7 +71,7 @@ internal fun DeviceBackupCard(modifier: Modifier = Modifier) {
     val autoRestore by viewModel.autoRestore.collectAsStateWithLifecycle()
     val latest by viewModel.latest.collectAsStateWithLifecycle()
     var confirm by remember { mutableStateOf(false) }
-    Card(modifier = modifier.fillMaxWidth()) {
+    StyledCard(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(

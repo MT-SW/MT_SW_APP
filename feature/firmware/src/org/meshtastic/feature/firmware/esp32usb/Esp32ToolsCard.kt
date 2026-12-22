@@ -53,6 +53,8 @@ import org.meshtastic.core.resources.firmware_esp_usb_wiped
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.ProgressLine
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.icon.DataArray
 import org.meshtastic.core.ui.icon.History
@@ -75,7 +77,7 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier, standalonePortKey: St
     LaunchedEffect(state.backup != null) {
         if (state.backup != null) save("kopia-esp32.bin", "application/octet-stream")
     }
-    Card(modifier = modifier.fillMaxWidth()) {
+    StyledCard(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -116,7 +118,7 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier, standalonePortKey: St
             )
             if (state.busy) {
                 if (state.progress > 0f) {
-                    LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
+                    ProgressLine(progress = state.progress, modifier = Modifier.fillMaxWidth())
                 } else {
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 }

@@ -78,6 +78,7 @@ import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.core.ui.icon.CheckCircle
@@ -121,7 +122,7 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
         Logger.i { "ESP32 USB options: merged=${value.allowMerged} advanced=$advanced" }
         Esp32UsbOptions.current.value = value.copy(advanced = advanced)
     }
-    Card(modifier = modifier.fillMaxWidth()) {
+    StyledCard(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

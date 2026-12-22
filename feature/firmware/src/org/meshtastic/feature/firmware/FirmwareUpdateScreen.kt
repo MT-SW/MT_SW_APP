@@ -42,7 +42,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -93,6 +92,7 @@ import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.advanced
@@ -259,6 +259,7 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
@@ -268,6 +269,7 @@ import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.mainActionShadow
@@ -1105,13 +1107,9 @@ private fun ReadyState(
  */
 @Composable
 private fun EspFullBinNotice(modifier: Modifier = Modifier) {
-    Card(
+    StyledCard(
         modifier = modifier.fillMaxWidth(),
-        colors =
-        CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        ),
+        baseColor = MaterialTheme.colorScheme.secondaryContainer,
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1134,13 +1132,9 @@ private fun EspFullBinNotice(modifier: Modifier = Modifier) {
 /** Warning for an ESP32 updated over Bluetooth with no app connection: it works only with an OTA partition. */
 @Composable
 private fun EspStandaloneOtaWarning(modifier: Modifier = Modifier) {
-    Card(
+    StyledCard(
         modifier = modifier.fillMaxWidth(),
-        colors =
-        CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer,
-            contentColor = MaterialTheme.colorScheme.onErrorContainer,
-        ),
+        baseColor = MaterialTheme.colorScheme.errorContainer,
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1163,13 +1157,9 @@ private fun EspStandaloneOtaWarning(modifier: Modifier = Modifier) {
 /** Clear risk notice for flashing a file whose name was not checked against the device (own file / unlisted device). */
 @Composable
 private fun OwnFileWarning(modifier: Modifier = Modifier) {
-    Card(
+    StyledCard(
         modifier = modifier.fillMaxWidth(),
-        colors =
-        CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer,
-            contentColor = MaterialTheme.colorScheme.onErrorContainer,
-        ),
+        baseColor = MaterialTheme.colorScheme.errorContainer,
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1195,7 +1185,7 @@ private fun OwnFileWarning(modifier: Modifier = Modifier) {
  */
 @Composable
 private fun OwnFileCard(unidentified: Boolean, customFile: Boolean, onCustomFileChange: (Boolean) -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -1374,9 +1364,11 @@ private fun StandaloneChoiceCard(
                         value = query,
                         onValueChange = { query = it },
                         singleLine = true,
-                        label = { Text(stringResource(Res.string.firmware_update_model_search)) },
+                        placeholder = { Text(stringResource(Res.string.firmware_update_model_search)) },
+                        shape = InputFieldShape,
                         colors = inputFieldColors(),
-                        modifier = Modifier.padding(horizontal = 12.dp),
+                        modifier =
+                        Modifier.padding(horizontal = 12.dp).elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
                     )
                     val shown =
                         choice.models.filter {
@@ -1566,8 +1558,8 @@ private fun RowScope.DeviceModeLabel(icon: ImageVector, label: String) {
 @Composable
 private fun FirmwareDownloadHint() {
     val uriHandler = LocalUriHandler.current
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+    StyledCard(
+        baseColor = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -1934,7 +1926,7 @@ internal fun UpdateChecklist(updateMethod: FirmwareUpdateMethod) {
             staysConnected,
             Res.string.firmware_update_checklist_app_open,
         )
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = spacedBy(8.dp)) {
             Text(
                 text = stringResource(Res.string.firmware_update_checklist_title),
@@ -2068,7 +2060,7 @@ internal fun WipeDeviceToggle(
     onWipeDeviceChange: (Boolean) -> Unit,
 ) {
     val enabled = refusal == null
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier =
@@ -2117,7 +2109,7 @@ internal fun WipeDeviceToggle(
 
 @Composable
 private fun ReleaseNotesCard(releaseNotes: String) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = stringResource(Res.string.firmware_update_release_notes),
@@ -2138,7 +2130,7 @@ internal fun DeviceInfoCard(
     bootloader: BootloaderStatus? = null,
     showUpdateStatus: Boolean = true,
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -2307,7 +2299,7 @@ internal fun BootloaderUpgradeCard(
         )
     }
 
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             TextButton(onClick = { showUpgradeConfirmation = true }) {
                 Text(stringResource(Res.string.firmware_maintenance_upgrade_bootloader_action))
@@ -2623,7 +2615,7 @@ private fun UsbStepCard(
     action: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.padding(16.dp), horizontalArrangement = spacedBy(12.dp)) {
             Box(
                 modifier =
@@ -2689,9 +2681,9 @@ private fun usbMaintenanceRefusalText(refusal: UsbMaintenanceRefusal): String =
 private fun BootloaderWarningCard(deviceHardware: DeviceHardware, onDismissForDevice: () -> Unit) {
     val openUrl = rememberOpenUrl()
 
-    Card(
+    StyledCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+        baseColor = MaterialTheme.colorScheme.errorContainer,
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

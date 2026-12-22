@@ -60,6 +60,7 @@ import org.meshtastic.core.ui.component.ElevatedCard
 import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ProgressLine
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.Icon
@@ -198,7 +199,7 @@ private fun ChirpyStatusBand(status: ChirpyHopUpdateStatus, onClose: () -> Unit)
 @Composable
 private fun ChirpyFinishedCard(status: ChirpyHopUpdateStatus, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val complete = status.phase == ChirpyHopUpdatePhase.Complete
-    ElevatedCard(modifier = modifier.padding(24.dp).widthIn(max = 320.dp)) {
+    StyledCard(modifier = modifier.padding(24.dp).widthIn(max = 320.dp)) {
         Column(
             modifier = Modifier.padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

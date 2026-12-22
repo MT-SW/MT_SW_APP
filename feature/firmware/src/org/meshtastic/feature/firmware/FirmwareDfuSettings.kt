@@ -103,6 +103,7 @@ import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.core.ui.icon.Acknowledged
@@ -176,7 +177,7 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
     val tuning by viewModel.tuning.collectAsStateWithLifecycle()
     val weakRssi by viewModel.weakRssi.collectAsStateWithLifecycle()
     var advanced by remember { mutableStateOf(false) }
-    Card(modifier = Modifier.fillMaxWidth()) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(text = stringResource(Res.string.firmware_dfu_title), style = MaterialTheme.typography.titleMedium)
