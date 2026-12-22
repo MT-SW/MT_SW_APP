@@ -33,6 +33,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Uzupełnianie: więcej (wszystkie wersje).** Czerwona informacja, gdy wśród pobranych jest SOS; nazwy kanałów zamiast numerów z lorastats.pl (gdy da się je rozpoznać); pasek z propozycją po długiej przerwie radia; sniffer MQTT i bufor korzystają z jednego połączenia.
 * **Strażnik powrotu (wszystkie wersje).** Ustawiasz godzinę powrotu; bez potwierdzenia aplikacja sama wysyła SOS.
 * **Wyślij, gdy będzie słyszany (wszystkie wersje).** Wiadomość do osoby poza zasięgiem czeka i wychodzi sama.
+* **Gierki (wszystkie wersje).** Łowca pakietów (także przy wgrywaniu naszego oprogramowania), Meshowy wąż i Łącznik.
 * **Nasze oprogramowanie bez internetu.** MT_SW_FIRMWARE można zapisać na później i wgrać bez sieci.
 * **Przeglądarka.** Rozmowy z asystentem zostają po odświeżeniu strony; przepisana aktualizacja urządzenia przez Bluetooth.
 * **Odebrane z 24 godzin (wszystkie wersje).** Funkcje MT_SW → „Odebrane z 24 godzin”: wiadomości zapisane w chwili przyjścia z radia, do podejrzenia także po awarii aplikacji. Tylko w pamięci aplikacji, poza kopiami zapasowymi.
@@ -1259,6 +1260,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Filling in: more (all versions).** A red note when an SOS is among the downloaded messages; channel names instead of numbers from lorastats.pl (where they can be told); a bar offering to fill in after a long break of the radio; the MQTT sniffer and the buffer share one connection.
 * **Return guard (all versions).** Set your return time; without a confirmation the app sends an SOS by itself.
 * **Send when heard (all versions).** A message to someone out of range waits and goes out by itself.
+* **Games (all versions).** Packet Catcher (also while our firmware is being written), Mesh Snake and Linker.
 * **Our firmware without internet.** MT_SW_FIRMWARE can be saved for later and written without a network.
 * **Browser.** Assistant conversations stay after the page is reloaded; the device update over Bluetooth was rewritten.
 * **Received in the last 24 hours (all versions).** MT_SW features → “Received in the last 24 hours”: messages noted the moment they come from the radio, readable also after the app crashed. Only in the app’s memory, not in the backups.
