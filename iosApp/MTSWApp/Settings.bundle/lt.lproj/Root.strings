@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Programėlės pranešimai";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Kurie įvykiai rodo pranešimą. Pranešimų sistemos nustatymai (garsas, baneriai, ženklelis, rodymas užrakinto ekrano) yra aukščiau esančioje eilutėje Pranešimai.";
+"Direct message notifications" = "Tiesioginių žinučių pranešimai";
+"New node notifications" = "Naujo mazgo pranešimai";
+"Low battery notifications" = "Mažo akumuliatoriaus pranešimai";
+"Reaction notifications" = "Reakcijų pranešimai";
+"Waypoint notifications" = "Orientyrų (waypoint) pranešimai";
+"Alarm notifications" = "Signalo pranešimai";
+"Notices from the radio" = "Pranešimai iš įrenginio";
+"Update notifications" = "Atnaujinimų pranešimai";
+"Node activity (a node is active)" = "Mazgo veikla (mazgas aktyvus)";
+"Node watchdog (a node is silent)" = "Mazgo stebėjimas (mazgas tylus)";
+"Notification sound while the app is open" = "Pranešimo garsas, kai programėlė atidaryta";

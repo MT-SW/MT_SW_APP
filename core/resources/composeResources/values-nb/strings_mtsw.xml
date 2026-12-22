@@ -751,7 +751,7 @@
         <item quantity="other">Hvis du senker denne verdien, slettes den lagrede historikken for %1$d enheter permanent.</item>
     </plurals>
     <string name="call_sign">Kallesignal</string>
-    <string name="call_sign_summary">Ditt amatørradio-kallesignal, opptil 8 tegn</string>
+    <string name="call_sign_summary">Ditt radioamatørkallesignal, opptil 7 tegn</string>
     <string name="camera_blocked_in_browser">Tilgang til kameraet er blokkert for denne siden. Gi tilgang i nettleserens innstillinger for siden, eller skann en QR-kode fra et bilde.</string>
     <string name="camera_permission_rationale">Gi tilgang til kameraet for å skanne QR-koder.</string>
     <string name="camera_unavailable">Kameraet kunne ikke starte. Prøv igjen, eller lukk skanneren og åpne den på nytt.</string>
@@ -2554,7 +2554,7 @@
     <string name="local_network_permission">Tillatelse til lokalt nettverk</string>
     <string name="local_network_permission_blocked_rationale">Tilgang til lokalt nettverk er av, og Android vil ikke spørre igjen. En enhet på Wi-Fi-nettverket ditt kan ikke finnes eller nås før du slår det på i appinnstillingene. En enhet på en offentlig adresse eller over VPN påvirkes ikke.</string>
     <string name="local_network_permission_denied_hint">Tilgang til lokalt nettverk er slått av for MT_SW_APP. Hvis enheten er i ditt lokale nettverk, mislykkes tilkoblingen til du tillater tilgang til lokalt nettverk i systeminnstillingene.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP trenger tilgang til lokalt nettverk for å finne og nå enheter på Wi-Fi-nettverket ditt. Den ser bare på nettverket du allerede er koblet til. Uten den kan en enhet på Wi-Fi ikke nås, ikke engang ved å skrive inn adressen; en enhet på en offentlig adresse eller over VPN påvirkes ikke.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP trenger tilgang til lokalt nettverk for å finne og nå enheter på Wi-Fi-et ditt. Appen søker bare på nettverket du allerede er koblet til. Uten tilgangen kan en enhet på Wi-Fi-et ikke nås, heller ikke ved å skrive inn adressen; en enhet på en offentlig adresse eller via VPN påvirkes ikke.</string>
     <string name="local_stats_bad">Feil %1$d</string>
     <string name="local_stats_basic_enabled">Ekstra telemetri</string>
     <string name="local_stats_basic_enabled_desc">I pakken: antall noder online og totalt, trafikk (sendt, mottatt, feil, duplikater, videresendt, forkastet), kanalbelastning og sendetid, oppetid og støynivå.</string>

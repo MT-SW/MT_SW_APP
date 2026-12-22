@@ -280,7 +280,7 @@
         <item quantity="two">%d céimeanna</item>
         <item quantity="few">%d céimeanna</item>
         <item quantity="many">%d céimeanna</item>
-        <item quantity="other">%d céimeanna</item>
+        <item quantity="other">%1$d hop</item>
     </plurals>
     <string name="traceroute_log">Céim rianadóireachta</string>
     <!-- TRAFFIC -->

@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Upozornenia aplikácie";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Ktoré udalosti zobrazia upozornenie. Systémové nastavenia upozornení (zvuk, bannery, odznak, uzamknutá obrazovka) sú na riadku Upozornenia vyššie.";
+"Direct message notifications" = "Upozornenia na priame správy";
+"New node notifications" = "Upozornenia na nové uzly";
+"Low battery notifications" = "Upozornenia na slabú batériu";
+"Reaction notifications" = "Upozornenia na reakcie";
+"Waypoint notifications" = "Upozornenia na body trasy";
+"Alarm notifications" = "Upozornenia na alarmy";
+"Notices from the radio" = "Oznámenia zo zariadenia";
+"Update notifications" = "Upozornenia na aktualizácie";
+"Node activity (a node is active)" = "Aktivita uzla (uzol je aktívny)";
+"Node watchdog (a node is silent)" = "Dozor uzla (uzol je ticho)";
+"Notification sound while the app is open" = "Zvuk upozornenia, keď je aplikácia otvorená";

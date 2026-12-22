@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Уведомления приложения";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Какие события показывают уведомление. Системные настройки уведомлений (звук, баннеры, значок, экран блокировки) находятся в строке «Уведомления» выше.";
+"Direct message notifications" = "Уведомления о личных сообщениях";
+"New node notifications" = "Уведомления о новых узлах";
+"Low battery notifications" = "Уведомления о низком заряде батареи";
+"Reaction notifications" = "Уведомления о реакциях";
+"Waypoint notifications" = "Уведомления о путевых точках";
+"Alarm notifications" = "Уведомления о тревогах";
+"Notices from the radio" = "Сообщения от устройства";
+"Update notifications" = "Уведомления об обновлениях";
+"Node activity (a node is active)" = "Активность узла (узел активен)";
+"Node watchdog (a node is silent)" = "Контроль узла (узел молчит)";
+"Notification sound while the app is open" = "Звук уведомления, когда приложение открыто";

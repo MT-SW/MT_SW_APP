@@ -758,7 +758,7 @@
     </plurals>
     <string name="calculating">Разлічваю…</string>
     <string name="call_sign">Пазыўны</string>
-    <string name="call_sign_summary">Ваш пазыўны радыёаматара, да 8 знакаў</string>
+    <string name="call_sign_summary">Ваш пазыўны аматарскай радыёстанцыі, да 7 знакаў</string>
     <string name="camera_blocked_in_browser">Доступ да камеры для гэтага сайта заблакаваны. Дазвольце яго ў наладах сайта ў браўзеры або зсканіруйце QR-код з малюнка.</string>
     <string name="camera_permission">Дазвол на камеру</string>
     <string name="camera_permission_rationale">Дазвольце доступ да камеры, каб сканаваць QR-коды.</string>
@@ -2565,7 +2565,7 @@
     <string name="local_network_permission">Дазвол на лакальную сетку</string>
     <string name="local_network_permission_blocked_rationale">Доступ да лакальнай сеткі выключаны, і Android больш не спытае. Прылада ў вашай сетцы Wi-Fi не можна знайсці або дасягнуць, пакуль не ўключыце доступ у наладах праграмы. Прылада з публічным адрасам або праз VPN гэта не тычыцца.</string>
     <string name="local_network_permission_denied_hint">Доступ да лакальнай сеткі для MT_SW_APP выключаны. Калі гэта прылада ў вашай лакальнай сетцы, злучэнне не ўдасца, пакуль не дазволіце доступ да лакальнай сеткі ў сістэмных наладах.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP патрабуе доступу да лакальнай сеткі, каб знайсці прыладу ў вашай сетцы Wi-Fi. Праграма правярае толькі сетку, да якой вы ўжо падключаныя. Без гэтага да прылады ў вашай сетцы Wi-Fi ўсё роўна можна падключыцца, уваўшы яе адрас.</string>
+    <string name="local_network_permission_rationale">Праграме MT_SW_APP патрэбны доступ да лакальнай сеткі, каб знаходзіць прылады ў вашай Wi-Fi-сетцы і звязвацца з імі. Праграма шукае толькі ў сетцы, да якой вы ўжо падключаны. Без гэтага доступу прыладу ў Wi-Fi-сетцы не атрымаецца дасягнуць нават па яе адрасе; прылада з публічным адрасам або праз VPN не залежыць ад гэтага.</string>
     <string name="local_stats_bad">Памылковыя %1$d</string>
     <string name="local_stats_basic_enabled">Дадатковая тэлеметрыя</string>
     <string name="local_stats_basic_enabled_desc">У пакеце: колькасць вузлоў анлайн і агулам, трафік (адпраўленыя, прынятыя, памылковыя, дублікаты, перасланыя, адкінутыя), загрузка канала і час перадачы, час працы і ўзровень шуму.</string>
@@ -2940,7 +2940,7 @@
     <string name="message_routing_error_got_nak_detail">Вузел адхіліў гэта паведамленне. Паспрабуйце зноў, калі зменіцца маршрут.</string>
     <string name="message_routing_error_max_retransmit">Не ўдалося даставіць у сетку mesh</string>
     <string name="message_routing_error_max_retransmit_detail">Ніводзін вузел не пацвердзіў гэта паведамленне. Паспрабуйце зноў, калі будзе лепшы сігнал або большае покрыццё сеткі mesh.</string>
-    <string name="message_routing_error_no_channel">Канал не выбраны</string>
+    <string name="message_routing_error_no_channel">Несупадзенне канала/ключа</string>
     <string name="message_routing_error_no_channel_detail">Адпраўца або атрымальнік не змог выкарыстаць адпаведны канал/ключ для гэтага паведамлення.</string>
     <string name="message_routing_error_no_interface">Няма радыёінтэрфейсу</string>
     <string name="message_routing_error_no_interface_detail">Адпраўца не мае прыдатнага радыёінтэрфейсу для гэтага паведамлення.</string>

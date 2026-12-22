@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Uygulama bildirimleri";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Hangi olaylarda bildirim gösterileceği. Bildirimlerin sistem ayarları (ses, afişler, rozet, kilit ekranı) yukarıdaki Bildirimler satırındadır.";
+"Direct message notifications" = "Doğrudan mesaj bildirimleri";
+"New node notifications" = "Yeni düğüm bildirimleri";
+"Low battery notifications" = "Düşük pil bildirimleri";
+"Reaction notifications" = "Tepki bildirimleri";
+"Waypoint notifications" = "Rota noktası (waypoint) bildirimleri";
+"Alarm notifications" = "Alarm bildirimleri";
+"Notices from the radio" = "Cihazdan gelen bildirimler";
+"Update notifications" = "Güncelleme bildirimleri";
+"Node activity (a node is active)" = "Düğüm etkinliği (düğüm etkin)";
+"Node watchdog (a node is silent)" = "Düğüm bekçisi (düğüm sessiz)";
+"Notification sound while the app is open" = "Uygulama açıkken bildirim sesi";

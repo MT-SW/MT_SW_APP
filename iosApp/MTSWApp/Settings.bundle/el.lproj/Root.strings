@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Ειδοποιήσεις εφαρμογής";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Ποια συμβάντα εμφανίζουν ειδοποίηση. Οι ρυθμίσεις ειδοποιήσεων του συστήματος (ήχος, banner, εμβλήματα, οθόνη κλειδώματος) βρίσκονται στη γραμμή Ειδοποιήσεις παραπάνω.";
+"Direct message notifications" = "Ειδοποιήσεις άμεσων μηνυμάτων";
+"New node notifications" = "Ειδοποιήσεις νέων κόμβων";
+"Low battery notifications" = "Ειδοποιήσεις χαμηλής μπαταρίας";
+"Reaction notifications" = "Ειδοποιήσεις αντιδράσεων";
+"Waypoint notifications" = "Ειδοποιήσεις σημείων διαδρομής";
+"Alarm notifications" = "Ειδοποιήσεις συναγερμών";
+"Notices from the radio" = "Ειδοποιήσεις από τη συσκευή";
+"Update notifications" = "Ειδοποιήσεις ενημερώσεων";
+"Node activity (a node is active)" = "Δραστηριότητα κόμβου (ένας κόμβος είναι ενεργός)";
+"Node watchdog (a node is silent)" = "Φύλακας κόμβου (ένας κόμβος σιωπά)";
+"Notification sound while the app is open" = "Ήχος ειδοποίησης όσο η εφαρμογή είναι ανοιχτή";

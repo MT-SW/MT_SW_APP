@@ -455,7 +455,7 @@
     <plurals name="traceroute_hops">
         <item quantity="one">1 скок</item>
         <item quantity="few">%d скокова</item>
-        <item quantity="other">%d скокова</item>
+        <item quantity="other">%1$d скокова</item>
     </plurals>
     <string name="traceroute_log">Праћење руте</string>
     <string name="traceroute_no_response">Нема одговора</string>

@@ -759,7 +759,7 @@
         <item quantity="other">Að lækka þetta gildi eyðir vistaðri sögu fyrir %1$d tæki varanlega.</item>
     </plurals>
     <string name="call_sign">Kallmerki</string>
-    <string name="call_sign_summary">Kallmerki þitt sem radíóamatör, allt að 8 stafir</string>
+    <string name="call_sign_summary">Kallmerki radíóamatörs þíns, allt að 7 stafir</string>
     <string name="camera_blocked_in_browser">Aðgangur að myndavélinni er læstur fyrir þessa síðu. Leyfðu hann í síðustillingum vafrans, eða skannaðu QR-kóða úr mynd.</string>
     <string name="camera_permission_rationale">Leyfðu aðgang að myndavél til að skanna QR-kóða.</string>
     <string name="camera_unavailable">Ekki tókst að ræsa myndavélina. Reyndu aftur, eða lokaðu skannanum og opnaðu hann aftur.</string>
@@ -2585,7 +2585,7 @@
     <string name="local_network_permission">Heimild fyrir staðarnetinu</string>
     <string name="local_network_permission_blocked_rationale">Aðgangur að staðarnetinu er óvirkur og Android spyr ekki aftur. Ekki er hægt að finna eða ná í tæki á Wi-Fi-netinu þínu fyrr en þú kveikir á því í stillingum forritsins. Tæki undir opinberu vistfangi eða um VPN verður ekki fyrir áhrifum.</string>
     <string name="local_network_permission_denied_hint">Aðgangur að staðarnetinu er óvirkur fyrir MT_SW_APP. Ef þetta tæki er á staðarnetinu þínu mistekst tengingin þar til þú leyfir aðgang að staðarnetinu í kerfisstillingum.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP þarf aðgang að staðarnetinu til að finna tæki á Wi-Fi-netinu þínu. Það leitar aðeins á netinu sem þú ert þegar tengd/ur við. Án þess næst ekki í tæki á Wi-Fi-netinu þínu, ekki einu sinni með því að slá inn vistfang þess; tæki á opinberu vistfangi eða í gegnum VPN verður ekki fyrir áhrifum.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP þarf aðgang að staðarneti til að finna og ná sambandi við tæki á Wi-Fi-inu þínu. Það leitar aðeins á netinu sem þú ert þegar tengd(ur) við. Án þess næst ekki í tæki á Wi-Fi-inu þínu, jafnvel ekki með því að slá inn vistfang þess; tæki á opinberu vistfangi eða í gegnum VPN verða ekki fyrir áhrifum.</string>
     <string name="local_stats_bad">Villur %1$d</string>
     <string name="local_stats_basic_enabled">Viðbótar fjarmæling</string>
     <string name="local_stats_basic_enabled_desc">Í pakkanum: fjöldi hnúta á netinu og alls, umferð (send, móttekin, villuleg, tvítekin, endursend, felld niður), álag á rás og sendingartími, keyrslutími og suðstig.</string>
@@ -2950,7 +2950,7 @@
     <string name="message_routing_error_got_nak_detail">Hnútur hafnaði þessum skilaboðum. Reyndu aftur.</string>
     <string name="message_routing_error_max_retransmit">Ekki tókst að senda á netkerfið</string>
     <string name="message_routing_error_max_retransmit_detail">Enginn hnútur staðfesti þessi skilaboð. Reyndu aftur þegar þú hefur betra merki eða meiri þekju netkerfisins.</string>
-    <string name="message_routing_error_no_channel">Engin rás valin</string>
+    <string name="message_routing_error_no_channel">Rás/lykill passar ekki saman</string>
     <string name="message_routing_error_no_channel_detail">Sendandi eða móttakandi gat ekki notað passandi rás/lykil fyrir þessi skilaboð.</string>
     <string name="message_routing_error_no_interface">Ekkert viðmót tækis</string>
     <string name="message_routing_error_no_interface_detail">Sendandinn hefur ekkert nothæft viðmót tækis fyrir þessi skilaboð.</string>

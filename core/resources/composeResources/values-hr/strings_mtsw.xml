@@ -543,6 +543,7 @@
     <string name="app_settings_restore_confirmation">Postavke iz datoteke zamijenit će trenutne. Postavke vezane uz ovaj uređaj ili telefon (odabrani uređaj, jednokratne obavijesti, AI modeli) neće se mijenjati. Neke promjene bit će vidljive nakon ponovnog pokretanja aplikacije.</string>
     <string name="app_settings_restore_done">Postavke vraćene (vrijednosti: %1$d).</string>
     <string name="app_settings_restore_not_backup">Ova datoteka nije sigurnosna kopija postavki aplikacije.</string>
+    <string name="app_too_old_for_firmware">Ova aplikacija je prestara za komunikaciju s firmverom ovog uređaja. Ažurirajte aplikaciju pa se ponovno povežite.</string>
     <string name="app_update_check_summary">Dva puta dnevno provjerava na GitHubu ima li novija verzija MT_SW_APP i podsjeća svaka dva dana dok ne ažurirate.</string>
     <string name="app_update_check_title">Obavijesti o novim verzijama</string>
     <string name="app_update_dialog_message">Objavljena je verzija %1$s. Na stranici izdanja vidjet ćete što se promijenilo.</string>
@@ -713,6 +714,7 @@
     <string name="bluetooth_permission_denied_notice_pre31">Bez dopuštenja za lokaciju Android blokira skeniranje Bluetootha, pa MT_SW_APP ne može pronaći vaš uređaj. I dalje se možete povezati putem Wi-Fi-ja ili USB-a.</string>
     <string name="bluetooth_permission_rationale">MT_SW_APP treba pristup uređajima u blizini da bi pronašao vaš uređaj i povezao se s njim. Koristi se samo za komunikaciju s vašim uređajima, nikad za utvrđivanje gdje se nalazite. Bez toga Bluetooth nije dostupan — Wi-Fi i USB i dalje rade.</string>
     <string name="bluetooth_permission_rationale_pre31">MT_SW_APP treba dopuštenje za lokaciju jer ova verzija Androida skeniranje Bluetootha tretira kao lokacijsku funkciju. Vaša pozicija se u tu svrhu nikad ne čita niti dijeli. Bez toga Bluetooth nije dostupan — Wi-Fi i USB i dalje rade.</string>
+    <string name="bluetooth_permission_ungated">MT_SW se povezuje s vašim radijem putem Bluetootha, USB-a ili mreže, a trenutno nema ničega što bi trebalo odobriti.</string>
     <string name="bluetooth_scan_location_services_disabled">Usluge lokacije su isključene. Uključite ih da biste pretražili uređaje u blizini.</string>
     <string name="bluetooth_scan_missing_permission">Skeniranje Bluetootha treba dopuštenje. Dodijelite dopuštenje Uređaji u blizini (ili Lokacija) da biste pronašli uređaje.</string>
     <string name="bluetooth_scan_start_failed">Skeniranje Bluetootha nije se moglo pokrenuti. Pokušajte ponovno ili isključite i uključite Bluetooth ako se problem nastavi.</string>
@@ -757,7 +759,7 @@
         <item quantity="other">Smanjivanje ove vrijednosti trajno će izbrisati spremljenu povijest za %1$d uređaja.</item>
     </plurals>
     <string name="call_sign">Znak pozivne oznake</string>
-    <string name="call_sign_summary">Vaš znak amaterske radiopostaje, do 8 znakova</string>
+    <string name="call_sign_summary">Tvoj radioamaterski pozivni znak, do 7 znakova</string>
     <string name="camera_blocked_in_browser">Pristup kameri blokiran je za ovu stranicu. Dopustite ga u postavkama stranice u pregledniku ili skenirajte QR kod iz slike.</string>
     <string name="camera_permission_rationale">Dopustite pristup kameri za skeniranje QR kodova.</string>
     <string name="camera_unavailable">Kamera se nije mogla pokrenuti. Pokušajte ponovno ili zatvorite i ponovno otvorite skener.</string>
@@ -824,6 +826,14 @@
     <string name="channel_url">URL kanala</string>
     <string name="channel_utilization">ChUtil</string>
     <string name="channels">Kanali</string>
+    <string name="chart_motion_scale">Mjerilo animacije grafikona</string>
+    <string name="chart_motion_style">Stil grafikona</string>
+    <string name="chart_motion_style_bottom">Izranjanje odozdo</string>
+    <string name="chart_motion_style_center">Od sredine prema van</string>
+    <string name="chart_motion_style_fade">Pojavljivanje</string>
+    <string name="chart_motion_style_left">Crtanje s lijeve strane</string>
+    <string name="chart_motion_style_right">Od najnovijih podataka (desno)</string>
+    <string name="chart_motion_style_steps">U koracima</string>
     <string name="chart_style">Stil grafikona</string>
     <string name="chart_style_flat">Ravan (kao prije)</string>
     <string name="chart_style_glass">Staklo 3D (gradijent i sjaj)</string>
@@ -855,6 +865,7 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Natrag na ažuriranje</string>
     <string name="chirpy_hop_best">REKORD %1$s</string>
+    <string name="chirpy_hop_controls_any_input">Dodirnite ili kliknite za skok, prijeđite prstom prema dolje za čučanj</string>
     <string name="chirpy_hop_game_over">KRAJ IGRE</string>
     <string name="chirpy_hop_play">Igraj Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Igraj ponovno</string>
@@ -877,6 +888,7 @@
     <string name="clean_node_database_description">Oprez: Ovo uklanja čvorove iz baza podataka u aplikaciji i na uređaju.\nOdabiri se zbrajaju.</string>
     <string name="clean_node_database_title">Očisti bazu čvorova</string>
     <string name="clean_nodes_older_than">Očisti čvorove koji su zadnji put viđeni prije više od %1$d dana</string>
+    <string name="clean_nodes_progress">Uklanjanje s radija: %1$d od %2$d</string>
     <string name="clean_now">Očisti sada</string>
     <string name="clean_unknown_nodes">Očisti samo nepoznate čvorove</string>
     <string name="clean_unknown_nodes_any_date">Ignoriraj datum: svi nepoznati čvorovi bez ključa</string>
@@ -945,6 +957,7 @@
     <string name="config_device_ledHeartbeatEnabled_summary">Upravlja treperenjem LED-a na uređaju. Za većinu uređaja to će upravljati jednom od najviše 4 LED-a; LED-ovi punjača i GPS-a ne mogu se upravljati.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Pošalji poziciju na glavnom kanalu kad se gumb korisnika tri puta klikne.</string>
     <string name="config_device_tzdef_summary">Vremenska zona za datume na zaslonu uređaja i u dnevniku.</string>
+    <string name="config_device_use_device_tz">Koristi vremensku zonu ovog uređaja</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Nadjačavanje brzine kodiranja (Coding Rate)</string>
     <string name="config_lora_coding_rate_override_max_summary">Ovaj preset već koristi najveću brzinu kodiranja.</string>
@@ -1005,6 +1018,7 @@
     </plurals>
     <string name="connection_retry_now">Ponovni pokušaj sada (pokušaj %1$d)</string>
     <string name="connection_status">Trenutne veze:</string>
+    <string name="connection_stopped_retrying_select">Ponovni pokušaji zaustavljeni. Odaberite Poveži da biste pokušali ponovno.</string>
     <string name="connections">Veza</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1332,8 +1346,12 @@
     <string name="delivery_confirmed_reboot_warning">Vaš uređaj se može odspojiti i ponovno pokrenuti dok se primjenjuju postavke.</string>
     <string name="demo_mode">Demo način rada</string>
     <string name="demo_mode_replay">Demo način rada (ponavljanje)</string>
+    <string name="desktop_menu_open_map">Otvori kartu u novom prozoru</string>
+    <string name="desktop_menu_window">Prozor</string>
     <string name="desktop_tray_quit">Zatvori</string>
     <string name="desktop_tray_show">Prikaži MT_SW_APP</string>
+    <string name="desktop_tray_status_battery">Baterija %1$d%</string>
+    <string name="desktop_tray_status_unread">Nepročitano: %1$d</string>
     <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
     <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s spreman je za preuzimanje.</string>
     <string name="desktop_update_available_title">Dostupna je nadogradnja aplikacije</string>
@@ -1364,7 +1382,6 @@
     <string name="device_configuration">Konfiguracija uređaja</string>
     <string name="device_db_cache_limit">Koliko baza podataka uređaja čuvati</string>
     <string name="device_db_cache_limit_summary">Koliko baza podataka uređaja ova aplikacija čuva istodobno (zasebnu za svaki uređaj, bez obzira na to povezujete li se putem Bluetootha, Wi-Fi-ja ili USB-a). Najmanje je 3, jer se istodobno može povezati do 3 uređaja. Baze spremljenih uređaja nikad se ne brišu. Kad se doda nova, briše se baza onog drugog uređaja koji je najdulje bio neaktivan.</string>
-    <string name="radio_db_cache_limit_summary">Koliko baza podataka uređaja ova aplikacija čuva istodobno (zasebnu za svaki uređaj, bez obzira na to povezujete li se putem Bluetootha, Wi-Fi-ja ili USB-a). Najmanje je 3, jer se istodobno može povezati do 3 uređaja. Baze spremljenih uređaja nikad se ne brišu. Kad se doda nova, briše se baza onog drugog uređaja koji je najdulje bio neaktivan.</string>
     <string name="device_gps">GPS uređaja</string>
     <string name="device_history_battery">baterija %1$s</string>
     <string name="device_history_load">zauzeće kanala %1$s (bilo %2$s)</string>
@@ -1424,6 +1441,7 @@
     <string name="discovery_export_report">Izvezi izvješće</string>
     <string name="discovery_history">Povijest otkrivanja</string>
     <string name="discovery_interrupted_scan_restored">Uređaj je vraćen na domaću konfiguraciju (%1$s) nakon prekinutog skeniranja otkrivanja</string>
+    <string name="discovery_keep_awake_description">Drži ovaj uređaj budnim kako dugo skeniranje ne bi propustilo radijske pakete. Preporučeno.</string>
     <string name="discovery_keep_screen_awake">Ne gasi zaslon</string>
     <string name="discovery_local_mesh">Otkrivanje lokalne mesh mreže</string>
     <string name="discovery_lora_presets">LoRa presetovi</string>
@@ -1495,7 +1513,6 @@
     <string name="distance_filters">Filtri udaljenosti</string>
     <string name="distance_measurements">Mjerenja udaljenosti</string>
     <string name="distance_measurements_description">Prikazuje udaljenost između vašeg telefona i drugih mesh čvorova s pozicijom.</string>
-    <string name="intro_distance_measurements_description">Prikazuje udaljenost između vašeg telefona i drugih mesh čvorova s pozicijom.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Automatski prevedeno</string>
     <string name="doc_clear_search">Očisti pretraživanje</string>
@@ -2049,6 +2066,7 @@
     <string name="firmware_usb_step_choose_drive">Odaberite disk uređaja</string>
     <string name="firmware_usb_step_done">Gotovo</string>
     <string name="firmware_usb_step_install_bootloader">Instaliraj bootloader</string>
+    <string name="firmware_usb_step_install_bootloader_body">Ništa se ne zapisuje dok ne odaberete Instaliraj bootloader. Preskoči ponovno instalira firmver bez njega.</string>
     <string name="firmware_usb_step_install_bootloader_pending">Prije zapisivanja vidjet ćete instaliranu i najnoviju verziju.</string>
     <string name="firmware_usb_step_save">Zapišite firmware na uređaj</string>
     <string name="firmware_usb_step_save_text">U prozoru za odabir datoteka odaberite disk uređaja i spremite datoteku tamo. Uređaj će je instalirati i ponovno pokrenuti se.</string>
@@ -2094,6 +2112,7 @@
     <string name="geofence_alerts_opt_in_desc">Primite upozorenje kad čvorovi uđu ili izađu iz ovog geofencea</string>
     <string name="geofence_box_author_confirm">Potvrdi područje</string>
     <string name="geofence_box_author_hint_viewport">Pomaknite kartu da uokvirite područje, zatim dodirnite Potvrdi područje</string>
+    <string name="geofence_box_corners_hint">Odaberite dva kuta za definiranje područja</string>
     <string name="geofence_box_use_view">Upotrijebi trenutni prikaz</string>
     <string name="geofence_edit_area">Uredi područje</string>
     <string name="geofence_entered_body">%1$s je ušao u %2$s</string>
@@ -2332,6 +2351,11 @@
     <string name="installed_firmware_version">Trenutno instalirana verzija</string>
     <string name="internal">Unutarnji</string>
     <string name="interval_always_on">Uvijek uključeno</string>
+    <string name="intro_distance_filters_description">Filtrirajte popis čvorova i kartu mreže prema udaljenosti od Vas.</string>
+    <string name="intro_distance_measurements_description">Prikazuje udaljenost između vašeg telefona i drugih mesh čvorova s pozicijom.</string>
+    <string name="intro_location">Lokacija telefona</string>
+    <string name="intro_location_description">MT_SW_APP koristi lokaciju Vašeg telefona za omogućivanje brojnih funkcija. Dopuštenja za lokaciju možete mijenjati u bilo kojem trenutku u postavkama.</string>
+    <string name="intro_map_location_description">Uključuje plavu točku lokacije vašeg telefona na mesh karti.</string>
     <string name="intro_mtsw_ai_subtitle">Rade potpuno na uređaju, bez interneta: asistent odgovara o mreži i aplikaciji, prevoditelj i diktiranje pomažu s porukama. Eksperimentalna funkcija, rado primamo vaše napomene o modelima.</string>
     <string name="intro_mtsw_ai_title">AI asistent i prevoditelj</string>
     <string name="intro_mtsw_diag_subtitle">Dijagnostika na zahtjev i Sniffer pokazuju što se stvarno događa u mreži.</string>
@@ -2363,6 +2387,7 @@
     <string name="intro_mtsw_terrain_title">Panorama terena</string>
     <string name="intro_mtsw_update_subtitle">Obavijest o novom izdanju MT_SW_APP s GitHuba, uz izbor testnog ili stabilnog kanala.</string>
     <string name="intro_mtsw_update_title">Ažuriranja aplikacije</string>
+    <string name="intro_share_location_description">Koristi GPS telefona za slanje lokacija čvoru umjesto hardverskog GPS-a na čvoru.</string>
     <string name="intro_welcome">Dobrodošli u</string>
     <string name="ip">IP</string>
     <string name="ip_port">Port:</string>
@@ -2494,6 +2519,15 @@
     <string name="link_quality_item">Istek vremena: %1$d · zatvoreno nakon uzastopnih isteka: %2$d · greške: %3$d</string>
     <string name="link_quality_none">Nema zabilježenih problema s vezom.</string>
     <string name="link_quality_title">Kvaliteta veze uređaja</string>
+    <string name="list_motion_scale">Mjerilo animacije popisa</string>
+    <string name="list_motion_style">Stil popisa</string>
+    <string name="list_motion_style_fade">Samo nestajanje</string>
+    <string name="list_motion_style_slide">Samo klizanje na novo mjesto</string>
+    <string name="list_motion_style_slide_fade">Klizanje na novo mjesto i nestajanje</string>
+    <string name="list_reorder_delay">Preslagivanje popisa čvorova</string>
+    <string name="list_reorder_delay_off">Odmah</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="list_reorder_delay_summary">Koliko često popis čvorova smije mijenjati redoslijed dok stalno stižu paketi. Dulje vrijeme smiruje popis: čvor se pomiče jednim glatkim pokretom, a ne mnogim trzajima.</string>
     <string name="live_update">Prilagodljive obavijesti</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
     <string name="live_update_cpu">Procesor (CPU): %1$s</string>
@@ -2547,7 +2581,7 @@
     <string name="local_network_permission">Dopuštenje za lokalnu mrežu</string>
     <string name="local_network_permission_blocked_rationale">Pristup lokalnoj mreži je isključen i Android više neće pitati. Uređaj na vašoj Wi‑Fi mreži ne može se pronaći niti doseći dok ga ne uključite u postavkama aplikacije. Uređaj na javnoj adresi ili preko VPN-a nije time pogođen.</string>
     <string name="local_network_permission_denied_hint">Pristup lokalnoj mreži za MT_SW_APP je isključen. Ako je ovaj uređaj u vašoj lokalnoj mreži, veza neće uspjeti dok ne dopustite pristup lokalnoj mreži u postavkama sustava.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP treba pristup lokalnoj mreži da bi pronašao i dosegao radio uređaje na vašoj Wi‑Fi mreži. Gleda samo mrežu na kojoj ste već spojeni. Bez toga se uređaju na vašoj Wi‑Fi mreži ne može pristupiti ni upisom njegove adrese; uređaj na javnoj adresi ili preko VPN-a nije time pogođen.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP treba pristup lokalnoj mreži kako bi pronašao i dosegao uređaje na tvom Wi-Fi-ju. Traži samo na mreži na koju si već spojen. Bez toga se uređaj na tvom Wi-Fi-ju ne može dosegnuti ni upisom njegove adrese; uređaj s javnom adresom ili preko VPN-a nije pogođen.</string>
     <string name="local_stats_bad">Neispravno %1$d</string>
     <string name="local_stats_basic_enabled">Dodatna telemetrija</string>
     <string name="local_stats_basic_enabled_desc">U paketu: broj čvorova online i ukupno, promet (poslano, primljeno, neispravno, duplikati, proslijeđeno, odbačeno), opterećenje kanala i vrijeme emitiranja, vrijeme rada te razina šuma.</string>
@@ -2869,7 +2903,6 @@
     <string name="mesh_hud_waiting_sensor">Čekam senzor orijentacije</string>
     <string name="mesh_hud_watch_step">Pazite kamo idete</string>
     <string name="mesh_map_location">Lokacija na mesh karti</string>
-    <string name="intro_map_location_description">Uključuje plavu točku lokacije vašeg telefona na mesh karti.</string>
     <string name="meshtastic_alerts_notifications">Obavijesti o upozorenjima</string>
     <string name="meshtastic_alerts_notifications_description">Kritična upozorenja koja šalju čvorovi u mesh mreži.</string>
     <string name="meshtastic_broadcast_notifications">Obavijesti o emitiranim porukama</string>
@@ -2894,6 +2927,13 @@
     <string name="meshtastic_waypoints_notifications">Obavijesti o točkama trase</string>
     <string name="meshtastic_waypoints_notifications_description">Točke trase podijeljene u mesh mreži te prolasci kroz geofence zone.</string>
     <string name="message_device_managed">Ovaj uređaj je upravljan i može ga mijenjati samo udaljeni administrator.</string>
+    <string name="message_motion_scale">Mjerilo animacije poruka u chatu</string>
+    <string name="message_motion_style">Stil poruka u chatu</string>
+    <string name="message_motion_style_fade">Samo nestajanje</string>
+    <string name="message_motion_style_grow">Povećavanje uz nestajanje</string>
+    <string name="message_motion_style_rise">Podizanje odozdo</string>
+    <string name="message_motion_style_side">Klizanje sa strane pošiljatelja</string>
+    <string name="message_pulse_scale">Razmjer prstena poruka na karti</string>
     <string name="message_routing_error_admin_bad_session_key">Sesija administratora je istekla</string>
     <string name="message_routing_error_admin_bad_session_key_detail">Ključ sesije administratora nedostaje, istekao je ili nije valjan. Zatražite novu sesiju prije ponovnog pokušaja.</string>
     <string name="message_routing_error_admin_public_key_unauthorized">Ključ administratora nije ovlašten</string>
@@ -2905,7 +2945,7 @@
     <string name="message_routing_error_got_nak_detail">Čvor je odbio ovu poruku. Pokušajte ponovno kad se promijeni ruta.</string>
     <string name="message_routing_error_max_retransmit">Slanje u mesh mrežu nije uspjelo</string>
     <string name="message_routing_error_max_retransmit_detail">Nijedan čvor nije potvrdio ovu poruku. Pokušajte ponovno kad imate bolji signal ili veću pokrivenost mesh mrežom.</string>
-    <string name="message_routing_error_no_channel">Kanal nije odabran</string>
+    <string name="message_routing_error_no_channel">Neusklađenost kanala i ključa</string>
     <string name="message_routing_error_no_channel_detail">Pošiljatelj ili primatelj nisu mogli koristiti odgovarajući kanal/ključ za ovu poruku.</string>
     <string name="message_routing_error_no_interface">Nema radijskog sučelja</string>
     <string name="message_routing_error_no_interface_detail">Pošiljatelj nema upotrebljivo radijsko sučelje za ovu poruku.</string>
@@ -2962,6 +3002,7 @@
     <string name="mirror_eink_hint">E-ink zaslon: osvježavanje je sporo, pa je bolje odabrati jednokratno Osvježi nego stalno zrcaljenje.</string>
     <string name="mirror_frame_info">%1$d×%2$d · okvir #%3$d</string>
     <string name="mirror_hint_keyboard_active">Strelice · Enter = OK · Esc = natrag</string>
+    <string name="mirror_hint_select_touch">Dodirnite ili kliknite zaslon za dodir s uređajem ili prijeđite prstom za navigaciju</string>
     <string name="mirror_hint_tap_keyboard">Kliknite zaslon za upravljanje tipkovnicom ili ga prevucite za navigaciju</string>
     <string name="mirror_key_down">Dolje</string>
     <string name="mirror_key_left">Lijevo</string>
@@ -2969,6 +3010,7 @@
     <string name="mirror_key_right">Desno</string>
     <string name="mirror_key_up">Gore</string>
     <string name="mirror_keyboard">Tipkovnica</string>
+    <string name="mirror_no_frame_yet">Još nije primljen okvir. Omogućite zrcaljenje ili odaberite Osvježi.</string>
     <string name="mirror_not_connected">Nema veze s uređajem.</string>
     <string name="mirror_off">Zrcaljenje isključeno</string>
     <string name="mirror_unsupported">Zrcaljenje zaslona zahtijeva noviji firmware</string>
@@ -3031,6 +3073,7 @@
     <string name="mqtt_topic_finder_failed_error">Uzorkovanje se zaustavilo zbog neočekivane greške.</string>
     <string name="mqtt_topic_finder_failed_filters">Broker ne dopušta ove filtre tema.</string>
     <string name="mqtt_topic_finder_finished">Čuto %1$d poruka u %2$d tema</string>
+    <string name="mqtt_topic_finder_footer_local">Sluša %1$s jednu minutu i ništa ne objavljuje. Posrednik vidi vašu IP adresu i nasumični ID klijenta, a ne vaš čvor. Vaša lokacija nikad ne dospijeva do posrednika; nazivi mjesta u retcima dolaze iz geokodera ovog uređaja, koji ih može pretraživati na internetu. Odabir teme popunjava polje Korijenska tema, a ništa ne stiže do radija dok ne spremite.</string>
     <string name="mqtt_topic_finder_geocode_failed">Nije bilo moguće dohvatiti naziv mjesta za vašu lokaciju.</string>
     <string name="mqtt_topic_finder_level_city">Grad</string>
     <string name="mqtt_topic_finder_level_community">Zajednička mesh mreža</string>
@@ -3109,6 +3152,7 @@
     <string name="mute_2_weeks">2 tjedna</string>
     <string name="mute_add">Isključiti obavijesti za '%1$s'?</string>
     <string name="mute_on_radio">Isključi na uređaju</string>
+    <string name="mute_on_radio_description">Utišava zujalicu, LED i zaslonska upozorenja ovog kanala na radiju te njegove obavijesti u svim aplikacijama povezanima s njim</string>
     <string name="mute_remove">Uključiti obavijesti za '%1$s'?</string>
     <string name="mute_selected">Isključi odabrane</string>
     <string name="mute_sender_action">Isključi poruke s ovog uređaja na ovom kanalu</string>
@@ -3187,6 +3231,12 @@
     <string name="new_messages_below">Nove poruke ispod</string>
     <string name="new_node_seen">Otkriven novi čvor: %1$s</string>
     <string name="new_nodes">Novi čvorovi</string>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="one">%1$d novi čvor viđen</item>
+        <item quantity="other">%1$d novih čvorova viđeno</item>
+        <item quantity="few">%1$d nova čvora viđena</item>
+        <item quantity="many">%1$d novih čvorova viđeno</item>
+    </plurals>
     <string name="next">Dalje</string>
     <string name="nfc_disabled">NFC je isključen. Uključite ga u sistemskim postavkama.</string>
     <string name="nitrate">Nitrat</string>
@@ -3281,12 +3331,15 @@
     <string name="node_list_help_battery_medium">20% do 49%: sve manje, vrijeme je za razmišljanje o punjenju. Prikazuje se crvenom bojom.</string>
     <string name="node_list_help_battery_title">Razina baterije</string>
     <string name="node_list_help_battery_unknown">Nema informacija o bateriji s ovog čvora.</string>
+    <string name="node_list_help_hops_body">Skokovi su broj uređaja kroz koje je paket prošao prije nego što je stigao do vašeg radija. Svijetli samo traka s brojem skoka. Njezina boja pokazuje koliko je čvor udaljen: žuta za 1 skok, narančasta za 3, crvena za 5 i ljubičasta za 7, a skokovi između njih imaju miješane nijanse. Što je čvor udaljeniji, to je boja toplija i ljubičastija, a veza je obično slabija. „Preko” je uređaj kojim je zadnji paket s ovog čvora stigao do vas, odnosno zadnji relej na putu.</string>
+    <string name="node_list_help_hops_title">Skokovi i „preko”</string>
     <string name="node_list_help_node_details">Pojedinosti o čvoru</string>
     <string name="node_list_help_roles_title">Uloge čvorova</string>
     <string name="node_list_help_title">Pomoć za popis čvorova</string>
     <string name="node_list_long_click_label">Opcije čvora</string>
     <string name="node_not_heard_on_current_lora">Nije čuo od promjene Vaših LoRa postavki</string>
     <string name="node_number">Broj čvora</string>
+    <string name="node_relay_via">preko %1$s</string>
     <string name="node_request_send_failed">Zahtjev nije mogao biti poslan. Pokušajte ponovno.</string>
     <string name="node_restarting">Ponovno pokretanje…</string>
     <string name="node_show_on_map">Prikaži na karti</string>
@@ -3545,6 +3598,7 @@
     <string name="open_settings">Otvori postavke</string>
     <string name="open_source_description">MT_SW_APP izrađen je uz sljedeće biblioteke otvorenog koda. Dodirnite bilo koju biblioteku za prikaz njezine licence.</string>
     <string name="open_source_libraries">Biblioteke otvorenog koda</string>
+    <string name="open_source_libraries_intro">MT_SW je izgrađen pomoću sljedećih biblioteka otvorenog koda. Odaberite biblioteku za prikaz njezine licence.</string>
     <string name="open_wifi_settings">Otvori Wi-Fi postavke</string>
     <string name="options">Opcije</string>
     <string name="orient_north">Usmjeri na sjever</string>
@@ -3571,6 +3625,16 @@
     <string name="packet_authenticity_strict_summary">Prikazuj i obrađuj samo kriptografski autentificirane pakete mesh mreže. Stariji čvorovi i preveliki paketi mogu nestati.</string>
     <string name="packet_authenticity_strict_title">Uključiti strogu autentifikaciju?</string>
     <string name="packet_authenticity_unsupported">Ovaj povezani uređaj ne podržava provjeru potpisa paketa.</string>
+    <string name="page_motion_scale">Mjerilo animacije prijelaza između zaslona</string>
+    <string name="page_motion_scale_off">Isključeno</string>
+    <string name="page_motion_scale_summary">Isključeno na lijevom kraju; što je udesno, to animacije traju dulje i dalje se pomiču. Normalno je ×1.</string>
+    <string name="page_motion_style">Prijelazi između zaslona</string>
+    <string name="page_motion_style_depth">Dubina (zumiranje)</string>
+    <string name="page_motion_style_fade">Postupno nestajanje (kao u izvornoj aplikaciji)</string>
+    <string name="page_motion_style_rise">Podizanje odozdo</string>
+    <string name="page_motion_style_slide">Klizanje sa strane</string>
+    <string name="page_motion_style_soft">Nježno (nestajanje i povećavanje)</string>
+    <string name="page_motion_style_summary">Kako jedan zaslon ustupa mjesto drugome. Karta se uvijek samo postupno pojavljuje i nestaje, pa pomicanje ostaje glatko.</string>
     <string name="password">Lozinka</string>
     <string name="pax">PAX</string>
     <string name="pax_ble_format">B:%1$d</string>
@@ -3594,7 +3658,11 @@
     <string name="permission_notifications_summary">Obavještavaj o porukama, novim čvorovima i niskoj razini baterije</string>
     <string name="permission_state_allowed">Dopušteno</string>
     <string name="permission_state_approximate_only">Samo približno. Dijeljenje položaja s mesh mrežom zahtijeva preciznu lokaciju.</string>
+    <string name="permission_state_blocked_settings">Blokirano — odaberite za otvaranje postavki sustava</string>
+    <string name="permission_state_denied_allow">Odbijeno — odaberite za dopuštenje</string>
     <string name="permission_state_not_asked">Još nije traženo</string>
+    <string name="permission_state_not_required">Nije potrebno na ovom uređaju</string>
+    <string name="permission_state_unavailable">Ovdje nije dostupno</string>
     <string name="permissions">Dopuštenja</string>
     <string name="permissions_all_allowed">Sva dopuštena</string>
     <string name="permissions_hide">Sakrij dopuštenja</string>
@@ -3606,11 +3674,7 @@
     <string name="permissions_nothing_needed">Ništa ne zahtijeva Vašu pažnju</string>
     <string name="permissions_show">Prikaži dopuštenja</string>
     <string name="phone_location">Lokacija telefona</string>
-    <string name="intro_location">Lokacija telefona</string>
     <string name="phone_location_description">MT_SW_APP koristi lokaciju Vašeg telefona za omogućivanje brojnih funkcija. Dopuštenja za lokaciju možete mijenjati u bilo kojem trenutku u postavkama.</string>
-    <string name="intro_location_description">MT_SW_APP koristi lokaciju Vašeg telefona za omogućivanje brojnih funkcija. Dopuštenja za lokaciju možete mijenjati u bilo kojem trenutku u postavkama.</string>
-    <string name="app_too_old_for_firmware">Ova aplikacija je prestara za komunikaciju s firmverom ovog uređaja. Ažurirajte aplikaciju pa se ponovno povežite.</string>
-    <string name="intro_distance_filters_description">Filtrirajte popis čvorova i kartu mreže prema udaljenosti od Vas.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="photo_folder_auto">Fotografije snimljene u aplikaciji idu u album MT_SW. Album se sam stvara pri prvoj fotografiji.</string>
     <string name="photo_folder_change">Promijeni mapu</string>
@@ -4070,6 +4134,11 @@
     <string name="pm_status_pm_error">Greška PM</string>
     <string name="pm_status_rht_error">Greška RH&amp;T</string>
     <string name="pm_status_unknown_flags">Nepoznate oznake 0x%1$s</string>
+    <string name="pop_motion_scale">Mjerilo animacije kartica i prozora</string>
+    <string name="pop_motion_style">Stil kartica i prozora</string>
+    <string name="pop_motion_style_fade">Samo pojavljivanje</string>
+    <string name="pop_motion_style_grow">Povećanje uz nestajanje</string>
+    <string name="pop_motion_style_rise">Izranjanje uz nestajanje</string>
     <string name="port_desc_admin">daljinske administratorske naredbe</string>
     <string name="port_desc_alert">kritična upozorenja (SOS)</string>
     <string name="port_desc_detection_sensor">modul senzora detekcije</string>
@@ -4121,6 +4190,7 @@
     <string name="port_name_waypoint">Točka na karti</string>
     <string name="port_name_zps">ZPS</string>
     <string name="position">Položaj</string>
+    <string name="position_config_set_fixed_from_device">Postavi prema lokaciji ovog uređaja</string>
     <string name="position_enabled">Položaj uključen</string>
     <string name="position_location_blocked">Lokacija je za ovu stranicu blokirana. Dopustite je u postavkama stranice u pregledniku.</string>
     <string name="position_location_unavailable">Preglednik nije mogao dohvatiti lokaciju.</string>
@@ -4216,6 +4286,7 @@
     <string name="propagation_source">Podaci o vremenu: Open-Meteo.com (CC BY 4.0)</string>
     <string name="propagation_title">Propagacija (prognoza vremena)</string>
     <string name="propagation_update_all">Ažuriraj sva područja</string>
+    <string name="provide_device_location_to_mesh">Dijeli lokaciju ovog uređaja s mesh mrežom</string>
     <string name="provider_name_exists">Naziv pružatelja već postoji.</string>
     <string name="psk">PSK</string>
     <string name="ptt_pin">Pin PTT (Push-To-Talk)</string>
@@ -4292,6 +4363,7 @@
     <string name="radio_count">Broj povezanih uređaja</string>
     <string name="radio_count_hide">Sakrij</string>
     <string name="radio_count_show">Prikaži</string>
+    <string name="radio_db_cache_limit_summary">Koliko baza podataka uređaja ova aplikacija čuva istodobno (zasebnu za svaki uređaj, bez obzira na to povezujete li se putem Bluetootha, Wi-Fi-ja ili USB-a). Najmanje je 3, jer se istodobno može povezati do 3 uređaja. Baze spremljenih uređaja nikad se ne brišu. Kad se doda nova, briše se baza onog drugog uređaja koji je najdulje bio neaktivan.</string>
     <string name="radio_setup_beacons_body">Uređaja u blizini mogu vas pozivati u svoju mesh mrežu. Slušanje čuva pozivnice koje vaš uređaj čuje; pridružite se jednoj da biste koristili njezin kanal.</string>
     <string name="radio_setup_beacons_headline">Mesh mreže u blizini</string>
     <string name="radio_setup_beacons_listening">Sluša signale pozivnica</string>
@@ -4310,6 +4382,7 @@
     <string name="radio_setup_region_body">Odaberite regiju u kojoj koristite ovaj uređaj. Ona određuje frekvencije i snagu koje uređaj smije koristiti.</string>
     <string name="radio_setup_region_none">Nijedna regija ne odgovara.</string>
     <string name="radio_setup_region_search">Pretraži regije</string>
+    <string name="radio_setup_region_suggested_locale">Predloženo prema postavkama jezika i regije. Potvrdite ili odaberite drugu.</string>
     <string name="radio_setup_restart_notice">Uređaj se nakon spremanja ponovno pokreće. Postavljanje se nastavlja nakon ponovnog povezivanja.</string>
     <string name="radio_setup_title">Postavi uređaj</string>
     <string name="radio_slot_background">Povezano u pozadini</string>
@@ -4513,6 +4586,11 @@
     <string name="role_tak">TAK</string>
     <string name="role_tak_tracker">TAK Tracker</string>
     <string name="role_tracker">Tracker</string>
+    <string name="route_motion_scale">Mjerilo animacije rute</string>
+    <string name="route_motion_style">Stil rute</string>
+    <string name="route_motion_style_both">Pojavljivanje i povećanje</string>
+    <string name="route_motion_style_fade">Pojavljivanje</string>
+    <string name="route_motion_style_thicken">Linije rastu od tankih</string>
     <string name="route_playback_pause">Pauza</string>
     <string name="route_playback_play">Reproduciraj</string>
     <string name="route_playback_reading">Čuveno: %1$s · %2$d dBm%3$s</string>
@@ -5073,6 +5151,7 @@
     <string name="schema_power_is_power_saving_description">Uspavat će sve što je moguće. Za uloge Tracker i Sensor to uključuje i LoRa radio. Nemojte koristiti ovu postavku ako želite koristiti uređaj s aplikacijama na telefonu ili ako uređaj nema korisnički gumb.</string>
     <string name="schema_power_min_wake_secs">Minimalno vrijeme buđenja</string>
     <string name="schema_power_min_wake_secs_description">Koliko dugo uređaj ostaje budan nakon obrade paketa primljenog tijekom laganog spavanja. Nula zadržava zadanih deset sekundi iz firmwarea.</string>
+    <string name="schema_power_ocv_keywords">ocv|napon otvorenog kruga|baterija|kalibracija|ćelija</string>
     <string name="schema_power_on_battery_shutdown_after_secs">Gašenje pri nestanku napajanja</string>
     <string name="schema_power_on_battery_shutdown_after_secs_description">Koliko dugo nakon odspajanja vanjskog napajanja se uređaj isključuje. Nula za isključivanje; vrijednosti ispod 30 sekundi podižu se na 30.</string>
     <string name="schema_power_sds_secs">Trajanje vrlo dubokog spavanja</string>
@@ -5274,7 +5353,6 @@
     <string name="share_contact_subject">Kontakt MT_SW</string>
     <string name="share_location">Dijeli lokaciju</string>
     <string name="share_location_description">Koristi GPS telefona za slanje lokacija čvoru umjesto hardverskog GPS-a na čvoru.</string>
-    <string name="intro_share_location_description">Koristi GPS telefona za slanje lokacija čvoru umjesto hardverskog GPS-a na čvoru.</string>
     <string name="share_qr_subtext">Skenirajte ovaj kod aplikacijom MT_SW_APP na drugom uređaju da ga dodate tamo.</string>
     <string name="share_to">Dijeli u…</string>
     <string name="share_your_location_in_real_time">Dijelite svoju lokaciju u stvarnom vremenu i koordinirajte grupu uz integrirane GPS funkcije.</string>
@@ -5325,6 +5403,7 @@
         <item quantity="few">Čuo %1$d čvora</item>
         <item quantity="other">Čuo %1$d čvorova</item>
     </plurals>
+    <string name="signal_survey_summary">Samo slušanje: bilježi signal svakog paketa koji radio čuje, s lokacijom ovog uređaja, i crta ga na karti. Ništa se ne šalje, a zapisnik ostaje na ovom uređaju.</string>
     <string name="signal_survey_title">Mjerenje signala</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">Još %1$d izravno čuveni čvor nema poziciju</item>
@@ -5835,6 +5914,7 @@
     <string name="translator_warning_title">Uključiti offline prevoditelj?</string>
     <string name="transmit_disabled">Odašiljanje je isključeno</string>
     <string name="transmit_disabled_summary">Ovaj uređaj može primati, ali neće ništa slati putem LoRa.</string>
+    <string name="transparent_mode_banner_details">Poruke i ažuriranja čvorova neće raditi. Odaberite za pojedinosti.</string>
     <string name="transparent_mode_banner_title">Prozirni način rada je uključen</string>
     <string name="transparent_mode_enable_confirm">Uključi</string>
     <string name="transparent_mode_enable_title">Uključiti prozirni način rada?</string>
@@ -5999,6 +6079,7 @@
     <string name="user_string">Korisnički niz</string>
     <string name="userinfo">Podaci o korisniku</string>
     <string name="uv_lux">UV Lux</string>
+    <string name="value_motion_scale">Razmjer animacije promjene boje</string>
     <string name="vanity_any_color">Bilo koja boja</string>
     <string name="vanity_apply">Primijeni</string>
     <string name="vanity_brightness">Svjetlina</string>
@@ -6232,6 +6313,7 @@
     <string name="xr_link_marginal">Fresnelova zona djelomično zaklonjena</string>
     <string name="xr_link_title">%1$s → %2$s</string>
     <string name="xr_link_unknown">Visina nije dostupna</string>
+    <string name="xr_panel_open">Otvori u panelu</string>
     <string name="xr_relay_details">Jarbol %1$s · pretpostavljena frekvencija %2$s MHz · dugo pritisnite za pomicanje</string>
     <string name="xr_relay_title">Ponavljač ovdje vidi %1$d od %2$d</string>
     <string name="xr_table_gestures">Dodirnite površinu za postavljanje. Raširite prste za promjenu veličine, povucite za okretanje. Dodirnite oznake dvaju čvorova da provjerite vezu; dugo pritisnite teren za planiranje ponavljača.</string>
@@ -6246,79 +6328,4 @@
     <string name="xr_terrain_zoom">Povećanje</string>
     <string name="zoom_in">Povećaj</string>
     <string name="zoom_out">Smanji</string>
-    <string name="page_motion_style">Prijelazi između zaslona</string>
-    <string name="page_motion_style_summary">Kako jedan zaslon ustupa mjesto drugome. Karta se uvijek samo postupno pojavljuje i nestaje, pa pomicanje ostaje glatko.</string>
-    <string name="page_motion_style_slide">Klizanje sa strane</string>
-    <string name="page_motion_style_depth">Dubina (zumiranje)</string>
-    <string name="page_motion_style_rise">Podizanje odozdo</string>
-    <string name="page_motion_style_soft">Nježno (nestajanje i povećavanje)</string>
-    <string name="page_motion_style_fade">Postupno nestajanje (kao u izvornoj aplikaciji)</string>
-    <string name="page_motion_scale">Mjerilo animacije prijelaza između zaslona</string>
-    <string name="page_motion_scale_summary">Isključeno na lijevom kraju; što je udesno, to animacije traju dulje i dalje se pomiču. Normalno je ×1.</string>
-    <string name="page_motion_scale_off">Isključeno</string>
-    <string name="pop_motion_scale">Mjerilo animacije kartica i prozora</string>
-    <string name="pop_motion_style">Stil kartica i prozora</string>
-    <string name="pop_motion_style_grow">Povećanje uz nestajanje</string>
-    <string name="pop_motion_style_rise">Izranjanje uz nestajanje</string>
-    <string name="pop_motion_style_fade">Samo pojavljivanje</string>
-    <string name="list_motion_scale">Mjerilo animacije popisa</string>
-    <string name="list_motion_style">Stil popisa</string>
-    <string name="list_motion_style_slide_fade">Klizanje na novo mjesto i nestajanje</string>
-    <string name="list_motion_style_slide">Samo klizanje na novo mjesto</string>
-    <string name="list_motion_style_fade">Samo nestajanje</string>
-    <string name="message_motion_scale">Mjerilo animacije poruka u chatu</string>
-    <string name="message_motion_style">Stil poruka u chatu</string>
-    <string name="message_motion_style_rise">Podizanje odozdo</string>
-    <string name="message_motion_style_side">Klizanje sa strane pošiljatelja</string>
-    <string name="message_motion_style_grow">Povećavanje uz nestajanje</string>
-    <string name="message_motion_style_fade">Samo nestajanje</string>
-    <string name="route_motion_scale">Mjerilo animacije rute</string>
-    <string name="route_motion_style">Stil rute</string>
-    <string name="route_motion_style_fade">Pojavljivanje</string>
-    <string name="route_motion_style_thicken">Linije rastu od tankih</string>
-    <string name="route_motion_style_both">Pojavljivanje i povećanje</string>
-    <string name="chart_motion_scale">Mjerilo animacije grafikona</string>
-    <string name="chart_motion_style">Stil grafikona</string>
-    <string name="chart_motion_style_left">Crtanje s lijeve strane</string>
-    <string name="chart_motion_style_bottom">Izranjanje odozdo</string>
-    <string name="chart_motion_style_fade">Pojavljivanje</string>
-    <string name="chart_motion_style_right">Od najnovijih podataka (desno)</string>
-    <string name="chart_motion_style_center">Od sredine prema van</string>
-    <string name="chart_motion_style_steps">U koracima</string>
-    <string name="value_motion_scale">Razmjer animacije promjene boje</string>
-    <string name="message_pulse_scale">Razmjer prstena poruka na karti</string>
-    <string name="list_reorder_delay">Preslagivanje popisa čvorova</string>
-    <string name="list_reorder_delay_summary">Koliko često popis čvorova smije mijenjati redoslijed dok stalno stižu paketi. Dulje vrijeme smiruje popis: čvor se pomiče jednim glatkim pokretom, a ne mnogim trzajima.</string>
-    <string name="list_reorder_delay_off">Odmah</string>
-    <string name="list_reorder_delay_seconds">%1$s s</string>
-    <string name="node_relay_via">preko %1$s</string>
-    <string name="node_list_help_hops_title">Skokovi i „preko”</string>
-    <string name="node_list_help_hops_body">Skokovi su broj uređaja kroz koje je paket prošao prije nego što je stigao do vašeg radija. Svijetli samo traka s brojem skoka. Njezina boja pokazuje koliko je čvor udaljen: žuta za 1 skok, narančasta za 3, crvena za 5 i ljubičasta za 7, a skokovi između njih imaju miješane nijanse. Što je čvor udaljeniji, to je boja toplija i ljubičastija, a veza je obično slabija. „Preko” je uređaj kojim je zadnji paket s ovog čvora stigao do vas, odnosno zadnji relej na putu.</string>
-    <string name="chirpy_hop_controls_any_input">Dodirnite ili kliknite za skok, prijeđite prstom prema dolje za čučanj</string>
-    <string name="config_device_use_device_tz">Koristi vremensku zonu ovog uređaja</string>
-    <string name="connection_stopped_retrying_select">Ponovni pokušaji zaustavljeni. Odaberite Poveži da biste pokušali ponovno.</string>
-    <string name="discovery_keep_awake_description">Drži ovaj uređaj budnim kako dugo skeniranje ne bi propustilo radijske pakete. Preporučeno.</string>
-    <string name="firmware_usb_step_install_bootloader_body">Ništa se ne zapisuje dok ne odaberete Instaliraj bootloader. Preskoči ponovno instalira firmver bez njega.</string>
-    <string name="geofence_box_corners_hint">Odaberite dva kuta za definiranje područja</string>
-    <string name="mirror_hint_select_touch">Dodirnite ili kliknite zaslon za dodir s uređajem ili prijeđite prstom za navigaciju</string>
-    <string name="mirror_no_frame_yet">Još nije primljen okvir. Omogućite zrcaljenje ili odaberite Osvježi.</string>
-    <string name="mqtt_topic_finder_footer_local">Sluša %1$s jednu minutu i ništa ne objavljuje. Posrednik vidi vašu IP adresu i nasumični ID klijenta, a ne vaš čvor. Vaša lokacija nikad ne dospijeva do posrednika; nazivi mjesta u retcima dolaze iz geokodera ovog uređaja, koji ih može pretraživati na internetu. Odabir teme popunjava polje Korijenska tema, a ništa ne stiže do radija dok ne spremite.</string>
-    <string name="mute_on_radio_description">Utišava zujalicu, LED i zaslonska upozorenja ovog kanala na radiju te njegove obavijesti u svim aplikacijama povezanima s njim</string>
-    <string name="open_source_libraries_intro">MT_SW je izgrađen pomoću sljedećih biblioteka otvorenog koda. Odaberite biblioteku za prikaz njezine licence.</string>
-    <string name="permission_state_blocked_settings">Blokirano — odaberite za otvaranje postavki sustava</string>
-    <string name="permission_state_denied_allow">Odbijeno — odaberite za dopuštenje</string>
-    <string name="position_config_set_fixed_from_device">Postavi prema lokaciji ovog uređaja</string>
-    <string name="radio_setup_region_suggested_locale">Predloženo prema postavkama jezika i regije. Potvrdite ili odaberite drugu.</string>
-    <string name="signal_survey_summary">Samo slušanje: bilježi signal svakog paketa koji radio čuje, s lokacijom ovog uređaja, i crta ga na karti. Ništa se ne šalje, a zapisnik ostaje na ovom uređaju.</string>
-    <string name="transparent_mode_banner_details">Poruke i ažuriranja čvorova neće raditi. Odaberite za pojedinosti.</string>
-    <string name="bluetooth_permission_ungated">MT_SW se povezuje s vašim radijem putem Bluetootha, USB-a ili mreže, a trenutno nema ničega što bi trebalo odobriti.</string>
-    <string name="permission_state_not_required">Nije potrebno na ovom uređaju</string>
-    <string name="permission_state_unavailable">Ovdje nije dostupno</string>
-    <string name="provide_device_location_to_mesh">Dijeli lokaciju ovog uređaja s mesh mrežom</string>
-    <string name="clean_nodes_progress">Uklanjanje s radija: %1$d od %2$d</string>
-    <string name="desktop_menu_open_map">Otvori kartu u novom prozoru</string>
-    <string name="desktop_menu_window">Prozor</string>
-    <string name="desktop_tray_status_battery">Baterija %1$d%</string>
-    <string name="desktop_tray_status_unread">Nepročitano: %1$d</string>
-    <string name="xr_panel_open">Otvori u panelu</string>
 </resources>

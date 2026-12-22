@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Сповіщення застосунку";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Які події показують сповіщення. Системні налаштування сповіщень (звук, банери, значок, екран блокування) — у рядку «Сповіщення» вище.";
+"Direct message notifications" = "Сповіщення про прямі повідомлення";
+"New node notifications" = "Сповіщення про нові вузли";
+"Low battery notifications" = "Сповіщення про низький заряд";
+"Reaction notifications" = "Сповіщення про реакції";
+"Waypoint notifications" = "Сповіщення про точки маршруту (waypoint)";
+"Alarm notifications" = "Сповіщення про тривогу";
+"Notices from the radio" = "Повідомлення від пристрою";
+"Update notifications" = "Сповіщення про оновлення";
+"Node activity (a node is active)" = "Активність вузла (вузол активний)";
+"Node watchdog (a node is silent)" = "Нагляд за вузлом (вузол мовчить)";
+"Notification sound while the app is open" = "Звук сповіщення, коли застосунок відкрито";

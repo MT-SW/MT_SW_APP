@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Rakenduse teavitused";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Millised sündmused kuvavad teavituse. Teavituste süsteemseaded (heli, bännerid, märgis, lukustuskuva) on ülal real Teavitused.";
+"Direct message notifications" = "Otsesõnumite teavitused";
+"New node notifications" = "Uute sõlmede teavitused";
+"Low battery notifications" = "Madala aku taseme teavitused";
+"Reaction notifications" = "Reaktsioonide teavitused";
+"Waypoint notifications" = "Marsruudipunktide teavitused";
+"Alarm notifications" = "Häirete teavitused";
+"Notices from the radio" = "Seadme teated";
+"Update notifications" = "Uuenduste teavitused";
+"Node activity (a node is active)" = "Sõlme aktiivsus (sõlm on aktiivne)";
+"Node watchdog (a node is silent)" = "Sõlme valvur (sõlm on vaikne)";
+"Notification sound while the app is open" = "Teavitusheli, kui rakendus on avatud";

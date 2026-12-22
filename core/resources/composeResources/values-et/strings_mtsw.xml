@@ -1865,7 +1865,7 @@
     <string name="lna_gain_node_description">Parandab ainult selle sõlme teatatud mürataset. Vastuvõetud pakettide RSSI parandatakse sinu enda seadme võimendusega.</string>
     <string name="loading_data">Andmeid laaditakse…</string>
     <string name="local_network_permission_blocked_rationale">Kohtvõrgu juurdepääs on välja lülitatud ja Android ei küsi enam. Sinu Wi-Fi võrgus olevat seadet ei leita ega saa sellega ühendust, kuni selle rakenduse seadetes uuesti sisse ei lülita. Avaliku aadressiga või VPN-i kaudu olev seade ei ole mõjutatud.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP vajab kohtvõrgu juurdepääsu, et leida Wi-Fi võrgus olevad seadmed ja saada nendega ühendus. Ta vaatab ainult võrku, millega oled juba ühendatud. Ilma selleta ei saa Wi-Fi võrgus olevale seadmele ligi isegi aadressi sisestamisega; avaliku aadressiga või VPN-i kaudu olev seade ei ole mõjutatud.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP vajab kohalikku võrgupääsu, et leida seadmeid sinu WiFi-võrgus ja neid kätte saada. Rakendus otsib ainult võrgust, millega oled juba ühendatud. Ilma selleta ei saa WiFi-võrgus olevat seadet kätte isegi aadressi sisestamisega. Avaliku aadressiga või VPN-i kaudu ühendatud seade ei ole mõjutatud.</string>
     <string name="local_stats_basic_enabled">Lisatelemeetria</string>
     <string name="local_stats_basic_enabled_desc">Paketis: võrgus ja kokku olevate sõlmede arv, liiklus (saadetud, vastuvõetud, vigased, duplikaadid, edastatud, kukutatud), kanali koormus ja eetriaeg, tööaeg ning müratase.</string>
     <string name="local_stats_basic_interval">Lisatelemeetria intervall</string>

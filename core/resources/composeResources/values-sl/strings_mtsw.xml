@@ -757,7 +757,7 @@
         <item quantity="other">Če zmanjšate to vrednost, bo shranjena zgodovina %1$d naprav trajno izbrisana.</item>
     </plurals>
     <string name="call_sign">Klicni znak</string>
-    <string name="call_sign_summary">Vaš radioamaterski klicni znak, do 8 znakov</string>
+    <string name="call_sign_summary">Vaš klicni znak radioamaterja, do 7 znakov</string>
     <string name="camera_blocked_in_browser">Dostop do kamere je za to spletno mesto blokiran. Dovolite ga v nastavitvah strani v brskalniku ali preberite kodo QR iz slike.</string>
     <string name="camera_permission_rationale">Dovolite dostop do kamere, da lahko berete kode QR.</string>
     <string name="camera_unavailable">Kamere ni bilo mogoče zagnati. Poskusite znova ali zaprite in ponovno odprite skener.</string>
@@ -2574,7 +2574,7 @@
     <string name="local_network_permission">Dovoljenje za lokalno omrežje</string>
     <string name="local_network_permission_blocked_rationale">Dostop do lokalnega omrežja je izklopljen in Android ne bo več vprašal. Napravo v vašem omrežju Wi‑Fi ni mogoče najti ali doseči, dokler je ne vklopite v nastavitvah aplikacije. Naprava na javnem naslovu ali prek VPN-ja ni prizadeta.</string>
     <string name="local_network_permission_denied_hint">Dostop do lokalnega omrežja je za MT_SW_APP izklopljen. Če je ta naprava v vašem lokalnem omrežju, povezava ne bo uspela, dokler v sistemskih nastavitvah ne dovolite dostopa do lokalnega omrežja.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP potrebuje dostop do lokalnega omrežja, da najde napravo v vašem omrežju Wi‑Fi. Išče samo v omrežju, s katerim ste že povezani. Brez tega se z napravo še vedno lahko povežete, če vpišete njen naslov.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP potrebuje dostop do lokalnega omrežja, da najde naprave v vašem omrežju Wi-Fi in se jim pridruži. Išče le v omrežju, s katerim ste že povezani. Brez tega dostopa naprave v omrežju Wi-Fi ni mogoče doseči niti z vnosom njenega naslova; naprava z javnim naslovom ali prek VPN ni prizadeta.</string>
     <string name="local_stats_bad">Napačne %1$d</string>
     <string name="local_stats_basic_enabled">Dodatna telemetrija</string>
     <string name="local_stats_basic_enabled_desc">V paketu: število vozlišč na spletu in skupaj, promet (poslano, prejeto, napačno, dvojniki, posredovano, zavrženo), obremenitev kanala in čas oddajanja, čas delovanja ter raven šuma.</string>

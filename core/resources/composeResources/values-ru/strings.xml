@@ -203,7 +203,7 @@
     </plurals>
     <string name="calculating">Вычисление…</string>
     <string name="call_sign">Позывной</string>
-    <string name="call_sign_summary">Твой позывной радиолюбителя, до 7 символов</string>
+    <string name="call_sign_summary">Ваш позывной радиолюбителя, до 7 символов</string>
     <string name="camera_blocked_in_browser">Доступ к камере заблокирован для этого сайта. Разреши его в настройках браузера или отсканируй QR-код с изображения.</string>
     <string name="camera_permission">Разрешение камеры</string>
     <string name="camera_permission_rationale">Разреши доступ к камере, для сканирования QR-кодов.</string>
@@ -1127,7 +1127,7 @@
     <string name="local_network_permission">Доступ к локальной сети</string>
     <string name="local_network_permission_blocked_rationale">Доступ к локальной сети выключен, и Android больше не будет спрашивать. Радио в вашей Wi-Fi сети не может быть найдено или доступно, пока вы не включите его в настройках приложения. Радио через публичный адрес или VPN не затронуто.</string>
     <string name="local_network_permission_denied_hint">Доступ к локальной сети для Meshtastic выключен. Если это радиоустройство в твоей локальной сети, подключение не удастся, пока не разрешишь доступ к локальной сети в системных настройках.</string>
-    <string name="local_network_permission_rationale">Meshtastic нужен доступ к локальной сети, чтобы находить и подключаться к радиостанциям в твоей Wi-Fi. Он ищет только в сети, к которой ты уже подключен. Без этого радиостанцию в твоей Wi-Fi нельзя будет найти даже по её адресу; радиостанции с публичным адресом или через VPN это не касается.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP нужен доступ к локальной сети, чтобы находить устройства в вашей Wi-Fi сети и связываться с ними. Приложение ищет только в той сети, к которой вы уже подключены. Без этого доступа устройство в вашей Wi-Fi сети недоступно даже при вводе его адреса; устройство с публичным адресом или через VPN не затрагивается.</string>
     <string name="local_stats_bad">Плохие: %1$d</string>
     <string name="local_stats_battery">Батарея: %1$d</string>
     <string name="local_stats_diagnostics_prefix">Диагностика: %1$s</string>

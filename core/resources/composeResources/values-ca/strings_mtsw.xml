@@ -759,7 +759,7 @@
         <item quantity="other">Reduir aquest valor esborrarà de manera permanent l'historial desat per a %1$d dispositius.</item>
     </plurals>
     <string name="call_sign">Indicatiu de radioaficionat</string>
-    <string name="call_sign_summary">El vostre indicatiu de radioaficionat, fins a 8 caràcters</string>
+    <string name="call_sign_summary">El teu indicatiu de ràdio d'aficionat, fins a 7 caràcters</string>
     <string name="camera_blocked_in_browser">L'accés a la càmera està bloquejat per a aquest lloc. Permeteu-lo a la configuració del lloc al navegador, o escanegeu un codi QR des d'una imatge.</string>
     <string name="camera_permission_rationale">Permeteu l'accés a la càmera per escanejar codis QR.</string>
     <string name="camera_unavailable">No s'ha pogut iniciar la càmera. Torneu-ho a provar o tanqueu i torneu a obrir l'escàner.</string>
@@ -2576,7 +2576,7 @@
     <string name="local_network_permission">Permís de xarxa local</string>
     <string name="local_network_permission_blocked_rationale">L'accés a la xarxa local està desactivat i Android no tornarà a preguntar. Un dispositiu de la vostra xarxa Wi‑Fi no es pot trobar ni arribar fins que no l'activeu a la configuració de l'aplicació. Un dispositiu amb adreça pública o a través d'una VPN no es veu afectat.</string>
     <string name="local_network_permission_denied_hint">L'accés a la xarxa local està desactivat per a MT_SW_APP. Si aquest dispositiu és a la vostra xarxa local, la connexió fallarà fins que permeteu l'accés a la xarxa local a la configuració del sistema.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP necessita accés a la xarxa local per trobar els dispositius de la vostra xarxa Wi‑Fi i arribar-hi. Només mira la xarxa a la qual ja esteu connectats. Sense això, encara us podeu connectar a un dispositiu escrivint-ne l'adreça.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP necessita accés a la xarxa local per trobar i contactar dispositius a la teva xarxa Wi-Fi. Només busca a la xarxa a la qual ja estàs connectat. Sense aquest accés, un dispositiu de la Wi-Fi no es pot contactar ni tan sols escrivint-ne l'adreça; un dispositiu amb adreça pública o a través d'una VPN no es veu afectat.</string>
     <string name="local_stats_bad">Erronis %1$d</string>
     <string name="local_stats_basic_enabled">Telemetria addicional</string>
     <string name="local_stats_basic_enabled_desc">Al paquet: nombre de nodes en línia i en total, trànsit (enviat, rebut, erroni, duplicats, retransmès, descartat), càrrega del canal i temps d'emissió, temps de funcionament i nivell de soroll.</string>
@@ -2938,7 +2938,7 @@
     <string name="message_routing_error_got_nak_detail">Un node ha rebutjat aquest missatge. Torneu-ho a provar quan canviï la ruta.</string>
     <string name="message_routing_error_max_retransmit">No s'ha pogut lliurar a la xarxa mesh</string>
     <string name="message_routing_error_max_retransmit_detail">Cap node no ha confirmat aquest missatge. Torneu-ho a provar quan tingueu millor senyal o més cobertura de la xarxa mesh.</string>
-    <string name="message_routing_error_no_channel">No s'ha seleccionat cap canal</string>
+    <string name="message_routing_error_no_channel">No coincideix el canal/clau</string>
     <string name="message_routing_error_no_channel_detail">L'emissor o el destinatari no ha pogut usar un canal o clau que coincideixi per a aquest missatge.</string>
     <string name="message_routing_error_no_interface">Falta interfície del dispositiu</string>
     <string name="message_routing_error_no_interface_detail">L'emissor no té cap interfície del dispositiu utilitzable per a aquest missatge.</string>

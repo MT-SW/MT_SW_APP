@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Обавештења апликације";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Који догађаји приказују обавештење. Системска подешавања обавештења (звук, банери, значка, закључан екран) су у реду Обавештења изнад.";
+"Direct message notifications" = "Обавештења о директним порукама";
+"New node notifications" = "Обавештења о новим чворовима";
+"Low battery notifications" = "Обавештења о слабој батерији";
+"Reaction notifications" = "Обавештења о реакцијама";
+"Waypoint notifications" = "Обавештења о тачкама пута (waypoint)";
+"Alarm notifications" = "Обавештења о алармима";
+"Notices from the radio" = "Обавештења са уређаја";
+"Update notifications" = "Обавештења о ажурирањима";
+"Node activity (a node is active)" = "Активност чвора (чвор је активан)";
+"Node watchdog (a node is silent)" = "Надзор чвора (чвор је нем)";
+"Notification sound while the app is open" = "Звук обавештења док је апликација отворена";

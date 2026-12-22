@@ -761,7 +761,7 @@
         <item quantity="two">הפחתת הערך הזה תמחק לצמיתות את ההיסטוריה השמורה של %1$d מכשירים.</item>
     </plurals>
     <string name="call_sign">אות קריאה</string>
-    <string name="call_sign_summary">אות הקריאה שלך כרדיו־חובב, עד 8 תווים</string>
+    <string name="call_sign_summary">אות הקריאה שלך ברדיו חובבים, עד 7 תווים</string>
     <string name="camera_blocked_in_browser">הגישה למצלמה חסומה לאתר הזה. אשר אותה בהגדרות האתר בדפדפן, או סרוק קוד QR מתמונה.</string>
     <string name="camera_permission_rationale">אשר גישה למצלמה כדי לסרוק קודי QR.</string>
     <string name="camera_unavailable">לא ניתן היה להפעיל את המצלמה. נסה שוב, או סגור את הסורק ופתח אותו מחדש.</string>
@@ -2588,7 +2588,7 @@
     <string name="local_network_permission">הרשאה לרשת מקומית</string>
     <string name="local_network_permission_blocked_rationale">הגישה לרשת מקומית כבויה ו-Android לא ישאל שוב. מכשיר ברשת ה-Wi‑Fi שלך לא ניתן למציאה או להשגה עד שתפעיל אותו בהגדרות האפליקציה. מכשיר בכתובת ציבורית או דרך VPN אינו מושפע.</string>
     <string name="local_network_permission_denied_hint">הגישה לרשת מקומית כבויה עבור MT_SW_APP. אם מכשיר זה נמצא ברשת המקומית שלך, החיבור ייכשל עד שתאפשר גישה לרשת מקומית בהגדרות המערכת.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP זקוקה לגישה לרשת המקומית כדי למצוא ולהגיע למכשיר ברשת ה-Wi‑Fi שלך. היא בודקת רק את הרשת שאליה אתה כבר מחובר. בלי זה, אפשר להתחבר למכשיר רק על ידי הקלדת הכתובת שלו.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP צריכה גישה לרשת המקומית כדי למצוא ולהגיע למכשירים ברשת ה-Wi-Fi שלך. היא מחפשת רק ברשת שאליה אתה כבר מחובר. בלי ההרשאה לא ניתן להגיע למכשיר ברשת ה-Wi-Fi שלך, גם לא על ידי הקלדת הכתובת שלו. מכשיר עם כתובת ציבורית או דרך VPN לא מושפע.</string>
     <string name="local_stats_bad">שגויים %1$d</string>
     <string name="local_stats_basic_enabled">טלמטריה נוספת</string>
     <string name="local_stats_basic_enabled_desc">בחבילה: מספר הצמתים המחוברים וסך הכול, תעבורה (נשלחו, התקבלו, שגויות, כפילויות, הועברו, נפלו), עומס ערוץ וזמן שידור, זמן פעולה ורמת רעש.</string>
@@ -2954,7 +2954,7 @@
     <string name="message_routing_error_got_nak_detail">צומת דחה הודעה זו. נסה שוב כשהנתיב ישתנה.</string>
     <string name="message_routing_error_max_retransmit">המסירה לרשת ה-mesh נכשלה</string>
     <string name="message_routing_error_max_retransmit_detail">אף צומת לא אישר את ההודעה הזו. נסה שוב כשיהיה לך אות טוב יותר או כיסוי רשת mesh גדול יותר.</string>
-    <string name="message_routing_error_no_channel">לא נבחר ערוץ</string>
+    <string name="message_routing_error_no_channel">אי התאמה בין ערוץ למפתח</string>
     <string name="message_routing_error_no_channel_detail">השולח או המקבל לא הצליחו להשתמש בערוץ/מפתח תואם להודעה זו.</string>
     <string name="message_routing_error_no_interface">אין ממשק רדיו</string>
     <string name="message_routing_error_no_interface_detail">לשולח אין ממשק רדיו זמין להודעה זו.</string>
@@ -3248,6 +3248,7 @@
         <item quantity="one">%1$d צומת חדש זוהה</item>
         <item quantity="other">נראו %1$d צמתים חדשים</item>
         <item quantity="two">נראו %1$d צמתים חדשים</item>
+        <item quantity="many">נראו %1$d צמתים חדשים</item>
     </plurals>
     <string name="next">הבא</string>
     <string name="nfc_disabled">NFC כבוי. הפעל אותו בהגדרות המערכת.</string>

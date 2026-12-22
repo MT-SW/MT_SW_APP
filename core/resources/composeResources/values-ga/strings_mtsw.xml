@@ -761,7 +761,7 @@
         <item quantity="many">Má laghdaítear an luach seo, scriosfar go buan stair shábháilte %1$d ngléasanna.</item>
     </plurals>
     <string name="call_sign">Comhartha glaoch</string>
-    <string name="call_sign_summary">Do chomhartha glaoch raidió amaitéarach, suas go 8 gcarachtar</string>
+    <string name="call_sign_summary">Do chomhartha glaoch raidió amaitéarach, suas le 7 gcarachtar</string>
     <string name="camera_blocked_in_browser">Tá rochtain ar cheamara blocáilte don suíomh seo. Ceadaigh é i socruithe an tsuímh sa bhrabhsálaí, nó scan cód QR ó íomhá.</string>
     <string name="camera_permission_rationale">Ceadaigh rochtain ar cheamara chun cóid QR a scanadh.</string>
     <string name="camera_unavailable">Níorbh fhéidir an ceamara a thosú. Bain triail eile as, nó dún an scanóir agus oscail arís é.</string>
@@ -2587,7 +2587,7 @@
     <string name="local_network_permission">Cead an líonra áitiúil</string>
     <string name="local_network_permission_blocked_rationale">Tá rochtain ar líonra áitiúil múchta agus ní iarrfaidh Android arís é. Ní féidir radaiceoir ar do líonra Wi-Fi a aimsiú ná a rochtain go dtí go gcasann tú air sna socruithe aipe. Ní théann radaiceoir ar sheoladh poiblí nó trí VPN faoi seo.</string>
     <string name="local_network_permission_denied_hint">Tá rochtain ar líonra áitiúil múchta do MT_SW_APP. Mura bhfuil an radaiceoir seo ar do líonra áitiúil, teipfidh ar an nasc go dtí go gceadaíonn tú rochtain ar líonra áitiúil sna socruithe córais.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP ag teastáil rochtain ar an líonra áitiúil chun radaiceoirí ar do líonra Wi-Fi a aimsiú agus a rochtain. Ní fhéachann sé ach ar an líonra a bhfuil tú nasctha leis cheana. Gan é, ní féidir fiú radaiceoir ar do Wi-Fi a rochtain trí a sheoladh a chur isteach; ní théann radaiceoir ar sheoladh poiblí nó trí VPN faoi seo.</string>
+    <string name="local_network_permission_rationale">Teastaíonn ó MT_SW_APP rochtain ar an líonra áitiúil chun gléasanna ar do Wi-Fi a aimsiú agus a bhaint amach. Ní bhreathnaíonn sé ach ar an líonra a bhfuil tú ceangailte leis cheana. Gan an rochtain seo, ní féidir gléas ar do Wi-Fi a bhaint amach fiú trí a sheoladh a chlóscríobh; gan tionchar ar ghléas ar sheoladh poiblí nó thar VPN.</string>
     <string name="local_stats_bad">Níl %1$d ceart</string>
     <string name="local_stats_basic_enabled">Telemetry bhreise</string>
     <string name="local_stats_basic_enabled_desc">Sa phacáiste: líon na nód ar líne agus iomlán, trácht (seolta, faighte, lochtacha, dúbailtí, athsheolta, caillte), ualach an chainéil agus am craolta, am oibre agus leibhéal an torainn.</string>
@@ -2956,7 +2956,7 @@
     <string name="message_routing_error_got_nak_detail">Dhiúltaigh nód don teachtaireacht seo. Bain triail eile as nuair a athraíonn an bealach.</string>
     <string name="message_routing_error_max_retransmit">Theip ar an teachtaireacht a sheachadadh chuig an mesh</string>
     <string name="message_routing_error_max_retransmit_detail">Níor dhearbhaigh aon nód an teachtaireacht seo. Bain triail eile as nuair a bheidh comhartha níos fearr nó clúdach níos mó mesh agat.</string>
-    <string name="message_routing_error_no_channel">Níor roghnaíodh cainéal</string>
+    <string name="message_routing_error_no_channel">Neamhoiriúnacht cainéil/eochair</string>
     <string name="message_routing_error_no_channel_detail">Ní raibh cainéal/eochair chomhoiriúnach ag an seoltóir ná ag an bhfaighteoir don teachtaireacht seo.</string>
     <string name="message_routing_error_no_interface">Gan comhéadan raidió</string>
     <string name="message_routing_error_no_interface_detail">Níl comhéadan raidió inúsáidte ag an seoltóir don teachtaireacht seo.</string>

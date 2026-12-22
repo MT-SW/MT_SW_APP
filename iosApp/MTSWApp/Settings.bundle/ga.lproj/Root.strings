@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Fógraí aipe";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Na imeachtaí a thaispeánann fógra. Tá socruithe córais na bhfógraí (fuaim, meirgí, comhartha, scáileán glasáilte) ar an líne Fógraí thuas.";
+"Direct message notifications" = "Fógraí teachtaireachtaí díreacha";
+"New node notifications" = "Fógraí nód nua";
+"Low battery notifications" = "Fógraí cadhnra íseal";
+"Reaction notifications" = "Fógraí freagraí";
+"Waypoint notifications" = "Fógraí pointe bealaigh";
+"Alarm notifications" = "Fógraí aláraim";
+"Notices from the radio" = "Fógraí ón ngléas";
+"Update notifications" = "Fógraí nuashonraithe";
+"Node activity (a node is active)" = "Gníomhaíocht nóid (tá nód gníomhach)";
+"Node watchdog (a node is silent)" = "Faireachán nóid (tá nód ciúin)";
+"Notification sound while the app is open" = "Fuaim fógra agus an aip ar oscailt";

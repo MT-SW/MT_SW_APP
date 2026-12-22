@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Notificările aplicației";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Ce evenimente afișează o notificare. Setările sistemului pentru notificări (sunet, bannere, insignă, ecran de blocare) sunt pe linia Notificări de mai sus.";
+"Direct message notifications" = "Notificări pentru mesaje directe";
+"New node notifications" = "Notificări pentru noduri noi";
+"Low battery notifications" = "Notificări pentru baterie slabă";
+"Reaction notifications" = "Notificări pentru reacții";
+"Waypoint notifications" = "Notificări pentru puncte de reper";
+"Alarm notifications" = "Notificări pentru alarme";
+"Notices from the radio" = "Anunțuri de la dispozitiv";
+"Update notifications" = "Notificări pentru actualizări";
+"Node activity (a node is active)" = "Activitatea nodului (un nod este activ)";
+"Node watchdog (a node is silent)" = "Supravegherea nodului (un nod tace)";
+"Notification sound while the app is open" = "Sunet de notificare cât timp aplicația este deschisă";

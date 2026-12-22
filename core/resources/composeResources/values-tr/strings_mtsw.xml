@@ -525,6 +525,7 @@
     <string name="app_settings_restore_confirmation">Dosyadaki ayarlar mevcut ayarların yerine geçer. Bu cihaz veya telefonla ilgili ayarlar (seçilen cihaz, tek seferlik bildirimler, YZ modelleri) değiştirilmez. Bazı değişiklikler uygulama yeniden başlatıldıktan sonra görünür.</string>
     <string name="app_settings_restore_done">Ayarlar geri yüklendi (değer sayısı: %1$d).</string>
     <string name="app_settings_restore_not_backup">Bu dosya bir uygulama ayarları yedeği değil.</string>
+    <string name="app_too_old_for_firmware">Bu uygulama, bu cihazın yazılımıyla iletişim kurmak için çok eski. Uygulamayı güncelleyin ve yeniden bağlanın.</string>
     <string name="app_update_check_summary">GitHub üzerinde günde iki kez, MT_SW_APP için daha yeni bir sürüm çıkıp çıkmadığını denetler ve siz güncelleyene kadar her iki günde bir hatırlatma gösterir.</string>
     <string name="app_update_check_title">Yeni sürümler hakkında bildir</string>
     <string name="app_update_dialog_message">%1$s sürümü yayımlandı. Sürüm sayfasında neyin değiştiğini görebilirsiniz.</string>
@@ -686,6 +687,7 @@
     <string name="bluetooth_permission_denied_notice_pre31">Konum izni olmadan Android Bluetooth taramasını engeller, bu yüzden MT_SW_APP cihazınızı bulamaz. Yine de Wi-Fi veya USB ile bağlanabilirsiniz.</string>
     <string name="bluetooth_permission_rationale">MT_SW_APP, cihazınızı bulmak ve ona bağlanmak için Yakındaki cihazlar erişimine ihtiyaç duyar. Yalnızca kendi cihazlarınızla konuşmak için kullanılır, asla konumunuzu belirlemek için kullanılmaz. Bu erişim olmadan Bluetooth kullanılamaz — Wi-Fi ve USB çalışmaya devam eder.</string>
     <string name="bluetooth_permission_rationale_pre31">MT_SW_APP, bu Android sürümünün Bluetooth taramasını bir konum özelliği saymasından dolayı Konum iznine ihtiyaç duyar. Bu iş için konumunuz asla okunmaz veya paylaşılmaz. Bu izin olmadan Bluetooth kullanılamaz — Wi-Fi ve USB çalışmaya devam eder.</string>
+    <string name="bluetooth_permission_ungated">MT_SW, telsizinize Bluetooth, USB veya ağ üzerinden bağlanır ve şu anda izin verilecek bir şey yoktur.</string>
     <string name="bluetooth_scan_location_services_disabled">Konum hizmetleri kapalı. Yakındaki cihazları taramak için açın.</string>
     <string name="bluetooth_scan_missing_permission">Bluetooth taraması izin gerektirir. Cihazları bulmak için Yakındaki cihazlar (veya Konum) iznini verin.</string>
     <string name="bluetooth_scan_start_failed">Bluetooth taraması başlatılamadı. Yeniden deneyin; sorun sürerse Bluetooth bağlantısını kapatıp açın.</string>
@@ -727,7 +729,7 @@
         <item quantity="other">Bu değeri düşürmek, %1$d cihazın kayıtlı geçmişini kalıcı olarak silecek.</item>
     </plurals>
     <string name="call_sign">Çağrı işareti</string>
-    <string name="call_sign_summary">Amatör telsiz çağrı işaretiniz, en fazla 8 karakter</string>
+    <string name="call_sign_summary">Amatör telsiz çağrı işaretiniz, en fazla 7 karakter</string>
     <string name="camera_blocked_in_browser">Bu site için kameraya erişim engellendi. Tarayıcının site ayarlarında izin verin ya da bir resimden QR kodu tarayın.</string>
     <string name="camera_permission_rationale">QR kodları taramak için kameraya erişime izin verin.</string>
     <string name="camera_unavailable">Kamera başlatılamadı. Tekrar deneyin veya tarayıcıyı kapatıp yeniden açın.</string>
@@ -776,6 +778,14 @@
     <string name="channel_update_failed">Cihazınızdaki kanallar güncellenemedi.</string>
     <string name="channel_url">Kanal URL'si</string>
     <string name="channel_utilization">ChUtil</string>
+    <string name="chart_motion_scale">Grafik animasyonunun ölçeği</string>
+    <string name="chart_motion_style">Grafik stili</string>
+    <string name="chart_motion_style_bottom">Alttan yükselme</string>
+    <string name="chart_motion_style_center">Ortadan dışa doğru</string>
+    <string name="chart_motion_style_fade">Belirme</string>
+    <string name="chart_motion_style_left">Soldan çizilme</string>
+    <string name="chart_motion_style_right">En yeni verilerden (sağdan)</string>
+    <string name="chart_motion_style_steps">Adım adım</string>
     <string name="chart_style">Grafik stili</string>
     <string name="chart_style_flat">Düz (eskisi gibi)</string>
     <string name="chart_style_glass">3D cam (gradyan ve parlaklık)</string>
@@ -807,6 +817,7 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Güncellemeye dön</string>
     <string name="chirpy_hop_best">REKOR %1$s</string>
+    <string name="chirpy_hop_controls_any_input">Atlamak için dokunun veya tıklayın, eğilmek için aşağı kaydırın</string>
     <string name="chirpy_hop_game_over">OYUN BİTTİ</string>
     <string name="chirpy_hop_play">Chirpy Hop oyna</string>
     <string name="chirpy_hop_play_again">Tekrar oyna</string>
@@ -829,6 +840,7 @@
     <string name="clean_node_database_description">Dikkat: Bu işlem düğümleri uygulama içindeki ve cihazdaki veritabanlarından kaldırır.\nSeçimler birbirine eklenir.</string>
     <string name="clean_node_database_title">Düğüm veritabanını temizle</string>
     <string name="clean_nodes_older_than">Son görülme tarihi %1$d günden eski olan düğümleri temizle</string>
+    <string name="clean_nodes_progress">Radyodan kaldırılıyor: %1$d / %2$d</string>
     <string name="clean_now">Şimdi temizle</string>
     <string name="clean_unknown_nodes">Yalnızca bilinmeyen düğümleri temizle</string>
     <string name="clean_unknown_nodes_any_date">Tarihi yok say: anahtarı olmayan tüm bilinmeyen düğümler</string>
@@ -894,6 +906,7 @@
     <string name="compromised_keys">Çoğaltılmış anahtarlar tespit edildi, yeniden oluşturmak için TAMAM'ı seçin.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Kullanıcı düğmesine üç kez basıldığında ana kanalda konum gönder.</string>
     <string name="config_device_tzdef_summary">Cihaz ekranı ve günlükteki tarihler için saat dilimi.</string>
+    <string name="config_device_use_device_tz">Bu cihazın saat dilimini kullan</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Kodlama oranı geçersiz kılma (Coding Rate Override)</string>
     <string name="config_lora_coding_rate_override_max_summary">Bu preset zaten en yüksek kodlama oranını kullanıyor.</string>
@@ -947,6 +960,7 @@
     </plurals>
     <string name="connection_retry_now">Şimdi yeniden deneniyor (deneme %1$d)</string>
     <string name="connection_status">Mevcut bağlantılar:</string>
+    <string name="connection_stopped_retrying_select">Yeniden deneme durduruldu. Tekrar denemek için Bağlan seçeneğini belirleyin.</string>
     <string name="connections">Bağlantı</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1261,8 +1275,12 @@
     <string name="delivery_confirmed_reboot_warning">Ayarlar uygulanırken cihazınızın bağlantısı kesilebilir ve yeniden başlayabilir.</string>
     <string name="demo_mode">Demo modu</string>
     <string name="demo_mode_replay">Demo modu (yeniden oynatma)</string>
+    <string name="desktop_menu_open_map">Haritayı yeni pencerede aç</string>
+    <string name="desktop_menu_window">Pencere</string>
     <string name="desktop_tray_quit">Çıkış</string>
     <string name="desktop_tray_show">MT_SW_APP’i göster</string>
+    <string name="desktop_tray_status_battery">Pil %1$d%</string>
+    <string name="desktop_tray_status_unread">%1$d okunmamış</string>
     <string name="desktop_tray_tooltip">MT_SW_APP</string>
     <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s indirmeye hazır.</string>
     <string name="desktop_update_available_title">Uygulama güncellemesi mevcut</string>
@@ -1290,7 +1308,6 @@
     <string name="device_configuration">Cihaz yapılandırması</string>
     <string name="device_db_cache_limit">Tutulacak cihaz veritabanı sayısı</string>
     <string name="device_db_cache_limit_summary">Bu uygulamanın aynı anda tuttuğu cihaz veritabanı sayısı (Bluetooth, Wi-Fi veya USB ile bağlansanız da her cihaz için ayrı bir veritabanı). En az 3’tür, çünkü aynı anda en fazla 3 cihaz bağlanabilir; kayıtlı cihazlarınızın veritabanları asla silinmez. Yeni bir cihaz eklendiğinde, en uzun süredir kullanılmayan diğer cihazın veritabanı silinir.</string>
-    <string name="radio_db_cache_limit_summary">Bu uygulamanın aynı anda tuttuğu cihaz veritabanı sayısı (Bluetooth, Wi-Fi veya USB ile bağlansanız da her cihaz için ayrı bir veritabanı). En az 3’tür, çünkü aynı anda en fazla 3 cihaz bağlanabilir; kayıtlı cihazlarınızın veritabanları asla silinmez. Yeni bir cihaz eklendiğinde, en uzun süredir kullanılmayan diğer cihazın veritabanı silinir.</string>
     <string name="device_gps">GPS ayarları</string>
     <string name="device_history_battery">pil %1$s</string>
     <string name="device_history_load">kanal yükü %1$s (önceki: %2$s)</string>
@@ -1348,6 +1365,7 @@
     <string name="discovery_export_report">Raporu dışa aktar</string>
     <string name="discovery_history">Keşif geçmişi</string>
     <string name="discovery_interrupted_scan_restored">Kesintiye uğrayan keşif taramasının ardından cihaz ana yapılandırmaya (%1$s) geri yüklendi</string>
+    <string name="discovery_keep_awake_description">Uzun bir taramanın radyo paketlerini kaçırmaması için bu cihazı uyanık tutar. Önerilir.</string>
     <string name="discovery_keep_screen_awake">Ekranı açık tut</string>
     <string name="discovery_local_mesh">Yerel mesh ağı keşfi</string>
     <string name="discovery_lora_presets">LoRa presetleri</string>
@@ -1411,7 +1429,6 @@
     <string name="display_name_hint">Yalnızca bu cihazda görünür. Paylaşım ve dışa aktarma düğümün gerçek adını kullanır.</string>
     <string name="dissolved_oxygen">Çözünmüş O₂</string>
     <string name="distance_measurements_description">Telefonunuz ile konumu olan diğer mesh düğümleri arasındaki mesafeyi gösterin.</string>
-    <string name="intro_distance_measurements_description">Telefonunuz ile konumu olan diğer mesh düğümleri arasındaki mesafeyi gösterin.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Otomatik çeviri</string>
     <string name="doc_community_translated">Topluluk çevirisi</string>
@@ -1942,6 +1959,7 @@
     <string name="firmware_usb_step_choose_drive">Cihazın sürücüsünü seçin</string>
     <string name="firmware_usb_step_done">Tamamlandı</string>
     <string name="firmware_usb_step_install_bootloader">Bootloader'ı kurun</string>
+    <string name="firmware_usb_step_install_bootloader_body">Bootloader'ı yükle seçeneğini belirleyene kadar hiçbir şey yazılmaz. Atla, önyükleyici olmadan yazılımı yeniden yükler.</string>
     <string name="firmware_usb_step_install_bootloader_pending">Hiçbir şey yazılmadan önce kurulu ve en yeni sürümü görürsünüz.</string>
     <string name="firmware_usb_step_save">Firmware'i cihaza kaydedin</string>
     <string name="firmware_usb_step_save_text">Dosya seçicide cihazın sürücüsünü seçin ve dosyayı oraya kaydedin. Cihaz kurar ve yeniden başlar.</string>
@@ -1984,6 +2002,7 @@
     <string name="geofence_alerts_opt_in_desc">Düğümler bu geofence alanına girdiğinde veya çıktığında uyarı alın</string>
     <string name="geofence_box_author_confirm">Alanı onayla</string>
     <string name="geofence_box_author_hint_viewport">Alanı çerçevelemek için haritayı kaydırın, ardından "Alanı onayla"ya dokunun</string>
+    <string name="geofence_box_corners_hint">Bölgeyi tanımlamak için iki köşe seçin</string>
     <string name="geofence_box_use_view">Geçerli görünümü kullan</string>
     <string name="geofence_edit_area">Alanı düzenle</string>
     <string name="geofence_entered_body">%1$s, %2$s alanına girdi</string>
@@ -2201,6 +2220,9 @@
     <string name="installed_firmware_version">Şu anda yüklü olan</string>
     <string name="internal">Dahili</string>
     <string name="interval_always_on">Her zaman açık</string>
+    <string name="intro_distance_filters_description">Düğüm listesini ve ağ haritasını size olan uzaklığa göre filtreleyin.</string>
+    <string name="intro_distance_measurements_description">Telefonunuz ile konumu olan diğer mesh düğümleri arasındaki mesafeyi gösterin.</string>
+    <string name="intro_location_description">MT_SW_APP, bazı özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
     <string name="intro_mtsw_ai_subtitle">Tamamen cihazın üzerinde, internet olmadan çalışır: asistan ağ ve uygulama hakkında yanıt verir, çevirmen ve sesle yazma mesajlarda yardımcı olur. Deneysel bir özellik; modeller hakkındaki notlarınızı memnuniyetle karşılarız.</string>
     <string name="intro_mtsw_ai_title">Yapay zeka asistanı ve çevirmen</string>
     <string name="intro_mtsw_diag_subtitle">İsteğe bağlı tanılamalar ve Sniffer, ağda gerçekte neler olduğunu gösterir.</string>
@@ -2232,6 +2254,7 @@
     <string name="intro_mtsw_terrain_title">Arazi panoraması</string>
     <string name="intro_mtsw_update_subtitle">GitHub'dan gelen yeni bir MT_SW_APP sürümü hakkında bildirim; test veya kararlı kanal seçimiyle.</string>
     <string name="intro_mtsw_update_title">Uygulama güncellemeleri</string>
+    <string name="intro_share_location_description">Donanımsal GPS yerine telefonunuzun GPS'ini kullanarak konumları düğümünüze gönderin.</string>
     <string name="intro_welcome">Hoş geldiniz</string>
     <string name="jump_to_latest_from">%1$s</string>
     <string name="jump_to_latest_from_and_more">%1$s +%2$d</string>
@@ -2253,6 +2276,9 @@
     <string name="key_backup_restore_failed">Anahtarlar yedekten geri yüklenemedi</string>
     <string name="key_backup_restored">Anahtarlar geri yüklendi — cihaza kaydediliyor</string>
     <string name="key_backup_saved">Anahtarlar güvenli şekilde yedeklendi</string>
+    <string name="key_mismatch_collision_text">İki farklı anahtar aynı düğüm numarasını veriyor. Birine güvenmeden önce iki anahtarı da sahibiyle karşılaştırın.</string>
+    <string name="key_mismatch_help">Bu düğümden kayıtlı olanla eşleşmeyen bir genel anahtar alındı. Ayrıntı sayfası iki anahtarı da gösterir: sahibiyle karşılaştırın.</string>
+    <string name="key_mismatch_text">Bu düğümden kayıtlı olanla eşleşmeyen bir genel anahtar alındı. Birine güvenmeden önce iki anahtarı da sahibiyle karşılaştırın.</string>
     <string name="key_verification_final_title">Anahtar doğrulaması tamamlandı</string>
     <string name="key_verification_request_title">Anahtar doğrulama isteği</string>
     <string name="key_verification_title">Anahtar doğrulama</string>
@@ -2343,6 +2369,7 @@
     <string name="license">Lisans</string>
     <string name="license_notice">GNU General Public License v3 altında, garantisiz özgür yazılım. Aynı lisansla yeniden dağıtabilirsiniz.</string>
     <string name="licensed_amateur_radio">Lisanslı amatör telsiz (Ham)</string>
+    <string name="licensed_amateur_radio_signed_text">Bu seçeneği açmak şifrelemeyi kapatır ve varsayılan mesh ağıyla uyumlu değildir. İmza kuralına bağlı olarak cihaz yazılımı yalnızca imzanın sığdığı paketleri imzalar, bu yüzden tüm trafik imzalı değildir. İmzalı bir NodeInfo çağrı işaretinizi düğüm anahtarınıza bağlar, ancak lisansınız olduğunu kanıtlamaz. İmza bir mesajı kimin gönderdiğini kanıtlar ve değişiklikleri saptar. Trafiği gizli yapmaz ve yeniden gönderilmesini engellemez.</string>
     <string name="licensed_mode_enable_confirm">Lisanslı modu etkinleştir</string>
     <string name="licensed_mode_enable_title">Lisanslı (Ham) mod etkinleştirilsin mi?</string>
     <string name="licensed_mode_enable_warning">Lisanslı mod, kanal şifreleme anahtarlarını kaldırır ve yönetici kanalını devre dışı bırakır; bu nedenle tüm trafik, herkesin okuyabileceği düz metin olarak gönderilir. Ayrıca bu yazılım trafiği imzalayamaz, dolayısıyla diğer düğümler verinin sizden geldiğini doğrulayamaz. Bu, varsayılan MT_SW ağıyla uyumlu değildir ve amatör telsiz lisansınızın ve yerel düzenlemelerin gerekliliklerini yerine getirmekten siz sorumlusunuz.</string>
@@ -2352,6 +2379,15 @@
     <string name="link_quality_item">Zaman aşımları: %1$d · tekrarlanan zaman aşımından sonra kapatılan: %2$d · hatalar: %3$d</string>
     <string name="link_quality_none">Kaydedilmiş bağlantı sorunu yok.</string>
     <string name="link_quality_title">Cihaz bağlantı kalitesi</string>
+    <string name="list_motion_scale">Liste animasyonunun ölçeği</string>
+    <string name="list_motion_style">Liste stili</string>
+    <string name="list_motion_style_fade">Yalnızca solma</string>
+    <string name="list_motion_style_slide">Yalnızca yeni yere kayma</string>
+    <string name="list_motion_style_slide_fade">Yeni yere kayarak belirme</string>
+    <string name="list_reorder_delay">Düğüm listesinin yeniden sıralanması</string>
+    <string name="list_reorder_delay_off">Hemen</string>
+    <string name="list_reorder_delay_seconds">%1$s sn</string>
+    <string name="list_reorder_delay_summary">Paketler gelmeye devam ederken düğüm listesinin ne sıklıkla sıra değiştirebileceği. Daha uzun süre listeyi sakinleştirir: düğüm birçok sarsıntı yerine tek bir akıcı adımla hareket eder.</string>
     <string name="live_update">Uyarlanabilir bildirimler</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
     <string name="live_update_cpu">İşlemci (CPU): %1$s</string>
@@ -2403,7 +2439,7 @@
     <string name="local_network_permission">Yerel ağ izni</string>
     <string name="local_network_permission_blocked_rationale">Yerel ağ erişimi kapalı ve Android bir daha sormayacak. Wi-Fi ağınızdaki bir cihaz, uygulama ayarlarında açana kadar bulunamaz veya ona ulaşılamaz. Genel bir adreste ya da VPN üzerinden çalışan cihaz bundan etkilenmez.</string>
     <string name="local_network_permission_denied_hint">Yerel ağ erişimi MT_SW_APP için kapalı. Bu cihaz yerel ağınızdaysa, sistem ayarlarında yerel ağ erişimine izin verene kadar bağlantı başarısız olur.</string>
-    <string name="local_network_permission_rationale">MT_SW, Wi-Fi ağınızdaki cihazları bulmak ve onlara ulaşmak için yerel ağ erişimine ihtiyaç duyar. Yalnızca zaten bağlı olduğunuz ağda arama yapar. Bu izin olmadan Wi-Fi ağınızdaki bir cihaza adresini yazsanız bile ulaşılamaz; genel bir adreste veya VPN üzerinden çalışan cihaz bundan etkilenmez.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP, Wi-Fi ağınızdaki cihazları bulmak ve onlara erişmek için yerel ağ erişimine ihtiyaç duyar. Yalnızca zaten bağlı olduğunuz ağda arama yapar. Bu izin olmazsa Wi-Fi ağınızdaki bir cihaza adresini yazsanız bile ulaşılamaz; herkese açık bir adresteki veya VPN üzerindeki cihazlar etkilenmez.</string>
     <string name="local_stats_bad">Hatalı %1$d</string>
     <string name="local_stats_basic_enabled">Ek telemetri</string>
     <string name="local_stats_basic_enabled_desc">Pakette: çevrimiçi ve toplam düğüm sayısı, trafik (gönderilen, alınan, hatalı, kopyalar, iletilen, düşürülen), kanal yükü ve hava kullanımı, çalışma süresi ve gürültü seviyesi.</string>
@@ -2720,6 +2756,13 @@
     <string name="meshtastic_waypoints_notifications">Rota noktası bildirimleri</string>
     <string name="meshtastic_waypoints_notifications_description">Mesh ağında paylaşılan rota noktaları ve coğrafi çit geçişleri.</string>
     <string name="message_device_managed">Bu cihaz yönetiliyor ve yalnızca uzaktan bir yönetici tarafından değiştirilebilir.</string>
+    <string name="message_motion_scale">Sohbet mesajı animasyon ölçeği</string>
+    <string name="message_motion_style">Sohbet mesajı stili</string>
+    <string name="message_motion_style_fade">Yalnızca solma</string>
+    <string name="message_motion_style_grow">Belirirken büyüsün</string>
+    <string name="message_motion_style_rise">Alttan yükselerek gelsin</string>
+    <string name="message_motion_style_side">Gönderenin tarafından kayarak gelsin</string>
+    <string name="message_pulse_scale">Haritadaki mesaj halkasının ölçeği</string>
     <string name="message_routing_error_admin_bad_session_key">Yönetici oturumu sona erdi</string>
     <string name="message_routing_error_admin_bad_session_key_detail">Yönetici oturum anahtarı eksik, süresi dolmuş veya geçersiz. Tekrar denemeden önce yeni bir oturum isteyin.</string>
     <string name="message_routing_error_admin_public_key_unauthorized">Yönetici anahtarı yetkili değil</string>
@@ -2731,7 +2774,7 @@
     <string name="message_routing_error_got_nak_detail">Bir düğüm bu mesajı reddetti. Rota değiştiğinde tekrar deneyin.</string>
     <string name="message_routing_error_max_retransmit">Mesh ağına teslim edilemedi</string>
     <string name="message_routing_error_max_retransmit_detail">Bu mesajı hiçbir düğüm onaylamadı. Daha iyi sinyal veya daha geniş mesh kapsamı olduğunda tekrar deneyin.</string>
-    <string name="message_routing_error_no_channel">Kanal seçilmedi</string>
+    <string name="message_routing_error_no_channel">Kanal/anahtar uyuşmazlığı</string>
     <string name="message_routing_error_no_channel_detail">Gönderen veya alıcı bu mesaj için eşleşen bir kanal/anahtar kullanamadı.</string>
     <string name="message_routing_error_no_interface">Cihaz arayüzü yok</string>
     <string name="message_routing_error_no_interface_detail">Gönderenin bu mesaj için kullanılabilir bir cihaz arayüzü yok.</string>
@@ -2751,6 +2794,12 @@
     <string name="message_routing_error_timeout_detail">Zamanında onay alınamadı. Daha iyi sinyal veya daha geniş mesh kapsamı olduğunda tekrar deneyin.</string>
     <string name="message_routing_error_too_large">Mesaj gönderilemeyecek kadar büyük</string>
     <string name="message_routing_error_too_large_detail">Mesajı kısaltın ve yeniden gönderin.</string>
+    <string name="message_send_error_connection_lost">Bağlantı kesildi</string>
+    <string name="message_send_error_connection_lost_detail">Cihazınız bu mesajı onaylamadan bağlantı sona erdi. Yeniden bağlandıktan sonra tekrar deneyin.</string>
+    <string name="message_send_error_not_sent">Gönderilmedi</string>
+    <string name="message_send_error_not_sent_detail">Bu mesaj cihazınıza hiç ulaşmadı. Tekrar deneyin.</string>
+    <string name="message_send_error_radio_rejected">Cihaz mesajı kabul etmedi</string>
+    <string name="message_send_error_radio_rejected_detail">Cihazınız bu mesajı kuyruğa almayı reddetti, bu yüzden gönderilmedi. Tekrar deneyin.</string>
     <string name="message_split_incomplete">Eksik mesaj — %2$d parçadan %1$d tanesi eksik</string>
     <string name="message_split_pending">%1$d mesaj olarak gönderilecek</string>
     <string name="message_split_receiving">Alınıyor… (%1$d/%2$d)</string>
@@ -2779,6 +2828,7 @@
     <string name="mirror_eink_hint">E-ink ekran: yenileme yavaş olduğundan, sürekli önizleme yerine tek seferlik Yenile seçeneğini tercih edin.</string>
     <string name="mirror_frame_info">%1$d×%2$d · kare #%3$d</string>
     <string name="mirror_hint_keyboard_active">Oklar · Enter = Tamam · Esc = geri</string>
+    <string name="mirror_hint_select_touch">Cihaza dokunmak için ekrana dokunun veya tıklayın ya da gezinmek için kaydırın</string>
     <string name="mirror_hint_tap_keyboard">Klavye kontrolü için ekrana tıklayın veya gezinmek için kaydırın</string>
     <string name="mirror_key_down">Aşağı</string>
     <string name="mirror_key_left">Sola</string>
@@ -2786,6 +2836,7 @@
     <string name="mirror_key_right">Sağa</string>
     <string name="mirror_key_up">Yukarı</string>
     <string name="mirror_keyboard">Klavye</string>
+    <string name="mirror_no_frame_yet">Henüz kare alınmadı. Yansıtmayı etkinleştirin veya Yenile seçeneğini belirleyin.</string>
     <string name="mirror_not_connected">Bir cihaza bağlı değil.</string>
     <string name="mirror_off">Önizleme kapalı</string>
     <string name="mirror_unsupported">Ekran önizlemesi daha yeni firmware gerektirir</string>
@@ -2845,6 +2896,7 @@
     <string name="mqtt_topic_finder_failed_error">Örnekleme beklenmeyen bir hata nedeniyle durdu.</string>
     <string name="mqtt_topic_finder_failed_filters">Broker bu konu filtrelerine izin vermiyor.</string>
     <string name="mqtt_topic_finder_finished">%2$d konuda %1$d mesaj duyuldu</string>
+    <string name="mqtt_topic_finder_footer_local">%1$s dinler bir dakika boyunca ve hiçbir şey yayımlamaz. Broker IP adresinizi ve rastgele bir istemci kimliğini görür, düğümünüzü değil. Konumunuz asla brokera ulaşmaz; satırlardaki yer adları bu cihazın coğrafi kodlayıcısından gelir ve bu kodlayıcı bunları çevrimiçi arayabilir. Bir konu seçmek Kök konu alanını doldurur ve kaydedene kadar hiçbir şey radyoya gönderilmez.</string>
     <string name="mqtt_topic_finder_geocode_failed">Konumunuz için yer adı bulunamadı.</string>
     <string name="mqtt_topic_finder_level_city">Şehir</string>
     <string name="mqtt_topic_finder_level_community">Topluluk mesh'i</string>
@@ -2922,6 +2974,8 @@
     <string name="mute_2_days">2 gün</string>
     <string name="mute_2_weeks">2 hafta</string>
     <string name="mute_add">'%1$s' için bildirimler sessize alınsın mı?</string>
+    <string name="mute_on_radio">Cihazda sessize al</string>
+    <string name="mute_on_radio_description">Bu kanalın radyodaki zil sesini, LED'ini ve ekran uyarılarını, ayrıca ona bağlı tüm uygulamalardaki bildirimlerini sessize alır</string>
     <string name="mute_remove">'%1$s' için bildirimlerin sessizliği kaldırılsın mı?</string>
     <string name="mute_selected">Seçilenleri sessize al</string>
     <string name="mute_sender_action">Bu kanaldaki bu cihazdan gelen mesajları sessize al</string>
@@ -2932,6 +2986,7 @@
     <string name="mute_status_muted_for_days">%1$d gün, %2$s saat sessize alındı</string>
     <string name="mute_status_muted_for_hours">%1$s saat sessize alındı</string>
     <string name="mute_status_unmuted">Sessize alınmadı</string>
+    <string name="muted_on_radio">Cihazda sessize alındı</string>
     <string name="name_cannot_be_empty">Ad boş olamaz.</string>
     <string name="nav_bar_haptics">Sekme değiştirilirken titreşim</string>
     <string name="nav_bar_hide">Aşağı kaydırırken çubuğu gizleme</string>
@@ -2995,6 +3050,10 @@
     <string name="new_messages_below">Yeni mesajlar aşağıda</string>
     <string name="new_node_seen">Yeni düğüm görüldü: %1$s</string>
     <string name="new_nodes">Yeni düğümler</string>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="one">%1$d Yeni Düğüm Görüldü</item>
+        <item quantity="other">%1$d Yeni Düğüm Görüldü</item>
+    </plurals>
     <string name="nfc_disabled">NFC kapalı. Lütfen sistem ayarlarından açın.</string>
     <string name="nitrate">Nitrat</string>
     <string name="nitrogen">Azot</string>
@@ -3085,11 +3144,14 @@
     <string name="node_list_help_battery_medium">%20 ile %49 arası: azalıyor, şarj etmeyi düşünme zamanı. Kırmızı renkte gösterilir.</string>
     <string name="node_list_help_battery_title">Pil seviyesi</string>
     <string name="node_list_help_battery_unknown">Bu düğümden pil bilgisi yok.</string>
+    <string name="node_list_help_hops_body">Atlama sayısı, bir paketin radyonuza ulaşmadan önce geçtiği cihaz sayısıdır. Yalnızca atlama numarasına karşılık gelen çubuk yanar. Rengi, düğümün ne kadar uzakta olduğunu gösterir: 1 atlama için sarı, 3 için turuncu, 5 için kırmızı ve 7 için mor; aradaki atlamalar karışık tonlardadır. Uzaklaştıkça renk daha sıcak ve daha mor olur, bağlantı da genellikle daha zayıftır. „Üzerinden”, bu düğümden gelen son paketin size ulaşırken geçtiği cihazdır; yani yoldaki son röledir.</string>
+    <string name="node_list_help_hops_title">Atlama sayısı ve „üzerinden”</string>
     <string name="node_list_help_node_details">Düğüm ayrıntıları</string>
     <string name="node_list_help_roles_title">Düğüm rolleri</string>
     <string name="node_list_help_title">Düğüm listesi yardımı</string>
     <string name="node_list_long_click_label">Düğüm seçenekleri</string>
     <string name="node_not_heard_on_current_lora">Mevcut LoRa ayarlarınızda duyulmadı</string>
+    <string name="node_relay_via">%1$s üzerinden</string>
     <string name="node_request_send_failed">İstek gönderilemedi. Lütfen tekrar deneyin.</string>
     <string name="node_restarting">Yeniden başlatılıyor…</string>
     <string name="node_show_on_map">Haritada göster</string>
@@ -3337,6 +3399,7 @@
     <string name="open_settings">Ayarları aç</string>
     <string name="open_source_description">MT_SW_APP, aşağıdaki açık kaynak kütüphanelerle oluşturulmuştur. Lisansını görmek için herhangi bir kütüphaneye dokunun.</string>
     <string name="open_source_libraries">Açık kaynak kütüphaneleri</string>
+    <string name="open_source_libraries_intro">MT_SW, aşağıdaki açık kaynaklı kitaplıklarla oluşturulmuştur. Lisansını görüntülemek için bir kitaplık seçin.</string>
     <string name="open_wifi_settings">Wi-Fi ayarlarını aç</string>
     <string name="options">Seçenekler</string>
     <string name="orient_north">Kuzeye yönlendir</string>
@@ -3363,6 +3426,16 @@
     <string name="packet_authenticity_strict_summary">Yalnızca kriptografik olarak doğrulanmış mesh paketlerini göster ve işle. Eski düğümler ve aşırı büyük paketler kaybolabilir.</string>
     <string name="packet_authenticity_strict_title">Sıkı doğrulama etkinleştirilsin mi?</string>
     <string name="packet_authenticity_unsupported">Bu bağlı cihaz paket imzası doğrulamasını desteklemiyor.</string>
+    <string name="page_motion_scale">Ekranlar arası geçiş animasyonunun ölçeği</string>
+    <string name="page_motion_scale_off">Kapalı</string>
+    <string name="page_motion_scale_summary">Sol uçta kapalı; sağa gittikçe animasyonlar daha uzun sürer ve daha uzağa hareket eder. Normal değer ×1.</string>
+    <string name="page_motion_style">Ekran geçişleri</string>
+    <string name="page_motion_style_depth">Derinlik (yakınlaştırma)</string>
+    <string name="page_motion_style_fade">Solma (orijinal uygulamadaki gibi)</string>
+    <string name="page_motion_style_rise">Alttan yükselme</string>
+    <string name="page_motion_style_slide">Yandan kayarak girme</string>
+    <string name="page_motion_style_soft">Yumuşak (solma ve büyüme)</string>
+    <string name="page_motion_style_summary">Bir ekranın diğerine nasıl yol verdiği. Harita her zaman yalnızca solar, böylece kaydırma akıcı kalır.</string>
     <string name="pax">PAX</string>
     <string name="pax_ble_format">B:%1$d</string>
     <string name="pax_ble_marker">BLE: %1$s</string>
@@ -3383,7 +3456,11 @@
     <string name="permission_notifications_summary">Mesajlar, yeni düğümler ve düşük pil hakkında sizi bilgilendirin</string>
     <string name="permission_state_allowed">İzin verildi</string>
     <string name="permission_state_approximate_only">Yalnızca yaklaşık. Konumunuzu mesh ağıyla paylaşmak için kesin konum gerekir.</string>
+    <string name="permission_state_blocked_settings">Engellendi — sistem ayarlarını açmak için seçin</string>
+    <string name="permission_state_denied_allow">Reddedildi — izin vermek için seçin</string>
     <string name="permission_state_not_asked">Henüz sorulmadı</string>
+    <string name="permission_state_not_required">Bu cihazda gerekli değil</string>
+    <string name="permission_state_unavailable">Burada kullanılamıyor</string>
     <string name="permissions">İzinler</string>
     <string name="permissions_all_allowed">Hepsi izinli</string>
     <string name="permissions_hide">İzinleri gizle</string>
@@ -3395,9 +3472,6 @@
     <string name="permissions_show">İzinleri göster</string>
     <string name="phone_location">Telefon konumu</string>
     <string name="phone_location_description">MT_SW_APP, bazı özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
-    <string name="intro_location_description">MT_SW_APP, bazı özellikleri etkinleştirmek için telefonunuzun konumunu kullanır. Konum izinlerinizi istediğiniz zaman ayarlardan güncelleyebilirsiniz.</string>
-    <string name="app_too_old_for_firmware">Bu uygulama, bu cihazın yazılımıyla iletişim kurmak için çok eski. Uygulamayı güncelleyin ve yeniden bağlanın.</string>
-    <string name="intro_distance_filters_description">Düğüm listesini ve ağ haritasını size olan uzaklığa göre filtreleyin.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="photo_folder_auto">Uygulamada çekilen fotoğraflar MT_SW albümüne gider. Albüm, ilk fotoğrafta kendiliğinden oluşturulur.</string>
     <string name="photo_folder_change">Klasörü değiştir</string>
@@ -3852,6 +3926,11 @@
     <string name="pm_status_pm_error">PM hatası</string>
     <string name="pm_status_rht_error">RH&amp;T hatası</string>
     <string name="pm_status_unknown_flags">Bilinmeyen bayraklar 0x%1$s</string>
+    <string name="pop_motion_scale">Kart ve pencere animasyonunun ölçeği</string>
+    <string name="pop_motion_style">Kart ve pencere stili</string>
+    <string name="pop_motion_style_fade">Yalnızca belirme</string>
+    <string name="pop_motion_style_grow">Büyüyerek belirme</string>
+    <string name="pop_motion_style_rise">Yükselerek belirme</string>
     <string name="port_desc_admin">uzaktan yönetim komutları</string>
     <string name="port_desc_alert">kritik uyarılar (SOS)</string>
     <string name="port_desc_detection_sensor">algılama sensörü modülü</string>
@@ -3902,6 +3981,7 @@
     <string name="port_name_unknown">Port</string>
     <string name="port_name_waypoint">Harita Noktası</string>
     <string name="port_name_zps">ZPS</string>
+    <string name="position_config_set_fixed_from_device">Bu cihazın konumundan ayarla</string>
     <string name="position_location_blocked">Bu site için konum engellendi. Tarayıcınızın site ayarlarından izin verin.</string>
     <string name="position_location_unavailable">Tarayıcı konumu alamadı.</string>
     <string name="position_packet">Konum paketi</string>
@@ -3989,8 +4069,11 @@
     <string name="propagation_source">Hava verileri: Open-Meteo.com (CC BY 4.0)</string>
     <string name="propagation_title">Yayılım (hava durumu tahmini)</string>
     <string name="propagation_update_all">Tüm alanları güncelle</string>
+    <string name="provide_device_location_to_mesh">Bu cihazın konumunu mesh ağına bildir</string>
     <string name="provider_name_exists">Sağlayıcı adı zaten var.</string>
     <string name="ptt_pin">PTT pini (Push-To-Talk)</string>
+    <string name="public_key_new">Yeni genel anahtar</string>
+    <string name="public_key_on_file">Kayıtlı genel anahtar</string>
     <string name="qr_code_not_found">Bu görselde QR kod bulunamadı.</string>
     <string name="quick_chat_hide">Hızlı sohbet menüsünü gizle</string>
     <string name="quick_chat_show">Hızlı sohbet menüsünü göster</string>
@@ -4059,6 +4142,7 @@
     <string name="radio_count">Bağlı cihaz sayısını gösteren rakam</string>
     <string name="radio_count_hide">Gizle</string>
     <string name="radio_count_show">Göster</string>
+    <string name="radio_db_cache_limit_summary">Bu uygulamanın aynı anda tuttuğu cihaz veritabanı sayısı (Bluetooth, Wi-Fi veya USB ile bağlansanız da her cihaz için ayrı bir veritabanı). En az 3’tür, çünkü aynı anda en fazla 3 cihaz bağlanabilir; kayıtlı cihazlarınızın veritabanları asla silinmez. Yeni bir cihaz eklendiğinde, en uzun süredir kullanılmayan diğer cihazın veritabanı silinir.</string>
     <string name="radio_setup_beacons_body">Yakındaki cihazlar sizi kendi mesh ağlarına davet edebilir. Dinleme, cihazınızın duyduğu davetleri saklar; kanallarını kullanmak için birine katılın.</string>
     <string name="radio_setup_beacons_headline">Yakındaki mesh ağları</string>
     <string name="radio_setup_beacons_listening">Davet sinyallerini dinler</string>
@@ -4077,6 +4161,7 @@
     <string name="radio_setup_region_body">Bu cihazın kullanıldığı bölgeyi seçin. Cihazın kullanabileceği frekansları ve gücü belirler.</string>
     <string name="radio_setup_region_none">Eşleşen bölge yok.</string>
     <string name="radio_setup_region_search">Bölge ara</string>
+    <string name="radio_setup_region_suggested_locale">Dil ve bölge ayarlarınıza göre önerildi. Onaylayın veya başka birini seçin.</string>
     <string name="radio_setup_restart_notice">Kaydettikten sonra cihaz yeniden başlar. Yeniden bağlandığında kurulum devam eder.</string>
     <string name="radio_setup_title">Cihazı kur</string>
     <string name="radio_slot_background">Arka planda bağlandı</string>
@@ -4266,6 +4351,11 @@
     <string name="role_tak">TAK</string>
     <string name="role_tak_tracker">TAK Tracker</string>
     <string name="role_tracker">İzleyici</string>
+    <string name="route_motion_scale">Rota animasyonunun ölçeği</string>
+    <string name="route_motion_style">Rota stili</string>
+    <string name="route_motion_style_both">Belirme ve büyüme</string>
+    <string name="route_motion_style_fade">Belirme</string>
+    <string name="route_motion_style_thicken">Çizgiler ince başlayıp büyür</string>
     <string name="route_playback_pause">Duraklat</string>
     <string name="route_playback_play">Oynat</string>
     <string name="route_playback_reading">Duyuldu: %1$s · %2$d dBm%3$s</string>
@@ -4733,6 +4823,7 @@
     <string name="schema_power_is_power_saving_description">Cihazı mümkün olduğunca her şeyi uyutur; Tracker ve Sensor rolleri için bu, LoRa modülünü de kapsar. Cihazınızı telefon uygulamalarıyla kullanmak istiyorsanız veya kullanıcı düğmesi olmayan bir cihaz kullanıyorsanız bu ayarı kullanmayın.</string>
     <string name="schema_power_min_wake_secs">Minimum Uyanık Kalma Süresi</string>
     <string name="schema_power_min_wake_secs_description">Hafif uyku sırasında alınan bir paketi işledikten sonra modül ne kadar süre uyanık kalır. Sıfır bırakılırsa firmware'in varsayılan on saniyesi kullanılır.</string>
+    <string name="schema_power_ocv_keywords">ocv|açık devre gerilimi|pil|kalibrasyon|hücre</string>
     <string name="schema_power_on_battery_shutdown_after_secs">Güç Kesilince Kapan</string>
     <string name="schema_power_on_battery_shutdown_after_secs_description">Harici güç kesildikten sonra cihazın kapanmadan önce ne kadar bekleyeceği. Devre dışı bırakmak için sıfır girin; 30 saniyeden kısa değerler 30 saniyeye yükseltilir.</string>
     <string name="schema_power_sds_secs">Süper Derin Uyku Süresi</string>
@@ -4896,7 +4987,6 @@
     <string name="share_contact_subject">MT_SW kişisi</string>
     <string name="share_location">Konumu paylaş</string>
     <string name="share_location_description">Donanımsal GPS yerine telefonunuzun GPS'ini kullanarak konumları düğümünüze gönderin.</string>
-    <string name="intro_share_location_description">Donanımsal GPS yerine telefonunuzun GPS'ini kullanarak konumları düğümünüze gönderin.</string>
     <string name="share_qr_subtext">Bu kodu, başka bir cihazdaki MT_SW_APP ile tarayarak oraya ekleyin.</string>
     <string name="share_your_location_in_real_time">Konumunuzu gerçek zamanlı paylaşın ve entegre GPS özellikleriyle grubunuzu koordine edin.</string>
     <string name="shared_contact_no_public_key">Bu kişinin genel anahtarı yok, bu yüzden içe aktarılamaz. Anahtarı olmayan bir kişi, cihazınızın bu düğüm için tuttuğu anahtarı siler. Düğümü anahtar alışverişi yaptıktan sonra göndericiden bunu yeniden paylaşmasını isteyin.</string>
@@ -4940,6 +5030,7 @@
         <item quantity="one">%1$d düğüm duyuldu</item>
         <item quantity="other">%1$d düğüm duyuldu</item>
     </plurals>
+    <string name="signal_survey_summary">Yalnızca dinleme: radyonuzun duyduğu her paketin sinyalini, bu cihazın konumuyla birlikte kaydeder ve haritada gösterir. Hiçbir şey gönderilmez ve günlük bu cihazda kalır.</string>
     <string name="signal_survey_title">Sinyal ölçümü</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">Doğrudan duyulan %1$d düğüm daha konumunu paylaşmıyor</item>
@@ -5426,6 +5517,7 @@
     <string name="translator_warning_title">Çevrimdışı çevirmen açılsın mı?</string>
     <string name="transmit_disabled">Yayın devre dışı</string>
     <string name="transmit_disabled_summary">Bu cihaz alabilir ama LoRa üzerinden hiçbir şey göndermeyecek.</string>
+    <string name="transparent_mode_banner_details">Mesajlaşma ve düğüm güncellemeleri çalışmayacak. Ayrıntılar için seçin.</string>
     <string name="transparent_mode_banner_title">Şeffaf mod açık</string>
     <string name="transparent_mode_enable_confirm">Aç</string>
     <string name="transparent_mode_enable_title">Şeffaf mod açılsın mı?</string>
@@ -5569,6 +5661,7 @@
     <string name="user_info">Kullanıcı bilgisi</string>
     <string name="userinfo">Kullanıcı Bilgisi</string>
     <string name="uv_lux">UV Lux</string>
+    <string name="value_motion_scale">Renk değişimi animasyon ölçeği</string>
     <string name="vanity_any_color">Herhangi bir renk</string>
     <string name="vanity_apply">Uygula</string>
     <string name="vanity_brightness">Parlaklık</string>
@@ -5796,6 +5889,7 @@
     <string name="xr_link_marginal">Fresnel bölgesi kısmen kapalı</string>
     <string name="xr_link_title">%1$s → %2$s</string>
     <string name="xr_link_unknown">Yükseklik verisi yok</string>
+    <string name="xr_panel_open">Panelde aç</string>
     <string name="xr_relay_details">%1$s direk · %2$s MHz kabul edildi · taşımak için uzun basın</string>
     <string name="xr_relay_title">Buradaki röle, %2$d düğümden %1$d tanesini görüyor.</string>
     <string name="xr_table_gestures">Yerleştirmek için bir yüzeye dokunun. Boyutunu değiştirmek için iki parmakla yaklaştırıp uzaklaştırın, döndürmek için sürükleyin. Bir bağlantıyı kontrol etmek için iki düğüm etiketine dokunun; bir röle planlamak için araziye uzun basın.</string>
@@ -5810,93 +5904,4 @@
     <string name="xr_terrain_zoom">Yakınlaştırma</string>
     <string name="zoom_in">Yakınlaştır</string>
     <string name="zoom_out">Uzaklaştır</string>
-    <string name="key_mismatch_collision_text">İki farklı anahtar aynı düğüm numarasını veriyor. Birine güvenmeden önce iki anahtarı da sahibiyle karşılaştırın.</string>
-    <string name="key_mismatch_help">Bu düğümden kayıtlı olanla eşleşmeyen bir genel anahtar alındı. Ayrıntı sayfası iki anahtarı da gösterir: sahibiyle karşılaştırın.</string>
-    <string name="key_mismatch_text">Bu düğümden kayıtlı olanla eşleşmeyen bir genel anahtar alındı. Birine güvenmeden önce iki anahtarı da sahibiyle karşılaştırın.</string>
-    <string name="licensed_amateur_radio_signed_text">Bu seçeneği açmak şifrelemeyi kapatır ve varsayılan mesh ağıyla uyumlu değildir. İmza kuralına bağlı olarak cihaz yazılımı yalnızca imzanın sığdığı paketleri imzalar, bu yüzden tüm trafik imzalı değildir. İmzalı bir NodeInfo çağrı işaretinizi düğüm anahtarınıza bağlar, ancak lisansınız olduğunu kanıtlamaz. İmza bir mesajı kimin gönderdiğini kanıtlar ve değişiklikleri saptar. Trafiği gizli yapmaz ve yeniden gönderilmesini engellemez.</string>
-    <string name="public_key_new">Yeni genel anahtar</string>
-    <string name="public_key_on_file">Kayıtlı genel anahtar</string>
-    <string name="message_send_error_connection_lost">Bağlantı kesildi</string>
-    <string name="message_send_error_connection_lost_detail">Cihazınız bu mesajı onaylamadan bağlantı sona erdi. Yeniden bağlandıktan sonra tekrar deneyin.</string>
-    <string name="message_send_error_not_sent">Gönderilmedi</string>
-    <string name="message_send_error_not_sent_detail">Bu mesaj cihazınıza hiç ulaşmadı. Tekrar deneyin.</string>
-    <string name="message_send_error_radio_rejected">Cihaz mesajı kabul etmedi</string>
-    <string name="message_send_error_radio_rejected_detail">Cihazınız bu mesajı kuyruğa almayı reddetti, bu yüzden gönderilmedi. Tekrar deneyin.</string>
-    <string name="mute_on_radio">Cihazda sessize al</string>
-    <string name="muted_on_radio">Cihazda sessize alındı</string>
-    <string name="page_motion_style">Ekran geçişleri</string>
-    <string name="page_motion_style_summary">Bir ekranın diğerine nasıl yol verdiği. Harita her zaman yalnızca solar, böylece kaydırma akıcı kalır.</string>
-    <string name="page_motion_style_slide">Yandan kayarak girme</string>
-    <string name="page_motion_style_depth">Derinlik (yakınlaştırma)</string>
-    <string name="page_motion_style_rise">Alttan yükselme</string>
-    <string name="page_motion_style_soft">Yumuşak (solma ve büyüme)</string>
-    <string name="page_motion_style_fade">Solma (orijinal uygulamadaki gibi)</string>
-    <string name="page_motion_scale">Ekranlar arası geçiş animasyonunun ölçeği</string>
-    <string name="page_motion_scale_summary">Sol uçta kapalı; sağa gittikçe animasyonlar daha uzun sürer ve daha uzağa hareket eder. Normal değer ×1.</string>
-    <string name="page_motion_scale_off">Kapalı</string>
-    <string name="pop_motion_scale">Kart ve pencere animasyonunun ölçeği</string>
-    <string name="pop_motion_style">Kart ve pencere stili</string>
-    <string name="pop_motion_style_grow">Büyüyerek belirme</string>
-    <string name="pop_motion_style_rise">Yükselerek belirme</string>
-    <string name="pop_motion_style_fade">Yalnızca belirme</string>
-    <string name="list_motion_scale">Liste animasyonunun ölçeği</string>
-    <string name="list_motion_style">Liste stili</string>
-    <string name="list_motion_style_slide_fade">Yeni yere kayarak belirme</string>
-    <string name="list_motion_style_slide">Yalnızca yeni yere kayma</string>
-    <string name="list_motion_style_fade">Yalnızca solma</string>
-    <string name="message_motion_scale">Sohbet mesajı animasyon ölçeği</string>
-    <string name="message_motion_style">Sohbet mesajı stili</string>
-    <string name="message_motion_style_rise">Alttan yükselerek gelsin</string>
-    <string name="message_motion_style_side">Gönderenin tarafından kayarak gelsin</string>
-    <string name="message_motion_style_grow">Belirirken büyüsün</string>
-    <string name="message_motion_style_fade">Yalnızca solma</string>
-    <string name="route_motion_scale">Rota animasyonunun ölçeği</string>
-    <string name="route_motion_style">Rota stili</string>
-    <string name="route_motion_style_fade">Belirme</string>
-    <string name="route_motion_style_thicken">Çizgiler ince başlayıp büyür</string>
-    <string name="route_motion_style_both">Belirme ve büyüme</string>
-    <string name="chart_motion_scale">Grafik animasyonunun ölçeği</string>
-    <string name="chart_motion_style">Grafik stili</string>
-    <string name="chart_motion_style_left">Soldan çizilme</string>
-    <string name="chart_motion_style_bottom">Alttan yükselme</string>
-    <string name="chart_motion_style_fade">Belirme</string>
-    <string name="chart_motion_style_right">En yeni verilerden (sağdan)</string>
-    <string name="chart_motion_style_center">Ortadan dışa doğru</string>
-    <string name="chart_motion_style_steps">Adım adım</string>
-    <string name="value_motion_scale">Renk değişimi animasyon ölçeği</string>
-    <string name="message_pulse_scale">Haritadaki mesaj halkasının ölçeği</string>
-    <string name="list_reorder_delay">Düğüm listesinin yeniden sıralanması</string>
-    <string name="list_reorder_delay_summary">Paketler gelmeye devam ederken düğüm listesinin ne sıklıkla sıra değiştirebileceği. Daha uzun süre listeyi sakinleştirir: düğüm birçok sarsıntı yerine tek bir akıcı adımla hareket eder.</string>
-    <string name="list_reorder_delay_off">Hemen</string>
-    <string name="list_reorder_delay_seconds">%1$s sn</string>
-    <string name="node_relay_via">%1$s üzerinden</string>
-    <string name="node_list_help_hops_title">Atlama sayısı ve „üzerinden”</string>
-    <string name="node_list_help_hops_body">Atlama sayısı, bir paketin radyonuza ulaşmadan önce geçtiği cihaz sayısıdır. Yalnızca atlama numarasına karşılık gelen çubuk yanar. Rengi, düğümün ne kadar uzakta olduğunu gösterir: 1 atlama için sarı, 3 için turuncu, 5 için kırmızı ve 7 için mor; aradaki atlamalar karışık tonlardadır. Uzaklaştıkça renk daha sıcak ve daha mor olur, bağlantı da genellikle daha zayıftır. „Üzerinden”, bu düğümden gelen son paketin size ulaşırken geçtiği cihazdır; yani yoldaki son röledir.</string>
-    <string name="chirpy_hop_controls_any_input">Atlamak için dokunun veya tıklayın, eğilmek için aşağı kaydırın</string>
-    <string name="config_device_use_device_tz">Bu cihazın saat dilimini kullan</string>
-    <string name="connection_stopped_retrying_select">Yeniden deneme durduruldu. Tekrar denemek için Bağlan seçeneğini belirleyin.</string>
-    <string name="discovery_keep_awake_description">Uzun bir taramanın radyo paketlerini kaçırmaması için bu cihazı uyanık tutar. Önerilir.</string>
-    <string name="firmware_usb_step_install_bootloader_body">Bootloader'ı yükle seçeneğini belirleyene kadar hiçbir şey yazılmaz. Atla, önyükleyici olmadan yazılımı yeniden yükler.</string>
-    <string name="geofence_box_corners_hint">Bölgeyi tanımlamak için iki köşe seçin</string>
-    <string name="mirror_hint_select_touch">Cihaza dokunmak için ekrana dokunun veya tıklayın ya da gezinmek için kaydırın</string>
-    <string name="mirror_no_frame_yet">Henüz kare alınmadı. Yansıtmayı etkinleştirin veya Yenile seçeneğini belirleyin.</string>
-    <string name="mqtt_topic_finder_footer_local">%1$s dinler bir dakika boyunca ve hiçbir şey yayımlamaz. Broker IP adresinizi ve rastgele bir istemci kimliğini görür, düğümünüzü değil. Konumunuz asla brokera ulaşmaz; satırlardaki yer adları bu cihazın coğrafi kodlayıcısından gelir ve bu kodlayıcı bunları çevrimiçi arayabilir. Bir konu seçmek Kök konu alanını doldurur ve kaydedene kadar hiçbir şey radyoya gönderilmez.</string>
-    <string name="mute_on_radio_description">Bu kanalın radyodaki zil sesini, LED'ini ve ekran uyarılarını, ayrıca ona bağlı tüm uygulamalardaki bildirimlerini sessize alır</string>
-    <string name="open_source_libraries_intro">MT_SW, aşağıdaki açık kaynaklı kitaplıklarla oluşturulmuştur. Lisansını görüntülemek için bir kitaplık seçin.</string>
-    <string name="permission_state_blocked_settings">Engellendi — sistem ayarlarını açmak için seçin</string>
-    <string name="permission_state_denied_allow">Reddedildi — izin vermek için seçin</string>
-    <string name="position_config_set_fixed_from_device">Bu cihazın konumundan ayarla</string>
-    <string name="radio_setup_region_suggested_locale">Dil ve bölge ayarlarınıza göre önerildi. Onaylayın veya başka birini seçin.</string>
-    <string name="signal_survey_summary">Yalnızca dinleme: radyonuzun duyduğu her paketin sinyalini, bu cihazın konumuyla birlikte kaydeder ve haritada gösterir. Hiçbir şey gönderilmez ve günlük bu cihazda kalır.</string>
-    <string name="transparent_mode_banner_details">Mesajlaşma ve düğüm güncellemeleri çalışmayacak. Ayrıntılar için seçin.</string>
-    <string name="bluetooth_permission_ungated">MT_SW, telsizinize Bluetooth, USB veya ağ üzerinden bağlanır ve şu anda izin verilecek bir şey yoktur.</string>
-    <string name="permission_state_not_required">Bu cihazda gerekli değil</string>
-    <string name="permission_state_unavailable">Burada kullanılamıyor</string>
-    <string name="provide_device_location_to_mesh">Bu cihazın konumunu mesh ağına bildir</string>
-    <string name="clean_nodes_progress">Radyodan kaldırılıyor: %1$d / %2$d</string>
-    <string name="desktop_menu_open_map">Haritayı yeni pencerede aç</string>
-    <string name="desktop_menu_window">Pencere</string>
-    <string name="desktop_tray_status_battery">Pil %1$d%</string>
-    <string name="desktop_tray_status_unread">%1$d okunmamış</string>
-    <string name="xr_panel_open">Panelde aç</string>
 </resources>

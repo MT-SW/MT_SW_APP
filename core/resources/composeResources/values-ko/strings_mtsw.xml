@@ -735,7 +735,7 @@
         <item quantity="other">이 값을 낮추면 기기 %1$d대의 저장된 기록이 영구적으로 삭제됩니다.</item>
     </plurals>
     <string name="call_sign">호출 부호</string>
-    <string name="call_sign_summary">아마추어 무선 호출 부호, 최대 8자</string>
+    <string name="call_sign_summary">아마추어 무선 호출부호, 최대 7자</string>
     <string name="camera_blocked_in_browser">이 사이트의 카메라 접근이 차단되어 있습니다. 브라우저의 사이트 설정에서 허용하거나, 이미지에서 QR 코드를 스캔하세요.</string>
     <string name="camera_permission_rationale">QR 코드를 스캔하려면 카메라 접근을 허용하세요.</string>
     <string name="camera_unavailable">카메라를 시작하지 못했습니다. 다시 시도하거나, 스캐너를 닫고 다시 여세요.</string>
@@ -2456,7 +2456,7 @@
     <string name="local_network_permission">로컬 네트워크 권한</string>
     <string name="local_network_permission_blocked_rationale">로컬 네트워크 접근이 꺼져 있으며 Android는 다시 묻지 않습니다. 앱 설정에서 켜기 전까지는 Wi‑Fi의 기기를 찾거나 연결할 수 없습니다. 공개 주소나 VPN을 통한 기기에는 영향이 없습니다.</string>
     <string name="local_network_permission_denied_hint">MT_SW_APP의 로컬 네트워크 접근이 꺼져 있습니다. 이 기기가 로컬 네트워크에 있다면, 시스템 설정에서 로컬 네트워크 접근을 허용하기 전까지 연결이 실패합니다.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP은 Wi‑Fi의 기기를 찾고 연결하기 위해 로컬 네트워크 접근이 필요합니다. 이미 연결된 네트워크만 살펴봅니다. 이 권한이 없으면 주소를 직접 입력해도 Wi‑Fi의 기기에 연결할 수 없습니다. 공개 주소나 VPN을 통한 기기에는 영향이 없습니다.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP은 Wi-Fi에 있는 기기를 찾고 연결하기 위해 로컬 네트워크 접근이 필요합니다. 현재 연결된 네트워크에서만 찾습니다. 이 권한이 없으면 Wi-Fi의 기기는 주소를 직접 입력해도 연결할 수 없습니다. 공용 주소나 VPN을 통한 기기에는 영향이 없습니다.</string>
     <string name="local_stats_bad">잘못됨 %1$d</string>
     <string name="local_stats_basic_enabled">추가 텔레메트리</string>
     <string name="local_stats_basic_enabled_desc">패킷에 포함되는 정보: 온라인 노드 수와 전체 수, 트래픽(보냄, 받음, 잘못됨, 중복, 중계, 버려짐), 채널 부하와 전송 시간, 가동 시간 및 노이즈 수준.</string>

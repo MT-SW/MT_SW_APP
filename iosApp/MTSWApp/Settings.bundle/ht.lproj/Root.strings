@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Notifikasyon aplikasyon an";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Ki evènman ki montre yon notifikasyon. Paramèt sistèm notifikasyon yo (son, bannyè, badj, ekran beki) se nan liy Notifikasyon ki anwo a.";
+"Direct message notifications" = "Notifikasyon mesaj dirèk";
+"New node notifications" = "Notifikasyon nouvo nœud";
+"Low battery notifications" = "Notifikasyon batri ki fèb";
+"Reaction notifications" = "Notifikasyon reyaksyon";
+"Waypoint notifications" = "Notifikasyon wèpwen";
+"Alarm notifications" = "Notifikasyon alam";
+"Notices from the radio" = "Avi nan aparèy la";
+"Update notifications" = "Notifikasyon mizajou";
+"Node activity (a node is active)" = "Aktivite nœud (yon nœud aktif)";
+"Node watchdog (a node is silent)" = "Veye nœud (yon nœud silansye)";
+"Notification sound while the app is open" = "Son notifikasyon pandan aplikasyon an ouvè";

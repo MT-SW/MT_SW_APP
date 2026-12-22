@@ -762,7 +762,7 @@
         <item quantity="many">خفض هذه القيمة سيحذف نهائيًا السجل المحفوظ لـ %1$d جهازًا.</item>
     </plurals>
     <string name="call_sign">علامة النداء</string>
-    <string name="call_sign_summary">علامة النداء الخاصة بك كهاوٍ للراديو، حتى 8 أحرف</string>
+    <string name="call_sign_summary">علامة نداء الهواة الخاصة بك، حتى 7 أحرف</string>
     <string name="camera_blocked_in_browser">الوصول إلى الكاميرا محظور لهذا الموقع. اسمح به في إعدادات الموقع في المتصفح، أو امسح رمز QR من صورة.</string>
     <string name="camera_permission">إذن الكاميرا</string>
     <string name="camera_permission_rationale">اسمح بالوصول إلى الكاميرا لمسح رموز QR.</string>
@@ -2601,7 +2601,7 @@
     <string name="local_network_permission">إذن الشبكة المحلية</string>
     <string name="local_network_permission_blocked_rationale">الوصول إلى الشبكة المحلية متوقف، ولن يسأل Android مرة أخرى. لا يمكن العثور على جهاز في شبكة Wi-Fi الخاصة بك ولا الوصول إليه حتى تفعّله في إعدادات التطبيق. الجهاز على عنوان عام أو عبر VPN لا يتأثر.</string>
     <string name="local_network_permission_denied_hint">الوصول إلى الشبكة المحلية متوقف لـ MT_SW_APP. إذا كان هذا الجهاز في شبكتك المحلية، فسيفشل الاتصال حتى تسمح بالوصول إلى الشبكة المحلية في إعدادات النظام.</string>
-    <string name="local_network_permission_rationale">يحتاج MT_SW_APP إلى الوصول إلى الشبكة المحلية للعثور على الأجهزة في شبكة Wi-Fi الخاصة بك والوصول إليها. يبحث فقط في الشبكة التي أنت متصل بها بالفعل. بدونه لا يمكن الوصول إلى جهاز على شبكة Wi-Fi حتى بكتابة عنوانه؛ والجهاز على عنوان عام أو عبر VPN لا يتأثر.</string>
+    <string name="local_network_permission_rationale">يحتاج MT_SW_APP إلى الوصول إلى الشبكة المحلية لإيجاد الأجهزة على شبكة Wi-Fi الخاصة بك والوصول إليها. يبحث فقط في الشبكة التي أنت متصل بها بالفعل. بدون هذا الإذن لا يمكن الوصول إلى جهاز على شبكة Wi-Fi حتى بكتابة عنوانه؛ أما الجهاز ذو العنوان العام أو المتصل عبر VPN فلا يتأثر.</string>
     <string name="local_stats_bad">أخطاء %1$d</string>
     <string name="local_stats_basic_enabled">القياس عن بُعد الإضافي</string>
     <string name="local_stats_basic_enabled_desc">في الحزمة: عدد العقد المتصلة والإجمالي، وحركة البيانات (المرسلة، والمستقبلة، والتالفة، والمكررة، والمُعاد إرسالها، والمُسقطة)، وحمل القناة ووقت الإرسال، ووقت التشغيل ومستوى الضجيج.</string>
@@ -2981,7 +2981,7 @@
     <string name="message_routing_error_got_nak_detail">رفضت عقدة هذه الرسالة. حاول مرة أخرى عند تغيّر المسار.</string>
     <string name="message_routing_error_max_retransmit">فشل التسليم إلى شبكة mesh</string>
     <string name="message_routing_error_max_retransmit_detail">لم تؤكد أي عقدة هذه الرسالة. حاول مرة أخرى عند وجود إشارة أفضل أو تغطية أوسع للشبكة.</string>
-    <string name="message_routing_error_no_channel">لم تُختر قناة</string>
+    <string name="message_routing_error_no_channel">عدم تطابق القناة/المفتاح</string>
     <string name="message_routing_error_no_channel_detail">لم يتمكن المرسل أو المستلم من استخدام قناة/مفتاح متطابق لهذه الرسالة.</string>
     <string name="message_routing_error_no_interface">لا توجد واجهة راديو</string>
     <string name="message_routing_error_no_interface_detail">ليس لدى المرسل واجهة راديو صالحة لهذه الرسالة.</string>

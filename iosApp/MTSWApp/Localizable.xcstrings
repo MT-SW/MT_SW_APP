@@ -135,6 +135,108 @@
             "state" : "translated",
             "value" : "打开 MT_SW 应用中的 SOS 界面。长按按钮即可发送警报。"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح شاشة SOS في تطبيق MT_SW. ترسل الإنذار بالضغط مطولاً على الزر."
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адкрывае экран SOS у праграме MT_SW. Сігнал трывогі адпраўляецца ўтрыманнем кнопкі."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obre la pantalla SOS de l'app MT_SW. Envies l'alarma mantenint premut el botó."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avab rakenduse MT_SW SOS-ekraani. Häire saadad nupu all hoidmisega."
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osclaíonn sé scáileán SOS san aip MT_SW. Seolann tú an aláram trí an cnaipe a choinneáil síos."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre a pantalla SOS na app MT_SW. Envías a alarma mantendo premido o botón."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פותח את מסך ה-SOS באפליקציה MT_SW. שולחים את האזעקה על ידי לחיצה ארוכה על הכפתור."
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Louvri ekran SOS nan aplikasyon MT_SW la. Ou voye alam lè ou kenbe bouton an."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnar SOS-skjáinn í MT_SW-forritinu. Þú sendir neyðarboðið með því að halda hnappinum inni."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW 앱에서 SOS 화면을 엽니다. 버튼을 길게 눌러 경보를 보냅니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atidaro SOS ekraną MT_SW programėlėje. Signalą siunčiate laikydami mygtuką."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpner SOS-skjermen i MT_SW-appen. Du sender alarmen ved å holde knappen inne."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o ecrã de SOS na aplicação MT_SW. Envia o alarme mantendo o botão premido."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpre zaslon SOS v aplikaciji MT_SW. Alarm pošljete tako, da držite gumb."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hap ekranin SOS në aplikacionin MT_SW. Alarmin e dërgoni duke mbajtur butonin."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отвара екран SOS у апликацији MT_SW. Аларм шаљете држањем дугмета."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 MT_SW 應用程式中開啟 SOS 畫面。長按按鈕即可發送警報。"
+          }
         }
       }
     },
@@ -271,6 +373,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开 MT_SW 应用即可查看网络状态。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح تطبيق MT_SW لرؤية حالة الشبكة."
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адкрыйце праграму MT_SW, каб убачыць стан сеткі."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obre l'app MT_SW per veure l'estat de la xarxa."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ava rakendus MT_SW, et näha võrgu olekut."
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oscail an aip MT_SW chun stádas an líonra a fheiceáil."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre a app MT_SW para ver o estado da rede."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתח את האפליקציה MT_SW כדי לראות את מצב הרשת."
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Louvri aplikasyon MT_SW la pou wè estati rezo a."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnaðu MT_SW-forritið til að sjá stöðu netsins."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네트워크 상태를 보려면 MT_SW 앱을 여세요."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atidarykite MT_SW programėlę, kad pamatytumėte tinklo būseną."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne MT_SW-appen for å se nettverksstatus."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra a aplicação MT_SW para ver o estado da rede."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odprite aplikacijo MT_SW, da vidite stanje omrežja."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hap aplikacionin MT_SW për të parë gjendjen e rrjetit."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отворите апликацију MT_SW да бисте видели стање мреже."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 MT_SW 應用程式查看網路狀態。"
           }
         }
       }
@@ -409,6 +613,108 @@
             "state" : "translated",
             "value" : "显示 Mesh 网络状态：在线节点数量和基本统计信息。"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ حالة شبكة mesh: عدد العقد المتصلة وإحصاءات أساسية."
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Агучвае стан mesh-сеткі: колькі вузлоў анлайн і базавая статыстыка."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llegeix l'estat de la xarxa mesh: quants nodes són en línia i estadístiques bàsiques."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loeb ette mesh-võrgu oleku: mitu sõlme on võrgus ja põhistatistika."
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Léann sé stádas an líonra mesh amach: cé mhéad nód atá ar líne agus staitisticí bunúsacha."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le o estado da rede mesh: cantos nodos están en liña e estatísticas básicas."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מקריא את מצב רשת ה-mesh: כמה צמתים מחוברים וסטטיסטיקה בסיסית."
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Li estati rezo mesh la: konbyen nœud ki an liy ak estatistik debaz yo."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les upp stöðu möskvanetsins: hversu margir hnútar eru tengdir og grunntölfræði."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메시 네트워크 상태를 알려줍니다: 온라인 노드 수와 기본 통계."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuskaito mesh tinklo būseną: kiek mazgų prisijungę ir pagrindinę statistiką."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leser opp status for mesh-nettverket: hvor mange noder som er på nett, og grunnleggende statistikk."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lê o estado da rede mesh: quantos nós estão online e estatísticas básicas."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prebere stanje mesh omrežja: koliko vozlišč je na spletu in osnovno statistiko."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lexon gjendjen e rrjetit mesh: sa nyje janë në linjë dhe statistikat bazë."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чита стање мреже: колико је чворова на вези и основну статистику."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播報網狀網路狀態：在線節點數量與基本統計資料。"
+          }
         }
       }
     },
@@ -546,6 +852,108 @@
             "state" : "translated",
             "value" : "网络状态"
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالة الشبكة"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан сеткі"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estat de la xarxa"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Võrgu olek"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stádas líonra"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado da rede"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מצב רשת"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estati rezo"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staða netsins"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네트워크 상태"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinklo būsena"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettverksstatus"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado da rede"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stanje omrežja"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjendja e rrjetit"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стање мреже"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "網路狀態"
+          }
         }
       }
     },
@@ -682,6 +1090,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MT_SW 网络状态"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالة شبكة MT_SW"
+          }
+        },
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан сеткі MT_SW"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estat de la xarxa de MT_SW"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW võrgu olek"
+          }
+        },
+        "ga" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stádas líonra MT_SW"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado da rede MT_SW"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מצב רשת MT_SW"
+          }
+        },
+        "ht" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estati rezo MT_SW"
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staða MT_SW-netsins"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW 네트워크 상태"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW tinklo būsena"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW-nettverksstatus"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado da rede MT_SW"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stanje omrežja MT_SW"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjendja e rrjetit MT_SW"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стање мреже MT_SW"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW 網路狀態"
           }
         }
       }

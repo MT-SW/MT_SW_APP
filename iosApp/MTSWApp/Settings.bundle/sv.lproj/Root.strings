@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Appnotiser";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Vilka händelser som visar en notis. Systeminställningarna för notiser (ljud, banderoller, märke, låsskärm) finns på raden Notiser ovan.";
+"Direct message notifications" = "Notiser för direktmeddelanden";
+"New node notifications" = "Notiser för nya noder";
+"Low battery notifications" = "Notiser för låg batterinivå";
+"Reaction notifications" = "Notiser för reaktioner";
+"Waypoint notifications" = "Notiser för waypoints";
+"Alarm notifications" = "Larmnotiser";
+"Notices from the radio" = "Meddelanden från enheten";
+"Update notifications" = "Uppdateringsnotiser";
+"Node activity (a node is active)" = "Nodaktivitet (en nod är aktiv)";
+"Node watchdog (a node is silent)" = "Nodövervakning (en nod är tyst)";
+"Notification sound while the app is open" = "Notisljud när appen är öppen";

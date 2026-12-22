@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "إشعارات التطبيق";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "الأحداث التي تُظهر إشعاراً. إعدادات النظام للإشعارات (الصوت والبانرات والشارة وشاشة القفل) موجودة في سطر الإشعارات أعلاه.";
+"Direct message notifications" = "إشعارات الرسائل المباشرة";
+"New node notifications" = "إشعارات العقد الجديدة";
+"Low battery notifications" = "إشعارات انخفاض البطارية";
+"Reaction notifications" = "إشعارات التفاعلات";
+"Waypoint notifications" = "إشعارات نقاط الطريق";
+"Alarm notifications" = "إشعارات الإنذار";
+"Notices from the radio" = "إشعارات من الجهاز";
+"Update notifications" = "إشعارات التحديثات";
+"Node activity (a node is active)" = "نشاط العقدة (العقدة نشطة)";
+"Node watchdog (a node is silent)" = "مراقبة العقدة (العقدة صامتة)";
+"Notification sound while the app is open" = "صوت الإشعار أثناء فتح التطبيق";

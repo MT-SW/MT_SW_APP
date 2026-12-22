@@ -665,7 +665,7 @@
     <string name="message_routing_error_got_nak_detail">Вузол відхилив це повідомлення. Спробуйте ще раз, коли маршрут зміниться.</string>
     <string name="message_routing_error_max_retransmit">Не вдалося доставити в mesh-мережу</string>
     <string name="message_routing_error_max_retransmit_detail">Жоден вузол не підтвердив це повідомлення. Спробуйте ще раз, коли сигнал буде кращим або покриття mesh-мережі ширшим.</string>
-    <string name="message_routing_error_no_channel">Невідповідність каналу або ключа</string>
+    <string name="message_routing_error_no_channel">Невідповідність каналу/ключа</string>
     <string name="message_routing_error_no_channel_detail">Відправник або отримувач не зміг використати відповідний канал/ключ для цього повідомлення.</string>
     <string name="message_routing_error_no_interface">Немає радіоінтерфейсу</string>
     <string name="message_routing_error_no_interface_detail">Відправник не має доступного радіоінтерфейсу для цього повідомлення.</string>

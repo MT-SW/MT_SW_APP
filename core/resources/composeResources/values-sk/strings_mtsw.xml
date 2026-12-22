@@ -533,6 +533,7 @@
     <string name="app_settings_restore_confirmation">Nastavenia zo súboru nahradia aktuálne. Nastavenia viazané na toto zariadenie alebo telefón (vybrané zariadenie, jednorazové upozornenia, modely AI) sa nemenia. Niektoré zmeny sa zobrazia až po reštartovaní aplikácie.</string>
     <string name="app_settings_restore_done">Nastavenia obnovené (počet hodnôt: %1$d).</string>
     <string name="app_settings_restore_not_backup">Tento súbor nie je zálohou nastavení aplikácie.</string>
+    <string name="app_too_old_for_firmware">Táto aplikácia je príliš stará na komunikáciu s firmvérom tohto zariadenia. Aktualizujte aplikáciu a pripojte sa znova.</string>
     <string name="app_update_check_summary">Dvakrát denne kontroluje na GitHube, či nie je k dispozícii novšia verzia MT_SW_APP, a pripomína každé dva dni, kým ju neaktualizujete.</string>
     <string name="app_update_check_title">Upozorňovať na nové verzie</string>
     <string name="app_update_dialog_message">Vyšla verzia %1$s. Na stránke vydaní uvidíte, čo sa zmenilo.</string>
@@ -697,6 +698,7 @@
     <string name="bluetooth_permission_denied_notice_pre31">Bez povolenia polohy Android blokuje vyhľadávanie Bluetooth, takže Meshtastic nevie nájsť vaše zariadenie. Stále sa môžete pripojiť cez Wi-Fi alebo USB.</string>
     <string name="bluetooth_permission_rationale">Meshtastic potrebuje prístup k zariadeniam v okolí, aby našiel vaše zariadenie a pripojil sa k nemu. Používa sa len na komunikáciu s vašimi vlastnými zariadeniami, nikdy na zistenie vašej polohy. Bez neho nie je Bluetooth dostupný — Wi-Fi a USB fungujú ďalej.</string>
     <string name="bluetooth_permission_rationale_pre31">Meshtastic potrebuje povolenie polohy, pretože táto verzia Androidu považuje vyhľadávanie Bluetooth za funkciu polohy. Vaša poloha sa na to nikdy nečíta ani nezdieľa. Bez neho nie je Bluetooth dostupný — Wi-Fi a USB fungujú ďalej.</string>
+    <string name="bluetooth_permission_ungated">MT_SW sa pripája k vašej rádiostanici cez Bluetooth, USB alebo sieť a teraz nie je čo povoliť.</string>
     <string name="bluetooth_scan_location_services_disabled">Služby polohy sú vypnuté. Zapnite ich na vyhľadanie zariadení v okolí.</string>
     <string name="bluetooth_scan_missing_permission">Vyhľadávanie Bluetooth vyžaduje povolenie. Udeľte povolenie Zariadenia v okolí (alebo Poloha), aby ste mohli vyhľadať zariadenia.</string>
     <string name="bluetooth_scan_start_failed">Vyhľadávanie Bluetooth sa nepodarilo spustiť. Skúste to znova alebo prepnite Bluetooth, ak problém pretrváva.</string>
@@ -742,7 +744,7 @@
         <item quantity="other">Zníženie tejto hodnoty natrvalo vymaže uloženú históriu pre %1$d zariadení.</item>
     </plurals>
     <string name="call_sign">Volacia značka</string>
-    <string name="call_sign_summary">Vaša rádioamatérska volacia značka, najviac 7 znakov</string>
+    <string name="call_sign_summary">Vaša značka rádioamatéra, najviac 7 znakov</string>
     <string name="camera_blocked_in_browser">Prístup k fotoaparátu je pre túto stránku zablokovaný. Povoľte ho v nastaveniach stránky v prehliadači alebo naskenujte QR kód z obrázka.</string>
     <string name="camera_permission_rationale">Povoľte prístup k fotoaparátu na skenovanie QR kódov.</string>
     <string name="camera_unavailable">Fotoaparát sa nepodarilo spustiť. Skúste to znova alebo zatvorte a znova otvorte skener.</string>
@@ -801,6 +803,14 @@
     <string name="channel_update_failed">Nepodarilo sa aktualizovať kanály vo vašom zariadení.</string>
     <string name="channel_url">URL kanála</string>
     <string name="channel_utilization">ChUtil</string>
+    <string name="chart_motion_scale">Mierka animácie grafov</string>
+    <string name="chart_motion_style">Štýl grafov</string>
+    <string name="chart_motion_style_bottom">Vysúvanie zdola</string>
+    <string name="chart_motion_style_center">Od stredu smerom von</string>
+    <string name="chart_motion_style_fade">Prelínanie</string>
+    <string name="chart_motion_style_left">Kreslenie zľava</string>
+    <string name="chart_motion_style_right">Od najnovších dát (vpravo)</string>
+    <string name="chart_motion_style_steps">Po krokoch</string>
     <string name="chart_style">Štýl grafov</string>
     <string name="chart_style_flat">Plochý (ako doteraz)</string>
     <string name="chart_style_glass">3D sklo (prechod a lesk)</string>
@@ -832,6 +842,7 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Späť na aktualizáciu</string>
     <string name="chirpy_hop_best">REKORD %1$s</string>
+    <string name="chirpy_hop_controls_any_input">Klepnutím alebo kliknutím skočte, potiahnutím nadol sa skrčte</string>
     <string name="chirpy_hop_game_over">KONIEC HRY</string>
     <string name="chirpy_hop_play">Hrať Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Hrať znova</string>
@@ -854,6 +865,7 @@
     <string name="clean_node_database_description">Pozor: Týmto sa uzly odstránia z databáz v aplikácii aj v zariadení.\nVýbery sa sčítavajú.</string>
     <string name="clean_node_database_title">Vyčistiť databázu uzlov</string>
     <string name="clean_nodes_older_than">Vyčistiť uzly, ktoré boli naposledy videné pred viac ako %1$d dňami</string>
+    <string name="clean_nodes_progress">Odstraňovanie z rádia: %1$d z %2$d</string>
     <string name="clean_now">Vyčistiť teraz</string>
     <string name="clean_unknown_nodes">Vyčistiť iba neznáme uzly</string>
     <string name="clean_unknown_nodes_any_date">Ignorovať dátum: všetky neznáme uzly bez kľúča</string>
@@ -920,6 +932,7 @@
     <string name="compromised_keys">Zistené zdieľané kľúče, vyberte OK na ich nové vygenerovanie.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Odoslať polohu na hlavnom kanáli pri trojitom kliknutí na tlačidlo používateľa.</string>
     <string name="config_device_tzdef_summary">Časové pásmo pre dátumy na obrazovke zariadenia a v denníku.</string>
+    <string name="config_device_use_device_tz">Použiť časové pásmo tohto zariadenia</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Prepísanie kódovacieho pomeru (Coding Rate)</string>
     <string name="config_lora_coding_rate_override_max_summary">Tento preset už používa najvyšší kódovací pomer.</string>
@@ -977,6 +990,7 @@
     </plurals>
     <string name="connection_retry_now">Opakujem teraz (pokus %1$d)</string>
     <string name="connection_status">Aktuálne pripojenia:</string>
+    <string name="connection_stopped_retrying_select">Opakovanie zastavené. Vyberte Pripojiť a skúste to znova.</string>
     <string name="connections">Pripojenie</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1290,8 +1304,12 @@
     <string name="delivery_confirmed_reboot_warning">Vaše zariadenie sa môže pri uplatňovaní nastavení odpojiť a reštartovať.</string>
     <string name="demo_mode">Ukážkový režim</string>
     <string name="demo_mode_replay">Ukážkový režim (prehrávanie)</string>
+    <string name="desktop_menu_open_map">Otvoriť mapu v novom okne</string>
+    <string name="desktop_menu_window">Okno</string>
     <string name="desktop_tray_quit">Ukončiť</string>
     <string name="desktop_tray_show">Zobraziť MT_SW_APP</string>
+    <string name="desktop_tray_status_battery">Batéria %1$d%</string>
+    <string name="desktop_tray_status_unread">Neprečítané: %1$d</string>
     <string name="desktop_tray_tooltip">MT_SW_APP pre počítač</string>
     <string name="desktop_update_available_message">MT_SW_APP pre počítač %1$s je pripravený na stiahnutie.</string>
     <string name="desktop_update_available_title">Dostupná aktualizácia aplikácie</string>
@@ -1320,7 +1338,6 @@
     <string name="device_configuration">Konfigurácia zariadenia</string>
     <string name="device_db_cache_limit">Koľko databáz zariadení uchovávať</string>
     <string name="device_db_cache_limit_summary">Koľko databáz zariadení aplikácia uchováva naraz (samostatná pre každé zariadenie, či sa pripájate cez Bluetooth, Wi-Fi alebo USB). Minimum je 3, pretože naraz môžu byť pripojené až 3 zariadenia; databázy vašich uložených zariadení sa nikdy nemažú. Keď sa pridá ďalšia, vymaže sa databáza najdlhšie nepoužitého iného zariadenia.</string>
-    <string name="radio_db_cache_limit_summary">Koľko databáz zariadení aplikácia uchováva naraz (samostatná pre každé zariadenie, či sa pripájate cez Bluetooth, Wi-Fi alebo USB). Minimum je 3, pretože naraz môžu byť pripojené až 3 zariadenia; databázy vašich uložených zariadení sa nikdy nemažú. Keď sa pridá ďalšia, vymaže sa databáza najdlhšie nepoužitého iného zariadenia.</string>
     <string name="device_history_battery">batéria %1$s</string>
     <string name="device_history_load">zaťaženie kanála %1$s (bolo %2$s)</string>
     <string name="device_history_title">Za posledných %1$d h:</string>
@@ -1378,6 +1395,7 @@
     <string name="discovery_export_report">Exportovať správu</string>
     <string name="discovery_history">História odkrývania</string>
     <string name="discovery_interrupted_scan_restored">Zariadenie vrátené do domácej konfigurácie (%1$s) po prerušenom skenovaní odkrývania</string>
+    <string name="discovery_keep_awake_description">Udrží toto zariadenie v bdelom stave, aby dlhé skenovanie nezmeškalo rádiové pakety. Odporúča sa.</string>
     <string name="discovery_keep_screen_awake">Nevypínať obrazovku</string>
     <string name="discovery_local_mesh">Odkrývanie lokálnej siete mesh</string>
     <string name="discovery_lora_presets">Presety LoRa</string>
@@ -1447,7 +1465,6 @@
     <string name="distance_filters">Filtre vzdialenosti</string>
     <string name="distance_measurements">Merania vzdialenosti</string>
     <string name="distance_measurements_description">Zobrazovať vzdialenosť medzi vaším telefónom a ostatnými kompatibilnými uzlami mesh s pozíciou.</string>
-    <string name="intro_distance_measurements_description">Zobrazovať vzdialenosť medzi vaším telefónom a ostatnými kompatibilnými uzlami mesh s pozíciou.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Automaticky preložené</string>
     <string name="doc_community_translated">Preložené komunitou</string>
@@ -1988,6 +2005,7 @@
     <string name="firmware_usb_step_choose_drive">Vyberte disk zariadenia</string>
     <string name="firmware_usb_step_done">Done</string>
     <string name="firmware_usb_step_install_bootloader">Nainštalovať bootloader</string>
+    <string name="firmware_usb_step_install_bootloader_body">Kým nevyberiete Nainštalovať bootloader, nič sa nezapíše. Preskočiť preinštaluje firmvér bez neho.</string>
     <string name="firmware_usb_step_install_bootloader_pending">Pred zápisom uvidíte nainštalovanú a najnovšiu verziu.</string>
     <string name="firmware_usb_step_save">Uložte firmvér do zariadenia</string>
     <string name="firmware_usb_step_save_text">V dialógu výberu súborov vyberte disk zariadenia a uložte tam súbor. Zariadenie ho nainštaluje a reštartuje sa.</string>
@@ -2032,6 +2050,7 @@
     <string name="geofence_alerts_opt_in_desc">Dostanete upozornenie, keď uzly vstúpia do tohto geofencu alebo ho opustia</string>
     <string name="geofence_box_author_confirm">Potvrdiť oblasť</string>
     <string name="geofence_box_author_hint_viewport">Posunutím mapy ohraničte oblasť a potom klepnite na Potvrdiť oblasť</string>
+    <string name="geofence_box_corners_hint">Vyberte dva rohy na vymedzenie oblasti</string>
     <string name="geofence_box_use_view">Použiť aktuálne zobrazenie</string>
     <string name="geofence_edit_area">Upraviť oblasť</string>
     <string name="geofence_entered_body">%1$s entered %2$s</string>
@@ -2257,6 +2276,11 @@
     <string name="installed_firmware_version">Aktuálne nainštalovaná verzia</string>
     <string name="internal">Internal</string>
     <string name="interval_always_on">Always On</string>
+    <string name="intro_distance_filters_description">Filtrujte zoznam uzlov a mapu siete podľa vzdialenosti od vás.</string>
+    <string name="intro_distance_measurements_description">Zobrazovať vzdialenosť medzi vaším telefónom a ostatnými kompatibilnými uzlami mesh s pozíciou.</string>
+    <string name="intro_location">Poloha telefónu</string>
+    <string name="intro_location_description">MT_SW_APP používa polohu vášho telefónu na sprístupnenie viacerých funkcií. Oprávnenia polohy môžete kedykoľvek zmeniť v nastaveniach.</string>
+    <string name="intro_map_location_description">Zapína modrú bodku polohy vášho telefónu na mape siete.</string>
     <string name="intro_mtsw_ai_subtitle">Všetko beží úplne v zariadení, bez internetu: asistent odpovedá o sieti a aplikácii, prekladač a diktovanie pomáhajú s správami. Experimentálna funkcia, uvítame vaše poznámky k modelom.</string>
     <string name="intro_mtsw_ai_title">AI asistent a prekladač</string>
     <string name="intro_mtsw_diag_subtitle">Diagnostika na požiadanie a Sniffer ukazujú, čo sa v sieti naozaj deje.</string>
@@ -2288,6 +2312,7 @@
     <string name="intro_mtsw_terrain_title">Panoráma terénu</string>
     <string name="intro_mtsw_update_subtitle">Oznámenie o novom vydaní MT_SW_APP z GitHubu, s výberom testovacieho alebo stabilného kanála.</string>
     <string name="intro_mtsw_update_title">Aktualizácie aplikácie</string>
+    <string name="intro_share_location_description">Na odosielanie polohy do uzla použite GPS vášho telefónu namiesto hardvérovej GPS na uzle.</string>
     <string name="intro_welcome">Vitajte v</string>
     <string name="ip">IP</string>
     <string name="jump_to_latest_from">%1$s</string>
@@ -2419,6 +2444,15 @@
     <string name="link_quality_item">Časové limity: %1$d · uzavreté po opakovaných limitoch: %2$d · chyby: %3$d</string>
     <string name="link_quality_none">Nie sú zaznamenané žiadne problémy s spojením.</string>
     <string name="link_quality_title">Kvalita spojenia zariadení</string>
+    <string name="list_motion_scale">Mierka animácie zoznamov</string>
+    <string name="list_motion_style">Štýl zoznamov</string>
+    <string name="list_motion_style_fade">Iba prelínanie</string>
+    <string name="list_motion_style_slide">Iba posun na nové miesto</string>
+    <string name="list_motion_style_slide_fade">Posun na nové miesto a prelínanie</string>
+    <string name="list_reorder_delay">Preraďovanie zoznamu uzlov</string>
+    <string name="list_reorder_delay_off">Okamžite</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="list_reorder_delay_summary">Ako často môže zoznam uzlov meniť poradie, keď neustále prichádzajú pakety. Dlhší čas zoznam upokojí: uzol sa presunie jedným plynulým pohybom, nie mnohými trhnutiami.</string>
     <string name="live_update">Adaptívne oznámenia</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
     <string name="live_update_cpu">Procesor (CPU): %1$s</string>
@@ -2470,7 +2504,7 @@
     <string name="local_network_permission">Povolenie lokálnej siete</string>
     <string name="local_network_permission_blocked_rationale">Prístup k lokálnej sieti je vypnutý a Android sa už nebude pýtať. Zariadenie vo vašej Wi-Fi sa nedá nájsť ani dosiahnuť, kým ho nezapnete v nastaveniach aplikácie. Zariadenie na verejnej adrese alebo cez VPN nie je ovplyvnené.</string>
     <string name="local_network_permission_denied_hint">Prístup k lokálnej sieti je pre MT_SW_APP vypnutý. Ak je toto zariadenie vo vašej lokálnej sieti, pripojenie zlyhá, kým v systémových nastaveniach nepovolíte prístup k lokálnej sieti.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP potrebuje prístup k lokálnej sieti, aby našiel zariadenia vo vašej Wi-Fi a dosiahol ich. Hľadá iba v sieti, ku ktorej ste už pripojení. Bez neho sa zariadenie vo vašej Wi-Fi nedá dosiahnuť ani zadaním jeho adresy; zariadenie na verejnej adrese alebo cez VPN nie je ovplyvnené.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP potrebuje prístup k lokálnej sieti, aby našiel zariadenia vo vašej sieti Wi-Fi a dosiahol ich. Vyhľadáva iba v sieti, ku ktorej ste už pripojení. Bez tohto prístupu sa zariadenie vo vašej sieti Wi-Fi nedá dosiahnuť ani zadaním jeho adresy; zariadenie s verejnou adresou alebo cez VPN nie je ovplyvnené.</string>
     <string name="local_stats_bad">Chybné %1$d</string>
     <string name="local_stats_basic_enabled">Dodatočná telemetria</string>
     <string name="local_stats_basic_enabled_desc">V pakete: počet uzlov online a celkovo, prevádzka (odoslané, prijaté, chybné, duplikáty, preposlané, zahodené), zaťaženie kanála a čas vysielania, doba prevádzky a úroveň šumu.</string>
@@ -2771,7 +2805,6 @@
     <string name="mesh_hud_waiting_sensor">Čaká sa na senzor orientácie</string>
     <string name="mesh_hud_watch_step">Dávajte pozor, kam kráčate</string>
     <string name="mesh_map_location">Poloha na mape siete</string>
-    <string name="intro_map_location_description">Zapína modrú bodku polohy vášho telefónu na mape siete.</string>
     <string name="meshtastic_alerts_notifications_description">Kritické upozornenia odosielané uzlami v sieti mesh.</string>
     <string name="meshtastic_broadcast_notifications">Upozornenia na vysielané správy</string>
     <string name="meshtastic_broadcast_notifications_description">Správy odoslané do vašich kanálov.</string>
@@ -2792,6 +2825,13 @@
     <string name="meshtastic_waypoints_notifications">Upozornenia na body trasy</string>
     <string name="meshtastic_waypoints_notifications_description">Body trasy zdieľané v sieti mesh a prekročenia zón geofence.</string>
     <string name="message_device_managed">Toto zariadenie je spravované a môže ho meniť len vzdialený správca.</string>
+    <string name="message_motion_scale">Mierka animácie správ v chate</string>
+    <string name="message_motion_style">Štýl správ v chate</string>
+    <string name="message_motion_style_fade">Iba prelínanie</string>
+    <string name="message_motion_style_grow">Zväčšenie pri prelínaní</string>
+    <string name="message_motion_style_rise">Vysunutie zdola</string>
+    <string name="message_motion_style_side">Vysunutie zo strany odosielateľa</string>
+    <string name="message_pulse_scale">Mierka krúžku správ na mape</string>
     <string name="message_routing_error_admin_bad_session_key">Relácia správcu vypršala</string>
     <string name="message_routing_error_admin_bad_session_key_detail">Kľúč relácie správcu chýba, vypršal alebo je neplatný. Vyžiadajte si novú reláciu a skúste znova.</string>
     <string name="message_routing_error_admin_public_key_unauthorized">Kľúč správcu nie je autorizovaný</string>
@@ -2803,7 +2843,7 @@
     <string name="message_routing_error_got_nak_detail">Uzol odmietol túto správu. Skúste znova, keď sa zmení trasa.</string>
     <string name="message_routing_error_max_retransmit">Nepodarilo sa doručiť do siete mesh</string>
     <string name="message_routing_error_max_retransmit_detail">Žiadny uzol nepotvrdil túto správu. Skúste znova, keď budete mať lepší signál alebo širšie pokrytie siete mesh.</string>
-    <string name="message_routing_error_no_channel">Nezhoda kanála/kľúča</string>
+    <string name="message_routing_error_no_channel">Nesúlad kanála/kľúča</string>
     <string name="message_routing_error_no_channel_detail">Odosielateľ alebo príjemca nemohol pre túto správu použiť zodpovedajúci kanál/kľúč.</string>
     <string name="message_routing_error_no_interface">Chýba rádiové rozhranie</string>
     <string name="message_routing_error_no_interface_detail">Odosielateľ nemá pre túto správu použiteľné rádiové rozhranie.</string>
@@ -2823,6 +2863,12 @@
     <string name="message_routing_error_timeout_detail">Potvrdenie nebolo prijaté včas. Skúste znova, keď budete mať lepší signál alebo širšie pokrytie siete mesh.</string>
     <string name="message_routing_error_too_large">Správa je príliš veľká na odoslanie</string>
     <string name="message_routing_error_too_large_detail">Skráťte správu a odošlite ju znova.</string>
+    <string name="message_send_error_connection_lost">Spojenie sa stratilo</string>
+    <string name="message_send_error_connection_lost_detail">Spojenie so zariadením sa skončilo skôr, než túto správu potvrdilo. Po opätovnom pripojení to skúste znova.</string>
+    <string name="message_send_error_not_sent">Neodoslané</string>
+    <string name="message_send_error_not_sent_detail">Táto správa sa do zariadenia nedostala. Skúste to znova.</string>
+    <string name="message_send_error_radio_rejected">Zariadenie správu neprijalo</string>
+    <string name="message_send_error_radio_rejected_detail">Zariadenie odmietlo zaradiť správu do frontu, preto nebola odoslaná. Skúste to znova.</string>
     <string name="message_split_incomplete">Neúplná správa — chýba %1$d z %2$d častí</string>
     <string name="message_split_pending">Bude odoslaná ako %1$d správ</string>
     <string name="message_split_receiving">Prijímanie… (%1$d/%2$d)</string>
@@ -2852,6 +2898,7 @@
     <string name="mirror_eink_hint">Displej E-ink: obnovovanie je pomalé, preto dajte prednosť jednorazovému Obnoviť pred nepretržitým zrkadlením.</string>
     <string name="mirror_frame_info">%1$d×%2$d · snímka #%3$d</string>
     <string name="mirror_hint_keyboard_active">Šípky · Enter = OK · Esc = späť</string>
+    <string name="mirror_hint_select_touch">Klepnutím alebo kliknutím na obrazovku sa dotknite zariadenia, alebo potiahnutím prechádzajte</string>
     <string name="mirror_hint_tap_keyboard">Kliknutím na obrazovku ovládajte klávesnicou alebo ju posúvajte na navigáciu.</string>
     <string name="mirror_key_down">Dole</string>
     <string name="mirror_key_left">Vľavo</string>
@@ -2860,6 +2907,7 @@
     <string name="mirror_key_right">Vpravo</string>
     <string name="mirror_key_up">Hore</string>
     <string name="mirror_keyboard">Klávesnica</string>
+    <string name="mirror_no_frame_yet">Zatiaľ nebol prijatý žiadny snímok. Zapnite zrkadlenie alebo vyberte Obnoviť.</string>
     <string name="mirror_not_connected">Nie je pripojené žiadne zariadenie.</string>
     <string name="mirror_off">Zrkadlenie vypnuté</string>
     <string name="mirror_unsupported">Zrkadlenie obrazovky vyžaduje novší firmvér</string>
@@ -2920,6 +2968,7 @@
     <string name="mqtt_topic_finder_failed_error">Vzorka sa zastavila pre neočakávanú chybu.</string>
     <string name="mqtt_topic_finder_failed_filters">Broker nepovoľuje tieto filtre tém.</string>
     <string name="mqtt_topic_finder_finished">Zachytených %1$d správ v %2$d témach</string>
+    <string name="mqtt_topic_finder_footer_local">Počúva %1$s jednu minútu a nič nezverejňuje. Broker vidí vašu IP adresu a náhodný ID klienta, nie váš uzol. Vaša poloha sa k brokerovi nedostane; názvy miest v riadkoch pochádzajú z geokodéra tohto zariadenia, ktorý ich môže vyhľadať online. Výber témy vyplní pole Koreňová téma a nič sa nedostane k rádiu, kým neuložíte.</string>
     <string name="mqtt_topic_finder_geocode_failed">Nepodarilo sa zistiť názov miesta pre vašu polohu.</string>
     <string name="mqtt_topic_finder_level_city">Mesto</string>
     <string name="mqtt_topic_finder_level_community">Komunitná sieť mesh</string>
@@ -2997,6 +3046,8 @@
     <string name="mute_2_days">2 dni</string>
     <string name="mute_2_weeks">2 týždne</string>
     <string name="mute_add">Stlmiť upozornenia pre „%1$s“?</string>
+    <string name="mute_on_radio">Stlmiť na zariadení</string>
+    <string name="mute_on_radio_description">Stlmí bzučiak, LED a upozornenia na obrazovke tohto kanála na rádiu a jeho oznámenia vo všetkých aplikáciách pripojených k nemu</string>
     <string name="mute_remove">Zrušiť stlmenie upozornení pre „%1$s“?</string>
     <string name="mute_selected">Stlmiť vybrané</string>
     <string name="mute_sender_action">Stlmiť správy z tohto zariadenia na tomto kanáli</string>
@@ -3007,6 +3058,7 @@
     <string name="mute_status_muted_for_days">Stlmené na %1$d dní, %2$s hodín</string>
     <string name="mute_status_muted_for_hours">Stlmené na %1$s hodín</string>
     <string name="mute_status_unmuted">Nestlmené</string>
+    <string name="muted_on_radio">Stlmené na zariadení</string>
     <string name="name_cannot_be_empty">Názov nemôže byť prázdny.</string>
     <string name="nav_bar_haptics">Vibrácia pri zmene karty</string>
     <string name="nav_bar_hide">Skrývanie lišty pri posúvaní nadol</string>
@@ -3071,6 +3123,12 @@
     <string name="new_messages_below">Nové správy nižšie</string>
     <string name="new_node_seen">Zistený nový uzol: %1$s</string>
     <string name="new_nodes">Nové uzly</string>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="one">Zistený %1$d nový uzol</item>
+        <item quantity="few">Zistené %1$d nové uzly</item>
+        <item quantity="many">Zisteného %1$d nového uzla</item>
+        <item quantity="other">Zistených %1$d nových uzlov</item>
+    </plurals>
     <string name="next">Ďalej</string>
     <string name="nfc_disabled">NFC je vypnuté. Zapnite ho v systémových nastaveniach.</string>
     <string name="nitrate">Dusičnany</string>
@@ -3156,11 +3214,14 @@
     <string name="node_list_help_battery_medium">20 % až 49 %: klesá, je čas uvažovať o nabíjaní. Zobrazené červenou farbou.</string>
     <string name="node_list_help_battery_title">Úroveň batérie</string>
     <string name="node_list_help_battery_unknown">Z tohto uzla nie sú informácie o batérii.</string>
+    <string name="node_list_help_hops_body">Skoky je počet zariadení, ktorými paket prešiel, kým dorazil k vášmu rádiu. Svieti len pruh s číslom skoku. Jeho farba ukazuje, ako ďaleko uzol je: žltá pre 1 skok, oranžová pre 3, červená pre 5 a fialová pre 7, skoky medzi nimi majú zmiešané odtiene. Čím ďalej, tým teplejšia a fialovejšia je farba a tým je spojenie zvyčajne slabšie. „Cez“ je zariadenie, ktorým sa posledný paket od tohto uzla dostal až k vám, teda posledné preposielajúce zariadenie na ceste.</string>
+    <string name="node_list_help_hops_title">Skoky a „cez“</string>
     <string name="node_list_help_node_details">Podrobnosti uzla</string>
     <string name="node_list_help_roles_title">Roly uzlov</string>
     <string name="node_list_help_title">Pomoc k zoznamu uzlov</string>
     <string name="node_list_long_click_label">Možnosti uzla</string>
     <string name="node_not_heard_on_current_lora">Nepočuté pri vašich aktuálnych nastaveniach LoRa</string>
+    <string name="node_relay_via">cez %1$s</string>
     <string name="node_request_send_failed">Žiadosť sa nepodarilo odoslať. Skúste to znova.</string>
     <string name="node_restarting">Reštartovanie…</string>
     <string name="node_show_on_map">Zobraziť na mape</string>
@@ -3415,6 +3476,7 @@
     <string name="open_settings">Otvoriť nastavenia</string>
     <string name="open_source_description">MT_SW_APP je zostavený s použitím týchto knižníc s otvoreným zdrojovým kódom. Dotknutím sa knižnice zobrazíte jej licenciu.</string>
     <string name="open_source_libraries">Knižnice s otvoreným zdrojom</string>
+    <string name="open_source_libraries_intro">MT_SW je vytvorený s týmito knižnicami s otvoreným zdrojovým kódom. Vyberte ľubovoľnú knižnicu a zobrazte si jej licenciu.</string>
     <string name="open_wifi_settings">Otvoriť nastavenia Wi-Fi</string>
     <string name="options">Možnosti</string>
     <string name="orient_north">Orientovať na sever</string>
@@ -3441,6 +3503,16 @@
     <string name="packet_authenticity_strict_summary">Zobrazovať a spracúvať iba kryptograficky overené pakety siete mesh. Staršie uzly a príliš veľké pakety môžu zmiznúť.</string>
     <string name="packet_authenticity_strict_title">Zapnúť prísne overovanie?</string>
     <string name="packet_authenticity_unsupported">Toto pripojené zariadenie nepodporuje overovanie podpisov paketov.</string>
+    <string name="page_motion_scale">Mierka animácie prechodov medzi obrazovkami</string>
+    <string name="page_motion_scale_off">Vypnuté</string>
+    <string name="page_motion_scale_summary">Vľavo vypnuté; čím viac doprava, tým dlhšie animácie trvajú a tým ďalej sa pohybujú. Normál je ×1.</string>
+    <string name="page_motion_style">Prechody medzi obrazovkami</string>
+    <string name="page_motion_style_depth">Hĺbka (priblíženie)</string>
+    <string name="page_motion_style_fade">Prelínanie (ako v pôvodnej aplikácii)</string>
+    <string name="page_motion_style_rise">Vynorenie zdola</string>
+    <string name="page_motion_style_slide">Vysunutie z boku</string>
+    <string name="page_motion_style_soft">Jemné (prelínanie a zväčšovanie)</string>
+    <string name="page_motion_style_summary">Ako jedna obrazovka ustupuje druhej. Mapa sa vždy len prelína, aby posúvanie zostalo plynulé.</string>
     <string name="pax">PAX</string>
     <string name="pax_ble_format">B:%1$d</string>
     <string name="pax_ble_marker">BLE: %1$s</string>
@@ -3462,7 +3534,11 @@
     <string name="permission_notifications_summary">Upozorniť na správy, nové uzly a nízku úroveň batérie</string>
     <string name="permission_state_allowed">Povolené</string>
     <string name="permission_state_approximate_only">Iba približná. Zdieľanie polohy so sieťou mesh vyžaduje presnú polohu.</string>
+    <string name="permission_state_blocked_settings">Blokované — vyberte na otvorenie systémových nastavení</string>
+    <string name="permission_state_denied_allow">Zamietnuté — vyberte na povolenie</string>
     <string name="permission_state_not_asked">Ešte sa nepýtalo</string>
+    <string name="permission_state_not_required">Na tomto zariadení nie je potrebné</string>
+    <string name="permission_state_unavailable">Tu nie je k dispozícii</string>
     <string name="permissions">Oprávnenia</string>
     <string name="permissions_all_allowed">Všetky povolené</string>
     <string name="permissions_hide">Skryť oprávnenia</string>
@@ -3475,11 +3551,7 @@
     <string name="permissions_nothing_needed">Nič nevyžaduje vašu pozornosť</string>
     <string name="permissions_show">Zobraziť oprávnenia</string>
     <string name="phone_location">Poloha telefónu</string>
-    <string name="intro_location">Poloha telefónu</string>
     <string name="phone_location_description">MT_SW_APP používa polohu vášho telefónu na sprístupnenie viacerých funkcií. Oprávnenia polohy môžete kedykoľvek zmeniť v nastaveniach.</string>
-    <string name="intro_location_description">MT_SW_APP používa polohu vášho telefónu na sprístupnenie viacerých funkcií. Oprávnenia polohy môžete kedykoľvek zmeniť v nastaveniach.</string>
-    <string name="app_too_old_for_firmware">Táto aplikácia je príliš stará na komunikáciu s firmvérom tohto zariadenia. Aktualizujte aplikáciu a pripojte sa znova.</string>
-    <string name="intro_distance_filters_description">Filtrujte zoznam uzlov a mapu siete podľa vzdialenosti od vás.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="photo_folder_auto">Fotografie urobené v aplikácii sa ukladajú do albumu MT_SW. Album sa vytvorí automaticky pri prvej fotografii.</string>
     <string name="photo_folder_change">Zmeniť priečinok</string>
@@ -3935,6 +4007,11 @@
     <string name="pm_status_pm_error">Chyba PM</string>
     <string name="pm_status_rht_error">Chyba RH&amp;T</string>
     <string name="pm_status_unknown_flags">Neznáme príznaky 0x%1$s</string>
+    <string name="pop_motion_scale">Mierka animácie kariet a okien</string>
+    <string name="pop_motion_style">Štýl kariet a okien</string>
+    <string name="pop_motion_style_fade">Iba prelínanie</string>
+    <string name="pop_motion_style_grow">Zväčšenie s prelínaním</string>
+    <string name="pop_motion_style_rise">Vysunutie zdola s prelínaním</string>
     <string name="port_desc_admin">vzdialené administračné príkazy</string>
     <string name="port_desc_alert">kritické alarmy (SOS)</string>
     <string name="port_desc_detection_sensor">modul detekčného senzora</string>
@@ -3985,6 +4062,7 @@
     <string name="port_name_unknown">Port</string>
     <string name="port_name_waypoint">Bod na mape</string>
     <string name="port_name_zps">ZPS</string>
+    <string name="position_config_set_fixed_from_device">Nastaviť podľa polohy tohto zariadenia</string>
     <string name="position_location_blocked">Poloha je pre túto stránku zablokovaná. Povoľte ju v nastaveniach stránky v prehliadači.</string>
     <string name="position_location_unavailable">Prehliadač nemohol zistiť polohu.</string>
     <string name="potassium">Draslík</string>
@@ -4074,6 +4152,7 @@
     <string name="propagation_source">Údaje o počasí: Open-Meteo.com (CC BY 4.0)</string>
     <string name="propagation_title">Šírenie (predpoveď počasia)</string>
     <string name="propagation_update_all">Aktualizovať všetky oblasti</string>
+    <string name="provide_device_location_to_mesh">Zdieľať polohu tohto zariadenia do mesh</string>
     <string name="provider_name_exists">Názov poskytovateľa už existuje.</string>
     <string name="ptt_pin">Pin PTT (Push-To-Talk)</string>
     <string name="public_key_changed">Verejný kľúč zmenený</string>
@@ -4147,6 +4226,7 @@
     <string name="radio_count">Číslica s počtom pripojených zariadení</string>
     <string name="radio_count_hide">Skrývať</string>
     <string name="radio_count_show">Zobrazovať</string>
+    <string name="radio_db_cache_limit_summary">Koľko databáz zariadení aplikácia uchováva naraz (samostatná pre každé zariadenie, či sa pripájate cez Bluetooth, Wi-Fi alebo USB). Minimum je 3, pretože naraz môžu byť pripojené až 3 zariadenia; databázy vašich uložených zariadení sa nikdy nemažú. Keď sa pridá ďalšia, vymaže sa databáza najdlhšie nepoužitého iného zariadenia.</string>
     <string name="radio_setup_beacons_body">Blízke zariadenia vás môžu pozvať do svojej siete mesh. Počúvanie zachováva pozvánky, ktoré počuje vaše zariadenie; pripojte sa k jednej, aby ste mohli použiť jej kanál.</string>
     <string name="radio_setup_beacons_headline">Blízke siete mesh</string>
     <string name="radio_setup_beacons_listening">Počúva signály pozvánok</string>
@@ -4165,6 +4245,7 @@
     <string name="radio_setup_region_body">Vyberte región, v ktorom zariadenie používate. Určuje frekvencie a výkon, ktoré zariadenie smie používať.</string>
     <string name="radio_setup_region_none">Žiadny región nezodpovedá.</string>
     <string name="radio_setup_region_search">Hľadať regióny</string>
+    <string name="radio_setup_region_suggested_locale">Navrhnuté podľa nastavení jazyka a regiónu. Potvrďte ho alebo vyberte iné.</string>
     <string name="radio_setup_restart_notice">Zariadenie sa po uložení reštartuje. Nastavenie pokračuje po opätovnom pripojení.</string>
     <string name="radio_setup_title">Nastavenie zariadenia</string>
     <string name="radio_slot_background">Pripojené na pozadí</string>
@@ -4353,6 +4434,11 @@
     <string name="ringtone_play_on_node_unsaved">Najprv uložte zvonček, aby sa dal prehrať na uzle.</string>
     <string name="role">Rola zariadenia</string>
     <string name="role_client_base">Základný klient</string>
+    <string name="route_motion_scale">Mierka animácie trasy</string>
+    <string name="route_motion_style">Štýl trasy</string>
+    <string name="route_motion_style_both">Prelínanie a zväčšenie</string>
+    <string name="route_motion_style_fade">Prelínanie</string>
+    <string name="route_motion_style_thicken">Čiary rastú od tenkých</string>
     <string name="route_playback_pause">Pauza</string>
     <string name="route_playback_play">Odtwarzaj</string>
     <string name="route_playback_reading">Počuté: %1$s · %2$d dBm%3$s</string>
@@ -4836,6 +4922,7 @@
     <string name="schema_power_is_power_saving_description">Uspí všetko, čo sa dá, pri rolách Tracker a Sensor aj LoRa zariadenie. Toto nastavenie nepoužívajte, ak chcete zariadenie používať s aplikáciami v telefóne alebo ak používate zariadenie bez používateľského tlačidla.</string>
     <string name="schema_power_min_wake_secs">Minimálny čas prebudenia</string>
     <string name="schema_power_min_wake_secs_description">Ako dlho zostane zariadenie hore po spracovaní paketu prijatého počas ľahkého spánku. Hodnota 0 ponechá predvolených desať sekúnd firmvéru.</string>
+    <string name="schema_power_ocv_keywords">ocv|napätie otvoreného obvodu|batéria|kalibrácia|článok</string>
     <string name="schema_power_on_battery_shutdown_after_secs">Vypnutie pri strate napájania</string>
     <string name="schema_power_on_battery_shutdown_after_secs_description">Ako dlho po odpojení externého napájania sa zariadenie vypne. Hodnota 0 funkciu vypne; hodnoty pod 30 sekúnd sa zvýšia na 30.</string>
     <string name="schema_power_sds_secs">Trvanie veľmi hlbokého spánku</string>
@@ -5027,7 +5114,6 @@
     <string name="share_contact_subject">Kontakt Meshtastic</string>
     <string name="share_location">Zdieľať polohu</string>
     <string name="share_location_description">Na odosielanie polohy do uzla použite GPS vášho telefónu namiesto hardvérovej GPS na uzle.</string>
-    <string name="intro_share_location_description">Na odosielanie polohy do uzla použite GPS vášho telefónu namiesto hardvérovej GPS na uzle.</string>
     <string name="share_qr_subtext">Naskenujte tento kód aplikáciou MT_SW_APP na inom zariadení, aby sa tam pridal.</string>
     <string name="share_your_location_in_real_time">Zdieľajte svoju polohu v reálnom čase a koordinujte svoju skupinu pomocou integrovaných funkcií GPS.</string>
     <string name="shared_contact_no_public_key">Tento kontakt nemá verejný kľúč, preto ho nie je možné importovať. Kontakt bez kľúča vymaže každý kľúč, ktorý už zariadenie pre tento uzol má. Požiadajte odosielateľa, aby ho zdieľal znova, keď jeho uzol vymení kľúče.</string>
@@ -5075,6 +5161,7 @@
         <item quantity="many">Počutých %1$d uzlov</item>
         <item quantity="other">Počutých %1$d uzlov</item>
     </plurals>
+    <string name="signal_survey_summary">Iba počúva: zaznamenáva signál každého paketu, ktorý rádio zachytí, s polohou tohto zariadenia, a zobrazuje ho na mape. Nič sa neodosiela a záznam zostáva v tomto zariadení.</string>
     <string name="signal_survey_title">Meranie signálu</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">Ešte %1$d priamo počutý uzol nezdieľa polohu</item>
@@ -5572,6 +5659,7 @@
     <string name="translator_warning_title">Zapnúť offline prekladač?</string>
     <string name="transmit_disabled">Vysielanie je vypnuté</string>
     <string name="transmit_disabled_summary">Toto zariadenie dokáže prijímať, ale cez LoRa nič neodošle.</string>
+    <string name="transparent_mode_banner_details">Správy a aktualizácie uzlov nebudú fungovať. Vyberte pre podrobnosti.</string>
     <string name="transparent_mode_banner_title">Transparentný režim je zapnutý</string>
     <string name="transparent_mode_enable_confirm">Zapnúť</string>
     <string name="transparent_mode_enable_title">Zapnúť transparentný režim?</string>
@@ -5725,6 +5813,7 @@
     <string name="user_string">Reťazec používateľa</string>
     <string name="userinfo">Informácie o používateľovi</string>
     <string name="uv_lux">UV Lux</string>
+    <string name="value_motion_scale">Mierka animácie zmeny farby</string>
     <string name="vanity_any_color">Ľubovoľná farba</string>
     <string name="vanity_apply">Použiť</string>
     <string name="vanity_brightness">Jas</string>
@@ -5952,6 +6041,7 @@
     <string name="xr_link_marginal">Fresnelova zóna čiastočne zakrytá</string>
     <string name="xr_link_title">%1$s → %2$s</string>
     <string name="xr_link_unknown">Údaje o nadmorskej výške nie sú dostupné</string>
+    <string name="xr_panel_open">Otvoriť v paneli</string>
     <string name="xr_relay_details">Stožiar %1$s · predpokladaných %2$s MHz · podržte na presun</string>
     <string name="xr_relay_title">Preposielač tu vidí %1$d z %2$d</string>
     <string name="xr_table_gestures">Ťuknutím na povrch ho umiestnite. Roztiahnutím zmeníte veľkosť, potiahnutím otočíte. Ťuknutím na dva názvy uzlov skontrolujete spojenie; podržaním terénu naplánujete preposielač.</string>
@@ -5966,87 +6056,4 @@
     <string name="xr_terrain_zoom">Priblíženie</string>
     <string name="zoom_in">Priblížiť</string>
     <string name="zoom_out">Oddialiť</string>
-    <string name="message_send_error_connection_lost">Spojenie sa stratilo</string>
-    <string name="message_send_error_connection_lost_detail">Spojenie so zariadením sa skončilo skôr, než túto správu potvrdilo. Po opätovnom pripojení to skúste znova.</string>
-    <string name="message_send_error_not_sent">Neodoslané</string>
-    <string name="message_send_error_not_sent_detail">Táto správa sa do zariadenia nedostala. Skúste to znova.</string>
-    <string name="message_send_error_radio_rejected">Zariadenie správu neprijalo</string>
-    <string name="message_send_error_radio_rejected_detail">Zariadenie odmietlo zaradiť správu do frontu, preto nebola odoslaná. Skúste to znova.</string>
-    <string name="mute_on_radio">Stlmiť na zariadení</string>
-    <string name="muted_on_radio">Stlmené na zariadení</string>
-    <string name="page_motion_style">Prechody medzi obrazovkami</string>
-    <string name="page_motion_style_summary">Ako jedna obrazovka ustupuje druhej. Mapa sa vždy len prelína, aby posúvanie zostalo plynulé.</string>
-    <string name="page_motion_style_slide">Vysunutie z boku</string>
-    <string name="page_motion_style_depth">Hĺbka (priblíženie)</string>
-    <string name="page_motion_style_rise">Vynorenie zdola</string>
-    <string name="page_motion_style_soft">Jemné (prelínanie a zväčšovanie)</string>
-    <string name="page_motion_style_fade">Prelínanie (ako v pôvodnej aplikácii)</string>
-    <string name="page_motion_scale">Mierka animácie prechodov medzi obrazovkami</string>
-    <string name="page_motion_scale_summary">Vľavo vypnuté; čím viac doprava, tým dlhšie animácie trvajú a tým ďalej sa pohybujú. Normál je ×1.</string>
-    <string name="page_motion_scale_off">Vypnuté</string>
-    <string name="pop_motion_scale">Mierka animácie kariet a okien</string>
-    <string name="pop_motion_style">Štýl kariet a okien</string>
-    <string name="pop_motion_style_grow">Zväčšenie s prelínaním</string>
-    <string name="pop_motion_style_rise">Vysunutie zdola s prelínaním</string>
-    <string name="pop_motion_style_fade">Iba prelínanie</string>
-    <string name="list_motion_scale">Mierka animácie zoznamov</string>
-    <string name="list_motion_style">Štýl zoznamov</string>
-    <string name="list_motion_style_slide_fade">Posun na nové miesto a prelínanie</string>
-    <string name="list_motion_style_slide">Iba posun na nové miesto</string>
-    <string name="list_motion_style_fade">Iba prelínanie</string>
-    <string name="message_motion_scale">Mierka animácie správ v chate</string>
-    <string name="message_motion_style">Štýl správ v chate</string>
-    <string name="message_motion_style_rise">Vysunutie zdola</string>
-    <string name="message_motion_style_side">Vysunutie zo strany odosielateľa</string>
-    <string name="message_motion_style_grow">Zväčšenie pri prelínaní</string>
-    <string name="message_motion_style_fade">Iba prelínanie</string>
-    <string name="route_motion_scale">Mierka animácie trasy</string>
-    <string name="route_motion_style">Štýl trasy</string>
-    <string name="route_motion_style_fade">Prelínanie</string>
-    <string name="route_motion_style_thicken">Čiary rastú od tenkých</string>
-    <string name="route_motion_style_both">Prelínanie a zväčšenie</string>
-    <string name="chart_motion_scale">Mierka animácie grafov</string>
-    <string name="chart_motion_style">Štýl grafov</string>
-    <string name="chart_motion_style_left">Kreslenie zľava</string>
-    <string name="chart_motion_style_bottom">Vysúvanie zdola</string>
-    <string name="chart_motion_style_fade">Prelínanie</string>
-    <string name="chart_motion_style_right">Od najnovších dát (vpravo)</string>
-    <string name="chart_motion_style_center">Od stredu smerom von</string>
-    <string name="chart_motion_style_steps">Po krokoch</string>
-    <string name="value_motion_scale">Mierka animácie zmeny farby</string>
-    <string name="message_pulse_scale">Mierka krúžku správ na mape</string>
-    <string name="list_reorder_delay">Preraďovanie zoznamu uzlov</string>
-    <string name="list_reorder_delay_summary">Ako často môže zoznam uzlov meniť poradie, keď neustále prichádzajú pakety. Dlhší čas zoznam upokojí: uzol sa presunie jedným plynulým pohybom, nie mnohými trhnutiami.</string>
-    <string name="list_reorder_delay_off">Okamžite</string>
-    <string name="list_reorder_delay_seconds">%1$s s</string>
-    <string name="node_relay_via">cez %1$s</string>
-    <string name="node_list_help_hops_title">Skoky a „cez“</string>
-    <string name="node_list_help_hops_body">Skoky je počet zariadení, ktorými paket prešiel, kým dorazil k vášmu rádiu. Svieti len pruh s číslom skoku. Jeho farba ukazuje, ako ďaleko uzol je: žltá pre 1 skok, oranžová pre 3, červená pre 5 a fialová pre 7, skoky medzi nimi majú zmiešané odtiene. Čím ďalej, tým teplejšia a fialovejšia je farba a tým je spojenie zvyčajne slabšie. „Cez“ je zariadenie, ktorým sa posledný paket od tohto uzla dostal až k vám, teda posledné preposielajúce zariadenie na ceste.</string>
-    <string name="chirpy_hop_controls_any_input">Klepnutím alebo kliknutím skočte, potiahnutím nadol sa skrčte</string>
-    <string name="config_device_use_device_tz">Použiť časové pásmo tohto zariadenia</string>
-    <string name="connection_stopped_retrying_select">Opakovanie zastavené. Vyberte Pripojiť a skúste to znova.</string>
-    <string name="discovery_keep_awake_description">Udrží toto zariadenie v bdelom stave, aby dlhé skenovanie nezmeškalo rádiové pakety. Odporúča sa.</string>
-    <string name="firmware_usb_step_install_bootloader_body">Kým nevyberiete Nainštalovať bootloader, nič sa nezapíše. Preskočiť preinštaluje firmvér bez neho.</string>
-    <string name="geofence_box_corners_hint">Vyberte dva rohy na vymedzenie oblasti</string>
-    <string name="mirror_hint_select_touch">Klepnutím alebo kliknutím na obrazovku sa dotknite zariadenia, alebo potiahnutím prechádzajte</string>
-    <string name="mirror_no_frame_yet">Zatiaľ nebol prijatý žiadny snímok. Zapnite zrkadlenie alebo vyberte Obnoviť.</string>
-    <string name="mqtt_topic_finder_footer_local">Počúva %1$s jednu minútu a nič nezverejňuje. Broker vidí vašu IP adresu a náhodný ID klienta, nie váš uzol. Vaša poloha sa k brokerovi nedostane; názvy miest v riadkoch pochádzajú z geokodéra tohto zariadenia, ktorý ich môže vyhľadať online. Výber témy vyplní pole Koreňová téma a nič sa nedostane k rádiu, kým neuložíte.</string>
-    <string name="mute_on_radio_description">Stlmí bzučiak, LED a upozornenia na obrazovke tohto kanála na rádiu a jeho oznámenia vo všetkých aplikáciách pripojených k nemu</string>
-    <string name="open_source_libraries_intro">MT_SW je vytvorený s týmito knižnicami s otvoreným zdrojovým kódom. Vyberte ľubovoľnú knižnicu a zobrazte si jej licenciu.</string>
-    <string name="permission_state_blocked_settings">Blokované — vyberte na otvorenie systémových nastavení</string>
-    <string name="permission_state_denied_allow">Zamietnuté — vyberte na povolenie</string>
-    <string name="position_config_set_fixed_from_device">Nastaviť podľa polohy tohto zariadenia</string>
-    <string name="radio_setup_region_suggested_locale">Navrhnuté podľa nastavení jazyka a regiónu. Potvrďte ho alebo vyberte iné.</string>
-    <string name="signal_survey_summary">Iba počúva: zaznamenáva signál každého paketu, ktorý rádio zachytí, s polohou tohto zariadenia, a zobrazuje ho na mape. Nič sa neodosiela a záznam zostáva v tomto zariadení.</string>
-    <string name="transparent_mode_banner_details">Správy a aktualizácie uzlov nebudú fungovať. Vyberte pre podrobnosti.</string>
-    <string name="bluetooth_permission_ungated">MT_SW sa pripája k vašej rádiostanici cez Bluetooth, USB alebo sieť a teraz nie je čo povoliť.</string>
-    <string name="permission_state_not_required">Na tomto zariadení nie je potrebné</string>
-    <string name="permission_state_unavailable">Tu nie je k dispozícii</string>
-    <string name="provide_device_location_to_mesh">Zdieľať polohu tohto zariadenia do mesh</string>
-    <string name="clean_nodes_progress">Odstraňovanie z rádia: %1$d z %2$d</string>
-    <string name="desktop_menu_open_map">Otvoriť mapu v novom okne</string>
-    <string name="desktop_menu_window">Okno</string>
-    <string name="desktop_tray_status_battery">Batéria %1$d%</string>
-    <string name="desktop_tray_status_unread">Neprečítané: %1$d</string>
-    <string name="xr_panel_open">Otvoriť v paneli</string>
 </resources>

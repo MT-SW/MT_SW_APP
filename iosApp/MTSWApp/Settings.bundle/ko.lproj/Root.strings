@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "앱 알림";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "어떤 이벤트에 알림을 표시할지 정합니다. 알림의 시스템 설정(소리, 배너, 배지, 잠금 화면)은 위의 알림 항목에서 설정합니다.";
+"Direct message notifications" = "직접 메시지 알림";
+"New node notifications" = "새 노드 알림";
+"Low battery notifications" = "배터리 부족 알림";
+"Reaction notifications" = "반응 알림";
+"Waypoint notifications" = "웨이포인트 알림";
+"Alarm notifications" = "경보 알림";
+"Notices from the radio" = "기기에서 오는 알림";
+"Update notifications" = "업데이트 알림";
+"Node activity (a node is active)" = "노드 활동 (노드가 활성 상태)";
+"Node watchdog (a node is silent)" = "노드 감시 (노드가 응답 없음)";
+"Notification sound while the app is open" = "앱이 열려 있을 때 알림 소리";

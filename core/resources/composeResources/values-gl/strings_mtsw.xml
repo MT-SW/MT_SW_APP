@@ -759,7 +759,7 @@
         <item quantity="other">Baixar este valor eliminará de forma permanente o historial gardado de %1$d dispositivos.</item>
     </plurals>
     <string name="call_sign">Indicativo</string>
-    <string name="call_sign_summary">O teu indicativo de radioafeccionado, até 8 caracteres</string>
+    <string name="call_sign_summary">O teu indicativo de radioafeccionado, ata 7 caracteres</string>
     <string name="camera_blocked_in_browser">O acceso á cámara está bloqueado para este sitio. Permítello nos axustes do sitio do navegador, ou escanea un código QR desde unha imaxe.</string>
     <string name="camera_permission_rationale">Permite o acceso á cámara para escanear códigos QR.</string>
     <string name="camera_unavailable">Non se puido iniciar a cámara. Téntao de novo, ou pecha e volve abrir o escáner.</string>
@@ -2574,7 +2574,7 @@
     <string name="local_network_permission">Permiso de rede local</string>
     <string name="local_network_permission_blocked_rationale">O acceso á rede local está desactivado e Android non volverá preguntar. Un dispositivo na túa rede Wi‑Fi non se pode atopar nin alcanzar ata que o actives nos axustes da aplicación. Un dispositivo cun enderezo público ou a través dunha VPN non se ve afectado.</string>
     <string name="local_network_permission_denied_hint">O acceso á rede local está desactivado para MT_SW_APP. Se este dispositivo está na túa rede local, a conexión fallará ata que permitas o acceso á rede local nos axustes do sistema.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP necesita acceso á rede local para atopar e alcanzar dispositivos na túa rede Wi‑Fi. Mira só a rede á que xa estás conectado. Sen ese acceso aínda podes conectarte a un dispositivo escribindo o seu enderezo.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP necesita acceso á rede local para atopar e contactar dispositivos na túa Wi-Fi. Só busca na rede á que xa estás conectado. Sen el, un dispositivo na túa Wi-Fi non se pode contactar nin escribindo o seu enderezo; un dispositivo cun enderezo público ou a través dunha VPN non se ve afectado.</string>
     <string name="local_stats_bad">Erróneos %1$d</string>
     <string name="local_stats_basic_enabled">Telemetría extra</string>
     <string name="local_stats_basic_enabled_desc">No paquete: número de nodos en liña e en total, tráfico (enviados, recibidos, erróneos, duplicados, retransmitidos, descartados), carga do canle e tempo de emisión, tempo de funcionamento e nivel de ruído.</string>
@@ -2938,7 +2938,7 @@
     <string name="message_routing_error_got_nak_detail">Un nodo rexeitou esta mensaxe. Volve intentalo cando cambie a ruta.</string>
     <string name="message_routing_error_max_retransmit">Non se puido entregar á rede mesh</string>
     <string name="message_routing_error_max_retransmit_detail">Ningún nodo confirmou esta mensaxe. Volve intentalo cando teñas mellor sinal ou máis cobertura da rede mesh.</string>
-    <string name="message_routing_error_no_channel">Non se seleccionou canle</string>
+    <string name="message_routing_error_no_channel">Incompatibilidade de canal/chave</string>
     <string name="message_routing_error_no_channel_detail">O remitente ou o destinatario non puido usar unha canle ou chave coincidente para esta mensaxe.</string>
     <string name="message_routing_error_no_interface">Sen interface de radio</string>
     <string name="message_routing_error_no_interface_detail">O remitente non ten unha interface de radio utilizable para esta mensaxe.</string>

@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Notifications de l'application";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Les événements qui affichent une notification. Les réglages système des notifications (son, bannières, pastille, écran verrouillé) se trouvent sur la ligne Notifications ci-dessus.";
+"Direct message notifications" = "Notifications de messages directs";
+"New node notifications" = "Notifications de nouveaux nœuds";
+"Low battery notifications" = "Notifications de batterie faible";
+"Reaction notifications" = "Notifications de réactions";
+"Waypoint notifications" = "Notifications de points de passage";
+"Alarm notifications" = "Notifications d'alarme";
+"Notices from the radio" = "Avis de l'appareil";
+"Update notifications" = "Notifications de mise à jour";
+"Node activity (a node is active)" = "Activité des nœuds (un nœud est actif)";
+"Node watchdog (a node is silent)" = "Surveillance des nœuds (un nœud est silencieux)";
+"Notification sound while the app is open" = "Son de notification pendant que l'application est ouverte";

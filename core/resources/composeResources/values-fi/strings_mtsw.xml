@@ -596,6 +596,7 @@
     <string name="ble_rssi_signal">Bluetooth RSSI</string>
     <string name="bluetooth_fixed_pin_range">Kuusi numeroa, 100000–999999</string>
     <string name="bluetooth_permission_browser">Selain kysyy joka kerta, mitä laitetta käytetään Bluetooth- tai USB-yhteyttä muodostettaessa, joten nyt ei tarvitse sallia mitään. Bluetooth toimii Chromessa, Edgessä ja Operassa.</string>
+    <string name="bluetooth_permission_ungated">MT_SW yhdistää radioosi Bluetoothin, USB:n tai verkon kautta, eikä nyt ole mitään sallittavaa.</string>
     <string name="bridge_pairing_accept">Parita</string>
     <string name="bridge_pairing_code">Toinen laite haluaa muodostaa parin. Tarkista, että se näyttää saman koodin: %1$s</string>
     <string name="bridge_pairing_no_code">Toinen laite haluaa muodostaa parin tämän tietokoneen kanssa.</string>
@@ -660,6 +661,14 @@
     </plurals>
     <string name="channel_slots_used">Käytössä olevat kanavapaikat: %1$d / %2$d</string>
     <string name="channel_update_failed">Laitteesi kanavia ei voitu päivittää.</string>
+    <string name="chart_motion_scale">Kaavioiden animaation mittakaava</string>
+    <string name="chart_motion_style">Kaaviotyyli</string>
+    <string name="chart_motion_style_bottom">Nousee alhaalta</string>
+    <string name="chart_motion_style_center">Keskeltä ulospäin</string>
+    <string name="chart_motion_style_fade">Häivytys sisään</string>
+    <string name="chart_motion_style_left">Piirtyy vasemmalta</string>
+    <string name="chart_motion_style_right">Uusimmasta datasta (oikealta)</string>
+    <string name="chart_motion_style_steps">Askelittain</string>
     <string name="chart_style">Kaavioiden tyyli</string>
     <string name="chart_style_flat">Tasainen (kuten ennen)</string>
     <string name="chart_style_glass">3D-lasi (liukuväri ja kiilto)</string>
@@ -679,6 +688,7 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Takaisin päivitykseen</string>
     <string name="chirpy_hop_best">ENNÄTYS %1$s</string>
+    <string name="chirpy_hop_controls_any_input">Napauta tai klikkaa hypätäksesi, pyyhkäise alas kyykistyäksesi</string>
     <string name="chirpy_hop_game_over">PELI PÄTTYI</string>
     <string name="chirpy_hop_play">Pelaa Chirpy Hopia</string>
     <string name="chirpy_hop_play_again">Pelaa uudelleen</string>
@@ -690,6 +700,7 @@
     <string name="clean_app_node_db_description">Tyhjentää vain sovellukseen tallennetun solmuluettelon ilman yhteyttä laitteeseen, joten se toimii myös yhteyden ollessa katkaistuna. Yhdistetty laite lähettää solmunsa uudelleen seuraavassa synkronoinnissa.</string>
     <string name="clean_app_node_db_keep_favorites">Säilytä suosikkisolmut</string>
     <string name="clean_mismatched_key_nodes">Vain solmut, joiden avain ei täsmää (poistetaan sovelluksesta ja laitteesta)</string>
+    <string name="clean_nodes_progress">Poistetaan radiolaitteelta: %1$d / %2$d</string>
     <string name="clean_unknown_nodes_any_date">Älä huomioi päivämäärää: kaikki tuntemattomat solmut ilman avainta</string>
     <string name="codec2_sample_rate">CODEC2:n näytteenottotaajuus</string>
     <string name="codec_2_enabled">CODEC 2 käytössä</string>
@@ -724,6 +735,7 @@
     <string name="compat_tip_8">Reitinselvityksen luettelosta näkyy, mitkä tarkistukset teit käsin ja mitkä suoritettiin itsestään.</string>
     <string name="compat_tip_9">Tabletilla ja tietokoneella voit vetää keskusteluluettelon ja viestien välistä erotinta ja asettaa leveyden mieleisekseesi.</string>
     <string name="compat_tips_title">Tiesitkö, että…</string>
+    <string name="config_device_use_device_tz">Käytä tämän laitteen aikavyöhykettä</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_preset_default">Presetin oletus (%1$s)</string>
     <string name="config_lora_frequency_offset">Taajuussiirtymä (kHz)</string>
@@ -760,6 +772,7 @@
         <item quantity="other">Yritetään uudelleen %1$d sekunnin kuluttua (yritys %2$d)</item>
     </plurals>
     <string name="connection_retry_now">Yritetään nyt uudelleen (yritys %1$d)</string>
+    <string name="connection_stopped_retrying_select">Uudelleenyritykset pysäytetty. Valitse Yhdistä yrittääksesi uudelleen.</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1029,6 +1042,10 @@
     <string name="debug_tab_mirror">Näytön peilaus</string>
     <string name="deep_link_connect_with_pin_message">Linkki pyytää tätä sovellusta muodostamaan parin laitteen kanssa osoitteessa %1$s PIN-koodilla %2$s ja yhdistämään siihen. PIN-koodi kopioidaan, jotta voit liittää sen, jos sitä kysytään. Jatka vain, jos luotat linkin lähteeseen.</string>
     <string name="delete_key_backup_pick">Valitse laitteesta poistettava salattu avainvarmuuskopio. Tätä ei voi perua.</string>
+    <string name="desktop_menu_open_map">Avaa kartta uudessa ikkunassa</string>
+    <string name="desktop_menu_window">Ikkuna</string>
+    <string name="desktop_tray_status_battery">Akku %1$d%</string>
+    <string name="desktop_tray_status_unread">%1$d lukematta</string>
     <string name="device_backup_auto">Asetusten kopio ennen päivitystä</string>
     <string name="device_backup_confirm">Palautetaanko tallennetut nimet, asetukset, kanavat ja avaimet yhdistettyyn laitteeseen? Laite voi käynnistyä uudelleen.</string>
     <string name="device_backup_info">Ennen laiteohjelmiston päivitystä sovellus tallentaa yhdistetyn laitteen asetukset: nimet, kokoonpanon, moduulit, kanavat ja avaimet. Itse päivitys toimii kuten ennenkin.\n\nSovelluksessa säilytetään jokaisen laitteen 3 viimeisintä kopiota. Ne sisältävät yksityisen avaimen. Sovelluksen poistaminen poistaa ne.\n\nPalauta itsestään: jos päivityksen jälkeen laite palaa oletusasetuksilla (ilman aluetta), sovellus kirjoittaa viimeisimmän kopion takaisin. Se odottaa tätä 15 minuuttia. Oletuksena pois päältä, eikä se koskaan toimi, jos olet valinnut laitteen tyhjentämisen.\n\nTämä ei ole kopio koko muistista: laiteohjelmistoa ja laitteen keräämiä tietoja ei sisällytetä.</string>
@@ -1077,6 +1094,7 @@
     <string name="dictation_external_mic_title">Kuulokkeiden mikrofoni diktointiin</string>
     <string name="disconnecting">Irrotetaan…</string>
     <string name="discovery_empty_history_hint">Aloita skannaus kohdasta Local Mesh Discovery nähdäksesi tulokset täältä.</string>
+    <string name="discovery_keep_awake_description">Pitää tämän laitteen hereillä, ettei pitkä skannaus jää paitsi radiopaketeista. Suositeltu.</string>
     <string name="discovery_paused">Keskeytetty: %1$s</string>
     <string name="discovery_scan_in_progress">Skannataan LoRa-esiasetuksia…</string>
     <plurals name="discovery_unique_nodes_count">
@@ -1442,6 +1460,7 @@
     <string name="firmware_usb_step_check_bootloader">Tarkista bootloader</string>
     <string name="firmware_usb_step_choose_drive">Valitse laitteen asema</string>
     <string name="firmware_usb_step_install_bootloader">Asenna bootloader</string>
+    <string name="firmware_usb_step_install_bootloader_body">Mitään ei kirjoiteta, ennen kuin valitset Asenna bootloader. Ohita asentaa laiteohjelmiston uudelleen ilman sitä.</string>
     <string name="firmware_usb_step_install_bootloader_pending">Ennen kirjoittamista näet asennetun ja uusimman version.</string>
     <string name="firmware_usb_step_save">Tallenna laiteohjelmisto laitteelle</string>
     <string name="firmware_usb_step_save_text">Valitse tiedostoselaimessa laitteen asema ja tallenna tiedosto sinne. Laite asentaa sen ja käynnistyy uudelleen.</string>
@@ -1467,6 +1486,7 @@
     <string name="free_memory">Vapaa muisti</string>
     <string name="frequency_value_mhz">%1$s MHz</string>
     <string name="gas_index_very_high">Erittäin korkea</string>
+    <string name="geofence_box_corners_hint">Valitse kaksi kulmaa alueen määrittämiseksi</string>
     <string name="glass_rim">Kirkkaan reunan paksuus</string>
     <string name="glass_shadow">Lasin alla oleva varjo</string>
     <string name="glass_tint">Lasin väri</string>
@@ -1775,6 +1795,15 @@
     <string name="link_quality_item">Aikakatkaisut: %1$d · suljettu toistuvien aikakatkaisujen vuoksi: %2$d · virheet: %3$d</string>
     <string name="link_quality_none">Tallennettuja yhteysongelmia ei ole.</string>
     <string name="link_quality_title">Laitteiden yhteyden laatu</string>
+    <string name="list_motion_scale">Listojen animaation mittakaava</string>
+    <string name="list_motion_style">Listatyyli</string>
+    <string name="list_motion_style_fade">Pelkkä häivytys</string>
+    <string name="list_motion_style_slide">Pelkkä liuku uuteen paikkaan</string>
+    <string name="list_motion_style_slide_fade">Liuku uuteen paikkaan ja häivytys</string>
+    <string name="list_reorder_delay">Solmuluettelon uudelleenjärjestys</string>
+    <string name="list_reorder_delay_off">Heti</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="list_reorder_delay_summary">Kuinka usein solmuluettelo saa vaihtaa järjestystä pakettien jatkuvasti saapuessa. Pidempi aika rauhoittaa luettelon: solmu siirtyy yhdellä sulavalla liikkeellä monen nykäyksen sijaan.</string>
     <string name="live_update">Mukautuvat ilmoitukset</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
     <string name="live_update_cpu">Suoritin (CPU): %1$s</string>
@@ -1809,7 +1838,7 @@
     <string name="lna_gain_db">LNA-vahvistus (dB)</string>
     <string name="lna_gain_node_description">Korjaa vain tämän solmun ilmoittamaa kohinatasoa. Vastaanotettujen pakettien RSSI korjataan oman laitteesi vahvistuksella.</string>
     <string name="loading_data">Ladataan tietoja…</string>
-    <string name="local_network_permission_rationale">MT_SW_APP tarvitsee paikallisverkon käyttöoikeuden löytääkseen laitteet Wi-Fi-verkostasi. Se etsii vain verkkoa, johon olet jo yhdistetty. Ilman sitä voit silti yhdistää laitteeseen kirjoittamalla sen osoitteen.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP tarvitsee paikallisverkon käyttöoikeuden löytääkseen laitteita Wi-Fi-verkossasi ja yhdistääkseen niihin. Se etsii vain verkosta, johon olet jo yhdistetty. Ilman sitä Wi-Fi-verkon laitetta ei voi tavoittaa edes kirjoittamalla sen osoitetta. Julkisella osoitteella tai VPN:n kautta olevaan laitteeseen tämä ei vaikuta.</string>
     <string name="local_stats_basic_enabled">Lisätelemetria</string>
     <string name="local_stats_basic_enabled_desc">Paketissa: solmujen määrä verkossa ja yhteensä, liikenne (lähetetty, vastaanotettu, virheelliset, kaksoiskappaleet, välitetty, pudotettu), kanavakuorma ja lähetysaika, käyntiaika sekä kohinataso.</string>
     <string name="local_stats_basic_interval">Lisätelemetrian väli</string>
@@ -2003,6 +2032,13 @@
     <string name="meshtastic_reactions_notifications_description">Emoji-reaktiot viesteihin.</string>
     <string name="meshtastic_service_notifications_description">Näyttää yhteyden laitteeseesi, kun MT_SW_APP toimii taustalla.</string>
     <string name="meshtastic_waypoints_notifications_description">Meshissä jaetut reittipisteet ja geovyöhykkeiden ylitykset.</string>
+    <string name="message_motion_scale">Chat-viestien animaation mittakaava</string>
+    <string name="message_motion_style">Chat-viestien tyyli</string>
+    <string name="message_motion_style_fade">Pelkkä häivytys</string>
+    <string name="message_motion_style_grow">Kasvaa häivytyksen aikana</string>
+    <string name="message_motion_style_rise">Nousu alhaalta</string>
+    <string name="message_motion_style_side">Liuku lähettäjän puolelta</string>
+    <string name="message_pulse_scale">Viestirenkaan mittakaava kartalla</string>
     <string name="message_send_error_connection_lost">Yhteys katkesi</string>
     <string name="message_send_error_connection_lost_detail">Yhteys laitteeseesi katkesi ennen kuin laite vahvisti tämän viestin. Yritä uudelleen, kun yhteys on palautunut.</string>
     <string name="message_send_error_not_sent">Ei lähetetty</string>
@@ -2026,6 +2062,7 @@
     <string name="mirror_eink_hint">E-ink-näyttö: päivitys on hidas, joten valitse kertapäivitys jatkuvan peilauksen sijaan.</string>
     <string name="mirror_frame_info">%1$d×%2$d · kehys #%3$d</string>
     <string name="mirror_hint_keyboard_active">Nuolet · Enter = OK · Esc = takaisin</string>
+    <string name="mirror_hint_select_touch">Napauta tai klikkaa näyttöä koskettaaksesi laitetta tai pyyhkäise navigoidaksesi</string>
     <string name="mirror_hint_tap_keyboard">Napsauta näyttöä, jos haluat ohjata sitä näppäimistöllä, tai pyyhkäise sitä navigoidaksesi.</string>
     <string name="mirror_key_down">Alas</string>
     <string name="mirror_key_left">Vasemmalle</string>
@@ -2033,6 +2070,7 @@
     <string name="mirror_key_right">Oikealle</string>
     <string name="mirror_key_up">Ylös</string>
     <string name="mirror_keyboard">Näppäimistö</string>
+    <string name="mirror_no_frame_yet">Kehystä ei ole vielä vastaanotettu. Ota peilaus käyttöön tai valitse Päivitä.</string>
     <string name="mirror_not_connected">Ei yhteyttä laitteeseen.</string>
     <string name="mirror_off">Peilaus pois päältä</string>
     <string name="mirror_unsupported">Näytön peilaus vaatii uudemman laiteohjelmiston</string>
@@ -2068,6 +2106,7 @@
     <string name="mqtt_topic_finder_failed_error">Näyte pysähtyi odottamattomaan virheeseen.</string>
     <string name="mqtt_topic_finder_failed_filters">Välittäjä ei salli näitä aihesuodattimia.</string>
     <string name="mqtt_topic_finder_finished">Kuultiin %1$d viestiä %2$d aiheessa</string>
+    <string name="mqtt_topic_finder_footer_local">Kuuntelee %1$s yhden minuutin eikä julkaise mitään. Välittäjä näkee IP-osoitteesi ja satunnaisen asiakastunnuksen, ei solmuasi. Sijaintisi ei koskaan saavu välittäjälle; rivien paikannimet tulevat tämän laitteen geokoodaajalta, joka voi etsiä ne verkosta. Aiheen valinta täyttää Juuriaihe-kentän, eikä mitään lähetetä radiolle ennen tallentamista.</string>
     <string name="mqtt_topic_finder_geocode_failed">Sijaintisi paikannimeä ei saatu haettua.</string>
     <string name="mqtt_topic_finder_level_city">Kaupunki</string>
     <string name="mqtt_topic_finder_level_community">Yhteisön mesh</string>
@@ -2145,6 +2184,7 @@
     <string name="mute_2_days">2 päivää</string>
     <string name="mute_2_weeks">2 viikkoa</string>
     <string name="mute_on_radio">Hiljennä laitteella</string>
+    <string name="mute_on_radio_description">Mykistää tämän kanavan summerin, LED-valon ja näytön hälytykset radiolla sekä sen ilmoitukset kaikissa siihen yhdistetyissä sovelluksissa</string>
     <string name="mute_sender_action">Hiljennä viestit tältä laitteelta tällä kanavalla</string>
     <string name="mute_sender_info">Viestit tallentuvat edelleen ja ovat näkyvissä. Pois ovat vain ilmoitukset ja ääni, ja vain tällä kanavalla.</string>
     <string name="mute_sender_marker">Hiljennetty tällä kanavalla</string>
@@ -2204,6 +2244,10 @@
     <string name="network_report_setting">Viikoittainen verkkoraportti</string>
     <string name="network_report_title">Verkkoraportti viikolta</string>
     <string name="network_scan_unavailable">Selain ei voi etsiä verkkoa. Lisää laite sen osoitteen mukaan.</string>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="one">%1$d uusi solmu nähty</item>
+        <item quantity="other">%1$d uutta solmua nähty</item>
+    </plurals>
     <string name="nitrate">Nitraatti</string>
     <string name="nitrogen">Typpi</string>
     <string name="no_network_devices_saved">Verkkolaitteita ei ole vielä tallennettu</string>
@@ -2251,8 +2295,11 @@
     <string name="node_list_help_battery_medium">20–49 %: taso laskee, on aika harkita lataamista. Näytetään punaisena.</string>
     <string name="node_list_help_battery_title">Akun varaustaso</string>
     <string name="node_list_help_battery_unknown">Ei akkutietoja tältä solmulta.</string>
+    <string name="node_list_help_hops_body">Hypyt ovat laitteiden määrä, joiden kautta paketti kulki ennen kuin se saapui radioon. Syttyy vain hyppyn numeroa vastaava palkki. Sen väri kertoo, kuinka kaukana solmu on: keltainen 1 hypylle, oranssi 3:lle, punainen 5:lle ja violetti 7:lle, ja niiden väliin jäävät hypyt ovat sekoitusvärejä. Mitä kauempana solmu on, sitä lämpimämpi ja violetimpi väri on, ja yhteys on yleensä heikompi. ”Kautta” on laite, jonka kautta tämän solmun viimeisin paketti saapui perille, eli matkan viimeinen välittäjä.</string>
+    <string name="node_list_help_hops_title">Hypyt ja ”kautta”</string>
     <string name="node_list_help_roles_title">Solmujen roolit</string>
     <string name="node_not_heard_on_current_lora">Ei kuultu nykyisillä LoRa-asetuksilla</string>
+    <string name="node_relay_via">%1$s kautta</string>
     <string name="node_show_on_map">Näytä kartalla</string>
     <string name="node_silence_alert">Solmuvahti</string>
     <string name="node_silence_alert_custom">Oma aika (tunteina)</string>
@@ -2468,6 +2515,7 @@
     <string name="on_demand_stat_nodes_online">Solmut verkossa</string>
     <string name="on_demand_stat_nodes_total">Solmut yhteensä</string>
     <string name="on_demand_uptime">Käyttöaika</string>
+    <string name="open_source_libraries_intro">MT_SW on rakennettu seuraavilla avoimen lähdekoodin kirjastoilla. Valitse kirjasto nähdäksesi sen lisenssin.</string>
     <string name="orp">ORP</string>
     <string name="own_interval_chart">Laitteeni kaavioiden lukemat</string>
     <string name="own_interval_every">Joka %1$d min</string>
@@ -2478,8 +2526,22 @@
     <string name="own_interval_save">Oman laitteeni datan tallennus</string>
     <string name="own_interval_summary">Kuinka usein laitteemme tilastot tallennetaan ja näytetään</string>
     <string name="own_interval_title">Datan väli</string>
+    <string name="page_motion_scale">Näyttöjen välisten siirtymien animaation mittakaava</string>
+    <string name="page_motion_scale_off">Pois käytöstä</string>
+    <string name="page_motion_scale_summary">Vasemmassa päässä pois käytöstä; mitä oikeammalle, sitä pidempään animaatiot kestävät ja sitä pidemmälle ne liikkuvat. Normaali on ×1.</string>
+    <string name="page_motion_style">Näkymien siirtymät</string>
+    <string name="page_motion_style_depth">Syvyys (zoomaus)</string>
+    <string name="page_motion_style_fade">Häivytys (kuten alkuperäisessä sovelluksessa)</string>
+    <string name="page_motion_style_rise">Nousu alhaalta</string>
+    <string name="page_motion_style_slide">Liuku sivulta</string>
+    <string name="page_motion_style_soft">Pehmeä (häivytys ja kasvatus)</string>
+    <string name="page_motion_style_summary">Miten yksi näkymä väistyy toisen tieltä. Kartta vain häivytetään aina, jotta sen siirtely pysyy sujuvana.</string>
     <string name="permission_blocked_in_browser_notice">Selaimesi on estänyt tämän tälle sivustolle. Salli se sivuston asetuksista osoitepalkin vierestä ja lataa sivu uudelleen.</string>
     <string name="permission_state_approximate_only">Vain likimääräinen. Sijaintisi jakaminen mesh-verkossa vaatii tarkan sijainnin.</string>
+    <string name="permission_state_blocked_settings">Estetty — valitse avataksesi järjestelmäasetukset</string>
+    <string name="permission_state_denied_allow">Evätty — valitse sallitaksesi</string>
+    <string name="permission_state_not_required">Ei vaadita tällä laitteella</string>
+    <string name="permission_state_unavailable">Ei saatavilla täällä</string>
     <string name="phosphorus">Fosfori</string>
     <string name="photo_folder_auto">Sovelluksella otetut kuvat menevät MT_SW-albumiin. Albumi luodaan itsestään ensimmäisen kuvan yhteydessä.</string>
     <string name="photo_folder_change">Vaihda kansio</string>
@@ -2918,6 +2980,11 @@
     <string name="pm_status_pm_error">PM-virhe</string>
     <string name="pm_status_rht_error">RH&amp;T-virhe</string>
     <string name="pm_status_unknown_flags">Tuntemattomat liput 0x%1$s</string>
+    <string name="pop_motion_scale">Kortti- ja ikkunaanimaation mittakaava</string>
+    <string name="pop_motion_style">Kortti- ja ikkunatyyli</string>
+    <string name="pop_motion_style_fade">Pelkkä sisään häivytys</string>
+    <string name="pop_motion_style_grow">Kasvaa ja häivyttää sisään</string>
+    <string name="pop_motion_style_rise">Nousee ja häivyttää sisään</string>
     <string name="port_desc_admin">etähallintakomennot</string>
     <string name="port_desc_alert">kriittiset hälytykset (SOS)</string>
     <string name="port_desc_detection_sensor">ilmaisinanturimoduuli</string>
@@ -2968,6 +3035,7 @@
     <string name="port_name_unknown">Portti</string>
     <string name="port_name_waypoint">Kartan piste</string>
     <string name="port_name_zps">ZPS</string>
+    <string name="position_config_set_fixed_from_device">Aseta tämän laitteen sijainnista</string>
     <string name="position_location_blocked">Sijainti on estetty tälle sivustolle. Salli se selaimen sivuasetuksista.</string>
     <string name="position_location_unavailable">Selain ei pystynyt määrittämään sijaintia.</string>
     <string name="potassium">Kalium</string>
@@ -3037,6 +3105,7 @@
     <string name="propagation_source">Säätiedot: Open-Meteo.com (CC BY 4.0)</string>
     <string name="propagation_title">Eteneminen (sääennuste)</string>
     <string name="propagation_update_all">Päivitä kaikki alueet</string>
+    <string name="provide_device_location_to_mesh">Jaa tämän laitteen sijainti mesh-verkkoon</string>
     <string name="ptt_pin">PTT-nasta (Push-To-Talk)</string>
     <string name="public_key_new">Uusi julkinen avain</string>
     <string name="public_key_on_file">Tallennettu julkinen avain</string>
@@ -3124,6 +3193,7 @@
     <string name="radio_setup_region_body">Valitse alue, jossa käytät tätä laitetta. Se määrittää taajuudet ja tehon, jota laite saa käyttää.</string>
     <string name="radio_setup_region_none">Yksikään alue ei vastaa.</string>
     <string name="radio_setup_region_search">Hae alueita</string>
+    <string name="radio_setup_region_suggested_locale">Ehdotetaan kieli- ja aluenastasi. Vahvista tai valitse toinen.</string>
     <string name="radio_setup_restart_notice">Laite käynnistyy uudelleen tallennuksen jälkeen. Määritys jatkuu, kun laite yhdistyy uudelleen.</string>
     <string name="radio_setup_title">Määritä laite</string>
     <string name="radio_slot_background">Yhdistetty taustalla</string>
@@ -3259,6 +3329,11 @@
     <string name="ringtone_play_on_node">Toista solmulla</string>
     <string name="ringtone_play_on_node_summary">Toistaa tallennetun soittoäänen solmulla kerran. Vaatii summerin.</string>
     <string name="ringtone_play_on_node_unsaved">Tallenna soittoääni ensin, jotta voit toistaa sen solmulla.</string>
+    <string name="route_motion_scale">Reitin animaation mittakaava</string>
+    <string name="route_motion_style">Reittityyli</string>
+    <string name="route_motion_style_both">Häivytys sisään ja kasvu</string>
+    <string name="route_motion_style_fade">Häivytys sisään</string>
+    <string name="route_motion_style_thicken">Viivat kasvavat ohuesta</string>
     <string name="route_playback_pause">Tauko</string>
     <string name="route_playback_play">Toista</string>
     <string name="route_playback_reading">Kuultu: %1$s · %2$d dBm%3$s</string>
@@ -3556,7 +3631,7 @@
     <string name="schema_mqtt_password_description">MQTT-salasana</string>
     <string name="schema_mqtt_proxy_to_client_enabled_description">Käyttää puhelimesi verkkoyhteyttä MQTT-yhteyteen.</string>
     <string name="schema_mqtt_root_description">MQTT:n juuriaihe</string>
-    <string name="schema_mqtt_tls_enabled_description">TLS vaaditaan julkiselle Meshtastic MQTT -palvelimelle.</string>
+    <string name="schema_mqtt_tls_enabled_description">Yhdistä MQTT-palvelimeen TLS-yhteydellä.</string>
     <string name="schema_mqtt_username_description">MQTT-käyttäjätunnus</string>
     <string name="schema_neighborinfo_enabled_description">Ota käyttöön naapuritietojen lähetys. Lähettää säännöllisesti tietoja suoraan kuulluista naapureista, jotta mesh-verkon topologia voidaan visualisoida.</string>
     <string name="schema_neighborinfo_transmit_over_lora_description">Lähetetäänkö NeighborInfo LoRa:n kautta MQTT:n ja PhoneAPI:n lisäksi? Ei käytettävissä kanavalla, jolla on oletusavain ja -nimi (paitsi MT_SW_FIRMWARE).</string>
@@ -3589,6 +3664,7 @@
     <string name="schema_power_device_battery_ina_address_description">Akkujännitteen lukemiseen käytetyn INA_2XX-anturin I2C-osoite.</string>
     <string name="schema_power_is_power_saving_description">Nukuta kaikkea mahdollisimman pitkään; seuranta- ja anturirooleissa tämä koskee myös LoRa-radiota. Älä käytä tätä asetusta, jos haluat käyttää laitetta puhelinsovelluksilla tai laitteessa ei ole painiketta.</string>
     <string name="schema_power_min_wake_secs_description">Kuinka kauan laite pysyy hereillä kevyen unen aikana vastaanotetun paketin käsittelyn jälkeen. Nolla jättää laiteohjelmiston oletusarvon, kymmenen sekuntia.</string>
+    <string name="schema_power_ocv_keywords">ocv|avoimen piirin jännite|akku|kalibrointi|kenno</string>
     <string name="schema_power_on_battery_shutdown_after_secs_description">Kuinka kauan ulkoisen virran irrottamisen jälkeen laite sammuu. Nolla poistaa toiminnon käytöstä.</string>
     <string name="schema_power_sds_secs_description">Kuinka kauan laite pysyy erittäin syvässä unessa ennen herätystä, ellei painiketta paineta. Nolla jättää laiteohjelmiston oletusarvon, yhden vuoden.</string>
     <string name="schema_rangetest_enabled_description">Ota käyttöön kantaman testimoduuli</string>
@@ -3725,6 +3801,7 @@
         <item quantity="one">Kuultu %1$d solmu</item>
         <item quantity="other">Kuultu %1$d solmua</item>
     </plurals>
+    <string name="signal_survey_summary">Vain kuuntelu: kirjaa jokaisen radiolla kuullun paketin signaalin tämän laitteen sijainnin kanssa ja piirtää sen kartalle. Mitään ei lähetetä, ja loki pysyy tällä laitteella.</string>
     <string name="signal_survey_title">Signaalikartoitus</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">Vielä %1$d suoraan kuultu solmu ei jaa sijaintiaan</item>
@@ -4123,6 +4200,7 @@
     <string name="translator_warning_body">Kääntäjä tarvitsee kertaluonteisen mallin latauksen (noin %1$d MB), ja käännöksen aikana se vie noin %2$d MB RAM-muistia. Heikommilla puhelimilla tämä voi hidastaa sovellusta tai sulkea sen. Käännökset voivat olla epätarkkoja, varsinkin nimet, joten alkuperäinen pysyy aina näkyvissä.</string>
     <string name="translator_warning_enable">Kytke päälle ja lataa</string>
     <string name="translator_warning_title">Kytketäänkö offline-kääntäjä päälle?</string>
+    <string name="transparent_mode_banner_details">Viestit ja solmujen päivitykset eivät toimi. Valitse nähdäksesi lisätiedot.</string>
     <string name="transparent_mode_banner_title">Läpinäkyvä tila on päällä</string>
     <string name="transparent_mode_enable_confirm">Kytke päälle</string>
     <string name="transparent_mode_enable_title">Kytketäänkö läpinäkyvä tila päälle?</string>
@@ -4235,6 +4313,7 @@
     <string name="url_http_localhost_only">Käytä tässä https://-osoitetta. Pelkkä http:// toimii vain localhostissa.</string>
     <string name="usb_blocked_hint">iPhone ja iPad eivät anna sovellusten käyttää USB-sarjaporttia (se vaatisi Applen hyväksymän erikoispiirin). Yhdistä Bluetoothilla tai verkon kautta.</string>
     <string name="usb_blocked_title">USB ei ole tuettu tässä laitteessa</string>
+    <string name="value_motion_scale">Värinvaihtoanimaation mittakaava</string>
     <string name="vanity_any_color">Mikä tahansa väri</string>
     <string name="vanity_apply">Käytä</string>
     <string name="vanity_brightness">Kirkkaus</string>
@@ -4411,6 +4490,7 @@
     <string name="xr_link_marginal">Fresnel-vyöhyke osittain peitossa</string>
     <string name="xr_link_title">%1$s → %2$s</string>
     <string name="xr_link_unknown">Korkeustietoa ei ole saatavilla</string>
+    <string name="xr_panel_open">Avaa paneelissa</string>
     <string name="xr_relay_details">%1$s masto · oletettu %2$s MHz · pitkä painallus siirtää</string>
     <string name="xr_relay_title">Välittäjä tässä näkee %1$d / %2$d</string>
     <string name="xr_table_gestures">Napauta pintaa asettaaksesi. Nipistä kokoa muuttaaksesi, vedä kääntääksesi. Napauta kahta solmun nimilappua tarkistaaksesi yhteyden; pitkä painallus maastoon suunnittelee välittäjän.</string>
@@ -4422,79 +4502,4 @@
     <string name="xr_terrain_on_desk">Näytä pöydälläsi</string>
     <string name="xr_terrain_unavailable">Maastoa ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="xr_terrain_zoom">Zoomaus</string>
-    <string name="page_motion_style">Näkymien siirtymät</string>
-    <string name="page_motion_style_summary">Miten yksi näkymä väistyy toisen tieltä. Kartta vain häivytetään aina, jotta sen siirtely pysyy sujuvana.</string>
-    <string name="page_motion_style_slide">Liuku sivulta</string>
-    <string name="page_motion_style_depth">Syvyys (zoomaus)</string>
-    <string name="page_motion_style_rise">Nousu alhaalta</string>
-    <string name="page_motion_style_soft">Pehmeä (häivytys ja kasvatus)</string>
-    <string name="page_motion_style_fade">Häivytys (kuten alkuperäisessä sovelluksessa)</string>
-    <string name="page_motion_scale">Näyttöjen välisten siirtymien animaation mittakaava</string>
-    <string name="page_motion_scale_summary">Vasemmassa päässä pois käytöstä; mitä oikeammalle, sitä pidempään animaatiot kestävät ja sitä pidemmälle ne liikkuvat. Normaali on ×1.</string>
-    <string name="page_motion_scale_off">Pois käytöstä</string>
-    <string name="pop_motion_scale">Kortti- ja ikkunaanimaation mittakaava</string>
-    <string name="pop_motion_style">Kortti- ja ikkunatyyli</string>
-    <string name="pop_motion_style_grow">Kasvaa ja häivyttää sisään</string>
-    <string name="pop_motion_style_rise">Nousee ja häivyttää sisään</string>
-    <string name="pop_motion_style_fade">Pelkkä sisään häivytys</string>
-    <string name="list_motion_scale">Listojen animaation mittakaava</string>
-    <string name="list_motion_style">Listatyyli</string>
-    <string name="list_motion_style_slide_fade">Liuku uuteen paikkaan ja häivytys</string>
-    <string name="list_motion_style_slide">Pelkkä liuku uuteen paikkaan</string>
-    <string name="list_motion_style_fade">Pelkkä häivytys</string>
-    <string name="message_motion_scale">Chat-viestien animaation mittakaava</string>
-    <string name="message_motion_style">Chat-viestien tyyli</string>
-    <string name="message_motion_style_rise">Nousu alhaalta</string>
-    <string name="message_motion_style_side">Liuku lähettäjän puolelta</string>
-    <string name="message_motion_style_grow">Kasvaa häivytyksen aikana</string>
-    <string name="message_motion_style_fade">Pelkkä häivytys</string>
-    <string name="route_motion_scale">Reitin animaation mittakaava</string>
-    <string name="route_motion_style">Reittityyli</string>
-    <string name="route_motion_style_fade">Häivytys sisään</string>
-    <string name="route_motion_style_thicken">Viivat kasvavat ohuesta</string>
-    <string name="route_motion_style_both">Häivytys sisään ja kasvu</string>
-    <string name="chart_motion_scale">Kaavioiden animaation mittakaava</string>
-    <string name="chart_motion_style">Kaaviotyyli</string>
-    <string name="chart_motion_style_left">Piirtyy vasemmalta</string>
-    <string name="chart_motion_style_bottom">Nousee alhaalta</string>
-    <string name="chart_motion_style_fade">Häivytys sisään</string>
-    <string name="chart_motion_style_right">Uusimmasta datasta (oikealta)</string>
-    <string name="chart_motion_style_center">Keskeltä ulospäin</string>
-    <string name="chart_motion_style_steps">Askelittain</string>
-    <string name="value_motion_scale">Värinvaihtoanimaation mittakaava</string>
-    <string name="message_pulse_scale">Viestirenkaan mittakaava kartalla</string>
-    <string name="list_reorder_delay">Solmuluettelon uudelleenjärjestys</string>
-    <string name="list_reorder_delay_summary">Kuinka usein solmuluettelo saa vaihtaa järjestystä pakettien jatkuvasti saapuessa. Pidempi aika rauhoittaa luettelon: solmu siirtyy yhdellä sulavalla liikkeellä monen nykäyksen sijaan.</string>
-    <string name="list_reorder_delay_off">Heti</string>
-    <string name="list_reorder_delay_seconds">%1$s s</string>
-    <string name="node_relay_via">%1$s kautta</string>
-    <string name="node_list_help_hops_title">Hypyt ja ”kautta”</string>
-    <string name="node_list_help_hops_body">Hypyt ovat laitteiden määrä, joiden kautta paketti kulki ennen kuin se saapui radioon. Syttyy vain hyppyn numeroa vastaava palkki. Sen väri kertoo, kuinka kaukana solmu on: keltainen 1 hypylle, oranssi 3:lle, punainen 5:lle ja violetti 7:lle, ja niiden väliin jäävät hypyt ovat sekoitusvärejä. Mitä kauempana solmu on, sitä lämpimämpi ja violetimpi väri on, ja yhteys on yleensä heikompi. ”Kautta” on laite, jonka kautta tämän solmun viimeisin paketti saapui perille, eli matkan viimeinen välittäjä.</string>
-    <string name="chirpy_hop_controls_any_input">Napauta tai klikkaa hypätäksesi, pyyhkäise alas kyykistyäksesi</string>
-    <string name="config_device_use_device_tz">Käytä tämän laitteen aikavyöhykettä</string>
-    <string name="connection_stopped_retrying_select">Uudelleenyritykset pysäytetty. Valitse Yhdistä yrittääksesi uudelleen.</string>
-    <string name="discovery_keep_awake_description">Pitää tämän laitteen hereillä, ettei pitkä skannaus jää paitsi radiopaketeista. Suositeltu.</string>
-    <string name="firmware_usb_step_install_bootloader_body">Mitään ei kirjoiteta, ennen kuin valitset Asenna bootloader. Ohita asentaa laiteohjelmiston uudelleen ilman sitä.</string>
-    <string name="geofence_box_corners_hint">Valitse kaksi kulmaa alueen määrittämiseksi</string>
-    <string name="mirror_hint_select_touch">Napauta tai klikkaa näyttöä koskettaaksesi laitetta tai pyyhkäise navigoidaksesi</string>
-    <string name="mirror_no_frame_yet">Kehystä ei ole vielä vastaanotettu. Ota peilaus käyttöön tai valitse Päivitä.</string>
-    <string name="mqtt_topic_finder_footer_local">Kuuntelee %1$s yhden minuutin eikä julkaise mitään. Välittäjä näkee IP-osoitteesi ja satunnaisen asiakastunnuksen, ei solmuasi. Sijaintisi ei koskaan saavu välittäjälle; rivien paikannimet tulevat tämän laitteen geokoodaajalta, joka voi etsiä ne verkosta. Aiheen valinta täyttää Juuriaihe-kentän, eikä mitään lähetetä radiolle ennen tallentamista.</string>
-    <string name="mute_on_radio_description">Mykistää tämän kanavan summerin, LED-valon ja näytön hälytykset radiolla sekä sen ilmoitukset kaikissa siihen yhdistetyissä sovelluksissa</string>
-    <string name="open_source_libraries_intro">MT_SW on rakennettu seuraavilla avoimen lähdekoodin kirjastoilla. Valitse kirjasto nähdäksesi sen lisenssin.</string>
-    <string name="permission_state_blocked_settings">Estetty — valitse avataksesi järjestelmäasetukset</string>
-    <string name="permission_state_denied_allow">Evätty — valitse sallitaksesi</string>
-    <string name="position_config_set_fixed_from_device">Aseta tämän laitteen sijainnista</string>
-    <string name="radio_setup_region_suggested_locale">Ehdotetaan kieli- ja aluenastasi. Vahvista tai valitse toinen.</string>
-    <string name="signal_survey_summary">Vain kuuntelu: kirjaa jokaisen radiolla kuullun paketin signaalin tämän laitteen sijainnin kanssa ja piirtää sen kartalle. Mitään ei lähetetä, ja loki pysyy tällä laitteella.</string>
-    <string name="transparent_mode_banner_details">Viestit ja solmujen päivitykset eivät toimi. Valitse nähdäksesi lisätiedot.</string>
-    <string name="bluetooth_permission_ungated">MT_SW yhdistää radioosi Bluetoothin, USB:n tai verkon kautta, eikä nyt ole mitään sallittavaa.</string>
-    <string name="permission_state_not_required">Ei vaadita tällä laitteella</string>
-    <string name="permission_state_unavailable">Ei saatavilla täällä</string>
-    <string name="provide_device_location_to_mesh">Jaa tämän laitteen sijainti mesh-verkkoon</string>
-    <string name="clean_nodes_progress">Poistetaan radiolaitteelta: %1$d / %2$d</string>
-    <string name="desktop_menu_open_map">Avaa kartta uudessa ikkunassa</string>
-    <string name="desktop_menu_window">Ikkuna</string>
-    <string name="desktop_tray_status_battery">Akku %1$d%</string>
-    <string name="desktop_tray_status_unread">%1$d lukematta</string>
-    <string name="xr_panel_open">Avaa paneelissa</string>
 </resources>

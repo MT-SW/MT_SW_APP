@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Alkalmazásértesítések";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Mely események jelenjenek meg értesítésként. A rendszer értesítési beállításai (hang, banner, jelvény, zárolt képernyő) a fenti Értesítések sorban találhatók.";
+"Direct message notifications" = "Közvetlen üzenet értesítései";
+"New node notifications" = "Új csomópont értesítései";
+"Low battery notifications" = "Alacsony akkumulátor értesítései";
+"Reaction notifications" = "Reakció értesítései";
+"Waypoint notifications" = "Útpont értesítései";
+"Alarm notifications" = "Riasztás értesítései";
+"Notices from the radio" = "Üzenetek az eszköztől";
+"Update notifications" = "Frissítési értesítések";
+"Node activity (a node is active)" = "Csomópont aktivitása (a csomópont aktív)";
+"Node watchdog (a node is silent)" = "Csomópont-figyelő (a csomópont néma)";
+"Notification sound while the app is open" = "Értesítési hang, amíg az alkalmazás nyitva van";

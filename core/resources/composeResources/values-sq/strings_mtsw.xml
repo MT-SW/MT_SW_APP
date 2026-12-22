@@ -752,7 +752,7 @@
         <item quantity="other">Ulja e kësaj vlere do të fshijë përgjithmonë historinë e ruajtur për %1$d pajisje.</item>
     </plurals>
     <string name="call_sign">Shenja e thirrjes</string>
-    <string name="call_sign_summary">Shenja jote e thirrjes radioamatore, deri në 8 karaktere</string>
+    <string name="call_sign_summary">Thirrja juaj e radios amatore, deri në 7 karaktere</string>
     <string name="camera_blocked_in_browser">Qasja te kamera është bllokuar për këtë faqe. Lejoje në cilësimet e faqes në shfletues, ose skano një kod QR nga një imazh.</string>
     <string name="camera_permission_rationale">Lejo qasjen te kamera për të skanuar kodet QR.</string>
     <string name="camera_unavailable">Kamera nuk mundi të nisë. Provo përsëri, ose mbyll dhe hap përsëri skanerin.</string>
@@ -2553,7 +2553,7 @@
     <string name="local_network_permission">Leja për rrjetin lokal</string>
     <string name="local_network_permission_blocked_rationale">Qasja në rrjetin lokal është e çaktivizuar dhe Android nuk do të pyesë përsëri. Një radio në Wi-Fi-n tuaj nuk mund të gjendet ose arrihet, derisa ta ndezni në cilësimet e aplikacionit. Një radio me adresë publike ose përmes VPN-së nuk preket.</string>
     <string name="local_network_permission_denied_hint">Qasja në rrjetin lokal është çaktivizuar për MT_SW_APP. Nëse ky radio është në rrjetin tuaj lokal, lidhja do të dështojë derisa të lejoni qasjen në rrjetin lokal në cilësimet e sistemit.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP ka nevojë për qasje në rrjetin lokal për të gjetur radiot në Wi-Fi-n tuaj. Kontrollon vetëm rrjetin me të cilin jeni tashmë të lidhur. Pa të, radion nuk mund ta arrini as duke shkruar adresën e saj.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP ka nevojë për qasje në rrjetin lokal për të gjetur dhe arritur pajisjet në Wi-Fi-n tuaj. Kërkon vetëm në rrjetin ku jeni tashmë të lidhur. Pa të, një pajisje në Wi-Fi-n tuaj nuk mund të arrihet as duke shkruar adresën e saj; një pajisje me adresë publike ose përmes VPN-së nuk preket.</string>
     <string name="local_stats_bad">Të këqija %1$d</string>
     <string name="local_stats_basic_enabled">Telemetria shtesë</string>
     <string name="local_stats_basic_enabled_desc">Në paketë: numri i nyjeve online dhe gjithsej, trafiku (të dërguara, të marra, të këqija, dyfishime, të përcjella, të hedhura), ngarkesa e kanalit dhe koha e transmetimit, koha e punës dhe niveli i zhurmës.</string>
@@ -2913,7 +2913,7 @@
     <string name="message_routing_error_got_nak_detail">Një nyjë e refuzoi këtë mesazh. Provo përsëri kur ndryshon rruga.</string>
     <string name="message_routing_error_max_retransmit">Dërgimi në rrjetin mesh dështoi</string>
     <string name="message_routing_error_max_retransmit_detail">Asnjë nyjë nuk e konfirmoi këtë mesazh. Provo përsëri kur të kesh sinjal më të mirë ose mbulim më të madh të rrjetit mesh.</string>
-    <string name="message_routing_error_no_channel">Nuk u zgjodh kanali</string>
+    <string name="message_routing_error_no_channel">Mospërputhje kanali/çelësi</string>
     <string name="message_routing_error_no_channel_detail">Dërguesi ose marrësi nuk mundi të përdorte një kanal/çelës të përshtatshëm për këtë mesazh.</string>
     <string name="message_routing_error_no_interface">Mungon ndërfaqja radio</string>
     <string name="message_routing_error_no_interface_detail">Dërguesi nuk ka një ndërfaqe radio të përdorshme për këtë mesazh.</string>

@@ -752,7 +752,7 @@
         <item quantity="other">Diminye valè sa a ap efase pou toujou istwa ki sove pou %1$d aparèy yo.</item>
     </plurals>
     <string name="call_sign">Siy apèl</string>
-    <string name="call_sign_summary">Siy apèl radyo amatè ou a, jiska 8 karaktè</string>
+    <string name="call_sign_summary">Siyal apèl radyo amatè ou a, jiska 7 karaktè</string>
     <string name="camera_blocked_in_browser">Aksè kamera bloke pou sit sa a. Otorize l nan paramèt sit yo nan navigatè a, oswa eskane yon kòd QR soti nan yon imaj.</string>
     <string name="camera_permission_rationale">Bay aksè kamera pou eskane kòd QR yo.</string>
     <string name="camera_unavailable">Pa t kapab limen kamera a. Eseye ankò, oswa fèmen epi louvri eskanè a ankò.</string>
@@ -2558,7 +2558,7 @@
     <string name="local_network_permission">Pèmisyon rezo lokal</string>
     <string name="local_network_permission_blocked_rationale">Aksè rezo lokal la etenn epi Android p ap mande ankò. Yon radyo sou rezo Wi-Fi ou a pa ka jwenn oswa rive jwenn jiskaske ou limen l nan paramèt aplikasyon an. Yon radyo ki gen yon adrès piblik oswa pase sou VPN pa afekte.</string>
     <string name="local_network_permission_denied_hint">Aksè rezo lokal la etenn pou MT_SW_APP. Si radyo sa a nan rezo lokal ou an, koneksyon an ap echwe jiskaske ou pèmèt aksè rezo lokal nan paramèt sistèm yo.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP bezwen aksè rezo lokal pou jwenn radyo yo sou rezo Wi-Fi ou a. Li gade sèlman rezo ou deja konekte ak li. San sa, ou toujou ka konekte ak radyo a lè ou tape adrès li.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP bezwen aksè rezo lokal pou jwenn ak rive jwenn aparèy ki sou Wi-Fi ou an. Li sèlman chèche sou rezo ou deja konekte a. San sa, yon aparèy ki sou Wi-Fi ou pa ka rive jwenn menm lè ou ekri adrès li; yon aparèy ki gen adrès piblik oswa ki konekte pa VPN pa afekte.</string>
     <string name="local_stats_bad">Move %1$d</string>
     <string name="local_stats_basic_enabled">Telemetri siplemantè</string>
     <string name="local_stats_basic_enabled_desc">Nan pakè a: konbyen ne ki online ak total, trafik (voye, resevwa, move, doub, transmèt, bese), chaj kanal ak tan emisyon, tan travay ak nivo bri.</string>

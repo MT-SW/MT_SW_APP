@@ -732,7 +732,7 @@
         <item quantity="few">Смањење ове вредности трајно ће обрисати сачувану историју за %1$d уређаја.</item>
     </plurals>
     <string name="call_sign">Позивни знак</string>
-    <string name="call_sign_summary">Ваш радиоаматорски позивни знак, до 8 знакова</string>
+    <string name="call_sign_summary">Ваш знак радио-аматера, до 7 знакова</string>
     <string name="camera_blocked_in_browser">Приступ камери је блокиран за овај сајт. Дозволите га у подешавањима сајта у прегледачу или скенирајте QR код са слике.</string>
     <string name="camera_permission_rationale">Дозволите приступ камери да бисте скенирали QR кодове.</string>
     <string name="camera_unavailable">Камера није могла да се покрене. Покушајте поново или затворите и поново отворите скенер.</string>
@@ -2476,7 +2476,7 @@
     <string name="local_network_permission">Дозвола за локалну мрежу</string>
     <string name="local_network_permission_blocked_rationale">Приступ локалној мрежи је искључен и Android више неће питати. Уређај у вашој Wi-Fi мрежи не може се пронаћи ни досегнути док га не укључите у подешавањима апликације. Уређај на јавној адреси или преко VPN-а није тиме погођен.</string>
     <string name="local_network_permission_denied_hint">Приступ локалној мрежи је искључен за MT_SW_APP. Ако је овај уређај у вашој локалној мрежи, веза неће успети док не дозволите приступ локалној мрежи у системским подешавањима.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP треба приступ локалној мрежи да би нашао и досегао уређаје у вашој Wi-Fi мрежи. Гледа само мрежу на коју сте већ повезани. Без тога, уређај у вашој Wi-Fi мрежи не може се досегнути ни ако укуцате његову адресу; уређај на јавној адреси или преко VPN-а није тиме погођен.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP-у је потребан локални мрежни приступ да би пронашао и досегао уређаје на вашем Wi-Fi-ју. Тражи само на мрежи на коју сте већ повезани. Без тога, уређај на вашем Wi-Fi-ју не може да се досегне ни уписивањем његове адресе; уређај на јавној адреси или преко VPN-а није погођен.</string>
     <string name="local_stats_bad">Лоших %1$d</string>
     <string name="local_stats_basic_enabled">Додатна телеметрија</string>
     <string name="local_stats_basic_enabled_desc">У пакету: број чворова онлајн и укупно, саобраћај (послато, примљено, лоше, дупликати, прослеђено, одбачено), заузеће канала и време одашиљања, време рада и ниво шума.</string>
@@ -2821,7 +2821,7 @@
     <string name="message_routing_error_got_nak_detail">Чвор је одбио ову поруку. Пробајте поново када се рута промени.</string>
     <string name="message_routing_error_max_retransmit">Није успело достављање mesh мрежи</string>
     <string name="message_routing_error_max_retransmit_detail">Ниједан чвор није потврдио ову поруку. Пробајте поново када будете имали бољи сигнал или већу покривеност mesh мреже.</string>
-    <string name="message_routing_error_no_channel">Канал није изабран</string>
+    <string name="message_routing_error_no_channel">Неусклађеност канала/кључа</string>
     <string name="message_routing_error_no_channel_detail">Пошиљалац или прималац није могао да користи одговарајући канал/кључ за ову поруку.</string>
     <string name="message_routing_error_no_interface">Нема интерфејса уређаја</string>
     <string name="message_routing_error_no_interface_detail">Пошиљалац нема употребљив интерфејс уређаја за ову поруку.</string>

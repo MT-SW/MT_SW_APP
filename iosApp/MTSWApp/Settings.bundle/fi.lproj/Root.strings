@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Sovelluksen ilmoitukset";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Mistä tapahtumista näytetään ilmoitus. Ilmoitusten järjestelmäasetukset (ääni, bannerit, merkki, lukitusnäyttö) ovat yllä Ilmoitukset-rivillä.";
+"Direct message notifications" = "Suorien viestien ilmoitukset";
+"New node notifications" = "Uusien solmujen ilmoitukset";
+"Low battery notifications" = "Akun vähäisen varauksen ilmoitukset";
+"Reaction notifications" = "Reaktioiden ilmoitukset";
+"Waypoint notifications" = "Reittipisteiden ilmoitukset";
+"Alarm notifications" = "Hälytysten ilmoitukset";
+"Notices from the radio" = "Laitteen ilmoitukset";
+"Update notifications" = "Päivitysilmoitukset";
+"Node activity (a node is active)" = "Solmun aktiivisuus (solmu on aktiivinen)";
+"Node watchdog (a node is silent)" = "Solmun valvonta (solmu on hiljaa)";
+"Notification sound while the app is open" = "Ilmoitusääni sovelluksen ollessa auki";

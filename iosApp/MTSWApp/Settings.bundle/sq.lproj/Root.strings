@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Njoftimet e aplikacionit";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Cilat ngjarje shfaqin njoftim. Cilësimet e sistemit për njoftimet (zëri, banderolat, shenja, ekrani i kyçjes) janë te rreshti Njoftimet më lart.";
+"Direct message notifications" = "Njoftimet për mesazhet direkte";
+"New node notifications" = "Njoftimet për nyje të reja";
+"Low battery notifications" = "Njoftimet për bateri të ulët";
+"Reaction notifications" = "Njoftimet për reagime";
+"Waypoint notifications" = "Njoftimet për pikat e rrugës (waypoint)";
+"Alarm notifications" = "Njoftimet e alarmit";
+"Notices from the radio" = "Njoftimet nga pajisja";
+"Update notifications" = "Njoftimet për përditësime";
+"Node activity (a node is active)" = "Aktiviteti i nyjës (nyja është aktive)";
+"Node watchdog (a node is silent)" = "Mbikëqyrja e nyjës (nyja heshtur)";
+"Notification sound while the app is open" = "Zëri i njoftimit kur aplikacioni është i hapur";

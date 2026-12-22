@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Tilkynningar forrits";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Hvaða atburðir birta tilkynningu. Kerfisstillingar tilkynninga (hljóð, borðar, merki, læsingarskjár) eru í Tilkynningalínunni hér fyrir ofan.";
+"Direct message notifications" = "Tilkynningar um bein skilaboð";
+"New node notifications" = "Tilkynningar um nýja hnúta";
+"Low battery notifications" = "Tilkynningar um lága rafhlöðu";
+"Reaction notifications" = "Tilkynningar um viðbrögð";
+"Waypoint notifications" = "Tilkynningar um leiðarpunkta";
+"Alarm notifications" = "Tilkynningar um viðvaranir";
+"Notices from the radio" = "Tilkynningar frá tækinu";
+"Update notifications" = "Tilkynningar um uppfærslur";
+"Node activity (a node is active)" = "Virkni hnúta (hnútur er virkur)";
+"Node watchdog (a node is silent)" = "Vöktun hnúta (hnútur er þögull)";
+"Notification sound while the app is open" = "Tilkynningahljóð meðan forritið er opið";

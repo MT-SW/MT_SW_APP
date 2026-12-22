@@ -171,7 +171,7 @@
     </plurals>
     <string name="calculating">Vypočítávám…</string>
     <string name="call_sign">Volací znak</string>
-    <string name="call_sign_summary">Váš radioamatérský volací znak, maximálně 7 znaků</string>
+    <string name="call_sign_summary">Vaše volací znak radioamatéra, až 7 znaků</string>
     <string name="camera_permission">Oprávnění přístupu k fotoaparátu</string>
     <string name="camera_permission_rationale">Povolte přístup k fotoaparátu pro skenování QR kódů.</string>
     <string name="camera_unavailable">Nepodařilo se spustit fotoaparát. Zkuste to znovu, nebo zavřete skener a znovu jej otevřete.</string>
@@ -1070,7 +1070,7 @@
     <string name="message_routing_error_got_nak_detail">Uzel tuto zprávu odmítl. Zkuste to znovu, až se změní trasa.</string>
     <string name="message_routing_error_max_retransmit">Nepodařilo se doručit do mesh sítě</string>
     <string name="message_routing_error_max_retransmit_detail">Žádný uzel tuto zprávu nepotvrdil. Zkuste to znovu, až budete mít lepší signál nebo větší pokrytí mesh sítě.</string>
-    <string name="message_routing_error_no_channel">Neshoda kanálu/klíče</string>
+    <string name="message_routing_error_no_channel">Nesoulad kanálu/klíče</string>
     <string name="message_routing_error_no_channel_detail">Odesílatel nebo příjemce nemohl pro tuto zprávu použít odpovídající kanál/klíč.</string>
     <string name="message_routing_error_no_interface">Žádné rádiové rozhraní</string>
     <string name="message_routing_error_no_interface_detail">Odesílatel nemá pro tuto zprávu žádné použitelné rádiové rozhraní.</string>

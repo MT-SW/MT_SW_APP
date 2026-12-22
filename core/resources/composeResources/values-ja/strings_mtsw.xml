@@ -614,6 +614,7 @@
     <string name="bluetooth_permission_denied_notice_pre31">位置情報の許可がないと、Androidが Bluetooth の検索をブロックするため、MT_SW_APP はデバイスを見つけられません。Wi-FiかUSBでは引き続き接続できます。</string>
     <string name="bluetooth_permission_rationale">Meshtastic は、デバイスを見つけて接続するために「近くのデバイス」へのアクセスが必要です。これは自分のデバイスとの通信にのみ使われ、位置を特定するためには使われません。アクセスがないとBluetoothは使えませんが、Wi-FiとUSBは引き続き使えます。</string>
     <string name="bluetooth_permission_rationale_pre31">このバージョンのAndroidでは Bluetooth の検索が位置情報の機能として扱われるため、Meshtastic は位置情報の許可が必要です。この目的で位置情報が読み取られたり共有されたりすることはありません。許可がないとBluetoothは使えませんが、Wi-FiとUSBは引き続き使えます。</string>
+    <string name="bluetooth_permission_ungated">MT_SW は Bluetooth、USB、またはネットワーク経由で無線機に接続します。現在、許可する必要はありません。</string>
     <plurals name="bluetooth_scan_too_frequent">
         <item quantity="one">Bluetooth の検索の上限に達しました。%1$d 秒後にもう一度お試しください。</item>
         <item quantity="other">Bluetoothスキャンの上限に達しました。%1$d 秒後に再度お試しください。</item>
@@ -648,7 +649,7 @@
         <item quantity="one">この値を下げると、%1$d 台のデバイスの保存済み履歴が完全に削除されます。</item>
         <item quantity="other">この値を下げると、%1$d 台のデバイスの保存済み履歴が完全に削除されます。</item>
     </plurals>
-    <string name="call_sign_summary">無線局の免許のコールサイン（最大8文字）</string>
+    <string name="call_sign_summary">アマチュア無線のコールサイン（最大7文字）</string>
     <string name="camera_blocked_in_browser">このサイトではカメラへのアクセスがブロックされています。ブラウザーのサイト設定で許可するか、画像からQRコードをスキャンしてください。</string>
     <string name="cardinal_e">東</string>
     <string name="cardinal_n">北</string>
@@ -690,6 +691,14 @@
     </plurals>
     <string name="channel_slots_used">チャンネルの使用中の枠: %2$d 個中 %1$d 個</string>
     <string name="channel_update_failed">お使いのデバイスのチャンネルを更新できませんでした。</string>
+    <string name="chart_motion_scale">グラフのアニメーションの倍率</string>
+    <string name="chart_motion_style">グラフのスタイル</string>
+    <string name="chart_motion_style_bottom">下からせり上がる</string>
+    <string name="chart_motion_style_center">中央から外側へ</string>
+    <string name="chart_motion_style_fade">フェードイン</string>
+    <string name="chart_motion_style_left">左から描画</string>
+    <string name="chart_motion_style_right">最新データから（右から）</string>
+    <string name="chart_motion_style_steps">段階的に</string>
     <string name="chart_style">グラフの表示スタイル</string>
     <string name="chart_style_flat">フラット（以前どおり）</string>
     <string name="chart_style_glass">3Dガラス（グラデーションと光沢）</string>
@@ -710,6 +719,7 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">更新に戻る</string>
     <string name="chirpy_hop_best">ハイスコア %1$s</string>
+    <string name="chirpy_hop_controls_any_input">タップまたはクリックでジャンプ、下にスワイプでしゃがむ</string>
     <string name="chirpy_hop_game_over">ゲームオーバー</string>
     <string name="chirpy_hop_play">Chirpy Hop をプレイ</string>
     <string name="chirpy_hop_play_again">もう一度プレイ</string>
@@ -722,6 +732,7 @@
     <string name="clean_app_node_db_description">アプリに保存されているノードの一覧だけを消去し、デバイスには接続しないため、切断中でも動作します。接続中のデバイスは、次の同期のときにノードを再び送信します。</string>
     <string name="clean_app_node_db_keep_favorites">お気に入りのノードを残す</string>
     <string name="clean_mismatched_key_nodes">キーが一致しないノードだけ（アプリとデバイスから削除されたもの）</string>
+    <string name="clean_nodes_progress">無線機から削除中: %1$d / %2$d</string>
     <string name="clean_unknown_nodes_any_date">日付を無視: キーのない不明なノードをすべて</string>
     <string name="clear_position_track_message">このノードの記録されたGPSの軌跡を完全に削除します。この操作は元に戻せません。</string>
     <string name="clear_position_track_title">位置の軌跡を消去しますか？</string>
@@ -758,6 +769,7 @@
     <string name="compat_tip_8">トレースルートの一覧では、手動で行った確認と、自動で実行された確認がわかります。</string>
     <string name="compat_tip_9">タブレットとコンピューターでは、チャット一覧とメッセージの間の仕切りをドラッグして、好みの幅に設定できます。</string>
     <string name="compat_tips_title">ご存じですか…</string>
+    <string name="config_device_use_device_tz">このデバイスのタイムゾーンを使用</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">コーディングレートの上書き</string>
     <string name="config_lora_coding_rate_override_max_summary">このプリセットは既に最も高いコーディングレートを使用しています。</string>
@@ -798,6 +810,7 @@
         <item quantity="other">%1$d 秒後に再試行します（%2$d 回目）</item>
     </plurals>
     <string name="connection_retry_now">今すぐ再試行します（%1$d 回目）</string>
+    <string name="connection_stopped_retrying_select">再試行を停止しました。もう一度試すには「接続」を選択してください。</string>
     <string name="console_arg_channel">チャンネル</string>
     <string name="console_arg_channel_fields">名前,psk,送信,受信,有効</string>
     <string name="console_arg_confirm">確認</string>
@@ -1077,6 +1090,10 @@
         <item quantity="one">メッセージを削除しますか？</item>
         <item quantity="other">%1$s 件のメッセージを削除しますか？</item>
     </plurals>
+    <string name="desktop_menu_open_map">マップを新しいウィンドウで開く</string>
+    <string name="desktop_menu_window">ウィンドウ</string>
+    <string name="desktop_tray_status_battery">バッテリー %1$d%</string>
+    <string name="desktop_tray_status_unread">未読 %1$d 件</string>
     <string name="device_backup_auto">アップデート前の設定のコピー</string>
     <string name="device_backup_confirm">保存された名前、設定、チャンネル、鍵を接続中のデバイスに書き込みますか？ デバイスが再起動する場合があります。</string>
     <string name="device_backup_info">ファームウェアのアップデート前に、アプリは接続中のデバイスの設定を保存します。名前、構成、モジュール、チャンネル、鍵です。アップデート自体はこれまでどおり動作します。\n\nアプリには、各デバイスの直近 3 件のコピーが保存されます。コピーには秘密鍵が含まれます。アプリをアンインストールすると削除されます。\n\n自動で復元: アップデート後にデバイスが初期設定（地域なし）で戻ってきた場合、アプリは最新のコピーを書き戻します。15 分間監視します。初期設定ではオフで、デバイスを消去することを選んだ後は動作しません。\n\nこれはメモリ全体のコピーではありません。ファームウェアとデバイスが収集したデータは含まれません。</string>
@@ -1125,6 +1142,7 @@
     <string name="dictation_external_mic_title">音声入力用のヘッドセットマイク</string>
     <string name="disconnecting">切断中…</string>
     <string name="discovery_empty_history_hint">Local Mesh Discovery でスキャンを開始すると、ここに結果が表示されます。</string>
+    <string name="discovery_keep_awake_description">長時間のスキャンで無線パケットを取りこぼさないよう、このデバイスをスリープさせません。推奨。</string>
     <string name="discovery_paused">一時停止: %1$s</string>
     <string name="discovery_scan_in_progress">LoRa プリセットをスキャン中…</string>
     <plurals name="discovery_unique_nodes_count">
@@ -1530,6 +1548,7 @@
     <string name="firmware_usb_step_check_bootloader">ブートローダーを確認</string>
     <string name="firmware_usb_step_choose_drive">デバイスのドライブを選択</string>
     <string name="firmware_usb_step_install_bootloader">ブートローダーをインストール</string>
+    <string name="firmware_usb_step_install_bootloader_body">「ブートローダーをインストール」を選択するまで何も書き込まれません。「スキップ」を選ぶと、ブートローダーなしでファームウェアを再インストールします。</string>
     <string name="firmware_usb_step_install_bootloader_pending">何かを書き込む前に、インストール済みのバージョンと最新のバージョンが表示されます。</string>
     <string name="firmware_usb_step_save">デバイスにファームウェアを保存</string>
     <string name="firmware_usb_step_save_text">ファイル選択画面でデバイスのドライブを選び、そこにファイルを保存してください。デバイスがファイルをインストールして再起動します。</string>
@@ -1558,6 +1577,7 @@
     <string name="gas_index_moderate">中</string>
     <string name="gas_index_normal">標準</string>
     <string name="gas_index_very_high">非常に高</string>
+    <string name="geofence_box_corners_hint">2つの角を選択して範囲を指定してください</string>
     <string name="github_repository">GitHub リポジトリ</string>
     <string name="glass_rim">明るい縁の太さ</string>
     <string name="glass_shadow">ガラスの下の影</string>
@@ -1880,6 +1900,15 @@
     <string name="link_quality_item">タイムアウト: %1$d · 繰り返しのタイムアウトで閉じた回数: %2$d · エラー: %3$d</string>
     <string name="link_quality_none">記録された接続の問題はありません。</string>
     <string name="link_quality_title">デバイス接続の品質</string>
+    <string name="list_motion_scale">リストのアニメーションの倍率</string>
+    <string name="list_motion_style">リストのスタイル</string>
+    <string name="list_motion_style_fade">フェードのみ</string>
+    <string name="list_motion_style_slide">新しい位置へのスライドのみ</string>
+    <string name="list_motion_style_slide_fade">新しい位置へスライドしてフェード</string>
+    <string name="list_reorder_delay">ノード一覧の並べ替え</string>
+    <string name="list_reorder_delay_off">すぐに</string>
+    <string name="list_reorder_delay_seconds">%1$s 秒</string>
+    <string name="list_reorder_delay_summary">パケットが届き続けている間、ノード一覧が順番を変えてよい頻度です。時間を長くすると一覧が落ち着き、ノードは何度もガタつかず、なめらかな一回の動きで移動します。</string>
     <string name="live_update">適応型通知</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
     <string name="live_update_cpu">CPU: %1$s</string>
@@ -1921,7 +1950,7 @@
     <string name="local_network_permission">ローカルネットワークの許可</string>
     <string name="local_network_permission_blocked_rationale">ローカルネットワークへのアクセスはオフになっており、Android は再度確認しません。Wi-Fi 上のデバイスは、アプリの設定でオンにするまで見つけることも接続することもできません。公開アドレスや VPN 経由のデバイスには影響しません。</string>
     <string name="local_network_permission_denied_hint">MT_SW_APP のローカルネットワークへのアクセスがオフになっています。このデバイスがローカルネットワーク上にある場合、システム設定でローカルネットワークへのアクセスを許可するまで接続に失敗します。</string>
-    <string name="local_network_permission_rationale">MT_SW_APP は、Wi-Fi 上のデバイスを見つけて接続するためにローカルネットワークへのアクセスが必要です。接続中のネットワークのみを検索します。許可しないと、アドレスを入力しても Wi-Fi 上のデバイスには接続できません。公開アドレスや VPN 経由のデバイスには影響しません。</string>
+    <string name="local_network_permission_rationale">MT_SW_APPは、Wi-Fi上のデバイスを検出して接続するためにローカルネットワークへのアクセスが必要です。接続中のネットワークのみを検索します。許可がないと、Wi-Fi上のデバイスはアドレスを入力しても接続できません。公開アドレスやVPN経由のデバイスには影響しません。</string>
     <string name="local_stats_basic_enabled">追加のテレメトリ</string>
     <string name="local_stats_basic_enabled_desc">パケットに含まれる内容: オンラインノード数と総数、トラフィック（送信、受信、不正、重複、中継、破棄）、チャンネル負荷と送信時間、稼働時間、ノイズレベル。</string>
     <string name="local_stats_basic_interval">追加テレメトリの間隔</string>
@@ -2146,6 +2175,13 @@
     <string name="meshtastic_reactions_notifications_description">メッセージへの絵文字リアクション。</string>
     <string name="meshtastic_service_notifications_description">MT_SW_APP がバックグラウンドで動作中、デバイスとの接続を表示します。</string>
     <string name="meshtastic_waypoints_notifications_description">メッシュで共有されたウェイポイントと、ジオフェンスの通過。</string>
+    <string name="message_motion_scale">チャットメッセージのアニメーション倍率</string>
+    <string name="message_motion_style">チャットメッセージのスタイル</string>
+    <string name="message_motion_style_fade">フェードのみ</string>
+    <string name="message_motion_style_grow">拡大しながらフェードイン</string>
+    <string name="message_motion_style_rise">下からせり上がる</string>
+    <string name="message_motion_style_side">送信者側からスライドイン</string>
+    <string name="message_pulse_scale">地図上のメッセージリングの倍率</string>
     <string name="message_routing_error_admin_bad_session_key">管理者セッションが期限切れです</string>
     <string name="message_routing_error_admin_bad_session_key_detail">管理セッションのキーがないか、期限切れか、無効です。再試行の前に新しいセッションを要求してください。</string>
     <string name="message_routing_error_admin_public_key_unauthorized">管理者キーが承認されていません</string>
@@ -2156,7 +2192,7 @@
     <string name="message_routing_error_duty_cycle_limit_detail">ローカルの送信時間の制限により、送信が一時的にブロックされています。しばらく待ってから再試行してください。</string>
     <string name="message_routing_error_got_nak_detail">ノードがこのメッセージを拒否しました。経路が変わったら再試行してください。</string>
     <string name="message_routing_error_max_retransmit_detail">どのノードもこのメッセージを確認しませんでした。電波状態を改善するか、メッシュのカバー範囲を広げてから再試行してください。</string>
-    <string name="message_routing_error_no_channel">チャンネルが選択されていません</string>
+    <string name="message_routing_error_no_channel">チャンネル/鍵の不一致</string>
     <string name="message_routing_error_no_channel_detail">送信者または受信者が、このメッセージに一致するチャンネル/キーを使用できませんでした。</string>
     <string name="message_routing_error_no_interface">無線インターフェースがありません</string>
     <string name="message_routing_error_no_interface_detail">送信者には、このメッセージに使用できる無線インターフェースがありません。</string>
@@ -2172,6 +2208,12 @@
     <string name="message_routing_error_rate_limit_exceeded_detail">メッセージの送信が速すぎます。しばらく待ってから再試行してください。</string>
     <string name="message_routing_error_timeout_detail">時間内に確認応答を受信できませんでした。電波状態を改善するか、メッシュのカバー範囲を広げてから再試行してください。</string>
     <string name="message_routing_error_too_large_detail">メッセージを短くして、再送してください。</string>
+    <string name="message_send_error_connection_lost">接続が切れました</string>
+    <string name="message_send_error_connection_lost_detail">デバイスがこのメッセージを確認する前に接続が終了しました。再接続してからもう一度お試しください。</string>
+    <string name="message_send_error_not_sent">未送信</string>
+    <string name="message_send_error_not_sent_detail">このメッセージはデバイスに届きませんでした。もう一度お試しください。</string>
+    <string name="message_send_error_radio_rejected">デバイスがメッセージを受け付けませんでした</string>
+    <string name="message_send_error_radio_rejected_detail">デバイスがこのメッセージをキューに入れるのを拒否したため、送信されませんでした。もう一度お試しください。</string>
     <string name="message_split_incomplete">不完全なメッセージ — %2$d 件中 %1$d 件の部分が不足しています</string>
     <string name="message_split_pending">%1$d 件のメッセージとして送信されます</string>
     <string name="message_split_receiving">受信中… (%1$d/%2$d)</string>
@@ -2190,6 +2232,7 @@
     <string name="mirror_eink_hint">E-ink ディスプレイ: 更新に時間がかかるため、継続的なミラー表示より、1回だけの「更新」を選んでください。</string>
     <string name="mirror_frame_info">%1$d×%2$d · フレーム #%3$d</string>
     <string name="mirror_hint_keyboard_active">矢印キー · Enter = OK · Esc = 戻る</string>
+    <string name="mirror_hint_select_touch">画面をタップまたはクリックしてデバイスに触れるか、スワイプして移動してください</string>
     <string name="mirror_hint_tap_keyboard">画面をクリックするとキーボードで操作でき、スワイプして移動することもできます</string>
     <string name="mirror_key_down">下</string>
     <string name="mirror_key_left">左</string>
@@ -2197,6 +2240,7 @@
     <string name="mirror_key_right">右</string>
     <string name="mirror_key_up">上</string>
     <string name="mirror_keyboard">キーボード</string>
+    <string name="mirror_no_frame_yet">まだフレームを受信していません。ミラーリングを有効にするか「更新」を選択してください。</string>
     <string name="mirror_not_connected">デバイスに接続されていません。</string>
     <string name="mirror_off">ミラー表示オフ</string>
     <string name="mirror_unsupported">画面のミラー表示には、より新しいファームウェアが必要です</string>
@@ -2232,6 +2276,7 @@
     <string name="mqtt_topic_finder_failed_error">予期しないエラーでサンプリングが停止しました。</string>
     <string name="mqtt_topic_finder_failed_filters">ブローカーはこれらのトピックフィルターを許可していません。</string>
     <string name="mqtt_topic_finder_finished">%2$d 個のトピックで %1$d 件のメッセージを受信</string>
+    <string name="mqtt_topic_finder_footer_local">%1$s を1分間監視しますが、何も公開しません。ブローカーに見えるのはIPアドレスとランダムなクライアントIDで、ノードは見えません。位置情報がブローカーに送られることはありません。行の地名はこのデバイスのジオコーダーから取得され、オンラインで検索される場合があります。トピックを選ぶと「ルートトピック」欄に入力されますが、保存するまで無線機には何も送信されません。</string>
     <string name="mqtt_topic_finder_geocode_failed">現在地の地名を調べられませんでした。</string>
     <string name="mqtt_topic_finder_level_city">市</string>
     <string name="mqtt_topic_finder_level_community">コミュニティメッシュ</string>
@@ -2308,10 +2353,13 @@
     <string name="mute_24_hours">24時間</string>
     <string name="mute_2_days">2日</string>
     <string name="mute_2_weeks">2週間</string>
+    <string name="mute_on_radio">デバイスでミュート</string>
+    <string name="mute_on_radio_description">このチャンネルの無線機側のブザー、LED、画面アラートと、接続されたすべてのアプリでの通知をミュートします</string>
     <string name="mute_sender_action">このチャンネルで、このデバイスからのメッセージをミュート</string>
     <string name="mute_sender_info">メッセージは引き続き保存され、表示されます。オフになるのは通知と音だけで、このチャンネルだけです。</string>
     <string name="mute_sender_marker">このチャンネルでミュート中</string>
     <string name="mute_sender_title">このチャンネルで %1$s をミュート</string>
+    <string name="muted_on_radio">デバイスでミュート中</string>
     <string name="nav_bar_haptics">タブ切り替え時のバイブレーション</string>
     <string name="nav_bar_hide">下にスクロールするとき、バーを隠す</string>
     <string name="nav_bar_hide_far">長めに下へスクロールした後</string>
@@ -2370,6 +2418,10 @@
     <string name="network_report_setting">週間ネットワークレポート</string>
     <string name="network_report_title">この週のネットワークレポート</string>
     <string name="network_scan_unavailable">ブラウザはネットワークを検索できません。アドレスを指定してデバイスを追加してください。</string>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="one">新しいノードを%1$d件確認</item>
+        <item quantity="other">新しいノードを%1$d件確認</item>
+    </plurals>
     <string name="nitrate">硝酸塩</string>
     <string name="nitrogen">窒素</string>
     <string name="no_network_devices_saved">保存されたネットワークデバイスはまだありません</string>
@@ -2419,8 +2471,11 @@
     <string name="node_list_help_battery_medium">20〜49％: 残量が減ってきているので、充電を考える時期です。赤色で表示します。</string>
     <string name="node_list_help_battery_title">バッテリー残量</string>
     <string name="node_list_help_battery_unknown">このノードからバッテリー情報はありません。</string>
+    <string name="node_list_help_hops_body">ホップ数は、パケットが自分の無線機に届くまでに経由した機器の数です。点灯するのはホップ数に対応する1本だけです。その色で、ノードがどれだけ離れているかが分かります。1ホップは黄色、3ホップはオレンジ、5ホップは赤、7ホップは紫で、その間のホップは混ざった色になります。遠いほど色は暖色寄りで紫味が強くなり、通常は接続が弱くなります。「経由」は、そのノードからの最後のパケットがあなたに届くまでに通った機器、つまり途中の最後の中継機器です。</string>
+    <string name="node_list_help_hops_title">ホップ数と「経由」</string>
     <string name="node_list_help_roles_title">ノードの役割</string>
     <string name="node_not_heard_on_current_lora">現在のLoRa設定では受信されていません</string>
+    <string name="node_relay_via">%1$s 経由</string>
     <string name="node_request_send_failed">リクエストを送信できませんでした。もう一度お試しください。</string>
     <string name="node_show_on_map">地図に表示</string>
     <string name="node_silence_alert">ノードの監視</string>
@@ -2644,6 +2699,7 @@
     <string name="on_demand_stat_nodes_total">ノードの総数</string>
     <string name="on_demand_uptime">稼働時間</string>
     <string name="open_location_settings">位置情報の設定を開く</string>
+    <string name="open_source_libraries_intro">MT_SW は以下のオープンソースライブラリを使用して構築されています。ライブラリを選択するとライセンスを表示できます。</string>
     <string name="orp">ORP</string>
     <string name="own_interval_chart">自分のデバイスのグラフに表示する測定値</string>
     <string name="own_interval_every">%1$d分ごと</string>
@@ -2656,6 +2712,16 @@
     <string name="own_interval_title">データの間隔</string>
     <string name="packet_authenticity_balanced_summary">署名することが知られているノードからの、署名のない格下げの試みを拒否します。</string>
     <string name="packet_authenticity_compatible_summary">互換性を最大にするため、署名のないトラフィックを受け入れます。検証できる署名が誤っている場合は、引き続きパケットを破棄します。</string>
+    <string name="page_motion_scale">画面切り替えアニメーションの倍率</string>
+    <string name="page_motion_scale_off">オフ</string>
+    <string name="page_motion_scale_summary">左端でオフ。右に行くほどアニメーションが長く続き、動く距離も大きくなります。標準は ×1 です。</string>
+    <string name="page_motion_style">画面の切り替え効果</string>
+    <string name="page_motion_style_depth">奥行き（ズーム）</string>
+    <string name="page_motion_style_fade">フェード（元のアプリと同じ）</string>
+    <string name="page_motion_style_rise">下からせり上がる</string>
+    <string name="page_motion_style_slide">横からスライド</string>
+    <string name="page_motion_style_soft">ソフト（フェードと拡大）</string>
+    <string name="page_motion_style_summary">ある画面から別の画面へ切り替わる方法です。地図は常にフェードのみで切り替わり、スクロールが滑らかなままになります。</string>
     <string name="pax_wifi_marker">Wi-Fi: %1$s</string>
     <string name="permission_blocked_in_browser_notice">ブラウザがこのサイトについてブロックしています。アドレスバーの横のサイト設定で許可してから、ページを再読み込みしてください。</string>
     <string name="permission_camera_summary">チャンネルとコンタクトのQRコードをスキャン</string>
@@ -2667,7 +2733,11 @@
     <string name="permission_notifications_summary">メッセージ、新しいノード、バッテリー残量の低下をお知らせ</string>
     <string name="permission_state_allowed">許可</string>
     <string name="permission_state_approximate_only">おおよその位置のみ。メッシュで位置を共有するには、正確な位置情報が必要です。</string>
+    <string name="permission_state_blocked_settings">ブロック中 — 選択するとシステム設定を開きます</string>
+    <string name="permission_state_denied_allow">拒否 — 選択すると許可します</string>
     <string name="permission_state_not_asked">まだ確認していません</string>
+    <string name="permission_state_not_required">この端末では不要です</string>
+    <string name="permission_state_unavailable">ここでは利用できません</string>
     <string name="permissions_all_allowed">すべて許可済み</string>
     <string name="permissions_hide">権限を隠す</string>
     <plurals name="permissions_need_attention">
@@ -3127,6 +3197,11 @@
     <string name="pm_status_pm_error">PM エラー</string>
     <string name="pm_status_rht_error">RH&amp;T エラー</string>
     <string name="pm_status_unknown_flags">不明なフラグ 0x%1$s</string>
+    <string name="pop_motion_scale">カードとウィンドウのアニメーションの倍率</string>
+    <string name="pop_motion_style">カードとウィンドウのスタイル</string>
+    <string name="pop_motion_style_fade">フェードインのみ</string>
+    <string name="pop_motion_style_grow">拡大しながらフェードイン</string>
+    <string name="pop_motion_style_rise">下からせり上がりフェードイン</string>
     <string name="port_desc_admin">リモート管理コマンド</string>
     <string name="port_desc_alert">重大なアラート（SOS）</string>
     <string name="port_desc_detection_sensor">検知センサーモジュール</string>
@@ -3177,6 +3252,7 @@
     <string name="port_name_unknown">ポート</string>
     <string name="port_name_waypoint">ウェイポイント</string>
     <string name="port_name_zps">ZPS</string>
+    <string name="position_config_set_fixed_from_device">このデバイスの位置情報から設定</string>
     <string name="position_location_blocked">この サイトでは位置情報がブロックされています。ブラウザーのサイト設定で許可してください。</string>
     <string name="position_location_unavailable">ブラウザーで位置情報を取得できませんでした。</string>
     <string name="potassium">カリウム</string>
@@ -3247,6 +3323,7 @@
     <string name="propagation_source">気象データ：Open-Meteo.com（CC BY 4.0）</string>
     <string name="propagation_title">伝搬（気象予報）</string>
     <string name="propagation_update_all">すべてのエリアを更新</string>
+    <string name="provide_device_location_to_mesh">この端末の位置情報をメッシュに提供</string>
     <string name="ptt_pin">PTT ピン（Push-To-Talk）</string>
     <string name="public_key_new">新しい公開鍵</string>
     <string name="public_key_on_file">保存されている公開鍵</string>
@@ -3334,6 +3411,7 @@
     <string name="radio_setup_region_body">このデバイスを使う地域を選んでください。使用できる周波数と送信出力が決まります。</string>
     <string name="radio_setup_region_none">一致する地域がありません。</string>
     <string name="radio_setup_region_search">地域を検索</string>
+    <string name="radio_setup_region_suggested_locale">言語と地域の設定から提案されています。確認するか、別の設定を選択してください。</string>
     <string name="radio_setup_restart_notice">保存後にデバイスが再起動します。再接続されると、設定が続行されます。</string>
     <string name="radio_setup_title">デバイスを設定</string>
     <string name="radio_slot_background">バックグラウンドで接続済み</string>
@@ -3474,6 +3552,11 @@
     <string name="ringtone_play_on_node">ノードで再生</string>
     <string name="ringtone_play_on_node_summary">保存した着信音を、ノード上で一度再生します。ブザーが必要です。</string>
     <string name="ringtone_play_on_node_unsaved">ノードで再生するには、先に着信音を保存してください。</string>
+    <string name="route_motion_scale">ルートのアニメーションの倍率</string>
+    <string name="route_motion_style">ルートのスタイル</string>
+    <string name="route_motion_style_both">フェードインして拡大</string>
+    <string name="route_motion_style_fade">フェードイン</string>
+    <string name="route_motion_style_thicken">線が細い状態から伸びる</string>
     <string name="route_playback_pause">一時停止</string>
     <string name="route_playback_play">再生</string>
     <string name="route_playback_reading">受信：%1$s · %2$d dBm%3$s</string>
@@ -3829,6 +3912,7 @@
     <string name="schema_power_is_power_saving_description">できる限りすべてをスリープさせます。トラッカーとセンサーの役割では、LoRa 無線もこれに含まれます。スマートフォンのアプリでデバイスを使う場合や、ユーザーボタンのないデバイスを使う場合は、この設定を使わないでください。</string>
     <string name="schema_power_min_wake_secs">最短ウェイク時間</string>
     <string name="schema_power_min_wake_secs_description">ライトスリープ中に受信したパケットを処理した後、無線が起きている時間です。0 の場合は、ファームウェアの既定値の 10 秒のままになります。</string>
+    <string name="schema_power_ocv_keywords">ocv|開回路電圧|バッテリー|キャリブレーション|セル</string>
     <string name="schema_power_on_battery_shutdown_after_secs_description">外部電源が外れてから、デバイスの電源が切れるまでの時間です。0 で無効にします。30 秒未満の値は 30 秒に引き上げられます。</string>
     <string name="schema_power_sds_secs">超深層スリープの継続時間</string>
     <string name="schema_power_sds_secs_description">ボタンが押されない限り、無線が起床前に超深層スリープにある時間です。0 の場合は、ファームウェアの既定値の 1 年のままになります。</string>
@@ -3972,6 +4056,7 @@
         <item quantity="one">%1$d 個のノードを受信</item>
         <item quantity="other">%1$d 個のノードを受信</item>
     </plurals>
+    <string name="signal_survey_summary">受信専用：無線機が受信するすべてのパケットの信号を、このデバイスの位置情報とともに記録し、地図に描画します。何も送信されず、ログはこのデバイスに残ります。</string>
     <string name="signal_survey_title">電波調査</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">直接受信したさらに %1$d 個のノードは位置情報を共有していません</item>
@@ -4400,6 +4485,7 @@
     <string name="translator_warning_title">オフラインの翻訳機能をオンにしますか？</string>
     <string name="transmit_disabled">送信は無効です</string>
     <string name="transmit_disabled_summary">このデバイスは受信はできますが、LoRaで何も送信しません。</string>
+    <string name="transparent_mode_banner_details">メッセージとノードの更新は動作しません。詳細は選択してご確認ください。</string>
     <string name="transparent_mode_banner_title">透過モードがオンです</string>
     <string name="transparent_mode_enable_confirm">オンにする</string>
     <string name="transparent_mode_enable_title">透過モードをオンにしますか？</string>
@@ -4521,6 +4607,7 @@
     <string name="url_must_be_http">URLは http:// または https:// で始まる必要があります。</string>
     <string name="usb_blocked_hint">iPhoneとiPadでは、アプリがUSBシリアルポートを使用できません（Appleが承認した特別なチップが必要になるためです）。代わりに Bluetooth またはネットワークで接続してください。</string>
     <string name="usb_blocked_title">このデバイスではUSBに対応していません</string>
+    <string name="value_motion_scale">色変更アニメーションの倍率</string>
     <string name="vanity_any_color">任意の色</string>
     <string name="vanity_apply">適用</string>
     <string name="vanity_brightness">明るさ</string>
@@ -4710,6 +4797,7 @@
     <string name="xr_link_marginal">フレネルゾーンが一部遮られています</string>
     <string name="xr_link_title">%1$s → %2$s</string>
     <string name="xr_link_unknown">標高データがありません</string>
+    <string name="xr_panel_open">パネルで開く</string>
     <string name="xr_relay_details">マスト %1$s · 想定周波数 %2$s MHz · 長押しで移動</string>
     <string name="xr_relay_title">ここの中継器からは %1$d / %2$d が見えます</string>
     <string name="xr_table_gestures">面をタップして配置します。ピンチでサイズを変え、ドラッグで回転します。ノードのラベルを2つタップすると、リンクを確認できます。地形を長押しすると中継器を計画できます。</string>
@@ -4724,87 +4812,4 @@
     <string name="xr_terrain_zoom">ズーム</string>
     <string name="zoom_in">拡大</string>
     <string name="zoom_out">縮小</string>
-    <string name="message_send_error_connection_lost">接続が切れました</string>
-    <string name="message_send_error_connection_lost_detail">デバイスがこのメッセージを確認する前に接続が終了しました。再接続してからもう一度お試しください。</string>
-    <string name="message_send_error_not_sent">未送信</string>
-    <string name="message_send_error_not_sent_detail">このメッセージはデバイスに届きませんでした。もう一度お試しください。</string>
-    <string name="message_send_error_radio_rejected">デバイスがメッセージを受け付けませんでした</string>
-    <string name="message_send_error_radio_rejected_detail">デバイスがこのメッセージをキューに入れるのを拒否したため、送信されませんでした。もう一度お試しください。</string>
-    <string name="mute_on_radio">デバイスでミュート</string>
-    <string name="muted_on_radio">デバイスでミュート中</string>
-    <string name="page_motion_style">画面の切り替え効果</string>
-    <string name="page_motion_style_summary">ある画面から別の画面へ切り替わる方法です。地図は常にフェードのみで切り替わり、スクロールが滑らかなままになります。</string>
-    <string name="page_motion_style_slide">横からスライド</string>
-    <string name="page_motion_style_depth">奥行き（ズーム）</string>
-    <string name="page_motion_style_rise">下からせり上がる</string>
-    <string name="page_motion_style_soft">ソフト（フェードと拡大）</string>
-    <string name="page_motion_style_fade">フェード（元のアプリと同じ）</string>
-    <string name="page_motion_scale">画面切り替えアニメーションの倍率</string>
-    <string name="page_motion_scale_summary">左端でオフ。右に行くほどアニメーションが長く続き、動く距離も大きくなります。標準は ×1 です。</string>
-    <string name="page_motion_scale_off">オフ</string>
-    <string name="pop_motion_scale">カードとウィンドウのアニメーションの倍率</string>
-    <string name="pop_motion_style">カードとウィンドウのスタイル</string>
-    <string name="pop_motion_style_grow">拡大しながらフェードイン</string>
-    <string name="pop_motion_style_rise">下からせり上がりフェードイン</string>
-    <string name="pop_motion_style_fade">フェードインのみ</string>
-    <string name="list_motion_scale">リストのアニメーションの倍率</string>
-    <string name="list_motion_style">リストのスタイル</string>
-    <string name="list_motion_style_slide_fade">新しい位置へスライドしてフェード</string>
-    <string name="list_motion_style_slide">新しい位置へのスライドのみ</string>
-    <string name="list_motion_style_fade">フェードのみ</string>
-    <string name="message_motion_scale">チャットメッセージのアニメーション倍率</string>
-    <string name="message_motion_style">チャットメッセージのスタイル</string>
-    <string name="message_motion_style_rise">下からせり上がる</string>
-    <string name="message_motion_style_side">送信者側からスライドイン</string>
-    <string name="message_motion_style_grow">拡大しながらフェードイン</string>
-    <string name="message_motion_style_fade">フェードのみ</string>
-    <string name="route_motion_scale">ルートのアニメーションの倍率</string>
-    <string name="route_motion_style">ルートのスタイル</string>
-    <string name="route_motion_style_fade">フェードイン</string>
-    <string name="route_motion_style_thicken">線が細い状態から伸びる</string>
-    <string name="route_motion_style_both">フェードインして拡大</string>
-    <string name="chart_motion_scale">グラフのアニメーションの倍率</string>
-    <string name="chart_motion_style">グラフのスタイル</string>
-    <string name="chart_motion_style_left">左から描画</string>
-    <string name="chart_motion_style_bottom">下からせり上がる</string>
-    <string name="chart_motion_style_fade">フェードイン</string>
-    <string name="chart_motion_style_right">最新データから（右から）</string>
-    <string name="chart_motion_style_center">中央から外側へ</string>
-    <string name="chart_motion_style_steps">段階的に</string>
-    <string name="value_motion_scale">色変更アニメーションの倍率</string>
-    <string name="message_pulse_scale">地図上のメッセージリングの倍率</string>
-    <string name="list_reorder_delay">ノード一覧の並べ替え</string>
-    <string name="list_reorder_delay_summary">パケットが届き続けている間、ノード一覧が順番を変えてよい頻度です。時間を長くすると一覧が落ち着き、ノードは何度もガタつかず、なめらかな一回の動きで移動します。</string>
-    <string name="list_reorder_delay_off">すぐに</string>
-    <string name="list_reorder_delay_seconds">%1$s 秒</string>
-    <string name="node_relay_via">%1$s 経由</string>
-    <string name="node_list_help_hops_title">ホップ数と「経由」</string>
-    <string name="node_list_help_hops_body">ホップ数は、パケットが自分の無線機に届くまでに経由した機器の数です。点灯するのはホップ数に対応する1本だけです。その色で、ノードがどれだけ離れているかが分かります。1ホップは黄色、3ホップはオレンジ、5ホップは赤、7ホップは紫で、その間のホップは混ざった色になります。遠いほど色は暖色寄りで紫味が強くなり、通常は接続が弱くなります。「経由」は、そのノードからの最後のパケットがあなたに届くまでに通った機器、つまり途中の最後の中継機器です。</string>
-    <string name="chirpy_hop_controls_any_input">タップまたはクリックでジャンプ、下にスワイプでしゃがむ</string>
-    <string name="config_device_use_device_tz">このデバイスのタイムゾーンを使用</string>
-    <string name="connection_stopped_retrying_select">再試行を停止しました。もう一度試すには「接続」を選択してください。</string>
-    <string name="discovery_keep_awake_description">長時間のスキャンで無線パケットを取りこぼさないよう、このデバイスをスリープさせません。推奨。</string>
-    <string name="firmware_usb_step_install_bootloader_body">「ブートローダーをインストール」を選択するまで何も書き込まれません。「スキップ」を選ぶと、ブートローダーなしでファームウェアを再インストールします。</string>
-    <string name="geofence_box_corners_hint">2つの角を選択して範囲を指定してください</string>
-    <string name="mirror_hint_select_touch">画面をタップまたはクリックしてデバイスに触れるか、スワイプして移動してください</string>
-    <string name="mirror_no_frame_yet">まだフレームを受信していません。ミラーリングを有効にするか「更新」を選択してください。</string>
-    <string name="mqtt_topic_finder_footer_local">%1$s を1分間監視しますが、何も公開しません。ブローカーに見えるのはIPアドレスとランダムなクライアントIDで、ノードは見えません。位置情報がブローカーに送られることはありません。行の地名はこのデバイスのジオコーダーから取得され、オンラインで検索される場合があります。トピックを選ぶと「ルートトピック」欄に入力されますが、保存するまで無線機には何も送信されません。</string>
-    <string name="mute_on_radio_description">このチャンネルの無線機側のブザー、LED、画面アラートと、接続されたすべてのアプリでの通知をミュートします</string>
-    <string name="open_source_libraries_intro">MT_SW は以下のオープンソースライブラリを使用して構築されています。ライブラリを選択するとライセンスを表示できます。</string>
-    <string name="permission_state_blocked_settings">ブロック中 — 選択するとシステム設定を開きます</string>
-    <string name="permission_state_denied_allow">拒否 — 選択すると許可します</string>
-    <string name="position_config_set_fixed_from_device">このデバイスの位置情報から設定</string>
-    <string name="radio_setup_region_suggested_locale">言語と地域の設定から提案されています。確認するか、別の設定を選択してください。</string>
-    <string name="signal_survey_summary">受信専用：無線機が受信するすべてのパケットの信号を、このデバイスの位置情報とともに記録し、地図に描画します。何も送信されず、ログはこのデバイスに残ります。</string>
-    <string name="transparent_mode_banner_details">メッセージとノードの更新は動作しません。詳細は選択してご確認ください。</string>
-    <string name="bluetooth_permission_ungated">MT_SW は Bluetooth、USB、またはネットワーク経由で無線機に接続します。現在、許可する必要はありません。</string>
-    <string name="permission_state_not_required">この端末では不要です</string>
-    <string name="permission_state_unavailable">ここでは利用できません</string>
-    <string name="provide_device_location_to_mesh">この端末の位置情報をメッシュに提供</string>
-    <string name="clean_nodes_progress">無線機から削除中: %1$d / %2$d</string>
-    <string name="desktop_menu_open_map">マップを新しいウィンドウで開く</string>
-    <string name="desktop_menu_window">ウィンドウ</string>
-    <string name="desktop_tray_status_battery">バッテリー %1$d%</string>
-    <string name="desktop_tray_status_unread">未読 %1$d 件</string>
-    <string name="xr_panel_open">パネルで開く</string>
 </resources>

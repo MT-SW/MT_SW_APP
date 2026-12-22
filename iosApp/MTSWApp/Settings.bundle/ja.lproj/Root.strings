@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "アプリの通知";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "通知を表示するイベントを選びます。通知のシステム設定（サウンド、バナー、バッジ、ロック画面）は上の「通知」の項目にあります。";
+"Direct message notifications" = "ダイレクトメッセージの通知";
+"New node notifications" = "新しいノードの通知";
+"Low battery notifications" = "バッテリー残量低下の通知";
+"Reaction notifications" = "リアクションの通知";
+"Waypoint notifications" = "ウェイポイントの通知";
+"Alarm notifications" = "アラームの通知";
+"Notices from the radio" = "デバイスからのお知らせ";
+"Update notifications" = "アップデートの通知";
+"Node activity (a node is active)" = "ノードの動作（ノードがアクティブ）";
+"Node watchdog (a node is silent)" = "ノード監視（ノードが無応答）";
+"Notification sound while the app is open" = "アプリを開いているときの通知音";

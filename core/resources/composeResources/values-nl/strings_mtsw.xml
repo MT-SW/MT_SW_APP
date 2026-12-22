@@ -532,6 +532,7 @@
     <string name="app_settings_restore_confirmation">De instellingen uit het bestand vervangen de huidige instellingen. Instellingen die aan dit apparaat of deze telefoon zijn gekoppeld (het gekozen apparaat, eenmalige meldingen, AI-modellen) worden niet aangeraakt. Sommige wijzigingen worden pas zichtbaar nadat de app opnieuw is gestart.</string>
     <string name="app_settings_restore_done">Instellingen teruggezet (waarden: %1$d).</string>
     <string name="app_settings_restore_not_backup">Dit bestand is geen back-up van appinstellingen.</string>
+    <string name="app_too_old_for_firmware">Deze app is te oud om met de firmware van dit apparaat te communiceren. Werk de app bij en maak opnieuw verbinding.</string>
     <string name="app_update_check_summary">Controleert twee keer per dag op GitHub of er een nieuwere MT_SW_APP-release is en herinnert u elke twee dagen eraan totdat u bijwerkt.</string>
     <string name="app_update_check_title">Melden bij nieuwe versies</string>
     <string name="app_update_dialog_message">Versie %1$s is uitgebracht. Op de pagina met releases ziet u wat er is veranderd.</string>
@@ -695,6 +696,7 @@
     <string name="bluetooth_permission_denied_notice_pre31">Zonder locatietoestemming blokkeert Android het scannen via Bluetooth, zodat MT_SW_APP uw apparaat niet kan vinden. U kunt nog steeds verbinden via Wi-Fi of USB.</string>
     <string name="bluetooth_permission_rationale">MT_SW_APP heeft toegang tot apparaten in de buurt nodig om uw apparaat te vinden en er verbinding mee te maken. Dit wordt alleen gebruikt om met uw eigen apparaten te communiceren, nooit om uw locatie te bepalen. Zonder deze toegang is Bluetooth niet beschikbaar; Wi-Fi en USB werken nog steeds.</string>
     <string name="bluetooth_permission_rationale_pre31">MT_SW_APP heeft locatietoestemming nodig omdat deze versie van Android Bluetooth-scannen als een locatiefunctie behandelt. Uw positie wordt hiervoor nooit gelezen of gedeeld. Zonder deze toestemming is Bluetooth niet beschikbaar; Wi-Fi en USB werken nog steeds.</string>
+    <string name="bluetooth_permission_ungated">MT_SW verbindt met uw radio via Bluetooth, USB of het netwerk, en er is nu niets om toe te staan.</string>
     <string name="bluetooth_scan_location_services_disabled">Locatiediensten staan uit. Schakel ze in om naar apparaten in de buurt te zoeken.</string>
     <string name="bluetooth_scan_missing_permission">Voor het scannen via Bluetooth is toestemming nodig. Geef de toestemming Apparaten in de buurt (of Locatie) om apparaten te vinden.</string>
     <string name="bluetooth_scan_start_failed">Het Bluetooth-scannen kon niet starten. Probeer het opnieuw, of schakel Bluetooth uit en weer in als het probleem blijft.</string>
@@ -736,7 +738,7 @@
         <item quantity="other">Als u dit verlaagt, wordt de opgeslagen geschiedenis van %1$d apparaten definitief verwijderd.</item>
     </plurals>
     <string name="call_sign">Roepletters</string>
-    <string name="call_sign_summary">Uw radioamateur-roepletters, maximaal 7 tekens</string>
+    <string name="call_sign_summary">Je radioamateur-roepnaam, maximaal 7 tekens</string>
     <string name="camera_blocked_in_browser">Cameratoegang is geblokkeerd voor deze site. Sta die toe in de sitinstellingen van de browser, of scan een QR-code uit een afbeelding.</string>
     <string name="camera_permission_rationale">Sta cameratoegang toe om QR-codes te scannen.</string>
     <string name="camera_unavailable">De camera kon niet starten. Probeer het opnieuw, of sluit de scanner en open hem weer.</string>
@@ -788,6 +790,14 @@
     <string name="channel_update_failed">De kanalen op uw apparaat konden niet worden bijgewerkt.</string>
     <string name="channel_url">Kanaal-URL</string>
     <string name="channel_utilization">ChUtil</string>
+    <string name="chart_motion_scale">Schaal van grafiekanimatie</string>
+    <string name="chart_motion_style">Grafiekstijl</string>
+    <string name="chart_motion_style_bottom">Omhoog vanaf de onderkant</string>
+    <string name="chart_motion_style_center">Vanuit het midden naar buiten</string>
+    <string name="chart_motion_style_fade">Invagen</string>
+    <string name="chart_motion_style_left">Vanaf links tekenen</string>
+    <string name="chart_motion_style_right">Vanaf de nieuwste gegevens (rechts)</string>
+    <string name="chart_motion_style_steps">In stappen</string>
     <string name="chart_style">Grafiekstijl</string>
     <string name="chart_style_flat">Plat (zoals voorheen)</string>
     <string name="chart_style_glass">3D-glas (verloop en glans)</string>
@@ -819,6 +829,7 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Terug naar update</string>
     <string name="chirpy_hop_best">RECORD %1$s</string>
+    <string name="chirpy_hop_controls_any_input">Tik of klik om te springen, veeg omlaag om te hurken</string>
     <string name="chirpy_hop_game_over">GAME OVER</string>
     <string name="chirpy_hop_play">Speel Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Opnieuw spelen</string>
@@ -841,6 +852,7 @@
     <string name="clean_node_database_description">Let op: dit verwijdert nodes uit de databases in de app en op het apparaat.\nSelecties worden opgeteld.</string>
     <string name="clean_node_database_title">Nodedatabase opschonen</string>
     <string name="clean_nodes_older_than">Nodes opschonen die langer dan %1$d dagen niet zijn gezien</string>
+    <string name="clean_nodes_progress">Verwijderen van de radio: %1$d van %2$d</string>
     <string name="clean_now">Nu opschonen</string>
     <string name="clean_unknown_nodes">Alleen onbekende nodes opschonen</string>
     <string name="clean_unknown_nodes_any_date">Negeer de datum: alle onbekende nodes zonder sleutel</string>
@@ -906,6 +918,7 @@
     <string name="compromised_keys">Gedupliceerde sleutels gevonden, kies OK om ze opnieuw te genereren.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Stuur een positie op het hoofdkanaal wanneer de gebruikersknop drie keer wordt aangeklikt.</string>
     <string name="config_device_tzdef_summary">Tijdzone voor datums op het scherm van het apparaat en in het logboek.</string>
+    <string name="config_device_use_device_tz">Tijdzone van dit apparaat gebruiken</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Overschrijven van Coding Rate</string>
     <string name="config_lora_coding_rate_override_max_summary">Deze preset gebruikt al de hoogste Coding Rate.</string>
@@ -962,6 +975,7 @@
     </plurals>
     <string name="connection_retry_now">Nu opnieuw proberen (poging %1$d)</string>
     <string name="connection_status">Huidige verbindingen:</string>
+    <string name="connection_stopped_retrying_select">Opnieuw proberen gestopt. Selecteer Verbinden om het opnieuw te proberen.</string>
     <string name="connections">Verbinding</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
@@ -1285,9 +1299,13 @@
     <string name="delivery_confirmed_reboot_warning">Uw apparaat kan de verbinding verbreken en opnieuw opstarten terwijl de instellingen worden toegepast.</string>
     <string name="demo_mode">Demomodus</string>
     <string name="demo_mode_replay">Demomodus (herhaling)</string>
+    <string name="desktop_menu_open_map">Kaart openen in nieuw venster</string>
+    <string name="desktop_menu_window">Venster</string>
     <string name="desktop_notification_title">MT_SW_APP</string>
     <string name="desktop_tray_quit">Afsluiten</string>
     <string name="desktop_tray_show">MT_SW_APP tonen</string>
+    <string name="desktop_tray_status_battery">Batterij %1$d%</string>
+    <string name="desktop_tray_status_unread">%1$d ongelezen</string>
     <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
     <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s is klaar om te downloaden.</string>
     <string name="desktop_update_available_title">App-update beschikbaar</string>
@@ -1315,7 +1333,6 @@
     <string name="device_configuration">Apparaatconfiguratie</string>
     <string name="device_db_cache_limit">Hoeveel apparaatdatabases bewaard blijven</string>
     <string name="device_db_cache_limit_summary">Hoeveel apparaatdatabases deze app tegelijk bewaart (een aparte voor elk apparaat, of u nu via Bluetooth, Wi-Fi of USB verbinding maakt). Het minimum is 3, omdat er tot 3 apparaten tegelijk verbonden kunnen zijn; de databases van uw opgeslagen apparaten worden nooit verwijderd. Wanneer er een ander wordt toegevoegd, wordt de database van het minst recent gebruikte andere apparaat verwijderd.</string>
-    <string name="radio_db_cache_limit_summary">Hoeveel apparaatdatabases deze app tegelijk bewaart (een aparte voor elk apparaat, of u nu via Bluetooth, Wi-Fi of USB verbinding maakt). Het minimum is 3, omdat er tot 3 apparaten tegelijk verbonden kunnen zijn; de databases van uw opgeslagen apparaten worden nooit verwijderd. Wanneer er een ander wordt toegevoegd, wordt de database van het minst recent gebruikte andere apparaat verwijderd.</string>
     <string name="device_gps">GPS van apparaat</string>
     <string name="device_history_battery">batterij %1$s</string>
     <string name="device_history_load">kanaalbelasting %1$s (voorheen %2$s)</string>
@@ -1374,6 +1391,7 @@
     <string name="discovery_export_report">Rapport exporteren</string>
     <string name="discovery_history">Ontdekkingsgeschiedenis</string>
     <string name="discovery_interrupted_scan_restored">Apparaat na een onderbroken ontdekkingsscan hersteld naar thuisconfiguratie (%1$s)</string>
+    <string name="discovery_keep_awake_description">Houdt dit apparaat wakker zodat een lange scan geen radiopakketten mist. Aanbevolen.</string>
     <string name="discovery_keep_screen_awake">Scherm wakker houden</string>
     <string name="discovery_local_mesh">Lokale mesh-ontdekking</string>
     <string name="discovery_lora_presets">LoRa-presets</string>
@@ -1441,7 +1459,6 @@
     <string name="distance_filters">Afstandsfilters</string>
     <string name="distance_measurements">Afstandsmetingen</string>
     <string name="distance_measurements_description">Toon de afstand tussen uw telefoon en andere mt-compatibele nodes met posities.</string>
-    <string name="intro_distance_measurements_description">Toon de afstand tussen uw telefoon en andere mt-compatibele nodes met posities.</string>
     <string name="dns">DNS</string>
     <string name="doc_auto_translated">Automatisch vertaald</string>
     <string name="doc_clear_search">Zoekopdracht wissen</string>
@@ -1981,6 +1998,7 @@
     <string name="firmware_usb_step_choose_drive">Kies het station van het apparaat</string>
     <string name="firmware_usb_step_done">Gereed</string>
     <string name="firmware_usb_step_install_bootloader">Bootloader installeren</string>
+    <string name="firmware_usb_step_install_bootloader_body">Er wordt niets geschreven totdat u Bootloader installeren selecteert. Overslaan herinstalleert de firmware zonder deze.</string>
     <string name="firmware_usb_step_install_bootloader_pending">U ziet de geïnstalleerde en de nieuwste versie voordat er iets wordt geschreven.</string>
     <string name="firmware_usb_step_save">Firmware op het apparaat opslaan</string>
     <string name="firmware_usb_step_save_text">Kies in het bestandsvenster het station van het apparaat en sla het bestand daar op. Het apparaat installeert het en start opnieuw op.</string>
@@ -2025,6 +2043,7 @@
     <string name="geofence_alerts_opt_in_desc">Ontvang een melding wanneer nodes deze geofence binnengaan of verlaten</string>
     <string name="geofence_box_author_confirm">Gebied bevestigen</string>
     <string name="geofence_box_author_hint_viewport">Verschuif de kaart om het gebied in beeld te brengen en tik daarna op Gebied bevestigen</string>
+    <string name="geofence_box_corners_hint">Selecteer twee hoeken om het gebied te bepalen</string>
     <string name="geofence_box_use_view">Huidige weergave gebruiken</string>
     <string name="geofence_edit_area">Gebied bewerken</string>
     <string name="geofence_entered_body">%1$s is %2$s binnengegaan</string>
@@ -2247,6 +2266,11 @@
     <string name="installed_firmware_version">Momenteel geïnstalleerd</string>
     <string name="internal">Intern</string>
     <string name="interval_always_on">Altijd aan</string>
+    <string name="intro_distance_filters_description">Filter de nodelijst en de meshkaart op afstand tot u.</string>
+    <string name="intro_distance_measurements_description">Toon de afstand tussen uw telefoon en andere mt-compatibele nodes met posities.</string>
+    <string name="intro_location">Telefoonlocatie</string>
+    <string name="intro_location_description">MT_SW_APP gebruikt de locatie van uw telefoon om een aantal functies mogelijk te maken. U kunt uw locatierechten op elk moment wijzigen in de instellingen.</string>
+    <string name="intro_map_location_description">Schakelt de blauwe locatiestip van uw telefoon op de meshkaart in.</string>
     <string name="intro_mtsw_ai_subtitle">Ze draaien volledig op het apparaat, zonder internet: de assistent antwoordt over het netwerk en de app, en de vertaler en dicteerfunctie helpen bij berichten. Een experimentele functie; we horen graag uw opmerkingen over de modellen.</string>
     <string name="intro_mtsw_ai_title">AI-assistent en vertaler</string>
     <string name="intro_mtsw_diag_subtitle">Diagnose op verzoek en de Sniffer laten zien wat er werkelijk in het netwerk gebeurt.</string>
@@ -2278,6 +2302,7 @@
     <string name="intro_mtsw_terrain_title">Terreinpanorama</string>
     <string name="intro_mtsw_update_subtitle">Een melding over een nieuwe MT_SW_APP-versie van GitHub, met de keuze tussen het testkanaal of het stabiele kanaal.</string>
     <string name="intro_mtsw_update_title">App-updates</string>
+    <string name="intro_share_location_description">Gebruikt u de gps van uw telefoon om locaties naar uw node te sturen in plaats van een hardware-gps op uw node.</string>
     <string name="intro_welcome">Welkom bij</string>
     <string name="jump_to_latest_from">%1$s</string>
     <string name="jump_to_latest_from_and_more">%1$s +%2$d</string>
@@ -2404,6 +2429,15 @@
     <string name="link_quality_item">Time-outs: %1$d · na herhaalde time-outs gesloten: %2$d · fouten: %3$d</string>
     <string name="link_quality_none">Geen verbindingsproblemen geregistreerd.</string>
     <string name="link_quality_title">Kwaliteit van de apparaatverbinding</string>
+    <string name="list_motion_scale">Schaal van lijstanimatie</string>
+    <string name="list_motion_style">Lijststijl</string>
+    <string name="list_motion_style_fade">Alleen vervagen</string>
+    <string name="list_motion_style_slide">Alleen naar de nieuwe plek schuiven</string>
+    <string name="list_motion_style_slide_fade">Naar de nieuwe plek schuiven en invagen</string>
+    <string name="list_reorder_delay">Herschikking van de knooppuntenlijst</string>
+    <string name="list_reorder_delay_off">Direct</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="list_reorder_delay_summary">Hoe vaak de knooppuntenlijst van volgorde mag veranderen terwijl er pakketten binnenkomen. Een langere tijd maakt de lijst rustiger: een knooppunt verplaatst zich in één vloeiende stap in plaats van in veel schokken.</string>
     <string name="live_update">Adaptieve meldingen</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
     <string name="live_update_cpu">CPU: %1$s</string>
@@ -2456,7 +2490,7 @@
     <string name="local_network_permission">Toestemming voor lokaal netwerk</string>
     <string name="local_network_permission_blocked_rationale">Toegang tot het lokale netwerk is uitgeschakeld en Android vraagt niet opnieuw. Een apparaat op uw Wi-Fi kan niet worden gevonden of bereikt totdat u dit in de app-instellingen inschakelt. Een apparaat op een publiek adres of via een VPN blijft onaangetast.</string>
     <string name="local_network_permission_denied_hint">Toegang tot het lokale netwerk is uitgeschakeld voor MT_SW_APP. Als dit apparaat in uw lokale netwerk staat, mislukt de verbinding totdat u toegang tot het lokale netwerk toestaat in de systeeminstellingen.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP heeft toegang tot het lokale netwerk nodig om apparaten op uw Wi-Fi te vinden en te bereiken. Er wordt alleen gezocht op het netwerk waarmee u al verbonden bent. Zonder deze toegang kan een apparaat op uw Wi-Fi niet worden bereikt, zelfs niet door het adres in te typen. Een apparaat op een publiek adres of via een VPN blijft onaangetast.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP heeft toegang tot het lokale netwerk nodig om apparaten op je wifi te vinden en te bereiken. De app zoekt alleen op het netwerk waarmee je al verbonden bent. Zonder deze toegang is een apparaat op je wifi niet bereikbaar, zelfs niet als je het adres intypt; een apparaat op een publiek adres of via een VPN wordt hierdoor niet beïnvloed.</string>
     <string name="local_stats_bad">Slecht %1$d</string>
     <string name="local_stats_basic_enabled">Extra telemetrie</string>
     <string name="local_stats_basic_enabled_desc">In het pakket: aantal nodes online en totaal, verkeer (verzonden, ontvangen, slecht, duplicaten, doorgestuurd, verworpen), kanaalbezetting en zendtijd, bedrijfstijd en ruisniveau.</string>
@@ -2762,7 +2796,6 @@
     <string name="mesh_hud_waiting_sensor">Wachten op de oriëntatiesensor</string>
     <string name="mesh_hud_watch_step">Let op waar u loopt</string>
     <string name="mesh_map_location">Locatie op de meshkaart</string>
-    <string name="intro_map_location_description">Schakelt de blauwe locatiestip van uw telefoon op de meshkaart in.</string>
     <string name="meshtastic">MT_SW_APP</string>
     <string name="meshtastic_alerts_notifications_description">Kritieke waarschuwingen die door nodes in het mesh worden verzonden.</string>
     <string name="meshtastic_app_name">MT_SW_APP</string>
@@ -2786,6 +2819,13 @@
     <string name="meshtastic_waypoints_notifications">Meldingen over waypoints</string>
     <string name="meshtastic_waypoints_notifications_description">Waypoints die in het mesh zijn gedeeld, en het passeren van geofences.</string>
     <string name="message_device_managed">Dit apparaat wordt beheerd en kan alleen door een externe beheerder worden gewijzigd.</string>
+    <string name="message_motion_scale">Schaal van chatberichtanimatie</string>
+    <string name="message_motion_style">Stijl van chatberichten</string>
+    <string name="message_motion_style_fade">Alleen vervagen</string>
+    <string name="message_motion_style_grow">Vergroten tijdens het vervagen in</string>
+    <string name="message_motion_style_rise">Omhoog vanaf onderen</string>
+    <string name="message_motion_style_side">Inschuiven vanaf de kant van de afzender</string>
+    <string name="message_pulse_scale">Schaal van de berichtring op de kaart</string>
     <string name="message_routing_error_admin_bad_session_key">Beheerderssessie verlopen</string>
     <string name="message_routing_error_admin_bad_session_key_detail">De beheerderssessiesleutel ontbreekt, is verlopen of ongeldig. Vraag een nieuwe sessie aan voordat u het opnieuw probeert.</string>
     <string name="message_routing_error_admin_public_key_unauthorized">Beheerderssleutel niet geautoriseerd</string>
@@ -2817,6 +2857,12 @@
     <string name="message_routing_error_timeout_detail">Er is niet op tijd een bevestiging ontvangen. Probeer het opnieuw bij een beter signaal of meer meshdekking.</string>
     <string name="message_routing_error_too_large">Bericht is te groot om te verzenden</string>
     <string name="message_routing_error_too_large_detail">Maak het bericht korter en verzend het opnieuw.</string>
+    <string name="message_send_error_connection_lost">Verbinding verbroken</string>
+    <string name="message_send_error_connection_lost_detail">De verbinding met je apparaat werd verbroken voordat het dit bericht bevestigde. Probeer het opnieuw na het verbinden.</string>
+    <string name="message_send_error_not_sent">Niet verzonden</string>
+    <string name="message_send_error_not_sent_detail">Dit bericht heeft je apparaat nooit bereikt. Probeer het opnieuw.</string>
+    <string name="message_send_error_radio_rejected">Apparaat accepteerde het bericht niet</string>
+    <string name="message_send_error_radio_rejected_detail">Je apparaat weigerde dit bericht in de wachtrij te zetten, dus het is niet verzonden. Probeer het opnieuw.</string>
     <string name="message_split_incomplete">Onvolledig bericht — %1$d van %2$d delen ontbreken</string>
     <string name="message_split_pending">Wordt verzonden als %1$d berichten</string>
     <string name="message_split_receiving">Ontvangen… (%1$d/%2$d)</string>
@@ -2846,6 +2892,7 @@
     <string name="mirror_eink_hint">E-ink-scherm: vernieuwen duurt lang, gebruik daarom liever eenmalig Vernieuwen dan continu spiegelen.</string>
     <string name="mirror_frame_info">%1$d×%2$d · frame #%3$d</string>
     <string name="mirror_hint_keyboard_active">Pijltjes · Enter = OK · Esc = terug</string>
+    <string name="mirror_hint_select_touch">Tik of klik op het scherm om het apparaat aan te raken, of veeg om te navigeren</string>
     <string name="mirror_hint_tap_keyboard">Klik op het scherm voor toetsenbordbediening, of veeg erover om te navigeren</string>
     <string name="mirror_key_down">Omlaag</string>
     <string name="mirror_key_left">Links</string>
@@ -2853,6 +2900,7 @@
     <string name="mirror_key_right">Rechts</string>
     <string name="mirror_key_up">Omhoog</string>
     <string name="mirror_keyboard">Toetsenbord</string>
+    <string name="mirror_no_frame_yet">Nog geen frame ontvangen. Schakel spiegelen in of selecteer Vernieuwen.</string>
     <string name="mirror_not_connected">Niet verbonden met een apparaat.</string>
     <string name="mirror_off">Spiegelen uit</string>
     <string name="mirror_unsupported">Schermspiegeling vereist nieuwere firmware</string>
@@ -2912,6 +2960,7 @@
     <string name="mqtt_topic_finder_failed_error">De steekproef is gestopt door een onverwachte fout.</string>
     <string name="mqtt_topic_finder_failed_filters">De broker staat deze onderwerpfilters niet toe.</string>
     <string name="mqtt_topic_finder_finished">%1$d berichten gehoord op %2$d onderwerpen</string>
+    <string name="mqtt_topic_finder_footer_local">Luistert %1$s gedurende één minuut en publiceert niets. De broker ziet uw IP-adres en een willekeurige client-ID, niet uw node. Uw locatie bereikt de broker nooit; plaatsnamen in de rijen komen van de geocoder van dit apparaat, die ze online kan opzoeken. Een onderwerp kiezen vult het veld Roottopic in, en niets bereikt de radio totdat u opslaat.</string>
     <string name="mqtt_topic_finder_geocode_failed">De plaatsnaam voor uw locatie kon niet worden opgezocht.</string>
     <string name="mqtt_topic_finder_level_city">Stad</string>
     <string name="mqtt_topic_finder_level_community">Gemeenschapsmesh</string>
@@ -2989,6 +3038,8 @@
     <string name="mute_2_days">2 dagen</string>
     <string name="mute_2_weeks">2 weken</string>
     <string name="mute_add">Meldingen voor '%1$s' dempen?</string>
+    <string name="mute_on_radio">Dempen op apparaat</string>
+    <string name="mute_on_radio_description">Dempt de zoemer, LED en schermmeldingen van dit kanaal op de radio, en de meldingen ervan in elke app die ermee verbonden is</string>
     <string name="mute_remove">Demping van meldingen voor '%1$s' opheffen?</string>
     <string name="mute_selected">Geselecteerde dempen</string>
     <string name="mute_sender_action">Berichten van dit apparaat op dit kanaal dempen</string>
@@ -2999,6 +3050,7 @@
     <string name="mute_status_muted_for_days">Gedempt voor %1$d dagen, %2$s uur</string>
     <string name="mute_status_muted_for_hours">Gedempt voor %1$s uur</string>
     <string name="mute_status_unmuted">Niet gedempt</string>
+    <string name="muted_on_radio">Gedempt op apparaat</string>
     <string name="name_cannot_be_empty">Naam mag niet leeg zijn.</string>
     <string name="nav_bar_haptics">Trilling bij wisselen van tabblad</string>
     <string name="nav_bar_hide">Balk verbergen bij scrollen omlaag</string>
@@ -3064,6 +3116,10 @@
     <string name="new_messages_below">Nieuwe berichten hieronder</string>
     <string name="new_node_seen">Nieuwe node gezien: %1$s</string>
     <string name="new_nodes">Nieuwe nodes</string>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="one">%1$d nieuwe node gezien</item>
+        <item quantity="other">%1$d nieuwe nodes gezien</item>
+    </plurals>
     <string name="next">Volgende</string>
     <string name="nfc_disabled">NFC is uitgeschakeld. Schakel het in via de systeeminstellingen.</string>
     <string name="nitrate">Nitraat</string>
@@ -3155,11 +3211,14 @@
     <string name="node_list_help_battery_medium">20% tot 49%: het wordt laag, tijd om aan opladen te denken. Kleur rood.</string>
     <string name="node_list_help_battery_title">Batterijniveau</string>
     <string name="node_list_help_battery_unknown">Geen batterij-informatie van deze node.</string>
+    <string name="node_list_help_hops_body">Hops is het aantal apparaten dat een pakket heeft doorlopen voordat het uw radio bereikte. Alleen de balk met het hopnummer licht op. De kleur geeft aan hoe ver het knooppunt weg is: geel voor 1 hop, oranje voor 3, rood voor 5 en paars voor 7, de hops daartussen in gemengde tinten. Hoe verder weg, hoe warmer en paarser de kleur, en hoe zwakker de verbinding meestal is. „Via” is het apparaat waarlangs het laatste pakket van dit knooppunt bij u is aangekomen, dat wil zeggen de laatste relais onderweg.</string>
+    <string name="node_list_help_hops_title">Hops en „via”</string>
     <string name="node_list_help_node_details">Nodedetails</string>
     <string name="node_list_help_roles_title">Noderollen</string>
     <string name="node_list_help_title">Hulp bij nodelijst</string>
     <string name="node_list_long_click_label">Nodeopties</string>
     <string name="node_not_heard_on_current_lora">Niet gehoord met uw huidige LoRa-instellingen</string>
+    <string name="node_relay_via">via %1$s</string>
     <string name="node_request_send_failed">Verzoek kon niet worden verzonden. Probeer het opnieuw.</string>
     <string name="node_restarting">Opnieuw starten…</string>
     <string name="node_show_on_map">Op kaart tonen</string>
@@ -3414,6 +3473,7 @@
     <string name="open_settings">Instellingen openen</string>
     <string name="open_source_description">MT_SW_APP is gebouwd met de volgende open-sourcebibliotheken. Tik op een bibliotheek om de licentie te bekijken.</string>
     <string name="open_source_libraries">Open-sourcebibliotheken</string>
+    <string name="open_source_libraries_intro">MT_SW is gebouwd met de volgende open-sourcebibliotheken. Selecteer een bibliotheek om de licentie te bekijken.</string>
     <string name="open_wifi_settings">Wi-Fi-instellingen openen</string>
     <string name="options">Opties</string>
     <string name="orient_north">Oriënteren op noord</string>
@@ -3440,6 +3500,16 @@
     <string name="packet_authenticity_strict_summary">Toon en verwerk alleen cryptografisch geverifieerde meshpakketten. Oudere nodes en te grote pakketten kunnen verdwijnen.</string>
     <string name="packet_authenticity_strict_title">Strikte verificatie inschakelen?</string>
     <string name="packet_authenticity_unsupported">Dit verbonden apparaat ondersteunt geen controle van pakketsignaturen.</string>
+    <string name="page_motion_scale">Schaal van overgangsanimatie tussen schermen</string>
+    <string name="page_motion_scale_off">Uit</string>
+    <string name="page_motion_scale_summary">Uit aan het linkeruiteinde; hoe verder naar rechts, hoe langer de animaties duren en hoe verder ze bewegen. Normaal is ×1.</string>
+    <string name="page_motion_style">Schermovergangen</string>
+    <string name="page_motion_style_depth">Diepte (zoomen)</string>
+    <string name="page_motion_style_fade">Vervagen (zoals in de originele app)</string>
+    <string name="page_motion_style_rise">Omhoog vanaf onderen</string>
+    <string name="page_motion_style_slide">Schuiven vanaf de zijkant</string>
+    <string name="page_motion_style_soft">Zacht (vervagen en groeien)</string>
+    <string name="page_motion_style_summary">Hoe het ene scherm plaatsmaakt voor het andere. De kaart vervaagt altijd alleen, zodat het verschuiven soepel blijft.</string>
     <string name="pax">PAX</string>
     <string name="pax_ble_format">B:%1$d</string>
     <string name="pax_ble_marker">BLE: %1$s</string>
@@ -3460,7 +3530,11 @@
     <string name="permission_notifications_summary">Waarschuw u voor berichten, nieuwe nodes en een lage batterij</string>
     <string name="permission_state_allowed">Toegestaan</string>
     <string name="permission_state_approximate_only">Alleen bij benadering. Het delen van uw positie met het mesh vereist een nauwkeurige locatie.</string>
+    <string name="permission_state_blocked_settings">Geblokkeerd — selecteer om systeeminstellingen te openen</string>
+    <string name="permission_state_denied_allow">Geweigerd — selecteer om toe te staan</string>
     <string name="permission_state_not_asked">Nog niet gevraagd</string>
+    <string name="permission_state_not_required">Niet vereist op dit apparaat</string>
+    <string name="permission_state_unavailable">Hier niet beschikbaar</string>
     <string name="permissions">Rechten</string>
     <string name="permissions_all_allowed">Alles toegestaan</string>
     <string name="permissions_hide">Rechten verbergen</string>
@@ -3471,11 +3545,7 @@
     <string name="permissions_nothing_needed">Niets vereist uw aandacht</string>
     <string name="permissions_show">Rechten tonen</string>
     <string name="phone_location">Telefoonlocatie</string>
-    <string name="intro_location">Telefoonlocatie</string>
     <string name="phone_location_description">MT_SW_APP gebruikt de locatie van uw telefoon om een aantal functies mogelijk te maken. U kunt uw locatierechten op elk moment wijzigen in de instellingen.</string>
-    <string name="intro_location_description">MT_SW_APP gebruikt de locatie van uw telefoon om een aantal functies mogelijk te maken. U kunt uw locatierechten op elk moment wijzigen in de instellingen.</string>
-    <string name="app_too_old_for_firmware">Deze app is te oud om met de firmware van dit apparaat te communiceren. Werk de app bij en maak opnieuw verbinding.</string>
-    <string name="intro_distance_filters_description">Filter de nodelijst en de meshkaart op afstand tot u.</string>
     <string name="phosphorus">Fosfor</string>
     <string name="photo_folder_auto">Foto's die in de app worden gemaakt, gaan naar het album MT_SW. Het album wordt automatisch aangemaakt bij de eerste foto.</string>
     <string name="photo_folder_change">Map wijzigen</string>
@@ -3931,6 +4001,11 @@
     <string name="pm_status_pm_error">PM-fout</string>
     <string name="pm_status_rht_error">RH&amp;T-fout</string>
     <string name="pm_status_unknown_flags">Onbekende vlaggen 0x%1$s</string>
+    <string name="pop_motion_scale">Schaal van kaart- en vensteranimatie</string>
+    <string name="pop_motion_style">Stijl van kaarten en vensters</string>
+    <string name="pop_motion_style_fade">Alleen invagen</string>
+    <string name="pop_motion_style_grow">Groeien en invagen</string>
+    <string name="pop_motion_style_rise">Omhoog en invagen</string>
     <string name="port_desc_admin">externe beheeropdrachten</string>
     <string name="port_desc_alert">kritieke waarschuwingen (SOS)</string>
     <string name="port_desc_detection_sensor">detectiesensormodule</string>
@@ -3981,6 +4056,7 @@
     <string name="port_name_unknown">Poort</string>
     <string name="port_name_waypoint">Waypoint</string>
     <string name="port_name_zps">ZPS</string>
+    <string name="position_config_set_fixed_from_device">Instellen op basis van de locatie van dit apparaat</string>
     <string name="position_location_blocked">Locatie is geblokkeerd voor deze site. Sta deze toe in de sitinstellingen van de browser.</string>
     <string name="position_location_unavailable">De browser kon geen locatie ophalen.</string>
     <string name="position_packet">Positiepakket</string>
@@ -4070,6 +4146,7 @@
     <string name="propagation_source">Weergegevens van Open-Meteo.com (CC BY 4.0)</string>
     <string name="propagation_title">Propagatie (weersvoorspelling)</string>
     <string name="propagation_update_all">Alle gebieden bijwerken</string>
+    <string name="provide_device_location_to_mesh">Locatie van dit apparaat delen met het mesh-netwerk</string>
     <string name="provider_name_exists">Providernaam bestaat al.</string>
     <string name="ptt_pin">PTT-pin</string>
     <string name="public_key_new">Nieuwe openbare sleutel</string>
@@ -4142,6 +4219,7 @@
     <string name="radio_count">Aantal verbonden apparaten</string>
     <string name="radio_count_hide">Verbergen</string>
     <string name="radio_count_show">Tonen</string>
+    <string name="radio_db_cache_limit_summary">Hoeveel apparaatdatabases deze app tegelijk bewaart (een aparte voor elk apparaat, of u nu via Bluetooth, Wi-Fi of USB verbinding maakt). Het minimum is 3, omdat er tot 3 apparaten tegelijk verbonden kunnen zijn; de databases van uw opgeslagen apparaten worden nooit verwijderd. Wanneer er een ander wordt toegevoegd, wordt de database van het minst recent gebruikte andere apparaat verwijderd.</string>
     <string name="radio_setup_beacons_body">Apparaten in de buurt kunnen u uitnodigen voor hun mesh. Luisteren bewaart de uitnodigingen die uw apparaat hoort; sluit u aan bij één om het kanaal ervan te gebruiken.</string>
     <string name="radio_setup_beacons_headline">Mesh-netwerken in de buurt</string>
     <string name="radio_setup_beacons_listening">Luistert naar bakens</string>
@@ -4160,6 +4238,7 @@
     <string name="radio_setup_region_body">Kies de regio waarin u dit apparaat gebruikt. Die bepaalt de frequenties en het vermogen dat het apparaat mag gebruiken.</string>
     <string name="radio_setup_region_none">Geen enkele regio komt overeen.</string>
     <string name="radio_setup_region_search">Regio's zoeken</string>
+    <string name="radio_setup_region_suggested_locale">Voorgesteld op basis van uw taal- en regio-instellingen. Bevestig of kies een andere.</string>
     <string name="radio_setup_restart_notice">Het apparaat start opnieuw op na het opslaan. De instelling gaat verder zodra het opnieuw verbonden is.</string>
     <string name="radio_setup_title">Apparaat instellen</string>
     <string name="radio_slot_background">Verbonden op de achtergrond</string>
@@ -4353,6 +4432,11 @@
     <string name="role_tak">TAK</string>
     <string name="role_tak_tracker">TAK Tracker</string>
     <string name="role_tracker">Tracker</string>
+    <string name="route_motion_scale">Schaal van routeanimatie</string>
+    <string name="route_motion_style">Routestijl</string>
+    <string name="route_motion_style_both">Invagen en groeien</string>
+    <string name="route_motion_style_fade">Invagen</string>
+    <string name="route_motion_style_thicken">Lijnen groeien vanaf dun</string>
     <string name="route_playback_pause">Pauze</string>
     <string name="route_playback_play">Afspelen</string>
     <string name="route_playback_reading">Gehoord: %1$s · %2$d dBm%3$s</string>
@@ -4851,6 +4935,7 @@
     <string name="schema_power_is_power_saving_description">Laat alles zoveel mogelijk slapen. Bij de rollen Tracker en Sensor geldt dit ook voor de LoRa-radio. Gebruik deze instelling niet als u het apparaat met de telefoonapps wilt gebruiken of als het apparaat geen gebruikersknop heeft.</string>
     <string name="schema_power_min_wake_secs">Minimale wektijd</string>
     <string name="schema_power_min_wake_secs_description">Hoe lang het apparaat wakker blijft nadat een pakket is verwerkt dat tijdens lichte slaap is ontvangen. Nul laat de standaard van tien seconden uit de firmware staan.</string>
+    <string name="schema_power_ocv_keywords">ocv|open circuitspanning|batterij|kalibratie|cel</string>
     <string name="schema_power_on_battery_shutdown_after_secs">Uitschakelen bij stroomverlies</string>
     <string name="schema_power_on_battery_shutdown_after_secs_description">Hoe lang na het verwijderen van de externe voeding het apparaat uitschakelt. Nul schakelt deze functie uit; waarden onder 30 seconden worden naar 30 verhoogd.</string>
     <string name="schema_power_sds_secs">Duur van zeer diepe slaap</string>
@@ -5031,7 +5116,6 @@
     <string name="share_contact_subject">MT_SW-contact</string>
     <string name="share_location">Locatie delen</string>
     <string name="share_location_description">Gebruikt u de gps van uw telefoon om locaties naar uw node te sturen in plaats van een hardware-gps op uw node.</string>
-    <string name="intro_share_location_description">Gebruikt u de gps van uw telefoon om locaties naar uw node te sturen in plaats van een hardware-gps op uw node.</string>
     <string name="share_qr_subtext">Scan deze code met de MT_SW_APP op een ander apparaat om hem daar toe te voegen.</string>
     <string name="share_your_location_in_real_time">Deelt u uw locatie in realtime en houdt u uw groep op één lijn met de geïntegreerde gps-functies.</string>
     <string name="shared_contact_no_public_key">Dit contact heeft geen publieke sleutel, dus het kan niet worden geïmporteerd. Een contact zonder sleutel wist elke sleutel die uw apparaat al voor die node heeft. Vraagt u de afzender het opnieuw te delen zodra hun node sleutels heeft uitgewisseld.</string>
@@ -5076,6 +5160,7 @@
         <item quantity="one">%1$d node gehoord</item>
         <item quantity="other">%1$d nodes gehoord</item>
     </plurals>
+    <string name="signal_survey_summary">Alleen luisteren: registreert het signaal van elk pakket dat uw radio hoort, met de locatie van dit apparaat, en tekent het op de kaart. Er wordt niets verzonden en het logboek blijft op dit apparaat.</string>
     <string name="signal_survey_title">Signaalmeting</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">Nog %1$d direct gehoorde node deelt geen positie</item>
@@ -5567,6 +5652,7 @@
     <string name="translator_warning_title">De offline vertaler inschakelen?</string>
     <string name="transmit_disabled">Zenden is uitgeschakeld</string>
     <string name="transmit_disabled_summary">Dit apparaat kan ontvangen, maar verstuurt niets via LoRa.</string>
+    <string name="transparent_mode_banner_details">Berichten en node-updates werken niet. Selecteer voor details.</string>
     <string name="transparent_mode_banner_title">Transparante modus is ingeschakeld</string>
     <string name="transparent_mode_enable_confirm">Inschakelen</string>
     <string name="transparent_mode_enable_title">Transparante modus inschakelen?</string>
@@ -5717,6 +5803,7 @@
     <string name="user_string">Gebruikerstekst</string>
     <string name="userinfo">Gebruikersinformatie</string>
     <string name="uv_lux">UV Lux</string>
+    <string name="value_motion_scale">Schaal van de kleurwisselanimatie</string>
     <string name="vanity_any_color">Elke kleur</string>
     <string name="vanity_apply">Toepassen</string>
     <string name="vanity_brightness">Helderheid</string>
@@ -5944,6 +6031,7 @@
     <string name="xr_link_marginal">Fresnelzone deels geblokkeerd</string>
     <string name="xr_link_title">%1$s → %2$s</string>
     <string name="xr_link_unknown">Hoogte niet beschikbaar</string>
+    <string name="xr_panel_open">Openen in paneel</string>
     <string name="xr_relay_details">Mast %1$s · aangenomen %2$s MHz · lang indrukken om te verplaatsen</string>
     <string name="xr_relay_title">Relais hier ziet %1$d van %2$d</string>
     <string name="xr_table_gestures">Tik op een oppervlak om te plaatsen. Knijp om het formaat te wijzigen, sleep om te draaien. Tik op twee nodelabels om een verbinding te controleren; houd het terrein lang ingedrukt om een relais te plannen.</string>
@@ -5958,87 +6046,4 @@
     <string name="xr_terrain_zoom">Zoomen</string>
     <string name="zoom_in">Inzoomen</string>
     <string name="zoom_out">Uitzoomen</string>
-    <string name="message_send_error_connection_lost">Verbinding verbroken</string>
-    <string name="message_send_error_connection_lost_detail">De verbinding met je apparaat werd verbroken voordat het dit bericht bevestigde. Probeer het opnieuw na het verbinden.</string>
-    <string name="message_send_error_not_sent">Niet verzonden</string>
-    <string name="message_send_error_not_sent_detail">Dit bericht heeft je apparaat nooit bereikt. Probeer het opnieuw.</string>
-    <string name="message_send_error_radio_rejected">Apparaat accepteerde het bericht niet</string>
-    <string name="message_send_error_radio_rejected_detail">Je apparaat weigerde dit bericht in de wachtrij te zetten, dus het is niet verzonden. Probeer het opnieuw.</string>
-    <string name="mute_on_radio">Dempen op apparaat</string>
-    <string name="muted_on_radio">Gedempt op apparaat</string>
-    <string name="page_motion_style">Schermovergangen</string>
-    <string name="page_motion_style_summary">Hoe het ene scherm plaatsmaakt voor het andere. De kaart vervaagt altijd alleen, zodat het verschuiven soepel blijft.</string>
-    <string name="page_motion_style_slide">Schuiven vanaf de zijkant</string>
-    <string name="page_motion_style_depth">Diepte (zoomen)</string>
-    <string name="page_motion_style_rise">Omhoog vanaf onderen</string>
-    <string name="page_motion_style_soft">Zacht (vervagen en groeien)</string>
-    <string name="page_motion_style_fade">Vervagen (zoals in de originele app)</string>
-    <string name="page_motion_scale">Schaal van overgangsanimatie tussen schermen</string>
-    <string name="page_motion_scale_summary">Uit aan het linkeruiteinde; hoe verder naar rechts, hoe langer de animaties duren en hoe verder ze bewegen. Normaal is ×1.</string>
-    <string name="page_motion_scale_off">Uit</string>
-    <string name="pop_motion_scale">Schaal van kaart- en vensteranimatie</string>
-    <string name="pop_motion_style">Stijl van kaarten en vensters</string>
-    <string name="pop_motion_style_grow">Groeien en invagen</string>
-    <string name="pop_motion_style_rise">Omhoog en invagen</string>
-    <string name="pop_motion_style_fade">Alleen invagen</string>
-    <string name="list_motion_scale">Schaal van lijstanimatie</string>
-    <string name="list_motion_style">Lijststijl</string>
-    <string name="list_motion_style_slide_fade">Naar de nieuwe plek schuiven en invagen</string>
-    <string name="list_motion_style_slide">Alleen naar de nieuwe plek schuiven</string>
-    <string name="list_motion_style_fade">Alleen vervagen</string>
-    <string name="message_motion_scale">Schaal van chatberichtanimatie</string>
-    <string name="message_motion_style">Stijl van chatberichten</string>
-    <string name="message_motion_style_rise">Omhoog vanaf onderen</string>
-    <string name="message_motion_style_side">Inschuiven vanaf de kant van de afzender</string>
-    <string name="message_motion_style_grow">Vergroten tijdens het vervagen in</string>
-    <string name="message_motion_style_fade">Alleen vervagen</string>
-    <string name="route_motion_scale">Schaal van routeanimatie</string>
-    <string name="route_motion_style">Routestijl</string>
-    <string name="route_motion_style_fade">Invagen</string>
-    <string name="route_motion_style_thicken">Lijnen groeien vanaf dun</string>
-    <string name="route_motion_style_both">Invagen en groeien</string>
-    <string name="chart_motion_scale">Schaal van grafiekanimatie</string>
-    <string name="chart_motion_style">Grafiekstijl</string>
-    <string name="chart_motion_style_left">Vanaf links tekenen</string>
-    <string name="chart_motion_style_bottom">Omhoog vanaf de onderkant</string>
-    <string name="chart_motion_style_fade">Invagen</string>
-    <string name="chart_motion_style_right">Vanaf de nieuwste gegevens (rechts)</string>
-    <string name="chart_motion_style_center">Vanuit het midden naar buiten</string>
-    <string name="chart_motion_style_steps">In stappen</string>
-    <string name="value_motion_scale">Schaal van de kleurwisselanimatie</string>
-    <string name="message_pulse_scale">Schaal van de berichtring op de kaart</string>
-    <string name="list_reorder_delay">Herschikking van de knooppuntenlijst</string>
-    <string name="list_reorder_delay_summary">Hoe vaak de knooppuntenlijst van volgorde mag veranderen terwijl er pakketten binnenkomen. Een langere tijd maakt de lijst rustiger: een knooppunt verplaatst zich in één vloeiende stap in plaats van in veel schokken.</string>
-    <string name="list_reorder_delay_off">Direct</string>
-    <string name="list_reorder_delay_seconds">%1$s s</string>
-    <string name="node_relay_via">via %1$s</string>
-    <string name="node_list_help_hops_title">Hops en „via”</string>
-    <string name="node_list_help_hops_body">Hops is het aantal apparaten dat een pakket heeft doorlopen voordat het uw radio bereikte. Alleen de balk met het hopnummer licht op. De kleur geeft aan hoe ver het knooppunt weg is: geel voor 1 hop, oranje voor 3, rood voor 5 en paars voor 7, de hops daartussen in gemengde tinten. Hoe verder weg, hoe warmer en paarser de kleur, en hoe zwakker de verbinding meestal is. „Via” is het apparaat waarlangs het laatste pakket van dit knooppunt bij u is aangekomen, dat wil zeggen de laatste relais onderweg.</string>
-    <string name="chirpy_hop_controls_any_input">Tik of klik om te springen, veeg omlaag om te hurken</string>
-    <string name="config_device_use_device_tz">Tijdzone van dit apparaat gebruiken</string>
-    <string name="connection_stopped_retrying_select">Opnieuw proberen gestopt. Selecteer Verbinden om het opnieuw te proberen.</string>
-    <string name="discovery_keep_awake_description">Houdt dit apparaat wakker zodat een lange scan geen radiopakketten mist. Aanbevolen.</string>
-    <string name="firmware_usb_step_install_bootloader_body">Er wordt niets geschreven totdat u Bootloader installeren selecteert. Overslaan herinstalleert de firmware zonder deze.</string>
-    <string name="geofence_box_corners_hint">Selecteer twee hoeken om het gebied te bepalen</string>
-    <string name="mirror_hint_select_touch">Tik of klik op het scherm om het apparaat aan te raken, of veeg om te navigeren</string>
-    <string name="mirror_no_frame_yet">Nog geen frame ontvangen. Schakel spiegelen in of selecteer Vernieuwen.</string>
-    <string name="mqtt_topic_finder_footer_local">Luistert %1$s gedurende één minuut en publiceert niets. De broker ziet uw IP-adres en een willekeurige client-ID, niet uw node. Uw locatie bereikt de broker nooit; plaatsnamen in de rijen komen van de geocoder van dit apparaat, die ze online kan opzoeken. Een onderwerp kiezen vult het veld Roottopic in, en niets bereikt de radio totdat u opslaat.</string>
-    <string name="mute_on_radio_description">Dempt de zoemer, LED en schermmeldingen van dit kanaal op de radio, en de meldingen ervan in elke app die ermee verbonden is</string>
-    <string name="open_source_libraries_intro">MT_SW is gebouwd met de volgende open-sourcebibliotheken. Selecteer een bibliotheek om de licentie te bekijken.</string>
-    <string name="permission_state_blocked_settings">Geblokkeerd — selecteer om systeeminstellingen te openen</string>
-    <string name="permission_state_denied_allow">Geweigerd — selecteer om toe te staan</string>
-    <string name="position_config_set_fixed_from_device">Instellen op basis van de locatie van dit apparaat</string>
-    <string name="radio_setup_region_suggested_locale">Voorgesteld op basis van uw taal- en regio-instellingen. Bevestig of kies een andere.</string>
-    <string name="signal_survey_summary">Alleen luisteren: registreert het signaal van elk pakket dat uw radio hoort, met de locatie van dit apparaat, en tekent het op de kaart. Er wordt niets verzonden en het logboek blijft op dit apparaat.</string>
-    <string name="transparent_mode_banner_details">Berichten en node-updates werken niet. Selecteer voor details.</string>
-    <string name="bluetooth_permission_ungated">MT_SW verbindt met uw radio via Bluetooth, USB of het netwerk, en er is nu niets om toe te staan.</string>
-    <string name="permission_state_not_required">Niet vereist op dit apparaat</string>
-    <string name="permission_state_unavailable">Hier niet beschikbaar</string>
-    <string name="provide_device_location_to_mesh">Locatie van dit apparaat delen met het mesh-netwerk</string>
-    <string name="clean_nodes_progress">Verwijderen van de radio: %1$d van %2$d</string>
-    <string name="desktop_menu_open_map">Kaart openen in nieuw venster</string>
-    <string name="desktop_menu_window">Venster</string>
-    <string name="desktop_tray_status_battery">Batterij %1$d%</string>
-    <string name="desktop_tray_status_unread">%1$d ongelezen</string>
-    <string name="xr_panel_open">Openen in paneel</string>
 </resources>

@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "התראות האפליקציה";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "אילו אירועים מציגים התראה. הגדרות המערכת של ההתראות (צליל, באנרים, תג, מסך נעול) נמצאות בשורה ההתראות שלמעלה.";
+"Direct message notifications" = "התראות הודעות ישירות";
+"New node notifications" = "התראות על צמתים חדשים";
+"Low battery notifications" = "התראות על סוללה חלשה";
+"Reaction notifications" = "התראות על תגובות";
+"Waypoint notifications" = "התראות על נקודות ציון";
+"Alarm notifications" = "התראות אזעקה";
+"Notices from the radio" = "הודעות מהמכשיר";
+"Update notifications" = "התראות על עדכונים";
+"Node activity (a node is active)" = "פעילות צמתים (צומת פעיל)";
+"Node watchdog (a node is silent)" = "מעקב אחר צמתים (צומת שקט)";
+"Notification sound while the app is open" = "צליל התראה כשהאפליקציה פתוחה";

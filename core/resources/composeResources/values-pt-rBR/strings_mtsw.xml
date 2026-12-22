@@ -653,6 +653,7 @@
     <string name="bluetooth_permission_denied_notice_pre31">Sem a permissão de localização, o Android bloqueia a busca por Bluetooth, então o MT_SW_APP não consegue encontrar seu dispositivo. Você ainda pode se conectar por Wi-Fi ou USB.</string>
     <string name="bluetooth_permission_rationale">O Meshtastic precisa do acesso a dispositivos próximos para encontrar seu dispositivo e se conectar a ele. Ele é usado apenas para falar com os seus próprios aparelhos, nunca para descobrir onde você está. Sem ele, o Bluetooth fica indisponível — Wi-Fi e USB continuam funcionando.</string>
     <string name="bluetooth_permission_rationale_pre31">O Meshtastic precisa da permissão de localização porque esta versão do Android trata a busca por Bluetooth como um recurso de localização. Sua posição nunca é lida ou compartilhada para isso. Sem ela, o Bluetooth fica indisponível — Wi-Fi e USB continuam funcionando.</string>
+    <string name="bluetooth_permission_ungated">O MT_SW se conecta ao seu rádio por Bluetooth, USB ou rede, e não há nada para permitir agora.</string>
     <string name="bluetooth_scan_location_services_disabled">Os serviços de localização estão desativados. Ative-os para buscar dispositivos próximos.</string>
     <string name="bluetooth_scan_missing_permission">A busca por Bluetooth precisa de permissão. Conceda a permissão Dispositivos próximos (ou Localização) para encontrar dispositivos.</string>
     <string name="bluetooth_scan_start_failed">Não foi possível iniciar a busca por Bluetooth. Tente novamente ou desligue e ligue o Bluetooth se o problema continuar.</string>
@@ -694,7 +695,7 @@
         <item quantity="other">Reduzir este valor vai apagar permanentemente o histórico salvo de %1$d dispositivos.</item>
     </plurals>
     <string name="call_sign">Indicativo</string>
-    <string name="call_sign_summary">Seu indicativo de radioamador, até 7 caracteres</string>
+    <string name="call_sign_summary">O indicativo da sua estação de radioamador, até 7 caracteres</string>
     <string name="camera_blocked_in_browser">O acesso à câmera está bloqueado para este site. Permita-o nas configurações de site do navegador, ou leia um código QR de uma imagem.</string>
     <string name="camera_permission_rationale">Permita o acesso à câmera para ler códigos QR.</string>
     <string name="camera_unavailable">Não foi possível iniciar a câmera. Tente novamente ou feche e reabra o leitor.</string>
@@ -742,6 +743,14 @@
     <string name="channel_update_failed">Não foi possível atualizar os canais no seu dispositivo.</string>
     <string name="channel_url">URL do canal</string>
     <string name="channel_utilization">ChUtil</string>
+    <string name="chart_motion_scale">Escala da animação de gráficos</string>
+    <string name="chart_motion_style">Estilo de gráficos</string>
+    <string name="chart_motion_style_bottom">Subir de baixo</string>
+    <string name="chart_motion_style_center">Do meio para fora</string>
+    <string name="chart_motion_style_fade">Surgir gradualmente</string>
+    <string name="chart_motion_style_left">Desenhar da esquerda</string>
+    <string name="chart_motion_style_right">Dos dados mais recentes (direita)</string>
+    <string name="chart_motion_style_steps">Em etapas</string>
     <string name="chart_style">Estilo dos gráficos</string>
     <string name="chart_style_flat">Plano (como antes)</string>
     <string name="chart_style_glass">Vidro 3D (gradiente e brilho)</string>
@@ -773,6 +782,7 @@
     <string name="chirpy_hop">Chirpy Hop</string>
     <string name="chirpy_hop_back_to_update">Voltar à atualização</string>
     <string name="chirpy_hop_best">RECORDE %1$s</string>
+    <string name="chirpy_hop_controls_any_input">Toque ou clique para pular, deslize para baixo para agachar</string>
     <string name="chirpy_hop_game_over">FIM DE JOGO</string>
     <string name="chirpy_hop_play">Jogar Chirpy Hop</string>
     <string name="chirpy_hop_play_again">Jogar novamente</string>
@@ -791,6 +801,7 @@
     <string name="clean_app_node_db_description">Esvazia apenas a lista de nós guardada no aplicativo, sem contato com o dispositivo, então funciona também quando você está desconectado. Um dispositivo conectado enviará seus nós novamente na próxima sincronização.</string>
     <string name="clean_app_node_db_keep_favorites">Manter nós favoritos</string>
     <string name="clean_mismatched_key_nodes">Somente nós com chave incompatível (removidos do aplicativo e do dispositivo)</string>
+    <string name="clean_nodes_progress">Removendo do rádio: %1$d de %2$d</string>
     <string name="clean_unknown_nodes_any_date">Ignorar a data: todos os nós desconhecidos sem chave</string>
     <string name="clear_position_track_message">Isso exclui permanentemente o registro de trilha GPS deste nó. Não é possível desfazer.</string>
     <string name="clear_position_track_title">Limpar trilha de posição?</string>
@@ -849,6 +860,7 @@
     <string name="compat_tips_title">Você sabia que…</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Envie uma localização no canal principal quando o botão do usuário for clicado três vezes.</string>
     <string name="config_device_tzdef_summary">Fuso horário para as datas na tela do dispositivo e no log.</string>
+    <string name="config_device_use_device_tz">Usar o fuso horário deste dispositivo</string>
     <string name="config_lora_coding_rate_fraction">4/%1$d</string>
     <string name="config_lora_coding_rate_override">Substituição do Coding Rate</string>
     <string name="config_lora_coding_rate_override_max_summary">Este preset já usa a maior taxa de codificação.</string>
@@ -903,6 +915,7 @@
     </plurals>
     <string name="connection_retry_now">Tentando novamente agora (tentativa %1$d)</string>
     <string name="connection_status">Conexões atuais:</string>
+    <string name="connection_stopped_retrying_select">Novas tentativas interrompidas. Selecione Conectar para tentar novamente.</string>
     <string name="console_arg_channel">channel</string>
     <string name="console_arg_channel_fields">name,psk,uplink,downlink,enabled</string>
     <string name="console_arg_confirm">confirm</string>
@@ -1207,8 +1220,12 @@
     <string name="delivery_confirmed_reboot_warning">Seu dispositivo pode desconectar e reiniciar enquanto as configurações são aplicadas.</string>
     <string name="demo_mode">Modo demo</string>
     <string name="demo_mode_replay">Modo demo (reprodução)</string>
+    <string name="desktop_menu_open_map">Abrir o mapa em uma nova janela</string>
+    <string name="desktop_menu_window">Janela</string>
     <string name="desktop_tray_quit">Sair</string>
     <string name="desktop_tray_show">Mostrar MT_SW_APP</string>
+    <string name="desktop_tray_status_battery">Bateria %1$d%</string>
+    <string name="desktop_tray_status_unread">%1$d não lidas</string>
     <string name="desktop_tray_tooltip">MT_SW_APP Desktop</string>
     <string name="desktop_update_available_message">MT_SW_APP Desktop %1$s está pronto para baixar.</string>
     <string name="desktop_update_available_title">Atualização do aplicativo disponível</string>
@@ -1236,7 +1253,6 @@
     <string name="device_configuration">Configuração do dispositivo</string>
     <string name="device_db_cache_limit">Quantos bancos de dados de dispositivos manter</string>
     <string name="device_db_cache_limit_summary">Quantos bancos de dados de dispositivos este aplicativo mantém ao mesmo tempo (um separado para cada dispositivo, seja você conectado por Bluetooth, Wi-Fi ou USB). O mínimo é 3, porque até 3 dispositivos podem estar conectados ao mesmo tempo; os bancos dos seus dispositivos salvos nunca são apagados. Quando outro é adicionado, é apagado o banco do outro dispositivo menos usado recentemente.</string>
-    <string name="radio_db_cache_limit_summary">Quantos bancos de dados de dispositivos este aplicativo mantém ao mesmo tempo (um separado para cada dispositivo, seja você conectado por Bluetooth, Wi-Fi ou USB). O mínimo é 3, porque até 3 dispositivos podem estar conectados ao mesmo tempo; os bancos dos seus dispositivos salvos nunca são apagados. Quando outro é adicionado, é apagado o banco do outro dispositivo menos usado recentemente.</string>
     <string name="device_gps">GPS do dispositivo</string>
     <string name="device_history_battery">bateria %1$s</string>
     <string name="device_history_load">carga do canal %1$s (era %2$s)</string>
@@ -1292,6 +1308,7 @@
     <string name="discovery_export_report">Exportar relatório</string>
     <string name="discovery_history">Histórico de descoberta</string>
     <string name="discovery_interrupted_scan_restored">Rádio restaurado para a configuração de casa (%1$s) após uma varredura de descoberta interrompida</string>
+    <string name="discovery_keep_awake_description">Mantém este dispositivo acordado para que uma varredura longa não perca pacotes de rádio. Recomendado.</string>
     <string name="discovery_keep_screen_awake">Manter a tela ligada</string>
     <string name="discovery_local_mesh">Descoberta de mesh local</string>
     <string name="discovery_lora_presets">Presets LoRa</string>
@@ -1881,6 +1898,7 @@
     <string name="firmware_usb_step_check_bootloader">Verificar bootloader</string>
     <string name="firmware_usb_step_choose_drive">Escolha o disco do dispositivo</string>
     <string name="firmware_usb_step_install_bootloader">Instalar o bootloader</string>
+    <string name="firmware_usb_step_install_bootloader_body">Nada é gravado até que você selecione Instalar bootloader. Pular reinstala o firmware sem ele.</string>
     <string name="firmware_usb_step_install_bootloader_pending">Antes de qualquer gravação, você vê a versão instalada e a mais recente.</string>
     <string name="firmware_usb_step_save">Salvar o firmware no dispositivo</string>
     <string name="firmware_usb_step_save_text">Na janela de arquivos, escolha o disco do dispositivo e salve o arquivo ali. O dispositivo o instala e reinicia.</string>
@@ -1923,6 +1941,7 @@
     <string name="geofence_alerts_opt_in_desc">Receba um alerta quando nós entrarem ou saírem desta geofence</string>
     <string name="geofence_box_author_confirm">Confirmar área</string>
     <string name="geofence_box_author_hint_viewport">Mova o mapa para enquadrar a área e toque em Confirmar área</string>
+    <string name="geofence_box_corners_hint">Escolha dois cantos para definir a área</string>
     <string name="geofence_box_use_view">Usar a visualização atual</string>
     <string name="geofence_edit_area">Editar área</string>
     <string name="geofence_entered_body">%1$s entrou em %2$s</string>
@@ -2166,6 +2185,7 @@
     <string name="intro_mtsw_terrain_title">Panorama do terreno</string>
     <string name="intro_mtsw_update_subtitle">Uma notificação sobre um novo lançamento do MT_SW_APP no GitHub, com a escolha do canal de testes ou do canal estável.</string>
     <string name="intro_mtsw_update_title">Atualizações do aplicativo</string>
+    <string name="intro_share_location_description">Usa o GPS do celular para enviar localizações ao seu nó, em vez do GPS de hardware do nó.</string>
     <string name="jump_to_latest_from">%1$s</string>
     <string name="jump_to_latest_from_and_more">%1$s +%2$d</string>
     <string name="kb_all">Todos</string>
@@ -2287,6 +2307,15 @@
     <string name="link_quality_item">Tempos limite: %1$d · fechados após tempos limite repetidos: %2$d · erros: %3$d</string>
     <string name="link_quality_none">Nenhum problema de link registrado.</string>
     <string name="link_quality_title">Qualidade do link dos dispositivos</string>
+    <string name="list_motion_scale">Escala da animação de listas</string>
+    <string name="list_motion_style">Estilo de listas</string>
+    <string name="list_motion_style_fade">Apenas esmaecer</string>
+    <string name="list_motion_style_slide">Apenas deslizar para o novo lugar</string>
+    <string name="list_motion_style_slide_fade">Deslizar para o novo lugar e surgir gradualmente</string>
+    <string name="list_reorder_delay">Reordenação da lista de nós</string>
+    <string name="list_reorder_delay_off">Imediatamente</string>
+    <string name="list_reorder_delay_seconds">%1$s s</string>
+    <string name="list_reorder_delay_summary">Com que frequência a lista de nós pode mudar de ordem enquanto chegam pacotes. Um tempo maior deixa a lista mais calma: o nó se move em um único passo suave, em vez de vários solavancos.</string>
     <string name="live_update">Notificações adaptativas</string>
     <string name="live_update_ble">Bluetooth: %1$d dBm</string>
     <string name="live_update_cpu">CPU: %1$s</string>
@@ -2336,7 +2365,7 @@
     <string name="local_network_permission">Permissão de rede local</string>
     <string name="local_network_permission_blocked_rationale">O acesso à rede local está desativado e o Android não perguntará de novo. Um dispositivo na sua rede Wi-Fi não pode ser encontrado nem alcançado até você ativá-lo nas configurações do app. Um dispositivo em endereço público ou por VPN não é afetado.</string>
     <string name="local_network_permission_denied_hint">O acesso à rede local está desativado para o Meshtastic. Se este dispositivo estiver na sua rede local, a conexão falhará até você permitir o acesso à rede local nas configurações do sistema.</string>
-    <string name="local_network_permission_rationale">O Meshtastic precisa de acesso à rede local para encontrar e alcançar dispositivos no seu Wi-Fi. Ele procura apenas na rede à qual você já está conectado. Sem isso, um dispositivo no seu Wi-Fi não pode ser alcançado nem digitando o endereço; um dispositivo com endereço público ou por VPN não é afetado.</string>
+    <string name="local_network_permission_rationale">O MT_SW_APP precisa de acesso à rede local para encontrar e alcançar dispositivos na sua Wi-Fi. Ele procura apenas na rede à qual você já está conectado. Sem essa permissão, um dispositivo na sua Wi-Fi não pode ser alcançado nem digitando o endereço dele; um dispositivo com endereço público ou por VPN não é afetado.</string>
     <string name="local_stats_bad">Erradas %1$d</string>
     <string name="local_stats_basic_enabled">Telemetria extra</string>
     <string name="local_stats_basic_enabled_desc">No pacote: número de nós online e no total, tráfego (enviados, recebidos, errados, duplicados, retransmitidos, descartados), carga do canal e tempo de transmissão, tempo de atividade e nível de ruído.</string>
@@ -2641,6 +2670,13 @@
     <string name="meshtastic_service_notifications_description">Mostra a conexão com o seu dispositivo enquanto o MT_SW_APP roda em segundo plano.</string>
     <string name="meshtastic_waypoints_notifications">Notificações de pontos de referência</string>
     <string name="meshtastic_waypoints_notifications_description">Pontos de referência compartilhados na rede mesh e cruzamentos de geofence.</string>
+    <string name="message_motion_scale">Escala da animação das mensagens do chat</string>
+    <string name="message_motion_style">Estilo das mensagens do chat</string>
+    <string name="message_motion_style_fade">Apenas esmaecer</string>
+    <string name="message_motion_style_grow">Aumentar enquanto esmaece</string>
+    <string name="message_motion_style_rise">Subir de baixo</string>
+    <string name="message_motion_style_side">Deslizar do lado do remetente</string>
+    <string name="message_pulse_scale">Escala do anel de mensagem no mapa</string>
     <string name="message_routing_error_admin_bad_session_key">Sessão de administrador expirada</string>
     <string name="message_routing_error_admin_bad_session_key_detail">A chave da sessão de administrador está ausente, expirou ou é inválida. Solicite uma nova sessão antes de tentar novamente.</string>
     <string name="message_routing_error_admin_public_key_unauthorized">Chave de administrador não autorizada</string>
@@ -2672,6 +2708,12 @@
     <string name="message_routing_error_timeout_detail">Nenhuma confirmação foi recebida a tempo. Tente novamente quando tiver um sinal melhor ou mais cobertura da rede mesh.</string>
     <string name="message_routing_error_too_large">A mensagem é grande demais para ser enviada</string>
     <string name="message_routing_error_too_large_detail">Encurte a mensagem e envie novamente.</string>
+    <string name="message_send_error_connection_lost">Conexão perdida</string>
+    <string name="message_send_error_connection_lost_detail">A conexão com seu dispositivo terminou antes de ele confirmar esta mensagem. Tente novamente após reconectar.</string>
+    <string name="message_send_error_not_sent">Não enviada</string>
+    <string name="message_send_error_not_sent_detail">Esta mensagem não chegou ao seu dispositivo. Tente novamente.</string>
+    <string name="message_send_error_radio_rejected">O dispositivo não aceitou a mensagem</string>
+    <string name="message_send_error_radio_rejected_detail">Seu dispositivo se recusou a colocar a mensagem na fila, por isso ela não foi enviada. Tente novamente.</string>
     <string name="message_split_incomplete">Mensagem incompleta — faltam %1$d de %2$d partes</string>
     <string name="message_split_pending">Será enviada como %1$d mensagens</string>
     <string name="message_split_receiving">Recebendo… (%1$d/%2$d)</string>
@@ -2699,6 +2741,7 @@
     <string name="mirror_eink_hint">Tela e-ink: a atualização é lenta, então prefira o Atualizar único ao espelhamento contínuo.</string>
     <string name="mirror_frame_info">%1$d×%2$d · quadro #%3$d</string>
     <string name="mirror_hint_keyboard_active">Setas · Enter = OK · Esc = voltar</string>
+    <string name="mirror_hint_select_touch">Toque ou clique na tela para tocar no dispositivo, ou deslize para navegar</string>
     <string name="mirror_hint_tap_keyboard">Clique na tela para controlar pelo teclado, ou deslize sobre ela para navegar</string>
     <string name="mirror_key_down">Para baixo</string>
     <string name="mirror_key_left">Para a esquerda</string>
@@ -2706,6 +2749,7 @@
     <string name="mirror_key_right">Para a direita</string>
     <string name="mirror_key_up">Para cima</string>
     <string name="mirror_keyboard">Teclado</string>
+    <string name="mirror_no_frame_yet">Nenhum quadro recebido ainda. Ative o espelhamento ou selecione Atualizar.</string>
     <string name="mirror_not_connected">Não conectado a um dispositivo.</string>
     <string name="mirror_off">Espelhamento desativado</string>
     <string name="mirror_unsupported">O espelhamento de tela precisa de um firmware mais novo</string>
@@ -2764,6 +2808,7 @@
     <string name="mqtt_topic_finder_failed_error">A amostra parou por um erro inesperado.</string>
     <string name="mqtt_topic_finder_failed_filters">O broker não permite estes filtros de tópico.</string>
     <string name="mqtt_topic_finder_finished">Ouvidas %1$d mensagens em %2$d tópicos</string>
+    <string name="mqtt_topic_finder_footer_local">Escuta %1$s por um minuto e não publica nada. O broker vê seu endereço IP e um ID de cliente aleatório, não seu nó. Sua localização nunca chega ao broker; os nomes de lugares nas linhas vêm do geocodificador deste dispositivo, que pode consultá-los online. Escolher um tópico preenche o campo Tópico raiz, e nada chega ao rádio até que você salve.</string>
     <string name="mqtt_topic_finder_geocode_failed">Não foi possível encontrar o nome do lugar para a sua localização.</string>
     <string name="mqtt_topic_finder_level_city">Cidade</string>
     <string name="mqtt_topic_finder_level_community">Rede da comunidade</string>
@@ -2841,6 +2886,8 @@
     <string name="mute_2_days">2 dias</string>
     <string name="mute_2_weeks">2 semanas</string>
     <string name="mute_add">Silenciar notificações de '%1$s'?</string>
+    <string name="mute_on_radio">Silenciar no dispositivo</string>
+    <string name="mute_on_radio_description">Silencia o alarme, o LED e os alertas de tela deste canal no rádio, e as notificações dele em todos os apps conectados a ele</string>
     <string name="mute_remove">Reativar notificações de '%1$s'?</string>
     <string name="mute_selected">Silenciar selecionados</string>
     <string name="mute_sender_action">Silenciar mensagens deste dispositivo neste canal</string>
@@ -2851,6 +2898,7 @@
     <string name="mute_status_muted_for_days">Silenciado por %1$d dias, %2$s horas</string>
     <string name="mute_status_muted_for_hours">Silenciado por %1$s horas</string>
     <string name="mute_status_unmuted">Não silenciado</string>
+    <string name="muted_on_radio">Silenciado no dispositivo</string>
     <string name="nav_bar_haptics">Vibração ao trocar de aba</string>
     <string name="nav_bar_hide">Ocultar a barra ao rolar para baixo</string>
     <string name="nav_bar_hide_far">Após uma rolagem longa para baixo</string>
@@ -2910,6 +2958,11 @@
     <string name="network_report_title">Relatório da rede da semana</string>
     <string name="network_scan_unavailable">O navegador não consegue escanear a rede. Adicione um dispositivo pelo endereço.</string>
     <string name="new_messages_below">Novas mensagens abaixo</string>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="one">%1$d novo nó visto</item>
+        <item quantity="many">%1$d de novos nós vistos</item>
+        <item quantity="other">%1$d novos nós vistos</item>
+    </plurals>
     <string name="nfc_disabled">O NFC está desativado. Ative-o nas configurações do sistema.</string>
     <string name="nitrate">Nitrato</string>
     <string name="nitrogen">Nitrogênio</string>
@@ -2997,11 +3050,14 @@
     <string name="node_list_help_battery_medium">De 20% a 49%: está baixando, hora de pensar em carregar. Mostrado em vermelho.</string>
     <string name="node_list_help_battery_title">Nível da bateria</string>
     <string name="node_list_help_battery_unknown">Nenhuma informação de bateria deste nó.</string>
+    <string name="node_list_help_hops_body">Saltos é o número de dispositivos por onde um pacote passou antes de chegar ao seu rádio. Só acende a barra com o número do salto. Sua cor indica a que distância está o nó: amarelo para 1 salto, laranja para 3, vermelho para 5 e roxo para 7, e os saltos intermediários têm tons misturados. Quanto mais distante, mais quente e mais roxa é a cor, e normalmente mais fraca é a conexão. “Via” é o dispositivo pelo qual o último pacote deste nó chegou até você, ou seja, o último repetidor no caminho.</string>
+    <string name="node_list_help_hops_title">Saltos e «via»</string>
     <string name="node_list_help_node_details">Detalhes do nó</string>
     <string name="node_list_help_roles_title">Funções dos nós</string>
     <string name="node_list_help_title">Ajuda da lista de nós</string>
     <string name="node_list_long_click_label">Opções do nó</string>
     <string name="node_not_heard_on_current_lora">Não ouvido nas suas configurações LoRa atuais</string>
+    <string name="node_relay_via">via %1$s</string>
     <string name="node_request_send_failed">Não foi possível enviar a solicitação. Tente novamente.</string>
     <string name="node_restarting">Reiniciando…</string>
     <string name="node_show_on_map">Mostrar no mapa</string>
@@ -3245,6 +3301,7 @@
     <string name="open_location_settings">Abrir configurações de localização</string>
     <string name="open_source_description">O MT_SW_APP é criado com as seguintes bibliotecas de código aberto. Toque em qualquer biblioteca para ver a sua licença.</string>
     <string name="open_source_libraries">Bibliotecas de código aberto</string>
+    <string name="open_source_libraries_intro">MT_SW é desenvolvido com as seguintes bibliotecas de código aberto. Selecione uma biblioteca para ver a licença.</string>
     <string name="open_wifi_settings">Abrir configurações de Wi-Fi</string>
     <string name="options">Opções</string>
     <string name="orient_north">Orientar para o norte</string>
@@ -3270,6 +3327,16 @@
     <string name="packet_authenticity_strict_summary">Mostrar e processar apenas pacotes da rede mesh autenticados criptograficamente. Nós mais antigos e pacotes muito grandes podem desaparecer.</string>
     <string name="packet_authenticity_strict_title">Ativar a autenticação Rigorosa?</string>
     <string name="packet_authenticity_unsupported">Este dispositivo conectado não oferece suporte à verificação de assinaturas de pacotes.</string>
+    <string name="page_motion_scale">Escala da animação de transição entre telas</string>
+    <string name="page_motion_scale_off">Desligado</string>
+    <string name="page_motion_scale_summary">Desligado na extremidade esquerda; quanto mais à direita, mais longas são as animações e mais longe se movem. O normal é ×1.</string>
+    <string name="page_motion_style">Transições de tela</string>
+    <string name="page_motion_style_depth">Profundidade (zoom)</string>
+    <string name="page_motion_style_fade">Esmaecer (como no aplicativo original)</string>
+    <string name="page_motion_style_rise">Subir de baixo</string>
+    <string name="page_motion_style_slide">Deslizar pela lateral</string>
+    <string name="page_motion_style_soft">Suave (esmaecer e aumentar)</string>
+    <string name="page_motion_style_summary">Como uma tela dá lugar a outra. O mapa sempre apenas esmaece, para que a movimentação continue suave.</string>
     <string name="pax_ble_format">B:%1$d</string>
     <string name="pax_ble_marker">BLE: %1$s</string>
     <string name="pax_metrics_log">Métricas PAX</string>
@@ -3288,7 +3355,11 @@
     <string name="permission_notifications_summary">Avisar sobre mensagens, novos nós e bateria baixa</string>
     <string name="permission_state_allowed">Permitido</string>
     <string name="permission_state_approximate_only">Apenas aproximada. Compartilhar sua posição na rede mesh exige localização precisa.</string>
+    <string name="permission_state_blocked_settings">Bloqueado — selecione para abrir as configurações do sistema</string>
+    <string name="permission_state_denied_allow">Negado — selecione para permitir</string>
     <string name="permission_state_not_asked">Ainda não solicitada</string>
+    <string name="permission_state_not_required">Não é necessário neste dispositivo</string>
+    <string name="permission_state_unavailable">Não disponível aqui</string>
     <string name="permissions">Permissões</string>
     <string name="permissions_all_allowed">Todas permitidas</string>
     <string name="permissions_hide">Ocultar permissões</string>
@@ -3753,6 +3824,11 @@
     <string name="pm_status_pm_error">Erro de PM</string>
     <string name="pm_status_rht_error">Erro de RH&amp;T</string>
     <string name="pm_status_unknown_flags">Sinalizadores desconhecidos 0x%1$s</string>
+    <string name="pop_motion_scale">Escala da animação de cartões e janelas</string>
+    <string name="pop_motion_style">Estilo de cartões e janelas</string>
+    <string name="pop_motion_style_fade">Apenas surgir gradualmente</string>
+    <string name="pop_motion_style_grow">Crescer e surgir gradualmente</string>
+    <string name="pop_motion_style_rise">Subir e surgir gradualmente</string>
     <string name="port_desc_admin">comandos administrativos remotos</string>
     <string name="port_desc_alert">alertas críticos (SOS)</string>
     <string name="port_desc_detection_sensor">módulo de sensor de detecção</string>
@@ -3803,6 +3879,7 @@
     <string name="port_name_unknown">Porta</string>
     <string name="port_name_waypoint">Ponto no mapa</string>
     <string name="port_name_zps">ZPS</string>
+    <string name="position_config_set_fixed_from_device">Definir pela localização deste dispositivo</string>
     <string name="position_location_blocked">A localização está bloqueada para este site. Permita-a nas configurações de site do navegador.</string>
     <string name="position_location_unavailable">O navegador não conseguiu obter uma localização.</string>
     <string name="position_packet">Pacote de posição</string>
@@ -3889,6 +3966,7 @@
     <string name="propagation_source">Dados meteorológicos: Open-Meteo.com (CC BY 4.0)</string>
     <string name="propagation_title">Propagação (previsão do tempo)</string>
     <string name="propagation_update_all">Atualizar todas as áreas</string>
+    <string name="provide_device_location_to_mesh">Compartilhar a localização deste dispositivo com a mesh</string>
     <string name="ptt_pin">Pino PTT (Push-To-Talk)</string>
     <string name="public_key_new">Nova chave pública</string>
     <string name="public_key_on_file">Chave pública salva</string>
@@ -3958,6 +4036,7 @@
     <string name="radio_count">Número de dispositivos conectados</string>
     <string name="radio_count_hide">Ocultar</string>
     <string name="radio_count_show">Mostrar</string>
+    <string name="radio_db_cache_limit_summary">Quantos bancos de dados de dispositivos este aplicativo mantém ao mesmo tempo (um separado para cada dispositivo, seja você conectado por Bluetooth, Wi-Fi ou USB). O mínimo é 3, porque até 3 dispositivos podem estar conectados ao mesmo tempo; os bancos dos seus dispositivos salvos nunca são apagados. Quando outro é adicionado, é apagado o banco do outro dispositivo menos usado recentemente.</string>
     <string name="radio_setup_beacons_body">Dispositivos próximos podem convidar você para a sua rede mesh. A escuta guarda os convites que o seu dispositivo ouve; entre em um deles para usar o canal dele.</string>
     <string name="radio_setup_beacons_headline">Redes mesh próximas</string>
     <string name="radio_setup_beacons_listening">Escutando sinais de convite</string>
@@ -3976,6 +4055,7 @@
     <string name="radio_setup_region_body">Escolha a região onde este dispositivo é usado. Ela define as frequências e a potência que o dispositivo pode usar.</string>
     <string name="radio_setup_region_none">Nenhuma região corresponde.</string>
     <string name="radio_setup_region_search">Pesquisar regiões</string>
+    <string name="radio_setup_region_suggested_locale">Sugerido com base nas configurações de idioma e região. Confirme ou escolha outro.</string>
     <string name="radio_setup_restart_notice">O dispositivo reinicia após salvar. A configuração continua quando ele se reconectar.</string>
     <string name="radio_setup_title">Configurar dispositivo</string>
     <string name="radio_slot_background">Conectado em segundo plano</string>
@@ -4159,6 +4239,11 @@
     <string name="role_tak">TAK</string>
     <string name="role_tak_tracker">TAK Tracker</string>
     <string name="role_tracker">Rastreador</string>
+    <string name="route_motion_scale">Escala da animação da rota</string>
+    <string name="route_motion_style">Estilo da rota</string>
+    <string name="route_motion_style_both">Surgir gradualmente e crescer</string>
+    <string name="route_motion_style_fade">Surgir gradualmente</string>
+    <string name="route_motion_style_thicken">Linhas crescem a partir de finas</string>
     <string name="route_playback_pause">Pausar</string>
     <string name="route_playback_play">Tocar</string>
     <string name="route_playback_reading">Ouvido: %1$s · %2$d dBm%3$s</string>
@@ -4633,6 +4718,7 @@
     <string name="schema_power_is_power_saving_description">Vai colocar tudo em suspensão o máximo possível; para as funções Tracker e Sensor, isso inclui também o rádio LoRa. Não use esta configuração se quiser usar o dispositivo com os aplicativos de celular ou se estiver usando um dispositivo sem botão de usuário.</string>
     <string name="schema_power_min_wake_secs">Tempo mínimo de despertar</string>
     <string name="schema_power_min_wake_secs_description">Por quanto tempo o dispositivo permanece acordado após processar um pacote recebido durante o sono leve. Zero mantém o padrão do firmware, que é de dez segundos.</string>
+    <string name="schema_power_ocv_keywords">ocv|tensão de circuito aberto|bateria|calibração|célula</string>
     <string name="schema_power_on_battery_shutdown_after_secs">Desligamento por perda de energia</string>
     <string name="schema_power_on_battery_shutdown_after_secs_description">Por quanto tempo após a remoção da alimentação externa o dispositivo será desligado. Zero desativa esta função; valores abaixo de 30 segundos são elevados para 30.</string>
     <string name="schema_power_sds_secs">Duração do sono muito profundo</string>
@@ -4783,7 +4869,6 @@
     <string name="share_connected_node">Compartilhar nó conectado</string>
     <string name="share_contact_subject">Contato MT_SW</string>
     <string name="share_location_description">Usa o GPS do celular para enviar localizações ao seu nó, em vez do GPS de hardware do nó.</string>
-    <string name="intro_share_location_description">Usa o GPS do celular para enviar localizações ao seu nó, em vez do GPS de hardware do nó.</string>
     <string name="share_qr_subtext">Escaneie este código com o MT_SW_APP de outro dispositivo para adicioná-lo lá.</string>
     <string name="shared_contact_no_public_key">Este contato não tem chave pública, então não pode ser importado. Um contato sem chave apaga qualquer chave que o rádio já tenha para esse nó. Peça ao remetente que compartilhe de novo quando o nó dele tiver trocado chaves.</string>
     <string name="short_name">Nome curto</string>
@@ -4824,6 +4909,7 @@
         <item quantity="one">Ouvido %1$d nó</item>
         <item quantity="other">Ouvidos %1$d nós</item>
     </plurals>
+    <string name="signal_survey_summary">Somente escuta: registra o sinal de cada pacote que o rádio recebe, com a localização deste dispositivo, e o desenha no mapa. Nada é enviado, e o registro fica neste dispositivo.</string>
     <string name="signal_survey_title">Levantamento de sinal</string>
     <plurals name="signal_survey_unplaced">
         <item quantity="one">Mais %1$d nó ouvido diretamente não compartilha posição</item>
@@ -5307,6 +5393,7 @@
     <string name="translator_warning_title">Ativar o tradutor offline?</string>
     <string name="transmit_disabled">A transmissão está desativada</string>
     <string name="transmit_disabled_summary">Este dispositivo só pode receber e não enviará nada pelo LoRa.</string>
+    <string name="transparent_mode_banner_details">Mensagens e atualizações de nós não vão funcionar. Selecione para ver detalhes.</string>
     <string name="transparent_mode_banner_title">O modo transparente está ativado</string>
     <string name="transparent_mode_enable_confirm">Ativar</string>
     <string name="transparent_mode_enable_title">Ativar o modo transparente?</string>
@@ -5448,6 +5535,7 @@
     <string name="use_homoglyph_characters_encoding">Codificação compacta para cirílico</string>
     <string name="user_info">Informações do usuário</string>
     <string name="userinfo">Informações do usuário</string>
+    <string name="value_motion_scale">Escala da animação de mudança de cor</string>
     <string name="vanity_any_color">Qualquer cor</string>
     <string name="vanity_apply">Aplicar</string>
     <string name="vanity_brightness">Brilho</string>
@@ -5672,6 +5760,7 @@
     <string name="xr_link_marginal">Zona de Fresnel parcialmente bloqueada</string>
     <string name="xr_link_title">%1$s → %2$s</string>
     <string name="xr_link_unknown">Altitude indisponível</string>
+    <string name="xr_panel_open">Abrir em um painel</string>
     <string name="xr_relay_details">Mastro %1$s · considerado %2$s MHz · pressione e segure para mover</string>
     <string name="xr_relay_title">O repetidor aqui vê %1$d de %2$d</string>
     <string name="xr_table_gestures">Toque em uma superfície para posicionar. Faça pinça para mudar o tamanho e arraste para girar. Toque em dois rótulos de nós para verificar um enlace; pressione e segure o terreno para planejar um repetidor.</string>
@@ -5686,87 +5775,4 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Aumentar zoom</string>
     <string name="zoom_out">Diminuir zoom</string>
-    <string name="message_send_error_connection_lost">Conexão perdida</string>
-    <string name="message_send_error_connection_lost_detail">A conexão com seu dispositivo terminou antes de ele confirmar esta mensagem. Tente novamente após reconectar.</string>
-    <string name="message_send_error_not_sent">Não enviada</string>
-    <string name="message_send_error_not_sent_detail">Esta mensagem não chegou ao seu dispositivo. Tente novamente.</string>
-    <string name="message_send_error_radio_rejected">O dispositivo não aceitou a mensagem</string>
-    <string name="message_send_error_radio_rejected_detail">Seu dispositivo se recusou a colocar a mensagem na fila, por isso ela não foi enviada. Tente novamente.</string>
-    <string name="mute_on_radio">Silenciar no dispositivo</string>
-    <string name="muted_on_radio">Silenciado no dispositivo</string>
-    <string name="page_motion_style">Transições de tela</string>
-    <string name="page_motion_style_summary">Como uma tela dá lugar a outra. O mapa sempre apenas esmaece, para que a movimentação continue suave.</string>
-    <string name="page_motion_style_slide">Deslizar pela lateral</string>
-    <string name="page_motion_style_depth">Profundidade (zoom)</string>
-    <string name="page_motion_style_rise">Subir de baixo</string>
-    <string name="page_motion_style_soft">Suave (esmaecer e aumentar)</string>
-    <string name="page_motion_style_fade">Esmaecer (como no aplicativo original)</string>
-    <string name="page_motion_scale">Escala da animação de transição entre telas</string>
-    <string name="page_motion_scale_summary">Desligado na extremidade esquerda; quanto mais à direita, mais longas são as animações e mais longe se movem. O normal é ×1.</string>
-    <string name="page_motion_scale_off">Desligado</string>
-    <string name="pop_motion_scale">Escala da animação de cartões e janelas</string>
-    <string name="pop_motion_style">Estilo de cartões e janelas</string>
-    <string name="pop_motion_style_grow">Crescer e surgir gradualmente</string>
-    <string name="pop_motion_style_rise">Subir e surgir gradualmente</string>
-    <string name="pop_motion_style_fade">Apenas surgir gradualmente</string>
-    <string name="list_motion_scale">Escala da animação de listas</string>
-    <string name="list_motion_style">Estilo de listas</string>
-    <string name="list_motion_style_slide_fade">Deslizar para o novo lugar e surgir gradualmente</string>
-    <string name="list_motion_style_slide">Apenas deslizar para o novo lugar</string>
-    <string name="list_motion_style_fade">Apenas esmaecer</string>
-    <string name="message_motion_scale">Escala da animação das mensagens do chat</string>
-    <string name="message_motion_style">Estilo das mensagens do chat</string>
-    <string name="message_motion_style_rise">Subir de baixo</string>
-    <string name="message_motion_style_side">Deslizar do lado do remetente</string>
-    <string name="message_motion_style_grow">Aumentar enquanto esmaece</string>
-    <string name="message_motion_style_fade">Apenas esmaecer</string>
-    <string name="route_motion_scale">Escala da animação da rota</string>
-    <string name="route_motion_style">Estilo da rota</string>
-    <string name="route_motion_style_fade">Surgir gradualmente</string>
-    <string name="route_motion_style_thicken">Linhas crescem a partir de finas</string>
-    <string name="route_motion_style_both">Surgir gradualmente e crescer</string>
-    <string name="chart_motion_scale">Escala da animação de gráficos</string>
-    <string name="chart_motion_style">Estilo de gráficos</string>
-    <string name="chart_motion_style_left">Desenhar da esquerda</string>
-    <string name="chart_motion_style_bottom">Subir de baixo</string>
-    <string name="chart_motion_style_fade">Surgir gradualmente</string>
-    <string name="chart_motion_style_right">Dos dados mais recentes (direita)</string>
-    <string name="chart_motion_style_center">Do meio para fora</string>
-    <string name="chart_motion_style_steps">Em etapas</string>
-    <string name="value_motion_scale">Escala da animação de mudança de cor</string>
-    <string name="message_pulse_scale">Escala do anel de mensagem no mapa</string>
-    <string name="list_reorder_delay">Reordenação da lista de nós</string>
-    <string name="list_reorder_delay_summary">Com que frequência a lista de nós pode mudar de ordem enquanto chegam pacotes. Um tempo maior deixa a lista mais calma: o nó se move em um único passo suave, em vez de vários solavancos.</string>
-    <string name="list_reorder_delay_off">Imediatamente</string>
-    <string name="list_reorder_delay_seconds">%1$s s</string>
-    <string name="node_relay_via">via %1$s</string>
-    <string name="node_list_help_hops_title">Saltos e «via»</string>
-    <string name="node_list_help_hops_body">Saltos é o número de dispositivos por onde um pacote passou antes de chegar ao seu rádio. Só acende a barra com o número do salto. Sua cor indica a que distância está o nó: amarelo para 1 salto, laranja para 3, vermelho para 5 e roxo para 7, e os saltos intermediários têm tons misturados. Quanto mais distante, mais quente e mais roxa é a cor, e normalmente mais fraca é a conexão. “Via” é o dispositivo pelo qual o último pacote deste nó chegou até você, ou seja, o último repetidor no caminho.</string>
-    <string name="chirpy_hop_controls_any_input">Toque ou clique para pular, deslize para baixo para agachar</string>
-    <string name="config_device_use_device_tz">Usar o fuso horário deste dispositivo</string>
-    <string name="connection_stopped_retrying_select">Novas tentativas interrompidas. Selecione Conectar para tentar novamente.</string>
-    <string name="discovery_keep_awake_description">Mantém este dispositivo acordado para que uma varredura longa não perca pacotes de rádio. Recomendado.</string>
-    <string name="firmware_usb_step_install_bootloader_body">Nada é gravado até que você selecione Instalar bootloader. Pular reinstala o firmware sem ele.</string>
-    <string name="geofence_box_corners_hint">Escolha dois cantos para definir a área</string>
-    <string name="mirror_hint_select_touch">Toque ou clique na tela para tocar no dispositivo, ou deslize para navegar</string>
-    <string name="mirror_no_frame_yet">Nenhum quadro recebido ainda. Ative o espelhamento ou selecione Atualizar.</string>
-    <string name="mqtt_topic_finder_footer_local">Escuta %1$s por um minuto e não publica nada. O broker vê seu endereço IP e um ID de cliente aleatório, não seu nó. Sua localização nunca chega ao broker; os nomes de lugares nas linhas vêm do geocodificador deste dispositivo, que pode consultá-los online. Escolher um tópico preenche o campo Tópico raiz, e nada chega ao rádio até que você salve.</string>
-    <string name="mute_on_radio_description">Silencia o alarme, o LED e os alertas de tela deste canal no rádio, e as notificações dele em todos os apps conectados a ele</string>
-    <string name="open_source_libraries_intro">MT_SW é desenvolvido com as seguintes bibliotecas de código aberto. Selecione uma biblioteca para ver a licença.</string>
-    <string name="permission_state_blocked_settings">Bloqueado — selecione para abrir as configurações do sistema</string>
-    <string name="permission_state_denied_allow">Negado — selecione para permitir</string>
-    <string name="position_config_set_fixed_from_device">Definir pela localização deste dispositivo</string>
-    <string name="radio_setup_region_suggested_locale">Sugerido com base nas configurações de idioma e região. Confirme ou escolha outro.</string>
-    <string name="signal_survey_summary">Somente escuta: registra o sinal de cada pacote que o rádio recebe, com a localização deste dispositivo, e o desenha no mapa. Nada é enviado, e o registro fica neste dispositivo.</string>
-    <string name="transparent_mode_banner_details">Mensagens e atualizações de nós não vão funcionar. Selecione para ver detalhes.</string>
-    <string name="bluetooth_permission_ungated">O MT_SW se conecta ao seu rádio por Bluetooth, USB ou rede, e não há nada para permitir agora.</string>
-    <string name="permission_state_not_required">Não é necessário neste dispositivo</string>
-    <string name="permission_state_unavailable">Não disponível aqui</string>
-    <string name="provide_device_location_to_mesh">Compartilhar a localização deste dispositivo com a mesh</string>
-    <string name="clean_nodes_progress">Removendo do rádio: %1$d de %2$d</string>
-    <string name="desktop_menu_open_map">Abrir o mapa em uma nova janela</string>
-    <string name="desktop_menu_window">Janela</string>
-    <string name="desktop_tray_status_battery">Bateria %1$d%</string>
-    <string name="desktop_tray_status_unread">%1$d não lidas</string>
-    <string name="xr_panel_open">Abrir em um painel</string>
 </resources>

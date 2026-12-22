@@ -158,7 +158,7 @@
     </plurals>
     <string name="calculating">Arvutan…</string>
     <string name="call_sign">Kutsung</string>
-    <string name="call_sign_summary">Sinu amatöörraadio kutsung, kuni 7 sümbolit</string>
+    <string name="call_sign_summary">Sinu raadioamatööri kutsung, kuni 7 märki</string>
     <string name="camera_permission">Luba kaamera</string>
     <string name="camera_permission_rationale">QR-koodide skaneerimiseks luba kaamera juurdepääs.</string>
     <string name="camera_unavailable">Kaamera ei käivitunud. Proovi uuesti või sulge skanner ja ava see uuesti.</string>
@@ -999,7 +999,7 @@
     <string name="message_routing_error_got_nak_detail">Sõlm lükkas selle teate tagasi. Proovi uuesti, kui marsruut muutub.</string>
     <string name="message_routing_error_max_retransmit">Kärgvõrku edastamine ebaõnnestus</string>
     <string name="message_routing_error_max_retransmit_detail">Ükski sõlm ei kinnitanud seda teadet. Proovi uuesti, kui signaal on parem või võrgu leviala suurem.</string>
-    <string name="message_routing_error_no_channel">Kanali/võtme mittevastavus</string>
+    <string name="message_routing_error_no_channel">Kanali/võtme ebakõla</string>
     <string name="message_routing_error_no_channel_detail">Saatja või saaja ei saanud selle sõnumi jaoks sobivat kanalit/võtit kasutada.</string>
     <string name="message_routing_error_no_interface">Raadioliides puudub</string>
     <string name="message_routing_error_no_interface_detail">Saatjal puudub selle sõnumi jaoks kasutatav raadioliides.</string>

@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "Appvarsler";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Hvilke hendelser som viser et varsel. Systeminnstillingene for varsler (lyd, bannere, merke, låseskjerm) finnes på Varsler-linjen over.";
+"Direct message notifications" = "Varsler for direktemeldinger";
+"New node notifications" = "Varsler for nye noder";
+"Low battery notifications" = "Varsler for lavt batteri";
+"Reaction notifications" = "Varsler for reaksjoner";
+"Waypoint notifications" = "Varsler for veipunkter";
+"Alarm notifications" = "Varsler for alarmer";
+"Notices from the radio" = "Meldinger fra enheten";
+"Update notifications" = "Varsler om oppdateringer";
+"Node activity (a node is active)" = "Nodeaktivitet (en node er aktiv)";
+"Node watchdog (a node is silent)" = "Nodevakt (en node er stille)";
+"Notification sound while the app is open" = "Varselyd når appen er åpen";

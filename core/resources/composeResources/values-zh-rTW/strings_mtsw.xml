@@ -681,7 +681,7 @@
         <item quantity="other">降低此數值會永久刪除 %1$d 台裝置已儲存的歷史紀錄。</item>
     </plurals>
     <string name="call_sign">呼號</string>
-    <string name="call_sign_summary">您的業餘無線電呼號，最多 8 個字元</string>
+    <string name="call_sign_summary">您的業餘無線電呼號，最多 7 個字元</string>
     <string name="camera_blocked_in_browser">此網站已封鎖相機存取。請在瀏覽器的網站設定中允許，或改為掃描圖片中的 QR 碼。</string>
     <string name="camera_permission_rationale">請允許相機存取，以掃描 QR 碼。</string>
     <string name="camera_unavailable">無法啟動相機。請再試一次，或關閉掃描器後重新開啟。</string>
@@ -2136,7 +2136,7 @@
     <string name="local_network_permission">本機網路權限</string>
     <string name="local_network_permission_blocked_rationale">本機網路存取已關閉，且 Android 不會再次詢問。在應用程式設定中開啟之前，無法找到或連接您 Wi‑Fi 網路上的無線電。使用公開位址或透過 VPN 的無線電不受影響。</string>
     <string name="local_network_permission_denied_hint">MT_SW_APP 已關閉本機網路存取。如果此無線電位於您的本機網路上，在您於系統設定中允許本機網路存取之前，連線將會失敗。</string>
-    <string name="local_network_permission_rationale">MT_SW_APP 需要本機網路存取權限，才能找到並連接您 Wi‑Fi 上的無線電。它只會搜尋您目前已連接的網路。若沒有此權限，即使輸入位址也無法連接您 Wi‑Fi 上的無線電；使用公開位址或透過 VPN 的無線電不受影響。</string>
+    <string name="local_network_permission_rationale">MT_SW_APP 需要本機網路權限，才能在您的 Wi-Fi 上尋找並連線裝置。它只會搜尋您目前已連線的網路。沒有此權限，即使輸入位址也無法連線 Wi-Fi 上的裝置；使用公開位址或透過 VPN 的裝置則不受影響。</string>
     <string name="local_stats_basic_enabled">額外遙測</string>
     <string name="local_stats_basic_enabled_desc">封包內容：線上與總節點數、流量（已發送、已接收、錯誤、重複、已轉發、已丟棄）、頻道負載與佔用時間、運作時間及雜訊程度。</string>
     <string name="local_stats_basic_interval">額外遙測間隔</string>

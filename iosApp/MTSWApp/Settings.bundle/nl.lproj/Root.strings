@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "App-meldingen";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "Welke gebeurtenissen een melding tonen. De systeeminstellingen voor meldingen (geluid, banners, badge, vergrendelscherm) staan bij de regel Meldingen hierboven.";
+"Direct message notifications" = "Meldingen voor directe berichten";
+"New node notifications" = "Meldingen voor nieuwe nodes";
+"Low battery notifications" = "Meldingen voor lage batterij";
+"Reaction notifications" = "Meldingen voor reacties";
+"Waypoint notifications" = "Meldingen voor waypoints";
+"Alarm notifications" = "Alarmmeldingen";
+"Notices from the radio" = "Meldingen van het apparaat";
+"Update notifications" = "Updatemeldingen";
+"Node activity (a node is active)" = "Nodeactiviteit (een node is actief)";
+"Node watchdog (a node is silent)" = "Nodebewaking (een node is stil)";
+"Notification sound while the app is open" = "Meldingsgeluid terwijl de app open is";

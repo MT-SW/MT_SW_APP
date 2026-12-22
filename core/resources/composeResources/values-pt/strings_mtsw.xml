@@ -2051,7 +2051,7 @@
     <string name="local_network_permission">Permissão de rede local</string>
     <string name="local_network_permission_blocked_rationale">O acesso à rede local está desativado e o Android não voltará a perguntar. Um dispositivo na sua rede Wi-Fi não pode ser encontrado nem alcançado até ativar o acesso nas definições da aplicação. Um dispositivo com endereço público ou através de VPN não é afetado.</string>
     <string name="local_network_permission_denied_hint">O acesso à rede local está desativado para a MT_SW_APP. Se este dispositivo estiver na sua rede local, a ligação falhará até permitir o acesso à rede local nas definições do sistema.</string>
-    <string name="local_network_permission_rationale">A MT_SW_APP precisa de acesso à rede local para encontrar e alcançar dispositivos na sua rede Wi-Fi. Procura apenas na rede a que já está ligado. Sem isso, um dispositivo na sua rede Wi-Fi não pode ser alcançado nem sequer escrevendo o seu endereço; um dispositivo com endereço público ou através de VPN não é afetado.</string>
+    <string name="local_network_permission_rationale">A MT_SW_APP precisa de acesso à rede local para encontrar e contactar dispositivos na sua Wi-Fi. Só procura na rede a que já está ligado. Sem esta permissão, um dispositivo na sua Wi-Fi não pode ser contactado, nem sequer digitando o endereço; um dispositivo com endereço público ou através de VPN não é afetado.</string>
     <string name="local_stats_bad">Inválidos %1$d</string>
     <string name="local_stats_basic_enabled">Telemetria extra</string>
     <string name="local_stats_basic_enabled_desc">No pacote: número de nós online e no total, tráfego (enviados, recebidos, inválidos, duplicados, retransmitidos, descartados), carga do canal e tempo de emissão, tempo de atividade e nível de ruído.</string>
@@ -2388,7 +2388,7 @@
     <string name="message_routing_error_got_nak_detail">Um nó rejeitou esta mensagem. Tente novamente quando a rota mudar.</string>
     <string name="message_routing_error_max_retransmit">Falha na entrega à rede mesh</string>
     <string name="message_routing_error_max_retransmit_detail">Nenhum nó confirmou esta mensagem. Tente novamente com melhor sinal ou mais cobertura da rede mesh.</string>
-    <string name="message_routing_error_no_channel">Nenhum canal selecionado</string>
+    <string name="message_routing_error_no_channel">Incompatibilidade de canal/chave</string>
     <string name="message_routing_error_no_channel_detail">O remetente ou o destinatário não conseguiu usar um canal/chave correspondente para esta mensagem.</string>
     <string name="message_routing_error_no_interface">Sem interface de rádio</string>
     <string name="message_routing_error_no_interface_detail">O remetente não tem uma interface de rádio utilizável para esta mensagem.</string>
@@ -2666,6 +2666,7 @@
     <plurals name="new_nodes_seen_count">
         <item quantity="one">%1$d novo nó visto</item>
         <item quantity="other">%1$d novos nós vistos</item>
+        <item quantity="many">Foram vistos %1$d novos nós</item>
     </plurals>
     <string name="next">Seguinte</string>
     <string name="nfc_disabled">O NFC está desativado. Ative-o nas definições do sistema.</string>
@@ -4335,6 +4336,7 @@
     <string name="schema_mqtt_proxy_to_client_enabled_description">Utiliza a ligação de rede do seu telemóvel para se ligar ao MQTT.</string>
     <string name="schema_mqtt_root_description">Tópico raiz MQTT</string>
     <string name="schema_mqtt_tls_enabled">TLS ativado</string>
+    <string name="schema_mqtt_tls_enabled_description">Ligar ao servidor MQTT através de TLS.</string>
     <string name="schema_mqtt_username_description">Nome de utilizador MQTT</string>
     <string name="schema_neighborinfo_enabled_description">Ativar a difusão de informações sobre vizinhos. Envia periodicamente informações sobre os vizinhos ouvidos diretamente, para ajudar a visualizar a topologia da rede mesh.</string>
     <string name="schema_neighborinfo_transmit_over_lora_description">Se as informações de vizinhos também devem ser enviadas por LoRa, além do MQTT e da aplicação ligada. Não disponível em canais com chave e nome predefinidos (exceto MT_SW_FIRMWARE).</string>
@@ -4385,6 +4387,7 @@
     <string name="schema_power_is_power_saving_description">Coloca tudo em repouso o máximo possível; para as funções de localizador e sensor, inclui também o rádio LoRa. Não use esta definição se quiser utilizar o dispositivo com as aplicações de telemóvel ou se usar um dispositivo sem botão de utilizador.</string>
     <string name="schema_power_min_wake_secs">Tempo mínimo de ativação</string>
     <string name="schema_power_min_wake_secs_description">Quanto tempo o dispositivo fica ativo depois de tratar um pacote recebido durante o repouso ligeiro. Zero mantém a predefinição do firmware, dez segundos.</string>
+    <string name="schema_power_ocv_keywords">ocv|bateria|tensão|química|descarga|percentagem</string>
     <string name="schema_power_on_battery_shutdown_after_secs">Desligar ao perder a alimentação</string>
     <string name="schema_power_on_battery_shutdown_after_secs_description">Tempo após a remoção da alimentação externa até o dispositivo se desligar. Zero para desativar; valores abaixo de 30 segundos sobem para 30.</string>
     <string name="schema_power_sds_secs">Duração do repouso profundo</string>
@@ -5477,6 +5480,4 @@
     <string name="xr_terrain_zoom">Zoom</string>
     <string name="zoom_in">Aumentar</string>
     <string name="zoom_out">Diminuir</string>
-    <string name="schema_mqtt_tls_enabled_description">Ligar ao servidor MQTT através de TLS.</string>
-    <string name="schema_power_ocv_keywords">ocv|bateria|tensão|química|descarga|percentagem</string>
 </resources>

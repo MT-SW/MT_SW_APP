@@ -757,7 +757,7 @@
         <item quantity="other">Sumažinus šią reikšmę, %1$d įrenginių išsaugota istorija bus visam laikui ištrinta.</item>
     </plurals>
     <string name="call_sign">Kvietimo ženklas</string>
-    <string name="call_sign_summary">Jūsų radijo mėgėjo kvietimo ženklas, iki 8 simbolių</string>
+    <string name="call_sign_summary">Jūsų radijo mėgėjo šaukinys, iki 7 simbolių</string>
     <string name="camera_blocked_in_browser">Prieiga prie kameros šiai svetainei užblokuota. Leiskite ją naršyklės svetainės nustatymuose arba nuskaitykite QR kodą iš paveikslėlio.</string>
     <string name="camera_permission_rationale">Leiskite prieigą prie kameros, kad nuskaitytumėte QR kodus.</string>
     <string name="camera_unavailable">Nepavyko paleisti kameros. Bandykite dar kartą arba uždarykite ir vėl atidarykite skaitytuvą.</string>
@@ -2577,7 +2577,7 @@
     <string name="local_network_permission">Vietinio tinklo leidimas</string>
     <string name="local_network_permission_blocked_rationale">Prieiga prie vietinio tinklo išjungta, o Android nebeklaus dar kartą. Įrenginio, esančio jūsų Wi-Fi tinkle, nepavyks rasti ar pasiekti, kol neįjungsite jo programėlės nustatymuose. Įrenginio su viešu adresu arba per VPN tai nepaveikia.</string>
     <string name="local_network_permission_denied_hint">Prieiga prie vietinio tinklo MT_SW_APP išjungta. Jei šis įrenginys yra jūsų vietiniame tinkle, ryšys nepavyks, kol sistemos nustatymuose neleisite prieigos prie vietinio tinklo.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP reikia prieigos prie vietinio tinklo, kad rastų įrenginius jūsų Wi-Fi tinkle ir juos pasiektų. Ieško tik tinkle, prie kurio jau esate prisijungę. Be jos vis tiek galite prisijungti prie įrenginio įvesdami jo adresą.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP reikia vietinio tinklo prieigos, kad rastų ir pasiektų įrenginius jūsų Wi-Fi tinkle. Ji ieško tik tame tinkle, prie kurio jau esate prisijungę. Be šios prieigos įrenginio Wi-Fi tinkle negalima pasiekti net įvedus jo adresą; įrenginio su vieša adresu ar per VPN tai nepaveikia.</string>
     <string name="local_stats_bad">Klaidingi: %1$d</string>
     <string name="local_stats_basic_enabled">Papildoma telemetrija</string>
     <string name="local_stats_basic_enabled_desc">Pakete: mazgų prisijungusių ir iš viso skaičius, srautas (išsiųsta, gauta, klaidinga, dublikatai, perduota, atmesta), kanalo apkrova ir eterio naudojimo laikas, veikimo laikas bei triukšmo lygis.</string>
@@ -2942,7 +2942,7 @@
     <string name="message_routing_error_got_nak_detail">Mazgas atmetė šią žinutę. Bandykite dar kartą.</string>
     <string name="message_routing_error_max_retransmit">Nepavyko pristatyti į mesh tinklą</string>
     <string name="message_routing_error_max_retransmit_detail">Nė vienas mazgas nepatvirtino šios žinutės. Bandykite dar kartą, kai turėsite geresnį signalą arba didesnę mesh tinklo aprėptį.</string>
-    <string name="message_routing_error_no_channel">Kanalas nepasirinktas</string>
+    <string name="message_routing_error_no_channel">Kanalo / rakto neatitikimas</string>
     <string name="message_routing_error_no_channel_detail">Siuntėjas arba gavėjas negalėjo naudoti atitinkamo kanalo / rakto šiai žinutei.</string>
     <string name="message_routing_error_no_interface">Nėra radijo sąsajos</string>
     <string name="message_routing_error_no_interface_detail">Siuntėjas šiai žinutei neturi tinkamos radijo sąsajos.</string>

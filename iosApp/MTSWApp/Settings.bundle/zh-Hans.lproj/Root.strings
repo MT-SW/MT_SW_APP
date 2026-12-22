@@ -1,0 +1,14 @@
+/* MT_SW: ustawienia powiadomień w ustawieniach systemu */
+"App Notifications" = "应用通知";
+"Which events show a notification. The system settings of notifications (sound, banners, badge, lock screen) are on the Notifications line above." = "哪些事件会显示通知。通知的系统设置（声音、横幅、角标、锁屏）位于上方的“通知”一行。";
+"Direct message notifications" = "私信通知";
+"New node notifications" = "新节点通知";
+"Low battery notifications" = "低电量通知";
+"Reaction notifications" = "回应通知";
+"Waypoint notifications" = "航点通知";
+"Alarm notifications" = "警报通知";
+"Notices from the radio" = "设备通知";
+"Update notifications" = "更新通知";
+"Node activity (a node is active)" = "节点活动（节点在线）";
+"Node watchdog (a node is silent)" = "节点监测（节点静默）";
+"Notification sound while the app is open" = "应用打开时的通知声音";
