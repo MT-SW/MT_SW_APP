@@ -292,6 +292,7 @@ import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.mainActionShadow
 import org.meshtastic.core.ui.component.rememberMotionScale
+import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.game.MtswGame
 import org.meshtastic.core.ui.game.MtswGameDialog
@@ -675,6 +676,7 @@ private fun FirmwareUpdateScaffold(
                     bootloader = (state as? FirmwareUpdateState.Ready)?.bootloader,
                     // Only Ready's release is the selected channel's; a channel switch checks again first.
                     showUpdateStatus = showReleaseSelector && state is FirmwareUpdateState.Ready,
+                    keepUpdateStatus = showReleaseSelector,
                 )
                 Spacer(Modifier.height(16.dp))
                 // A plain condition: an animated one clips the shadow at its edges.
@@ -781,11 +783,8 @@ private fun FirmwareUpdateContent(
         selectedReleaseType = page.type,
         actions = actions,
         waiting = key != shown.key(),
-        modifier =
-        Modifier.graphicsLayer {
-            this.alpha = alpha.value
-            translationY = (1f - alpha.value) * RISE_DP.dp.toPx()
-        },
+        // Only what changes fades; the two tabs and the download hint above it stay where they are.
+        changing = Modifier.smoothHeight(anchorBottom = false).graphicsLayer { this.alpha = alpha.value },
     )
 }
 
@@ -810,8 +809,8 @@ private data class FirmwarePage(val state: FirmwareUpdateState, val type: Firmwa
 private const val FADE_OUT_MS = 150
 private const val FADE_IN_MS = 260
 private const val SETTLE_MILLIS = 60L
-private const val RISE_DP = 12
 private const val WAITING_ALPHA = 0.3f
+private const val STALE_ALPHA = 0.4f
 
 @Composable
 private fun FirmwareContentColumn(
@@ -819,12 +818,11 @@ private fun FirmwareContentColumn(
     selectedReleaseType: FirmwareReleaseType,
     actions: FirmwareUpdateActions,
     waiting: Boolean,
-    modifier: Modifier = Modifier,
+    changing: Modifier = Modifier,
 ) {
     Column(
         modifier =
-        modifier
-            .fillMaxWidth()
+        Modifier.fillMaxWidth()
             .pointerInput(waiting) {
                 if (waiting) {
                     awaitPointerEventScope {
@@ -855,25 +853,27 @@ private fun FirmwareContentColumn(
         }
         // Held here so an opened Details stays open as the run moves on, and into the failure that ends it.
         var detailsExpanded by rememberSaveable { mutableStateOf(false) }
-        val step = state.runningStep()
-        if (step != null) {
-            ProgressContent(
-                stage = step.stage,
-                progressState = step.progressState,
-                onCancel = actions.onCancel.takeIf { step.progressState != null && step.stage.isUpdateStep },
-                onPlayChirpyHop = onPlayChirpyHop,
-                determinate = step.determinate,
-                detailsExpanded = detailsExpanded,
-                onDetailsExpandedChange = { detailsExpanded = it },
-            )
-        } else {
-            OtherStateContent(
-                state = state,
-                selectedReleaseType = selectedReleaseType,
-                actions = actions,
-                detailsExpanded = detailsExpanded,
-                onDetailsExpandedChange = { detailsExpanded = it },
-            )
+        Column(modifier = changing.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            val step = state.runningStep()
+            if (step != null) {
+                ProgressContent(
+                    stage = step.stage,
+                    progressState = step.progressState,
+                    onCancel = actions.onCancel.takeIf { step.progressState != null && step.stage.isUpdateStep },
+                    onPlayChirpyHop = onPlayChirpyHop,
+                    determinate = step.determinate,
+                    detailsExpanded = detailsExpanded,
+                    onDetailsExpandedChange = { detailsExpanded = it },
+                )
+            } else {
+                OtherStateContent(
+                    state = state,
+                    selectedReleaseType = selectedReleaseType,
+                    actions = actions,
+                    detailsExpanded = detailsExpanded,
+                    onDetailsExpandedChange = { detailsExpanded = it },
+                )
+            }
         }
     }
 }
@@ -2284,6 +2284,7 @@ internal fun DeviceInfoCard(
     selectedReleaseType: FirmwareReleaseType = FirmwareReleaseType.STABLE,
     bootloader: BootloaderStatus? = null,
     showUpdateStatus: Boolean = true,
+    keepUpdateStatus: Boolean = false,
 ) {
     StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -2311,22 +2312,32 @@ internal fun DeviceInfoCard(
                 textAlign = TextAlign.Center,
             )
             // The running version is read before an update and not after, so the status would go stale once one starts.
+            // While the next channel is being checked the line stays, faded, so the card does not shrink and grow.
             val status = radioUpdateStatus(currentFirmwareVersion, release, selectedReleaseType)
-            if (showUpdateStatus && status != null) {
+            val fresh = status.takeIf { showUpdateStatus }
+            var lastStatus by remember { mutableStateOf(fresh) }
+            SideEffect {
+                if (fresh != null) lastStatus = fresh
+                if (!showUpdateStatus && !keepUpdateStatus) lastStatus = null
+            }
+            val shown = fresh ?: lastStatus.takeIf { keepUpdateStatus }
+            val statusAlpha by animateFloatAsState(if (fresh != null) 1f else STALE_ALPHA, label = "firmwareStatus")
+            if (shown != null) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text =
-                    when (status) {
+                    when (shown) {
                         RadioUpdateStatus.UpToDate -> stringResource(Res.string.firmware_update_up_to_date)
 
                         is RadioUpdateStatus.Available ->
-                            stringResource(Res.string.firmware_update_version_available, status.version)
+                            stringResource(Res.string.firmware_update_version_available, shown.version)
 
                         is RadioUpdateStatus.Older ->
-                            stringResource(Res.string.firmware_update_version_older, status.version)
+                            stringResource(Res.string.firmware_update_version_older, shown.version)
 
                         RadioUpdateStatus.LocalFile -> stringResource(Res.string.firmware_update_source_local)
                     },
+                    modifier = Modifier.graphicsLayer { alpha = statusAlpha },
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.primary,
                     textAlign = TextAlign.Center,

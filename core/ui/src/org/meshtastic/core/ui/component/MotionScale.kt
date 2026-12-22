@@ -290,7 +290,7 @@ private const val SETTLE_HEIGHT_MS = 150
  * bounds, which took the shadows of messages and of the message box with it.
  */
 @Composable
-fun Modifier.smoothHeight(): Modifier {
+fun Modifier.smoothHeight(anchorBottom: Boolean = true): Modifier {
     val scale = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
     if (scale <= 0f) return this
     val scope = rememberCoroutineScope()
@@ -305,7 +305,9 @@ fun Modifier.smoothHeight(): Modifier {
         }
         // Held by the bottom edge: these things sit on what is below them (the list counts from the bottom), so a
         // top-aligned one would hop up first and slide back.
-        layout(placeable.width, height.value) { placeable.place(0, height.value - placeable.height) }
+        layout(placeable.width, height.value) {
+            placeable.place(0, if (anchorBottom) height.value - placeable.height else 0)
+        }
     }
 }
 
