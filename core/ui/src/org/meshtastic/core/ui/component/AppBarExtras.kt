@@ -19,8 +19,6 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,8 +35,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -47,6 +45,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +68,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.SosBarScreens
@@ -301,7 +301,18 @@ fun SosChip(
             // The phone buzzes while the button is held, until the line closes or the finger is lifted.
             try {
                 vibration.start()
-                progress.animateTo(1f, tween(durationMillis = holdSeconds * MILLIS, easing = LinearEasing))
+                // Counted frame by frame, not by an animation: an animation jumps to its end when the app stalls
+                // (a browser loading a radio's data) or when the system switches animations off, and either would
+                // send an alarm after an ordinary click.
+                var counted = 0L
+                var last = withFrameMillis { it }
+                while (counted < holdSeconds * MILLIS) {
+                    val now = withFrameMillis { it }
+                    counted += (now - last).coerceAtMost(LONGEST_STEP_MS)
+                    last = now
+                    progress.snapTo((counted.toFloat() / (holdSeconds * MILLIS)).coerceAtMost(1f))
+                }
+                Logger.w { "SOS button: held for the whole $holdSeconds s, sending" }
             } finally {
                 vibration.stop()
             }
@@ -428,4 +439,6 @@ private val LARGE_STROKE = 7.dp
 private val LARGE_MIN_WIDTH = 240.dp
 private val LARGE_MIN_HEIGHT = 130.dp
 private const val MILLIS = 1000
+/** The most one frame adds to a hold, so a frozen screen does not count as holding. */
+private const val LONGEST_STEP_MS = 100L
 private const val DIM_ALPHA = 0.35f

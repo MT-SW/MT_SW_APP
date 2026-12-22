@@ -77,6 +77,10 @@ class SosControllerImpl(
         if (job?.isActive == true) return
         // The answers shown are always those to the SOS sent last.
         acks.clear()
+        Logger.w {
+            "SOS: sending started, channels=${config.channels.size} nodes=${config.nodes.size} " +
+                "repeat=${config.repeatMinutes} min"
+        }
         job = scope.launch { run(config) }
     }
 
