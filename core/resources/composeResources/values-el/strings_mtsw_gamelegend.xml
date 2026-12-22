@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Υπόμνημα</string>
+    <string name="game_legend_sender">Αποστολέας</string>
+    <string name="game_legend_receiver">Παραλήπτης</string>
+    <string name="game_legend_catch_message">Μήνυμα: πιάστε το, +1 βαθμός</string>
+    <string name="game_legend_catch_sos">SOS: +3 βαθμοί, μην το αφήσετε να περάσει</string>
+    <string name="game_legend_catch_noise">Θόρυβος: αποφύγετέ τον, κοστίζει μια ζωή</string>
+    <string name="game_legend_catch_move">Κίνηση: βέλη (μπορούν να κρατηθούν), A και D ή το δάχτυλό σας</string>
+    <string name="game_legend_snake_module">Μονάδα ραδιοφώνου: φάτε την, η αλυσίδα μεγαλώνει</string>
+    <string name="game_legend_snake_chain">Η αλυσίδα των κόμβων σας</string>
+    <string name="game_legend_snake_crash">Ένας τοίχος ή η δική σας ουρά τελειώνει το παιχνίδι</string>
+    <string name="game_legend_snake_turn">Στροφή: βέλη, W A S D ή σάρωση</string>
+    <string name="game_legend_link_sender">Αποστολέας: το μήνυμα ξεκινά εδώ</string>
+    <string name="game_legend_link_receiver">Παραλήπτης: πρέπει να φτάσει εδώ</string>
+    <string name="game_legend_link_relay">Ο αναμεταδότης σας: πατήστε τετράγωνο για να τον τοποθετήσετε</string>
+    <string name="game_legend_link_mountain">Βουνό: εμποδίζει τον δρόμο, πάνω του δεν μπορεί να σταθεί τίποτα</string>
+    <string name="game_legend_link_path">Κίτρινη γραμμή: η διαδρομή του μηνύματος</string>
+</resources>

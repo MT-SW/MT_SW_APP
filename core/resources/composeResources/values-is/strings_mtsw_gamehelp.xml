@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Byrja</string>
+    <string name="game_halt">Stöðva</string>
+    <string name="game_how_title">Hvernig á að spila</string>
+    <string name="game_how_catch_1">Ýttu á Byrja (eða bil). Sami takki stöðvar leikinn.</string>
+    <string name="game_how_catch_2">Færðu útvarpið undir fallandi umslögin og SOS-in. Forðastu skýin.</string>
+    <string name="game_how_catch_3">Þú hefur 3 líf. Því fleiri stig, því hraðar fellur allt.</string>
+    <string name="game_how_snake_1">Snákurinn byrjar strax. Stýrðu honum að blikkandi útvarpseiningunni.</string>
+    <string name="game_how_snake_2">Hver étin eining er eitt stig: keðjan stækkar og hraðar sér.</string>
+    <string name="game_how_snake_3">Ekki keyra á vegg eða þinn eigin hala.</string>
+    <string name="game_how_link_1">Komdu skilaboðunum frá Sendanda til Móttakanda með því að setja endurvarpa á reiti (pikkaðu; pikkaðu aftur til að fjarlægja).</string>
+    <string name="game_how_link_2">Útvarpstæki heyra hvert í öðru aðeins þegar þau eru nálægt (um 3 reitir) og ekkert fjall er á milli. Gula línan sýnir drægnina.</string>
+    <string name="game_how_link_3">Þú hefur takmarkaðan fjölda endurvarpa. Sigur fleytir þér áfram; það eru 12 borð, sífellt erfiðari.</string>
+</resources>

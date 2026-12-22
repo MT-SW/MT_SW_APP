@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Avvia</string>
+    <string name="game_halt">Ferma</string>
+    <string name="game_how_title">Come si gioca</string>
+    <string name="game_how_catch_1">Premi Avvia (o la barra spaziatrice). Lo stesso tasto ferma la partita.</string>
+    <string name="game_how_catch_2">Sposta la radio sotto le buste e gli SOS che cadono. Evita le nuvole.</string>
+    <string name="game_how_catch_3">Hai 3 vite. Più punti fai, più tutto cade veloce.</string>
+    <string name="game_how_snake_1">Il serpente parte subito. Guidalo verso il modulo radio lampeggiante.</string>
+    <string name="game_how_snake_2">Ogni modulo mangiato vale un punto: la catena cresce e accelera.</string>
+    <string name="game_how_snake_3">Non sbattere contro un muro né contro la tua coda.</string>
+    <string name="game_how_link_1">Porta il messaggio dal Mittente al Destinatario posizionando ripetitori sulle caselle (tocca; tocca di nuovo per rimuovere).</string>
+    <string name="game_how_link_2">Le radio si sentono solo se sono vicine (circa 3 caselle) e senza montagne in mezzo. La linea gialla mostra la portata.</string>
+    <string name="game_how_link_3">Hai un numero limitato di ripetitori. Vincere ti porta avanti; ci sono 12 livelli, sempre più difficili.</string>
+</resources>

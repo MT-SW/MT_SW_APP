@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Старт</string>
+    <string name="game_halt">Стоп</string>
+    <string name="game_how_title">Как се играе</string>
+    <string name="game_how_catch_1">Натиснете Старт (или интервала). Същият бутон спира играта.</string>
+    <string name="game_how_catch_2">Движете радиото под падащите пликове и SOS. Избягвайте облаците.</string>
+    <string name="game_how_catch_3">Имате 3 живота. Колкото повече точки, толкова по-бързо всичко пада.</string>
+    <string name="game_how_snake_1">Змията тръгва веднага. Насочете я към мигащия радиомодул.</string>
+    <string name="game_how_snake_2">Всеки изяден модул е точка: веригата расте и се ускорява.</string>
+    <string name="game_how_snake_3">Не се блъскайте в стена или в собствената си опашка.</string>
+    <string name="game_how_link_1">Доставете съобщението от подателя до получателя, като поставяте ретранслатори върху квадратите (докоснете, за да поставите; още веднъж, за да премахнете).</string>
+    <string name="game_how_link_2">Радиостанциите се чуват една друга само когато са близо (около 3 квадрата) и няма планина между тях. Жълтата линия показва обхвата.</string>
+    <string name="game_how_link_3">Имате ограничен брой ретранслатори. Победата ви води към следващото ниво; има 12 нива, все по-трудни.</string>
+</resources>

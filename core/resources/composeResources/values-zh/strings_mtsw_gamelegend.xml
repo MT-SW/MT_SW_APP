@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">图例</string>
+    <string name="game_legend_sender">发送方</string>
+    <string name="game_legend_receiver">接收方</string>
+    <string name="game_legend_catch_message">消息：接住它，+1 分</string>
+    <string name="game_legend_catch_sos">SOS：+3 分，不要让它漏过</string>
+    <string name="game_legend_catch_noise">噪声：避开它，会损失一条生命</string>
+    <string name="game_legend_catch_move">移动：方向键（可按住）、A 和 D，或用手指</string>
+    <string name="game_legend_snake_module">无线电模块：吃掉它，链条变长</string>
+    <string name="game_legend_snake_chain">你的节点链</string>
+    <string name="game_legend_snake_crash">撞墙或撞上自己的尾巴会结束游戏</string>
+    <string name="game_legend_snake_turn">转向：方向键、W A S D 或滑动</string>
+    <string name="game_legend_link_sender">发送方：消息从这里开始</string>
+    <string name="game_legend_link_receiver">接收方：消息必须送到这里</string>
+    <string name="game_legend_link_relay">你的中继：点击方格放置</string>
+    <string name="game_legend_link_mountain">山脉：阻挡去路，上面无法站立</string>
+    <string name="game_legend_link_path">黄线：消息传送的路径</string>
+</resources>

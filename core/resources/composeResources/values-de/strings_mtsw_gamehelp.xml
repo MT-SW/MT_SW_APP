@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Start</string>
+    <string name="game_halt">Stopp</string>
+    <string name="game_how_title">So wird gespielt</string>
+    <string name="game_how_catch_1">Drücke Start (oder die Leertaste). Dieselbe Taste stoppt das Spiel.</string>
+    <string name="game_how_catch_2">Bewege das Funkgerät unter die fallenden Briefe und SOS. Wolken meiden.</string>
+    <string name="game_how_catch_3">Du hast 3 Leben. Je mehr Punkte, desto schneller fällt alles.</string>
+    <string name="game_how_snake_1">Die Schlange startet sofort. Lenke sie zum blinkenden Funkmodul.</string>
+    <string name="game_how_snake_2">Jedes gefressene Modul ist ein Punkt: die Kette wächst und wird schneller.</string>
+    <string name="game_how_snake_3">Stoße nicht gegen eine Wand oder deinen eigenen Schwanz.</string>
+    <string name="game_how_link_1">Bring die Nachricht vom Sender zum Empfänger, indem du Relais auf Felder setzt (antippen; erneut antippen zum Entfernen).</string>
+    <string name="game_how_link_2">Funkgeräte hören einander nur in der Nähe (etwa 3 Felder) und ohne Berg dazwischen. Die gelbe Linie zeigt die Reichweite.</string>
+    <string name="game_how_link_3">Du hast nur eine begrenzte Zahl an Relais. Ein Sieg führt zur nächsten Stufe; es gibt 12 Stufen, immer schwerer.</string>
+</resources>

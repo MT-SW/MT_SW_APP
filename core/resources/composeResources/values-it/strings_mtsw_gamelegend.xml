@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legenda</string>
+    <string name="game_legend_sender">Mittente</string>
+    <string name="game_legend_receiver">Destinatario</string>
+    <string name="game_legend_catch_message">Messaggio: prendilo, +1 punto</string>
+    <string name="game_legend_catch_sos">SOS: +3 punti, non farlo passare</string>
+    <string name="game_legend_catch_noise">Disturbo: evitalo, costa una vita</string>
+    <string name="game_legend_catch_move">Movimento: frecce (si possono tenere premute), A e D, oppure il dito</string>
+    <string name="game_legend_snake_module">Modulo radio: mangialo, la catena cresce</string>
+    <string name="game_legend_snake_chain">La tua catena di nodi</string>
+    <string name="game_legend_snake_crash">Un muro o la tua stessa coda terminano la partita</string>
+    <string name="game_legend_snake_turn">Svolta: frecce, W A S D, o scorrimento</string>
+    <string name="game_legend_link_sender">Mittente: il messaggio parte da qui</string>
+    <string name="game_legend_link_receiver">Destinatario: deve arrivare qui</string>
+    <string name="game_legend_link_relay">Il tuo ripetitore: tocca una casella per posizionarlo</string>
+    <string name="game_legend_link_mountain">Montagna: blocca il passaggio, non ci si può stare sopra</string>
+    <string name="game_legend_link_path">Linea gialla: il percorso del messaggio</string>
+</resources>

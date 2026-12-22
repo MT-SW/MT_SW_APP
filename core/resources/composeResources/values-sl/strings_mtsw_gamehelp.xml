@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Štart</string>
+    <string name="game_halt">Stop</string>
+    <string name="game_how_title">Kako igrati</string>
+    <string name="game_how_catch_1">Pritisnite Štart (ali preslednico). Isto ustavi igro.</string>
+    <string name="game_how_catch_2">Premikajte radio pod padajoče kuverte in SOS. Izogibajte se oblakom.</string>
+    <string name="game_how_catch_3">Imate 3 življenja. Več točk, hitreje vse pada.</string>
+    <string name="game_how_snake_1">Kača se začne takoj. Usmerite jo do utripajočega radijskega modula.</string>
+    <string name="game_how_snake_2">Vsak pojeden modul je točka: veriga raste in pospeši.</string>
+    <string name="game_how_snake_3">Ne zadenite v steno ali v lasten rep.</string>
+    <string name="game_how_link_1">Pripeljite sporočilo od Pošiljatelja do Sprejemnika tako, da postavite rele na polja (tapnite; ponovno tapnite za odstranitev).</string>
+    <string name="game_how_link_2">Radia se slišita le od blizu (približno 3 polja) in brez gore vmes. Rumena črta kaže doseg.</string>
+    <string name="game_how_link_3">Relejev je omejeno število. Zmaga vas popelje naprej; je 12 stopenj, vse težjih.</string>
+</resources>

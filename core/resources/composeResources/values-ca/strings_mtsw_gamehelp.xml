@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Inici</string>
+    <string name="game_halt">Atura</string>
+    <string name="game_how_title">Com jugar</string>
+    <string name="game_how_catch_1">Premeu Inici (o la barra espaiadora). La mateixa tecla atura la partida.</string>
+    <string name="game_how_catch_2">Mou el ràdio sota els sobres i els SOS que cauen. Evita els núvols.</string>
+    <string name="game_how_catch_3">Tens 3 vides. Com més punts, més ràpid cau tot.</string>
+    <string name="game_how_snake_1">La serp comença de seguida. Dirigeix-la cap al mòdul de ràdio que parpelleja.</string>
+    <string name="game_how_snake_2">Cada mòdul menjat és un punt: la cadena creix i es fa més ràpida.</string>
+    <string name="game_how_snake_3">No xoquis contra un mur ni contra la teva pròpia cua.</string>
+    <string name="game_how_link_1">Fes arribar el missatge des de l’emissor fins al receptor col·locant repetidors a les caselles (toca per posar; torna a tocar per treure).</string>
+    <string name="game_how_link_2">Els ràdios només se senten quan són a prop (unes 3 caselles) i sense muntanya pel mig. La línia groga mostra l’abast.</string>
+    <string name="game_how_link_3">Tens un nombre limitat de repetidors. Guanyar et porta al següent; hi ha 12 nivells, cada cop més difícils.</string>
+</resources>

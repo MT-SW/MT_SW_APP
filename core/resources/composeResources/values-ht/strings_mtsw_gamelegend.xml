@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Lejand</string>
+    <string name="game_legend_sender">Ekspedito</string>
+    <string name="game_legend_receiver">Resevwa</string>
+    <string name="game_legend_catch_message">Mesaj: pran li, +1 pwen</string>
+    <string name="game_legend_catch_sos">SOS: +3 pwen, pa kite l pase</string>
+    <string name="game_legend_catch_noise">Bri: evite l, li pran yon lavi</string>
+    <string name="game_legend_catch_move">Deplase: flèch (ou ka kenbe yo), A ak D, oswa dwèt ou</string>
+    <string name="game_legend_snake_module">Modil radyo: manje l, chèn nan grandi</string>
+    <string name="game_legend_snake_chain">Chèn nœud ou yo</string>
+    <string name="game_legend_snake_crash">Yon mi oswa pwòp keu ou fini jwèt la</string>
+    <string name="game_legend_snake_turn">Vire: flèch, W A S D, oswa glise dwèt</string>
+    <string name="game_legend_link_sender">Ekspedito: mesaj la kòmanse isit la</string>
+    <string name="game_legend_link_receiver">Resevwa: li dwe rive isit la</string>
+    <string name="game_legend_link_relay">Relè ou: tape sou yon kare pou mete l</string>
+    <string name="game_legend_link_mountain">Mòn: bloke chemen an, pèsonn pa ka kanpe sou li</string>
+    <string name="game_legend_link_path">Liy jòn: chemen mesaj la pran</string>
+</resources>

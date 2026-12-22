@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Lenda</string>
+    <string name="game_legend_sender">Emisor</string>
+    <string name="game_legend_receiver">Receptor</string>
+    <string name="game_legend_catch_message">Mensaxe: apaña a, +1 punto</string>
+    <string name="game_legend_catch_sos">SOS: +3 puntos, non o deixes pasar</string>
+    <string name="game_legend_catch_noise">Ruído: evítao, custa unha vida</string>
+    <string name="game_legend_catch_move">Movemento: frechas (pódense manter premidas), A e D, ou o dedo</string>
+    <string name="game_legend_snake_module">Módulo de radio: cómeo, a cadea crece</string>
+    <string name="game_legend_snake_chain">A túa cadea de nodos</string>
+    <string name="game_legend_snake_crash">Unha parede ou a túa propia cola remata o xogo</string>
+    <string name="game_legend_snake_turn">Xiro: frechas, W A S D, ou desprazamento</string>
+    <string name="game_legend_link_sender">Emisor: a mensaxe comeza aquí</string>
+    <string name="game_legend_link_receiver">Receptor: ten que chegar aquí</string>
+    <string name="game_legend_link_relay">O teu repetidor: toca unha casilla para o colocar</string>
+    <string name="game_legend_link_mountain">Montaña: bloquea o camiño, ninguén pode estar sobre ela</string>
+    <string name="game_legend_link_path">Liña amarela: o camiño que segue a mensaxe</string>
+</resources>

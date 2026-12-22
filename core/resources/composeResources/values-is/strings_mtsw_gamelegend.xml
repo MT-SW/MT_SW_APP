@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Skýringar</string>
+    <string name="game_legend_sender">Sendandi</string>
+    <string name="game_legend_receiver">Móttakandi</string>
+    <string name="game_legend_catch_message">Skilaboð: grípa þau, +1 stig</string>
+    <string name="game_legend_catch_sos">SOS: +3 stig, ekki leyfa þeim að sleppa í gegn</string>
+    <string name="game_legend_catch_noise">Suð: forðastu það, það kostar líf</string>
+    <string name="game_legend_catch_move">Hreyfing: örvar (má halda inni), A og D, eða fingurinn</string>
+    <string name="game_legend_snake_module">Útvarpseining: borðaðu hana, keðjan stækkar</string>
+    <string name="game_legend_snake_chain">Hnútakeðjan þín</string>
+    <string name="game_legend_snake_crash">Veggur eða þinn eigin hali endar leikinn</string>
+    <string name="game_legend_snake_turn">Beygja: örvar, W A S D eða strok</string>
+    <string name="game_legend_link_sender">Sendandi: skilaboðin byrja hér</string>
+    <string name="game_legend_link_receiver">Móttakandi: þau þurfa að komast hingað</string>
+    <string name="game_legend_link_relay">Endurvarpinn þinn: pikkaðu á reit til að setja hann</string>
+    <string name="game_legend_link_mountain">Fjall: lokar leiðinni, ekkert getur staðið á því</string>
+    <string name="game_legend_link_path">Gul lína: leiðin sem skilaboðin fara</string>
+</resources>

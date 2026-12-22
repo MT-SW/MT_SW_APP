@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legenda</string>
+    <string name="game_legend_sender">Odosielateľ</string>
+    <string name="game_legend_receiver">Prijímateľ</string>
+    <string name="game_legend_catch_message">Správa: chyťte ju, +1 bod</string>
+    <string name="game_legend_catch_sos">SOS: +3 body, nepustite ho ďalej</string>
+    <string name="game_legend_catch_noise">Šum: vyhnite sa mu, stojí život</string>
+    <string name="game_legend_catch_move">Pohyb: šípky (možno držať), A a D, alebo prst</string>
+    <string name="game_legend_snake_module">Rádiový modul: zjedzte ho, reťaz rastie</string>
+    <string name="game_legend_snake_chain">Vaša reťaz uzlov</string>
+    <string name="game_legend_snake_crash">Stena alebo vlastný chvost ukončí hru</string>
+    <string name="game_legend_snake_turn">Zákruta: šípky, W A S D alebo potiahnutie</string>
+    <string name="game_legend_link_sender">Odosielateľ: správa začína tu</string>
+    <string name="game_legend_link_receiver">Prijímateľ: musí sa sem dostať</string>
+    <string name="game_legend_link_relay">Vaše relé: ťuknutím na políčko ho umiestnite</string>
+    <string name="game_legend_link_mountain">Hora: blokuje cestu, nič na nej nemôže stáť</string>
+    <string name="game_legend_link_path">Žltá čiara: cesta, ktorou správa putuje</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">الدليل</string>
+    <string name="game_legend_sender">المرسل</string>
+    <string name="game_legend_receiver">المستقبل</string>
+    <string name="game_legend_catch_message">رسالة: التقطها، +1 نقطة</string>
+    <string name="game_legend_catch_sos">SOS: +3 نقاط، لا تدعها تمر</string>
+    <string name="game_legend_catch_noise">الضوضاء: تجنّبها، فهي تكلّفك حياة</string>
+    <string name="game_legend_catch_move">التحرك: الأسهم (يمكن إبقاؤها مضغوطة)، A وD، أو إصبعك</string>
+    <string name="game_legend_snake_module">وحدة الراديو: كُلها، فتكبر السلسلة</string>
+    <string name="game_legend_snake_chain">سلسلتك من العُقد</string>
+    <string name="game_legend_snake_crash">الجدار أو ذيلك ينهي اللعبة</string>
+    <string name="game_legend_snake_turn">الاتجاه: الأسهم، W A S D، أو التمرير</string>
+    <string name="game_legend_link_sender">المرسل: تبدأ الرسالة من هنا</string>
+    <string name="game_legend_link_receiver">المستقبل: يجب أن تصل الرسالة إلى هنا</string>
+    <string name="game_legend_link_relay">مُرحّلك: اضغط على مربع لوضعه</string>
+    <string name="game_legend_link_mountain">الجبل: يسدّ الطريق، ولا يمكن الوقوف عليه</string>
+    <string name="game_legend_link_path">الخط الأصفر: الطريق الذي تسلكه الرسالة</string>
+</resources>

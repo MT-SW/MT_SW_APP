@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legenda</string>
+    <string name="game_legend_sender">Zender</string>
+    <string name="game_legend_receiver">Ontvanger</string>
+    <string name="game_legend_catch_message">Bericht: vang het, +1 punt</string>
+    <string name="game_legend_catch_sos">SOS: +3 punten, laat het niet door</string>
+    <string name="game_legend_catch_noise">Ruis: vermijd het, het kost een leven</string>
+    <string name="game_legend_catch_move">Bewegen: pijltjes (ingedrukt houden kan), A en D, of je vinger</string>
+    <string name="game_legend_snake_module">Radiomodule: eet hem op, de keten groeit</string>
+    <string name="game_legend_snake_chain">Je keten van knooppunten</string>
+    <string name="game_legend_snake_crash">Een muur of je eigen staart beëindigt het spel</string>
+    <string name="game_legend_snake_turn">Draaien: pijltjes, W A S D, of vegen</string>
+    <string name="game_legend_link_sender">Zender: het bericht begint hier</string>
+    <string name="game_legend_link_receiver">Ontvanger: het moet hier aankomen</string>
+    <string name="game_legend_link_relay">Jouw relais: tik op een vakje om het te plaatsen</string>
+    <string name="game_legend_link_mountain">Berg: blokkeert de weg, er kan niets op staan</string>
+    <string name="game_legend_link_path">Gele lijn: de route die het bericht aflegt</string>
+</resources>

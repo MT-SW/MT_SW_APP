@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Iniciar</string>
+    <string name="game_halt">Parar</string>
+    <string name="game_how_title">Como xogar</string>
+    <string name="game_how_catch_1">Preme Iniciar (ou a barra espazadora). O mesmo botón detén o xogo.</string>
+    <string name="game_how_catch_2">Move a radio debaixo dos sobres e dos SOS que caen. Evita as nubes.</string>
+    <string name="game_how_catch_3">Tes 3 vidas. Canto máis puntos, máis rápido cae todo.</string>
+    <string name="game_how_snake_1">A serpe comeza de inmediato. Dirixea a ao módulo de radio intermitente.</string>
+    <string name="game_how_snake_2">Cada módulo comido é un punto: a cadea crece e acelera.</string>
+    <string name="game_how_snake_3">Non choques cunha parede nin coa túa propia cola.</string>
+    <string name="game_how_link_1">Leva a mensaxe do Emisor ao Receptor colocando repetidores nas casillas (toca; toca de novo para quitar).</string>
+    <string name="game_how_link_2">As radios só se escoitan cando están preto (unhas 3 casillas) e sen montaña no medio. A liña amarela mostra o alcance.</string>
+    <string name="game_how_link_3">Tes un número limitado de repetidores. Gañar lévate ao seguinte; hai 12 niveis, cada vez máis difíciles.</string>
+</resources>

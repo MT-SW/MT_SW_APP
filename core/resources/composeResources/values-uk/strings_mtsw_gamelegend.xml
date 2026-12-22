@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Легенда</string>
+    <string name="game_legend_sender">Відправник</string>
+    <string name="game_legend_receiver">Отримувач</string>
+    <string name="game_legend_catch_message">Повідомлення: зловіть, +1 бал</string>
+    <string name="game_legend_catch_sos">SOS: +3 бали, не пропустіть</string>
+    <string name="game_legend_catch_noise">Шум: уникайте, він забирає життя</string>
+    <string name="game_legend_catch_move">Рух: стрілки (можна утримувати), A і D або палець</string>
+    <string name="game_legend_snake_module">Радіомодуль: з’їжте його, ланцюжок росте</string>
+    <string name="game_legend_snake_chain">Ваш ланцюжок вузлів</string>
+    <string name="game_legend_snake_crash">Стіна або власний хвіст завершують гру</string>
+    <string name="game_legend_snake_turn">Поворот: стрілки, W A S D або свайп</string>
+    <string name="game_legend_link_sender">Відправник: повідомлення починається тут</string>
+    <string name="game_legend_link_receiver">Отримувач: має дійти сюди</string>
+    <string name="game_legend_link_relay">Ваш ретранслятор: торкніться клітинки, щоб поставити</string>
+    <string name="game_legend_link_mountain">Гора: блокує шлях, на ній ніхто не може стояти</string>
+    <string name="game_legend_link_path">Жовта лінія: шлях, яким іде повідомлення</string>
+</resources>

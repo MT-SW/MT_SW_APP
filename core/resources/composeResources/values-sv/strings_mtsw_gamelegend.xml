@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Förklaring</string>
+    <string name="game_legend_sender">Avsändare</string>
+    <string name="game_legend_receiver">Mottagare</string>
+    <string name="game_legend_catch_message">Meddelande: fånga det, +1 poäng</string>
+    <string name="game_legend_catch_sos">SOS: +3 poäng, släpp inte igenom det</string>
+    <string name="game_legend_catch_noise">Brus: undvik det, det kostar ett liv</string>
+    <string name="game_legend_catch_move">Rörelse: pilar (kan hållas), A och D eller fingret</string>
+    <string name="game_legend_snake_module">Radiomodul: ät upp den, kedjan växer</string>
+    <string name="game_legend_snake_chain">Din kedja av noder</string>
+    <string name="game_legend_snake_crash">En vägg eller din egen svans avslutar spelet</string>
+    <string name="game_legend_snake_turn">Sväng: pilar, W A S D eller svep</string>
+    <string name="game_legend_link_sender">Avsändare: meddelandet börjar här</string>
+    <string name="game_legend_link_receiver">Mottagare: det måste komma hit</string>
+    <string name="game_legend_link_relay">Din relästation: tryck på en ruta för att placera den</string>
+    <string name="game_legend_link_mountain">Berg: blockerar vägen, inget kan stå på det</string>
+    <string name="game_legend_link_path">Gul linje: vägen meddelandet går</string>
+</resources>

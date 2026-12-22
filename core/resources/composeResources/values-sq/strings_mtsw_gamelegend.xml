@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legjenda</string>
+    <string name="game_legend_sender">Dërguesi</string>
+    <string name="game_legend_receiver">Marrësi</string>
+    <string name="game_legend_catch_message">Mesazh: kapeni, +1 pikë</string>
+    <string name="game_legend_catch_sos">SOS: +3 pikë, mos e lini të kalojë</string>
+    <string name="game_legend_catch_noise">Zhurmë: shmangeni, kushton një jetë</string>
+    <string name="game_legend_catch_move">Lëvizja: shigjetat (mund të mbahen), A dhe D, ose gishti juaj</string>
+    <string name="game_legend_snake_module">Moduli i radios: hajeni, zinxhiri rritet</string>
+    <string name="game_legend_snake_chain">Zinxhiri juaj i nyjeve</string>
+    <string name="game_legend_snake_crash">Një mur ose bishti juaj e mbyll lojën</string>
+    <string name="game_legend_snake_turn">Kthesa: shigjetat, W A S D ose rrëshqitje</string>
+    <string name="game_legend_link_sender">Dërguesi: mesazhi fillon këtu</string>
+    <string name="game_legend_link_receiver">Marrësi: duhet të arrijë këtu</string>
+    <string name="game_legend_link_relay">Releu juaj: prekni një katror për ta vendosur</string>
+    <string name="game_legend_link_mountain">Mali: bllokon rrugën, mbi të nuk mund të qëndrojë asgjë</string>
+    <string name="game_legend_link_path">Vija e verdhë: rruga që ndjek mesazhi</string>
+</resources>

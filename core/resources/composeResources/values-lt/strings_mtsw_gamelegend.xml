@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legenda</string>
+    <string name="game_legend_sender">Siuntėjas</string>
+    <string name="game_legend_receiver">Gavėjas</string>
+    <string name="game_legend_catch_message">Žinutė: pagauk ją, +1 taškas</string>
+    <string name="game_legend_catch_sos">SOS: +3 taškai, neleisk jai praeiti</string>
+    <string name="game_legend_catch_noise">Triukšmas: venk jo, jis atima gyvybę</string>
+    <string name="game_legend_catch_move">Judėjimas: rodyklės (galima laikyti), A ir D arba pirštas</string>
+    <string name="game_legend_snake_module">Radijo modulis: suvalgyk jį, grandinė auga</string>
+    <string name="game_legend_snake_chain">Tavo mazgų grandinė</string>
+    <string name="game_legend_snake_crash">Siena arba tavo paties uodega baigia žaidimą</string>
+    <string name="game_legend_snake_turn">Posūkis: rodyklės, W A S D arba perbraukimas</string>
+    <string name="game_legend_link_sender">Siuntėjas: žinutė prasideda čia</string>
+    <string name="game_legend_link_receiver">Gavėjas: ji turi pasiekti šią vietą</string>
+    <string name="game_legend_link_relay">Tavo retransliatorius: palieskite langelį, kad jį padėtumėte</string>
+    <string name="game_legend_link_mountain">Kalnas: blokuoja kelią, ant jo nieko negalima statyti</string>
+    <string name="game_legend_link_path">Geltona linija: kelias, kuriuo keliauja žinutė</string>
+</resources>

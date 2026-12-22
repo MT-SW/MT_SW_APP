@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legende</string>
+    <string name="game_legend_sender">Sender</string>
+    <string name="game_legend_receiver">Empfänger</string>
+    <string name="game_legend_catch_message">Nachricht: fangen, +1 Punkt</string>
+    <string name="game_legend_catch_sos">SOS: +3 Punkte, nicht durchlassen</string>
+    <string name="game_legend_catch_noise">Rauschen: ausweichen, es kostet ein Leben</string>
+    <string name="game_legend_catch_move">Bewegung: Pfeiltasten (halten möglich), A und D oder der Finger</string>
+    <string name="game_legend_snake_module">Funkmodul: fressen, die Kette wächst</string>
+    <string name="game_legend_snake_chain">Deine Kette aus Knoten</string>
+    <string name="game_legend_snake_crash">Eine Wand oder der eigene Schwanz beendet das Spiel</string>
+    <string name="game_legend_snake_turn">Drehen: Pfeiltasten, W A S D oder Wischen</string>
+    <string name="game_legend_link_sender">Sender: Hier beginnt die Nachricht</string>
+    <string name="game_legend_link_receiver">Empfänger: Hierhin muss sie gelangen</string>
+    <string name="game_legend_link_relay">Dein Relais: Feld antippen, um es zu setzen</string>
+    <string name="game_legend_link_mountain">Berg: blockiert den Weg, darauf kann nichts stehen</string>
+    <string name="game_legend_link_path">Gelbe Linie: der Weg der Nachricht</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Llegenda</string>
+    <string name="game_legend_sender">Emissor</string>
+    <string name="game_legend_receiver">Receptor</string>
+    <string name="game_legend_catch_message">Missatge: atrapa-el, +1 punt</string>
+    <string name="game_legend_catch_sos">SOS: +3 punts, no el deixis passar</string>
+    <string name="game_legend_catch_noise">Soroll: evita-el, et costa una vida</string>
+    <string name="game_legend_catch_move">Moviment: fletxes (es poden mantenir), A i D, o el dit</string>
+    <string name="game_legend_snake_module">Mòdul de ràdio: menja-lo, la cadena creix</string>
+    <string name="game_legend_snake_chain">La teva cadena de nodes</string>
+    <string name="game_legend_snake_crash">Un mur o la teva pròpia cua acaben la partida</string>
+    <string name="game_legend_snake_turn">Girar: fletxes, W A S D o lliscament</string>
+    <string name="game_legend_link_sender">Emissor: el missatge comença aquí</string>
+    <string name="game_legend_link_receiver">Receptor: cal que hi arribi</string>
+    <string name="game_legend_link_relay">El teu repetidor: toca una casella per col·locar-lo</string>
+    <string name="game_legend_link_mountain">Muntanya: bloqueja el pas, no hi pot anar res</string>
+    <string name="game_legend_link_path">Línia groga: el camí que segueix el missatge</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Старт</string>
+    <string name="game_halt">Стоп</string>
+    <string name="game_how_title">Як грати</string>
+    <string name="game_how_catch_1">Натисніть Старт (або пробіл). Так само гра зупиняється.</string>
+    <string name="game_how_catch_2">Ловіть радіо під падаючі конверти та SOS. Уникайте хмар.</string>
+    <string name="game_how_catch_3">У вас 3 життя. Чим більше балів, тим швидше все падає.</string>
+    <string name="game_how_snake_1">Змійка рухається одразу. Скеруйте її до блимаючого радіомодуля.</string>
+    <string name="game_how_snake_2">Кожен з’їдений модуль — це бал: ланцюжок росте і прискорюється.</string>
+    <string name="game_how_snake_3">Не врізайтеся в стіну або у власний хвіст.</string>
+    <string name="game_how_link_1">Доправте повідомлення від Відправника до Отримувача, ставлячи ретранслятори на клітинки (торкніться; повторне торкання — прибрати).</string>
+    <string name="game_how_link_2">Радіо чують одне одного лише поблизу (приблизно 3 клітинки) і без гори між ними. Жовта лінія показує дальність.</string>
+    <string name="game_how_link_3">Ретрансляторів обмежена кількість. Перемога веде далі; рівнів 12, дедалі складніших.</string>
+</resources>

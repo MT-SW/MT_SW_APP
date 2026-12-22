@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legenda</string>
+    <string name="game_legend_sender">Pošiljatelj</string>
+    <string name="game_legend_receiver">Sprejemnik</string>
+    <string name="game_legend_catch_message">Sporočilo: ujemite ga, +1 točka</string>
+    <string name="game_legend_catch_sos">SOS: +3 točke, ne spustite ga mimo</string>
+    <string name="game_legend_catch_noise">Šum: izogibajte se mu, stane življenje</string>
+    <string name="game_legend_catch_move">Premik: puščice (lahko držite), A in D ali prst</string>
+    <string name="game_legend_snake_module">Radijski modul: pojejte ga, veriga raste</string>
+    <string name="game_legend_snake_chain">Vaša veriga vozlišč</string>
+    <string name="game_legend_snake_crash">Stena ali lastni rep konča igro</string>
+    <string name="game_legend_snake_turn">Zavoj: puščice, W A S D ali podrsaj</string>
+    <string name="game_legend_link_sender">Pošiljatelj: sporočilo se začne tukaj</string>
+    <string name="game_legend_link_receiver">Sprejemnik: mora priti sem</string>
+    <string name="game_legend_link_relay">Vaš rele: tapnite polje, da ga postavite</string>
+    <string name="game_legend_link_mountain">Gora: blokira pot, nanjo ni mogoče stati</string>
+    <string name="game_legend_link_path">Rumena črta: pot, po kateri gre sporočilo</string>
+</resources>

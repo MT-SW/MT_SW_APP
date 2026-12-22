@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Легенда</string>
+    <string name="game_legend_sender">Отправитель</string>
+    <string name="game_legend_receiver">Получатель</string>
+    <string name="game_legend_catch_message">Сообщение: поймайте его, +1 очко</string>
+    <string name="game_legend_catch_sos">SOS: +3 очка, не пропустите его</string>
+    <string name="game_legend_catch_noise">Помехи: избегайте их, они стоят жизни</string>
+    <string name="game_legend_catch_move">Движение: стрелки (можно удерживать), A и D или палец</string>
+    <string name="game_legend_snake_module">Радиомодуль: съешьте его, цепочка растёт</string>
+    <string name="game_legend_snake_chain">Ваша цепочка узлов</string>
+    <string name="game_legend_snake_crash">Стена или собственный хвост завершают игру</string>
+    <string name="game_legend_snake_turn">Поворот: стрелки, W A S D или свайп</string>
+    <string name="game_legend_link_sender">Отправитель: сообщение начинается здесь</string>
+    <string name="game_legend_link_receiver">Получатель: сюда оно должно добраться</string>
+    <string name="game_legend_link_relay">Ваш ретранслятор: нажмите на клетку, чтобы поставить его</string>
+    <string name="game_legend_link_mountain">Гора: преграждает путь, на ней ничего нельзя поставить</string>
+    <string name="game_legend_link_path">Жёлтая линия: путь, по которому идёт сообщение</string>
+</resources>

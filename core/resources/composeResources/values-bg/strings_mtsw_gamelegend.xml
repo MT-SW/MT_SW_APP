@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Легенда</string>
+    <string name="game_legend_sender">Подател</string>
+    <string name="game_legend_receiver">Получател</string>
+    <string name="game_legend_catch_message">Съобщение: хванете го, +1 точка</string>
+    <string name="game_legend_catch_sos">SOS: +3 точки, не го пускайте да мине</string>
+    <string name="game_legend_catch_noise">Шум: избягвайте го, отнема живот</string>
+    <string name="game_legend_catch_move">Движение: стрелките (може да се задържат), A и D или пръстът ви</string>
+    <string name="game_legend_snake_module">Радиомодул: изядете го, веригата расте</string>
+    <string name="game_legend_snake_chain">Вашата верига от възли</string>
+    <string name="game_legend_snake_crash">Стена или собствената ви опашка прекратяват играта</string>
+    <string name="game_legend_snake_turn">Завой: стрелките, W A S D или плъзгане</string>
+    <string name="game_legend_link_sender">Подател: съобщението започва оттук</string>
+    <string name="game_legend_link_receiver">Получател: до него трябва да стигне</string>
+    <string name="game_legend_link_relay">Вашият ретранслатор: докоснете квадрат, за да го поставите</string>
+    <string name="game_legend_link_mountain">Планина: блокира пътя, на нея нищо не може да стои</string>
+    <string name="game_legend_link_path">Жълта линия: пътят, по който минава съобщението</string>
+</resources>

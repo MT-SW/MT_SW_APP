@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Старт</string>
+    <string name="game_halt">Стоп</string>
+    <string name="game_how_title">Как играть</string>
+    <string name="game_how_catch_1">Нажмите «Старт» (или пробел). Та же кнопка останавливает игру.</string>
+    <string name="game_how_catch_2">Передвигайте радиостанцию под падающими конвертами и SOS. Избегайте облаков.</string>
+    <string name="game_how_catch_3">У вас 3 жизни. Чем больше очков, тем быстрее всё падает.</string>
+    <string name="game_how_snake_1">Змейка начинает движение сразу. Направьте её к мигающему радиомодулю.</string>
+    <string name="game_how_snake_2">За каждый съеденный модуль — 1 очко: цепочка растёт и ускоряется.</string>
+    <string name="game_how_snake_3">Не врезайтесь в стену и в собственный хвост.</string>
+    <string name="game_how_link_1">Доставьте сообщение от отправителя к получателю, ставя ретрансляторы на клетки (нажмите; нажмите ещё раз, чтобы убрать).</string>
+    <string name="game_how_link_2">Радиостанции слышат друг друга только вблизи (примерно 3 клетки) и если между ними нет горы. Жёлтая линия показывает дальность.</string>
+    <string name="game_how_link_3">Ретрансляторов ограниченное количество. Победа ведёт дальше; всего 12 уровней, всё сложнее.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Štart</string>
+    <string name="game_halt">Stop</string>
+    <string name="game_how_title">Ako hrať</string>
+    <string name="game_how_catch_1">Stlačte Štart (alebo medzerník). To isté hru zastaví.</string>
+    <string name="game_how_catch_2">Presúvajte rádio pod padajúce obálky a SOS. Vyhýbajte sa oblakom.</string>
+    <string name="game_how_catch_3">Máte 3 životy. Čím viac bodov, tým rýchlejšie všetko padá.</string>
+    <string name="game_how_snake_1">Had sa hneď rozbehne. Nasmerujte ho k blikajúcemu rádiovému modulu.</string>
+    <string name="game_how_snake_2">Každý zjedený modul je bod: reťaz rastie a zrýchľuje.</string>
+    <string name="game_how_snake_3">Nenarazte do steny ani do vlastného chvosta.</string>
+    <string name="game_how_link_1">Dostaňte správu od Odosielateľa k Prijímateľovi umiestnením relé na políčka (ťuknutím; opätovným ťuknutím ho odstránite).</string>
+    <string name="game_how_link_2">Rádiá sa počujú len zblízka (asi 3 políčka) a bez hory medzi nimi. Žltá čiara ukazuje dosah.</string>
+    <string name="game_how_link_3">Relé máte obmedzený počet. Víťazstvo vás posunie ďalej; je 12 úrovní, stále ťažších.</string>
+</resources>

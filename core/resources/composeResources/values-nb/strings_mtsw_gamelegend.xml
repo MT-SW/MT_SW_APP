@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Forklaring</string>
+    <string name="game_legend_sender">Avsender</string>
+    <string name="game_legend_receiver">Mottaker</string>
+    <string name="game_legend_catch_message">Melding: fang den, +1 poeng</string>
+    <string name="game_legend_catch_sos">SOS: +3 poeng, ikke la den slippe forbi</string>
+    <string name="game_legend_catch_noise">Støy: unngå den, den koster et liv</string>
+    <string name="game_legend_catch_move">Bevegelse: piltaster (kan holdes inne), A og D, eller fingeren</string>
+    <string name="game_legend_snake_module">Radiomodul: spis den, kjeden vokser</string>
+    <string name="game_legend_snake_chain">Kjeden din av noder</string>
+    <string name="game_legend_snake_crash">En vegg eller din egen hale avslutter spillet</string>
+    <string name="game_legend_snake_turn">Sving: piltaster, W A S D eller stryk</string>
+    <string name="game_legend_link_sender">Avsender: meldingen starter her</string>
+    <string name="game_legend_link_receiver">Mottaker: den må komme hit</string>
+    <string name="game_legend_link_relay">Din repeater: trykk på en rute for å plassere den</string>
+    <string name="game_legend_link_mountain">Fjell: blokkerer veien, ingenting kan stå på det</string>
+    <string name="game_legend_link_path">Gul linje: veien meldingen går</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Açıklama</string>
+    <string name="game_legend_sender">Gönderici</string>
+    <string name="game_legend_receiver">Alıcı</string>
+    <string name="game_legend_catch_message">Mesaj: yakala, +1 puan</string>
+    <string name="game_legend_catch_sos">SOS: +3 puan, geçirme</string>
+    <string name="game_legend_catch_noise">Gürültü: kaçın, bir can götürür</string>
+    <string name="game_legend_catch_move">Hareket: oklar (basılı tutulabilir), A ve D veya parmağın</string>
+    <string name="game_legend_snake_module">Radyo modülü: ye, zincir büyür</string>
+    <string name="game_legend_snake_chain">Düğüm zincirin</string>
+    <string name="game_legend_snake_crash">Bir duvar veya kendi kuyruğun oyunu bitirir</string>
+    <string name="game_legend_snake_turn">Dönüş: oklar, W A S D veya kaydırma</string>
+    <string name="game_legend_link_sender">Gönderici: mesaj burada başlar</string>
+    <string name="game_legend_link_receiver">Alıcı: buraya ulaşmalı</string>
+    <string name="game_legend_link_relay">Röleni yerleştirmek için bir kareye dokun</string>
+    <string name="game_legend_link_mountain">Dağ: yolu keser, üzerinde hiçbir şey duramaz</string>
+    <string name="game_legend_link_path">Sarı çizgi: mesajın izlediği yol</string>
+</resources>

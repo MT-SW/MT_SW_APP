@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Старт</string>
+    <string name="game_halt">Стоп</string>
+    <string name="game_how_title">Як гуляць</string>
+    <string name="game_how_catch_1">Націсніце Старт (або прабел). Тая ж кнопка спыняе гульню.</string>
+    <string name="game_how_catch_2">Перамяшчайце радыёмодуль пад падаючыя канверты і SOS. Пазбягайце хмар.</string>
+    <string name="game_how_catch_3">У вас 3 жыцці. Чым больш ачкоў, тым хутчэй усё падае.</string>
+    <string name="game_how_snake_1">Змейка пачынае рух адразу. Накіруйце яе да міргаючага радыёмодуля.</string>
+    <string name="game_how_snake_2">Кожны праглынуты модуль — гэта ачко: ланцужок расце і паскараецца.</string>
+    <string name="game_how_snake_3">Не натыкайцеся на сцяну або ўласны хвост.</string>
+    <string name="game_how_link_1">Дастаўце паведамленне ад адпраўніка да атрымальніка, ставячы рэтранслятары на клеткі (націсніце, каб паставіць; яшчэ раз, каб прыбраць).</string>
+    <string name="game_how_link_2">Радыё чуюць адно аднае толькі побач (каля 3 клетак) і без гары паміж імі. Жоўтая лінія паказвае дасяжнасць.</string>
+    <string name="game_how_link_3">У вас абмежаваная колькасць рэтранслятараў. Перамога вядзе далей; узроўняў 12, усё цяжэйшых.</string>
+</resources>

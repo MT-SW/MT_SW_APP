@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Légende</string>
+    <string name="game_legend_sender">Émetteur</string>
+    <string name="game_legend_receiver">Récepteur</string>
+    <string name="game_legend_catch_message">Message : attrapez-le, +1 point</string>
+    <string name="game_legend_catch_sos">SOS : +3 points, ne le laissez pas passer</string>
+    <string name="game_legend_catch_noise">Parasite : évitez-le, il coûte une vie</string>
+    <string name="game_legend_catch_move">Déplacement : flèches (maintien possible), A et D, ou votre doigt</string>
+    <string name="game_legend_snake_module">Module radio : mangez-le, la chaîne s’allonge</string>
+    <string name="game_legend_snake_chain">Votre chaîne de nœuds</string>
+    <string name="game_legend_snake_crash">Un mur ou votre propre queue met fin à la partie</string>
+    <string name="game_legend_snake_turn">Virage : flèches, W A S D, ou glissement</string>
+    <string name="game_legend_link_sender">Émetteur : le message commence ici</string>
+    <string name="game_legend_link_receiver">Récepteur : il doit arriver ici</string>
+    <string name="game_legend_link_relay">Votre relais : touchez une case pour le placer</string>
+    <string name="game_legend_link_mountain">Montagne : bloque le passage, rien ne peut s’y poser</string>
+    <string name="game_legend_link_path">Ligne jaune : le chemin que suit le message</string>
+</resources>

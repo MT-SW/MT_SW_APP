@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legendă</string>
+    <string name="game_legend_sender">Emițător</string>
+    <string name="game_legend_receiver">Receptor</string>
+    <string name="game_legend_catch_message">Mesaj: prindeți-l, +1 punct</string>
+    <string name="game_legend_catch_sos">SOS: +3 puncte, nu-l lăsați să treacă</string>
+    <string name="game_legend_catch_noise">Zgomot: evitați-l, costă o viață</string>
+    <string name="game_legend_catch_move">Mișcare: săgeți (pot fi ținute apăsate), A și D sau degetul</string>
+    <string name="game_legend_snake_module">Modul radio: mâncați-l, lanțul crește</string>
+    <string name="game_legend_snake_chain">Lanțul dumneavoastră de noduri</string>
+    <string name="game_legend_snake_crash">Un perete sau propria coadă încheie jocul</string>
+    <string name="game_legend_snake_turn">Întoarcere: săgeți, W A S D sau glisare</string>
+    <string name="game_legend_link_sender">Emițător: mesajul începe aici</string>
+    <string name="game_legend_link_receiver">Receptor: trebuie să ajungă aici</string>
+    <string name="game_legend_link_relay">Releul dumneavoastră: atingeți un pătrat ca să-l plasați</string>
+    <string name="game_legend_link_mountain">Munte: blochează drumul, nimic nu poate sta pe el</string>
+    <string name="game_legend_link_path">Linie galbenă: drumul pe care merge mesajul</string>
+</resources>

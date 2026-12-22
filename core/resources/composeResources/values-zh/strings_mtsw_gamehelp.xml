@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">开始</string>
+    <string name="game_halt">停止</string>
+    <string name="game_how_title">游戏玩法</string>
+    <string name="game_how_catch_1">按开始（或空格键），同样的操作也会停止游戏。</string>
+    <string name="game_how_catch_2">移动无线电，接住下落的信封和 SOS，避开云朵。</string>
+    <string name="game_how_catch_3">你有 3 条生命。分数越高，一切下落越快。</string>
+    <string name="game_how_snake_1">蛇会立即开始移动。把它引向闪烁的无线电模块。</string>
+    <string name="game_how_snake_2">每吃掉一个模块得 1 分：链条变长并加速。</string>
+    <string name="game_how_snake_3">不要撞上墙壁或自己的尾巴。</string>
+    <string name="game_how_link_1">在方格上放置中继，把消息从发送方送到接收方（点击放置；再点一次移除）。</string>
+    <string name="game_how_link_2">无线电只有在距离较近（约 3 格）且之间没有山时才能互相听到。黄线显示覆盖范围。</string>
+    <string name="game_how_link_3">中继数量有限。通关后进入下一关，共 12 关，难度逐级提升。</string>
+</resources>

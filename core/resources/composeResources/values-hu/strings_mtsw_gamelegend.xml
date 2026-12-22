@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Jelmagyarázat</string>
+    <string name="game_legend_sender">Feladó</string>
+    <string name="game_legend_receiver">Címzett</string>
+    <string name="game_legend_catch_message">Üzenet: fogd el, +1 pont</string>
+    <string name="game_legend_catch_sos">SOS: +3 pont, ne engedd át</string>
+    <string name="game_legend_catch_noise">Zaj: kerüld el, egy életet vesz el</string>
+    <string name="game_legend_catch_move">Mozgás: nyilak (lenyomva tartható), A és D, vagy az ujjad</string>
+    <string name="game_legend_snake_module">Rádiómodul: egyél belőle, a lánc nő</string>
+    <string name="game_legend_snake_chain">A csomópontok láncod</string>
+    <string name="game_legend_snake_crash">Fal vagy a saját farkad véget vet a játéknak</string>
+    <string name="game_legend_snake_turn">Fordulás: nyilak, W A S D, vagy húzás</string>
+    <string name="game_legend_link_sender">Feladó: az üzenet itt indul</string>
+    <string name="game_legend_link_receiver">Címzett: ide kell eljutnia</string>
+    <string name="game_legend_link_relay">Saját továbbítód: koppints egy mezőre a lerakásához</string>
+    <string name="game_legend_link_mountain">Hegy: elzárja az utat, nem lehet rajta állni</string>
+    <string name="game_legend_link_path">Sárga vonal: az út, amelyen az üzenet halad</string>
+</resources>

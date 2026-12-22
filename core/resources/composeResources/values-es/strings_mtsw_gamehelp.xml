@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Iniciar</string>
+    <string name="game_halt">Detener</string>
+    <string name="game_how_title">Cómo jugar</string>
+    <string name="game_how_catch_1">Pulsa Iniciar (o la barra espaciadora). La misma tecla detiene la partida.</string>
+    <string name="game_how_catch_2">Mueve la radio bajo los sobres y los SOS que caen. Evita las nubes.</string>
+    <string name="game_how_catch_3">Tienes 3 vidas. Cuantos más puntos, más rápido cae todo.</string>
+    <string name="game_how_snake_1">La serpiente empieza de inmediato. Diríjela hacia el módulo de radio parpadeante.</string>
+    <string name="game_how_snake_2">Cada módulo comido es un punto: la cadena crece y se acelera.</string>
+    <string name="game_how_snake_3">No choques contra una pared ni contra tu propia cola.</string>
+    <string name="game_how_link_1">Lleva el mensaje del emisor al receptor colocando repetidores en las casillas (toca para poner; vuelve a tocar para quitar).</string>
+    <string name="game_how_link_2">Las radios solo se oyen de cerca (unas 3 casillas) y sin montaña en medio. La línea amarilla muestra el alcance.</string>
+    <string name="game_how_link_3">Tienes un número limitado de repetidores. Ganar te lleva al siguiente; hay 12 niveles, cada vez más difíciles.</string>
+</resources>

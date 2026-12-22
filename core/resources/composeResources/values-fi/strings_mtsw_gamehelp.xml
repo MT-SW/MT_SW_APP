@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Aloita</string>
+    <string name="game_halt">Lopeta</string>
+    <string name="game_how_title">Pelin ohje</string>
+    <string name="game_how_catch_1">Paina Aloita (tai välilyöntiä). Sama pysäyttää pelin.</string>
+    <string name="game_how_catch_2">Siirrä radiota putoavien kirjeiden ja SOS-viestien alla. Väistä pilviä.</string>
+    <string name="game_how_catch_3">Sinulla on 3 elämää. Mitä enemmän pisteitä, sitä nopeammin kaikki putoaa.</string>
+    <string name="game_how_snake_1">Käärme lähtee heti liikkeelle. Ohjaa se vilkkuvaan radiomoduuliin.</string>
+    <string name="game_how_snake_2">Jokainen syöty moduuli on piste: ketju kasvaa ja nopeutuu.</string>
+    <string name="game_how_snake_3">Älä törmää seinään tai omaan häntääsi.</string>
+    <string name="game_how_link_1">Vie viesti lähettäjältä vastaanottajalle asettamalla releitä ruutuihin (napauta; napauta uudelleen poistaaksesi).</string>
+    <string name="game_how_link_2">Radiot kuulevat toisensa vain lähellä (noin 3 ruudun päässä), eikä niiden välissä ole vuorta. Keltainen viiva näyttää kantaman.</string>
+    <string name="game_how_link_3">Releitä on rajoitettu määrä. Voitto vie eteenpäin; tasoja on 12, yhä vaikeampia.</string>
+</resources>

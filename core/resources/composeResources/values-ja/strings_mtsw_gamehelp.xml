@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">開始</string>
+    <string name="game_halt">停止</string>
+    <string name="game_how_title">遊び方</string>
+    <string name="game_how_catch_1">「開始」（またはスペース）を押します。同じキーでゲームを止められます。</string>
+    <string name="game_how_catch_2">落ちてくる封筒と SOS の下に無線機を動かします。雲は避けてください。</string>
+    <string name="game_how_catch_3">命は 3 つです。得点が上がるほど、すべてが速く落ちてきます。</string>
+    <string name="game_how_snake_1">ヘビはすぐに動き出します。点滅する無線モジュールへ向けて進めてください。</string>
+    <string name="game_how_snake_2">モジュールを 1 つ食べるごとに 1 点です。鎖は伸びて、速くなります。</string>
+    <string name="game_how_snake_3">壁や自分の尾にぶつからないようにしてください。</string>
+    <string name="game_how_link_1">マスに中継器を置いて（タップ、もう一度タップで取り除く）、送信者から受信者へメッセージを届けてください。</string>
+    <string name="game_how_link_2">無線機は近く（約 3 マス）で、間に山がない場合だけ互いに聞こえます。黄色い線が届く範囲を示します。</string>
+    <string name="game_how_link_3">中継器の数には限りがあります。勝つと次の面に進みます。全部で 12 面あり、だんだん難しくなります。</string>
+</resources>

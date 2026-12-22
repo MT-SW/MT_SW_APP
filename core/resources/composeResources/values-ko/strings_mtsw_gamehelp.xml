@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">시작</string>
+    <string name="game_halt">정지</string>
+    <string name="game_how_title">게임 방법</string>
+    <string name="game_how_catch_1">시작(또는 스페이스)을 누르세요. 같은 버튼으로 게임을 멈출 수 있습니다.</string>
+    <string name="game_how_catch_2">떨어지는 봉투와 SOS 아래로 무선기를 옮기세요. 구름은 피하세요.</string>
+    <string name="game_how_catch_3">목숨은 3개입니다. 점수가 높을수록 모든 것이 더 빨리 떨어집니다.</string>
+    <string name="game_how_snake_1">뱀은 바로 움직이기 시작합니다. 깜빡이는 무선 모듈 쪽으로 몰아가세요.</string>
+    <string name="game_how_snake_2">모듈을 하나 먹을 때마다 1점입니다. 사슬이 길어지고 빨라집니다.</string>
+    <string name="game_how_snake_3">벽이나 자신의 꼬리에 부딪히지 마세요.</string>
+    <string name="game_how_link_1">칸에 중계기를 놓아 송신자에서 수신자까지 메시지를 보내세요(탭하여 놓고, 다시 탭하면 제거).</string>
+    <string name="game_how_link_2">무선기는 가까이(약 3칸) 있고 사이에 산이 없을 때만 서로 들립니다. 노란 선이 도달 범위를 보여 줍니다.</string>
+    <string name="game_how_link_3">중계기 개수는 제한되어 있습니다. 이기면 다음 단계로 넘어갑니다. 총 12단계이며 점점 어려워집니다.</string>
+</resources>

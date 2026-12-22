@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Старт</string>
+    <string name="game_halt">Стоп</string>
+    <string name="game_how_title">Како се игра</string>
+    <string name="game_how_catch_1">Притисните Старт (или размак). Исто зауставља игру.</string>
+    <string name="game_how_catch_2">Померајте радио испод падајућих коверата и SOS-а. Избегавајте облаке.</string>
+    <string name="game_how_catch_3">Имате 3 живота. Што више поена, све брже пада.</string>
+    <string name="game_how_snake_1">Змија креће одмах. Усмерите је ка треперећем радио-модулу.</string>
+    <string name="game_how_snake_2">Сваки поједен модул је поен: ланац расте и убрзава се.</string>
+    <string name="game_how_snake_3">Не сударајте се са зидом ни са сопственим репом.</string>
+    <string name="game_how_link_1">Пренесите поруку од Пошиљаоца до Примаоца постављајући релеје на поља (додирните; поново додирните за уклањање).</string>
+    <string name="game_how_link_2">Радија се чују само кад су близу (око 3 поља) и без планине између. Жута линија показује домет.</string>
+    <string name="game_how_link_3">Релеја имате ограничен број. Победа вас води даље; има 12 нивоа, све тежих.</string>
+</resources>

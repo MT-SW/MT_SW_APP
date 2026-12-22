@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legend</string>
+    <string name="game_legend_sender">Saatja</string>
+    <string name="game_legend_receiver">Vastuvõtja</string>
+    <string name="game_legend_catch_message">Sõnum: püüa see kinni, +1 punkt</string>
+    <string name="game_legend_catch_sos">SOS: +3 punkti, ära lase sellel läbi</string>
+    <string name="game_legend_catch_noise">Müra: väldi seda, see maksab elu</string>
+    <string name="game_legend_catch_move">Liikumine: nooled (hoidmine võimalik), A ja D või sõrm</string>
+    <string name="game_legend_snake_module">Raadiomoodul: söö see ära, ahel kasvab</string>
+    <string name="game_legend_snake_chain">Sinu sõlmede ahel</string>
+    <string name="game_legend_snake_crash">Sein või oma saba lõpetab mängu</string>
+    <string name="game_legend_snake_turn">Pööramine: nooled, W A S D või pühkimine</string>
+    <string name="game_legend_link_sender">Saatja: sõnum algab siit</string>
+    <string name="game_legend_link_receiver">Vastuvõtja: sõnum peab siia jõudma</string>
+    <string name="game_legend_link_relay">Sinu releejaam: koputa ruutu, et see paigutada</string>
+    <string name="game_legend_link_mountain">Mägi: tõkestab tee, sinna ei saa midagi panna</string>
+    <string name="game_legend_link_path">Kollane joon: sõnumi teekond</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Iniciar</string>
+    <string name="game_halt">Parar</string>
+    <string name="game_how_title">Como jogar</string>
+    <string name="game_how_catch_1">Toque em Iniciar (ou na barra de espaços). O mesmo serve para parar o jogo.</string>
+    <string name="game_how_catch_2">Mova o rádio por baixo dos envelopes e SOS que caem. Evite as nuvens.</string>
+    <string name="game_how_catch_3">Tem 3 vidas. Quantos mais pontos, mais depressa tudo cai.</string>
+    <string name="game_how_snake_1">A cobra começa logo. Direcione-a para o módulo de rádio que pisca.</string>
+    <string name="game_how_snake_2">Cada módulo comido vale um ponto: a cadeia cresce e acelera.</string>
+    <string name="game_how_snake_3">Não bata numa parede nem na sua própria cauda.</string>
+    <string name="game_how_link_1">Leve a mensagem do emissor ao recetor colocando repetidores nos quadrados (toque; toque de novo para remover).</string>
+    <string name="game_how_link_2">Os rádios só se ouvem quando estão perto (cerca de 3 quadrados) e sem montanha pelo meio. A linha amarela mostra o alcance.</string>
+    <string name="game_how_link_3">Tem um número limitado de repetidores. Ao vencer, avança; há 12 níveis, cada vez mais difíceis.</string>
+</resources>

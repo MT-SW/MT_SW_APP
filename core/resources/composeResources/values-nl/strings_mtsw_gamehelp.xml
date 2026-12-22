@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Start</string>
+    <string name="game_halt">Stop</string>
+    <string name="game_how_title">Spelregels</string>
+    <string name="game_how_catch_1">Druk op Start (of spatie). Met dezelfde knop stop je het spel.</string>
+    <string name="game_how_catch_2">Verplaats de radio onder de vallende enveloppen en SOS-berichten. Vermijd de wolken.</string>
+    <string name="game_how_catch_3">Je hebt 3 levens. Hoe meer punten, hoe sneller alles valt.</string>
+    <string name="game_how_snake_1">De slang begint meteen. Stuur hem naar de knipperende radiomodule.</string>
+    <string name="game_how_snake_2">Elke opgegeten module is een punt: de keten groeit en wordt sneller.</string>
+    <string name="game_how_snake_3">Loop niet tegen een muur of je eigen staart aan.</string>
+    <string name="game_how_link_1">Breng het bericht van de zender naar de ontvanger door relais op vakjes te plaatsen (tik; tik opnieuw om te verwijderen).</string>
+    <string name="game_how_link_2">Radio’s horen elkaar alleen als ze dichtbij zijn (ongeveer 3 vakjes) en er geen berg tussen staat. De gele lijn toont het bereik.</string>
+    <string name="game_how_link_3">Je hebt een beperkt aantal relais. Winnen brengt je naar het volgende niveau; er zijn 12 niveaus, steeds moeilijker.</string>
+</resources>

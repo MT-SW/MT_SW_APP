@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Indítás</string>
+    <string name="game_halt">Leállítás</string>
+    <string name="game_how_title">Hogyan játszunk</string>
+    <string name="game_how_catch_1">Nyomd meg az Indítás gombot (vagy a szóközt). Ugyanez állítja le a játékot.</string>
+    <string name="game_how_catch_2">Mozgasd a rádiót a lehulló borítékok és SOS-ok alá. Kerüld el a felhőket.</string>
+    <string name="game_how_catch_3">3 életed van. Minél több pont, annál gyorsabban esik minden.</string>
+    <string name="game_how_snake_1">A kígyó azonnal elindul. Irányítsd a villogó rádiómodulhoz.</string>
+    <string name="game_how_snake_2">Minden megevett modul egy pont: a lánc nő és gyorsul.</string>
+    <string name="game_how_snake_3">Ne ütközz falba vagy a saját farkadba.</string>
+    <string name="game_how_link_1">Juttasd el az üzenetet a Feladótól a Címzettig úgy, hogy továbbítókat helyezel a mezőkre (koppints; újra koppintva eltávolítod).</string>
+    <string name="game_how_link_2">A rádiók csak akkor hallják egymást, ha közel vannak (kb. 3 mező) és nincs közöttük hegy. A sárga vonal mutatja a hatótávolságot.</string>
+    <string name="game_how_link_3">Korlátozott számú továbbítód van. A győzelem tovább visz; 12 szint van, egyre nehezebb.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">凡例</string>
+    <string name="game_legend_sender">送信者</string>
+    <string name="game_legend_receiver">受信者</string>
+    <string name="game_legend_catch_message">メッセージ：キャッチすると +1 点</string>
+    <string name="game_legend_catch_sos">SOS：+3 点、通り抜けさせないこと</string>
+    <string name="game_legend_catch_noise">ノイズ：避けること、命を 1 つ失います</string>
+    <string name="game_legend_catch_move">移動：矢印キー（押し続け可）、A と D、または指</string>
+    <string name="game_legend_snake_module">無線モジュール：食べると鎖が伸びます</string>
+    <string name="game_legend_snake_chain">あなたのノードの鎖</string>
+    <string name="game_legend_snake_crash">壁または自分の尾にぶつかるとゲーム終了</string>
+    <string name="game_legend_snake_turn">方向転換：矢印キー、W A S D、またはスワイプ</string>
+    <string name="game_legend_link_sender">送信者：メッセージはここから始まります</string>
+    <string name="game_legend_link_receiver">受信者：ここまで届ける必要があります</string>
+    <string name="game_legend_link_relay">あなたの中継器：マスをタップして配置</string>
+    <string name="game_legend_link_mountain">山：道をふさぎ、上に何も置けません</string>
+    <string name="game_legend_link_path">黄色い線：メッセージの通り道</string>
+</resources>

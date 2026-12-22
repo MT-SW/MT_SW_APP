@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">מקרא</string>
+    <string name="game_legend_sender">שולח</string>
+    <string name="game_legend_receiver">מקבל</string>
+    <string name="game_legend_catch_message">הודעה: תפסו אותה, נקודה אחת</string>
+    <string name="game_legend_catch_sos">SOS: 3 נקודות, אל תתנו לה לעבור</string>
+    <string name="game_legend_catch_noise">רעש: הימנעו ממנו, הוא עולה בחיים</string>
+    <string name="game_legend_catch_move">תנועה: חיצים (אפשר להחזיק), A ו-D, או האצבע</string>
+    <string name="game_legend_snake_module">מודול רדיו: אכלו אותו, השרשרת גדלה</string>
+    <string name="game_legend_snake_chain">שרשרת הצמתים שלכם</string>
+    <string name="game_legend_snake_crash">קיר או הזנב שלכם מסיימים את המשחק</string>
+    <string name="game_legend_snake_turn">פנייה: חיצים, W A S D, או החלקה</string>
+    <string name="game_legend_link_sender">שולח: ההודעה מתחילה כאן</string>
+    <string name="game_legend_link_receiver">מקבל: היא צריכה להגיע לכאן</string>
+    <string name="game_legend_link_relay">הממסר שלכם: הקישו על משבצת כדי להציב אותו</string>
+    <string name="game_legend_link_mountain">הר: חוסם את הדרך, אי אפשר לעמוד עליו</string>
+    <string name="game_legend_link_path">קו צהוב: הדרך שבה עוברת ההודעה</string>
+</resources>

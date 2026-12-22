@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Start</string>
+    <string name="game_halt">Stopp</string>
+    <string name="game_how_title">Kuidas mängida</string>
+    <string name="game_how_catch_1">Vajuta Start (või tühikut). Sama nupp peatab mängu.</string>
+    <string name="game_how_catch_2">Liiguta raadiot langevate ümbrikute ja SOS-ide alla. Väldi pilvi.</string>
+    <string name="game_how_catch_3">Sul on 3 elu. Mida rohkem punkte, seda kiiremini kõik langeb.</string>
+    <string name="game_how_snake_1">Madu hakkab kohe liikuma. Juhi see vilkuva raadiomooduli juurde.</string>
+    <string name="game_how_snake_2">Iga söödud moodul on punkt: ahel kasvab ja kiireneb.</string>
+    <string name="game_how_snake_3">Ära sõida vastu seina ega enda saba.</string>
+    <string name="game_how_link_1">Vii sõnum saatjalt vastuvõtjani, paigutades ruutudele releejaamu (koputa paigutamiseks; uuesti koputa eemaldamiseks).</string>
+    <string name="game_how_link_2">Raadiod kuulevad üksteist ainult lähedalt (umbes 3 ruudu kaugusel) ja ilma mäeta vahel. Kollane joon näitab ulatust.</string>
+    <string name="game_how_link_3">Releejaamu on piiratud arv. Võit viib edasi; tasemeid on 12, aina raskemaid.</string>
+</resources>

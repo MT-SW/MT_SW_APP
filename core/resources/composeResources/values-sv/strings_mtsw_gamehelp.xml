@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Start</string>
+    <string name="game_halt">Stop</string>
+    <string name="game_how_title">Så här spelar du</string>
+    <string name="game_how_catch_1">Tryck på Start (eller mellanslag). Samma stoppar spelet.</string>
+    <string name="game_how_catch_2">Flytta radion under de fallande kuverten och SOS. Undvik molnen.</string>
+    <string name="game_how_catch_3">Du har 3 liv. Ju fler poäng, desto snabbare faller allt.</string>
+    <string name="game_how_snake_1">Ormen börjar direkt. Styr den mot den blinkande radiomodulen.</string>
+    <string name="game_how_snake_2">Varje uppäten modul ger en poäng: kedjan växer och blir snabbare.</string>
+    <string name="game_how_snake_3">Kör inte in i en vägg eller din egen svans.</string>
+    <string name="game_how_link_1">Få meddelandet från Avsändaren till Mottagaren genom att placera reläer på rutor (tryck; tryck igen för att ta bort).</string>
+    <string name="game_how_link_2">Radiorna hör bara varandra när de är nära (cirka 3 rutor) och inget berg står emellan. Den gula linjen visar räckvidden.</string>
+    <string name="game_how_link_3">Du har ett begränsat antal reläer. Vinst tar dig vidare; det finns 12 nivåer, allt svårare.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Start</string>
+    <string name="game_halt">Stopp</string>
+    <string name="game_how_title">Slik spiller du</string>
+    <string name="game_how_catch_1">Trykk Start (eller mellomrom). Det samme stopper spillet.</string>
+    <string name="game_how_catch_2">Flytt radioen under konvoluttene og SOS-ene som faller. Unngå skyene.</string>
+    <string name="game_how_catch_3">Du har 3 liv. Jo flere poeng, jo raskere faller alt.</string>
+    <string name="game_how_snake_1">Slangen starter med en gang. Styr den mot den blinkende radiomodulen.</string>
+    <string name="game_how_snake_2">Hver modul du spiser gir ett poeng: kjeden vokser og går raskere.</string>
+    <string name="game_how_snake_3">Ikke kjør inn i en vegg eller din egen hale.</string>
+    <string name="game_how_link_1">Få meldingen fra avsenderen til mottakeren ved å plassere repeatere på ruter (trykk; trykk igjen for å fjerne).</string>
+    <string name="game_how_link_2">Radioene hører bare hverandre når de er i nærheten (omtrent 3 ruter) uten et fjell imellom. Den gule linjen viser rekkevidden.</string>
+    <string name="game_how_link_3">Du har et begrenset antall repeatere. Å vinne tar deg videre; det er 12 nivåer, stadig vanskeligere.</string>
+</resources>

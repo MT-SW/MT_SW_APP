@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">범례</string>
+    <string name="game_legend_sender">송신기</string>
+    <string name="game_legend_receiver">수신기</string>
+    <string name="game_legend_catch_message">메시지: 잡으면 +1점</string>
+    <string name="game_legend_catch_sos">SOS: +3점, 놓치지 마세요</string>
+    <string name="game_legend_catch_noise">잡음: 피하세요, 목숨 하나를 잃습니다</string>
+    <string name="game_legend_catch_move">이동: 화살표(누르고 있기 가능), A와 D, 또는 손가락</string>
+    <string name="game_legend_snake_module">무선 모듈: 먹으면 사슬이 길어집니다</string>
+    <string name="game_legend_snake_chain">나의 노드 사슬</string>
+    <string name="game_legend_snake_crash">벽이나 자신의 꼬리에 부딪히면 게임 종료</string>
+    <string name="game_legend_snake_turn">방향 전환: 화살표, W A S D, 또는 스와이프</string>
+    <string name="game_legend_link_sender">송신자: 메시지가 여기서 시작됩니다</string>
+    <string name="game_legend_link_receiver">수신자: 메시지가 여기까지 도달해야 합니다</string>
+    <string name="game_legend_link_relay">나의 중계기: 칸을 탭해서 설치</string>
+    <string name="game_legend_link_mountain">산: 길을 막고, 그 위에는 설치할 수 없습니다</string>
+    <string name="game_legend_link_path">노란 선: 메시지가 이동하는 경로</string>
+</resources>

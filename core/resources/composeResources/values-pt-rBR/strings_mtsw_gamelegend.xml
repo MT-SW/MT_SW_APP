@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legenda</string>
+    <string name="game_legend_sender">Remetente</string>
+    <string name="game_legend_receiver">Destinatário</string>
+    <string name="game_legend_catch_message">Mensagem: pegue, +1 ponto</string>
+    <string name="game_legend_catch_sos">SOS: +3 pontos, não deixe passar</string>
+    <string name="game_legend_catch_noise">Ruído: evite, ele custa uma vida</string>
+    <string name="game_legend_catch_move">Mover: setas (pode segurar), A e D, ou o dedo</string>
+    <string name="game_legend_snake_module">Módulo de rádio: coma, a corrente cresce</string>
+    <string name="game_legend_snake_chain">Sua corrente de nós</string>
+    <string name="game_legend_snake_crash">Uma parede ou a própria cauda encerra o jogo</string>
+    <string name="game_legend_snake_turn">Virar: setas, W A S D ou deslizar</string>
+    <string name="game_legend_link_sender">Remetente: a mensagem começa aqui</string>
+    <string name="game_legend_link_receiver">Destinatário: ela precisa chegar aqui</string>
+    <string name="game_legend_link_relay">Seu repetidor: toque em um quadrado para colocá-lo</string>
+    <string name="game_legend_link_mountain">Montanha: bloqueia o caminho, nada pode ficar sobre ela</string>
+    <string name="game_legend_link_path">Linha amarela: o caminho que a mensagem percorre</string>
+</resources>

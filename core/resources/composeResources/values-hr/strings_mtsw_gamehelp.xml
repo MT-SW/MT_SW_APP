@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Pokreni</string>
+    <string name="game_halt">Zaustavi</string>
+    <string name="game_how_title">Kako se igra</string>
+    <string name="game_how_catch_1">Pritisni Pokreni (ili razmaknicu). Isto zaustavlja igru.</string>
+    <string name="game_how_catch_2">Pomiči radio ispod padajućih omotnica i SOS poruka. Izbjegavaj oblake.</string>
+    <string name="game_how_catch_3">Imaš 3 života. Što više bodova, sve brže pada.</string>
+    <string name="game_how_snake_1">Zmija kreće odmah. Usmjeri je prema treptavom radijskom modulu.</string>
+    <string name="game_how_snake_2">Svaki pojedeni modul vrijedi bod: lanac raste i ubrzava.</string>
+    <string name="game_how_snake_3">Ne udaraj u zid ni u vlastiti rep.</string>
+    <string name="game_how_link_1">Dovedi poruku od Pošiljatelja do Primatelja postavljanjem releja na polja (dodir; ponovni dodir uklanja).</string>
+    <string name="game_how_link_2">Radiji se čuju samo kad su blizu (oko 3 polja) i kad između njih nema planine. Žuta linija pokazuje doseg.</string>
+    <string name="game_how_link_3">Imaš ograničen broj releja. Pobjeda vodi dalje; ima 12 razina, sve teže.</string>
+</resources>

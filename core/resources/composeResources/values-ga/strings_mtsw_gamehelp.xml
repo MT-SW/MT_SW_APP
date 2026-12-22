@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Tosaigh</string>
+    <string name="game_halt">Stad</string>
+    <string name="game_how_title">Conas imirt</string>
+    <string name="game_how_catch_1">Brúigh Tosaigh (nó an spásbhearna). An cnaipe céanna stopann an cluiche.</string>
+    <string name="game_how_catch_2">Bog an raidió faoi na teachtaireachtaí agus na SOS-anna a thiteann. Seachain na scamaill.</string>
+    <string name="game_how_catch_3">Tá 3 bheatha agat. Dá mó na pointí, dá luaithe a thiteann gach rud.</string>
+    <string name="game_how_snake_1">Tosaíonn an nathair láithreach. Treoraigh chuig an modúl raidió lasrach.</string>
+    <string name="game_how_snake_2">Is pointe é gach modúl a itear: fásann an slabhra agus luasaíonn sé.</string>
+    <string name="game_how_snake_3">Ná buail i mballa nó i do eireaball féin.</string>
+    <string name="game_how_link_1">Faigh an teachtaireacht ón Seoltóir go dtí an Faighteoir, ag cur athsheachadán ar chearnóga (tapáil; tapáil arís chun é a bhaint).</string>
+    <string name="game_how_link_2">Cloiseann raidíonna a chéile ach amháin nuair atá siad gar (thart ar 3 chearnóg) agus gan sliabh eatarthu. Taispeánann an líne bhuí an raon.</string>
+    <string name="game_how_link_3">Tá líon teoranta athsheachadán agat. Má bhuann tú, téann tú ar aghaidh; tá 12 leibhéal ann, níos deacra de réir a chéile.</string>
+</resources>

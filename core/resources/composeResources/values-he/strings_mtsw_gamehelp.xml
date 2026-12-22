@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">התחל</string>
+    <string name="game_halt">עצור</string>
+    <string name="game_how_title">איך משחקים</string>
+    <string name="game_how_catch_1">לחצו על התחל (או על רווח). אותו כפתור עוצר את המשחק.</string>
+    <string name="game_how_catch_2">הזיזו את הרדיו מתחת למעטפות וה-SOS שנופלים. הימנעו מהעננים.</string>
+    <string name="game_how_catch_3">יש לכם 3 חיים. ככל שיש יותר נקודות, הכול נופל מהר יותר.</string>
+    <string name="game_how_snake_1">הנחש מתחיל מיד. כוונו אותו אל מודול הרדיו המהבהב.</string>
+    <string name="game_how_snake_2">כל מודול שנאכל שווה נקודה: השרשרת גדלה ומאיצה.</string>
+    <string name="game_how_snake_3">אל תתנגשו בקיר או בזנב שלכם.</string>
+    <string name="game_how_link_1">הביאו את ההודעה משולח למקבל על ידי הצבת ממסרים על משבצות (הקישו; הקישו שוב להסרה).</string>
+    <string name="game_how_link_2">מכשירי הרדיו שומעים זה את זה רק כשהם קרובים (כ-3 משבצות) ואין הר ביניהם. הקו הצהוב מראה את הטווח.</string>
+    <string name="game_how_link_3">מספר הממסרים מוגבל. ניצחון מוביל להמשך; יש 12 שלבים, קשים יותר ויותר.</string>
+</resources>

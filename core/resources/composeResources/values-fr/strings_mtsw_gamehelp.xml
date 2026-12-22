@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Démarrer</string>
+    <string name="game_halt">Arrêter</string>
+    <string name="game_how_title">Comment jouer</string>
+    <string name="game_how_catch_1">Appuyez sur Démarrer (ou sur la barre d’espace). Le même bouton arrête la partie.</string>
+    <string name="game_how_catch_2">Déplacez la radio sous les enveloppes et les SOS qui tombent. Évitez les nuages.</string>
+    <string name="game_how_catch_3">Vous avez 3 vies. Plus vous avez de points, plus tout tombe vite.</string>
+    <string name="game_how_snake_1">Le serpent démarre tout de suite. Dirigez-le vers le module radio clignotant.</string>
+    <string name="game_how_snake_2">Chaque module mangé rapporte un point : la chaîne s’allonge et accélère.</string>
+    <string name="game_how_snake_3">Ne heurtez ni un mur ni votre propre queue.</string>
+    <string name="game_how_link_1">Faites parvenir le message de l’émetteur au récepteur en plaçant des relais sur les cases (touchez ; touchez à nouveau pour retirer).</string>
+    <string name="game_how_link_2">Les radios ne s’entendent que de près (environ 3 cases), sans montagne entre elles. La ligne jaune montre la portée.</string>
+    <string name="game_how_link_3">Le nombre de relais est limité. Gagner vous mène au niveau suivant ; il y a 12 niveaux, de plus en plus difficiles.</string>
+</resources>

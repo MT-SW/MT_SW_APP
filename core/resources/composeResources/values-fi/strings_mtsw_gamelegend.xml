@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Selite</string>
+    <string name="game_legend_sender">Lähettäjä</string>
+    <string name="game_legend_receiver">Vastaanottaja</string>
+    <string name="game_legend_catch_message">Viesti: kiinni, +1 piste</string>
+    <string name="game_legend_catch_sos">SOS: +3 pistettä, älä päästä läpi</string>
+    <string name="game_legend_catch_noise">Kohina: vältä sitä, se vie yhden elämän</string>
+    <string name="game_legend_catch_move">Liike: nuolet (painettuna pitäminen onnistuu), A ja D tai sormi</string>
+    <string name="game_legend_snake_module">Radiomoduuli: syö se, ketju kasvaa</string>
+    <string name="game_legend_snake_chain">Solmujesi ketju</string>
+    <string name="game_legend_snake_crash">Seinä tai oma häntäsi päättää pelin</string>
+    <string name="game_legend_snake_turn">Käännös: nuolet, W A S D tai pyyhkäisy</string>
+    <string name="game_legend_link_sender">Lähettäjä: viesti alkaa täältä</string>
+    <string name="game_legend_link_receiver">Vastaanottaja: sen on päästävä tänne</string>
+    <string name="game_legend_link_relay">Oma releesi: napauta ruutua asettaaksesi sen</string>
+    <string name="game_legend_link_mountain">Vuori: tukkii tien, sen päälle ei voi asettua</string>
+    <string name="game_legend_link_path">Keltainen viiva: reitti, jota viesti kulkee</string>
+</resources>

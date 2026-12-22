@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Pornire</string>
+    <string name="game_halt">Oprire</string>
+    <string name="game_how_title">Cum se joacă</string>
+    <string name="game_how_catch_1">Apăsați Pornire (sau bara de spațiu). Același buton oprește jocul.</string>
+    <string name="game_how_catch_2">Mutați radioul sub plicurile și SOS-urile care cad. Evitați norii.</string>
+    <string name="game_how_catch_3">Aveți 3 vieți. Cu cât mai multe puncte, cu atât totul cade mai repede.</string>
+    <string name="game_how_snake_1">Șarpele pornește imediat. Ghidați-l spre modulul radio care clipește.</string>
+    <string name="game_how_snake_2">Fiecare modul mâncat aduce un punct: lanțul crește și accelerează.</string>
+    <string name="game_how_snake_3">Nu loviți un perete și nici propria coadă.</string>
+    <string name="game_how_link_1">Duceți mesajul de la emițător la receptor plasând releuri pe pătrate (atingeți; atingeți din nou ca să-l scoateți).</string>
+    <string name="game_how_link_2">Radiourile se aud doar când sunt aproape (aproximativ 3 pătrate) și fără munte între ele. Linia galbenă arată raza de acțiune.</string>
+    <string name="game_how_link_3">Aveți un număr limitat de releuri. Câștigul vă duce mai departe; sunt 12 niveluri, din ce în ce mai grele.</string>
+</resources>

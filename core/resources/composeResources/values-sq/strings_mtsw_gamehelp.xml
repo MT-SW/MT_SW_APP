@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Start</string>
+    <string name="game_halt">Stop</string>
+    <string name="game_how_title">Si të luani</string>
+    <string name="game_how_catch_1">Shtypni Start (ose hapësirën). I njëjti buton e ndalon lojën.</string>
+    <string name="game_how_catch_2">Lëvizni radion nën zarfet dhe SOS-in që bien. Shmangni retë.</string>
+    <string name="game_how_catch_3">Keni 3 jeta. Sa më shumë pikë, aq më shpejt bie gjithçka.</string>
+    <string name="game_how_snake_1">Gjarpri nisët menjëherë. Drejtojeni drejt modulit të radios që ndrit.</string>
+    <string name="game_how_snake_2">Çdo modul i hëngrur është një pikë: zinxhiri rritet dhe shpejtohet.</string>
+    <string name="game_how_snake_3">Mos u përplasni me murin ose me bishtin tuaj.</string>
+    <string name="game_how_link_1">Çojeni mesazhin nga Dërguesi te Marrësi duke vendosur relet në katrorë (prekni; prekni përsëri për ta hequr).</string>
+    <string name="game_how_link_2">Radiot dëgjojnë njëra-tjetrën vetëm kur janë afër (rreth 3 katrorë) dhe pa mal ndërmjet. Vija e verdhë tregon rrezen.</string>
+    <string name="game_how_link_3">Keni një numër të kufizuar relesh. Fitorja ju çon më tej; ka 12 nivele, gjithnjë e më të vështira.</string>
+</resources>

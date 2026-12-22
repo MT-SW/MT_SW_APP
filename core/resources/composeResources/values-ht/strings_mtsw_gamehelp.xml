@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Kòmanse</string>
+    <string name="game_halt">Stope</string>
+    <string name="game_how_title">Ki jan pou jwe</string>
+    <string name="game_how_catch_1">Peze Kòmanse (oswa espas). Menm bouton an sispann jwèt la.</string>
+    <string name="game_how_catch_2">Deplase radyo a anba lèt ak SOS ki tonbe yo. Evite nwaj yo.</string>
+    <string name="game_how_catch_3">Ou gen 3 lavi. Plis pwen ou genyen, plis tout bagay tonbe vit.</string>
+    <string name="game_how_snake_1">Sèpan an kòmanse touswit. Dirije l nan modil radyo ki ap klinyen an.</string>
+    <string name="game_how_snake_2">Chak modil ou manje se yon pwen: chèn nan grandi epi vin pi rapid.</string>
+    <string name="game_how_snake_3">Pa frape yon mi oswa pwòp keu ou.</string>
+    <string name="game_how_link_1">Pote mesaj la soti nan Ekspedito a rive nan Resevwa a lè ou mete relè sou kare yo (tape; tape ankò pou retire).</string>
+    <string name="game_how_link_2">Radyo yo tande youn lòt sèlman lè yo pre (anviwon 3 kare) epi pa gen mòn ant yo. Liy jòn lan montre pòte a.</string>
+    <string name="game_how_link_3">Ou gen yon kantite relè limite. Gayen ou ale pi lwen; gen 12 nivo, de pli zan pli difisil.</string>
+</resources>

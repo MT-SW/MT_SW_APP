@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Başlat</string>
+    <string name="game_halt">Durdur</string>
+    <string name="game_how_title">Nasıl oynanır</string>
+    <string name="game_how_catch_1">Başlat tuşuna (veya boşluğa) bas. Aynı tuş oyunu durdurur.</string>
+    <string name="game_how_catch_2">Radyoyu düşen zarfların ve SOS mesajlarının altına taşı. Bulutlardan kaçın.</string>
+    <string name="game_how_catch_3">3 canın var. Puan arttıkça her şey daha hızlı düşer.</string>
+    <string name="game_how_snake_1">Yılan hemen hareket eder. Onu yanıp sönen radyo modülüne yönlendir.</string>
+    <string name="game_how_snake_2">Yenen her modül bir puandır: zincir büyür ve hızlanır.</string>
+    <string name="game_how_snake_3">Bir duvara veya kendi kuyruğuna çarpma.</string>
+    <string name="game_how_link_1">Röleleri karelere yerleştirerek mesajı Göndericiden Alıcıya ulaştır (dokun; kaldırmak için tekrar dokun).</string>
+    <string name="game_how_link_2">Radyolar yalnızca yakındayken (yaklaşık 3 kare) ve aralarında dağ yokken birbirini duyar. Sarı çizgi erişimi gösterir.</string>
+    <string name="game_how_link_3">Sınırlı sayıda rölen var. Kazanmak seni ileri taşır; 12 seviye vardır, giderek zorlaşır.</string>
+</resources>

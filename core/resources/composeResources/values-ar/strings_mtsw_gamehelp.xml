@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">ابدأ</string>
+    <string name="game_halt">إيقاف</string>
+    <string name="game_how_title">كيف تلعب</string>
+    <string name="game_how_catch_1">اضغط ابدأ (أو المسافة). الزر نفسه يوقف اللعبة.</string>
+    <string name="game_how_catch_2">حرّك الراديو تحت الرسائل وإشارات SOS المتساقطة. تجنّب الغيوم.</string>
+    <string name="game_how_catch_3">لديك 3 أرواح. كلما زادت النقاط، سقط كل شيء أسرع.</string>
+    <string name="game_how_snake_1">الثعبان يبدأ فورًا. وجّهه نحو وحدة الراديو الوامضة.</string>
+    <string name="game_how_snake_2">كل وحدة تأكلها نقطة: تكبر السلسلة وتزداد سرعتها.</string>
+    <string name="game_how_snake_3">لا تصطدم بجدار أو بذيلك.</string>
+    <string name="game_how_link_1">أوصل الرسالة من المرسل إلى المستقبل بوضع المُرحّلات على المربعات (اضغط للوضع، واضغط مرة أخرى للإزالة).</string>
+    <string name="game_how_link_2">تسمع الراديوهات بعضها بعضًا فقط عندما تكون قريبة (نحو 3 مربعات) ولا يوجد جبل بينها. الخط الأصفر يُظهر مدى الوصول.</string>
+    <string name="game_how_link_3">لديك عدد محدود من المُرحّلات. الفوز يأخذك إلى التالي؛ هناك 12 مستوى تزداد صعوبةً.</string>
+</resources>

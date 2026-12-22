@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Finscéal</string>
+    <string name="game_legend_sender">Seoltóir</string>
+    <string name="game_legend_receiver">Faighteoir</string>
+    <string name="game_legend_catch_message">Teachtaireacht: beir air, +1 phointe</string>
+    <string name="game_legend_catch_sos">SOS: +3 phointe, ná lig tríd é</string>
+    <string name="game_legend_catch_noise">Torann: seachain é, caillfidh tú beatha</string>
+    <string name="game_legend_catch_move">Bogadh: saighdí (is féidir iad a choinneáil), A agus D, nó do mhéar</string>
+    <string name="game_legend_snake_module">Modúl raidió: ith é, fásann an slabhra</string>
+    <string name="game_legend_snake_chain">Do shlabhra nóidí</string>
+    <string name="game_legend_snake_crash">Cuireann balla nó do eireaball féin deireadh leis an gcluiche</string>
+    <string name="game_legend_snake_turn">Casadh: saighdí, W A S D, nó sleamhnú</string>
+    <string name="game_legend_link_sender">Seoltóir: tosaíonn an teachtaireacht anseo</string>
+    <string name="game_legend_link_receiver">Faighteoir: caithfidh sí teacht anseo</string>
+    <string name="game_legend_link_relay">Do athsheachadán: tapáil cearnóg chun é a chur</string>
+    <string name="game_legend_link_mountain">Sliabh: cuireann sé bac ar an mbealach, ní féidir seasamh air</string>
+    <string name="game_legend_link_path">Líne bhuí: an bealach a leanann an teachtaireacht</string>
+</resources>

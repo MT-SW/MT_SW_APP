@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Pradėti</string>
+    <string name="game_halt">Sustabdyti</string>
+    <string name="game_how_title">Kaip žaisti</string>
+    <string name="game_how_catch_1">Paspauskite Pradėti (arba tarpo klavišą). Tas pats mygtukas sustabdo žaidimą.</string>
+    <string name="game_how_catch_2">Perkelkite radiją po krentančiais vokais ir SOS. Venkite debesų.</string>
+    <string name="game_how_catch_3">Turite 3 gyvybes. Kuo daugiau taškų, tuo greičiau viskas krenta.</string>
+    <string name="game_how_snake_1">Gyvatė pajuda iš karto. Nukreipkite ją į mirksintį radijo modulį.</string>
+    <string name="game_how_snake_2">Kiekvienas suvalgytas modulis – 1 taškas: grandinė auga ir greitėja.</string>
+    <string name="game_how_snake_3">Neatsitrenkite į sieną ar į savo uodegą.</string>
+    <string name="game_how_link_1">Perduokite žinutę iš siuntėjo gavėjui, dėdami retransliatorius ant langelių (palieskite; dar kartą palieskite, kad pašalintumėte).</string>
+    <string name="game_how_link_2">Radijo stotys girdi viena kitą tik būdamos arti (maždaug 3 langeliai) ir jei tarp jų nėra kalno. Geltona linija rodo pasiekiamumo ribą.</string>
+    <string name="game_how_link_3">Retransliatorių turite ribotai. Laimėjus pereinama į kitą lygį; yra 12 lygių, vis sunkesnių.</string>
+</resources>

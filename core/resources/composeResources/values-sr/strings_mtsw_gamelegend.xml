@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Легенда</string>
+    <string name="game_legend_sender">Пошиљалац</string>
+    <string name="game_legend_receiver">Прималац</string>
+    <string name="game_legend_catch_message">Порука: ухватите је, +1 поен</string>
+    <string name="game_legend_catch_sos">SOS: +3 поена, не пустите га да прође</string>
+    <string name="game_legend_catch_noise">Шум: избегавајте га, одузима живот</string>
+    <string name="game_legend_catch_move">Кретање: стрелице (могу се држати), A и D или прст</string>
+    <string name="game_legend_snake_module">Радио-модул: поједите га, ланац расте</string>
+    <string name="game_legend_snake_chain">Ваш ланац чворова</string>
+    <string name="game_legend_snake_crash">Зид или сопствени реп завршавају игру</string>
+    <string name="game_legend_snake_turn">Скретање: стрелице, W A S D или превлачење</string>
+    <string name="game_legend_link_sender">Пошиљалац: порука почиње овде</string>
+    <string name="game_legend_link_receiver">Прималац: мора да стигне овде</string>
+    <string name="game_legend_link_relay">Ваш релеј: додирните поље да га поставите</string>
+    <string name="game_legend_link_mountain">Планина: блокира пут, на њој ништа не може да стоји</string>
+    <string name="game_legend_link_path">Жута линија: пут којим порука иде</string>
+</resources>
