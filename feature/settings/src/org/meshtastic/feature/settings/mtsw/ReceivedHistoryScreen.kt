@@ -17,6 +17,8 @@
 package org.meshtastic.feature.settings.mtsw
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -25,36 +27,70 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
+import org.meshtastic.core.model.Node
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
+import org.meshtastic.core.repository.ReceivedJournalEntry
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.journal_channel
 import org.meshtastic.core.resources.journal_clear
 import org.meshtastic.core.resources.journal_direct
 import org.meshtastic.core.resources.journal_empty
+import org.meshtastic.core.resources.journal_filter_all
+import org.meshtastic.core.resources.journal_filter_channel
+import org.meshtastic.core.resources.journal_filter_private
 import org.meshtastic.core.resources.journal_info
 import org.meshtastic.core.resources.journal_title
 import org.meshtastic.core.resources.sos_alarm_open
 import org.meshtastic.core.ui.assistant.AssistantLinks
+import org.meshtastic.core.ui.component.EmptyState
+import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.InsetDivider
 import org.meshtastic.core.ui.component.MainAppBar
-import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.NodeChip
+import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.Message
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
-/** The messages received in the last day, newest first, as they came from the radio. */
+private enum class JournalFilter(val label: StringResource) {
+    ALL(Res.string.journal_filter_all),
+    PRIVATE(Res.string.journal_filter_private),
+    CHANNELS(Res.string.journal_filter_channel),
+}
+
+/** What came in during the last day, one card for a message. */
 @Composable
 fun ReceivedHistoryScreen(onBack: () -> Unit) {
-    val journal = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().receivedJournal }
-    val entries by journal.entries.collectAsStateWithLifecycle()
+    val graph = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>() }
+    val entries by graph.receivedJournal.entries.collectAsStateWithLifecycle()
+    val nodes by graph.nodeRepository.nodeDBbyNum.collectAsStateWithLifecycle()
+    var filter by rememberSaveable { mutableStateOf(JournalFilter.ALL) }
+    val byId = remember(nodes) { nodes.values.associateBy { it.user.id } }
+    val shown =
+        entries.filter {
+            when (filter) {
+                JournalFilter.ALL -> true
+                JournalFilter.PRIVATE -> it.direct
+                JournalFilter.CHANNELS -> !it.direct
+            }
+        }
     Scaffold(
         topBar = {
             MainAppBar(
@@ -74,12 +110,43 @@ fun ReceivedHistoryScreen(onBack: () -> Unit) {
                 .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
                 .padding(16.dp)
                 .floatingBarEndPadding(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (entries.isEmpty()) {
-                Text(stringResource(Res.string.journal_empty), style = MaterialTheme.typography.bodyMedium)
+                EmptyState(
+                    icon = MeshtasticIcons.Message,
+                    title = stringResource(Res.string.journal_empty),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    for (option in JournalFilter.entries) {
+                        GlassChoiceChip(onClick = { filter = option }, selected = option == filter) {
+                            Text(stringResource(option.label))
+                        }
+                    }
+                }
+                for (entry in shown) {
+                    EntryCard(entry, byId[entry.from])
+                }
+                OutlinedButton(onClick = graph.receivedJournal::clear, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(Res.string.journal_clear))
+                }
             }
-            for (entry in entries) {
-                Column(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        }
+    }
+}
+
+@Composable
+private fun EntryCard(entry: ReceivedJournalEntry, node: Node?) {
+    StyledCard(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (node != null) NodeChip(node = node)
+                Column(Modifier.weight(1f)) {
                     Text(entry.senderName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     val kind = if (entry.direct) Res.string.journal_direct else Res.string.journal_channel
                     Text(
@@ -87,14 +154,15 @@ fun ReceivedHistoryScreen(onBack: () -> Unit) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Text(entry.text, style = MaterialTheme.typography.bodyMedium)
-                    TextButton(onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/messages/${entry.contactKey}") }) {
-                        Text(stringResource(Res.string.sos_alarm_open))
-                    }
                 }
             }
-            if (entries.isNotEmpty()) {
-                TextButton(onClick = journal::clear) { Text(stringResource(Res.string.journal_clear)) }
+            InsetDivider(inset = 0.dp)
+            Text(entry.text, style = MaterialTheme.typography.bodyLarge)
+            OutlinedButton(
+                onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/messages/${entry.contactKey}") },
+                modifier = Modifier.align(Alignment.End),
+            ) {
+                Text(stringResource(Res.string.sos_alarm_open))
             }
         }
     }
