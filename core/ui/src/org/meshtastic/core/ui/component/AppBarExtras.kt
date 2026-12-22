@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -289,6 +290,8 @@ fun SosChip(
     val label = stringResource(Res.string.sos_open)
     val holdLabel = stringResource(Res.string.sos_bar_hold_desc, holdSeconds)
     var pressed by remember { mutableStateOf(false) }
+    // Once the big button has shown up, letting go is not a tap: it must not open the SOS screen.
+    var held by remember { mutableStateOf(false) }
     val progress = remember { Animatable(0f) }
     val currentHold by rememberUpdatedState(onHoldComplete)
     val vibration = rememberHoldVibration()
@@ -311,7 +314,10 @@ fun SosChip(
     // While held, a big pulsing copy in the middle of the screen shows the same line; a short tap does not flash it.
     val showBig by
         remember(holdSeconds) { derivedStateOf { progress.value * holdSeconds > SOS_HOLD_POPUP_DELAY_SECONDS } }
-    if (pressed && enabled && showBig) SosHoldPopup { progress.value }
+    if (pressed && enabled && showBig) {
+        SideEffect { held = true }
+        SosHoldPopup { progress.value }
+    }
     val corner = if (large) LARGE_CORNER else SMALL_CORNER
     val stroke = if (large) LARGE_STROKE else SMALL_STROKE
     val shape = RoundedCornerShape(corner)
@@ -339,12 +345,13 @@ fun SosChip(
                 detectTapGestures(
                     onPress = {
                         if (enabled) {
+                            held = false
                             pressed = true
                             tryAwaitRelease()
                             pressed = false
                         }
                     },
-                    onTap = { if (enabled) onClick() },
+                    onTap = { if (enabled && !held) onClick() },
                 )
             }
             .semantics {
