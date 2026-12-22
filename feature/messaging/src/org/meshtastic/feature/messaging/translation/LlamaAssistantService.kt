@@ -971,7 +971,7 @@ class LlamaAssistantService(
                 }
         }
         if (SETUP_WORDS.containsMatchIn(lower) && OUR_NETWORK_WORDS.containsMatchIn(lower)) {
-            guideTools.show_setting("preset")
+            guideTools.showSetting("preset")
             return aiString(Res.string.ai_mtsw_setup).also(onPiece)
         }
         // "Which region should I set" or "how do I change the region": described, and fitted to the user's place (the
@@ -984,7 +984,7 @@ class LlamaAssistantService(
             !OWN_CONFIG_ASK.containsMatchIn(lower) &&
             !SET_COMMAND.containsMatchIn(lower)
         ) {
-            guideTools.show_setting("region")
+            guideTools.showSetting("region")
             return data.regionAdvice().also(onPiece)
         }
         val nodeNum = data.resolveNodeNum(intent.node, question)
@@ -1414,7 +1414,7 @@ class LlamaAssistantService(
                     AntennaPrefill.type = type
                     AntennaPrefill.mhz = mhz
                     AntennaPrefill.txDbm = defaults.txDbm.takeIf { it > 0 }?.toDouble()
-                    guideTools.open_screen("antenna_calculator")
+                    guideTools.openScreen("antenna_calculator")
                 }
                 return text.also(onPiece)
             }
@@ -1432,7 +1432,7 @@ class LlamaAssistantService(
             OWN_RANGE.containsMatchIn(lower) &&
             (!GENERAL_WHY.containsMatchIn(lower) || OWN_WORDS_RANGE.containsMatchIn(lower))
         ) {
-            guideTools.open_link_planner("me")
+            guideTools.openLinkPlanner("me")
             return data.rangeCheck().also(onPiece)
         }
         // "How many NEW nodes": the app does not keep the day a node first appeared, so it says so and lists the ones
@@ -1677,11 +1677,11 @@ class LlamaAssistantService(
                 // user's own. The words must start a word, so a stray match inside another word is no longer possible.
                 // "How do I connect to my radio" is about the connections screen, not about the radio's Bluetooth
                 // settings.
-                if (CONNECT_WORDS.containsMatchIn(question.lowercase())) guideTools.open_screen("połączenia")
+                if (CONNECT_WORDS.containsMatchIn(question.lowercase())) guideTools.openScreen("połączenia")
                 loop@ for (words in listOf(intent.text, question).filter { it.isNotBlank() && collector.size() == 0 }) {
                     for (
                     find in
-                    listOf<(String) -> Unit>({ guideTools.show_setting(it) }, { guideTools.open_screen(it) })
+                    listOf<suspend (String) -> Unit>({ guideTools.showSetting(it) }, { guideTools.openScreen(it) })
                     ) {
                         find(words)
                         if (collector.size() > 0) break@loop
@@ -2391,9 +2391,9 @@ class LlamaAssistantService(
     private suspend fun goToPlace(what: String, question: String, settingFirst: Boolean): String {
         val attempts =
             if (settingFirst) {
-                listOf<(String) -> Unit>({ guideTools.show_setting(it) }, { guideTools.open_screen(it) })
+                listOf<suspend (String) -> Unit>({ guideTools.showSetting(it) }, { guideTools.openScreen(it) })
             } else {
-                listOf<(String) -> Unit>({ guideTools.open_screen(it) }, { guideTools.show_setting(it) })
+                listOf<suspend (String) -> Unit>({ guideTools.openScreen(it) }, { guideTools.showSetting(it) })
             }
         val before = collector.size()
         // "Open the display settings": the generic word "settings" must not win over the word that names the place.

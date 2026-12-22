@@ -30,8 +30,6 @@ package org.meshtastic.feature.messaging.translation
 import co.touchlab.kermit.Logger
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.resources.Res
@@ -114,6 +112,7 @@ import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.theme
 import org.meshtastic.core.resources.translator_title
 import org.meshtastic.core.resources.ui_scale
+import kotlin.coroutines.cancellation.CancellationException
 
 /** Collects the buttons the assistant wants to show under its next answer. */
 class AssistantActionCollector {
@@ -235,9 +234,11 @@ class AssistantGuideTools(private val data: AssistantDataProvider, private val c
             description = "Name of the screen, for example \"lora\", \"display\", \"map\", \"nodes\"",
         )
         screen: String,
-    ): String = run("open_screen") {
+    ): String = runBlockingTool { openScreen(screen) }
+
+    suspend fun openScreen(screen: String): String = execute("open_screen") {
         val target =
-            bestMatch(SCREENS, screen) ?: return@run "No such screen. Available: " + SCREENS.joinToString { it.key }
+            bestMatch(SCREENS, screen) ?: return@execute "No such screen. Available: " + SCREENS.joinToString { it.key }
         val title = aiString(target.title)
         collector.add(AssistantAction(title, "$DEEP_LINK_BASE_URI/${target.path}"))
         "A button \"$title\" was added under the answer. Tell the user to tap it."
@@ -255,10 +256,12 @@ class AssistantGuideTools(private val data: AssistantDataProvider, private val c
             description = "What the user wants to find, for example \"hop limit\", \"app scale\", \"region\"",
         )
         setting: String,
-    ): String = run("show_setting") {
+    ): String = runBlockingTool { showSetting(setting) }
+
+    suspend fun showSetting(setting: String): String = execute("show_setting") {
         val target =
             bestMatch(SETTINGS, setting)
-                ?: return@run "No such setting in the list. Explain where it is from the guide instead."
+                ?: return@execute "No such setting in the list. Explain where it is from the guide instead."
         // The caption is in the language of the answer; the blinking row is found by its title in the app's
         // language.
         val title = aiString(target.title)
@@ -286,8 +289,12 @@ class AssistantGuideTools(private val data: AssistantDataProvider, private val c
             "user wants to check range or a radio link to or from a node.",
     )
     fun open_link_planner(@AiToolParam(name = "node", description = "Node name, or \"me\"") node: String): String =
-        run("open_link_planner") {
-            val num = data.nodeNumFor(node) ?: return@run "No node called \"$node\" is known."
+        runBlockingTool {
+            openLinkPlanner(node)
+        }
+
+    suspend fun openLinkPlanner(node: String): String = execute("open_link_planner") {
+            val num = data.nodeNumFor(node) ?: return@execute "No node called \"$node\" is known."
             val name = data.nodeNameFor(num).ifBlank { node }
             collector.add(AssistantAction(data.plannerLabel(num), "$DEEP_LINK_BASE_URI/map/planner/$num"))
             "A button that opens the link planner for $name was added. Tell the user to tap it."
@@ -369,11 +376,15 @@ class AssistantGuideTools(private val data: AssistantDataProvider, private val c
         return SCREENS.firstOrNull { it.path == path }?.let { aiString(it.title) }.orEmpty()
     }
 
-    private fun run(name: String, block: suspend () -> String): String {
+    private fun run(name: String, block: suspend () -> String): String = runBlockingTool { execute(name, block) }
+
+    private suspend fun execute(name: String, block: suspend () -> String): String {
         Logger.i(tag = TAG) { "Guide tool $name" }
         val text =
             try {
-                runBlocking(Dispatchers.Default) { block() }
+                block()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Logger.w(tag = TAG, throwable = e) { "Guide tool $name failed" }
                 "This is not available right now."
@@ -898,3 +909,6 @@ class AssistantGuideTools(private val data: AssistantDataProvider, private val c
             )
     }
 }
+
+/** Runs a tool where the model engine waits for the answer on its own thread. A browser has no such engine. */
+internal expect fun runBlockingTool(block: suspend () -> String): String
