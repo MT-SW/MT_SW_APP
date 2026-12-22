@@ -20,7 +20,6 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.Orientation
@@ -50,6 +49,8 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -272,15 +273,6 @@ private class ColumnsScene(
     override fun hashCode(): Int = 31 * (31 * entries.hashCode() + previousEntries.hashCode()) + layout.hashCode()
 }
 
-/**
- * The way the screens beside the list leave. They cannot be animated after they are gone from the back stack, so
- * whoever closes them all (the button of the open tab pressed again) lets them go out first and closes them then.
- */
-internal object ColumnsClosing {
-    /** Set by the columns on the screen when they have something to close; runs the animation, then [then]. */
-    var closer: (suspend (then: () -> Unit) -> Unit)? = null
-}
-
 @Composable
 private fun Columns(
     columns: List<NavEntry<NavKey>>,
@@ -290,24 +282,31 @@ private fun Columns(
 ) {
     val density = LocalDensity.current
     var totalPx by remember { mutableIntStateOf(0) }
-    // A screen that opens beside the others slides in and the neighbour gives way smoothly, instead of everything
-    // jumping to the new widths at once.
+    // A change of the screens in the columns is animated: the ones that stay glide to their new place, a new one comes
+    // in and one that is closed or replaced goes out, instead of everything jumping at once.
     val motionScale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
-    val reveal = remember { ColumnReveal() }
-    reveal.update(columns.map { it.contentKey }, animate = motionScale > 0f)
-    val closed = remember { Animatable(0f) }
-    DisposableEffect(columns.size, motionScale) {
-        val close: suspend (() -> Unit) -> Unit = { then ->
-            closed.animateTo(1f, tween((COLUMN_CLOSE_MS * motionScale).roundToInt(), easing = ColumnEase))
-            then()
-            // Two frames for the new set of columns to take its place before anything is made visible again.
+    val motion = remember { ColumnMotion() }
+    motion.update(
+        columns.map { entry ->
+            ColumnContent(entry.contentKey, movables.contents[entry.contentKey] ?: { entry.Content() })
+        },
+        animate = motionScale > 0f,
+    )
+    val change = motion.generation
+    val progress = remember(change) { Animatable(if (change == 0) 1f else 0f) }
+    var finished by remember { mutableIntStateOf(0) }
+    LaunchedEffect(change) {
+        if (progress.value < 1f) {
+            Logger.d { "Columns: screens change, ${motion.leaving.size} going out" }
+            // Built first, then moved: the slow first frames would otherwise eat the start.
             withFrameNanos {}
             withFrameNanos {}
-            closed.snapTo(0f)
+            progress.animateTo(1f, tween((COLUMN_CHANGE_MS * motionScale).roundToInt(), easing = ColumnEase))
         }
-        if (columns.size > 1 && motionScale > 0f) ColumnsClosing.closer = close
-        onDispose { if (ColumnsClosing.closer === close) ColumnsClosing.closer = null }
+        finished = change
     }
+    // A screen that was closed stays composed (the same instance) until it has gone out of sight.
+    val leaving = if (finished == change) emptyList() else motion.leaving
     val handlePx = with(density) { HANDLE_WIDTH.roundToPx() }
     val minPanePx = with(density) { ThreeColumnWidths.MIN_PANE_DP.dp.roundToPx() }
     val narrowList =
@@ -330,23 +329,12 @@ private fun Columns(
     Layout(
         modifier = Modifier.fillMaxSize().clipToBounds().onSizeChanged { totalPx = it.width },
         content = {
-            columns.forEach { entry ->
-                key(entry.contentKey) {
-                    val anim = reveal.animation(entry.contentKey)
-                    if (anim != null) {
-                        LaunchedEffect(anim) {
-                            if (anim.value < 1f) {
-                                Logger.d { "Columns: a screen ${reveal.kindName(entry.contentKey)}" }
-                                // Built first, then moved: the slow first frame would otherwise eat the start.
-                                withFrameNanos {}
-                                anim.animateTo(
-                                    1f,
-                                    tween((COLUMN_REVEAL_MS * motionScale).roundToInt(), easing = ColumnEase),
-                                )
-                            }
-                        }
+            (motion.current + leaving).forEachIndexed { index, column ->
+                key(column.key) {
+                    val gone = index >= columns.size
+                    Box(Modifier.fillMaxHeight().then(if (gone) Modifier.noTouches() else Modifier)) {
+                        column.content()
                     }
-                    Box(Modifier.fillMaxHeight()) { movables.contents[entry.contentKey]?.invoke() ?: entry.Content() }
                 }
             }
             // The handles come after the columns, so they are drawn over the seam and take the touches there.
@@ -362,69 +350,45 @@ private fun Columns(
     ) { measurables, constraints ->
         val width = constraints.maxWidth
         val height = constraints.maxHeight
-        val usable = width.coerceAtLeast(0)
-        val columnWidths = columnWidthsFor(layout, widths, usable, minPanePx, columns.first())
-        // A screen that has just opened (kind "width") takes its place gradually: the neighbour is wider for a
-        // moment and the new column slides in from the edge. A screen replaced by another one (kind "swap")
-        // keeps its place and only fades and slides a little.
+        val columnWidths = columnWidthsFor(layout, widths, width.coerceAtLeast(0), minPanePx, columns.first())
+        val targets = ArrayList<ColumnPlace>(columnWidths.size)
+        var right = 0
+        columnWidths.forEach { w ->
+            targets += ColumnPlace(right, w)
+            right += w
+        }
+        val p = progress.value.coerceIn(0f, 1f)
+        val swapPx = with(density) { COLUMN_SWAP_SHIFT_DP.dp.roundToPx() }
         val keys = columns.map { it.contentKey }
-        val effective = columnWidths.toMutableList()
-        val measureWidths = columnWidths.toMutableList()
-        val progress = FloatArray(columnWidths.size) { 1f }
-        keys.forEachIndexed { index, key ->
-            val anim = reveal.animation(key) ?: return@forEachIndexed
-            val p = anim.value.coerceIn(0f, 1f)
-            if (p >= 1f || index >= columnWidths.size) return@forEachIndexed
-            progress[index] = p
-            if (reveal.isWidth(key) && columnWidths.size > 1) {
-                val slack = (columnWidths[index] * (1f - p)).toInt()
-                effective[index] = columnWidths[index] - slack
-                val neighbour = if (index == 0) 1 else index - 1
-                effective[neighbour] = effective[neighbour] + slack
-                measureWidths[neighbour] = effective[neighbour]
-            } else {
-                effective[index] = columnWidths[index]
+        val places = motion.places(keys, targets, leaving, p, width, swapPx)
+        fun place(index: Int) = places[index]
+        val placeables =
+            measurables.mapIndexed { index, measurable ->
+                val w = if (index < places.size) place(index).width else handlePx
+                measurable.measure(Constraints(minWidth = w, maxWidth = w, minHeight = height, maxHeight = height))
             }
-        }
-        // Measurables: the columns first, then the handles between them (one fewer than the columns).
-        val placeables = measurables.mapIndexed { index, measurable ->
-            val w = if (index < measureWidths.size) measureWidths[index] else handlePx
-            measurable.measure(Constraints(minWidth = w, maxWidth = w, minHeight = height, maxHeight = height))
-        }
-        val swapPx = with(density) { COLUMN_SWAP_SHIFT_DP.dp.toPx() }
         layout(width, height) {
-            var x = 0
-            val seams = ArrayList<Int>()
-            // The columns first, the handles after them, so the handles are on top of everything.
-            placeables.take(columnWidths.size).forEachIndexed { index, placeable ->
-                val p = progress[index]
-                val isWidth = reveal.isWidth(keys[index])
-                val leaving = if (MeshtasticPanes.isList(columns[index])) 0f else closed.value
-                if (leaving > 0f) {
-                    placeable.placeRelativeWithLayer(x, 0) {
-                        alpha = 1f - leaving
-                        translationX = leaving * swapPx * 2
-                    }
-                } else if (p >= 1f) {
-                    placeable.placeRelative(x, 0)
-                } else if (isWidth) {
-                    val start = if (index == 0) effective[index] - placeable.width else x
-                    val fade = COLUMN_FADE_FROM + (1f - COLUMN_FADE_FROM) * p
-                    placeable.placeRelativeWithLayer(start, 0) { alpha = fade }
+            // The ones going out first (underneath), then the columns, then the handles on top of everything.
+            val order = (keys.size until places.size) + keys.indices
+            order.forEach { index ->
+                val at = place(index)
+                if (at.alpha >= 1f) {
+                    placeables[index].placeRelative(at.x, 0)
                 } else {
-                    val shift = (1f - p) * swapPx * (if (index == 0) -1f else 1f)
-                    placeable.placeRelativeWithLayer(x, 0) {
-                        alpha = p
-                        translationX = shift
-                    }
+                    placeables[index].placeRelativeWithLayer(at.x, 0) { alpha = at.alpha }
                 }
-                x += effective[index]
-                if (index < columnWidths.size - 1) seams += x
             }
-            placeables.drop(columnWidths.size).forEachIndexed { index, handle ->
-                handle.placeRelative(seams[index] - handlePx / 2, 0)
+            placeables.drop(places.size).forEachIndexed { index, handle ->
+                handle.placeRelative(targets[index + 1].x - handlePx / 2, 0)
             }
         }
+    }
+}
+
+/** A closed screen that is still going out must not take touches. */
+private fun Modifier.noTouches(): Modifier = pointerInput(Unit) {
+    awaitPointerEventScope {
+        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
     }
 }
 
@@ -497,52 +461,94 @@ private fun columnWidthsFor(
     }
 }
 
-/** How long a screen takes to open beside the others at scale 1 (the screen-transition slider multiplies it). */
-private const val COLUMN_REVEAL_MS = 440
+/** How long a change of the columns takes at scale 1 (the screen-transition slider multiplies it), as between tabs. */
+private const val COLUMN_CHANGE_MS = 300
 
-/** How far a screen replaced by another one slides. */
+/** How far a screen that replaces another one slides. */
 private const val COLUMN_SWAP_SHIFT_DP = 48
-
-private const val COLUMN_CLOSE_MS = 260
-
-private const val COLUMN_FADE_FROM = 0f
 
 private val ColumnEase = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
 
-/**
- * Which columns have just appeared, and how far each one is on its way in. A column that arrives while the number of
- * columns grows is a "width" opening; one that arrives while the number stays the same replaces another ("swap").
- */
-private class ColumnReveal {
-    private val animations = HashMap<Any, Animatable<Float, AnimationVector1D>>()
-    private val widthKind = HashSet<Any>()
-    private var known: Set<Any>? = null
-    private var count = 0
+private class ColumnContent(val key: Any, val content: @Composable () -> Unit)
 
-    fun update(keys: List<Any>, animate: Boolean) {
-        val before = known
-        if (before != null && animate) {
-            // Only a third screen makes the others give way; a detail beside a lone list just slides in.
-            val grows = keys.size > count && count > 1
-            keys.forEach { key ->
-                if (key !in before && key !in animations) {
-                    animations[key] = Animatable(0f)
-                    if (grows) widthKind += key
-                }
+private class ColumnPlace(val x: Int, val width: Int, val alpha: Float = 1f)
+
+/** Remembers which screens were in the columns and where, so a change can be animated from there. */
+private class ColumnMotion {
+    var current: List<ColumnContent> = emptyList()
+        private set
+
+    /** The screens closed by the last change, still shown while they go out. */
+    var leaving: List<ColumnContent> = emptyList()
+        private set
+
+    /** Grows with every change of the screens; 0 before the first one. */
+    var generation = 0
+        private set
+
+    private var from: Map<Any, ColumnPlace> = emptyMap()
+    private var oldKeys: List<Any> = emptyList()
+    private var drawn: Map<Any, ColumnPlace> = emptyMap()
+
+    fun update(columns: List<ColumnContent>, animate: Boolean) {
+        val keys = columns.map { it.key }
+        if (keys != current.map { it.key }) {
+            if (current.isNotEmpty() && animate) {
+                oldKeys = current.map { it.key }
+                from = drawn
+                leaving = current.filter { it.key !in keys }
+                generation++
+            } else {
+                leaving = emptyList()
             }
         }
-        val now = keys.toSet()
-        known = now
-        count = keys.size
-        animations.keys.retainAll(now)
-        widthKind.retainAll(now)
+        current = columns
     }
 
-    fun animation(key: Any) = animations[key]
-
-    fun isWidth(key: Any) = key in widthKind
-
-    fun kindName(key: Any) = if (isWidth(key)) "slides in" else "replaces the previous one"
+    /** Where the columns (first) and the screens going out (after them) are at progress [p]. */
+    fun places(
+        keys: List<Any>,
+        targets: List<ColumnPlace>,
+        gone: List<ColumnContent>,
+        p: Float,
+        total: Int,
+        swapPx: Int,
+    ): List<ColumnPlace> {
+        fun between(a: Int, b: Int) = a + ((b - a) * p).roundToInt()
+        // Whether a screen that stays moves or changes its width: then a new or closed one travels with it.
+        val moves =
+            keys.indices.any { i ->
+                val old = from[keys[i]]
+                old != null && (old.x != targets[i].x || old.width != targets[i].width)
+            }
+        val result =
+            keys.indices.mapTo(ArrayList()) { i ->
+                val to = targets[i]
+                val old = from[keys[i]]
+                val replaces = i < oldKeys.size && oldKeys[i] !in keys
+                when {
+                    p >= 1f || generation == 0 -> to
+                    old != null -> ColumnPlace(between(old.x, to.x), between(old.width, to.width))
+                    // A list that comes back returns from the left, another screen arrives from the right edge.
+                    moves && i == 0 -> ColumnPlace(between(-to.width, to.x), to.width, p)
+                    moves && !replaces -> ColumnPlace(between(total, to.x), to.width, p)
+                    else -> ColumnPlace(between(to.x + swapPx, to.x), to.width, p)
+                }
+            }
+        gone.forEach { column ->
+            val old = from[column.key] ?: ColumnPlace(total, 0)
+            val wasFirst = oldKeys.firstOrNull() == column.key
+            val place =
+                when {
+                    moves && wasFirst -> ColumnPlace(between(old.x, -old.width), old.width, 1f - p)
+                    moves -> ColumnPlace(between(old.x, total), old.width, 1f - p)
+                    else -> ColumnPlace(old.x, old.width, 1f - p)
+                }
+            result += place
+        }
+        drawn = (keys + gone.map { it.key }).zip(result).toMap()
+        return result
+    }
 }
 
 /** The width of the handle over the seam between two columns; the columns themselves touch. */

@@ -59,7 +59,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -155,8 +154,6 @@ fun MeshtasticNavigationSuite(
 
     val layoutType = navigationSuiteLayoutType(adaptiveInfo)
     val showLabels = layoutType == NavigationSuiteType.NavigationRail
-
-    val scope = rememberCoroutineScope()
     val entries = shownDestinations.map { destination ->
         val isSelected = destination == topLevelDestination
         val labelText =
@@ -171,14 +168,7 @@ fun MeshtasticNavigationSuite(
         NavEntry(
             selected = isSelected,
             onClick = {
-                val closer = ColumnsClosing.closer.takeIf { destination == topLevelDestination }
-                if (closer == null) {
-                    handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel)
-                } else {
-                    scope.launch {
-                        closer { handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel) }
-                    }
-                }
+                handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel)
             },
             icon = {
                 Box(modifier = Modifier.monochromeLayer()) {
