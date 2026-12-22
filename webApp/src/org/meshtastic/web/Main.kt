@@ -48,6 +48,8 @@ import org.meshtastic.core.ui.navigation.startDestination
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.theme.ProvideEventTheme
 import org.meshtastic.core.ui.theme.isDarkTheme
+import org.meshtastic.core.ui.theme.isMonochromeMode
+import org.meshtastic.core.ui.theme.saturationFor
 import org.meshtastic.core.ui.util.DiagnosticsConsent
 import org.meshtastic.core.ui.util.LocalDiagnosticsConsent
 import org.meshtastic.core.ui.util.LocalEventBranding
@@ -242,7 +244,12 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
             LocalDiagnosticsConsent provides DiagnosticsConsent(diagnosticsAnswer == true, WebDiagnostics::choose),
         ) {
             ProvideEventTheme(eventEdition, eventThemeEnabled, uiViewModel::setEventThemeEnabled) {
-                AppTheme(darkTheme = isDarkTheme(themePref)) {
+                // The same choices as on the computer: black and white, and the strength of the colours.
+                AppTheme(
+                    darkTheme = isDarkTheme(themePref),
+                    monochrome = isMonochromeMode(themePref),
+                    saturation = saturationFor(themePref),
+                ) {
                     val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
                     // Ahead of the notice, so the notice is read in the chosen language.
                     FirstRunLanguage(firstBrowserLanguage, uiViewModel::setLocale)
