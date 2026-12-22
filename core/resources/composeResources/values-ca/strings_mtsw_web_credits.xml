@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Assistent i traductor a la versió per al navegador: la biblioteca wllama (ngxson, llicència MIT), que executa llama.cpp al vostre ordinador.</string>
+</resources>

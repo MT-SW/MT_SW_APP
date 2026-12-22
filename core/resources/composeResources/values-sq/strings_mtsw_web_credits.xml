@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Asistent dhe përkthyes në versionin për shfletues: biblioteka wllama (ngxson, licenca MIT), e cila ekzekuton llama.cpp në kompjuterin tuaj.</string>
+</resources>

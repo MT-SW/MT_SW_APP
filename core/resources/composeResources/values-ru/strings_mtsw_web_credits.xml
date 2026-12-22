@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Ассистент и переводчик в браузерной версии: библиотека wllama (ngxson, лицензия MIT), которая запускает llama.cpp на вашем компьютере.</string>
+</resources>

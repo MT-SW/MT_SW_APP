@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• ブラウザ版のアシスタントと翻訳: wllama ライブラリ（ngxson、MITライセンス）が、お使いのコンピューターで llama.cpp を動かします。</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• 브라우저 버전의 어시스턴트 및 번역기: 컴퓨터에서 llama.cpp를 실행하는 wllama 라이브러리(ngxson, MIT 라이선스).</string>
+</resources>

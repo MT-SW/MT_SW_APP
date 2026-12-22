@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Βοηθός και μεταφραστής στην έκδοση για πρόγραμμα περιήγησης: η βιβλιοθήκη wllama (ngxson, άδεια MIT), που εκτελεί το llama.cpp στον υπολογιστή σας.</string>
+</resources>

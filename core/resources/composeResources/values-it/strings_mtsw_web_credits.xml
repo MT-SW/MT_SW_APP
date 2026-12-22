@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Assistente e traduttore nella versione per browser: la libreria wllama (ngxson, licenza MIT), che esegue llama.cpp sul suo computer.</string>
+</resources>

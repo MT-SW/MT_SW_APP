@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Assistent och översättare i webbläsarversionen: biblioteket wllama (ngxson, MIT-licens), som kör llama.cpp på din dator.</string>
+</resources>

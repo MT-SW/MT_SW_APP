@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Asistent i prevoditelj u verziji za preglednik: biblioteka wllama (ngxson, licenca MIT), koja pokreće llama.cpp na vašem računalu.</string>
+</resources>

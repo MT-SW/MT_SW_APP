@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Asistentas ir vertėjas naršyklės versijoje: wllama biblioteka (ngxson, MIT licencija), kuri paleidžia llama.cpp jūsų kompiuteryje.</string>
+</resources>

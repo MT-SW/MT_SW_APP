@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Tarayıcı sürümünde asistan ve çevirmen: bilgisayarınızda llama.cpp çalıştıran wllama kitaplığı (ngxson, MIT lisansı).</string>
+</resources>

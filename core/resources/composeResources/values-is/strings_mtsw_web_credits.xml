@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Aðstoðarmaður og þýðandi í vafraútgáfunni: wllama-safnið (ngxson, MIT-leyfi), sem keyrir llama.cpp á tölvunni þinni.</string>
+</resources>

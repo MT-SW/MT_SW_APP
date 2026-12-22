@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Avustaja ja kääntäjä selainversiossa: wllama-kirjasto (ngxson, MIT-lisenssi), joka suorittaa llama.cpp:n tietokoneellasi.</string>
+</resources>

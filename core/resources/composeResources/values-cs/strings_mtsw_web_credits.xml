@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• Asistent a překladatel ve verzi pro prohlížeč: knihovna wllama (ngxson, licence MIT), která spouští llama.cpp na vašem počítači.</string>
+</resources>

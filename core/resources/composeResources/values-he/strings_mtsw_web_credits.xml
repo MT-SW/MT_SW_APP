@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• עוזר ומתרגם בגרסת הדפדפן: ספריית wllama (ngxson, רישיון MIT), שמריצה את llama.cpp במחשב שלך.</string>
+</resources>

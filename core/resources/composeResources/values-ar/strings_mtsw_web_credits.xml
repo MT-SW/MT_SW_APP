@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_credits_web_ai">• المساعد والمترجم في نسخة المتصفح: مكتبة wllama (ngxson، رخصة MIT)، التي تشغّل llama.cpp على جهاز الكمبيوتر الخاص بك.</string>
+</resources>
