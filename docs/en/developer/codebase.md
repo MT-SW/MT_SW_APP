@@ -75,7 +75,6 @@ Meshtastic-Android/
 │       └── developer/
 ├── gradle/                 # The version catalog only
 │   └── libs.versions.toml
-├── specs/                  # Feature specifications
 └── .github/workflows/      # CI/CD workflows
 ```
 
