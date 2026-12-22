@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -53,6 +54,7 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
+import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.collectLatest
@@ -65,20 +67,17 @@ import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.Reaction
-import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.hasDisplayName
 import org.meshtastic.core.repository.isSenderMuted
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.arriveIn
 import org.meshtastic.core.ui.component.motionItem
-import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.feature.messaging.component.DateSeparator
 import org.meshtastic.feature.messaging.component.MessageItem
 import org.meshtastic.feature.messaging.component.MessageStatusDialog
 import org.meshtastic.feature.messaging.component.ReactionDialog
 import org.meshtastic.feature.messaging.component.UnreadMessagesDivider
-import kotlin.math.abs
 
 private const val HEX_RADIX = 16
 private const val RELAY_NODE_SUFFIX_MASK = 0xFF
@@ -304,6 +303,9 @@ private fun MessageListPagedContent(
 
     // Disable animations during scroll to prevent jank/stutter
     val listOpenedAt = remember { nowMillis }
+    // Messages already let in (they must not grow again when scrolled back to), and how many are growing now.
+    val arrived = remember { mutableSetOf<Long>() }
+    var arriving by remember { mutableIntStateOf(0) }
     val enableAnimations by remember { derivedStateOf { !listState.isScrollInProgress } }
 
     // Recomputes only when the loaded item count changes (a message arrives/loads) — same invalidation signal
@@ -398,9 +400,16 @@ private fun MessageListPagedContent(
                 if (message != null) {
                     val isFirstUnread = state.hasUnreadMessages && unreadDividerIndex == index
                     // A message that arrived after this list was opened rises in; the older ones stay as they are.
-                    val isNewMessage = message.receivedTime > (state.reveal?.startedAt ?: listOpenedAt)
-                    val baseModifier = if (enableAnimations && itemAnimations) motionItem() else Modifier
-                    val itemModifier = baseModifier.arriveIn(isNewMessage, message.fromLocal, message.uuid)
+                    val isNewMessage =
+                        message.receivedTime > (state.reveal?.startedAt ?: listOpenedAt) && message.uuid !in arrived
+                    // While one grows, the others must follow it exactly, not with a movement of their own.
+                    val moves = enableAnimations && itemAnimations && arriving == 0
+                    val baseModifier = if (moves) motionItem() else Modifier
+                    val itemModifier =
+                        baseModifier.arriveIn(isNewMessage, message.fromLocal, message.uuid) { running ->
+                            arriving += if (running) 1 else -1
+                            if (!running) arrived += message.uuid
+                        }
                     // The separator belongs above the first message of each local day. At the top of the loaded
                     // range there is no older message to compare against, so only label it once paging has
                     // confirmed there is nothing older — otherwise the label would move as pages arrive.
@@ -640,17 +649,12 @@ private fun AutoScrollToBottomPaged(
     // Consolidated scroll logic to prevent race conditions
     // Fixes issue where multiple scroll operations could trigger simultaneously
     // by unifying all scroll triggers into a single LaunchedEffect
-    val arriveScale = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
     LaunchedEffect(messages.itemCount) {
         // Use cached position (captured when scroll was idle) to decide if we should auto-scroll
         // This prevents race conditions where new message renders before we check position
         if (cachedAtBottom && messages.itemCount > 0) {
-            // A new message slides into view with the list (no sudden jump); with the animations off it just snaps.
-            if (arriveScale > 0f && firstVisibleItemIndex in 1..NEW_MESSAGE_SLIDE_MAX_ITEMS) {
-                animateScrollToItem(0)
-            } else {
-                scrollToItem(0)
-            }
+            // Straight to the end: the new message starts with no height and slides the others up as it grows.
+            scrollToItem(0)
             // Update cache immediately after scrolling
             cachedAtBottom = true
         }
@@ -732,6 +736,3 @@ private fun UpdateUnreadCountPaged(
             }
     }
 }
-
-/** A new message slides into view when at most this many messages came in; more arrive at once with a snap. */
-private const val NEW_MESSAGE_SLIDE_MAX_ITEMS = 3

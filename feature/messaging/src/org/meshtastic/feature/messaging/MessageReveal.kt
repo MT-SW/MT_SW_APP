@@ -187,7 +187,8 @@ internal fun rememberMessageReveal(
             if (index < 0) continue
             state.scrollingItself = true
             try {
-                listState.animateScrollToItem(index)
+                // Straight there: the message itself grows in and pushes the older ones up.
+                listState.scrollToItem(index)
             } catch (e: CancellationException) {
                 // A finger on the list stops the slide; the queue waits until the person is back at the end.
                 currentCoroutineContext().ensureActive()

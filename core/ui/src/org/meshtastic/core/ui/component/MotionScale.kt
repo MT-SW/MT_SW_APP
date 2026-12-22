@@ -22,6 +22,7 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -33,17 +34,19 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
-import kotlin.math.roundToInt
 
 private const val POP_MS = 320
 private const val POP_FROM_SCALE = 0.85f
@@ -209,32 +212,49 @@ fun ExpandMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Comp
  * decided by the caller, [fromLocal] says which side the message belongs to (the own ones are on the right).
  */
 @Composable
-fun Modifier.arriveIn(isNew: Boolean, fromLocal: Boolean, key: Any? = Unit): Modifier {
+fun Modifier.arriveIn(
+    isNew: Boolean,
+    fromLocal: Boolean,
+    key: Any? = Unit,
+    onRunning: (Boolean) -> Unit = {},
+): Modifier {
     val scale = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
     if (!isNew || scale <= 0f) return this
     val style = rememberUiOptions()[UiOptions.MESSAGE_MOTION_STYLE]
     val progress = remember(key) { Animatable(0f) }
+    val running by rememberUpdatedState(onRunning)
     LaunchedEffect(key, scale) {
-        progress.animateTo(1f, tween((ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = Decelerate))
+        running(true)
+        try {
+            progress.animateTo(1f, tween((ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = FastOutSlowInEasing))
+        } finally {
+            running(false)
+        }
     }
     val density = LocalDensity.current
     val distancePx = with(density) { (ARRIVE_RISE_DP * scale.coerceAtMost(ARRIVE_MAX_SCALE)).dp.toPx() }
     val side = if (fromLocal) 1f else -1f
-    return graphicsLayer {
-        val left = 1f - progress.value
-        alpha = progress.value
-        when (style) {
-            UiOptions.MESSAGE_MOTION_RISE -> translationY = distancePx * left
+    // The row grows from nothing, so the older ones are pushed up by the same steps: one movement, no jumps.
+    return layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        val height = (placeable.height * progress.value).roundToInt()
+        layout(placeable.width, height) { placeable.place(0, 0) }
+    }
+        .graphicsLayer {
+            val left = 1f - progress.value
+            alpha = progress.value
+            when (style) {
+                UiOptions.MESSAGE_MOTION_RISE -> translationY = distancePx * left
 
-            UiOptions.MESSAGE_MOTION_SIDE -> translationX = distancePx * ARRIVE_SIDE_FACTOR * left * side
+                UiOptions.MESSAGE_MOTION_SIDE -> translationX = distancePx * ARRIVE_SIDE_FACTOR * left * side
 
-            UiOptions.MESSAGE_MOTION_GROW -> {
-                val grow = ARRIVE_GROW_FROM + (1f - ARRIVE_GROW_FROM) * progress.value
-                scaleX = grow
-                scaleY = grow
+                UiOptions.MESSAGE_MOTION_GROW -> {
+                    val grow = ARRIVE_GROW_FROM + (1f - ARRIVE_GROW_FROM) * progress.value
+                    scaleX = grow
+                    scaleY = grow
+                }
             }
         }
-    }
 }
 
 /**
