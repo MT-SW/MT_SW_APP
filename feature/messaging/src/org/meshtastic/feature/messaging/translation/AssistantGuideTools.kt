@@ -30,6 +30,7 @@ package org.meshtastic.feature.messaging.translation
 import co.touchlab.kermit.Logger
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
+import kotlinx.coroutines.CancellationException
 import org.jetbrains.compose.resources.StringResource
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.resources.Res
@@ -112,7 +113,6 @@ import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.theme
 import org.meshtastic.core.resources.translator_title
 import org.meshtastic.core.resources.ui_scale
-import kotlinx.coroutines.CancellationException
 
 /** Collects the buttons the assistant wants to show under its next answer. */
 class AssistantActionCollector {
