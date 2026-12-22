@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Compară legăturile</string>
+    <string name="planner_compare_title">Locul %1$d: legături cu nodurile din apropiere</string>
+    <string name="planner_compare_summary">Ar trebui să ajungă: %1$d de la acest loc, %2$d de la punctul de start. Auzite direct acum: %3$d din %4$d.</string>
+    <string name="planner_compare_hint">O marjă peste 0 dB înseamnă că cele două ar trebui să se audă. Predicțiile folosesc doar terenul; ce se aude vine de la dispozitivul dumneavoastră.</string>
+    <string name="planner_compare_predicted">Prevăzut aici: %1$s · la start: %2$s</string>
+    <string name="planner_compare_heard">Auzit direct acum: SNR %1$s</string>
+    <string name="planner_compare_hops">Auzit indirect acum, sărituri: %1$d</string>
+    <string name="planner_compare_empty">Niciun nod cu poziție în rază.</string>
+</resources>

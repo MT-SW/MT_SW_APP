@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Krahaso lidhjet</string>
+    <string name="planner_compare_title">Vendi %1$d: lidhje me nyjet e afërta</string>
+    <string name="planner_compare_summary">Duhet të arrijë: %1$d nga ky vend, %2$d nga pika fillestare. Dëgjohet drejtpërdrejt tani: %3$d nga %4$d.</string>
+    <string name="planner_compare_hint">Marzhi mbi 0 dB do të thotë se të dyja duhet të dëgjojnë njëra-tjetrën. Parashikimet përdorin vetëm terrenin; ajo që dëgjohet vjen nga pajisja juaj.</string>
+    <string name="planner_compare_predicted">Parashikuar këtu: %1$s · në fillim: %2$s</string>
+    <string name="planner_compare_heard">Dëgjohet drejtpërdrejt tani: SNR %1$s</string>
+    <string name="planner_compare_hops">Dëgjohet tani indirekt, kërcime: %1$d</string>
+    <string name="planner_compare_empty">Nuk ka nyje me pozicion brenda rrezes.</string>
+</resources>

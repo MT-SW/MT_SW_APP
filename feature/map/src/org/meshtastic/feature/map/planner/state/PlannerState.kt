@@ -18,6 +18,11 @@
 
 package org.meshtastic.feature.map.planner.state
 
+import kotlin.math.abs
+import kotlin.math.log10
+import kotlin.math.log2
+import kotlin.math.min
+import kotlin.math.pow
 import org.meshtastic.core.model.antenna.AntennaPatterns
 import org.meshtastic.core.model.antenna.FeederBuilder
 import org.meshtastic.core.model.antenna.FeederConfig
@@ -30,6 +35,7 @@ import org.meshtastic.feature.map.planner.LinkResult
 import org.meshtastic.feature.map.planner.PlannerBands
 import org.meshtastic.feature.map.planner.ProfileSeries
 import org.meshtastic.feature.map.planner.SiteCandidate
+import org.meshtastic.feature.map.planner.SiteComparison
 import org.meshtastic.feature.map.planner.data.ClutterHeights
 import org.meshtastic.feature.map.planner.data.ClutterProgress
 import org.meshtastic.feature.map.planner.data.ClutterStats
@@ -38,11 +44,6 @@ import org.meshtastic.feature.map.planner.data.PlannerClutterFailure
 import org.meshtastic.feature.map.planner.data.PlannerWeatherError
 import org.meshtastic.feature.map.planner.data.PropagationConditions
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
-import kotlin.math.abs
-import kotlin.math.log10
-import kotlin.math.log2
-import kotlin.math.min
-import kotlin.math.pow
 
 /** The two link ends. */
 enum class PlannerSide {
@@ -314,6 +315,12 @@ data class PlannerUiState(
     // ---- search for the best place ----
     /** How far (km) from the point of [coverageSide] a better place is looked for. */
     val siteRadiusKm: Double = 2.0,
+    /** How many places the search gives. */
+    val siteCount: Int = 3,
+    /** The point the places were searched around. */
+    val siteCenter: GeoPoint? = null,
+    val comparison: SiteComparison? = null,
+    val comparing: Boolean = false,
     /** 0..1 while the search runs, null otherwise. */
     val siteProgress: Float? = null,
     val sites: List<SiteCandidate> = emptyList(),

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Bera saman tengingar</string>
+    <string name="planner_compare_title">Staður %1$d: tengingar við hnúta í nágrenninu</string>
+    <string name="planner_compare_summary">Ætti að ná: %1$d frá þessum stað, %2$d frá upphafspunkti. Heyrist beint núna: %3$d af %4$d.</string>
+    <string name="planner_compare_hint">Framlegð yfir 0 dB þýðir að þau ættu að heyra hvort í öðru. Spár nota aðeins landslag; það sem heyrist kemur úr tækinu þínu.</string>
+    <string name="planner_compare_predicted">Spáð hér: %1$s · við upphaf: %2$s</string>
+    <string name="planner_compare_heard">Heyrist beint núna: SNR %1$s</string>
+    <string name="planner_compare_hops">Heyrist óbeint núna, stökk: %1$d</string>
+    <string name="planner_compare_empty">Engir hnútar með staðsetningu innan drægni.</string>
+</resources>

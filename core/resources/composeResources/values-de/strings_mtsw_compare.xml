@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Verbindungen vergleichen</string>
+    <string name="planner_compare_title">Ort %1$d: Verbindungen zu Knoten in der Nähe</string>
+    <string name="planner_compare_summary">Sollte erreichbar sein: %1$d von diesem Ort, %2$d vom Startpunkt. Jetzt direkt gehört: %3$d von %4$d.</string>
+    <string name="planner_compare_hint">Ein Puffer über 0 dB bedeutet, dass sich beide hören sollten. Vorhersagen nutzen nur das Gelände; was gehört wird, kommt von Ihrem Gerät.</string>
+    <string name="planner_compare_predicted">Hier vorhergesagt: %1$s · am Start: %2$s</string>
+    <string name="planner_compare_heard">Jetzt direkt gehört: SNR %1$s</string>
+    <string name="planner_compare_hops">Jetzt indirekt gehört, Sprünge: %1$d</string>
+    <string name="planner_compare_empty">Keine Knoten mit Position in Reichweite.</string>
+</resources>

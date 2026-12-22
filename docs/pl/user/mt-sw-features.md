@@ -95,7 +95,7 @@ Planer symuluje zasięg łącza radiowego między dwoma punktami **A** i **B**, 
 - **Eksport** do PDF, CSV, KML, GeoJSON, JSON (wszystkie dane raportu: sekcje, profil terenu, punkty i komórki zasięgu) i PNG.
 
 Planer otwiera przycisk **Planer** w szczegółach węzła, obok kompasu.
-- **Najlepsze miejsce na węzeł** — planer wskazuje trzy miejsca o największym zasięgu: wokół wybranego punktu albo Twojej lokalizacji (do 20 km) oraz przy węźle z przycisku w jego szczegółach (100 m–1 km). Wejście także z „Funkcje MT_SW”. Bierze pod uwagę sam teren.
+- **Najlepsze miejsce na węzeł** — aplikacja wskazuje miejsca o największym zasięgu (do wyboru 1, 3, 5 lub 8) jako ponumerowane pinezki na mapie z listą, o ile lepiej niż teraz: wokół wybranego punktu albo Twojej lokalizacji (do 20 km) oraz przy węźle z przycisku w jego szczegółach (100 m–1 km). Wejście także z „Funkcje MT_SW”. Bierze pod uwagę sam teren.
 
 ## Propagacja na mapie
 

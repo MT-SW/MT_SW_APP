@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Líon na n-áiteanna</string>
+    <string name="planner_sites_button">Áiteanna (%1$d)</string>
+    <string name="planner_sites_title">Áiteanna molta</string>
+    <string name="planner_sites_legend">Is é uimhir na bioráin a háit sa rangú: clúdaíonn 1 an talamh is mó. Measúnaítear ar an tír-raon amháin.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, treo %3$d°, clúdach %4$d%</string>
+    <string name="planner_sites_better">%1$d pointe níos fearr ná an pointe tosaigh</string>
+    <string name="planner_sites_worse">%1$d pointe níos measa ná an pointe tosaigh</string>
+    <string name="planner_sites_same">Thart ar an gcéanna leis an bpointe tosaigh</string>
+    <string name="planner_sites_remove">Bain na bioráin</string>
+    <string name="planner_sites_coverage">Taispeáin an clúdach</string>
+    <string name="planner_sites_searching">Áiteanna á lorg…</string>
+    <string name="planner_sites_none">Níor aimsíodh áiteanna (gan sonraí tíre).</string>
+</resources>

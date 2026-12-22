@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Antal platser</string>
+    <string name="planner_sites_button">Platser (%1$d)</string>
+    <string name="planner_sites_title">Föreslagna platser</string>
+    <string name="planner_sites_legend">Nålens nummer är dess plats i rankingen: 1 täcker mest terräng. Bedöms endast utifrån terrängen.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, riktning %3$d°, täckning %4$d%</string>
+    <string name="planner_sites_better">%1$d poäng bättre än startpunkten</string>
+    <string name="planner_sites_worse">%1$d poäng sämre än startpunkten</string>
+    <string name="planner_sites_same">Ungefär samma som startpunkten</string>
+    <string name="planner_sites_remove">Ta bort nålar</string>
+    <string name="planner_sites_coverage">Visa täckning</string>
+    <string name="planner_sites_searching">Söker platser…</string>
+    <string name="planner_sites_none">Inga platser hittades (ingen terrängdata).</string>
+</resources>

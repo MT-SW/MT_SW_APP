@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">عدد الأماكن</string>
+    <string name="planner_sites_button">الأماكن (%1$d)</string>
+    <string name="planner_sites_title">الأماكن المقترحة</string>
+    <string name="planner_sites_legend">رقم الدبوس هو ترتيبه في القائمة: الرقم 1 يغطي أكبر مساحة. التقييم يعتمد على التضاريس فقط.</string>
+    <string name="planner_sites_row">%1$d. %2$d م، الاتجاه %3$d°، التغطية %4$d%</string>
+    <string name="planner_sites_better">أفضل بـ %1$d نقطة من نقطة البداية</string>
+    <string name="planner_sites_worse">أسوأ بـ %1$d نقطة من نقطة البداية</string>
+    <string name="planner_sites_same">تقريبا مثل نقطة البداية</string>
+    <string name="planner_sites_remove">إزالة الدبابيس</string>
+    <string name="planner_sites_coverage">عرض التغطية</string>
+    <string name="planner_sites_searching">جارٍ البحث عن أماكن…</string>
+    <string name="planner_sites_none">لم يتم العثور على أماكن (لا توجد بيانات تضاريس).</string>
+</resources>

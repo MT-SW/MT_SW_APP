@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Порівняти сполучення</string>
+    <string name="planner_compare_title">Місце %1$d: сполучення з сусідніми вузлами</string>
+    <string name="planner_compare_summary">Має досягати: %1$d з цього місця, %2$d з початкової точки. Зараз чути напряму: %3$d з %4$d.</string>
+    <string name="planner_compare_hint">Запас понад 0 dB означає, що обидва мають чути один одного. Прогнози враховують лише рельєф; те, що чутно, надходить з вашого пристрою.</string>
+    <string name="planner_compare_predicted">Прогноз тут: %1$s · на старті: %2$s</string>
+    <string name="planner_compare_heard">Зараз чути напряму: SNR %1$s</string>
+    <string name="planner_compare_hops">Зараз чути опосередковано, стрибків: %1$d</string>
+    <string name="planner_compare_empty">Немає вузлів з позицією в зоні дії.</string>
+</resources>

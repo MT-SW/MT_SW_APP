@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Fjöldi staða</string>
+    <string name="planner_sites_button">Staðir (%1$d)</string>
+    <string name="planner_sites_title">Tillögur að stöðum</string>
+    <string name="planner_sites_legend">Númer nálar er staða hennar í röðinni: 1 þekur mest land. Metið eingöngu út frá landslagi.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, stefna %3$d°, þekja %4$d%</string>
+    <string name="planner_sites_better">%1$d stigum betri en upphafspunkturinn</string>
+    <string name="planner_sites_worse">%1$d stigum lakari en upphafspunkturinn</string>
+    <string name="planner_sites_same">Nokkurn veginn eins og upphafspunkturinn</string>
+    <string name="planner_sites_remove">Fjarlægja nálar</string>
+    <string name="planner_sites_coverage">Sýna þekju</string>
+    <string name="planner_sites_searching">Leita að stöðum…</string>
+    <string name="planner_sites_none">Engir staðir fundust (engin landslagsgögn).</string>
+</resources>

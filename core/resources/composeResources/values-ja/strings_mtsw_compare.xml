@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">リンクを比較</string>
+    <string name="planner_compare_title">地点 %1$d: 周辺ノードへのリンク</string>
+    <string name="planner_compare_summary">この地点から到達の見込み: %1$d、開始地点から: %2$d。現在直接受信: %3$d/%4$d。</string>
+    <string name="planner_compare_hint">0 dBを超える余裕は、両者が互いに受信できることを意味します。予測は地形のみを使用します。受信状況は端末から得られます。</string>
+    <string name="planner_compare_predicted">ここでの予測: %1$s · 開始地点: %2$s</string>
+    <string name="planner_compare_heard">現在直接受信: SNR %1$s</string>
+    <string name="planner_compare_hops">現在間接受信、ホップ数: %1$d</string>
+    <string name="planner_compare_empty">範囲内に位置のあるノードはありません。</string>
+</resources>

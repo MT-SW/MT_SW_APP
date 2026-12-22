@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Jämför länkar</string>
+    <string name="planner_compare_title">Plats %1$d: länkar till närliggande noder</string>
+    <string name="planner_compare_summary">Bör nå: %1$d från den här platsen, %2$d från startpunkten. Hörs direkt nu: %3$d av %4$d.</string>
+    <string name="planner_compare_hint">Marginal över 0 dB betyder att de två borde höra varandra. Prognoser använder bara terrängen; det som hörs kommer från din enhet.</string>
+    <string name="planner_compare_predicted">Förutsagt här: %1$s · vid start: %2$s</string>
+    <string name="planner_compare_heard">Hörs direkt nu: SNR %1$s</string>
+    <string name="planner_compare_hops">Hörs indirekt nu, hopp: %1$d</string>
+    <string name="planner_compare_empty">Inga noder med position inom räckvidd.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Paikkojen määrä</string>
+    <string name="planner_sites_button">Paikat (%1$d)</string>
+    <string name="planner_sites_title">Ehdotetut paikat</string>
+    <string name="planner_sites_legend">Neulan numero on sen sija sijoitusjärjestyksessä: 1 kattaa eniten maastoa. Arvioidaan vain maaston perusteella.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, suunta %3$d°, kattavuus %4$d%</string>
+    <string name="planner_sites_better">%1$d pistettä parempi kuin lähtöpaikka</string>
+    <string name="planner_sites_worse">%1$d pistettä huonompi kuin lähtöpaikka</string>
+    <string name="planner_sites_same">Suunnilleen sama kuin lähtöpaikka</string>
+    <string name="planner_sites_remove">Poista neulat</string>
+    <string name="planner_sites_coverage">Näytä kattavuus</string>
+    <string name="planner_sites_searching">Etsitään paikkoja…</string>
+    <string name="planner_sites_none">Paikkoja ei löytynyt (maastotietoja ei ole).</string>
+</resources>

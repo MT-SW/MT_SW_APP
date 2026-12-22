@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Número de lugares</string>
+    <string name="planner_sites_button">Lugares (%1$d)</string>
+    <string name="planner_sites_title">Lugares sugeridos</string>
+    <string name="planner_sites_legend">El número de un pin es su lugar en el ranking: el 1 cubre más terreno. Evaluado solo por el terreno.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, rumbo %3$d°, cobertura %4$d%</string>
+    <string name="planner_sites_better">%1$d puntos mejor que el punto de partida</string>
+    <string name="planner_sites_worse">%1$d puntos peor que el punto de partida</string>
+    <string name="planner_sites_same">Aproximadamente igual que el punto de partida</string>
+    <string name="planner_sites_remove">Quitar pines</string>
+    <string name="planner_sites_coverage">Mostrar cobertura</string>
+    <string name="planner_sites_searching">Buscando lugares…</string>
+    <string name="planner_sites_none">No se encontraron lugares (sin datos de terreno).</string>
+</resources>

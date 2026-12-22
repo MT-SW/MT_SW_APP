@@ -23,4 +23,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 /** Set when the planner is opened to look for the best place near a node: how far (km) to look, or null. */
 object BestSiteRequest {
     val radiusKm = MutableStateFlow<Double?>(null)
+
+    /** How many places to show. */
+    val count = MutableStateFlow(DEFAULT_COUNT)
+
+    /** True when the places are only to be pinned on the map (asked from a node), without opening the planner. */
+    val pinsOnly = MutableStateFlow(false)
+
+    const val DEFAULT_COUNT = 3
+    val COUNTS = listOf(1, 3, 5, 8)
 }

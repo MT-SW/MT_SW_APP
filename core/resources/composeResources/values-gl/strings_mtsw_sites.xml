@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Número de lugares</string>
+    <string name="planner_sites_button">Lugares (%1$d)</string>
+    <string name="planner_sites_title">Lugares suxeridos</string>
+    <string name="planner_sites_legend">O número dun alfinete é o seu posto na clasificación: o 1 cobre máis terreo. Avalíase só polo relevo.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, rumbo %3$d°, cobertura %4$d%</string>
+    <string name="planner_sites_better">%1$d puntos mellor que o punto de partida</string>
+    <string name="planner_sites_worse">%1$d puntos peor que o punto de partida</string>
+    <string name="planner_sites_same">Case igual que o punto de partida</string>
+    <string name="planner_sites_remove">Quitar alfinetes</string>
+    <string name="planner_sites_coverage">Mostrar cobertura</string>
+    <string name="planner_sites_searching">Buscando lugares…</string>
+    <string name="planner_sites_none">Non se atoparon lugares (sen datos do relevo).</string>
+</resources>

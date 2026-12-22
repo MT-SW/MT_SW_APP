@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Comparar enllaços</string>
+    <string name="planner_compare_title">Lloc %1$d: enllaços amb nodes propers</string>
+    <string name="planner_compare_summary">Previsió: %1$d des del lloc, %2$d des del punt inicial. Ara es rep directament: %3$d de %4$d.</string>
+    <string name="planner_compare_hint">Marge per sobre de 0 dB vol dir que tots dos es poden sentir. Les previsions només tenen en compte el relleu; el que es rep ve del dispositiu.</string>
+    <string name="planner_compare_predicted">Previst aquí: %1$s · al punt inicial: %2$s</string>
+    <string name="planner_compare_heard">Ara es rep directament: SNR %1$s</string>
+    <string name="planner_compare_hops">Ara es rep indirectament, salts: %1$d</string>
+    <string name="planner_compare_empty">Cap node amb posició dins del radi.</string>
+</resources>

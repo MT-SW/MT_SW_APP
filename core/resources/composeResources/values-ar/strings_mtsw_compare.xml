@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">مقارنة الروابط</string>
+    <string name="planner_compare_title">المكان %1$d: روابط مع العُقد المحيطة</string>
+    <string name="planner_compare_summary">يفترض أن يصل: %1$d من هذا المكان، و%2$d من نقطة البداية. يُسمع مباشرة الآن: %3$d من %4$d.</string>
+    <string name="planner_compare_hint">هامش أعلى من 0 dB يعني أن الاثنين يجب أن يسمع أحدهما الآخر. التوقعات تعتمد على التضاريس فقط، وما يُسمع يأتي من جهازك.</string>
+    <string name="planner_compare_predicted">المتوقع هنا: %1$s · عند البداية: %2$s</string>
+    <string name="planner_compare_heard">يُسمع مباشرة الآن: SNR %1$s</string>
+    <string name="planner_compare_hops">يُسمع الآن بشكل غير مباشر، القفزات: %1$d</string>
+    <string name="planner_compare_empty">لا توجد عُقد لها موقع ضمن النطاق.</string>
+</resources>

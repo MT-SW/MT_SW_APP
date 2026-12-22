@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">場所の数</string>
+    <string name="planner_sites_button">場所 (%1$d)</string>
+    <string name="planner_sites_title">おすすめの場所</string>
+    <string name="planner_sites_legend">ピンの番号はランキングでの順位です。1 が最も広い範囲をカバーします。地形のみで評価しています。</string>
+    <string name="planner_sites_row">%1$d. %2$d m、方位 %3$d°、カバー率 %4$d%</string>
+    <string name="planner_sites_better">出発点より %1$d 点良い</string>
+    <string name="planner_sites_worse">出発点より %1$d 点悪い</string>
+    <string name="planner_sites_same">出発点とほぼ同じ</string>
+    <string name="planner_sites_remove">ピンを削除</string>
+    <string name="planner_sites_coverage">カバー範囲を表示</string>
+    <string name="planner_sites_searching">場所を検索中…</string>
+    <string name="planner_sites_none">場所が見つかりませんでした（地形データがありません）。</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">השוואת קישורים</string>
+    <string name="planner_compare_title">מיקום %1$d: קישורים לצמתים בסביבה</string>
+    <string name="planner_compare_summary">אמור להגיע: %1$d ממיקום זה, %2$d מנקודת ההתחלה. נשמע כעת ישירות: %3$d מתוך %4$d.</string>
+    <string name="planner_compare_hint">מרווח מעל 0 dB פירושו ששני הצדדים אמורים לשמוע זה את זה. התחזיות משתמשות בטופוגרפיה בלבד; מה שנשמע מגיע מהמכשיר שלך.</string>
+    <string name="planner_compare_predicted">חיזוי כאן: %1$s · בנקודת ההתחלה: %2$s</string>
+    <string name="planner_compare_heard">נשמע כעת ישירות: SNR %1$s</string>
+    <string name="planner_compare_hops">נשמע כעת בעקיפין, קפיצות: %1$d</string>
+    <string name="planner_compare_empty">אין צמתים עם מיקום בטווח.</string>
+</resources>

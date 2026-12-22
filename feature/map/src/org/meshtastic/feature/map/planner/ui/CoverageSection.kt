@@ -46,6 +46,10 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
@@ -76,8 +80,10 @@ import org.meshtastic.core.resources.planner_site_find
 import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.resources.planner_site_mine
 import org.meshtastic.core.resources.planner_site_radius
-import org.meshtastic.core.resources.planner_site_result
 import org.meshtastic.core.resources.planner_site_use
+import org.meshtastic.core.resources.planner_sites_compare
+import org.meshtastic.core.resources.planner_sites_count
+import org.meshtastic.core.resources.planner_sites_coverage
 import org.meshtastic.core.resources.planner_unit_dbi
 import org.meshtastic.core.resources.planner_unit_km
 import org.meshtastic.core.resources.planner_unit_m
@@ -86,15 +92,12 @@ import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.core.ui.component.Slider
+import org.meshtastic.core.ui.util.BestSiteRequest
 import org.meshtastic.feature.map.planner.CoverageResult
 import org.meshtastic.feature.map.planner.marginAt
 import org.meshtastic.feature.map.planner.state.PlannerSide
 import org.meshtastic.feature.map.planner.state.PlannerUiState
 import org.meshtastic.feature.map.planner.state.PlannerViewModel
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.max
-import kotlin.math.roundToInt
 
 private const val GRID = 80
 private const val METERS_PER_DEG_LAT = 110_574.0
@@ -251,6 +254,16 @@ private fun BestSiteSearch(state: PlannerUiState, vm: PlannerViewModel) {
             min = 0.1,
             max = 20.0,
         )
+        Text(stringResource(Res.string.planner_sites_count), style = MaterialTheme.typography.bodyMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            BestSiteRequest.COUNTS.forEach { count ->
+                if (count == state.siteCount) {
+                    Button(onClick = {}) { Text("$count") }
+                } else {
+                    OutlinedButton(onClick = { vm.setSiteCount(count) }) { Text("$count") }
+                }
+            }
+        }
         val progress = state.siteProgress
         if (progress == null) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -266,24 +279,24 @@ private fun BestSiteSearch(state: PlannerUiState, vm: PlannerViewModel) {
             OutlinedButton(onClick = { vm.cancelSiteSearch() }) { Text(stringResource(Res.string.planner_cancel)) }
         }
         state.sites.forEachIndexed { index, site ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text =
-                    stringResource(
-                        Res.string.planner_site_result,
-                        index + 1,
-                        "${(site.distanceM / 10).roundToInt() / 100.0}",
-                        site.bearingDeg.roundToInt(),
-                        "${(site.share * 100).roundToInt()}%",
-                    ),
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                OutlinedButton(onClick = { vm.setPointFromMap(state.coverageSide, site.point.lat, site.point.lon) }) {
-                    Text(stringResource(Res.string.planner_site_use))
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(sitePlaceText(index + 1, site), style = MaterialTheme.typography.bodyMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { vm.compareSite(index + 1, site) }, enabled = !state.comparing) {
+                        Text(stringResource(Res.string.planner_sites_compare))
+                    }
+                    OutlinedButton(onClick = { vm.showSiteCoverage(site) }) {
+                        Text(stringResource(Res.string.planner_sites_coverage))
+                    }
+                    OutlinedButton(
+                        onClick = { vm.setPointFromMap(state.coverageSide, site.point.lat, site.point.lon) },
+                    ) {
+                        Text(stringResource(Res.string.planner_site_use))
+                    }
                 }
             }
         }
+        state.comparison?.let { SiteComparisonDialog(it, onDismiss = { vm.closeComparison() }) }
     }
 }
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Anzahl der Orte</string>
+    <string name="planner_sites_button">Orte (%1$d)</string>
+    <string name="planner_sites_title">Vorgeschlagene Orte</string>
+    <string name="planner_sites_legend">Die Nummer einer Nadel ist ihr Platz in der Rangliste: 1 deckt das meiste Gelände ab. Bewertet nur nach Gelände.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, Peilung %3$d°, Abdeckung %4$d%</string>
+    <string name="planner_sites_better">%1$d Punkte besser als der Startpunkt</string>
+    <string name="planner_sites_worse">%1$d Punkte schlechter als der Startpunkt</string>
+    <string name="planner_sites_same">Etwa gleich wie der Startpunkt</string>
+    <string name="planner_sites_remove">Nadeln entfernen</string>
+    <string name="planner_sites_coverage">Abdeckung anzeigen</string>
+    <string name="planner_sites_searching">Orte werden gesucht…</string>
+    <string name="planner_sites_none">Keine Orte gefunden (keine Geländedaten).</string>
+</resources>

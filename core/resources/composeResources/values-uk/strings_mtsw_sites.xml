@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Кількість місць</string>
+    <string name="planner_sites_button">Місця (%1$d)</string>
+    <string name="planner_sites_title">Запропоновані місця</string>
+    <string name="planner_sites_legend">Номер шпильки — це її місце в рейтингу: 1 охоплює найбільше місцевості. Оцінюється лише за рельєфом.</string>
+    <string name="planner_sites_row">%1$d. %2$d м, азимут %3$d°, покриття %4$d%</string>
+    <string name="planner_sites_better">На %1$d балів краще за початкову точку</string>
+    <string name="planner_sites_worse">На %1$d балів гірше за початкову точку</string>
+    <string name="planner_sites_same">Приблизно так само, як початкова точка</string>
+    <string name="planner_sites_remove">Видалити шпильки</string>
+    <string name="planner_sites_coverage">Показати покриття</string>
+    <string name="planner_sites_searching">Пошук місць…</string>
+    <string name="planner_sites_none">Місця не знайдено (немає даних про рельєф).</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Vertaa yhteyksiä</string>
+    <string name="planner_compare_title">Paikka %1$d: yhteydet lähellä oleviin solmuihin</string>
+    <string name="planner_compare_summary">Pitäisi ylettyä: %1$d tältä paikalta, %2$d lähtöpisteestä. Kuullaan nyt suoraan: %3$d / %4$d.</string>
+    <string name="planner_compare_hint">Marginaali yli 0 dB tarkoittaa, että molempien pitäisi kuulla toisensa. Ennusteet käyttävät vain maastoa; kuultu tulee omasta laitteesta.</string>
+    <string name="planner_compare_predicted">Ennuste täällä: %1$s · lähtöpisteessä: %2$s</string>
+    <string name="planner_compare_heard">Kuullaan nyt suoraan: SNR %1$s</string>
+    <string name="planner_compare_hops">Kuullaan nyt välillisesti, hyppyjä: %1$d</string>
+    <string name="planner_compare_empty">Ei solmuja, joilla on sijainti kantaman sisällä.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Number of places</string>
+    <string name="planner_sites_button">Places (%1$d)</string>
+    <string name="planner_sites_title">Suggested places</string>
+    <string name="planner_sites_legend">The number of a pin is its place in the ranking: 1 reaches the most ground. Judged by terrain only.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, bearing %3$d°, coverage %4$d%</string>
+    <string name="planner_sites_better">%1$d points better than the starting point</string>
+    <string name="planner_sites_worse">%1$d points worse than the starting point</string>
+    <string name="planner_sites_same">About the same as the starting point</string>
+    <string name="planner_sites_remove">Remove pins</string>
+    <string name="planner_sites_coverage">Show coverage</string>
+    <string name="planner_sites_searching">Looking for places…</string>
+    <string name="planner_sites_none">No places found (no terrain data).</string>
+    <string name="planner_sites_compare">Compare links</string>
+    <string name="planner_compare_title">Place %1$d: links to nodes around</string>
+    <string name="planner_compare_summary">Should reach: %1$d from this place, %2$d from the starting point. Heard directly now: %3$d of %4$d.</string>
+    <string name="planner_compare_hint">Margin above 0 dB means the two should hear each other. Predictions use terrain only; what is heard comes from your device.</string>
+    <string name="planner_compare_predicted">Predicted here: %1$s · at the start: %2$s</string>
+    <string name="planner_compare_heard">Heard now directly: SNR %1$s</string>
+    <string name="planner_compare_hops">Heard now through %1$d hops</string>
+    <string name="planner_compare_empty">No nodes with a position within range.</string>
+</resources>

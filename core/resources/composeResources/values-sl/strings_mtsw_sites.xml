@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Število mest</string>
+    <string name="planner_sites_button">Mesta (%1$d)</string>
+    <string name="planner_sites_title">Predlagana mesta</string>
+    <string name="planner_sites_legend">Številka zatiča je njegovo mesto na lestvici: 1 pokriva največ terena. Ocenjeno samo po reliefu.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, smer %3$d°, pokritost %4$d%</string>
+    <string name="planner_sites_better">Za %1$d točk boljše od izhodiščne točke</string>
+    <string name="planner_sites_worse">Za %1$d točk slabše od izhodiščne točke</string>
+    <string name="planner_sites_same">Približno enako kot izhodiščna točka</string>
+    <string name="planner_sites_remove">Odstrani zatiče</string>
+    <string name="planner_sites_coverage">Prikaži pokritost</string>
+    <string name="planner_sites_searching">Iskanje mest…</string>
+    <string name="planner_sites_none">Ni najdenih mest (ni podatkov o terenu).</string>
+</resources>

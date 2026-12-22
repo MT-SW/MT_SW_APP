@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Kohtade arv</string>
+    <string name="planner_sites_button">Kohad (%1$d)</string>
+    <string name="planner_sites_title">Soovitatud kohad</string>
+    <string name="planner_sites_legend">Nööli number on tema koht pingereas: 1 katab kõige rohkem maad. Hinnatakse ainult maastiku järgi.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, suund %3$d°, katvus %4$d%</string>
+    <string name="planner_sites_better">%1$d punkti parem kui lähtepunkt</string>
+    <string name="planner_sites_worse">%1$d punkti halvem kui lähtepunkt</string>
+    <string name="planner_sites_same">Umbes sama mis lähtepunkt</string>
+    <string name="planner_sites_remove">Eemalda nöörid</string>
+    <string name="planner_sites_coverage">Näita katvust</string>
+    <string name="planner_sites_searching">Kohtade otsimine…</string>
+    <string name="planner_sites_none">Kohti ei leitud (maastikuandmed puuduvad).</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Количество мест</string>
+    <string name="planner_sites_button">Места (%1$d)</string>
+    <string name="planner_sites_title">Предложенные места</string>
+    <string name="planner_sites_legend">Номер булавки — это её место в рейтинге: 1 покрывает больше всего местности. Оценка только по рельефу.</string>
+    <string name="planner_sites_row">%1$d. %2$d м, азимут %3$d°, покрытие %4$d%</string>
+    <string name="planner_sites_better">На %1$d баллов лучше начальной точки</string>
+    <string name="planner_sites_worse">На %1$d баллов хуже начальной точки</string>
+    <string name="planner_sites_same">Примерно так же, как начальная точка</string>
+    <string name="planner_sites_remove">Удалить булавки</string>
+    <string name="planner_sites_coverage">Показать покрытие</string>
+    <string name="planner_sites_searching">Поиск мест…</string>
+    <string name="planner_sites_none">Места не найдены (нет данных о рельефе).</string>
+</resources>

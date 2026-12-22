@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Porovnať spojenia</string>
+    <string name="planner_compare_title">Miesto %1$d: spojenia s okolitými uzlami</string>
+    <string name="planner_compare_summary">Malo by dosiahnuť: %1$d z tohto miesta, %2$d zo začiatočného bodu. Teraz počuté priamo: %3$d z %4$d.</string>
+    <string name="planner_compare_hint">Rezerva nad 0 dB znamená, že sa majú počuť. Predpovede berú do úvahy len terén; čo sa počuje, prichádza z vášho zariadenia.</string>
+    <string name="planner_compare_predicted">Predpoveď tu: %1$s · na začiatku: %2$s</string>
+    <string name="planner_compare_heard">Teraz počuté priamo: SNR %1$s</string>
+    <string name="planner_compare_hops">Teraz počuté nepriamo, skoky: %1$d</string>
+    <string name="planner_compare_empty">Žiadne uzly s pozíciou v dosahu.</string>
+</resources>

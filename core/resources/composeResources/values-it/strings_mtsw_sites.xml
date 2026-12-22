@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Numero di luoghi</string>
+    <string name="planner_sites_button">Luoghi (%1$d)</string>
+    <string name="planner_sites_title">Luoghi suggeriti</string>
+    <string name="planner_sites_legend">Il numero di un segnaposto è la sua posizione in classifica: il 1 copre più territorio. Valutato solo in base al terreno.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, rotta %3$d°, copertura %4$d%</string>
+    <string name="planner_sites_better">%1$d punti meglio del punto di partenza</string>
+    <string name="planner_sites_worse">%1$d punti peggio del punto di partenza</string>
+    <string name="planner_sites_same">Circa uguale al punto di partenza</string>
+    <string name="planner_sites_remove">Rimuovi segnaposto</string>
+    <string name="planner_sites_coverage">Mostra copertura</string>
+    <string name="planner_sites_searching">Ricerca di luoghi…</string>
+    <string name="planner_sites_none">Nessun luogo trovato (nessun dato sul terreno).</string>
+</resources>

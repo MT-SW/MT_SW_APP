@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Konpare koneksyon yo</string>
+    <string name="planner_compare_title">Kote %1$d: koneksyon ak nœuds ki toupre yo</string>
+    <string name="planner_compare_summary">Li ta dwe rive: %1$d depi kote sa a, %2$d depi pwen depar la. Yo tande dirèkteman kounye a: %3$d sou %4$d.</string>
+    <string name="planner_compare_hint">Yon majen ki pi wo pase 0 dB vle di tou de ta dwe tande youn lòt. Prediksyon yo itilize sèlman teren an; sa ki tande a soti nan aparèy ou an.</string>
+    <string name="planner_compare_predicted">Prediksyon isit la: %1$s · nan depa a: %2$s</string>
+    <string name="planner_compare_heard">Yo tande dirèkteman kounye a: SNR %1$s</string>
+    <string name="planner_compare_hops">Yo tande endirèkteman kounye a, saut: %1$d</string>
+    <string name="planner_compare_empty">Pa gen nœuds ak pozisyon nan pòte a.</string>
+</resources>

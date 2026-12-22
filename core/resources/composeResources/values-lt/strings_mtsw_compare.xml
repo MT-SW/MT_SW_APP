@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Palyginti ryšius</string>
+    <string name="planner_compare_title">Vieta %1$d: ryšiai su aplinkiniais mazgais</string>
+    <string name="planner_compare_summary">Turėtų pasiekti: %1$d iš šios vietos, %2$d iš pradinio taško. Dabar girdima tiesiogiai: %3$d iš %4$d.</string>
+    <string name="planner_compare_hint">Atsargos virš 0 dB reiškia, kad abu turėtų girdėti vienas kitą. Prognozės naudoja tik reljefą; girdimi duomenys ateina iš jūsų įrenginio.</string>
+    <string name="planner_compare_predicted">Čia prognozuojama: %1$s · pradžioje: %2$s</string>
+    <string name="planner_compare_heard">Dabar girdima tiesiogiai: SNR %1$s</string>
+    <string name="planner_compare_hops">Dabar girdima netiesiogiai, šuoliai: %1$d</string>
+    <string name="planner_compare_empty">Nėra mazgų su padėtimi nurodytame spinduliu.</string>
+</resources>

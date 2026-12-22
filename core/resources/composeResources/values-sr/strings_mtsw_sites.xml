@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Broj mesta</string>
+    <string name="planner_sites_button">Mesta (%1$d)</string>
+    <string name="planner_sites_title">Predložena mesta</string>
+    <string name="planner_sites_legend">Broj igle je njeno mesto na rang listi: 1 pokriva najviše terena. Ocenjuje se samo prema reljefu.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, smer %3$d°, pokrivenost %4$d%</string>
+    <string name="planner_sites_better">%1$d poena bolje od početne tačke</string>
+    <string name="planner_sites_worse">%1$d poena lošije od početne tačke</string>
+    <string name="planner_sites_same">Otprilike isto kao početna tačka</string>
+    <string name="planner_sites_remove">Ukloni igle</string>
+    <string name="planner_sites_coverage">Prikaži pokrivenost</string>
+    <string name="planner_sites_searching">Traženje mesta…</string>
+    <string name="planner_sites_none">Nije pronađeno nijedno mesto (nema podataka o terenu).</string>
+</resources>

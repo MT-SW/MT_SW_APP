@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Nombre de lieux</string>
+    <string name="planner_sites_button">Lieux (%1$d)</string>
+    <string name="planner_sites_title">Lieux suggérés</string>
+    <string name="planner_sites_legend">Le numéro de chaque épingle indique son rang : 1 couvre le plus de terrain. Évalué uniquement sur le relief.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, cap %3$d°, couverture %4$d%</string>
+    <string name="planner_sites_better">%1$d points de mieux que le point de départ</string>
+    <string name="planner_sites_worse">%1$d points de moins que le point de départ</string>
+    <string name="planner_sites_same">À peu près égal au point de départ</string>
+    <string name="planner_sites_remove">Retirer les épingles</string>
+    <string name="planner_sites_coverage">Afficher la couverture</string>
+    <string name="planner_sites_searching">Recherche de lieux…</string>
+    <string name="planner_sites_none">Aucun lieu trouvé (pas de données de relief).</string>
+</resources>

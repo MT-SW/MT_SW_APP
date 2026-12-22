@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Vietų skaičius</string>
+    <string name="planner_sites_button">Vietos (%1$d)</string>
+    <string name="planner_sites_title">Siūlomos vietos</string>
+    <string name="planner_sites_legend">Smeigtuko numeris yra jo vieta reitinge: 1 apima daugiausia žemės. Vertinama tik pagal reljefą.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, kryptis %3$d°, aprėptis %4$d%</string>
+    <string name="planner_sites_better">%1$d tašku geriau nei pradinis taškas</string>
+    <string name="planner_sites_worse">%1$d tašku prasčiau nei pradinis taškas</string>
+    <string name="planner_sites_same">Maždaug tiek pat, kiek pradinis taškas</string>
+    <string name="planner_sites_remove">Pašalinti smeigtukus</string>
+    <string name="planner_sites_coverage">Rodyti aprėptį</string>
+    <string name="planner_sites_searching">Ieškoma vietų…</string>
+    <string name="planner_sites_none">Vietų nerasta (nėra reljefo duomenų).</string>
+</resources>

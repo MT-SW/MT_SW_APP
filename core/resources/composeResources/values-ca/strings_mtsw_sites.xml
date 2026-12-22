@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Nombre de llocs</string>
+    <string name="planner_sites_button">Llocs (%1$d)</string>
+    <string name="planner_sites_title">Llocs suggerits</string>
+    <string name="planner_sites_legend">El número de cada xinxeta és el seu lloc a la classificació: 1 cobreix més terreny. Només es valora el relleu.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, rumb %3$d°, cobertura %4$d%</string>
+    <string name="planner_sites_better">%1$d punts millor que el punt inicial</string>
+    <string name="planner_sites_worse">%1$d punts pitjor que el punt inicial</string>
+    <string name="planner_sites_same">Gairebé igual que el punt inicial</string>
+    <string name="planner_sites_remove">Treu les xinxetes</string>
+    <string name="planner_sites_coverage">Mostra la cobertura</string>
+    <string name="planner_sites_searching">Cercant llocs…</string>
+    <string name="planner_sites_none">Cap lloc trobat (sense dades del relleu).</string>
+</resources>

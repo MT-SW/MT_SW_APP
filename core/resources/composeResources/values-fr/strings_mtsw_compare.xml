@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Comparer les liaisons</string>
+    <string name="planner_compare_title">Lieu %1$d : liaisons avec les nœuds voisins</string>
+    <string name="planner_compare_summary">Devrait atteindre : %1$d depuis ce lieu, %2$d depuis le point de départ. Entendus directement maintenant : %3$d sur %4$d.</string>
+    <string name="planner_compare_hint">Une marge au-dessus de 0 dB signifie que les deux devraient se capter. Les prévisions utilisent seulement le relief ; ce qui est entendu vient de votre appareil.</string>
+    <string name="planner_compare_predicted">Prévu ici : %1$s · au départ : %2$s</string>
+    <string name="planner_compare_heard">Entendu directement maintenant : SNR %1$s</string>
+    <string name="planner_compare_hops">Entendu indirectement maintenant, sauts : %1$d</string>
+    <string name="planner_compare_empty">Aucun nœud avec une position dans la portée.</string>
+</resources>

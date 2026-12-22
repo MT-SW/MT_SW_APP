@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Сравняване на връзките</string>
+    <string name="planner_compare_title">Място %1$d: връзки към околните възли</string>
+    <string name="planner_compare_summary">Трябва да достига: %1$d от това място, %2$d от началната точка. Сега се чува директно: %3$d от %4$d.</string>
+    <string name="planner_compare_hint">Запас над 0 dB означава, че двете трябва да се чуват. Прогнозите използват само релефа; чутото идва от вашето устройство.</string>
+    <string name="planner_compare_predicted">Прогноза тук: %1$s · при началото: %2$s</string>
+    <string name="planner_compare_heard">Сега се чува директно: SNR %1$s</string>
+    <string name="planner_compare_hops">Сега се чува косвено, скокове: %1$d</string>
+    <string name="planner_compare_empty">Няма възли с позиция в обхвата.</string>
+</resources>

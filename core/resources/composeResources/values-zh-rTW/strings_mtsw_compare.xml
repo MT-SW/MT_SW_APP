@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">比較連結</string>
+    <string name="planner_compare_title">位置 %1$d：與周邊節點的連結</string>
+    <string name="planner_compare_summary">應可到達：從此處 %1$d，從起點 %2$d。目前直接收到：%3$d / %4$d。</string>
+    <string name="planner_compare_hint">高於 0 dB 的餘裕表示兩者應能互相收到。預測僅考量地形；收到的資料來自您的裝置。</string>
+    <string name="planner_compare_predicted">此處預測：%1$s · 起點：%2$s</string>
+    <string name="planner_compare_heard">目前直接收到：SNR %1$s</string>
+    <string name="planner_compare_hops">目前間接收到，跳數：%1$d</string>
+    <string name="planner_compare_empty">範圍內沒有帶位置的節點。</string>
+</resources>

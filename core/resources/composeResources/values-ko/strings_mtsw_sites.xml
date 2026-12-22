@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">장소 수</string>
+    <string name="planner_sites_button">장소 (%1$d)</string>
+    <string name="planner_sites_title">추천 장소</string>
+    <string name="planner_sites_legend">핀 번호는 순위입니다. 1번이 가장 넓은 지역을 커버합니다. 지형만 기준으로 평가합니다.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, 방위 %3$d°, 커버리지 %4$d%</string>
+    <string name="planner_sites_better">출발점보다 %1$d점 더 좋음</string>
+    <string name="planner_sites_worse">출발점보다 %1$d점 더 나쁨</string>
+    <string name="planner_sites_same">출발점과 거의 같음</string>
+    <string name="planner_sites_remove">핀 제거</string>
+    <string name="planner_sites_coverage">커버리지 표시</string>
+    <string name="planner_sites_searching">장소를 찾는 중…</string>
+    <string name="planner_sites_none">장소를 찾지 못했습니다 (지형 데이터 없음).</string>
+</resources>

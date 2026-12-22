@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Aantal plekken</string>
+    <string name="planner_sites_button">Plekken (%1$d)</string>
+    <string name="planner_sites_title">Voorgestelde plekken</string>
+    <string name="planner_sites_legend">Het nummer van een speld is de plaats in de ranglijst: 1 dekt het meeste terrein. Alleen beoordeeld op basis van het terrein.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, koers %3$d°, dekking %4$d%</string>
+    <string name="planner_sites_better">%1$d punten beter dan het startpunt</string>
+    <string name="planner_sites_worse">%1$d punten slechter dan het startpunt</string>
+    <string name="planner_sites_same">Ongeveer hetzelfde als het startpunt</string>
+    <string name="planner_sites_remove">Spelden verwijderen</string>
+    <string name="planner_sites_coverage">Dekking tonen</string>
+    <string name="planner_sites_searching">Plekken zoeken…</string>
+    <string name="planner_sites_none">Geen plekken gevonden (geen terreingegevens).</string>
+</resources>

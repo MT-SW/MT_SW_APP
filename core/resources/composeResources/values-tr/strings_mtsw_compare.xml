@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Bağlantıları karşılaştır</string>
+    <string name="planner_compare_title">Konum %1$d: yakındaki düğümlere bağlantılar</string>
+    <string name="planner_compare_summary">Ulaşması beklenen: bu konumdan %1$d, başlangıç noktasından %2$d. Şu an doğrudan duyulan: %4$d içinden %3$d.</string>
+    <string name="planner_compare_hint">0 dB üzerindeki pay, ikisinin birbirini duyması gerektiği anlamına gelir. Tahminler yalnızca arazi verisini kullanır; duyulan veriler cihazınızdan gelir.</string>
+    <string name="planner_compare_predicted">Burada tahmin: %1$s · başlangıçta: %2$s</string>
+    <string name="planner_compare_heard">Şu an doğrudan duyulan: SNR %1$s</string>
+    <string name="planner_compare_hops">Şu an dolaylı duyulan, atlama: %1$d</string>
+    <string name="planner_compare_empty">Menzil içinde konumu olan düğüm yok.</string>
+</resources>

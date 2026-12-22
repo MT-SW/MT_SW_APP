@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Kantite kote</string>
+    <string name="planner_sites_button">Kote (%1$d)</string>
+    <string name="planner_sites_title">Kote yo sijere</string>
+    <string name="planner_sites_legend">Nimewo yon epeng se plas li nan klasman an: 1 kouvri pi anpil teren. Se sèlman teren an ki konte.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, direksyon %3$d°, kouvèti %4$d%</string>
+    <string name="planner_sites_better">%1$d pwen pi bon pase pwen depa a</string>
+    <string name="planner_sites_worse">%1$d pwen pi mal pase pwen depa a</string>
+    <string name="planner_sites_same">Prèske menm bagay ak pwen depa a</string>
+    <string name="planner_sites_remove">Retire epeng yo</string>
+    <string name="planner_sites_coverage">Montre kouvèti a</string>
+    <string name="planner_sites_searching">Ap chèche kote…</string>
+    <string name="planner_sites_none">Pa jwenn okenn kote (pa gen done teren).</string>
+</resources>

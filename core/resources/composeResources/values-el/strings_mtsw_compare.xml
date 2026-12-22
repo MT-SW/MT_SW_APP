@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Σύγκριση συνδέσεων</string>
+    <string name="planner_compare_title">Θέση %1$d: συνδέσεις με κόμβους γύρω</string>
+    <string name="planner_compare_summary">Θα έπρεπε να φτάνει: %1$d από αυτή τη θέση, %2$d από το αρχικό σημείο. Ακούγονται άμεσα τώρα: %3$d από %4$d.</string>
+    <string name="planner_compare_hint">Περιθώριο πάνω από 0 dB σημαίνει ότι οι δύο πρέπει να ακούνε ο ένας τον άλλο. Οι προβλέψεις χρησιμοποιούν μόνο το ανάγλυφο, ενώ ό,τι ακούγεται προέρχεται από τη συσκευή σας.</string>
+    <string name="planner_compare_predicted">Πρόβλεψη εδώ: %1$s · στην αρχή: %2$s</string>
+    <string name="planner_compare_heard">Ακούγεται άμεσα τώρα: SNR %1$s</string>
+    <string name="planner_compare_hops">Ακούγεται έμμεσα τώρα, άλματα: %1$d</string>
+    <string name="planner_compare_empty">Δεν υπάρχουν κόμβοι με θέση εντός εμβέλειας.</string>
+</resources>

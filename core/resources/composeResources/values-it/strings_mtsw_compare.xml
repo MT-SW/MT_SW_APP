@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Confronta i collegamenti</string>
+    <string name="planner_compare_title">Posizione %1$d: collegamenti con i nodi vicini</string>
+    <string name="planner_compare_summary">Dovrebbe raggiungere: %1$d da questa posizione, %2$d dal punto di partenza. Ora ricevuti direttamente: %3$d su %4$d.</string>
+    <string name="planner_compare_hint">Un margine sopra 0 dB significa che i due dovrebbero sentirsi. Le previsioni usano solo il terreno; ciò che viene ricevuto arriva dal dispositivo in uso.</string>
+    <string name="planner_compare_predicted">Previsto qui: %1$s · alla partenza: %2$s</string>
+    <string name="planner_compare_heard">Ora ricevuti direttamente: SNR %1$s</string>
+    <string name="planner_compare_hops">Ora ricevuti indirettamente, salti: %1$d</string>
+    <string name="planner_compare_empty">Nessun nodo con posizione nel raggio.</string>
+</resources>

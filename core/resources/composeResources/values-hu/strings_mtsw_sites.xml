@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Helyek száma</string>
+    <string name="planner_sites_button">Helyek (%1$d)</string>
+    <string name="planner_sites_title">Javasolt helyek</string>
+    <string name="planner_sites_legend">A jelölő száma a helyezését jelzi a rangsorban: az 1-es lefedi a legtöbb területet. Csak a domborzat alapján értékelve.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, irány %3$d°, lefedettség %4$d%</string>
+    <string name="planner_sites_better">%1$d ponttal jobb a kiindulópontnál</string>
+    <string name="planner_sites_worse">%1$d ponttal rosszabb a kiindulópontnál</string>
+    <string name="planner_sites_same">Nagyjából ugyanaz, mint a kiindulópont</string>
+    <string name="planner_sites_remove">Jelölők eltávolítása</string>
+    <string name="planner_sites_coverage">Lefedettség megjelenítése</string>
+    <string name="planner_sites_searching">Helyek keresése…</string>
+    <string name="planner_sites_none">Nem található hely (nincsenek domborzati adatok).</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Сравнить связи</string>
+    <string name="planner_compare_title">Место %1$d: связи с соседними узлами</string>
+    <string name="planner_compare_summary">Должно доходить: %1$d с этого места, %2$d от начальной точки. Сейчас слышно напрямую: %3$d из %4$d.</string>
+    <string name="planner_compare_hint">Запас выше 0 dB означает, что они должны слышать друг друга. Прогнозы учитывают только рельеф; то, что слышно, приходит с вашего устройства.</string>
+    <string name="planner_compare_predicted">Прогноз здесь: %1$s · в начале: %2$s</string>
+    <string name="planner_compare_heard">Сейчас слышно напрямую: SNR %1$s</string>
+    <string name="planner_compare_hops">Сейчас слышно через ретрансляцию, прыжков: %1$d</string>
+    <string name="planner_compare_empty">Нет узлов с позицией в зоне действия.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">מספר מקומות</string>
+    <string name="planner_sites_button">מקומות (%1$d)</string>
+    <string name="planner_sites_title">מקומות מומלצים</string>
+    <string name="planner_sites_legend">המספר של נעץ הוא מקומו בדירוג: 1 מכסה את השטח הגדול ביותר. ההערכה לפי שטח בלבד.</string>
+    <string name="planner_sites_row">%1$d. %2$d מטר, כיוון %3$d°, כיסוי %4$d%</string>
+    <string name="planner_sites_better">%1$d נקודות טובות יותר מנקודת ההתחלה</string>
+    <string name="planner_sites_worse">%1$d נקודות גרועות יותר מנקודת ההתחלה</string>
+    <string name="planner_sites_same">בערך כמו נקודת ההתחלה</string>
+    <string name="planner_sites_remove">הסר נעצים</string>
+    <string name="planner_sites_coverage">הצג כיסוי</string>
+    <string name="planner_sites_searching">מחפש מקומות…</string>
+    <string name="planner_sites_none">לא נמצאו מקומות (אין נתוני שטח).</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Comparar ligações</string>
+    <string name="planner_compare_title">Local %1$d: ligações a nós próximos</string>
+    <string name="planner_compare_summary">Deve alcançar: %1$d deste local, %2$d do ponto inicial. Ouvidos diretamente agora: %3$d de %4$d.</string>
+    <string name="planner_compare_hint">Uma margem acima de 0 dB significa que os dois se devem ouvir. As previsões usam apenas o terreno; o que é ouvido vem do seu dispositivo.</string>
+    <string name="planner_compare_predicted">Previsto aqui: %1$s · no início: %2$s</string>
+    <string name="planner_compare_heard">Ouvido diretamente agora: SNR %1$s</string>
+    <string name="planner_compare_hops">Ouvido indiretamente agora, saltos: %1$d</string>
+    <string name="planner_compare_empty">Não há nós com posição dentro do alcance.</string>
+</resources>

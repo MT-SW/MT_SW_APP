@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">링크 비교</string>
+    <string name="planner_compare_title">위치 %1$d: 주변 노드와의 링크</string>
+    <string name="planner_compare_summary">이 위치에서 도달 예상: %1$d, 시작 지점에서: %2$d. 현재 직접 수신: %3$d/%4$d.</string>
+    <string name="planner_compare_hint">0 dB를 넘는 여유는 두 기기가 서로 들려야 함을 뜻합니다. 예측은 지형만 사용하며, 수신 정보는 기기에서 가져옵니다.</string>
+    <string name="planner_compare_predicted">여기 예측: %1$s · 시작 지점: %2$s</string>
+    <string name="planner_compare_heard">현재 직접 수신: SNR %1$s</string>
+    <string name="planner_compare_hops">현재 간접 수신, 홉: %1$d</string>
+    <string name="planner_compare_empty">범위 내 위치가 있는 노드가 없습니다.</string>
+</resources>

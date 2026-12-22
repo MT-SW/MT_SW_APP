@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">地点数量</string>
+    <string name="planner_sites_button">地点 (%1$d)</string>
+    <string name="planner_sites_title">推荐地点</string>
+    <string name="planner_sites_legend">图钉编号即其排名：1 覆盖的地面最多。仅根据地形评估。</string>
+    <string name="planner_sites_row">%1$d. %2$d 米，方位 %3$d°，覆盖率 %4$d%</string>
+    <string name="planner_sites_better">比起点高 %1$d 分</string>
+    <string name="planner_sites_worse">比起点低 %1$d 分</string>
+    <string name="planner_sites_same">与起点大致相同</string>
+    <string name="planner_sites_remove">移除图钉</string>
+    <string name="planner_sites_coverage">显示覆盖范围</string>
+    <string name="planner_sites_searching">正在查找地点…</string>
+    <string name="planner_sites_none">未找到地点（无地形数据）。</string>
+</resources>

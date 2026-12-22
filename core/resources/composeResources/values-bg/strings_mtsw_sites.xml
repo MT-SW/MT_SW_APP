@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Брой места</string>
+    <string name="planner_sites_button">Места (%1$d)</string>
+    <string name="planner_sites_title">Предложени места</string>
+    <string name="planner_sites_legend">Номерът на иглата е нейното място в класацията: 1 покрива най-много терен. Оценката е само по релеф.</string>
+    <string name="planner_sites_row">%1$d. %2$d м, азимут %3$d°, покритие %4$d%</string>
+    <string name="planner_sites_better">С %1$d точки по-добре от началната точка</string>
+    <string name="planner_sites_worse">С %1$d точки по-зле от началната точка</string>
+    <string name="planner_sites_same">Почти същото като началната точка</string>
+    <string name="planner_sites_remove">Премахни иглите</string>
+    <string name="planner_sites_coverage">Покажи покритието</string>
+    <string name="planner_sites_searching">Търсене на места…</string>
+    <string name="planner_sites_none">Не са намерени места (няма данни за релефа).</string>
+</resources>

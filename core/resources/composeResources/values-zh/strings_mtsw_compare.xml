@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">比较链路</string>
+    <string name="planner_compare_title">位置 %1$d：与周边节点的链路</string>
+    <string name="planner_compare_summary">应可到达：从此处 %1$d，从起点 %2$d。当前直接收到：%3$d / %4$d。</string>
+    <string name="planner_compare_hint">高于 0 dB 的余量表示两者应能互相收到。预测仅考虑地形；收到的数据来自您的设备。</string>
+    <string name="planner_compare_predicted">此处预测：%1$s · 起点：%2$s</string>
+    <string name="planner_compare_heard">当前直接收到：SNR %1$s</string>
+    <string name="planner_compare_hops">当前间接收到，跳数：%1$d</string>
+    <string name="planner_compare_empty">范围内没有带位置的节点。</string>
+</resources>

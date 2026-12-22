@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Yer sayısı</string>
+    <string name="planner_sites_button">Yerler (%1$d)</string>
+    <string name="planner_sites_title">Önerilen yerler</string>
+    <string name="planner_sites_legend">İğnenin numarası sıralamadaki yeridir: 1 en çok araziyi kapsar. Yalnızca araziye göre değerlendirilir.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, yön %3$d°, kapsama %4$d%</string>
+    <string name="planner_sites_better">Başlangıç noktasından %1$d puan daha iyi</string>
+    <string name="planner_sites_worse">Başlangıç noktasından %1$d puan daha kötü</string>
+    <string name="planner_sites_same">Başlangıç noktasıyla hemen hemen aynı</string>
+    <string name="planner_sites_remove">İğneleri kaldır</string>
+    <string name="planner_sites_coverage">Kapsamayı göster</string>
+    <string name="planner_sites_searching">Yerler aranıyor…</string>
+    <string name="planner_sites_none">Yer bulunamadı (arazi verisi yok).</string>
+</resources>

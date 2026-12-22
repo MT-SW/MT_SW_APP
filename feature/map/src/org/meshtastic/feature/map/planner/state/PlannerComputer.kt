@@ -26,6 +26,9 @@
 
 package org.meshtastic.feature.map.planner.state
 
+import kotlin.math.atan2
+import kotlin.math.max
+import kotlin.math.min
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -43,6 +46,7 @@ import org.meshtastic.feature.map.planner.LinkBudget
 import org.meshtastic.feature.map.planner.LinkEnd
 import org.meshtastic.feature.map.planner.LinkInput
 import org.meshtastic.feature.map.planner.LinkResult
+import org.meshtastic.feature.map.planner.NeighbourLink
 import org.meshtastic.feature.map.planner.PathProfile
 import org.meshtastic.feature.map.planner.ProfileSeries
 import org.meshtastic.feature.map.planner.SiteCandidate
@@ -59,9 +63,6 @@ import org.meshtastic.feature.map.planner.data.PlannerElevationSource
 import org.meshtastic.feature.map.planner.data.PlannerWeatherResult
 import org.meshtastic.feature.map.planner.data.PlannerWeatherSource
 import org.meshtastic.feature.map.planner.data.PropagationConditions
-import kotlin.math.atan2
-import kotlin.math.max
-import kotlin.math.min
 
 /** Output of [PlannerComputer.compute]; the ViewModel merges it into [PlannerUiState]. */
 data class PlannerResults(
@@ -78,6 +79,11 @@ data class PlannerResults(
     val error: PlannerError?,
     val clutter: PlannerClutterStatus = PlannerClutterStatus.Idle,
 )
+
+private const val MAX_NEIGHBOURS = 12
+
+/** The terrain step of the single links, fine enough for places a few hundred metres apart. */
+private const val COMPARE_STEP_M = 30.0
 
 /**
  * The calculation pipeline as a plain suspend function (no ViewModel involved, so it is testable with fakes): terrain
@@ -309,38 +315,84 @@ class PlannerComputer(
      * point, judged by the reach over the bare terrain.
      */
     suspend fun findBestSites(state: PlannerUiState, onProgress: (Float) -> Unit = {}): List<SiteCandidate> {
-        val end = state.end(state.coverageSide)
-        val center = end.point ?: throw IllegalArgumentException("coverage side has no point")
+        val center =
+            state.end(state.coverageSide).point ?: throw IllegalArgumentException("coverage side has no point")
         val range = min(state.coverageMaxRangeKm, MAX_SITE_RANGE_KM)
         val sampler = elevation.prepareArea(center, state.siteRadiusKm + range)
-        val input =
-            CoverageInput(
-                center = center,
-                groundAltM = 0.0,
-                antennaHeightM = end.antennaHeightM,
-                txPowerDbm = end.txPowerDbm,
-                antennaGainDbi = end.antennaGainDbi,
-                feederLossDb = end.feederLossDb,
-                directional = end.patternKind.directional,
-                azimuthDeg = end.azimuthDeg,
-                beamwidthDeg = end.beamwidthDeg,
-                frontToBackDb = end.frontToBackDb,
-                tiltDeg = end.tiltDeg,
-                rxAntennaHeightM = state.coverageRxHeightM,
-                rxGainDbi = state.coverageRxGainDbi,
-                frequencyMHz = state.frequencyMHz,
-                bandwidthKhz = state.bandwidthKhz,
-                spreadingFactor = state.spreadingFactor,
-                noiseFigureDb = state.noiseFigureDb,
-                kFactor = state.kFactor,
-                surfaceRefractivity = state.surfaceRefractivity,
-                extraLossDb = state.extraLossDb,
-                groundReflection = state.groundReflection,
-                maxRangeKm = range,
-            )
+        val input = siteInput(state, center, range)
         return withContext(computeDispatcher) {
-            BestSite.find(input, state.siteRadiusKm * 1000.0, sampler, onProgress)
+            BestSite.find(input, state.siteRadiusKm * 1000.0, sampler, onProgress, state.siteCount)
         }
+    }
+
+    /**
+     * How the [nodes] around compare from [site] and from [start]: the predicted margins of both, next to what was really
+     * received from them. Only the [MAX_NEIGHBOURS] nearest within the planner's range.
+     */
+    suspend fun compareSite(
+        state: PlannerUiState,
+        site: GeoPoint,
+        start: GeoPoint,
+        nodes: List<PlannerNodeOption>,
+    ): List<NeighbourLink> {
+        val range = min(state.coverageMaxRangeKm, MAX_SITE_RANGE_KM)
+        val near =
+            nodes
+                .filterNot { it.isOurs }
+                .map { it to Geodesy.distanceM(start, GeoPoint(it.lat, it.lon)) }
+                .filter { (_, distance) -> distance > MIN_DISTANCE_M && distance <= range * 1000.0 }
+                .sortedBy { it.second }
+                .take(MAX_NEIGHBOURS)
+        if (near.isEmpty()) return emptyList()
+        val sampler = elevation.prepareArea(start, state.siteRadiusKm + range)
+        return withContext(computeDispatcher) {
+            near.map { (node, _) ->
+                val to = GeoPoint(node.lat, node.lon)
+                fun marginFrom(point: GeoPoint) = Coverage.marginTo(
+                    siteInput(state, point, range)
+                        .copy(groundAltM = sampler(point.lat, point.lon), stepM = COMPARE_STEP_M),
+                    to,
+                    sampler,
+                )
+                NeighbourLink(
+                    name = node.shortName.ifBlank { node.displayName },
+                    distanceM = Geodesy.distanceM(site, to),
+                    atSiteDb = marginFrom(site),
+                    atStartDb = marginFrom(start),
+                    heardSnrDb = node.snrDb?.takeIf { node.hopsAway == 0 },
+                    hopsAway = node.hopsAway,
+                )
+            }
+        }
+    }
+
+    /** The radio and station of the coverage side placed at [center]. */
+    private fun siteInput(state: PlannerUiState, center: GeoPoint, range: Double): CoverageInput {
+        val end = state.end(state.coverageSide)
+        return CoverageInput(
+            center = center,
+            groundAltM = 0.0,
+            antennaHeightM = end.antennaHeightM,
+            txPowerDbm = end.txPowerDbm,
+            antennaGainDbi = end.antennaGainDbi,
+            feederLossDb = end.feederLossDb,
+            directional = end.patternKind.directional,
+            azimuthDeg = end.azimuthDeg,
+            beamwidthDeg = end.beamwidthDeg,
+            frontToBackDb = end.frontToBackDb,
+            tiltDeg = end.tiltDeg,
+            rxAntennaHeightM = state.coverageRxHeightM,
+            rxGainDbi = state.coverageRxGainDbi,
+            frequencyMHz = state.frequencyMHz,
+            bandwidthKhz = state.bandwidthKhz,
+            spreadingFactor = state.spreadingFactor,
+            noiseFigureDb = state.noiseFigureDb,
+            kFactor = state.kFactor,
+            surfaceRefractivity = state.surfaceRefractivity,
+            extraLossDb = state.extraLossDb,
+            groundReflection = state.groundReflection,
+            maxRangeKm = range,
+        )
     }
 
     // ---- helpers ----

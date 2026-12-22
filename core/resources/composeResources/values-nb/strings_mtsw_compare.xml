@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Sammenlign koblinger</string>
+    <string name="planner_compare_title">Sted %1$d: koblinger til noder i nærheten</string>
+    <string name="planner_compare_summary">Skal nå: %1$d fra dette stedet, %2$d fra startpunktet. Hørt direkte nå: %3$d av %4$d.</string>
+    <string name="planner_compare_hint">Margin over 0 dB betyr at de to skal høre hverandre. Prediksjoner bruker bare terrenget; det som høres, kommer fra enheten din.</string>
+    <string name="planner_compare_predicted">Forutsagt her: %1$s · ved start: %2$s</string>
+    <string name="planner_compare_heard">Hørt direkte nå: SNR %1$s</string>
+    <string name="planner_compare_hops">Hørt indirekte nå, hopp: %1$d</string>
+    <string name="planner_compare_empty">Ingen noder med posisjon innenfor rekkevidde.</string>
+</resources>

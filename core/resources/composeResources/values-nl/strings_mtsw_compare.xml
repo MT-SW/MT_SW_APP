@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Verbindingen vergelijken</string>
+    <string name="planner_compare_title">Plek %1$d: verbindingen met knooppunten in de buurt</string>
+    <string name="planner_compare_summary">Zou moeten bereiken: %1$d vanaf deze plek, %2$d vanaf het startpunt. Nu direct gehoord: %3$d van %4$d.</string>
+    <string name="planner_compare_hint">Een marge boven 0 dB betekent dat de twee elkaar zouden moeten horen. Voorspellingen gebruiken alleen het terrein; wat gehoord wordt, komt van het eigen apparaat.</string>
+    <string name="planner_compare_predicted">Voorspeld hier: %1$s · bij start: %2$s</string>
+    <string name="planner_compare_heard">Nu direct gehoord: SNR %1$s</string>
+    <string name="planner_compare_hops">Nu indirect gehoord, sprongen: %1$d</string>
+    <string name="planner_compare_empty">Geen knooppunten met een positie binnen bereik.</string>
+</resources>

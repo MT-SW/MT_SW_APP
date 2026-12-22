@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Kapcsolatok összehasonlítása</string>
+    <string name="planner_compare_title">%1$d. hely: kapcsolatok a környező csomópontokkal</string>
+    <string name="planner_compare_summary">Várhatóan elér: %1$d innen, %2$d a kiindulási pontból. Most közvetlenül hallható: %3$d / %4$d.</string>
+    <string name="planner_compare_hint">A 0 dB feletti tartalék azt jelenti, hogy a kettőnek hallania kell egymást. Az előrejelzés csak a terepet veszi figyelembe; a hallott adatok az eszközétől származnak.</string>
+    <string name="planner_compare_predicted">Itt előrejelzett: %1$s · a kiindulási pontnál: %2$s</string>
+    <string name="planner_compare_heard">Most közvetlenül hallható: SNR %1$s</string>
+    <string name="planner_compare_hops">Most közvetetten hallható, ugrások: %1$d</string>
+    <string name="planner_compare_empty">Nincs hatótávolságon belüli, pozícióval rendelkező csomópont.</string>
+</resources>

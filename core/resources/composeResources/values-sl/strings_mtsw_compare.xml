@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Primerjaj povezave</string>
+    <string name="planner_compare_title">Mesto %1$d: povezave s sosednjimi vozlišči</string>
+    <string name="planner_compare_summary">Naj bi dosegel: %1$d s tega mesta, %2$d z izhodišča. Zdaj slišno neposredno: %3$d od %4$d.</string>
+    <string name="planner_compare_hint">Rezerva nad 0 dB pomeni, da bi se morala slišati. Napovedi upoštevajo le teren; slišano prihaja iz vaše naprave.</string>
+    <string name="planner_compare_predicted">Napovedano tukaj: %1$s · na začetku: %2$s</string>
+    <string name="planner_compare_heard">Zdaj slišno neposredno: SNR %1$s</string>
+    <string name="planner_compare_hops">Zdaj slišno posredno, skoki: %1$d</string>
+    <string name="planner_compare_empty">Ni vozlišč s položajem v dosegu.</string>
+</resources>

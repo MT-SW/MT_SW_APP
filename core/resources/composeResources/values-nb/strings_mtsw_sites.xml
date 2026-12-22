@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Antall steder</string>
+    <string name="planner_sites_button">Steder (%1$d)</string>
+    <string name="planner_sites_title">Foreslåtte steder</string>
+    <string name="planner_sites_legend">Nummeret på en nål er plasseringen i rangeringen: 1 dekker mest terreng. Vurdert kun ut fra terrenget.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, kurs %3$d°, dekning %4$d%</string>
+    <string name="planner_sites_better">%1$d poeng bedre enn startpunktet</string>
+    <string name="planner_sites_worse">%1$d poeng dårligere enn startpunktet</string>
+    <string name="planner_sites_same">Omtrent det samme som startpunktet</string>
+    <string name="planner_sites_remove">Fjern nåler</string>
+    <string name="planner_sites_coverage">Vis dekning</string>
+    <string name="planner_sites_searching">Leter etter steder…</string>
+    <string name="planner_sites_none">Fant ingen steder (ingen terrengdata).</string>
+</resources>

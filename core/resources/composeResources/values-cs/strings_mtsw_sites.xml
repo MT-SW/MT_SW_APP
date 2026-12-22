@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Počet míst</string>
+    <string name="planner_sites_button">Místa (%1$d)</string>
+    <string name="planner_sites_title">Navrhovaná místa</string>
+    <string name="planner_sites_legend">Číslo špendlíku je jeho pořadí v žebříčku: 1 pokrývá nejvíc území. Hodnoceno pouze podle terénu.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, azimut %3$d°, pokrytí %4$d%</string>
+    <string name="planner_sites_better">O %1$d bodů lepší než výchozí bod</string>
+    <string name="planner_sites_worse">O %1$d bodů horší než výchozí bod</string>
+    <string name="planner_sites_same">Přibližně stejné jako výchozí bod</string>
+    <string name="planner_sites_remove">Odebrat špendlíky</string>
+    <string name="planner_sites_coverage">Zobrazit pokrytí</string>
+    <string name="planner_sites_searching">Hledání míst…</string>
+    <string name="planner_sites_none">Nebyla nalezena žádná místa (chybí data o terénu).</string>
+</resources>

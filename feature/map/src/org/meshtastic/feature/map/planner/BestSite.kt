@@ -21,7 +21,14 @@ package org.meshtastic.feature.map.planner
 import kotlin.math.hypot
 
 /** A place for the node: how far and which way from the searched centre, and the share of the area it reaches. */
-data class SiteCandidate(val point: GeoPoint, val distanceM: Double, val bearingDeg: Double, val share: Double) {
+data class SiteCandidate(
+    val point: GeoPoint,
+    val distanceM: Double,
+    val bearingDeg: Double,
+    val share: Double,
+    /** How much more of the area it reaches than the searched centre does (negative: less). */
+    val gain: Double = 0.0,
+) {
     /** The position is user data and stays out of logs. */
     override fun toString(): String = "SiteCandidate"
 }
@@ -43,13 +50,14 @@ object BestSite {
         radiusM: Double,
         elevationAt: (lat: Double, lon: Double) -> Double,
         onProgress: (Float) -> Unit = {},
+        results: Int = RESULTS,
     ): List<SiteCandidate> {
         val spacing = radiusM / GRID_HALF
         val offsets =
             (-GRID_HALF..GRID_HALF)
                 .flatMap { x -> (-GRID_HALF..GRID_HALF).map { y -> x * spacing to y * spacing } }
                 .filter { (x, y) -> hypot(x, y) <= radiusM + 1.0 }
-        return offsets
+        val all = offsets
             .mapIndexed { index, (east, north) ->
                 val moved = Geodesy.destination(template.center, 90.0, east)
                 val point = Geodesy.destination(moved, 0.0, north)
@@ -72,8 +80,11 @@ object BestSite {
                     share = reachedShare(result),
                 )
             }
+        val here = all.minByOrNull { it.distanceM }?.share ?: 0.0
+        return all
+            .map { it.copy(gain = it.share - here) }
             .sortedWith(compareByDescending<SiteCandidate> { it.share }.thenBy { it.distanceM })
-            .take(RESULTS)
+            .take(results)
     }
 
     /** Far rings stand for more ground, so each reached sample counts by its distance. */

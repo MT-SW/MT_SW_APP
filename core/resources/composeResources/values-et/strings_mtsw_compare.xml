@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Ühenduste võrdlus</string>
+    <string name="planner_compare_title">Koht %1$d: ühendused ümbritsevate sõlmedega</string>
+    <string name="planner_compare_summary">Peaks ulatuma: %1$d sellest kohast, %2$d lähtepunktist. Praegu kuuldakse otse: %3$d %4$d-st.</string>
+    <string name="planner_compare_hint">Üle 0 dB varu tähendab, et mõlemad peaksid üksteist kuulma. Prognoosid arvestavad ainult maastikuga; kuuldu tuleb teie seadmest.</string>
+    <string name="planner_compare_predicted">Prognoos siin: %1$s · alguses: %2$s</string>
+    <string name="planner_compare_heard">Praegu kuuldakse otse: SNR %1$s</string>
+    <string name="planner_compare_hops">Praegu kuuldakse kaudselt, hüppeid: %1$d</string>
+    <string name="planner_compare_empty">Ulatuses pole asukohaga sõlmi.</string>
+</resources>

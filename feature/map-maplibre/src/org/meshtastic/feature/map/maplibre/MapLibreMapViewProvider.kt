@@ -54,6 +54,7 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.antenna.PlannerHandoff
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.Quality
+import org.meshtastic.core.ui.util.BestSiteRequest
 import org.meshtastic.core.ui.util.MapViewProvider
 import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.feature.map.MapLinksViewModel
@@ -90,8 +91,12 @@ import org.meshtastic.feature.map.maplibre.style.MapOverlays
 import org.meshtastic.feature.map.planner.ui.PlannerMapBridge
 import org.meshtastic.feature.map.planner.ui.PlannerMapPickBanner
 import org.meshtastic.feature.map.planner.ui.PlannerSheet
+import org.meshtastic.feature.map.planner.ui.SitePinsOverlay
 import org.meshtastic.feature.map.survey.SignalSurveyCellInfo
 import org.meshtastic.feature.map.survey.SignalSurveyViewModel
+
+private const val SITES_ZOOM = 15.0
+private const val SITES_TOP = 72
 
 /**
  * MapLibre implementation of [MapViewProvider], shared by the FOSS flavor and the desktop app.
@@ -186,6 +191,7 @@ class MapLibreMapViewProvider(
         SurveyCellSizeFollowsZoom(mapState)
 
         val plannerBridge = rememberPlannerBridge(mapState)
+        val scope = rememberCoroutineScope()
 
         // Following the user means the screen is the thing being watched — the Google flavor holds it awake for the
         // same reason, and a map that sleeps mid-walk is the one complaint a location-follow feature always draws.
@@ -236,6 +242,19 @@ class MapLibreMapViewProvider(
                     screen.plannerOpen = true
                 }
             }
+
+            SitePinsOverlay(
+                nodeNum = screen.sitesNodeNum,
+                onFocus = { lat, lon ->
+                    scope.launch {
+                        mapState.animateCamera(
+                            CameraUpdate(center = Position(longitude = lon, latitude = lat), zoom = SITES_ZOOM),
+                            CameraAnimation.Ease.Standard,
+                        )
+                    }
+                },
+                modifier = Modifier.align(Alignment.TopStart).padding(start = 8.dp, top = SITES_TOP.dp),
+            )
 
             PlannerSheet(
                 visible = screen.plannerOpen,
@@ -355,6 +374,9 @@ private class MapScreenState {
     var plannerNodeNum by mutableStateOf<Int?>(null)
     var overlays by mutableStateOf(MapOverlays.all)
 
+    /** The node whose surroundings are to be searched for better places. */
+    var sitesNodeNum by mutableStateOf<Int?>(null)
+
     /** The node "Show on map" asked to centre on and draw above the others; null for a plain visit to the map. */
     var focusNodeNum by mutableStateOf<Int?>(null)
 }
@@ -370,8 +392,13 @@ private fun rememberMapScreenState(waypointId: Int?, plannerNodeNum: Int?, focus
         state.focusNodeNum = focusNodeNum
         waypointId?.let { state.infoWaypointId = it }
         if (plannerNodeNum != null) {
-            state.plannerNodeNum = plannerNodeNum
-            state.plannerOpen = true
+            // Places asked from a node are only pinned on the map; everything else opens the planner.
+            if (BestSiteRequest.pinsOnly.value) {
+                state.sitesNodeNum = plannerNodeNum
+            } else {
+                state.plannerNodeNum = plannerNodeNum
+                state.plannerOpen = true
+            }
         }
     }
     return state

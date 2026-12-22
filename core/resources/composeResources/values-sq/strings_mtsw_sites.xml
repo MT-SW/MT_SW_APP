@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Numri i vendeve</string>
+    <string name="planner_sites_button">Vendet (%1$d)</string>
+    <string name="planner_sites_title">Vende të sugjeruara</string>
+    <string name="planner_sites_legend">Numri i një pine është vendi i saj në renditje: 1 mbulon më shumë tokë. Vlerësohet vetëm nga terreni.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, drejtimi %3$d°, mbulimi %4$d%</string>
+    <string name="planner_sites_better">%1$d pikë më mirë se pika fillestare</string>
+    <string name="planner_sites_worse">%1$d pikë më keq se pika fillestare</string>
+    <string name="planner_sites_same">Afërsisht e njëjtë me pikën fillestare</string>
+    <string name="planner_sites_remove">Hiq pinat</string>
+    <string name="planner_sites_coverage">Shfaq mbulimin</string>
+    <string name="planner_sites_searching">Po kërkohen vende…</string>
+    <string name="planner_sites_none">Nuk u gjetën vende (pa të dhëna për terrenin).</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Comparáid naisc</string>
+    <string name="planner_compare_title">Áit %1$d: naisc le nóid in aice láimhe</string>
+    <string name="planner_compare_summary">Ba cheart go sroichfeadh sé: %1$d ón áit seo, %2$d ón bpointe tosaigh. Cloistear go díreach anois: %3$d as %4$d.</string>
+    <string name="planner_compare_hint">Ciallaíonn ráta os cionn 0 dB go ba cheart go gcloisfeadh an dá cheann a chéile. Ní úsáideann tuartha ach an tír-raon; tagann an méid a chloistear ó do ghléas.</string>
+    <string name="planner_compare_predicted">Tuartha anseo: %1$s · ag an tús: %2$s</string>
+    <string name="planner_compare_heard">Cloistear go díreach anois: SNR %1$s</string>
+    <string name="planner_compare_hops">Cloistear go hindíreach anois, hopanna: %1$d</string>
+    <string name="planner_compare_empty">Níl aon nóid le suíomh laistigh den raon.</string>
+</resources>

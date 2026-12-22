@@ -344,6 +344,7 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     supportingText = stringResource(Res.string.planner_site_hint),
                     leadingIcon = MeshtasticIcons.PinDrop,
                 ) {
+                    BestSiteRequest.pinsOnly.value = false
                     BestSiteRequest.radiusKm.value = FEATURES_SITE_RADIUS_KM
                     onNavigate(MapRoute.Map(plannerNodeNum = settingsViewModel.myNodeNum))
                 }

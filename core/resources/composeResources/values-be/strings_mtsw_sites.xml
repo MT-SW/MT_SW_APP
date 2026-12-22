@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Колькасць месцаў</string>
+    <string name="planner_sites_button">Месцы (%1$d)</string>
+    <string name="planner_sites_title">Прапанаваныя месцы</string>
+    <string name="planner_sites_legend">Нумар булаўкі — гэта яе месца ў рэйтынгу: 1 пакрывае больш за ўсё тэрыторыі. Ацэнка толькі па рэльефе.</string>
+    <string name="planner_sites_row">%1$d. %2$d м, азімут %3$d°, покрыццё %4$d%</string>
+    <string name="planner_sites_better">На %1$d балаў лепш за пачатковую кропку</string>
+    <string name="planner_sites_worse">На %1$d балаў горш за пачатковую кропку</string>
+    <string name="planner_sites_same">Амаль гэтак жа, як пачатковая кропка</string>
+    <string name="planner_sites_remove">Выдаліць булаўкі</string>
+    <string name="planner_sites_coverage">Паказаць покрыццё</string>
+    <string name="planner_sites_searching">Пошук месцаў…</string>
+    <string name="planner_sites_none">Месцы не знойдзены (няма даных пра рэльеф).</string>
+</resources>

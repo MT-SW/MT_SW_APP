@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Comparar ligazóns</string>
+    <string name="planner_compare_title">Lugar %1$d: ligazóns con nodos próximos</string>
+    <string name="planner_compare_summary">Debería chegar: %1$d desde este lugar, %2$d desde o punto inicial. Agora escóitase directamente: %3$d de %4$d.</string>
+    <string name="planner_compare_hint">Unha marxe superior a 0 dB significa que os dous deberían escoitarse. As predicións usan só o terreo; o que se escoita vén do seu dispositivo.</string>
+    <string name="planner_compare_predicted">Predito aquí: %1$s · no inicio: %2$s</string>
+    <string name="planner_compare_heard">Agora escóitase directamente: SNR %1$s</string>
+    <string name="planner_compare_hops">Agora escóitase indirectamente, saltos: %1$d</string>
+    <string name="planner_compare_empty">Non hai nodos con posición dentro do alcance.</string>
+</resources>

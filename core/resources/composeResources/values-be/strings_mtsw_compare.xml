@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_compare">Параўнанне спасылак</string>
+    <string name="planner_compare_title">Месца %1$d: спасылкі да вузлоў паблізу</string>
+    <string name="planner_compare_summary">Павінна дасягаць: %1$d з гэтага месца, %2$d ад пачатковай кропкі. Зараз чуецца непасрэдна: %3$d з %4$d.</string>
+    <string name="planner_compare_hint">Запас вышэй за 0 dB азначае, што яны павінны чуць адзін аднаго. Прагнозы ўлічваюць толькі рэльеф; тое, што чуецца, паступае з вашай прылады.</string>
+    <string name="planner_compare_predicted">Прагноз тут: %1$s · на старце: %2$s</string>
+    <string name="planner_compare_heard">Зараз чуецца непасрэдна: SNR %1$s</string>
+    <string name="planner_compare_hops">Зараз чуецца апасродкавана, пераскокаў: %1$d</string>
+    <string name="planner_compare_empty">Няма вузлоў з пазіцыяй у зоне дзеяння.</string>
+</resources>

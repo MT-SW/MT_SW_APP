@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Liczba miejsc</string>
+    <string name="planner_sites_button">Miejsca (%1$d)</string>
+    <string name="planner_sites_title">Proponowane miejsca</string>
+    <string name="planner_sites_legend">Numer pinezki to miejsce w rankingu: 1 ma największy zasięg. Liczone tylko z ukształtowania terenu.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, azymut %3$d°, zasięg %4$d%</string>
+    <string name="planner_sites_better">O %1$d pkt lepiej niż w punkcie startowym</string>
+    <string name="planner_sites_worse">O %1$d pkt gorzej niż w punkcie startowym</string>
+    <string name="planner_sites_same">Podobnie jak w punkcie startowym</string>
+    <string name="planner_sites_remove">Usuń pinezki</string>
+    <string name="planner_sites_coverage">Pokaż zasięg</string>
+    <string name="planner_sites_searching">Szukam miejsc…</string>
+    <string name="planner_sites_none">Nie znaleziono miejsc (brak danych o terenie).</string>
+    <string name="planner_sites_compare">Porównaj połączenia</string>
+    <string name="planner_compare_title">Miejsce %1$d: połączenia z węzłami w okolicy</string>
+    <string name="planner_compare_summary">Powinno dosięgnąć: %1$d z tego miejsca, %2$d z punktu startowego. Teraz słyszane bezpośrednio: %3$d z %4$d.</string>
+    <string name="planner_compare_hint">Zapas powyżej 0 dB oznacza, że urządzenia powinny się słyszeć. Przewidywania biorą pod uwagę tylko teren; to, co słychać, pochodzi z Twojego urządzenia.</string>
+    <string name="planner_compare_predicted">Przewidywane tutaj: %1$s · w punkcie startowym: %2$s</string>
+    <string name="planner_compare_heard">Teraz słyszany bezpośrednio: SNR %1$s</string>
+    <string name="planner_compare_hops">Teraz słyszany przez %1$d skoki</string>
+    <string name="planner_compare_empty">Brak węzłów z pozycją w zasięgu.</string>
+</resources>

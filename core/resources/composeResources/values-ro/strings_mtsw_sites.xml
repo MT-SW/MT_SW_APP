@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Numărul de locuri</string>
+    <string name="planner_sites_button">Locuri (%1$d)</string>
+    <string name="planner_sites_title">Locuri sugerate</string>
+    <string name="planner_sites_legend">Numărul unui ac este locul său în clasament: 1 acoperă cel mai mult teren. Evaluat doar după relief.</string>
+    <string name="planner_sites_row">%1$d. %2$d m, direcție %3$d°, acoperire %4$d%</string>
+    <string name="planner_sites_better">Cu %1$d puncte mai bun decât punctul de plecare</string>
+    <string name="planner_sites_worse">Cu %1$d puncte mai slab decât punctul de plecare</string>
+    <string name="planner_sites_same">Aproximativ la fel ca punctul de plecare</string>
+    <string name="planner_sites_remove">Șterge acele</string>
+    <string name="planner_sites_coverage">Arată acoperirea</string>
+    <string name="planner_sites_searching">Se caută locuri…</string>
+    <string name="planner_sites_none">Nu s-au găsit locuri (fără date despre relief).</string>
+</resources>

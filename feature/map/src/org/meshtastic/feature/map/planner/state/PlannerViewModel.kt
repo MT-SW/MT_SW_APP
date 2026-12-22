@@ -32,6 +32,8 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import kotlin.math.max
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -52,6 +54,9 @@ import org.meshtastic.core.model.antenna.PatternKind
 import org.meshtastic.feature.map.planner.BuildingsLayer
 import org.meshtastic.feature.map.planner.CoverageLayer
 import org.meshtastic.feature.map.planner.PlannerBands
+import org.meshtastic.feature.map.planner.SiteCandidate
+import org.meshtastic.feature.map.planner.SiteComparison
+import org.meshtastic.feature.map.planner.SitePins
 import org.meshtastic.feature.map.planner.data.ClutterHeights
 import org.meshtastic.feature.map.planner.data.PlannerClutter
 import org.meshtastic.feature.map.planner.data.PlannerClutterSource
@@ -68,8 +73,6 @@ import org.meshtastic.feature.map.planner.export.PlannerProfileImage
 import org.meshtastic.feature.map.planner.export.PlannerReport
 import org.meshtastic.feature.map.planner.plannerRadioFromPreset
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
-import kotlin.math.max
-import kotlin.math.roundToInt
 
 /**
  * State holder of the native MT_SW Planner. Register scope: the host screen (Koin viewModel), so the state survives the
@@ -557,8 +560,58 @@ class PlannerViewModel(
 
     private var siteJob: Job? = null
 
+    fun setSiteCount(count: Int) {
+        SitePins.shown.value = emptyList()
+        _uiState.update { it.copy(siteCount = count, sites = emptyList()) }
+    }
+
+    /** Takes the pins off the map together with the list of places. */
+    fun clearSites() {
+        siteJob?.cancel()
+        SitePins.shown.value = emptyList()
+        _uiState.update { it.copy(sites = emptyList(), siteProgress = null) }
+    }
+
+    private var compareJob: Job? = null
+
+    /** Compares the links to the nodes around from place number [number] with those from the starting point. */
+    fun compareSite(number: Int, site: SiteCandidate) {
+        val snapshot = _uiState.value
+        val start = snapshot.siteCenter ?: return
+        compareJob?.cancel()
+        _uiState.update { it.copy(comparing = true, comparison = null) }
+        compareJob = viewModelScope.launch {
+            try {
+                val links = computer.compareSite(snapshot, site.point, start, nodesWithPosition.value)
+                Logger.i { "Planner: compared ${links.size} links for a place" }
+                _uiState.update { it.copy(comparing = false, comparison = SiteComparison(number, links)) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) { // out of memory is not an Exception
+                Logger.w { "Planner: the comparison failed: ${e::class.simpleName}" }
+                _uiState.update { it.copy(comparing = false, coverageError = PlannerError.COMPUTE_FAILED) }
+            }
+        }
+    }
+
+    fun closeComparison() {
+        compareJob?.cancel()
+        _uiState.update { it.copy(comparing = false, comparison = null) }
+    }
+
+    /** Puts the station in [site] and draws its coverage, keeping the list of places and their pins. */
+    fun showSiteCoverage(site: SiteCandidate) {
+        val kept = _uiState.value.sites
+        setPointFromMap(_uiState.value.coverageSide, site.point.lat, site.point.lon)
+        _uiState.update { it.copy(sites = kept) }
+        computeCoverage()
+    }
+
     fun setSiteRadiusKm(km: Double) {
-        if (!km.isNaN()) _uiState.update { it.copy(siteRadiusKm = km.coerceIn(0.1, 20.0), sites = emptyList()) }
+        if (!km.isNaN()) {
+            SitePins.shown.value = emptyList()
+            _uiState.update { it.copy(siteRadiusKm = km.coerceIn(0.1, 20.0), sites = emptyList()) }
+        }
     }
 
     /** Looks for better places around the point of the coverage side. */
@@ -569,13 +622,22 @@ class PlannerViewModel(
             return
         }
         siteJob?.cancel()
-        _uiState.update { it.copy(siteProgress = 0f, sites = emptyList(), coverageError = null) }
+        _uiState.update {
+            it.copy(
+                siteProgress = 0f,
+                sites = emptyList(),
+                coverageError = null,
+                siteCenter = snapshot.end(snapshot.coverageSide).point,
+                comparison = null,
+            )
+        }
         Logger.i { "Planner: looking for the best place within ${snapshot.siteRadiusKm} km" }
         siteJob = viewModelScope.launch {
             try {
                 val sites = computer.findBestSites(snapshot) { p -> _uiState.update { it.copy(siteProgress = p) } }
                 Logger.i { "Planner: ${sites.size} places found" }
                 _uiState.update { it.copy(sites = sites, siteProgress = null) }
+                SitePins.shown.value = sites
             } catch (e: CancellationException) {
                 throw e
             } catch (e: PlannerElevationException) {
@@ -617,6 +679,8 @@ class PlannerViewModel(
 
     /** Back to defaults (keeps nothing). */
     fun reset() {
+        siteJob?.cancel()
+        SitePins.shown.value = emptyList()
         computeJob?.cancel()
         coverageJob?.cancel()
         siteJob?.cancel()
@@ -814,6 +878,7 @@ class PlannerViewModel(
         if (_uiState.value.let { it.end(it.coverageSide).point } != before) {
             siteJob?.cancel()
             _uiState.update { it.copy(sites = emptyList(), siteProgress = null) }
+            SitePins.shown.value = emptyList()
         }
         if (recompute) scheduleRecompute()
     }

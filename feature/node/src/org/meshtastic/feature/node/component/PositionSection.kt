@@ -52,13 +52,13 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.util.toDistanceString
 import org.meshtastic.core.navigation.MapRoute
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.mesh_hud_open
 import org.meshtastic.core.resources.node_show_on_map
 import org.meshtastic.core.resources.open_compass
 import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.resources.planner_site_near_node
 import org.meshtastic.core.resources.planner_site_radius
+import org.meshtastic.core.resources.planner_sites_count
 import org.meshtastic.core.resources.planner_title
 import org.meshtastic.core.resources.trips_title
 import org.meshtastic.core.ui.component.FilledTonalButton
@@ -212,6 +212,7 @@ internal fun PositionInlineContent(
         }
         Spacer(Modifier.height(8.dp))
         var chooseRadius by remember { mutableStateOf(false) }
+        var chosenRadius by remember { mutableStateOf<Int?>(null) }
         if (chooseRadius) {
             // Around a node the search stays close by; wider areas are for the planner itself.
             MeshtasticDialog(
@@ -221,13 +222,26 @@ internal fun PositionInlineContent(
                 NEARBY_RADII_M.associate { meters ->
                     "$meters m" to
                         {
-                            chooseRadius = false
+                            chosenRadius = meters
+                        }
+                },
+                onDismiss = { chooseRadius = false },
+            )
+        }
+        chosenRadius?.let { meters ->
+            MeshtasticDialog(
+                title = stringResource(Res.string.planner_sites_count),
+                choices =
+                BestSiteRequest.COUNTS.associate { count ->
+                    "$count" to
+                        {
                             BestSiteRequest.radiusKm.value = meters / METERS_PER_KM
+                            BestSiteRequest.count.value = count
+                            BestSiteRequest.pinsOnly.value = true
                             onAction(NodeDetailAction.Navigate(MapRoute.Map(plannerNodeNum = node.num)))
                         }
                 },
-                dismissText = stringResource(Res.string.cancel),
-                onDismiss = { chooseRadius = false },
+                onDismiss = { chosenRadius = null },
             )
         }
         FilledTonalButton(

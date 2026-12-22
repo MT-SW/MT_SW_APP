@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_sites_count">Αριθμός τοποθεσιών</string>
+    <string name="planner_sites_button">Τοποθεσίες (%1$d)</string>
+    <string name="planner_sites_title">Προτεινόμενες τοποθεσίες</string>
+    <string name="planner_sites_legend">Ο αριθμός μιας πινέζας είναι η θέση της στην κατάταξη: το 1 καλύπτει τη μεγαλύτερη έκταση. Κρίνεται μόνο από το ανάγλυφο.</string>
+    <string name="planner_sites_row">%1$d. %2$d μ., πορεία %3$d°, κάλυψη %4$d%</string>
+    <string name="planner_sites_better">Κατά %1$d βαθμούς καλύτερη από το σημείο εκκίνησης</string>
+    <string name="planner_sites_worse">Κατά %1$d βαθμούς χειρότερη από το σημείο εκκίνησης</string>
+    <string name="planner_sites_same">Περίπου ίδια με το σημείο εκκίνησης</string>
+    <string name="planner_sites_remove">Αφαίρεση πινεζών</string>
+    <string name="planner_sites_coverage">Εμφάνιση κάλυψης</string>
+    <string name="planner_sites_searching">Αναζήτηση τοποθεσιών…</string>
+    <string name="planner_sites_none">Δεν βρέθηκαν τοποθεσίες (δεν υπάρχουν δεδομένα εδάφους).</string>
+</resources>
