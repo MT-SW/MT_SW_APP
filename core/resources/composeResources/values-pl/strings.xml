@@ -219,7 +219,7 @@
     </plurals>
     <string name="calculating">Obliczanie…</string>
     <string name="call_sign">Znak wywoławczy</string>
-    <string name="call_sign_summary">Twój znak wywoławczy radioamatorski, do 8 znaków</string>
+    <string name="call_sign_summary">Twój znak wywoławczy radioamatorski, do 7 znaków</string>
     <string name="camera_permission">Pozwolenie na dostęp do kamery</string>
     <string name="camera_permission_rationale">Zezwól na dostęp do aparatu, aby skanować kody QR.</string>
     <string name="camera_unavailable">Nie udało się uruchomić aparatu. Spróbuj ponownie lub zamknij i otwórz skaner ponownie.</string>
@@ -894,7 +894,7 @@
     <string name="firmware_maintenance_unknown_softdevice">Ta aplikacja nie może potwierdzić, jakiego stosu Bluetooth używa to urządzenie, więc kasowanie nie jest bezpieczne. Użyj zamiast tego flashera internetowego na flasher.meshtastic.org.</string>
     <string name="firmware_maintenance_unsupported_device">To urządzenie nie obsługuje kasowania z poziomu aplikacji.</string>
     <string name="firmware_maintenance_upgrade_bootloader_action">Zaktualizuj bootloader</string>
-    <string name="firmware_maintenance_upgrade_confirm_text">To zainstaluje zaktualizowany bootloader na %1$s, co znacznie przyspieszy przyszłe aktualizacje przez Bluetooth. Firmware zostanie następnie zainstalowane ponownie.\n\nNie odłączaj urządzenia podczas tej operacji.</string>
+    <string name="firmware_maintenance_upgrade_confirm_text">Zainstaluje szybszy bootloader na %1$s, a potem ponownie firmware. Przyszłe aktualizacje przez Bluetooth będą dużo szybsze. Nie odłączaj urządzenia, dopóki operacja się nie skończy.</string>
     <string name="firmware_maintenance_upgrade_confirm_title">Zaktualizować bootloader?</string>
     <string name="firmware_maintenance_wrong_destination">Ta lokalizacja nie jest dyskiem aktualizacji urządzenia, więc nic nie zostało zapisane na urządzeniu. Wybierz dysk wymienny, który pojawia się, gdy urządzenie jest w trybie aktualizacji.</string>
     <string name="firmware_old">Oprogramowanie układowe radia jest zbyt stare, aby komunikować się z tą aplikacją. Aby uzyskać więcej informacji na ten temat, zobacz &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;nasz przewodnik instalacji oprogramowania układowego&lt;/a&gt;.</string>
@@ -1229,7 +1229,7 @@
     <string name="local_network_permission">Uprawnienie do sieci lokalnej</string>
     <string name="local_network_permission_blocked_rationale">Dostęp do sieci lokalnej jest wyłączony i Android nie zapyta ponownie. Radio w Twojej sieci Wi-Fi nie może zostać znalezione ani osiągnięte, dopóki nie włączysz go w ustawieniach aplikacji. Radio pod publicznym adresem lub przez VPN nie jest tym objęte.</string>
     <string name="local_network_permission_denied_hint">Dostęp do sieci lokalnej jest wyłączony dla MT_SW_APP. Jeśli to radio jest w Twojej sieci lokalnej, połączenie się nie powiedzie, dopóki nie zezwolisz na dostęp do sieci lokalnej w ustawieniach systemowych.</string>
-    <string name="local_network_permission_rationale">MT_SW_APP potrzebuje dostępu do sieci lokalnej, aby znaleźć radia w Twojej sieci Wi-Fi. Sprawdza tylko sieć, z którą jesteś już połączony. Bez tego nadal możesz połączyć się z radiem, wpisując jego adres.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP potrzebuje dostępu do sieci lokalnej, aby znajdować radia w Twojej sieci Wi-Fi i łączyć się z nimi. Sprawdza tylko sieć, z którą jesteś już połączony. Bez tego nie połączysz się z radiem w swojej sieci Wi-Fi, nawet wpisując jego adres; radio pod adresem publicznym lub przez VPN działa bez zmian.</string>
     <string name="local_stats_bad">Błędne %1$d</string>
     <string name="local_stats_battery">Bateria: %1$d%</string>
     <string name="local_stats_cpu">CPU</string>
@@ -1472,7 +1472,7 @@
     <string name="message_routing_error_got_nak_detail">Węzeł odrzucił tę wiadomość. Spróbuj ponownie.</string>
     <string name="message_routing_error_max_retransmit">Nie udało się dostarczyć do sieci mesh</string>
     <string name="message_routing_error_max_retransmit_detail">Żaden węzeł nie potwierdził tej wiadomości. Spróbuj ponownie, gdy będziesz mieć lepszy sygnał lub większy zasięg sieci mesh.</string>
-    <string name="message_routing_error_no_channel">Nie wybrano kanału</string>
+    <string name="message_routing_error_no_channel">Niezgodny kanał lub klucz</string>
     <string name="message_routing_error_no_channel_detail">Nadawca lub odbiorca nie mógł użyć pasującego kanału/klucza dla tej wiadomości.</string>
     <string name="message_routing_error_no_interface">Brak interfejsu radiowego</string>
     <string name="message_routing_error_no_interface_detail">Nadawca nie ma dostępnego interfejsu radiowego dla tej wiadomości.</string>

@@ -2715,7 +2715,7 @@
     <string name="local_network_permission">Local network permission</string>
     <string name="local_network_permission_blocked_rationale">Local network access is off and Android will not ask again. A radio on your Wi-Fi cannot be found or reached until you turn it on in app settings. A radio on a public address or over a VPN is unaffected.</string>
     <string name="local_network_permission_denied_hint">Local network access is turned off for Meshtastic. If this radio is on your local network, the connection will fail until you allow local network access in system settings.</string>
-    <string name="local_network_permission_rationale">Meshtastic needs local network access to find and reach radios on your Wi-Fi. It only looks on the network you are already connected to. Without it, a radio on your Wi-Fi cannot be reached even by typing its address; a radio on a public address or over a VPN is unaffected.</string>
+    <string name="local_network_permission_rationale">MT_SW_APP needs local network access to find and reach radios on your Wi-Fi. It only looks on the network you are already connected to. Without it, a radio on your Wi-Fi cannot be reached even by typing its address; a radio on a public address or over a VPN is unaffected.</string>
     <string name="local_stats_bad">Bad %1$d</string>
     <string name="local_stats_basic_enabled">Extra telemetry</string>
     <string name="local_stats_basic_enabled_desc">In the packet: number of nodes online and in total, traffic (sent, received, bad, duplicates, relayed, dropped), channel load and airtime, uptime and noise level.</string>

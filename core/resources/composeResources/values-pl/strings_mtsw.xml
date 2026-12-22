@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  MT_SW translations (largely machine made). Kept apart from the files of the original app.
+  Check with: python3 scripts/check-translations.py
+-->
+<resources>
+    <plurals name="new_nodes_seen_count">
+        <item quantity="one">Zauważono %1$d nowy węzeł</item>
+        <item quantity="few">Zauważono %1$d nowe węzły</item>
+        <item quantity="many">Zauważono %1$d nowych węzłów</item>
+        <item quantity="other">Zauważono %1$d nowego węzła</item>
+    </plurals>
+    <string name="schema_power_ocv_keywords">ocv|napięcie obwodu otwartego|bateria|kalibracja|ogniwo</string>
+</resources>

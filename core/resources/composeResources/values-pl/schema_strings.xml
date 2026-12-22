@@ -345,7 +345,7 @@
     <string name="schema_mqtt_root">Główny temat</string>
     <string name="schema_mqtt_root_description">Główny temat MQTT</string>
     <string name="schema_mqtt_tls_enabled">TLS włączony</string>
-    <string name="schema_mqtt_tls_enabled_description">TLS jest wymagany dla publicznego serwera MQTT Meshtastic.</string>
+    <string name="schema_mqtt_tls_enabled_description">Łączenie z serwerem MQTT przez szyfrowane połączenie TLS.</string>
     <string name="schema_mqtt_username">Nazwa użytkownika</string>
     <string name="schema_mqtt_username_description">Nazwa użytkownika MQTT</string>
     <string name="schema_neighborinfo_enabled">Włącz informacje o sąsiedzie</string>
