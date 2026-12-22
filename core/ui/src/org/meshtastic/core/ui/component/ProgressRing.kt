@@ -19,6 +19,7 @@
 
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -37,8 +38,10 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -50,16 +53,18 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.ui.theme.rememberUiOptions
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
+import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.ui.theme.rememberUiOptions
 
 private const val START_ANGLE = -90f
 private const val FULL_CIRCLE = 360f
@@ -248,14 +253,24 @@ fun SegmentedProgressRing(segments: List<Pair<Color, Float>>, modifier: Modifier
  */
 @Composable
 fun ProgressSpinner(modifier: Modifier = Modifier, size: Dp = 48.dp, color: Color = Color.Unspecified) {
+    // A short wait shows nothing at all and a longer one fades the circle in, so it never flashes for a moment.
+    val shown = remember { Animatable(0f) }
+    val still = LocalInspectionMode.current
+    LaunchedEffect(Unit) {
+        shown.animateTo(1f, tween(SPINNER_FADE_MILLIS, delayMillis = SPINNER_DELAY_MILLIS))
+    }
+    val faded = modifier.graphicsLayer { alpha = if (still) 1f else shown.value }
     if (rememberThinRings()) {
-        ThinProgressSpinner(size, color, modifier)
+        ThinProgressSpinner(size, color, faded)
     } else if (color == Color.Unspecified) {
-        CircularWavyProgressIndicator(modifier = modifier.size(size))
+        CircularWavyProgressIndicator(modifier = faded.size(size))
     } else {
-        CircularWavyProgressIndicator(modifier = modifier.size(size), color = color)
+        CircularWavyProgressIndicator(modifier = faded.size(size), color = color)
     }
 }
+
+private const val SPINNER_DELAY_MILLIS = 200
+private const val SPINNER_FADE_MILLIS = 250
 
 @Composable
 private fun ThinProgressSpinner(size: Dp, color: Color, modifier: Modifier = Modifier) {
