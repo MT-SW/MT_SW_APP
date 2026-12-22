@@ -20,6 +20,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
@@ -93,6 +94,14 @@ class TracerouteHandlerImplTest {
         withContext(Dispatchers.Default) { withTimeout(TIMEOUT_MS) { job.children.toList().joinAll() } }
     }
 
+    // The handler works in the radio session's scope, and in a browser reading a text resource suspends, so a test
+    // that expects an alert waits for it.
+    private suspend fun awaitAlert() {
+        withContext(Dispatchers.Default) {
+            withTimeout(TIMEOUT_MS) { serviceRepository.tracerouteResponse.first { it != null } }
+        }
+    }
+
     private fun response(requestId: Int, from: Int = REMOTE, to: Int = LOCAL) = MeshPacket.Builder()
         .also { wb ->
             wb.from = from
@@ -156,6 +165,7 @@ class TracerouteHandlerImplTest {
 
         handler.handleAndSettle(response(REQUEST_ID))
 
+        awaitAlert()
         val alert = assertNotNull(serviceRepository.tracerouteResponse.value)
         assertEquals(REQUEST_ID, alert.requestId)
     }
@@ -169,6 +179,7 @@ class TracerouteHandlerImplTest {
         assertNull(serviceRepository.tracerouteResponse.value)
 
         handler.handleAndSettle(response(REQUEST_ID))
+        awaitAlert()
         val alert = assertNotNull(serviceRepository.tracerouteResponse.value)
         // The label follows the system language (Polish on a Polish computer).
         val label = runCatching { getStringSuspend(Res.string.traceroute_time_label) }.getOrDefault("Duration")
@@ -212,6 +223,7 @@ class TracerouteHandlerImplTest {
 
         handler.handleAndSettle(response(REQUEST_ID))
 
+        awaitAlert()
         assertEquals(REQUEST_ID, serviceRepository.tracerouteResponse.value?.requestId)
     }
 

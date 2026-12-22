@@ -22,7 +22,8 @@ krok ./kotlin test -p jvm -p android
 krok bash scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v release
 # Testy w przeglądarce oczekują liczb z kropką. Testowy Chrome (osobny od zwykłego) dostaje język angielski.
 if command -v defaults >/dev/null; then defaults write com.google.chrome.for.testing AppleLanguages '("en-US")'; fi
-krok bash scripts/kotlin-wasm.sh test -p wasmJs
+# Strona testowa modułu nie zna skryptu mapy (MapLibre), więc ten moduł jest testowany tylko na Androidzie i komputerze.
+krok bash scripts/kotlin-wasm.sh test -p wasmJs --exclude-module map-maplibre
 echo
 if [ ${#bledy[@]} -eq 0 ]; then echo "WSZYSTKO PRZESZŁO"; else
   sleep 2 # tee dopisuje log z małym opóźnieniem
