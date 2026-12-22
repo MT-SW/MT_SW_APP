@@ -69,6 +69,7 @@ class IosWidgetPublisher(
     private val feed: MeshStatsFeed,
     private val uiPrefs: UiPrefs,
     private val sosPrefs: SosPrefs,
+    private val classic: IosClassicWidgetData,
 ) {
     private var lastReload = Clock.System.now() - MIN_RELOAD_INTERVAL
     private var folderMissingLogged = false
@@ -89,7 +90,9 @@ class IosWidgetPublisher(
                 runCatching {
                     // The words on the widget follow the language of the app, not of the phone: the app writes them.
                     val updated = getStringSuspend(Res.string.widget_updated) + " " + clockTime()
-                    write(json(inputs.snapshot, updated, inputs.small, inputs.second, inputs.sosTaps))
+                    val body = json(inputs.snapshot, updated, inputs.small, inputs.second, inputs.sosTaps)
+                    // The classic widgets (local stats, node tracker, telemetry) read their own part of the same file.
+                    write(body.dropLast(1) + ",\"classic\":" + classic.json() + "}")
                 }
                     .onFailure { Logger.w(it) { "Could not publish the widget statistics" } }
                 delay(MIN_PUBLISH_INTERVAL)
@@ -121,19 +124,7 @@ class IosWidgetPublisher(
             "\"lines\":${lines(card.lines)}}"
     }}]"
 
-    private fun quote(text: String): String = buildString {
-        append('"')
-        for (c in text) {
-            when {
-                c == '"' -> append("\\\"")
-                c == '\\' -> append("\\\\")
-                c == '\n' -> append("\\n")
-                c.code < FIRST_PRINTABLE -> append(' ')
-                else -> append(c)
-            }
-        }
-        append('"')
-    }
+    private fun quote(text: String): String = jsonQuote(text)
 
     @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
     private fun write(json: String) {
@@ -155,6 +146,21 @@ class IosWidgetPublisher(
             NSNotificationCenter.defaultCenter.postNotificationName(WIDGET_REFRESH, null)
         }
     }
+}
+
+/** [text] as a JSON string. */
+internal fun jsonQuote(text: String): String = buildString {
+    append('"')
+    for (c in text) {
+        when {
+            c == '"' -> append("\\\"")
+            c == '\\' -> append("\\\\")
+            c == '\n' -> append("\\n")
+            c.code < FIRST_PRINTABLE -> append(' ')
+            else -> append(c)
+        }
+    }
+    append('"')
 }
 
 private const val FIRST_PRINTABLE = 0x20

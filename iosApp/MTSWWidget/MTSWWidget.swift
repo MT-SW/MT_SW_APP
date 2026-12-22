@@ -20,7 +20,7 @@ import SwiftUI
 import WidgetKit
 
 /// Wspólny folder aplikacji i widżetu (App Group). Z niego widżet czyta statystyki zapisane przez aplikację.
-private let appGroup = "group.pl.sw.mt"
+let appGroup = "group.pl.sw.mt"
 
 /// Co ile sekund widżet zmienia pokazywany węzeł (ulubione i pozostałe pokazują się na zmianę).
 private let rotationSeconds: Double = 60
@@ -178,7 +178,7 @@ struct StatsProvider: AppIntentTimelineProvider {
 }
 
 /// Złoty kolor motywu MT_SW (nagłówki sekcji).
-private let gold = Color(red: 0.96, green: 0.78, blue: 0.22)
+let gold = Color(red: 0.96, green: 0.78, blue: 0.22)
 
 /// Dzieli sekcje po kolei na [parts] kolumn o podobnej liczbie wierszy (nagłówek liczy się jak wiersz).
 private func splitGroups(_ groups: [StatsGroup], into parts: Int) -> [[StatsGroup]] {
@@ -644,5 +644,8 @@ struct MTSWWidgetBundle: WidgetBundle {
     var body: some Widget {
         MTSWStatsWidget()
         MTSWSosWidget()
+        MTSWLocalStatsWidget()
+        MTSWNodeTrackerWidget()
+        MTSWTelemetryWidget()
     }
 }

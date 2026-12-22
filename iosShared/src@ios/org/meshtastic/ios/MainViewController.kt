@@ -79,6 +79,7 @@ import org.meshtastic.ios.di.IosAppGraph
 import org.meshtastic.ios.map.ProvideIosMaps
 import org.meshtastic.ios.notification.IosNotificationSettingsSync
 import org.meshtastic.ios.ui.IosMainScreen
+import org.meshtastic.ios.widget.IosClassicWidgetData
 import org.meshtastic.ios.widget.IosWidgetPublisher
 import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSBundle
@@ -211,6 +212,7 @@ private fun WidgetPublishing() {
             accessors.meshStatsFeed,
             accessors.uiPrefs,
             accessors.sosPrefs,
+            IosClassicWidgetData(accessors.nodeRepository, accessors.localeUnitsProvider),
         )
     }
     LaunchedEffect(Unit) { withContext(Dispatchers.Default) { publisher.run() } }

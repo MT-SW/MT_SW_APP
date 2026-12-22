@@ -33,6 +33,7 @@ import org.meshtastic.core.repository.SosPrefs
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.service.MeshLogCleanup
 import org.meshtastic.core.service.MeshServiceOrchestrator
+import org.meshtastic.core.common.util.LocaleUnitsProvider
 import org.meshtastic.core.service.stats.MeshStatsFeed
 import org.meshtastic.feature.map.layers.MapLayersManager
 import org.meshtastic.ios.worker.IosNodeCleanupScheduler
@@ -58,6 +59,7 @@ interface IosAppAccessors {
     val launchOptions: LaunchOptions
     val nodeRepository: NodeRepository
     val meshLogRepository: MeshLogRepository
+    val localeUnitsProvider: LocaleUnitsProvider
 }
 
 /** Wejścia do grafu dla map i obrazów na iPhonie. */
