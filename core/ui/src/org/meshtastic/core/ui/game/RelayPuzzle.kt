@@ -87,6 +87,8 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
     val logo = rememberVectorPainter(vectorResource(Res.drawable.ic_meshtastic))
     val colors = MaterialTheme.colorScheme
 
+    val fx = remember(number) { GameFx() }
+
     fun toggle(square: Square) {
         cursor = square
         if (square == level.from || square == level.to || level.isMountain(square)) return
@@ -100,7 +102,6 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                 relays
             }
     }
-    val fx = remember(number) { GameFx() }
     var sinceFirework by remember(number) { mutableFloatStateOf(0f) }
     val clock =
         rememberGameClock(number) { seconds ->

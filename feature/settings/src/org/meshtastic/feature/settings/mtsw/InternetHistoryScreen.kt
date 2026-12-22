@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.HistoryHours
 import org.meshtastic.core.repository.HistorySource
 import org.meshtastic.core.repository.HistorySourceType
