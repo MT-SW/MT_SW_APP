@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">Wiadomości</string>
+    <string name="widget_messages_description">Ostatnie wiadomości z Twoich rozmów</string>
+    <string name="widget_messages_empty">Brak wiadomości</string>
+    <string name="widget_traceroute_label">Trasa</string>
+    <string name="widget_traceroute_description">Ostatnia sprawdzona trasa do węzła</string>
+    <string name="widget_traceroute_empty">Nie sprawdzono jeszcze żadnej trasy</string>
+    <string name="widget_traceroute_back">Powrót</string>
+    <string name="widget_node_map_label">Mapa węzłów</string>
+    <string name="widget_node_map_description">Węzły wokół Ciebie z odległością</string>
+    <string name="widget_node_map_empty">Brak pozycji węzłów</string>
+    <string name="tile_map_label">Mapa</string>
+</resources>

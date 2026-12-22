@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">訊息</string>
+    <string name="widget_messages_description">你的對話中的最新訊息</string>
+    <string name="widget_messages_empty">目前沒有訊息</string>
+    <string name="widget_traceroute_label">路由追蹤</string>
+    <string name="widget_traceroute_description">最近追蹤到節點的路由</string>
+    <string name="widget_traceroute_empty">尚未追蹤任何路由</string>
+    <string name="widget_traceroute_back">返程路線</string>
+    <string name="widget_node_map_label">節點地圖</string>
+    <string name="widget_node_map_description">你周圍的節點及距離</string>
+    <string name="widget_node_map_empty">沒有節點位置</string>
+    <string name="tile_map_label">地圖</string>
+</resources>

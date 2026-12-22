@@ -17,6 +17,9 @@
 package org.meshtastic.ios.widget
 
 import co.touchlab.kermit.Logger
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.delay
@@ -27,9 +30,12 @@ import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.widget_updated
+import org.meshtastic.core.service.stats.ExtraWidgetsData
+import org.meshtastic.core.service.stats.ExtraWidgetsFeed
 import org.meshtastic.core.service.stats.MeshStatsFeed
 import org.meshtastic.core.service.stats.MeshStatsNodeCard
 import org.meshtastic.core.service.stats.MeshStatsSnapshot
+import org.meshtastic.core.service.stats.WidgetHop
 import platform.Foundation.NSDate
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSFileManager
@@ -39,9 +45,6 @@ import platform.Foundation.NSURL
 import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.create
 import platform.Foundation.writeToURL
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 
 /** The shared folder of the app and its widget (App Group). */
 internal const val WIDGET_APP_GROUP = "group.pl.sw.mt"
@@ -58,7 +61,13 @@ private val MIN_PUBLISH_INTERVAL = 30.seconds
 private val MIN_RELOAD_INTERVAL = 5.minutes
 
 /** Everything one written file depends on; a change of any part writes a new file. */
-private data class WidgetInputs(val snapshot: MeshStatsSnapshot, val small: Int, val second: Int, val sosTaps: Int)
+private data class WidgetInputs(
+    val snapshot: MeshStatsSnapshot,
+    val small: Int,
+    val second: Int,
+    val sosTaps: Int,
+    val extra: ExtraWidgetsData,
+)
 
 /**
  * Publishes the statistics for the widget of iPhone/iPad: the same lines as the permanent notification on Android (the
@@ -70,6 +79,7 @@ class IosWidgetPublisher(
     private val uiPrefs: UiPrefs,
     private val sosPrefs: SosPrefs,
     private val classic: IosClassicWidgetData,
+    private val extraFeed: ExtraWidgetsFeed,
 ) {
     private var lastReload = Clock.System.now() - MIN_RELOAD_INTERVAL
     private var folderMissingLogged = false
@@ -82,8 +92,9 @@ class IosWidgetPublisher(
             uiPrefs.androidWidgetSmall,
             uiPrefs.androidWidgetSecond,
             sosPrefs.widgetTaps,
-        ) { snapshot, small, second, sosTaps ->
-            WidgetInputs(snapshot, small, second, sosTaps)
+            extraFeed.data(),
+        ) { snapshot, small, second, sosTaps, extra ->
+            WidgetInputs(snapshot, small, second, sosTaps, extra)
         }
             .conflate()
             .collect { inputs ->
@@ -92,7 +103,11 @@ class IosWidgetPublisher(
                     val updated = getStringSuspend(Res.string.widget_updated) + " " + clockTime()
                     val body = json(inputs.snapshot, updated, inputs.small, inputs.second, inputs.sosTaps)
                     // The classic widgets (local stats, node tracker, telemetry) read their own part of the same file.
-                    write(body.dropLast(1) + ",\"classic\":" + classic.json() + "}")
+                    write(
+                        body.dropLast(1) +
+                            ",\"classic\":" + classic.json() +
+                            ",\"extra\":" + extraJson(inputs.extra) + "}",
+                    )
                 }
                     .onFailure { Logger.w(it) { "Could not publish the widget statistics" } }
                 delay(MIN_PUBLISH_INTERVAL)
@@ -147,6 +162,29 @@ class IosWidgetPublisher(
         }
     }
 }
+
+private fun extraJson(data: ExtraWidgetsData): String {
+    val messages =
+        data.messages.joinToString(",") {
+            "{\"title\":${jsonQuote(it.title)},\"text\":${jsonQuote(it.text)}," +
+                "\"time\":${it.timeMillis / MILLIS_PER_SECOND},\"unread\":${it.unread}}"
+        }
+    fun hops(hops: List<WidgetHop>) = hops.joinToString(",") {
+        "{\"name\":${jsonQuote(it.name)},\"color\":${it.color.toUInt()},\"textColor\":${it.textColor.toUInt()}" +
+            (it.snr?.let { snr -> ",\"snr\":$snr" } ?: "") + "}"
+    }
+    val nodes =
+        data.nodes.joinToString(",") {
+            "{\"name\":${jsonQuote(it.name)},\"color\":${it.color.toUInt()}," +
+                "\"e\":${it.eastMeters.toInt()},\"n\":${it.northMeters.toInt()}}"
+        }
+    return "{\"messages\":[$messages]," +
+        "\"towards\":[${hops(data.route?.towards.orEmpty())}]," +
+        "\"back\":[${hops(data.route?.back.orEmpty())}]," +
+        "\"our\":${jsonQuote(data.ourName)},\"nodes\":[$nodes]}"
+}
+
+private const val MILLIS_PER_SECOND = 1000
 
 /** [text] as a JSON string. */
 internal fun jsonQuote(text: String): String = buildString {

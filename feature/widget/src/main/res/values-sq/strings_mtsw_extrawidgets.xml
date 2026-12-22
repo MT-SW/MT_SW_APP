@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">Mesazhet</string>
+    <string name="widget_messages_description">Mesazhet e fundit nga bisedat e tua</string>
+    <string name="widget_messages_empty">Ende nuk ka mesazhe</string>
+    <string name="widget_traceroute_label">Ndjekja e rrugës</string>
+    <string name="widget_traceroute_description">Rruga e fundit e ndjekur deri te një nyje</string>
+    <string name="widget_traceroute_empty">Ende nuk është ndjekur asnjë rrugë</string>
+    <string name="widget_traceroute_back">Rruga e kthimit</string>
+    <string name="widget_node_map_label">Harta e nyjeve</string>
+    <string name="widget_node_map_description">Nyjet rreth teje me distancën</string>
+    <string name="widget_node_map_empty">Pa pozicione nyjesh</string>
+    <string name="tile_map_label">Harta</string>
+</resources>

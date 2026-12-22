@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">Meldinger</string>
+    <string name="widget_messages_description">Siste meldinger fra samtalene dine</string>
+    <string name="widget_messages_empty">Ingen meldinger ennå</string>
+    <string name="widget_traceroute_label">Ruteforfølging</string>
+    <string name="widget_traceroute_description">Sist sporede rute til en node</string>
+    <string name="widget_traceroute_empty">Ingen rute er sporet ennå</string>
+    <string name="widget_traceroute_back">Returrute</string>
+    <string name="widget_node_map_label">Nodekart</string>
+    <string name="widget_node_map_description">Noder rundt deg med avstand</string>
+    <string name="widget_node_map_empty">Ingen nodeposisjoner</string>
+    <string name="tile_map_label">Kart</string>
+</resources>

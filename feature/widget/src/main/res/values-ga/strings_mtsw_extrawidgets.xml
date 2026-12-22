@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">Teachtaireachtaí</string>
+    <string name="widget_messages_description">Na teachtaireachtaí is déanaí ó do chomhráite</string>
+    <string name="widget_messages_empty">Níl aon teachtaireacht ann fós</string>
+    <string name="widget_traceroute_label">Rianú bealaigh</string>
+    <string name="widget_traceroute_description">An bealach is deireanaí a rianaíodh go nód</string>
+    <string name="widget_traceroute_empty">Níor rianaíodh bealach fós</string>
+    <string name="widget_traceroute_back">Bealach ar ais</string>
+    <string name="widget_node_map_label">Léarscáil na nód</string>
+    <string name="widget_node_map_description">Nóid timpeall ort le fad</string>
+    <string name="widget_node_map_empty">Gan suíomhanna nód</string>
+    <string name="tile_map_label">Léarscáil</string>
+</resources>

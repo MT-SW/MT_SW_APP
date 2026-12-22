@@ -602,6 +602,42 @@
         </activity>
 
         <receiver
+            android:name="org.meshtastic.feature.widget.MessagesWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_messages_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_messages_info" />
+        </receiver>
+
+        <receiver
+            android:name="org.meshtastic.feature.widget.TracerouteWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_traceroute_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_traceroute_info" />
+        </receiver>
+
+        <receiver
+            android:name="org.meshtastic.feature.widget.NodeMapWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_node_map_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_node_map_info" />
+        </receiver>
+
+        <receiver
             android:name="org.meshtastic.feature.widget.SosWidgetReceiver"
             android:exported="false">
             <intent-filter>

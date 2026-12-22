@@ -53,6 +53,7 @@ class AndroidAppWidgetUpdater(
     trackerDataSource: NodeTrackerWidgetDataSource,
     telemetryDataSource: TelemetryWidgetDataSource,
     meshStatusProvider: MeshStatusWidgetStateProvider,
+    extraProvider: ExtraWidgetsStateProvider,
 ) : AppWidgetUpdater {
     @Suppress("InjectDispatcher") // feature:widget does not depend on core:di, where CoroutineDispatchers lives
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -100,6 +101,12 @@ class AndroidAppWidgetUpdater(
             }
         }
 
+        scope.launch {
+            extraProvider.state.collect {
+                extraWidgets().forEach { widget -> if (hasInstances(widget.javaClass)) update(widget) }
+            }
+        }
+
         // The status widget shows one node at a time and switches every minute, so it is redrawn on that beat too.
         scope.launch {
             while (true) {
@@ -108,6 +115,8 @@ class AndroidAppWidgetUpdater(
             }
         }
     }
+
+    private fun extraWidgets() = listOf(MessagesWidget(), TracerouteWidget(), NodeMapWidget())
 
     private suspend fun telemetryNodeNums(): List<Int?> =
         GlanceAppWidgetManager(context).getGlanceIds(TelemetryWidget::class.java).map { id ->
@@ -127,6 +136,7 @@ class AndroidAppWidgetUpdater(
         update(LocalStatsWidget())
         update(NodeTrackerWidget())
         update(TelemetryWidget())
+        extraWidgets().forEach { update(it) }
     }
 
     private suspend fun update(widget: GlanceAppWidget) {

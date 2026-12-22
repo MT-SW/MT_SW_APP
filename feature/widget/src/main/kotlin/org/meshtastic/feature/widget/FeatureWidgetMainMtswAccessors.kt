@@ -29,4 +29,5 @@ interface FeatureWidgetMainMtswAccessors {
     val sosController: SosController
     val sosPrefs: SosPrefs
     val uiPrefs: UiPrefs
+    val extraWidgetsStateProvider: ExtraWidgetsStateProvider
 }

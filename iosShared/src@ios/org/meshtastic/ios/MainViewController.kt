@@ -213,6 +213,7 @@ private fun WidgetPublishing() {
             accessors.uiPrefs,
             accessors.sosPrefs,
             IosClassicWidgetData(accessors.nodeRepository, accessors.localeUnitsProvider),
+            accessors.extraWidgetsFeed,
         )
     }
     LaunchedEffect(Unit) { withContext(Dispatchers.Default) { publisher.run() } }

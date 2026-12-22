@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">Sõnumid</string>
+    <string name="widget_messages_description">Viimased sõnumid sinu vestlustest</string>
+    <string name="widget_messages_empty">Sõnumeid veel pole</string>
+    <string name="widget_traceroute_label">Marsruudi jälgimine</string>
+    <string name="widget_traceroute_description">Viimati jälgitud marsruut sõlmeni</string>
+    <string name="widget_traceroute_empty">Marsruuti pole veel jälgitud</string>
+    <string name="widget_traceroute_back">Tagasitee</string>
+    <string name="widget_node_map_label">Sõlmede kaart</string>
+    <string name="widget_node_map_description">Sinu ümber olevad sõlmed koos kaugusega</string>
+    <string name="widget_node_map_empty">Sõlmede asukohti pole</string>
+    <string name="tile_map_label">Kaart</string>
+</resources>

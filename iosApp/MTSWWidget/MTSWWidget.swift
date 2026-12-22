@@ -647,5 +647,8 @@ struct MTSWWidgetBundle: WidgetBundle {
         MTSWLocalStatsWidget()
         MTSWNodeTrackerWidget()
         MTSWTelemetryWidget()
+        MTSWMessagesWidget()
+        MTSWTracerouteWidget()
+        MTSWNodeMapWidget()
     }
 }

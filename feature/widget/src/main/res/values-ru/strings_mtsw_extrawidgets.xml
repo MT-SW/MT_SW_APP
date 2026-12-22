@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">Сообщения</string>
+    <string name="widget_messages_description">Последние сообщения из ваших переписок</string>
+    <string name="widget_messages_empty">Сообщений пока нет</string>
+    <string name="widget_traceroute_label">Трассировка маршрута</string>
+    <string name="widget_traceroute_description">Последний проверенный маршрут до узла</string>
+    <string name="widget_traceroute_empty">Маршрут ещё не проверялся</string>
+    <string name="widget_traceroute_back">Обратный путь</string>
+    <string name="widget_node_map_label">Карта узлов</string>
+    <string name="widget_node_map_description">Узлы рядом с вами с расстоянием</string>
+    <string name="widget_node_map_empty">Нет позиций узлов</string>
+    <string name="tile_map_label">Карта</string>
+</resources>

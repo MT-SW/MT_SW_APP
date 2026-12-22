@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">Viestit</string>
+    <string name="widget_messages_description">Viimeisimmät viestit keskusteluistasi</string>
+    <string name="widget_messages_empty">Ei vielä viestejä</string>
+    <string name="widget_traceroute_label">Reitin seuranta</string>
+    <string name="widget_traceroute_description">Viimeksi seurattu reitti solmuun</string>
+    <string name="widget_traceroute_empty">Reittiä ei ole vielä seurattu</string>
+    <string name="widget_traceroute_back">Paluureitti</string>
+    <string name="widget_node_map_label">Solmukartta</string>
+    <string name="widget_node_map_description">Solmut lähelläsi etäisyyksineen</string>
+    <string name="widget_node_map_empty">Solmujen sijainteja ei ole</string>
+    <string name="tile_map_label">Kartta</string>
+</resources>

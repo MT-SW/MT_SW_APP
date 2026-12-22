@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+<resources>
+    <string name="widget_messages_label">Mensagens</string>
+    <string name="widget_messages_description">Últimas mensagens das suas conversas</string>
+    <string name="widget_messages_empty">Nenhuma mensagem ainda</string>
+    <string name="widget_traceroute_label">Rastreamento de rota</string>
+    <string name="widget_traceroute_description">Última rota rastreada até um nó</string>
+    <string name="widget_traceroute_empty">Nenhuma rota rastreada ainda</string>
+    <string name="widget_traceroute_back">Rota de volta</string>
+    <string name="widget_node_map_label">Mapa de nós</string>
+    <string name="widget_node_map_description">Nós ao seu redor com distância</string>
+    <string name="widget_node_map_empty">Sem posições de nós</string>
+    <string name="tile_map_label">Mapa</string>
+</resources>

@@ -21,6 +21,7 @@ import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
 import io.ktor.client.HttpClient
+import org.meshtastic.core.service.stats.ExtraWidgetsFeed
 import org.meshtastic.core.common.state.LaunchOptions
 import org.meshtastic.core.network.update.AppUpdateService
 import org.meshtastic.core.repository.MeshLogRepository
@@ -60,6 +61,7 @@ interface IosAppAccessors {
     val nodeRepository: NodeRepository
     val meshLogRepository: MeshLogRepository
     val localeUnitsProvider: LocaleUnitsProvider
+    val extraWidgetsFeed: ExtraWidgetsFeed
 }
 
 /** Wejścia do grafu dla map i obrazów na iPhonie. */
