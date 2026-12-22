@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Καλύτερο: %1$d</string>
+    <string name="game_score">Βαθμοί: %1$d</string>
+    <string name="game_score_lives">Βαθμοί: %1$d · ζωές: %2$d</string>
+    <string name="game_over">Τέλος παιχνιδιού</string>
+    <string name="game_again">Παίξε ξανά</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Μετακίνησε την κεραία (με το δάχτυλο, ποντίκι ή βέλη) και πιάσε τα μηνύματα. Απόφευγε τον θόρυβο. Ένα SOS αξίζει 3 βαθμούς και δεν πρέπει να σου ξεφύγει.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Οδήγησε την αλυσίδα στον επόμενο κόμβο (σύρσιμο, βέλη ή κουμπιά). Μεγαλώνει με κάθε κόμβο και σπάει στον τοίχο ή πάνω στον εαυτό της.</string>
+    <string name="game_link">Σύνδεσμος</string>
+    <string name="game_link_info">Φέρε το μήνυμα από το A στο B. Πάτα τετράγωνο για να βάλεις αναμεταδότη, πάτα ξανά για να τον πάρεις πίσω. Ο ραδιοσταθμός φτάνει μόνο σε λίγα τετράγωνα και δεν περνά βουνά. Με βέλη: μετακίνησε το πλαίσιο και επιβεβαίωσε με Enter.</string>
+    <string name="game_link_level">Επίπεδο %1$d: %2$s</string>
+    <string name="game_link_relays">Απομένουν αναμεταδότες: %1$d</string>
+    <string name="game_link_won">Το μήνυμα έφτασε!</string>
+    <string name="game_link_previous">Προηγούμενο</string>
+    <string name="game_link_clear">Καθαρισμός</string>
+    <string name="game_link_next">Επόμενο</string>
+    <string name="game_menu">Παιχνίδια</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake και Σύνδεσμος</string>
+    <string name="game_play">Παίξε Packet Catcher</string>
+</resources>

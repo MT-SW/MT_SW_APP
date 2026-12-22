@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Melhor: %1$d</string>
+    <string name="game_score">Pontos: %1$d</string>
+    <string name="game_score_lives">Pontos: %1$d · vidas: %2$d</string>
+    <string name="game_over">Fim de jogo</string>
+    <string name="game_again">Jogar novamente</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Mova a antena (com o dedo, o mouse ou as setas) e pegue as mensagens. Evite o ruído. Um SOS vale 3 pontos e não pode passar por você.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Guie a cadeia até o próximo nó (deslize, setas ou botões). Ela cresce a cada nó e quebra na parede ou em si mesma.</string>
+    <string name="game_link">Conector</string>
+    <string name="game_link_info">Leve a mensagem de A até B. Toque em um quadrado para colocar um repetidor e toque de novo para tirá-lo. O rádio alcança só alguns quadrados e não atravessa montanhas. Com as setas: mova o quadro e confirme com Enter.</string>
+    <string name="game_link_level">Nível %1$d: %2$s</string>
+    <string name="game_link_relays">Repetidores restantes: %1$d</string>
+    <string name="game_link_won">A mensagem chegou!</string>
+    <string name="game_link_previous">Anterior</string>
+    <string name="game_link_clear">Limpar</string>
+    <string name="game_link_next">Próximo</string>
+    <string name="game_menu">Jogos</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake e Conector</string>
+    <string name="game_play">Jogar Packet Catcher</string>
+</resources>

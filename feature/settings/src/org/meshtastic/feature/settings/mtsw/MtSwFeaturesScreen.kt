@@ -77,6 +77,8 @@ import org.meshtastic.core.resources.element_look_title
 import org.meshtastic.core.resources.firmware_update_title
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.folders_title
+import org.meshtastic.core.resources.game_menu
+import org.meshtastic.core.resources.game_menu_summary
 import org.meshtastic.core.resources.guard_summary
 import org.meshtastic.core.resources.guard_title
 import org.meshtastic.core.resources.import_menu_in_top_bar
@@ -202,11 +204,11 @@ import org.meshtastic.core.ui.icon.LinkIcon
 import org.meshtastic.core.ui.icon.List
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.icon.ShieldCheck
 import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.icon.RemoteContacts
 import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.icon.Serial
+import org.meshtastic.core.ui.icon.ShieldCheck
 import org.meshtastic.core.ui.icon.SystemUpdate
 import org.meshtastic.core.ui.icon.Tune
 import org.meshtastic.core.ui.icon.Upload
@@ -384,6 +386,13 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     leadingIcon = MeshtasticIcons.SystemUpdate,
                 ) {
                     onNavigate(FirmwareRoute.FirmwareUpdate)
+                }
+                ListItem(
+                    text = stringResource(Res.string.game_menu),
+                    supportingText = stringResource(Res.string.game_menu_summary),
+                    leadingIcon = MeshtasticIcons.AutoAwesome,
+                ) {
+                    onNavigate(SettingsRoute.Games)
                 }
             }
 

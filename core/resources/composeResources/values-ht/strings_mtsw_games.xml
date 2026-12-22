@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Pi bon: %1$d</string>
+    <string name="game_score">Pwen: %1$d</string>
+    <string name="game_score_lives">Pwen: %1$d · vi: %2$d</string>
+    <string name="game_over">Jwèt la fini</string>
+    <string name="game_again">Jwe ankò</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Deplase antèn nan (ak dwèt, sourit oswa flèch) epi trape mesaj yo. Evite bri a. Yon SOS vo 3 pwen epi li pa dwe pase kite ou.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Dirije chèn nan jiska pwochen nœud la (glise, flèch oswa bouton). Li grandi ak chak nœud epi li kraze sou mi a oswa sou tèt li.</string>
+    <string name="game_link">Konektè</string>
+    <string name="game_link_info">Pote mesaj la soti nan A rive nan B. Tape yon kare pou mete yon relè, tape ankò pou retire l. Radyo a rive sèlman sou kèk kare epi li pa pase nan mòn yo. Ak flèch: deplase kad la epi konfime ak Enter.</string>
+    <string name="game_link_level">Nivo %1$d: %2$s</string>
+    <string name="game_link_relays">Relè ki rete: %1$d</string>
+    <string name="game_link_won">Mesaj la rive!</string>
+    <string name="game_link_previous">Anvan</string>
+    <string name="game_link_clear">Efase</string>
+    <string name="game_link_next">Apre</string>
+    <string name="game_menu">Jwèt</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake ak Konektè</string>
+    <string name="game_play">Jwe Packet Catcher</string>
+</resources>

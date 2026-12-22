@@ -38,12 +38,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.chirpy_hop_back_to_update
@@ -51,6 +53,7 @@ import org.meshtastic.core.resources.chirpy_hop_controls_any_input
 import org.meshtastic.core.resources.chirpy_hop_play
 import org.meshtastic.core.resources.chirpy_hop_update_complete
 import org.meshtastic.core.resources.chirpy_hop_update_interrupted
+import org.meshtastic.core.resources.game_play
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.ElevatedCard
@@ -64,7 +67,6 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PlayArrow
 import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.util.keepScreenOnWhile
-import kotlin.math.roundToInt
 
 private const val PERCENT = 100
 
@@ -74,9 +76,13 @@ fun ChirpyHopPlayButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     FilledTonalButton(onClick = onClick, modifier = modifier) {
         Icon(MeshtasticIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-        Text(stringResource(Res.string.chirpy_hop_play))
+        // With our firmware the button opens our game.
+        Text(stringResource(if (LocalOurGame.current) Res.string.game_play else Res.string.chirpy_hop_play))
     }
 }
+
+/** True while our firmware is being written: the play button then stands for our game. */
+val LocalOurGame = staticCompositionLocalOf { false }
 
 /**
  * Chirpy Hop over the update screen, with the update's progress kept in view. When the update finishes or fails the run

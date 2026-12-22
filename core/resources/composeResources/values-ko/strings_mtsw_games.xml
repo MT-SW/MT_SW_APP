@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">최고 점수: %1$d</string>
+    <string name="game_score">점수: %1$d</string>
+    <string name="game_score_lives">점수: %1$d · 목숨: %2$d</string>
+    <string name="game_over">게임 오버</string>
+    <string name="game_again">다시 하기</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">안테나를 움직여(손가락, 마우스 또는 화살표) 메시지를 잡으세요. 잡음은 피하세요. SOS는 3점이며 놓치면 안 됩니다.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">사슬을 다음 노드로 이끄세요(스와이프, 화살표 또는 버튼). 노드마다 길어지며 벽이나 자기 몸에 부딪히면 끊어집니다.</string>
+    <string name="game_link">커넥터</string>
+    <string name="game_link_info">메시지를 A에서 B로 보내세요. 칸을 눌러 중계기를 놓고, 다시 누르면 회수합니다. 전파는 몇 칸만 닿고 산은 통과하지 못합니다. 화살표: 틀을 움직이고 Enter로 확인하세요.</string>
+    <string name="game_link_level">레벨 %1$d: %2$s</string>
+    <string name="game_link_relays">남은 중계기: %1$d</string>
+    <string name="game_link_won">메시지가 도착했습니다!</string>
+    <string name="game_link_previous">이전</string>
+    <string name="game_link_clear">지우기</string>
+    <string name="game_link_next">다음</string>
+    <string name="game_menu">게임</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake, 커넥터</string>
+    <string name="game_play">Packet Catcher 플레이</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Nejlepší: %1$d</string>
+    <string name="game_score">Body: %1$d</string>
+    <string name="game_score_lives">Body: %1$d · životy: %2$d</string>
+    <string name="game_over">Konec hry</string>
+    <string name="game_again">Hrát znovu</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Pohybujte anténou (prstem, myší nebo šipkami) a chytejte zprávy. Vyhýbejte se šumu. SOS má 3 body a nesmí vám uniknout.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Veďte řetěz k dalšímu uzlu (tažením, šipkami nebo tlačítky). S každým uzlem roste a naráží do zdi nebo do sebe.</string>
+    <string name="game_link">Spojovač</string>
+    <string name="game_link_info">Dopravte zprávu z A do B. Klepnutím na čtverec položíte převaděč, dalším klepnutím ho vezmete zpět. Rádio dosáhne jen na několik čtverců a nepřes hory. Šipkami posuňte rámeček a potvrďte klávesou Enter.</string>
+    <string name="game_link_level">Úroveň %1$d: %2$s</string>
+    <string name="game_link_relays">Zbývá převaděčů: %1$d</string>
+    <string name="game_link_won">Zpráva prošla!</string>
+    <string name="game_link_previous">Předchozí</string>
+    <string name="game_link_clear">Smazat</string>
+    <string name="game_link_next">Další</string>
+    <string name="game_menu">Hry</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake a Spojovač</string>
+    <string name="game_play">Hrát Packet Catcher</string>
+</resources>

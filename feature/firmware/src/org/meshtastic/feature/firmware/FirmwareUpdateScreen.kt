@@ -272,6 +272,8 @@ import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.mainActionShadow
 import org.meshtastic.core.ui.component.verticalScrollWithBar
+import org.meshtastic.core.ui.game.MtswGame
+import org.meshtastic.core.ui.game.MtswGameDialog
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.Check
@@ -294,6 +296,7 @@ import org.meshtastic.core.ui.icon.Warning
 import org.meshtastic.core.ui.icon.Wifi
 import org.meshtastic.core.ui.theme.LocalMonospaceFontFamily
 import org.meshtastic.core.ui.util.KeepScreenOn
+import org.meshtastic.core.ui.util.keepScreenOnWhile
 import org.meshtastic.core.ui.util.rememberOpenDocumentTreeLauncher
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 import org.meshtastic.core.ui.util.rememberOpenUrl
@@ -304,6 +307,7 @@ import org.meshtastic.feature.firmware.esp32usb.Esp32UsbOptionsCard
 import org.meshtastic.feature.firmware.game.ChirpyHopDialog
 import org.meshtastic.feature.firmware.game.ChirpyHopPlayButton
 import org.meshtastic.feature.firmware.game.ChirpyHopUpdatePhase
+import org.meshtastic.feature.firmware.game.LocalOurGame
 import org.meshtastic.feature.firmware.game.toChirpyHopStatus
 
 /**
@@ -496,6 +500,14 @@ fun FirmwareUpdateScreen(
     if (showChirpyHop) {
         if (chirpyHopStatus == null) {
             LaunchedEffect(Unit) { showChirpyHop = false }
+        } else if (selectedReleaseType == FirmwareReleaseType.MTSW) {
+            MtswGameDialog(
+                game = MtswGame.CATCH,
+                onClose = { showChirpyHop = false },
+                modifier = Modifier.keepScreenOnWhile(chirpyHopStatus.phase == ChirpyHopUpdatePhase.Active),
+                status = chirpyHopStatus.message.asString(),
+                progress = chirpyHopStatus.progress,
+            )
         } else {
             ChirpyHopDialog(
                 status = chirpyHopStatus,
@@ -507,7 +519,10 @@ fun FirmwareUpdateScreen(
     }
 
     val standaloneChoice by viewModel.standaloneChoice.collectAsStateWithLifecycle()
-    CompositionLocalProvider(LocalStandaloneChoice provides standaloneChoice) {
+    CompositionLocalProvider(
+        LocalStandaloneChoice provides standaloneChoice,
+        LocalOurGame provides (selectedReleaseType == FirmwareReleaseType.MTSW),
+    ) {
         FirmwareUpdateScaffold(
             modifier = modifier,
             onNavigateUp = onNavigateUp,

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Najboljši: %1$d</string>
+    <string name="game_score">Točke: %1$d</string>
+    <string name="game_score_lives">Točke: %1$d · življenja: %2$d</string>
+    <string name="game_over">Konec igre</string>
+    <string name="game_again">Igraj znova</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Premaknite anteno (s prstom, miško ali puščicami) in ujemite sporočila. Izogibajte se šumu. SOS prinese 3 točke in vam ne sme uiti.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Vodite verigo do naslednjega vozlišča (podrsanje, puščice ali gumbi). Raste z vsakim vozliščem in se zlomi ob steno ali ob sebe.</string>
+    <string name="game_link">Povezovalnik</string>
+    <string name="game_link_info">Pošljite sporočilo od A do B. Dotaknite se polja, da postavite releja, in se ga znova dotaknite, da ga odstranite. Radio seže le na nekaj polj in ne gre čez gore. S puščicami: premaknite okvir in potrdite z Enter.</string>
+    <string name="game_link_level">Raven %1$d: %2$s</string>
+    <string name="game_link_relays">Preostalo relejev: %1$d</string>
+    <string name="game_link_won">Sporočilo je prispelo!</string>
+    <string name="game_link_previous">Prejšnja</string>
+    <string name="game_link_clear">Počisti</string>
+    <string name="game_link_next">Naslednja</string>
+    <string name="game_menu">Igre</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake in Povezovalnik</string>
+    <string name="game_play">Igrajte Packet Catcher</string>
+</resources>

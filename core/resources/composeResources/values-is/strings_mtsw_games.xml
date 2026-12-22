@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Besta: %1$d</string>
+    <string name="game_score">Stig: %1$d</string>
+    <string name="game_score_lives">Stig: %1$d · líf: %2$d</string>
+    <string name="game_over">Leik lokið</string>
+    <string name="game_again">Spila aftur</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Færðu loftnetið (með fingri, mús eða örvum) og náðu skilaboðunum. Forðastu suðið. SOS gefur 3 stig og má ekki sleppa framhjá þér.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Stýrðu keðjunni að næsta hnút (strok, örvum eða hnöppum). Hún stækkar með hverjum hnút og brotnar á veggnum eða á sjálfri sér.</string>
+    <string name="game_link">Tengill</string>
+    <string name="game_link_info">Komdu skilaboðunum frá A til B. Snertu reit til að setja endurvarpa, snertu aftur til að taka hann til baka. Útvarpið nær aðeins yfir fáeina reiti og fer ekki yfir fjöll. Með örvum: færðu rammann og staðfestu með Enter.</string>
+    <string name="game_link_level">Borð %1$d: %2$s</string>
+    <string name="game_link_relays">Endurvarpar eftir: %1$d</string>
+    <string name="game_link_won">Skilaboðin komust til skila!</string>
+    <string name="game_link_previous">Fyrri</string>
+    <string name="game_link_clear">Hreinsa</string>
+    <string name="game_link_next">Næsta</string>
+    <string name="game_menu">Leikir</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake og Tengill</string>
+    <string name="game_play">Spila Packet Catcher</string>
+</resources>

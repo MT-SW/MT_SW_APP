@@ -68,6 +68,7 @@ import org.meshtastic.feature.settings.filter.FilterSettingsViewModel
 import org.meshtastic.feature.settings.mtsw.ConnectionCenterScreen
 import org.meshtastic.feature.settings.mtsw.DataAndLogsScreen
 import org.meshtastic.feature.settings.mtsw.ElementLookScreen
+import org.meshtastic.feature.settings.mtsw.GamesScreen
 import org.meshtastic.feature.settings.mtsw.InternetHistoryScreen
 import org.meshtastic.feature.settings.mtsw.MessageArchiveScreen
 import org.meshtastic.feature.settings.mtsw.MtSwFeaturesScreen
@@ -573,6 +574,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
     entry<SettingsRoute.ReturnGuard> {
         ReturnGuardScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() })
     }
+    entry<SettingsRoute.Games> { GamesScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() }) }
     entry<SettingsRoute.MtSwOtherFeatures> {
         MtSwOtherFeaturesScreen(
             onBack = dropUnlessResumed { backStack.removeLastOrNull() },

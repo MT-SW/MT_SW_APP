@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Rekord: %1$d</string>
+    <string name="game_score">Punkty: %1$d</string>
+    <string name="game_score_lives">Punkty: %1$d · życia: %2$d</string>
+    <string name="game_over">Koniec gry</string>
+    <string name="game_again">Zagraj jeszcze raz</string>
+    <string name="game_catch">Łowca pakietów</string>
+    <string name="game_catch_info">Przesuwaj antenę (palcem, myszą lub strzałkami) i łap wiadomości. Omijaj zakłócenia. SOS to 3 punkty i nie wolno go przepuścić.</string>
+    <string name="game_snake">Meshowy wąż</string>
+    <string name="game_snake_info">Prowadź łańcuch do kolejnych węzłów (przesunięciem palca, strzałkami lub przyciskami). Rośnie z każdym węzłem i przerywa się na ścianie albo na sobie.</string>
+    <string name="game_link">Łącznik</string>
+    <string name="game_link_info">Doprowadź wiadomość z A do B. Dotknij pola, żeby postawić przekaźnik, dotknij ponownie, żeby go zabrać. Radio sięga tylko kilka pól i nie przez góry. Strzałkami przesuwasz ramkę i zatwierdzasz Enterem.</string>
+    <string name="game_link_level">Poziom %1$d: %2$s</string>
+    <string name="game_link_relays">Zostało przekaźników: %1$d</string>
+    <string name="game_link_won">Wiadomość dotarła!</string>
+    <string name="game_link_previous">Poprzedni</string>
+    <string name="game_link_clear">Wyczyść</string>
+    <string name="game_link_next">Następny</string>
+    <string name="game_menu">Gierki</string>
+    <string name="game_menu_summary">Łowca pakietów, Meshowy wąż i Łącznik</string>
+    <string name="game_play">Zagraj w Łowcę pakietów</string>
+</resources>

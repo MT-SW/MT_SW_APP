@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">ベスト: %1$d</string>
+    <string name="game_score">得点: %1$d</string>
+    <string name="game_score_lives">得点: %1$d · ライフ: %2$d</string>
+    <string name="game_over">ゲームオーバー</string>
+    <string name="game_again">もう一度</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">アンテナを動かして(指、マウス、矢印キー)メッセージを捕まえましょう。ノイズは避けてください。SOSは3点で、見逃してはいけません。</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">連なりを次のノードへ導きます(スワイプ、矢印、ボタン)。ノードを取るたびに伸び、壁や自分にぶつかると切れます。</string>
+    <string name="game_link">コネクター</string>
+    <string name="game_link_info">メッセージをAからBへ届けましょう。マスをタップで中継器を置き、もう一度タップで取り除けます。電波は数マスにしか届かず、山は越えられません。矢印キーの場合は枠を動かし、Enterで決定します。</string>
+    <string name="game_link_level">レベル%1$d: %2$s</string>
+    <string name="game_link_relays">残りの中継器: %1$d</string>
+    <string name="game_link_won">メッセージが届きました!</string>
+    <string name="game_link_previous">前へ</string>
+    <string name="game_link_clear">クリア</string>
+    <string name="game_link_next">次へ</string>
+    <string name="game_menu">ゲーム</string>
+    <string name="game_menu_summary">Packet Catcher、Mesh Snake、コネクター</string>
+    <string name="game_play">Packet Catcherをプレイ</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">שיא: %1$d</string>
+    <string name="game_score">נקודות: %1$d</string>
+    <string name="game_score_lives">נקודות: %1$d · חיים: %2$d</string>
+    <string name="game_over">המשחק נגמר</string>
+    <string name="game_again">לשחק שוב</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">הזיזו את האנטנה (באצבע, בעכבר או בחיצים) ותפסו את ההודעות. הימנעו מהרעש. הודעת SOS שווה 3 נקודות ואסור לה לחמוק מכם.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">הדריכו את השרשרת לצומת הבא (החלקה, חיצים או כפתורים). היא גדלה עם כל צומת ונשברת בקיר או בעצמה.</string>
+    <string name="game_link">מחבר</string>
+    <string name="game_link_info">הביאו את ההודעה מ-A ל-B. הקישו על משבצת כדי למקם ממסר, והקישו שוב כדי להסיר אותו. הרדיו מגיע רק למספר משבצות ולא עובר דרך הרים. עם חיצים: הזיזו את המסגרת ואשרו ב-Enter.</string>
+    <string name="game_link_level">שלב %1$d: %2$s</string>
+    <string name="game_link_relays">ממסרים שנותרו: %1$d</string>
+    <string name="game_link_won">ההודעה הגיעה!</string>
+    <string name="game_link_previous">הקודם</string>
+    <string name="game_link_clear">נקה</string>
+    <string name="game_link_next">הבא</string>
+    <string name="game_menu">משחקים</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake ומחבר</string>
+    <string name="game_play">שחקו Packet Catcher</string>
+</resources>

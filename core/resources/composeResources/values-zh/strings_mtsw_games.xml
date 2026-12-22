@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">最佳：%1$d</string>
+    <string name="game_score">分数：%1$d</string>
+    <string name="game_score_lives">分数：%1$d · 生命：%2$d</string>
+    <string name="game_over">游戏结束</string>
+    <string name="game_again">再玩一次</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">移动天线（用手指、鼠标或方向键）接住消息。避开噪声。SOS 值 3 分，不能让它溜走。</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">把链条引导到下一个节点（滑动、方向键或按钮）。每接一个节点就变长，撞到墙或自己就会断开。</string>
+    <string name="game_link">连接器</string>
+    <string name="game_link_info">把消息从 A 送到 B。点一下方格放置中继器，再点一次收回。电台只能覆盖几格，无法穿越山脉。用方向键时：移动框架，再按 Enter 确认。</string>
+    <string name="game_link_level">第 %1$d 关：%2$s</string>
+    <string name="game_link_relays">剩余中继器：%1$d</string>
+    <string name="game_link_won">消息送达了！</string>
+    <string name="game_link_previous">上一个</string>
+    <string name="game_link_clear">清除</string>
+    <string name="game_link_next">下一个</string>
+    <string name="game_menu">游戏</string>
+    <string name="game_menu_summary">Packet Catcher、Mesh Snake 和连接器</string>
+    <string name="game_play">玩 Packet Catcher</string>
+</resources>

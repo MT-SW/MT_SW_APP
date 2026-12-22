@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">الأفضل: %1$d</string>
+    <string name="game_score">النقاط: %1$d</string>
+    <string name="game_score_lives">النقاط: %1$d · الأرواح: %2$d</string>
+    <string name="game_over">انتهت اللعبة</string>
+    <string name="game_again">العب مجددا</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">حرّك الهوائي (بالإصبع أو الفأرة أو الأسهم) والتقط الرسائل. تجنّب الضوضاء. رسالة SOS تساوي 3 نقاط ولا يجوز أن تفلت منك.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">وجّه السلسلة نحو العقدة التالية (بالسحب أو الأسهم أو الأزرار). تكبر مع كل عقدة وتنكسر عند الجدار أو عند اصطدامها بنفسها.</string>
+    <string name="game_link">الموصل</string>
+    <string name="game_link_info">أوصل الرسالة من A إلى B. اضغط مربعا لوضع مُرحِّل، واضغط مجددا لإزالته. الراديو يصل إلى بضعة مربعات فقط ولا يعبر الجبال. بالأسهم: حرّك الإطار وأكّد بالزر Enter.</string>
+    <string name="game_link_level">المستوى %1$d: %2$s</string>
+    <string name="game_link_relays">المرحّلات المتبقية: %1$d</string>
+    <string name="game_link_won">وصلت الرسالة!</string>
+    <string name="game_link_previous">السابق</string>
+    <string name="game_link_clear">مسح</string>
+    <string name="game_link_next">التالي</string>
+    <string name="game_menu">الألعاب</string>
+    <string name="game_menu_summary">Packet Catcher وMesh Snake والموصل</string>
+    <string name="game_play">العب Packet Catcher</string>
+</resources>

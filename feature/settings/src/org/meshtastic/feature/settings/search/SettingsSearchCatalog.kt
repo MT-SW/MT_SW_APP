@@ -118,6 +118,10 @@ import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.font_family
 import org.meshtastic.core.resources.font_size
 import org.meshtastic.core.resources.font_weight
+import org.meshtastic.core.resources.game_catch
+import org.meshtastic.core.resources.game_link
+import org.meshtastic.core.resources.game_menu
+import org.meshtastic.core.resources.game_snake
 import org.meshtastic.core.resources.glass_rim
 import org.meshtastic.core.resources.glass_shadow
 import org.meshtastic.core.resources.glass_tint
@@ -411,6 +415,10 @@ object SettingsSearchCatalog {
             Res.string.nethistory_title to SettingsRoute.InternetHistory,
             Res.string.sos_title to SettingsRoute.Sos,
             Res.string.guard_title to SettingsRoute.ReturnGuard,
+            Res.string.game_menu to SettingsRoute.Games,
+            Res.string.game_catch to SettingsRoute.Games,
+            Res.string.game_snake to SettingsRoute.Games,
+            Res.string.game_link to SettingsRoute.Games,
             Res.string.sos_section_nodes to SettingsRoute.Sos,
             Res.string.sos_section_bar to SettingsRoute.Sos,
             Res.string.sos_section_widget to SettingsRoute.Sos,

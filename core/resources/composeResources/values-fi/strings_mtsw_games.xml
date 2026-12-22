@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Paras: %1$d</string>
+    <string name="game_score">Pisteet: %1$d</string>
+    <string name="game_score_lives">Pisteet: %1$d · elämät: %2$d</string>
+    <string name="game_over">Peli päättyi</string>
+    <string name="game_again">Pelaa uudelleen</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Siirrä antennia (sormella, hiirellä tai nuolilla) ja kiinni viestit. Väistä kohinaa. SOS on 3 pisteen arvoinen eikä saa mennä ohitsesi.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Ohjaa ketju seuraavalle solmulle (pyyhkäisemällä, nuolilla tai painikkeilla). Se kasvaa jokaisesta solmusta ja hajoaa seinään tai itseensä.</string>
+    <string name="game_link">Yhdistäjä</string>
+    <string name="game_link_info">Vie viesti pisteestä A pisteeseen B. Napauta ruutua asettaaksesi releen, napauta uudelleen poistaaksesi sen. Radio ulottuu vain muutamaan ruutuun eikä kulje vuorten läpi. Nuolilla: siirrä kehystä ja vahvista Enterillä.</string>
+    <string name="game_link_level">Taso %1$d: %2$s</string>
+    <string name="game_link_relays">Releitä jäljellä: %1$d</string>
+    <string name="game_link_won">Viesti meni perille!</string>
+    <string name="game_link_previous">Edellinen</string>
+    <string name="game_link_clear">Tyhjennä</string>
+    <string name="game_link_next">Seuraava</string>
+    <string name="game_menu">Pelit</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake ja Yhdistäjä</string>
+    <string name="game_play">Pelaa Packet Catcher</string>
+</resources>

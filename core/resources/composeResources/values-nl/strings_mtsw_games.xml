@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Beste: %1$d</string>
+    <string name="game_score">Punten: %1$d</string>
+    <string name="game_score_lives">Punten: %1$d · levens: %2$d</string>
+    <string name="game_over">Spel voorbij</string>
+    <string name="game_again">Opnieuw spelen</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Beweeg de antenne (met je vinger, muis of pijltjes) en vang de berichten. Vermijd de ruis. Een SOS is 3 punten waard en mag niet aan je voorbijgaan.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Stuur de keten naar het volgende knooppunt (vegen, pijltjes of knoppen). Hij groeit bij elk knooppunt en breekt tegen de muur of tegen zichzelf.</string>
+    <string name="game_link">Verbinder</string>
+    <string name="game_link_info">Breng het bericht van A naar B. Tik op een vakje om een relais te plaatsen, tik nogmaals om het terug te nemen. Een radio bereikt maar een paar vakjes en komt niet door bergen. Met pijltjes: verplaats het kader en bevestig met Enter.</string>
+    <string name="game_link_level">Niveau %1$d: %2$s</string>
+    <string name="game_link_relays">Relais over: %1$d</string>
+    <string name="game_link_won">Het bericht is aangekomen!</string>
+    <string name="game_link_previous">Vorige</string>
+    <string name="game_link_clear">Wissen</string>
+    <string name="game_link_next">Volgende</string>
+    <string name="game_menu">Spellen</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake en Verbinder</string>
+    <string name="game_play">Speel Packet Catcher</string>
+</resources>

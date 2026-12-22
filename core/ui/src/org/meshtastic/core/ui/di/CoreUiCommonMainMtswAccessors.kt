@@ -19,6 +19,7 @@ package org.meshtastic.core.ui.di
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import org.meshtastic.core.common.state.LaunchOptions
+import org.meshtastic.core.repository.GameScores
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.core.repository.RadioInterfaceService
@@ -30,6 +31,7 @@ import org.meshtastic.core.repository.UiPrefs
 /** Wejścia do grafu dla naszych kompozycji w tym module (zastępują dawne koinInject). */
 @ContributesTo(AppScope::class)
 interface CoreUiCommonMainMtswAccessors {
+    val gameScores: GameScores
     val launchOptions: LaunchOptions
     val nodeRepository: NodeRepository
     val radioConfigRepository: RadioConfigRepository

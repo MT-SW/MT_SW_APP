@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">En iyi: %1$d</string>
+    <string name="game_score">Puan: %1$d</string>
+    <string name="game_score_lives">Puan: %1$d · can: %2$d</string>
+    <string name="game_over">Oyun bitti</string>
+    <string name="game_again">Tekrar oyna</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Anteni hareket ettirin (parmak, fare veya oklarla) ve mesajları yakalayın. Parazitten kaçının. SOS 3 puan değerindedir ve kaçmamalıdır.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Zinciri sonraki düğüme yönlendirin (kaydırma, oklar veya düğmeler). Her düğümde uzar ve duvara ya da kendine çarparsa kırılır.</string>
+    <string name="game_link">Bağlayıcı</string>
+    <string name="game_link_info">Mesajı A\'dan B\'ye ulaştırın. Bir kareye dokunup röle yerleştirin, tekrar dokunup geri alın. Radyo yalnızca birkaç kareye ulaşır ve dağları aşamaz. Oklarla: çerçeveyi taşıyın ve Enter ile onaylayın.</string>
+    <string name="game_link_level">Seviye %1$d: %2$s</string>
+    <string name="game_link_relays">Kalan röle: %1$d</string>
+    <string name="game_link_won">Mesaj ulaştı!</string>
+    <string name="game_link_previous">Önceki</string>
+    <string name="game_link_clear">Temizle</string>
+    <string name="game_link_next">Sonraki</string>
+    <string name="game_menu">Oyunlar</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake ve Bağlayıcı</string>
+    <string name="game_play">Packet Catcher\'ı oyna</string>
+</resources>

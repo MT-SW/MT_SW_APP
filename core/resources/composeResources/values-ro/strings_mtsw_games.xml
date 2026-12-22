@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Cel mai bun: %1$d</string>
+    <string name="game_score">Puncte: %1$d</string>
+    <string name="game_score_lives">Puncte: %1$d · vieți: %2$d</string>
+    <string name="game_over">Joc terminat</string>
+    <string name="game_again">Joacă din nou</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Mișcați antena (cu degetul, mouse-ul sau săgețile) și prindeți mesajele. Evitați zgomotul. Un SOS valorează 3 puncte și nu trebuie să vă scape.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Conduceți lanțul spre următorul nod (glisare, săgeți sau butoane). Crește cu fiecare nod și se rupe de perete sau de sine.</string>
+    <string name="game_link">Conector</string>
+    <string name="game_link_info">Duceți mesajul de la A la B. Atingeți un pătrat ca să puneți un releu, atingeți din nou ca să-l luați. Radioul ajunge doar la câteva pătrate și nu trece prin munți. Cu săgeți: mutați cadrul și confirmați cu Enter.</string>
+    <string name="game_link_level">Nivelul %1$d: %2$s</string>
+    <string name="game_link_relays">Relee rămase: %1$d</string>
+    <string name="game_link_won">Mesajul a ajuns!</string>
+    <string name="game_link_previous">Anterior</string>
+    <string name="game_link_clear">Șterge</string>
+    <string name="game_link_next">Următorul</string>
+    <string name="game_menu">Jocuri</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake și Conector</string>
+    <string name="game_play">Joacă Packet Catcher</string>
+</resources>

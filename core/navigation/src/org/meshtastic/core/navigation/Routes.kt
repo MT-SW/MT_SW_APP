@@ -247,6 +247,8 @@ sealed interface SettingsRoute : Route {
 
     @Serializable data object ReturnGuard : SettingsRoute
 
+    @Serializable data object Games : SettingsRoute
+
     @Serializable data object ReceivedHistory : SettingsRoute
 
     @Serializable data object InternetHistory : SettingsRoute

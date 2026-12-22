@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Най-добър: %1$d</string>
+    <string name="game_score">Точки: %1$d</string>
+    <string name="game_score_lives">Точки: %1$d · живота: %2$d</string>
+    <string name="game_over">Край на играта</string>
+    <string name="game_again">Играй отново</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Движи антената (с пръст, мишка или стрелки) и улавяй съобщенията. Избягвай шума. SOS носи 3 точки и не бива да ти се изплъзне.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Насочвай веригата към следващия възел (плъзгане, стрелки или бутони). Расте с всеки възел и се чупи в стената или в себе си.</string>
+    <string name="game_link">Свързващ</string>
+    <string name="game_link_info">Прати съобщението от A до B. Докосни квадрат, за да поставиш реле, докосни пак, за да го махнеш. Радиото достига само до няколко квадрата и не минава през планини. Със стрелки: движи рамката и потвърди с Enter.</string>
+    <string name="game_link_level">Ниво %1$d: %2$s</string>
+    <string name="game_link_relays">Останали релета: %1$d</string>
+    <string name="game_link_won">Съобщението стигна!</string>
+    <string name="game_link_previous">Предишно</string>
+    <string name="game_link_clear">Изчисти</string>
+    <string name="game_link_next">Следващо</string>
+    <string name="game_menu">Игри</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake и Свързващ</string>
+    <string name="game_play">Играй Packet Catcher</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Më i miri: %1$d</string>
+    <string name="game_score">Pikë: %1$d</string>
+    <string name="game_score_lives">Pikë: %1$d · jetë: %2$d</string>
+    <string name="game_over">Loja mbaroi</string>
+    <string name="game_again">Luaj përsëri</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Lëvize antenën (me gisht, me miun ose me shigjeta) dhe kap mesazhet. Shmang zhurmën. Një SOS vlen 3 pikë dhe nuk duhet të të shpëtojë.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Udhëhiq zinxhirin te nyja tjetër (rrëshqitje, shigjeta ose butona). Rritet me çdo nyje dhe thyhet në mur ose në vetveten.</string>
+    <string name="game_link">Lidhësi</string>
+    <string name="game_link_info">Çoje mesazhin nga A te B. Prek një katror për të vendosur një ripërsëritës, prek përsëri për ta hequr. Radioja arrin vetëm disa katrorë dhe nuk kalon malet. Me shigjeta: lëviz kornizën dhe konfirmo me Enter.</string>
+    <string name="game_link_level">Niveli %1$d: %2$s</string>
+    <string name="game_link_relays">Ripërsëritës të mbetur: %1$d</string>
+    <string name="game_link_won">Mesazhi arriti!</string>
+    <string name="game_link_previous">Mbrapa</string>
+    <string name="game_link_clear">Pastro</string>
+    <string name="game_link_next">Tjetra</string>
+    <string name="game_menu">Lojëra</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake dhe Lidhësi</string>
+    <string name="game_play">Luaj Packet Catcher</string>
+</resources>

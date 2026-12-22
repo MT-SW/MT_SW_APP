@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Is fearr: %1$d</string>
+    <string name="game_score">Pointí: %1$d</string>
+    <string name="game_score_lives">Pointí: %1$d · beatha: %2$d</string>
+    <string name="game_over">Críoch an chluiche</string>
+    <string name="game_again">Imir arís</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Bog an anteanna (le méar, luch nó saigheada) agus glac na teachtaireachtaí. Seachain an torann. Is 3 phointe is fiú SOS agus ní ceart dó éalú uait.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Treoraigh an slabhra chuig an nód eile (sleamhnú, saigheada nó cnaipí). Fásann sé le gach nód agus briseann sé ar an mballa nó ar é féin.</string>
+    <string name="game_link">Naisc</string>
+    <string name="game_link_info">Seol an teachtaireacht ó A go B. Tapáil cearnóg chun athsheolta a chur, tapáil arís chun é a bhaint. Ní shroicheann an raidió ach cúpla cearnóg agus ní théann sé trí shléibhte. Le saigheada: bog an fhráma agus deimhnigh le Enter.</string>
+    <string name="game_link_level">Leibhéal %1$d: %2$s</string>
+    <string name="game_link_relays">Athsheolta fágtha: %1$d</string>
+    <string name="game_link_won">Shroich an teachtaireacht!</string>
+    <string name="game_link_previous">Roimhe</string>
+    <string name="game_link_clear">Glan</string>
+    <string name="game_link_next">Ar aghaidh</string>
+    <string name="game_menu">Cluichí</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake agus Naisc</string>
+    <string name="game_play">Imir Packet Catcher</string>
+</resources>

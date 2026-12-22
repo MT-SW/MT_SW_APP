@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Legjobb: %1$d</string>
+    <string name="game_score">Pontok: %1$d</string>
+    <string name="game_score_lives">Pontok: %1$d · életek: %2$d</string>
+    <string name="game_over">Vége a játéknak</string>
+    <string name="game_again">Újrajátszás</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Mozgasd az antennát (ujjal, egérrel vagy nyilakkal), és kapd el az üzeneteket. Kerüld a zajt. Az SOS 3 pontot ér, és nem szabad elszalasztanod.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Vezesd a láncot a következő csomópontig (húzással, nyilakkal vagy gombokkal). Minden csomóponttal nő, és a falba vagy saját magába ütközve törik.</string>
+    <string name="game_link">Összekötő</string>
+    <string name="game_link_info">Juttasd el az üzenetet A pontból B pontba. Koppints egy mezőre relé elhelyezéséhez, koppints újra a visszavételhez. A rádió csak néhány mezőre ér el, és nem megy át hegyeken. Nyilakkal: mozgasd a keretet, és az Enterrel erősítsd meg.</string>
+    <string name="game_link_level">Szint %1$d: %2$s</string>
+    <string name="game_link_relays">Hátralévő relék: %1$d</string>
+    <string name="game_link_won">Az üzenet célba ért!</string>
+    <string name="game_link_previous">Előző</string>
+    <string name="game_link_clear">Törlés</string>
+    <string name="game_link_next">Következő</string>
+    <string name="game_menu">Játékok</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake és Összekötő</string>
+    <string name="game_play">Packet Catcher indítása</string>
+</resources>

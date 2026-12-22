@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Рекорд: %1$d</string>
+    <string name="game_score">Очки: %1$d</string>
+    <string name="game_score_lives">Очки: %1$d · жизни: %2$d</string>
+    <string name="game_over">Игра окончена</string>
+    <string name="game_again">Играть снова</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Двигайте антенну (пальцем, мышью или стрелками) и ловите сообщения. Избегайте помех. SOS стоит 3 очка и не должен проскользнуть мимо.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Ведите цепочку к следующему узлу (свайпом, стрелками или кнопками). Она растёт с каждым узлом и ломается о стену или о себя.</string>
+    <string name="game_link">Соединитель</string>
+    <string name="game_link_info">Доставьте сообщение из A в B. Нажмите на клетку, чтобы поставить ретранслятор, и нажмите ещё раз, чтобы убрать его. Радио достаёт только до нескольких клеток и не проходит через горы. Стрелками: двигайте рамку и подтвердите клавишей Enter.</string>
+    <string name="game_link_level">Уровень %1$d: %2$s</string>
+    <string name="game_link_relays">Осталось ретрансляторов: %1$d</string>
+    <string name="game_link_won">Сообщение дошло!</string>
+    <string name="game_link_previous">Назад</string>
+    <string name="game_link_clear">Очистить</string>
+    <string name="game_link_next">Далее</string>
+    <string name="game_menu">Игры</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake и Соединитель</string>
+    <string name="game_play">Играть в Packet Catcher</string>
+</resources>

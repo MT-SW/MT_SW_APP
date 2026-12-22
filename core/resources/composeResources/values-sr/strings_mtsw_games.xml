@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Najbolje: %1$d</string>
+    <string name="game_score">Poeni: %1$d</string>
+    <string name="game_score_lives">Poeni: %1$d · životi: %2$d</string>
+    <string name="game_over">Kraj igre</string>
+    <string name="game_again">Igraj ponovo</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Pomerajte antenu (prstom, mišem ili strelicama) i hvatajte poruke. Izbegavajte šum. SOS vredi 3 poena i ne sme vam promaći.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Vodite lanac do sledećeg čvora (prevlačenjem, strelicama ili dugmadima). Raste sa svakim čvorom i puca o zid ili o sebe.</string>
+    <string name="game_link">Spojnik</string>
+    <string name="game_link_info">Prenesite poruku sa A na B. Dodirnite polje da postavite relej, ponovo dodirnite da ga uklonite. Radio dosegne samo nekoliko polja i ne prolazi kroz planine. Strelicama: pomerite okvir i potvrdite tasterom Enter.</string>
+    <string name="game_link_level">Nivo %1$d: %2$s</string>
+    <string name="game_link_relays">Preostalo releja: %1$d</string>
+    <string name="game_link_won">Poruka je stigla!</string>
+    <string name="game_link_previous">Prethodno</string>
+    <string name="game_link_clear">Obriši</string>
+    <string name="game_link_next">Sledeće</string>
+    <string name="game_menu">Igre</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake i Spojnik</string>
+    <string name="game_play">Igraj Packet Catcher</string>
+</resources>

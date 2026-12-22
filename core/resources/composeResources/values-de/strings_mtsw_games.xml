@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Bestwert: %1$d</string>
+    <string name="game_score">Punkte: %1$d</string>
+    <string name="game_score_lives">Punkte: %1$d · Leben: %2$d</string>
+    <string name="game_over">Spiel vorbei</string>
+    <string name="game_again">Nochmal spielen</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Bewegen Sie die Antenne (mit Finger, Maus oder Pfeiltasten) und fangen Sie die Nachrichten. Meiden Sie das Rauschen. Ein SOS bringt 3 Punkte und darf nicht an Ihnen vorbeikommen.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Lenken Sie die Kette zum nächsten Knoten (Wischen, Pfeile oder Tasten). Sie wächst mit jedem Knoten und zerbricht an der Wand oder an sich selbst.</string>
+    <string name="game_link">Verbinder</string>
+    <string name="game_link_info">Bringen Sie die Nachricht von A nach B. Tippen Sie auf ein Feld, um ein Relais zu setzen, und nochmal, um es zurückzunehmen. Ein Funkgerät erreicht nur wenige Felder und nicht über Berge. Mit Pfeilen: Rahmen bewegen und mit Enter bestätigen.</string>
+    <string name="game_link_level">Stufe %1$d: %2$s</string>
+    <string name="game_link_relays">Relais übrig: %1$d</string>
+    <string name="game_link_won">Die Nachricht ist angekommen!</string>
+    <string name="game_link_previous">Zurück</string>
+    <string name="game_link_clear">Leeren</string>
+    <string name="game_link_next">Weiter</string>
+    <string name="game_menu">Spiele</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake und Verbinder</string>
+    <string name="game_play">Packet Catcher spielen</string>
+</resources>

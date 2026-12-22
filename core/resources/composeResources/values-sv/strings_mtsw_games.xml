@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Bästa: %1$d</string>
+    <string name="game_score">Poäng: %1$d</string>
+    <string name="game_score_lives">Poäng: %1$d · liv: %2$d</string>
+    <string name="game_over">Spelet är slut</string>
+    <string name="game_again">Spela igen</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Flytta antennen (med fingret, musen eller piltangenterna) och fånga meddelandena. Undvik bruset. Ett SOS ger 3 poäng och får inte passera dig.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Styr kedjan till nästa nod (svep, piltangenter eller knappar). Den växer med varje nod och går sönder mot väggen eller sig själv.</string>
+    <string name="game_link">Kopplaren</string>
+    <string name="game_link_info">För meddelandet från A till B. Tryck på en ruta för att placera en repeater, tryck igen för att ta tillbaka den. Radion når bara några rutor och går inte genom berg. Med piltangenterna: flytta ramen och bekräfta med Enter.</string>
+    <string name="game_link_level">Nivå %1$d: %2$s</string>
+    <string name="game_link_relays">Repeaters kvar: %1$d</string>
+    <string name="game_link_won">Meddelandet kom fram!</string>
+    <string name="game_link_previous">Föregående</string>
+    <string name="game_link_clear">Rensa</string>
+    <string name="game_link_next">Nästa</string>
+    <string name="game_menu">Spel</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake och Kopplaren</string>
+    <string name="game_play">Spela Packet Catcher</string>
+</resources>

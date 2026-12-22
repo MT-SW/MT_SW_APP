@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Geriausias: %1$d</string>
+    <string name="game_score">Taškai: %1$d</string>
+    <string name="game_score_lives">Taškai: %1$d · gyvybės: %2$d</string>
+    <string name="game_over">Žaidimas baigtas</string>
+    <string name="game_again">Žaisti dar kartą</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Perkelk anteną (pirštu, pele ar rodyklėmis) ir gaudyk žinutes. Venk triukšmo. SOS vertas 3 taškų ir negali tau prasprūsti.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Vesk grandinę iki kito mazgo (perbraukimu, rodyklėmis ar mygtukais). Ji auga su kiekvienu mazgu ir lūžta į sieną ar į save.</string>
+    <string name="game_link">Jungtis</string>
+    <string name="game_link_info">Nunešk žinutę iš A į B. Palietęs langelį padėsi retransliatorių, palietęs dar kartą jį pasiimsi. Radijas pasiekia tik kelis langelius ir nepraeina per kalnus. Rodyklėmis: perkelk rėmelį ir patvirtink Enter.</string>
+    <string name="game_link_level">Lygis %1$d: %2$s</string>
+    <string name="game_link_relays">Liko retransliatorių: %1$d</string>
+    <string name="game_link_won">Žinutė pasiekė tikslą!</string>
+    <string name="game_link_previous">Ankstesnis</string>
+    <string name="game_link_clear">Išvalyti</string>
+    <string name="game_link_next">Kitas</string>
+    <string name="game_menu">Žaidimai</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake ir Jungtis</string>
+    <string name="game_play">Žaisti Packet Catcher</string>
+</resources>

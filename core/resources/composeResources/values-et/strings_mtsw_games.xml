@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_best">Parim: %1$d</string>
+    <string name="game_score">Punktid: %1$d</string>
+    <string name="game_score_lives">Punktid: %1$d · elud: %2$d</string>
+    <string name="game_over">Mäng läbi</string>
+    <string name="game_again">Mängi uuesti</string>
+    <string name="game_catch">Packet Catcher</string>
+    <string name="game_catch_info">Liiguta antenni (sõrme, hiire või nooltega) ja püüa sõnumid. Väldi müra. SOS on 3 punkti väärt ja ei tohi sust mööda minna.</string>
+    <string name="game_snake">Mesh Snake</string>
+    <string name="game_snake_info">Juhi ahelat järgmise sõlmeni (libistades, nooltega või nuppudega). See kasvab iga sõlmega ja puruneb seina või iseenda vastu.</string>
+    <string name="game_link">Ühendaja</string>
+    <string name="game_link_info">Vii sõnum punktist A punkti B. Puuduta ruutu, et panna relee, puuduta uuesti, et see tagasi võtta. Raadio ulatub vaid mõne ruudu kaugusele ega läbi mägesid. Nooltega: liiguta raami ja kinnita klahviga Enter.</string>
+    <string name="game_link_level">Tase %1$d: %2$s</string>
+    <string name="game_link_relays">Releesid alles: %1$d</string>
+    <string name="game_link_won">Sõnum jõudis kohale!</string>
+    <string name="game_link_previous">Eelmine</string>
+    <string name="game_link_clear">Tühjenda</string>
+    <string name="game_link_next">Järgmine</string>
+    <string name="game_menu">Mängud</string>
+    <string name="game_menu_summary">Packet Catcher, Mesh Snake ja Ühendaja</string>
+    <string name="game_play">Mängi Packet Catcher</string>
+</resources>
