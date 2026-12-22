@@ -88,7 +88,7 @@
     <string name="config_device_ledHeartbeatEnabled_summary">Контролише трепћућу LED лампицу на уређају. За већину уређаја ово ће контролисати једну од до 4 LED лампице, LED лампице за пуњач и GPS нису контролисане.</string>
     <string name="config_device_tripleClickAsAdHocPing_summary">Пошаљи позицију на примарном каналу када се корисничко дугме три пута кликне.</string>
     <string name="config_device_tzdef_summary">Временска зона за датуме на екрану уређаја и у евиденцији.</string>
-    <string name="config_lora_modem_preset_summary">Доступна унапред подешена подешавања модема, подразумевана је Long Fast.</string>
+    <string name="config_lora_modem_preset_summary">Доступни модем пресети. Подразумевани пресет за MT_SW_FIRMWARE је Уски брзи (Narrow Fast).</string>
     <string name="config_lora_region_summary">Регион у коме ћете користити ваше радио уређаје.</string>
     <string name="config_security_private_key">Користи се за креирање заједничког кључа са удаљеним уређајем.</string>
     <string name="connected">Блутут повезан</string>
@@ -169,7 +169,7 @@
     <!-- FIRMWARE -->
     <string name="firmware">Фирмвер</string>
     <string name="firmware_gate_title">Ажурирање фирмвера је неопходно</string>
-    <string name="firmware_old">Радио фирмвер је превише стар да би комуницирао са овом апликацијом. За више информација о овоме погледајте <a href="https://meshtastic.org/docs/getting-started/flashing-firmware">наш водич за инсталацију фирмвера</a>.</string>
+    <string name="firmware_old">Фирмвер уређаја је престар да би комуницирао са овом апликацијом. За више информација погледајте &lt;a href="https://meshtastic.org/docs/getting-started/flashing-firmware"&gt;наш водич за инсталацију фирмвера&lt;/a&gt;.</string>
     <string name="firmware_too_old">Ажурирање фирмвера је неопходно.</string>
     <string name="firmware_update_failed">Ажурирање неуспело</string>
     <string name="firmware_update_no_device">Нема повезаних уређаја</string>
@@ -200,7 +200,7 @@
     <string name="interval_always_on">Увек укључен</string>
     <string name="interval_unset">Уклони</string>
     <!-- INTRO -->
-    <string name="intro_location">Локација:</string>
+    <string name="intro_location">Локација телефона</string>
     <string name="intro_show">Прикажи упутства</string>
     <string name="ip_address">IP адреса:</string>
     <!-- KEY -->
@@ -441,8 +441,8 @@
     <string name="telemetry_config">Конфигурација телеметрије</string>
     <string name="temperature">Темп.</string>
     <string name="theme">Тема</string>
-    <string name="theme_dark">Тамна</string>
-    <string name="theme_light">Светла</string>
+    <string name="theme_dark">Стандардни</string>
+    <string name="theme_light">Стандардни</string>
     <string name="theme_system">Прати систем</string>
     <string name="time">Време</string>
     <string name="timeout">Временско ограничење</string>
@@ -492,7 +492,7 @@
     <string name="website">Вебсајт</string>
     <!-- WEBSOCKET -->
     <string name="what_is_meshtastic">Шта је MT_SW?</string>
-    <string name="what_is_meshtastic_description">Отворена, off-grid, децентрализована, меш мрежа која ради на приступачним радио уређајима мале снаге.</string>
+    <string name="what_is_meshtastic_description">MT_SW је апликација и заједница око отворене LoRa меш мреже која ради без интернета и без базних станица: уређаји проследе поруке од чвора до чвора. Апликација проширује оригинал између осталог планером веза, панорамом терена, асистентом са АИ и преводиоцем који раде ван мреже, додатном статистиком, богатијом листом чворова и многим подешавањима. Правимо је заједно са локалном заједницом Свентокшиског региона, а може да се придружи свако.</string>
     <!-- WIDGET -->
     <string name="widget_packets_bad">Лош</string>
     <string name="widget_telemetry_title">Телеметрија (сензори)</string>

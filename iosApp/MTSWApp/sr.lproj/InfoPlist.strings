@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "MT_SW се повезује са вашим LoRa (mesh) уређајем преко Wi-Fi-ја у локалној мрежи.";
+"NSBluetoothAlwaysUsageDescription" = "MT_SW се повезује са вашим LoRa (mesh) уређајем преко Bluetooth-а.";
+"NSMicrophoneUsageDescription" = "MT_SW користи микрофон за диктирање порука.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "MT_SW приказује вашу позицију на мапи и компасу и може је послати mesh мрежи. Уз укључен „Рад у позадини“, одржава везу са уређајем и прикупљање података и кад апликација није у првом плану.";
+"NSLocationWhenInUseUsageDescription" = "MT_SW приказује вашу позицију на мапи и компасу и може је послати mesh мрежи.";
+"NSMotionUsageDescription" = "MT_SW чита атмосферски притисак (барометар) и оријентацију телефона у приказу терена.";
+"NSCameraUsageDescription" = "MT_SW користи камеру за скенирање QR кодова (канали, контакти, код за везу), за приказ терена (панорама) са mesh чворовима преко слике и за фотографије у порукама и на излетима.";
+"NSHealthShareUsageDescription" = "MT_SW чита кораке, раздаљину, пулс и енергију из апликације Здравље за време излета, да би их приказао у детаљима.";
+"NSHealthUpdateUsageDescription" = "MT_SW чува завршен излет у апликацији Здравље као тренинг са рутом, само кад то затражите.";
+"NSPhotoLibraryUsageDescription" = "MT_SW чита свој албум MT_SW у Фотографијама, да у њега додаје фотографије апликације и приказује колико простора заузимају.";
+"NSPhotoLibraryAddUsageDescription" = "MT_SW чува фотографије апликације и слику са камере са mesh чворовима преко слике (приказ терена) у Фотографије.";

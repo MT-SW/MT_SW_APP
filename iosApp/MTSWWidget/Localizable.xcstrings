@@ -227,6 +227,12 @@
             "state" : "translated",
             "value" : "Alarmin e dërgoni duke prekur widget-in disa herë radhazi (vendoseni numrin te SOS në aplikacionin MT_SW, të paktën tre). Prekja e fundit hap aplikacionin dhe dërgon alarmin. Është edhe në ekranin e kyçjes (iPhone): rrethor, drejtkëndësh dhe në një rresht."
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Упозорење шаљете тако што више пута узастопно додирнете виџет (број подесите у SOS у апликацији MT_SW, најмање три). Последњи додир отвара апликацију и шаље упозорење. Налази се и на закључаном екрану (iPhone): округао, правоугаон и у једном реду."
+          }
         }
       }
     },
@@ -435,6 +441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Asnjë nyje tjetër."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нема других чворова."
           }
         }
       }
@@ -645,6 +657,12 @@
             "state" : "translated",
             "value" : "Asnjë nyje e preferuar."
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нема омиљених чворова."
+          }
         }
       }
     },
@@ -853,6 +871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Asnjë nyje."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нема чворова."
           }
         }
       }
@@ -1063,6 +1087,12 @@
             "state" : "translated",
             "value" : "E gjithë rrjeti me radhë"
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цела мрежа по реду"
+          }
         }
       }
     },
@@ -1271,6 +1301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prek edhe %lld herë"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додирните још %lld"
           }
         }
       }
@@ -1481,6 +1517,12 @@
             "state" : "translated",
             "value" : "Zona e dytë"
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друго поље"
+          }
         }
       }
     },
@@ -1689,6 +1731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zona e dytë e widget-it të madh"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друго поље великог виџета"
           }
         }
       }
@@ -1899,6 +1947,12 @@
             "state" : "translated",
             "value" : "Nyje tjetër"
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Други чвор"
+          }
         }
       }
     },
@@ -2107,6 +2161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nyja jonë"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наш чвор"
           }
         }
       }
@@ -2317,6 +2377,12 @@
             "state" : "translated",
             "value" : "Hapni aplikacionin MT_SW për të parë statistikat."
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отворите апликацију MT_SW да видите статистику."
+          }
         }
       }
     },
@@ -2525,6 +2591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rrjeti"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мрежа"
           }
         }
       }
@@ -2738,6 +2810,12 @@
             "state" : "translated",
             "value" : "Widget-i i mesëm"
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средњи виџет"
+          }
         }
       }
     },
@@ -2946,6 +3024,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Të mesmen: nyja jonë (ose të preferuarat, ose e gjithë rrjeti me radhë). Të madhin: nyja jonë lart, më poshtë të preferuarat ose e gjithë rrjeti me radhë. Shumë të madhin (4x6): nyja jonë, të preferuarat dhe e gjithë rrjeti. Ekrani i kyçjes (iPhone) ka edhe tre widget-e të vogla: rrethor, drejtkëndësh dhe në një rresht — emri i nyjës sonë dhe sa nyje janë online. Atë që shfaq e zgjidhni në aplikacion (Cilësimet → Widget-i i statistikave)."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средњи: наш чвор (или омиљени, или цела мрежа по реду). Велики: наш чвор при врху, испод омиљени или цела мрежа по реду. Највећи (4x6): наш чвор, омиљени и цела мрежа. Закључани екран (iPhone) има и три мала виџета: округао, правоугаони и у једном реду — назив нашег чвора и колико чворова је на мрежи. Шта приказује, бирате у апликацији (Подешавања → Виџет статистике)."
           }
         }
       }
@@ -3156,6 +3240,12 @@
             "state" : "translated",
             "value" : "Statistikat MT_SW"
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MT_SW статистика"
+          }
         }
       }
     },
@@ -3364,6 +3454,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Të preferuarat me radhë"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Омиљени по реду"
           }
         }
       }
@@ -3574,6 +3670,12 @@
             "state" : "translated",
             "value" : "Nyje e preferuar"
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Омиљени чвор"
+          }
         }
       }
     },
@@ -3782,6 +3884,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nyje rrjeti"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чвор мреже"
           }
         }
       }
@@ -3992,6 +4100,12 @@
             "state" : "translated",
             "value" : "Zgjidhni çfarë shfaq widget-i. Të mesmen: nyja jonë, ose të preferuarat, ose e gjithë rrjeti me radhë. Të madhin: nyja jonë lart, më poshtë zgjedhja juaj e të preferuarave ose e gjithë rrjetit. Shumë të madhin (4x6): nyja jonë, të preferuarat dhe e gjithë rrjeti."
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изаберите шта виџет приказује. Средњи: наш чвор, или омиљени, или цела мрежа по реду. Велики: наш чвор при врху, испод ваш избор омиљених или целе мреже. Највећи (4x6): наш чвор, омиљени и цела мрежа."
+          }
         }
       }
     },
@@ -4201,6 +4315,12 @@
             "state" : "translated",
             "value" : "Përditësuar %@"
           }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ажурирано %@"
+          }
         }
       }
     },
@@ -4409,6 +4529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Përmbajtja"
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Садржај"
           }
         }
       }
