@@ -18,16 +18,18 @@ package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import org.meshtastic.core.ui.component.ProgressLine
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -57,6 +59,7 @@ import org.meshtastic.core.resources.game_snake
 import org.meshtastic.core.resources.game_snake_info
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.icon.Close
@@ -115,15 +118,33 @@ fun MtswGameDialog(
                         ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
                     }
                 }
-                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                     val record: (Int) -> Unit = { scores.record(game.id, it) }
-                    when (game) {
-                        MtswGame.CATCH -> PacketCatcher(record)
-                        MtswGame.SNAKE -> MeshSnake(record)
-                        MtswGame.LINK -> RelayPuzzle(best[game.id] ?: 0, record)
+                    val board: @Composable (Modifier) -> Unit = { space ->
+                        Box(space, contentAlignment = Alignment.Center) {
+                            when (game) {
+                                MtswGame.CATCH -> PacketCatcher(record)
+                                MtswGame.SNAKE -> MeshSnake(record)
+                                MtswGame.LINK -> RelayPuzzle(best[game.id] ?: 0, record)
+                            }
+                        }
+                    }
+                    if (maxWidth >= WIDE_DP.dp) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            board(Modifier.weight(1f).fillMaxHeight())
+                            GameLegend(game, Modifier.width(LEGEND_DP.dp))
+                        }
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            board(Modifier.weight(1f).fillMaxWidth())
+                            GameLegend(game, Modifier.fillMaxWidth())
+                        }
                     }
                 }
             }
         }
     }
 }
+
+private const val WIDE_DP = 640
+private const val LEGEND_DP = 240

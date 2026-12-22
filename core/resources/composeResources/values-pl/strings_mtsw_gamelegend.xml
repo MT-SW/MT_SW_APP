@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legenda</string>
+    <string name="game_legend_sender">Nadawca</string>
+    <string name="game_legend_receiver">Odbiorca</string>
+    <string name="game_legend_catch_message">Wiadomość: złap, +1 punkt</string>
+    <string name="game_legend_catch_sos">SOS: +3 punkty, nie wolno przepuścić</string>
+    <string name="game_legend_catch_noise">Zakłócenie: omijaj, zabiera życie</string>
+    <string name="game_legend_catch_move">Ruch: strzałki (można przytrzymać), A i D albo palec</string>
+    <string name="game_legend_snake_module">Moduł radiowy: zjedz, łańcuch rośnie</string>
+    <string name="game_legend_snake_chain">Twój łańcuch węzłów</string>
+    <string name="game_legend_snake_crash">Ściana albo własny ogon kończy grę</string>
+    <string name="game_legend_snake_turn">Skręt: strzałki, W A S D albo przesunięcie palcem</string>
+    <string name="game_legend_link_sender">Nadawca: stąd wychodzi wiadomość</string>
+    <string name="game_legend_link_receiver">Odbiorca: tu ma dotrzeć</string>
+    <string name="game_legend_link_relay">Twój przekaźnik: dotknij pola, żeby postawić</string>
+    <string name="game_legend_link_mountain">Góra: zasłania, nie można na niej stawiać</string>
+    <string name="game_legend_link_path">Żółta linia: tędy biegnie wiadomość</string>
+</resources>

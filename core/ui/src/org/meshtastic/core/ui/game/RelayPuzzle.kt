@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.lerp
@@ -62,6 +63,8 @@ import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.game_legend_receiver
+import org.meshtastic.core.resources.game_legend_sender
 import org.meshtastic.core.resources.game_link_clear
 import org.meshtastic.core.resources.game_link_level
 import org.meshtastic.core.resources.game_link_next
@@ -85,6 +88,8 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
     val measurer = rememberTextMeasurer()
     val logo = rememberVectorPainter(vectorResource(Res.drawable.ic_meshtastic))
     val colors = MaterialTheme.colorScheme
+    val sender = stringResource(Res.string.game_legend_sender)
+    val receiver = stringResource(Res.string.game_legend_receiver)
 
     val fx = remember(number) { GameFx() }
 
@@ -229,11 +234,20 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                     with(logo) { draw(Size(cell * 0.3f, cell * 0.3f), colorFilter = ColorFilter.tint(Color.White)) }
                 }
             }
-            for ((square, letter) in listOf(level.from to "A", level.to to "B")) {
-                val at = centre(square) + Offset(0f, cell * 0.22f)
-                drawCircle(Color(0xEE20262C), radius = cell * 0.2f, center = at)
-                val text = measurer.measure(letter, TextStyle(Color.White, 12.sp, FontWeight.Bold))
-                drawText(text, topLeft = at - Offset(text.size.width / 2f, text.size.height / 2f))
+            for ((square, label, badge) in
+                listOf(Triple(level.from, sender, SenderColor), Triple(level.to, receiver, ReceiverColor))) {
+                val at = centre(square) + Offset(0f, cell * 0.24f)
+                val text = measurer.measure(label, TextStyle(Color.White, 10.sp, FontWeight.Bold))
+                val half = Offset(text.size.width / 2f, text.size.height / 2f)
+                val pad = cell * 0.08f
+                drawRoundRect(
+                    badge,
+                    topLeft = at - half - Offset(pad, 0f),
+                    size = Size(text.size.width + pad * 2, text.size.height.toFloat()),
+                    cornerRadius = CornerRadius(cell * 0.12f),
+                )
+                drawCircle(badge, cell * 0.46f, centre(square), style = Stroke(cell * 0.07f))
+                drawText(text, topLeft = at - half)
             }
             drawRect(
                 colors.primary,

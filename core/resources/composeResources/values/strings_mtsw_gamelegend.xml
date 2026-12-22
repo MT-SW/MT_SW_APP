@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_legend_title">Legend</string>
+    <string name="game_legend_sender">Sender</string>
+    <string name="game_legend_receiver">Receiver</string>
+    <string name="game_legend_catch_message">Message: catch it, +1 point</string>
+    <string name="game_legend_catch_sos">SOS: +3 points, do not let it through</string>
+    <string name="game_legend_catch_noise">Noise: avoid it, it takes a life</string>
+    <string name="game_legend_catch_move">Move: arrows (can be held), A and D, or your finger</string>
+    <string name="game_legend_snake_module">Radio module: eat it, the chain grows</string>
+    <string name="game_legend_snake_chain">Your chain of nodes</string>
+    <string name="game_legend_snake_crash">A wall or your own tail ends the game</string>
+    <string name="game_legend_snake_turn">Turn: arrows, W A S D, or swipe</string>
+    <string name="game_legend_link_sender">Sender: the message starts here</string>
+    <string name="game_legend_link_receiver">Receiver: it has to get here</string>
+    <string name="game_legend_link_relay">Your relay: tap a square to place it</string>
+    <string name="game_legend_link_mountain">Mountain: blocks the way, nothing can stand on it</string>
+    <string name="game_legend_link_path">Yellow line: the way the message goes</string>
+</resources>

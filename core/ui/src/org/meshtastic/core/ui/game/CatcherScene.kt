@@ -32,6 +32,7 @@ private val SkyTop = Color(0xFF060B22)
 private val SkyLow = Color(0xFF2B2A63)
 private val Moon = Color(0xFFF4F1D0)
 private val FarHill = Color(0xFF1B2250)
+private val MidHill = Color(0xFF151C42)
 private val NearHill = Color(0xFF0E1533)
 private val House = Color(0xFF070B1C)
 private val Window = Color(0xFFFFD36B)
@@ -95,9 +96,48 @@ internal fun DrawScope.nightSky(time: Float) {
     for ((dx, dy, r) in listOf(Triple(-0.02f, -0.015f, 0.016f), Triple(0.025f, 0.01f, 0.011f), Triple(-0.005f, 0.035f, 0.008f))) {
         drawCircle(Color(0xFFD9D5B0), size.width * r, moon + Offset(size.width * dx, size.width * dy))
     }
-    ridge(base = 0.82f, height = 0.04f, waves = 6f, shift = 1f, color = FarHill)
+    holyCross(time)
+    ridge(base = 0.83f, height = 0.035f, waves = 7f, shift = 2.4f, color = MidHill)
     ridge(base = 0.92f, height = 0.02f, waves = 9f, shift = 4f, color = NearHill)
     town(time)
+}
+
+/**
+ * The Świętokrzyskie Mountains: long, gentle, wooded ridges, with the abbey's tower and the tall mast on Łysa Góra.
+ */
+private fun DrawScope.holyCross(time: Float) {
+    fun at(x: Float, y: Float) = Offset(x * size.width, y * size.height)
+    fun range(vararg points: Pair<Float, Float>, color: Color) {
+        val path = Path()
+        path.moveTo(0f, size.height)
+        path.lineTo(0f, points[0].second * size.height)
+        var last = 0f to points[0].second
+        for (point in points.drop(1)) {
+            val middle = (last.first + point.first) / 2
+            path.cubicTo(
+                middle * size.width, last.second * size.height,
+                middle * size.width, point.second * size.height,
+                point.first * size.width, point.second * size.height,
+            )
+            last = point
+        }
+        path.lineTo(size.width, size.height)
+        path.close()
+        drawPath(path, color)
+    }
+    range(0f to 0.72f, 0.22f to 0.62f, 0.46f to 0.71f, 0.68f to 0.6f, 0.86f to 0.7f, 1f to 0.66f, color = FarHill)
+    // The mast on the summit, with its red lamps.
+    val foot = at(0.68f, 0.6f)
+    val top = at(0.68f, 0.45f)
+    drawLine(House, foot, top, strokeWidth = size.width * 0.01f)
+    val blink = 0.4f + 0.6f * sin(time * 3).coerceAtLeast(0f)
+    for (y in listOf(0.45f, 0.52f)) drawCircle(Color(0xFFFF4D4D).copy(alpha = blink), size.width * 0.008f, at(0.68f, y))
+    // The abbey next to it: a nave, a tower and its cupola.
+    drawRect(House, at(0.55f, 0.588f), Size(size.width * 0.08f, size.height * 0.03f))
+    drawRect(House, at(0.625f, 0.555f), Size(size.width * 0.028f, size.height * 0.063f))
+    drawCircle(House, size.width * 0.018f, at(0.639f, 0.555f))
+    drawLine(House, at(0.639f, 0.555f), at(0.639f, 0.523f), strokeWidth = size.width * 0.005f)
+    drawRect(Window, at(0.634f, 0.572f), Size(size.width * 0.009f, size.height * 0.01f))
 }
 
 private fun DrawScope.town(time: Float) {

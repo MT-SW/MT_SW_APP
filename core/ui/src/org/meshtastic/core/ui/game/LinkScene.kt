@@ -28,6 +28,8 @@ import kotlin.random.Random
 
 // Linker is played on a map of the land: meadows with height lines, a river, woods and real mountain ridges.
 
+internal val SenderColor = Color(0xFF1E8E3E)
+internal val ReceiverColor = Color(0xFFC5221F)
 private val Meadow = Color(0xFF6E8F4E)
 private val MeadowLow = Color(0xFF4F7442)
 private val Contour = Color(0x33FFFFFF)

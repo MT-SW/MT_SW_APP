@@ -19,6 +19,7 @@ package org.meshtastic.core.ui.game
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,18 +43,18 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.lerp
-import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.vector.VectorPainter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -73,6 +74,7 @@ private const val ROWS = 17
 private const val SLOWEST_MS = 260L
 private const val FASTEST_MS = 110L
 private const val SPEED_UP_MS = 5L
+private const val MAX_TURNS = 3
 
 private data class Cell(val x: Int, val y: Int) {
     operator fun plus(other: Cell) = Cell(x + other.x, y + other.y)
@@ -99,19 +101,21 @@ private class Snake {
         private set
 
     private var heading = Up
-    private var next = Up
+    /** Turns pressed faster than the snake steps wait their turn, instead of the last one winning. */
+    private val turns = ArrayDeque<Cell>()
 
     val score: Int
         get() = body.size - 1
 
     fun turn(to: Cell) {
+        val last = turns.lastOrNull() ?: heading
         // Straight back into itself is not a turn.
-        if (body.size == 1 || to + heading != Cell(0, 0)) next = to
+        if (turns.size < MAX_TURNS && to != last && (body.size == 1 || to + last != Cell(0, 0))) turns.addLast(to)
     }
 
     fun step() {
         if (over) return
-        heading = next
+        heading = turns.removeFirstOrNull() ?: heading
         before = body
         val head = body.first() + heading
         val grows = head == food
@@ -173,26 +177,32 @@ internal fun MeshSnake(onScore: (Int) -> Unit) {
             over = snake.over
         }
     LaunchedEffect(snake) { focus.requestFocus() }
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    // The keys are taken by the whole game, so they keep working after a button under the board was pressed.
+    Column(
+        modifier =
+        Modifier.focusRequester(focus)
+            .onPreviewKeyEvent { event ->
+                val to =
+                    when (event.key) {
+                        Key.DirectionUp, Key.W -> Up
+                        Key.DirectionDown, Key.S -> Down
+                        Key.DirectionLeft, Key.A -> Left
+                        Key.DirectionRight, Key.D -> Right
+                        else -> return@onPreviewKeyEvent false
+                    }
+                if (event.type == KeyEventType.KeyDown) snake.turn(to)
+                true
+            }
+            .focusable()
+            .pointerInput(focus) { detectTapGestures(onPress = { focus.requestFocus() }) },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         GameStat(stringResource(Res.string.game_score, score))
         Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
             Canvas(
                 Modifier.aspectRatio(COLUMNS.toFloat() / ROWS, matchHeightConstraintsFirst = true)
                     .gameBoard()
-                    .focusRequester(focus)
-                    .onKeyEvent { event ->
-                        val to =
-                            when (event.key) {
-                                Key.DirectionUp -> Up
-                                Key.DirectionDown -> Down
-                                Key.DirectionLeft -> Left
-                                Key.DirectionRight -> Right
-                                else -> return@onKeyEvent false
-                            }
-                        if (event.type == KeyEventType.KeyDown) snake.turn(to)
-                        true
-                    }
-                    .focusable()
                     .pointerInput(snake) {
                         detectDragGestures { _, drag ->
                             if (abs(drag.x) > abs(drag.y)) {

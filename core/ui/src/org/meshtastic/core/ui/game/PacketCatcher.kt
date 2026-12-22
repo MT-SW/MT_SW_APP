@@ -48,19 +48,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.vector.VectorPainter
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.TextMeasurer
@@ -74,11 +71,9 @@ import kotlin.math.abs
 import kotlin.math.sin
 import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.vectorResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
-import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.OutlinedButton
 
 internal enum class Falling {
@@ -143,7 +138,7 @@ internal class CatchField {
         const val START_LIVES = 3
         const val HALF_ANTENNA = 0.11f
         const val CATCH_Y = 0.88f
-        private const val START_SPEED = 0.28f
+        private const val START_SPEED = 0.18f
         private const val SPEED_PER_POINT = 0.006f
         private const val SPACING = 0.24f
         private const val SOS_SHARE = 0.08f
@@ -164,7 +159,6 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
     var shown by remember(field) { mutableFloatStateOf(field.antenna) }
     val focus = remember { FocusRequester() }
     val measurer = rememberTextMeasurer()
-    val logo = rememberVectorPainter(vectorResource(Res.drawable.ic_meshtastic))
     val colors = MaterialTheme.colorScheme
     var keyLeft by remember { mutableStateOf(false) }
     var keyRight by remember { mutableStateOf(false) }
@@ -203,24 +197,30 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
             if (alive && field.lives <= 0) onScore(field.score)
         }
     LaunchedEffect(field) { focus.requestFocus() }
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    // The keys are taken by the whole game, so they keep working after a button under the board was pressed.
+    Column(
+        modifier =
+        Modifier.focusRequester(focus)
+            .onPreviewKeyEvent { event ->
+                val down = event.type == KeyEventType.KeyDown
+                when (event.key) {
+                    Key.DirectionLeft, Key.A -> keyLeft = down
+                    Key.DirectionRight, Key.D -> keyRight = down
+                    else -> return@onPreviewKeyEvent false
+                }
+                true
+            }
+            .focusable()
+            .pointerInput(focus) { detectTapGestures(onPress = { focus.requestFocus() }) },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
         GameStat(stringResource(Res.string.game_score_lives, score, lives))
         Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
             Canvas(
                 Modifier.aspectRatio(FIELD_RATIO, matchHeightConstraintsFirst = true)
                     .fillMaxWidth()
                     .gameBoard()
-                    .focusRequester(focus)
-                    .onKeyEvent { event ->
-                        val down = event.type == KeyEventType.KeyDown
-                        when (event.key) {
-                            Key.DirectionLeft -> keyLeft = down
-                            Key.DirectionRight -> keyRight = down
-                            else -> return@onKeyEvent false
-                        }
-                        true
-                    }
-                    .focusable()
                     .pointerInput(field) { detectTapGestures { field.move(it.x / size.width) } }
                     .pointerInput(field) {
                         detectDragGestures { change, _ -> field.move(change.position.x / size.width) }
@@ -233,7 +233,7 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
                     for (packet in field.packets) {
                         falling(packet, time, measurer, colors)
                     }
-                    antenna(shown, time, colors, logo)
+                    antenna(shown, time, colors)
                     with(fx) { draw(measurer) }
                 }
             }
@@ -278,37 +278,35 @@ private fun DrawScope.falling(packet: Packet, time: Float, measurer: TextMeasure
     }
 }
 
-/** A glowing bar as wide as it catches, sending waves, with our logo under it. */
-private fun DrawScope.antenna(x: Float, time: Float, colors: ColorScheme, logo: VectorPainter) {
+/** A dish on a mast, as wide as it catches, sending waves up: what flies into it is received. */
+private fun DrawScope.antenna(x: Float, time: Float, colors: ColorScheme) {
     val width = CatchField.HALF_ANTENNA * 2 * size.width
-    val height = size.height * BAR_HEIGHT
+    val depth = size.height * DISH_DEPTH
     val top = CatchField.CATCH_Y * size.height
     val centre = Offset(x * size.width, top)
     radioWaves(centre, width, time, colors.primary)
+    glow(centre, width * 0.8f, colors.primary)
     val steel = Color(0xFFB8C4D8)
     for (side in listOf(-1f, 1f)) {
-        drawLine(steel, centre, Offset(centre.x + side * width * 0.22f, size.height), strokeWidth = size.width * 0.012f)
+        val foot = Offset(centre.x + side * width * 0.3f, size.height)
+        drawLine(steel, Offset(centre.x, top + depth * 0.8f), foot, strokeWidth = size.width * 0.012f)
     }
-    for (step in 1..3) {
-        val y = top + (size.height - top) * step / 4f
-        val half = width * 0.22f * step / 4f
-        drawLine(steel, Offset(centre.x - half, y), Offset(centre.x + half, y), strokeWidth = size.width * 0.006f)
-    }
-    glow(centre, width * 0.8f, colors.primary)
-    drawRoundRect(
-        Brush.horizontalGradient(
-            listOf(colors.primary, Color.White, colors.primary),
-            centre.x - width / 2,
-            centre.x + width / 2,
-        ),
-        topLeft = Offset(centre.x - width / 2, top),
-        size = Size(width, height),
-        cornerRadius = CornerRadius(height),
-    )
-    val logoSize = width * LOGO_PART
-    translate(centre.x - logoSize / 2, top + height) {
-        with(logo) { draw(Size(logoSize, logoSize), colorFilter = ColorFilter.tint(Color.White)) }
-    }
+    drawLine(steel, Offset(centre.x, top + depth), Offset(centre.x, size.height), strokeWidth = size.width * 0.018f)
+    val bowl =
+        Path().apply {
+            moveTo(centre.x - width / 2, top)
+            cubicTo(
+                centre.x - width * 0.34f, top + depth * 1.35f,
+                centre.x + width * 0.34f, top + depth * 1.35f,
+                centre.x + width / 2, top,
+            )
+            close()
+        }
+    drawPath(bowl, Brush.verticalGradient(listOf(Color.White, steel, Color(0xFF6E7A94)), top, top + depth))
+    drawLine(colors.primary, centre - Offset(width / 2, 0f), centre + Offset(width / 2, 0f), size.width * 0.014f)
+    // The feed in front of the dish, where the signal gathers.
+    drawLine(steel, centre, centre - Offset(0f, depth * 0.7f), strokeWidth = size.width * 0.008f)
+    drawCircle(colors.primary, radius = size.width * 0.018f, center = centre - Offset(0f, depth * 0.7f))
 }
 
 private const val GLIDE = 18f
@@ -318,11 +316,10 @@ private const val GLOW = 0.11f
 
 private const val FIELD_RATIO = 0.7f
 private const val SOS_RADIUS = 0.055f
-private const val BAR_HEIGHT = 0.018f
-private const val LOGO_PART = 0.55f
+private const val DISH_DEPTH = 0.045f
 
 /** A paper envelope with a seal in the colour of the theme. */
-private fun DrawScope.envelope(at: Offset, seal: Color) {
+internal fun DrawScope.envelope(at: Offset, seal: Color) {
     val w = size.width * 0.12f
     val h = w * 0.68f
     val topLeft = at - Offset(w / 2, h / 2)
@@ -336,7 +333,7 @@ private fun DrawScope.envelope(at: Offset, seal: Color) {
 }
 
 /** Noise on the air: a dark cloud that now and then strikes. */
-private fun DrawScope.stormCloud(at: Offset, time: Float) {
+internal fun DrawScope.stormCloud(at: Offset, time: Float) {
     val r = size.width * 0.038f
     val dark = Color(0xFF59607A)
     val light = Color(0xFF747C99)
