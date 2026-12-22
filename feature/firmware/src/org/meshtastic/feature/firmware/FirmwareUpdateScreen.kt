@@ -19,6 +19,9 @@
 package org.meshtastic.feature.firmware
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -65,12 +68,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -91,6 +98,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import co.touchlab.kermit.Logger
 import com.mikepenz.markdown.m3.Markdown
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.CommonUri
@@ -263,6 +271,7 @@ import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
+import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.InputFieldShape
@@ -279,6 +288,7 @@ import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.mainActionShadow
+import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.game.MtswGame
 import org.meshtastic.core.ui.game.MtswGameDialog
@@ -712,8 +722,71 @@ private fun FirmwareUpdateContent(
     selectedReleaseType: FirmwareReleaseType,
     actions: FirmwareUpdateActions,
 ) {
+    // Switching the channel or the source checks again. What was on the screen stays there, dimmed and not to be
+    // touched, until the new one is ready: swapping everything for a spinner and back was two hard jumps.
+    val held = remember { HeldReady() }
+    val checking = state is FirmwareUpdateState.Checking || state is FirmwareUpdateState.Idle
+    if (state is FirmwareUpdateState.Ready) {
+        held.ready = state
+        held.type = selectedReleaseType
+    } else if (!checking) {
+        held.ready = null
+    }
+    val previous = held.ready.takeIf { checking }
+    Box(Modifier.fillMaxWidth().height(4.dp)) {
+        if (previous != null) IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
+    }
+    FirmwareContentColumn(
+        state = previous ?: state,
+        selectedReleaseType = if (previous != null) held.type else selectedReleaseType,
+        actions = actions,
+        waiting = previous != null,
+    )
+}
+
+private class HeldReady {
+    var ready: FirmwareUpdateState.Ready? = null
+    var type = FirmwareReleaseType.STABLE
+}
+
+/** The new content fades in from nothing whenever [key] changes, instead of replacing the old one at once. */
+@Composable
+private fun Modifier.fadeInOn(key: Any): Modifier {
+    val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
+    if (scale <= 0f) return this
+    val alpha = remember(key) { Animatable(0f) }
+    LaunchedEffect(key) {
+        withFrameNanos {}
+        alpha.animateTo(1f, tween((CONTENT_FADE_MS * scale).roundToInt()))
+    }
+    return graphicsLayer { this.alpha = alpha.value }
+}
+
+private const val CONTENT_FADE_MS = 150
+private const val WAITING_ALPHA = 0.45f
+
+@Composable
+private fun FirmwareContentColumn(
+    state: FirmwareUpdateState,
+    selectedReleaseType: FirmwareReleaseType,
+    actions: FirmwareUpdateActions,
+    waiting: Boolean,
+) {
+    val dim by animateFloatAsState(if (waiting) WAITING_ALPHA else 1f, label = "firmwareWaiting")
+    val ready = state as? FirmwareUpdateState.Ready
+    val contentKey = listOf(state::class, selectedReleaseType, ready?.release?.id, ready?.deviceHardware)
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier =
+        Modifier.fillMaxWidth()
+            .fadeInOn(contentKey)
+            .graphicsLayer { alpha = dim }
+            .pointerInput(waiting) {
+                if (waiting) {
+                    awaitPointerEventScope {
+                        while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+                    }
+                }
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top,
     ) {
