@@ -197,10 +197,12 @@ fun PlannerSheet(
                 withTimeoutOrNull(NODE_WAIT_MS) { vm.nodesWithPosition.first { l -> l.any { it.num == nodeNum } } }
             vm.selectSide(PlannerSide.A)
             if (found != null) vm.setPointFromNode(PlannerSide.A, nodeNum)
-            if (BestSiteRequest.requested.value) {
-                BestSiteRequest.requested.value = false
+            val radius = BestSiteRequest.radiusKm.value
+            if (radius != null) {
+                BestSiteRequest.radiusKm.value = null
                 if (found != null) {
                     vm.setCoverageSide(PlannerSide.A)
+                    vm.setSiteRadiusKm(radius)
                     vm.findBestSites()
                 }
             }

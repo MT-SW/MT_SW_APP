@@ -19,6 +19,9 @@
 package org.meshtastic.feature.node.component
 
 import org.meshtastic.core.resources.planner_site_near_node
+import org.meshtastic.core.resources.cancel
+import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.resources.planner_site_radius
 import org.meshtastic.core.ui.util.BestSiteRequest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -207,11 +210,26 @@ internal fun PositionInlineContent(
             )
         }
         Spacer(Modifier.height(8.dp))
+        var chooseRadius by remember { mutableStateOf(false) }
+        if (chooseRadius) {
+            // Around a node the search stays close by; wider areas are for the planner itself.
+            MeshtasticDialog(
+                title = stringResource(Res.string.planner_site_radius),
+                choices =
+                NEARBY_RADII_M.associate { meters ->
+                    "$meters m" to
+                        {
+                            chooseRadius = false
+                            BestSiteRequest.radiusKm.value = meters / 1000.0
+                            onAction(NodeDetailAction.Navigate(MapRoute.Map(plannerNodeNum = node.num)))
+                        }
+                },
+                dismissText = stringResource(Res.string.cancel),
+                onDismiss = { chooseRadius = false },
+            )
+        }
         FilledTonalButton(
-            onClick = {
-                BestSiteRequest.requested.value = true
-                onAction(NodeDetailAction.Navigate(MapRoute.Map(plannerNodeNum = node.num)))
-            },
+            onClick = { chooseRadius = true },
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(MeshtasticIcons.PinDrop, null, Modifier.size(ButtonDefaults.IconSize))
@@ -225,6 +243,8 @@ internal fun PositionInlineContent(
         }
     }
 }
+
+private val NEARBY_RADII_M = listOf(100, 200, 300, 500, 750, 1000)
 
 @Composable
 private fun PositionMap(node: Node, distance: String?) {

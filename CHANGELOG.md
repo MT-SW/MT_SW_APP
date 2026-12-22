@@ -308,7 +308,7 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
-* **Planer: najlepsze miejsce na węzeł.** Planer szuka wokół wybranego punktu, wokół Twojej lokalizacji albo przy węźle (przycisk w jego szczegółach) miejsca o największym zasięgu i pokazuje trzy najlepsze. Bierze pod uwagę sam teren.
+* **Planer: najlepsze miejsce na węzeł.** Planer szuka wokół wybranego punktu, wokół Twojej lokalizacji albo przy węźle (przycisk w jego szczegółach, z wyborem od 100 m do 1 km; wejście także z „Funkcje MT_SW”) miejsca o największym zasięgu i pokazuje trzy najlepsze. Bierze pod uwagę sam teren.
 * **Wędrówki: „Pokaż na mapie” pod wykresami.** Po dotknięciu wykresu przycisk stawia na trasie znacznik w tej chwili; dotknięcie znacznika go usuwa.
 * **Urządzenie przez USB, które nie odpowiada.** Po 10 nieudanych próbach aplikacja przestaje się łączyć i mówi o błędzie, zamiast próbować bez końca.
 * **Multiplexer na Linuksie: PIN urządzenia.** Gdy system prosi o PIN przy parowaniu, aplikacja pokazuje okno do jego wpisania.
@@ -1520,7 +1520,7 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
-* **Planner: the best place for a node.** The planner looks around a chosen point, around your location or near a node (button in its details) for the spot with the widest reach and shows the best three. Terrain only.
+* **Planner: the best place for a node.** The planner looks around a chosen point, around your location or near a node (button in its details, 100 m to 1 km; also listed in MT_SW features) for the spot with the widest reach and shows the best three. Terrain only.
 * **Hikes: "Show on map" under the charts.** After touching a chart, the button marks that moment on the route; a tap on the mark removes it.
 * **A silent device on USB.** After 10 failed attempts the app stops connecting and reports the error instead of retrying forever.
 * **Multiplexer on Linux: the device PIN.** When the system asks for a PIN while pairing, the app shows a window to type it.

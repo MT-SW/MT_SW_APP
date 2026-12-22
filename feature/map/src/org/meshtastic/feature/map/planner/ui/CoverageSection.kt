@@ -245,7 +245,7 @@ private fun BestSiteSearch(state: PlannerUiState, vm: PlannerViewModel) {
         value = state.siteRadiusKm,
         onValue = { vm.setSiteRadiusKm(it) },
         modifier = Modifier.fillMaxWidth(),
-        decimals = 1,
+        decimals = 2,
         suffix = stringResource(Res.string.planner_unit_km),
         min = 0.1,
         max = 20.0,
@@ -271,7 +271,7 @@ private fun BestSiteSearch(state: PlannerUiState, vm: PlannerViewModel) {
                 stringResource(
                     Res.string.planner_site_result,
                     index + 1,
-                    "${(site.distanceM / 100).roundToInt() / 10.0}",
+                    "${(site.distanceM / 10).roundToInt() / 100.0}",
                     site.bearingDeg.roundToInt(),
                     "${(site.share * 100).roundToInt()}%",
                 ),

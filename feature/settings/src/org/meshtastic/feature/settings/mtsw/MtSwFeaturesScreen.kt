@@ -134,6 +134,9 @@ import org.meshtastic.core.resources.mt_sw_other_sos_title
 import org.meshtastic.core.resources.mt_sw_other_summary
 import org.meshtastic.core.resources.mt_sw_other_title
 import org.meshtastic.core.resources.mt_sw_planner_open_summary
+import org.meshtastic.core.ui.util.BestSiteRequest
+import org.meshtastic.core.resources.planner_site_hint
+import org.meshtastic.core.resources.planner_site_find
 import org.meshtastic.core.resources.mt_sw_terrain_open_summary
 import org.meshtastic.core.resources.network_report_setting
 import org.meshtastic.core.resources.node_color_pick
@@ -192,6 +195,7 @@ import org.meshtastic.core.ui.icon.LinkIcon
 import org.meshtastic.core.ui.icon.List
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.icon.RemoteContacts
 import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.icon.Serial
@@ -228,6 +232,8 @@ import org.meshtastic.feature.settings.component.UiScalePickerDialog
 import org.meshtastic.feature.settings.component.WidgetStatsSettingItem
 import org.meshtastic.feature.settings.component.themeSummary
 import org.meshtastic.feature.settings.component.uiScaleLabel
+
+private const val FEATURES_SITE_RADIUS_KM = 2.0
 
 /**
  * The "MT_SW features" screen: every setting that exists only in MT_SW_APP in one place. The switches that belong to
@@ -331,6 +337,14 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     supportingText = stringResource(Res.string.mt_sw_planner_open_summary),
                     leadingIcon = MeshtasticIcons.CellTower,
                 ) {
+                    onNavigate(MapRoute.Map(plannerNodeNum = settingsViewModel.myNodeNum))
+                }
+                ListItem(
+                    text = stringResource(Res.string.planner_site_find),
+                    supportingText = stringResource(Res.string.planner_site_hint),
+                    leadingIcon = MeshtasticIcons.PinDrop,
+                ) {
+                    BestSiteRequest.radiusKm.value = FEATURES_SITE_RADIUS_KM
                     onNavigate(MapRoute.Map(plannerNodeNum = settingsViewModel.myNodeNum))
                 }
                 ListItem(

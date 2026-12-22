@@ -20,7 +20,7 @@ package org.meshtastic.core.ui.util
 
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/** Set by the node details when the planner is opened to look for the best place near that node. */
+/** Set when the planner is opened to look for the best place near a node: how far (km) to look, or null. */
 object BestSiteRequest {
-    val requested = MutableStateFlow(false)
+    val radiusKm = MutableStateFlow<Double?>(null)
 }

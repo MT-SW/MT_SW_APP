@@ -125,6 +125,7 @@ import org.meshtastic.core.resources.icon_style
 import org.meshtastic.core.resources.import_menu_in_top_bar
 import org.meshtastic.core.resources.input_hold_buzz
 import org.meshtastic.core.resources.intro_mtsw_planner_title
+import org.meshtastic.core.resources.planner_site_find
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.list_motion_scale
 import org.meshtastic.core.resources.list_motion_style
@@ -514,6 +515,7 @@ object SettingsSearchCatalog {
             Res.string.report_issues_title to SettingsRoute.MtSwFeatures,
             Res.string.photo_folder_title to SettingsRoute.DataAndLogs,
             Res.string.intro_mtsw_planner_title to SettingsRoute.MtSwFeatures,
+            Res.string.planner_site_find to SettingsRoute.MtSwFeatures,
             Res.string.terrain_horizon_title to SettingsRoute.MtSwFeatures,
             Res.string.node_color_title to SettingsRoute.Security,
             Res.string.dictation_enabled_title to SettingsRoute.SmartFeatures,
