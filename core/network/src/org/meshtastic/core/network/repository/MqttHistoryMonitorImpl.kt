@@ -45,7 +45,7 @@ import org.meshtastic.core.repository.MqttHistoryStore
 import org.meshtastic.core.repository.RadioConfigRepository
 import org.meshtastic.mqtt.MqttLogLevel
 import org.meshtastic.mqtt.QoS
-import org.meshtastic.mqtt.Subscription
+import org.meshtastic.mqtt.packet.Subscription
 import org.meshtastic.proto.Data
 import org.meshtastic.proto.ModuleConfig
 import org.meshtastic.proto.PortNum

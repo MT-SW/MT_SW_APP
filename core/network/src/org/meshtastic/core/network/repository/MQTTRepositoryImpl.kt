@@ -80,10 +80,10 @@ import org.meshtastic.sdk.WireFraming
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
-@SingleIn(AppScope::class)
-@ContributesBinding(AppScope::class)
 private const val SNIFFED_BUFFER = 256
 
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 // The SUBACK-refusal handling (subscribe()) added one more small, cohesive helper than detekt allows per class;
 // splitting connection-lifecycle helpers into another class would hurt readability more than it would help.
 @Suppress("TooManyFunctions")

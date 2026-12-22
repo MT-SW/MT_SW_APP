@@ -19,10 +19,12 @@
 package org.meshtastic.sdk.firmwareupdate.link.kable
 
 import co.touchlab.kermit.Logger
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.core.ble.MeshtasticBleConstants
+import org.meshtastic.core.common.util.awaitOrThrowException
 import kotlin.js.Promise
 import kotlin.uuid.Uuid
 
@@ -51,41 +53,41 @@ object WebFirmwareDevices {
     fun pickedFor(service: Uuid): WebDevice? = picked[service]
 
     /** Asks the user to choose a device offering [service]; null when they decline. */
+    @Suppress("TooGenericExceptionCaught")
     suspend fun ask(service: Uuid): WebDevice? {
-        val answer = CompletableDeferred<WebDevice?>()
+        val asked = CompletableDeferred<Promise<JsAny>?>()
         val pick =
             WebDevicePick(
                 onConfirm = {
                     request.value = null
-                    // requestDevice() has to run inside the click, so it is called here and awaited later.
-                    requestDevice(service.toString(), MeshtasticBleConstants.SERVICE_UUID.toString())
-                        .then { chosen ->
-                            val device = chosen?.let { WebDevice(deviceId(it), deviceName(it)) }
-                            if (device != null) picked[service] = device
-                            answer.complete(device)
-                            null
-                        }
-                        .catch {
-                            Logger.w { "Web Bluetooth device request refused" }
-                            answer.complete(null)
-                            null
-                        }
+                    // requestDevice() has to run inside the click, so it is called here and awaited below.
+                    asked.complete(requestDevice(service.toString(), MeshtasticBleConstants.SERVICE_UUID.toString()))
                 },
                 onDismiss = {
                     request.value = null
-                    answer.complete(null)
+                    asked.complete(null)
                 },
             )
         request.value = pick
+        val promise =
+            try {
+                asked.await()
+            } finally {
+                if (request.value === pick) request.value = null
+            } ?: return null
         return try {
-            answer.await()
-        } finally {
-            if (request.value === pick) request.value = null
+            val chosen = promise.awaitOrThrowException()
+            WebDevice(deviceId(chosen), deviceName(chosen)).also { picked[service] = it }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Logger.w(e) { "Web Bluetooth device request refused" }
+            null
         }
     }
 }
 
-private fun requestDevice(service: String, radioService: String): Promise<JsAny?> = js(
+private fun requestDevice(service: String, radioService: String): Promise<JsAny> = js(
     """(() => {
         if (!navigator.bluetooth) return Promise.reject(new Error('This browser has no Web Bluetooth'));
         return navigator.bluetooth

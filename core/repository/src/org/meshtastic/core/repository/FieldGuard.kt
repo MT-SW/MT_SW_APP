@@ -52,6 +52,6 @@ interface FieldGuardPrefs {
 }
 
 /** Watches the return plan and sends the waiting messages. */
-interface FieldGuardMonitor {
+fun interface FieldGuardMonitor {
     fun start(scope: CoroutineScope)
 }

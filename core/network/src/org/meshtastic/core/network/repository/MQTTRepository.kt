@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.mqtt.ConnectionState
 import org.meshtastic.mqtt.MqttException
 import org.meshtastic.proto.MqttClientProxyMessage
