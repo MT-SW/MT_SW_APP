@@ -90,6 +90,7 @@ import org.meshtastic.core.resources.planner_info_tx_power_title
 import org.meshtastic.core.resources.planner_info_weather_body
 import org.meshtastic.core.resources.planner_info_weather_title
 import org.meshtastic.core.resources.planner_open_tropo_reference
+import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -198,6 +199,9 @@ fun PlannerInfoDialog(topic: PlannerInfoTopic, onDismiss: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     InfoWindow(title = stringResource(topic.titleRes()), onDismiss = onDismiss) {
         Text(text = stringResource(topic.bodyRes()), style = MaterialTheme.typography.bodyMedium)
+        if (topic == PlannerInfoTopic.COVERAGE) {
+            Text(text = stringResource(Res.string.planner_site_hint), style = MaterialTheme.typography.bodyMedium)
+        }
         if (topic == PlannerInfoTopic.WEATHER) {
             TextButton(onClick = { uriHandler.openUri(TROPO_URL) }) {
                 Text(stringResource(Res.string.planner_open_tropo_reference))

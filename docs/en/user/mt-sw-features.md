@@ -95,6 +95,7 @@ The planner simulates the range of a radio link between two points, **A** and **
 - **Export** to PDF, CSV, KML, GeoJSON, JSON (all the data of the report: sections, terrain profile, points and coverage cells) and PNG.
 
 The planner is opened with the **Planner** button in the node details, next to the compass.
+- **Best place for a node** — the planner shows the three spots with the widest reach: around a chosen point or your location (up to 20 km), or near a node from the button in its details (100 m–1 km). Also listed in MT_SW features. Terrain only.
 
 ## Propagation on the map
 

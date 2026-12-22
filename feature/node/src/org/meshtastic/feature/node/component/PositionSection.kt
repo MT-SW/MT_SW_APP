@@ -19,6 +19,7 @@
 package org.meshtastic.feature.node.component
 
 import org.meshtastic.core.resources.planner_site_near_node
+import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.resources.planner_site_radius
@@ -215,6 +216,7 @@ internal fun PositionInlineContent(
             // Around a node the search stays close by; wider areas are for the planner itself.
             MeshtasticDialog(
                 title = stringResource(Res.string.planner_site_radius),
+                message = stringResource(Res.string.planner_site_hint),
                 choices =
                 NEARBY_RADII_M.associate { meters ->
                     "$meters m" to
