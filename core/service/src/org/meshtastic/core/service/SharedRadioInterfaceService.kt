@@ -174,6 +174,8 @@ class SharedRadioInterfaceService(
         private val DRAIN_WAIT_LOG_INTERVAL = 15.seconds
 
         /** The handshake stage a link failed at when the app could not install its snapshot. */
+        private const val SERIAL_ATTEMPT_LIMIT = 10
+        private const val SERIAL_SILENT_STAGE = "serial-silent"
         private const val SNAPSHOT_INSTALL_STAGE = "snapshot install"
 
         private val APP_CONFIGURING = ConnectionState.Configuring(ConfigPhase.Stage2, 1f)
@@ -289,16 +291,18 @@ class SharedRadioInterfaceService(
 
         // The pipeline cannot close the link it runs on, so the close runs beside it.
         override fun onSnapshotInstallFailed(session: RadioSessionContext) {
-            processLifecycle.coroutineScope.launch {
-                linkMutex.withLock {
-                    if (activeLink.value !== active) return@withLock
-                    ignoreExceptionSuspend { closeLinkLocked() }
-                    idleState.value =
-                        ConnectionState.Failed(MeshtasticException.HandshakeTimeout(SNAPSHOT_INSTALL_STAGE))
-                    connectionErrorReasons.trySend(
-                        TransportDisconnectReason.HandshakeRecoveryExhausted to active.address,
-                    )
-                }
+            giveUp(active, SNAPSHOT_INSTALL_STAGE)
+        }
+    }
+
+    /** Closes [active] for good and reports a failed handshake; the user's next connect opens it again. */
+    private fun giveUp(active: ActiveLink, stage: String) {
+        processLifecycle.coroutineScope.launch {
+            linkMutex.withLock {
+                if (activeLink.value !== active) return@withLock
+                ignoreExceptionSuspend { closeLinkLocked() }
+                idleState.value = ConnectionState.Failed(MeshtasticException.HandshakeTimeout(stage))
+                connectionErrorReasons.trySend(TransportDisconnectReason.HandshakeRecoveryExhausted to active.address)
             }
         }
     }
@@ -309,6 +313,17 @@ class SharedRadioInterfaceService(
         if (state is ConnectionState.Connected) {
             active.connected = true
             active.shownReason = null
+        }
+        // A USB device without our protocol never answers, and the client would retry it without end.
+        if (
+            state is ConnectionState.Reconnecting &&
+            !active.connected &&
+            state.attempt >= SERIAL_ATTEMPT_LIMIT &&
+            active.address.startsWith(InterfaceId.SERIAL.id)
+        ) {
+            Logger.w { "USB device did not answer ${state.attempt} attempts, giving up until the next connect" }
+            giveUp(active, SERIAL_SILENT_STAGE)
+            return
         }
         val reason = active.failureReason(state) ?: return
         if (reason == active.shownReason) return
