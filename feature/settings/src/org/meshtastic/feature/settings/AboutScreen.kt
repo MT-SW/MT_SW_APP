@@ -302,7 +302,8 @@ private fun FeatureCreditsSection(modifier: Modifier = Modifier) {
                 "\n" +
                 stringResource(Res.string.nethistory_credits) +
                 "\n" +
-                stringResource(Res.string.feature_credits_widgets),
+                stringResource(Res.string.feature_credits_widgets) +
+                "\n" +
                 stringResource(Res.string.feature_credits_apple),
             modifier = Modifier.padding(16.dp),
             style = MaterialTheme.typography.bodyMedium,
