@@ -20,9 +20,9 @@ import com.juul.kable.Peripheral
 import com.juul.kable.PeripheralBuilder
 import org.meshtastic.sdk.LogSink
 
-/** The browser builds a peripheral only from a device the user granted, which [WebFirmwareDevices] holds. */
+/** Not used in a browser: the update has its own link there, [WebFirmwareLink]. */
 actual fun createKablePeripheral(address: String, builderAction: PeripheralBuilder.() -> Unit): Peripheral =
-    checkNotNull(WebFirmwareDevices.peripheral(address)) { "The browser has no access to this device" }
+    error("The browser update does not use Kable")
 
 actual val platformConnectsOnlyToScannedPeripherals: Boolean = false
 

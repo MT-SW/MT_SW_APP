@@ -14,23 +14,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("UnusedParameter") // read by name inside the js() bodies
+
 package org.meshtastic.sdk.firmwareupdate.link.kable
 
 import co.touchlab.kermit.Logger
-import com.juul.kable.ExperimentalKableApi
-import com.juul.kable.Options
-import com.juul.kable.Peripheral
-import com.juul.kable.requestPeripheral
-import com.juul.kable.toIdentifier
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
 import org.meshtastic.core.ble.MeshtasticBleConstants
+import kotlin.js.Promise
 import kotlin.uuid.Uuid
 
 /** A request for the user to choose a device in the browser's chooser; it opens only from a click. */
@@ -41,59 +34,42 @@ class WebDevicePick(private val onConfirm: () -> Unit, private val onDismiss: ()
     fun dismiss() = onDismiss()
 }
 
+/** A radio the browser let this page use. */
+class WebDevice(val id: String, val name: String?)
+
 /**
  * The devices the browser let this page use for a firmware update. A radio restarting into update mode is a new device
  * to the browser, so the user has to point at it; [pending] is what the app shows that question from.
  */
 object WebFirmwareDevices {
-    private val peripherals = mutableMapOf<String, Peripheral>()
-    private val advertisedServices = mutableMapOf<String, Uuid>()
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val picked = mutableMapOf<Uuid, WebDevice>()
 
     private val request = MutableStateFlow<WebDevicePick?>(null)
     val pending: StateFlow<WebDevicePick?> = request
 
-    fun peripheral(address: String): Peripheral? = peripherals[address]
-
     /** The device already chosen for [service] in this session. */
-    fun pickedFor(service: Uuid): Peripheral? =
-        advertisedServices.entries.firstOrNull { it.value == service }?.let { peripherals[it.key] }
-
-    /** Loads a device the page was granted earlier, where the browser can list those. */
-    @Suppress("TooGenericExceptionCaught")
-    suspend fun restore(address: String) {
-        if (address in peripherals) return
-        try {
-            Peripheral(address.toIdentifier()) {}?.let { peripherals[address] = Reusable(it) }
-        } catch (e: Exception) {
-            Logger.w { "Web Bluetooth cannot list granted devices: ${e::class.simpleName}" }
-        }
-    }
+    fun pickedFor(service: Uuid): WebDevice? = picked[service]
 
     /** Asks the user to choose a device offering [service]; null when they decline. */
-    @Suppress("TooGenericExceptionCaught")
-    suspend fun ask(service: Uuid): Peripheral? {
-        val answer = CompletableDeferred<Peripheral?>()
+    suspend fun ask(service: Uuid): WebDevice? {
+        val answer = CompletableDeferred<WebDevice?>()
         val pick =
             WebDevicePick(
                 onConfirm = {
                     request.value = null
-                    // Undispatched: requestDevice() has to run inside the click.
-                    scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                        val chosen =
-                            try {
-                                requestPeripheral(options(service)) {}
-                            } catch (e: Exception) {
-                                Logger.w { "Web Bluetooth device request refused: ${e::class.simpleName}" }
-                                null
-                            }
-                        val kept = chosen?.let { Reusable(it) }
-                        if (kept != null) {
-                            peripherals[kept.identifier] = kept
-                            advertisedServices[kept.identifier] = service
+                    // requestDevice() has to run inside the click, so it is called here and awaited later.
+                    requestDevice(service.toString(), MeshtasticBleConstants.SERVICE_UUID.toString())
+                        .then { chosen ->
+                            val device = chosen?.let { WebDevice(deviceId(it), deviceName(it)) }
+                            if (device != null) picked[service] = device
+                            answer.complete(device)
+                            null
                         }
-                        answer.complete(kept)
-                    }
+                        .catch {
+                            Logger.w { "Web Bluetooth device request refused" }
+                            answer.complete(null)
+                            null
+                        }
                 },
                 onDismiss = {
                     request.value = null
@@ -107,18 +83,21 @@ object WebFirmwareDevices {
             if (request.value === pick) request.value = null
         }
     }
-
-    private fun options(service: Uuid) = Options {
-        filters { match { services = listOf(service) } }
-        optionalServices = listOf(MeshtasticBleConstants.SERVICE_UUID)
-    }
 }
 
-/** The link closes its peripheral after each connect; a granted web device has to survive that for the next one. */
-@OptIn(ExperimentalKableApi::class)
-private class Reusable(private val device: Peripheral) : Peripheral by device {
-    override val name: String?
-        get() = device.name
+private fun requestDevice(service: String, radioService: String): Promise<JsAny?> = js(
+    """(() => {
+        if (!navigator.bluetooth) return Promise.reject(new Error('This browser has no Web Bluetooth'));
+        return navigator.bluetooth
+            .requestDevice({ filters: [{ services: [service] }], optionalServices: [radioService] })
+            .then((device) => {
+                window.mtswFw = window.mtswFw || { devices: new Map() };
+                window.mtswFw.devices.set(device.id, device);
+                return device;
+            });
+    })()""",
+)
 
-    override fun close() = Unit
-}
+private fun deviceId(device: JsAny): String = js("device.id")
+
+private fun deviceName(device: JsAny): String? = js("device.name || null")
