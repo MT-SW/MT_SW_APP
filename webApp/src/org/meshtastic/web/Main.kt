@@ -48,6 +48,8 @@ import org.meshtastic.core.ui.navigation.startDestination
 import org.meshtastic.core.ui.theme.AppTheme
 import org.meshtastic.core.ui.theme.ProvideEventTheme
 import org.meshtastic.core.ui.theme.isDarkTheme
+import org.meshtastic.core.ui.util.LocalEventBranding
+import org.meshtastic.core.ui.util.LocalWipeApplicationData
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.feature.intro.AppIntroGate
 import org.meshtastic.web.di.WebAppGraph
@@ -96,6 +98,18 @@ private fun installLanguageOverride(): Unit = js(
 /** Sets the app's language as a BCP 47 tag, or the browser's with a blank one. */
 @Suppress("UnusedParameter") // read by name inside the js() body
 private fun chooseLanguage(tag: String): Unit = js("{ globalThis.__meshtasticLanguage = tag || null; }")
+
+/** Erases settings, the database files and cached resources of this site, then loads the page afresh. */
+private fun wipeSiteData(): Unit = js(
+    """{
+        localStorage.clear();
+        const files = navigator.storage.getDirectory().then(async (root) => {
+            for await (const name of root.keys()) await root.removeEntry(name, { recursive: true }).catch(() => {});
+        });
+        const cached = caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key))));
+        Promise.allSettled([files, cached]).then(() => location.reload());
+    }""",
+)
 
 private fun removeStaticLoader(): Unit =
     js("{ const loader = document.getElementById('loading'); if (loader) loader.remove(); }")
@@ -202,7 +216,11 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
     // Compose reads the language when it resolves a resource, not as state, so a new language recomposes from here.
     // The back stack is kept above it.
     key(languagePref) {
-        CompositionLocalProvider(*webMapProviders()) {
+        CompositionLocalProvider(
+            *webMapProviders(),
+            LocalEventBranding provides eventEdition,
+            LocalWipeApplicationData provides ::wipeSiteData,
+        ) {
             ProvideEventTheme(eventEdition, eventThemeEnabled, uiViewModel::setEventThemeEnabled) {
                 AppTheme(darkTheme = isDarkTheme(themePref)) {
                     val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
