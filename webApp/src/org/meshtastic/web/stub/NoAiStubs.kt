@@ -16,8 +16,11 @@
  */
 package org.meshtastic.web.stub
 
+import co.touchlab.kermit.Logger
+import kotlinx.browser.localStorage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.json.Json
 import org.meshtastic.core.repository.AssistantMemory
 import org.meshtastic.core.repository.MemoryNote
 import org.meshtastic.feature.messaging.translation.AssistantHistoryStore
@@ -35,17 +38,35 @@ class NoAssistantMemory : AssistantMemory {
     override fun promptText(maxChars: Int): String = ""
 }
 
-/** Conversations with the assistant live as long as the page. */
-class SessionAssistantHistoryStore : AssistantHistoryStore {
-    private val chats = mutableMapOf<String, StoredChat>()
+/** Conversations with the assistant, kept in this browser's storage; never sent anywhere. */
+class BrowserAssistantHistoryStore : AssistantHistoryStore {
+    private val json = Json { ignoreUnknownKeys = true }
+    private var chats: List<StoredChat> =
+        localStorage.getItem(CHATS_KEY)
+            ?.let { saved -> runCatching { json.decodeFromString<List<StoredChat>>(saved) }.getOrNull() }
+            .orEmpty()
 
-    override suspend fun list(): List<StoredChat> = chats.values.sortedByDescending { it.updatedAt }
+    override suspend fun list(): List<StoredChat> = chats
 
-    override suspend fun save(chat: StoredChat) {
-        chats[chat.id] = chat
+    override suspend fun save(chat: StoredChat) =
+        keep((chats.filterNot { it.id == chat.id } + chat).sortedByDescending { it.updatedAt })
+
+    override suspend fun delete(id: String) = keep(chats.filterNot { it.id == id })
+
+    // The browser's storage is small; when it is full the oldest conversations are let go.
+    private fun keep(all: List<StoredChat>) {
+        var kept = all
+        while (kept.isNotEmpty()) {
+            val saved = runCatching { localStorage.setItem(CHATS_KEY, json.encodeToString(kept)) }
+            if (saved.isSuccess) break
+            Logger.w { "Assistant history: the browser storage is full, dropping the oldest conversation" }
+            kept = kept.dropLast(1)
+        }
+        if (kept.isEmpty()) localStorage.removeItem(CHATS_KEY)
+        chats = kept
     }
 
-    override suspend fun delete(id: String) {
-        chats.remove(id)
+    private companion object {
+        const val CHATS_KEY = "mtsw_assistant_chats"
     }
 }

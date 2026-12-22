@@ -48,7 +48,7 @@ import org.meshtastic.web.platform.BrowserTranslator
 import org.meshtastic.web.platform.WebFolderService
 import org.meshtastic.web.platform.WebTranslationRouter
 import org.meshtastic.web.stub.NoAssistantMemory
-import org.meshtastic.web.stub.SessionAssistantHistoryStore
+import org.meshtastic.web.stub.BrowserAssistantHistoryStore
 
 /** The assistant and translator run on [BrowserAi]; dictation on its Whisper models. */
 @ContributesTo(AppScope::class)
@@ -102,7 +102,7 @@ object WebAiBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun assistantHistoryStore(): AssistantHistoryStore = SessionAssistantHistoryStore()
+    fun assistantHistoryStore(): AssistantHistoryStore = BrowserAssistantHistoryStore()
 
     @Provides
     @SingleIn(AppScope::class)
