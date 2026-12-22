@@ -20,7 +20,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +36,8 @@ import org.meshtastic.core.resources.display_name_hint
 import org.meshtastic.core.resources.save
 import org.meshtastic.core.resources.set_display_name
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.TextButton
 
 /** Node-list entry point for the local display name. Saving an empty name clears it. */
 @Composable
@@ -60,7 +61,7 @@ fun DisplayNameDialog(node: Node, onSave: (Int, String) -> Unit, onDismiss: () -
                 keyboardActions = KeyboardActions(onDone = { save() }),
             )
         },
-        confirmButton = { TextButton(onClick = { save() }) { Text(stringResource(Res.string.save)) } },
+        confirmButton = { Button(onClick = { save() }) { Text(stringResource(Res.string.save)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
     )
 }

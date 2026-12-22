@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -92,6 +91,7 @@ import org.meshtastic.core.resources.planner_info_weather_title
 import org.meshtastic.core.resources.planner_open_tropo_reference
 import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons

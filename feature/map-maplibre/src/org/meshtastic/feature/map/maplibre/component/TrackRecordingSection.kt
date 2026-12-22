@@ -28,12 +28,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -87,8 +84,11 @@ import org.meshtastic.core.resources.trips_signal_live
 import org.meshtastic.core.resources.trips_signal_title
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PhotoCamera
 import org.meshtastic.core.ui.util.rememberCameraLauncher

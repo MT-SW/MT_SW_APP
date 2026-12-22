@@ -29,7 +29,6 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -137,12 +136,14 @@ import org.meshtastic.core.resources.translator_ready
 import org.meshtastic.core.resources.translator_summary
 import org.meshtastic.core.resources.translator_title
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ReportIssuesDialog
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 /**
@@ -284,7 +285,7 @@ internal fun AiSettings() {
             title = { Text(stringResource(Res.string.ai_internet_warning_title)) },
             text = { Text(stringResource(Res.string.ai_internet_warning_body)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         askInternet = false
                         uiPrefs.setAssistantInternetEnabled(true)

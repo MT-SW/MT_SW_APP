@@ -22,7 +22,6 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +44,9 @@ import org.meshtastic.core.resources.insert_link_message
 import org.meshtastic.core.resources.insert_link_title
 import org.meshtastic.core.resources.insert_link_url_hint
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InlineStyle
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Bold
 import org.meshtastic.core.ui.icon.Code
 import org.meshtastic.core.ui.icon.Icon
@@ -142,7 +143,7 @@ private fun LinkDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
             )
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(url) }, enabled = url.isNotBlank()) {
+            Button(onClick = { onConfirm(url) }, enabled = url.isNotBlank()) {
                 Text(stringResource(Res.string.insert))
             }
         },

@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +47,7 @@ import org.meshtastic.core.resources.mesh_beacon_offer_title
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ElevatedCard
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.proto.Config.LoRaConfig.RegionCode
 
 /**

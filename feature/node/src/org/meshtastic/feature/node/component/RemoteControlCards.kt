@@ -48,7 +48,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -143,6 +142,7 @@ import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.pressSpring
@@ -859,7 +859,7 @@ internal fun RemoteNodeManagementPanel(
                 )
             },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         confirmAdd = false
                         send(add = true)
@@ -879,7 +879,7 @@ internal fun RemoteNodeManagementPanel(
             title = { Text(stringResource(Res.string.remote_remove_node_title)) },
             text = { Text(stringResource(Res.string.remote_remove_node_text)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         confirmRemove = false
                         targets.forEach { id -> onAction(NodeDetailAction.RemoveRemoteNode(destNum, id)) }

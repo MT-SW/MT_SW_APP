@@ -49,7 +49,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -71,6 +70,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
+import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -132,10 +132,12 @@ import org.meshtastic.core.resources.trips_stop_title
 import org.meshtastic.core.resources.trips_unplaced
 import org.meshtastic.core.resources.trips_unplaced_note
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.ScrollWithBar
 import org.meshtastic.core.ui.component.Slider
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -164,7 +166,6 @@ import org.meshtastic.feature.map.trip.coverageCsv
 import org.meshtastic.feature.map.trip.coverageGeoJson
 import org.meshtastic.feature.map.trip.formatDuration
 import org.meshtastic.feature.map.trip.stats
-import kotlin.math.abs
 
 /** Shows the details of a hike while a stop is asked for from the map (a tap on a drop). */
 @Composable
@@ -542,7 +543,7 @@ private fun PhotoDialog(trip: Trip, stopId: String, file: String, onDismiss: () 
             }
         },
         confirmButton = {
-            TextButton(
+            Button(
                 onClick = {
                     if (caption != photo.caption) store.setCaption(trip.id, stopId, file, caption)
                     onDismiss()

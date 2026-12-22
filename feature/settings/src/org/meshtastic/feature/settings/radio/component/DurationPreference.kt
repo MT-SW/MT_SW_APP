@@ -20,10 +20,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -55,8 +53,11 @@ import org.meshtastic.core.resources.duration_value_label_milliseconds
 import org.meshtastic.core.resources.duration_value_label_seconds
 import org.meshtastic.core.resources.plurals_milliseconds
 import org.meshtastic.core.resources.plurals_seconds
+import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropDownItem
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Edit
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.settings.util.DurationBounds
@@ -265,7 +266,7 @@ private fun CustomDurationDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            Button(
                 enabled = enabled && parseResult is DurationParseResult.Valid,
                 onClick = {
                     if (enabled && parseResult is DurationParseResult.Valid) {

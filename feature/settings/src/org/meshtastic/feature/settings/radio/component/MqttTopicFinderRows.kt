@@ -26,7 +26,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -74,6 +73,7 @@ import org.meshtastic.core.resources.mqtt_topic_finder_nearby
 import org.meshtastic.core.resources.mqtt_topic_finder_nearest
 import org.meshtastic.core.resources.mqtt_topic_finder_nodes
 import org.meshtastic.core.resources.mqtt_topic_finder_use
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons

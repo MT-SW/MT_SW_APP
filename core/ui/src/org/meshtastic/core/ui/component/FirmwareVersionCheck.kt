@@ -17,7 +17,6 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -142,7 +141,7 @@ private fun FirmwareUpdateGate(
             )
         },
         confirmButton = {
-            TextButton(onClick = onUpdateFirmware) { Text(stringResource(Res.string.firmware_gate_update)) }
+            Button(onClick = onUpdateFirmware) { Text(stringResource(Res.string.firmware_gate_update)) }
         },
         dismissButton = { TextButton(onClick = onDisconnect) { Text(stringResource(Res.string.disconnect)) } },
     )

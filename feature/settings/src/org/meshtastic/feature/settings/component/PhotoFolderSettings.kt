@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,6 +46,7 @@ import org.meshtastic.core.resources.photo_folder_info_2
 import org.meshtastic.core.resources.photo_folder_info_title
 import org.meshtastic.core.resources.photo_folder_title
 import org.meshtastic.core.ui.component.InfoButton
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PhotoSave
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow

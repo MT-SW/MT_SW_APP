@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +54,7 @@ import org.meshtastic.core.resources.planner_pattern_title
 import org.meshtastic.core.ui.component.AntennaPatternPlot
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.map.planner.state.PlannerEnd
 import org.meshtastic.feature.map.planner.state.PlannerSide
 import org.meshtastic.feature.map.planner.state.PlannerViewModel

@@ -17,7 +17,6 @@
 package org.meshtastic.feature.settings.debugging
 
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
@@ -25,6 +24,8 @@ import org.meshtastic.core.resources.sniffer_export_format_json
 import org.meshtastic.core.resources.sniffer_export_format_title
 import org.meshtastic.core.resources.sniffer_export_format_txt
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.TextButton
 
 /** Asks in which form the logs are saved: as text or as JSON. */
 @Composable
@@ -33,7 +34,7 @@ internal fun LogFormatDialog(onText: () -> Unit, onJson: () -> Unit, onDismiss: 
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.sniffer_export_format_title)) },
         confirmButton = {
-            TextButton(onClick = onJson) { Text(stringResource(Res.string.sniffer_export_format_json)) }
+            Button(onClick = onJson) { Text(stringResource(Res.string.sniffer_export_format_json)) }
         },
         dismissButton = { TextButton(onClick = onText) { Text(stringResource(Res.string.sniffer_export_format_txt)) } },
     )

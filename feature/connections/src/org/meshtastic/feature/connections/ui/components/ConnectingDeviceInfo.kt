@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,6 +36,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -59,15 +61,13 @@ import org.meshtastic.core.resources.connection_stopped_retrying_select
 import org.meshtastic.core.resources.disconnect
 import org.meshtastic.core.resources.reconnecting
 import org.meshtastic.core.resources.stop_connecting
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.util.bleScanRequiresLocationServices
 import org.meshtastic.sdk.ConfigPhase
 import org.meshtastic.sdk.ConnectionState
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Displays the currently connecting (or connected) device with its name, address and connection status. The status line

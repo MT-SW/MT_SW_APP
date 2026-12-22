@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +35,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.position_config_set_fixed_from_device
 import org.meshtastic.core.resources.position_location_blocked
 import org.meshtastic.core.resources.position_location_unavailable
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.rememberLocationPermissionState
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel

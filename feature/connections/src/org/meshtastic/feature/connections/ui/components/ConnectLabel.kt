@@ -19,7 +19,6 @@ package org.meshtastic.feature.connections.ui.components
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -35,6 +34,7 @@ import org.meshtastic.core.resources.label_print_band_connect
 import org.meshtastic.core.resources.label_print_ethernet
 import org.meshtastic.core.resources.label_print_pin
 import org.meshtastic.core.resources.label_print_wifi
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Print
 import org.meshtastic.core.ui.label.LabelSpec

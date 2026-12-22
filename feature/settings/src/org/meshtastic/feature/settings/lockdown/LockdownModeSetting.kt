@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,8 +57,10 @@ import org.meshtastic.core.resources.lockdown_mode_summary_unlocked
 import org.meshtastic.core.resources.lockdown_passphrase
 import org.meshtastic.core.resources.lockdown_set_passphrase
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.settings.radio.component.NodeActionButton
 
 /**
@@ -217,7 +218,7 @@ internal fun EnableLockdownDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(passphrase, boots, hours, sessionMinutes) }, enabled = isValid) {
+            Button(onClick = { onConfirm(passphrase, boots, hours, sessionMinutes) }, enabled = isValid) {
                 Text(stringResource(Res.string.lockdown_enable))
             }
         },
@@ -248,7 +249,7 @@ private fun DisableLockdownDialog(onConfirm: (passphrase: String) -> Unit, onDis
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(passphrase) }, enabled = isValid) {
+            Button(onClick = { onConfirm(passphrase) }, enabled = isValid) {
                 Text(stringResource(Res.string.lockdown_disable))
             }
         },

@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -45,6 +44,7 @@ import org.meshtastic.core.resources.route_playback_reading
 import org.meshtastic.core.resources.route_playback_relay
 import org.meshtastic.core.resources.route_playback_stop
 import org.meshtastic.core.ui.component.Slider
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.playback.RoutePlayback
 

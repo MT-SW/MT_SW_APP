@@ -38,7 +38,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,6 +55,9 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -102,6 +104,7 @@ import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.Slider
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.nodeChipLook
 import org.meshtastic.core.ui.component.nodeChipTextColor
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -109,9 +112,6 @@ import org.meshtastic.core.ui.theme.SATURATION_VERY_VIVID
 import org.meshtastic.core.ui.theme.SATURATION_VIVID
 import org.meshtastic.core.ui.theme.saturated
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToInt
 
 private data class VanityColorOption(val name: String, val rgb: Int)
 

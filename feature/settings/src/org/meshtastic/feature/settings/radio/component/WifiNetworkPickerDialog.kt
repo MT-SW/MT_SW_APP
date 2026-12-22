@@ -31,7 +31,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,8 +64,10 @@ import org.meshtastic.core.resources.wifi_pick_signal_very_good
 import org.meshtastic.core.resources.wifi_pick_signal_weak
 import org.meshtastic.core.resources.wifi_pick_title
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.SecretTextField
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Lock
@@ -214,7 +215,7 @@ fun WifiNetworkPickerDialog(scanner: PhoneWifiScanner, onPick: (PhoneWifiNetwork
         dismissButton = {
             TextButton(onClick = { round++ }, enabled = !loading) { Text(stringResource(Res.string.wifi_pick_again)) }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.close)) } },
+        confirmButton = { Button(onClick = onDismiss) { Text(stringResource(Res.string.close)) } },
     )
 }
 
@@ -260,7 +261,7 @@ fun WifiPasswordDialog(ssid: String, onConnect: (String) -> Unit, onDismiss: () 
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
         confirmButton = {
-            TextButton(onClick = { onConnect(password) }, enabled = password.length >= MIN_PASSWORD_LENGTH) {
+            Button(onClick = { onConnect(password) }, enabled = password.length >= MIN_PASSWORD_LENGTH) {
                 Text(stringResource(Res.string.connect))
             }
         },

@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +47,7 @@ import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlin.io.encoding.Base64
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -89,6 +89,7 @@ import org.meshtastic.core.resources.uptime
 import org.meshtastic.core.resources.user_id
 import org.meshtastic.core.ui.component.Glyph
 import org.meshtastic.core.ui.component.NodeSecurityDialog
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.determineRssiQuality
 import org.meshtastic.core.ui.component.determineSignalQuality
 import org.meshtastic.core.ui.component.label
@@ -116,7 +117,6 @@ import org.meshtastic.core.ui.util.LocalNoiseFloor
 import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.formatAgo
 import org.meshtastic.proto.MeshPacket.TransportMechanism
-import kotlin.io.encoding.Base64
 
 @Composable
 fun NodeDetailsSection(

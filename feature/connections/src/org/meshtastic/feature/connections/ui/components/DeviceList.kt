@@ -32,7 +32,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -73,6 +72,7 @@ import org.meshtastic.core.resources.usb_blocked_hint
 import org.meshtastic.core.resources.usb_blocked_title
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberShadowInset
 import org.meshtastic.core.ui.component.withShadowInset

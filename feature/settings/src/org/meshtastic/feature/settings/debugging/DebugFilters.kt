@@ -32,7 +32,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +56,7 @@ import org.meshtastic.core.resources.match_any
 import org.meshtastic.core.resources.remove_filter
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FilterChip
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.Close

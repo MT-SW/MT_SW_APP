@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -91,6 +90,7 @@ import org.meshtastic.core.resources.planner_source_station_used
 import org.meshtastic.core.resources.planner_source_tap_map
 import org.meshtastic.core.resources.planner_unit_m
 import org.meshtastic.core.resources.planner_unit_m_asl
+import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn

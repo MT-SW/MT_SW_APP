@@ -20,7 +20,6 @@ package org.meshtastic.feature.settings.sniffer
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,6 +36,7 @@ import org.meshtastic.core.resources.sniffer_packet_metadata_id
 import org.meshtastic.core.resources.sniffer_receipt_direct
 import org.meshtastic.core.resources.sniffer_source_mqtt_chip
 import org.meshtastic.core.resources.sniffer_source_radio_chip
+import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.feature.settings.sniffer.mqtt.GroupedMqttSniffedPacket
 import org.meshtastic.feature.settings.sniffer.mqtt.copyText

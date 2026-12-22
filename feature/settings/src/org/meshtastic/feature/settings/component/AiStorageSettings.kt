@@ -26,9 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -82,10 +80,13 @@ import org.meshtastic.core.resources.info
 import org.meshtastic.core.resources.photo_folder_change
 import org.meshtastic.core.resources.translator_cancel
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.RadioButton
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Storage
 import org.meshtastic.core.ui.theme.StatusColors.StatusYellow
@@ -297,7 +298,7 @@ fun StorageFolderFirstRunDialog() {
             title = { Text(stringResource(Res.string.ai_storage_first_title)) },
             text = { Text(stringResource(Res.string.ai_storage_first_body, i.folder, formatMb(i.freeMb))) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         scope.launch {
                             val picked = store.pickStorageFolder()
@@ -351,7 +352,7 @@ internal fun rememberDownloadGuard(startDownload: (String) -> Unit): (String) ->
                 title = { Text(stringResource(Res.string.ai_storage_low_title)) },
                 text = { Text(stringResource(Res.string.ai_storage_low_body, formatMb(after), formatMb(need))) },
                 confirmButton = {
-                    TextButton(
+                    Button(
                         onClick = {
                             asking = null
                             startDownload(id)

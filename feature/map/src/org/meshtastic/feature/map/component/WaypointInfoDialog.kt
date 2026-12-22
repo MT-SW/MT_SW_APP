@@ -26,7 +26,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -51,7 +50,9 @@ import org.meshtastic.core.resources.geofence_radius
 import org.meshtastic.core.resources.geofence_set_area
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.BasicListItem
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.proto.Waypoint
 
 /**
@@ -115,7 +116,7 @@ fun WaypointInfoDialog(
                 )
             }
         },
-        confirmButton = { TextButton(onClick = onDismissRequest) { Text(stringResource(Res.string.close)) } },
+        confirmButton = { Button(onClick = onDismissRequest) { Text(stringResource(Res.string.close)) } },
         // Unlocked foreign geofences stay editable; the edit button is absent for locked ones. The local delete sits
         // alongside it because it is always available.
         dismissButton =

@@ -30,7 +30,6 @@ import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,10 +62,12 @@ import org.meshtastic.core.resources.trips_info_title
 import org.meshtastic.core.resources.trips_item
 import org.meshtastic.core.resources.trips_title
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.ScrollWithBar
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Hiking
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -234,7 +235,7 @@ private fun TripsWindow(onDismiss: () -> Unit) {
             onDismissRequest = { deleteId = null },
             title = { Text(stringResource(Res.string.delete)) },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         store.delete(id)
                         deleteId = null

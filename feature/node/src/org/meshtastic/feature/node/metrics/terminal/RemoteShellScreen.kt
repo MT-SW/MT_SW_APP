@@ -35,7 +35,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,7 +42,6 @@ import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -110,11 +108,13 @@ import org.meshtastic.core.resources.remote_shell_status_failed
 import org.meshtastic.core.resources.remote_shell_status_not_connected
 import org.meshtastic.core.resources.remote_shell_status_opening
 import org.meshtastic.core.resources.remote_shell_subtitle_round_trip
+import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.Checkbox
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.rememberSyncedTextFieldState
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Icon

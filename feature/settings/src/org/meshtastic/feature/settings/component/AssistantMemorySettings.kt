@@ -25,7 +25,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -51,7 +50,9 @@ import org.meshtastic.core.resources.ai_memory_save
 import org.meshtastic.core.resources.ai_memory_summary
 import org.meshtastic.core.resources.ai_memory_title
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.SwitchPreference
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
@@ -124,7 +125,7 @@ private fun MemoryDialog(memory: AssistantMemory, onClose: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(
+            Button(
                 onClick = {
                     memory.save(AssistantMemory.USER_NOTE, instructions)
                     edits.forEach { (name, text) -> memory.save(name, text) }

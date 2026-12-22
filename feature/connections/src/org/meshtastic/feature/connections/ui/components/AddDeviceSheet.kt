@@ -33,7 +33,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -62,6 +61,7 @@ import org.meshtastic.core.resources.websocket_raw_tcp_port_browser
 import org.meshtastic.core.resources.websocket_raw_tcp_port_native
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ModalBottomSheet
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.feature.connections.TCP_DEVICE_PREFIX

@@ -34,7 +34,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -191,6 +190,7 @@ import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosChip
 import org.meshtastic.core.ui.component.SwitchListItem
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.rememberFileExporter
@@ -1142,7 +1142,7 @@ private fun SosAcksDialog(acks: List<SosAckEntry>, onExport: () -> Unit, onDismi
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.close)) } },
+        confirmButton = { Button(onClick = onDismiss) { Text(stringResource(Res.string.close)) } },
         dismissButton = {
             if (acks.isNotEmpty()) TextButton(onClick = onExport) { Text(stringResource(Res.string.sos_acks_export)) }
         },

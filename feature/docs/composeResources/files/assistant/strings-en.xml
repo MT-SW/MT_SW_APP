@@ -207,6 +207,7 @@
     <string name="ai_model_translate_only_title">Turn off the assistant?</string>
     <string name="ai_model_translator_title">Model used for translation</string>
     <string name="ai_model_use">Use</string>
+    <string name="ai_model_web_limit">Not everything can be used, because the app runs in a browser.</string>
     <string name="ai_models_advice_assistant">For the assistant we recommend the Gemma family (E2B, E4B and larger): it answers most accurately and understands Polish best. Models from other families (Qwen, Bielik) stay as an option for weaker phones.</string>
     <string name="ai_models_advice_assistant_warning">Note: we cannot guarantee 100% that this model's answers are right. We advise checking them elsewhere. With the internet switched on, this model only quotes the search results, in no words of its own.</string>
     <string name="ai_models_advice_dictation">For dictation we recommend the Whisper models: they are accurate, fast and light.</string>
@@ -1591,6 +1592,7 @@
 
 
     <string name="display">Display</string>
+
 
 
 
@@ -5306,6 +5308,15 @@
 
 
     <string name="ui_scale">App scale</string>
+
+
+
+
+
+
+
+
+
 
 
 

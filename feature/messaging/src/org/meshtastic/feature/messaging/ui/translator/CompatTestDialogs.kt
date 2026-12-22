@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,8 +64,10 @@ import org.meshtastic.core.resources.compat_tip_8
 import org.meshtastic.core.resources.compat_tip_9
 import org.meshtastic.core.resources.compat_tips_title
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ReportIssuesDialog
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.KeepScreenOn
 import org.meshtastic.feature.messaging.translation.AssistantViewModel
@@ -91,7 +92,7 @@ fun CompatTestDialogs(compat: CompatUi, viewModel: AssistantViewModel) {
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = { viewModel.confirmCompatInfo() }) {
+                    Button(onClick = { viewModel.confirmCompatInfo() }) {
                         Text(stringResource(Res.string.compat_offer_yes))
                     }
                 },
@@ -122,7 +123,7 @@ fun CompatTestDialogs(compat: CompatUi, viewModel: AssistantViewModel) {
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = { viewModel.startCompat(withDictation = true) }) {
+                    Button(onClick = { viewModel.startCompat(withDictation = true) }) {
                         Text(stringResource(Res.string.compat_dictation_yes))
                     }
                 },

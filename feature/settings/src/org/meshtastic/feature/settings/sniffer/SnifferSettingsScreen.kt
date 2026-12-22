@@ -36,7 +36,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -74,12 +73,14 @@ import org.meshtastic.core.resources.sniffer_warning_compatibility
 import org.meshtastic.core.resources.sniffer_warning_message
 import org.meshtastic.core.resources.sniffer_warning_title
 import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.StyledSnackbar
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.settings.export.rememberLogExportSaver
 import org.meshtastic.feature.settings.export.rememberLogImportPicker
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
@@ -411,7 +412,7 @@ private fun RadioSnifferWarningDialog(onConfirm: () -> Unit, onDismiss: () -> Un
                 Text(text = stringResource(Res.string.sniffer_warning_compatibility), fontWeight = FontWeight.Bold)
             }
         },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(Res.string.sniffer_warning_accept)) } },
+        confirmButton = { Button(onClick = onConfirm) { Text(stringResource(Res.string.sniffer_warning_accept)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.sniffer_warning_cancel)) } },
     )
 }
@@ -422,7 +423,7 @@ private fun MqttSnifferWarningDialog(onConfirm: () -> Unit, onDismiss: () -> Uni
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.mqtt_sniffer_warning_title)) },
         text = { Text(stringResource(Res.string.mqtt_sniffer_warning_message)) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(Res.string.sniffer_warning_accept)) } },
+        confirmButton = { Button(onClick = onConfirm) { Text(stringResource(Res.string.sniffer_warning_accept)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.sniffer_warning_cancel)) } },
     )
 }

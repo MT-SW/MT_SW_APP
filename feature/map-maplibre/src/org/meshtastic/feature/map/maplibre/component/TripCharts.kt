@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -68,6 +67,7 @@ import org.meshtastic.core.resources.trips_chart_height
 import org.meshtastic.core.resources.trips_chart_pace
 import org.meshtastic.core.resources.trips_chart_signal
 import org.meshtastic.core.resources.trips_chart_speed
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.rememberChartStyle
 import org.meshtastic.feature.map.trip.Trip

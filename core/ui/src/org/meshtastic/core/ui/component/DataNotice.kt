@@ -29,7 +29,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -185,7 +184,7 @@ fun DataWipeDialog(secondaryLabel: StringResource, onSecondary: () -> Unit) {
             )
         },
         confirmButton = {
-            TextButton(onClick = { wipe?.invoke() }, enabled = secondsLeft == 0 && wipe != null) {
+            Button(onClick = { wipe?.invoke() }, enabled = secondsLeft == 0 && wipe != null) {
                 Text(
                     if (secondsLeft > 0) {
                         stringResource(Res.string.data_wipe_confirm_wait, secondsLeft)
@@ -216,7 +215,7 @@ fun DataNoticeReadDialog(onClose: () -> Unit) {
                 modifier = Modifier.verticalScrollWithBar(rememberScrollState()),
             )
         },
-        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(Res.string.data_notice_close)) } },
+        confirmButton = { Button(onClick = onClose) { Text(stringResource(Res.string.data_notice_close)) } },
         dismissButton = {
             TextButton(onClick = { scope.launch { clipboard.setClipEntry(createClipEntry("$title\n\n$body")) } }) {
                 Text(stringResource(Res.string.data_notice_copy))

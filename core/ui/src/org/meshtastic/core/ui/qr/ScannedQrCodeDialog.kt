@@ -36,7 +36,6 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -103,6 +102,7 @@ import org.meshtastic.core.resources.replace
 import org.meshtastic.core.resources.slot_auto
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.ChannelSelection
+import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.CloudUpload
