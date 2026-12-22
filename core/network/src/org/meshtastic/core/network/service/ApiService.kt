@@ -37,6 +37,7 @@ import org.meshtastic.core.model.NetworkDeviceLinksResponse
 import org.meshtastic.core.model.NetworkFirmwareNightly
 import org.meshtastic.core.model.NetworkFirmwareReleases
 import org.meshtastic.core.network.HttpClientDefaults
+import org.meshtastic.core.network.webRelayUrl
 
 /**
  * Pointer to the nightly preview build published by CI, served at the root of [HttpClientDefaults.NIGHTLY_BASE_URL]
@@ -130,7 +131,8 @@ class ApiServiceImpl(private val client: HttpClient) : ApiService {
         firmwareJson.decodeFromString(client.get(MTSW_RELEASES_URL).bodyAsText())
 
     override suspend fun getFirmwareReleaseManifest(manifestUrl: String): FirmwareReleaseManifest =
-        decodeFirmwareReleaseManifest(client.get(manifestUrl).bodyAsText())
+        // The browser may only read it through our server; elsewhere the address is used as it is.
+        decodeFirmwareReleaseManifest(client.get(webRelayUrl(manifestUrl) ?: manifestUrl).bodyAsText())
 
     override suspend fun getNightlyFirmware(): NetworkFirmwareNightly? {
         val response = client.get(NIGHTLY_INDEX_URL)
