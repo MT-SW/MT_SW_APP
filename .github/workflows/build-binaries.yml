@@ -216,16 +216,16 @@ jobs:
           distribution: temurin
           java-version: 25
 
-      # Flatpak buduje bez sieci, więc każda zależność musi mieć stały adres. Wersja protobufs w aplikacji jest "SNAPSHOT"
-      # (z oryginału), która takiego adresu nie ma, więc tylko w tej paczce bierzemy ostatnią wydaną wersję 2.8.3.
-      # Zmiana jest tylko w kopii na tym komputerze GitHuba (commit lokalny, bez wysyłania); jeśli kod potrzebuje
-      # nowszych pól niż w 2.8.3, budowanie kończy się tu błędem kompilacji.
-      - name: Use the released protobufs version
+      # Flatpak buduje bez sieci, więc każda zależność musi mieć stały adres. Gdy wersja protobufs w aplikacji jest
+      # "SNAPSHOT" (tak bywa w oryginale), takiego adresu nie ma, więc tylko w tej paczce bierzemy wydaną 2.8.4.
+      # Zmiana jest tylko w kopii na tym komputerze GitHuba (commit lokalny, bez wysyłania). Przy wersji wydanej
+      # ten krok nie zmienia niczego.
+      - name: Use a released protobufs version
         shell: bash
         run: |
-          sed -i 's/^meshtastic-protobufs = ".*-SNAPSHOT"$/meshtastic-protobufs = "2.8.3"/' gradle/libs.versions.toml
+          sed -i 's/^meshtastic-protobufs = ".*-SNAPSHOT"$/meshtastic-protobufs = "2.8.4"/' gradle/libs.versions.toml
           grep -n '^meshtastic-protobufs = ' gradle/libs.versions.toml
-          git -c user.name=ci -c user.email=ci@example.invalid commit -q -am "flatpak: wydana wersja protobufs"
+          git diff --quiet || git -c user.name=ci -c user.email=ci@example.invalid commit -q -am "flatpak: wydana wersja protobufs"
 
       - name: Generate flatpak-sources.json
         run: scripts/flatpak/generate.sh
