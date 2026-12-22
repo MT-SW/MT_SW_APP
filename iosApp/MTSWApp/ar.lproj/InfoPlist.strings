@@ -1,0 +1,11 @@
+"NSLocalNetworkUsageDescription" = "يتصل MT_SW بجهاز LoRa (شبكة mesh) عبر Wi-Fi على الشبكة المحلية.";
+"NSBluetoothAlwaysUsageDescription" = "يتصل MT_SW بجهاز LoRa (شبكة mesh) عبر Bluetooth.";
+"NSMicrophoneUsageDescription" = "يستخدم MT_SW الميكروفون لإملاء الرسائل.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يعرض MT_SW موقعك على الخريطة والبوصلة ويمكنه إرساله إلى شبكة mesh. عند تفعيل „العمل في الخلفية“ يحافظ على الاتصال بالجهاز وجمع البيانات حين لا يكون التطبيق في المقدمة.";
+"NSLocationWhenInUseUsageDescription" = "يعرض MT_SW موقعك على الخريطة والبوصلة ويمكنه إرساله إلى شبكة mesh.";
+"NSMotionUsageDescription" = "يقرأ MT_SW ضغط الهواء (مقياس الضغط الجوي) واتجاه الهاتف في عرض التضاريس.";
+"NSCameraUsageDescription" = "يستخدم MT_SW الكاميرا لمسح رموز QR (القنوات، جهات الاتصال، رمز الاتصال)، ولعرض التضاريس (بانوراما) مع العقد فوقها، وللصور في الرسائل وفي الرحلات.";
+"NSHealthShareUsageDescription" = "يقرأ MT_SW الخطوات والمسافة ونبض القلب والطاقة من تطبيق الصحة لوقت الرحلة، ليعرضها في التفاصيل.";
+"NSHealthUpdateUsageDescription" = "يحفظ MT_SW الرحلة المنتهية في تطبيق الصحة كتمرين مع مسارها، فقط عندما تطلب ذلك.";
+"NSPhotoLibraryUsageDescription" = "يقرأ MT_SW ألبومه الخاص MT_SW في الصور، ليضيف إليه صور التطبيق ويعرض المساحة التي تشغلها.";
+"NSPhotoLibraryAddUsageDescription" = "يحفظ MT_SW صور التطبيق وصورة الكاميرا مع العقد فوقها (عرض التضاريس) في الصور.";
