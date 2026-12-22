@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Ovo radi samo dok aplikacija stalno ima internetsku vezu. Bez interneta ništa se ne prikuplja, a poruke poslane tijekom prekida ne spremaju se: MQTT ne isporučuje starije. Aplikacija također mora raditi: na Androidu i računalu može raditi u pozadini, na iPhoneu i u pregledniku samo dok je otvorena. Troši dio mobilnih podataka i baterije.</string>
+</resources>

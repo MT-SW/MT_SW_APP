@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Ní oibríonn sé seo ach amháin nuair a bhíonn nasc idirlín ag an aip i gcónaí. Gan idirlín ní bhailítear aon rud, agus ní choinnítear teachtaireachtaí a seoltar le linn an bhriseadh: ní thugann MQTT na cinn níos sine. Ní mór don aip a bheith ag rith freisin: ar Android agus ar an ríomhaire féadfaidh sé oibriú sa chúlra, ar iPhone agus sa bhrabhsálaí ach amháin nuair a bhíonn sé oscailte. Úsáideann sé roinnt sonraí móibíleacha agus cadhnraí.</string>
+</resources>

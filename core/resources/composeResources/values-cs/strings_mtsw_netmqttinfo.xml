@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Funguje to jen tehdy, když má aplikace připojení k internetu po celou dobu. Bez internetu se nic nesbírá a zprávy odeslané během výpadku se neuchovají: MQTT starší nedoručuje. Aplikace musí být také spuštěná: na Androidu a počítači může běžet na pozadí, na iPhonu a v prohlížeči jen když je otevřená. Spotřebovává část mobilních dat a baterie.</string>
+</resources>

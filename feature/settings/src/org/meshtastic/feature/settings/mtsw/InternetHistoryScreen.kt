@@ -54,6 +54,7 @@ import org.meshtastic.core.resources.nethistory_none
 import org.meshtastic.core.resources.nethistory_own
 import org.meshtastic.core.resources.nethistory_remove
 import org.meshtastic.core.resources.nethistory_title
+import org.meshtastic.core.resources.netmqtt_info
 import org.meshtastic.core.resources.netmqtt_text
 import org.meshtastic.core.resources.netmqtt_title
 import org.meshtastic.core.ui.component.AssistChip
@@ -136,7 +137,10 @@ fun InternetHistoryScreen(onBack: () -> Unit) {
             for (source in sources) {
                 SourceRow(source, stringResource(Res.string.nethistory_remove)) { prefs.remove(source) }
             }
-            Heading(stringResource(Res.string.netmqtt_title))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Heading(stringResource(Res.string.netmqtt_title))
+                InfoButton(Res.string.netmqtt_title, Res.string.netmqtt_info)
+            }
             Text(stringResource(Res.string.netmqtt_text), style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (hours in mqttHours) {

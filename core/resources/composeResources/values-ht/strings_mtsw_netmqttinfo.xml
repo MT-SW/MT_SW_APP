@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Sa a mache sèlman lè aplikasyon an gen koneksyon entènèt tout tan. San entènèt, pa gen anyen ki kolekte, epi mesaj ki voye pandan entèripsyon an pa sove: MQTT pa livre ansyen yo. Aplikasyon an dwe fonksyone tou: sou Android ak òdinatè li ka travay nan background, sou iPhone ak nan navigatè a sèlman pandan li louvri. Li itilize yon ti done mobil ak batri.</string>
+</resources>

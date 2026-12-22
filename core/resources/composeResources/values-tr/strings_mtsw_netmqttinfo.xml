@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Bu yalnızca uygulamanın sürekli internet bağlantısı olduğu sürece çalışır. İnternet yoksa hiçbir şey toplanmaz ve kesinti sırasında gönderilen mesajlar saklanmaz: MQTT eski mesajları iletmez. Uygulama da çalışıyor olmalıdır: Android ve bilgisayarda arka planda çalışabilir, iPhone ve tarayıcıda yalnızca açıkken. Biraz mobil veri ve pil kullanır.</string>
+</resources>

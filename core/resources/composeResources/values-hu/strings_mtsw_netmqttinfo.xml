@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Ez csak akkor működik, ha az alkalmazásnak egész idő alatt van internetkapcsolata. Internet nélkül semmi nem gyűjtődik, a szünet alatt küldött üzenetek pedig nem maradnak meg: az MQTT a régebbieket nem adja ki. Az alkalmazásnak futnia is kell: Androidon és számítógépen a háttérben is működhet, iPhone-on és böngészőben csak nyitva. Használ egy kis mobiladatot és akkumulátort.</string>
+</resources>

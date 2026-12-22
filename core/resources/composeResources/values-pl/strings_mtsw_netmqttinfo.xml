@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Ta funkcja działa tylko wtedy, gdy aplikacja cały czas ma połączenie z internetem. Bez internetu nic się nie zbiera, a wiadomości wysłane w czasie przerwy nie zostaną zapisane: MQTT nie podaje starszych. Aplikacja musi też działać: na Androidzie i komputerze może w tle, na iPhonie i w przeglądarce tylko przy otwartej. Zużywa trochę danych komórkowych i baterii.</string>
+</resources>

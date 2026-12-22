@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Funcționează doar cât timp aplicația are conexiune la internet tot timpul. Fără internet nu se colectează nimic, iar mesajele trimise în timpul întreruperii nu se păstrează: MQTT nu livrează mesajele vechi. Aplicația trebuie să fie și pornită: pe Android și calculator poate funcționa în fundal, pe iPhone și în browser doar cât este deschisă. Consumă puțin trafic mobil și baterie.</string>
+</resources>

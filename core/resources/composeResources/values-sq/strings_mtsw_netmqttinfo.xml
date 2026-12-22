@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Kjo funksionon vetëm kur aplikacioni ka lidhje me internetin gjatë gjithë kohës. Pa internet nuk mblidhet asgjë, dhe mesazhet e dërguara gjatë ndërprerjes nuk ruhen: MQTT nuk i jep ato të vjetrat. Aplikacioni duhet të jetë gjithashtu i hapur: në Android dhe kompjuter mund të punojë në sfond, në iPhone dhe në shfletues vetëm kur është i hapur. Përdor pak të dhëna celulare dhe bateri.</string>
+</resources>

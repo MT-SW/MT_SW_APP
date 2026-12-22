@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Això només funciona mentre l\'aplicació tingui connexió a internet tot el temps. Sense internet no es recull res, i els missatges enviats durant la interrupció no es guarden: MQTT no lliura els antics. L\'aplicació també ha d\'estar en marxa: a Android i a l\'ordinador pot funcionar en segon pla, a iPhone i al navegador només mentre està oberta. Consumeix una mica de dades mòbils i bateria.</string>
+</resources>

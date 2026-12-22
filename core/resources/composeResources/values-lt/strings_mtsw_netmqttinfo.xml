@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Tai veikia tik tada, kai programėlė visą laiką turi interneto ryšį. Be interneto nieko nerenkama, o pertraukos metu siųstos žinutės neišsaugomos: MQTT senesnių nepateikia. Programėlė taip pat turi būti paleista: Android ir kompiuteryje ji gali veikti fone, iPhone ir naršyklėje – tik kol atidaryta. Naudoja šiek tiek mobiliųjų duomenų ir baterijos.</string>
+</resources>

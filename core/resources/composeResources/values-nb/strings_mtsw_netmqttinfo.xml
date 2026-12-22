@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Dette fungerer bare så lenge appen har internettforbindelse hele tiden. Uten internett samles ingenting inn, og meldinger som sendes i bruddet, tas ikke vare på: MQTT leverer ikke eldre. Appen må også kjøre: på Android og datamaskin kan den virke i bakgrunnen, på iPhone og i nettleseren bare mens den er åpen. Den bruker litt mobildata og batteri.</string>
+</resources>

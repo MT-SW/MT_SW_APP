@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">See töötab ainult siis, kui rakendusel on pidevalt internetiühendus. Ilma internetita ei koguta midagi ning katkestuse ajal saadetud sõnumeid ei salvestata: MQTT ei anna vanemaid välja. Rakendus peab olema ka käivitatud: Androidis ja arvutis võib see töötada taustal, iPhone\'is ja brauseris ainult siis, kui see on avatud. Kasutab veidi mobiilset andmeside ja akut.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">仅在应用始终保持网络连接时才能运行。没有网络时不会收集任何内容，中断期间发送的消息也不会保存，因为 MQTT 不会补发较旧的消息。应用也必须处于运行状态：Android 和电脑可能在后台运行，iPhone 和浏览器仅在打开时运行。会消耗一些移动数据和电池。</string>
+</resources>

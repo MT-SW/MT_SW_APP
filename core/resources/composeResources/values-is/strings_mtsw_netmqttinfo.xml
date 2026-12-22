@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netmqtt_info">Þetta virkar aðeins á meðan forritið hefur nettengingu allan tímann. Án nettengingar safnast ekkert, og skilaboð send á meðan sambandsrofið varir eru ekki geymd: MQTT skilar ekki eldri skilaboðum. Forritið þarf einnig að vera í gangi: á Android og tölvu getur það virkað í bakgrunni, á iPhone og í vafra aðeins meðan það er opið. Það notar eitthvað af farsímagögnum og rafhlöðu.</string>
+</resources>
