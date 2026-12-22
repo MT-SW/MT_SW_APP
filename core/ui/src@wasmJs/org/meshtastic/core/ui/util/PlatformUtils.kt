@@ -99,8 +99,17 @@ actual fun rememberOpenFileLauncher(onUriReceived: (CommonUri?) -> Unit): (mimeT
     return remember { { mimeType -> launchOpenFile(mimeType) { currentOnUriReceived(it) } } }
 }
 
-/** Only Chromium can pick a directory, and the UF2 volume flow it serves needs USB mass storage a page cannot reach. */
-@Composable actual fun rememberOpenDocumentTreeLauncher(onTreeUriSelect: (CommonUri?) -> Unit): () -> Unit = {}
+/**
+ * A page has no folders of its own: the one there is to pick is the downloads, which the web `FolderService` writes to.
+ * The UF2 volume flow that also asks for a folder is not offered in a browser.
+ */
+@Composable
+actual fun rememberOpenDocumentTreeLauncher(onTreeUriSelect: (CommonUri?) -> Unit): () -> Unit {
+    val current by rememberUpdatedState(onTreeUriSelect)
+    return remember { { current(CommonUri.parse(WEB_DOWNLOADS_FOLDER)) } }
+}
+
+private const val WEB_DOWNLOADS_FOLDER = "web-downloads:Downloads"
 
 /**
  * Compose's own [keepScreenOn] holds the Screen Wake Lock for the window and takes it back when the tab is shown again.

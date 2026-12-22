@@ -18,12 +18,10 @@ package org.meshtastic.web.stub
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import okio.BufferedSink
 import org.meshtastic.core.repository.AiEngine
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AiModels
 import org.meshtastic.core.repository.AssistantMemory
-import org.meshtastic.core.repository.FolderService
 import org.meshtastic.core.repository.MemoryNote
 import org.meshtastic.core.repository.TranslatorModelManager
 import org.meshtastic.core.repository.TranslatorModelState
@@ -103,11 +101,4 @@ class NoTranslatorModelManager : TranslatorModelManager {
     override fun cancelDownload() = Unit
 
     override suspend fun deleteModel() = Unit
-}
-
-/** A page cannot write into a folder on its own, so archiving to a folder reports that it failed. */
-class NoFolderService : FolderService {
-    override suspend fun writeFile(folder: String, name: String, block: suspend (BufferedSink) -> Unit): Boolean = false
-
-    override suspend fun readFiles(folder: String, suffixes: List<String>): List<Pair<String, ByteArray>> = emptyList()
 }

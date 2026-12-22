@@ -32,7 +32,7 @@ import org.meshtastic.web.stub.NoAiModelStore
 import org.meshtastic.web.stub.NoAssistantMemory
 import org.meshtastic.web.stub.NoAssistantService
 import org.meshtastic.web.stub.NoDictationService
-import org.meshtastic.web.stub.NoFolderService
+import org.meshtastic.web.platform.WebFolderService
 import org.meshtastic.web.stub.NoTranslatorModelManager
 import org.meshtastic.web.stub.SessionAssistantHistoryStore
 
@@ -66,5 +66,5 @@ object WebAiBindings {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun folderService(): FolderService = NoFolderService()
+    fun folderService(): FolderService = WebFolderService()
 }
