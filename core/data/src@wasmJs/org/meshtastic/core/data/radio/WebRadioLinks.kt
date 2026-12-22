@@ -28,15 +28,22 @@ import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.core.ble.BluetoothRepository
 import org.meshtastic.core.ble.WebBleScanner
 import org.meshtastic.core.model.DeviceType
+import org.meshtastic.core.model.InterfaceId
+import org.meshtastic.core.model.util.normalizeWebSocketUrl
 import org.meshtastic.core.network.serial.WebSerialPortRegistry
 import org.meshtastic.core.network.serial.WebSerialTransport
+import org.meshtastic.core.network.transport.HttpPhoneTransport
+import org.meshtastic.core.network.transport.WebLanTransport
+import org.meshtastic.core.network.transport.httpCandidates
 import org.meshtastic.core.repository.RadioLink
 import org.meshtastic.core.repository.RadioLinks
 import org.meshtastic.core.repository.RadioTransportSource
 import org.meshtastic.core.repository.SharedRadioTransports
+import org.meshtastic.sdk.RadioTransport
 import org.meshtastic.sdk.TransportIdentity
 import org.meshtastic.sdk.TransportSpec
 import org.meshtastic.sdk.transport.ble.BleTransport
+import org.meshtastic.sdk.transport.websocket.WebSocketTransport
 
 /** The browser's radio links: Web Bluetooth and Web Serial devices the user granted, and the WebSocket link. */
 @SingleIn(AppScope::class)
@@ -54,6 +61,15 @@ class WebRadioLinks(
     override val supportedDeviceTypes: List<DeviceType> = listOf(DeviceType.BLE, DeviceType.TCP, DeviceType.USB)
 
     override val isRawTcpSupported: Boolean = false
+
+    /** A radio by IP: the WebSocket link, or firmware's HTTP API where the radio has no WebSocket. */
+    override fun createTransport(address: String): RadioTransport? {
+        if (!address.startsWith(InterfaceId.WEBSOCKET.id)) return super.createTransport(address)
+        val rest = address.drop(1)
+        val url = normalizeWebSocketUrl(rest) ?: rest
+        val webSocket = WebSocketTransport(url)
+        return WebLanTransport(webSocket, HttpPhoneTransport(httpCandidates(url), webSocket.identity))
+    }
 
     override val browserPage: BrowserPage
         get() = if (window.location.protocol == "https:") BrowserPage.Https else BrowserPage.Http

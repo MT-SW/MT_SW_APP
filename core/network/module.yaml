@@ -56,6 +56,7 @@ dependencies@nonWeb:
 
 dependencies@wasmJs:
   - $libs.kotlinx.browser
+  - $libs.ktor.client.js
   - $libs.meshtastic.sdk.transport.serial
 
 test-dependencies:
