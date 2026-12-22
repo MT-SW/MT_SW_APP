@@ -25,9 +25,12 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -1430,37 +1433,44 @@ private fun GroupHeader(label: String) {
 /** The two ways in: the device connected to the app, or another one picked by cable or over Bluetooth. */
 @Composable
 private fun DeviceModeTabs(otherSelected: Boolean, onShowConnectedDevice: (() -> Unit)?, onShowOther: (() -> Unit)?) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+    ) {
         val connectedLabel = stringResource(Res.string.firmware_update_connected_device)
         val otherLabel = stringResource(Res.string.firmware_update_other_device)
+        // Both buttons equally wide and tall; a long name breaks into a second line and stays in the middle.
+        val half = Modifier.weight(1f).fillMaxHeight()
+        val tight = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
         if (otherSelected) {
             OutlinedButton(
                 onClick = { onShowConnectedDevice?.invoke() },
                 enabled = onShowConnectedDevice != null,
-                modifier = Modifier.weight(1f),
+                modifier = half,
+                contentPadding = tight,
             ) {
-                Icon(MeshtasticIcons.LinkTilted, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(connectedLabel, maxLines = 1)
+                DeviceModeLabel(MeshtasticIcons.LinkTilted, connectedLabel)
             }
-            Button(onClick = { onShowOther?.invoke() }, modifier = Modifier.weight(1f)) {
-                Icon(MeshtasticIcons.MeshRadioSearch, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(otherLabel, maxLines = 1)
+            Button(onClick = { onShowOther?.invoke() }, modifier = half, contentPadding = tight) {
+                DeviceModeLabel(MeshtasticIcons.MeshRadioSearch, otherLabel)
             }
         } else {
-            Button(onClick = {}, modifier = Modifier.weight(1f)) {
-                Icon(MeshtasticIcons.LinkTilted, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(connectedLabel, maxLines = 1)
+            Button(onClick = {}, modifier = half, contentPadding = tight) {
+                DeviceModeLabel(MeshtasticIcons.LinkTilted, connectedLabel)
             }
-            OutlinedButton(onClick = { onShowOther?.invoke() }, modifier = Modifier.weight(1f)) {
-                Icon(MeshtasticIcons.MeshRadioSearch, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(otherLabel, maxLines = 1)
+            OutlinedButton(onClick = { onShowOther?.invoke() }, modifier = half, contentPadding = tight) {
+                DeviceModeLabel(MeshtasticIcons.MeshRadioSearch, otherLabel)
             }
         }
     }
+}
+
+/** The icon and name of one of the two tabs, together in the middle of the button. */
+@Composable
+private fun RowScope.DeviceModeLabel(icon: ImageVector, label: String) {
+    Icon(icon, contentDescription = null)
+    Spacer(Modifier.width(8.dp))
+    Text(label, maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
 }
 
 /** Where MT_SW_FIRMWARE is installed from: it has to be downloaded first, from a chosen release of its project. */
