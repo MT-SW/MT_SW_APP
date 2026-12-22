@@ -3,6 +3,8 @@ name: kmp-architecture
 description: Kotlin Multiplatform source-set rules for Meshtastic-Android - where a module's common `src` ends, how expect/actual is bridged, and the networking, database and platform-integration boundaries. Use this whenever you add a file to a KMP module, move code between source sets, or hit a compile error that appears on only one target.
 ---
 
+> **MT_SW_APP (nasz fork):** pierwszeństwo mają `CLAUDE.local.md` i `AGENTS.md` → „Fork workflow”. Agent nie buduje, nie testuje, nie uruchamia aplikacji i nie wysyła na GitHub; nie tworzy pull requestów ani gałęzi z `origin`. Kroki z tego pliku, które to nakazują, pomija i mówi właścicielowi, co kliknąć.
+
 # Skill: KMP Architecture & Source-Set Bridging
 
 ## Description

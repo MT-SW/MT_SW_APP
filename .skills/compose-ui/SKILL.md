@@ -3,6 +3,8 @@ name: compose-ui
 description: Build shared Compose Multiplatform UI in Meshtastic-Android - adaptive layouts on Material 3 Adaptive, plus the string and resource rules. Use this whenever you add or change a composable, add a user-facing string, or work on tablet, desktop or landscape layout. Consult the bundled `strings-index.txt` rather than opening the raw `strings.xml`, which is guarded for size.
 ---
 
+> **MT_SW_APP (nasz fork):** pierwszeństwo mają `CLAUDE.local.md` i `AGENTS.md` → „Fork workflow”. Agent nie buduje, nie testuje, nie uruchamia aplikacji i nie wysyła na GitHub; nie tworzy pull requestów ani gałęzi z `origin`. Kroki z tego pliku, które to nakazują, pomija i mówi właścicielowi, co kliknąć.
+
 # Skill: Compose Multiplatform (CMP) UI
 
 ## Description

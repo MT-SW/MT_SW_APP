@@ -3,6 +3,8 @@ name: implement-feature
 description: The end-to-end workflow for adding a feature to Meshtastic-Android, in the order that keeps KMP source sets and the architecture intact. Use this whenever you start implementing a new feature or a sizeable behavior change, before writing any code.
 ---
 
+> **MT_SW_APP (nasz fork):** pierwszeństwo mają `CLAUDE.local.md` i `AGENTS.md` → „Fork workflow”. Agent nie buduje, nie testuje, nie uruchamia aplikacji i nie wysyła na GitHub; nie tworzy pull requestów ani gałęzi z `origin`. Kroki z tego pliku, które to nakazują, pomija i mówi właścicielowi, co kliknąć.
+
 # Skill: Implement a Feature
 
 ## Description

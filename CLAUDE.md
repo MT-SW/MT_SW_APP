@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   - **Builds/tests/lint** → not run by Claude here (owner clicks the Android Studio menu); see `CLAUDE.local.md`.
   - **Symbol navigation** ("where is this defined", "who calls this", "find implementers") → `rg` for the symbol, then read only the matching range. There is no Kotlin LSP server: none available today handles KMP reliably, so the `LSP` tool answering "No LSP server available for file type: .kt" is expected.
 - **Big files are guarded, not free:** `.claude/settings.json` denies the Crowdin locale `strings.xml` files and prompts before reading the base `strings.xml`, `firmware_releases.json`, `emoji-data.json`, `flatpak-sources*.json` and any `*.keystore`/`*.jks`. For strings, consult `.skills/compose-ui/strings-index.txt` instead of the raw file.
-- **Hooks (`.claude/hooks/`):** `git commit` runs `./kotlin do lintFormat` and re-stages the staged Kotlin; `git push` runs `./kotlin check detekt lint` and blocks on a violation; force-push and `reset --hard` ask first. Editing the base `strings.xml` runs `sort-strings.py`, and a `java.*`/`android.*` import in a common `src/` or `test/` tree or a store-metadata violation blocks the edit. When a subagent finishes with a dirty tree or a commit under 15 minutes old, its HEAD and dirty files are reported back.
+- **Hooks (`.claude/hooks/`):** uploading to GitHub is blocked; force-push and `reset --hard` ask first; a commit does not run any formatter. Editing the base `strings.xml` runs `sort-strings.py`, and a `java.*`/`android.*` import in a common `src/` or `test/` tree or a store-metadata violation blocks the edit. When a subagent finishes with a dirty tree or a commit under 15 minutes old, its HEAD and dirty files are reported back.
 - **Claude-only skills and subagents:** `.claude/skills/` also holds `baseline`, `proto-bump`, `crashlytics-triage`, `run-meshtastic-android`, `mtsw-migracja` and `mtsw-wydanie`; `.claude/agents/` holds `tlumacz` (haiku translator).
 
 ## Quick Reference
@@ -29,7 +29,7 @@ The build is the Kotlin Toolchain: `./kotlin` (no Gradle script, no `./gradlew`)
 ```
 No secrets step is needed: both Android apps build with no secrets file. `secrets.properties` overrides the Datadog tokens in `secrets.defaults.properties` for the google app only. The Maps key lives in the committed generated manifest: for real tiles in a local google build, replace `DEFAULT_API_KEY` in `apps/android-google/src/AndroidManifest.xml` and don't commit it. `local.properties` is not read for secrets.
 
-**Baseline verification: run before every push** (CI has failed on skipped local checks):
+**Baseline verification: run by the maintainer** (Android Studio menu testBuild and testFull), not by Claude:
 ```bash
 ./kotlin do lintFormat
 ./kotlin check detekt lint
@@ -38,7 +38,7 @@ No secrets step is needed: both Android apps build with no secrets file. `secret
 ```
 `./kotlin check` with no names also runs the tests, so name the checks you want. The web target is a separate pass: for a change to `webApp` or a module that targets `wasmJs`, also run `./kotlin test -p wasmJs` and `./kotlin build -m webApp` (`webApp/README.md`). After adding string resources, run `python3 scripts/sort-strings.py`. Change-type matrix and CI architecture: `.skills/testing-ci/SKILL.md`.
 
-**Single module or app:**
+**Single module or app (only when the maintainer asks):**
 ```bash
 ./kotlin test -m messaging -p jvm       # one module on the JVM
 ./kotlin test -m android-foss -p android   # foss app unit tests

@@ -15,12 +15,17 @@ In code review, weigh each finding against these priorities: how likely the prob
 </priorities>
 
 <mt_sw_fork_notes>
-This repository is the MT_SW_APP fork. The maintainer works in Polish only and keeps local, untracked working notes in the repository root: `NOTATKI_CLAUDE.md` (start here, section 00), `NOTATKI_CLAUDE_HISTORIA.md`, `NOTATKI_CLAUDE_PAMIEC_ARCHIWUM.md` and `CLAUDE.local.md`. If they exist in your checkout, read them first; they override the generic rules in this file. Do not commit them. Never push to `oryginal` (the original project; ours is `swietokrzyskie`), and do not build or run the test suite unless asked (the maintainer runs builds from the IDE).
+This repository is the MT_SW_APP fork. The maintainer works in Polish only and keeps local, untracked working notes in the repository root: `NOTATKI_CLAUDE.md` (start here, section 00), `NOTATKI_CLAUDE_HISTORIA.md`, `NOTATKI_CLAUDE_PAMIEC_ARCHIWUM.md` and `CLAUDE.local.md`. If they exist in your checkout, read them first; they override the generic rules in this file and in `.skills/`. Do not commit them.
+
+**Fork workflow (overrides anything below or in a skill that says otherwise):**
+- The maintainer builds, tests and uploads from the Android Studio menu. Agents do not build, lint, test or run the app, and do not upload to GitHub. Give a command only when asked for it.
+- Agents commit locally, in Polish, one change per commit, without co-author or tool trailers. Work is on `main`; the only upload target is `swietokrzyskie`. `origin` and `oryginal` are never written to, and no pull requests are opened.
+- Session notes go to `NOTATKI_CLAUDE.md` and `NOTATKI_CLAUDE_HISTORIA.md`, not to `.agent_memory/`.
 </mt_sw_fork_notes>
 
 <context_and_memory>
 - **Project Goal:** Decouple business logic from Android for multi-platform (Android, Desktop, iOS).
-- **Agent Memory:** `.agent_memory/` is local-only scratch (git-ignored) — never stage or commit it. Skim the top (most recent) entry of `.agent_memory/session_context.md` for current state — it is capped at ~5 entries; older handovers live in `session_context.archive.md` (read only if you need historical detail).
+- **Agent Memory:** `NOTATKI_CLAUDE.md` (current state) and `NOTATKI_CLAUDE_HISTORIA.md` (what was done); both local, never committed.
 - **Skills Directory (CONSULT THESE FIRST):** each is also symlinked into `.claude/skills/`, which is the only path Claude Code discovers skills from; the files themselves live here.
   - `.skills/project-overview/` - Codebase map, namespacing, **Bootstrap Steps**.
   - `.skills/kmp-architecture/` - Expect/actual, source-sets, conventions.
@@ -37,11 +42,11 @@ This repository is the MT_SW_APP fork. The maintainer works in Polish only and k
 <process_essentials>
 - **Indices First:** Read only what you need. Consult indices (like `strings-index.txt`) before reading large files.
 - **Hygiene:** Run `python3 scripts/sort-strings.py` after adding new string resources to maintain organization and update the index.
-- **Memory Persistence:** Add a new entry to the TOP of `.agent_memory/session_context.md` at the end of every session or major task. Keep it capped at ~5 entries — move anything older to `session_context.archive.md`.
-- **Bootstrap First:** Run the mandatory bootstrap steps in `.skills/project-overview/SKILL.md` before any build.
+- **Memory Persistence:** after each change, update `NOTATKI_CLAUDE.md` and add a line to `NOTATKI_CLAUDE_HISTORIA.md`.
+- **Bootstrap:** the maintainer builds from the IDE; bootstrap steps matter only if you are asked to build.
 - **Plans:** Plans for complex refactors go in `.agent_plans/` (git-ignored).
-- **Baseline Verification:** Always run: `./kotlin do lintFormat`, then `./kotlin check detekt lint`, `./kotlin build -p jvm -p android` and `./kotlin test -p jvm -p android`. The build is the Kotlin Toolchain (`./kotlin`); there is no Gradle build script.
-- **Web Verification:** When a change touches `webApp` or a module that targets `wasmJs`, also run `./kotlin test -p wasmJs` and `./kotlin build -m webApp`.
+- **Baseline Verification (run by the maintainer: menu testBuild, then testFull):** `./kotlin do lintFormat`, then `./kotlin check detekt lint`, `./kotlin build -p jvm -p android` and `./kotlin test -p jvm -p android`. Results are in `build/logs/`. The build is the Kotlin Toolchain (`./kotlin`); there is no Gradle build script.
+- **Web:** a change to `webApp` or a `wasmJs` module also needs `./kotlin test -p wasmJs` and `./kotlin build -m webApp`; tell the maintainer.
 </process_essentials>
 
 <rules>
@@ -49,8 +54,8 @@ This repository is the MT_SW_APP fork. The maintainer works in Polish only and k
 - **Context Discipline:** Limit your context to relevant modules. Do not "vacuum" the entire codebase for localized fixes.
 - **No Framework Bleed:** NEVER import `java.*` or `android.*` in a module's common `src/` (or `test/`) tree. Use KMP equivalents (Okio, Mutex, atomicfu).
 - **CMP Over Android:** Use `compose-multiplatform` constraints. Pre-format floats with `NumberFormatter.format()`. Use `MeshtasticNavDisplay` and `NavigationBackHandler`.
-- **Zero Lint Tolerance:** Task is incomplete if `./kotlin check detekt lint` fails.
-- **Verify Before Push:** Treat any "push" as verify-then-push. CI has failed repeatedly due to skipped local checks.
+- **Zero Lint Tolerance:** write code that passes `detekt` and `lint`; fix what the maintainer reports from `testFull`.
+- **Upload:** done only by the maintainer (menu gitPush).
 - **Never Touch Protos or Secrets:** Protobuf models come from the upstream `org.meshtastic:protobufs` Maven dependency (pinned in `gradle/libs.versions.toml`, the catalog the module files read as `$libs`) — bump the version upstream, never hand-edit generated proto. Secrets are git-ignored.
 - **Privacy First:** Never log or expose PII, location, or cryptographic keys.
 </rules>

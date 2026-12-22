@@ -4,6 +4,8 @@ description: Change the org.meshtastic:protobufs pin for Meshtastic-Android — 
 disable-model-invocation: true
 ---
 
+> **MT_SW_APP (nasz fork):** pierwszeństwo mają `CLAUDE.local.md` i `AGENTS.md` → „Fork workflow”. Agent nie buduje, nie testuje, nie uruchamia aplikacji i nie wysyła na GitHub; nie tworzy pull requestów ani gałęzi z `origin`. Kroki z tego pliku, które to nakazują, pomija i mówi właścicielowi, co kliknąć.
+
 # proto-bump
 
 Changes the upstream Meshtastic protobufs Maven pin. Protobuf models are **not** generated in this repo — they come from `org.meshtastic:protobufs` (Square Wire–built KMP models), pinned as `meshtastic-protobufs` in `gradle/libs.versions.toml`. A bump is a catalog edit + verification, never a hand-edit of generated proto.
