@@ -250,7 +250,7 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             OutlinedButton(onClick = {}, interactionSource = leftTouch) { Text("←", fontSize = 22.sp) }
             Button(onClick = { running = !running }, enabled = lives > 0) {
-                Text(stringResource(if (running) Res.string.game_stop else Res.string.game_start))
+                Text(stringResource(if (running) Res.string.game_halt else Res.string.game_run))
             }
             OutlinedButton(onClick = {}, interactionSource = rightTouch) { Text("→", fontSize = 22.sp) }
         }
