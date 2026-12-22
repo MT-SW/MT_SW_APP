@@ -196,6 +196,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             length = 0
+        if length == 0:
+            self.reply(200)
+            return
         if not 0 < length <= RADIO_MAX_FRAME:
             self.send_error(413)
             return

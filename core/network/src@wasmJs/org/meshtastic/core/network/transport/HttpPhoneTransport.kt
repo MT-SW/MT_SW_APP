@@ -136,6 +136,8 @@ class HttpPhoneTransport(private val baseUrls: List<String>, override val identi
         val url = base
         if (http == null || url == null) throw MeshtasticException.Transport("HTTP radio link is closed")
         val bytes = frame.bytes.toByteArray()
+        // The SDK opens a byte stream with bare wake bytes; over HTTP they would be an empty request, which fails.
+        if (bytes.size <= WireFraming.HEADER_SIZE) return
         try {
             withTimeout(REQUEST_TIMEOUT) {
                 val response =
