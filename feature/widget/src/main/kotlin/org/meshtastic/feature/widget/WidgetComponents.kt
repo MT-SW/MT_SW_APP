@@ -66,6 +66,8 @@ internal fun NodeChip(shortName: String, color: Int, textColor: Int) {
 
 private val CHIP_RADIUS = 8.dp
 
+private const val WIDGET_MARK_TEST_TAG = "widget_mark"
+
 /** The MT_SW mark, in its own colours (the fork's logo is not a single-colour shape, so it is not tinted). */
 @Composable
 internal fun WidgetMark(size: Dp) {
