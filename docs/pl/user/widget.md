@@ -3,7 +3,7 @@ title: Widżet ekranu głównego
 parent: Przewodnik użytkownika
 nav_order: 20
 last_updated: 2026-11-16
-description: Dodaj na ekran główny Androida widżety Statystyki MT_SW i SOS, aby widzieć swój węzeł i sieć jednym spojrzeniem albo wysłać alarm kilkoma szybkimi dotknięciami.
+description: Dodaj na ekran główny widżety Statystyki MT_SW, SOS, Statystyki lokalne, Śledzenie węzła i Telemetria, aby widzieć swój węzeł i sieć jednym spojrzeniem.
 aliases:
   - widget
   - home-screen-widget
@@ -13,10 +13,15 @@ aliases:
 
 # Widżet ekranu głównego
 
-Na Androidzie MT_SW udostępnia dwa **widżety** ekranu głównego:
+Na Androidzie oraz na iPhonie i iPadzie MT_SW udostępnia **widżety** ekranu głównego:
 
 - **Statystyki MT_SW** pokazuje te same statystyki co stałe powiadomienie: stan całej sieci mesh albo jednego śledzonego węzła.
 - **SOS** wysyła alarm po kilku szybkich dotknięciach pod rząd.
+- **Statystyki lokalne** (z oryginału): bateria, użycie kanału i czasu antenowego, węzły online, czas pracy i pakiety podłączonego urządzenia.
+- **Śledzenie węzła** (z oryginału): jeden wybrany węzeł — ostatnia aktywność, bateria, skoki i sygnał.
+- **Telemetria** (z oryginału): odczyty otoczenia, powietrza i zasilania z jednego węzła.
+
+W dwóch ostatnich węzeł wybierasz przy dodawaniu widżetu (na iPhonie przez „Edytuj widżet”). Na iPhonie i iPadzie widżety te są prostsze niż na Androidzie: pokazują listę odczytów.
 
 Widżet statystyk pokazuje odczyty, które aplikacja już zapisała, więc działa bez połączenia z radiem i nigdy niczego nie wysyła przez sieć mesh.
 
@@ -32,10 +37,10 @@ Alarm wysyła się kilkoma szybkimi dotknięciami widżetu pod rząd (odstęp mi
 
 1. Przytrzymaj pusty obszar ekranu głównego Androida.
 2. Dotknij **Widżety** i znajdź na liście **MT_SW**.
-3. Przeciągnij **Statystyki MT_SW** (4x2) albo **SOS** na ekran główny.
+3. Przeciągnij wybrany widżet na ekran główny.
 4. W razie potrzeby zmień rozmiar — układ dopasowuje się do dostępnego miejsca.
 
-> ℹ️ **Uwaga:** Widżety są tylko na Androidzie. Na iPhonie i iPadzie statystyki to widżet dodawany przyciskiem **+** na ekranie głównym, a na komputerze są w ikonie w zasobniku i w oknie głównym.
+> ℹ️ **Uwaga:** Na iPhonie i iPadzie widżety dodajesz przyciskiem **+** na ekranie głównym. Na komputerze statystyki są w ikonie w zasobniku i w oknie głównym.
 
 ## Powiązane tematy
 

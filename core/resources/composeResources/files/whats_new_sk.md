@@ -1,5 +1,6 @@
 # 6 | Verzia v6 (2.8.6)
 ## new | Nové funkcie
+- **Widgety z pôvodnej aplikácie sú späť (Android, iPhone/iPad).** Miestne štatistiky, Sledovanie uzla, Telemetria.
 - **Nájsť najlepšie miesto (MT_SW Planner).** Hľadá okolo bodu miesto s najväčším dosahom (len podľa terénu). Najlepšie miesto v okolí.
 - **Plynulé animácie (všetky verzie).** Nastavenia → Vzhľad: prechody medzi obrazovkami, objavovanie kariet a okien, posúvanie riadkov a správ v zoznamoch, trasa na mape, krúžok na mape okolo uzla, ktorý odoslal správu, kreslenie grafov (aj v Zdraví siete), plynulá zmena farieb a čísel (kvalita signálu, batéria) a rozbaľovanie sekcií. Každý druh má vlastný štýl na výber a vlastný posuvník mierky od vypnuté po ×4 v malých krokoch. Pri prechodoch mapa iba prelína, aby posúvanie zostalo plynulé. Nebolo overené na zariadení.
 - Častosť údajov vo „Dáta, logy a diagnostika“: odčítania v grafoch a ukladanie údajov vlastného zariadenia po 1, 5, 15, 30 alebo 60 minútach. Len pre pripojené zariadenie.

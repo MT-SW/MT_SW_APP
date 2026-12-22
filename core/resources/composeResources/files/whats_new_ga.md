@@ -1,5 +1,6 @@
 # 6 | Leagan v6 (2.8.6)
 ## new | Gnéithe nua
+- **Tá giuirléidí an bhunaip ar ais (Android, iPhone/iPad).** Staitisticí áitiúla, Rianú nóid, Teiliméadracht.
 - **Aimsigh an áit is fearr (MT_SW Planner).** Lorgaíonn sé timpeall an phointe an áit is mó raon (an tír-raon amháin). An áit is fearr in aice láimhe.
 - **Beochan rianúil (gach leagan).** Socruithe → Dearadh: aistrithe idir scáileáin, cártaí agus fuinneoga ag teacht chun cinn, liostaí agus teachtaireachtaí ag bogadh, conair ar an mapa, fáinne ar an mapa timpeall an nóid a sheol an teachtaireacht, graiceanna á dtarraingt (fiú i Sláinte an líonra), athrú sleamhain datha agus uimhreacha (cáilíocht comhartha, cadhnra) agus oscailt na n-alt. Tá stíl féin ag gach cineál le roghnú agus sleamhnán scála féin ó as go ×4 i gcéimeanna beaga. Le haistrithe, ní dhéanann an mapa ach trédhearcacht, ionas go mbogann sé go sleamhain. Gan tástáil ar an gléas.
 - Minicíocht sonraí i „Sonraí, loganna agus diagnostaic”: léamha ar ghraiceanna agus scríobh sonraí do ghléas féin gach 1, 5, 15, 30 nó 60 nóiméad. Don ghléas atá nasctha leat amháin.

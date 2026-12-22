@@ -1,5 +1,6 @@
 # 6 | v6 versija (2.8.6)
 ## new | Naujos funkcijos
+- **Grįžo originalios programos valdikliai (Android, iPhone/iPad).** Vietinė statistika, Mazgo stebėjimas, Telemetrija.
 - **Rasti geriausią vietą (MT_SW Planner).** Aplink tašką ieško vietos su didžiausiu veikimo nuotoliu (tik pagal reljefą). Geriausia vieta netoliese.
 - **Sklandžios animacijos (visos versijos).** Nustatymai → Išvaizda: perėjimai tarp ekranų, kortelių ir langų atsiradimas, eilučių ir žinučių sąrašų slinkimas, maršrutas žemėlapyje, žiedas aplink mazgą žemėlapyje, kuris išsiuntė žinutę, grafikų piešimas (taip pat Tinklo būklėje), sklandus spalvų ir skaičių keitimas (signalo kokybė, baterija) bei skyrių išskleidimas. Kiekvienas tipas turi savo stilių pasirinkimui ir savo slankiklį mastelio nuo išjungta iki ×4 mažais žingsniais. Perėjimų metu žemėlapis tik persišviečia, kad jo slinkimas būtų sklandus. Neišbandyta įrenginyje.
 - Duomenų dažnis skiltyje „Duomenys, žurnalai ir diagnostika“: grafikų rodmenys ir savo įrenginio duomenų įrašymas kas 1, 5, 15, 30 arba 60 minučių. Tik prijungtam įrenginiui.

@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Nouvelles fonctionnalités
+- **Les widgets de l’application d’origine sont de retour (Android, iPhone/iPad).** Statistiques locales, Suivi de nœud, Télémétrie.
 - **Trouver le meilleur endroit (MT_SW Planner).** Cherche autour du point l’endroit qui porte le plus loin (terrain seul). Meilleur endroit à proximité.
 - **Animations fluides (toutes les versions).** Paramètres → Apparence : transitions entre les écrans, apparition des cartes et des fenêtres, glissement des lignes et des messages dans les listes, itinéraire sur la carte, anneau sur la carte autour d’un nœud ayant envoyé un message, tracé des graphiques (aussi dans Santé du réseau), changements fluides de couleurs et de nombres (qualité du signal, batterie) et dépliage des sections. Chaque type a son propre style à choisir et son propre curseur d’échelle de désactivé à ×4 par petits pas. Pour les transitions, la carte ne fait que s’estomper afin que le déplacement reste fluide. Non vérifié sur un appareil.
 - Fréquence des données dans « Données, journaux et diagnostic » : mesures sur les graphiques et enregistrement de votre appareil toutes les 1, 5, 15, 30 ou 60 minutes. Uniquement pour l’appareil connecté.

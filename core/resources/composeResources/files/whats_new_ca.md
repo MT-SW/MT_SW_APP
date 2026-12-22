@@ -1,5 +1,6 @@
 # 6 | Versió v6 (2.8.6)
 ## new | Funcions noves
+- **Han tornat els ginys de l’aplicació original (Android, iPhone/iPad).** Estadístiques locals, Seguiment de node, Telemetria.
 - **Troba el millor lloc (MT_SW Planner).** Busca al voltant del punt el lloc amb més abast (només el terreny). Millor lloc a prop.
 - **Animacions fluïdes (totes les versions).** Configuració → Aspecte: transicions entre pantalles, aparició de targetes i finestres, desplaçament de files de llistes i missatges, ruta al mapa, anell al mapa al voltant del node que ha enviat un missatge, dibuix de gràfics (també a Salut de la xarxa), canvi fluid de colors i números (qualitat del senyal, bateria) i desplegament de seccions. Cada tipus té el seu propi estil per triar i el seu propi control d'escala, de desactivat a ×4 en passos petits. Durant les transicions, el mapa només es transparenta perquè el seu desplaçament sigui fluid. No comprovat en dispositiu.
 - Freqüència de dades a «Dades, registres i diagnòstic»: lectures als gràfics i desament de les dades del propi dispositiu cada 1, 5, 15, 30 o 60 minuts. Només per al dispositiu al qual estàs connectat.

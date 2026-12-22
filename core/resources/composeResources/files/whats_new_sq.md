@@ -1,5 +1,6 @@
 # 6 | Versioni v6 (2.8.6)
 ## new | Veçori të reja
+- **Widget-et e aplikacionit origjinal u kthyen (Android, iPhone/iPad).** Statistikat lokale, Ndjekja e nyjës, Telemetria.
 - **Gjej vendin më të mirë (MT_SW Planner).** Kërkon rreth pikës vendin me shtrirjen më të madhe (vetëm terreni). Vendi më i mirë afër.
 - **Animacione të qetë (të gjitha versionet).** Cilësimet → Pamja: kalimet mes ekraneve, shfaqja e kartave dhe dritareve, lëvizja e rreshtave të listave dhe mesazheve, rruga në hartë, unaza në hartë rreth nyjes që dërgoi mesazhin, vizatimi i grafikëve (edhe në Shëndeti i rrjetit), ndryshimi i qetë i ngjyrave dhe numrave (cilësia e sinjalit, bateria) dhe hapja e seksioneve. Çdo lloj ka stilin e vet për zgjedhje dhe rrëshqitësin e vet të shkallës nga të fikura deri në ×4, me hapa të vegjël. Gjatë kalimeve harta vetëm shfaqet në mënyrë transparente, që lëvizja e saj të jetë e qetë. Të pakontrolluara në pajisje.
 - Shpeshtësia e të dhënave te „Të dhënat, regjistrat dhe diagnostika”: leximet në grafikë dhe ruajtja e të dhënave të pajisjes sate çdo 1, 5, 15, 30 ose 60 minuta. Vetëm për pajisjen me të cilën je i lidhur.

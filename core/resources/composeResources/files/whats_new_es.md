@@ -1,5 +1,6 @@
 # 6 | Versión v6 (2.8.6)
 ## new | Nuevas funciones
+- **Vuelven los widgets de la aplicación original (Android, iPhone/iPad).** Estadísticas locales, Seguimiento de nodo, Telemetría.
 - **Buscar el mejor sitio (MT_SW Planner).** Busca alrededor del punto el sitio con más alcance (solo el terreno). Mejor sitio cercano.
 - **Transiciones suaves y animaciones (todas las versiones).** Ajustes → Apariencia: transiciones entre pantallas, aparición de tarjetas y ventanas, deslizamiento de filas y mensajes en las listas, la ruta en el mapa, un anillo en el mapa alrededor de un nodo que envió un mensaje, el dibujado de los gráficos (también en Salud de la red), cambios suaves de color y de números (calidad de señal, batería) y expansión de secciones. Cada tipo tiene su propio estilo para elegir y su propio control deslizante de escala de desactivado a ×4 en pasos pequeños. En las transiciones el mapa solo se desvanece, para que el desplazamiento siga siendo suave. No probado en un dispositivo.
 - Frecuencia de datos en «Datos, registros y diagnóstico»: lecturas en gráficos y guardado de datos propios cada 1, 5, 15, 30 o 60 minutos. Solo para el dispositivo conectado.

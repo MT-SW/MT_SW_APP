@@ -24,6 +24,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Nowe funkcje
 
+* **Widżety z oryginału wróciły (Android, iPhone/iPad).** Obok naszych są znowu Statystyki lokalne, Śledzenie węzła i Telemetria, z naszym logo. Na iPhonie/iPadzie są w prostszej postaci, a węzeł wybierasz przez „Edytuj widżet”.
 * **Nowe wiadomości wsuwają się po kolei (wszystkie wersje).** W otwartej rozmowie czekają, aż aplikacja będzie na wierzchu, i wchodzą od dołu jedna po drugiej. Po przewinięciu w górę plakietka pokazuje, ile czeka; po stuknięciu wracasz do ostatniej przeczytanej i nowe wjeżdżają. Dawną strzałkę można przywrócić: Ustawienia → Wygląd → „Nowe wiadomości w rozmowie”.
 * **Duży przycisk SOS przy przytrzymaniu (wszystkie wersje).** Na środku ekranu pojawia się duży, pulsujący przycisk, na którym biała linia biegnie równo z tą na przycisku u góry.
 * **Nasze oprogramowanie w aktualizacji (wszystkie wersje).** Na ekranie aktualizacji wybierasz „Oryginalne” albo „Nasze MT_SW”. MT_SW_FIRMWARE pobiera się prosto z naszych wydań na GitHubie, a każdy plik jest sprawdzany sumą kontrolną przed wgraniem. Także przy połączonym urządzeniu wybierzesz ręcznie dowolną wersję (oryginalną lub naszą), a wybór źródła jest zapamiętany. Pod „Plik” obok własnego pliku jest „Wybierz wersję ręcznie”. Można też wskazać model płytki z tej samej rodziny układów.
@@ -1243,6 +1244,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### New features
 
+* **The widgets of the original app are back (Android, iPhone/iPad).** Local stats, node tracker and telemetry are available again next to ours, with our logo. On iPhone/iPad they are simpler, and you choose the node with "Edit Widget".
 * **New messages slide in one by one (all versions).** In an open conversation they wait until the app is in front and then come in from the bottom one after another. After scrolling up a pill shows how many wait; a tap goes back to the last read one and the new ones slide in. The old arrow can be brought back: Settings → Look → “New messages in a conversation”.
 * **Big SOS button while holding (all versions).** A large pulsing button appears in the middle of the screen, with the white line running in step with the one on the button above.
 * **Our firmware in the update screen (all versions).** Choose “Original” or “MT_SW”. MT_SW_FIRMWARE is downloaded straight from our releases on GitHub, and every file is checked against its checksum before it is written. Also with a connected device you can pick any version by hand (original or ours), and the chosen source is remembered. Under “File”, next to your own file there is “Pick a version by hand”. The board model (of the same chip family) can be chosen too.

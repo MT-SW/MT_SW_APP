@@ -1,5 +1,6 @@
 # 6 | Verzija v6 (2.8.6)
 ## new | Nove funkcije
+- **Widgeti izvorne aplikacije su se vratili (Android, iPhone/iPad).** Lokalna statistika, Praćenje čvora, Telemetrija.
 - **Pronađi najbolje mjesto (MT_SW Planner).** Traži oko točke mjesto s najvećim dometom (samo teren). Najbolje mjesto u blizini.
 - **Glatke animacije (sve verzije).** Postavke → Izgled: prijelazi između zaslona, pojavljivanje kartica i prozora, klizanje redaka i poruka na popisima, ruta na karti, prsten na karti oko čvora koji je poslao poruku, iscrtavanje grafikona (i u Zdravlju mreže), glatke promjene boja i brojeva (kvaliteta signala, baterija) te proširivanje odjeljaka. Svaka vrsta ima svoj stil za odabir i vlastiti klizač mjerila od isključeno do ×4 u malim koracima. Kod prijelaza karta samo blijedi, pa pomicanje ostaje glatko. Nije provjereno na uređaju.
 - Učestalost podataka u „Podaci, zapisi i dijagnostika”: očitanja na grafikonima i spremanje podataka vlastitog uređaja svakih 1, 5, 15, 30 ili 60 minuta. Samo za uređaj s kojim ste povezani.
