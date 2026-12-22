@@ -20,6 +20,7 @@ package org.meshtastic.feature.firmware
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
@@ -66,6 +67,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -80,6 +82,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
@@ -993,21 +996,20 @@ private fun ReadyState(
     // Without a connection the list stands next to the model; with one it is offered here.
     if (!state.isRecovery && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty()) {
         val ownFileMode = selectedReleaseType == FirmwareReleaseType.LOCAL
-        if (ownFileMode || selectedReleaseType == FirmwareReleaseType.MTSW) {
-            // Ours, and instead of an own file: the model can be taken from the list, the version too.
-            ModelPicker(state.deviceHardware, actions.connectedModels, actions.onSelectModel)
-            Spacer(Modifier.height(8.dp))
+        // The model (ours, and instead of an own file) and the version: two small fields side by side.
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (ownFileMode || selectedReleaseType == FirmwareReleaseType.MTSW) {
+                ModelPicker(state.deviceHardware, actions.connectedModels, actions.onSelectModel, Modifier.weight(1f))
+            }
+            VersionPicker(
+                releases = actions.versions,
+                selected = state.release.takeUnless { ownFileMode },
+                loading = false,
+                onSelect = actions.onSelectRelease,
+                emptyLabel = if (ownFileMode) Res.string.firmware_pick_version_manual else null,
+                modifier = Modifier.weight(1f),
+            )
         }
-        if (!ownFileMode) {
-            Text(stringResource(Res.string.firmware_update_version_title), style = MaterialTheme.typography.titleSmall)
-        }
-        VersionPicker(
-            releases = actions.versions,
-            selected = state.release.takeUnless { ownFileMode },
-            loading = false,
-            onSelect = actions.onSelectRelease,
-            emptyLabel = if (ownFileMode) Res.string.firmware_pick_version_manual else null,
-        )
         Spacer(Modifier.height(16.dp))
     }
 
@@ -1407,10 +1409,6 @@ private fun StandaloneChoiceCard(
                 }
             }
             if (selectedReleaseType != FirmwareReleaseType.LOCAL && choice.model != null) {
-                Text(
-                    stringResource(Res.string.firmware_update_version_title),
-                    style = MaterialTheme.typography.titleSmall,
-                )
                 VersionPicker(choice.releases, choice.release, choice.loading, onSelectRelease)
             }
         }
@@ -1419,15 +1417,20 @@ private fun StandaloneChoiceCard(
 
 /** The model whose files are taken from the internet, of those matching the connected device. */
 @Composable
-private fun ModelPicker(model: DeviceHardware, models: List<DeviceHardware>, onSelect: (DeviceHardware) -> Unit) {
+private fun ModelPicker(
+    model: DeviceHardware,
+    models: List<DeviceHardware>,
+    onSelect: (DeviceHardware) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var expanded by remember { mutableStateOf(false) }
-    Box {
-        OutlinedButton(onClick = { expanded = true }, enabled = models.isNotEmpty(), modifier = Modifier.fillMaxWidth()) {
-            Text(
-                "${stringResource(Res.string.firmware_update_model_pick)}: ${model.displayName}",
-                maxLines = 1,
-            )
-        }
+    Box(modifier) {
+        PickField(
+            label = stringResource(Res.string.firmware_update_model_title),
+            value = model.displayName,
+            enabled = models.isNotEmpty(),
+            onClick = { expanded = true },
+        )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             groupModelsByBrand(models).forEach { (brand, list) ->
                 GroupHeader(brand)
@@ -1453,6 +1456,7 @@ private fun VersionPicker(
     loading: Boolean,
     onSelect: (FirmwareRelease) -> Unit,
     emptyLabel: StringResource? = null,
+    modifier: Modifier = Modifier,
 ) {
     // Both sources can share a list: ours are marked, the version numbers alone would not tell.
     val mixed = releases.any { it.releaseType == FirmwareReleaseType.MTSW } &&
@@ -1462,24 +1466,21 @@ private fun VersionPicker(
         return if (mixed && release.releaseType == FirmwareReleaseType.MTSW) "MT_SW $version" else version
     }
     var versionMenu by remember { mutableStateOf(false) }
-    Box {
-        OutlinedButton(
-            onClick = { versionMenu = true },
+    Box(modifier) {
+        PickField(
+            label = stringResource(Res.string.firmware_update_version_title),
+            value =
+            selected?.let(::label)
+                ?: stringResource(
+                    emptyLabel ?: if (loading) {
+                        Res.string.firmware_update_models_loading
+                    } else {
+                        Res.string.firmware_update_version_none
+                    },
+                ),
             enabled = releases.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(
-                selected?.let(::label)
-                    ?: stringResource(
-                        emptyLabel ?: if (loading) {
-                            Res.string.firmware_update_models_loading
-                        } else {
-                            Res.string.firmware_update_version_none
-                        },
-                    ),
-                maxLines = 1,
-            )
-        }
+            onClick = { versionMenu = true },
+        )
         DropdownMenu(expanded = versionMenu, onDismissRequest = { versionMenu = false }) {
             groupReleasesBySeries(releases).forEach { (series, list) ->
                 // Our versions have their own names, the number of the base they were built on says nothing.
@@ -1495,6 +1496,33 @@ private fun VersionPicker(
                 }
             }
         }
+    }
+}
+
+/** A choice from a list, looking like the fields one writes in: what it is on top, the chosen thing under it. */
+@Composable
+private fun PickField(label: String, value: String, enabled: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier =
+        Modifier.fillMaxWidth()
+            .elementLook(UiOptions.GROUP_INPUT, InputFieldShape)
+            .clip(InputFieldShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, InputFieldShape)
+            .clickable(enabled = enabled, role = Role.DropdownList, onClick = onClick)
+            .padding(start = 14.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+            )
+            Text(value, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Icon(MeshtasticIcons.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
