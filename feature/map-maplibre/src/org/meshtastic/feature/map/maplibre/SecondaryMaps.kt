@@ -78,11 +78,13 @@ import org.meshtastic.feature.map.maplibre.geojson.featureValue
 import org.meshtastic.feature.map.maplibre.geojson.lenientInt
 import org.meshtastic.feature.map.maplibre.geojson.nodesToFeatureCollection
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
+import org.meshtastic.feature.map.maplibre.layers.CustomLayers
 import org.meshtastic.feature.map.maplibre.layers.MapChipLayer
 import org.meshtastic.feature.map.maplibre.layers.NeighborLinkLayers
 import org.meshtastic.feature.map.maplibre.layers.NodeChipLayer
 import org.meshtastic.feature.map.maplibre.layers.NodePrecisionLayer
 import org.meshtastic.feature.map.maplibre.layers.TracerouteLayers
+import org.meshtastic.feature.map.maplibre.layers.rememberImportedLayerSet
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.MapColors
 import org.maplibre.spatialk.geojson.Position as GeoPosition
@@ -173,8 +175,11 @@ fun MapLibreTracerouteMap(
     val basemaps = rememberBasemapSelection(customBasemaps()) ?: return
     val hops = (forwardRoute + returnRoute).distinct().mapNotNull { nodeLookup[it] }
 
+    val imported = rememberImportedLayerSet()
     val mapState =
         rememberSecondaryMapState(basemaps) {
+            // Imported layers go under the track or the route, so they never hide it.
+            CustomLayers(imported.layers, imported.opacity)
             TracerouteLayers(
                 forwardRoute = forwardRoute,
                 returnRoute = returnRoute,

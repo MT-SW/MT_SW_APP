@@ -28,3 +28,12 @@ fun rememberImportedRenderableLayers(viewModel: MapLayersViewModel = metroViewMo
     val layers by viewModel.mapLayers.collectAsStateWithLifecycle()
     return rememberRenderableLayers(layers.filter { it.isVisible }, viewModel::readLayerBytes)
 }
+
+/** The imported layers and their opacity, for the maps that draw [CustomLayers] themselves. */
+internal data class ImportedLayerSet(val layers: List<CustomLayer>, val opacity: Map<String, Float>)
+
+@Composable
+internal fun rememberImportedLayerSet(viewModel: MapLayersViewModel = metroViewModel()): ImportedLayerSet {
+    val opacity by viewModel.layerOpacity.collectAsStateWithLifecycle()
+    return ImportedLayerSet(layers = rememberImportedRenderableLayers(viewModel), opacity = opacity)
+}

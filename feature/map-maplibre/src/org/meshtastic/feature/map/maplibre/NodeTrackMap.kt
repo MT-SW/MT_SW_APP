@@ -81,9 +81,11 @@ import org.meshtastic.feature.map.maplibre.geojson.featureValue
 import org.meshtastic.feature.map.maplibre.geojson.lenientInt
 import org.meshtastic.feature.map.maplibre.geojson.rememberFeatureSource
 import org.meshtastic.feature.map.maplibre.geojson.toNodeChip
+import org.meshtastic.feature.map.maplibre.layers.CustomLayers
 import org.meshtastic.feature.map.maplibre.layers.NodeChipLayer
 import org.meshtastic.feature.map.maplibre.layers.SitePinsLayer
 import org.meshtastic.feature.map.maplibre.layers.TripStopsOnTrack
+import org.meshtastic.feature.map.maplibre.layers.rememberImportedLayerSet
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.MapColors
 import org.meshtastic.feature.map.planner.ui.SitePinsOverlay
@@ -170,8 +172,11 @@ fun MapLibreNodeTrackMap(
         compareNode?.let { Color(it.colors.second).monoSafe() }?.takeIf { it != trackColor } ?: MapColors.Highlight
 
     val scope = rememberCoroutineScope()
+    val imported = rememberImportedLayerSet()
     val mapState =
         rememberSecondaryMapState(basemaps) {
+            // Imported layers go under the track or the route, so they never hide it.
+            CustomLayers(imported.layers, imported.opacity)
             // A LineString needs two coordinates; a filter tight enough to leave one point would otherwise throw.
             if (points.size > 1) TrackLineLayer(points = points, color = trackColor, snrByTime = snrByTime)
             // MT_SW: the pictures of the hikes that went along this track.
