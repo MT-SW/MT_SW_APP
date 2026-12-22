@@ -18,16 +18,21 @@
 
 package org.meshtastic.web.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import kotlinx.browser.localStorage
+import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.feature.settings.LanguagePickerDialog
 
 private const val ASKED_KEY = "mtsw-language-asked"
@@ -61,10 +66,10 @@ internal fun FirstRunLanguage(browserTag: String, onChoose: (String) -> Unit) {
         onDismissRequest = {},
         title = { Text("Język · Language") },
         text = {
-            Column {
-                TextButton(onClick = { choose(DEFAULT_LANGUAGE) }) { Text("Polski") }
-                suggested?.let { tag -> TextButton(onClick = { choose(tag) }) { Text(nativeName(tag)) } }
-                TextButton(onClick = { showAll = true }) { Text("Inny · Other…") }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { choose(DEFAULT_LANGUAGE) }, modifier = Modifier.fillMaxWidth()) { Text("Polski") }
+                suggested?.let { tag -> OutlinedButton(onClick = { choose(tag) }, modifier = Modifier.fillMaxWidth()) { Text(nativeName(tag)) } }
+                OutlinedButton(onClick = { showAll = true }, modifier = Modifier.fillMaxWidth()) { Text("Inny · Other…") }
             }
         },
         confirmButton = {},

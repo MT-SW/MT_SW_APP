@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <title>Meshtastic</title>
+    <title>MT_SW_APP</title>
     <!-- The one import map: the Toolchain's npm packages plus the scripts in lib/ (scripts/merge-web-import-map.py adds
          webApp/import-map.json after the build). -->
     <script src="import-map-loader.js"></script>
@@ -99,13 +99,13 @@
 <body>
 <div id="webApp"></div>
 <!-- Removed by the app once Compose draws its first frame. -->
-<div id="loading" role="progressbar" aria-label="Loading Meshtastic"><div class="spinner"></div></div>
+<div id="loading" role="progressbar" aria-label="Ładowanie MT_SW_APP"><div class="spinner"></div></div>
 <div id="unsupported" hidden>
-    <h1>Meshtastic Web can't run here</h1>
+    <h1>MT_SW_APP nie może się tu uruchomić</h1>
     <p id="unsupported-reason"></p>
 </div>
 <noscript>
-    <p style="text-align: center; padding: 24px;">Meshtastic Web needs JavaScript. Turn it on for this site and reload.</p>
+    <p style="text-align: center; padding: 24px;">MT_SW_APP wymaga JavaScript. Włącz go dla tej strony i odśwież.</p>
 </noscript>
 <script>
     (function () {
@@ -121,9 +121,9 @@
         }
         var reason = null;
         if (!window.isSecureContext) {
-            reason = "It needs a secure connection. Open it over https.";
+            reason = "Potrzebne jest bezpieczne połączenie. Otwórz stronę przez https.";
         } else if (!wasmOk) {
-            reason = "This browser is missing WebAssembly features the app is built on. Use a current version of Chrome, Edge, Firefox or Safari.";
+            reason = "Ta przeglądarka nie obsługuje potrzebnych funkcji WebAssembly. Użyj aktualnej wersji Chrome, Edge, Firefox lub Safari.";
         }
         if (reason) {
             document.getElementById("loading").hidden = true;

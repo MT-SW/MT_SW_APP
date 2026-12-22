@@ -16,9 +16,7 @@
  */
 package org.meshtastic.web.ui
 
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
@@ -26,6 +24,9 @@ import org.meshtastic.core.resources.web_diag_body
 import org.meshtastic.core.resources.web_diag_no
 import org.meshtastic.core.resources.web_diag_title
 import org.meshtastic.core.resources.web_diag_yes
+import org.meshtastic.core.ui.component.AlertDialog
+import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.OutlinedButton
 
 /** Asked once; the answer can be changed in the privacy settings. */
 @Composable
@@ -34,7 +35,9 @@ internal fun DiagnosticsQuestion(onAnswer: (Boolean) -> Unit) {
         onDismissRequest = {},
         title = { Text(stringResource(Res.string.web_diag_title)) },
         text = { Text(stringResource(Res.string.web_diag_body)) },
-        confirmButton = { TextButton(onClick = { onAnswer(true) }) { Text(stringResource(Res.string.web_diag_yes)) } },
-        dismissButton = { TextButton(onClick = { onAnswer(false) }) { Text(stringResource(Res.string.web_diag_no)) } },
+        confirmButton = { Button(onClick = { onAnswer(true) }) { Text(stringResource(Res.string.web_diag_yes)) } },
+        dismissButton = {
+            OutlinedButton(onClick = { onAnswer(false) }) { Text(stringResource(Res.string.web_diag_no)) }
+        },
     )
 }

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Meshtastic",
-  "short_name": "Meshtastic",
-  "description": "Connect to Meshtastic radios over Bluetooth or USB, and message across the mesh.",
+  "name": "MT_SW_APP",
+  "short_name": "MT_SW_APP",
+  "description": "Łączy się z radiami LoRa przez Bluetooth, USB i sieć oraz wysyła wiadomości w sieci mesh.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
@@ -47,6 +46,7 @@ import org.meshtastic.core.resources.web_database_busy
 import org.meshtastic.core.resources.web_database_moved
 import org.meshtastic.core.resources.web_database_other_tab_silent
 import org.meshtastic.core.resources.web_database_use_here
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.theme.AppTheme
 import kotlin.time.Duration.Companion.seconds
 
