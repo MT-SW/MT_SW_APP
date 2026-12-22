@@ -212,7 +212,8 @@ private const val LABEL_SIDE_ROOM_DP = 6
 private const val BAR_PADDING_DP = 6
 private const val ITEM_SIDE_PADDING_DP = 1
 private const val MIN_STEP_PX = 1f
-private const val CONTENT_ROOM_MS = 600
+private const val CONTENT_ROOM_MS = 380
+private const val CONTENT_ROOM_DELAY_MS = 90
 private const val BAR_WIDTH_MS = 360
 
 /**
@@ -302,7 +303,9 @@ internal fun FloatingNavBarHost(
     val contentBottom by
         animateDpAsState(
             if (runsUnder) 0.dp else inset,
-            animationSpec = tween(CONTENT_ROOM_MS),
+            // The same pace and start as a screen coming in, so the message field rides up together with it.
+            animationSpec =
+            tween((CONTENT_ROOM_MS * pageScale).roundToInt(), CONTENT_ROOM_DELAY_MS, easing = Decelerate),
             label = "BarContentRoom",
         )
 
