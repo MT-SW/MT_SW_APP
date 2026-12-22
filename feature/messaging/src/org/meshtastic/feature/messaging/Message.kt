@@ -417,6 +417,20 @@ fun MessageScreen(
     }
     val listReady = hasPerformedInitialScroll || showAnyway
 
+    val gradualMessages =
+        rememberUiOptions()[UiOptions.MESSAGE_REVEAL] == UiOptions.MESSAGE_REVEAL_GRADUAL
+    val reveal =
+        rememberMessageReveal(
+            contactKey = contactKey,
+            enabled = gradualMessages,
+            listState = listState,
+            messages = pagedMessages,
+            hasUnread = hasUnreadMessages,
+            firstUnreadUuid = firstUnreadMessageUuid,
+            listReady = listReady,
+        )
+    val pendingCount by remember(reveal) { derivedStateOf { reveal?.held(pagedMessages)?.size ?: 0 } }
+
     // The button to scroll down shows only once the list has stayed away from the bottom a moment, so it does not
     // flash while a new message slides into view by itself.
     val awayFromBottom = listState.canScrollBackward
@@ -453,7 +467,13 @@ fun MessageScreen(
 
             val index = firstUnreadIndex
             if (index != null) {
-                val targetIndex = (index - (UnreadUiDefaults.VISIBLE_CONTEXT_COUNT - 1)).coerceAtLeast(0)
+                // Sliding in starts at the last read message; the old way shows some unread ones right away.
+                val targetIndex =
+                    if (gradualMessages) {
+                        (index + 1).coerceAtMost(pagedMessages.itemCount - 1)
+                    } else {
+                        (index - (UnreadUiDefaults.VISIBLE_CONTEXT_COUNT - 1)).coerceAtLeast(0)
+                    }
                 listState.smartScrollToIndex(coroutineScope = coroutineScope, targetIndex = targetIndex)
                 hasPerformedInitialScroll = true
             } else {
@@ -738,6 +758,7 @@ fun MessageScreen(
                         canReact = !isRetiredChannel && !sendBlockedByTransparentMode,
                         canSend = !isRetiredChannel && !sendBlockedByTransparentMode,
                         senderMutes = senderMutes,
+                        reveal = reveal,
                     ),
                     handlers =
                     MessageListHandlers(
@@ -768,7 +789,13 @@ fun MessageScreen(
                 )
             }
             // Show FAB if we can scroll towards the newest messages (index 0).
-            if (showScrollFab) {
+            if (reveal != null && pendingCount > 0 && !reveal.following) {
+                PendingMessagesPill(
+                    count = pendingCount,
+                    onClick = { coroutineScope.launch { reveal.resume(listState, pagedMessages) } },
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
+                )
+            } else if (showScrollFab && pendingCount == 0) {
                 ScrollToBottomFab(
                     coroutineScope = coroutineScope,
                     listState = listState,

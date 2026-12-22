@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Të reja më poshtë: %1$d</string>
+    <string name="message_reveal">Mesazhe të reja në bisedë</string>
+    <string name="message_reveal_gradual">Rrëshqit një nga një</string>
+    <string name="message_reveal_arrow">Shigjeta te të rejat (si më parë)</string>
+</resources>

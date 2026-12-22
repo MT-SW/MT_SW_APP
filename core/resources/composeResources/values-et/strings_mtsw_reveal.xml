@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Uusi allpool: %1$d</string>
+    <string name="message_reveal">Uued sõnumid vestluses</string>
+    <string name="message_reveal_gradual">Libista üks kaupa sisse</string>
+    <string name="message_reveal_arrow">Nool uute juurde (nagu varem)</string>
+</resources>

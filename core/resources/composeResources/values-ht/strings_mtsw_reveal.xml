@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Nouvo anba: %1$d</string>
+    <string name="message_reveal">Nouvo mesaj nan yon konvèsasyon</string>
+    <string name="message_reveal_gradual">Glise yo youn apre lòt</string>
+    <string name="message_reveal_arrow">Flèch ki mennen ale nan nouvo yo (kou avan)</string>
+</resources>

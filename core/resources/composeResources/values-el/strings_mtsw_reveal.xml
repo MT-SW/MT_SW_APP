@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Νέα παρακάτω: %1$d</string>
+    <string name="message_reveal">Νέα μηνύματα σε συνομιλία</string>
+    <string name="message_reveal_gradual">Εμφάνιση ένα ένα με ολίσθηση</string>
+    <string name="message_reveal_arrow">Βέλος προς τα νέα (όπως πριν)</string>
+</resources>

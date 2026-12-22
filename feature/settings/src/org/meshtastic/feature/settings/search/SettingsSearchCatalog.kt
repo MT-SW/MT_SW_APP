@@ -135,6 +135,7 @@ import org.meshtastic.core.resources.log_retention_days
 import org.meshtastic.core.resources.look_backup_title
 import org.meshtastic.core.resources.look_presets_title
 import org.meshtastic.core.resources.message_motion_scale
+import org.meshtastic.core.resources.message_reveal
 import org.meshtastic.core.resources.message_motion_style
 import org.meshtastic.core.resources.message_pulse_scale
 import org.meshtastic.core.resources.mt_sw_features_title
@@ -480,6 +481,7 @@ object SettingsSearchCatalog {
             Res.string.list_motion_style to SettingsRoute.ElementLook,
             Res.string.list_reorder_delay to SettingsRoute.ElementLook,
             Res.string.message_motion_scale to SettingsRoute.ElementLook,
+            Res.string.message_reveal to SettingsRoute.ElementLook,
             Res.string.message_motion_style to SettingsRoute.ElementLook,
             Res.string.route_motion_scale to SettingsRoute.ElementLook,
             Res.string.route_motion_style to SettingsRoute.ElementLook,

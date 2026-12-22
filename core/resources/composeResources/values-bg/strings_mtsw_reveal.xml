@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Нови по-долу: %1$d</string>
+    <string name="message_reveal">Нови съобщения в разговор</string>
+    <string name="message_reveal_gradual">Плъзгане едно по едно</string>
+    <string name="message_reveal_arrow">Стрелка към новите (както преди)</string>
+</resources>

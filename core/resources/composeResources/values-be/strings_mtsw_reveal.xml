@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Ніжэй новых: %1$d</string>
+    <string name="message_reveal">Новыя паведамленні ў размове</string>
+    <string name="message_reveal_gradual">Выязджаць па адной</string>
+    <string name="message_reveal_arrow">Стрэлка да новых (як раней)</string>
+</resources>

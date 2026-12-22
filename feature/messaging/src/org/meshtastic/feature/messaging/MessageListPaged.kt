@@ -144,6 +144,8 @@ internal data class MessageListPagedState(
     val selectedIds: MutableState<Set<Long>>,
     val contactKey: String,
     val firstUnreadMessageUuid: Long? = null,
+    /** New messages held back to be let in one by one; null shows everything. */
+    val reveal: MessageRevealState? = null,
     val hasUnreadMessages: Boolean = false,
     val filteredCount: Int = 0,
     val showFiltered: Boolean = false,
@@ -238,15 +240,23 @@ internal fun MessageListPaged(
     val hasDialogOpen = showStatusDialog != null || showReactionDialog != null
 
     // Track unread count based on scroll position
-    UpdateUnreadCountPaged(listState = listState, messages = state.messages, onUnreadChange = handlers.onUnreadChanged)
-
-    // Auto-scroll to bottom when new messages arrive
-    AutoScrollToBottomPaged(
+    UpdateUnreadCountPaged(
         listState = listState,
         messages = state.messages,
-        hasUnreadMessages = state.hasUnreadMessages,
-        hasDialogOpen = hasDialogOpen,
+        onUnreadChange = handlers.onUnreadChanged,
+        reveal = state.reveal,
     )
+
+    // Auto-scroll to bottom when new messages arrive
+    // With the gradual showing the queue moves the list itself.
+    if (state.reveal == null) {
+        AutoScrollToBottomPaged(
+            listState = listState,
+            messages = state.messages,
+            hasUnreadMessages = state.hasUnreadMessages,
+            hasDialogOpen = hasDialogOpen,
+        )
+    }
 
     MessageListPagedContent(
         listState = listState,
@@ -333,6 +343,7 @@ private fun MessageListPagedContent(
                 contentType = state.messages.itemContentType { "message" },
             ) { index ->
                 val rawMessage = state.messages[index]
+                if (rawMessage != null && state.reveal?.holds(rawMessage) == true) return@items
                 if (rawMessage != null && splitReassembly.suppressed.contains(rawMessage.uuid)) {
                     // A non-hosting chunk of a split message: its content already shows in the merged bubble
                     // rendered at the group's host chunk, so this row contributes nothing.
@@ -362,7 +373,8 @@ private fun MessageListPagedContent(
                     var i = from
                     while (i in 0 until state.messages.itemCount) {
                         val candidate = state.messages.peek(i) ?: return null
-                        if (!splitReassembly.suppressed.contains(candidate.uuid)) {
+                        val shownNow = state.reveal?.holds(candidate) != true
+                        if (shownNow && !splitReassembly.suppressed.contains(candidate.uuid)) {
                             val info = splitReassembly.groups[candidate.uuid]
                             return if (info != null) {
                                 candidate.copy(text = info.displayText(), packetId = info.packetId)
@@ -386,7 +398,7 @@ private fun MessageListPagedContent(
                 if (message != null) {
                     val isFirstUnread = state.hasUnreadMessages && unreadDividerIndex == index
                     // A message that arrived after this list was opened rises in; the older ones stay as they are.
-                    val isNewMessage = message.receivedTime > listOpenedAt
+                    val isNewMessage = message.receivedTime > (state.reveal?.startedAt ?: listOpenedAt)
                     val baseModifier = if (enableAnimations && itemAnimations) motionItem() else Modifier
                     val itemModifier = baseModifier.arriveIn(isNewMessage, message.fromLocal, message.uuid)
                     // The separator belongs above the first message of each local day. At the top of the loaded
@@ -645,22 +657,26 @@ private fun AutoScrollToBottomPaged(
     }
 }
 
-private fun findFirstVisibleUnreadMessage(messages: LazyPagingItems<Message>, visibleIndex: Int): Message? {
+private fun findFirstVisibleUnreadMessage(
+    messages: LazyPagingItems<Message>,
+    visibleIndex: Int,
+    reveal: MessageRevealState?,
+): Message? {
     val snapshot = messages.itemSnapshotList
     if (visibleIndex >= snapshot.size) return null
     val firstVisibleUnreadIndex =
         (visibleIndex until snapshot.size).firstOrNull { i ->
             val msg = snapshot[i]
-            msg != null && !msg.read && !msg.fromLocal
+            msg != null && !msg.read && !msg.fromLocal && reveal?.holds(msg) != true
         }
     return firstVisibleUnreadIndex?.let { snapshot[it] }
 }
 
-private fun findLastUnreadMessageIndex(messages: LazyPagingItems<Message>): Int? {
+private fun findLastUnreadMessageIndex(messages: LazyPagingItems<Message>, reveal: MessageRevealState?): Int? {
     val snapshot = messages.itemSnapshotList
     return (0 until snapshot.size).lastOrNull { i ->
         val msg = snapshot[i]
-        msg != null && !msg.read && !msg.fromLocal
+        msg != null && !msg.read && !msg.fromLocal && reveal?.holds(msg) != true
     }
 }
 
@@ -670,6 +686,7 @@ private fun UpdateUnreadCountPaged(
     listState: LazyListState,
     messages: LazyPagingItems<Message>,
     onUnreadChange: (Long, Long) -> Unit,
+    reveal: MessageRevealState?,
 ) {
     val currentOnUnreadChange by rememberUpdatedState(onUnreadChange)
     var isResumed by remember { mutableStateOf(false) }
@@ -689,7 +706,7 @@ private fun UpdateUnreadCountPaged(
     // Mark messages as read after debounce period
     // Handles both scrolling cases and when all unread messages are visible without scrolling
     // Effect restarts when isResumed changes, so returning from background will restart the debounce
-    LaunchedEffect(remoteMessageCount, listState, isResumed) {
+    LaunchedEffect(remoteMessageCount, listState, isResumed, reveal?.cutoff) {
         snapshotFlow {
             // Emit when scroll stops OR when at initial position (covers no-scroll case)
             // Include isResumed in the snapshot so lifecycle changes trigger new emissions
@@ -703,12 +720,12 @@ private fun UpdateUnreadCountPaged(
             .collectLatest { index ->
                 // Only mark messages as read if we have a valid index (screen is visible and not scrolling)
                 if (index != null) {
-                    val lastUnreadIndex = findLastUnreadMessageIndex(messages)
+                    val lastUnreadIndex = findLastUnreadMessageIndex(messages, reveal)
                     // If we're at/past the oldest unread, mark the first visible unread message
                     // Since newer messages have HIGHER timestamps, marking a newer message's timestamp
                     // will batch-mark all older messages via SQL: WHERE received_time <= timestamp
                     if (lastUnreadIndex != null && index <= lastUnreadIndex) {
-                        val firstVisibleUnread = findFirstVisibleUnreadMessage(messages, index)
+                        val firstVisibleUnread = findFirstVisibleUnreadMessage(messages, index, reveal)
                         firstVisibleUnread?.let { currentOnUnreadChange(it.uuid, it.receivedTime) }
                     }
                 }

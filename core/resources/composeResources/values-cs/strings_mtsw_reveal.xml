@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Nové níže: %1$d</string>
+    <string name="message_reveal">Nové zprávy v konverzaci</string>
+    <string name="message_reveal_gradual">Postupně zasouvat jednu po druhé</string>
+    <string name="message_reveal_arrow">Šipka k novým (jako dříve)</string>
+</resources>

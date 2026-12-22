@@ -139,6 +139,9 @@ import org.meshtastic.core.resources.message_motion_style_grow
 import org.meshtastic.core.resources.message_motion_style_rise
 import org.meshtastic.core.resources.message_motion_style_side
 import org.meshtastic.core.resources.message_pulse_scale
+import org.meshtastic.core.resources.message_reveal
+import org.meshtastic.core.resources.message_reveal_arrow
+import org.meshtastic.core.resources.message_reveal_gradual
 import org.meshtastic.core.resources.nav_bar_haptics
 import org.meshtastic.core.resources.nav_bar_hide
 import org.meshtastic.core.resources.nav_bar_hide_far
@@ -665,6 +668,17 @@ fun NavBarBehaviourSettings(options: UiOptions, onChange: (String, Int) -> Unit)
         onChange,
     )
     MotionScaleSlider(Res.string.message_motion_scale, UiOptions.MESSAGE_MOTION_SCALE, options, onChange)
+    DropDownPreference(
+        title = stringResource(Res.string.message_reveal),
+        enabled = true,
+        items =
+        listOf(
+            UiOptions.MESSAGE_REVEAL_GRADUAL to stringResource(Res.string.message_reveal_gradual),
+            UiOptions.MESSAGE_REVEAL_ARROW to stringResource(Res.string.message_reveal_arrow),
+        ),
+        selectedItem = options[UiOptions.MESSAGE_REVEAL],
+        onItemSelected = { onChange(UiOptions.MESSAGE_REVEAL, it) },
+    )
     MotionStyleDropdown(
         Res.string.route_motion_style,
         UiOptions.ROUTE_MOTION_STYLE,

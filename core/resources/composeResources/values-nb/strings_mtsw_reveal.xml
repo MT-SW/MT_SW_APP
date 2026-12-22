@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Nye under: %1$d</string>
+    <string name="message_reveal">Nye meldinger i en samtale</string>
+    <string name="message_reveal_gradual">Gli inn én om gangen</string>
+    <string name="message_reveal_arrow">Pil til de nye (som før)</string>
+</resources>

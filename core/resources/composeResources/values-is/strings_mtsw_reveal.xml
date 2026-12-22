@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Nýtt fyrir neðan: %1$d</string>
+    <string name="message_reveal">Ný skilaboð í samtali</string>
+    <string name="message_reveal_gradual">Renna inn eitt í einu</string>
+    <string name="message_reveal_arrow">Ör að nýjum (eins og áður)</string>
+</resources>

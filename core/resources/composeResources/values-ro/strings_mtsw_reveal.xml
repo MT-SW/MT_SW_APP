@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Noi mai jos: %1$d</string>
+    <string name="message_reveal">Mesaje noi într-o conversație</string>
+    <string name="message_reveal_gradual">Glisare una câte una</string>
+    <string name="message_reveal_arrow">Săgeată către cele noi (ca înainte)</string>
+</resources>

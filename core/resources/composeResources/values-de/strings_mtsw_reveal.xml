@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Neu unten: %1$d</string>
+    <string name="message_reveal">Neue Nachrichten in einem Chat</string>
+    <string name="message_reveal_gradual">Nacheinander einblenden</string>
+    <string name="message_reveal_arrow">Pfeil zu den neuen (wie bisher)</string>
+</resources>

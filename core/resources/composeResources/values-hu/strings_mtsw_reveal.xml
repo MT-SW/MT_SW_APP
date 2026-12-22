@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Új lent: %1$d</string>
+    <string name="message_reveal">Új üzenetek a beszélgetésben</string>
+    <string name="message_reveal_gradual">Egyesével becsúszás</string>
+    <string name="message_reveal_arrow">Nyíl az újakhoz (mint korábban)</string>
+</resources>

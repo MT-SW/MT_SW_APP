@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Nya nedan: %1$d</string>
+    <string name="message_reveal">Nya meddelanden i en konversation</string>
+    <string name="message_reveal_gradual">Glid in en i taget</string>
+    <string name="message_reveal_arrow">Pil till de nya (som förut)</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Nous a sota: %1$d</string>
+    <string name="message_reveal">Nous missatges en una conversa</string>
+    <string name="message_reveal_gradual">Lliscar un a un</string>
+    <string name="message_reveal_arrow">Fletxa cap als nous (com abans)</string>
+</resources>

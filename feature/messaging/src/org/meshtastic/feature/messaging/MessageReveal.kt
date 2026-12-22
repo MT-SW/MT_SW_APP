@@ -1,0 +1,224 @@
+/*
+ * Copyright (c) 2026 Meshtastic LLC
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package org.meshtastic.feature.messaging
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.paging.compose.LazyPagingItems
+import co.touchlab.kermit.Logger
+import kotlin.math.max
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.model.Message
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.messages_pending
+import org.meshtastic.core.ui.component.popupRim
+import org.meshtastic.core.ui.icon.ArrowDownward
+import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+
+/** The list settles on its first place before scrolls count as the person's own. */
+private const val SETTLE_MS = 600L
+
+/** The pause between two messages: shorter when more are waiting, so a long queue does not take for ever. */
+private const val QUEUE_TIME_MS = 6_000L
+private const val MIN_STEP_MS = 150L
+private const val MAX_STEP_MS = 550L
+
+/** With more waiting than this, the older ones are shown at once and only the newest slide in. */
+private const val MAX_ONE_BY_ONE = 25
+
+private const val PILL_ALPHA = 0.82f
+
+/**
+ * MT_SW: new messages of an open conversation do not appear all at once (nor wait behind an arrow): they are held back
+ * and let in one after another from the bottom, only while the app is in front of the person and the list is at its end.
+ * Somebody reading older messages is left alone; a small pill then says how many are waiting.
+ */
+@Stable
+class MessageRevealState {
+    /** Received messages newer than this moment are still held back; null holds nothing. */
+    var cutoff by mutableStateOf<Long?>(null)
+
+    /** Where the queue began, so the messages let in animate like the ones that just arrived. */
+    var startedAt: Long? = null
+
+    /** False once the person scrolls away from the end; true again when they come back to it. */
+    var following by mutableStateOf(true)
+
+    internal var scrollingItself = false
+
+    fun holds(message: Message): Boolean = cutoff?.let { !message.fromLocal && message.receivedTime > it } ?: false
+
+    fun held(messages: LazyPagingItems<Message>): List<Message> =
+        messages.itemSnapshotList.items.filter { holds(it) }
+
+    /** Goes back to the last message shown; from there the waiting ones slide in one by one. */
+    suspend fun resume(listState: LazyListState, messages: LazyPagingItems<Message>) {
+        scrollingItself = true
+        try {
+            listState.scrollToItem(held(messages).size)
+        } finally {
+            scrollingItself = false
+        }
+        following = true
+    }
+
+    /** At the end of what is shown: the held rows take no room, so the end is at or before the last of them. */
+    internal fun atEnd(listState: LazyListState, messages: LazyPagingItems<Message>): Boolean {
+        val held = held(messages).size
+        val first = listState.firstVisibleItemIndex
+        return first < held ||
+            (
+                first == held &&
+                    listState.firstVisibleItemScrollOffset <= UnreadUiDefaults.AUTO_SCROLL_BOTTOM_OFFSET_TOLERANCE
+                )
+    }
+
+    /** Lets everything in at once and goes to the end. */
+    suspend fun showAll(listState: LazyListState, messages: LazyPagingItems<Message>) {
+        cutoff = messages.itemSnapshotList.items.maxOfOrNull { it.receivedTime } ?: cutoff
+        following = true
+        listState.scrollToItem(0)
+    }
+}
+
+/** Null when the person chose the old way (the arrow to the new messages). */
+@Suppress("LongParameterList", "CyclomaticComplexMethod")
+@Composable
+internal fun rememberMessageReveal(
+    contactKey: String,
+    enabled: Boolean,
+    listState: LazyListState,
+    messages: LazyPagingItems<Message>,
+    hasUnread: Boolean?,
+    firstUnreadUuid: Long?,
+    listReady: Boolean,
+): MessageRevealState? {
+    val state = remember(contactKey) { MessageRevealState() }
+    var resumed by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(Unit) {
+        resumed = true
+        onPauseOrDispose { resumed = false }
+    }
+
+    // Where to start: just before the first unread message, or after everything there is when all was read.
+    LaunchedEffect(state, enabled, messages.itemCount, hasUnread, firstUnreadUuid) {
+        if (!enabled || state.cutoff != null || messages.itemCount == 0 || hasUnread == null) return@LaunchedEffect
+        val items = messages.itemSnapshotList.items
+        val start =
+            if (hasUnread) {
+                items.firstOrNull { it.uuid == firstUnreadUuid }?.let { it.receivedTime - 1 }
+            } else {
+                items.maxOfOrNull { it.receivedTime }
+            }
+        state.cutoff = start
+        state.startedAt = start
+    }
+
+    // A message of one's own is never held: sending also means wanting to see the end.
+    var ownShown by remember(contactKey) { mutableStateOf<Long?>(null) }
+    LaunchedEffect(state, messages.itemCount, listReady) {
+        if (!enabled || messages.itemCount == 0) return@LaunchedEffect
+        val newest = messages.peek(0)?.takeIf { it.fromLocal } ?: return@LaunchedEffect
+        if (listReady && ownShown != null && ownShown != newest.uuid) state.showAll(listState, messages)
+        ownShown = newest.uuid
+    }
+
+    LaunchedEffect(state, enabled, listReady) {
+        if (!enabled || !listReady) return@LaunchedEffect
+        delay(SETTLE_MS)
+        snapshotFlow { listState.isScrollInProgress }
+            .collect { scrolling ->
+                if (state.scrollingItself) return@collect
+                state.following = !scrolling && state.atEnd(listState, messages)
+            }
+    }
+
+    LaunchedEffect(state, enabled, listReady, resumed, state.following) {
+        if (!enabled || !listReady || !resumed || !state.following) return@LaunchedEffect
+        delay(SETTLE_MS)
+        while (true) {
+            val waiting = snapshotFlow { state.held(messages).takeIf { it.isNotEmpty() } }.filterNotNull().first()
+            val oldestFirst = waiting.sortedBy { it.receivedTime }
+            val next = oldestFirst[max(0, oldestFirst.size - MAX_ONE_BY_ONE)]
+            delay((QUEUE_TIME_MS / waiting.size).coerceIn(MIN_STEP_MS, MAX_STEP_MS))
+            if (listState.isScrollInProgress) continue
+            state.cutoff = next.receivedTime
+            val index = messages.itemSnapshotList.indexOfFirst { it?.uuid == next.uuid }
+            if (index < 0) continue
+            state.scrollingItself = true
+            try {
+                listState.animateScrollToItem(index)
+            } catch (e: CancellationException) {
+                // A finger on the list stops the slide; the queue waits until the person is back at the end.
+                currentCoroutineContext().ensureActive()
+                Logger.d { "Wiadomości: wsuwanie przerwane przewinięciem: ${e::class.simpleName}" }
+                state.following = false
+            } finally {
+                state.scrollingItself = false
+            }
+        }
+    }
+
+    return state.takeIf { enabled }
+}
+
+/** The see-through pill with the number of messages still waiting; a tap goes to where they slide in. */
+@Composable
+internal fun PendingMessagesPill(count: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.popupRim(CircleShape),
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = PILL_ALPHA),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(MeshtasticIcons.ArrowDownward, contentDescription = null, modifier = Modifier.size(16.dp))
+            Text(stringResource(Res.string.messages_pending, count), style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}

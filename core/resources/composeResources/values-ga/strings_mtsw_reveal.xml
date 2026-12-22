@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Nua thíos: %1$d</string>
+    <string name="message_reveal">Teachtaireachtaí nua i gcomhrá</string>
+    <string name="message_reveal_gradual">Sleamhnaigh isteach ceann ar cheann</string>
+    <string name="message_reveal_arrow">Saighead chuig na cinn nua (mar a bhí)</string>
+</resources>

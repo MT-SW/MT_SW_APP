@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">下方有 %1$d 条新消息</string>
+    <string name="message_reveal">会话中的新消息</string>
+    <string name="message_reveal_gradual">逐条滑入</string>
+    <string name="message_reveal_arrow">箭头指向新消息（与以前一样）</string>
+</resources>

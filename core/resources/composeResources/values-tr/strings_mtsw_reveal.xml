@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Aşağıda yeni: %1$d</string>
+    <string name="message_reveal">Bir sohbette yeni mesajlar</string>
+    <string name="message_reveal_gradual">Birer birer kaydırarak göster</string>
+    <string name="message_reveal_arrow">Yeniler için ok (eskisi gibi)</string>
+</resources>

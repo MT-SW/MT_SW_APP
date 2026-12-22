@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Naujų žemiau: %1$d</string>
+    <string name="message_reveal">Nauji pranešimai pokalbyje</string>
+    <string name="message_reveal_gradual">Įslysti po vieną</string>
+    <string name="message_reveal_arrow">Rodyklė į naujus (kaip anksčiau)</string>
+</resources>

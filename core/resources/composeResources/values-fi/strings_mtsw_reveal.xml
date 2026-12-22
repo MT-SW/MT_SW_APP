@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Uusia alla: %1$d</string>
+    <string name="message_reveal">Uudet viestit keskustelussa</string>
+    <string name="message_reveal_gradual">Liukuta yksi kerrallaan</string>
+    <string name="message_reveal_arrow">Nuoli uusiin (kuten ennen)</string>
+</resources>

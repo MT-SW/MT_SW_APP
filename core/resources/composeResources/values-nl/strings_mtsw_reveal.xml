@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Nieuw hieronder: %1$d</string>
+    <string name="message_reveal">Nieuwe berichten in een gesprek</string>
+    <string name="message_reveal_gradual">Één voor één inschuiven</string>
+    <string name="message_reveal_arrow">Pijl naar de nieuwe (zoals voorheen)</string>
+</resources>

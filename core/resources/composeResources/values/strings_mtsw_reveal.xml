@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">New below: %1$d</string>
+    <string name="message_reveal">New messages in a conversation</string>
+    <string name="message_reveal_gradual">Slide in one by one</string>
+    <string name="message_reveal_arrow">Arrow to the new ones (as before)</string>
+</resources>

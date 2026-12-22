@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">Novo dolje: %1$d</string>
+    <string name="message_reveal">Nove poruke u razgovoru</string>
+    <string name="message_reveal_gradual">Postupno uvlačiti jednu po jednu</string>
+    <string name="message_reveal_arrow">Strelica do novih (kao prije)</string>
+</resources>

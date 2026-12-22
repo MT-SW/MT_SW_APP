@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">下に新着 %1$d 件</string>
+    <string name="message_reveal">会話内の新着メッセージ</string>
+    <string name="message_reveal_gradual">1件ずつスライドして表示</string>
+    <string name="message_reveal_arrow">新着へ移動する矢印（従来どおり）</string>
+</resources>

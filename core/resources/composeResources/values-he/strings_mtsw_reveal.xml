@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="messages_pending">חדשות למטה: %1$d</string>
+    <string name="message_reveal">הודעות חדשות בשיחה</string>
+    <string name="message_reveal_gradual">החלקה אחת אחת</string>
+    <string name="message_reveal_arrow">חץ להודעות החדשות (כמו קודם)</string>
+</resources>
