@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +42,16 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.game_how_catch_1
+import org.meshtastic.core.resources.game_how_catch_2
+import org.meshtastic.core.resources.game_how_catch_3
+import org.meshtastic.core.resources.game_how_link_1
+import org.meshtastic.core.resources.game_how_link_2
+import org.meshtastic.core.resources.game_how_link_3
+import org.meshtastic.core.resources.game_how_snake_1
+import org.meshtastic.core.resources.game_how_snake_2
+import org.meshtastic.core.resources.game_how_snake_3
+import org.meshtastic.core.resources.game_how_title
 import org.meshtastic.core.resources.game_legend_catch_message
 import org.meshtastic.core.resources.game_legend_catch_move
 import org.meshtastic.core.resources.game_legend_catch_noise
@@ -103,8 +115,24 @@ internal fun GameLegend(game: MtswGame, modifier: Modifier = Modifier) {
                     },
                 )
         }
+    val steps =
+        when (game) {
+            MtswGame.CATCH ->
+                listOf(Res.string.game_how_catch_1, Res.string.game_how_catch_2, Res.string.game_how_catch_3)
+            MtswGame.SNAKE ->
+                listOf(Res.string.game_how_snake_1, Res.string.game_how_snake_2, Res.string.game_how_snake_3)
+            MtswGame.LINK ->
+                listOf(Res.string.game_how_link_1, Res.string.game_how_link_2, Res.string.game_how_link_3)
+        }
     StyledCard(modifier = modifier) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(stringResource(Res.string.game_how_title), style = MaterialTheme.typography.titleSmall)
+            steps.forEachIndexed { i, step ->
+                Text("${i + 1}. ${stringResource(step)}", style = MaterialTheme.typography.bodySmall)
+            }
             Text(stringResource(Res.string.game_legend_title), style = MaterialTheme.typography.titleSmall)
             for (entry in entries) {
                 Row(

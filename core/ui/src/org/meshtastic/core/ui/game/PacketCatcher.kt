@@ -72,8 +72,11 @@ import kotlin.math.sin
 import kotlin.random.Random
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.game_halt
+import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
+import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
 
 internal enum class Falling {
@@ -157,6 +160,8 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
     var score by remember(field) { mutableIntStateOf(0) }
     var lives by remember(field) { mutableIntStateOf(CatchField.START_LIVES) }
     var shown by remember(field) { mutableFloatStateOf(field.antenna) }
+    // Nothing falls until Start, and Stop holds everything where it is.
+    var running by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     val measurer = rememberTextMeasurer()
     val colors = MaterialTheme.colorScheme
@@ -171,8 +176,8 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
             val alive = field.lives > 0
             // Held arrows move the antenna steadily, from the keyboard, a remote or the buttons under the board.
             val push = (if (keyRight || buttonRight) 1 else 0) - (if (keyLeft || buttonLeft) 1 else 0)
-            if (push != 0) field.move(field.antenna + push * MOVE_SPEED * seconds)
-            field.step(seconds)
+            if (running && push != 0) field.move(field.antenna + push * MOVE_SPEED * seconds)
+            if (running) field.step(seconds)
             for ((packet, lost) in field.events) {
                 val color =
                     when {
@@ -189,7 +194,7 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
                 }
             }
             field.events.clear()
-            fx.step(seconds)
+            if (running) fx.step(seconds)
             // The antenna glides to where the finger is instead of jumping there.
             shown += (field.antenna - shown) * (seconds * GLIDE).coerceAtMost(1f)
             score = field.score
@@ -206,6 +211,7 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
                 when (event.key) {
                     Key.DirectionLeft, Key.A -> keyLeft = down
                     Key.DirectionRight, Key.D -> keyRight = down
+                    Key.Spacebar -> if (down) running = !running
                     else -> return@onPreviewKeyEvent false
                 }
                 true
@@ -233,7 +239,7 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
                     for (packet in field.packets) {
                         falling(packet, time, measurer, colors)
                     }
-                    antenna(shown, time, colors)
+                    receiver(shown, time, colors)
                     with(fx) { draw(measurer) }
                 }
             }
@@ -243,6 +249,9 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             OutlinedButton(onClick = {}, interactionSource = leftTouch) { Text("←", fontSize = 22.sp) }
+            Button(onClick = { running = !running }, enabled = lives > 0) {
+                Text(stringResource(if (running) Res.string.game_stop else Res.string.game_start))
+            }
             OutlinedButton(onClick = {}, interactionSource = rightTouch) { Text("→", fontSize = 22.sp) }
         }
     }
@@ -278,35 +287,42 @@ private fun DrawScope.falling(packet: Packet, time: Float, measurer: TextMeasure
     }
 }
 
-/** A dish on a mast, as wide as it catches, sending waves up: what flies into it is received. */
-private fun DrawScope.antenna(x: Float, time: Float, colors: ColorScheme) {
+/** A radio lying flat, as wide as it catches: what falls onto it is received. */
+private fun DrawScope.receiver(x: Float, time: Float, colors: ColorScheme) {
     val width = CatchField.HALF_ANTENNA * 2 * size.width
-    val depth = size.height * DISH_DEPTH
+    val height = width * 0.46f
     val top = CatchField.CATCH_Y * size.height
-    val centre = Offset(x * size.width, top)
-    radioWaves(centre, width, time, colors.primary)
-    glow(centre, width * 0.8f, colors.primary)
-    val steel = Color(0xFFB8C4D8)
-    for (side in listOf(-1f, 1f)) {
-        val foot = Offset(centre.x + side * width * 0.3f, size.height)
-        drawLine(steel, Offset(centre.x, top + depth * 0.8f), foot, strokeWidth = size.width * 0.012f)
+    val left = x * size.width - width / 2
+    val middle = Offset(x * size.width, top)
+    radioWaves(middle, width, time, colors.primary)
+    glow(middle + Offset(0f, height / 2), width * 0.85f, colors.primary)
+    // The antenna on its side.
+    val stub = Offset(left + width * 0.9f, top)
+    drawLine(Color(0xFF20242F), stub, stub - Offset(0f, height * 0.75f), width * 0.07f, StrokeCap.Round)
+    drawCircle(Color(0xFFE5484D), width * 0.04f, stub - Offset(0f, height * 0.75f))
+    val corner = CornerRadius(height * 0.24f)
+    drawRoundRect(
+        Brush.verticalGradient(listOf(Color(0xFFFFB347), Color(0xFFE0701B)), top, top + height),
+        Offset(left, top),
+        Size(width, height),
+        corner,
+    )
+    drawRoundRect(Color(0xFFFFE3B8), Offset(left, top), Size(width, height), corner, style = Stroke(width * 0.025f))
+    // The screen with the signal bars.
+    val screen = Offset(left + width * 0.09f, top + height * 0.2f)
+    drawRoundRect(Color(0xFF0E2A22), screen, Size(width * 0.55f, height * 0.6f), CornerRadius(height * 0.08f))
+    val lit = (time * 5).toInt() % (BARS + 1)
+    repeat(BARS) { i ->
+        val tall = height * (0.14f + 0.09f * i)
+        drawRect(
+            if (i < lit) Color(0xFF7CF7B0) else Color(0xFF2F6B50),
+            screen + Offset(width * (0.07f + 0.11f * i), height * 0.52f - tall),
+            Size(width * 0.07f, tall),
+        )
     }
-    drawLine(steel, Offset(centre.x, top + depth), Offset(centre.x, size.height), strokeWidth = size.width * 0.018f)
-    val bowl =
-        Path().apply {
-            moveTo(centre.x - width / 2, top)
-            cubicTo(
-                centre.x - width * 0.34f, top + depth * 1.35f,
-                centre.x + width * 0.34f, top + depth * 1.35f,
-                centre.x + width / 2, top,
-            )
-            close()
-        }
-    drawPath(bowl, Brush.verticalGradient(listOf(Color.White, steel, Color(0xFF6E7A94)), top, top + depth))
-    drawLine(colors.primary, centre - Offset(width / 2, 0f), centre + Offset(width / 2, 0f), size.width * 0.014f)
-    // The feed in front of the dish, where the signal gathers.
-    drawLine(steel, centre, centre - Offset(0f, depth * 0.7f), strokeWidth = size.width * 0.008f)
-    drawCircle(colors.primary, radius = size.width * 0.018f, center = centre - Offset(0f, depth * 0.7f))
+    for (row in 0..1) {
+        drawCircle(Color(0xFF3A2410), width * 0.045f, Offset(left + width * 0.8f, top + height * (0.33f + 0.34f * row)))
+    }
 }
 
 private const val GLIDE = 18f
@@ -316,7 +332,7 @@ private const val GLOW = 0.11f
 
 private const val FIELD_RATIO = 0.7f
 private const val SOS_RADIUS = 0.055f
-private const val DISH_DEPTH = 0.045f
+private const val BARS = 4
 
 /** A paper envelope with a seal in the colour of the theme. */
 internal fun DrawScope.envelope(at: Offset, seal: Color) {

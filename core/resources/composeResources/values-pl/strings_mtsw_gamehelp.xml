@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Start</string>
+    <string name="game_halt">Stop</string>
+    <string name="game_how_title">Jak grać</string>
+    <string name="game_how_catch_1">Naciśnij Start (albo spację). Ta sama rzecz zatrzymuje grę.</string>
+    <string name="game_how_catch_2">Przesuwaj radio pod spadające koperty i SOS. Chmury omijaj.</string>
+    <string name="game_how_catch_3">Masz 3 życia. Im więcej punktów, tym szybciej wszystko spada.</string>
+    <string name="game_how_snake_1">Wąż rusza od razu. Prowadź go do migającego modułu radiowego.</string>
+    <string name="game_how_snake_2">Każdy zjedzony moduł to punkt: łańcuch rośnie i przyspiesza.</string>
+    <string name="game_how_snake_3">Nie wjedź w ścianę ani we własny ogon.</string>
+    <string name="game_how_link_1">Doprowadź wiadomość od Nadawcy do Odbiorcy, stawiając przekaźniki na polach (dotknij; drugie dotknięcie zabiera).</string>
+    <string name="game_how_link_2">Radia słyszą się tylko z bliska (ok. 3 kratki) i gdy nie ma między nimi góry. Zasięg pokazuje żółta linia.</string>
+    <string name="game_how_link_3">Przekaźników jest ograniczona liczba. Po wygranej przejdziesz dalej; poziomów jest 12, coraz trudniejszych.</string>
+</resources>

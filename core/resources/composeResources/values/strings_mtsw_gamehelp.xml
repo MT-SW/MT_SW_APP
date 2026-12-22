@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_run">Start</string>
+    <string name="game_halt">Stop</string>
+    <string name="game_how_title">How to play</string>
+    <string name="game_how_catch_1">Press Start (or space). The same stops the game.</string>
+    <string name="game_how_catch_2">Move the radio under the falling envelopes and SOS. Avoid the clouds.</string>
+    <string name="game_how_catch_3">You have 3 lives. The more points, the faster everything falls.</string>
+    <string name="game_how_snake_1">The snake starts at once. Steer it to the blinking radio module.</string>
+    <string name="game_how_snake_2">Each module eaten is a point: the chain grows and speeds up.</string>
+    <string name="game_how_snake_3">Do not run into a wall or your own tail.</string>
+    <string name="game_how_link_1">Get the message from the Sender to the Receiver by placing relays on squares (tap; tap again to remove).</string>
+    <string name="game_how_link_2">Radios hear each other only when near (about 3 squares) with no mountain between. The yellow line shows the reach.</string>
+    <string name="game_how_link_3">You have a limited number of relays. Winning takes you on; there are 12 levels, harder and harder.</string>
+</resources>

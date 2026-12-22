@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -130,14 +131,19 @@ fun MtswGameDialog(
                         }
                     }
                     if (maxWidth >= WIDE_DP.dp) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                            board(Modifier.weight(1f).fillMaxHeight())
+                        // The board takes only its own width, so the legend stands right beside it.
+                        Row(
+                            Modifier.fillMaxSize(),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            board(Modifier.weight(1f, fill = false).fillMaxHeight())
                             GameLegend(game, Modifier.width(LEGEND_DP.dp))
                         }
                     } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             board(Modifier.weight(1f).fillMaxWidth())
-                            GameLegend(game, Modifier.fillMaxWidth())
+                            GameLegend(game, Modifier.fillMaxWidth().heightIn(max = maxHeight * 0.35f))
                         }
                     }
                 }
@@ -147,4 +153,4 @@ fun MtswGameDialog(
 }
 
 private const val WIDE_DP = 640
-private const val LEGEND_DP = 240
+private const val LEGEND_DP = 300
