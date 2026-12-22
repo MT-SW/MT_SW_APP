@@ -25,7 +25,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.meshtastic.core.ble.BluetoothRepository
-import org.meshtastic.core.ble.WebBleScanner
 import org.meshtastic.core.model.DeviceType
 import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.util.normalizeWebSocketUrl
@@ -41,7 +40,6 @@ import org.meshtastic.core.repository.SharedRadioTransports
 import org.meshtastic.sdk.RadioTransport
 import org.meshtastic.sdk.TransportIdentity
 import org.meshtastic.sdk.TransportSpec
-import org.meshtastic.sdk.transport.ble.BleTransport
 import org.meshtastic.sdk.transport.websocket.WebSocketTransport
 
 /** The browser's radio links: Web Bluetooth and Web Serial devices the user granted, and the WebSocket link. */
@@ -49,7 +47,6 @@ import org.meshtastic.sdk.transport.websocket.WebSocketTransport
 @ContributesBinding(AppScope::class, binding = binding<RadioLinks>())
 @ContributesBinding(AppScope::class, binding = binding<RadioTransportSource>())
 class WebRadioLinks(
-    private val scanner: WebBleScanner,
     private val serialPorts: WebSerialPortRegistry,
     bluetoothRepository: BluetoothRepository,
     pipeline: RadioSessionPipeline,
@@ -60,6 +57,10 @@ class WebRadioLinks(
     override val supportedDeviceTypes: List<DeviceType> = listOf(DeviceType.BLE, DeviceType.TCP, DeviceType.USB)
 
     override val isRawTcpSupported: Boolean = false
+
+    init {
+        rememberChosenBluetoothDevices()
+    }
 
     /** One transport per radio, shared by the app view and the background collection. */
     override fun createTransport(address: String): RadioTransport? {
@@ -97,20 +98,8 @@ class WebRadioLinks(
     override fun openSerial(address: String, scope: CoroutineScope): RadioLink? =
         sharedLink(address, scope, ble = false)
 
-    /** The page asks the browser for the granted device at every connect, as the grant is read asynchronously. */
     private fun bleTransport(device: String): RadioTransport =
-        DeferredRadioTransport(TransportIdentity.of(TransportSpec.Ble(device))) {
-            val peripheral =
-                checkNotNull(scanner.grantedPeripheral(device)) { "Web Bluetooth device is no longer granted" }
-            ShutdownOnDisconnect(BleTransport(peripheral, device))
-        }
-}
-
-private class ShutdownOnDisconnect(private val ble: BleTransport) : RadioTransport by ble {
-    override suspend fun disconnect() {
-        ble.disconnect()
-        ble.shutdown()
-    }
+        WebGattTransport(device, TransportIdentity.of(TransportSpec.Ble(device)))
 }
 
 /**
