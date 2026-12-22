@@ -33,7 +33,17 @@ Gdy strona ma być pod ścieżką (np. `example.pl/aplikacja/`), pośrednik ma o
 
 ## Radio w sieci bez serwera WWW (tylko lokalnie)
 
-Przeglądarka nie łączy się sama z portem 4403. Serwer uruchomiony na własnym komputerze z `--radio-relay` pośredniczy: w aplikacji wystarczy wpisać adres IP radia i zostawić port pusty. Niczego nie zapisuje, łączy tylko z adresami sieci domowej i nie działa na stronie wystawionej publicznie (nie dodawaj tej opcji na serwerze). Tak uruchamia go `webRun`.
+Przeglądarka nie łączy się sama z portem 4403. Serwer uruchomiony na własnym komputerze z `--radio-relay` pośredniczy: w aplikacji wystarczy wpisać adres IP radia i zostawić port pusty. Niczego nie zapisuje, łączy tylko z adresami sieci domowej i nie jest dla strony wystawionej publicznie (nie dodawaj tej opcji na serwerze). Tak uruchamia go `webRun`.
+
+## Testy w sieci domowej po adresie IP (Linux bez ekranu)
+
+Bez domeny i bez dodatkowych programów (potrzebne `python3` i `openssl`). Po rozpakowaniu paczki, w jej folderze:
+
+```bash
+python3 server/web/server.py --site build/web --logs logs --https --radio-relay
+```
+
+Serwer wypisze adres, np. `https://192.168.1.50:8765`. Przeglądarka ostrzeże o certyfikacie: „Zaawansowane”, potem „Przejdź dalej”. Z takim certyfikatem nie działają powiadomienia ani praca bez sieci. Z `--radio-relay` każde urządzenie w sieci domowej może przez tę stronę łączyć się z radiami w tej sieci, więc tylko w zaufanej sieci i nigdy z dostępem z internetu.
 
 ## Logi
 

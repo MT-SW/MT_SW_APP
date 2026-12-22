@@ -9,6 +9,9 @@ Robi cztery rzeczy i nic więcej:
   * tylko z opcją --radio-relay i tylko na własnym komputerze: pośredniczy między przeglądarką
     a radiem w sieci domowej (/relay/<adres>/api/v1/..., do radia portem 4403). Niczego nie zapisuje.
 
+Z opcją --https serwer sam tworzy certyfikat (potrzebny program openssl) i jest dostępny po adresie IP w sieci
+domowej; wtedy --radio-relay obsługuje urządzenia z tej sieci.
+
 Nie zapisuje adresów IP, ciasteczek ani żadnych danych użytkowników.
 """
 
@@ -20,6 +23,8 @@ import http.server
 import ipaddress
 import pathlib
 import socket
+import ssl
+import subprocess
 import threading
 import time
 import urllib.error
@@ -147,6 +152,41 @@ def radio_address(host):
     return str(address) if local else None
 
 
+def private(host):
+    """Czy to adres IP (nie nazwa) z sieci domowej lub tego komputera."""
+    try:
+        return ipaddress.ip_address(host).is_private
+    except ValueError:
+        return False
+
+
+def own_address():
+    """Adres tego komputera w sieci domowej; niczego nie wysyła."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+        try:
+            probe.connect(("10.255.255.255", 1))
+            return probe.getsockname()[0]
+        except OSError:
+            return "127.0.0.1"
+
+
+def https_context(folder, address):
+    """Własny certyfikat dla tego adresu, tworzony raz i trzymany w [folder]."""
+    folder.mkdir(parents=True, exist_ok=True)
+    cert, key = folder / f"{address}.crt", folder / f"{address}.key"
+    if not (cert.is_file() and key.is_file()):
+        subprocess.run(
+            ["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "825",
+             "-keyout", str(key), "-out", str(cert), "-subj", "/CN=MT_SW",
+             "-addext", f"subjectAltName=IP:{address},IP:127.0.0.1,DNS:localhost"],
+            check=True, capture_output=True,
+        )
+        key.chmod(0o600)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(cert, key)
+    return context
+
+
 class CheckedRedirect(urllib.request.HTTPRedirectHandler):
     """Przekierowanie tylko na dozwolony adres."""
 
@@ -167,16 +207,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     log_dir = pathlib.Path("logs")
     log_lock = threading.Lock()
     radio_relay = False
+    lan = False
 
     def radio(self):
         """(adres radia, "toradio"/"fromradio") dla dozwolonego żądania pośrednictwa, inaczej None."""
         parts = urllib.parse.urlsplit(self.path).path.strip("/").split("/")
         if len(parts) != 5 or parts[0] != "relay" or parts[2:4] != ["api", "v1"]:
             return None
-        # Tylko nasza strona otwarta na tym komputerze, nie obca witryna w tej samej przeglądarce.
+        # Tylko nasza strona (na tym komputerze, a z --https także w sieci domowej), nie obca witryna.
         name = self.headers.get("Host", "").rsplit(":", 1)[0]
         foreign = self.headers.get("Sec-Fetch-Site") not in (None, "same-origin")
-        if not self.radio_relay or name not in LOCAL_NAMES or foreign:
+        # Z --https: adres strony i pytający muszą być adresami IP sieci domowej (nazwa mogłaby prowadzić obcych).
+        at_home = self.lan and private(name) and private(self.client_address[0])
+        if not self.radio_relay or not (name in LOCAL_NAMES or at_home) or foreign:
             return None
         address = radio_address(urllib.parse.unquote(parts[1]))
         return (address, parts[4]) if address else None
@@ -335,21 +378,31 @@ def main():
     parser.add_argument("--site", required=True, help="folder ze zbudowaną aplikacją")
     parser.add_argument("--logs", required=True, help="folder na logi diagnostyczne (poza --site)")
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0, gdy serwer pośredniczący jest na innej maszynie")
-    parser.add_argument("--radio-relay", action="store_true", help="pośrednictwo do radia w sieci (tylko lokalnie)")
+    parser.add_argument("--host", help="domyślnie 127.0.0.1, a z --https 0.0.0.0")
+    parser.add_argument("--https", action="store_true", help="własny certyfikat i dostęp po IP w sieci domowej")
+    parser.add_argument("--radio-relay", action="store_true", help="pośrednictwo do radia w sieci domowej")
     args = parser.parse_args()
+    args.host = args.host or ("0.0.0.0" if args.https else "127.0.0.1")
 
     site = pathlib.Path(args.site).resolve()
     logs = pathlib.Path(args.logs).resolve()
     if logs == site or site in logs.parents:
         parser.error("folder logów nie może być w folderze strony")
-    if args.radio_relay and args.host not in LOCAL_NAMES:
-        parser.error("--radio-relay działa tylko z --host 127.0.0.1")
+    if args.radio_relay and not args.https and args.host not in LOCAL_NAMES:
+        parser.error("--radio-relay działa tylko z --host 127.0.0.1 albo z --https")
     Handler.radio_relay = args.radio_relay
+    Handler.lan = args.https
     Handler.log_dir = logs
     handler = functools.partial(Handler, directory=str(site))
     with http.server.ThreadingHTTPServer((args.host, args.port), handler) as server:
-        print(f"MT_SW web: http://{args.host}:{args.port}  strona={site}  logi={logs}")
+        address = args.host
+        if args.https:
+            address = own_address() if args.host == "0.0.0.0" else args.host
+            context = https_context(logs / "https", address)
+            # Uzgadnianie dopiero w wątku połączenia, żeby wolny klient nie zatrzymał pozostałych.
+            server.socket = context.wrap_socket(server.socket, server_side=True, do_handshake_on_connect=False)
+        scheme = "https" if args.https else "http"
+        print(f"MT_SW web: {scheme}://{address}:{args.port}  strona={site}  logi={logs}", flush=True)
         server.serve_forever()
 
 

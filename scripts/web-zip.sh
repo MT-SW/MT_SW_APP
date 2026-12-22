@@ -9,3 +9,4 @@ zip -qr "$out" build/web server/web/server.py server/web/README.md LICENSE
 echo "Gotowe: $(pwd)/$out"
 echo "U kolegi, po rozpakowaniu: python3 server/web/server.py --site build/web --logs logs --port 8765 --radio-relay"
 echo "Potem w przeglądarce: http://localhost:8765"
+echo "Linux bez ekranu, wejście po IP: python3 server/web/server.py --site build/web --logs logs --https --radio-relay"
