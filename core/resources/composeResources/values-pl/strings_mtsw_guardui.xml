@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">SOS wyjdzie samo, gdy nie potwierdzisz powrotu</string>
+    <string name="guard_info">Przed wyjściem ustaw, o której wrócisz. 15 minut wcześniej i o tej godzinie aplikacja przypomni. Jeśli w ciągu 10 minut po niej nie naciśniesz „Wszystko w porządku”, aplikacja wyśle Twoje SOS z pozycją do odbiorców z ustawień SOS. Działa bez internetu, ale tylko gdy telefon jest włączony, aplikacja działa, a radio jest połączone; telefon oszczędzający baterię może wysłać z opóźnieniem, a iPhone może nie wysłać, dopóki nie otworzysz aplikacji. Nie traktuj tego jako jedynego zabezpieczenia.</string>
+    <string name="guard_until">Wrócę do</string>
+    <string name="guard_note">Dokąd idziesz (dopisze się do SOS)</string>
+    <string name="guard_who">SOS trafi do odbiorców wybranych w ustawieniach SOS.</string>
+    <string name="guard_start">Włącz strażnika</string>
+    <string name="guard_armed">Strażnik włączony. Wróć do %1$s.</string>
+    <string name="guard_sent">Minęła godzina %1$s bez potwierdzenia i SOS został wysłany.</string>
+    <string name="guard_ok">Wszystko w porządku</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 godz.</string>
+    <string name="guard_wait_send">Wyślij, gdy będzie słyszany</string>
+    <string name="guard_wait_info">Wiadomość czeka w tym telefonie i wychodzi sama, gdy Twoje radio znów usłyszy tę osobę. Aplikacja musi działać i być połączona z radiem. Po 7 dniach wiadomość przepada. Usłyszenie nie gwarantuje dostarczenia: sprawdź status wiadomości.</string>
+    <string name="guard_wait_item">Czeka: %1$s</string>
+</resources>

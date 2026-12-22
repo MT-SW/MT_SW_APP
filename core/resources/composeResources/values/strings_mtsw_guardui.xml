@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">An SOS goes out if you do not confirm your return</string>
+    <string name="guard_info">Before you go out set when you will be back. 15 minutes before and at that time the app reminds you. If you do not tap “I am all right” within 10 minutes after it, the app sends your SOS with the position to the recipients from the SOS settings. It works without internet, but only while the phone is on, the app runs and the radio is connected; a phone saving power may send it late, and an iPhone may not send it until the app is opened. Do not rely on it as your only protection.</string>
+    <string name="guard_until">I will be back by</string>
+    <string name="guard_note">Where you are going (added to the SOS)</string>
+    <string name="guard_who">The SOS goes to the recipients set in the SOS settings.</string>
+    <string name="guard_start">Start the guard</string>
+    <string name="guard_armed">Guard on. Be back by %1$s.</string>
+    <string name="guard_sent">The time %1$s passed without a confirmation and the SOS was sent.</string>
+    <string name="guard_ok">I am all right</string>
+    <string name="guard_sub_minutes">−15 min</string>
+    <string name="guard_add_minutes">+15 min</string>
+    <string name="guard_add_hour">+1 h</string>
+    <string name="guard_wait_send">Send when heard</string>
+    <string name="guard_wait_info">The message waits on this phone and goes out by itself when your radio hears this person again. The app must be running and connected to the radio. After 7 days it is dropped. Hearing someone does not promise delivery: check the message status.</string>
+    <string name="guard_wait_item">Waiting: %1$s</string>
+</resources>

@@ -77,11 +77,11 @@ import org.meshtastic.core.resources.element_look_title
 import org.meshtastic.core.resources.firmware_update_title
 import org.meshtastic.core.resources.floating_nav_bar
 import org.meshtastic.core.resources.folders_title
+import org.meshtastic.core.resources.guard_summary
+import org.meshtastic.core.resources.guard_title
 import org.meshtastic.core.resources.import_menu_in_top_bar
 import org.meshtastic.core.resources.intro_mtsw_planner_title
 import org.meshtastic.core.resources.journal_summary
-import org.meshtastic.core.resources.nethistory_summary
-import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.journal_title
 import org.meshtastic.core.resources.kb_summary
 import org.meshtastic.core.resources.kb_title
@@ -139,6 +139,8 @@ import org.meshtastic.core.resources.mt_sw_other_summary
 import org.meshtastic.core.resources.mt_sw_other_title
 import org.meshtastic.core.resources.mt_sw_planner_open_summary
 import org.meshtastic.core.resources.mt_sw_terrain_open_summary
+import org.meshtastic.core.resources.nethistory_summary
+import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.network_report_setting
 import org.meshtastic.core.resources.node_color_pick
 import org.meshtastic.core.resources.node_color_summary
@@ -200,6 +202,7 @@ import org.meshtastic.core.ui.icon.LinkIcon
 import org.meshtastic.core.ui.icon.List
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.ShieldCheck
 import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.icon.RemoteContacts
 import org.meshtastic.core.ui.icon.Save
@@ -391,6 +394,13 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
                     leadingIcon = MeshtasticIcons.Warning,
                 ) {
                     onNavigate(SettingsRoute.Sos)
+                }
+                ListItem(
+                    text = stringResource(Res.string.guard_title),
+                    supportingText = stringResource(Res.string.guard_summary),
+                    leadingIcon = MeshtasticIcons.ShieldCheck,
+                ) {
+                    onNavigate(SettingsRoute.ReturnGuard)
                 }
                 ListItem(
                     text = stringResource(Res.string.journal_title),

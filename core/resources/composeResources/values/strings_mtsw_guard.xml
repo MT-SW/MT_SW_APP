@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Return guard</string>
+    <string name="guard_message">I have not returned by %1$s.</string>
+    <string name="guard_notify_soon">You are to be back in 15 minutes. Confirm in the app that you are all right.</string>
+    <string name="guard_notify_due">Time to be back. Without a confirmation an SOS goes out in 10 minutes.</string>
+    <string name="guard_notify_sent">No confirmation: the SOS was sent.</string>
+    <string name="guard_notify_expired">The return time passed long ago; no SOS was sent.</string>
+</resources>

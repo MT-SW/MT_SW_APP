@@ -18,6 +18,7 @@ package org.meshtastic.feature.messaging.di
 
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
+import org.meshtastic.core.repository.FieldGuardPrefs
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.HistorySourcePrefs
 import org.meshtastic.core.repository.InternetHistory
@@ -35,6 +36,7 @@ import org.meshtastic.feature.messaging.translation.MessageTranslationService
 @ContributesTo(AppScope::class)
 interface FeatureMessagingCommonMainMtswAccessors {
     val dictationService: DictationService
+    val fieldGuardPrefs: FieldGuardPrefs
     val historySourcePrefs: HistorySourcePrefs
     val internetHistory: InternetHistory
     val nodeRepository: NodeRepository

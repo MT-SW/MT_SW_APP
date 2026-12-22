@@ -275,6 +275,9 @@ class AppSettingsBackupImpl(
                 "history_mqtt_buffer",
                 // When this installation last saw its radio.
                 "history_last_connected",
+                // A running return plan and messages waiting for a node belong to this installation and radio.
+                "field_return_plan",
+                "field_waiting_messages",
                 "history_gap_since",
                 "whats_new_seen_build",
                 "whats_new_seen_stable",

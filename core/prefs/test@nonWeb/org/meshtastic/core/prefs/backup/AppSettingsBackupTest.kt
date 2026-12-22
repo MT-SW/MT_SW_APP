@@ -147,6 +147,20 @@ class AppSettingsBackupTest {
     }
 
     @Test
+    fun `a running return plan and waiting messages are not saved`() = scope.runTest {
+        val from = stores("from")
+        from.ui.edit {
+            it[stringPreferencesKey("field_return_plan")] = "plan"
+            it[stringPreferencesKey("field_waiting_messages")] = "message"
+        }
+
+        val json = from.export(SettingsBackupScope.All).decodeToString()
+
+        assertEquals(false, "field_return_plan" in json)
+        assertEquals(false, "field_waiting_messages" in json)
+    }
+
+    @Test
     fun `settings that belong to one installation are not saved`() = scope.runTest {
         val from = stores("from")
         from.ui.edit {

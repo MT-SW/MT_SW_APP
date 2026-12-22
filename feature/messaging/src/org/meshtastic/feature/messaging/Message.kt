@@ -112,9 +112,10 @@ import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.HomoglyphCharacterStringTransformer
+import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.MENTION_TOKEN_REGEX
@@ -126,6 +127,7 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.model.util.MessageSplitter
 import org.meshtastic.core.model.util.getChannel
+import org.meshtastic.core.repository.WaitingMessage
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.archived_channel_read_only
 import org.meshtastic.core.resources.assistant_dictate
@@ -364,6 +366,12 @@ fun MessageScreen(
             channelIndex != NodeAddress.PKC_CHANNEL_INDEX &&
             nodeId == NodeAddress.ID_BROADCAST &&
             rawChannelName != null
+
+    val fieldGuard = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().fieldGuardPrefs }
+    val returnPlan by fieldGuard.plan.collectAsStateWithLifecycle()
+    val allWaiting by fieldGuard.waiting.collectAsStateWithLifecycle()
+    // Only a direct chat has a node to wait for.
+    val directNode = if (nodeId == NodeAddress.ID_BROADCAST) null else nodes.firstOrNull { it.user.id == nodeId }
 
     val title =
         remember(nodeId, channelName, viewModel, nodes) {
@@ -725,6 +733,25 @@ fun MessageScreen(
                             onClearReply = { replyingToPacketId = null },
                             ourNode = ourNode,
                         )
+                        if (directNode != null) {
+                            WaitingMessages(
+                                waiting = allWaiting.filter { it.contactKey == contactKey },
+                                canQueue = messageInputState.text.isNotBlank(),
+                                onQueue = {
+                                    fieldGuard.add(
+                                        WaitingMessage(
+                                            id = nowMillis,
+                                            contactKey = contactKey,
+                                            nodeNum = directNode.num,
+                                            text = messageInputState.text.toString().trim(),
+                                            queuedAt = nowSeconds.toInt(),
+                                        ),
+                                    )
+                                    messageInputState.clearText()
+                                },
+                                onRemove = fieldGuard::remove,
+                            )
+                        }
                         MessageInput(
                             isEnabled = connectionState is ConnectionState.Connected,
                             isHomoglyphEncodingEnabled = homoglyphEncodingEnabled,
@@ -815,6 +842,13 @@ fun MessageScreen(
                     hours = gapHours,
                     onFill = { showInternetHistory = true },
                     onDismiss = historySourcePrefs::dismissGap,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                )
+            }
+            returnPlan?.takeIf { !it.sent && it.isDue(nowMillis) }?.let { plan ->
+                ReturnDueBar(
+                    plan = plan,
+                    onConfirm = { fieldGuard.setPlan(null) },
                     modifier = Modifier.align(Alignment.TopCenter),
                 )
             }

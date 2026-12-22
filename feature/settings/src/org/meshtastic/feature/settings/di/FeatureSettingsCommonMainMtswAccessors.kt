@@ -24,6 +24,7 @@ import org.meshtastic.core.domain.usecase.settings.GenerateVanityKeyUseCase
 import org.meshtastic.core.domain.usecase.settings.NodePresenceUseCase
 import org.meshtastic.core.repository.AiModelStore
 import org.meshtastic.core.repository.AssistantMemory
+import org.meshtastic.core.repository.FieldGuardPrefs
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.HistorySourcePrefs
 import org.meshtastic.core.repository.MeshNotificationManager
@@ -58,6 +59,7 @@ interface FeatureSettingsCommonMainMtswAccessors {
     val sosAcks: SosAcks
     val sosAlarmCenter: SosAlarmCenter
     val sosController: SosController
+    val fieldGuardPrefs: FieldGuardPrefs
     val receivedJournal: ReceivedJournal
     val sosHistory: SosHistory
     val sosPrefs: SosPrefs

@@ -113,6 +113,7 @@ class MeshServiceOrchestratorTest {
             },
             messageArchiveMonitor = {},
             mqttHistory = {},
+                fieldGuard = {},
             radioBridge =
             object : RadioBridgeMonitor {
                 override fun start(scope: CoroutineScope) = Unit

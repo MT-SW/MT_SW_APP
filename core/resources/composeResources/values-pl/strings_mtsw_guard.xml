@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_title">Strażnik powrotu</string>
+    <string name="guard_message">Nie wróciłem do %1$s.</string>
+    <string name="guard_notify_soon">Za 15 minut masz wrócić. Potwierdź w aplikacji, że wszystko w porządku.</string>
+    <string name="guard_notify_due">Czas powrotu minął. Bez potwierdzenia za 10 minut wyjdzie SOS.</string>
+    <string name="guard_notify_sent">Brak potwierdzenia: SOS został wysłany.</string>
+    <string name="guard_notify_expired">Czas powrotu minął dawno temu; SOS nie został wysłany.</string>
+</resources>

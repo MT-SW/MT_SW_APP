@@ -121,12 +121,12 @@ import org.meshtastic.core.resources.font_weight
 import org.meshtastic.core.resources.glass_rim
 import org.meshtastic.core.resources.glass_shadow
 import org.meshtastic.core.resources.glass_tint
+import org.meshtastic.core.resources.guard_title
 import org.meshtastic.core.resources.icon_style
 import org.meshtastic.core.resources.import_menu_in_top_bar
 import org.meshtastic.core.resources.input_hold_buzz
 import org.meshtastic.core.resources.intro_mtsw_planner_title
 import org.meshtastic.core.resources.journal_title
-import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.kb_title
 import org.meshtastic.core.resources.list_motion_scale
 import org.meshtastic.core.resources.list_motion_style
@@ -148,6 +148,7 @@ import org.meshtastic.core.resources.nav_bar_new_icons
 import org.meshtastic.core.resources.nav_bar_rim
 import org.meshtastic.core.resources.nav_bar_select
 import org.meshtastic.core.resources.nav_bar_show
+import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.resources.network_report_setting
 import org.meshtastic.core.resources.node_active_alert
 import org.meshtastic.core.resources.node_chip_blink
@@ -409,6 +410,7 @@ object SettingsSearchCatalog {
             Res.string.journal_title to SettingsRoute.ReceivedHistory,
             Res.string.nethistory_title to SettingsRoute.InternetHistory,
             Res.string.sos_title to SettingsRoute.Sos,
+            Res.string.guard_title to SettingsRoute.ReturnGuard,
             Res.string.sos_section_nodes to SettingsRoute.Sos,
             Res.string.sos_section_bar to SettingsRoute.Sos,
             Res.string.sos_section_widget to SettingsRoute.Sos,

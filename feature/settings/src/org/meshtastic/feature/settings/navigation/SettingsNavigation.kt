@@ -68,11 +68,12 @@ import org.meshtastic.feature.settings.filter.FilterSettingsViewModel
 import org.meshtastic.feature.settings.mtsw.ConnectionCenterScreen
 import org.meshtastic.feature.settings.mtsw.DataAndLogsScreen
 import org.meshtastic.feature.settings.mtsw.ElementLookScreen
+import org.meshtastic.feature.settings.mtsw.InternetHistoryScreen
 import org.meshtastic.feature.settings.mtsw.MessageArchiveScreen
 import org.meshtastic.feature.settings.mtsw.MtSwFeaturesScreen
 import org.meshtastic.feature.settings.mtsw.MtSwOtherFeaturesScreen
-import org.meshtastic.feature.settings.mtsw.InternetHistoryScreen
 import org.meshtastic.feature.settings.mtsw.ReceivedHistoryScreen
+import org.meshtastic.feature.settings.mtsw.ReturnGuardScreen
 import org.meshtastic.feature.settings.mtsw.SmartFeaturesScreen
 import org.meshtastic.feature.settings.mtsw.SosScreen
 import org.meshtastic.feature.settings.radio.CleanNodeDatabaseScreen
@@ -569,6 +570,9 @@ fun EntryProviderScope<NavKey>.settingsGraph(
         ReceivedHistoryScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() })
     }
     entry<SettingsRoute.Sos> { SosScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() }) }
+    entry<SettingsRoute.ReturnGuard> {
+        ReturnGuardScreen(onBack = dropUnlessResumed { backStack.removeLastOrNull() })
+    }
     entry<SettingsRoute.MtSwOtherFeatures> {
         MtSwOtherFeaturesScreen(
             onBack = dropUnlessResumed { backStack.removeLastOrNull() },
