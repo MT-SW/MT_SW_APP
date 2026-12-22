@@ -16,16 +16,6 @@
  */
 package org.meshtastic.core.prefs.backup
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.doublePreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.floatPreferencesKey
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.core.longPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.core.stringSetPreferencesKey
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -50,7 +40,6 @@ import kotlinx.serialization.json.putJsonObject
 import okio.BufferedSink
 import okio.BufferedSource
 import org.meshtastic.core.common.util.safeCatching
-import org.meshtastic.core.datastore.di.CorePreferencesDataStore
 import org.meshtastic.core.prefs.di.AppDataStore
 import org.meshtastic.core.prefs.di.CustomEmojiDataStore
 import org.meshtastic.core.prefs.di.FilterDataStore
@@ -70,6 +59,16 @@ import org.meshtastic.core.repository.AppSettingsBackupOperations
 import org.meshtastic.core.repository.SettingsBackupScope
 
 /**
+ * One preference store as a flat map of key to value, so the PrefsStore ones and the DataStore one export alike. The
+ * core store exists only outside the browser, so each platform binds its own.
+ */
+interface CoreBackupStore {
+    suspend fun read(): Map<String, Any>
+
+    suspend fun write(removeWhen: ((String) -> Boolean)?, values: Map<String, Any>)
+}
+
+/**
  * Reads every preference store the user's settings live in and writes it as JSON (store → key → typed value); the
  * reverse restores it. The radio, mesh and analytics stores (the chosen device, this installation's id) are never
  * included, and a few one-time marks and the AI model choices are skipped, because they only make sense on the
@@ -87,10 +86,10 @@ class AppSettingsBackupImpl(
     homoglyph: HomoglyphEncodingDataStore,
     emoji: CustomEmojiDataStore,
     meshLog: MeshLogDataStore,
-    core: CorePreferencesDataStore,
+    core: CoreBackupStore,
 ) : AppSettingsBackupOperations {
 
-    private val stores: Map<String, BackupStore> =
+    private val stores: Map<String, CoreBackupStore> =
         linkedMapOf(
             STORE_UI to PrefsBackupStore(ui),
             STORE_APP to PrefsBackupStore(app),
@@ -100,7 +99,7 @@ class AppSettingsBackupImpl(
             STORE_HOMOGLYPH to PrefsBackupStore(homoglyph),
             STORE_EMOJI to PrefsBackupStore(emoji),
             STORE_MESH_LOG to PrefsBackupStore(meshLog),
-            STORE_CORE to DataStoreBackupStore(core),
+            STORE_CORE to core,
         )
 
     override suspend fun export(scope: SettingsBackupScope, sink: BufferedSink) {
@@ -200,16 +199,7 @@ class AppSettingsBackupImpl(
     }
         .getOrNull()
 
-    /**
-     * One preference store as a flat map of key to value, so the PrefsStore ones and the DataStore one export alike.
-     */
-    private interface BackupStore {
-        suspend fun read(): Map<String, Any>
-
-        suspend fun write(removeWhen: ((String) -> Boolean)?, values: Map<String, Any>)
-    }
-
-    private class PrefsBackupStore(private val store: PrefsStore) : BackupStore {
+    private class PrefsBackupStore(private val store: PrefsStore) : CoreBackupStore {
         override suspend fun read(): Map<String, Any> =
             store.data.first().asMap().entries.associate { (key, value) -> key.name to value }
 
@@ -226,29 +216,6 @@ class AppSettingsBackupImpl(
                         is Double -> prefs[doublePrefsKey(name)] = value
                         is String -> prefs[stringPrefsKey(name)] = value
                         is Set<*> -> prefs[stringSetPrefsKey(name)] = value as Set<String>
-                    }
-                }
-            }
-        }
-    }
-
-    private class DataStoreBackupStore(private val store: DataStore<Preferences>) : BackupStore {
-        override suspend fun read(): Map<String, Any> =
-            store.data.first().asMap().entries.associate { (key, value) -> key.name to value }
-
-        @Suppress("UNCHECKED_CAST")
-        override suspend fun write(removeWhen: ((String) -> Boolean)?, values: Map<String, Any>) {
-            store.edit { prefs ->
-                if (removeWhen != null) prefs.asMap().keys.filter { removeWhen(it.name) }.forEach { prefs.remove(it) }
-                for ((name, value) in values) {
-                    when (value) {
-                        is Boolean -> prefs[booleanPreferencesKey(name)] = value
-                        is Int -> prefs[intPreferencesKey(name)] = value
-                        is Long -> prefs[longPreferencesKey(name)] = value
-                        is Float -> prefs[floatPreferencesKey(name)] = value
-                        is Double -> prefs[doublePreferencesKey(name)] = value
-                        is String -> prefs[stringPreferencesKey(name)] = value
-                        is Set<*> -> prefs[stringSetPreferencesKey(name)] = value as Set<String>
                     }
                 }
             }

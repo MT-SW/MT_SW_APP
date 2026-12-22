@@ -100,7 +100,7 @@ class AppSettingsBackupTest {
                 homoglyph = store("homoglyph").asPrefsStore().asHomoglyphEncodingDataStore(),
                 emoji = store("emoji").asPrefsStore().asCustomEmojiDataStore(),
                 meshLog = store("meshlog").asPrefsStore().asMeshLogDataStore(),
-                core = store("core").asCorePreferencesDataStore(),
+                core = DataStoreCoreBackupStore(store("core").asCorePreferencesDataStore()),
             ),
         )
     }
