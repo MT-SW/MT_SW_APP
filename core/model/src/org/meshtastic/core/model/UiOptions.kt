@@ -233,6 +233,9 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val MESSAGE_REVEAL_GRADUAL = 0
         const val MESSAGE_REVEAL_ARROW = 1
 
+        /** 1 = the update screen offers our MT_SW_FIRMWARE, as chosen there last time; 0 = the original one. */
+        const val FIRMWARE_SOURCE_MTSW = "firmware.sourceMtsw"
+
         /** The route (traceroute) on the map fading in: an index into [PAGE_MOTION_SCALES]. */
         const val ROUTE_MOTION_SCALE = "motion.routeScale"
 
@@ -525,6 +528,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(MESSAGE_MOTION_SCALE, MOTION_SCALE_DEFAULT)
             put(MESSAGE_MOTION_STYLE, MESSAGE_MOTION_RISE)
             put(MESSAGE_REVEAL, MESSAGE_REVEAL_GRADUAL)
+            put(FIRMWARE_SOURCE_MTSW, 0)
             put(ROUTE_MOTION_STYLE, ROUTE_MOTION_FADE)
             put(CHART_MOTION_STYLE, CHART_MOTION_LEFT)
             put(VALUE_MOTION_SCALE, MOTION_SCALE_DEFAULT)

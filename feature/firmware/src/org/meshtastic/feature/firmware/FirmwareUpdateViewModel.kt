@@ -23,14 +23,18 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
@@ -41,6 +45,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -62,6 +68,8 @@ import org.meshtastic.core.model.FirmwareReleaseType
 import org.meshtastic.core.model.InterfaceId
 import org.meshtastic.core.model.MaintenanceUf2Manifest
 import org.meshtastic.core.model.MyNodeInfo
+import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.model.asDeviceVersion
 import org.meshtastic.core.model.util.anonymize
 import org.meshtastic.core.repository.DeviceHardwareRepository
 import org.meshtastic.core.repository.FirmwareReleaseRepository
@@ -110,14 +118,13 @@ import org.meshtastic.core.resources.firmware_update_unknown_error
 import org.meshtastic.core.resources.firmware_update_unsupported_update_method
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.resources.unknown
+import org.meshtastic.core.ui.theme.AppUiOptions
 import org.meshtastic.feature.firmware.backup.DeviceSettingsBackup
 import org.meshtastic.proto.Config
 import org.meshtastic.sdk.AdminResult
 import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.sdk.LogSink
 import org.meshtastic.sdk.firmwareupdate.dfu.parseDfuZipEntries
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 
 // Bench measurement (Wio Tracker L1, 2 MB UF2): consume + reboot can outlast 30 s by a hair.
 private val DEVICE_DETACH_TIMEOUT = 60.seconds
@@ -138,6 +145,8 @@ private const val LOCAL_RELEASE_ID = "local"
  * ViewModel driving the firmware update screen. Coordinates release checking, file retrieval, transport-specific update
  * execution, and post-update device verification.
  */
+private const val VERSIONS_KEEP_MS = 5_000L
+
 @Suppress("LongParameterList", "TooManyFunctions", "LargeClass")
 @ViewModelKey
 @ContributesIntoMap(AppScope::class, binding<ViewModel>())
@@ -181,7 +190,34 @@ class FirmwareUpdateViewModel(
     fun recordChirpyHopScore(score: Int) = uiPrefs.recordChirpyHopScore(score)
 
     val selectedReleaseType: StateFlow<FirmwareReleaseType>
-        field: MutableStateFlow<FirmwareReleaseType> = MutableStateFlow(FirmwareReleaseType.STABLE)
+        field: MutableStateFlow<FirmwareReleaseType> =
+        MutableStateFlow(
+            // The source chosen last time stays.
+            if (AppUiOptions.state.value[UiOptions.FIRMWARE_SOURCE_MTSW] == 1) {
+                FirmwareReleaseType.MTSW
+            } else {
+                FirmwareReleaseType.STABLE
+            },
+        )
+
+    /** Every version of the chosen channel, newest first, to take another one than the newest. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val channelReleases: StateFlow<List<FirmwareRelease>> =
+        selectedReleaseType
+            .mapLatest { type ->
+                // Next to the own file every version is offered: the original ones and ours.
+                val types =
+                    if (type == FirmwareReleaseType.LOCAL) {
+                        listOf(FirmwareReleaseType.STABLE, FirmwareReleaseType.ALPHA, FirmwareReleaseType.MTSW)
+                    } else {
+                        listOf(type)
+                    }
+                types
+                    .flatMap { safeCatching { firmwareReleaseRepository.listReleases(it) }.getOrDefault(emptyList()) }
+                    .distinctBy { it.id }
+                    .sortedByDescending { it.asDeviceVersion() }
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(VERSIONS_KEEP_MS), emptyList())
 
     val selectedRelease: StateFlow<FirmwareRelease?>
         field: MutableStateFlow<FirmwareRelease?> = MutableStateFlow(null)
@@ -282,6 +318,23 @@ class FirmwareUpdateViewModel(
 
     /** A saved release chosen on the screen; it stands in for the channel's latest one. */
     private var pickedSavedRelease: FirmwareRelease? = null
+
+    /** A model taken by hand in place of the connected one's, to get its files from the internet. */
+    private var pickedModel: DeviceHardware? = null
+
+    /** The models a connected device can be given by hand: only of its own architecture, so the installer fits. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val connectedModels: StateFlow<List<DeviceHardware>> by lazy {
+        deviceHardware
+            .map { it?.architecture }
+            .distinctUntilChanged()
+            .mapLatest { architecture ->
+                safeCatching { deviceHardwareRepository.listAll() }
+                    .getOrDefault(emptyList())
+                    .filter { it.architecture == architecture && it.displayName.isNotBlank() }
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(VERSIONS_KEEP_MS), emptyList())
+    }
 
     val nrfDriveToolState: StateFlow<NrfDriveToolState>
         field: MutableStateFlow<NrfDriveToolState> = MutableStateFlow(NrfDriveToolState.Idle)
@@ -392,6 +445,7 @@ class FirmwareUpdateViewModel(
 
     fun setReleaseType(type: FirmwareReleaseType) {
         pickedSavedRelease = null
+        uiPrefs.setUiOption(UiOptions.FIRMWARE_SOURCE_MTSW, if (type == FirmwareReleaseType.MTSW) 1 else 0)
         selectedReleaseType.value = type
         if (standaloneUpdate) {
             Logger.i { "Firmware update: channel $type chosen for a device with no connection" }
@@ -505,6 +559,7 @@ class FirmwareUpdateViewModel(
 
     @Suppress("LongMethod")
     fun checkForUpdates() {
+        pickedModel = null
         resetNrfDriveTool()
         manualBootloader = null
         pickedSavedRelease = null
@@ -640,7 +695,7 @@ class FirmwareUpdateViewModel(
                         state.value =
                             FirmwareUpdateState.Ready(
                                 release = release,
-                                deviceHardware = deviceHardware,
+                                deviceHardware = pickedModel ?: deviceHardware,
                                 address = address,
                                 showBootloaderWarning =
                                 deviceHardware.requiresBootloaderUpgradeForOta == true &&
@@ -851,7 +906,15 @@ class FirmwareUpdateViewModel(
 
     /** The user picked the model of the device on the cable; its channel and version list follow. */
     fun selectStandaloneModel(model: DeviceHardware) {
-        if (!standaloneUpdate) return
+        if (!standaloneUpdate) {
+            val ready = state.value as? FirmwareUpdateState.Ready ?: return
+            resetNrfDriveTool()
+            Logger.i { "Firmware update: model chosen by hand (${model.platformioTarget})" }
+            pickedModel = model
+            deviceHardware.value = model
+            state.value = ready.copy(deviceHardware = model, customFile = false)
+            return
+        }
         resetNrfDriveTool()
         pickedSavedRelease = null
         Logger.i { "Firmware update: model chosen for a device with no connection (${model.platformioTarget})" }
@@ -891,7 +954,16 @@ class FirmwareUpdateViewModel(
     }
 
     fun selectStandaloneRelease(release: FirmwareRelease) {
-        if (!standaloneUpdate) return
+        if (!standaloneUpdate) {
+            val ready = state.value as? FirmwareUpdateState.Ready ?: return
+            resetNrfDriveTool()
+            Logger.i { "Firmware update: version ${release.id} chosen by hand" }
+            pickedSavedRelease = release
+            selectedReleaseType.value = release.releaseType
+            selectedRelease.value = release
+            state.value = ready.copy(release = release, customFile = false)
+            return
+        }
         Logger.i { "Firmware update: version ${release.id} chosen for a device with no connection" }
         editChoice { it.copy(release = release) }
         updateStandaloneReady { it.copy(release = release) }

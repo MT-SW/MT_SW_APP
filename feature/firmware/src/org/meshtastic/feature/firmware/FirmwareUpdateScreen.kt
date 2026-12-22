@@ -130,6 +130,7 @@ import org.meshtastic.core.resources.firmware_maintenance_upgrade_bootloader_act
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_text
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_title
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
+import org.meshtastic.core.resources.firmware_pick_version_manual
 import org.meshtastic.core.resources.firmware_recovery_button
 import org.meshtastic.core.resources.firmware_recovery_explanation
 import org.meshtastic.core.resources.firmware_source_mtsw
@@ -361,6 +362,8 @@ fun FirmwareUpdateScreen(
         uri?.let { viewModel.writeToVolume(it) }
     }
 
+    val channelReleases by viewModel.channelReleases.collectAsStateWithLifecycle()
+    val connectedModels by viewModel.connectedModels.collectAsStateWithLifecycle()
     val baseActions =
         remember(viewModel, onNavigateUp, onOpenBluetoothSettings) {
             FirmwareUpdateActions(
@@ -424,6 +427,8 @@ fun FirmwareUpdateScreen(
     }
     val actions =
         baseActions.copy(
+            versions = channelReleases,
+            connectedModels = connectedModels,
             bootloaderPicker = bootloaderPicker,
             savedBootloaders = savedBootloaders,
             savedFirmware = savedFirmware,
@@ -965,6 +970,26 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
+    // Without a connection the list stands next to the model; with one it is offered here.
+    if (!state.isRecovery && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty()) {
+        val ownFileMode = selectedReleaseType == FirmwareReleaseType.LOCAL
+        if (ownFileMode) {
+            // Instead of an own file: the model and the version straight from the internet.
+            ModelPicker(state.deviceHardware, actions.connectedModels, actions.onSelectModel)
+            Spacer(Modifier.height(8.dp))
+        } else {
+            Text(stringResource(Res.string.firmware_update_version_title), style = MaterialTheme.typography.titleSmall)
+        }
+        VersionPicker(
+            releases = actions.versions,
+            selected = state.release.takeUnless { ownFileMode },
+            loading = false,
+            onSelect = actions.onSelectRelease,
+            emptyLabel = if (ownFileMode) Res.string.firmware_pick_version_manual else null,
+        )
+        Spacer(Modifier.height(16.dp))
+    }
+
     if (!state.isRecovery) SavedFirmwareChoice(actions, device.platformioTarget, state.release?.id)
 
     if ((device.isNrf52Arc || device.isUnidentified) && !state.isRecovery) {
@@ -1375,39 +1400,86 @@ private fun StandaloneChoiceCard(
                     stringResource(Res.string.firmware_update_version_title),
                     style = MaterialTheme.typography.titleSmall,
                 )
-                var versionMenu by remember { mutableStateOf(false) }
-                Box {
-                    OutlinedButton(
-                        onClick = { versionMenu = true },
-                        enabled = choice.releases.isNotEmpty(),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(
-                            choice.release?.id?.removePrefix("v")
-                                ?: stringResource(
-                                    if (choice.loading) {
-                                        Res.string.firmware_update_models_loading
-                                    } else {
-                                        Res.string.firmware_update_version_none
-                                    },
-                                ),
-                            maxLines = 1,
-                        )
-                    }
-                    DropdownMenu(expanded = versionMenu, onDismissRequest = { versionMenu = false }) {
-                        groupReleasesBySeries(choice.releases).forEach { (series, list) ->
-                            GroupHeader(series)
-                            list.forEach { release ->
-                                DropdownMenuItem(
-                                    text = { Text(release.id.removePrefix("v")) },
-                                    onClick = {
-                                        versionMenu = false
-                                        onSelectRelease(release)
-                                    },
-                                )
-                            }
-                        }
-                    }
+                VersionPicker(choice.releases, choice.release, choice.loading, onSelectRelease)
+            }
+        }
+    }
+}
+
+/** The model whose files are taken from the internet, of those matching the connected device. */
+@Composable
+private fun ModelPicker(model: DeviceHardware, models: List<DeviceHardware>, onSelect: (DeviceHardware) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        OutlinedButton(onClick = { expanded = true }, enabled = models.isNotEmpty(), modifier = Modifier.fillMaxWidth()) {
+            Text(
+                "${stringResource(Res.string.firmware_update_model_pick)}: ${model.displayName}",
+                maxLines = 1,
+            )
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            groupModelsByBrand(models).forEach { (brand, list) ->
+                GroupHeader(brand)
+                list.forEach { entry ->
+                    DropdownMenuItem(
+                        text = { Text(entry.displayName) },
+                        onClick = {
+                            expanded = false
+                            onSelect(entry)
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The button with the chosen version; it opens the list of all versions, grouped by series. */
+@Composable
+private fun VersionPicker(
+    releases: List<FirmwareRelease>,
+    selected: FirmwareRelease?,
+    loading: Boolean,
+    onSelect: (FirmwareRelease) -> Unit,
+    emptyLabel: StringResource? = null,
+) {
+    // Both sources can share a list: ours are marked, the version numbers alone would not tell.
+    val mixed = releases.any { it.releaseType == FirmwareReleaseType.MTSW } &&
+        releases.any { it.releaseType != FirmwareReleaseType.MTSW }
+    fun label(release: FirmwareRelease): String {
+        val version = release.id.removePrefix("v")
+        return if (mixed && release.releaseType == FirmwareReleaseType.MTSW) "MT_SW $version" else version
+    }
+    var versionMenu by remember { mutableStateOf(false) }
+    Box {
+        OutlinedButton(
+            onClick = { versionMenu = true },
+            enabled = releases.isNotEmpty(),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                selected?.let(::label)
+                    ?: stringResource(
+                        emptyLabel ?: if (loading) {
+                            Res.string.firmware_update_models_loading
+                        } else {
+                            Res.string.firmware_update_version_none
+                        },
+                    ),
+                maxLines = 1,
+            )
+        }
+        DropdownMenu(expanded = versionMenu, onDismissRequest = { versionMenu = false }) {
+            groupReleasesBySeries(releases).forEach { (series, list) ->
+                GroupHeader(series)
+                list.forEach { release ->
+                    DropdownMenuItem(
+                        text = { Text(label(release)) },
+                        onClick = {
+                            versionMenu = false
+                            onSelect(release)
+                        },
+                    )
                 }
             }
         }

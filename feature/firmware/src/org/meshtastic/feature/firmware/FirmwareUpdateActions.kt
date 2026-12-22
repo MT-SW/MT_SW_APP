@@ -98,4 +98,8 @@ data class FirmwareUpdateActions(
     val onShowConnectedDevice: (() -> Unit)? = null,
     val onSelectModel: (DeviceHardware) -> Unit = {},
     val onSelectRelease: (FirmwareRelease) -> Unit = {},
+    /** The versions of the chosen channel, for the choice by hand. */
+    val versions: List<FirmwareRelease> = emptyList(),
+    /** The models a connected device can be given by hand, next to an own file. */
+    val connectedModels: List<DeviceHardware> = emptyList(),
 )
