@@ -73,6 +73,12 @@ jobs:
 
       # Tylko gdy w repo są sekrety KEYSTORE / KEYSTORE_FILENAME / KEYSTORE_PROPERTIES; bez nich APK nie powstaje.
       # Release budowany jest bez podpisu i podpisywany po zbudowaniu (scripts/sign-release.sh).
+      - name: Require the signing secrets
+        if: ${{ env.KEYSTORE == '' }}
+        run: |
+          echo "::error::Brak sekretów KEYSTORE, KEYSTORE_FILENAME i KEYSTORE_PROPERTIES (Settings, Secrets and variables, Actions). Bez nich APK nie powstaje."
+          exit 1
+
       - name: Build and sign foss release APK
         if: ${{ env.KEYSTORE != '' }}
         run: |
