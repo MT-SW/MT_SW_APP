@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -62,8 +61,8 @@ import org.meshtastic.core.resources.translator_outgoing_send
 import org.meshtastic.core.resources.translator_outgoing_title
 import org.meshtastic.core.resources.translator_to
 import org.meshtastic.core.ui.component.AlertDialog
-import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.icon.Icon
@@ -125,26 +124,28 @@ internal fun OutgoingTranslateAction(
         exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.Start),
     ) {
         Row(modifier = modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.Start) {
-            AssistChip(
+            // Our own chip: its shadow hugs the button, the Material one drew its touch area over it.
+            GlassChoiceChip(
                 onClick = {
-                    original = textFieldState.text.toString().trim()
-                    open = true
+                    if (isEnabled) {
+                        original = textFieldState.text.toString().trim()
+                        open = true
+                    }
                 },
-                enabled = isEnabled,
-                label = { Text(stringResource(Res.string.translate), style = MaterialTheme.typography.labelMedium) },
-                leadingIcon = {
+                modifier = Modifier.padding(vertical = 4.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     Icon(
                         imageVector = MeshtasticIcons.Language,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                     )
-                },
-                colors =
-                AssistChipDefaults.assistChipColors(
-                    labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    leadingIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-            )
+                    Text(stringResource(Res.string.translate), style = MaterialTheme.typography.labelMedium)
+                }
+            }
         }
     }
 
