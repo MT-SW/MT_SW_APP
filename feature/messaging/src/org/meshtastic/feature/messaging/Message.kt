@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -203,6 +204,7 @@ private const val MAX_LINES = 3
 private val INPUT_BOTTOM_GAP = 20.dp
 
 // Minimum draft length before the markdown formatting toolbar appears (matches the iOS client).
+private val COMPOSER_ROW_MIN_HEIGHT = 44.dp
 private const val FORMATTING_TOOLBAR_MIN_CHARS = 3
 
 // Byte counter appears only once the draft is within this much of the limit.
@@ -1307,7 +1309,10 @@ internal fun MessageInput(
             MentionSuggestions(suggestions = suggestions, onPick = ::insertMention)
         }
         // One row above the field: the translate chip on the left, the formatting buttons on the right edge.
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        // While writing, the row keeps its height when it empties on sending: the list would otherwise drop by it
+        // and be pushed up again by the new message a moment later.
+        val rowHeight = if (isFocused) Modifier.heightIn(min = COMPOSER_ROW_MIN_HEIGHT) else Modifier
+        Row(modifier = Modifier.fillMaxWidth().then(rowHeight), verticalAlignment = Alignment.CenterVertically) {
             OutgoingTranslateAction(
                 textFieldState = textFieldState,
                 isEnabled = isEnabled,

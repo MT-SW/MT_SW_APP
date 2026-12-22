@@ -299,7 +299,9 @@ fun Modifier.smoothHeight(): Modifier {
             val millis = (SETTLE_HEIGHT_MS * scale).roundToInt().coerceAtLeast(1)
             scope.launch { height.animateTo(placeable.height, tween(millis)) }
         }
-        layout(placeable.width, height.value) { placeable.place(0, 0) }
+        // Held by the bottom edge: these things sit on what is below them (the list counts from the bottom), so a
+        // top-aligned one would hop up first and slide back.
+        layout(placeable.width, height.value) { placeable.place(0, height.value - placeable.height) }
     }
 }
 
