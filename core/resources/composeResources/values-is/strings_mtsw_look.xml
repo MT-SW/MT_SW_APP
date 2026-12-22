@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Spila</string>
+    <string name="journal_filter_all">Allt</string>
+    <string name="journal_filter_private">Einkaskilaboð</string>
+    <string name="journal_filter_channel">Úr rásum</string>
+    <string name="netmqtt_off">Slökkt</string>
+    <string name="nethistory_fill_title">Hve langt aftur á að fylla upp</string>
+    <string name="nethistory_fill_hint">Þetta verður forvalið þegar ýtt er á skýið í rás; þar má samt velja annað.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Hrát</string>
+    <string name="journal_filter_all">Vše</string>
+    <string name="journal_filter_private">Soukromé</string>
+    <string name="journal_filter_channel">Z kanálů</string>
+    <string name="netmqtt_off">Vypnuto</string>
+    <string name="nethistory_fill_title">Jak daleko zpět doplňovat</string>
+    <string name="nethistory_fill_hint">Toto bude předvybráno po stisknutí obláčku v kanálu; tam můžete zvolit i jinak.</string>
+</resources>

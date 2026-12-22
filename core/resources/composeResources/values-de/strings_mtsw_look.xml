@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Spielen</string>
+    <string name="journal_filter_all">Alle</string>
+    <string name="journal_filter_private">Privat</string>
+    <string name="journal_filter_channel">Aus Kanälen</string>
+    <string name="netmqtt_off">Aus</string>
+    <string name="nethistory_fill_title">Wie weit zurück ergänzen</string>
+    <string name="nethistory_fill_hint">Dies ist vorausgewählt, wenn du im Kanal auf die Wolke tippst; dort kannst du auch anders wählen.</string>
+</resources>

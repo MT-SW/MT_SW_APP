@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">遊ぶ</string>
+    <string name="journal_filter_all">すべて</string>
+    <string name="journal_filter_private">ダイレクト</string>
+    <string name="journal_filter_channel">チャンネル</string>
+    <string name="netmqtt_off">オフ</string>
+    <string name="nethistory_fill_title">どこまでさかのぼって補完するか</string>
+    <string name="nethistory_fill_hint">チャンネルで雲を押すと、この値が選ばれています。そこで変更もできます。</string>
+</resources>

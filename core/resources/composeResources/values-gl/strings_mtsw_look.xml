@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Xogar</string>
+    <string name="journal_filter_all">Todas</string>
+    <string name="journal_filter_private">Privadas</string>
+    <string name="journal_filter_channel">Das canles</string>
+    <string name="netmqtt_off">Desactivado</string>
+    <string name="nethistory_fill_title">Ata canto atrás completar</string>
+    <string name="nethistory_fill_hint">Isto aparecerá marcado ao premer a nube dunha canle; alí aínda pode escoller outra cousa.</string>
+</resources>

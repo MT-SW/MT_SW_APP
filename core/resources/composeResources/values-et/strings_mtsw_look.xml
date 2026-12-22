@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Mängi</string>
+    <string name="journal_filter_all">Kõik</string>
+    <string name="journal_filter_private">Privaatsed</string>
+    <string name="journal_filter_channel">Kanalitest</string>
+    <string name="netmqtt_off">Väljas</string>
+    <string name="nethistory_fill_title">Kui kaugele tagasi täiendada</string>
+    <string name="nethistory_fill_hint">See on eelvalitud, kui vajutate kanalis pilve; seal saab valida ka muud.</string>
+</resources>

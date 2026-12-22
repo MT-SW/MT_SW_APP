@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Spelen</string>
+    <string name="journal_filter_all">Alle</string>
+    <string name="journal_filter_private">Privé</string>
+    <string name="journal_filter_channel">Uit kanalen</string>
+    <string name="netmqtt_off">Uit</string>
+    <string name="nethistory_fill_title">Hoe ver terug aanvullen</string>
+    <string name="nethistory_fill_hint">Dit is vooraf gekozen als je in een kanaal op de wolk drukt; daar kun je nog anders kiezen.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Imir</string>
+    <string name="journal_filter_all">Gach ceann</string>
+    <string name="journal_filter_private">Príobháideach</string>
+    <string name="journal_filter_channel">Ó chainéil</string>
+    <string name="netmqtt_off">As</string>
+    <string name="nethistory_fill_title">Cé chomh fada siar le líonadh</string>
+    <string name="nethistory_fill_hint">Beidh sé seo roghnaithe nuair a bhrúnn tú an scamall sa chainéal; is féidir rogha eile a dhéanamh ansin.</string>
+</resources>

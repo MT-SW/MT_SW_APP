@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Oyna</string>
+    <string name="journal_filter_all">Tümü</string>
+    <string name="journal_filter_private">Özel</string>
+    <string name="journal_filter_channel">Kanallardan</string>
+    <string name="netmqtt_off">Kapalı</string>
+    <string name="nethistory_fill_title">Ne kadar geriye dönük tamamlansın</string>
+    <string name="nethistory_fill_hint">Kanalda buluta bastığınızda bu seçili olur; orada yine farklı seçebilirsiniz.</string>
+</resources>

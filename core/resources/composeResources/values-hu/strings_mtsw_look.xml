@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Játék</string>
+    <string name="journal_filter_all">Összes</string>
+    <string name="journal_filter_private">Privát</string>
+    <string name="journal_filter_channel">Csatornákból</string>
+    <string name="netmqtt_off">Kikapcsolva</string>
+    <string name="nethistory_fill_title">Meddig visszamenőleg pótoljon</string>
+    <string name="nethistory_fill_hint">Ez lesz előre kiválasztva, ha a csatornában a felhőre koppint; ott mást is választhat.</string>
+</resources>

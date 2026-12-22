@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Spela</string>
+    <string name="journal_filter_all">Alla</string>
+    <string name="journal_filter_private">Privata</string>
+    <string name="journal_filter_channel">Från kanaler</string>
+    <string name="netmqtt_off">Av</string>
+    <string name="nethistory_fill_title">Hur långt tillbaka ska fyllas i</string>
+    <string name="nethistory_fill_hint">Detta är förvalt när du trycker på molnet i en kanal; där kan du ändå välja annat.</string>
+</resources>

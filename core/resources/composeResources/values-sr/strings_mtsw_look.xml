@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Играј</string>
+    <string name="journal_filter_all">Све</string>
+    <string name="journal_filter_private">Приватне</string>
+    <string name="journal_filter_channel">Из канала</string>
+    <string name="netmqtt_off">Искључено</string>
+    <string name="nethistory_fill_title">Колико уназад допуњавати</string>
+    <string name="nethistory_fill_hint">Ово ће бити изабрано када притиснете облак у каналу; тамо и даље можете изабрати другачије.</string>
+</resources>

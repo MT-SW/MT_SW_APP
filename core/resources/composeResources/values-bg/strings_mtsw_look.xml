@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Играй</string>
+    <string name="journal_filter_all">Всички</string>
+    <string name="journal_filter_private">Лични</string>
+    <string name="journal_filter_channel">От каналите</string>
+    <string name="netmqtt_off">Изключено</string>
+    <string name="nethistory_fill_title">Колко назад да се допълва</string>
+    <string name="nethistory_fill_hint">Това ще е избрано след натискане на облака в канала; там пак можете да изберете друго.</string>
+</resources>

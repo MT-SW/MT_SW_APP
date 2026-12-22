@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">العب</string>
+    <string name="journal_filter_all">الكل</string>
+    <string name="journal_filter_private">خاصة</string>
+    <string name="journal_filter_channel">من القنوات</string>
+    <string name="netmqtt_off">متوقف</string>
+    <string name="nethistory_fill_title">إلى أي مدى في الماضي يتم الإكمال</string>
+    <string name="nethistory_fill_hint">سيكون هذا محددًا بعد الضغط على السحابة في القناة، ويمكنك هناك اختيار غيره.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Žaisti</string>
+    <string name="journal_filter_all">Visos</string>
+    <string name="journal_filter_private">Privačios</string>
+    <string name="journal_filter_channel">Iš kanalų</string>
+    <string name="netmqtt_off">Išjungta</string>
+    <string name="nethistory_fill_title">Kiek laiko atgal papildyti</string>
+    <string name="nethistory_fill_hint">Tai bus parinkta iš anksto paspaudus debesį kanale; ten galima pasirinkti ir kitaip.</string>
+</resources>

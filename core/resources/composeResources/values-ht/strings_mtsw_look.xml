@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Jwe</string>
+    <string name="journal_filter_all">Tout</string>
+    <string name="journal_filter_private">Prive</string>
+    <string name="journal_filter_channel">Nan chanèl yo</string>
+    <string name="netmqtt_off">Etenn</string>
+    <string name="nethistory_fill_title">Jiska ki lè dèyè pou konplete</string>
+    <string name="nethistory_fill_hint">Sa ap deja chwazi lè ou peze nwaj la nan yon chanèl; ou ka toujou chwazi yon lòt bagay la.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Грати</string>
+    <string name="journal_filter_all">Усі</string>
+    <string name="journal_filter_private">Приватні</string>
+    <string name="journal_filter_channel">З каналів</string>
+    <string name="netmqtt_off">Вимкнено</string>
+    <string name="nethistory_fill_title">Наскільки далеко назад доповнювати</string>
+    <string name="nethistory_fill_hint">Це буде вибрано після натискання на хмарку в каналі; там можна вибрати інше.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Igraj</string>
+    <string name="journal_filter_all">Vsa</string>
+    <string name="journal_filter_private">Zasebna</string>
+    <string name="journal_filter_channel">Iz kanalov</string>
+    <string name="netmqtt_off">Izklopljeno</string>
+    <string name="nethistory_fill_title">Kako daleč nazaj dopolniti</string>
+    <string name="nethistory_fill_hint">To bo vnaprej izbrano, ko pritisnete oblak v kanalu; tam lahko še vedno izberete drugače.</string>
+</resources>

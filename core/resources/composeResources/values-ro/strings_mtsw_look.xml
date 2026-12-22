@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Joacă</string>
+    <string name="journal_filter_all">Toate</string>
+    <string name="journal_filter_private">Private</string>
+    <string name="journal_filter_channel">Din canale</string>
+    <string name="netmqtt_off">Oprit</string>
+    <string name="nethistory_fill_title">Cât de mult în urmă să completeze</string>
+    <string name="nethistory_fill_hint">Aceasta va fi preselectată când apăsați norul într-un canal; acolo puteți alege altceva.</string>
+</resources>

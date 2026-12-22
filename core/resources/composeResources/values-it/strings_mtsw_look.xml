@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Gioca</string>
+    <string name="journal_filter_all">Tutti</string>
+    <string name="journal_filter_private">Privati</string>
+    <string name="journal_filter_channel">Dai canali</string>
+    <string name="netmqtt_off">Disattivato</string>
+    <string name="nethistory_fill_title">Quanto indietro completare</string>
+    <string name="nethistory_fill_hint">Sarà preselezionato toccando la nuvola in un canale; lì puoi comunque scegliere diversamente.</string>
+</resources>

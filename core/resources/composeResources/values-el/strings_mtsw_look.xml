@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Παίξε</string>
+    <string name="journal_filter_all">Όλα</string>
+    <string name="journal_filter_private">Ιδιωτικά</string>
+    <string name="journal_filter_channel">Από κανάλια</string>
+    <string name="netmqtt_off">Ανενεργό</string>
+    <string name="nethistory_fill_title">Πόσο πίσω να συμπληρώνεται</string>
+    <string name="nethistory_fill_hint">Αυτό θα είναι προεπιλεγμένο όταν πατάτε το σύννεφο σε ένα κανάλι· εκεί μπορείτε να επιλέξετε και άλλο.</string>
+</resources>

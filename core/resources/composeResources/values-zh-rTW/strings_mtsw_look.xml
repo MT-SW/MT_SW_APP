@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">開始</string>
+    <string name="journal_filter_all">全部</string>
+    <string name="journal_filter_private">私訊</string>
+    <string name="journal_filter_channel">來自頻道</string>
+    <string name="netmqtt_off">關閉</string>
+    <string name="nethistory_fill_title">向前補齊多久</string>
+    <string name="nethistory_fill_hint">在頻道中按下雲朵後會預先選取此項；在那裡仍可另選。</string>
+</resources>

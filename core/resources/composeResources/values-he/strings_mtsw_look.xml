@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">שחק</string>
+    <string name="journal_filter_all">הכול</string>
+    <string name="journal_filter_private">פרטיות</string>
+    <string name="journal_filter_channel">מערוצים</string>
+    <string name="netmqtt_off">כבוי</string>
+    <string name="nethistory_fill_title">כמה אחורה להשלים</string>
+    <string name="nethistory_fill_hint">זה יסומן מראש בלחיצה על הענן בערוץ; שם עדיין אפשר לבחור אחרת.</string>
+</resources>

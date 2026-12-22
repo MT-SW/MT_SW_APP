@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Spill</string>
+    <string name="journal_filter_all">Alle</string>
+    <string name="journal_filter_private">Private</string>
+    <string name="journal_filter_channel">Fra kanaler</string>
+    <string name="netmqtt_off">Av</string>
+    <string name="nethistory_fill_title">Hvor langt tilbake det skal fylles ut</string>
+    <string name="nethistory_fill_hint">Dette er forhåndsvalgt når du trykker på skyen i en kanal; der kan du fortsatt velge noe annet.</string>
+</resources>

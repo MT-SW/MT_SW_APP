@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Гуляць</string>
+    <string name="journal_filter_all">Усе</string>
+    <string name="journal_filter_private">Асабістыя</string>
+    <string name="journal_filter_channel">З каналаў</string>
+    <string name="netmqtt_off">Выключана</string>
+    <string name="nethistory_fill_title">Наколькі далёка назад дапаўняць</string>
+    <string name="nethistory_fill_hint">Гэта будзе выбрана пасля націскання на воблака ў канале; там можна выбраць іншае.</string>
+</resources>

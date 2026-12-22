@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">플레이</string>
+    <string name="journal_filter_all">전체</string>
+    <string name="journal_filter_private">개인</string>
+    <string name="journal_filter_channel">채널</string>
+    <string name="netmqtt_off">끄기</string>
+    <string name="nethistory_fill_title">얼마나 이전까지 채울지</string>
+    <string name="nethistory_fill_hint">채널에서 구름을 누르면 이 값이 선택되어 있으며, 거기서 다르게 고를 수도 있습니다.</string>
+</resources>

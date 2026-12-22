@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Pelaa</string>
+    <string name="journal_filter_all">Kaikki</string>
+    <string name="journal_filter_private">Yksityiset</string>
+    <string name="journal_filter_channel">Kanavilta</string>
+    <string name="netmqtt_off">Pois</string>
+    <string name="nethistory_fill_title">Kuinka kauas taaksepäin täydennetään</string>
+    <string name="nethistory_fill_hint">Tämä on esivalittuna, kun painat kanavan pilveä; siellä voit silti valita toisin.</string>
+</resources>

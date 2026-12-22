@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Luaj</string>
+    <string name="journal_filter_all">Të gjitha</string>
+    <string name="journal_filter_private">Private</string>
+    <string name="journal_filter_channel">Nga kanalet</string>
+    <string name="netmqtt_off">Fikur</string>
+    <string name="nethistory_fill_title">Sa larg në të kaluarën të plotësohet</string>
+    <string name="nethistory_fill_hint">Kjo do të jetë e zgjedhur kur shtypni renë te një kanal; aty mund të zgjidhni ndryshe.</string>
+</resources>

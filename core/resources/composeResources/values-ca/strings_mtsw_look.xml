@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_start">Juga</string>
+    <string name="journal_filter_all">Tots</string>
+    <string name="journal_filter_private">Privats</string>
+    <string name="journal_filter_channel">Dels canals</string>
+    <string name="netmqtt_off">Desactivat</string>
+    <string name="nethistory_fill_title">Fins quan enrere completar</string>
+    <string name="nethistory_fill_hint">Això estarà marcat en prémer el núvol d’un canal; allà encara podeu triar una altra cosa.</string>
+</resources>
