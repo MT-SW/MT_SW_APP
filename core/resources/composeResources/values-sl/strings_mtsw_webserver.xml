@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Mogoče je tudi, da naprava nima spletnega strežnika (nima ga vsaka strojna programska oprema). Aplikacija za telefon in računalnik se poveže samo z naslovom IP, v brskalniku pa to deluje le z aplikacijo, zagnano na vašem računalniku.</string>
+</resources>

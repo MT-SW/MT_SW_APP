@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Também pode ser que o dispositivo não tenha servidor web (nem todo firmware tem). O app de celular e computador conecta só pelo endereço IP; no navegador isso só funciona com o app rodando no seu computador.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Az is lehet, hogy az eszközön nincs webszerver (nem minden firmware tartalmazza). A telefonos és számítógépes alkalmazás pusztán IP-címmel csatlakozik, böngészőben ez csak a saját számítógépen futtatott alkalmazással működik.</string>
+</resources>

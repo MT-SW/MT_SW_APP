@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Li posib tou aparèy la pa gen sèvè entènèt (se pa tout lojisyèl ki genyen l). Aplikasyon telefòn ak òdinatè a konekte ak adrès IP sèlman; nan navigatè a sa mache sèlman ak aplikasyon ki lanse sou pwòp òdinatè ou.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Tamén pode que o dispositivo non teña servidor web (non todos os firmwares o teñen). A aplicación de móbil e de ordenador conéctase só co enderezo IP; no navegador isto só funciona coa aplicación executada no teu ordenador.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Het kan ook zijn dat het apparaat geen webserver heeft (niet alle firmware heeft die). De app voor telefoon en computer verbindt met alleen het IP-adres; in de browser werkt dat alleen met de app op je eigen computer.</string>
+</resources>

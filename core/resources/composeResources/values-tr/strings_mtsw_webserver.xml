@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Cihazda web sunucusu olmayabilir (her donanım yazılımında bulunmaz). Telefon ve bilgisayar uygulaması yalnızca IP adresiyle bağlanır; tarayıcıda bu yalnızca kendi bilgisayarınızda çalıştırılan uygulamayla olur.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">ייתכן גם שאין בהתקן שרת אינטרנט (לא לכל קושחה יש). האפליקציה לטלפון ולמחשב מתחברת לפי כתובת IP בלבד, ובדפדפן זה עובד רק עם אפליקציה שרצה על המחשב שלכם.</string>
+</resources>

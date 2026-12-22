@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Il se peut aussi que l'appareil n'ait pas de serveur web (tous les micrologiciels n'en ont pas). L'application sur téléphone et ordinateur se connecte avec la seule adresse IP ; dans un navigateur, cela ne marche qu'avec l'application lancée sur votre ordinateur.</string>
+</resources>

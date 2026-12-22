@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">È anche possibile che il dispositivo non abbia un server web (non tutti i firmware lo hanno). L'app per telefono e computer si collega con il solo indirizzo IP; nel browser funziona solo con l'app avviata sul tuo computer.</string>
+</resources>

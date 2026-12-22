@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Võimalik ka, et seadmel pole veebiserverit (igal püsivaral seda pole). Telefoni- ja arvutirakendus ühendub ainult IP-aadressiga, brauseris töötab see vaid oma arvutis käivitatud rakendusega.</string>
+</resources>

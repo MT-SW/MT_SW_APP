@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">장치에 웹 서버가 없을 수도 있습니다(모든 펌웨어에 있는 것은 아닙니다). 휴대전화와 컴퓨터 앱은 IP 주소만으로 연결하지만, 브라우저에서는 내 컴퓨터에서 실행한 앱으로만 가능합니다.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">قد لا يحتوي الجهاز على خادم ويب (ليست كل البرامج الثابتة تتضمنه). تطبيقا الهاتف والحاسوب يتصلان بعنوان IP وحده، أما في المتصفح فيعمل ذلك فقط مع تطبيق يعمل على حاسوبك.</string>
+</resources>

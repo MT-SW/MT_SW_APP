@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Je tiež možné, že zariadenie nemá webový server (nemá ho každý firmvér). Aplikácia pre telefón a počítač sa pripojí len cez IP adresu, v prehliadači to funguje iba s aplikáciou spustenou na vašom počítači.</string>
+</resources>

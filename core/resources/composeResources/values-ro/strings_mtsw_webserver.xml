@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Este posibil ca dispozitivul să nu aibă server web (nu orice firmware îl are). Aplicația pentru telefon și calculator se conectează doar cu adresa IP; în browser funcționează numai cu aplicația pornită pe calculatorul dumneavoastră.</string>
+</resources>

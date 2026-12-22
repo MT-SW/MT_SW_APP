@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">裝置也可能沒有網頁伺服器（並非所有韌體都有）。手機與電腦版應用程式只需 IP 位址即可連線；在瀏覽器中，僅當應用程式在您自己的電腦上執行時才可以。</string>
+</resources>

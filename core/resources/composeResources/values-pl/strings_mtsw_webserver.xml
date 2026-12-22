@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Możliwe też, że urządzenie nie ma serwera WWW (nie każde oprogramowanie go ma). Aplikacja na telefon i komputer łączy się wtedy po samym adresie IP, a w przeglądarce działa to tylko z aplikacją uruchomioną na własnym komputerze.</string>
+</resources>

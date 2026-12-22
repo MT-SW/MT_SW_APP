@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Mund që pajisja të mos ketë server web (jo çdo firmware e ka). Aplikacioni për telefon dhe kompjuter lidhet vetëm me adresën IP; në shfletues kjo punon vetëm me aplikacionin e nisur në kompjuterin tuaj.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Gali būti ir taip, kad įrenginyje nėra žiniatinklio serverio (jį turi ne kiekviena programinė įranga). Telefono ir kompiuterio programa jungiasi vien IP adresu, o naršyklėje tai veikia tik su savo kompiuteryje paleista programa.</string>
+</resources>

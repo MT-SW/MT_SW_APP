@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Det kan også hende at enheten ikke har en webserver (ikke all fastvare har det). Appen for telefon og datamaskin kobler til med bare IP-adressen; i nettleseren virker dette bare med appen kjørt på din egen datamaskin.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">B'fhéidir nach bhfuil freastalaí gréasáin ar an ngléas (níl sé ag gach dochtearraí). Ceanglaíonn aip an ghutháin agus an ríomhaire leis an seoladh IP amháin; sa bhrabhsálaí ní oibríonn sé sin ach leis an aip ar do ríomhaire féin.</string>
+</resources>

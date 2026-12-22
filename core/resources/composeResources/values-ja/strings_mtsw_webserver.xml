@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">デバイスにウェブサーバーがない可能性もあります（すべてのファームウェアにあるわけではありません）。スマートフォンとパソコンのアプリはIPアドレスだけで接続できますが、ブラウザーでは自分のパソコンで起動したアプリでのみ可能です。</string>
+</resources>

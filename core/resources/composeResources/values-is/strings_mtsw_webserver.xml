@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Einnig getur verið að tækið hafi engan vefþjón (ekki allur fastbúnaður hefur hann). Síma- og tölvuforritið tengist með IP-tölunni einni, en í vafra virkar það aðeins með forriti sem keyrt er á eigin tölvu.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Moguće je i da uređaj nema web poslužitelj (nema ga svaki firmware). Aplikacija za telefon i računalo povezuje se samo IP adresom, a u pregledniku to radi samo s aplikacijom pokrenutom na vašem računalu.</string>
+</resources>

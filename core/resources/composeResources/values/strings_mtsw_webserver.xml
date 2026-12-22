@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">The radio may also have no web server (not every firmware has one). The phone and computer apps still connect by IP address alone; in a browser this works only with the app run on your own computer.</string>
+</resources>

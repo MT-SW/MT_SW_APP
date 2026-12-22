@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Também é possível que o dispositivo não tenha servidor web (nem todo o firmware o tem). A aplicação para telemóvel e computador liga-se apenas pelo endereço IP; no navegador isto só funciona com a aplicação executada no seu computador.</string>
+</resources>

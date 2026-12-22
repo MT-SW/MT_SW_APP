@@ -31,6 +31,7 @@ import org.meshtastic.core.resources.websocket_browser_tls_failed
 import org.meshtastic.core.resources.websocket_connect_failed
 import org.meshtastic.core.resources.websocket_handshake_rejected
 import org.meshtastic.core.resources.websocket_message_too_big
+import org.meshtastic.core.resources.websocket_no_web_server_hint
 import org.meshtastic.core.resources.websocket_not_supported
 import org.meshtastic.core.resources.websocket_raw_tcp_port_browser
 import org.meshtastic.core.resources.websocket_replaced_by_another_client
@@ -44,17 +45,31 @@ import org.meshtastic.core.resources.websocket_tls_failed
 internal suspend fun connectionErrorText(reason: TransportDisconnectReason, address: String? = null): String =
     safeCatchingAll {
         val arg = connectionErrorArg(reason, address)
-        when {
-            arg != null -> getStringSuspend(reason.toConnectionErrorMessage(), arg)
+        val message =
+            when {
+                arg != null -> getStringSuspend(reason.toConnectionErrorMessage(), arg)
 
-            // A URL the certificate page can't be read from gets the plain message, not a raw placeholder.
-            reason == TransportDisconnectReason.WebSocketBrowserTlsFailed ->
-                getStringSuspend(Res.string.websocket_connect_failed)
+                // A URL the certificate page can't be read from gets the plain message, not a raw placeholder.
+                reason == TransportDisconnectReason.WebSocketBrowserTlsFailed ->
+                    getStringSuspend(Res.string.websocket_connect_failed)
 
-            else -> getStringSuspend(reason.toConnectionErrorMessage())
+                else -> getStringSuspend(reason.toConnectionErrorMessage())
+            }
+        // MT_SW: a radio without a web server fails exactly like an unreachable one, so say that too.
+        if (reason in NO_WEB_SERVER_REASONS) {
+            "$message ${getStringSuspend(Res.string.websocket_no_web_server_hint)}"
+        } else {
+            message
         }
     }
         .getOrDefault(reason.name)
+
+private val NO_WEB_SERVER_REASONS =
+    setOf(
+        TransportDisconnectReason.WebSocketConnectFailed,
+        TransportDisconnectReason.WebSocketBrowserTlsFailed,
+        TransportDisconnectReason.WebSocketBrowserInsecureBlocked,
+    )
 
 /** The format argument [reason]'s message takes for the radio at [address]: the page that accepts its certificate. */
 internal fun connectionErrorArg(reason: TransportDisconnectReason, address: String?): String? =

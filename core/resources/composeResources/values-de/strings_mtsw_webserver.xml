@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Möglicherweise hat das Gerät auch keinen Webserver (nicht jede Firmware hat einen). Die Apps für Telefon und Computer verbinden sich allein über die IP-Adresse; im Browser geht das nur mit der App, die auf dem eigenen Computer läuft.</string>
+</resources>

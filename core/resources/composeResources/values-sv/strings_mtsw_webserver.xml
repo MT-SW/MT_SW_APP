@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">Det kan också vara så att enheten saknar webbserver (all fast programvara har inte det). Appen för telefon och dator ansluter med enbart IP-adressen; i webbläsaren fungerar det bara med appen körd på din egen dator.</string>
+</resources>

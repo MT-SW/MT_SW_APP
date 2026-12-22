@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">设备也可能没有网页服务器（并非所有固件都有）。手机和电脑版应用只需 IP 地址即可连接；在浏览器中，仅当应用运行在您自己的电脑上时才可以。</string>
+</resources>

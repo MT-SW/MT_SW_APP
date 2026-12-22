@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="websocket_no_web_server_hint">On myös mahdollista, ettei laitteessa ole verkkopalvelinta (kaikissa laiteohjelmistoissa sitä ei ole). Puhelin- ja tietokonesovellus yhdistää pelkällä IP-osoitteella, selaimessa se toimii vain omalla tietokoneella käynnistetyn sovelluksen kanssa.</string>
+</resources>
