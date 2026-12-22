@@ -1,5 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
+- **Znajdź najlepsze miejsce (MT_SW Planner).** Szuka wokół punktu miejsca o największym zasięgu (bierze pod uwagę sam teren). Najlepsze miejsce w pobliżu.
 - **Płynne animacje (wszystkie wersje).** Ustawienia → Wygląd: przejścia między ekranami, pojawianie się kart i okien, przesuwanie wierszy list i wiadomości, trasa na mapie, pierścień na mapie wokół węzła, który wysłał wiadomość, rysowanie wykresów (też w Zdrowiu sieci), płynna zmiana kolorów i liczb (jakość sygnału, bateria) oraz rozwijanie sekcji. Każdy rodzaj ma własny styl do wyboru i własny suwak skali od wyłączonych do ×4 w małych krokach. Przy przejściach mapa tylko przenika, żeby jej przesuwanie było płynne. Niesprawdzone na urządzeniu.
 - Częstość danych w „Dane, logi i diagnostyka”: odczyty na wykresach i zapis danych własnego urządzenia co 1, 5, 15, 30 lub 60 minut. Tylko dla urządzenia, z którym jesteś połączony.
 - **Odświeżanie w tle (iPhone i iPad).** Funkcje MT_SW → Praca w tle: system co jakiś czas budzi aplikację na chwilę, bez zgody na lokalizację. Domyślnie włączone; porę wybiera system.

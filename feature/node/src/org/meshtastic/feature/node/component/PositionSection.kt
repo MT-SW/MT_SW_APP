@@ -18,6 +18,8 @@
 
 package org.meshtastic.feature.node.component
 
+import org.meshtastic.core.resources.planner_site_near_node
+import org.meshtastic.core.ui.util.BestSiteRequest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -59,6 +61,7 @@ import org.meshtastic.core.resources.planner_title
 import org.meshtastic.core.resources.trips_title
 import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.icon.CellTower
+import org.meshtastic.core.ui.icon.PinDrop
 import org.meshtastic.core.ui.icon.CenterFocusStrong
 import org.meshtastic.core.ui.icon.Compass
 import org.meshtastic.core.ui.icon.Distance
@@ -198,6 +201,23 @@ internal fun PositionInlineContent(
             Spacer(Modifier.width(6.dp))
             Text(
                 text = stringResource(Res.string.planner_title),
+                style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        FilledTonalButton(
+            onClick = {
+                BestSiteRequest.requested.value = true
+                onAction(NodeDetailAction.Navigate(MapRoute.Map(plannerNodeNum = node.num)))
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Icon(MeshtasticIcons.PinDrop, null, Modifier.size(ButtonDefaults.IconSize))
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = stringResource(Res.string.planner_site_near_node),
                 style = MaterialTheme.typography.labelLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

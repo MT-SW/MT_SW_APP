@@ -1,5 +1,6 @@
 # 6 | Versio v6 (2.8.6)
 ## new | Uudet toiminnot
+- **Etsi paras paikka (MT_SW Planner).** Etsii pisteen ympäriltä laajimman kantaman paikan (vain maasto). Paras paikka lähellä.
 - **Sujuvat animaatiot (kaikki versiot).** Asetukset → Ulkoasu: siirtymät näyttöjen välillä, korttien ja ikkunoiden ilmestyminen, listarivien ja viestien liukuminen, reitti kartalla, rengas kartalla viestin lähettäneen solmun ympärillä, kaavioiden piirtyminen (myös Verkon terveydessä), sujuvat värin ja lukujen muutokset (signaalin laatu, akku) sekä osioiden laajeneminen. Jokaisella tyypillä on oma valittava tyyli ja oma mittakaavan liukusäädin pois päältä ×4:een pienin askelin. Siirtymissä kartta vain häivyttyy, jotta siirtely pysyy sujuvana. Ei tarkistettu laitteella.
 - Datan tiheys kohdassa ”Data, lokit ja diagnostiikka”: kaavioiden lukemat ja oman laitteesi datan tallennus 1, 5, 15, 30 tai 60 minuutin välein. Vain siihen laitteeseen, johon olet yhteydessä.
 - **Taustapäivitys (iPhone ja iPad).** MT_SW-toiminnot → Taustatyö: järjestelmä herättää sovelluksen hetkeksi silloin tällöin, ilman lupaa sijaintiin. Oletuksena päällä; ajankohdan valitsee järjestelmä.

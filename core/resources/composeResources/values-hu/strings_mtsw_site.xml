@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">A legjobb hely keresése</string>
+    <string name="planner_site_hint">A pont körül a legnagyobb hatótávú helyet keresi (csak a domborzat alapján).</string>
+    <string name="planner_site_mine">A saját helyem körül</string>
+    <string name="planner_site_near_node">Legjobb hely a közelben</string>
+    <string name="planner_site_radius">Keresési sugár</string>
+    <string name="planner_site_result">%1$d. %2$s km-re, irány %3$d°, lefedettség %4$s</string>
+    <string name="planner_site_use">Ide állít</string>
+</resources>

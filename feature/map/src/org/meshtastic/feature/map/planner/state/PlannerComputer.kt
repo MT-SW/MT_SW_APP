@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.feature.map.planner.Atmosphere
+import org.meshtastic.feature.map.planner.BestSite
 import org.meshtastic.feature.map.planner.Coverage
 import org.meshtastic.feature.map.planner.CoverageInput
 import org.meshtastic.feature.map.planner.CoverageResult
@@ -44,6 +45,7 @@ import org.meshtastic.feature.map.planner.LinkInput
 import org.meshtastic.feature.map.planner.LinkResult
 import org.meshtastic.feature.map.planner.PathProfile
 import org.meshtastic.feature.map.planner.ProfileSeries
+import org.meshtastic.feature.map.planner.SiteCandidate
 import org.meshtastic.feature.map.planner.data.ClutterMap
 import org.meshtastic.feature.map.planner.data.ClutterProgress
 import org.meshtastic.feature.map.planner.data.NoClutterSource
@@ -302,6 +304,45 @@ class PlannerComputer(
         }
     }
 
+    /**
+     * The best places for the station of [PlannerUiState.coverageSide] within [PlannerUiState.siteRadiusKm] of its
+     * point, judged by the reach over the bare terrain.
+     */
+    suspend fun findBestSites(state: PlannerUiState, onProgress: (Float) -> Unit = {}): List<SiteCandidate> {
+        val end = state.end(state.coverageSide)
+        val center = end.point ?: throw IllegalArgumentException("coverage side has no point")
+        val range = min(state.coverageMaxRangeKm, MAX_SITE_RANGE_KM)
+        val sampler = elevation.prepareArea(center, state.siteRadiusKm + range)
+        val input =
+            CoverageInput(
+                center = center,
+                groundAltM = 0.0,
+                antennaHeightM = end.antennaHeightM,
+                txPowerDbm = end.txPowerDbm,
+                antennaGainDbi = end.antennaGainDbi,
+                feederLossDb = end.feederLossDb,
+                directional = end.patternKind.directional,
+                azimuthDeg = end.azimuthDeg,
+                beamwidthDeg = end.beamwidthDeg,
+                frontToBackDb = end.frontToBackDb,
+                tiltDeg = end.tiltDeg,
+                rxAntennaHeightM = state.coverageRxHeightM,
+                rxGainDbi = state.coverageRxGainDbi,
+                frequencyMHz = state.frequencyMHz,
+                bandwidthKhz = state.bandwidthKhz,
+                spreadingFactor = state.spreadingFactor,
+                noiseFigureDb = state.noiseFigureDb,
+                kFactor = state.kFactor,
+                surfaceRefractivity = state.surfaceRefractivity,
+                extraLossDb = state.extraLossDb,
+                groundReflection = state.groundReflection,
+                maxRangeKm = range,
+            )
+        return withContext(computeDispatcher) {
+            BestSite.find(input, state.siteRadiusKm * 1000.0, sampler, onProgress)
+        }
+    }
+
     // ---- helpers ----
 
     private suspend fun incomplete(pa: GeoPoint?, pb: GeoPoint?): PlannerResults {
@@ -434,6 +475,8 @@ class PlannerComputer(
         }
 
         const val MIN_DISTANCE_M = 10.0
+
+        const val MAX_SITE_RANGE_KM = 30.0
         private const val WEATHER_CACHE_MS = 15 * 60 * 1000L
         private const val STD_TEMP_C = 15.0
         private const val STD_PRESSURE_HPA = 1013.0

@@ -1,5 +1,6 @@
 # 6 | Versioon v6 (2.8.6)
 ## new | Uued funktsioonid
+- **Leia parim koht (MT_SW Planner).** Otsib punkti ümbrusest suurima levialaga koha (ainult maastik). Parim koht lähedal.
 - **Sujuvad animatsioonid (kõik versioonid).** Seaded → Välimus: üleminekud ekraanide vahel, kaartide ja akende ilmumine, loendite ja sõnumite ridade nihkumine, marsruut kaardil, rõngas kaardil sõlme ümber, mis saatis sõnumi, graafikute joonistamine (ka Võrgu tervises), sujuv värvide ja arvude muutumine (signaalikvaliteet, aku) ning jaotiste avamine. Igal liigil on oma stiil valikuks ja oma liugur mõõtkavale väljas kuni ×4 väikeste sammudega. Üleminekute ajal kaart ainult hägustub, et selle nihutamine oleks sujuv. Seadmel kontrollimata.
 - Andmete sagedus jaotises „Andmed, logid ja diagnostika”: graafikute näidud ja oma seadme andmete salvestamine iga 1, 5, 15, 30 või 60 minuti järel. Ainult seadme puhul, millega oled ühendatud.
 - **Taustavärskendamine (iPhone ja iPad).** MT_SW funktsioonid → Töö taustal: süsteem äratab rakenduse aeg-ajalt hetkeks, ilma asukohaloata. Vaikimisi sisse lülitatud; aja valib süsteem.

@@ -25,6 +25,7 @@
 
 package org.meshtastic.feature.map.planner.state
 
+import co.touchlab.kermit.Logger
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.zacsweers.metro.AppScope
@@ -554,6 +555,57 @@ class PlannerViewModel(
         }
     }
 
+    private var siteJob: Job? = null
+
+    fun setSiteRadiusKm(km: Double) {
+        if (!km.isNaN()) _uiState.update { it.copy(siteRadiusKm = km.coerceIn(0.1, 20.0), sites = emptyList()) }
+    }
+
+    /** Looks for better places around the point of the coverage side. */
+    fun findBestSites() {
+        val snapshot = _uiState.value
+        if (!snapshot.end(snapshot.coverageSide).isComplete) {
+            _uiState.update { it.copy(coverageError = PlannerError.COVERAGE_NEEDS_POINT) }
+            return
+        }
+        siteJob?.cancel()
+        _uiState.update { it.copy(siteProgress = 0f, sites = emptyList(), coverageError = null) }
+        Logger.i { "Planner: looking for the best place within ${snapshot.siteRadiusKm} km" }
+        siteJob = viewModelScope.launch {
+            try {
+                val sites = computer.findBestSites(snapshot) { p -> _uiState.update { it.copy(siteProgress = p) } }
+                Logger.i { "Planner: ${sites.size} places found" }
+                _uiState.update { it.copy(sites = sites, siteProgress = null) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: PlannerElevationException) {
+                Logger.w { "Planner: no terrain data for the place search: ${e.failure}" }
+                val err =
+                    if (e.failure == PlannerElevationFailure.NETWORK) {
+                        PlannerError.ELEVATION_OFFLINE
+                    } else {
+                        PlannerError.ELEVATION_DECODE
+                    }
+                _uiState.update { it.copy(siteProgress = null, coverageError = err) }
+            } catch (e: Throwable) { // out of memory is not an Exception
+                Logger.w { "Planner: the place search failed: ${e::class.simpleName}" }
+                _uiState.update { it.copy(siteProgress = null, coverageError = PlannerError.COMPUTE_FAILED) }
+            }
+        }
+    }
+
+    /** Looks around where the connected node is now. */
+    fun findBestSitesAroundStation() {
+        setCoverageSide(PlannerSide.A)
+        useStation(PlannerSide.A)
+        if (!_uiState.value.a.stationUnavailable) findBestSites()
+    }
+
+    fun cancelSiteSearch() {
+        siteJob?.cancel()
+        _uiState.update { it.copy(siteProgress = null) }
+    }
+
     /** Cancels a running coverage calculation and drops the result. */
     fun clearCoverage() {
         coverageJob?.cancel()
@@ -567,6 +619,7 @@ class PlannerViewModel(
     fun reset() {
         computeJob?.cancel()
         coverageJob?.cancel()
+        siteJob?.cancel()
         _uiState.value = normalize(PlannerUiState())
     }
 
@@ -755,7 +808,13 @@ class PlannerViewModel(
     }
 
     private fun mutate(recompute: Boolean = true, f: (PlannerUiState) -> PlannerUiState) {
+        val before = _uiState.value.let { it.end(it.coverageSide).point }
         _uiState.update { normalize(f(it)) }
+        // Places found around another point, or a search still running there, no longer apply.
+        if (_uiState.value.let { it.end(it.coverageSide).point } != before) {
+            siteJob?.cancel()
+            _uiState.update { it.copy(sites = emptyList(), siteProgress = null) }
+        }
         if (recompute) scheduleRecompute()
     }
 

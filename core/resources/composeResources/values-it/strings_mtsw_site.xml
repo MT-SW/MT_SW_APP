@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Trova il posto migliore</string>
+    <string name="planner_site_hint">Cerca intorno al punto il posto con la portata maggiore (solo il terreno).</string>
+    <string name="planner_site_mine">Intorno alla mia posizione</string>
+    <string name="planner_site_near_node">Posto migliore vicino</string>
+    <string name="planner_site_radius">Raggio di ricerca</string>
+    <string name="planner_site_result">%1$d. A %2$s km, direzione %3$d°, copertura %4$s</string>
+    <string name="planner_site_use">Imposta qui</string>
+</resources>

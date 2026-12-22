@@ -1,5 +1,6 @@
 # 6 | v6 sürümü (2.8.6)
 ## new | Yeni özellikler
+- **En iyi yeri bul (MT_SW Planner).** Noktanın çevresinde en geniş kapsama sahip yeri arar (yalnızca arazi). Yakındaki en iyi yer.
 - **Akıcı animasyonlar (tüm sürümler).** Ayarlar → Görünüm: ekranlar arası geçişler, kartların ve pencerelerin belirmesi, listelerde satırların ve mesajların kayması, haritadaki rota, mesaj gönderen bir düğümün etrafındaki harita halkası, grafiklerin çizilmesi (Ağ sağlığı'nda da), renk ve sayıların akıcı değişimi (sinyal kalitesi, pil) ve bölümlerin genişlemesi. Her türün seçilebilecek kendi stili ve kapalıdan ×4'e kadar küçük adımlarla kendi ölçek kaydırıcısı var. Geçişlerde harita yalnızca solar, böylece kaydırma akıcı kalır. Bir cihazda kontrol edilmedi.
 - „Veriler, günlükler ve tanılama” bölümünde veri sıklığı: grafiklerdeki okumalar ve kendi cihazınızın verilerinin kaydı 1, 5, 15, 30 veya 60 dakikada bir. Yalnızca bağlı olduğunuz cihaz için.
 - **Arka planda yenileme (iPhone ve iPad).** MT_SW özellikleri → Arka planda çalışma: sistem uygulamayı zaman zaman kısa süreliğine uyandırır, konum izni gerekmez. Varsayılan olarak açık; zamanı sistem seçer.

@@ -1,5 +1,6 @@
 # 6 | Versão v6 (2.8.6)
 ## new | Novos recursos
+- **Encontrar o melhor local (MT_SW Planner).** Procura ao redor do ponto o local com maior alcance (apenas o terreno). Melhor local próximo.
 - **Animações suaves (todas as versões).** Configurações → Aparência: transições entre telas, surgimento de cartões e janelas, deslizamento de linhas e mensagens nas listas, a rota no mapa, um anel no mapa ao redor de um nó que enviou uma mensagem, o desenho dos gráficos (também em Saúde da rede), mudanças suaves de cor e números (qualidade do sinal, bateria) e expansão de seções. Cada tipo tem seu próprio estilo para escolher e seu próprio controle de escala de desligado a ×4 em pequenos passos. Nas transições o mapa apenas esmaece, para que a rolagem continue fluida. Não testado em dispositivo.
 - Intervalo dos dados em “Dados, logs e diagnóstico”: leituras nos gráficos e gravação dos dados do próprio dispositivo a cada 1, 5, 15, 30 ou 60 minutos. Só para o dispositivo conectado.
 - **Atualização em segundo plano (iPhone e iPad).** Recursos MT_SW: o sistema acorda o app de vez em quando por pouco tempo, sem permissão de localização. Ativada por padrão; o sistema escolhe quando.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Besten Standort finden</string>
+    <string name="planner_site_hint">Sucht um den Punkt den Ort mit der größten Reichweite (nur Gelände).</string>
+    <string name="planner_site_mine">Um meinen Standort</string>
+    <string name="planner_site_near_node">Bester Standort in der Nähe</string>
+    <string name="planner_site_radius">Suchradius</string>
+    <string name="planner_site_result">%1$d. %2$s km entfernt, Richtung %3$d°, Abdeckung %4$s</string>
+    <string name="planner_site_use">Hier setzen</string>
+</resources>

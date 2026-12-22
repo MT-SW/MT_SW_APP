@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Znajdź najlepsze miejsce</string>
+    <string name="planner_site_hint">Szuka wokół punktu miejsca o największym zasięgu (bierze pod uwagę sam teren).</string>
+    <string name="planner_site_mine">Wokół mojej lokalizacji</string>
+    <string name="planner_site_near_node">Najlepsze miejsce w pobliżu</string>
+    <string name="planner_site_radius">Promień szukania</string>
+    <string name="planner_site_result">%1$d. %2$s km od punktu, kierunek %3$d°, pokrycie %4$s</string>
+    <string name="planner_site_use">Ustaw tutaj</string>
+</resources>

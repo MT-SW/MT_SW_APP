@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">최적의 위치 찾기</string>
+    <string name="planner_site_hint">지점 주변에서 도달 범위가 가장 넓은 곳을 찾습니다(지형만 고려).</string>
+    <string name="planner_site_mine">내 위치 주변</string>
+    <string name="planner_site_near_node">근처 최적의 위치</string>
+    <string name="planner_site_radius">검색 반경</string>
+    <string name="planner_site_result">%1$d. %2$s km, 방위 %3$d°, 커버리지 %4$s</string>
+    <string name="planner_site_use">여기로 설정</string>
+</resources>

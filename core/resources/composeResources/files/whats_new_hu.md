@@ -1,5 +1,6 @@
 # 6 | Verzió v6 (2.8.6)
 ## new | Új funkciók
+- **A legjobb hely keresése (MT_SW Planner).** A pont körül a legnagyobb hatótávú helyet keresi (csak a domborzat alapján). Legjobb hely a közelben.
 - **Zökkenőmentes animációk (minden verzió).** Beállítások → Megjelenés: átmenetek a képernyők között, kártyák és ablakok megjelenése, listasorok és üzenetek csúszása, az útvonal a térképen, gyűrű a térképen az üzenetet küldő csomópont körül, a diagramok kirajzolódása (a Hálózati állapot részben is), a színek és számok zökkenőmentes változása (jelerősség, akkumulátor) és a szakaszok kinyílása. Mindegyik típusnak saját stílus választható, és saját méretcsúszkája van kikapcsoltól ×4-ig, kis lépésekben. Átmeneteknél a térkép csak áttűnik, hogy a mozgatás zökkenőmentes maradjon. Eszközön nem ellenőrizve.
 - Adatgyakoriság az „Adatok, naplók és diagnosztika” részben: a diagramok adatai és a saját eszköz adatainak mentése 1, 5, 15, 30 vagy 60 percenként. Csak arra az eszközre, amelyhez csatlakozva vagy.
 - **Háttérfrissítés (iPhone és iPad).** MT_SW funkciók → Háttérben futás: a rendszer időnként néhány pillanatra felébreszti az alkalmazást, helyhozzáférés nélkül. Alapértelmezetten be van kapcsolva; az időpontot a rendszer választja.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Najít nejlepší místo</string>
+    <string name="planner_site_hint">Hledá kolem bodu místo s největším dosahem (jen podle terénu).</string>
+    <string name="planner_site_mine">Kolem mé polohy</string>
+    <string name="planner_site_near_node">Nejlepší místo poblíž</string>
+    <string name="planner_site_radius">Poloměr hledání</string>
+    <string name="planner_site_result">%1$d. %2$s km od bodu, směr %3$d°, pokrytí %4$s</string>
+    <string name="planner_site_use">Nastavit sem</string>
+</resources>

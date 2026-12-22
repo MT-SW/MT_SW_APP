@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">מצא את המקום הטוב ביותר</string>
+    <string name="planner_site_hint">מחפש סביב הנקודה את המקום עם הטווח הגדול ביותר (לפי פני השטח בלבד).</string>
+    <string name="planner_site_mine">סביב המיקום שלי</string>
+    <string name="planner_site_near_node">המקום הטוב ביותר בקרבת מקום</string>
+    <string name="planner_site_radius">רדיוס חיפוש</string>
+    <string name="planner_site_result">%1$d. במרחק %2$s ק״מ, כיוון %3$d°, כיסוי %4$s</string>
+    <string name="planner_site_use">קבע כאן</string>
+</resources>

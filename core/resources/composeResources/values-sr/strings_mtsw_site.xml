@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Пронађи најбоље место</string>
+    <string name="planner_site_hint">Тражи око тачке место са највећим дометом (само терен).</string>
+    <string name="planner_site_mine">Око моје локације</string>
+    <string name="planner_site_near_node">Најбоље место у близини</string>
+    <string name="planner_site_radius">Полупречник претраге</string>
+    <string name="planner_site_result">%1$d. %2$s km од тачке, смер %3$d°, покривеност %4$s</string>
+    <string name="planner_site_use">Постави овде</string>
+</resources>

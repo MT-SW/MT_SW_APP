@@ -1,5 +1,6 @@
 # 6 | Vèsyon v6 (2.8.6)
 ## new | Nouvo fonksyon
+- **Jwenn pi bon kote a (MT_SW Planner).** Li chèche bò pwen an kote ki rive pi lwen (teren sèlman). Pi bon kote toupre.
 - **Animasyon fliyan (tout vèsyon).** Paramèt → Aparans: tranzisyon ant ekran yo, parèt kat ak fenèt yo, glisman liy lis ak mesaj yo, wout sou kat la, bag sou kat la alantou ne ki voye mesaj la, desen graf yo (tou nan Sante rezo), chanjman koulè ak chif fliyan (kalite siyal, batri) ak louvri seksyon. Chak kalite gen pwòp style pou chwazi ak pwòp glisyè echèl soti nan dezaktive jiska ×4 nan ti etap. Pandan tranzisyon yo, kat la sèlman transparan, pou glisman li ka fliyan. Pa teste sou aparèy la.
 - Frekans done nan "Done, jounal ak dyagnostik": lekti graf yo ak anrejistreman done aparèy pa ou chak 1, 5, 15, 30 oswa 60 minit. Sèlman pou aparèy ou konekte a.
 - **Mizajou nan background (iPhone ak iPad).** Fonksyon MT_SW → Travay nan background: sistèm nan reveye aplikasyon an pou yon ti moman de tan en tan, san pèmisyon lokalizasyon. Aktive pa defo; sistèm nan chwazi moman an.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Βρες την καλύτερη θέση</string>
+    <string name="planner_site_hint">Ψάχνει γύρω από το σημείο τη θέση με τη μεγαλύτερη εμβέλεια (μόνο το έδαφος).</string>
+    <string name="planner_site_mine">Γύρω από τη θέση μου</string>
+    <string name="planner_site_near_node">Καλύτερη θέση κοντά</string>
+    <string name="planner_site_radius">Ακτίνα αναζήτησης</string>
+    <string name="planner_site_result">%1$d. %2$s km από το σημείο, κατεύθυνση %3$d°, κάλυψη %4$s</string>
+    <string name="planner_site_use">Ορισμός εδώ</string>
+</resources>

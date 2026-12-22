@@ -3933,6 +3933,13 @@
     <string name="planner_pattern_title">Antenna pattern</string>
     <string name="planner_result_ground_reflection">Ground reflection gain</string>
     <string name="planner_result_pattern_loss">Antenna directivity loss (A / B)</string>
+    <string name="planner_site_find">Find the best place</string>
+    <string name="planner_site_hint">Looks around the point for the spot that reaches the most ground (terrain only).</string>
+    <string name="planner_site_mine">Around my location</string>
+    <string name="planner_site_near_node">Best place nearby</string>
+    <string name="planner_site_radius">Search radius</string>
+    <string name="planner_site_result">%1$d. %2$s km away, bearing %3$d°, coverage %4$s</string>
+    <string name="planner_site_use">Set here</string>
     <string name="planner_snapshot_clear">Clear the list</string>
     <string name="planner_snapshot_row">%1$s: %2$s km · margin %3$s / %4$s dB · SF%5$d · %6$s MHz · antennas %7$s / %8$s m</string>
     <string name="planner_snapshot_save">Remember this result</string>

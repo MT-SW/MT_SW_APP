@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">ابحث عن أفضل مكان</string>
+    <string name="planner_site_hint">يبحث حول النقطة عن المكان الأوسع تغطية (التضاريس فقط).</string>
+    <string name="planner_site_mine">حول موقعي</string>
+    <string name="planner_site_near_node">أفضل مكان بالقرب</string>
+    <string name="planner_site_radius">نطاق البحث</string>
+    <string name="planner_site_result">%1$d. على بعد %2$s كم، الاتجاه %3$d°، التغطية %4$s</string>
+    <string name="planner_site_use">عيّن هنا</string>
+</resources>

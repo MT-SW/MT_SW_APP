@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Найти лучшее место</string>
+    <string name="planner_site_hint">Ищет вокруг точки место с наибольшим охватом (только рельеф).</string>
+    <string name="planner_site_mine">Вокруг моего местоположения</string>
+    <string name="planner_site_near_node">Лучшее место поблизости</string>
+    <string name="planner_site_radius">Радиус поиска</string>
+    <string name="planner_site_result">%1$d. %2$s км от точки, направление %3$d°, покрытие %4$s</string>
+    <string name="planner_site_use">Поставить здесь</string>
+</resources>

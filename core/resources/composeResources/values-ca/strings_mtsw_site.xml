@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Troba el millor lloc</string>
+    <string name="planner_site_hint">Busca al voltant del punt el lloc amb més abast (només el terreny).</string>
+    <string name="planner_site_mine">Al voltant meu</string>
+    <string name="planner_site_near_node">Millor lloc a prop</string>
+    <string name="planner_site_radius">Radi de cerca</string>
+    <string name="planner_site_result">%1$d. A %2$s km, rumb %3$d°, cobertura %4$s</string>
+    <string name="planner_site_use">Posa aquí</string>
+</resources>

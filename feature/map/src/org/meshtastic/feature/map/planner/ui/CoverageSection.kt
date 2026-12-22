@@ -19,6 +19,7 @@
 
 package org.meshtastic.feature.map.planner.ui
 
+import org.meshtastic.core.resources.planner_site_mine
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -72,6 +73,11 @@ import org.meshtastic.core.resources.planner_legend_weak
 import org.meshtastic.core.resources.planner_precise_progress
 import org.meshtastic.core.resources.planner_section_coverage
 import org.meshtastic.core.resources.planner_show_on_map
+import org.meshtastic.core.resources.planner_site_find
+import org.meshtastic.core.resources.planner_site_hint
+import org.meshtastic.core.resources.planner_site_radius
+import org.meshtastic.core.resources.planner_site_result
+import org.meshtastic.core.resources.planner_site_use
 import org.meshtastic.core.resources.planner_unit_dbi
 import org.meshtastic.core.resources.planner_unit_km
 import org.meshtastic.core.resources.planner_unit_m
@@ -225,6 +231,58 @@ internal fun CoverageSection(
             CoveragePlan(coverage = coverage)
             CoverageLegend()
             ShowOnMapButton(vm = vm, bridge = bridge, onShownOnMap = onShownOnMap)
+        }
+        BestSiteSearch(state = state, vm = vm)
+    }
+}
+
+/** Looks around the point of the coverage side for the place with the widest reach. */
+@Composable
+private fun BestSiteSearch(state: PlannerUiState, vm: PlannerViewModel) {
+    Text(stringResource(Res.string.planner_site_hint), style = MaterialTheme.typography.bodySmall)
+    PlannerNumberField(
+        label = stringResource(Res.string.planner_site_radius),
+        value = state.siteRadiusKm,
+        onValue = { vm.setSiteRadiusKm(it) },
+        modifier = Modifier.fillMaxWidth(),
+        decimals = 1,
+        suffix = stringResource(Res.string.planner_unit_km),
+        min = 0.1,
+        max = 20.0,
+    )
+    val progress = state.siteProgress
+    if (progress == null) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { vm.findBestSites() }, enabled = state.end(state.coverageSide).isComplete) {
+                Text(stringResource(Res.string.planner_site_find))
+            }
+            OutlinedButton(onClick = { vm.findBestSitesAroundStation() }) {
+                Text(stringResource(Res.string.planner_site_mine))
+            }
+        }
+    } else {
+        ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
+        OutlinedButton(onClick = { vm.cancelSiteSearch() }) { Text(stringResource(Res.string.planner_cancel)) }
+    }
+    state.sites.forEachIndexed { index, site ->
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text =
+                stringResource(
+                    Res.string.planner_site_result,
+                    index + 1,
+                    "${(site.distanceM / 100).roundToInt() / 10.0}",
+                    site.bearingDeg.roundToInt(),
+                    "${(site.share * 100).roundToInt()}%",
+                ),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            OutlinedButton(
+                onClick = { vm.setPointFromMap(state.coverageSide, site.point.lat, site.point.lon) },
+            ) {
+                Text(stringResource(Res.string.planner_site_use))
+            }
         }
     }
 }

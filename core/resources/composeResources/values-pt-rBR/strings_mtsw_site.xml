@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Encontrar o melhor local</string>
+    <string name="planner_site_hint">Procura ao redor do ponto o local com maior alcance (apenas o terreno).</string>
+    <string name="planner_site_mine">Ao redor da minha localização</string>
+    <string name="planner_site_near_node">Melhor local próximo</string>
+    <string name="planner_site_radius">Raio de busca</string>
+    <string name="planner_site_result">%1$d. A %2$s km, rumo %3$d°, cobertura %4$s</string>
+    <string name="planner_site_use">Definir aqui</string>
+</resources>

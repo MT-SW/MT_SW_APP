@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Găsește cel mai bun loc</string>
+    <string name="planner_site_hint">Caută în jurul punctului locul cu cea mai mare acoperire (doar relieful).</string>
+    <string name="planner_site_mine">În jurul locației mele</string>
+    <string name="planner_site_near_node">Cel mai bun loc din apropiere</string>
+    <string name="planner_site_radius">Raza de căutare</string>
+    <string name="planner_site_result">%1$d. La %2$s km, direcția %3$d°, acoperire %4$s</string>
+    <string name="planner_site_use">Pune aici</string>
+</resources>

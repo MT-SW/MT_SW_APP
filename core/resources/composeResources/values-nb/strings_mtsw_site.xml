@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Finn beste sted</string>
+    <string name="planner_site_hint">Søker rundt punktet etter stedet med størst rekkevidde (kun terrenget).</string>
+    <string name="planner_site_mine">Rundt min posisjon</string>
+    <string name="planner_site_near_node">Beste sted i nærheten</string>
+    <string name="planner_site_radius">Søkeradius</string>
+    <string name="planner_site_result">%1$d. %2$s km unna, retning %3$d°, dekning %4$s</string>
+    <string name="planner_site_use">Sett her</string>
+</resources>

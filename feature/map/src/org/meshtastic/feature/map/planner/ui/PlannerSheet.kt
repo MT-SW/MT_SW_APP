@@ -19,6 +19,7 @@
 
 package org.meshtastic.feature.map.planner.ui
 
+import org.meshtastic.core.ui.util.BestSiteRequest
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -196,6 +197,13 @@ fun PlannerSheet(
                 withTimeoutOrNull(NODE_WAIT_MS) { vm.nodesWithPosition.first { l -> l.any { it.num == nodeNum } } }
             vm.selectSide(PlannerSide.A)
             if (found != null) vm.setPointFromNode(PlannerSide.A, nodeNum)
+            if (BestSiteRequest.requested.value) {
+                BestSiteRequest.requested.value = false
+                if (found != null) {
+                    vm.setCoverageSide(PlannerSide.A)
+                    vm.findBestSites()
+                }
+            }
         } else if (!vm.uiState.value.a.isComplete) {
             val found = withTimeoutOrNull(NODE_WAIT_MS) { vm.nodesWithPosition.first { l -> l.any { it.isOurs } } }
             if (found != null) vm.useStation(PlannerSide.A)

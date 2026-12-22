@@ -3864,6 +3864,13 @@ planner_pattern_tilt
 planner_pattern_title
 planner_result_ground_reflection
 planner_result_pattern_loss
+planner_site_find
+planner_site_hint
+planner_site_mine
+planner_site_near_node
+planner_site_radius
+planner_site_result
+planner_site_use
 planner_snapshot_clear
 planner_snapshot_row
 planner_snapshot_save

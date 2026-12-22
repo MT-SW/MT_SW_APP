@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Jwenn pi bon kote a</string>
+    <string name="planner_site_hint">Li chèche bò pwen an kote ki rive pi lwen (teren sèlman).</string>
+    <string name="planner_site_mine">Bò kote mwen ye</string>
+    <string name="planner_site_near_node">Pi bon kote toupre</string>
+    <string name="planner_site_radius">Reyon rechèch</string>
+    <string name="planner_site_result">%1$d. A %2$s km, direksyon %3$d°, kouvèti %4$s</string>
+    <string name="planner_site_use">Mete isit la</string>
+</resources>

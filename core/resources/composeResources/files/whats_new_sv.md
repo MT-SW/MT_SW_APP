@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Nya funktioner
+- **Hitta bästa platsen (MT_SW Planner).** Söker runt punkten efter platsen med störst räckvidd (endast terrängen). Bästa platsen i närheten.
 - **Jämna animationer (alla versioner).** Inställningar → Utseende: övergångar mellan skärmar, att kort och fönster visas, att rader och meddelanden glider i listor, rutten på kartan, en ring på kartan runt en nod som skickat ett meddelande, att diagram ritas upp (även i Nätverkshälsa), jämna färg- och sifferbyten (signalkvalitet, batteri) och att sektioner expanderar. Varje typ har en egen stil att välja och ett eget skalreglage från av till ×4 i små steg. Vid övergångar tonas kartan bara, så att panorering förblir jämn. Inte kontrollerat på en enhet.
 - Datafrekvens i "Data, loggar och diagnostik": avläsningar i graferna och sparande av data för din egen enhet var 1, 5, 15, 30 eller 60 minut. Gäller bara enheten du är ansluten till.
 - **Uppdatering i bakgrunden (iPhone och iPad).** MT_SW-funktioner → Bakgrundsarbete: systemet väcker appen en stund då och då, utan platsbehörighet. Påslaget som standard; systemet väljer tidpunkten.

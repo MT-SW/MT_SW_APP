@@ -1,5 +1,6 @@
 # 6 | Útgáfa v6 (2.8.6)
 ## new | Nýir eiginleikar
+- **Finna besta staðinn (MT_SW Planner).** Leitar í kringum punktinn að staðnum með mesta drægni (aðeins landslag). Besti staður í nágrenninu.
 - **Mjúkar hreyfingar (allar útgáfur).** Stillingar → Útlit: skipti milli skjáa, kort og gluggar birtast, línur á listum og skilaboðum renna til, leið á korti, hringur á korti utan um hnútinn sem sendi skilaboðin, teikning á línuritum (einnig í Heilsu netsins), mjúk breyting lita og talna (gæði merkis, rafhlaða) og opnun hluta. Hver tegund hefur sinn stíl til að velja og sinn sleða fyrir hraða, frá slökktu upp í ×4 í litlum skrefum. Við skiptingu skjáa hverfur kortið aðeins inn í bakgrunninn, svo það sé mjúkt að færa það til. Ekki prófað á tæki.
 - Tíðni gagna í „Gögn, skrár og greining“: mælingar á línuritum og vistun gagna eigin tækis á 1, 5, 15, 30 eða 60 mínútna fresti. Aðeins fyrir tækið sem þú ert tengdur við.
 - **Bakgrunnsuppfærsla (iPhone og iPad).** MT_SW eiginleikar → Bakgrunnsvinnsla: kerfið vekur forritið öðru hverju í stutta stund, án leyfis fyrir staðsetningu. Sjálfgefið kveikt; kerfið ákveður tímann.

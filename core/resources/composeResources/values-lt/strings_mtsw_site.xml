@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Rasti geriausią vietą</string>
+    <string name="planner_site_hint">Aplink tašką ieško vietos su didžiausiu veikimo nuotoliu (tik pagal reljefą).</string>
+    <string name="planner_site_mine">Aplink mano vietą</string>
+    <string name="planner_site_near_node">Geriausia vieta netoliese</string>
+    <string name="planner_site_radius">Paieškos spindulys</string>
+    <string name="planner_site_result">%1$d. %2$s km nuo taško, kryptis %3$d°, aprėptis %4$s</string>
+    <string name="planner_site_use">Nustatyti čia</string>
+</resources>

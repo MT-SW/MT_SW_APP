@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Gjej vendin më të mirë</string>
+    <string name="planner_site_hint">Kërkon rreth pikës vendin me shtrirjen më të madhe (vetëm terreni).</string>
+    <string name="planner_site_mine">Rreth vendndodhjes sime</string>
+    <string name="planner_site_near_node">Vendi më i mirë afër</string>
+    <string name="planner_site_radius">Rrezja e kërkimit</string>
+    <string name="planner_site_result">%1$d. %2$s km larg, drejtimi %3$d°, mbulimi %4$s</string>
+    <string name="planner_site_use">Vendose këtu</string>
+</resources>

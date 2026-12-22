@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Знайсці лепшае месца</string>
+    <string name="planner_site_hint">Шукае вакол пункта месца з найбольшым ахопам (толькі рэльеф).</string>
+    <string name="planner_site_mine">Вакол майго месцазнаходжання</string>
+    <string name="planner_site_near_node">Лепшае месца побач</string>
+    <string name="planner_site_radius">Радыус пошуку</string>
+    <string name="planner_site_result">%1$d. %2$s км ад пункта, кірунак %3$d°, пакрыццё %4$s</string>
+    <string name="planner_site_use">Паставіць тут</string>
+</resources>

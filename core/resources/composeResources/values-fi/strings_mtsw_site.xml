@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">Etsi paras paikka</string>
+    <string name="planner_site_hint">Etsii pisteen ympäriltä laajimman kantaman paikan (vain maasto).</string>
+    <string name="planner_site_mine">Sijaintini ympäriltä</string>
+    <string name="planner_site_near_node">Paras paikka lähellä</string>
+    <string name="planner_site_radius">Hakusäde</string>
+    <string name="planner_site_result">%1$d. %2$s km päässä, suunta %3$d°, peitto %4$s</string>
+    <string name="planner_site_use">Aseta tähän</string>
+</resources>

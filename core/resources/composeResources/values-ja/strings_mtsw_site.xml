@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">最適な場所を探す</string>
+    <string name="planner_site_hint">地点の周囲で到達範囲が最も広い場所を探します（地形のみ考慮）。</string>
+    <string name="planner_site_mine">現在地の周辺</string>
+    <string name="planner_site_near_node">近くの最適な場所</string>
+    <string name="planner_site_radius">検索半径</string>
+    <string name="planner_site_result">%1$d. %2$s km、方位 %3$d°、カバー率 %4$s</string>
+    <string name="planner_site_use">ここに設定</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planner_site_find">查找最佳位置</string>
+    <string name="planner_site_hint">在该点周围查找覆盖范围最大的位置（仅考虑地形）。</string>
+    <string name="planner_site_mine">我的位置周围</string>
+    <string name="planner_site_near_node">附近最佳位置</string>
+    <string name="planner_site_radius">搜索半径</string>
+    <string name="planner_site_result">%1$d. 距离 %2$s 公里，方位 %3$d°，覆盖率 %4$s</string>
+    <string name="planner_site_use">设在此处</string>
+</resources>

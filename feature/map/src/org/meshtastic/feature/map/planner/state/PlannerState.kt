@@ -23,6 +23,7 @@ import org.meshtastic.core.model.antenna.FeederBuilder
 import org.meshtastic.core.model.antenna.FeederConfig
 import org.meshtastic.core.model.antenna.FeederResult
 import org.meshtastic.core.model.antenna.PatternKind
+import org.meshtastic.feature.map.planner.SiteCandidate
 import org.meshtastic.feature.map.planner.CoverageResult
 import org.meshtastic.feature.map.planner.GeoPoint
 import org.meshtastic.feature.map.planner.Geodesy
@@ -310,6 +311,12 @@ data class PlannerUiState(
     val clutterProgress: ClutterProgress? = null,
     val coverage: CoverageResult? = null,
     val coverageError: PlannerError? = null,
+    // ---- search for the best place ----
+    /** How far (km) from the point of [coverageSide] a better place is looked for. */
+    val siteRadiusKm: Double = 2.0,
+    /** 0..1 while the search runs, null otherwise. */
+    val siteProgress: Float? = null,
+    val sites: List<SiteCandidate> = emptyList(),
 ) {
     /** Heights assumed for map obstacles. */
     val clutterHeights: ClutterHeights
