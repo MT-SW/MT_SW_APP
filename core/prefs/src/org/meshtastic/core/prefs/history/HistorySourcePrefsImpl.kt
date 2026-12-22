@@ -16,6 +16,7 @@
  */
 package org.meshtastic.core.prefs.history
 
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -56,7 +57,10 @@ class HistorySourcePrefsImpl(
             dataStore.edit { prefs ->
                 val now = nowMillis
                 val last = prefs[LAST]?.toLongOrNull()
-                if (last != null && now - last >= GAP_MS) prefs[GAP] = last.toString()
+                if (last != null && now - last >= GAP_MS) {
+                    Logger.i { "Internet history: radio back after ${(now - last) / 60_000} min, offering to fill in" }
+                    prefs[GAP] = last.toString()
+                }
                 prefs[LAST] = now.toString()
             }
         }
@@ -68,10 +72,12 @@ class HistorySourcePrefsImpl(
 
     // There is one MQTT source: choosing another number of hours replaces it.
     override fun add(source: HistorySource) = change { list ->
+        Logger.i { "Internet history: source ${source.type} added" }
         list.filterNot { it == source || (source.type == HistorySourceType.MQTT && it.type == source.type) } + source
     }
 
     override fun remove(source: HistorySource) {
+        Logger.i { "Internet history: source ${source.type} removed" }
         change { it - source }
         // Switching MQTT off also forgets what was kept. Done here, not by watching the list: at start it is empty
         // until it loads, and that must not wipe anything.

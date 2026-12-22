@@ -16,8 +16,7 @@
  */
 package org.meshtastic.core.prefs.history
 
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -30,6 +29,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.UiDataStore
+import org.meshtastic.core.prefs.store.stringPrefsKey
 import org.meshtastic.core.repository.FieldGuardPrefs
 import org.meshtastic.core.repository.ReturnPlan
 import org.meshtastic.core.repository.WaitingMessage
@@ -51,6 +51,14 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
         dataStore.data.map { decodeWaiting(it[WAITING]) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
     override fun setPlan(plan: ReturnPlan?) {
+        // Times and steps only: the note is the user's own.
+        Logger.i {
+            if (plan == null) {
+                "Return guard: off"
+            } else {
+                "Return guard: deadline ${plan.deadline}, reminded ${plan.reminded}, sent ${plan.sent}"
+            }
+        }
         scope.launch {
             dataStore.edit { prefs ->
                 prefs[PLAN] =
@@ -63,9 +71,14 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
         }
     }
 
-    override fun add(message: WaitingMessage) = change { it + message }
+    override fun add(message: WaitingMessage) = change {
+        Logger.i { "Waiting messages: one added, ${it.size + 1} waiting" }
+        it + message
+    }
 
-    override fun remove(id: Long) = change { all -> all.filterNot { it.id == id } }
+    override fun remove(id: Long) = change { all ->
+        all.filterNot { it.id == id }.also { Logger.i { "Waiting messages: ${it.size} left" } }
+    }
 
     private fun change(transform: (List<WaitingMessage>) -> List<WaitingMessage>) {
         scope.launch {
@@ -101,7 +114,7 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
     }
 
     private companion object {
-        val PLAN = stringPreferencesKey("field_return_plan")
-        val WAITING = stringPreferencesKey("field_waiting_messages")
+        val PLAN = stringPrefsKey("field_return_plan")
+        val WAITING = stringPrefsKey("field_waiting_messages")
     }
 }

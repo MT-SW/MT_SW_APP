@@ -79,10 +79,14 @@ private class WebLinkConnection : LinkConnection {
     override suspend fun connectAndAwait(address: String, timeout: Duration): LinkState {
         disconnect()
         state.value = LinkState.Connecting
+        Logger.i { "Web Bluetooth firmware link: connecting" }
         val opened =
             try {
                 withTimeoutOrNull(timeout) {
-                    fwConnect(address) { state.value = LinkState.Disconnected("Connection lost") }.awaitOrThrowException()
+                    fwConnect(address) {
+                        Logger.i { "Web Bluetooth firmware link: the device dropped the link" }
+                        state.value = LinkState.Disconnected("Connection lost")
+                    }.awaitOrThrowException()
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -91,12 +95,16 @@ private class WebLinkConnection : LinkConnection {
                 null
             }
         link = opened
+        Logger.i { "Web Bluetooth firmware link: ${if (opened != null) "connected" else "not connected"}" }
         state.value = if (opened != null) LinkState.Connected else LinkState.Disconnected("Connection failed")
         return state.value
     }
 
     override suspend fun disconnect() {
-        link?.let { fwDisconnect(it) }
+        link?.let {
+            Logger.i { "Web Bluetooth firmware link: closed by the app" }
+            fwDisconnect(it)
+        }
         link = null
         state.value = LinkState.Disconnected("Closed by the app")
     }
@@ -110,6 +118,7 @@ private class WebLinkConnection : LinkConnection {
         return withTimeout(timeout) {
             val service = fwService(open, serviceUuid.toString()).awaitOrThrowException()
             val uuids = fwCharacteristics(service).split(',').filter { it.isNotEmpty() }.map { Uuid.parse(it) }
+            Logger.i { "Web Bluetooth firmware link: service $serviceUuid, ${uuids.size} characteristics" }
             coroutineScope { setup(WebLinkService(service, uuids, gatt)) }
         }
     }

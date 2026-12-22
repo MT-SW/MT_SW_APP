@@ -16,8 +16,7 @@
  */
 package org.meshtastic.core.prefs.history
 
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -30,6 +29,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.UiDataStore
+import org.meshtastic.core.prefs.store.stringPrefsKey
 import org.meshtastic.core.repository.GameScores
 
 @SingleIn(AppScope::class)
@@ -41,6 +41,7 @@ class GameScoresImpl(private val dataStore: UiDataStore, dispatchers: CoroutineD
         dataStore.data.map { decode(it[KEY]) }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
     override fun record(game: String, score: Int) {
+        Logger.i { "Game $game: result $score" }
         scope.launch {
             dataStore.edit { prefs ->
                 val all = decode(prefs[KEY])
@@ -58,6 +59,6 @@ class GameScoresImpl(private val dataStore: UiDataStore, dispatchers: CoroutineD
         .toMap()
 
     private companion object {
-        val KEY = stringPreferencesKey("game_scores")
+        val KEY = stringPrefsKey("game_scores")
     }
 }

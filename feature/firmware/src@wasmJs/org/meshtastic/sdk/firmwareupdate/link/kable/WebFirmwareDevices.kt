@@ -74,9 +74,14 @@ object WebFirmwareDevices {
                 asked.await()
             } finally {
                 if (request.value === pick) request.value = null
-            } ?: return null
+            }
+        if (promise == null) {
+            Logger.i { "Web Bluetooth: the choice was cancelled" }
+            return null
+        }
         return try {
             val chosen = promise.awaitOrThrowException()
+            Logger.i { "Web Bluetooth: a device was chosen for the update" }
             WebDevice(deviceId(chosen), deviceName(chosen)).also { picked[service] = it }
         } catch (e: CancellationException) {
             throw e

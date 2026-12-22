@@ -150,9 +150,15 @@ class MQTTRepositoryImpl(
         val traffic = brokerFlow(subscribeAllChannels)
         if (!subscribeAllChannels) return traffic
         return traffic
-            .onStart { sniffing.value = true }
+            .onStart {
+                Logger.i { "MQTT sniffer: started" }
+                sniffing.value = true
+            }
             .onEach { message -> message.data_?.let { sniffed.tryEmit(it.toByteArray()) } }
-            .onCompletion { sniffing.value = false }
+            .onCompletion {
+                Logger.i { "MQTT sniffer: stopped" }
+                sniffing.value = false
+            }
     }
 
     override val sniffing = MutableStateFlow(false)
