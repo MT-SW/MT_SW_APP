@@ -725,6 +725,7 @@
     <string name="bridge_pairing_accept">Parye</string>
     <string name="bridge_pairing_code">Yon lòt aparèy vle parye. Verifye si l montre menm kòd sa a: %1$s</string>
     <string name="bridge_pairing_no_code">Yon lòt aparèy vle parye ak òdinatè sa a.</string>
+    <string name="bridge_pairing_pin">Aparèy la mande kòd PIN li. Tape PIN ki parèt sou ekran li a oswa ki konfigire pou li.</string>
     <string name="bridge_pairing_title">Parye Bluetooth</string>
     <string name="brightness_1">Trè dou</string>
     <string name="brightness_2">Dou</string>

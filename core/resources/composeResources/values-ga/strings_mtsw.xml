@@ -731,6 +731,7 @@
     <string name="bridge_pairing_accept">Péaireáil</string>
     <string name="bridge_pairing_code">Tá gléas eile ag iarraidh péaireáil. Seiceáil an taispeánann sé an cód céanna: %1$s</string>
     <string name="bridge_pairing_no_code">Tá gléas eile ag iarraidh péaireáil leis an ríomhaire seo.</string>
+    <string name="bridge_pairing_pin">Tá an gléas ag iarraidh a UAP. Clóscríobh an UAP atá ar a scáileán nó atá socraithe dó.</string>
     <string name="bridge_pairing_title">Péaireáil Bluetooth</string>
     <string name="brightness_1">An-bhog</string>
     <string name="brightness_2">Bog</string>

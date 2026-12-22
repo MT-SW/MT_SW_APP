@@ -622,6 +622,7 @@
     <string name="bridge_pairing_accept">Koppeln</string>
     <string name="bridge_pairing_code">Ein anderes Gerät möchte sich koppeln. Prüfen Sie, ob es denselben Code anzeigt: %1$s</string>
     <string name="bridge_pairing_no_code">Ein anderes Gerät möchte sich mit diesem Computer koppeln.</string>
+    <string name="bridge_pairing_pin">Das Gerät fragt nach seiner PIN. Gib die PIN ein, die auf seinem Display steht oder dafür festgelegt ist.</string>
     <string name="bridge_pairing_title">Bluetooth-Kopplung</string>
     <string name="brightness_1">Sehr sanft</string>
     <string name="brightness_2">Sanft</string>

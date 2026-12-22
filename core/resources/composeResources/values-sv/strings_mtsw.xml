@@ -654,6 +654,7 @@
     <string name="bridge_pairing_accept">Parkoppla</string>
     <string name="bridge_pairing_code">En annan enhet vill parkopplas. Kontrollera att den visar samma kod: %1$s</string>
     <string name="bridge_pairing_no_code">En annan enhet vill parkopplas med den här datorn.</string>
+    <string name="bridge_pairing_pin">Enheten begär sin PIN-kod. Skriv in koden som visas på dess skärm eller som är inställd för den.</string>
     <string name="bridge_pairing_title">Bluetooth-parkoppling</string>
     <string name="brightness_1">Mycket mjuk</string>
     <string name="brightness_2">Mjuk</string>

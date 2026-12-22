@@ -572,6 +572,7 @@
     <string name="bridge_pairing_accept">Сопрячь</string>
     <string name="bridge_pairing_code">Другое устройство хочет выполнить сопряжение. Проверьте, что оно показывает тот же код: %1$s</string>
     <string name="bridge_pairing_no_code">Другое устройство хочет выполнить сопряжение с этим компьютером.</string>
+    <string name="bridge_pairing_pin">Устройство запрашивает PIN-код. Введите PIN-код, показанный на его экране или заданный для него.</string>
     <string name="bridge_pairing_title">Сопряжение Bluetooth</string>
     <string name="brightness_1">Очень мягкая</string>
     <string name="brightness_2">Мягкая</string>

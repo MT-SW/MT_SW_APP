@@ -732,6 +732,7 @@
     <string name="bridge_pairing_accept">Vincular</string>
     <string name="bridge_pairing_code">Outro dispositivo quere vincularse. Comproba que mostra o mesmo código: %1$s</string>
     <string name="bridge_pairing_no_code">Outro dispositivo quere vincularse con este ordenador.</string>
+    <string name="bridge_pairing_pin">O dispositivo pide o PIN. Escribe o PIN que aparece na súa pantalla ou que ten configurado.</string>
     <string name="bridge_pairing_title">Vinculación por Bluetooth</string>
     <string name="brightness_1">Moi suave</string>
     <string name="brightness_2">Suave</string>

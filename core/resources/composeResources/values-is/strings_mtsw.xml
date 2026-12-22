@@ -732,6 +732,7 @@
     <string name="bridge_pairing_accept">Para</string>
     <string name="bridge_pairing_code">Annað tæki vill para sig. Athugaðu hvort það sýnir sama kóða: %1$s</string>
     <string name="bridge_pairing_no_code">Annað tæki vill para sig við þessa tölvu.</string>
+    <string name="bridge_pairing_pin">Tækið biður um PIN-númer. Sláðu inn númerið sem sést á skjá þess eða er stillt fyrir það.</string>
     <string name="bridge_pairing_title">Bluetooth-pörun</string>
     <string name="brightness_1">Mjög mjúk</string>
     <string name="brightness_2">Mjúk</string>

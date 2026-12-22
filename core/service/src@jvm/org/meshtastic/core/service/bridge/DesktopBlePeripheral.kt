@@ -84,7 +84,8 @@ class DesktopBlePeripheral : BlePeripheral {
 
     override fun notify(id: String, number: Int) = send("notify $id $number")
 
-    override fun answerPairing(id: String, accept: Boolean) = send("pairing $id ${if (accept) "yes" else "no"}")
+    override fun answerPairing(id: String, accept: Boolean, pin: String?) =
+        send("pairing $id ${if (accept) pin ?: "yes" else "no"}")
 
     @Synchronized
     private fun send(line: String) {

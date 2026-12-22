@@ -611,6 +611,7 @@
     <string name="bridge_pairing_accept">Seo</string>
     <string name="bridge_pairing_code">Teine seade soovib sidumist. Kontrolli, kas see näitab sama koodi: %1$s</string>
     <string name="bridge_pairing_no_code">Teine seade soovib siduda selle arvutiga.</string>
+    <string name="bridge_pairing_pin">Seade küsib PIN-koodi. Sisestage selle ekraanil näidatud või sellele määratud PIN-kood.</string>
     <string name="bridge_pairing_title">Bluetoothi sidumine</string>
     <string name="brightness_1">Väga pehme</string>
     <string name="brightness_2">Pehme</string>

@@ -689,6 +689,7 @@
     <string name="bridge_pairing_accept">Párosítás</string>
     <string name="bridge_pairing_code">Egy másik eszköz párosítani szeretne. Ellenőrizd, hogy ugyanazt a kódot mutatja-e: %1$s</string>
     <string name="bridge_pairing_no_code">Egy másik eszköz párosítani szeretne ezzel a számítógéppel.</string>
+    <string name="bridge_pairing_pin">Az eszköz a PIN-kódját kéri. Írd be a kijelzőjén látható vagy hozzá beállított PIN-kódot.</string>
     <string name="bridge_pairing_title">Bluetooth-párosítás</string>
     <string name="brightness_1">Nagyon halvány</string>
     <string name="brightness_2">Halvány</string>

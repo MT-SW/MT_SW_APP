@@ -715,6 +715,7 @@
     <string name="bridge_pairing_accept">Spárovať</string>
     <string name="bridge_pairing_code">Iné zariadenie sa chce spárovať. Skontrolujte, či zobrazuje rovnaký kód: %1$s</string>
     <string name="bridge_pairing_no_code">Iné zariadenie sa chce spárovať s týmto počítačom.</string>
+    <string name="bridge_pairing_pin">Zariadenie žiada PIN. Zadajte PIN zobrazený na jeho displeji alebo preň nastavený.</string>
     <string name="bridge_pairing_title">Párovanie cez Bluetooth</string>
     <string name="brightness_1">Veľmi jemná</string>
     <string name="brightness_2">Jemná</string>

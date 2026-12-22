@@ -32,6 +32,8 @@ static const char *XML =
     "<property name='Type' type='s' access='read'/><property name='ServiceUUIDs' type='as' access='read'/>"
     "<property name='LocalName' type='s' access='read'/></interface>"
     "<interface name='org.bluez.Agent1'><method name='Release'/><method name='Cancel'/>"
+    "<method name='RequestPinCode'><arg type='o' direction='in'/><arg type='s' direction='out'/></method>"
+    "<method name='RequestPasskey'><arg type='o' direction='in'/><arg type='u' direction='out'/></method>"
     "<method name='RequestConfirmation'><arg type='o' direction='in'/><arg type='u' direction='in'/></method>"
     "<method name='RequestAuthorization'><arg type='o' direction='in'/></method>"
     "<method name='AuthorizeService'><arg type='o' direction='in'/><arg type='s' direction='in'/></method>"
@@ -47,28 +49,35 @@ static GHashTable *values;  // device -> last frame, for reads in parts
 static guint next_request;
 static GDBusMethodInvocation *pairing; // the pairing waiting for the user
 static char *pairing_device;
+static enum { ASK_YES_NO, ASK_PIN, ASK_PASSKEY } pairing_kind; // what BlueZ waits for
 static GHashTable *paired; // devices the user has accepted while sharing
 static GHashTable *centrals; // devices that read or wrote our service: only their leaving restarts advertising
 
-// Asks the app; the answer comes back as "pairing device yes|no".
+// Asks the app; the answer comes back as "pairing device yes|no", or the PIN when the code asked for is "?".
 static void ask_pairing(GDBusMethodInvocation *call, const char *device, const char *code) {
     if (pairing) g_dbus_method_invocation_return_dbus_error(pairing, "org.bluez.Error.Canceled", "replaced");
     g_free(pairing_device);
     pairing = call;
+    pairing_kind = ASK_YES_NO;
     pairing_device = g_strdup(device);
     printf("pair %s %s\n", device, code);
     fflush(stdout);
 }
 
-static void answer_pairing(const char *device, gboolean accept) {
+static void answer_pairing(const char *device, const char *answer) {
     if (!pairing || strcmp(device, pairing_device)) return;
-    if (accept) {
+    if (strcmp(answer, "no")) {
         g_hash_table_add(paired, g_strdup(device));
         // A trusted device connects later without any question.
         g_dbus_connection_call(bus, "org.bluez", device, "org.freedesktop.DBus.Properties", "Set",
                                g_variant_new("(ssv)", "org.bluez.Device1", "Trusted", g_variant_new_boolean(TRUE)),
                                NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL, NULL, NULL);
-        g_dbus_method_invocation_return_value(pairing, NULL);
+        if (pairing_kind == ASK_PIN)
+            g_dbus_method_invocation_return_value(pairing, g_variant_new("(s)", answer));
+        else if (pairing_kind == ASK_PASSKEY)
+            g_dbus_method_invocation_return_value(pairing, g_variant_new("(u)", (guint32) strtoul(answer, NULL, 10)));
+        else
+            g_dbus_method_invocation_return_value(pairing, NULL);
     } else {
         g_dbus_method_invocation_return_dbus_error(pairing, "org.bluez.Error.Rejected", "rejected by the user");
     }
@@ -143,6 +152,12 @@ static void method(GDBusConnection *c, const gchar *sender, const gchar *path, c
             g_variant_builder_add(&objects, "{oa{sa{sv}}}", paths[i], &interfaces);
         }
         g_dbus_method_invocation_return_value(call, g_variant_new("(a{oa{sa{sv}}})", &objects));
+    } else if (!strcmp(name, "RequestPinCode") || !strcmp(name, "RequestPasskey")) {
+        // A radio with a PIN asks while the app connects to it: the user types the PIN in the app.
+        const char *device;
+        g_variant_get(args, "(&o)", &device);
+        ask_pairing(call, device, "?");
+        pairing_kind = !strcmp(name, "RequestPinCode") ? ASK_PIN : ASK_PASSKEY;
     } else if (!strcmp(name, "RequestConfirmation")) {
         const char *device;
         guint32 passkey;
@@ -262,7 +277,7 @@ static gboolean line_from_app(GIOChannel *channel, GIOCondition condition, gpoin
             g_bytes_unref(bytes);
         }
     } else if (g_strv_length(parts) == 3 && !strcmp(parts[0], "pairing")) {
-        answer_pairing(parts[1], !strcmp(parts[2], "yes"));
+        answer_pairing(parts[1], parts[2]);
     } else if (g_strv_length(parts) == 3 && !strcmp(parts[0], "notify")) {
         notify_number((guint32) strtoul(parts[2], NULL, 10));
     }
@@ -320,7 +335,7 @@ int main(int argc, char **argv) {
                                       &TABLE, NULL, NULL, NULL);
     // The default agent while the helper runs; BlueZ drops it when the helper ends.
     g_dbus_connection_call(bus, "org.bluez", "/org/bluez", "org.bluez.AgentManager1", "RegisterAgent",
-                           g_variant_new("(os)", AGENT, "DisplayYesNo"), NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL,
+                           g_variant_new("(os)", AGENT, "KeyboardDisplay"), NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL,
                            registered, (gpointer) "RegisterAgent");
     g_dbus_connection_call(bus, "org.bluez", "/org/bluez", "org.bluez.AgentManager1", "RequestDefaultAgent",
                            g_variant_new("(o)", AGENT), NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL, registered,

@@ -702,6 +702,7 @@
     <string name="bridge_pairing_accept">Eşleştir</string>
     <string name="bridge_pairing_code">Başka bir cihaz eşleşmek istiyor. Aynı kodu gösterdiğini kontrol edin: %1$s</string>
     <string name="bridge_pairing_no_code">Başka bir cihaz bu bilgisayarla eşleşmek istiyor.</string>
+    <string name="bridge_pairing_pin">Cihaz PIN kodunu istiyor. Ekranında görünen veya onun için ayarlanan PIN kodunu yazın.</string>
     <string name="bridge_pairing_title">Bluetooth eşleştirme</string>
     <string name="brightness_1">Çok yumuşak</string>
     <string name="brightness_2">Yumuşak</string>

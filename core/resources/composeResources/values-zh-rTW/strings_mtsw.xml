@@ -654,6 +654,7 @@
     <string name="bridge_pairing_accept">配對</string>
     <string name="bridge_pairing_code">另一台裝置想要配對。請確認它顯示的是相同的代碼：%1$s</string>
     <string name="bridge_pairing_no_code">另一台裝置想與此電腦配對。</string>
+    <string name="bridge_pairing_pin">裝置要求輸入 PIN 碼。請輸入它螢幕上顯示或為它設定的 PIN 碼。</string>
     <string name="bridge_pairing_title">藍牙配對</string>
     <string name="brightness_1">非常柔和</string>
     <string name="brightness_2">柔和</string>

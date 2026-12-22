@@ -708,6 +708,7 @@
     <string name="bridge_pairing_accept">페어링</string>
     <string name="bridge_pairing_code">다른 기기가 페어링을 요청했습니다. 같은 코드가 표시되는지 확인하세요: %1$s</string>
     <string name="bridge_pairing_no_code">다른 기기가 이 컴퓨터와 페어링하려고 합니다.</string>
+    <string name="bridge_pairing_pin">기기에서 PIN을 요청합니다. 기기 화면에 표시되었거나 기기에 설정한 PIN을 입력하세요.</string>
     <string name="bridge_pairing_title">블루투스 페어링</string>
     <string name="brightness_1">매우 부드럽게</string>
     <string name="brightness_2">부드럽게</string>

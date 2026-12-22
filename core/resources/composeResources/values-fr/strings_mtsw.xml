@@ -611,6 +611,7 @@
     <string name="bridge_pairing_accept">Associer</string>
     <string name="bridge_pairing_code">Un autre appareil souhaite s'associer. Vérifiez qu'il affiche le même code : %1$s</string>
     <string name="bridge_pairing_no_code">Un autre appareil souhaite s'associer à cet ordinateur.</string>
+    <string name="bridge_pairing_pin">L’appareil demande son code PIN. Saisissez le code affiché sur son écran ou défini pour lui.</string>
     <string name="bridge_pairing_title">Association Bluetooth</string>
     <string name="brightness_1">Très douce</string>
     <string name="brightness_2">Douce</string>

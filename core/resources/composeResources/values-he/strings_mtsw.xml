@@ -733,6 +733,7 @@
     <string name="bridge_pairing_accept">זווג</string>
     <string name="bridge_pairing_code">מכשיר אחר רוצה להתזווג. בדוק שהוא מציג את אותו קוד: %1$s</string>
     <string name="bridge_pairing_no_code">מכשיר אחר רוצה להתזווג עם המחשב הזה.</string>
+    <string name="bridge_pairing_pin">המכשיר מבקש קוד PIN. הזינו את הקוד שמוצג על המסך שלו או שהוגדר עבורו.</string>
     <string name="bridge_pairing_title">זיווג Bluetooth</string>
     <string name="brightness_1">רכה מאוד</string>
     <string name="brightness_2">רכה</string>

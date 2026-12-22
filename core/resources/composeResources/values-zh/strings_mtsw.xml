@@ -616,6 +616,7 @@
     <string name="bridge_pairing_accept">配对</string>
     <string name="bridge_pairing_code">另一台设备请求配对。请确认它显示相同的代码：%1$s</string>
     <string name="bridge_pairing_no_code">另一台设备请求与此电脑配对。</string>
+    <string name="bridge_pairing_pin">设备要求输入 PIN 码。请输入其屏幕上显示或为其设置的 PIN 码。</string>
     <string name="bridge_pairing_title">蓝牙配对</string>
     <string name="brightness_1">非常柔和</string>
     <string name="brightness_2">柔和</string>

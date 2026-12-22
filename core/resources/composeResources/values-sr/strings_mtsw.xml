@@ -704,6 +704,7 @@
     <string name="bridge_pairing_accept">Упари</string>
     <string name="bridge_pairing_code">Други уређај жели да се упари. Проверите да ли приказује исти код: %1$s</string>
     <string name="bridge_pairing_no_code">Други уређај жели да се упари са овим рачунаром.</string>
+    <string name="bridge_pairing_pin">Уређај тражи PIN. Унесите PIN приказан на његовом екрану или подешен за њега.</string>
     <string name="bridge_pairing_title">Упаривање преко Bluetooth-а</string>
     <string name="brightness_1">Врло блага</string>
     <string name="brightness_2">Блага</string>

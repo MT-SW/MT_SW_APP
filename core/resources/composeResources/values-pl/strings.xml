@@ -5056,6 +5056,7 @@
     <string name="bridge_pairing_title">Parowanie Bluetooth</string>
     <string name="bridge_pairing_code">Inne urządzenie chce się sparować. Sprawdź, czy pokazuje ten sam kod: %1$s</string>
     <string name="bridge_pairing_no_code">Inne urządzenie chce się sparować z tym komputerem.</string>
+    <string name="bridge_pairing_pin">Urządzenie prosi o PIN. Wpisz PIN widoczny na jego ekranie albo dla niego ustawiony.</string>
     <string name="bridge_pairing_accept">Sparuj</string>
     <string name="radio_bridge_ble_no_adapter">Nie znaleziono karty Bluetooth. Użyj udostępniania przez sieć (TCP).</string>
     <string name="radio_bridge_ble_unsupported">Ta karta Bluetooth nie potrafi udostępniać połączenia. Użyj udostępniania przez sieć (TCP) albo innej karty.</string>

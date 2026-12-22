@@ -120,7 +120,7 @@ interface RadioBridgeMonitor {
     val bluetoothPairing: StateFlow<BlePairingRequest?>
         get() = MutableStateFlow(null)
 
-    fun answerBluetoothPairing(id: String, accept: Boolean) = Unit
+    fun answerBluetoothPairing(id: String, accept: Boolean, pin: String? = null) = Unit
 
     /** Lets the Bluetooth client [id] use the shared device, or takes that back. */
     fun setBluetoothClientAllowed(id: String, allowed: Boolean) = Unit

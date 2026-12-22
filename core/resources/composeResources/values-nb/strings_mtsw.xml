@@ -724,6 +724,7 @@
     <string name="bridge_pairing_accept">Par</string>
     <string name="bridge_pairing_code">En annen enhet vil pare seg. Sjekk at den viser samme kode: %1$s</string>
     <string name="bridge_pairing_no_code">En annen enhet vil pare seg med denne datamaskinen.</string>
+    <string name="bridge_pairing_pin">Enheten ber om PIN-koden. Skriv inn koden som vises på skjermen eller er angitt for den.</string>
     <string name="bridge_pairing_title">Bluetooth-paring</string>
     <string name="brightness_1">Svært myk</string>
     <string name="brightness_2">Myk</string>

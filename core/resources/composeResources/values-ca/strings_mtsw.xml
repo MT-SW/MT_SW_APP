@@ -732,6 +732,7 @@
     <string name="bridge_pairing_accept">Aparella</string>
     <string name="bridge_pairing_code">Un altre dispositiu vol aparellar-se. Comproveu que mostra el mateix codi: %1$s</string>
     <string name="bridge_pairing_no_code">Un altre dispositiu vol aparellar-se amb aquest ordinador.</string>
+    <string name="bridge_pairing_pin">El dispositiu demana el PIN. Introduïu el PIN que es mostra a la pantalla o que té configurat.</string>
     <string name="bridge_pairing_title">Aparellament Bluetooth</string>
     <string name="brightness_1">Molt suau</string>
     <string name="brightness_2">Suau</string>

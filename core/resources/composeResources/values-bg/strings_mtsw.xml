@@ -630,6 +630,7 @@
     <string name="bridge_pairing_accept">Сдвояване</string>
     <string name="bridge_pairing_code">Друго устройство иска да се сдвои. Проверете дали показва същия код: %1$s</string>
     <string name="bridge_pairing_no_code">Друго устройство иска да се сдвои с този компютър.</string>
+    <string name="bridge_pairing_pin">Устройството иска своя PIN код. Въведете кода, показан на екрана му или зададен за него.</string>
     <string name="bridge_pairing_title">Сдвояване през Bluetooth</string>
     <string name="brightness_1">Много мека</string>
     <string name="brightness_2">Мека</string>

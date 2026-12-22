@@ -731,6 +731,7 @@
     <string name="bridge_pairing_accept">Sparivanje</string>
     <string name="bridge_pairing_code">Drugi uređaj želi se sparivati. Provjerite pokazuje li isti kod: %1$s</string>
     <string name="bridge_pairing_no_code">Drugi uređaj želi se sparivati s ovim računalom.</string>
+    <string name="bridge_pairing_pin">Uređaj traži PIN. Upišite PIN prikazan na njegovu zaslonu ili postavljen za njega.</string>
     <string name="bridge_pairing_title">Sparivanje Bluetootha</string>
     <string name="brightness_1">Vrlo blaga</string>
     <string name="brightness_2">Blaga</string>

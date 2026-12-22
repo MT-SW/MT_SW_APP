@@ -681,6 +681,7 @@
     <string name="bridge_pairing_accept">Asociați</string>
     <string name="bridge_pairing_code">Un alt dispozitiv dorește să se asocieze. Verificați dacă afișează același cod: %1$s</string>
     <string name="bridge_pairing_no_code">Un alt dispozitiv dorește să se asocieze cu acest calculator.</string>
+    <string name="bridge_pairing_pin">Dispozitivul cere codul PIN. Introduceți codul afișat pe ecranul lui sau setat pentru el.</string>
     <string name="bridge_pairing_title">Asociere Bluetooth</string>
     <string name="brightness_1">Foarte moale</string>
     <string name="brightness_2">Moale</string>

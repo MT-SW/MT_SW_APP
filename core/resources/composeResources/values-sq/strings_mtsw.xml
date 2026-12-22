@@ -725,6 +725,7 @@
     <string name="bridge_pairing_accept">Çifto</string>
     <string name="bridge_pairing_code">Një pajisje tjetër dëshiron të çiftohet. Kontrollo që të shfaqë të njëjtin kod: %1$s</string>
     <string name="bridge_pairing_no_code">Një pajisje tjetër dëshiron të çiftohet me këtë kompjuter.</string>
+    <string name="bridge_pairing_pin">Pajisja kërkon PIN-in. Shkruani PIN-in që shfaqet në ekranin e saj ose që është caktuar për të.</string>
     <string name="bridge_pairing_title">Çiftimi Bluetooth</string>
     <string name="brightness_1">Shumë e butë</string>
     <string name="brightness_2">E butë</string>

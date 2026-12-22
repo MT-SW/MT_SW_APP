@@ -621,6 +621,7 @@
     <string name="bridge_pairing_accept">Abbina</string>
     <string name="bridge_pairing_code">Un altro dispositivo vuole abbinarsi. Controlla che mostri lo stesso codice: %1$s</string>
     <string name="bridge_pairing_no_code">Un altro dispositivo vuole abbinarsi a questo computer.</string>
+    <string name="bridge_pairing_pin">Il dispositivo chiede il PIN. Inserisci il PIN mostrato sul suo schermo o impostato per esso.</string>
     <string name="bridge_pairing_title">Abbinamento Bluetooth</string>
     <string name="brightness_1">Molto tenue</string>
     <string name="brightness_2">Tenue</string>

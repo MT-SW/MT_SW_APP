@@ -723,6 +723,7 @@
     <string name="bridge_pairing_accept">Σύζευξη</string>
     <string name="bridge_pairing_code">Άλλη συσκευή θέλει να συζευχθεί. Ελέγξτε ότι εμφανίζει τον ίδιο κωδικό: %1$s</string>
     <string name="bridge_pairing_no_code">Άλλη συσκευή θέλει να συζευχθεί με αυτόν τον υπολογιστή.</string>
+    <string name="bridge_pairing_pin">Η συσκευή ζητά PIN. Πληκτρολογήστε το PIN που εμφανίζεται στην οθόνη της ή έχει οριστεί για αυτήν.</string>
     <string name="bridge_pairing_title">Σύζευξη Bluetooth</string>
     <string name="brightness_1">Πολύ απαλή</string>
     <string name="brightness_2">Απαλή</string>

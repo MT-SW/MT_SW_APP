@@ -728,6 +728,7 @@
     <string name="bridge_pairing_accept">Susieti</string>
     <string name="bridge_pairing_code">Kitas įrenginys nori susieti. Patikrinkite, ar jis rodo tą patį kodą: %1$s</string>
     <string name="bridge_pairing_no_code">Kitas įrenginys nori susieti su šiuo kompiuteriu.</string>
+    <string name="bridge_pairing_pin">Įrenginys prašo PIN kodo. Įveskite jo ekrane rodomą arba jam nustatytą PIN kodą.</string>
     <string name="bridge_pairing_title">Bluetooth susiejimas</string>
     <string name="brightness_1">Labai švelni</string>
     <string name="brightness_2">Švelni</string>

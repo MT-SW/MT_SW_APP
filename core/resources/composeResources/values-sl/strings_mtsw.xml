@@ -728,6 +728,7 @@
     <string name="bridge_pairing_accept">Seznani</string>
     <string name="bridge_pairing_code">Druga naprava se želi seznaniti. Preverite, ali prikazuje isto kodo: %1$s</string>
     <string name="bridge_pairing_no_code">Druga naprava se želi seznaniti s tem računalnikom.</string>
+    <string name="bridge_pairing_pin">Naprava zahteva PIN. Vnesite PIN, ki je prikazan na njenem zaslonu ali nastavljen zanjo.</string>
     <string name="bridge_pairing_title">Seznanjanje Bluetooth</string>
     <string name="brightness_1">Zelo mehka</string>
     <string name="brightness_2">Mehka</string>

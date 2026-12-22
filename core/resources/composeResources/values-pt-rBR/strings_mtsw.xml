@@ -668,6 +668,7 @@
     <string name="bridge_pairing_accept">Parear</string>
     <string name="bridge_pairing_code">Outro dispositivo quer parear. Verifique se ele mostra este mesmo código: %1$s</string>
     <string name="bridge_pairing_no_code">Outro dispositivo quer parear com este computador.</string>
+    <string name="bridge_pairing_pin">O dispositivo pede o PIN. Digite o PIN mostrado na tela dele ou definido para ele.</string>
     <string name="bridge_pairing_title">Pareamento Bluetooth</string>
     <string name="brightness_1">Muito suave</string>
     <string name="brightness_2">Suave</string>

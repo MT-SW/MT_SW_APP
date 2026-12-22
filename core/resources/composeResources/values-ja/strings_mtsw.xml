@@ -624,6 +624,7 @@
     <string name="bridge_pairing_accept">ペアリング</string>
     <string name="bridge_pairing_code">別のデバイスがペアリングを求めています。同じコードが表示されているか確認してください: %1$s</string>
     <string name="bridge_pairing_no_code">別のデバイスがこのコンピューターとのペアリングを求めています。</string>
+    <string name="bridge_pairing_pin">デバイスが PIN コードを求めています。デバイスの画面に表示された、または設定した PIN コードを入力してください。</string>
     <string name="bridge_pairing_title">Bluetoothペアリング</string>
     <string name="brightness_1">とても穏やか</string>
     <string name="brightness_2">穏やか</string>

@@ -728,6 +728,7 @@
     <string name="bridge_pairing_accept">Спарыць</string>
     <string name="bridge_pairing_code">Іншая прылада хоча спарыцца. Праверце, ці паказвае яна той самы код: %1$s</string>
     <string name="bridge_pairing_no_code">Іншая прылада хоча спарыцца з гэтым камп'ютарам.</string>
+    <string name="bridge_pairing_pin">Прылада просіць PIN-код. Увядзіце PIN-код, паказаны на яе экране або зададзены для яе.</string>
     <string name="bridge_pairing_title">Спарванне Bluetooth</string>
     <string name="brightness_1">Вельмі мяккая</string>
     <string name="brightness_2">Мяккая</string>

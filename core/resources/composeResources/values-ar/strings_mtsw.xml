@@ -731,6 +731,7 @@
     <string name="bridge_pairing_accept">اقترن</string>
     <string name="bridge_pairing_code">جهاز آخر يريد الاقتران. تحقق من أنه يُظهر الرمز نفسه: %1$s</string>
     <string name="bridge_pairing_no_code">جهاز آخر يريد الاقتران بهذا الحاسوب.</string>
+    <string name="bridge_pairing_pin">يطلب الجهاز رمز PIN. اكتب الرمز الظاهر على شاشته أو المعيّن له.</string>
     <string name="bridge_pairing_title">اقتران Bluetooth</string>
     <string name="brightness_1">ناعمة جدًا</string>
     <string name="brightness_2">ناعمة</string>

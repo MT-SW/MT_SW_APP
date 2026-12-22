@@ -60,5 +60,5 @@ interface BlePeripheral {
     /** Tells the central that [number] frames have been queued so far, so it should read. */
     fun notify(id: String, number: Int)
 
-    fun answerPairing(id: String, accept: Boolean) = Unit
+    fun answerPairing(id: String, accept: Boolean, pin: String? = null) = Unit
 }

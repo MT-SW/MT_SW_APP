@@ -763,9 +763,11 @@
     <string name="boot_reconnect_blocked_message">Nearby devices permission is off, so your radio cannot be reached over Bluetooth. Tap to turn it back on.</string>
     <string name="boot_reconnect_blocked_title">Meshtastic can't reconnect</string>
     <string name="bottom_nav_settings">Settings</string>
+    <!-- BRIDGE -->
     <string name="bridge_pairing_accept">Pair</string>
     <string name="bridge_pairing_code">Another device wants to pair. Check that it shows the same code: %1$s</string>
     <string name="bridge_pairing_no_code">Another device wants to pair with this computer.</string>
+    <string name="bridge_pairing_pin">The device asks for its PIN. Type the PIN shown on its screen or set for it.</string>
     <string name="bridge_pairing_title">Bluetooth pairing</string>
     <!-- BRIGHTNESS -->
     <string name="brightness_1">Very soft</string>

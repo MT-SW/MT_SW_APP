@@ -711,6 +711,7 @@
     <string name="bridge_pairing_accept">Koppelen</string>
     <string name="bridge_pairing_code">Een ander apparaat wil koppelen. Controleer of het dezelfde code toont: %1$s</string>
     <string name="bridge_pairing_no_code">Een ander apparaat wil koppelen met deze computer.</string>
+    <string name="bridge_pairing_pin">Het apparaat vraagt om de pincode. Voer de code in die op het scherm staat of ervoor is ingesteld.</string>
     <string name="bridge_pairing_title">Bluetooth-koppeling</string>
     <string name="brightness_1">Zeer zacht</string>
     <string name="brightness_2">Zacht</string>

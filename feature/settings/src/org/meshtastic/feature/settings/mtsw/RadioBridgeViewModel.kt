@@ -75,7 +75,8 @@ class RadioBridgeViewModel(
 
     val bluetoothPairing: StateFlow<BlePairingRequest?> = bridge.bluetoothPairing
 
-    fun answerBluetoothPairing(id: String, accept: Boolean) = bridge.answerBluetoothPairing(id, accept)
+    fun answerBluetoothPairing(id: String, accept: Boolean, pin: String? = null) =
+        bridge.answerBluetoothPairing(id, accept, pin)
 
     val bluetoothProblem: StateFlow<BleShareProblem?> = bridge.bluetoothProblem
 

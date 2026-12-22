@@ -111,10 +111,10 @@ class RadioBridgeServer(
     private val blePairingState = MutableStateFlow<BlePairingRequest?>(null)
     override val bluetoothPairing: StateFlow<BlePairingRequest?> = blePairingState
 
-    override fun answerBluetoothPairing(id: String, accept: Boolean) {
+    override fun answerBluetoothPairing(id: String, accept: Boolean, pin: String?) {
         Logger.i { "Multiplexer: pairing ${if (accept) "accepted" else "rejected"} by the user" }
         blePairingState.value = null
-        ble.answerPairing(id, accept)
+        ble.answerPairing(id, accept, pin)
     }
 
     private val bleAdvertisingState = MutableStateFlow<Boolean?>(null)

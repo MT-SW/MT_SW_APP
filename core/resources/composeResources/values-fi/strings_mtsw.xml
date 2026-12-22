@@ -600,6 +600,7 @@
     <string name="bridge_pairing_accept">Parita</string>
     <string name="bridge_pairing_code">Toinen laite haluaa muodostaa parin. Tarkista, että se näyttää saman koodin: %1$s</string>
     <string name="bridge_pairing_no_code">Toinen laite haluaa muodostaa parin tämän tietokoneen kanssa.</string>
+    <string name="bridge_pairing_pin">Laite pyytää PIN-koodia. Kirjoita sen näytöllä näkyvä tai sille asetettu PIN-koodi.</string>
     <string name="bridge_pairing_title">Bluetooth-paritus</string>
     <string name="brightness_1">Erittäin pehmeä</string>
     <string name="brightness_2">Pehmeä</string>
