@@ -231,7 +231,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "no-referrer")
+        # Sam adres strony, bez ścieżki: serwery map OpenStreetMap blokują żądania bez niego (osm.wiki/Blocked).
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         # Izolacja strony: modele AI w przeglądarce mogą wtedy liczyć na wielu rdzeniach.
         self.send_header("Cross-Origin-Opener-Policy", "same-origin")
         self.send_header("Cross-Origin-Embedder-Policy", "credentialless")
