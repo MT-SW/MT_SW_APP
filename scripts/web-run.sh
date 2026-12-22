@@ -5,4 +5,4 @@ cd "$(dirname "$0")/.."
 [ -f build/web/index.html ] || { echo "Najpierw kliknij webRelease." >&2; exit 1; }
 echo "Aplikacja: http://localhost:8765  (zatrzymanie: czerwony kwadrat w Android Studio)"
 (sleep 1; open http://localhost:8765 2>/dev/null || xdg-open http://localhost:8765 2>/dev/null || true) &
-exec python3 -m http.server 8765 --bind 127.0.0.1 --directory build/web
+exec python3 server/web/server.py --site build/web --logs build/web-logs --port 8765
