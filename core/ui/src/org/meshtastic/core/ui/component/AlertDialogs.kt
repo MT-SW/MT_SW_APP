@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
@@ -64,8 +65,11 @@ import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
+import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.okay
+import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.theme.link
 import org.meshtastic.core.ui.theme.rememberUiOptions
 import org.meshtastic.core.ui.util.LocalTvMode
@@ -195,77 +199,87 @@ fun MeshtasticDialog(
                 contentColor = MaterialTheme.colorScheme.onSurface,
                 tonalElevation = AlertDialogDefaults.TonalElevation,
             ) {
-                Column(modifier = Modifier.padding(24.dp)) {
-                    if (icon != null) {
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = null,
-                            modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 16.dp),
-                        )
+                Box {
+                    if (choices.isNotEmpty() && dismissable && onDismiss != null) {
+                        IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
+                            Icon(
+                                imageVector = MeshtasticIcons.Close,
+                                contentDescription = stringResource(Res.string.close),
+                            )
+                        }
                     }
-                    Text(
-                        text = titleText,
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.headlineSmallEmphasized,
-                    )
-                    CompositionLocalProvider(
-                        LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant,
-                        LocalScrollbarOutset provides DIALOG_BAR_OUTSET_DP.dp,
-                    ) {
-                        val bodyScroll =
-                            if (choices.isNotEmpty()) Modifier.verticalScrollWithBar(scrollState) else Modifier
-                        Column(modifier = Modifier.weight(1f, fill = false).then(bodyScroll)) {
-                            if (text != null) {
-                                text()
-                            } else if (htmlAnnotated != null) {
-                                Text(text = htmlAnnotated)
-                            } else if (messageText != null) {
-                                Text(text = messageText, color = messageColor)
-                            }
+                    Column(modifier = Modifier.padding(24.dp)) {
+                        if (icon != null) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 16.dp),
+                            )
+                        }
+                        Text(
+                            text = titleText,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.headlineSmallEmphasized,
+                        )
+                        CompositionLocalProvider(
+                            LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant,
+                            LocalScrollbarOutset provides DIALOG_BAR_OUTSET_DP.dp,
+                        ) {
+                            val bodyScroll =
+                                if (choices.isNotEmpty()) Modifier.verticalScrollWithBar(scrollState) else Modifier
+                            Column(modifier = Modifier.weight(1f, fill = false).then(bodyScroll)) {
+                                if (text != null) {
+                                    text()
+                                } else if (htmlAnnotated != null) {
+                                    Text(text = htmlAnnotated)
+                                } else if (messageText != null) {
+                                    Text(text = messageText, color = messageColor)
+                                }
 
-                            if (choices.isNotEmpty()) {
-                                Column(modifier = Modifier.padding(top = 16.dp)) {
-                                    choices.forEach { (choice, action) ->
-                                        Button(
-                                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                                            onClick = {
-                                                action()
-                                                onDismiss?.invoke()
-                                            },
-                                        ) {
-                                            Text(text = choice)
+                                if (choices.isNotEmpty()) {
+                                    Column(modifier = Modifier.padding(top = 16.dp)) {
+                                        choices.forEach { (choice, action) ->
+                                            Button(
+                                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                                onClick = {
+                                                    action()
+                                                    onDismiss?.invoke()
+                                                },
+                                            ) {
+                                                Text(text = choice)
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
-                    }
-                    if (choices.isEmpty() && (onDismiss != null || onConfirm != null)) {
-                        if (tvMode) LaunchedEffect(Unit) { initialFocus.requestFocusAfterLayout() }
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
-                            horizontalArrangement = Arrangement.End,
-                        ) {
-                            // A remote starts on the safe button: the dismiss one, or the only one there is.
-                            val remoteStart = if (tvMode) Modifier.focusRequester(initialFocus) else Modifier
-                            if (onDismiss != null) {
-                                OutlinedButton(
-                                    onClick = onDismiss,
-                                    modifier = Modifier.testTag(DIALOG_DISMISS_BUTTON_TAG).then(remoteStart),
-                                ) {
-                                    Text(text = dismissButtonText ?: stringResource(Res.string.cancel))
+                        if (choices.isEmpty() && (onDismiss != null || onConfirm != null)) {
+                            if (tvMode) LaunchedEffect(Unit) { initialFocus.requestFocusAfterLayout() }
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
+                                horizontalArrangement = Arrangement.End,
+                            ) {
+                                // A remote starts on the safe button: the dismiss one, or the only one there is.
+                                val remoteStart = if (tvMode) Modifier.focusRequester(initialFocus) else Modifier
+                                if (onDismiss != null) {
+                                    OutlinedButton(
+                                        onClick = onDismiss,
+                                        modifier = Modifier.testTag(DIALOG_DISMISS_BUTTON_TAG).then(remoteStart),
+                                    ) {
+                                        Text(text = dismissButtonText ?: stringResource(Res.string.cancel))
+                                    }
                                 }
-                            }
-                            if (onConfirm != null) {
-                                Button(
-                                    onClick = onConfirm,
-                                    modifier =
-                                    Modifier.padding(start = 8.dp)
-                                        .testTag(DIALOG_CONFIRM_BUTTON_TAG)
-                                        .then(if (onDismiss == null) remoteStart else Modifier),
-                                ) {
-                                    Text(text = confirmButtonText ?: stringResource(Res.string.okay))
+                                if (onConfirm != null) {
+                                    Button(
+                                        onClick = onConfirm,
+                                        modifier =
+                                        Modifier.padding(start = 8.dp)
+                                            .testTag(DIALOG_CONFIRM_BUTTON_TAG)
+                                            .then(if (onDismiss == null) remoteStart else Modifier),
+                                    ) {
+                                        Text(text = confirmButtonText ?: stringResource(Res.string.okay))
+                                    }
                                 }
                             }
                         }
