@@ -5091,7 +5091,7 @@
     <string name="track_legend_title">What the icons at the top do</string>
     <string name="track_point">track point</string>
     <string name="track_rec_clear">Delete route</string>
-    <string name="track_rec_hint">Records your own route from the phone\'s position (on a computer from the position of the connected device) and saves it as a GPX file.</string>
+    <string name="track_rec_hint">Records your own route from the phone's position (on a computer from the position of the connected device) and saves it as a GPX file.</string>
     <string name="track_rec_save">Save as GPX</string>
     <string name="track_rec_start">Start</string>
     <string name="track_rec_status">Points: %1$d, length: %2$d m</string>
