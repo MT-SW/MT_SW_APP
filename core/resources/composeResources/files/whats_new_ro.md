@@ -19,6 +19,9 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- **Drumeții: butonul „Arată pe hartă” sub grafice.** Atingând un grafic, butonul pune pe traseu un marcaj în acel moment; atingerea marcajului îl șterge.
+- **Dispozitiv USB care nu răspunde.** După 10 încercări eșuate, aplicația nu mai încearcă să se conecteze și afișează eroarea, în loc să încerce la nesfârșit.
+- **Multiplexer pe Linux: PIN-ul dispozitivului.** Când sistemul cere un PIN la asociere, aplicația afișează o fereastră în care se introduce acesta.
 - **Salvarea codului QR într-un fișier (toate versiunile, 20 decembrie 2026).** Codul QR poate fi salvat ca imagine PNG sau SVG pe Android, pe calculator și pe iPhone/iPad. Formatul se alege în fereastra codului QR.
 - **Modificări față de original (20 decembrie 2026).** Un cod QR poate fi salvat ca imagine PNG (calculator; pe Android și iPhone rămâne partajarea). MQTT de pe calculator are încredere în certificatele sistemului. Reîmprospătarea datelor dispozitivelor și firmware-ului nu mai repetă descărcări inutile. Selectorul de teme ascunde „Dinamic“ atunci când sistemul nu îl acceptă.
 - **Modificări din original (calculator, 21 decembrie 2026).** Pe calculator, harta, un nod și un chat pot fi deschise într-o fereastră separată (butonul „Deschide în panou” și meniul Fereastră → Deschide harta într-o fereastră nouă); ferestrele deschise revin în același loc după repornire. Pictograma din zona de notificare arată numele dispozitivului conectat, numărul de mesaje necitite și bateria și are o opțiune SOS.

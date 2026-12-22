@@ -19,6 +19,9 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- **Siúlóidí: cnaipe „Taispeáin ar an léarscáil“ faoi na gráif.** Nuair a bhrúitear ar ghraf, cuireann an cnaipe marcóir ar an mbealach ag an nóiméad sin; baintear an marcóir nuair a bhrúitear air.
+- **Gléas ar USB nach bhfreagraíonn.** Tar éis 10 iarracht theipthe stopann an feidhmchlár ag nascadh agus tuairiscíonn sé an earráid, in ionad iarracht a dhéanamh gan deireadh.
+- **Multiplexer ar Linux: PIN gléis.** Nuair a iarrann an córas PIN le linn péireála, taispeánann an feidhmchlár fuinneog chun é a iontráil.
 - **Sábháil cód QR mar chomhad (gach leagan, 20 Nollaig 2026).** Is féidir an cód QR a shábháil mar íomhá PNG nó SVG ar Android, ríomhaire agus iPhone/iPad. Roghnaítear an formáid sa fhuinneog an chóid QR.
 - **Athruithe ón mbunleagan (20 Nollaig 2026).** Is féidir an cód QR a shábháil mar íomhá PNG (ríomhaire; ar Android agus iPhone fanann an roinnt). Muiníonn an nasc MQTT ar ríomhaire teastais an chórais. Ní athdhéanann nuachan sonraí gléasanna agus firmware íoslódálacha gan ghá. Ceileann roghnú an téama „Dinimiciúil” nuair nach dtacaíonn an córas leis.
 - **Athruithe ón mbunleagan (ríomhaire, 21 Nollaig 2026).** Ar ríomhaire is féidir an mapa, an nód agus an comhrá a oscailt i bhfuinneog ar leith (cnaipe „Oscail sa phainéal” agus roghchlár Fuinneog → Oscail mapa i bhfuinneog nua); filleann na fuinneoga oscailte ar an suíomh céanna tar éis atosaithe. Taispeánann deilbhín an tráidire ainm an ghléis nasctha, líon na dteachtaireachtaí neamhléite agus an cadhnra, agus tá suíomh SOS aige.

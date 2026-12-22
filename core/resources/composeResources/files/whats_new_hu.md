@@ -19,6 +19,9 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **Túrák: „Megjelenítés a térképen“ gomb a diagramok alatt.** Diagramra koppintva a gomb az útvonalon abban a pillanatban jelölőt helyez el; a jelölőre koppintva eltávolítja.
+- **USB-n csatlakoztatott eszköz, amely nem válaszol.** 10 sikertelen próbálkozás után az alkalmazás abbahagyja a csatlakozást és hibát jelez, ahelyett hogy végtelenül próbálkozna.
+- **Multiplexer Linuxon: az eszköz PIN-kódja.** Ha a rendszer párosításkor PIN-kódot kér, az alkalmazás ablakot jelenít meg a beírásához.
 - **QR-kód mentése fájlba (minden verzió, 2026. december 20.).** A QR-kód PNG vagy SVG képként menthető Androidon, számítógépen és iPhone/iPad készüléken. A formátumot a QR-kód ablakában lehet kiválasztani.
 - **Változások az eredetihez képest (2026. december 20.).** A QR-kód PNG képként menthető (számítógép; Androidon és iPhone-on marad a megosztás). A számítógépes MQTT a rendszer tanúsítványaiban bízik. Az eszközadatok és a firmware frissítése már nem ismétel felesleges letöltéseket. A témaválasztó elrejti a „Dinamikus“ lehetőséget, ha a rendszer nem támogatja.
 - **Változások az eredetihez képest (számítógép, 2026. december 21.).** Számítógépen a térkép, egy csomópont és egy csevegés külön ablakban is megnyitható („Megnyitás panelben” gomb és az Ablak → Térkép megnyitása új ablakban menü); a megnyitott ablakok újraindítás után ugyanoda kerülnek vissza. A tálcaikon mutatja a csatlakoztatott eszköz nevét, az olvasatlan üzenetek számát és az akkumulátort, és van SOS eleme is.

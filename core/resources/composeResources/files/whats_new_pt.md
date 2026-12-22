@@ -19,6 +19,9 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- **Caminhadas: botão "Mostrar no mapa" por baixo dos gráficos.** Ao tocar num gráfico, o botão assinala no percurso esse momento; tocar na marca remove-a.
+- **Dispositivo USB que não responde.** Após 10 tentativas falhadas, a aplicação deixa de ligar e comunica o erro, em vez de tentar sem parar.
+- **Multiplexer no Linux: PIN do dispositivo.** Quando o sistema pede um PIN ao emparelhar, a aplicação mostra uma janela para o introduzir.
 - **Gravação do código QR em ficheiro (todas as versões, 20 de dezembro de 2026).** O código QR pode ser guardado como imagem PNG ou SVG no Android, no computador e no iPhone/iPad. O formato escolhe-se na janela do código QR.
 - **Alterações do original (20 de dezembro de 2026).** O código QR pode ser guardado como imagem PNG (computador; no Android e no iPhone mantém-se a partilha). A ligação MQTT no computador confia nos certificados do sistema. A atualização dos dados dos dispositivos e do firmware não repete downloads desnecessários. A escolha do tema oculta “Dinâmico” quando o sistema não o suporta.
 - **Alterações do original (computador, 21 de dezembro de 2026).** No computador, o mapa, o nó e o chat podem ser abertos numa janela separada (botão “Abrir no painel” e menu Janela → Abrir mapa numa nova janela); as janelas abertas voltam ao mesmo sítio depois de reiniciar. O ícone na área de notificações mostra o nome do dispositivo ligado, o número de mensagens não lidas e a bateria, e tem a posição SOS.

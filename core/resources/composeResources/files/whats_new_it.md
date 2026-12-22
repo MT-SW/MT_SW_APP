@@ -19,6 +19,9 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- **Escursioni: pulsante «Mostra sulla mappa» sotto i grafici.** Toccando un grafico, il pulsante segna sul percorso il momento scelto; toccando il segno, il segno viene rimosso.
+- **Dispositivo USB che non risponde.** Dopo 10 tentativi falliti, questa app smette di connettersi e segnala un errore, invece di riprovare senza fine.
+- **Multiplexer su Linux: PIN del dispositivo.** Quando il sistema chiede un PIN in fase di accoppiamento, questa app mostra una finestra per inserirlo.
 - **Salvataggio di un codice QR in un file (tutte le versioni, 20 dicembre 2026).** Un codice QR può essere salvato come immagine PNG o SVG su Android, computer e iPhone/iPad. Il formato si sceglie nella finestra del codice QR.
 - **Modifiche rispetto all'originale (20 dicembre 2026).** Il codice QR può essere salvato come immagine PNG (computer; su Android e iPhone resta la condivisione). MQTT sul computer si fida dei certificati di sistema. L'aggiornamento dei dati dei dispositivi e del firmware non ripete più i download inutili. Il selettore del tema nasconde „Dinamico“ quando il sistema non lo supporta.
 - **Modifiche dall'originale (computer, 21 dicembre 2026).** Sul computer la mappa, un nodo e una chat si possono aprire in una finestra a parte (pulsante «Apri nel pannello» e menu Finestra → Apri la mappa in una nuova finestra); le finestre aperte tornano nello stesso punto dopo il riavvio. L'icona nell'area di notifica mostra il nome del dispositivo connesso, i messaggi non letti e la batteria, e ha una voce SOS.

@@ -19,6 +19,9 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **Výlety: tlačítko „Zobrazit na mapě“ pod grafy.** Po dotyku grafu tlačítko označí na trase značku v tu chvíli; dotyk značky ji odstraní.
+- **Zařízení přes USB, které neodpovídá.** Po 10 neúspěšných pokusech aplikace přestane se připojovat a ohlásí chybu, místo aby zkoušela donekonečna.
+- **Multiplexer na Linuxu: PIN zařízení.** Když systém při párování požádá o PIN, aplikace zobrazí okno pro jeho zadání.
 - **Uložení QR kódu do souboru (všechny verze, 20. prosince 2026).** QR kód lze uložit jako obrázek PNG nebo SVG na Androidu, počítači a iPhonu/iPadu. Formát se vybírá v okně QR kódu.
 - **Změny oproti originálu (20. prosince 2026).** QR kód lze uložit jako obrázek PNG (počítač; na Androidu a iPhonu zůstává sdílení). MQTT na počítači důvěřuje systémovým certifikátům. Obnovení dat zařízení a firmwaru už neopakuje zbytečná stahování. Výběr motivu skrývá „Dynamický“, pokud jej systém nepodporuje.
 - **Změny z originálu (počítač, 21. prosince 2026).** Na počítači lze mapu, uzel i chat otevřít ve vlastním okně (tlačítko „Otevřít v panelu“ a nabídka Okno → Otevřít mapu v novém okně); otevřená okna se po restartu vrátí na stejné místo. Ikona v oznamovací oblasti ukazuje název připojeného zařízení, počet nepřečtených zpráv a baterii a má položku SOS.

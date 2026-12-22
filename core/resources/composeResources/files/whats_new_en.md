@@ -19,6 +19,9 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Hikes: "Show on map" under the charts.** After touching a chart, the button marks that moment on the route; a tap on the mark removes it.
+- **A silent device on USB.** After 10 failed attempts the app stops connecting and reports the error instead of retrying forever.
+- **Multiplexer on Linux: the device PIN.** When the system asks for a PIN while pairing, the app shows a window to type it.
 - **Saving a QR code to a file (all versions, 20 December 2026).** A QR code can be saved as a PNG or SVG image on Android, desktop and iPhone/iPad. The format is chosen in the QR code window.
 - **Changes from the original (20 December 2026).** A QR code can be saved as a PNG image (desktop; Android and iPhone keep sharing). MQTT on the desktop trusts the system certificates. Refreshing device and firmware data no longer repeats needless downloads. The theme picker hides "Dynamic" when the system does not support it.
 - **Changes from the original (desktop, 21 December 2026).** On the desktop, the map, a node and a chat can be opened in a window of their own (the “Open in panel” button and the Window → Open Map in New Window menu); open windows come back in the same place after a restart. The tray icon shows the connected device's name, the unread message count and the battery, and has an SOS item.

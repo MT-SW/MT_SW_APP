@@ -19,6 +19,9 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Shëtitjet: butoni „Shfaq në hartë“ nën grafikët.** Me prekjen e një grafiku, butoni vendos një shenjë në rrugë për atë moment; prekja e shenjës e heq atë.
+- **Pajisje me USB që nuk përgjigjet.** Pas 10 përpjekjeve të dështuara, aplikacioni ndalon lidhjen dhe raporton gabimin, në vend që të provojë pa fund.
+- **Multiplexer në Linux: PIN i pajisjes.** Kur sistemi kërkon PIN gjatë çiftimit, aplikacioni shfaq një dritare për ta shkruar.
 - **Ruajtja e kodit QR në skedar (të gjitha versionet, 20 dhjetor 2026).** Kodi QR mund të ruhet si imazh PNG ose SVG në Android, kompjuter dhe iPhone/iPad. Formatin e zgjedh në dritaren e kodit QR.
 - **Ndryshime nga origjinali (20 dhjetor 2026).** Kodi QR mund të ruhet si imazh PNG (kompjuter; në Android dhe iPhone mbetet ndarja). Lidhja MQTT në kompjuter u beson certifikatave të sistemit. Rifreskimi i të dhënave të pajisjeve dhe firmware-it nuk përsërit shkarkimet e panevojshme. Zgjedhja e temës fsheh „Dinamike”, kur sistemi nuk e mbështet.
 - **Ndryshime nga origjinali (kompjuter, 21 dhjetor 2026).** Në kompjuter harta, nyja dhe biseda mund të hapen në dritare të veçantë (butoni „Hap në panel” dhe menyja Dritare → Hap hartën në dritare të re); dritaret e hapura kthehen në të njëjtin vend pas rinisjes. Ikona në tabaka tregon emrin e pajisjes së lidhur, numrin e mesazheve të palexuara dhe baterinë, dhe ka pozicionin SOS.

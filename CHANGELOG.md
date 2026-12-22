@@ -308,6 +308,9 @@ Każda nowa zmiana trafia pod nagłówek bieżącej wersji.
 
 ### v6 (2.8.6) — wersje testowe od 28 listopada 2026
 
+* **Wędrówki: „Pokaż na mapie” pod wykresami.** Po dotknięciu wykresu przycisk stawia na trasie znacznik w tej chwili; dotknięcie znacznika go usuwa.
+* **Urządzenie przez USB, które nie odpowiada.** Po 10 nieudanych próbach aplikacja przestaje się łączyć i mówi o błędzie, zamiast próbować bez końca.
+* **Multiplexer na Linuksie: PIN urządzenia.** Gdy system prosi o PIN przy parowaniu, aplikacja pokazuje okno do jego wpisania.
 * **Mapa rysuje najwyżej 60 klatek na sekundę (wszystkie wersje).** Próba zmniejszenia obciążenia sprzętu i zacinania mapy. Reszta aplikacji bez ograniczenia. Niesprawdzone na urządzeniu.
 * **Zmiany z oryginału (komputer, 21 grudnia 2026).** Na komputerze mapę, węzeł i czat można otworzyć w osobnym oknie (przycisk „Otwórz w panelu” oraz menu Okno → Otwórz mapę w nowym oknie); otwarte okna wracają po ponownym uruchomieniu w tym samym miejscu. Ikona w zasobniku pokazuje nazwę podłączonego urządzenia, liczbę nieprzeczytanych wiadomości i baterię oraz ma pozycję SOS.
 * **Zmiany z oryginału (wszystkie wersje, 19 grudnia 2026).** Ekran ustawień jest teraz jeden wspólny dla Androida, komputera, iPhone'a/iPada i wersji przeglądarkowej (wersja przeglądarkowa dostała m.in. uprawnienia, prywatność, eksport danych i filtry). Nasze dodatki w ustawieniach zostają. Dźwięk dzwonka alertu można odsłuchać także na iPhonie/iPadzie. Widżety (stan sieci, SOS) używają wspólnego motywu kolorów i pokazują czytelny komunikat zamiast pustego pola przy błędzie. Pasek przewijania list jest wspólny dla komputera i wersji przeglądarkowej. Czyszczenie węzłów: usunięcia, których radio nie potwierdziło (np. po zerwaniu Bluetooth), są zapamiętane i ponawiane po każdym połączeniu; kilka usunięć idzie naraz, a ekran pokazuje postęp. Komputer nie zasypia, gdy ekran o to prosi.
@@ -1516,6 +1519,9 @@ Every new change goes under the heading of the current version.
 
 ### v6 (2.8.6) — test versions from 28 November 2026
 
+* **Hikes: "Show on map" under the charts.** After touching a chart, the button marks that moment on the route; a tap on the mark removes it.
+* **A silent device on USB.** After 10 failed attempts the app stops connecting and reports the error instead of retrying forever.
+* **Multiplexer on Linux: the device PIN.** When the system asks for a PIN while pairing, the app shows a window to type it.
 * **The map draws at most 60 frames a second (all versions).** An attempt to lower the load on the hardware and the stutter of the map. The rest of the app is not limited. Not checked on a device.
 * **Changes from the original (desktop, 21 December 2026).** On the desktop, the map, a node and a chat can be opened in a window of their own (the “Open in panel” button and the Window → Open Map in New Window menu); open windows come back in the same place after a restart. The tray icon shows the connected device's name, the unread message count and the battery, and has an SOS item.
 * **Changes from the original (all versions, 19 December 2026).** The settings screen is now one shared screen for Android, desktop, iPhone/iPad and the browser version (the browser version gained permissions, privacy, data export and filter rows, among others). Our settings additions stay. The alert ringtone can now be previewed on iPhone/iPad too. The widgets (mesh status, SOS) use a shared colour theme and show a readable message instead of an empty box on error. The list scrollbar is shared by desktop and the browser version. Node clean-up: removals the radio has not confirmed (e.g. after a Bluetooth drop) are remembered and sent again after every connect; several removals run at once and the screen shows progress. The computer stays awake while a screen asks for it.

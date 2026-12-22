@@ -19,6 +19,9 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- **Wanderungen: Schaltfläche „Auf Karte zeigen“ unter den Diagrammen.** Nach dem Tippen auf ein Diagramm setzt die Schaltfläche eine Markierung auf die Route zu diesem Zeitpunkt; Tippen auf die Markierung entfernt sie.
+- **Gerät über USB, das nicht antwortet.** Nach 10 fehlgeschlagenen Versuchen verbindet sich die App nicht mehr und meldet den Fehler, statt endlos weiterzuprobieren.
+- **Multiplexer unter Linux: PIN des Geräts.** Wenn das System beim Koppeln eine PIN verlangt, zeigt die App ein Fenster zur Eingabe.
 - **Speichern eines QR-Codes als Datei (alle Versionen, 20. Dezember 2026).** Ein QR-Code kann auf Android, dem Desktop und dem iPhone/iPad als PNG- oder SVG-Bild gespeichert werden. Das Format wird im QR-Code-Fenster gewählt.
 - **Änderungen gegenüber dem Original (20. Dezember 2026).** Ein QR-Code kann als PNG-Bild gespeichert werden (Desktop; auf Android und iPhone bleibt das Teilen erhalten). MQTT auf dem Desktop vertraut den Systemzertifikaten. Das Aktualisieren von Geräte- und Firmware-Daten wiederholt keine unnötigen Downloads mehr. Die Designauswahl blendet „Dynamisch“ aus, wenn das System es nicht unterstützt.
 - **Änderungen gegenüber dem Original (Desktop, 21. Dezember 2026).** Auf dem Desktop lassen sich Karte, Knoten und Chat in einem eigenen Fenster öffnen (Schaltfläche „Im Panel öffnen“ und Menü Fenster → Karte in neuem Fenster öffnen); geöffnete Fenster erscheinen nach einem Neustart wieder an derselben Stelle. Das Tray-Symbol zeigt Namen des verbundenen Geräts, ungelesene Nachrichten und Akku und hat einen SOS-Eintrag.

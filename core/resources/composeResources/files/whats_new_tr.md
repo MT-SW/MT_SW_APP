@@ -19,6 +19,9 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Yürüyüşler: grafiklerin altındaki „Haritada göster“ düğmesi.** Bir grafiğe dokunulduğunda düğme, rotada o anı işaretler; işarete dokunmak onu kaldırır.
+- **USB üzerinden yanıt vermeyen cihaz.** 10 başarısız denemeden sonra uygulama bağlanmayı durdurur ve sonsuza kadar denemek yerine hatayı bildirir.
+- **Linux üzerinde Multiplexer: cihaz PIN kodu.** Sistem eşleştirme sırasında PIN kodu isterse uygulama bunu girmek için bir pencere gösterir.
 - **QR kodunu dosyaya kaydetme (tüm sürümler, 20 Aralık 2026).** QR kod, Android, bilgisayar ve iPhone/iPad üzerinde PNG veya SVG görseli olarak kaydedilebilir. Biçim QR kod penceresinde seçilir.
 - **Orijinalden değişiklikler (20 Aralık 2026).** QR kod PNG resmi olarak kaydedilebilir (bilgisayar; Android ve iPhone'da paylaşım korunur). Bilgisayardaki MQTT, sistem sertifikalarına güvenir. Cihaz ve firmware verilerinin yenilenmesi artık gereksiz indirmeleri tekrarlamaz. Sistem desteklemediğinde tema seçici „Dinamik“ seçeneğini gizler.
 - **Orijinalden değişiklikler (bilgisayar, 21 Aralık 2026).** Bilgisayarda harita, bir düğüm ve bir sohbet ayrı pencerede açılabilir („Panelde aç” düğmesi ve Pencere → Haritayı yeni pencerede aç menüsü); açık pencereler yeniden başlatmadan sonra aynı yerde geri gelir. Tepsi simgesi bağlı cihazın adını, okunmamış mesaj sayısını ve pili gösterir, ayrıca bir SOS öğesi vardır.

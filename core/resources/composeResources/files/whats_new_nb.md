@@ -19,6 +19,9 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **Turer: knappen «Vis på kart» under diagrammene.** Når du trykker på et diagram, setter knappen en markering på ruten på det tidspunktet; trykk på markeringen fjerner den.
+- **Enhet over USB som ikke svarer.** Etter 10 mislykkede forsøk slutter appen å koble til og viser en feil, i stedet for å prøve i det uendelige.
+- **Multiplexer på Linux: PIN-koden til enheten.** Når systemet ber om PIN-kode ved paring, viser appen et vindu der du kan skrive den inn.
 - **Lagring av QR-kode til fil (alle versjoner, 20. desember 2026).** QR-koden kan lagres som PNG- eller SVG-bilde på Android, datamaskin og iPhone/iPad. Formatet velges i QR-kodevinduet.
 - **Endringer fra originalen (20. desember 2026).** QR-koden kan lagres som PNG-bilde (datamaskin; på Android og iPhone blir det deling). MQTT-tilkoblingen på datamaskin stoler på systemets sertifikater. Oppdatering av data for enheter og firmware gjentar ikke unødvendige nedlastinger. Valg av tema skjuler «Dynamisk» når systemet ikke støtter det.
 - **Endringer fra originalen (datamaskin, 21. desember 2026).** På datamaskin kan kartet, noden og chatten åpnes i eget vindu (knappen «Åpne i panelet» og menyen Vindu → Åpne kart i nytt vindu); åpne vinduer kommer tilbake på samme sted etter omstart. Ikonet i systemstatusfeltet viser navnet på den tilkoblede enheten, antall uleste meldinger og batteri, og har posisjonen SOS.

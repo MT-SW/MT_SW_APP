@@ -19,6 +19,9 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- **Gönguferðir: hnappurinn „Sýna á korti“ undir gröfunum.** Þegar smellt er á graf setur hnappurinn merki á leiðina á þeirri stundu; smellt á merkið fjarlægir það.
+- **Tæki um USB sem svarar ekki.** Eftir 10 misheppnaðar tilraunir hættir forritið að tengjast og tilkynnir villu í stað þess að reyna endalaust.
+- **Multiplexer á Linux: PIN-númer tækisins.** Þegar kerfið biður um PIN-númer við pörun sýnir forritið glugga til að slá það inn.
 - **Vistun QR-kóða í skrá (allar útgáfur, 20. desember 2026).** Hægt er að vista QR-kóða sem PNG- eða SVG-mynd á Android, tölvu og iPhone/iPad. Sniðið er valið í QR-kóðaglugganum.
 - **Breytingar frá upprunalegu (20. desember 2026).** QR-kóða má vista sem PNG-mynd (tölva; á Android og iPhone er áfram deiling). MQTT-tenging á tölvu treystir skírteinum kerfisins. Endurnýjun gagna tækja og fastbúnaðar sækir ekki óþarfar skrár aftur. Val á þema felur „Kraftmikið“ þegar kerfið styður það ekki.
 - **Breytingar frá upprunalegu (tölva, 21. desember 2026).** Á tölvu er hægt að opna kort, hnút og spjall í sérstökum glugga (hnappurinn „Opna í spjaldi“ og valmyndin Gluggi → Opna kort í nýjum glugga); opnir gluggar birtast aftur á sama stað eftir endurræsingu. Táknið í kerfisbakkanum sýnir heiti tengda tækisins, fjölda ólesinna skilaboða og rafhlöðu, og hefur staðsetningu fyrir SOS.

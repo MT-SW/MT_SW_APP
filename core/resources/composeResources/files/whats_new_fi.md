@@ -19,6 +19,9 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Vaellukset: „Näytä kartalla“ -painike kaavioiden alla.** Kun kaaviota kosketetaan, painike merkitsee reittiin kyseisen hetken; merkin koskettaminen poistaa sen.
+- **USB-laite, joka ei vastaa.** Kymmenen epäonnistuneen yrityksen jälkeen sovellus lopettaa yhdistämisen ja ilmoittaa virheestä sen sijaan, että yrittäisi loputtomiin.
+- **Multiplexer Linuxilla: laitteen PIN-koodi.** Kun järjestelmä pyytää PIN-koodia parittamisessa, sovellus näyttää ikkunan koodin kirjoittamista varten.
 - **QR-koodin tallentaminen tiedostoon (kaikki versiot, 20. joulukuuta 2026).** QR-koodin voi tallentaa PNG- tai SVG-kuvana Androidilla, tietokoneella sekä iPhonella ja iPadilla. Muoto valitaan QR-koodin ikkunassa.
 - **Muutokset alkuperäiseen verrattuna (20. joulukuuta 2026).** QR-koodi voidaan tallentaa PNG-kuvana (tietokone; Androidilla ja iPhonessa jakaminen säilyy). MQTT tietokoneella luottaa järjestelmän varmenteisiin. Laitteiden ja laiteohjelmiston tietojen päivitys ei enää toista tarpeettomia latauksia. Teemanvalinta piilottaa „Dynaamisen“, jos järjestelmä ei tue sitä.
 - **Muutokset alkuperäiseen (tietokone, 21. joulukuuta 2026).** Tietokoneella kartan, solmun ja keskustelun voi avata omassa ikkunassaan („Avaa paneelissa”-painike ja valikko Ikkuna → Avaa kartta uudessa ikkunassa); avatut ikkunat palaavat samaan paikkaan uudelleenkäynnistyksen jälkeen. Ilmaisinalueen kuvake näyttää yhdistetyn laitteen nimen, lukemattomat viestit ja akun, ja siinä on SOS-kohta.

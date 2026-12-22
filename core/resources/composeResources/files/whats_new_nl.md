@@ -19,6 +19,9 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **Wandelingen: knop „Toon op kaart“ onder de grafieken.** Bij het aantikken van een grafiek zet de knop op de route een markering op dat moment; aantikken van de markering verwijdert die.
+- **Apparaat via USB dat niet reageert.** Na 10 mislukte pogingen stopt de app met verbinden en meldt een fout, in plaats van eindeloos opnieuw te proberen.
+- **Multiplexer op Linux: pincode van het apparaat.** Wanneer het systeem bij koppelen om een pincode vraagt, toont de app een venster om die in te voeren.
 - **QR-code opslaan als bestand (alle versies, 20 december 2026).** Een QR-code kan op Android, desktop en iPhone/iPad als PNG- of SVG-afbeelding worden opgeslagen. Het formaat kies je in het venster van de QR-code.
 - **Wijzigingen ten opzichte van het origineel (20 december 2026).** Een QR-code kan als PNG-afbeelding worden opgeslagen (computer; op Android en iPhone blijft delen beschikbaar). MQTT op de computer vertrouwt de certificaten van het systeem. Het vernieuwen van apparaat- en firmwaregegevens herhaalt geen onnodige downloads meer. De thema-kiezer verbergt „Dynamisch“ wanneer het systeem dit niet ondersteunt.
 - **Wijzigingen ten opzichte van het origineel (computer, 21 december 2026).** Op de computer kunnen de kaart, een node en een chat in een eigen venster worden geopend (knop „Openen in paneel” en menu Venster → Kaart in nieuw venster openen); geopende vensters komen na een herstart op dezelfde plek terug. Het systeemvakpictogram toont de naam van het verbonden apparaat, het aantal ongelezen berichten en de batterij en heeft een SOS-item.

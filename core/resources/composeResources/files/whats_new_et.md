@@ -19,6 +19,9 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- **Matkad: nupp „Näita kaardil“ diagrammide all.** Diagrammi puudutamisel paneb nupp marsruudile selle hetke märgi; märgi puudutamine eemaldab selle.
+- **USB-seade, mis ei vasta.** Pärast 10 ebaõnnestunud katset lõpetab rakendus ühendamise ja teatab veast, selle asemel et lõputult proovida.
+- **Multiplexer Linuxis: seadme PIN-kood.** Kui süsteem paaristamisel PIN-koodi küsib, näitab rakendus akent selle sisestamiseks.
 - **QR-koodi salvestamine failina (kõik versioonid, 20. detsember 2026).** QR-koodi saab salvestada PNG või SVG pildina Androidil, arvutis ja iPhone'is/iPadis. Vormingu valid QR-koodi aknas.
 - **Muudatused originaalist (20. detsember 2026).** QR-koodi saab salvestada PNG pildina (arvuti; Androidil ja iPhone'is jääb jagamine). MQTT ühendus arvutis usaldab süsteemi sertifikaate. Seadmete ja püsivara andmete värskendamine ei korda ebavajalikke allalaadimisi. Teema valik peidab „Dünaamiline”, kui süsteem seda ei toeta.
 - **Muudatused originaalist (arvuti, 21. detsember 2026).** Arvutis saab kaarti, sõlme ja vestlust avada eraldi aknas (nupp „Ava paneelis” ja menüü Aken → Ava kaart uues aknas); avatud aknad naasevad pärast taaskäivitamist samasse kohta. Süsteemisalve ikoon näitab ühendatud seadme nime, lugemata sõnumite arvu ja akut ning sellel on SOS-asend.

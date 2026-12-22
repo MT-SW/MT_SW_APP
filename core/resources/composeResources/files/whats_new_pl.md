@@ -19,6 +19,9 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Wędrówki: „Pokaż na mapie” pod wykresami.** Po dotknięciu wykresu przycisk stawia na trasie znacznik w tej chwili; dotknięcie znacznika go usuwa.
+- **Urządzenie przez USB, które nie odpowiada.** Po 10 nieudanych próbach aplikacja przestaje się łączyć i mówi o błędzie, zamiast próbować bez końca.
+- **Multiplexer na Linuksie: PIN urządzenia.** Gdy system prosi o PIN przy parowaniu, aplikacja pokazuje okno do jego wpisania.
 - **Zapis kodu QR do pliku (wszystkie wersje, 20 grudnia 2026).** Kod QR można zapisać jako obraz PNG albo SVG na Androidzie, komputerze i iPhonie/iPadzie. Format wybiera się w oknie kodu QR.
 - **Zmiany z oryginału (20 grudnia 2026).** Kod QR można zapisać jako obraz PNG (komputer; na Androidzie i iPhonie zostaje udostępnianie). Połączenie MQTT na komputerze ufa certyfikatom systemu. Odświeżanie danych urządzeń i firmware nie powtarza zbędnych pobrań. Wybór motywu ukrywa „Dynamiczny”, gdy system go nie obsługuje.
 - **Zmiany z oryginału (komputer, 21 grudnia 2026).** Na komputerze mapę, węzeł i czat można otworzyć w osobnym oknie (przycisk „Otwórz w panelu” oraz menu Okno → Otwórz mapę w nowym oknie); otwarte okna wracają po ponownym uruchomieniu w tym samym miejscu. Ikona w zasobniku pokazuje nazwę podłączonego urządzenia, liczbę nieprzeczytanych wiadomości i baterię oraz ma pozycję SOS.

@@ -19,6 +19,9 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- **Randone: bouton « Montre sou kat la » anba graf yo.** Lè ou tape sou yon graf, bouton an make wout la nan moman sa a; tape sou make a retire li.
+- **Aparèy USB ki pa reponn.** Apre 10 tantativ ki echwe, aplikasyon an sispann konekte epi li rapòte erè a olye li eseye san fen.
+- **Multiplexer sou Linux: PIN aparèy la.** Lè sistèm nan mande yon PIN pandan jumelaj, aplikasyon an montre yon fenèt pou antre li.
 - **Sove kòd QR kòm fichye (tout vèsyon, 20 desanm 2026).** Ou ka sove kòd QR a kòm imaj PNG oswa SVG sou Android, òdinatè ak iPhone/iPad. Ou chwazi fòma a nan fenèt kòd QR la.
 - **Chanjman ki sot nan orijinal la (20 desanm 2026).** Kòd QR la ka sove kòm imaj PNG (sou òdinatè; sou Android ak iPhone rete pataj). Koneksyon MQTT sou òdinatè fè konfyans ak sètifika sistèm nan. Rafrechi done aparèy yo ak firmware pa repete telechajman ki pa nesesè. Chwa tèm nan kache "Dinamik" lè sistèm nan pa sipòte li.
 - **Chanjman ki sot nan orijinal la (òdinatè, 21 desanm 2026).** Sou òdinatè ou ka louvri kat, ne ak chat nan yon fenèt separe (bouton "Louvri nan panèl la" ak meni Fenèt → Louvri kat nan nouvo fenèt); fenèt ki louvri yo retounen nan menm plas apre ou relanse. Ikòn nan zòn notifikasyon an montre non aparèy ki konekte a, kantite mesaj ki pa li ak batri, epi li gen yon pozisyon SOS.

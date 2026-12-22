@@ -19,6 +19,9 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- **Planinarenja: gumb „Prikaži na karti“ ispod grafikona.** Dodirom grafikona gumb na ruti označi taj trenutak; dodir oznake je uklanja.
+- **Uređaj preko USB-a koji ne odgovara.** Nakon 10 neuspjelih pokušaja aplikacija prestaje se povezivati i prijavljuje grešku umjesto beskonačnog ponavljanja.
+- **Multiplexer na Linuxu: PIN uređaja.** Kad sustav pri uparivanju traži PIN, aplikacija prikazuje prozor za njegov unos.
 - **Spremanje QR koda u datoteku (sve verzije, 20. prosinca 2026.).** QR kod može se spremiti kao slika PNG ili SVG na Androidu, računalu i iPhoneu/iPadu. Format se odabire u prozoru QR koda.
 - **Promjene u odnosu na original (20. prosinca 2026.).** QR kod može se spremiti kao PNG slika (računalo; na Androidu i iPhoneu ostaje dijeljenje). MQTT na računalu vjeruje certifikatima sustava. Osvježavanje podataka o uređajima i firmwareu više ne ponavlja nepotrebna preuzimanja. Izbornik teme skriva „Dinamičnu“ ako ga sustav ne podržava.
 - **Promjene u odnosu na original (računalo, 21. prosinca 2026.).** Na računalu se karta, čvor i chat mogu otvoriti u zasebnom prozoru (gumb „Otvori u ploči” i izbornik Prozor → Otvori kartu u novom prozoru); otvoreni prozori nakon ponovnog pokretanja vraćaju se na isto mjesto. Ikona u traci prikazuje naziv povezanog uređaja, broj nepročitanih poruka i bateriju te ima stavku SOS.

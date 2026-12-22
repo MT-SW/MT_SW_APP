@@ -19,6 +19,9 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- **Pohodi: gumb „Pokaži na zemljevidu“ pod grafikoni.** Ob dotiku grafikona gumb na poti označi tisti trenutek; dotik oznake jo odstrani.
+- **Naprava prek USB, ki ne odgovarja.** Po 10 neuspelih poskusih aplikacija preneha povezovati in sporoči napako, namesto da bi poskušala brez konca.
+- **Multiplexer v Linuxu: PIN naprave.** Ko sistem pri seznanjanju zahteva PIN, aplikacija prikaže okno za njegov vnos.
 - **Shranjevanje QR kode v datoteko (vse različice, 20. decembra 2026).** QR kodo lahko shraniš kot sliko PNG ali SVG na Androidu, računalniku in iPhonu/iPadu. Obliko izbereš v oknu QR kode.
 - **Spremembe iz originala (20. decembra 2026).** QR kodo lahko shraniš kot sliko PNG (računalnik; na Androidu in iPhonu ostane deljenje). Povezava MQTT na računalniku zaupa certifikatom sistema. Osveževanje podatkov naprav in firmware ne ponavlja nepotrebnih prenosov. Izbira teme skrije „Dinamično“, kadar sistem te možnosti ne podpira.
 - **Spremembe iz originala (računalnik, 21. decembra 2026).** Na računalniku lahko zemljevid, vozlišče in klepet odpreš v ločenem oknu (gumb „Odpri v plošči“ in meni Okno → Odpri zemljevid v novem oknu); odprta okna se ob ponovnem zagonu vrnejo na isto mesto. Ikona v pladnju prikazuje ime povezane naprave, število neprebranih sporočil in baterijo ter ima položaj SOS.

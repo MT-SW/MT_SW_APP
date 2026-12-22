@@ -19,6 +19,9 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- **Excursions: botó «Mostra al mapa» sota els gràfics.** En tocar un gràfic, el botó marca la ruta en aquell moment; en tocar la marca, aquesta queda eliminada.
+- **Dispositiu per USB que no respon.** Després de 10 intents fallits, aquesta aplicació deixa de connectar-se i mostra l error en lloc de provar-ho sense parar.
+- **Multiplexer a Linux: PIN del dispositiu.** Quan el sistema demana un PIN en aparellar, aquesta aplicació mostra una finestra per escriure-lo.
 - **Desar el codi QR en un fitxer (totes les versions, 20 de desembre de 2026).** El codi QR es pot desar com a imatge PNG o SVG a Android, ordinador i iPhone/iPad. El format es tria a la finestra del codi QR.
 - **Canvis respecte l'original (20 de desembre de 2026).** El codi QR es pot desar com a imatge PNG (ordinador; a Android i iPhone es manté la compartició). La connexió MQTT a l'ordinador confia en els certificats del sistema. L'actualització de dades dels dispositius i del firmware no repeteix descàrregues innecessàries. En triar el tema, s'amaga «Dinàmic» quan el sistema no el admet.
 - **Canvis respecte l'original (ordinador, 21 de desembre de 2026).** A l'ordinador el mapa, el node i el xat es poden obrir en una finestra separada (botó «Obre al panell» i menú Finestra → Obre el mapa en una finestra nova); les finestres obertes tornen al mateix lloc en tornar a iniciar. La icona de la safata mostra el nom del dispositiu connectat, el nombre de missatges no llegits i la bateria, i té la posició SOS.

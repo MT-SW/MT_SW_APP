@@ -19,6 +19,9 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- **Vandringar: knappen »Visa på karta« under graferna.** När du trycker på en graf sätter knappen en markering på rutten just då; tryck på markeringen för att ta bort den.
+- **Enhet via USB som inte svarar.** Efter 10 misslyckade försök slutar appen att ansluta och visar ett fel i stället för att försöka utan slut.
+- **Multiplexer på Linux: enhetens PIN-kod.** När systemet begär en PIN-kod vid ihopparning visar appen ett fönster där du kan skriva in den.
 - **Spara en QR-kod till en fil (alla versioner, 20 december 2026).** En QR-kod kan sparas som en PNG- eller SVG-bild på Android, dator och iPhone/iPad. Formatet väljs i QR-kodens fönster.
 - **Ändringar från originalet (20 december 2026).** En QR-kod kan sparas som PNG-bild (dator; på Android och iPhone finns fortfarande delning). MQTT på datorn litar på systemets certifikat. Uppdatering av enhets- och firmwaredata upprepar inte längre onödiga nedladdningar. Temaväljaren döljer „Dynamisk“ när systemet inte stöder det.
 - **Ändringar från originalet (dator, 21 december 2026).** På datorn kan kartan, en nod och en chatt öppnas i ett eget fönster (knappen ”Öppna i panel” och menyn Fönster → Öppna kartan i nytt fönster); öppna fönster kommer tillbaka på samma plats efter omstart. Ikonen i systemfältet visar namnet på den anslutna enheten, antal olästa meddelanden och batteri, och har ett SOS-alternativ.

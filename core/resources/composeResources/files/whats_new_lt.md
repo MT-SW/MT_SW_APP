@@ -19,6 +19,9 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- **Žygiai: mygtukas „Rodyti žemėlapyje“ po grafikais.** Palietus grafiką, mygtukas maršrute pažymi tą akimirką; palietus žymę, ji pašalinama.
+- **USB įrenginys, kuris neatsako.** Po 10 nesėkmingų bandymų programa nustoja jungtis ir praneša apie klaidą, o ne bando be galo.
+- **Multiplexer Linux sistemoje: įrenginio PIN kodas.** Kai sistema susiejimo metu paprašo PIN kodo, programa parodo langą jam įvesti.
 - **QR kodo įrašymas į failą (visos versijos, 2026 m. gruodžio 20 d.).** QR kodą galima įrašyti kaip PNG arba SVG paveikslėlį Android, kompiuteryje ir iPhone/iPad. Formatą pasirenkate QR kodo lange.
 - **Pakeitimai iš originalo (2026 m. gruodžio 20 d.).** QR kodą galima įrašyti kaip PNG paveikslėlį (kompiuteris; Android ir iPhone lieka bendrinimas). MQTT ryšys kompiuteryje pasitiki sistemos sertifikatais. Įrenginių ir programinės įrangos duomenų atnaujinimas nekartoja nereikalingų atsisiuntimų. Temos pasirinkimas paslepia „Dinaminę“, kai sistema jos nepalaiko.
 - **Pakeitimai iš originalo (kompiuteris, 2026 m. gruodžio 21 d.).** Kompiuteryje žemėlapį, mazgą ir pokalbį galima atidaryti atskirame lange (mygtukas „Atidaryti skydelyje“ ir meniu Langas → Atidaryti žemėlapį naujame lange); atidaryti langai po paleidimo iš naujo atsiranda toje pačioje vietoje. Dėklo piktograma rodo prijungto įrenginio pavadinimą, neperskaitytų žinučių skaičių ir bateriją bei turi SOS padėtį.
