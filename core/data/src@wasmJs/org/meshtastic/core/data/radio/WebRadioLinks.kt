@@ -73,7 +73,9 @@ class WebRadioLinks(
             address.startsWith(InterfaceId.WEBSOCKET.id) -> {
                 val url = normalizeWebSocketUrl(rest) ?: rest
                 val webSocket = WebSocketTransport(url)
-                WebLanTransport(webSocket, HttpPhoneTransport(httpCandidates(url), webSocket.identity))
+                // Last: the local server's relay, for a radio with no web server of its own.
+                val bases = httpCandidates(url) + listOfNotNull(localRelayCandidate(url))
+                WebLanTransport(webSocket, HttpPhoneTransport(bases, webSocket.identity))
             }
 
             else -> super.createTransport(address)
@@ -109,4 +111,15 @@ private class ShutdownOnDisconnect(private val ble: BleTransport) : RadioTranspo
         ble.disconnect()
         ble.shutdown()
     }
+}
+
+/**
+ * The relay of the server that serves this page (`server.py --radio-relay`), which reaches the radio over raw TCP. Only
+ * a page opened on this computer has one, and only an address without a port can use it.
+ */
+private fun localRelayCandidate(webSocketUrl: String): String? {
+    val authority = webSocketUrl.substringAfter("://").substringBefore('/').substringBefore('?')
+    val local = window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
+    val hasPort = authority.substringAfterLast(']').contains(':')
+    return "${window.location.origin}/relay/$authority".takeIf { local && !hasPort }
 }

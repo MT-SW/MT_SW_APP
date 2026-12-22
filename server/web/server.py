@@ -2,20 +2,26 @@
 # MT_SW_APP: serwer wersji przeglądarkowej. GPL-3.0-or-later.
 """Serwer wersji przeglądarkowej MT_SW_APP (tylko biblioteka standardowa Pythona).
 
-Robi trzy rzeczy i nic więcej:
+Robi cztery rzeczy i nic więcej:
   * wydaje pliki aplikacji,
   * przyjmuje POST /diag (diagnostyka za zgodą użytkownika, bez danych osobowych),
-  * przekazuje GET /fw?u=... publiczne pliki firmware z dozwolonych adresów.
+  * przekazuje GET /fw?u=... publiczne pliki firmware z dozwolonych adresów,
+  * tylko z opcją --radio-relay i tylko na własnym komputerze: pośredniczy między przeglądarką
+    a radiem w sieci domowej (/relay/<adres>/api/v1/..., do radia portem 4403). Niczego nie zapisuje.
 
 Nie zapisuje adresów IP, ciasteczek ani żadnych danych użytkowników.
 """
 
 import argparse
+import collections
 import datetime
 import functools
 import http.server
+import ipaddress
 import pathlib
+import socket
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -41,6 +47,93 @@ def allowed(url):
     return parts.scheme == "https" and parts.hostname in RELAY_HOSTS and parts.port in (None, 443)
 
 
+RADIO_PORT = 4403
+RADIO_MAGIC = b"\x94\xc3"
+RADIO_MAX_FRAME = 512
+RADIO_IDLE_SECONDS = 60
+LOCAL_NAMES = ("localhost", "127.0.0.1")
+
+
+class RadioSession:
+    """Połączenie z jednym radiem: ramki od radia czekają, aż przeglądarka je odbierze."""
+
+    sessions = {}
+    lock = threading.Lock()
+
+    def __init__(self, address):
+        self.sock = socket.create_connection((address, RADIO_PORT), timeout=5)
+        self.frames = collections.deque(maxlen=2000)
+        self.write_lock = threading.Lock()
+        self.used = time.monotonic()
+        self.closed = False
+        threading.Thread(target=self.read, daemon=True).start()
+
+    def read(self):
+        data = bytearray()
+        try:
+            while not self.closed and time.monotonic() - self.used < RADIO_IDLE_SECONDS:
+                try:
+                    block = self.sock.recv(4096)
+                except TimeoutError:
+                    continue
+                if not block:
+                    break
+                data += block
+                while True:
+                    start = data.find(RADIO_MAGIC)
+                    if start < 0:
+                        del data[:-1]
+                        break
+                    del data[:start]
+                    if len(data) < 4:
+                        break
+                    size = int.from_bytes(data[2:4], "big")
+                    if size > RADIO_MAX_FRAME:
+                        del data[:2]
+                        continue
+                    if len(data) < 4 + size:
+                        break
+                    self.frames.append(bytes(data[4 : 4 + size]))
+                    del data[: 4 + size]
+        except OSError:
+            pass
+        finally:
+            self.close()
+
+    def send(self, payload):
+        with self.write_lock:
+            self.sock.sendall(RADIO_MAGIC + len(payload).to_bytes(2, "big") + payload)
+
+    def close(self):
+        self.closed = True
+        self.sock.close()
+
+    @classmethod
+    def open(cls, address):
+        with cls.lock:
+            old = cls.sessions.pop(address, None)
+            if old:
+                old.close()
+            cls.sessions[address] = cls(address)
+
+    @classmethod
+    def get(cls, address):
+        session = cls.sessions.get(address)
+        if session:
+            session.used = time.monotonic()
+        return session
+
+
+def radio_address(host):
+    """Adres radia w sieci domowej albo None: nigdy adres publiczny ani ten komputer."""
+    try:
+        address = ipaddress.ip_address(socket.gethostbyname(host))
+    except (OSError, ValueError, UnicodeError):
+        return None
+    local = address.is_private and not address.is_loopback and not address.is_unspecified
+    return str(address) if local else None
+
+
 class CheckedRedirect(urllib.request.HTTPRedirectHandler):
     """Przekierowanie tylko na dozwolony adres."""
 
@@ -60,6 +153,75 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     }
     log_dir = pathlib.Path("logs")
     log_lock = threading.Lock()
+    radio_relay = False
+
+    def radio(self):
+        """(adres radia, "toradio"/"fromradio") dla dozwolonego żądania pośrednictwa, inaczej None."""
+        parts = urllib.parse.urlsplit(self.path).path.strip("/").split("/")
+        if len(parts) != 5 or parts[0] != "relay" or parts[2:4] != ["api", "v1"]:
+            return None
+        # Tylko nasza strona otwarta na tym komputerze, nie obca witryna w tej samej przeglądarce.
+        name = self.headers.get("Host", "").rsplit(":", 1)[0]
+        foreign = self.headers.get("Sec-Fetch-Site") not in (None, "same-origin")
+        if not self.radio_relay or name not in LOCAL_NAMES or foreign:
+            return None
+        address = radio_address(urllib.parse.unquote(parts[1]))
+        return (address, parts[4]) if address else None
+
+    def reply(self, status, body=b""):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/x-protobuf")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        target = self.radio()
+        if not target or target[1] != "toradio":
+            self.send_error(404)
+            return
+        try:
+            RadioSession.open(target[0])
+        except OSError:
+            self.send_error(502)
+            return
+        self.reply(200)
+
+    def do_PUT(self):
+        target = self.radio()
+        if not target or target[1] != "toradio":
+            self.send_error(404)
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            length = 0
+        if not 0 < length <= RADIO_MAX_FRAME:
+            self.send_error(413)
+            return
+        payload = self.rfile.read(length)
+        session = RadioSession.get(target[0])
+        try:
+            if not session or session.closed:
+                raise OSError
+            session.send(payload)
+        except OSError:
+            self.send_error(502)
+            return
+        self.reply(200)
+
+    def from_radio(self):
+        target = self.radio()
+        if not target or target[1] != "fromradio":
+            self.send_error(404)
+            return
+        session = RadioSession.get(target[0])
+        if session and session.frames:
+            self.reply(200, session.frames.popleft())
+        elif session and not session.closed:
+            self.reply(200)
+        else:
+            self.send_error(502)
 
     def log_message(self, *args):
         """Bez dziennika wejść: zawierałby adresy IP."""
@@ -78,7 +240,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parts = urllib.parse.urlsplit(self.path)
-        if parts.path.rstrip("/").endswith("/fw"):
+        if parts.path.startswith("/relay/"):
+            self.from_radio()
+        elif parts.path.rstrip("/").endswith("/fw"):
             self.relay(urllib.parse.parse_qs(parts.query).get("u", [""])[0], body=True)
         else:
             super().do_GET()
@@ -155,12 +319,16 @@ def main():
     parser.add_argument("--logs", required=True, help="folder na logi diagnostyczne (poza --site)")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0, gdy serwer pośredniczący jest na innej maszynie")
+    parser.add_argument("--radio-relay", action="store_true", help="pośrednictwo do radia w sieci (tylko lokalnie)")
     args = parser.parse_args()
 
     site = pathlib.Path(args.site).resolve()
     logs = pathlib.Path(args.logs).resolve()
     if logs == site or site in logs.parents:
         parser.error("folder logów nie może być w folderze strony")
+    if args.radio_relay and args.host not in LOCAL_NAMES:
+        parser.error("--radio-relay działa tylko z --host 127.0.0.1")
+    Handler.radio_relay = args.radio_relay
     Handler.log_dir = logs
     handler = functools.partial(Handler, directory=str(site))
     with http.server.ThreadingHTTPServer((args.host, args.port), handler) as server:

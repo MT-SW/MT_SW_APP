@@ -31,6 +31,10 @@ aplikacja.example.pl {
 
 Gdy strona ma być pod ścieżką (np. `example.pl/aplikacja/`), pośrednik ma obciąć przedrostek (`handle_path /aplikacja/*` w Caddy).
 
+## Radio w sieci bez serwera WWW (tylko lokalnie)
+
+Przeglądarka nie łączy się sama z portem 4403. Serwer uruchomiony na własnym komputerze z `--radio-relay` pośredniczy: w aplikacji wystarczy wpisać adres IP radia i zostawić port pusty. Niczego nie zapisuje, łączy tylko z adresami sieci domowej i nie działa na stronie wystawionej publicznie (nie dodawaj tej opcji na serwerze). Tak uruchamia go `webRun`.
+
 ## Logi
 
 `logs/RRRR-MM-DD.log`, trzymane 30 dni. Tylko ostrzeżenia i błędy od osób, które się zgodziły, po usunięciu adresów, nazw, pozycji i kluczy. Adresy IP nie są zapisywane (pamiętaj, żeby wyłączyć dzienniki wejść także w serwerze pośredniczącym).
