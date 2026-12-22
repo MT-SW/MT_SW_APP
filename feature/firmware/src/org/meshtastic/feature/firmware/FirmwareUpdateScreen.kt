@@ -20,6 +20,7 @@ package org.meshtastic.feature.firmware
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -78,6 +79,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
@@ -93,6 +95,7 @@ import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.FirmwareReleaseType
 import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.model.versionLabel
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.UiText
 import org.meshtastic.core.resources.advanced
@@ -990,11 +993,12 @@ private fun ReadyState(
     // Without a connection the list stands next to the model; with one it is offered here.
     if (!state.isRecovery && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty()) {
         val ownFileMode = selectedReleaseType == FirmwareReleaseType.LOCAL
-        if (ownFileMode) {
-            // Instead of an own file: the model and the version straight from the internet.
+        if (ownFileMode || selectedReleaseType == FirmwareReleaseType.MTSW) {
+            // Ours, and instead of an own file: the model can be taken from the list, the version too.
             ModelPicker(state.deviceHardware, actions.connectedModels, actions.onSelectModel)
             Spacer(Modifier.height(8.dp))
-        } else {
+        }
+        if (!ownFileMode) {
             Text(stringResource(Res.string.firmware_update_version_title), style = MaterialTheme.typography.titleSmall)
         }
         VersionPicker(
@@ -1454,7 +1458,7 @@ private fun VersionPicker(
     val mixed = releases.any { it.releaseType == FirmwareReleaseType.MTSW } &&
         releases.any { it.releaseType != FirmwareReleaseType.MTSW }
     fun label(release: FirmwareRelease): String {
-        val version = release.id.removePrefix("v")
+        val version = release.versionLabel
         return if (mixed && release.releaseType == FirmwareReleaseType.MTSW) "MT_SW $version" else version
     }
     var versionMenu by remember { mutableStateOf(false) }
@@ -1478,7 +1482,8 @@ private fun VersionPicker(
         }
         DropdownMenu(expanded = versionMenu, onDismissRequest = { versionMenu = false }) {
             groupReleasesBySeries(releases).forEach { (series, list) ->
-                GroupHeader(series)
+                // Our versions have their own names, the number of the base they were built on says nothing.
+                if (list.any { it.releaseType != FirmwareReleaseType.MTSW }) GroupHeader(series)
                 list.forEach { release ->
                     DropdownMenuItem(
                         text = { Text(label(release)) },
@@ -1574,14 +1579,18 @@ private fun FirmwareDownloadHint() {
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                TextButton(
-                    onClick = {
+                Text(
+                    FIRMWARE_RELEASES_URL.removePrefix("https://"),
+                    modifier =
+                    Modifier.clickable(role = Role.Button) {
                         Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
                         uriHandler.openUri(FIRMWARE_RELEASES_URL)
-                    },
-                ) {
-                    Text(FIRMWARE_RELEASES_URL.removePrefix("https://"), maxLines = 1)
-                }
+                    }
+                        .padding(vertical = 4.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    textDecoration = TextDecoration.Underline,
+                )
             }
         }
     }
@@ -2188,31 +2197,36 @@ internal fun DeviceInfoCard(
 private fun AdvancedDetails(deviceHardware: DeviceHardware) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-        TextButton(
-            onClick = {
-                expanded = !expanded
-                Logger.i { "Firmware screen: advanced details shown=$expanded" }
-            },
+        // Only words and an arrow: a button drew more attention than these details are worth.
+        Row(
             modifier =
-            Modifier.align(Alignment.CenterHorizontally).semantics {
-                if (expanded) {
-                    collapse {
-                        expanded = false
-                        true
-                    }
-                } else {
-                    expand {
-                        expanded = true
-                        true
+            Modifier.align(Alignment.CenterHorizontally)
+                .clickable(role = Role.Button) {
+                    expanded = !expanded
+                    Logger.i { "Firmware screen: advanced details shown=$expanded" }
+                }
+                .semantics {
+                    if (expanded) {
+                        collapse {
+                            expanded = false
+                            true
+                        }
+                    } else {
+                        expand {
+                            expanded = true
+                            true
+                        }
                     }
                 }
-            },
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(Res.string.advanced))
+            Text(stringResource(Res.string.advanced), color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(4.dp))
             Icon(
                 if (expanded) MeshtasticIcons.ExpandLess else MeshtasticIcons.ExpandMore,
                 contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         AnimatedVisibility(visible = expanded) {

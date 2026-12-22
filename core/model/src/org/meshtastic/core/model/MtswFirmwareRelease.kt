@@ -43,6 +43,20 @@ data class GithubAsset(
 private val MTSW_PACKAGE = Regex("^MT_SW_firmware-(.+)-all\\.zip$")
 private val MTSW_UF2 = Regex("^MT_SW_firmware-.+-(\\d+\\.\\d+\\.\\d+\\.[0-9a-f]+)\\.uf2$")
 
+private const val MTSW_TITLE = "MT_SW_FIRMWARE"
+
+/** Our own version name from a release tag: "v2(2.8.2)" is V2; what stands in brackets is the base it was built on. */
+private fun mtswEdition(tag: String): String = tag.substringBefore('(').trim().replaceFirstChar { it.uppercaseChar() }
+
+/** The version as a person reads it: ours by our own name (V1, V2), the original by its number. */
+val FirmwareRelease.versionLabel: String
+    get() =
+        if (releaseType == FirmwareReleaseType.MTSW) {
+            title.removePrefix(MTSW_TITLE).trim().ifBlank { id.removePrefix("v") }
+        } else {
+            id.removePrefix("v")
+        }
+
 /** Null for a release without firmware files (nothing to install from it). */
 fun GithubRelease.asMtswRelease(): FirmwareRelease? {
     if (draft) return null
@@ -53,7 +67,7 @@ fun GithubRelease.asMtswRelease(): FirmwareRelease? {
         id = "v$version",
         pageUrl = htmlUrl,
         releaseNotes = body.orEmpty(),
-        title = "MT_SW_FIRMWARE ${name?.takeIf { it.isNotBlank() } ?: tagName}",
+        title = "$MTSW_TITLE ${mtswEdition(tagName.ifBlank { name.orEmpty() })}",
         releaseType = FirmwareReleaseType.MTSW,
         downloadBase = assets.first().url.substringBeforeLast('/'),
         assets = assets.associate { it.name to it.digest.orEmpty().removePrefix("sha256:") },
