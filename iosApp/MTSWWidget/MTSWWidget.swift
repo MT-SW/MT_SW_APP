@@ -650,6 +650,7 @@ struct MTSWWidgetBundle: WidgetBundle {
         MTSWMessagesWidget()
         MTSWTracerouteWidget()
         MTSWNodeMapWidget()
+        MTSWLiveActivity()
         if #available(iOS 18.0, *) {
             MTSWMessagesControl()
             MTSWConnectControl()

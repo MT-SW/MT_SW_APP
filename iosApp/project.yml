@@ -63,6 +63,7 @@ targets:
       path: MTSWApp/Info.plist
       properties:
         CFBundleDisplayName: MT_SW_APP
+        NSSupportsLiveActivities: true
         CFBundleLocalizations:
           - en
           - pl

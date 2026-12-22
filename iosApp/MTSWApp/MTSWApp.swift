@@ -35,6 +35,7 @@ struct MTSWApp: App {
         }
         NotificationCenter.default.addObserver(forName: Notification.Name("MTSWWidgetRefresh"), object: nil, queue: .main) { _ in
             WidgetCenter.shared.reloadAllTimelines()
+            Task { @MainActor in MeshActivity.refresh() }
         }
     }
 
