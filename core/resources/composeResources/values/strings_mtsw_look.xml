@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="game_play">Play</string>
+    <string name="game_start">Play</string>
     <string name="journal_filter_all">All</string>
     <string name="journal_filter_private">Private</string>
     <string name="journal_filter_channel">From channels</string>

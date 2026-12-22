@@ -48,7 +48,7 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.game_best
 import org.meshtastic.core.resources.game_menu
-import org.meshtastic.core.resources.game_play
+import org.meshtastic.core.resources.game_start
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.floatingBarEndPadding
@@ -125,7 +125,7 @@ private fun GameCard(game: MtswGame, best: Int, onPlay: () -> Unit) {
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )
-                Button(onClick = onPlay) { Text(stringResource(Res.string.game_play)) }
+                Button(onClick = onPlay) { Text(stringResource(Res.string.game_start)) }
             }
         }
     }
