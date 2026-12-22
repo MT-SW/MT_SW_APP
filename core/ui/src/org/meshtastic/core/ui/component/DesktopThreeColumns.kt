@@ -288,7 +288,10 @@ private fun Columns(
     val motion = remember { ColumnMotion() }
     motion.update(
         columns.map { entry ->
-            ColumnContent(entry.contentKey, movables.contents[entry.contentKey] ?: { entry.Content() })
+            // A screen already gone from the stack (another tab is coming in) keeps the content it had: building it
+            // again while it goes out showed as a jerk.
+            val content = movables.contents[entry.contentKey] ?: motion.contentOf(entry.contentKey)
+            ColumnContent(entry.contentKey, content ?: { entry.Content() })
         },
         animate = motionScale > 0f,
     )
@@ -492,6 +495,8 @@ private class ColumnMotion {
     private var from: Map<Any, ColumnPlace> = emptyMap()
     private var oldKeys: List<Any> = emptyList()
     private var drawn: Map<Any, ColumnPlace> = emptyMap()
+
+    fun contentOf(key: Any) = current.firstOrNull { it.key == key }?.content
 
     fun update(columns: List<ColumnContent>, animate: Boolean) {
         val keys = columns.map { it.key }
