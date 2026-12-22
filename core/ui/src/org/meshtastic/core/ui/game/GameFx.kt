@@ -155,22 +155,6 @@ internal class GameFx {
     }
 }
 
-private const val STARS = 46
-private val Stars = List(STARS) { Triple(Random(it).nextFloat(), Random(it + STARS).nextFloat(), it % 3 + 1) }
-
-/** Twinkling points drifting down behind a board, so it is never still. */
-internal fun DrawScope.backdrop(time: Float, color: Color) {
-    for ((x, y, depth) in Stars) {
-        val fall = (y + time * 0.012f * depth) % 1f
-        val twinkle = 0.25f + 0.2f * sin(time * depth + x * TURN)
-        drawCircle(
-            color.copy(alpha = twinkle),
-            radius = size.width * 0.0025f * depth,
-            center = Offset(x * size.width, fall * size.height),
-        )
-    }
-}
-
 /** Rings leaving a radio, one after another. */
 internal fun DrawScope.radioWaves(at: Offset, reach: Float, time: Float, color: Color) {
     for (i in 0 until 3) {

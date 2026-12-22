@@ -42,11 +42,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.lerp
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.vector.VectorPainter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
@@ -204,7 +204,7 @@ internal fun MeshSnake(onScore: (Int) -> Unit) {
             ) {
                 val time = clock.value
                 val shake = fx.shake(size.width)
-                backdrop(time, colors.onSurface)
+                circuitBoard(COLUMNS, ROWS, time)
                 translate(shake.x, shake.y) {
                     board(snake, part, time, colors, logo)
                     with(fx) { draw(measurer) }
@@ -226,15 +226,11 @@ internal fun MeshSnake(onScore: (Int) -> Unit) {
 private fun DrawScope.board(snake: Snake, part: Float, time: Float, colors: ColorScheme, logo: VectorPainter) {
     val cell = size.width / COLUMNS
     fun centre(c: Cell) = Offset((c.x + 0.5f) * cell, (c.y + 0.5f) * cell)
-    for (i in 0 until COLUMNS * ROWS) {
-        drawCircle(colors.outlineVariant, radius = cell * 0.04f, center = centre(Cell(i % COLUMNS, i / COLUMNS)))
-    }
     val food = centre(snake.food)
     val beat = 1f + 0.15f * sin(time * 6)
     radioWaves(food, cell * 1.8f, time, colors.tertiary)
     glow(food, cell * 1.2f * beat, colors.tertiary)
-    drawCircle(colors.tertiary, radius = cell * 0.38f * beat, center = food)
-    drawCircle(colors.onTertiary, radius = cell * 0.16f, center = food)
+    radioModule(food, cell * beat, time)
 
     val points =
         snake.body.mapIndexed { i, to ->
@@ -253,8 +249,8 @@ private fun DrawScope.board(snake: Snake, part: Float, time: Float, colors: Colo
         val run = (time * PACKET_SPEED) % (points.size - 1)
         val i = run.toInt()
         val at = lerp(points[i], points[i + 1], run - i)
-        glow(at, cell * 0.6f, colors.onSurface)
-        drawCircle(colors.onSurface, radius = cell * 0.12f, center = at)
+        glow(at, cell * 0.6f, Color.White)
+        drawCircle(Color.White, radius = cell * 0.12f, center = at)
     }
     val head = points.first()
     glow(head, cell * 1.3f, colors.primary)

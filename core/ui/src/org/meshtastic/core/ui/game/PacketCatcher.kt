@@ -20,13 +20,17 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,6 +49,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -74,6 +79,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
 import org.meshtastic.core.resources.ic_meshtastic
+import org.meshtastic.core.ui.component.OutlinedButton
 
 internal enum class Falling {
     MESSAGE,
@@ -146,7 +152,8 @@ internal class CatchField {
     }
 }
 
-private const val KEY_STEP = 0.08f
+/** How much of the field's width the antenna covers in a second while an arrow is held. */
+private const val MOVE_SPEED = 1.3f
 
 @Composable
 internal fun PacketCatcher(onScore: (Int) -> Unit) {
@@ -159,9 +166,18 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
     val measurer = rememberTextMeasurer()
     val logo = rememberVectorPainter(vectorResource(Res.drawable.ic_meshtastic))
     val colors = MaterialTheme.colorScheme
+    var keyLeft by remember { mutableStateOf(false) }
+    var keyRight by remember { mutableStateOf(false) }
+    val leftTouch = remember { MutableInteractionSource() }
+    val rightTouch = remember { MutableInteractionSource() }
+    val buttonLeft by leftTouch.collectIsPressedAsState()
+    val buttonRight by rightTouch.collectIsPressedAsState()
     val clock =
         rememberGameClock(field) { seconds ->
             val alive = field.lives > 0
+            // Held arrows move the antenna steadily, from the keyboard, a remote or the buttons under the board.
+            val push = (if (keyRight || buttonRight) 1 else 0) - (if (keyLeft || buttonLeft) 1 else 0)
+            if (push != 0) field.move(field.antenna + push * MOVE_SPEED * seconds)
             field.step(seconds)
             for ((packet, lost) in field.events) {
                 val color =
@@ -196,13 +212,12 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
                     .gameBoard()
                     .focusRequester(focus)
                     .onKeyEvent { event ->
-                        val step =
-                            when (event.key) {
-                                Key.DirectionLeft -> -KEY_STEP
-                                Key.DirectionRight -> KEY_STEP
-                                else -> return@onKeyEvent false
-                            }
-                        if (event.type == KeyEventType.KeyDown) field.move(field.antenna + step)
+                        val down = event.type == KeyEventType.KeyDown
+                        when (event.key) {
+                            Key.DirectionLeft -> keyLeft = down
+                            Key.DirectionRight -> keyRight = down
+                            else -> return@onKeyEvent false
+                        }
                         true
                     }
                     .focusable()
@@ -213,7 +228,7 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
             ) {
                 val time = clock.value
                 val shake = fx.shake(size.width)
-                backdrop(time, colors.onSurface)
+                nightSky(time)
                 translate(shake.x, shake.y) {
                     for (packet in field.packets) {
                         falling(packet, time, measurer, colors)
@@ -225,6 +240,10 @@ internal fun PacketCatcher(onScore: (Int) -> Unit) {
             if (lives <= 0) {
                 GameOverCard(stringResource(Res.string.game_score, score), onAgain = { field = CatchField() })
             }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            OutlinedButton(onClick = {}, interactionSource = leftTouch) { Text("←", fontSize = 22.sp) }
+            OutlinedButton(onClick = {}, interactionSource = rightTouch) { Text("→", fontSize = 22.sp) }
         }
     }
 }
@@ -248,12 +267,12 @@ private fun DrawScope.falling(packet: Packet, time: Float, measurer: TextMeasure
     val beat = 1f + 0.12f * sin(time * PULSE + packet.x * PULSE)
     glow(at, size.width * GLOW * beat, color)
     when (packet.kind) {
-        Falling.MESSAGE -> rotate(sin(time * 3 + packet.x * PULSE) * 9f, at) { envelope(at, color, colors.onPrimary) }
-        Falling.NOISE -> rotate(time * 220f, at) { noise(at, color) }
+        Falling.MESSAGE -> rotate(sin(time * 3 + packet.x * PULSE) * 9f, at) { envelope(at, color) }
+        Falling.NOISE -> stormCloud(at, time + packet.x * PULSE)
         Falling.SOS -> {
             drawCircle(color, radius = size.width * SOS_RADIUS * beat, center = at)
-            drawCircle(colors.onError, size.width * SOS_RADIUS * beat, at, style = Stroke(size.width * 0.008f))
-            val label = measurer.measure("SOS", TextStyle(colors.onError, 12.sp, FontWeight.Bold))
+            drawCircle(Color.White, size.width * SOS_RADIUS * beat, at, style = Stroke(size.width * 0.008f))
+            val label = measurer.measure("SOS", TextStyle(Color.White, 12.sp, FontWeight.Bold))
             drawText(label, topLeft = at - Offset(label.size.width / 2f, label.size.height / 2f))
         }
     }
@@ -266,10 +285,19 @@ private fun DrawScope.antenna(x: Float, time: Float, colors: ColorScheme, logo: 
     val top = CatchField.CATCH_Y * size.height
     val centre = Offset(x * size.width, top)
     radioWaves(centre, width, time, colors.primary)
+    val steel = Color(0xFFB8C4D8)
+    for (side in listOf(-1f, 1f)) {
+        drawLine(steel, centre, Offset(centre.x + side * width * 0.22f, size.height), strokeWidth = size.width * 0.012f)
+    }
+    for (step in 1..3) {
+        val y = top + (size.height - top) * step / 4f
+        val half = width * 0.22f * step / 4f
+        drawLine(steel, Offset(centre.x - half, y), Offset(centre.x + half, y), strokeWidth = size.width * 0.006f)
+    }
     glow(centre, width * 0.8f, colors.primary)
     drawRoundRect(
         Brush.horizontalGradient(
-            listOf(colors.primary, colors.onSurface, colors.primary),
+            listOf(colors.primary, Color.White, colors.primary),
             centre.x - width / 2,
             centre.x + width / 2,
         ),
@@ -279,7 +307,7 @@ private fun DrawScope.antenna(x: Float, time: Float, colors: ColorScheme, logo: 
     )
     val logoSize = width * LOGO_PART
     translate(centre.x - logoSize / 2, top + height) {
-        with(logo) { draw(Size(logoSize, logoSize), colorFilter = ColorFilter.tint(colors.onSurface)) }
+        with(logo) { draw(Size(logoSize, logoSize), colorFilter = ColorFilter.tint(Color.White)) }
     }
 }
 
@@ -293,23 +321,39 @@ private const val SOS_RADIUS = 0.055f
 private const val BAR_HEIGHT = 0.018f
 private const val LOGO_PART = 0.55f
 
-private fun DrawScope.envelope(at: Offset, body: Color, line: Color) {
-    val w = size.width * 0.11f
+/** A paper envelope with a seal in the colour of the theme. */
+private fun DrawScope.envelope(at: Offset, seal: Color) {
+    val w = size.width * 0.12f
     val h = w * 0.68f
     val topLeft = at - Offset(w / 2, h / 2)
-    drawRoundRect(body, topLeft, Size(w, h), CornerRadius(h * 0.15f))
-    drawLine(line, topLeft, at, strokeWidth = h * 0.08f)
-    drawLine(line, topLeft + Offset(w, 0f), at, strokeWidth = h * 0.08f)
+    val line = Color(0xFF8C93A8)
+    drawRoundRect(Color(0xFFF7F4E8), topLeft, Size(w, h), CornerRadius(h * 0.12f))
+    drawLine(line, topLeft, at + Offset(0f, h * 0.05f), strokeWidth = h * 0.06f)
+    drawLine(line, topLeft + Offset(w, 0f), at + Offset(0f, h * 0.05f), strokeWidth = h * 0.06f)
+    drawLine(line, topLeft + Offset(0f, h), at + Offset(-w * 0.14f, 0f), strokeWidth = h * 0.04f)
+    drawLine(line, topLeft + Offset(w, h), at + Offset(w * 0.14f, 0f), strokeWidth = h * 0.04f)
+    drawCircle(seal, radius = h * 0.17f, center = at + Offset(0f, h * 0.07f))
 }
 
-private fun DrawScope.noise(at: Offset, color: Color) {
-    val r = size.width * 0.045f
-    var previous = at + Offset(-r, 0f)
-    for (i in 1..ZIGZAGS) {
-        val next = at + Offset(-r + 2 * r * i / ZIGZAGS, if (i % 2 == 0) r * 0.7f else -r * 0.7f)
-        drawLine(color, previous, next, strokeWidth = r * 0.25f)
-        previous = next
+/** Noise on the air: a dark cloud that now and then strikes. */
+private fun DrawScope.stormCloud(at: Offset, time: Float) {
+    val r = size.width * 0.038f
+    val dark = Color(0xFF59607A)
+    val light = Color(0xFF747C99)
+    drawCircle(dark, r, at + Offset(-r * 0.9f, r * 0.15f))
+    drawCircle(dark, r * 0.9f, at + Offset(r, r * 0.2f))
+    drawCircle(light, r * 1.25f, at + Offset(0f, -r * 0.3f))
+    if (sin(time * 6) > 0.2f) {
+        val bolt =
+            Path().apply {
+                moveTo(at.x + r * 0.2f, at.y + r * 0.4f)
+                lineTo(at.x - r * 0.45f, at.y + r * 1.6f)
+                lineTo(at.x, at.y + r * 1.5f)
+                lineTo(at.x - r * 0.3f, at.y + r * 2.6f)
+                lineTo(at.x + r * 0.65f, at.y + r * 1.15f)
+                lineTo(at.x + r * 0.15f, at.y + r * 1.2f)
+                close()
+            }
+        drawPath(bolt, Color(0xFFFFE259))
     }
 }
-
-private const val ZIGZAGS = 6

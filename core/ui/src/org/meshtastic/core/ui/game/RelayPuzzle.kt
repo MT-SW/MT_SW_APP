@@ -40,9 +40,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.lerp
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -177,35 +176,20 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
             val cell = size.width / level.columns
             fun centre(s: Square) = Offset((s.x + 0.5f) * cell, (s.y + 0.5f) * cell)
             val time = clock.value
-            backdrop(time, colors.onSurface)
+            landscape(level.columns, level.lines)
+            // Row by row from the top, so a mountain in front covers the one behind.
             for (y in 0 until level.lines) {
                 for (x in 0 until level.columns) {
-                    if (!level.isMountain(Square(x, y))) {
-                        drawCircle(colors.outlineVariant, radius = cell * 0.05f, center = centre(Square(x, y)))
-                        continue
+                    if (level.isMountain(Square(x, y))) {
+                        mountain(x, y, cell, seed = number * 997 + y * 31 + x)
+                    } else {
+                        drawCircle(Color(0x55FFFFFF), radius = cell * 0.04f, center = centre(Square(x, y)))
                     }
-                    val peak =
-                        Path().apply {
-                            moveTo(x * cell, (y + 1) * cell)
-                            lineTo((x + 0.5f) * cell, (y + 0.1f) * cell)
-                            lineTo((x + 1) * cell, (y + 1) * cell)
-                            close()
-                        }
-                    val rock = listOf(colors.outline, colors.outlineVariant)
-                    drawPath(peak, Brush.verticalGradient(rock, y * cell, (y + 1) * cell))
-                    val snow =
-                        Path().apply {
-                            moveTo((x + 0.5f) * cell, (y + 0.1f) * cell)
-                            lineTo((x + 0.67f) * cell, (y + 0.42f) * cell)
-                            lineTo((x + 0.33f) * cell, (y + 0.42f) * cell)
-                            close()
-                        }
-                    drawPath(snow, colors.onSurface)
                 }
             }
             // The range of the radio under the cursor, so the player sees what it would cover.
             drawCircle(
-                colors.primary.copy(alpha = 0.25f),
+                Color.White.copy(alpha = 0.45f),
                 radius = cell * RELAY_REACH.toFloat(),
                 center = centre(cursor),
                 style = Stroke(cell * 0.05f),
@@ -216,7 +200,7 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                     if (level.hears(a, b) && a != b) {
                         val live = a in reached && b in reached
                         drawLine(
-                            if (live) colors.primary else colors.outlineVariant,
+                            if (live) Color(0xFFFFD54A) else Color(0x99FFFFFF),
                             centre(a),
                             centre(b),
                             strokeWidth = cell * 0.09f,
@@ -224,8 +208,8 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                         // Packets travel along the links that carry the message.
                         if (live) {
                             val at = lerp(centre(a), centre(b), (time * 0.8f + (a.x + a.y) * 0.13f) % 1f)
-                            glow(at, cell * 0.35f, colors.onSurface)
-                            drawCircle(colors.onSurface, radius = cell * 0.07f, center = at)
+                            glow(at, cell * 0.35f, Color.White)
+                            drawCircle(Color.White, radius = cell * 0.09f, center = at)
                         }
                     }
                 }
@@ -235,27 +219,21 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                     radioWaves(centre(radio), cell * 1.3f, time, colors.primary)
                     glow(centre(radio), cell * 0.8f, colors.primary)
                 }
-                drawCircle(
-                    if (radio in reached) colors.primary else colors.surfaceVariant,
-                    radius = cell * 0.42f,
-                    center = centre(radio),
-                )
+                mast(centre(radio), cell, if (radio in reached) colors.primary else Color(0xFF8A9099))
             }
+            // Our logo stands for a relay, the letters for the two ends.
             for (relay in relays) {
-                translate(relay.x * cell + cell * 0.2f, relay.y * cell + cell * 0.2f) {
-                    with(logo) {
-                        draw(
-                            Size(cell * 0.6f, cell * 0.6f),
-                            colorFilter =
-                            ColorFilter.tint(if (relay in reached) colors.onPrimary else colors.onSurfaceVariant),
-                        )
-                    }
+                val at = centre(relay) + Offset(0f, cell * 0.22f)
+                drawCircle(Color(0xEE20262C), radius = cell * 0.2f, center = at)
+                translate(at.x - cell * 0.15f, at.y - cell * 0.15f) {
+                    with(logo) { draw(Size(cell * 0.3f, cell * 0.3f), colorFilter = ColorFilter.tint(Color.White)) }
                 }
             }
             for ((square, letter) in listOf(level.from to "A", level.to to "B")) {
-                val color = if (square in reached) colors.onPrimary else colors.onSurfaceVariant
-                val text = measurer.measure(letter, TextStyle(color, 14.sp, FontWeight.Bold))
-                drawText(text, topLeft = centre(square) - Offset(text.size.width / 2f, text.size.height / 2f))
+                val at = centre(square) + Offset(0f, cell * 0.22f)
+                drawCircle(Color(0xEE20262C), radius = cell * 0.2f, center = at)
+                val text = measurer.measure(letter, TextStyle(Color.White, 12.sp, FontWeight.Bold))
+                drawText(text, topLeft = at - Offset(text.size.width / 2f, text.size.height / 2f))
             }
             drawRect(
                 colors.primary,
