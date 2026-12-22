@@ -419,7 +419,6 @@ class PlannerComputer(
         cachedKey = null
     }
 
-
     private fun atmosphericLossDb(fMHz: Double, c: PropagationConditions?, distKm: Double): Double {
         if (fMHz < 1000.0) return 0.0
         val t = c?.tempC ?: STD_TEMP_C
