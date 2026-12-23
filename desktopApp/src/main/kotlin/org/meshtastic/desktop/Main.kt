@@ -174,6 +174,9 @@ import coil3.util.Logger as CoilLogger
 private const val MEMORY_CACHE_MAX_BYTES = 64L * 1024L * 1024L // 64 MiB
 private const val DISK_CACHE_MAX_BYTES = 32L * 1024L * 1024L // 32 MiB
 
+/** The window has its renderer a moment after it opens. */
+private const val DRAWING_LOG_DELAY_MS = 3_000L
+
 /** Debug builds only: apply a `connections` deep link from the command line without the trust dialog. */
 private const val SKIP_CONNECT_CONFIRM_ARG = "--skip-connect-confirm"
 
@@ -677,6 +680,12 @@ private fun ApplicationScope.MeshtasticWindow(
         onPreviewKeyEvent = { event -> handleKeyboardShortcut(event, multiBackstack, ::exitApplication) },
     ) {
         WindowMenu()
+        // Which way the window is drawn: needed to trace stutter on somebody else's computer.
+        LaunchedEffect(Unit) {
+            delay(DRAWING_LOG_DELAY_MS)
+            val hz = window.graphicsConfiguration?.device?.displayMode?.refreshRate
+            Logger.i { "Okno: rysowanie ${window.renderApi}, ekran $hz Hz" }
+        }
         MeshtasticWindowContent(uiViewModel, isDarkTheme, monochrome, saturation, accessors, ::exitApplication) {
             // First start: show the welcome screen once, then the app.
             val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
